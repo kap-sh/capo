@@ -37,8 +37,8 @@ class TemplateStepGroups:
 
     def read(
         self,
-        template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         max_results: Optional[
             "capo_migrationhuborchestrator.types.max_results.MaxResults"
@@ -102,8 +102,8 @@ class AsyncTemplateStepGroups:
 
     async def read(
         self,
-        template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         max_results: Optional[
             "capo_migrationhuborchestrator.types.max_results.MaxResults"

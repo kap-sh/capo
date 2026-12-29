@@ -311,8 +311,8 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
 
     async def delete_record(
         self,
-        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         *,
+        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         config_overrides: Optional[
             AsyncSageMakerFeatureStoreRuntimeClientConfig
         ] = None,
@@ -386,8 +386,8 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
 
     async def get_record(
         self,
-        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         *,
+        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         config_overrides: Optional[
             AsyncSageMakerFeatureStoreRuntimeClientConfig
         ] = None,
@@ -458,8 +458,8 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
 
     async def list_records(
         self,
-        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         *,
+        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         config_overrides: Optional[
             AsyncSageMakerFeatureStoreRuntimeClientConfig
         ] = None,
@@ -533,8 +533,8 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
 
     async def iter_list_records(
         self,
-        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         *,
+        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         config_overrides: Optional[
             AsyncSageMakerFeatureStoreRuntimeClientConfig
         ] = None,
@@ -551,8 +551,8 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
         _token = next_token
         while True:
             _response = await self.list_records(
-                feature_group_name=feature_group_name,
                 config_overrides=config_overrides,
+                feature_group_name=feature_group_name,
                 max_results=max_results,
                 next_token=_token,
                 include_soft_deleted_records=include_soft_deleted_records,
@@ -567,8 +567,8 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
 
     async def put_record(
         self,
-        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         *,
+        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         config_overrides: Optional[
             AsyncSageMakerFeatureStoreRuntimeClientConfig
         ] = None,
@@ -634,8 +634,8 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
 
     async def update_record(
         self,
-        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         *,
+        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         config_overrides: Optional[
             AsyncSageMakerFeatureStoreRuntimeClientConfig
         ] = None,

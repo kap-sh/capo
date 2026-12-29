@@ -45,8 +45,8 @@ class FlowResource:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        inputs: "capo_bedrock_agent_runtime.types.flow_inputs.FlowInputs",
         *,
+        inputs: "capo_bedrock_agent_runtime.types.flow_inputs.FlowInputs",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         enable_trace: Optional[bool] = None,
         model_performance_configuration: Optional[
@@ -154,8 +154,8 @@ class AsyncFlowResource:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        inputs: "capo_bedrock_agent_runtime.types.flow_inputs.FlowInputs",
         *,
+        inputs: "capo_bedrock_agent_runtime.types.flow_inputs.FlowInputs",
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
         enable_trace: Optional[bool] = None,
         model_performance_configuration: Optional[

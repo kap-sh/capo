@@ -47,8 +47,8 @@ class ScheduleGroup:
 
     def put(
         self,
-        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         *,
+        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         config_overrides: Optional[SchedulerClientConfig] = None,
         tags: Optional["capo_scheduler.types.tag_list.TagList"] = None,
         client_token: Optional["capo_scheduler.types.client_token.ClientToken"] = None,
@@ -105,8 +105,8 @@ class ScheduleGroup:
 
     def read(
         self,
-        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         *,
+        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         config_overrides: Optional[SchedulerClientConfig] = None,
     ) -> "capo_scheduler.types.get_schedule_group_output.GetScheduleGroupOutput":
         """<p>Retrieves the specified schedule group.</p>
@@ -153,8 +153,8 @@ class ScheduleGroup:
 
     def delete(
         self,
-        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         *,
+        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         config_overrides: Optional[SchedulerClientConfig] = None,
         client_token: Optional["capo_scheduler.types.client_token.ClientToken"] = None,
     ) -> "capo_scheduler.types.delete_schedule_group_output.DeleteScheduleGroupOutput":
@@ -269,8 +269,8 @@ class AsyncScheduleGroup:
 
     async def put(
         self,
-        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         *,
+        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         config_overrides: Optional[AsyncSchedulerClientConfig] = None,
         tags: Optional["capo_scheduler.types.tag_list.TagList"] = None,
         client_token: Optional["capo_scheduler.types.client_token.ClientToken"] = None,
@@ -328,8 +328,8 @@ class AsyncScheduleGroup:
 
     async def read(
         self,
-        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         *,
+        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         config_overrides: Optional[AsyncSchedulerClientConfig] = None,
     ) -> "capo_scheduler.types.get_schedule_group_output.GetScheduleGroupOutput":
         """<p>Retrieves the specified schedule group.</p>
@@ -377,8 +377,8 @@ class AsyncScheduleGroup:
 
     async def delete(
         self,
-        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         *,
+        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         config_overrides: Optional[AsyncSchedulerClientConfig] = None,
         client_token: Optional["capo_scheduler.types.client_token.ClientToken"] = None,
     ) -> "capo_scheduler.types.delete_schedule_group_output.DeleteScheduleGroupOutput":

@@ -207,8 +207,8 @@ class AsyncMediaStoreClient:
 
     async def create_container(
         self,
-        container_name: "capo_mediastore.types.container_name.ContainerName",
         *,
+        container_name: "capo_mediastore.types.container_name.ContainerName",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
         tags: Optional["capo_mediastore.types.tag_list.TagList"] = None,
     ) -> "capo_mediastore.types.create_container_output.CreateContainerOutput":
@@ -259,8 +259,8 @@ class AsyncMediaStoreClient:
 
     async def delete_container(
         self,
-        container_name: "capo_mediastore.types.container_name.ContainerName",
         *,
+        container_name: "capo_mediastore.types.container_name.ContainerName",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.delete_container_output.DeleteContainerOutput":
         """<p>Deletes the specified container. Before you make a <code>DeleteContainer</code> request, delete any objects in the container or in any folders in the container. You can delete only empty containers. </p>
@@ -307,8 +307,8 @@ class AsyncMediaStoreClient:
 
     async def delete_container_policy(
         self,
-        container_name: "capo_mediastore.types.container_name.ContainerName",
         *,
+        container_name: "capo_mediastore.types.container_name.ContainerName",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.delete_container_policy_output.DeleteContainerPolicyOutput":
         """<p>Deletes the access policy that is associated with the specified container.</p>
@@ -356,8 +356,8 @@ class AsyncMediaStoreClient:
 
     async def delete_cors_policy(
         self,
-        container_name: "capo_mediastore.types.container_name.ContainerName",
         *,
+        container_name: "capo_mediastore.types.container_name.ContainerName",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.delete_cors_policy_output.DeleteCorsPolicyOutput":
         """<p>Deletes the cross-origin resource sharing (CORS) configuration information that is set for the container.</p> <p>To use this operation, you must have permission to perform the <code>MediaStore:DeleteCorsPolicy</code> action. The container owner has this permission by default and can grant this permission to others.</p>
@@ -405,8 +405,8 @@ class AsyncMediaStoreClient:
 
     async def delete_lifecycle_policy(
         self,
-        container_name: "capo_mediastore.types.container_name.ContainerName",
         *,
+        container_name: "capo_mediastore.types.container_name.ContainerName",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.delete_lifecycle_policy_output.DeleteLifecyclePolicyOutput":
         """<p>Removes an object lifecycle policy from a container. It takes up to 20 minutes for the change to take effect.</p>
@@ -454,8 +454,8 @@ class AsyncMediaStoreClient:
 
     async def delete_metric_policy(
         self,
-        container_name: "capo_mediastore.types.container_name.ContainerName",
         *,
+        container_name: "capo_mediastore.types.container_name.ContainerName",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.delete_metric_policy_output.DeleteMetricPolicyOutput":
         """<p>Deletes the metric policy that is associated with the specified container. If there is no metric policy associated with the container, MediaStore doesn't send metrics to CloudWatch.</p>
@@ -552,8 +552,8 @@ class AsyncMediaStoreClient:
 
     async def get_container_policy(
         self,
-        container_name: "capo_mediastore.types.container_name.ContainerName",
         *,
+        container_name: "capo_mediastore.types.container_name.ContainerName",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.get_container_policy_output.GetContainerPolicyOutput":
         """<p>Retrieves the access policy for the specified container. For information about the data that is included in an access policy, see the <a href="https://aws.amazon.com/documentation/iam/">AWS Identity and Access Management User Guide</a>.</p>
@@ -601,8 +601,8 @@ class AsyncMediaStoreClient:
 
     async def get_cors_policy(
         self,
-        container_name: "capo_mediastore.types.container_name.ContainerName",
         *,
+        container_name: "capo_mediastore.types.container_name.ContainerName",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.get_cors_policy_output.GetCorsPolicyOutput":
         """<p>Returns the cross-origin resource sharing (CORS) configuration information that is set for the container.</p> <p>To use this operation, you must have permission to perform the <code>MediaStore:GetCorsPolicy</code> action. By default, the container owner has this permission and can grant it to others.</p>
@@ -650,8 +650,8 @@ class AsyncMediaStoreClient:
 
     async def get_lifecycle_policy(
         self,
-        container_name: "capo_mediastore.types.container_name.ContainerName",
         *,
+        container_name: "capo_mediastore.types.container_name.ContainerName",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.get_lifecycle_policy_output.GetLifecyclePolicyOutput":
         """<p>Retrieves the object lifecycle policy that is assigned to a container.</p>
@@ -699,8 +699,8 @@ class AsyncMediaStoreClient:
 
     async def get_metric_policy(
         self,
-        container_name: "capo_mediastore.types.container_name.ContainerName",
         *,
+        container_name: "capo_mediastore.types.container_name.ContainerName",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.get_metric_policy_output.GetMetricPolicyOutput":
         """<p>Returns the metric policy for the specified container. </p>
@@ -826,8 +826,8 @@ class AsyncMediaStoreClient:
 
     async def list_tags_for_resource(
         self,
-        resource: "capo_mediastore.types.container_arn.ContainerARN",
         *,
+        resource: "capo_mediastore.types.container_arn.ContainerARN",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> (
         "capo_mediastore.types.list_tags_for_resource_output.ListTagsForResourceOutput"
@@ -876,9 +876,9 @@ class AsyncMediaStoreClient:
 
     async def put_container_policy(
         self,
+        *,
         container_name: "capo_mediastore.types.container_name.ContainerName",
         policy: "capo_mediastore.types.container_policy.ContainerPolicy",
-        *,
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.put_container_policy_output.PutContainerPolicyOutput":
         """<p>Creates an access policy for the specified container to restrict the users and clients that can access it. For information about the data that is included in an access policy, see the <a href="https://aws.amazon.com/documentation/iam/">AWS Identity and Access Management User Guide</a>.</p> <p>For this release of the REST API, you can create only one policy for a container. If you enter <code>PutContainerPolicy</code> twice, the second command modifies the existing policy. </p>
@@ -927,9 +927,9 @@ class AsyncMediaStoreClient:
 
     async def put_cors_policy(
         self,
+        *,
         container_name: "capo_mediastore.types.container_name.ContainerName",
         cors_policy: "capo_mediastore.types.cors_policy.CorsPolicy",
-        *,
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.put_cors_policy_output.PutCorsPolicyOutput":
         """<p>Sets the cross-origin resource sharing (CORS) configuration on a container so that the container can service cross-origin requests. For example, you might want to enable a request whose origin is http://www.example.com to access your AWS Elemental MediaStore container at my.example.container.com by using the browser's XMLHttpRequest capability.</p> <p>To enable CORS on a container, you attach a CORS policy to the container. In the CORS policy, you configure rules that identify origins and the HTTP methods that can be executed on your container. The policy can contain up to 398,000 characters. You can add up to 100 rules to a CORS policy. If more than one rule applies, the service uses the first applicable rule listed.</p> <p>To learn more about CORS, see <a href="https://docs.aws.amazon.com/mediastore/latest/ug/cors-policy.html">Cross-Origin Resource Sharing (CORS) in AWS Elemental MediaStore</a>.</p>
@@ -978,9 +978,9 @@ class AsyncMediaStoreClient:
 
     async def put_lifecycle_policy(
         self,
+        *,
         container_name: "capo_mediastore.types.container_name.ContainerName",
         lifecycle_policy: "capo_mediastore.types.lifecycle_policy.LifecyclePolicy",
-        *,
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.put_lifecycle_policy_output.PutLifecyclePolicyOutput":
         """<p>Writes an object lifecycle policy to a container. If the container already has an object lifecycle policy, the service replaces the existing policy with the new policy. It takes up to 20 minutes for the change to take effect.</p> <p>For information about how to construct an object lifecycle policy, see <a href="https://docs.aws.amazon.com/mediastore/latest/ug/policies-object-lifecycle-components.html">Components of an Object Lifecycle Policy</a>.</p>
@@ -1029,9 +1029,9 @@ class AsyncMediaStoreClient:
 
     async def put_metric_policy(
         self,
+        *,
         container_name: "capo_mediastore.types.container_name.ContainerName",
         metric_policy: "capo_mediastore.types.metric_policy.MetricPolicy",
-        *,
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.put_metric_policy_output.PutMetricPolicyOutput":
         """<p>The metric policy that you want to add to the container. A metric policy allows AWS Elemental MediaStore to send metrics to Amazon CloudWatch. It takes up to 20 minutes for the new policy to take effect.</p>
@@ -1080,8 +1080,8 @@ class AsyncMediaStoreClient:
 
     async def start_access_logging(
         self,
-        container_name: "capo_mediastore.types.container_name.ContainerName",
         *,
+        container_name: "capo_mediastore.types.container_name.ContainerName",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.start_access_logging_output.StartAccessLoggingOutput":
         """<p>Starts access logging on the specified container. When you enable access logging on a container, MediaStore delivers access logs for objects stored in that container to Amazon CloudWatch Logs.</p>
@@ -1128,8 +1128,8 @@ class AsyncMediaStoreClient:
 
     async def stop_access_logging(
         self,
-        container_name: "capo_mediastore.types.container_name.ContainerName",
         *,
+        container_name: "capo_mediastore.types.container_name.ContainerName",
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.stop_access_logging_output.StopAccessLoggingOutput":
         """<p>Stops access logging on the specified container. When you stop access logging on a container, MediaStore stops sending access logs to Amazon CloudWatch Logs. These access logs are not saved and are not retrievable.</p>
@@ -1176,9 +1176,9 @@ class AsyncMediaStoreClient:
 
     async def tag_resource(
         self,
+        *,
         resource: "capo_mediastore.types.container_arn.ContainerARN",
         tags: "capo_mediastore.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.tag_resource_output.TagResourceOutput":
         """<p>Adds tags to the specified AWS Elemental MediaStore container. Tags are key:value pairs that you can associate with AWS resources. For example, the tag key might be "customer" and the tag value might be "companyA." You can specify one or more tags to add to each container. You can add up to 50 tags to each container. For more information about tagging, including naming and usage conventions, see <a href="https://docs.aws.amazon.com/mediastore/latest/ug/tagging.html">Tagging Resources in MediaStore</a>.</p>
@@ -1227,9 +1227,9 @@ class AsyncMediaStoreClient:
 
     async def untag_resource(
         self,
+        *,
         resource: "capo_mediastore.types.container_arn.ContainerARN",
         tag_keys: "capo_mediastore.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncMediaStoreClientConfig] = None,
     ) -> "capo_mediastore.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes tags from the specified container. You can specify one or more tags to remove. </p>

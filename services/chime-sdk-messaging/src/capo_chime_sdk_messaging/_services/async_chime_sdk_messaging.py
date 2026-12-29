@@ -283,10 +283,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def associate_channel_flow(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         channel_flow_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> None:
         """<p>Associates a channel flow with a channel. Once associated, all messages to that channel go through channel flow processors. To stop processing, use the <code>DisassociateChannelFlow</code> API.</p> <note> <p>Only administrators or channel moderators can associate a channel flow. The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
@@ -340,10 +340,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def batch_create_channel_membership(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         member_arns: "capo_chime_sdk_messaging.types.member_arns.MemberArns",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         type: Optional[
             "capo_chime_sdk_messaging.types.channel_membership_type.ChannelMembershipType"
@@ -423,9 +423,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def channel_flow_callback(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         channel_message: "capo_chime_sdk_messaging.types.channel_message_callback.ChannelMessageCallback",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         callback_id: Optional[
             "capo_chime_sdk_messaging.types.callback_id_type.CallbackIdType"
@@ -501,10 +501,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def create_channel(
         self,
+        *,
         app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         name: "capo_chime_sdk_messaging.types.non_empty_resource_name.NonEmptyResourceName",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         mode: Optional[
             "capo_chime_sdk_messaging.types.channel_mode.ChannelMode"
@@ -629,10 +629,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def create_channel_ban(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         member_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.create_channel_ban_response.CreateChannelBanResponse":
         """<p>Permanently bans a member from a channel. Moderators can't add banned members to a channel. To undo a ban, you first have to <code>DeleteChannelBan</code>, and then <code>CreateChannelMembership</code>. Bans are cleaned up when you delete users or channels.</p> <p>If you ban a user who is already part of a channel, that user is automatically kicked from the channel.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
@@ -698,10 +698,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def create_channel_flow(
         self,
+        *,
         app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         processors: "capo_chime_sdk_messaging.types.processor_list.ProcessorList",
         name: "capo_chime_sdk_messaging.types.non_empty_resource_name.NonEmptyResourceName",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         tags: Optional["capo_chime_sdk_messaging.types.tag_list.TagList"] = None,
         client_request_token: Optional[
@@ -778,11 +778,11 @@ class AsyncChimeSDKMessagingClient:
 
     async def create_channel_membership(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         member_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         type: "capo_chime_sdk_messaging.types.channel_membership_type.ChannelMembershipType",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         sub_channel_id: Optional[
             "capo_chime_sdk_messaging.types.sub_channel_id.SubChannelId"
@@ -857,10 +857,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def create_channel_moderator(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         channel_moderator_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.create_channel_moderator_response.CreateChannelModeratorResponse":
         """<p>Creates a new <code>ChannelModerator</code>. A channel moderator can:</p> <ul> <li> <p>Add and remove other members of the channel.</p> </li> <li> <p>Add and remove other moderators of the channel.</p> </li> <li> <p>Add and remove user bans for the channel.</p> </li> <li> <p>Redact messages in the channel.</p> </li> <li> <p>List messages in the channel.</p> </li> </ul> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code>of the user that makes the API call as the value in the header.</p> </note>
@@ -926,9 +926,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def delete_channel(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> None:
         """<p>Immediately makes a channel and its memberships inaccessible and marks them for deletion. This is an irreversible process.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUserArn</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
@@ -979,10 +979,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def delete_channel_ban(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         member_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> None:
         """<p>Removes a member from a channel's ban list.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
@@ -1034,8 +1034,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def delete_channel_flow(
         self,
-        channel_flow_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        channel_flow_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> None:
         """<p>Deletes a channel flow, an irreversible process. This is a developer API.</p> <note> <p> This API works only when the channel flow is not associated with any channel. To get a list of all channels that a channel flow is associated with, use the <code>ListChannelsAssociatedWithChannelFlow</code> API. Use the <code>DisassociateChannelFlow</code> API to disassociate a channel flow from all channels. </p> </note>
@@ -1084,10 +1084,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def delete_channel_membership(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         member_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         sub_channel_id: Optional[
             "capo_chime_sdk_messaging.types.sub_channel_id.SubChannelId"
@@ -1146,10 +1146,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def delete_channel_message(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         message_id: "capo_chime_sdk_messaging.types.message_id.MessageId",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         sub_channel_id: Optional[
             "capo_chime_sdk_messaging.types.sub_channel_id.SubChannelId"
@@ -1207,10 +1207,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def delete_channel_moderator(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         channel_moderator_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> None:
         """<p>Deletes a channel moderator.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
@@ -1262,8 +1262,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def delete_messaging_streaming_configurations(
         self,
-        app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> None:
         """<p>Deletes the streaming configurations for an <code>AppInstance</code>. For more information, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/streaming-export.html">Streaming messaging data</a> in the <i>Amazon Chime SDK Developer Guide</i>.</p>
@@ -1311,9 +1311,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def describe_channel(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.describe_channel_response.DescribeChannelResponse":
         """<p>Returns the full details of a channel in an Amazon Chime <code>AppInstance</code>.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
@@ -1375,10 +1375,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def describe_channel_ban(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         member_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.describe_channel_ban_response.DescribeChannelBanResponse":
         """<p>Returns the full details of a channel ban.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
@@ -1443,8 +1443,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def describe_channel_flow(
         self,
-        channel_flow_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        channel_flow_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.describe_channel_flow_response.DescribeChannelFlowResponse":
         """<p>Returns the full details of a channel flow in an Amazon Chime <code>AppInstance</code>. This is a developer API.</p>
@@ -1504,10 +1504,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def describe_channel_membership(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         member_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         sub_channel_id: Optional[
             "capo_chime_sdk_messaging.types.sub_channel_id.SubChannelId"
@@ -1578,10 +1578,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def describe_channel_membership_for_app_instance_user(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         app_instance_user_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.describe_channel_membership_for_app_instance_user_response.DescribeChannelMembershipForAppInstanceUserResponse":
         """<p> Returns the details of a channel based on the membership of the specified <code>AppInstanceUser</code> or <code>AppInstanceBot</code>.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
@@ -1648,10 +1648,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def describe_channel_moderated_by_app_instance_user(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         app_instance_user_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.describe_channel_moderated_by_app_instance_user_response.DescribeChannelModeratedByAppInstanceUserResponse":
         """<p>Returns the full details of a channel moderated by the specified <code>AppInstanceUser</code> or <code>AppInstanceBot</code>.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
@@ -1718,10 +1718,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def describe_channel_moderator(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         channel_moderator_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.describe_channel_moderator_response.DescribeChannelModeratorResponse":
         """<p>Returns the full details of a single ChannelModerator.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the <code>AppInstanceUserArn</code> of the user that makes the API call as the value in the header.</p> </note>
@@ -1786,10 +1786,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def disassociate_channel_flow(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         channel_flow_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> None:
         """<p>Disassociates a channel flow from all its channels. Once disassociated, all messages to that channel stop going through the channel flow processor.</p> <note> <p>Only administrators or channel moderators can disassociate a channel flow.</p> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
@@ -1843,10 +1843,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def get_channel_membership_preferences(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         member_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.get_channel_membership_preferences_response.GetChannelMembershipPreferencesResponse":
         """<p>Gets the membership preferences of an <code>AppInstanceUser</code> or <code>AppInstanceBot</code> for the specified channel. A user or a bot must be a member of the channel and own the membership in order to retrieve membership preferences. Users or bots in the <code>AppInstanceAdmin</code> and channel moderator roles can't retrieve preferences for other users or bots. Banned users or bots can't retrieve membership preferences for the channel from which they are banned.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
@@ -1912,10 +1912,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def get_channel_message(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         message_id: "capo_chime_sdk_messaging.types.message_id.MessageId",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         sub_channel_id: Optional[
             "capo_chime_sdk_messaging.types.sub_channel_id.SubChannelId"
@@ -1986,10 +1986,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def get_channel_message_status(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         message_id: "capo_chime_sdk_messaging.types.message_id.MessageId",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         sub_channel_id: Optional[
             "capo_chime_sdk_messaging.types.sub_channel_id.SubChannelId"
@@ -2101,8 +2101,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def get_messaging_streaming_configurations(
         self,
-        app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.get_messaging_streaming_configurations_response.GetMessagingStreamingConfigurationsResponse":
         """<p>Retrieves the data streaming configuration for an <code>AppInstance</code>. For more information, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/streaming-export.html">Streaming messaging data</a> in the <i>Amazon Chime SDK Developer Guide</i>.</p>
@@ -2153,9 +2153,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def list_channel_bans(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_messaging.types.max_results.MaxResults"
@@ -2242,9 +2242,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def iter_list_channel_bans(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_messaging.types.max_results.MaxResults"
@@ -2256,11 +2256,11 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channel_bans(
-                channel_arn=channel_arn,
-                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
+                channel_arn=channel_arn,
                 max_results=max_results,
                 next_token=_token,
+                chime_bearer=chime_bearer,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -2270,8 +2270,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def list_channel_flows(
         self,
-        app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_messaging.types.max_results.MaxResults"
@@ -2356,8 +2356,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def iter_list_channel_flows(
         self,
-        app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_messaging.types.max_results.MaxResults"
@@ -2369,8 +2369,8 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channel_flows(
-                app_instance_arn=app_instance_arn,
                 config_overrides=config_overrides,
+                app_instance_arn=app_instance_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2382,9 +2382,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def list_channel_memberships(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         type: Optional[
             "capo_chime_sdk_messaging.types.channel_membership_type.ChannelMembershipType"
@@ -2483,9 +2483,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def iter_list_channel_memberships(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         type: Optional[
             "capo_chime_sdk_messaging.types.channel_membership_type.ChannelMembershipType"
@@ -2503,12 +2503,12 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channel_memberships(
-                channel_arn=channel_arn,
-                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
+                channel_arn=channel_arn,
                 type=type,
                 max_results=max_results,
                 next_token=_token,
+                chime_bearer=chime_bearer,
                 sub_channel_id=sub_channel_id,
             )
             yield _response
@@ -2519,8 +2519,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def list_channel_memberships_for_app_instance_user(
         self,
-        chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         app_instance_user_arn: Optional[
             "capo_chime_sdk_messaging.types.chime_arn.ChimeArn"
@@ -2611,8 +2611,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def iter_list_channel_memberships_for_app_instance_user(
         self,
-        chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         app_instance_user_arn: Optional[
             "capo_chime_sdk_messaging.types.chime_arn.ChimeArn"
@@ -2627,11 +2627,11 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channel_memberships_for_app_instance_user(
-                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
                 app_instance_user_arn=app_instance_user_arn,
                 max_results=max_results,
                 next_token=_token,
+                chime_bearer=chime_bearer,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -2641,9 +2641,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def list_channel_messages(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         sort_order: Optional[
             "capo_chime_sdk_messaging.types.sort_order.SortOrder"
@@ -2754,9 +2754,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def iter_list_channel_messages(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         sort_order: Optional[
             "capo_chime_sdk_messaging.types.sort_order.SortOrder"
@@ -2780,14 +2780,14 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channel_messages(
-                channel_arn=channel_arn,
-                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
+                channel_arn=channel_arn,
                 sort_order=sort_order,
                 not_before=not_before,
                 not_after=not_after,
                 max_results=max_results,
                 next_token=_token,
+                chime_bearer=chime_bearer,
                 sub_channel_id=sub_channel_id,
             )
             yield _response
@@ -2798,9 +2798,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def list_channel_moderators(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_messaging.types.max_results.MaxResults"
@@ -2887,9 +2887,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def iter_list_channel_moderators(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_messaging.types.max_results.MaxResults"
@@ -2901,11 +2901,11 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channel_moderators(
-                channel_arn=channel_arn,
-                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
+                channel_arn=channel_arn,
                 max_results=max_results,
                 next_token=_token,
+                chime_bearer=chime_bearer,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -2915,9 +2915,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def list_channels(
         self,
+        *,
         app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         privacy: Optional[
             "capo_chime_sdk_messaging.types.channel_privacy.ChannelPrivacy"
@@ -3012,9 +3012,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def iter_list_channels(
         self,
+        *,
         app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         privacy: Optional[
             "capo_chime_sdk_messaging.types.channel_privacy.ChannelPrivacy"
@@ -3029,12 +3029,12 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channels(
-                app_instance_arn=app_instance_arn,
-                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
+                app_instance_arn=app_instance_arn,
                 privacy=privacy,
                 max_results=max_results,
                 next_token=_token,
+                chime_bearer=chime_bearer,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -3044,8 +3044,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def list_channels_associated_with_channel_flow(
         self,
-        channel_flow_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        channel_flow_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_messaging.types.max_results.MaxResults"
@@ -3130,8 +3130,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def iter_list_channels_associated_with_channel_flow(
         self,
-        channel_flow_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        channel_flow_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_messaging.types.max_results.MaxResults"
@@ -3143,8 +3143,8 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channels_associated_with_channel_flow(
-                channel_flow_arn=channel_flow_arn,
                 config_overrides=config_overrides,
+                channel_flow_arn=channel_flow_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3156,8 +3156,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def list_channels_moderated_by_app_instance_user(
         self,
-        chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         app_instance_user_arn: Optional[
             "capo_chime_sdk_messaging.types.chime_arn.ChimeArn"
@@ -3248,8 +3248,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def iter_list_channels_moderated_by_app_instance_user(
         self,
-        chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         app_instance_user_arn: Optional[
             "capo_chime_sdk_messaging.types.chime_arn.ChimeArn"
@@ -3264,11 +3264,11 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_channels_moderated_by_app_instance_user(
-                chime_bearer=chime_bearer,
                 config_overrides=config_overrides,
                 app_instance_user_arn=app_instance_user_arn,
                 max_results=max_results,
                 next_token=_token,
+                chime_bearer=chime_bearer,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -3278,9 +3278,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def list_sub_channels(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_messaging.types.max_results.MaxResults"
@@ -3367,9 +3367,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def iter_list_sub_channels(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_messaging.types.max_results.MaxResults"
@@ -3381,9 +3381,9 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_sub_channels(
+                config_overrides=config_overrides,
                 channel_arn=channel_arn,
                 chime_bearer=chime_bearer,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3395,8 +3395,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        resource_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags applied to an Amazon Chime SDK messaging resource.</p>
@@ -3456,8 +3456,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def put_channel_expiration_settings(
         self,
-        channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         *,
+        channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         chime_bearer: Optional[
             "capo_chime_sdk_messaging.types.chime_arn.ChimeArn"
@@ -3520,11 +3520,11 @@ class AsyncChimeSDKMessagingClient:
 
     async def put_channel_membership_preferences(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         member_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         preferences: "capo_chime_sdk_messaging.types.channel_membership_preferences.ChannelMembershipPreferences",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.put_channel_membership_preferences_response.PutChannelMembershipPreferencesResponse":
         """<p>Sets the membership preferences of an <code>AppInstanceUser</code> or <code>AppInstanceBot</code> for the specified channel. The user or bot must be a member of the channel. Only the user or bot who owns the membership can set preferences. Users or bots in the <code>AppInstanceAdmin</code> and channel moderator roles can't set preferences for other users. Banned users or bots can't set membership preferences for the channel from which they are banned.</p> <note> <p>The x-amz-chime-bearer request header is mandatory. Use the ARN of an <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>
@@ -3604,9 +3604,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def put_messaging_streaming_configurations(
         self,
+        *,
         app_instance_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         streaming_configurations: "capo_chime_sdk_messaging.types.streaming_configuration_list.StreamingConfigurationList",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.put_messaging_streaming_configurations_response.PutMessagingStreamingConfigurationsResponse":
         """<p>Sets the data streaming configuration for an <code>AppInstance</code>. For more information, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/streaming-export.html">Streaming messaging data</a> in the <i>Amazon Chime SDK Developer Guide</i>.</p>
@@ -3660,10 +3660,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def redact_channel_message(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         message_id: "capo_chime_sdk_messaging.types.message_id.MessageId",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         sub_channel_id: Optional[
             "capo_chime_sdk_messaging.types.sub_channel_id.SubChannelId"
@@ -3724,8 +3724,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def search_channels(
         self,
-        fields: "capo_chime_sdk_messaging.types.search_fields.SearchFields",
         *,
+        fields: "capo_chime_sdk_messaging.types.search_fields.SearchFields",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         chime_bearer: Optional[
             "capo_chime_sdk_messaging.types.chime_arn.ChimeArn"
@@ -3820,8 +3820,8 @@ class AsyncChimeSDKMessagingClient:
 
     async def iter_search_channels(
         self,
-        fields: "capo_chime_sdk_messaging.types.search_fields.SearchFields",
         *,
+        fields: "capo_chime_sdk_messaging.types.search_fields.SearchFields",
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         chime_bearer: Optional[
             "capo_chime_sdk_messaging.types.chime_arn.ChimeArn"
@@ -3836,9 +3836,9 @@ class AsyncChimeSDKMessagingClient:
         _token = next_token
         while True:
             _response = await self.search_channels(
-                fields=fields,
                 config_overrides=config_overrides,
                 chime_bearer=chime_bearer,
+                fields=fields,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3850,12 +3850,12 @@ class AsyncChimeSDKMessagingClient:
 
     async def send_channel_message(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         content: "capo_chime_sdk_messaging.types.non_empty_content.NonEmptyContent",
         type: "capo_chime_sdk_messaging.types.channel_message_type.ChannelMessageType",
         persistence: "capo_chime_sdk_messaging.types.channel_message_persistence_type.ChannelMessagePersistenceType",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         metadata: Optional["capo_chime_sdk_messaging.types.metadata.Metadata"] = None,
         client_request_token: Optional[
@@ -3965,9 +3965,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         tags: "capo_chime_sdk_messaging.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> None:
         """<p>Applies the specified tags to the specified Amazon Chime SDK messaging resource.</p>
@@ -4028,9 +4028,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         tag_keys: "capo_chime_sdk_messaging.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tags from the specified Amazon Chime SDK messaging resource.</p>
@@ -4092,9 +4092,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def update_channel(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         name: Optional[
             "capo_chime_sdk_messaging.types.non_empty_resource_name.NonEmptyResourceName"
@@ -4175,10 +4175,10 @@ class AsyncChimeSDKMessagingClient:
 
     async def update_channel_flow(
         self,
+        *,
         channel_flow_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         processors: "capo_chime_sdk_messaging.types.processor_list.ProcessorList",
         name: "capo_chime_sdk_messaging.types.non_empty_resource_name.NonEmptyResourceName",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.update_channel_flow_response.UpdateChannelFlowResponse":
         """<p>Updates channel flow attributes. This is a developer API.</p>
@@ -4243,11 +4243,11 @@ class AsyncChimeSDKMessagingClient:
 
     async def update_channel_message(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         message_id: "capo_chime_sdk_messaging.types.message_id.MessageId",
         content: "capo_chime_sdk_messaging.types.non_empty_content.NonEmptyContent",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
         metadata: Optional["capo_chime_sdk_messaging.types.metadata.Metadata"] = None,
         sub_channel_id: Optional[
@@ -4330,9 +4330,9 @@ class AsyncChimeSDKMessagingClient:
 
     async def update_channel_read_marker(
         self,
+        *,
         channel_arn: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
         chime_bearer: "capo_chime_sdk_messaging.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKMessagingClientConfig] = None,
     ) -> "capo_chime_sdk_messaging.types.update_channel_read_marker_response.UpdateChannelReadMarkerResponse":
         """<p>The details of the time when a user last read messages in a channel.</p> <note> <p>The <code>x-amz-chime-bearer</code> request header is mandatory. Use the ARN of the <code>AppInstanceUser</code> or <code>AppInstanceBot</code> that makes the API call as the value in the header.</p> </note>

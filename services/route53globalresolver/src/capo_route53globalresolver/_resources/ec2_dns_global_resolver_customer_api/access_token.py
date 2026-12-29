@@ -49,8 +49,8 @@ class AccessToken:
 
     def create(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         client_token: Optional[
             "capo_route53globalresolver.types.client_token.ClientToken"
@@ -133,8 +133,8 @@ class AccessToken:
 
     def read(
         self,
-        access_token_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        access_token_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> (
         "capo_route53globalresolver.types.get_access_token_output.GetAccessTokenOutput"
@@ -194,9 +194,9 @@ class AccessToken:
 
     def update(
         self,
+        *,
         access_token_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         name: "capo_route53globalresolver.types.resource_name_short.ResourceNameShort",
-        *,
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.update_access_token_output.UpdateAccessTokenOutput":
         """<p>Updates the configuration of an access token.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -248,8 +248,8 @@ class AccessToken:
 
     def delete(
         self,
-        access_token_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        access_token_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.delete_access_token_output.DeleteAccessTokenOutput":
         """<p>Deletes an access token. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -298,8 +298,8 @@ class AccessToken:
 
     def list(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -364,8 +364,8 @@ class AsyncAccessToken:
 
     async def create(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         client_token: Optional[
             "capo_route53globalresolver.types.client_token.ClientToken"
@@ -449,8 +449,8 @@ class AsyncAccessToken:
 
     async def read(
         self,
-        access_token_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        access_token_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> (
         "capo_route53globalresolver.types.get_access_token_output.GetAccessTokenOutput"
@@ -511,9 +511,9 @@ class AsyncAccessToken:
 
     async def update(
         self,
+        *,
         access_token_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         name: "capo_route53globalresolver.types.resource_name_short.ResourceNameShort",
-        *,
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.update_access_token_output.UpdateAccessTokenOutput":
         """<p>Updates the configuration of an access token.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -566,8 +566,8 @@ class AsyncAccessToken:
 
     async def delete(
         self,
-        access_token_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        access_token_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.delete_access_token_output.DeleteAccessTokenOutput":
         """<p>Deletes an access token. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -617,8 +617,8 @@ class AsyncAccessToken:
 
     async def list(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,

@@ -418,10 +418,10 @@ class AsyncRekognitionClient:
 
     async def associate_faces(
         self,
+        *,
         collection_id: "capo_rekognition.types.collection_id.CollectionId",
         user_id: "capo_rekognition.types.user_id.UserId",
         face_ids: "capo_rekognition.types.user_face_id_list.UserFaceIdList",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         user_match_threshold: Optional["capo_rekognition.types.percent.Percent"] = None,
         client_request_token: Optional[
@@ -495,9 +495,9 @@ class AsyncRekognitionClient:
 
     async def compare_faces(
         self,
+        *,
         source_image: "capo_rekognition.types.image.Image",
         target_image: "capo_rekognition.types.image.Image",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         similarity_threshold: Optional["capo_rekognition.types.percent.Percent"] = None,
         quality_filter: Optional[
@@ -567,12 +567,12 @@ class AsyncRekognitionClient:
 
     async def copy_project_version(
         self,
+        *,
         source_project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         source_project_version_arn: "capo_rekognition.types.project_version_arn.ProjectVersionArn",
         destination_project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         version_name: "capo_rekognition.types.version_name.VersionName",
         output_config: "capo_rekognition.types.output_config.OutputConfig",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         tags: Optional["capo_rekognition.types.tag_map.TagMap"] = None,
         kms_key_id: Optional["capo_rekognition.types.kms_key_id.KmsKeyId"] = None,
@@ -647,8 +647,8 @@ class AsyncRekognitionClient:
 
     async def create_collection(
         self,
-        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         tags: Optional["capo_rekognition.types.tag_map.TagMap"] = None,
     ) -> "capo_rekognition.types.create_collection_response.CreateCollectionResponse":
@@ -709,9 +709,9 @@ class AsyncRekognitionClient:
 
     async def create_dataset(
         self,
+        *,
         dataset_type: "capo_rekognition.types.dataset_type.DatasetType",
         project_arn: "capo_rekognition.types.project_arn.ProjectArn",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         dataset_source: Optional[
             "capo_rekognition.types.dataset_source.DatasetSource"
@@ -844,8 +844,8 @@ class AsyncRekognitionClient:
 
     async def create_project(
         self,
-        project_name: "capo_rekognition.types.project_name.ProjectName",
         *,
+        project_name: "capo_rekognition.types.project_name.ProjectName",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         feature: Optional[
             "capo_rekognition.types.customization_feature.CustomizationFeature"
@@ -918,10 +918,10 @@ class AsyncRekognitionClient:
 
     async def create_project_version(
         self,
+        *,
         project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         version_name: "capo_rekognition.types.version_name.VersionName",
         output_config: "capo_rekognition.types.output_config.OutputConfig",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         training_data: Optional[
             "capo_rekognition.types.training_data.TrainingData"
@@ -1016,12 +1016,12 @@ class AsyncRekognitionClient:
 
     async def create_stream_processor(
         self,
+        *,
         input: "capo_rekognition.types.stream_processor_input.StreamProcessorInput",
         output: "capo_rekognition.types.stream_processor_output.StreamProcessorOutput",
         name: "capo_rekognition.types.stream_processor_name.StreamProcessorName",
         settings: "capo_rekognition.types.stream_processor_settings.StreamProcessorSettings",
         role_arn: "capo_rekognition.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         tags: Optional["capo_rekognition.types.tag_map.TagMap"] = None,
         notification_channel: Optional[
@@ -1106,9 +1106,9 @@ class AsyncRekognitionClient:
 
     async def create_user(
         self,
+        *,
         collection_id: "capo_rekognition.types.collection_id.CollectionId",
         user_id: "capo_rekognition.types.user_id.UserId",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         client_request_token: Optional[
             "capo_rekognition.types.client_request_token.ClientRequestToken"
@@ -1176,8 +1176,8 @@ class AsyncRekognitionClient:
 
     async def delete_collection(
         self,
-        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.delete_collection_response.DeleteCollectionResponse":
         """<p>Deletes the specified collection. Note that this operation removes all faces in the collection. For an example, see <a href="https://docs.aws.amazon.com/rekognition/latest/dg/delete-collection-procedure.html">Deleting a collection</a>.</p> <p>This operation requires permissions to perform the <code>rekognition:DeleteCollection</code> action.</p>
@@ -1233,8 +1233,8 @@ class AsyncRekognitionClient:
 
     async def delete_dataset(
         self,
-        dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         *,
+        dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.delete_dataset_response.DeleteDatasetResponse":
         """<note> <p>This operation applies only to Amazon Rekognition Custom Labels.</p> </note> <p>Deletes an existing Amazon Rekognition Custom Labels dataset. Deleting a dataset might take while. Use <a>DescribeDataset</a> to check the current status. The dataset is still deleting if the value of <code>Status</code> is <code>DELETE_IN_PROGRESS</code>. If you try to access the dataset after it is deleted, you get a <code>ResourceNotFoundException</code> exception. </p> <p>You can't delete a dataset while it is creating (<code>Status</code> = <code>CREATE_IN_PROGRESS</code>) or if the dataset is updating (<code>Status</code> = <code>UPDATE_IN_PROGRESS</code>).</p> <p>This operation requires permissions to perform the <code>rekognition:DeleteDataset</code> action.</p>
@@ -1292,9 +1292,9 @@ class AsyncRekognitionClient:
 
     async def delete_faces(
         self,
+        *,
         collection_id: "capo_rekognition.types.collection_id.CollectionId",
         face_ids: "capo_rekognition.types.face_id_list.FaceIdList",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.delete_faces_response.DeleteFacesResponse":
         """<p>Deletes faces from a collection. You specify a collection ID and an array of face IDs to remove from the collection.</p> <p>This operation requires permissions to perform the <code>rekognition:DeleteFaces</code> action.</p>
@@ -1352,8 +1352,8 @@ class AsyncRekognitionClient:
 
     async def delete_project(
         self,
-        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         *,
+        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.delete_project_response.DeleteProjectResponse":
         """<p>Deletes a Amazon Rekognition project. To delete a project you must first delete all models or adapters associated with the project. To delete a model or adapter, see <a>DeleteProjectVersion</a>.</p> <p> <code>DeleteProject</code> is an asynchronous operation. To check if the project is deleted, call <a>DescribeProjects</a>. The project is deleted when the project no longer appears in the response. Be aware that deleting a given project will also delete any <code>ProjectPolicies</code> associated with that project.</p> <p>This operation requires permissions to perform the <code>rekognition:DeleteProject</code> action. </p>
@@ -1410,9 +1410,9 @@ class AsyncRekognitionClient:
 
     async def delete_project_policy(
         self,
+        *,
         project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         policy_name: "capo_rekognition.types.project_policy_name.ProjectPolicyName",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         policy_revision_id: Optional[
             "capo_rekognition.types.project_policy_revision_id.ProjectPolicyRevisionId"
@@ -1477,8 +1477,8 @@ class AsyncRekognitionClient:
 
     async def delete_project_version(
         self,
-        project_version_arn: "capo_rekognition.types.project_version_arn.ProjectVersionArn",
         *,
+        project_version_arn: "capo_rekognition.types.project_version_arn.ProjectVersionArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.delete_project_version_response.DeleteProjectVersionResponse":
         """<p>Deletes a Rekognition project model or project version, like a Amazon Rekognition Custom Labels model or a custom adapter.</p> <p>You can't delete a project version if it is running or if it is training. To check the status of a project version, use the Status field returned from <a>DescribeProjectVersions</a>. To stop a project version call <a>StopProjectVersion</a>. If the project version is training, wait until it finishes.</p> <p>This operation requires permissions to perform the <code>rekognition:DeleteProjectVersion</code> action. </p>
@@ -1535,8 +1535,8 @@ class AsyncRekognitionClient:
 
     async def delete_stream_processor(
         self,
-        name: "capo_rekognition.types.stream_processor_name.StreamProcessorName",
         *,
+        name: "capo_rekognition.types.stream_processor_name.StreamProcessorName",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.delete_stream_processor_response.DeleteStreamProcessorResponse":
         """<important> <p>Service availability notice: Streaming Video and Bulk Image Analysis is no longer available to new customers. For more information, see <a href="https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html">Rekognition feature availability changes</a>.</p> <p> <b>This change does not impact the availability of other Amazon Rekognition features.</b> </p> </important> <p>Deletes the stream processor identified by <code>Name</code>. You assign the value for <code>Name</code> when you create the stream processor with <a>CreateStreamProcessor</a>. You might not be able to use the same name for a stream processor for a few seconds after calling <code>DeleteStreamProcessor</code>.</p>
@@ -1587,9 +1587,9 @@ class AsyncRekognitionClient:
 
     async def delete_user(
         self,
+        *,
         collection_id: "capo_rekognition.types.collection_id.CollectionId",
         user_id: "capo_rekognition.types.user_id.UserId",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         client_request_token: Optional[
             "capo_rekognition.types.client_request_token.ClientRequestToken"
@@ -1656,8 +1656,8 @@ class AsyncRekognitionClient:
 
     async def describe_collection(
         self,
-        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> (
         "capo_rekognition.types.describe_collection_response.DescribeCollectionResponse"
@@ -1709,8 +1709,8 @@ class AsyncRekognitionClient:
 
     async def describe_dataset(
         self,
-        dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         *,
+        dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.describe_dataset_response.DescribeDatasetResponse":
         """<note> <p>This operation applies only to Amazon Rekognition Custom Labels.</p> </note> <p> Describes an Amazon Rekognition Custom Labels dataset. You can get information such as the current status of a dataset and statistics about the images and labels in a dataset. </p> <p>This operation requires permissions to perform the <code>rekognition:DescribeDataset</code> action.</p>
@@ -1865,8 +1865,8 @@ class AsyncRekognitionClient:
 
     async def describe_project_versions(
         self,
-        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         *,
+        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         version_names: Optional[
             "capo_rekognition.types.version_names.VersionNames"
@@ -1935,8 +1935,8 @@ class AsyncRekognitionClient:
 
     async def iter_describe_project_versions(
         self,
-        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         *,
+        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         version_names: Optional[
             "capo_rekognition.types.version_names.VersionNames"
@@ -1951,8 +1951,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.describe_project_versions(
-                project_arn=project_arn,
                 config_overrides=config_overrides,
+                project_arn=project_arn,
                 version_names=version_names,
                 next_token=_token,
                 max_results=max_results,
@@ -1967,8 +1967,8 @@ class AsyncRekognitionClient:
 
     async def wait_until_project_version_running(
         self,
-        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         *,
+        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -1986,10 +1986,10 @@ class AsyncRekognitionClient:
         """Wait until the ProjectVersion is running.
 
         Args:
-            project_arn (str): <p>The Amazon Resource Name (ARN) of the project that contains the model/adapter you want to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            project_arn (str): <p>The Amazon Resource Name (ARN) of the project that contains the model/adapter you want to describe.</p>
             version_names (list[str], optional): <p>A list of model or project version names that you want to describe. You can add up to 10 model or project version names to the list. If you don't specify a value, all project version descriptions are returned. A version name is part of a project version ARN. For example, <code>my-model.2020-01-21T09.10.15</code> is the version name in the following ARN. <code>arn:aws:rekognition:us-east-1:123456789012:project/getting-started/version/<i>my-model.2020-01-21T09.10.15</i>/1234567890123</code>.</p>
             next_token (str, optional): <p>If the previous response was incomplete (because there is more results to retrieve), Amazon Rekognition returns a pagination token in the response. You can use this pagination token to retrieve the next set of results. </p>
             max_results (int, optional): <p>The maximum number of results to return per paginated call. The largest value you can specify is 100. If you specify a value greater than 100, a ValidationException error occurs. The default value is 100. </p>
@@ -2001,8 +2001,8 @@ class AsyncRekognitionClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_project_versions(  # noqa: F841
-                    project_arn=project_arn,
                     config_overrides=config_overrides,
+                    project_arn=project_arn,
                     version_names=version_names,
                     next_token=next_token,
                     max_results=max_results,
@@ -2039,8 +2039,8 @@ class AsyncRekognitionClient:
 
     async def wait_until_project_version_training_completed(
         self,
-        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         *,
+        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         max_wait_time: float,
         min_delay: float = 120,
         max_delay: float = 120,
@@ -2058,10 +2058,10 @@ class AsyncRekognitionClient:
         """Wait until the ProjectVersion training completes.
 
         Args:
-            project_arn (str): <p>The Amazon Resource Name (ARN) of the project that contains the model/adapter you want to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            project_arn (str): <p>The Amazon Resource Name (ARN) of the project that contains the model/adapter you want to describe.</p>
             version_names (list[str], optional): <p>A list of model or project version names that you want to describe. You can add up to 10 model or project version names to the list. If you don't specify a value, all project version descriptions are returned. A version name is part of a project version ARN. For example, <code>my-model.2020-01-21T09.10.15</code> is the version name in the following ARN. <code>arn:aws:rekognition:us-east-1:123456789012:project/getting-started/version/<i>my-model.2020-01-21T09.10.15</i>/1234567890123</code>.</p>
             next_token (str, optional): <p>If the previous response was incomplete (because there is more results to retrieve), Amazon Rekognition returns a pagination token in the response. You can use this pagination token to retrieve the next set of results. </p>
             max_results (int, optional): <p>The maximum number of results to return per paginated call. The largest value you can specify is 100. If you specify a value greater than 100, a ValidationException error occurs. The default value is 100. </p>
@@ -2073,8 +2073,8 @@ class AsyncRekognitionClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_project_versions(  # noqa: F841
-                    project_arn=project_arn,
                     config_overrides=config_overrides,
+                    project_arn=project_arn,
                     version_names=version_names,
                     next_token=next_token,
                     max_results=max_results,
@@ -2113,8 +2113,8 @@ class AsyncRekognitionClient:
 
     async def describe_stream_processor(
         self,
-        name: "capo_rekognition.types.stream_processor_name.StreamProcessorName",
         *,
+        name: "capo_rekognition.types.stream_processor_name.StreamProcessorName",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.describe_stream_processor_response.DescribeStreamProcessorResponse":
         """<important> <p>Service availability notice: Streaming Video and Bulk Image Analysis is no longer available to new customers. For more information, see <a href="https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html">Rekognition feature availability changes</a>.</p> <p> <b>This change does not impact the availability of other Amazon Rekognition features.</b> </p> </important> <p>Provides information about a stream processor created by <a>CreateStreamProcessor</a>. You can get information about the input and output streams, the input parameters for the face recognition being performed, and the current status of the stream processor.</p>
@@ -2164,9 +2164,9 @@ class AsyncRekognitionClient:
 
     async def detect_custom_labels(
         self,
+        *,
         project_version_arn: "capo_rekognition.types.project_version_arn.ProjectVersionArn",
         image: "capo_rekognition.types.image.Image",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.u_integer.UInteger"] = None,
         min_confidence: Optional["capo_rekognition.types.percent.Percent"] = None,
@@ -2236,8 +2236,8 @@ class AsyncRekognitionClient:
 
     async def detect_faces(
         self,
-        image: "capo_rekognition.types.image.Image",
         *,
+        image: "capo_rekognition.types.image.Image",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         attributes: Optional["capo_rekognition.types.attributes.Attributes"] = None,
     ) -> "capo_rekognition.types.detect_faces_response.DetectFacesResponse":
@@ -2299,8 +2299,8 @@ class AsyncRekognitionClient:
 
     async def detect_labels(
         self,
-        image: "capo_rekognition.types.image.Image",
         *,
+        image: "capo_rekognition.types.image.Image",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_labels: Optional["capo_rekognition.types.u_integer.UInteger"] = None,
         min_confidence: Optional["capo_rekognition.types.percent.Percent"] = None,
@@ -2378,8 +2378,8 @@ class AsyncRekognitionClient:
 
     async def detect_moderation_labels(
         self,
-        image: "capo_rekognition.types.image.Image",
         *,
+        image: "capo_rekognition.types.image.Image",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         min_confidence: Optional["capo_rekognition.types.percent.Percent"] = None,
         human_loop_config: Optional[
@@ -2450,8 +2450,8 @@ class AsyncRekognitionClient:
 
     async def detect_protective_equipment(
         self,
-        image: "capo_rekognition.types.image.Image",
         *,
+        image: "capo_rekognition.types.image.Image",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         summarization_attributes: Optional[
             "capo_rekognition.types.protective_equipment_summarization_attributes.ProtectiveEquipmentSummarizationAttributes"
@@ -2509,8 +2509,8 @@ class AsyncRekognitionClient:
 
     async def detect_text(
         self,
-        image: "capo_rekognition.types.image.Image",
         *,
+        image: "capo_rekognition.types.image.Image",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         filters: Optional[
             "capo_rekognition.types.detect_text_filters.DetectTextFilters"
@@ -2568,10 +2568,10 @@ class AsyncRekognitionClient:
 
     async def disassociate_faces(
         self,
+        *,
         collection_id: "capo_rekognition.types.collection_id.CollectionId",
         user_id: "capo_rekognition.types.user_id.UserId",
         face_ids: "capo_rekognition.types.user_face_id_list.UserFaceIdList",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         client_request_token: Optional[
             "capo_rekognition.types.client_request_token.ClientRequestToken"
@@ -2640,8 +2640,8 @@ class AsyncRekognitionClient:
 
     async def distribute_dataset_entries(
         self,
-        datasets: "capo_rekognition.types.distribute_dataset_metadata_list.DistributeDatasetMetadataList",
         *,
+        datasets: "capo_rekognition.types.distribute_dataset_metadata_list.DistributeDatasetMetadataList",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.distribute_dataset_entries_response.DistributeDatasetEntriesResponse":
         """<note> <p>This operation applies only to Amazon Rekognition Custom Labels.</p> </note> <p>Distributes the entries (images) in a training dataset across the training dataset and the test dataset for a project. <code>DistributeDatasetEntries</code> moves 20% of the training dataset images to the test dataset. An entry is a JSON Line that describes an image. </p> <p>You supply the Amazon Resource Names (ARN) of a project's training dataset and test dataset. The training dataset must contain the images that you want to split. The test dataset must be empty. The datasets must belong to the same project. To create training and test datasets for a project, call <a>CreateDataset</a>.</p> <p>Distributing a dataset takes a while to complete. To check the status call <code>DescribeDataset</code>. The operation is complete when the <code>Status</code> field for the training dataset and the test dataset is <code>UPDATE_COMPLETE</code>. If the dataset split fails, the value of <code>Status</code> is <code>UPDATE_FAILED</code>.</p> <p>This operation requires permissions to perform the <code>rekognition:DistributeDatasetEntries</code> action.</p>
@@ -2698,8 +2698,8 @@ class AsyncRekognitionClient:
 
     async def get_celebrity_info(
         self,
-        id: "capo_rekognition.types.rekognition_unique_id.RekognitionUniqueId",
         *,
+        id: "capo_rekognition.types.rekognition_unique_id.RekognitionUniqueId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.get_celebrity_info_response.GetCelebrityInfoResponse":
         """<p>Gets the name and additional information about a celebrity based on their Amazon Rekognition ID. The additional information is returned as an array of URLs. If there is no additional information about the celebrity, this list is empty.</p> <p>For more information, see Getting information about a celebrity in the Amazon Rekognition Developer Guide.</p> <p>This operation requires permissions to perform the <code>rekognition:GetCelebrityInfo</code> action. </p>
@@ -2749,8 +2749,8 @@ class AsyncRekognitionClient:
 
     async def get_celebrity_recognition(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2817,8 +2817,8 @@ class AsyncRekognitionClient:
 
     async def iter_get_celebrity_recognition(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2831,8 +2831,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_celebrity_recognition(
-                job_id=job_id,
                 config_overrides=config_overrides,
+                job_id=job_id,
                 max_results=max_results,
                 next_token=_token,
                 sort_by=sort_by,
@@ -2845,8 +2845,8 @@ class AsyncRekognitionClient:
 
     async def get_content_moderation(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2919,8 +2919,8 @@ class AsyncRekognitionClient:
 
     async def iter_get_content_moderation(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2936,8 +2936,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_content_moderation(
-                job_id=job_id,
                 config_overrides=config_overrides,
+                job_id=job_id,
                 max_results=max_results,
                 next_token=_token,
                 sort_by=sort_by,
@@ -2951,8 +2951,8 @@ class AsyncRekognitionClient:
 
     async def get_face_detection(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3013,8 +3013,8 @@ class AsyncRekognitionClient:
 
     async def iter_get_face_detection(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3024,8 +3024,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_face_detection(
-                job_id=job_id,
                 config_overrides=config_overrides,
+                job_id=job_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3037,8 +3037,8 @@ class AsyncRekognitionClient:
 
     async def get_face_liveness_session_results(
         self,
-        session_id: "capo_rekognition.types.liveness_session_id.LivenessSessionId",
         *,
+        session_id: "capo_rekognition.types.liveness_session_id.LivenessSessionId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.get_face_liveness_session_results_response.GetFaceLivenessSessionResultsResponse":
         """<p>Retrieves the results of a specific Face Liveness session. It requires the <code>sessionId</code> as input, which was created using <code>CreateFaceLivenessSession</code>. Returns the corresponding Face Liveness confidence score, a reference image that includes a face bounding box, and audit images that also contain face bounding boxes. The Face Liveness confidence score ranges from 0 to 100. </p> <p>The number of audit images returned by <code>GetFaceLivenessSessionResults</code> is defined by the <code>AuditImagesLimit</code> paramater when calling <code>CreateFaceLivenessSession</code>. Reference images are always returned when possible.</p> <p>For a session that has completed, the response can also include a <code>Feedback</code> list describing conditions that were detected in the selfie-video, such as low lighting or an obstructed face, and <code>Metadata</code> about the client that streamed the session.</p>
@@ -3100,8 +3100,8 @@ class AsyncRekognitionClient:
 
     async def get_face_search(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3168,8 +3168,8 @@ class AsyncRekognitionClient:
 
     async def iter_get_face_search(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3182,8 +3182,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_face_search(
-                job_id=job_id,
                 config_overrides=config_overrides,
+                job_id=job_id,
                 max_results=max_results,
                 next_token=_token,
                 sort_by=sort_by,
@@ -3196,8 +3196,8 @@ class AsyncRekognitionClient:
 
     async def get_label_detection(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3272,8 +3272,8 @@ class AsyncRekognitionClient:
 
     async def iter_get_label_detection(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3289,8 +3289,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_label_detection(
-                job_id=job_id,
                 config_overrides=config_overrides,
+                job_id=job_id,
                 max_results=max_results,
                 next_token=_token,
                 sort_by=sort_by,
@@ -3304,8 +3304,8 @@ class AsyncRekognitionClient:
 
     async def get_media_analysis_job(
         self,
-        job_id: "capo_rekognition.types.media_analysis_job_id.MediaAnalysisJobId",
         *,
+        job_id: "capo_rekognition.types.media_analysis_job_id.MediaAnalysisJobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.get_media_analysis_job_response.GetMediaAnalysisJobResponse":
         """<important> <p>Service availability notice: Streaming Video and Bulk Image Analysis is no longer available to new customers. For more information, see <a href="https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html">Rekognition feature availability changes</a>.</p> <p> <b>This change does not impact the availability of other Amazon Rekognition features.</b> </p> </important> <p>Retrieves the results for a given media analysis job. Takes a <code>JobId</code> returned by StartMediaAnalysisJob.</p>
@@ -3355,8 +3355,8 @@ class AsyncRekognitionClient:
 
     async def get_person_tracking(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3425,8 +3425,8 @@ class AsyncRekognitionClient:
 
     async def iter_get_person_tracking(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3439,8 +3439,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_person_tracking(
-                job_id=job_id,
                 config_overrides=config_overrides,
+                job_id=job_id,
                 max_results=max_results,
                 next_token=_token,
                 sort_by=sort_by,
@@ -3453,8 +3453,8 @@ class AsyncRekognitionClient:
 
     async def get_segment_detection(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3515,8 +3515,8 @@ class AsyncRekognitionClient:
 
     async def iter_get_segment_detection(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3526,8 +3526,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_segment_detection(
-                job_id=job_id,
                 config_overrides=config_overrides,
+                job_id=job_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3539,8 +3539,8 @@ class AsyncRekognitionClient:
 
     async def get_text_detection(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3601,8 +3601,8 @@ class AsyncRekognitionClient:
 
     async def iter_get_text_detection(
         self,
-        job_id: "capo_rekognition.types.job_id.JobId",
         *,
+        job_id: "capo_rekognition.types.job_id.JobId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional["capo_rekognition.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3612,8 +3612,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.get_text_detection(
-                job_id=job_id,
                 config_overrides=config_overrides,
+                job_id=job_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3625,9 +3625,9 @@ class AsyncRekognitionClient:
 
     async def index_faces(
         self,
+        *,
         collection_id: "capo_rekognition.types.collection_id.CollectionId",
         image: "capo_rekognition.types.image.Image",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         external_image_id: Optional[
             "capo_rekognition.types.external_image_id.ExternalImageId"
@@ -3801,8 +3801,8 @@ class AsyncRekognitionClient:
 
     async def list_dataset_entries(
         self,
-        dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         *,
+        dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         contains_labels: Optional[
             "capo_rekognition.types.dataset_labels.DatasetLabels"
@@ -3893,8 +3893,8 @@ class AsyncRekognitionClient:
 
     async def iter_list_dataset_entries(
         self,
-        dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         *,
+        dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         contains_labels: Optional[
             "capo_rekognition.types.dataset_labels.DatasetLabels"
@@ -3914,8 +3914,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.list_dataset_entries(
-                dataset_arn=dataset_arn,
                 config_overrides=config_overrides,
+                dataset_arn=dataset_arn,
                 contains_labels=contains_labels,
                 labeled=labeled,
                 source_ref_contains=source_ref_contains,
@@ -3933,8 +3933,8 @@ class AsyncRekognitionClient:
 
     async def list_dataset_labels(
         self,
-        dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         *,
+        dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         next_token: Optional[
             "capo_rekognition.types.extended_pagination_token.ExtendedPaginationToken"
@@ -4007,8 +4007,8 @@ class AsyncRekognitionClient:
 
     async def iter_list_dataset_labels(
         self,
-        dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         *,
+        dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         next_token: Optional[
             "capo_rekognition.types.extended_pagination_token.ExtendedPaginationToken"
@@ -4020,8 +4020,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.list_dataset_labels(
-                dataset_arn=dataset_arn,
                 config_overrides=config_overrides,
+                dataset_arn=dataset_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4035,8 +4035,8 @@ class AsyncRekognitionClient:
 
     async def list_faces(
         self,
-        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         next_token: Optional[
             "capo_rekognition.types.pagination_token.PaginationToken"
@@ -4111,8 +4111,8 @@ class AsyncRekognitionClient:
 
     async def iter_list_faces(
         self,
-        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         next_token: Optional[
             "capo_rekognition.types.pagination_token.PaginationToken"
@@ -4124,8 +4124,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.list_faces(
-                collection_id=collection_id,
                 config_overrides=config_overrides,
+                collection_id=collection_id,
                 next_token=_token,
                 max_results=max_results,
                 user_id=user_id,
@@ -4224,8 +4224,8 @@ class AsyncRekognitionClient:
 
     async def list_project_policies(
         self,
-        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         *,
+        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         next_token: Optional[
             "capo_rekognition.types.extended_pagination_token.ExtendedPaginationToken"
@@ -4288,8 +4288,8 @@ class AsyncRekognitionClient:
 
     async def iter_list_project_policies(
         self,
-        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         *,
+        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         next_token: Optional[
             "capo_rekognition.types.extended_pagination_token.ExtendedPaginationToken"
@@ -4301,8 +4301,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.list_project_policies(
-                project_arn=project_arn,
                 config_overrides=config_overrides,
+                project_arn=project_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4395,8 +4395,8 @@ class AsyncRekognitionClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_rekognition.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_rekognition.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p> Returns a list of tags in an Amazon Rekognition collection, stream processor, or Custom Labels model. </p> <p>This operation requires permissions to perform the <code>rekognition:ListTagsForResource</code> action. </p>
@@ -4446,8 +4446,8 @@ class AsyncRekognitionClient:
 
     async def list_users(
         self,
-        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional[
             "capo_rekognition.types.max_user_results.MaxUserResults"
@@ -4516,8 +4516,8 @@ class AsyncRekognitionClient:
 
     async def iter_list_users(
         self,
-        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_results: Optional[
             "capo_rekognition.types.max_user_results.MaxUserResults"
@@ -4529,8 +4529,8 @@ class AsyncRekognitionClient:
         _token = next_token
         while True:
             _response = await self.list_users(
-                collection_id=collection_id,
                 config_overrides=config_overrides,
+                collection_id=collection_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4544,10 +4544,10 @@ class AsyncRekognitionClient:
 
     async def put_project_policy(
         self,
+        *,
         project_arn: "capo_rekognition.types.project_arn.ProjectArn",
         policy_name: "capo_rekognition.types.project_policy_name.ProjectPolicyName",
         policy_document: "capo_rekognition.types.project_policy_document.ProjectPolicyDocument",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         policy_revision_id: Optional[
             "capo_rekognition.types.project_policy_revision_id.ProjectPolicyRevisionId"
@@ -4618,8 +4618,8 @@ class AsyncRekognitionClient:
 
     async def recognize_celebrities(
         self,
-        image: "capo_rekognition.types.image.Image",
         *,
+        image: "capo_rekognition.types.image.Image",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.recognize_celebrities_response.RecognizeCelebritiesResponse":
         """<p>Returns an array of celebrities recognized in the input image. For more information, see Recognizing celebrities in the Amazon Rekognition Developer Guide. </p> <p> <code>RecognizeCelebrities</code> returns the 64 largest faces in the image. It lists the recognized celebrities in the <code>CelebrityFaces</code> array and any unrecognized faces in the <code>UnrecognizedFaces</code> array. <code>RecognizeCelebrities</code> doesn't return celebrities whose faces aren't among the largest 64 faces in the image.</p> <p>For each celebrity recognized, <code>RecognizeCelebrities</code> returns a <code>Celebrity</code> object. The <code>Celebrity</code> object contains the celebrity name, ID, URL links to additional information, match confidence, and a <code>ComparedFace</code> object that you can use to locate the celebrity's face on the image.</p> <p>Amazon Rekognition doesn't retain information about which images a celebrity has been recognized in. Your application must store this information and use the <code>Celebrity</code> ID property as a unique identifier for the celebrity. If you don't store the celebrity name or additional information URLs returned by <code>RecognizeCelebrities</code>, you will need the ID to identify the celebrity in a call to the <a>GetCelebrityInfo</a> operation.</p> <p>You pass the input image either as base64-encoded image bytes or as a reference to an image in an Amazon S3 bucket. If you use the AWS CLI to call Amazon Rekognition operations, passing image bytes is not supported. The image must be either a PNG or JPEG formatted file. </p> <p>For an example, see Recognizing celebrities in an image in the Amazon Rekognition Developer Guide.</p> <p>This operation requires permissions to perform the <code>rekognition:RecognizeCelebrities</code> operation.</p>
@@ -4671,9 +4671,9 @@ class AsyncRekognitionClient:
 
     async def search_faces(
         self,
+        *,
         collection_id: "capo_rekognition.types.collection_id.CollectionId",
         face_id: "capo_rekognition.types.face_id.FaceId",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_faces: Optional["capo_rekognition.types.max_faces.MaxFaces"] = None,
         face_match_threshold: Optional["capo_rekognition.types.percent.Percent"] = None,
@@ -4739,9 +4739,9 @@ class AsyncRekognitionClient:
 
     async def search_faces_by_image(
         self,
+        *,
         collection_id: "capo_rekognition.types.collection_id.CollectionId",
         image: "capo_rekognition.types.image.Image",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_faces: Optional["capo_rekognition.types.max_faces.MaxFaces"] = None,
         face_match_threshold: Optional["capo_rekognition.types.percent.Percent"] = None,
@@ -4816,8 +4816,8 @@ class AsyncRekognitionClient:
 
     async def search_users(
         self,
-        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_rekognition.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         user_id: Optional["capo_rekognition.types.user_id.UserId"] = None,
         face_id: Optional["capo_rekognition.types.face_id.FaceId"] = None,
@@ -4891,9 +4891,9 @@ class AsyncRekognitionClient:
 
     async def search_users_by_image(
         self,
+        *,
         collection_id: "capo_rekognition.types.collection_id.CollectionId",
         image: "capo_rekognition.types.image.Image",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         user_match_threshold: Optional["capo_rekognition.types.percent.Percent"] = None,
         max_users: Optional[
@@ -4969,8 +4969,8 @@ class AsyncRekognitionClient:
 
     async def start_celebrity_recognition(
         self,
-        video: "capo_rekognition.types.video.Video",
         *,
+        video: "capo_rekognition.types.video.Video",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         client_request_token: Optional[
             "capo_rekognition.types.client_request_token.ClientRequestToken"
@@ -5039,8 +5039,8 @@ class AsyncRekognitionClient:
 
     async def start_content_moderation(
         self,
-        video: "capo_rekognition.types.video.Video",
         *,
+        video: "capo_rekognition.types.video.Video",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         min_confidence: Optional["capo_rekognition.types.percent.Percent"] = None,
         client_request_token: Optional[
@@ -5113,8 +5113,8 @@ class AsyncRekognitionClient:
 
     async def start_face_detection(
         self,
-        video: "capo_rekognition.types.video.Video",
         *,
+        video: "capo_rekognition.types.video.Video",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         client_request_token: Optional[
             "capo_rekognition.types.client_request_token.ClientRequestToken"
@@ -5189,9 +5189,9 @@ class AsyncRekognitionClient:
 
     async def start_face_search(
         self,
+        *,
         video: "capo_rekognition.types.video.Video",
         collection_id: "capo_rekognition.types.collection_id.CollectionId",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         client_request_token: Optional[
             "capo_rekognition.types.client_request_token.ClientRequestToken"
@@ -5267,8 +5267,8 @@ class AsyncRekognitionClient:
 
     async def start_label_detection(
         self,
-        video: "capo_rekognition.types.video.Video",
         *,
+        video: "capo_rekognition.types.video.Video",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         client_request_token: Optional[
             "capo_rekognition.types.client_request_token.ClientRequestToken"
@@ -5353,10 +5353,10 @@ class AsyncRekognitionClient:
 
     async def start_media_analysis_job(
         self,
+        *,
         operations_config: "capo_rekognition.types.media_analysis_operations_config.MediaAnalysisOperationsConfig",
         input: "capo_rekognition.types.media_analysis_input.MediaAnalysisInput",
         output_config: "capo_rekognition.types.media_analysis_output_config.MediaAnalysisOutputConfig",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         client_request_token: Optional[
             "capo_rekognition.types.client_request_token.ClientRequestToken"
@@ -5438,8 +5438,8 @@ class AsyncRekognitionClient:
 
     async def start_person_tracking(
         self,
-        video: "capo_rekognition.types.video.Video",
         *,
+        video: "capo_rekognition.types.video.Video",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         client_request_token: Optional[
             "capo_rekognition.types.client_request_token.ClientRequestToken"
@@ -5508,9 +5508,9 @@ class AsyncRekognitionClient:
 
     async def start_project_version(
         self,
+        *,
         project_version_arn: "capo_rekognition.types.project_version_arn.ProjectVersionArn",
         min_inference_units: "capo_rekognition.types.inference_units.InferenceUnits",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         max_inference_units: Optional[
             "capo_rekognition.types.inference_units.InferenceUnits"
@@ -5576,9 +5576,9 @@ class AsyncRekognitionClient:
 
     async def start_segment_detection(
         self,
+        *,
         video: "capo_rekognition.types.video.Video",
         segment_types: "capo_rekognition.types.segment_types.SegmentTypes",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         client_request_token: Optional[
             "capo_rekognition.types.client_request_token.ClientRequestToken"
@@ -5654,8 +5654,8 @@ class AsyncRekognitionClient:
 
     async def start_stream_processor(
         self,
-        name: "capo_rekognition.types.stream_processor_name.StreamProcessorName",
         *,
+        name: "capo_rekognition.types.stream_processor_name.StreamProcessorName",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         start_selector: Optional[
             "capo_rekognition.types.stream_processing_start_selector.StreamProcessingStartSelector"
@@ -5718,8 +5718,8 @@ class AsyncRekognitionClient:
 
     async def start_text_detection(
         self,
-        video: "capo_rekognition.types.video.Video",
         *,
+        video: "capo_rekognition.types.video.Video",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         client_request_token: Optional[
             "capo_rekognition.types.client_request_token.ClientRequestToken"
@@ -5792,8 +5792,8 @@ class AsyncRekognitionClient:
 
     async def stop_project_version(
         self,
-        project_version_arn: "capo_rekognition.types.project_version_arn.ProjectVersionArn",
         *,
+        project_version_arn: "capo_rekognition.types.project_version_arn.ProjectVersionArn",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.stop_project_version_response.StopProjectVersionResponse":
         """<note> <p>This operation applies only to Amazon Rekognition Custom Labels.</p> </note> <p>Stops a running model. The operation might take a while to complete. To check the current status, call <a>DescribeProjectVersions</a>. Only applies to Custom Labels projects.</p> <p>This operation requires permissions to perform the <code>rekognition:StopProjectVersion</code> action.</p>
@@ -5850,8 +5850,8 @@ class AsyncRekognitionClient:
 
     async def stop_stream_processor(
         self,
-        name: "capo_rekognition.types.stream_processor_name.StreamProcessorName",
         *,
+        name: "capo_rekognition.types.stream_processor_name.StreamProcessorName",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.stop_stream_processor_response.StopStreamProcessorResponse":
         """<important> <p>Service availability notice: Streaming Video and Bulk Image Analysis is no longer available to new customers. For more information, see <a href="https://docs.aws.amazon.com/rekognition/latest/dg/rekognition-availability-changes.html">Rekognition feature availability changes</a>.</p> <p> <b>This change does not impact the availability of other Amazon Rekognition features.</b> </p> </important> <p>Stops a running stream processor that was created by <a>CreateStreamProcessor</a>.</p>
@@ -5902,9 +5902,9 @@ class AsyncRekognitionClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_rekognition.types.resource_arn.ResourceArn",
         tags: "capo_rekognition.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.tag_resource_response.TagResourceResponse":
         """<p> Adds one or more key-value tags to an Amazon Rekognition collection, stream processor, or Custom Labels model. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging AWS Resources</a>. </p> <p>This operation requires permissions to perform the <code>rekognition:TagResource</code> action. </p>
@@ -5957,9 +5957,9 @@ class AsyncRekognitionClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_rekognition.types.resource_arn.ResourceArn",
         tag_keys: "capo_rekognition.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.untag_resource_response.UntagResourceResponse":
         """<p> Removes one or more tags from an Amazon Rekognition collection, stream processor, or Custom Labels model. </p> <p>This operation requires permissions to perform the <code>rekognition:UntagResource</code> action. </p>
@@ -6011,9 +6011,9 @@ class AsyncRekognitionClient:
 
     async def update_dataset_entries(
         self,
+        *,
         dataset_arn: "capo_rekognition.types.dataset_arn.DatasetArn",
         changes: "capo_rekognition.types.dataset_changes.DatasetChanges",
-        *,
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
     ) -> "capo_rekognition.types.update_dataset_entries_response.UpdateDatasetEntriesResponse":
         """<note> <p>This operation applies only to Amazon Rekognition Custom Labels.</p> </note> <p>Adds or updates one or more entries (images) in a dataset. An entry is a JSON Line which contains the information for a single image, including the image location, assigned labels, and object location bounding boxes. For more information, see Image-Level labels in manifest files and Object localization in manifest files in the <i>Amazon Rekognition Custom Labels Developer Guide</i>. </p> <p>If the <code>source-ref</code> field in the JSON line references an existing image, the existing image in the dataset is updated. If <code>source-ref</code> field doesn't reference an existing image, the image is added as a new image to the dataset. </p> <p>You specify the changes that you want to make in the <code>Changes</code> input parameter. There isn't a limit to the number JSON Lines that you can change, but the size of <code>Changes</code> must be less than 5MB.</p> <p> <code>UpdateDatasetEntries</code> returns immediatly, but the dataset update might take a while to complete. Use <a>DescribeDataset</a> to check the current status. The dataset updated successfully if the value of <code>Status</code> is <code>UPDATE_COMPLETE</code>. </p> <p>To check if any non-terminal errors occured, call <a>ListDatasetEntries</a> and check for the presence of <code>errors</code> lists in the JSON Lines.</p> <p>Dataset update fails if a terminal error occurs (<code>Status</code> = <code>UPDATE_FAILED</code>). Currently, you can't access the terminal error information from the Amazon Rekognition Custom Labels SDK. </p> <p>This operation requires permissions to perform the <code>rekognition:UpdateDatasetEntries</code> action.</p>
@@ -6073,8 +6073,8 @@ class AsyncRekognitionClient:
 
     async def update_stream_processor(
         self,
-        name: "capo_rekognition.types.stream_processor_name.StreamProcessorName",
         *,
+        name: "capo_rekognition.types.stream_processor_name.StreamProcessorName",
         config_overrides: Optional[AsyncRekognitionClientConfig] = None,
         settings_for_update: Optional[
             "capo_rekognition.types.stream_processor_settings_for_update.StreamProcessorSettingsForUpdate"

@@ -80,10 +80,10 @@ class ManagedThingResource:
 
     def create(
         self,
+        *,
         role: "capo_iot_managed_integrations.types.role.Role",
         authentication_material: "capo_iot_managed_integrations.types.auth_material_string.AuthMaterialString",
         authentication_material_type: "capo_iot_managed_integrations.types.auth_material_type.AuthMaterialType",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         owner: Optional["capo_iot_managed_integrations.types.owner.Owner"] = None,
         credential_locker_id: Optional[
@@ -225,8 +225,8 @@ class ManagedThingResource:
 
     def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_response.GetManagedThingResponse":
         """<p> Get details of a managed thing including its attributes and capabilities.</p>
@@ -286,8 +286,8 @@ class ManagedThingResource:
 
     def update(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         owner: Optional["capo_iot_managed_integrations.types.owner.Owner"] = None,
         credential_locker_id: Optional[
@@ -418,8 +418,8 @@ class ManagedThingResource:
 
     def delete(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         force: Optional[bool] = None,
     ) -> None:
@@ -607,8 +607,8 @@ class ManagedThingResource:
 
     def get_managed_thing_capabilities(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_capabilities_response.GetManagedThingCapabilitiesResponse":
         """<p>Get the capabilities for a managed thing using the device ID.</p>
@@ -658,8 +658,8 @@ class ManagedThingResource:
 
     def get_managed_thing_certificate(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_certificate_response.GetManagedThingCertificateResponse":
         """<p>Retrieves the certificate PEM for a managed IoT thing.</p>
@@ -714,8 +714,8 @@ class ManagedThingResource:
 
     def get_managed_thing_connectivity_data(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_connectivity_data_response.GetManagedThingConnectivityDataResponse":
         """<p>Get the connectivity status of a managed thing.</p>
@@ -765,8 +765,8 @@ class ManagedThingResource:
 
     def get_managed_thing_meta_data(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_meta_data_response.GetManagedThingMetaDataResponse":
         """<p>Get the metadata information for a managed thing.</p> <note> <p>The <code>managedThing</code> <code>metadata</code> parameter is used for associating attributes with a <code>managedThing</code> that can be used for grouping over-the-air (OTA) tasks. Name value pairs in <code>metadata</code> can be used in the <code>OtaTargetQueryString</code> parameter for the <code>CreateOtaTask</code> API operation.</p> </note>
@@ -816,8 +816,8 @@ class ManagedThingResource:
 
     def list_managed_thing_schemas(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         endpoint_id_filter: Optional[
             "capo_iot_managed_integrations.types.endpoint_id.EndpointId"
@@ -896,10 +896,10 @@ class AsyncManagedThingResource:
 
     async def create(
         self,
+        *,
         role: "capo_iot_managed_integrations.types.role.Role",
         authentication_material: "capo_iot_managed_integrations.types.auth_material_string.AuthMaterialString",
         authentication_material_type: "capo_iot_managed_integrations.types.auth_material_type.AuthMaterialType",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         owner: Optional["capo_iot_managed_integrations.types.owner.Owner"] = None,
         credential_locker_id: Optional[
@@ -1042,8 +1042,8 @@ class AsyncManagedThingResource:
 
     async def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_response.GetManagedThingResponse":
         """<p> Get details of a managed thing including its attributes and capabilities.</p>
@@ -1104,8 +1104,8 @@ class AsyncManagedThingResource:
 
     async def update(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         owner: Optional["capo_iot_managed_integrations.types.owner.Owner"] = None,
         credential_locker_id: Optional[
@@ -1237,8 +1237,8 @@ class AsyncManagedThingResource:
 
     async def delete(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         force: Optional[bool] = None,
     ) -> None:
@@ -1428,8 +1428,8 @@ class AsyncManagedThingResource:
 
     async def get_managed_thing_capabilities(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_capabilities_response.GetManagedThingCapabilitiesResponse":
         """<p>Get the capabilities for a managed thing using the device ID.</p>
@@ -1480,8 +1480,8 @@ class AsyncManagedThingResource:
 
     async def get_managed_thing_certificate(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_certificate_response.GetManagedThingCertificateResponse":
         """<p>Retrieves the certificate PEM for a managed IoT thing.</p>
@@ -1537,8 +1537,8 @@ class AsyncManagedThingResource:
 
     async def get_managed_thing_connectivity_data(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_connectivity_data_response.GetManagedThingConnectivityDataResponse":
         """<p>Get the connectivity status of a managed thing.</p>
@@ -1589,8 +1589,8 @@ class AsyncManagedThingResource:
 
     async def get_managed_thing_meta_data(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_meta_data_response.GetManagedThingMetaDataResponse":
         """<p>Get the metadata information for a managed thing.</p> <note> <p>The <code>managedThing</code> <code>metadata</code> parameter is used for associating attributes with a <code>managedThing</code> that can be used for grouping over-the-air (OTA) tasks. Name value pairs in <code>metadata</code> can be used in the <code>OtaTargetQueryString</code> parameter for the <code>CreateOtaTask</code> API operation.</p> </note>
@@ -1641,8 +1641,8 @@ class AsyncManagedThingResource:
 
     async def list_managed_thing_schemas(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         endpoint_id_filter: Optional[
             "capo_iot_managed_integrations.types.endpoint_id.EndpointId"

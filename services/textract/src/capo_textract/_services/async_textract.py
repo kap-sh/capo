@@ -290,9 +290,9 @@ class AsyncTextractClient:
 
     async def analyze_document(
         self,
+        *,
         document: "capo_textract.types.document.Document",
         feature_types: "capo_textract.types.feature_types.FeatureTypes",
-        *,
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         human_loop_config: Optional[
             "capo_textract.types.human_loop_config.HumanLoopConfig"
@@ -378,8 +378,8 @@ class AsyncTextractClient:
 
     async def analyze_expense(
         self,
-        document: "capo_textract.types.document.Document",
         *,
+        document: "capo_textract.types.document.Document",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.analyze_expense_response.AnalyzeExpenseResponse":
         """<p> <code>AnalyzeExpense</code> synchronously analyzes an input document for financially related relationships between text.</p> <p>Information is returned as <code>ExpenseDocuments</code> and seperated as follows:</p> <ul> <li> <p> <code>LineItemGroups</code>- A data set containing <code>LineItems</code> which store information about the lines of text, such as an item purchased and its price on a receipt.</p> </li> <li> <p> <code>SummaryFields</code>- Contains all other information a receipt, such as header information or the vendors name.</p> </li> </ul>
@@ -441,8 +441,8 @@ class AsyncTextractClient:
 
     async def analyze_id(
         self,
-        document_pages: "capo_textract.types.document_pages.DocumentPages",
         *,
+        document_pages: "capo_textract.types.document_pages.DocumentPages",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.analyze_id_response.AnalyzeIDResponse":
         """<p>Analyzes identity documents for relevant information. This information is extracted and returned as <code>IdentityDocumentFields</code>, which records both the normalized field and value of the extracted text. Unlike other Amazon Textract operations, <code>AnalyzeID</code> doesn't return any Geometry data.</p>
@@ -507,9 +507,9 @@ class AsyncTextractClient:
 
     async def create_adapter(
         self,
+        *,
         adapter_name: "capo_textract.types.adapter_name.AdapterName",
         feature_types: "capo_textract.types.feature_types.FeatureTypes",
-        *,
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         client_request_token: Optional[
             "capo_textract.types.client_request_token.ClientRequestToken"
@@ -598,10 +598,10 @@ class AsyncTextractClient:
 
     async def create_adapter_version(
         self,
+        *,
         adapter_id: "capo_textract.types.adapter_id.AdapterId",
         dataset_config: "capo_textract.types.adapter_version_dataset_config.AdapterVersionDatasetConfig",
         output_config: "capo_textract.types.output_config.OutputConfig",
-        *,
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         client_request_token: Optional[
             "capo_textract.types.client_request_token.ClientRequestToken"
@@ -688,9 +688,9 @@ class AsyncTextractClient:
 
     async def create_blueprint(
         self,
+        *,
         blueprint_name: "capo_textract.types.blueprint_name.BlueprintName",
         schema: "capo_textract.types.blueprint_schema.BlueprintSchema",
-        *,
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         client_request_token: Optional[
             "capo_textract.types.client_request_token.ClientRequestToken"
@@ -772,8 +772,8 @@ class AsyncTextractClient:
 
     async def create_blueprint_version(
         self,
-        blueprint_arn: "capo_textract.types.blueprint_arn.BlueprintArn",
         *,
+        blueprint_arn: "capo_textract.types.blueprint_arn.BlueprintArn",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         client_request_token: Optional[
             "capo_textract.types.client_request_token.ClientRequestToken"
@@ -844,9 +844,9 @@ class AsyncTextractClient:
 
     async def create_project(
         self,
+        *,
         project_name: "capo_textract.types.project_name.ProjectName",
         extraction_configuration: "capo_textract.types.extraction_configuration.ExtractionConfiguration",
-        *,
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         client_request_token: Optional[
             "capo_textract.types.client_request_token.ClientRequestToken"
@@ -959,8 +959,8 @@ class AsyncTextractClient:
 
     async def delete_adapter(
         self,
-        adapter_id: "capo_textract.types.adapter_id.AdapterId",
         *,
+        adapter_id: "capo_textract.types.adapter_id.AdapterId",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.delete_adapter_response.DeleteAdapterResponse":
         """<p>Deletes an Amazon Textract adapter. Takes an AdapterId and deletes the adapter specified by the ID.</p>
@@ -1024,9 +1024,9 @@ class AsyncTextractClient:
 
     async def delete_adapter_version(
         self,
+        *,
         adapter_id: "capo_textract.types.adapter_id.AdapterId",
         adapter_version: "capo_textract.types.adapter_version.AdapterVersion",
-        *,
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.delete_adapter_version_response.DeleteAdapterVersionResponse":
         """<p>Deletes an Amazon Textract adapter version. Requires that you specify both an AdapterId and a AdapterVersion. Deletes the adapter version specified by the AdapterId and the AdapterVersion.</p>
@@ -1092,8 +1092,8 @@ class AsyncTextractClient:
 
     async def delete_blueprint(
         self,
-        blueprint_arn: "capo_textract.types.blueprint_arn.BlueprintArn",
         *,
+        blueprint_arn: "capo_textract.types.blueprint_arn.BlueprintArn",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         blueprint_version: Optional[
             "capo_textract.types.blueprint_version.BlueprintVersion"
@@ -1162,8 +1162,8 @@ class AsyncTextractClient:
 
     async def delete_project(
         self,
-        project_arn: "capo_textract.types.project_arn.ProjectArn",
         *,
+        project_arn: "capo_textract.types.project_arn.ProjectArn",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.delete_project_response.DeleteProjectResponse":
         """<p>Deletes a project.</p>
@@ -1225,8 +1225,8 @@ class AsyncTextractClient:
 
     async def detect_document_text(
         self,
-        document: "capo_textract.types.document.Document",
         *,
+        document: "capo_textract.types.document.Document",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.detect_document_text_response.DetectDocumentTextResponse":
         """<p>Detects text in the input document. Amazon Textract can detect lines of text and the words that make up a line of text. The input document must be in one of the following image formats: JPEG, PNG, PDF, or TIFF. <code>DetectDocumentText</code> returns the detected text in an array of <a>Block</a> objects. </p> <p>Each document page has as an associated <code>Block</code> of type PAGE. Each PAGE <code>Block</code> object is the parent of LINE <code>Block</code> objects that represent the lines of detected text on a page. A LINE <code>Block</code> object is a parent for each word that makes up the line. Words are represented by <code>Block</code> objects of type WORD.</p> <p> <code>DetectDocumentText</code> is a synchronous operation. To analyze documents asynchronously, use <a>StartDocumentTextDetection</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/textract/latest/dg/how-it-works-detecting.html">Document Text Detection</a>.</p>
@@ -1291,8 +1291,8 @@ class AsyncTextractClient:
 
     async def get_adapter(
         self,
-        adapter_id: "capo_textract.types.adapter_id.AdapterId",
         *,
+        adapter_id: "capo_textract.types.adapter_id.AdapterId",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.get_adapter_response.GetAdapterResponse":
         """<p>Gets configuration information for an adapter specified by an AdapterId, returning information on AdapterName, Description, CreationTime, AutoUpdate status, and FeatureTypes.</p>
@@ -1355,9 +1355,9 @@ class AsyncTextractClient:
 
     async def get_adapter_version(
         self,
+        *,
         adapter_id: "capo_textract.types.adapter_id.AdapterId",
         adapter_version: "capo_textract.types.adapter_version.AdapterVersion",
-        *,
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.get_adapter_version_response.GetAdapterVersionResponse":
         """<p>Gets configuration information for the specified adapter version, including: AdapterId, AdapterVersion, FeatureTypes, Status, StatusMessage, DatasetConfig, KMSKeyId, OutputConfig, Tags and EvaluationMetrics.</p>
@@ -1422,8 +1422,8 @@ class AsyncTextractClient:
 
     async def get_blueprint(
         self,
-        blueprint_arn: "capo_textract.types.blueprint_arn.BlueprintArn",
         *,
+        blueprint_arn: "capo_textract.types.blueprint_arn.BlueprintArn",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         blueprint_version: Optional[
             "capo_textract.types.blueprint_version.BlueprintVersion"
@@ -1491,8 +1491,8 @@ class AsyncTextractClient:
 
     async def get_document_analysis(
         self,
-        job_id: "capo_textract.types.job_id.JobId",
         *,
+        job_id: "capo_textract.types.job_id.JobId",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         max_results: Optional["capo_textract.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -1568,8 +1568,8 @@ class AsyncTextractClient:
 
     async def get_document_insights(
         self,
-        job_arn: "capo_textract.types.job_arn.JobArn",
         *,
+        job_arn: "capo_textract.types.job_arn.JobArn",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> (
         "capo_textract.types.get_document_insights_response.GetDocumentInsightsResponse"
@@ -1633,8 +1633,8 @@ class AsyncTextractClient:
 
     async def get_document_text_detection(
         self,
-        job_id: "capo_textract.types.job_id.JobId",
         *,
+        job_id: "capo_textract.types.job_id.JobId",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         max_results: Optional["capo_textract.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -1708,8 +1708,8 @@ class AsyncTextractClient:
 
     async def get_expense_analysis(
         self,
-        job_id: "capo_textract.types.job_id.JobId",
         *,
+        job_id: "capo_textract.types.job_id.JobId",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         max_results: Optional["capo_textract.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -1783,8 +1783,8 @@ class AsyncTextractClient:
 
     async def get_lending_analysis(
         self,
-        job_id: "capo_textract.types.job_id.JobId",
         *,
+        job_id: "capo_textract.types.job_id.JobId",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         max_results: Optional["capo_textract.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -1858,8 +1858,8 @@ class AsyncTextractClient:
 
     async def get_lending_analysis_summary(
         self,
-        job_id: "capo_textract.types.job_id.JobId",
         *,
+        job_id: "capo_textract.types.job_id.JobId",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.get_lending_analysis_summary_response.GetLendingAnalysisSummaryResponse":
         """<p>Gets summarized results for the <code>StartLendingAnalysis</code> operation, which analyzes text in a lending document. The returned summary consists of information about documents grouped together by a common document type. Information like detected signatures, page numbers, and split documents is returned with respect to the type of grouped document. </p> <p>You start asynchronous text analysis by calling <code>StartLendingAnalysis</code>, which returns a job identifier (<code>JobId</code>). When the text analysis operation finishes, Amazon Textract publishes a completion status to the Amazon Simple Notification Service (Amazon SNS) topic that's registered in the initial call to <code>StartLendingAnalysis</code>. </p> <p>To get the results of the text analysis operation, first check that the status value published to the Amazon SNS topic is SUCCEEDED. If so, call <code>GetLendingAnalysisSummary</code>, and pass the job identifier (<code>JobId</code>) from the initial call to <code>StartLendingAnalysis</code>.</p>
@@ -1923,8 +1923,8 @@ class AsyncTextractClient:
 
     async def get_project(
         self,
-        project_arn: "capo_textract.types.project_arn.ProjectArn",
         *,
+        project_arn: "capo_textract.types.project_arn.ProjectArn",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.get_project_response.GetProjectResponse":
         """<p>Gets the details of a project, including its configuration, status, and timestamps.</p>
@@ -2431,8 +2431,8 @@ class AsyncTextractClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_textract.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_textract.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all tags for an Amazon Textract resource.</p>
@@ -2495,9 +2495,9 @@ class AsyncTextractClient:
 
     async def start_document_analysis(
         self,
+        *,
         document_location: "capo_textract.types.document_location.DocumentLocation",
         feature_types: "capo_textract.types.feature_types.FeatureTypes",
-        *,
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         client_request_token: Optional[
             "capo_textract.types.client_request_token.ClientRequestToken"
@@ -2604,9 +2604,9 @@ class AsyncTextractClient:
 
     async def start_document_insights(
         self,
+        *,
         input_configuration: "capo_textract.types.input_configuration.InputConfiguration",
         output_configuration: "capo_textract.types.output_configuration.OutputConfiguration",
-        *,
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         project_arn: Optional["capo_textract.types.project_arn.ProjectArn"] = None,
         blueprints: Optional[
@@ -2697,8 +2697,8 @@ class AsyncTextractClient:
 
     async def start_document_text_detection(
         self,
-        document_location: "capo_textract.types.document_location.DocumentLocation",
         *,
+        document_location: "capo_textract.types.document_location.DocumentLocation",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         client_request_token: Optional[
             "capo_textract.types.client_request_token.ClientRequestToken"
@@ -2792,8 +2792,8 @@ class AsyncTextractClient:
 
     async def start_expense_analysis(
         self,
-        document_location: "capo_textract.types.document_location.DocumentLocation",
         *,
+        document_location: "capo_textract.types.document_location.DocumentLocation",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         client_request_token: Optional[
             "capo_textract.types.client_request_token.ClientRequestToken"
@@ -2887,8 +2887,8 @@ class AsyncTextractClient:
 
     async def start_lending_analysis(
         self,
-        document_location: "capo_textract.types.document_location.DocumentLocation",
         *,
+        document_location: "capo_textract.types.document_location.DocumentLocation",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         client_request_token: Optional[
             "capo_textract.types.client_request_token.ClientRequestToken"
@@ -2979,9 +2979,9 @@ class AsyncTextractClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_textract.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_textract.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.tag_resource_response.TagResourceResponse":
         """<p>Adds one or more tags to the specified resource.</p>
@@ -3047,9 +3047,9 @@ class AsyncTextractClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_textract.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_textract.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncTextractClientConfig] = None,
     ) -> "capo_textract.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes any tags with the specified keys from the specified resource.</p>
@@ -3114,8 +3114,8 @@ class AsyncTextractClient:
 
     async def update_adapter(
         self,
-        adapter_id: "capo_textract.types.adapter_id.AdapterId",
         *,
+        adapter_id: "capo_textract.types.adapter_id.AdapterId",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         description: Optional[
             "capo_textract.types.adapter_description.AdapterDescription"
@@ -3193,8 +3193,8 @@ class AsyncTextractClient:
 
     async def update_blueprint(
         self,
-        blueprint_arn: "capo_textract.types.blueprint_arn.BlueprintArn",
         *,
+        blueprint_arn: "capo_textract.types.blueprint_arn.BlueprintArn",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         schema: Optional["capo_textract.types.blueprint_schema.BlueprintSchema"] = None,
         encryption_configuration: Optional[
@@ -3267,8 +3267,8 @@ class AsyncTextractClient:
 
     async def update_project(
         self,
-        project_arn: "capo_textract.types.project_arn.ProjectArn",
         *,
+        project_arn: "capo_textract.types.project_arn.ProjectArn",
         config_overrides: Optional[AsyncTextractClientConfig] = None,
         project_description: Optional[
             "capo_textract.types.project_description.ProjectDescription"

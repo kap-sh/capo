@@ -213,8 +213,8 @@ class TimestreamQueryClient:
 
     def cancel_query(
         self,
-        query_id: "capo_timestream_query.types.query_id.QueryId",
         *,
+        query_id: "capo_timestream_query.types.query_id.QueryId",
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
     ) -> "capo_timestream_query.types.cancel_query_response.CancelQueryResponse":
         """<p> Cancels a query that has been issued. Cancellation is provided only if the query has not completed running before the cancellation request was issued. Because cancellation is an idempotent operation, subsequent cancellation requests will return a <code>CancellationMessage</code>, indicating that the query has already been canceled. See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.cancel-query.html">code sample</a> for details. </p>
@@ -262,13 +262,13 @@ class TimestreamQueryClient:
 
     def create_scheduled_query(
         self,
+        *,
         name: "capo_timestream_query.types.scheduled_query_name.ScheduledQueryName",
         query_string: "capo_timestream_query.types.query_string.QueryString",
         schedule_configuration: "capo_timestream_query.types.schedule_configuration.ScheduleConfiguration",
         notification_configuration: "capo_timestream_query.types.notification_configuration.NotificationConfiguration",
         scheduled_query_execution_role_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         error_report_configuration: "capo_timestream_query.types.error_report_configuration.ErrorReportConfiguration",
-        *,
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
         target_configuration: Optional[
             "capo_timestream_query.types.target_configuration.TargetConfiguration"
@@ -361,8 +361,8 @@ class TimestreamQueryClient:
 
     def delete_scheduled_query(
         self,
-        scheduled_query_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         *,
+        scheduled_query_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
     ) -> None:
         """<p>Deletes a given scheduled query. This is an irreversible operation. </p>
@@ -488,8 +488,8 @@ class TimestreamQueryClient:
 
     def describe_scheduled_query(
         self,
-        scheduled_query_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         *,
+        scheduled_query_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
     ) -> "capo_timestream_query.types.describe_scheduled_query_response.DescribeScheduledQueryResponse":
         """<p>Provides detailed information about a scheduled query.</p>
@@ -548,9 +548,9 @@ class TimestreamQueryClient:
 
     def execute_scheduled_query(
         self,
+        *,
         scheduled_query_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         invocation_time: "capo_timestream_query.types.time.Time",
-        *,
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
         client_token: Optional[
             "capo_timestream_query.types.client_token.ClientToken"
@@ -705,8 +705,8 @@ class TimestreamQueryClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
         max_results: Optional[
             "capo_timestream_query.types.max_tags_for_resource_result.MaxTagsForResourceResult"
@@ -765,8 +765,8 @@ class TimestreamQueryClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
         max_results: Optional[
             "capo_timestream_query.types.max_tags_for_resource_result.MaxTagsForResourceResult"
@@ -778,8 +778,8 @@ class TimestreamQueryClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -793,8 +793,8 @@ class TimestreamQueryClient:
 
     def prepare_query(
         self,
-        query_string: "capo_timestream_query.types.query_string.QueryString",
         *,
+        query_string: "capo_timestream_query.types.query_string.QueryString",
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
         validate_only: Optional[
             "capo_timestream_query.types.nullable_boolean.NullableBoolean"
@@ -869,8 +869,8 @@ class TimestreamQueryClient:
 
     def query(
         self,
-        query_string: "capo_timestream_query.types.query_string.QueryString",
         *,
+        query_string: "capo_timestream_query.types.query_string.QueryString",
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
         client_token: Optional[
             "capo_timestream_query.types.client_request_token.ClientRequestToken"
@@ -952,8 +952,8 @@ class TimestreamQueryClient:
 
     def iter_query(
         self,
-        query_string: "capo_timestream_query.types.query_string.QueryString",
         *,
+        query_string: "capo_timestream_query.types.query_string.QueryString",
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
         client_token: Optional[
             "capo_timestream_query.types.client_request_token.ClientRequestToken"
@@ -971,8 +971,8 @@ class TimestreamQueryClient:
         _token = next_token
         while True:
             _response = self.query(
-                query_string=query_string,
                 config_overrides=config_overrides,
+                query_string=query_string,
                 client_token=client_token,
                 next_token=_token,
                 max_rows=max_rows,
@@ -988,9 +988,9 @@ class TimestreamQueryClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_timestream_query.types.tag_list.TagList",
-        *,
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
     ) -> "capo_timestream_query.types.tag_resource_response.TagResourceResponse":
         """<p>Associate a set of tags with a Timestream resource. You can then activate these user-defined tags so that they appear on the Billing and Cost Management console for cost allocation tracking. </p>
@@ -1040,9 +1040,9 @@ class TimestreamQueryClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_timestream_query.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
     ) -> "capo_timestream_query.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the association of tags from a Timestream query resource.</p>
@@ -1154,9 +1154,9 @@ class TimestreamQueryClient:
 
     def update_scheduled_query(
         self,
+        *,
         scheduled_query_arn: "capo_timestream_query.types.amazon_resource_name.AmazonResourceName",
         state: "capo_timestream_query.types.scheduled_query_state.ScheduledQueryState",
-        *,
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
     ) -> None:
         """<p>Update a scheduled query.</p>

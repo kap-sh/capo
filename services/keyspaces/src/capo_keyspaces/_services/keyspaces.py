@@ -226,8 +226,8 @@ class KeyspacesClient:
 
     def create_keyspace(
         self,
-        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         *,
+        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         config_overrides: Optional[KeyspacesClientConfig] = None,
         tags: Optional["capo_keyspaces.types.tag_list.TagList"] = None,
         replication_specification: Optional[
@@ -296,10 +296,10 @@ class KeyspacesClient:
 
     def create_table(
         self,
+        *,
         keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         table_name: "capo_keyspaces.types.table_name.TableName",
         schema_definition: "capo_keyspaces.types.schema_definition.SchemaDefinition",
-        *,
         config_overrides: Optional[KeyspacesClientConfig] = None,
         comment: Optional["capo_keyspaces.types.comment.Comment"] = None,
         capacity_specification: Optional[
@@ -429,10 +429,10 @@ class KeyspacesClient:
 
     def create_type(
         self,
+        *,
         keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         type_name: "capo_keyspaces.types.type_name.TypeName",
         field_definitions: "capo_keyspaces.types.field_list.FieldList",
-        *,
         config_overrides: Optional[KeyspacesClientConfig] = None,
     ) -> "capo_keyspaces.types.create_type_response.CreateTypeResponse":
         """<p> The <code>CreateType</code> operation creates a new user-defined type in the specified keyspace. </p> <p>To configure the required permissions, see <a href="https://docs.aws.amazon.com/keyspaces/latest/devguide/configure-udt-permissions.html#udt-permissions-create">Permissions to create a UDT</a> in the <i>Amazon Keyspaces Developer Guide</i>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/keyspaces/latest/devguide/udts.html">User-defined types (UDTs)</a> in the <i>Amazon Keyspaces Developer Guide</i>. </p>
@@ -496,8 +496,8 @@ class KeyspacesClient:
 
     def delete_keyspace(
         self,
-        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         *,
+        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         config_overrides: Optional[KeyspacesClientConfig] = None,
     ) -> "capo_keyspaces.types.delete_keyspace_response.DeleteKeyspaceResponse":
         """<p>The <code>DeleteKeyspace</code> operation deletes a keyspace and all of its tables. </p>
@@ -557,9 +557,9 @@ class KeyspacesClient:
 
     def delete_table(
         self,
+        *,
         keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         table_name: "capo_keyspaces.types.table_name.TableName",
-        *,
         config_overrides: Optional[KeyspacesClientConfig] = None,
     ) -> "capo_keyspaces.types.delete_table_response.DeleteTableResponse":
         """<p>The <code>DeleteTable</code> operation deletes a table and all of its data. After a <code>DeleteTable</code> request is received, the specified table is in the <code>DELETING</code> state until Amazon Keyspaces completes the deletion. If the table is in the <code>ACTIVE</code> state, you can delete it. If a table is either in the <code>CREATING</code> or <code>UPDATING</code> states, then Amazon Keyspaces returns a <code>ResourceInUseException</code>. If the specified table does not exist, Amazon Keyspaces returns a <code>ResourceNotFoundException</code>. If the table is already in the <code>DELETING</code> state, no error is returned.</p>
@@ -621,9 +621,9 @@ class KeyspacesClient:
 
     def delete_type(
         self,
+        *,
         keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         type_name: "capo_keyspaces.types.type_name.TypeName",
-        *,
         config_overrides: Optional[KeyspacesClientConfig] = None,
     ) -> "capo_keyspaces.types.delete_type_response.DeleteTypeResponse":
         """<p> The <code>DeleteType</code> operation deletes a user-defined type (UDT). You can only delete a type that is not used in a table or another UDT. </p> <p>To configure the required permissions, see <a href="https://docs.aws.amazon.com/keyspaces/latest/devguide/configure-udt-permissions.html#udt-permissions-drop">Permissions to delete a UDT</a> in the <i>Amazon Keyspaces Developer Guide</i>.</p>
@@ -685,8 +685,8 @@ class KeyspacesClient:
 
     def get_keyspace(
         self,
-        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         *,
+        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         config_overrides: Optional[KeyspacesClientConfig] = None,
     ) -> "capo_keyspaces.types.get_keyspace_response.GetKeyspaceResponse":
         """<p>Returns the name of the specified keyspace, the Amazon Resource Name (ARN), the replication strategy, the Amazon Web Services Regions of a multi-Region keyspace, and the status of newly added Regions after an <code>UpdateKeyspace</code> operation.</p>
@@ -745,9 +745,9 @@ class KeyspacesClient:
 
     def get_table(
         self,
+        *,
         keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         table_name: "capo_keyspaces.types.table_name.TableName",
-        *,
         config_overrides: Optional[KeyspacesClientConfig] = None,
     ) -> "capo_keyspaces.types.get_table_response.GetTableResponse":
         """<p>Returns information about the table, including the table's name and current status, the keyspace name, configuration settings, and metadata.</p> <p>To read table metadata using <code>GetTable</code>, the IAM principal needs <code>Select</code> action permissions for the table and the system keyspace.</p>
@@ -808,9 +808,9 @@ class KeyspacesClient:
 
     def get_table_auto_scaling_settings(
         self,
+        *,
         keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         table_name: "capo_keyspaces.types.table_name.TableName",
-        *,
         config_overrides: Optional[KeyspacesClientConfig] = None,
     ) -> "capo_keyspaces.types.get_table_auto_scaling_settings_response.GetTableAutoScalingSettingsResponse":
         """<p>Returns auto scaling related settings of the specified table in JSON format. If the table is a multi-Region table, the Amazon Web Services Region specific auto scaling settings of the table are included.</p> <p>Amazon Keyspaces auto scaling helps you provision throughput capacity for variable workloads efficiently by increasing and decreasing your table's read and write capacity automatically in response to application traffic. For more information, see <a href="https://docs.aws.amazon.com/keyspaces/latest/devguide/autoscaling.html">Managing throughput capacity automatically with Amazon Keyspaces auto scaling</a> in the <i>Amazon Keyspaces Developer Guide</i>.</p> <important> <p> <code>GetTableAutoScalingSettings</code> can't be used as an action in an IAM policy.</p> </important> <p>To define permissions for <code>GetTableAutoScalingSettings</code>, you must allow the following two actions in the IAM policy statement's <code>Action</code> element:</p> <ul> <li> <p> <code>application-autoscaling:DescribeScalableTargets</code> </p> </li> <li> <p> <code>application-autoscaling:DescribeScalingPolicies</code> </p> </li> </ul>
@@ -871,9 +871,9 @@ class KeyspacesClient:
 
     def get_type(
         self,
+        *,
         keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         type_name: "capo_keyspaces.types.type_name.TypeName",
-        *,
         config_overrides: Optional[KeyspacesClientConfig] = None,
     ) -> "capo_keyspaces.types.get_type_response.GetTypeResponse":
         """<p> The <code>GetType</code> operation returns information about the type, for example the field definitions, the timestamp when the type was last modified, the level of nesting, the status, and details about if the type is used in other types and tables. </p> <p>To read keyspace metadata using <code>GetType</code>, the IAM principal needs <code>Select</code> action permissions for the system keyspace. To configure the required permissions, see <a href="https://docs.aws.amazon.com/keyspaces/latest/devguide/configure-udt-permissions.html#udt-permissions-view">Permissions to view a UDT</a> in the <i>Amazon Keyspaces Developer Guide</i>.</p>
@@ -1020,8 +1020,8 @@ class KeyspacesClient:
 
     def list_tables(
         self,
-        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         *,
+        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         config_overrides: Optional[KeyspacesClientConfig] = None,
         next_token: Optional["capo_keyspaces.types.next_token.NextToken"] = None,
         max_results: Optional["capo_keyspaces.types.max_results.MaxResults"] = None,
@@ -1088,8 +1088,8 @@ class KeyspacesClient:
 
     def iter_list_tables(
         self,
-        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         *,
+        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         config_overrides: Optional[KeyspacesClientConfig] = None,
         next_token: Optional["capo_keyspaces.types.next_token.NextToken"] = None,
         max_results: Optional["capo_keyspaces.types.max_results.MaxResults"] = None,
@@ -1097,10 +1097,10 @@ class KeyspacesClient:
         _token = next_token
         while True:
             _response = self.list_tables(
-                keyspace_name=keyspace_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                keyspace_name=keyspace_name,
             )
             _page = _resolve_path(_response, ("tables",))
             for _item in _page or []:
@@ -1112,8 +1112,8 @@ class KeyspacesClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_keyspaces.types.arn.ARN",
         *,
+        resource_arn: "capo_keyspaces.types.arn.ARN",
         config_overrides: Optional[KeyspacesClientConfig] = None,
         next_token: Optional["capo_keyspaces.types.next_token.NextToken"] = None,
         max_results: Optional["capo_keyspaces.types.max_results.MaxResults"] = None,
@@ -1180,8 +1180,8 @@ class KeyspacesClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_keyspaces.types.arn.ARN",
         *,
+        resource_arn: "capo_keyspaces.types.arn.ARN",
         config_overrides: Optional[KeyspacesClientConfig] = None,
         next_token: Optional["capo_keyspaces.types.next_token.NextToken"] = None,
         max_results: Optional["capo_keyspaces.types.max_results.MaxResults"] = None,
@@ -1189,8 +1189,8 @@ class KeyspacesClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1204,8 +1204,8 @@ class KeyspacesClient:
 
     def list_types(
         self,
-        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         *,
+        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         config_overrides: Optional[KeyspacesClientConfig] = None,
         next_token: Optional["capo_keyspaces.types.next_token.NextToken"] = None,
         max_results: Optional["capo_keyspaces.types.max_results.MaxResults"] = None,
@@ -1272,8 +1272,8 @@ class KeyspacesClient:
 
     def iter_list_types(
         self,
-        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         *,
+        keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         config_overrides: Optional[KeyspacesClientConfig] = None,
         next_token: Optional["capo_keyspaces.types.next_token.NextToken"] = None,
         max_results: Optional["capo_keyspaces.types.max_results.MaxResults"] = None,
@@ -1281,10 +1281,10 @@ class KeyspacesClient:
         _token = next_token
         while True:
             _response = self.list_types(
-                keyspace_name=keyspace_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                keyspace_name=keyspace_name,
             )
             _page = _resolve_path(_response, ("types",))
             for _item in _page or []:
@@ -1296,11 +1296,11 @@ class KeyspacesClient:
 
     def restore_table(
         self,
+        *,
         source_keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         source_table_name: "capo_keyspaces.types.table_name.TableName",
         target_keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         target_table_name: "capo_keyspaces.types.table_name.TableName",
-        *,
         config_overrides: Optional[KeyspacesClientConfig] = None,
         restore_timestamp: Optional["capo_keyspaces.types.timestamp.Timestamp"] = None,
         capacity_specification_override: Optional[
@@ -1406,9 +1406,9 @@ class KeyspacesClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_keyspaces.types.arn.ARN",
         tags: "capo_keyspaces.types.tag_list.TagList",
-        *,
         config_overrides: Optional[KeyspacesClientConfig] = None,
     ) -> "capo_keyspaces.types.tag_resource_response.TagResourceResponse":
         """<p>Associates a set of tags with a Amazon Keyspaces resource. You can then activate these user-defined tags so that they appear on the Cost Management Console for cost allocation tracking. For more information, see <a href="https://docs.aws.amazon.com/keyspaces/latest/devguide/tagging-keyspaces.html">Adding tags and labels to Amazon Keyspaces resources</a> in the <i>Amazon Keyspaces Developer Guide</i>.</p> <p>For IAM policy examples that show how to control access to Amazon Keyspaces resources based on tags, see <a href="https://docs.aws.amazon.com/keyspaces/latest/devguide/security_iam_id-based-policy-examples.html#security_iam_id-based-policy-examples-tags">Amazon Keyspaces resource access based on tags</a> in the <i>Amazon Keyspaces Developer Guide</i>.</p>
@@ -1470,9 +1470,9 @@ class KeyspacesClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_keyspaces.types.arn.ARN",
         tags: "capo_keyspaces.types.tag_list.TagList",
-        *,
         config_overrides: Optional[KeyspacesClientConfig] = None,
     ) -> "capo_keyspaces.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the association of tags from a Amazon Keyspaces resource.</p>
@@ -1534,9 +1534,9 @@ class KeyspacesClient:
 
     def update_keyspace(
         self,
+        *,
         keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         replication_specification: "capo_keyspaces.types.replication_specification.ReplicationSpecification",
-        *,
         config_overrides: Optional[KeyspacesClientConfig] = None,
         client_side_timestamps: Optional[
             "capo_keyspaces.types.client_side_timestamps.ClientSideTimestamps"
@@ -1602,9 +1602,9 @@ class KeyspacesClient:
 
     def update_table(
         self,
+        *,
         keyspace_name: "capo_keyspaces.types.keyspace_name.KeyspaceName",
         table_name: "capo_keyspaces.types.table_name.TableName",
-        *,
         config_overrides: Optional[KeyspacesClientConfig] = None,
         add_columns: Optional[
             "capo_keyspaces.types.column_definition_list.ColumnDefinitionList"

@@ -321,9 +321,9 @@ class BCMPricingCalculatorClient:
 
     def get_usage_lines_estimated_cost(
         self,
+        *,
         usage: "capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_input_list.GetUsageLinesEstimatedCostInputList",
         rate_type: "capo_bcm_pricing_calculator.types.rate_type.RateType",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_response.GetUsageLinesEstimatedCostResponse":
         """<p> Retrieves the estimated cost of a list of usage lines. Each usage line identifies a billing line by its service code, usage type, and operation, and includes the usage amount to price. The estimate is based on Amazon Web Services pricing data and the rate type you choose. It doesn't include taxes, and your actual charges depend on your usage. </p> <p> The response includes the estimated cost of each usage line that was priced. It also includes each usage line that couldn't be priced, and the reason it couldn't be priced. </p>
@@ -373,8 +373,8 @@ class BCMPricingCalculatorClient:
 
     def list_tags_for_resource(
         self,
-        arn: "capo_bcm_pricing_calculator.types.arn.Arn",
         *,
+        arn: "capo_bcm_pricing_calculator.types.arn.Arn",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p> Lists all tags associated with a specified resource. </p>
@@ -422,9 +422,9 @@ class BCMPricingCalculatorClient:
 
     def tag_resource(
         self,
+        *,
         arn: "capo_bcm_pricing_calculator.types.arn.Arn",
         tags: "capo_bcm_pricing_calculator.types.tags.Tags",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.tag_resource_response.TagResourceResponse":
         """<p> Adds one or more tags to a specified resource. </p>
@@ -475,9 +475,9 @@ class BCMPricingCalculatorClient:
 
     def untag_resource(
         self,
+        *,
         arn: "capo_bcm_pricing_calculator.types.arn.Arn",
         tag_keys: "capo_bcm_pricing_calculator.types.resource_tag_keys.ResourceTagKeys",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.untag_resource_response.UntagResourceResponse":
         """<p> Removes one or more tags from a specified resource. </p>
@@ -597,9 +597,9 @@ class BCMPricingCalculatorClient:
 
     def create_bill_estimate(
         self,
+        *,
         bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         name: "capo_bcm_pricing_calculator.types.bill_estimate_name.BillEstimateName",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         client_token: Optional[
             "capo_bcm_pricing_calculator.types.client_token.ClientToken"
@@ -662,8 +662,8 @@ class BCMPricingCalculatorClient:
 
     def get_bill_estimate(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.get_bill_estimate_response.GetBillEstimateResponse":
         """<p> Retrieves details of a specific bill estimate. </p>
@@ -712,8 +712,8 @@ class BCMPricingCalculatorClient:
 
     def update_bill_estimate(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         name: Optional[
             "capo_bcm_pricing_calculator.types.bill_estimate_name.BillEstimateName"
@@ -773,8 +773,8 @@ class BCMPricingCalculatorClient:
 
     def delete_bill_estimate(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.delete_bill_estimate_response.DeleteBillEstimateResponse":
         """<p> Deletes an existing bill estimate. </p>
@@ -936,8 +936,8 @@ class BCMPricingCalculatorClient:
 
     def list_bill_estimate_commitments(
         self,
-        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         next_token: Optional[
             "capo_bcm_pricing_calculator.types.next_page_token.NextPageToken"
@@ -998,8 +998,8 @@ class BCMPricingCalculatorClient:
 
     def iter_list_bill_estimate_commitments(
         self,
-        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         next_token: Optional[
             "capo_bcm_pricing_calculator.types.next_page_token.NextPageToken"
@@ -1011,8 +1011,8 @@ class BCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = self.list_bill_estimate_commitments(
-                bill_estimate_id=bill_estimate_id,
                 config_overrides=config_overrides,
+                bill_estimate_id=bill_estimate_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1026,8 +1026,8 @@ class BCMPricingCalculatorClient:
 
     def list_bill_estimate_input_commitment_modifications(
         self,
-        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         next_token: Optional[
             "capo_bcm_pricing_calculator.types.next_page_token.NextPageToken"
@@ -1089,8 +1089,8 @@ class BCMPricingCalculatorClient:
 
     def iter_list_bill_estimate_input_commitment_modifications(
         self,
-        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         next_token: Optional[
             "capo_bcm_pricing_calculator.types.next_page_token.NextPageToken"
@@ -1102,8 +1102,8 @@ class BCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = self.list_bill_estimate_input_commitment_modifications(
-                bill_estimate_id=bill_estimate_id,
                 config_overrides=config_overrides,
+                bill_estimate_id=bill_estimate_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1117,8 +1117,8 @@ class BCMPricingCalculatorClient:
 
     def list_bill_estimate_input_usage_modifications(
         self,
-        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         filters: Optional[
             "capo_bcm_pricing_calculator.types.list_usage_filters.ListUsageFilters"
@@ -1186,8 +1186,8 @@ class BCMPricingCalculatorClient:
 
     def iter_list_bill_estimate_input_usage_modifications(
         self,
-        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         filters: Optional[
             "capo_bcm_pricing_calculator.types.list_usage_filters.ListUsageFilters"
@@ -1202,8 +1202,8 @@ class BCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = self.list_bill_estimate_input_usage_modifications(
-                bill_estimate_id=bill_estimate_id,
                 config_overrides=config_overrides,
+                bill_estimate_id=bill_estimate_id,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -1218,8 +1218,8 @@ class BCMPricingCalculatorClient:
 
     def list_bill_estimate_line_items(
         self,
-        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         filters: Optional[
             "capo_bcm_pricing_calculator.types.list_bill_estimate_line_items_filters.ListBillEstimateLineItemsFilters"
@@ -1286,8 +1286,8 @@ class BCMPricingCalculatorClient:
 
     def iter_list_bill_estimate_line_items(
         self,
-        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        bill_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         filters: Optional[
             "capo_bcm_pricing_calculator.types.list_bill_estimate_line_items_filters.ListBillEstimateLineItemsFilters"
@@ -1302,8 +1302,8 @@ class BCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = self.list_bill_estimate_line_items(
-                bill_estimate_id=bill_estimate_id,
                 config_overrides=config_overrides,
+                bill_estimate_id=bill_estimate_id,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -1318,8 +1318,8 @@ class BCMPricingCalculatorClient:
 
     def create_bill_scenario(
         self,
-        name: "capo_bcm_pricing_calculator.types.bill_scenario_name.BillScenarioName",
         *,
+        name: "capo_bcm_pricing_calculator.types.bill_scenario_name.BillScenarioName",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         client_token: Optional[
             "capo_bcm_pricing_calculator.types.client_token.ClientToken"
@@ -1394,8 +1394,8 @@ class BCMPricingCalculatorClient:
 
     def get_bill_scenario(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.get_bill_scenario_response.GetBillScenarioResponse":
         """<p> Retrieves details of a specific bill scenario. </p>
@@ -1444,8 +1444,8 @@ class BCMPricingCalculatorClient:
 
     def update_bill_scenario(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         name: Optional[
             "capo_bcm_pricing_calculator.types.bill_scenario_name.BillScenarioName"
@@ -1519,8 +1519,8 @@ class BCMPricingCalculatorClient:
 
     def delete_bill_scenario(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.delete_bill_scenario_response.DeleteBillScenarioResponse":
         """<p> Deletes an existing bill scenario. </p>
@@ -1682,8 +1682,8 @@ class BCMPricingCalculatorClient:
 
     def list_bill_scenario_commitment_modifications(
         self,
-        bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         next_token: Optional[
             "capo_bcm_pricing_calculator.types.next_page_token.NextPageToken"
@@ -1745,8 +1745,8 @@ class BCMPricingCalculatorClient:
 
     def iter_list_bill_scenario_commitment_modifications(
         self,
-        bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         next_token: Optional[
             "capo_bcm_pricing_calculator.types.next_page_token.NextPageToken"
@@ -1758,8 +1758,8 @@ class BCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = self.list_bill_scenario_commitment_modifications(
-                bill_scenario_id=bill_scenario_id,
                 config_overrides=config_overrides,
+                bill_scenario_id=bill_scenario_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1773,9 +1773,9 @@ class BCMPricingCalculatorClient:
 
     def batch_create_bill_scenario_commitment_modification(
         self,
+        *,
         bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         commitment_modifications: "capo_bcm_pricing_calculator.types.batch_create_bill_scenario_commitment_modification_entries.BatchCreateBillScenarioCommitmentModificationEntries",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         client_token: Optional[
             "capo_bcm_pricing_calculator.types.client_token.ClientToken"
@@ -1835,9 +1835,9 @@ class BCMPricingCalculatorClient:
 
     def batch_delete_bill_scenario_commitment_modification(
         self,
+        *,
         bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         ids: "capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_commitment_modification_entries.BatchDeleteBillScenarioCommitmentModificationEntries",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_commitment_modification_response.BatchDeleteBillScenarioCommitmentModificationResponse":
         """<p> Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and can't model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BillScenarioCommitmentModificationAction.html"> BillScenarioCommitmentModificationAction</a> of <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchCreateBillScenarioUsageModification.html"> BatchCreateBillScenarioCommitmentModification</a> operation. </p> <note> <p>The <code>BatchDeleteBillScenarioCommitmentModification</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:DeleteBillScenarioCommitmentModification</code> in your policies.</p> </note>
@@ -1890,9 +1890,9 @@ class BCMPricingCalculatorClient:
 
     def batch_update_bill_scenario_commitment_modification(
         self,
+        *,
         bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         commitment_modifications: "capo_bcm_pricing_calculator.types.batch_update_bill_scenario_commitment_modification_entries.BatchUpdateBillScenarioCommitmentModificationEntries",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.batch_update_bill_scenario_commitment_modification_response.BatchUpdateBillScenarioCommitmentModificationResponse":
         """<p> Update a newly added or existing commitment. You can update the commitment group based on a commitment ID and a Bill scenario ID. </p> <note> <p>The <code>BatchUpdateBillScenarioCommitmentModification</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:UpdateBillScenarioCommitmentModification</code> in your policies.</p> </note>
@@ -1945,8 +1945,8 @@ class BCMPricingCalculatorClient:
 
     def list_bill_scenario_usage_modifications(
         self,
-        bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         filters: Optional[
             "capo_bcm_pricing_calculator.types.list_usage_filters.ListUsageFilters"
@@ -2013,8 +2013,8 @@ class BCMPricingCalculatorClient:
 
     def iter_list_bill_scenario_usage_modifications(
         self,
-        bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         filters: Optional[
             "capo_bcm_pricing_calculator.types.list_usage_filters.ListUsageFilters"
@@ -2029,8 +2029,8 @@ class BCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = self.list_bill_scenario_usage_modifications(
-                bill_scenario_id=bill_scenario_id,
                 config_overrides=config_overrides,
+                bill_scenario_id=bill_scenario_id,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -2045,9 +2045,9 @@ class BCMPricingCalculatorClient:
 
     def batch_create_bill_scenario_usage_modification(
         self,
+        *,
         bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         usage_modifications: "capo_bcm_pricing_calculator.types.batch_create_bill_scenario_usage_modification_entries.BatchCreateBillScenarioUsageModificationEntries",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         client_token: Optional[
             "capo_bcm_pricing_calculator.types.client_token.ClientToken"
@@ -2108,9 +2108,9 @@ class BCMPricingCalculatorClient:
 
     def batch_delete_bill_scenario_usage_modification(
         self,
+        *,
         bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         ids: "capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_usage_modification_entries.BatchDeleteBillScenarioUsageModificationEntries",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_usage_modification_response.BatchDeleteBillScenarioUsageModificationResponse":
         """<p> Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchUpdateBillScenarioUsageModification.html"> BatchUpdateBillScenarioUsageModification</a>. </p> <note> <p>The <code>BatchDeleteBillScenarioUsageModification</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:DeleteBillScenarioUsageModification</code> in your policies.</p> </note>
@@ -2164,9 +2164,9 @@ class BCMPricingCalculatorClient:
 
     def batch_update_bill_scenario_usage_modification(
         self,
+        *,
         bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         usage_modifications: "capo_bcm_pricing_calculator.types.batch_update_bill_scenario_usage_modification_entries.BatchUpdateBillScenarioUsageModificationEntries",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.batch_update_bill_scenario_usage_modification_response.BatchUpdateBillScenarioUsageModificationResponse":
         """<p> Update a newly added or existing usage lines. You can update the usage amounts, usage hour, and usage group based on a usage ID and a Bill scenario ID. </p> <note> <p>The <code>BatchUpdateBillScenarioUsageModification</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:UpdateBillScenarioUsageModification</code> in your policies.</p> </note>
@@ -2220,8 +2220,8 @@ class BCMPricingCalculatorClient:
 
     def create_workload_estimate(
         self,
-        name: "capo_bcm_pricing_calculator.types.workload_estimate_name.WorkloadEstimateName",
         *,
+        name: "capo_bcm_pricing_calculator.types.workload_estimate_name.WorkloadEstimateName",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         client_token: Optional[
             "capo_bcm_pricing_calculator.types.client_token.ClientToken"
@@ -2288,8 +2288,8 @@ class BCMPricingCalculatorClient:
 
     def get_workload_estimate(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.get_workload_estimate_response.GetWorkloadEstimateResponse":
         """<p> Retrieves details of a specific workload estimate. </p>
@@ -2338,8 +2338,8 @@ class BCMPricingCalculatorClient:
 
     def update_workload_estimate(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         name: Optional[
             "capo_bcm_pricing_calculator.types.workload_estimate_name.WorkloadEstimateName"
@@ -2399,8 +2399,8 @@ class BCMPricingCalculatorClient:
 
     def delete_workload_estimate(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.delete_workload_estimate_response.DeleteWorkloadEstimateResponse":
         """<p> Deletes an existing workload estimate. </p>
@@ -2561,8 +2561,8 @@ class BCMPricingCalculatorClient:
 
     def list_workload_estimate_usage(
         self,
-        workload_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        workload_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         filters: Optional[
             "capo_bcm_pricing_calculator.types.list_usage_filters.ListUsageFilters"
@@ -2629,8 +2629,8 @@ class BCMPricingCalculatorClient:
 
     def iter_list_workload_estimate_usage(
         self,
-        workload_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        workload_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         filters: Optional[
             "capo_bcm_pricing_calculator.types.list_usage_filters.ListUsageFilters"
@@ -2645,8 +2645,8 @@ class BCMPricingCalculatorClient:
         _token = next_token
         while True:
             _response = self.list_workload_estimate_usage(
-                workload_estimate_id=workload_estimate_id,
                 config_overrides=config_overrides,
+                workload_estimate_id=workload_estimate_id,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -2661,9 +2661,9 @@ class BCMPricingCalculatorClient:
 
     def batch_create_workload_estimate_usage(
         self,
+        *,
         workload_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         usage: "capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_entries.BatchCreateWorkloadEstimateUsageEntries",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         client_token: Optional[
             "capo_bcm_pricing_calculator.types.client_token.ClientToken"
@@ -2723,9 +2723,9 @@ class BCMPricingCalculatorClient:
 
     def batch_delete_workload_estimate_usage(
         self,
+        *,
         workload_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         ids: "capo_bcm_pricing_calculator.types.batch_delete_workload_estimate_usage_entries.BatchDeleteWorkloadEstimateUsageEntries",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.batch_delete_workload_estimate_usage_response.BatchDeleteWorkloadEstimateUsageResponse":
         """<p> Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchUpdateWorkloadEstimateUsage.html"> BatchUpdateWorkloadEstimateUsage</a>. </p> <note> <p>The <code>BatchDeleteWorkloadEstimateUsage</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:DeleteWorkloadEstimateUsage</code> in your policies.</p> </note>
@@ -2777,9 +2777,9 @@ class BCMPricingCalculatorClient:
 
     def batch_update_workload_estimate_usage(
         self,
+        *,
         workload_estimate_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         usage: "capo_bcm_pricing_calculator.types.batch_update_workload_estimate_usage_entries.BatchUpdateWorkloadEstimateUsageEntries",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.batch_update_workload_estimate_usage_response.BatchUpdateWorkloadEstimateUsageResponse":
         """<p> Update a newly added or existing usage lines. You can update the usage amounts and usage group based on a usage ID and a Workload estimate ID. </p> <note> <p>The <code>BatchUpdateWorkloadEstimateUsage</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>bcm-pricing-calculator:UpdateWorkloadEstimateUsage</code> in your policies.</p> </note>

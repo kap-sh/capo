@@ -59,11 +59,11 @@ class Schedule:
 
     def put(
         self,
+        *,
         name: "capo_scheduler.types.name.Name",
         schedule_expression: "capo_scheduler.types.schedule_expression.ScheduleExpression",
         target: "capo_scheduler.types.target.Target",
         flexible_time_window: "capo_scheduler.types.flexible_time_window.FlexibleTimeWindow",
-        *,
         config_overrides: Optional[SchedulerClientConfig] = None,
         group_name: Optional[
             "capo_scheduler.types.schedule_group_name.ScheduleGroupName"
@@ -161,8 +161,8 @@ class Schedule:
 
     def read(
         self,
-        name: "capo_scheduler.types.name.Name",
         *,
+        name: "capo_scheduler.types.name.Name",
         config_overrides: Optional[SchedulerClientConfig] = None,
         group_name: Optional[
             "capo_scheduler.types.schedule_group_name.ScheduleGroupName"
@@ -216,11 +216,11 @@ class Schedule:
 
     def update(
         self,
+        *,
         name: "capo_scheduler.types.name.Name",
         schedule_expression: "capo_scheduler.types.schedule_expression.ScheduleExpression",
         target: "capo_scheduler.types.target.Target",
         flexible_time_window: "capo_scheduler.types.flexible_time_window.FlexibleTimeWindow",
-        *,
         config_overrides: Optional[SchedulerClientConfig] = None,
         group_name: Optional[
             "capo_scheduler.types.schedule_group_name.ScheduleGroupName"
@@ -318,8 +318,8 @@ class Schedule:
 
     def delete(
         self,
-        name: "capo_scheduler.types.name.Name",
         *,
+        name: "capo_scheduler.types.name.Name",
         config_overrides: Optional[SchedulerClientConfig] = None,
         group_name: Optional[
             "capo_scheduler.types.schedule_group_name.ScheduleGroupName"
@@ -450,11 +450,11 @@ class AsyncSchedule:
 
     async def put(
         self,
+        *,
         name: "capo_scheduler.types.name.Name",
         schedule_expression: "capo_scheduler.types.schedule_expression.ScheduleExpression",
         target: "capo_scheduler.types.target.Target",
         flexible_time_window: "capo_scheduler.types.flexible_time_window.FlexibleTimeWindow",
-        *,
         config_overrides: Optional[AsyncSchedulerClientConfig] = None,
         group_name: Optional[
             "capo_scheduler.types.schedule_group_name.ScheduleGroupName"
@@ -553,8 +553,8 @@ class AsyncSchedule:
 
     async def read(
         self,
-        name: "capo_scheduler.types.name.Name",
         *,
+        name: "capo_scheduler.types.name.Name",
         config_overrides: Optional[AsyncSchedulerClientConfig] = None,
         group_name: Optional[
             "capo_scheduler.types.schedule_group_name.ScheduleGroupName"
@@ -609,11 +609,11 @@ class AsyncSchedule:
 
     async def update(
         self,
+        *,
         name: "capo_scheduler.types.name.Name",
         schedule_expression: "capo_scheduler.types.schedule_expression.ScheduleExpression",
         target: "capo_scheduler.types.target.Target",
         flexible_time_window: "capo_scheduler.types.flexible_time_window.FlexibleTimeWindow",
-        *,
         config_overrides: Optional[AsyncSchedulerClientConfig] = None,
         group_name: Optional[
             "capo_scheduler.types.schedule_group_name.ScheduleGroupName"
@@ -712,8 +712,8 @@ class AsyncSchedule:
 
     async def delete(
         self,
-        name: "capo_scheduler.types.name.Name",
         *,
+        name: "capo_scheduler.types.name.Name",
         config_overrides: Optional[AsyncSchedulerClientConfig] = None,
         group_name: Optional[
             "capo_scheduler.types.schedule_group_name.ScheduleGroupName"

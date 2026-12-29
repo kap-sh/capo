@@ -212,8 +212,8 @@ class AsyncDataPipelineClient:
 
     async def activate_pipeline(
         self,
-        pipeline_id: "capo_data_pipeline.types.id.id",
         *,
+        pipeline_id: "capo_data_pipeline.types.id.id",
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         parameter_values: Optional[
             "capo_data_pipeline.types.parameter_value_list.ParameterValueList"
@@ -273,9 +273,9 @@ class AsyncDataPipelineClient:
 
     async def add_tags(
         self,
+        *,
         pipeline_id: "capo_data_pipeline.types.id.id",
         tags: "capo_data_pipeline.types.tag_list.tagList",
-        *,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
     ) -> "capo_data_pipeline.types.add_tags_output.AddTagsOutput":
         """<p>Adds or modifies tags for the specified pipeline.</p>
@@ -325,9 +325,9 @@ class AsyncDataPipelineClient:
 
     async def create_pipeline(
         self,
+        *,
         name: "capo_data_pipeline.types.id.id",
         unique_id: "capo_data_pipeline.types.id.id",
-        *,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         description: Optional["capo_data_pipeline.types.string.string"] = None,
         tags: Optional["capo_data_pipeline.types.tag_list.tagList"] = None,
@@ -383,8 +383,8 @@ class AsyncDataPipelineClient:
 
     async def deactivate_pipeline(
         self,
-        pipeline_id: "capo_data_pipeline.types.id.id",
         *,
+        pipeline_id: "capo_data_pipeline.types.id.id",
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         cancel_active: Optional[
             "capo_data_pipeline.types.cancel_active.cancelActive"
@@ -438,8 +438,8 @@ class AsyncDataPipelineClient:
 
     async def delete_pipeline(
         self,
-        pipeline_id: "capo_data_pipeline.types.id.id",
         *,
+        pipeline_id: "capo_data_pipeline.types.id.id",
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
     ) -> None:
         """<p>Deletes a pipeline, its pipeline definition, and its run history. AWS Data Pipeline attempts to cancel instances associated with the pipeline that are currently being processed by task runners.</p> <p>Deleting a pipeline cannot be undone. You cannot query or restore a deleted pipeline. To temporarily pause a pipeline instead of deleting it, call <a>SetStatus</a> with the status set to <code>PAUSE</code> on individual components. Components that are paused by <a>SetStatus</a> can be resumed.</p> <examples> <request> POST / HTTP/1.1 Content-Type: application/x-amz-json-1.1 X-Amz-Target: DataPipeline.DeletePipeline Content-Length: 50 Host: datapipeline.us-east-1.amazonaws.com X-Amz-Date: Mon, 12 Nov 2012 17:49:52 GMT Authorization: AuthParams {"pipelineId": "df-06372391ZG65EXAMPLE"} </request> <response> x-amzn-RequestId: b7a88c81-0754-11e2-af6f-6bc7a6be60d9 Content-Type: application/x-amz-json-1.1 Content-Length: 0 Date: Mon, 12 Nov 2012 17:50:53 GMT Unexpected response: 200, OK, undefined </response> </examples>
@@ -484,9 +484,9 @@ class AsyncDataPipelineClient:
 
     async def describe_objects(
         self,
+        *,
         pipeline_id: "capo_data_pipeline.types.id.id",
         object_ids: "capo_data_pipeline.types.id_list.idList",
-        *,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         evaluate_expressions: Optional[
             "capo_data_pipeline.types.boolean.boolean"
@@ -546,9 +546,9 @@ class AsyncDataPipelineClient:
 
     async def iter_describe_objects(
         self,
+        *,
         pipeline_id: "capo_data_pipeline.types.id.id",
         object_ids: "capo_data_pipeline.types.id_list.idList",
-        *,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         evaluate_expressions: Optional[
             "capo_data_pipeline.types.boolean.boolean"
@@ -558,9 +558,9 @@ class AsyncDataPipelineClient:
         _token = marker
         while True:
             _response = await self.describe_objects(
+                config_overrides=config_overrides,
                 pipeline_id=pipeline_id,
                 object_ids=object_ids,
-                config_overrides=config_overrides,
                 evaluate_expressions=evaluate_expressions,
                 marker=_token,
             )
@@ -574,8 +574,8 @@ class AsyncDataPipelineClient:
 
     async def describe_pipelines(
         self,
-        pipeline_ids: "capo_data_pipeline.types.id_list.idList",
         *,
+        pipeline_ids: "capo_data_pipeline.types.id_list.idList",
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
     ) -> "capo_data_pipeline.types.describe_pipelines_output.DescribePipelinesOutput":
         """<p>Retrieves metadata about one or more pipelines. The information retrieved includes the name of the pipeline, the pipeline identifier, its current state, and the user account that owns the pipeline. Using account credentials, you can retrieve metadata about pipelines that you or your IAM users have created. If you are using an IAM user account, you can retrieve metadata about only those pipelines for which you have read permissions.</p> <p>To retrieve the full pipeline definition instead of metadata about the pipeline, call <a>GetPipelineDefinition</a>.</p> <examples> <request> POST / HTTP/1.1 Content-Type: application/x-amz-json-1.1 X-Amz-Target: DataPipeline.DescribePipelines Content-Length: 70 Host: datapipeline.us-east-1.amazonaws.com X-Amz-Date: Mon, 12 Nov 2012 17:49:52 GMT Authorization: AuthParams {"pipelineIds": ["df-08785951KAKJEXAMPLE"] } </request> <response> x-amzn-RequestId: 02870eb7-0736-11e2-af6f-6bc7a6be60d9 Content-Type: application/x-amz-json-1.1 Content-Length: 767 Date: Mon, 12 Nov 2012 17:50:53 GMT {"pipelineDescriptionList": [ {"description": "This is my first pipeline", "fields": [ {"key": "@pipelineState", "stringValue": "SCHEDULED"}, {"key": "description", "stringValue": "This is my first pipeline"}, {"key": "name", "stringValue": "myPipeline"}, {"key": "@creationTime", "stringValue": "2012-12-13T01:24:06"}, {"key": "@id", "stringValue": "df-0937003356ZJEXAMPLE"}, {"key": "@sphere", "stringValue": "PIPELINE"}, {"key": "@version", "stringValue": "1"}, {"key": "@userId", "stringValue": "924374875933"}, {"key": "@accountId", "stringValue": "924374875933"}, {"key": "uniqueId", "stringValue": "1234567890"} ], "name": "myPipeline", "pipelineId": "df-0937003356ZJEXAMPLE"} ] } </response> </examples>
@@ -623,10 +623,10 @@ class AsyncDataPipelineClient:
 
     async def evaluate_expression(
         self,
+        *,
         pipeline_id: "capo_data_pipeline.types.id.id",
         object_id: "capo_data_pipeline.types.id.id",
         expression: "capo_data_pipeline.types.long_string.longString",
-        *,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
     ) -> "capo_data_pipeline.types.evaluate_expression_output.EvaluateExpressionOutput":
         """<p>Task runners call <code>EvaluateExpression</code> to evaluate a string in the context of the specified object. For example, a task runner can evaluate SQL queries stored in Amazon S3.</p> <examples> <request> POST / HTTP/1.1 Content-Type: application/x-amz-json-1.1 X-Amz-Target: DataPipeline.DescribePipelines Content-Length: 164 Host: datapipeline.us-east-1.amazonaws.com X-Amz-Date: Mon, 12 Nov 2012 17:49:52 GMT Authorization: AuthParams {"pipelineId": "df-08785951KAKJEXAMPLE", "objectId": "Schedule", "expression": "Transform started at #{startDateTime} and finished at #{endDateTime}"} </request> <response> x-amzn-RequestId: 02870eb7-0736-11e2-af6f-6bc7a6be60d9 Content-Type: application/x-amz-json-1.1 Content-Length: 103 Date: Mon, 12 Nov 2012 17:50:53 GMT {"evaluatedExpression": "Transform started at 2012-12-12T00:00:00 and finished at 2012-12-21T18:00:00"} </response> </examples>
@@ -679,8 +679,8 @@ class AsyncDataPipelineClient:
 
     async def get_pipeline_definition(
         self,
-        pipeline_id: "capo_data_pipeline.types.id.id",
         *,
+        pipeline_id: "capo_data_pipeline.types.id.id",
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         version: Optional["capo_data_pipeline.types.string.string"] = None,
     ) -> "capo_data_pipeline.types.get_pipeline_definition_output.GetPipelineDefinitionOutput":
@@ -799,8 +799,8 @@ class AsyncDataPipelineClient:
 
     async def poll_for_task(
         self,
-        worker_group: "capo_data_pipeline.types.string.string",
         *,
+        worker_group: "capo_data_pipeline.types.string.string",
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         hostname: Optional["capo_data_pipeline.types.id.id"] = None,
         instance_identity: Optional[
@@ -857,9 +857,9 @@ class AsyncDataPipelineClient:
 
     async def put_pipeline_definition(
         self,
+        *,
         pipeline_id: "capo_data_pipeline.types.id.id",
         pipeline_objects: "capo_data_pipeline.types.pipeline_object_list.PipelineObjectList",
-        *,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         parameter_objects: Optional[
             "capo_data_pipeline.types.parameter_object_list.ParameterObjectList"
@@ -921,9 +921,9 @@ class AsyncDataPipelineClient:
 
     async def query_objects(
         self,
+        *,
         pipeline_id: "capo_data_pipeline.types.id.id",
         sphere: "capo_data_pipeline.types.string.string",
-        *,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         query: Optional["capo_data_pipeline.types.query.Query"] = None,
         marker: Optional["capo_data_pipeline.types.string.string"] = None,
@@ -985,9 +985,9 @@ class AsyncDataPipelineClient:
 
     async def iter_query_objects(
         self,
+        *,
         pipeline_id: "capo_data_pipeline.types.id.id",
         sphere: "capo_data_pipeline.types.string.string",
-        *,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         query: Optional["capo_data_pipeline.types.query.Query"] = None,
         marker: Optional["capo_data_pipeline.types.string.string"] = None,
@@ -996,10 +996,10 @@ class AsyncDataPipelineClient:
         _token = marker
         while True:
             _response = await self.query_objects(
-                pipeline_id=pipeline_id,
-                sphere=sphere,
                 config_overrides=config_overrides,
+                pipeline_id=pipeline_id,
                 query=query,
+                sphere=sphere,
                 marker=_token,
                 limit=limit,
             )
@@ -1013,9 +1013,9 @@ class AsyncDataPipelineClient:
 
     async def remove_tags(
         self,
+        *,
         pipeline_id: "capo_data_pipeline.types.id.id",
         tag_keys: "capo_data_pipeline.types.string_list.stringList",
-        *,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
     ) -> "capo_data_pipeline.types.remove_tags_output.RemoveTagsOutput":
         """<p>Removes existing tags from the specified pipeline.</p>
@@ -1065,8 +1065,8 @@ class AsyncDataPipelineClient:
 
     async def report_task_progress(
         self,
-        task_id: "capo_data_pipeline.types.task_id.taskId",
         *,
+        task_id: "capo_data_pipeline.types.task_id.taskId",
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         fields: Optional["capo_data_pipeline.types.field_list.fieldList"] = None,
     ) -> (
@@ -1121,8 +1121,8 @@ class AsyncDataPipelineClient:
 
     async def report_task_runner_heartbeat(
         self,
-        taskrunner_id: "capo_data_pipeline.types.id.id",
         *,
+        taskrunner_id: "capo_data_pipeline.types.id.id",
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         worker_group: Optional["capo_data_pipeline.types.string.string"] = None,
         hostname: Optional["capo_data_pipeline.types.id.id"] = None,
@@ -1176,10 +1176,10 @@ class AsyncDataPipelineClient:
 
     async def set_status(
         self,
+        *,
         pipeline_id: "capo_data_pipeline.types.id.id",
         object_ids: "capo_data_pipeline.types.id_list.idList",
         status: "capo_data_pipeline.types.string.string",
-        *,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
     ) -> None:
         """<p>Requests that the status of the specified physical or logical pipeline objects be updated in the specified pipeline. This update might not occur immediately, but is eventually consistent. The status that can be set depends on the type of object (for example, DataNode or Activity). You cannot perform this operation on <code>FINISHED</code> pipelines and attempting to do so returns <code>InvalidRequestException</code>.</p> <examples> <request> POST / HTTP/1.1 Content-Type: application/x-amz-json-1.1 X-Amz-Target: DataPipeline.SetStatus Content-Length: 100 Host: datapipeline.us-east-1.amazonaws.com X-Amz-Date: Mon, 12 Nov 2012 17:49:52 GMT Authorization: AuthParams {"pipelineId": "df-0634701J7KEXAMPLE", "objectIds": ["o-08600941GHJWMBR9E2"], "status": "pause"} </request> <response> x-amzn-RequestId: e83b8ab7-076a-11e2-af6f-6bc7a6be60d9 Content-Type: application/x-amz-json-1.1 Content-Length: 0 Date: Mon, 12 Nov 2012 17:50:53 GMT Unexpected response: 200, OK, undefined </response> </examples>
@@ -1229,9 +1229,9 @@ class AsyncDataPipelineClient:
 
     async def set_task_status(
         self,
+        *,
         task_id: "capo_data_pipeline.types.task_id.taskId",
         task_status: "capo_data_pipeline.types.task_status.TaskStatus",
-        *,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         error_id: Optional["capo_data_pipeline.types.string.string"] = None,
         error_message: Optional[
@@ -1296,9 +1296,9 @@ class AsyncDataPipelineClient:
 
     async def validate_pipeline_definition(
         self,
+        *,
         pipeline_id: "capo_data_pipeline.types.id.id",
         pipeline_objects: "capo_data_pipeline.types.pipeline_object_list.PipelineObjectList",
-        *,
         config_overrides: Optional[AsyncDataPipelineClientConfig] = None,
         parameter_objects: Optional[
             "capo_data_pipeline.types.parameter_object_list.ParameterObjectList"

@@ -230,8 +230,8 @@ class AsyncSupportClient:
 
     async def add_attachments_to_set(
         self,
-        attachments: "capo_support.types.attachments.Attachments",
         *,
+        attachments: "capo_support.types.attachments.Attachments",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         attachment_set_id: Optional[
             "capo_support.types.attachment_set_id.AttachmentSetId"
@@ -295,8 +295,8 @@ class AsyncSupportClient:
 
     async def add_communication_to_case(
         self,
-        communication_body: "capo_support.types.communication_body.CommunicationBody",
         *,
+        communication_body: "capo_support.types.communication_body.CommunicationBody",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         case_id: Optional["capo_support.types.case_id.CaseId"] = None,
         cc_email_addresses: Optional[
@@ -371,9 +371,9 @@ class AsyncSupportClient:
 
     async def complete_attachment_upload(
         self,
+        *,
         upload_id: "capo_support.types.upload_id.UploadId",
         completed_uploads: "capo_support.types.completed_upload_list.CompletedUploadList",
-        *,
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         dry_run: Optional[
             "capo_support.types.nullable_boolean_type.NullableBooleanType"
@@ -428,9 +428,9 @@ class AsyncSupportClient:
 
     async def create_case(
         self,
+        *,
         subject: "capo_support.types.subject.Subject",
         communication_body: "capo_support.types.communication_body.CommunicationBody",
-        *,
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         service_code: Optional["capo_support.types.service_code2.ServiceCode2"] = None,
         severity_code: Optional["capo_support.types.severity_code.SeverityCode"] = None,
@@ -523,8 +523,8 @@ class AsyncSupportClient:
 
     async def describe_attachment(
         self,
-        attachment_id: "capo_support.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_support.types.attachment_id.AttachmentId",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         dry_run: Optional[
             "capo_support.types.nullable_boolean_type.NullableBooleanType"
@@ -578,8 +578,8 @@ class AsyncSupportClient:
 
     async def describe_attachment_upload_status(
         self,
-        upload_id: "capo_support.types.upload_id.UploadId",
         *,
+        upload_id: "capo_support.types.upload_id.UploadId",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         dry_run: Optional[
             "capo_support.types.nullable_boolean_type.NullableBooleanType"
@@ -766,8 +766,8 @@ class AsyncSupportClient:
 
     async def describe_communications(
         self,
-        case_id: "capo_support.types.case_id.CaseId",
         *,
+        case_id: "capo_support.types.case_id.CaseId",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         before_time: Optional["capo_support.types.before_time.BeforeTime"] = None,
         after_time: Optional["capo_support.types.after_time.AfterTime"] = None,
@@ -836,8 +836,8 @@ class AsyncSupportClient:
 
     async def iter_describe_communications(
         self,
-        case_id: "capo_support.types.case_id.CaseId",
         *,
+        case_id: "capo_support.types.case_id.CaseId",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         before_time: Optional["capo_support.types.before_time.BeforeTime"] = None,
         after_time: Optional["capo_support.types.after_time.AfterTime"] = None,
@@ -850,8 +850,8 @@ class AsyncSupportClient:
         _token = next_token
         while True:
             _response = await self.describe_communications(
-                case_id=case_id,
                 config_overrides=config_overrides,
+                case_id=case_id,
                 before_time=before_time,
                 after_time=after_time,
                 next_token=_token,
@@ -868,11 +868,11 @@ class AsyncSupportClient:
 
     async def describe_create_case_options(
         self,
+        *,
         issue_type: "capo_support.types.issue_type.IssueType",
         service_code: "capo_support.types.service_code2.ServiceCode2",
         language: "capo_support.types.language.Language",
         category_code: "capo_support.types.category_code.CategoryCode",
-        *,
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         dry_run: Optional[
             "capo_support.types.nullable_boolean_type.NullableBooleanType"
@@ -1043,10 +1043,10 @@ class AsyncSupportClient:
 
     async def describe_supported_languages(
         self,
+        *,
         issue_type: "capo_support.types.validated_issue_type_string.ValidatedIssueTypeString",
         service_code: "capo_support.types.validated_service_code.ValidatedServiceCode",
         category_code: "capo_support.types.validated_category_code.ValidatedCategoryCode",
-        *,
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         dry_run: Optional[
             "capo_support.types.nullable_boolean_type.NullableBooleanType"
@@ -1103,8 +1103,8 @@ class AsyncSupportClient:
 
     async def describe_trusted_advisor_check_refresh_statuses(
         self,
-        check_ids: "capo_support.types.string_list.StringList",
         *,
+        check_ids: "capo_support.types.string_list.StringList",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
     ) -> "capo_support.types.describe_trusted_advisor_check_refresh_statuses_response.DescribeTrustedAdvisorCheckRefreshStatusesResponse":
         """<p>Returns the refresh status of the Trusted Advisor checks that have the specified check IDs. You can get the check IDs by calling the <a>DescribeTrustedAdvisorChecks</a> operation.</p> <p>Some checks are refreshed automatically, and you can't return their refresh statuses by using the <code>DescribeTrustedAdvisorCheckRefreshStatuses</code> operation. If you call this operation for these checks, you might see an <code>InvalidParameterValue</code> error.</p> <note> <ul> <li> <p>You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.</p> </li> <li> <p>If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the <code>SubscriptionRequiredException</code> error message appears. For information about changing your support plan, see <a href="http://aws.amazon.com/premiumsupport/">Amazon Web Services Support</a>.</p> </li> </ul> </note> <p>To call the Trusted Advisor operations in the Amazon Web Services Support API, you must use the US East (N. Virginia) endpoint. Currently, the US West (Oregon) and Europe (Ireland) endpoints don't support the Trusted Advisor operations. For more information, see <a href="https://docs.aws.amazon.com/awssupport/latest/user/about-support-api.html#endpoint">About the Amazon Web Services Support API</a> in the <i>Amazon Web Services Support User Guide</i>.</p>
@@ -1151,8 +1151,8 @@ class AsyncSupportClient:
 
     async def describe_trusted_advisor_check_result(
         self,
-        check_id: "capo_support.types.string.String",
         *,
+        check_id: "capo_support.types.string.String",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         language: Optional["capo_support.types.string.String"] = None,
     ) -> "capo_support.types.describe_trusted_advisor_check_result_response.DescribeTrustedAdvisorCheckResultResponse":
@@ -1202,8 +1202,8 @@ class AsyncSupportClient:
 
     async def describe_trusted_advisor_checks(
         self,
-        language: "capo_support.types.string.String",
         *,
+        language: "capo_support.types.string.String",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
     ) -> "capo_support.types.describe_trusted_advisor_checks_response.DescribeTrustedAdvisorChecksResponse":
         """<p>Returns information about all available Trusted Advisor checks, including the name, ID, category, description, and metadata. You must specify a language code.</p> <p>The response contains a <a>TrustedAdvisorCheckDescription</a> object for each check. You must set the Amazon Web Services Region to us-east-1.</p> <note> <ul> <li> <p>You must have a Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. </p> </li> <li> <p>If you call the Amazon Web Services Support API from an account that doesn't have a Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the <code>SubscriptionRequiredException</code> error message appears. For information about changing your support plan, see <a href="http://aws.amazon.com/premiumsupport/">Amazon Web Services Support</a>.</p> </li> <li> <p>The names and descriptions for Trusted Advisor checks are subject to change. We recommend that you specify the check ID in your code to uniquely identify a check.</p> </li> </ul> </note> <p>To call the Trusted Advisor operations in the Amazon Web Services Support API, you must use the US East (N. Virginia) endpoint. Currently, the US West (Oregon) and Europe (Ireland) endpoints don't support the Trusted Advisor operations. For more information, see <a href="https://docs.aws.amazon.com/awssupport/latest/user/about-support-api.html#endpoint">About the Amazon Web Services Support API</a> in the <i>Amazon Web Services Support User Guide</i>.</p>
@@ -1249,8 +1249,8 @@ class AsyncSupportClient:
 
     async def describe_trusted_advisor_check_summaries(
         self,
-        check_ids: "capo_support.types.string_list.StringList",
         *,
+        check_ids: "capo_support.types.string_list.StringList",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
     ) -> "capo_support.types.describe_trusted_advisor_check_summaries_response.DescribeTrustedAdvisorCheckSummariesResponse":
         """<p>Returns the results for the Trusted Advisor check summaries for the check IDs that you specified. You can get the check IDs by calling the <a>DescribeTrustedAdvisorChecks</a> operation.</p> <p>The response contains an array of <a>TrustedAdvisorCheckSummary</a> objects.</p> <note> <ul> <li> <p>You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.</p> </li> <li> <p>If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the <code>SubscriptionRequiredException</code> error message appears. For information about changing your support plan, see <a href="http://aws.amazon.com/premiumsupport/">Amazon Web Services Support</a>.</p> </li> </ul> </note> <p>To call the Trusted Advisor operations in the Amazon Web Services Support API, you must use the US East (N. Virginia) endpoint. Currently, the US West (Oregon) and Europe (Ireland) endpoints don't support the Trusted Advisor operations. For more information, see <a href="https://docs.aws.amazon.com/awssupport/latest/user/about-support-api.html#endpoint">About the Amazon Web Services Support API</a> in the <i>Amazon Web Services Support User Guide</i>.</p> <p> <b>Understanding the Trusted Advisor Resources processed value</b> </p> <p>The <b>Resources processed</b> value, <code>resourcesProcessed</code>, usually shows both flagged resources (those with warnings or errors) and resources in good standing (ok status resources). However, some checks report flagged resources only. To understand what a specific check reports, review the detailed check information in the <a href="https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html">Trusted Advisor check reference</a>. If you see a <b>Green</b> criterion listed in the <b>Alert criteria</b>, then the check reports all resources. If there's no <b>Green</b> criterion listed in the <b>Alert criteria</b>, then the check reports only flagged resources. For example, the <a href="https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html#amazon-ec2-reserved-instances-optimization">Amazon EC2 Reserved Instance optimization check (cX3c2R1chu)</a> doesn't list a <b>Green</b> criterion in the <b>Alert criteria</b>. So, this check only reports flagged resources.</p>
@@ -1296,8 +1296,8 @@ class AsyncSupportClient:
 
     async def get_attachment_download_link(
         self,
-        attachment_id: "capo_support.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_support.types.attachment_id.AttachmentId",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         dry_run: Optional[
             "capo_support.types.nullable_boolean_type.NullableBooleanType"
@@ -1350,8 +1350,8 @@ class AsyncSupportClient:
 
     async def get_attachment_upload_links(
         self,
-        file_name: "capo_support.types.file_name.FileName",
         *,
+        file_name: "capo_support.types.file_name.FileName",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
         file_size_bytes: Optional["capo_support.types.file_size.FileSize"] = None,
         upload_id: Optional["capo_support.types.upload_id.UploadId"] = None,
@@ -1416,8 +1416,8 @@ class AsyncSupportClient:
 
     async def refresh_trusted_advisor_check(
         self,
-        check_id: "capo_support.types.string.String",
         *,
+        check_id: "capo_support.types.string.String",
         config_overrides: Optional[AsyncSupportClientConfig] = None,
     ) -> "capo_support.types.refresh_trusted_advisor_check_response.RefreshTrustedAdvisorCheckResponse":
         """<p>Refreshes the Trusted Advisor check that you specify using the check ID. You can get the check IDs by calling the <a>DescribeTrustedAdvisorChecks</a> operation.</p> <p>Some checks are refreshed automatically. If you call the <code>RefreshTrustedAdvisorCheck</code> operation to refresh them, you might see the <code>InvalidParameterValue</code> error.</p> <p>The response contains a <a>TrustedAdvisorCheckRefreshStatus</a> object.</p> <note> <ul> <li> <p>You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan to use the Amazon Web Services Support API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Amazon Web Services Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.</p> </li> <li> <p>If you call the Amazon Web Services Support API from an account that doesn't have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, the <code>SubscriptionRequiredException</code> error message appears. For information about changing your support plan, see <a href="http://aws.amazon.com/premiumsupport/">Amazon Web Services Support</a>.</p> </li> </ul> </note> <p>To call the Trusted Advisor operations in the Amazon Web Services Support API, you must use the US East (N. Virginia) endpoint. Currently, the US West (Oregon) and Europe (Ireland) endpoints don't support the Trusted Advisor operations. For more information, see <a href="https://docs.aws.amazon.com/awssupport/latest/user/about-support-api.html#endpoint">About the Amazon Web Services Support API</a> in the <i>Amazon Web Services Support User Guide</i>.</p>

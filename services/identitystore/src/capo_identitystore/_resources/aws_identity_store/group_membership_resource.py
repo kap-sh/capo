@@ -50,10 +50,10 @@ class GroupMembershipResource:
 
     def create(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         group_id: "capo_identitystore.types.resource_id.ResourceId",
         member_id: "capo_identitystore.types.member_id.MemberId",
-        *,
         config_overrides: Optional[identitystoreClientConfig] = None,
     ) -> "capo_identitystore.types.create_group_membership_response.CreateGroupMembershipResponse":
         """<p>Creates a relationship between a member and a group. The following identifiers must be specified: <code>GroupId</code>, <code>IdentityStoreId</code>, and <code>MemberId</code>.</p>
@@ -107,9 +107,9 @@ class GroupMembershipResource:
 
     def read(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         membership_id: "capo_identitystore.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[identitystoreClientConfig] = None,
     ) -> "capo_identitystore.types.describe_group_membership_response.DescribeGroupMembershipResponse":
         """<p>Retrieves membership metadata and attributes from <code>MembershipId</code> in an identity store.</p> <note> <p>If you have access to a member account, you can use this API operation from the member account. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html#limiting-access-from-member-accounts">Limiting access to the identity store from member accounts</a> in the <i> IAM Identity Center User Guide</i>.</p> </note>
@@ -159,9 +159,9 @@ class GroupMembershipResource:
 
     def delete(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         membership_id: "capo_identitystore.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[identitystoreClientConfig] = None,
     ) -> "capo_identitystore.types.delete_group_membership_response.DeleteGroupMembershipResponse":
         """<p>Delete a membership within a group given <code>MembershipId</code>.</p>
@@ -212,9 +212,9 @@ class GroupMembershipResource:
 
     def list(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         group_id: "capo_identitystore.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[identitystoreClientConfig] = None,
         max_results: Optional["capo_identitystore.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_identitystore.types.next_token.NextToken"] = None,
@@ -272,10 +272,10 @@ class GroupMembershipResource:
 
     def get_group_membership_id(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         group_id: "capo_identitystore.types.resource_id.ResourceId",
         member_id: "capo_identitystore.types.member_id.MemberId",
-        *,
         config_overrides: Optional[identitystoreClientConfig] = None,
     ) -> "capo_identitystore.types.get_group_membership_id_response.GetGroupMembershipIdResponse":
         """<p>Retrieves the <code>MembershipId</code> in an identity store.</p> <note> <p>If you have access to a member account, you can use this API operation from the member account. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html#limiting-access-from-member-accounts">Limiting access to the identity store from member accounts</a> in the <i> IAM Identity Center User Guide</i>.</p> </note>
@@ -327,10 +327,10 @@ class GroupMembershipResource:
 
     def is_member_in_groups(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         member_id: "capo_identitystore.types.member_id.MemberId",
         group_ids: "capo_identitystore.types.group_ids.GroupIds",
-        *,
         config_overrides: Optional[identitystoreClientConfig] = None,
     ) -> (
         "capo_identitystore.types.is_member_in_groups_response.IsMemberInGroupsResponse"
@@ -384,9 +384,9 @@ class GroupMembershipResource:
 
     def list_group_memberships_for_member(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         member_id: "capo_identitystore.types.member_id.MemberId",
-        *,
         config_overrides: Optional[identitystoreClientConfig] = None,
         max_results: Optional["capo_identitystore.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_identitystore.types.next_token.NextToken"] = None,
@@ -449,10 +449,10 @@ class AsyncGroupMembershipResource:
 
     async def create(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         group_id: "capo_identitystore.types.resource_id.ResourceId",
         member_id: "capo_identitystore.types.member_id.MemberId",
-        *,
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
     ) -> "capo_identitystore.types.create_group_membership_response.CreateGroupMembershipResponse":
         """<p>Creates a relationship between a member and a group. The following identifiers must be specified: <code>GroupId</code>, <code>IdentityStoreId</code>, and <code>MemberId</code>.</p>
@@ -507,9 +507,9 @@ class AsyncGroupMembershipResource:
 
     async def read(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         membership_id: "capo_identitystore.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
     ) -> "capo_identitystore.types.describe_group_membership_response.DescribeGroupMembershipResponse":
         """<p>Retrieves membership metadata and attributes from <code>MembershipId</code> in an identity store.</p> <note> <p>If you have access to a member account, you can use this API operation from the member account. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html#limiting-access-from-member-accounts">Limiting access to the identity store from member accounts</a> in the <i> IAM Identity Center User Guide</i>.</p> </note>
@@ -560,9 +560,9 @@ class AsyncGroupMembershipResource:
 
     async def delete(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         membership_id: "capo_identitystore.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
     ) -> "capo_identitystore.types.delete_group_membership_response.DeleteGroupMembershipResponse":
         """<p>Delete a membership within a group given <code>MembershipId</code>.</p>
@@ -614,9 +614,9 @@ class AsyncGroupMembershipResource:
 
     async def list(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         group_id: "capo_identitystore.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
         max_results: Optional["capo_identitystore.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_identitystore.types.next_token.NextToken"] = None,
@@ -675,10 +675,10 @@ class AsyncGroupMembershipResource:
 
     async def get_group_membership_id(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         group_id: "capo_identitystore.types.resource_id.ResourceId",
         member_id: "capo_identitystore.types.member_id.MemberId",
-        *,
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
     ) -> "capo_identitystore.types.get_group_membership_id_response.GetGroupMembershipIdResponse":
         """<p>Retrieves the <code>MembershipId</code> in an identity store.</p> <note> <p>If you have access to a member account, you can use this API operation from the member account. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html#limiting-access-from-member-accounts">Limiting access to the identity store from member accounts</a> in the <i> IAM Identity Center User Guide</i>.</p> </note>
@@ -731,10 +731,10 @@ class AsyncGroupMembershipResource:
 
     async def is_member_in_groups(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         member_id: "capo_identitystore.types.member_id.MemberId",
         group_ids: "capo_identitystore.types.group_ids.GroupIds",
-        *,
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
     ) -> (
         "capo_identitystore.types.is_member_in_groups_response.IsMemberInGroupsResponse"
@@ -789,9 +789,9 @@ class AsyncGroupMembershipResource:
 
     async def list_group_memberships_for_member(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         member_id: "capo_identitystore.types.member_id.MemberId",
-        *,
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
         max_results: Optional["capo_identitystore.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_identitystore.types.next_token.NextToken"] = None,

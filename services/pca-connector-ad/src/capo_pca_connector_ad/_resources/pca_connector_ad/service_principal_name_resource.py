@@ -44,9 +44,9 @@ class ServicePrincipalNameResource:
 
     def put(
         self,
+        *,
         directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -102,9 +102,9 @@ class ServicePrincipalNameResource:
 
     def read(
         self,
+        *,
         directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_service_principal_name_response.GetServicePrincipalNameResponse":
         """<p>Lists the service principal name that the connector uses to authenticate with Active Directory.</p>
@@ -154,9 +154,9 @@ class ServicePrincipalNameResource:
 
     def delete(
         self,
+        *,
         directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes the service principal name (SPN) used by a connector to authenticate with your Active Directory.</p>
@@ -204,8 +204,8 @@ class ServicePrincipalNameResource:
 
     def list(
         self,
-        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         *,
+        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_ad.types.max_results.MaxResults"
@@ -268,9 +268,9 @@ class AsyncServicePrincipalNameResource:
 
     async def put(
         self,
+        *,
         directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
-        *,
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -327,9 +327,9 @@ class AsyncServicePrincipalNameResource:
 
     async def read(
         self,
+        *,
         directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
-        *,
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_service_principal_name_response.GetServicePrincipalNameResponse":
         """<p>Lists the service principal name that the connector uses to authenticate with Active Directory.</p>
@@ -380,9 +380,9 @@ class AsyncServicePrincipalNameResource:
 
     async def delete(
         self,
+        *,
         directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
-        *,
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes the service principal name (SPN) used by a connector to authenticate with your Active Directory.</p>
@@ -431,8 +431,8 @@ class AsyncServicePrincipalNameResource:
 
     async def list(
         self,
-        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         *,
+        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_ad.types.max_results.MaxResults"

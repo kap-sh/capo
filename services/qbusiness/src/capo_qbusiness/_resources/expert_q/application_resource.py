@@ -61,8 +61,8 @@ class ApplicationResource:
 
     def create(
         self,
-        display_name: "capo_qbusiness.types.application_name.ApplicationName",
         *,
+        display_name: "capo_qbusiness.types.application_name.ApplicationName",
         config_overrides: Optional[QBusinessClientConfig] = None,
         role_arn: Optional["capo_qbusiness.types.role_arn.RoleArn"] = None,
         identity_type: Optional[
@@ -193,8 +193,8 @@ class ApplicationResource:
 
     def read(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[QBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_application_response.GetApplicationResponse":
         """<p>Gets information about an existing Amazon Q Business application.</p>
@@ -252,8 +252,8 @@ class ApplicationResource:
 
     def update(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[QBusinessClientConfig] = None,
         identity_center_instance_arn: Optional[
             "capo_qbusiness.types.instance_arn.InstanceArn"
@@ -346,8 +346,8 @@ class ApplicationResource:
 
     def delete(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[QBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes an Amazon Q Business application.</p>
@@ -455,8 +455,8 @@ class AsyncApplicationResource:
 
     async def create(
         self,
-        display_name: "capo_qbusiness.types.application_name.ApplicationName",
         *,
+        display_name: "capo_qbusiness.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         role_arn: Optional["capo_qbusiness.types.role_arn.RoleArn"] = None,
         identity_type: Optional[
@@ -588,8 +588,8 @@ class AsyncApplicationResource:
 
     async def read(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_application_response.GetApplicationResponse":
         """<p>Gets information about an existing Amazon Q Business application.</p>
@@ -648,8 +648,8 @@ class AsyncApplicationResource:
 
     async def update(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         identity_center_instance_arn: Optional[
             "capo_qbusiness.types.instance_arn.InstanceArn"
@@ -743,8 +743,8 @@ class AsyncApplicationResource:
 
     async def delete(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes an Amazon Q Business application.</p>

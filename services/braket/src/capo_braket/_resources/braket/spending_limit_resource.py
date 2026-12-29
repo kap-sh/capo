@@ -44,9 +44,9 @@ class SpendingLimitResource:
 
     def create(
         self,
+        *,
         device_arn: "capo_braket.types.device_arn.DeviceArn",
         spending_limit: str,
-        *,
         config_overrides: Optional[BraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
         time_period: Optional["capo_braket.types.time_period.TimePeriod"] = None,
@@ -109,8 +109,8 @@ class SpendingLimitResource:
 
     def update(
         self,
-        spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
         *,
+        spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
         config_overrides: Optional[BraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
         spending_limit: Optional[str] = None,
@@ -171,8 +171,8 @@ class SpendingLimitResource:
 
     def delete(
         self,
-        spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
         *,
+        spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
         config_overrides: Optional[BraketClientConfig] = None,
     ) -> "capo_braket.types.delete_spending_limit_response.DeleteSpendingLimitResponse":
         """<p>Deletes an existing spending limit. This operation permanently removes the spending limit and cannot be undone. After deletion, the associated device becomes unrestricted for spending.</p>
@@ -285,9 +285,9 @@ class AsyncSpendingLimitResource:
 
     async def create(
         self,
+        *,
         device_arn: "capo_braket.types.device_arn.DeviceArn",
         spending_limit: str,
-        *,
         config_overrides: Optional[AsyncBraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
         time_period: Optional["capo_braket.types.time_period.TimePeriod"] = None,
@@ -351,8 +351,8 @@ class AsyncSpendingLimitResource:
 
     async def update(
         self,
-        spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
         *,
+        spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
         config_overrides: Optional[AsyncBraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
         spending_limit: Optional[str] = None,
@@ -414,8 +414,8 @@ class AsyncSpendingLimitResource:
 
     async def delete(
         self,
-        spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
         *,
+        spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
         config_overrides: Optional[AsyncBraketClientConfig] = None,
     ) -> "capo_braket.types.delete_spending_limit_response.DeleteSpendingLimitResponse":
         """<p>Deletes an existing spending limit. This operation permanently removes the spending limit and cannot be undone. After deletion, the associated device becomes unrestricted for spending.</p>

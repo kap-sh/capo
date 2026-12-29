@@ -508,11 +508,11 @@ class AsyncLexModelsV2Client:
 
     async def batch_create_custom_vocabulary_item(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         custom_vocabulary_item_list: "capo_lex_models_v2.types.create_custom_vocabulary_items_list.CreateCustomVocabularyItemsList",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.batch_create_custom_vocabulary_item_response.BatchCreateCustomVocabularyItemResponse":
         """<p>Create a batch of custom vocabulary items for a given bot locale's custom vocabulary.</p>
@@ -567,11 +567,11 @@ class AsyncLexModelsV2Client:
 
     async def batch_delete_custom_vocabulary_item(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         custom_vocabulary_item_list: "capo_lex_models_v2.types.delete_custom_vocabulary_items_list.DeleteCustomVocabularyItemsList",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.batch_delete_custom_vocabulary_item_response.BatchDeleteCustomVocabularyItemResponse":
         """<p>Delete a batch of custom vocabulary items for a given bot locale's custom vocabulary.</p>
@@ -626,11 +626,11 @@ class AsyncLexModelsV2Client:
 
     async def batch_update_custom_vocabulary_item(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         custom_vocabulary_item_list: "capo_lex_models_v2.types.update_custom_vocabulary_items_list.UpdateCustomVocabularyItemsList",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.batch_update_custom_vocabulary_item_response.BatchUpdateCustomVocabularyItemResponse":
         """<p>Update a batch of custom vocabulary items for a given bot locale's custom vocabulary.</p>
@@ -685,10 +685,10 @@ class AsyncLexModelsV2Client:
 
     async def build_bot_locale(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.build_bot_locale_response.BuildBotLocaleResponse":
         """<p>Builds a bot, its intents, and its slot types into a specific locale. A bot can be built into multiple locales. At runtime the locale is used to choose a specific build of the bot.</p>
@@ -742,11 +742,11 @@ class AsyncLexModelsV2Client:
 
     async def create_bot(
         self,
+        *,
         bot_name: "capo_lex_models_v2.types.name.Name",
         role_arn: "capo_lex_models_v2.types.role_arn.RoleArn",
         data_privacy: "capo_lex_models_v2.types.data_privacy.DataPrivacy",
         idle_session_ttl_in_seconds: "capo_lex_models_v2.types.session_ttl.SessionTTL",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"
@@ -830,9 +830,9 @@ class AsyncLexModelsV2Client:
 
     async def create_bot_alias(
         self,
+        *,
         bot_alias_name: "capo_lex_models_v2.types.name.Name",
         bot_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"
@@ -917,11 +917,11 @@ class AsyncLexModelsV2Client:
 
     async def create_bot_locale(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         nlu_intent_confidence_threshold: "capo_lex_models_v2.types.confidence_threshold.ConfidenceThreshold",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"
@@ -1024,9 +1024,9 @@ class AsyncLexModelsV2Client:
 
     async def create_bot_replica(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         replica_region: "capo_lex_models_v2.types.replica_region.ReplicaRegion",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> (
         "capo_lex_models_v2.types.create_bot_replica_response.CreateBotReplicaResponse"
@@ -1080,9 +1080,9 @@ class AsyncLexModelsV2Client:
 
     async def create_bot_version(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version_locale_specification: "capo_lex_models_v2.types.bot_version_locale_specification.BotVersionLocaleSpecification",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"
@@ -1142,9 +1142,9 @@ class AsyncLexModelsV2Client:
 
     async def create_export(
         self,
+        *,
         resource_specification: "capo_lex_models_v2.types.export_resource_specification.ExportResourceSpecification",
         file_format: "capo_lex_models_v2.types.import_export_file_format.ImportExportFileFormat",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         file_password: Optional[
             "capo_lex_models_v2.types.import_export_file_password.ImportExportFilePassword"
@@ -1212,11 +1212,11 @@ class AsyncLexModelsV2Client:
 
     async def create_intent(
         self,
+        *,
         intent_name: "capo_lex_models_v2.types.name.Name",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         intent_display_name: Optional[
             "capo_lex_models_v2.types.display_name.DisplayName"
@@ -1358,9 +1358,9 @@ class AsyncLexModelsV2Client:
 
     async def create_resource_policy(
         self,
+        *,
         resource_arn: "capo_lex_models_v2.types.amazon_resource_name.AmazonResourceName",
         policy: "capo_lex_models_v2.types.policy.Policy",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.create_resource_policy_response.CreateResourcePolicyResponse":
         """<p>Creates a new resource policy with the specified policy statements.</p>
@@ -1412,12 +1412,12 @@ class AsyncLexModelsV2Client:
 
     async def create_resource_policy_statement(
         self,
+        *,
         resource_arn: "capo_lex_models_v2.types.amazon_resource_name.AmazonResourceName",
         statement_id: "capo_lex_models_v2.types.name.Name",
         effect: "capo_lex_models_v2.types.effect.Effect",
         principal: "capo_lex_models_v2.types.principal_list.PrincipalList",
         action: "capo_lex_models_v2.types.operation_list.OperationList",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         condition: Optional[
             "capo_lex_models_v2.types.condition_map.ConditionMap"
@@ -1488,13 +1488,13 @@ class AsyncLexModelsV2Client:
 
     async def create_slot(
         self,
+        *,
         slot_name: "capo_lex_models_v2.types.name.Name",
         value_elicitation_setting: "capo_lex_models_v2.types.slot_value_elicitation_setting.SlotValueElicitationSetting",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         intent_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"
@@ -1584,11 +1584,11 @@ class AsyncLexModelsV2Client:
 
     async def create_slot_type(
         self,
+        *,
         slot_type_name: "capo_lex_models_v2.types.name.Name",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"
@@ -1680,9 +1680,9 @@ class AsyncLexModelsV2Client:
 
     async def create_test_set_discrepancy_report(
         self,
+        *,
         test_set_id: "capo_lex_models_v2.types.id.Id",
         target: "capo_lex_models_v2.types.test_set_discrepancy_report_resource_target.TestSetDiscrepancyReportResourceTarget",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.create_test_set_discrepancy_report_response.CreateTestSetDiscrepancyReportResponse":
         """<p>Create a report that describes the differences between the bot and the test set.</p>
@@ -1776,8 +1776,8 @@ class AsyncLexModelsV2Client:
 
     async def delete_bot(
         self,
-        bot_id: "capo_lex_models_v2.types.id.Id",
         *,
+        bot_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         skip_resource_in_use_check: Optional[
             "capo_lex_models_v2.types.skip_resource_in_use_check.SkipResourceInUseCheck"
@@ -1833,9 +1833,9 @@ class AsyncLexModelsV2Client:
 
     async def delete_bot_alias(
         self,
+        *,
         bot_alias_id: "capo_lex_models_v2.types.bot_alias_id.BotAliasId",
         bot_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         skip_resource_in_use_check: Optional[
             "capo_lex_models_v2.types.skip_resource_in_use_check.SkipResourceInUseCheck"
@@ -1893,9 +1893,9 @@ class AsyncLexModelsV2Client:
 
     async def delete_bot_analyzer_recommendation(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_analyzer_request_id: "capo_lex_models_v2.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.delete_bot_analyzer_recommendation_response.DeleteBotAnalyzerRecommendationResponse":
         """<p>Permanently deletes the recommendations and analysis results for a specific bot analysis request. This operation is provided for GDPR compliance and cannot be undone.</p> <p>After deletion, the analysis results cannot be retrieved. The analysis request ID will still appear in the history list, but attempting to describe the recommendations will return a <code>ResourceNotFoundException</code>.</p>
@@ -1945,10 +1945,10 @@ class AsyncLexModelsV2Client:
 
     async def delete_bot_locale(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.delete_bot_locale_response.DeleteBotLocaleResponse":
         """<p>Removes a locale from a bot.</p> <p>When you delete a locale, all intents, slots, and slot types defined for the locale are also deleted.</p>
@@ -2002,9 +2002,9 @@ class AsyncLexModelsV2Client:
 
     async def delete_bot_replica(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         replica_region: "capo_lex_models_v2.types.replica_region.ReplicaRegion",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> (
         "capo_lex_models_v2.types.delete_bot_replica_response.DeleteBotReplicaResponse"
@@ -2058,9 +2058,9 @@ class AsyncLexModelsV2Client:
 
     async def delete_bot_version(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.numerical_bot_version.NumericalBotVersion",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         skip_resource_in_use_check: Optional[
             "capo_lex_models_v2.types.skip_resource_in_use_check.SkipResourceInUseCheck"
@@ -2120,10 +2120,10 @@ class AsyncLexModelsV2Client:
 
     async def delete_custom_vocabulary(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.delete_custom_vocabulary_response.DeleteCustomVocabularyResponse":
         """<p>Removes a custom vocabulary from the specified locale in the specified bot.</p>
@@ -2177,8 +2177,8 @@ class AsyncLexModelsV2Client:
 
     async def delete_export(
         self,
-        export_id: "capo_lex_models_v2.types.id.Id",
         *,
+        export_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.delete_export_response.DeleteExportResponse":
         """<p>Removes a previous export and the associated files stored in an S3 bucket.</p>
@@ -2227,8 +2227,8 @@ class AsyncLexModelsV2Client:
 
     async def delete_import(
         self,
-        import_id: "capo_lex_models_v2.types.id.Id",
         *,
+        import_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.delete_import_response.DeleteImportResponse":
         """<p>Removes a previous import and the associated file stored in an S3 bucket.</p>
@@ -2277,11 +2277,11 @@ class AsyncLexModelsV2Client:
 
     async def delete_intent(
         self,
+        *,
         intent_id: "capo_lex_models_v2.types.id.Id",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> None:
         """<p>Removes the specified intent.</p> <p>Deleting an intent also deletes the slots associated with the intent.</p>
@@ -2335,8 +2335,8 @@ class AsyncLexModelsV2Client:
 
     async def delete_resource_policy(
         self,
-        resource_arn: "capo_lex_models_v2.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_lex_models_v2.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         expected_revision_id: Optional[
             "capo_lex_models_v2.types.revision_id.RevisionId"
@@ -2390,9 +2390,9 @@ class AsyncLexModelsV2Client:
 
     async def delete_resource_policy_statement(
         self,
+        *,
         resource_arn: "capo_lex_models_v2.types.amazon_resource_name.AmazonResourceName",
         statement_id: "capo_lex_models_v2.types.name.Name",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         expected_revision_id: Optional[
             "capo_lex_models_v2.types.revision_id.RevisionId"
@@ -2448,12 +2448,12 @@ class AsyncLexModelsV2Client:
 
     async def delete_slot(
         self,
+        *,
         slot_id: "capo_lex_models_v2.types.id.Id",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         intent_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified slot from an intent.</p>
@@ -2509,11 +2509,11 @@ class AsyncLexModelsV2Client:
 
     async def delete_slot_type(
         self,
+        *,
         slot_type_id: "capo_lex_models_v2.types.id.Id",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         skip_resource_in_use_check: Optional[
             "capo_lex_models_v2.types.skip_resource_in_use_check.SkipResourceInUseCheck"
@@ -2573,8 +2573,8 @@ class AsyncLexModelsV2Client:
 
     async def delete_test_set(
         self,
-        test_set_id: "capo_lex_models_v2.types.id.Id",
         *,
+        test_set_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> None:
         """<p>The action to delete the selected test set.</p>
@@ -2622,8 +2622,8 @@ class AsyncLexModelsV2Client:
 
     async def delete_utterances(
         self,
-        bot_id: "capo_lex_models_v2.types.id.Id",
         *,
+        bot_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         locale_id: Optional["capo_lex_models_v2.types.locale_id.LocaleId"] = None,
         session_id: Optional["capo_lex_models_v2.types.session_id.SessionId"] = None,
@@ -2678,8 +2678,8 @@ class AsyncLexModelsV2Client:
 
     async def describe_bot(
         self,
-        bot_id: "capo_lex_models_v2.types.id.Id",
         *,
+        bot_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_bot_response.DescribeBotResponse":
         """<p>Provides metadata information about a bot. </p>
@@ -2728,8 +2728,8 @@ class AsyncLexModelsV2Client:
 
     async def wait_until_bot_available(
         self,
-        bot_id: "capo_lex_models_v2.types.id.Id",
         *,
+        bot_id: "capo_lex_models_v2.types.id.Id",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -2738,10 +2738,10 @@ class AsyncLexModelsV2Client:
         """Wait until a bot is available
 
         Args:
-            bot_id (str): <p>The unique identifier of the bot to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            bot_id (str): <p>The unique identifier of the bot to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2750,7 +2750,7 @@ class AsyncLexModelsV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_bot(  # noqa: F841
-                    bot_id=bot_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, bot_id=bot_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -2794,9 +2794,9 @@ class AsyncLexModelsV2Client:
 
     async def describe_bot_alias(
         self,
+        *,
         bot_alias_id: "capo_lex_models_v2.types.bot_alias_id.BotAliasId",
         bot_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> (
         "capo_lex_models_v2.types.describe_bot_alias_response.DescribeBotAliasResponse"
@@ -2849,9 +2849,9 @@ class AsyncLexModelsV2Client:
 
     async def wait_until_bot_alias_available(
         self,
+        *,
         bot_alias_id: "capo_lex_models_v2.types.bot_alias_id.BotAliasId",
         bot_id: "capo_lex_models_v2.types.id.Id",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -2862,11 +2862,11 @@ class AsyncLexModelsV2Client:
         """Wait until a bot alias is available
 
         Args:
-            bot_alias_id (str): <p>The identifier of the bot alias to describe.</p>
-            bot_id (str): <p>The identifier of the bot associated with the bot alias to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            bot_alias_id (str): <p>The identifier of the bot alias to describe.</p>
+            bot_id (str): <p>The identifier of the bot associated with the bot alias to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2875,9 +2875,9 @@ class AsyncLexModelsV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_bot_alias(  # noqa: F841
+                    config_overrides=config_overrides,
                     bot_alias_id=bot_alias_id,
                     bot_id=bot_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2918,9 +2918,9 @@ class AsyncLexModelsV2Client:
 
     async def describe_bot_analyzer_recommendation(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_analyzer_request_id: "capo_lex_models_v2.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
@@ -2978,9 +2978,9 @@ class AsyncLexModelsV2Client:
 
     async def iter_describe_bot_analyzer_recommendation(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_analyzer_request_id: "capo_lex_models_v2.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
@@ -2988,9 +2988,9 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.describe_bot_analyzer_recommendation(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 bot_analyzer_request_id=bot_analyzer_request_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3004,10 +3004,10 @@ class AsyncLexModelsV2Client:
 
     async def describe_bot_locale(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_bot_locale_response.DescribeBotLocaleResponse":
         """<p>Describes the settings that a bot has for a specific locale. </p>
@@ -3060,10 +3060,10 @@ class AsyncLexModelsV2Client:
 
     async def wait_until_bot_locale_built(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -3072,12 +3072,12 @@ class AsyncLexModelsV2Client:
         """Wait until a bot locale is built
 
         Args:
-            bot_id (str): <p>The identifier of the bot associated with the locale.</p>
-            bot_version (str): <p>The version of the bot associated with the locale.</p>
-            locale_id (str): <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            bot_id (str): <p>The identifier of the bot associated with the locale.</p>
+            bot_version (str): <p>The version of the bot associated with the locale.</p>
+            locale_id (str): <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3086,10 +3086,10 @@ class AsyncLexModelsV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_bot_locale(  # noqa: F841
+                    config_overrides=config_overrides,
                     bot_id=bot_id,
                     bot_version=bot_version,
                     locale_id=locale_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3139,10 +3139,10 @@ class AsyncLexModelsV2Client:
 
     async def wait_until_bot_locale_created(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -3151,12 +3151,12 @@ class AsyncLexModelsV2Client:
         """Wait unit a bot locale is created
 
         Args:
-            bot_id (str): <p>The identifier of the bot associated with the locale.</p>
-            bot_version (str): <p>The version of the bot associated with the locale.</p>
-            locale_id (str): <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            bot_id (str): <p>The identifier of the bot associated with the locale.</p>
+            bot_version (str): <p>The version of the bot associated with the locale.</p>
+            locale_id (str): <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3165,10 +3165,10 @@ class AsyncLexModelsV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_bot_locale(  # noqa: F841
+                    config_overrides=config_overrides,
                     bot_id=bot_id,
                     bot_version=bot_version,
                     locale_id=locale_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3221,10 +3221,10 @@ class AsyncLexModelsV2Client:
 
     async def wait_until_bot_locale_express_testing_available(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -3233,12 +3233,12 @@ class AsyncLexModelsV2Client:
         """Wait until a bot locale build is ready for express testing
 
         Args:
-            bot_id (str): <p>The identifier of the bot associated with the locale.</p>
-            bot_version (str): <p>The version of the bot associated with the locale.</p>
-            locale_id (str): <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            bot_id (str): <p>The identifier of the bot associated with the locale.</p>
+            bot_version (str): <p>The version of the bot associated with the locale.</p>
+            locale_id (str): <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3247,10 +3247,10 @@ class AsyncLexModelsV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_bot_locale(  # noqa: F841
+                    config_overrides=config_overrides,
                     bot_id=bot_id,
                     bot_version=bot_version,
                     locale_id=locale_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3308,11 +3308,11 @@ class AsyncLexModelsV2Client:
 
     async def describe_bot_recommendation(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         bot_recommendation_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_bot_recommendation_response.DescribeBotRecommendationResponse":
         """<p>Provides metadata information about a bot recommendation. This information will enable you to get a description on the request inputs, to download associated transcripts after processing is complete, and to download intents and slot-types generated by the bot recommendation.</p>
@@ -3376,9 +3376,9 @@ class AsyncLexModelsV2Client:
 
     async def describe_bot_replica(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         replica_region: "capo_lex_models_v2.types.replica_region.ReplicaRegion",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_bot_replica_response.DescribeBotReplicaResponse":
         """<p>Monitors the bot replication status through the UI console.</p>
@@ -3429,11 +3429,11 @@ class AsyncLexModelsV2Client:
 
     async def describe_bot_resource_generation(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         generation_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_bot_resource_generation_response.DescribeBotResourceGenerationResponse":
         """<p>Returns information about a request to generate a bot through natural language description, made through the <code>StartBotResource</code> API. Use the <code>generatedBotLocaleUrl</code> to retrieve the Amazon S3 object containing the bot locale configuration. You can then modify and import this configuration.</p>
@@ -3487,9 +3487,9 @@ class AsyncLexModelsV2Client:
 
     async def describe_bot_version(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.numerical_bot_version.NumericalBotVersion",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_bot_version_response.DescribeBotVersionResponse":
         """<p>Provides metadata about a version of a bot.</p>
@@ -3540,9 +3540,9 @@ class AsyncLexModelsV2Client:
 
     async def wait_until_bot_version_available(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.numerical_bot_version.NumericalBotVersion",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -3551,11 +3551,11 @@ class AsyncLexModelsV2Client:
         """Wait until a bot version is available
 
         Args:
-            bot_id (str): <p>The identifier of the bot containing the version to return metadata for.</p>
-            bot_version (str): <p>The version of the bot to return metadata for.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            bot_id (str): <p>The identifier of the bot containing the version to return metadata for.</p>
+            bot_version (str): <p>The version of the bot to return metadata for.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3564,9 +3564,9 @@ class AsyncLexModelsV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_bot_version(  # noqa: F841
+                    config_overrides=config_overrides,
                     bot_id=bot_id,
                     bot_version=bot_version,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3605,10 +3605,10 @@ class AsyncLexModelsV2Client:
 
     async def describe_custom_vocabulary_metadata(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_custom_vocabulary_metadata_response.DescribeCustomVocabularyMetadataResponse":
         """<p>Provides metadata information about a custom vocabulary.</p>
@@ -3661,8 +3661,8 @@ class AsyncLexModelsV2Client:
 
     async def describe_export(
         self,
-        export_id: "capo_lex_models_v2.types.id.Id",
         *,
+        export_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_export_response.DescribeExportResponse":
         """<p>Gets information about a specific export.</p>
@@ -3710,8 +3710,8 @@ class AsyncLexModelsV2Client:
 
     async def wait_until_bot_export_completed(
         self,
-        export_id: "capo_lex_models_v2.types.id.Id",
         *,
+        export_id: "capo_lex_models_v2.types.id.Id",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -3720,10 +3720,10 @@ class AsyncLexModelsV2Client:
         """Wait until a bot has been exported
 
         Args:
-            export_id (str): <p>The unique identifier of the export to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            export_id (str): <p>The unique identifier of the export to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3732,7 +3732,7 @@ class AsyncLexModelsV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_export(  # noqa: F841
-                    export_id=export_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, export_id=export_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -3769,8 +3769,8 @@ class AsyncLexModelsV2Client:
 
     async def describe_import(
         self,
-        import_id: "capo_lex_models_v2.types.id.Id",
         *,
+        import_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_import_response.DescribeImportResponse":
         """<p>Gets information about a specific import.</p>
@@ -3818,8 +3818,8 @@ class AsyncLexModelsV2Client:
 
     async def wait_until_bot_import_completed(
         self,
-        import_id: "capo_lex_models_v2.types.id.Id",
         *,
+        import_id: "capo_lex_models_v2.types.id.Id",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -3828,10 +3828,10 @@ class AsyncLexModelsV2Client:
         """Wait until a bot has been imported
 
         Args:
-            import_id (str): <p>The unique identifier of the import to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            import_id (str): <p>The unique identifier of the import to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3840,7 +3840,7 @@ class AsyncLexModelsV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_import(  # noqa: F841
-                    import_id=import_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, import_id=import_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -3877,11 +3877,11 @@ class AsyncLexModelsV2Client:
 
     async def describe_intent(
         self,
+        *,
         intent_id: "capo_lex_models_v2.types.id.Id",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_intent_response.DescribeIntentResponse":
         """<p>Returns metadata about an intent.</p>
@@ -3936,8 +3936,8 @@ class AsyncLexModelsV2Client:
 
     async def describe_resource_policy(
         self,
-        resource_arn: "capo_lex_models_v2.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_lex_models_v2.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_resource_policy_response.DescribeResourcePolicyResponse":
         """<p>Gets the resource policy and policy revision for a bot or bot alias.</p>
@@ -3984,12 +3984,12 @@ class AsyncLexModelsV2Client:
 
     async def describe_slot(
         self,
+        *,
         slot_id: "capo_lex_models_v2.types.id.Id",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         intent_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_slot_response.DescribeSlotResponse":
         """<p>Gets metadata information about a slot.</p>
@@ -4046,11 +4046,11 @@ class AsyncLexModelsV2Client:
 
     async def describe_slot_type(
         self,
+        *,
         slot_type_id: "capo_lex_models_v2.types.id.Id",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> (
         "capo_lex_models_v2.types.describe_slot_type_response.DescribeSlotTypeResponse"
@@ -4107,8 +4107,8 @@ class AsyncLexModelsV2Client:
 
     async def describe_test_execution(
         self,
-        test_execution_id: "capo_lex_models_v2.types.id.Id",
         *,
+        test_execution_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_test_execution_response.DescribeTestExecutionResponse":
         """<p>Gets metadata information about the test execution.</p>
@@ -4157,8 +4157,8 @@ class AsyncLexModelsV2Client:
 
     async def describe_test_set(
         self,
-        test_set_id: "capo_lex_models_v2.types.id.Id",
         *,
+        test_set_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_test_set_response.DescribeTestSetResponse":
         """<p>Gets metadata information about the test set.</p>
@@ -4207,8 +4207,8 @@ class AsyncLexModelsV2Client:
 
     async def describe_test_set_discrepancy_report(
         self,
-        test_set_discrepancy_report_id: "capo_lex_models_v2.types.id.Id",
         *,
+        test_set_discrepancy_report_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_test_set_discrepancy_report_response.DescribeTestSetDiscrepancyReportResponse":
         """<p>Gets metadata information about the test set discrepancy report.</p>
@@ -4257,8 +4257,8 @@ class AsyncLexModelsV2Client:
 
     async def describe_test_set_generation(
         self,
-        test_set_generation_id: "capo_lex_models_v2.types.id.Id",
         *,
+        test_set_generation_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.describe_test_set_generation_response.DescribeTestSetGenerationResponse":
         """<p>Gets metadata information about the test set generation.</p>
@@ -4307,11 +4307,11 @@ class AsyncLexModelsV2Client:
 
     async def generate_bot_element(
         self,
+        *,
         intent_id: "capo_lex_models_v2.types.id.Id",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.generate_bot_element_response.GenerateBotElementResponse":
         """<p>Generates sample utterances for an intent.</p>
@@ -4368,8 +4368,8 @@ class AsyncLexModelsV2Client:
 
     async def get_test_execution_artifacts_url(
         self,
-        test_execution_id: "capo_lex_models_v2.types.id.Id",
         *,
+        test_execution_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.get_test_execution_artifacts_url_response.GetTestExecutionArtifactsUrlResponse":
         """<p>The pre-signed Amazon S3 URL to download the test execution result artifacts.</p>
@@ -4418,10 +4418,10 @@ class AsyncLexModelsV2Client:
 
     async def list_aggregated_utterances(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         aggregation_duration: "capo_lex_models_v2.types.utterance_aggregation_duration.UtteranceAggregationDuration",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         bot_alias_id: Optional[
             "capo_lex_models_v2.types.bot_alias_id.BotAliasId"
@@ -4503,10 +4503,10 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_aggregated_utterances(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         aggregation_duration: "capo_lex_models_v2.types.utterance_aggregation_duration.UtteranceAggregationDuration",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         bot_alias_id: Optional[
             "capo_lex_models_v2.types.bot_alias_id.BotAliasId"
@@ -4524,12 +4524,12 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_aggregated_utterances(
-                bot_id=bot_id,
-                locale_id=locale_id,
-                aggregation_duration=aggregation_duration,
                 config_overrides=config_overrides,
+                bot_id=bot_id,
                 bot_alias_id=bot_alias_id,
                 bot_version=bot_version,
+                locale_id=locale_id,
+                aggregation_duration=aggregation_duration,
                 sort_by=sort_by,
                 filters=filters,
                 max_results=max_results,
@@ -4543,8 +4543,8 @@ class AsyncLexModelsV2Client:
 
     async def list_bot_aliases(
         self,
-        bot_id: "capo_lex_models_v2.types.id.Id",
         *,
+        bot_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -4600,8 +4600,8 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_bot_aliases(
         self,
-        bot_id: "capo_lex_models_v2.types.id.Id",
         *,
+        bot_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -4609,8 +4609,8 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_bot_aliases(
-                bot_id=bot_id,
                 config_overrides=config_overrides,
+                bot_id=bot_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4622,9 +4622,9 @@ class AsyncLexModelsV2Client:
 
     async def list_bot_alias_replicas(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         replica_region: "capo_lex_models_v2.types.replica_region.ReplicaRegion",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -4682,9 +4682,9 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_bot_alias_replicas(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         replica_region: "capo_lex_models_v2.types.replica_region.ReplicaRegion",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -4692,9 +4692,9 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_bot_alias_replicas(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 replica_region=replica_region,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4706,8 +4706,8 @@ class AsyncLexModelsV2Client:
 
     async def list_bot_analyzer_history(
         self,
-        bot_id: "capo_lex_models_v2.types.id.Id",
         *,
+        bot_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         locale_id: Optional["capo_lex_models_v2.types.locale_id.LocaleId"] = None,
         bot_version: Optional[
@@ -4773,8 +4773,8 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_bot_analyzer_history(
         self,
-        bot_id: "capo_lex_models_v2.types.id.Id",
         *,
+        bot_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         locale_id: Optional["capo_lex_models_v2.types.locale_id.LocaleId"] = None,
         bot_version: Optional[
@@ -4786,8 +4786,8 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_bot_analyzer_history(
-                bot_id=bot_id,
                 config_overrides=config_overrides,
+                bot_id=bot_id,
                 locale_id=locale_id,
                 bot_version=bot_version,
                 next_token=_token,
@@ -4803,9 +4803,9 @@ class AsyncLexModelsV2Client:
 
     async def list_bot_locales(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.bot_locale_sort_by.BotLocaleSortBy"
@@ -4875,9 +4875,9 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_bot_locales(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.bot_locale_sort_by.BotLocaleSortBy"
@@ -4891,9 +4891,9 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_bot_locales(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 bot_version=bot_version,
-                config_overrides=config_overrides,
                 sort_by=sort_by,
                 filters=filters,
                 max_results=max_results,
@@ -4907,10 +4907,10 @@ class AsyncLexModelsV2Client:
 
     async def list_bot_recommendations(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -4970,10 +4970,10 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_bot_recommendations(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -4981,10 +4981,10 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_bot_recommendations(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 bot_version=bot_version,
                 locale_id=locale_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4996,8 +4996,8 @@ class AsyncLexModelsV2Client:
 
     async def list_bot_replicas(
         self,
-        bot_id: "capo_lex_models_v2.types.id.Id",
         *,
+        bot_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.list_bot_replicas_response.ListBotReplicasResponse":
         """<p>The action to list the replicated bots.</p>
@@ -5045,10 +5045,10 @@ class AsyncLexModelsV2Client:
 
     async def list_bot_resource_generations(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.generation_sort_by.GenerationSortBy"
@@ -5114,10 +5114,10 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_bot_resource_generations(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.generation_sort_by.GenerationSortBy"
@@ -5128,10 +5128,10 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_bot_resource_generations(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 bot_version=bot_version,
                 locale_id=locale_id,
-                config_overrides=config_overrides,
                 sort_by=sort_by,
                 max_results=max_results,
                 next_token=_token,
@@ -5229,9 +5229,9 @@ class AsyncLexModelsV2Client:
 
     async def list_bot_version_replicas(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         replica_region: "capo_lex_models_v2.types.replica_region.ReplicaRegion",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -5295,9 +5295,9 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_bot_version_replicas(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         replica_region: "capo_lex_models_v2.types.replica_region.ReplicaRegion",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -5308,9 +5308,9 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_bot_version_replicas(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 replica_region=replica_region,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 sort_by=sort_by,
@@ -5323,8 +5323,8 @@ class AsyncLexModelsV2Client:
 
     async def list_bot_versions(
         self,
-        bot_id: "capo_lex_models_v2.types.id.Id",
         *,
+        bot_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.bot_version_sort_by.BotVersionSortBy"
@@ -5386,8 +5386,8 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_bot_versions(
         self,
-        bot_id: "capo_lex_models_v2.types.id.Id",
         *,
+        bot_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.bot_version_sort_by.BotVersionSortBy"
@@ -5398,8 +5398,8 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_bot_versions(
-                bot_id=bot_id,
                 config_overrides=config_overrides,
+                bot_id=bot_id,
                 sort_by=sort_by,
                 max_results=max_results,
                 next_token=_token,
@@ -5412,8 +5412,8 @@ class AsyncLexModelsV2Client:
 
     async def list_built_in_intents(
         self,
-        locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         *,
+        locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.built_in_intent_sort_by.BuiltInIntentSortBy"
@@ -5477,8 +5477,8 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_built_in_intents(
         self,
-        locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         *,
+        locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.built_in_intent_sort_by.BuiltInIntentSortBy"
@@ -5491,8 +5491,8 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_built_in_intents(
-                locale_id=locale_id,
                 config_overrides=config_overrides,
+                locale_id=locale_id,
                 sort_by=sort_by,
                 max_results=max_results,
                 next_token=_token,
@@ -5505,8 +5505,8 @@ class AsyncLexModelsV2Client:
 
     async def list_built_in_slot_types(
         self,
-        locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         *,
+        locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.built_in_slot_type_sort_by.BuiltInSlotTypeSortBy"
@@ -5570,8 +5570,8 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_built_in_slot_types(
         self,
-        locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         *,
+        locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.built_in_slot_type_sort_by.BuiltInSlotTypeSortBy"
@@ -5584,8 +5584,8 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_built_in_slot_types(
-                locale_id=locale_id,
                 config_overrides=config_overrides,
+                locale_id=locale_id,
                 sort_by=sort_by,
                 max_results=max_results,
                 next_token=_token,
@@ -5598,10 +5598,10 @@ class AsyncLexModelsV2Client:
 
     async def list_custom_vocabulary_items(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -5662,10 +5662,10 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_custom_vocabulary_items(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -5673,10 +5673,10 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_custom_vocabulary_items(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 bot_version=bot_version,
                 locale_id=locale_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5912,11 +5912,11 @@ class AsyncLexModelsV2Client:
 
     async def list_intent_metrics(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         metrics: "capo_lex_models_v2.types.analytics_intent_metrics.AnalyticsIntentMetrics",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         bin_by: Optional[
             "capo_lex_models_v2.types.analytics_bin_by_list.AnalyticsBinByList"
@@ -5997,11 +5997,11 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_intent_metrics(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         metrics: "capo_lex_models_v2.types.analytics_intent_metrics.AnalyticsIntentMetrics",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         bin_by: Optional[
             "capo_lex_models_v2.types.analytics_bin_by_list.AnalyticsBinByList"
@@ -6018,11 +6018,11 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_intent_metrics(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 start_date_time=start_date_time,
                 end_date_time=end_date_time,
                 metrics=metrics,
-                config_overrides=config_overrides,
                 bin_by=bin_by,
                 group_by=group_by,
                 filters=filters,
@@ -6037,11 +6037,11 @@ class AsyncLexModelsV2Client:
 
     async def list_intent_paths(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         intent_path: "capo_lex_models_v2.types.analytics_path.AnalyticsPath",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         filters: Optional[
             "capo_lex_models_v2.types.analytics_path_filters.AnalyticsPathFilters"
@@ -6102,10 +6102,10 @@ class AsyncLexModelsV2Client:
 
     async def list_intents(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.intent_sort_by.IntentSortBy"
@@ -6177,10 +6177,10 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_intents(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.intent_sort_by.IntentSortBy"
@@ -6194,10 +6194,10 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_intents(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 bot_version=bot_version,
                 locale_id=locale_id,
-                config_overrides=config_overrides,
                 sort_by=sort_by,
                 filters=filters,
                 max_results=max_results,
@@ -6211,11 +6211,11 @@ class AsyncLexModelsV2Client:
 
     async def list_intent_stage_metrics(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         metrics: "capo_lex_models_v2.types.analytics_intent_stage_metrics.AnalyticsIntentStageMetrics",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         bin_by: Optional[
             "capo_lex_models_v2.types.analytics_bin_by_list.AnalyticsBinByList"
@@ -6296,11 +6296,11 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_intent_stage_metrics(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         metrics: "capo_lex_models_v2.types.analytics_intent_stage_metrics.AnalyticsIntentStageMetrics",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         bin_by: Optional[
             "capo_lex_models_v2.types.analytics_bin_by_list.AnalyticsBinByList"
@@ -6317,11 +6317,11 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_intent_stage_metrics(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 start_date_time=start_date_time,
                 end_date_time=end_date_time,
                 metrics=metrics,
-                config_overrides=config_overrides,
                 bin_by=bin_by,
                 group_by=group_by,
                 filters=filters,
@@ -6336,11 +6336,11 @@ class AsyncLexModelsV2Client:
 
     async def list_recommended_intents(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         bot_recommendation_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
@@ -6403,11 +6403,11 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_recommended_intents(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         bot_recommendation_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
@@ -6415,11 +6415,11 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_recommended_intents(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 bot_version=bot_version,
                 locale_id=locale_id,
                 bot_recommendation_id=bot_recommendation_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -6431,10 +6431,10 @@ class AsyncLexModelsV2Client:
 
     async def list_session_analytics_data(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.session_data_sort_by.SessionDataSortBy"
@@ -6507,10 +6507,10 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_session_analytics_data(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.session_data_sort_by.SessionDataSortBy"
@@ -6524,10 +6524,10 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_session_analytics_data(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 start_date_time=start_date_time,
                 end_date_time=end_date_time,
-                config_overrides=config_overrides,
                 sort_by=sort_by,
                 filters=filters,
                 max_results=max_results,
@@ -6541,11 +6541,11 @@ class AsyncLexModelsV2Client:
 
     async def list_session_metrics(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         metrics: "capo_lex_models_v2.types.analytics_session_metrics.AnalyticsSessionMetrics",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         bin_by: Optional[
             "capo_lex_models_v2.types.analytics_bin_by_list.AnalyticsBinByList"
@@ -6626,11 +6626,11 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_session_metrics(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         metrics: "capo_lex_models_v2.types.analytics_session_metrics.AnalyticsSessionMetrics",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         bin_by: Optional[
             "capo_lex_models_v2.types.analytics_bin_by_list.AnalyticsBinByList"
@@ -6647,11 +6647,11 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_session_metrics(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 start_date_time=start_date_time,
                 end_date_time=end_date_time,
                 metrics=metrics,
-                config_overrides=config_overrides,
                 bin_by=bin_by,
                 group_by=group_by,
                 filters=filters,
@@ -6666,11 +6666,11 @@ class AsyncLexModelsV2Client:
 
     async def list_slots(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         intent_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional["capo_lex_models_v2.types.slot_sort_by.SlotSortBy"] = None,
         filters: Optional["capo_lex_models_v2.types.slot_filters.SlotFilters"] = None,
@@ -6740,11 +6740,11 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_slots(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         intent_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional["capo_lex_models_v2.types.slot_sort_by.SlotSortBy"] = None,
         filters: Optional["capo_lex_models_v2.types.slot_filters.SlotFilters"] = None,
@@ -6756,11 +6756,11 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_slots(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 bot_version=bot_version,
                 locale_id=locale_id,
                 intent_id=intent_id,
-                config_overrides=config_overrides,
                 sort_by=sort_by,
                 filters=filters,
                 max_results=max_results,
@@ -6774,10 +6774,10 @@ class AsyncLexModelsV2Client:
 
     async def list_slot_types(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.slot_type_sort_by.SlotTypeSortBy"
@@ -6849,10 +6849,10 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_slot_types(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.slot_type_sort_by.SlotTypeSortBy"
@@ -6866,10 +6866,10 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_slot_types(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 bot_version=bot_version,
                 locale_id=locale_id,
-                config_overrides=config_overrides,
                 sort_by=sort_by,
                 filters=filters,
                 max_results=max_results,
@@ -6883,8 +6883,8 @@ class AsyncLexModelsV2Client:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_lex_models_v2.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_lex_models_v2.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Gets a list of tags associated with a resource. Only bots, bot aliases, and bot channels can have tags associated with them.</p>
@@ -6932,9 +6932,9 @@ class AsyncLexModelsV2Client:
 
     async def list_test_execution_result_items(
         self,
+        *,
         test_execution_id: "capo_lex_models_v2.types.id.Id",
         result_filter_by: "capo_lex_models_v2.types.test_execution_result_filter_by.TestExecutionResultFilterBy",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -6993,9 +6993,9 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_test_execution_result_items(
         self,
+        *,
         test_execution_id: "capo_lex_models_v2.types.id.Id",
         result_filter_by: "capo_lex_models_v2.types.test_execution_result_filter_by.TestExecutionResultFilterBy",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -7003,9 +7003,9 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_test_execution_result_items(
+                config_overrides=config_overrides,
                 test_execution_id=test_execution_id,
                 result_filter_by=result_filter_by,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7100,8 +7100,8 @@ class AsyncLexModelsV2Client:
 
     async def list_test_set_records(
         self,
-        test_set_id: "capo_lex_models_v2.types.id.Id",
         *,
+        test_set_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -7158,8 +7158,8 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_test_set_records(
         self,
-        test_set_id: "capo_lex_models_v2.types.id.Id",
         *,
+        test_set_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         max_results: Optional["capo_lex_models_v2.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_lex_models_v2.types.next_token.NextToken"] = None,
@@ -7167,8 +7167,8 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_test_set_records(
-                test_set_id=test_set_id,
                 config_overrides=config_overrides,
+                test_set_id=test_set_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7263,10 +7263,10 @@ class AsyncLexModelsV2Client:
 
     async def list_utterance_analytics_data(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.utterance_data_sort_by.UtteranceDataSortBy"
@@ -7339,10 +7339,10 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_utterance_analytics_data(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         sort_by: Optional[
             "capo_lex_models_v2.types.utterance_data_sort_by.UtteranceDataSortBy"
@@ -7356,10 +7356,10 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_utterance_analytics_data(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 start_date_time=start_date_time,
                 end_date_time=end_date_time,
-                config_overrides=config_overrides,
                 sort_by=sort_by,
                 filters=filters,
                 max_results=max_results,
@@ -7373,11 +7373,11 @@ class AsyncLexModelsV2Client:
 
     async def list_utterance_metrics(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         metrics: "capo_lex_models_v2.types.analytics_utterance_metrics.AnalyticsUtteranceMetrics",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         bin_by: Optional[
             "capo_lex_models_v2.types.analytics_bin_by_list.AnalyticsBinByList"
@@ -7464,11 +7464,11 @@ class AsyncLexModelsV2Client:
 
     async def iter_list_utterance_metrics(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         start_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         end_date_time: "capo_lex_models_v2.types.timestamp.Timestamp",
         metrics: "capo_lex_models_v2.types.analytics_utterance_metrics.AnalyticsUtteranceMetrics",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         bin_by: Optional[
             "capo_lex_models_v2.types.analytics_bin_by_list.AnalyticsBinByList"
@@ -7488,11 +7488,11 @@ class AsyncLexModelsV2Client:
         _token = next_token
         while True:
             _response = await self.list_utterance_metrics(
+                config_overrides=config_overrides,
                 bot_id=bot_id,
                 start_date_time=start_date_time,
                 end_date_time=end_date_time,
                 metrics=metrics,
-                config_overrides=config_overrides,
                 bin_by=bin_by,
                 group_by=group_by,
                 attributes=attributes,
@@ -7508,12 +7508,12 @@ class AsyncLexModelsV2Client:
 
     async def search_associated_transcripts(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         bot_recommendation_id: "capo_lex_models_v2.types.id.Id",
         filters: "capo_lex_models_v2.types.associated_transcript_filters.AssociatedTranscriptFilters",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         search_order: Optional[
             "capo_lex_models_v2.types.search_order.SearchOrder"
@@ -7584,9 +7584,9 @@ class AsyncLexModelsV2Client:
 
     async def start_bot_analyzer(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         analysis_scope: "capo_lex_models_v2.types.analysis_scope.AnalysisScope",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         locale_id: Optional["capo_lex_models_v2.types.locale_id.LocaleId"] = None,
         bot_version: Optional[
@@ -7649,11 +7649,11 @@ class AsyncLexModelsV2Client:
 
     async def start_bot_recommendation(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         transcript_source_setting: "capo_lex_models_v2.types.transcript_source_setting.TranscriptSourceSetting",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         encryption_setting: Optional[
             "capo_lex_models_v2.types.encryption_setting.EncryptionSetting"
@@ -7739,11 +7739,11 @@ class AsyncLexModelsV2Client:
 
     async def start_bot_resource_generation(
         self,
+        *,
         generation_input_prompt: "capo_lex_models_v2.types.generation_input.GenerationInput",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.start_bot_resource_generation_response.StartBotResourceGenerationResponse":
         """<p>Starts a request for the descriptive bot builder to generate a bot locale configuration based on the prompt you provide it. After you make this call, use the <code>DescribeBotResourceGeneration</code> operation to check on the status of the generation and for the <code>generatedBotLocaleUrl</code> when the generation is complete. Use that value to retrieve the Amazon S3 object containing the bot locale configuration. You can then modify and import this configuration.</p>
@@ -7799,10 +7799,10 @@ class AsyncLexModelsV2Client:
 
     async def start_import(
         self,
+        *,
         import_id: "capo_lex_models_v2.types.id.Id",
         resource_specification: "capo_lex_models_v2.types.import_resource_specification.ImportResourceSpecification",
         merge_strategy: "capo_lex_models_v2.types.merge_strategy.MergeStrategy",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         file_password: Optional[
             "capo_lex_models_v2.types.import_export_file_password.ImportExportFilePassword"
@@ -7872,10 +7872,10 @@ class AsyncLexModelsV2Client:
 
     async def start_test_execution(
         self,
+        *,
         test_set_id: "capo_lex_models_v2.types.id.Id",
         target: "capo_lex_models_v2.types.test_execution_target.TestExecutionTarget",
         api_mode: "capo_lex_models_v2.types.test_execution_api_mode.TestExecutionApiMode",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         test_execution_modality: Optional[
             "capo_lex_models_v2.types.test_execution_modality.TestExecutionModality"
@@ -7935,11 +7935,11 @@ class AsyncLexModelsV2Client:
 
     async def start_test_set_generation(
         self,
+        *,
         test_set_name: "capo_lex_models_v2.types.name.Name",
         storage_location: "capo_lex_models_v2.types.test_set_storage_location.TestSetStorageLocation",
         generation_data_source: "capo_lex_models_v2.types.test_set_generation_data_source.TestSetGenerationDataSource",
         role_arn: "capo_lex_models_v2.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"
@@ -8005,9 +8005,9 @@ class AsyncLexModelsV2Client:
 
     async def stop_bot_analyzer(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_analyzer_request_id: "capo_lex_models_v2.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.stop_bot_analyzer_response.StopBotAnalyzerResponse":
         """<p>Cancels an ongoing bot analysis execution. Once stopped, the analysis cannot be resumed and no recommendations will be generated.</p>
@@ -8057,11 +8057,11 @@ class AsyncLexModelsV2Client:
 
     async def stop_bot_recommendation(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         bot_recommendation_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.stop_bot_recommendation_response.StopBotRecommendationResponse":
         """<p>Stop an already running Bot Recommendation request.</p>
@@ -8118,9 +8118,9 @@ class AsyncLexModelsV2Client:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_lex_models_v2.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_lex_models_v2.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.tag_resource_response.TagResourceResponse":
         """<p>Adds the specified tags to the specified resource. If a tag key already exists, the existing value is replaced with the new value.</p>
@@ -8170,9 +8170,9 @@ class AsyncLexModelsV2Client:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_lex_models_v2.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_lex_models_v2.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a bot, bot alias, or bot channel.</p>
@@ -8222,12 +8222,12 @@ class AsyncLexModelsV2Client:
 
     async def update_bot(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_name: "capo_lex_models_v2.types.name.Name",
         role_arn: "capo_lex_models_v2.types.role_arn.RoleArn",
         data_privacy: "capo_lex_models_v2.types.data_privacy.DataPrivacy",
         idle_session_ttl_in_seconds: "capo_lex_models_v2.types.session_ttl.SessionTTL",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"
@@ -8305,10 +8305,10 @@ class AsyncLexModelsV2Client:
 
     async def update_bot_alias(
         self,
+        *,
         bot_alias_id: "capo_lex_models_v2.types.bot_alias_id.BotAliasId",
         bot_alias_name: "capo_lex_models_v2.types.name.Name",
         bot_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"
@@ -8389,11 +8389,11 @@ class AsyncLexModelsV2Client:
 
     async def update_bot_locale(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         nlu_intent_confidence_threshold: "capo_lex_models_v2.types.confidence_threshold.ConfidenceThreshold",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"
@@ -8497,12 +8497,12 @@ class AsyncLexModelsV2Client:
 
     async def update_bot_recommendation(
         self,
+        *,
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         bot_recommendation_id: "capo_lex_models_v2.types.id.Id",
         encryption_setting: "capo_lex_models_v2.types.encryption_setting.EncryptionSetting",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
     ) -> "capo_lex_models_v2.types.update_bot_recommendation_response.UpdateBotRecommendationResponse":
         """<p>Updates an existing bot recommendation request.</p>
@@ -8584,8 +8584,8 @@ class AsyncLexModelsV2Client:
 
     async def update_export(
         self,
-        export_id: "capo_lex_models_v2.types.id.Id",
         *,
+        export_id: "capo_lex_models_v2.types.id.Id",
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         file_password: Optional[
             "capo_lex_models_v2.types.import_export_file_password.ImportExportFilePassword"
@@ -8651,12 +8651,12 @@ class AsyncLexModelsV2Client:
 
     async def update_intent(
         self,
+        *,
         intent_id: "capo_lex_models_v2.types.id.Id",
         intent_name: "capo_lex_models_v2.types.name.Name",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         intent_display_name: Optional[
             "capo_lex_models_v2.types.display_name.DisplayName"
@@ -8806,9 +8806,9 @@ class AsyncLexModelsV2Client:
 
     async def update_resource_policy(
         self,
+        *,
         resource_arn: "capo_lex_models_v2.types.amazon_resource_name.AmazonResourceName",
         policy: "capo_lex_models_v2.types.policy.Policy",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         expected_revision_id: Optional[
             "capo_lex_models_v2.types.revision_id.RevisionId"
@@ -8866,6 +8866,7 @@ class AsyncLexModelsV2Client:
 
     async def update_slot(
         self,
+        *,
         slot_id: "capo_lex_models_v2.types.id.Id",
         slot_name: "capo_lex_models_v2.types.name.Name",
         value_elicitation_setting: "capo_lex_models_v2.types.slot_value_elicitation_setting.SlotValueElicitationSetting",
@@ -8873,7 +8874,6 @@ class AsyncLexModelsV2Client:
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
         intent_id: "capo_lex_models_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"
@@ -8965,12 +8965,12 @@ class AsyncLexModelsV2Client:
 
     async def update_slot_type(
         self,
+        *,
         slot_type_id: "capo_lex_models_v2.types.id.Id",
         slot_type_name: "capo_lex_models_v2.types.name.Name",
         bot_id: "capo_lex_models_v2.types.id.Id",
         bot_version: "capo_lex_models_v2.types.draft_bot_version.DraftBotVersion",
         locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"
@@ -9063,9 +9063,9 @@ class AsyncLexModelsV2Client:
 
     async def update_test_set(
         self,
+        *,
         test_set_id: "capo_lex_models_v2.types.id.Id",
         test_set_name: "capo_lex_models_v2.types.name.Name",
-        *,
         config_overrides: Optional[AsyncLexModelsV2ClientConfig] = None,
         description: Optional[
             "capo_lex_models_v2.types.description.Description"

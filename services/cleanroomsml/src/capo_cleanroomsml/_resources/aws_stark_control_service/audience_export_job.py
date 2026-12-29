@@ -41,10 +41,10 @@ class AudienceExportJob:
 
     def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         audience_size: "capo_cleanroomsml.types.audience_size.AudienceSize",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -162,10 +162,10 @@ class AsyncAudienceExportJob:
 
     async def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         audience_size: "capo_cleanroomsml.types.audience_size.AudienceSize",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"

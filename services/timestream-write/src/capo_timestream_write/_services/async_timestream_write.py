@@ -213,11 +213,11 @@ class AsyncTimestreamWriteClient:
 
     async def create_batch_load_task(
         self,
+        *,
         data_source_configuration: "capo_timestream_write.types.data_source_configuration.DataSourceConfiguration",
         report_configuration: "capo_timestream_write.types.report_configuration.ReportConfiguration",
         target_database_name: "capo_timestream_write.types.resource_create_api_name.ResourceCreateAPIName",
         target_table_name: "capo_timestream_write.types.resource_create_api_name.ResourceCreateAPIName",
-        *,
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
         client_token: Optional[
             "capo_timestream_write.types.client_request_token.ClientRequestToken"
@@ -302,8 +302,8 @@ class AsyncTimestreamWriteClient:
 
     async def create_database(
         self,
-        database_name: "capo_timestream_write.types.resource_create_api_name.ResourceCreateAPIName",
         *,
+        database_name: "capo_timestream_write.types.resource_create_api_name.ResourceCreateAPIName",
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
         kms_key_id: Optional[
             "capo_timestream_write.types.string_value2048.StringValue2048"
@@ -364,9 +364,9 @@ class AsyncTimestreamWriteClient:
 
     async def create_table(
         self,
+        *,
         database_name: "capo_timestream_write.types.resource_create_api_name.ResourceCreateAPIName",
         table_name: "capo_timestream_write.types.resource_create_api_name.ResourceCreateAPIName",
-        *,
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
         retention_properties: Optional[
             "capo_timestream_write.types.retention_properties.RetentionProperties"
@@ -440,8 +440,8 @@ class AsyncTimestreamWriteClient:
 
     async def delete_database(
         self,
-        database_name: "capo_timestream_write.types.resource_name.ResourceName",
         *,
+        database_name: "capo_timestream_write.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
     ) -> None:
         """<p>Deletes a given Timestream database. <i>This is an irreversible operation. After a database is deleted, the time-series data from its tables cannot be recovered.</i> </p> <note> <p>All tables in the database must be deleted first, or a ValidationException error will be thrown. </p> <p>Due to the nature of distributed retries, the operation can return either success or a ResourceNotFoundException. Clients should consider them equivalent.</p> </note> <p>See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.delete-db.html">code sample</a> for details.</p>
@@ -489,9 +489,9 @@ class AsyncTimestreamWriteClient:
 
     async def delete_table(
         self,
+        *,
         database_name: "capo_timestream_write.types.resource_name.ResourceName",
         table_name: "capo_timestream_write.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
     ) -> None:
         """<p>Deletes a given Timestream table. This is an irreversible operation. After a Timestream database table is deleted, the time-series data stored in the table cannot be recovered. </p> <note> <p>Due to the nature of distributed retries, the operation can return either success or a ResourceNotFoundException. Clients should consider them equivalent.</p> </note> <p>See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.delete-table.html">code sample</a> for details.</p>
@@ -541,8 +541,8 @@ class AsyncTimestreamWriteClient:
 
     async def describe_batch_load_task(
         self,
-        task_id: "capo_timestream_write.types.batch_load_task_id.BatchLoadTaskId",
         *,
+        task_id: "capo_timestream_write.types.batch_load_task_id.BatchLoadTaskId",
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
     ) -> "capo_timestream_write.types.describe_batch_load_task_response.DescribeBatchLoadTaskResponse":
         """<p>Returns information about the batch load task, including configurations, mappings, progress, and other details. <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html">Service quotas apply</a>. See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.describe-batch-load.html">code sample</a> for details.</p>
@@ -591,8 +591,8 @@ class AsyncTimestreamWriteClient:
 
     async def describe_database(
         self,
-        database_name: "capo_timestream_write.types.resource_name.ResourceName",
         *,
+        database_name: "capo_timestream_write.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
     ) -> "capo_timestream_write.types.describe_database_response.DescribeDatabaseResponse":
         """<p>Returns information about the database, including the database name, time that the database was created, and the total number of tables found within the database. <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html">Service quotas apply</a>. See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.describe-db.html">code sample</a> for details.</p>
@@ -682,9 +682,9 @@ class AsyncTimestreamWriteClient:
 
     async def describe_table(
         self,
+        *,
         database_name: "capo_timestream_write.types.resource_name.ResourceName",
         table_name: "capo_timestream_write.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
     ) -> "capo_timestream_write.types.describe_table_response.DescribeTableResponse":
         """<p>Returns information about the table, including the table name, database name, retention duration of the memory store and the magnetic store. <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html">Service quotas apply</a>. See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.describe-table.html">code sample</a> for details. </p>
@@ -991,8 +991,8 @@ class AsyncTimestreamWriteClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_timestream_write.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_timestream_write.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
     ) -> "capo_timestream_write.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p> Lists all tags on a Timestream resource. </p>
@@ -1040,8 +1040,8 @@ class AsyncTimestreamWriteClient:
 
     async def resume_batch_load_task(
         self,
-        task_id: "capo_timestream_write.types.batch_load_task_id.BatchLoadTaskId",
         *,
+        task_id: "capo_timestream_write.types.batch_load_task_id.BatchLoadTaskId",
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
     ) -> "capo_timestream_write.types.resume_batch_load_task_response.ResumeBatchLoadTaskResponse":
         """<p> </p>
@@ -1091,9 +1091,9 @@ class AsyncTimestreamWriteClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_timestream_write.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_timestream_write.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
     ) -> "capo_timestream_write.types.tag_resource_response.TagResourceResponse":
         """<p> Associates a set of tags with a Timestream resource. You can then activate these user-defined tags so that they appear on the Billing and Cost Management console for cost allocation tracking. </p>
@@ -1144,9 +1144,9 @@ class AsyncTimestreamWriteClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_timestream_write.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_timestream_write.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
     ) -> "capo_timestream_write.types.untag_resource_response.UntagResourceResponse":
         """<p> Removes the association of tags from a Timestream resource. </p>
@@ -1197,9 +1197,9 @@ class AsyncTimestreamWriteClient:
 
     async def update_database(
         self,
+        *,
         database_name: "capo_timestream_write.types.resource_name.ResourceName",
         kms_key_id: "capo_timestream_write.types.string_value2048.StringValue2048",
-        *,
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
     ) -> "capo_timestream_write.types.update_database_response.UpdateDatabaseResponse":
         """<p> Modifies the KMS key for an existing database. While updating the database, you must specify the database name and the identifier of the new KMS key to be used (<code>KmsKeyId</code>). If there are any concurrent <code>UpdateDatabase</code> requests, first writer wins. </p> <p>See <a href="https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.update-db.html">code sample</a> for details.</p>
@@ -1252,9 +1252,9 @@ class AsyncTimestreamWriteClient:
 
     async def update_table(
         self,
+        *,
         database_name: "capo_timestream_write.types.resource_name.ResourceName",
         table_name: "capo_timestream_write.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
         retention_properties: Optional[
             "capo_timestream_write.types.retention_properties.RetentionProperties"
@@ -1322,10 +1322,10 @@ class AsyncTimestreamWriteClient:
 
     async def write_records(
         self,
+        *,
         database_name: "capo_timestream_write.types.resource_name.ResourceName",
         table_name: "capo_timestream_write.types.resource_name.ResourceName",
         records: "capo_timestream_write.types.records.Records",
-        *,
         config_overrides: Optional[AsyncTimestreamWriteClientConfig] = None,
         common_attributes: Optional["capo_timestream_write.types.record.Record"] = None,
     ) -> "capo_timestream_write.types.write_records_response.WriteRecordsResponse":

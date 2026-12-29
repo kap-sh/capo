@@ -56,9 +56,9 @@ class MapResource:
 
     def put(
         self,
+        *,
         map_name: "capo_location.types.resource_name.ResourceName",
         configuration: "capo_location.types.map_configuration.MapConfiguration",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -140,8 +140,8 @@ class MapResource:
 
     def read(
         self,
-        map_name: "capo_location.types.resource_name.ResourceName",
         *,
+        map_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.describe_map_response.DescribeMapResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend upgrading to the Maps API V2 unless you require <code>Grab</code> data.</p> <ul> <li> <p> <code>DescribeMap</code> is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Maps API version 2 has a simplified interface that can be used without creating or managing map resources.</p> </li> <li> <p>If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under <code>geo-maps</code> or <code>geo_maps</code>, not under <code>location</code>.</p> </li> <li> <p>Since <code>Grab</code> is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using <code>Grab</code>.</p> </li> <li> <p>Start your version 2 API journey with the <a href="https://docs.aws.amazon.com/location/latest/APIReference/API_Operations_Amazon_Location_Service_Maps_V2.html">Maps V2 API Reference</a> or the <a href="https://docs.aws.amazon.com/location/latest/developerguide/maps.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Retrieves the map resource details.</p>
@@ -197,8 +197,8 @@ class MapResource:
 
     def update(
         self,
-        map_name: "capo_location.types.resource_name.ResourceName",
         *,
+        map_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -279,8 +279,8 @@ class MapResource:
 
     def delete(
         self,
-        map_name: "capo_location.types.resource_name.ResourceName",
         *,
+        map_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.delete_map_response.DeleteMapResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend upgrading to the Maps API V2 unless you require <code>Grab</code> data.</p> <ul> <li> <p> <code>DeleteMap</code> is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Maps API version 2 has a simplified interface that can be used without creating or managing map resources.</p> </li> <li> <p>If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under <code>geo-maps</code> or <code>geo_maps</code>, not under <code>location</code>.</p> </li> <li> <p>Since <code>Grab</code> is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using <code>Grab</code>.</p> </li> <li> <p>Start your version 2 API journey with the <a href="https://docs.aws.amazon.com/location/latest/APIReference/API_Operations_Amazon_Location_Service_Maps_V2.html">Maps V2 API Reference</a> or the <a href="https://docs.aws.amazon.com/location/latest/developerguide/maps.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Deletes a map resource from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently. If the map is being used in an application, the map may not render.</p> </note>
@@ -387,10 +387,10 @@ class MapResource:
 
     def get_map_glyphs(
         self,
+        *,
         map_name: "capo_location.types.resource_name.ResourceName",
         font_stack: str,
         font_unicode_range: str,
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
     ) -> "capo_location.types.get_map_glyphs_response.GetMapGlyphsResponse":
@@ -454,9 +454,9 @@ class MapResource:
 
     def get_map_sprites(
         self,
+        *,
         map_name: "capo_location.types.resource_name.ResourceName",
         file_name: str,
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
     ) -> "capo_location.types.get_map_sprites_response.GetMapSpritesResponse":
@@ -518,8 +518,8 @@ class MapResource:
 
     def get_map_style_descriptor(
         self,
-        map_name: "capo_location.types.resource_name.ResourceName",
         *,
+        map_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
     ) -> "capo_location.types.get_map_style_descriptor_response.GetMapStyleDescriptorResponse":
@@ -583,11 +583,11 @@ class MapResource:
 
     def get_map_tile(
         self,
+        *,
         map_name: "capo_location.types.resource_name.ResourceName",
         z: "capo_location.types.sensitive_string.SensitiveString",
         x: "capo_location.types.sensitive_string.SensitiveString",
         y: "capo_location.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
     ) -> "capo_location.types.get_map_tile_response.GetMapTileResponse":
@@ -657,9 +657,9 @@ class AsyncMapResource:
 
     async def put(
         self,
+        *,
         map_name: "capo_location.types.resource_name.ResourceName",
         configuration: "capo_location.types.map_configuration.MapConfiguration",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -742,8 +742,8 @@ class AsyncMapResource:
 
     async def read(
         self,
-        map_name: "capo_location.types.resource_name.ResourceName",
         *,
+        map_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.describe_map_response.DescribeMapResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend upgrading to the Maps API V2 unless you require <code>Grab</code> data.</p> <ul> <li> <p> <code>DescribeMap</code> is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Maps API version 2 has a simplified interface that can be used without creating or managing map resources.</p> </li> <li> <p>If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under <code>geo-maps</code> or <code>geo_maps</code>, not under <code>location</code>.</p> </li> <li> <p>Since <code>Grab</code> is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using <code>Grab</code>.</p> </li> <li> <p>Start your version 2 API journey with the <a href="https://docs.aws.amazon.com/location/latest/APIReference/API_Operations_Amazon_Location_Service_Maps_V2.html">Maps V2 API Reference</a> or the <a href="https://docs.aws.amazon.com/location/latest/developerguide/maps.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Retrieves the map resource details.</p>
@@ -800,8 +800,8 @@ class AsyncMapResource:
 
     async def update(
         self,
-        map_name: "capo_location.types.resource_name.ResourceName",
         *,
+        map_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -883,8 +883,8 @@ class AsyncMapResource:
 
     async def delete(
         self,
-        map_name: "capo_location.types.resource_name.ResourceName",
         *,
+        map_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.delete_map_response.DeleteMapResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend upgrading to the Maps API V2 unless you require <code>Grab</code> data.</p> <ul> <li> <p> <code>DeleteMap</code> is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Maps API version 2 has a simplified interface that can be used without creating or managing map resources.</p> </li> <li> <p>If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under <code>geo-maps</code> or <code>geo_maps</code>, not under <code>location</code>.</p> </li> <li> <p>Since <code>Grab</code> is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using <code>Grab</code>.</p> </li> <li> <p>Start your version 2 API journey with the <a href="https://docs.aws.amazon.com/location/latest/APIReference/API_Operations_Amazon_Location_Service_Maps_V2.html">Maps V2 API Reference</a> or the <a href="https://docs.aws.amazon.com/location/latest/developerguide/maps.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Deletes a map resource from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently. If the map is being used in an application, the map may not render.</p> </note>
@@ -993,10 +993,10 @@ class AsyncMapResource:
 
     async def get_map_glyphs(
         self,
+        *,
         map_name: "capo_location.types.resource_name.ResourceName",
         font_stack: str,
         font_unicode_range: str,
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
     ) -> "capo_location.types.get_map_glyphs_response.GetMapGlyphsResponse":
@@ -1061,9 +1061,9 @@ class AsyncMapResource:
 
     async def get_map_sprites(
         self,
+        *,
         map_name: "capo_location.types.resource_name.ResourceName",
         file_name: str,
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
     ) -> "capo_location.types.get_map_sprites_response.GetMapSpritesResponse":
@@ -1126,8 +1126,8 @@ class AsyncMapResource:
 
     async def get_map_style_descriptor(
         self,
-        map_name: "capo_location.types.resource_name.ResourceName",
         *,
+        map_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
     ) -> "capo_location.types.get_map_style_descriptor_response.GetMapStyleDescriptorResponse":
@@ -1192,11 +1192,11 @@ class AsyncMapResource:
 
     async def get_map_tile(
         self,
+        *,
         map_name: "capo_location.types.resource_name.ResourceName",
         z: "capo_location.types.sensitive_string.SensitiveString",
         x: "capo_location.types.sensitive_string.SensitiveString",
         y: "capo_location.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
     ) -> "capo_location.types.get_map_tile_response.GetMapTileResponse":

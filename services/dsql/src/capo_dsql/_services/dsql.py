@@ -217,8 +217,8 @@ class DSQLClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_dsql.types.arn.Arn",
         *,
+        resource_arn: "capo_dsql.types.arn.Arn",
         config_overrides: Optional[DSQLClientConfig] = None,
     ) -> "capo_dsql.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists all of the tags for a resource.</p>
@@ -271,9 +271,9 @@ class DSQLClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_dsql.types.arn.Arn",
         tags: "capo_dsql.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[DSQLClientConfig] = None,
     ) -> None:
         """<p>Tags a resource with a map of key and value pairs.</p>
@@ -327,9 +327,9 @@ class DSQLClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_dsql.types.arn.Arn",
         tag_keys: "capo_dsql.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[DSQLClientConfig] = None,
     ) -> None:
         """<p>Removes a tag from a resource.</p>
@@ -505,8 +505,8 @@ class DSQLClient:
 
     def get_cluster(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
         include_deleted: Optional[
             "capo_dsql.types.include_deleted.IncludeDeleted"
@@ -561,8 +561,8 @@ class DSQLClient:
 
     def wait_until_cluster_active(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -574,10 +574,10 @@ class DSQLClient:
         """Wait until a Cluster is ACTIVE
 
         Args:
-            identifier (str): <p>The ID of the cluster to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            identifier (str): <p>The ID of the cluster to retrieve.</p>
             include_deleted (bool, optional): <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its <code>recoverableUntil</code> time. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
         """
         start = time.monotonic()
@@ -589,8 +589,8 @@ class DSQLClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_cluster(  # noqa: F841
-                    identifier=identifier,
                     config_overrides=config_overrides,
+                    identifier=identifier,
                     include_deleted=include_deleted,
                 )
             except ServiceError as e:
@@ -614,8 +614,8 @@ class DSQLClient:
 
     def wait_until_cluster_not_exists(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -627,10 +627,10 @@ class DSQLClient:
         """Wait until a Cluster is gone
 
         Args:
-            identifier (str): <p>The ID of the cluster to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            identifier (str): <p>The ID of the cluster to retrieve.</p>
             include_deleted (bool, optional): <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its <code>recoverableUntil</code> time. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
         """
         start = time.monotonic()
@@ -642,8 +642,8 @@ class DSQLClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_cluster(  # noqa: F841
-                    identifier=identifier,
                     config_overrides=config_overrides,
+                    identifier=identifier,
                     include_deleted=include_deleted,
                 )
             except ServiceError as e:
@@ -665,8 +665,8 @@ class DSQLClient:
 
     def update_cluster(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
         deletion_protection_enabled: Optional[
             "capo_dsql.types.deletion_protection_enabled.DeletionProtectionEnabled"
@@ -755,8 +755,8 @@ class DSQLClient:
 
     def delete_cluster(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
         client_token: Optional["capo_dsql.types.client_token.ClientToken"] = None,
     ) -> "capo_dsql.types.delete_cluster_output.DeleteClusterOutput":
@@ -905,8 +905,8 @@ class DSQLClient:
 
     def delete_cluster_policy(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
         expected_policy_version: Optional[
             "capo_dsql.types.policy_version.PolicyVersion"
@@ -964,8 +964,8 @@ class DSQLClient:
 
     def get_cluster_policy(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
     ) -> "capo_dsql.types.get_cluster_policy_output.GetClusterPolicyOutput":
         """<p>Retrieves the resource-based policy document attached to a cluster. This policy defines the access permissions and conditions for the cluster.</p>
@@ -1013,8 +1013,8 @@ class DSQLClient:
 
     def get_vpc_endpoint_service_name(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
     ) -> "capo_dsql.types.get_vpc_endpoint_service_name_output.GetVpcEndpointServiceNameOutput":
         """<p>Retrieves the VPC endpoint service name.</p>
@@ -1067,9 +1067,9 @@ class DSQLClient:
 
     def put_cluster_policy(
         self,
+        *,
         identifier: "capo_dsql.types.cluster_id.ClusterId",
         policy: "capo_dsql.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[DSQLClientConfig] = None,
         bypass_policy_lockout_safety_check: Optional[
             "capo_dsql.types.bypass_policy_lockout_safety_check.BypassPolicyLockoutSafetyCheck"
@@ -1137,11 +1137,11 @@ class DSQLClient:
 
     def create_stream(
         self,
+        *,
         cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         target_definition: "capo_dsql.types.target_definition.TargetDefinition",
         ordering: "capo_dsql.types.stream_ordering.StreamOrdering",
         format: "capo_dsql.types.stream_format.StreamFormat",
-        *,
         config_overrides: Optional[DSQLClientConfig] = None,
         tags: Optional["capo_dsql.types.tag_map.TagMap"] = None,
         client_token: Optional["capo_dsql.types.client_token.ClientToken"] = None,
@@ -1206,9 +1206,9 @@ class DSQLClient:
 
     def get_stream(
         self,
+        *,
         cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         stream_identifier: "capo_dsql.types.stream_id.StreamId",
-        *,
         config_overrides: Optional[DSQLClientConfig] = None,
     ) -> "capo_dsql.types.get_stream_output.GetStreamOutput":
         """<p>Retrieves information about a stream.</p>
@@ -1254,9 +1254,9 @@ class DSQLClient:
 
     def wait_until_stream_active(
         self,
+        *,
         cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         stream_identifier: "capo_dsql.types.stream_id.StreamId",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -1265,11 +1265,11 @@ class DSQLClient:
         """Wait until a Stream is ACTIVE
 
         Args:
-            cluster_identifier (str): <p>The ID of the cluster containing the stream to retrieve.</p>
-            stream_identifier (str): <p>The ID of the stream to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_identifier (str): <p>The ID of the cluster containing the stream to retrieve.</p>
+            stream_identifier (str): <p>The ID of the stream to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1278,9 +1278,9 @@ class DSQLClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_stream(  # noqa: F841
+                    config_overrides=config_overrides,
                     cluster_identifier=cluster_identifier,
                     stream_identifier=stream_identifier,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1303,9 +1303,9 @@ class DSQLClient:
 
     def wait_until_stream_not_exists(
         self,
+        *,
         cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         stream_identifier: "capo_dsql.types.stream_id.StreamId",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -1314,11 +1314,11 @@ class DSQLClient:
         """Wait until a Stream is gone
 
         Args:
-            cluster_identifier (str): <p>The ID of the cluster containing the stream to retrieve.</p>
-            stream_identifier (str): <p>The ID of the stream to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_identifier (str): <p>The ID of the cluster containing the stream to retrieve.</p>
+            stream_identifier (str): <p>The ID of the stream to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1327,9 +1327,9 @@ class DSQLClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_stream(  # noqa: F841
+                    config_overrides=config_overrides,
                     cluster_identifier=cluster_identifier,
                     stream_identifier=stream_identifier,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1350,9 +1350,9 @@ class DSQLClient:
 
     def delete_stream(
         self,
+        *,
         cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         stream_identifier: "capo_dsql.types.stream_id.StreamId",
-        *,
         config_overrides: Optional[DSQLClientConfig] = None,
         client_token: Optional["capo_dsql.types.client_token.ClientToken"] = None,
     ) -> "capo_dsql.types.delete_stream_output.DeleteStreamOutput":
@@ -1408,8 +1408,8 @@ class DSQLClient:
 
     def list_streams(
         self,
-        cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
         max_results: Optional["capo_dsql.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_dsql.types.next_token.NextToken"] = None,
@@ -1463,8 +1463,8 @@ class DSQLClient:
 
     def iter_list_streams(
         self,
-        cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
         max_results: Optional["capo_dsql.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_dsql.types.next_token.NextToken"] = None,
@@ -1472,8 +1472,8 @@ class DSQLClient:
         _token = next_token
         while True:
             _response = self.list_streams(
-                cluster_identifier=cluster_identifier,
                 config_overrides=config_overrides,
+                cluster_identifier=cluster_identifier,
                 max_results=max_results,
                 next_token=_token,
             )

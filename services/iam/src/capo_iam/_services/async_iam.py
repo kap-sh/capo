@@ -611,8 +611,8 @@ class AsyncIAMClient:
 
     async def accept_delegation_request(
         self,
-        delegation_request_id: "capo_iam.types.delegation_request_id_type.delegationRequestIdType",
         *,
+        delegation_request_id: "capo_iam.types.delegation_request_id_type.delegationRequestIdType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Accepts a delegation request, granting the requested temporary access.</p> <p>Once the delegation request is accepted, it is eligible to send the exchange token to the partner. The <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_SendDelegationToken.html">SendDelegationToken</a> API has to be explicitly called to send the delegation token. </p> <p>At the time of acceptance, IAM records the details and the state of the identity that called this API. This is the identity that gets mapped to the delegated credential. </p> <p>An accepted request may be rejected before the exchange token is sent to the partner.</p>
@@ -657,8 +657,8 @@ class AsyncIAMClient:
 
     async def acquire_role(
         self,
-        template_arn: "capo_iam.types.arn_type.arnType",
         *,
+        template_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         template_minor_version: Optional[
             "capo_iam.types.integer_type.integerType"
@@ -724,9 +724,9 @@ class AsyncIAMClient:
 
     async def add_client_id_to_open_id_connect_provider(
         self,
+        *,
         open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         client_id: "capo_iam.types.client_id_type.clientIDType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds a new client ID (also known as audience) to the list of client IDs already registered for the specified IAM OpenID Connect (OIDC) provider resource.</p> <p>This operation is idempotent; it does not fail or return an error if you add an existing client ID to the provider.</p>
@@ -781,9 +781,9 @@ class AsyncIAMClient:
 
     async def add_role_to_instance_profile(
         self,
+        *,
         instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         role_name: "capo_iam.types.role_name_type.roleNameType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds the specified IAM role to the specified instance profile. An instance profile can contain only one role, and this quota cannot be increased. You can remove the existing role and then add a different role to an instance profile. You must then wait for the change to appear across all of Amazon Web Services because of <a href="https://en.wikipedia.org/wiki/Eventual_consistency">eventual consistency</a>. To force the change, you must <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DisassociateIamInstanceProfile.html">disassociate the instance profile</a> and then <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_AssociateIamInstanceProfile.html">associate the instance profile</a>, or you can stop your instance and then restart it.</p> <note> <p>The caller of this operation must be granted the <code>PassRole</code> permission on the IAM role by a permissions policy.</p> </note> <important> <p>When using the <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#available-keys-for-iam">iam:AssociatedResourceArn</a> condition in a policy to restrict the <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html">PassRole</a> IAM action, special considerations apply if the policy is intended to define access for the <code>AddRoleToInstanceProfile</code> action. In this case, you cannot specify a Region or instance ID in the EC2 instance ARN. The ARN value must be <code>arn:aws:ec2:*:CallerAccountId:instance/*</code>. Using any other ARN value may lead to unexpected evaluation results.</p> </important> <p> For more information about roles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">IAM roles</a> in the <i>IAM User Guide</i>. For more information about instance profiles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html">Using instance profiles</a> in the <i>IAM User Guide</i>.</p>
@@ -838,9 +838,9 @@ class AsyncIAMClient:
 
     async def add_user_to_group(
         self,
+        *,
         group_name: "capo_iam.types.group_name_type.groupNameType",
         user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds the specified user to the specified group.</p>
@@ -893,8 +893,8 @@ class AsyncIAMClient:
 
     async def associate_delegation_request(
         self,
-        delegation_request_id: "capo_iam.types.delegation_request_id_type.delegationRequestIdType",
         *,
+        delegation_request_id: "capo_iam.types.delegation_request_id_type.delegationRequestIdType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Associates a delegation request with the current identity.</p> <p>If the partner that created the delegation request has specified the owner account during creation, only an identity from that owner account can call the <code>AssociateDelegationRequest</code> API for the specified delegation request. Once the <code>AssociateDelegationRequest</code> API call is successful, the ARN of the current calling identity will be stored as the <code>ownerId</code> of the request. </p> <p>If the partner that created the delegation request has not specified the owner account during creation, any caller from any account can call the <code>AssociateDelegationRequest</code> API for the delegation request. Once this API call is successful, the ARN of the current calling identity will be stored as the <code>ownerId</code> and the Amazon Web Services account ID of the current calling identity will be stored as the <code>ownerAccount</code> of the request. </p> <p> For more details, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-temporary-delegation.html#temporary-delegation-managing-permissions"> Managing Permissions for Delegation Requests</a>. </p>
@@ -940,9 +940,9 @@ class AsyncIAMClient:
 
     async def attach_group_policy(
         self,
+        *,
         group_name: "capo_iam.types.group_name_type.groupNameType",
         policy_arn: "capo_iam.types.arn_type.arnType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Attaches the specified managed policy to the specified IAM group.</p> <p>You use this operation to attach a managed policy to a group. To embed an inline policy in a group, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutGroupPolicy.html"> <code>PutGroupPolicy</code> </a>.</p> <p>As a best practice, you can validate your IAM policies. To learn more, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_policy-validator.html">Validating IAM policies</a> in the <i>IAM User Guide</i>.</p> <p>For more information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -997,9 +997,9 @@ class AsyncIAMClient:
 
     async def attach_role_policy(
         self,
+        *,
         role_name: "capo_iam.types.role_name_type.roleNameType",
         policy_arn: "capo_iam.types.arn_type.arnType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Attaches the specified managed policy to the specified IAM role. When you attach a managed policy to a role, the managed policy becomes part of the role's permission (access) policy.</p> <note> <p>You cannot use a managed policy as the role's trust policy. The role's trust policy is created at the same time as the role, using <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html"> <code>CreateRole</code> </a>. You can update a role's trust policy using <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAssumeRolePolicy.html"> <code>UpdateAssumerolePolicy</code> </a>.</p> </note> <p>Use this operation to attach a <i>managed</i> policy to a role. To embed an inline policy in a role, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutRolePolicy.html"> <code>PutRolePolicy</code> </a>. For more information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p> <p>As a best practice, you can validate your IAM policies. To learn more, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_policy-validator.html">Validating IAM policies</a> in the <i>IAM User Guide</i>.</p>
@@ -1055,9 +1055,9 @@ class AsyncIAMClient:
 
     async def attach_user_policy(
         self,
+        *,
         user_name: "capo_iam.types.user_name_type.userNameType",
         policy_arn: "capo_iam.types.arn_type.arnType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Attaches the specified managed policy to the specified user.</p> <p>You use this operation to attach a <i>managed</i> policy to a user. To embed an inline policy in a user, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutUserPolicy.html"> <code>PutUserPolicy</code> </a>.</p> <p>As a best practice, you can validate your IAM policies. To learn more, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_policy-validator.html">Validating IAM policies</a> in the <i>IAM User Guide</i>.</p> <p>For more information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -1112,9 +1112,9 @@ class AsyncIAMClient:
 
     async def change_password(
         self,
+        *,
         old_password: "capo_iam.types.password_type.passwordType",
         new_password: "capo_iam.types.password_type.passwordType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         r"""<p>Changes the password of the IAM user who is calling this operation. This operation can be performed using the CLI, the Amazon Web Services API, or the <b>My Security Credentials</b> page in the Amazon Web Services Management Console. The Amazon Web Services account root user password is not affected by this operation.</p> <p>Use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateLoginProfile.html">UpdateLoginProfile</a> to use the CLI, the Amazon Web Services API, or the <b>Users</b> page in the IAM console to change the password for any IAM user. For more information about modifying passwords, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_ManagingLogins.html">Managing passwords</a> in the <i>IAM User Guide</i>.</p>
@@ -1242,8 +1242,8 @@ class AsyncIAMClient:
 
     async def create_account_alias(
         self,
-        account_alias: "capo_iam.types.account_alias_type.accountAliasType",
         *,
+        account_alias: "capo_iam.types.account_alias_type.accountAliasType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Creates an alias for your Amazon Web Services account. For information about using an Amazon Web Services account alias, see <a href="https://docs.aws.amazon.com/signin/latest/userguide/CreateAccountAlias.html">Creating, deleting, and listing an Amazon Web Services account alias</a> in the <i>Amazon Web Services Sign-In User Guide</i>.</p>
@@ -1295,12 +1295,12 @@ class AsyncIAMClient:
 
     async def create_delegation_request(
         self,
+        *,
         description: "capo_iam.types.delegation_request_description_type.delegationRequestDescriptionType",
         permissions: "capo_iam.types.delegation_permission.DelegationPermission",
         requestor_workflow_id: "capo_iam.types.requestor_workflow_id_type.requestorWorkflowIdType",
         notification_channel: "capo_iam.types.notification_channel_type.notificationChannelType",
         session_duration: "capo_iam.types.session_duration_type.sessionDurationType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         owner_account_id: Optional[
             "capo_iam.types.account_id_type.accountIdType"
@@ -1379,8 +1379,8 @@ class AsyncIAMClient:
 
     async def create_group(
         self,
-        group_name: "capo_iam.types.group_name_type.groupNameType",
         *,
+        group_name: "capo_iam.types.group_name_type.groupNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path: Optional["capo_iam.types.path_type.pathType"] = None,
     ) -> "capo_iam.types.create_group_response.CreateGroupResponse":
@@ -1438,8 +1438,8 @@ class AsyncIAMClient:
 
     async def create_instance_profile(
         self,
-        instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         *,
+        instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path: Optional["capo_iam.types.path_type.pathType"] = None,
         tags: Optional["capo_iam.types.tag_list_type.tagListType"] = None,
@@ -1584,8 +1584,8 @@ class AsyncIAMClient:
 
     async def create_open_id_connect_provider(
         self,
-        url: "capo_iam.types.open_id_connect_provider_url_type.OpenIDConnectProviderUrlType",
         *,
+        url: "capo_iam.types.open_id_connect_provider_url_type.OpenIDConnectProviderUrlType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         client_id_list: Optional[
             "capo_iam.types.client_id_list_type.clientIDListType"
@@ -1673,9 +1673,9 @@ class AsyncIAMClient:
 
     async def create_policy(
         self,
+        *,
         policy_name: "capo_iam.types.policy_name_type.policyNameType",
         policy_document: "capo_iam.types.policy_document_type.policyDocumentType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path: Optional["capo_iam.types.policy_path_type.policyPathType"] = None,
         description: Optional[
@@ -1741,9 +1741,9 @@ class AsyncIAMClient:
 
     async def create_policy_version(
         self,
+        *,
         policy_arn: "capo_iam.types.arn_type.arnType",
         policy_document: "capo_iam.types.policy_document_type.policyDocumentType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         set_as_default: Optional["capo_iam.types.boolean_type.booleanType"] = None,
     ) -> "capo_iam.types.create_policy_version_response.CreatePolicyVersionResponse":
@@ -1798,9 +1798,9 @@ class AsyncIAMClient:
 
     async def create_role(
         self,
+        *,
         role_name: "capo_iam.types.role_name_type.roleNameType",
         assume_role_policy_document: "capo_iam.types.policy_document_type.policyDocumentType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path: Optional["capo_iam.types.path_type.pathType"] = None,
         description: Optional[
@@ -1888,9 +1888,9 @@ class AsyncIAMClient:
 
     async def create_saml_provider(
         self,
+        *,
         saml_metadata_document: "capo_iam.types.saml_metadata_document_type.SAMLMetadataDocumentType",
         name: "capo_iam.types.saml_provider_name_type.SAMLProviderNameType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         tags: Optional["capo_iam.types.tag_list_type.tagListType"] = None,
         assertion_encryption_mode: Optional[
@@ -1987,8 +1987,8 @@ class AsyncIAMClient:
 
     async def create_service_linked_role(
         self,
-        aws_service_name: "capo_iam.types.group_name_type.groupNameType",
         *,
+        aws_service_name: "capo_iam.types.group_name_type.groupNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         description: Optional[
             "capo_iam.types.role_description_type.roleDescriptionType"
@@ -2048,9 +2048,9 @@ class AsyncIAMClient:
 
     async def create_service_specific_credential(
         self,
+        *,
         user_name: "capo_iam.types.user_name_type.userNameType",
         service_name: "capo_iam.types.service_name.serviceName",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         credential_age_days: Optional[
             "capo_iam.types.credential_age_days.credentialAgeDays"
@@ -2117,8 +2117,8 @@ class AsyncIAMClient:
 
     async def create_user(
         self,
-        user_name: "capo_iam.types.user_name_type.userNameType",
         *,
+        user_name: "capo_iam.types.user_name_type.userNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path: Optional["capo_iam.types.path_type.pathType"] = None,
         permissions_boundary: Optional["capo_iam.types.arn_type.arnType"] = None,
@@ -2186,8 +2186,8 @@ class AsyncIAMClient:
 
     async def create_virtual_mfa_device(
         self,
-        virtual_mfa_device_name: "capo_iam.types.virtual_mfa_device_name.virtualMFADeviceName",
         *,
+        virtual_mfa_device_name: "capo_iam.types.virtual_mfa_device_name.virtualMFADeviceName",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path: Optional["capo_iam.types.path_type.pathType"] = None,
         tags: Optional["capo_iam.types.tag_list_type.tagListType"] = None,
@@ -2254,9 +2254,9 @@ class AsyncIAMClient:
 
     async def create_workload_identity_provider(
         self,
+        *,
         provider_name: "capo_iam.types.workload_identity_provider_name_type.workloadIdentityProviderNameType",
         scheme: "capo_iam.types.workload_identity_provider_scheme_type.workloadIdentityProviderSchemeType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         description: Optional[
             "capo_iam.types.workload_identity_provider_description_type.workloadIdentityProviderDescriptionType"
@@ -2329,9 +2329,9 @@ class AsyncIAMClient:
 
     async def create_workload_identity_provider_outbound_signer(
         self,
+        *,
         workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         outbound_signer: "capo_iam.types.workload_identity_outbound_signer_configuration.WorkloadIdentityOutboundSignerConfiguration",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         signing_delay_in_hours: Optional[
             "capo_iam.types.workload_identity_signing_delay_in_hours_type.workloadIdentitySigningDelayInHoursType"
@@ -2489,8 +2489,8 @@ class AsyncIAMClient:
 
     async def deactivate_mfa_device(
         self,
-        serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         *,
+        serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         user_name: Optional[
             "capo_iam.types.existing_user_name_type.existingUserNameType"
@@ -2543,8 +2543,8 @@ class AsyncIAMClient:
 
     async def delete_access_key(
         self,
-        access_key_id: "capo_iam.types.access_key_id_type.accessKeyIdType",
         *,
+        access_key_id: "capo_iam.types.access_key_id_type.accessKeyIdType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         user_name: Optional[
             "capo_iam.types.existing_user_name_type.existingUserNameType"
@@ -2601,8 +2601,8 @@ class AsyncIAMClient:
 
     async def delete_account_alias(
         self,
-        account_alias: "capo_iam.types.account_alias_type.accountAliasType",
         *,
+        account_alias: "capo_iam.types.account_alias_type.accountAliasType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p> Deletes the specified Amazon Web Services account alias. For information about using an Amazon Web Services account alias, see <a href="https://docs.aws.amazon.com/signin/latest/userguide/CreateAccountAlias.html">Creating, deleting, and listing an Amazon Web Services account alias</a> in the <i>Amazon Web Services Sign-In User Guide</i>.</p>
@@ -2697,8 +2697,8 @@ class AsyncIAMClient:
 
     async def delete_group(
         self,
-        group_name: "capo_iam.types.group_name_type.groupNameType",
         *,
+        group_name: "capo_iam.types.group_name_type.groupNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified IAM group. The group must not contain any users or have any attached policies.</p>
@@ -2744,9 +2744,9 @@ class AsyncIAMClient:
 
     async def delete_group_policy(
         self,
+        *,
         group_name: "capo_iam.types.group_name_type.groupNameType",
         policy_name: "capo_iam.types.policy_name_type.policyNameType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified inline policy that is embedded in the specified IAM group.</p> <p>A group can also have managed policies attached to it. To detach a managed policy from a group, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachGroupPolicy.html">DetachGroupPolicy</a>. For more information about policies, refer to <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -2799,8 +2799,8 @@ class AsyncIAMClient:
 
     async def delete_instance_profile(
         self,
-        instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         *,
+        instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified instance profile. The instance profile must not have an associated role.</p> <important> <p>Make sure that you do not have any Amazon EC2 instances running with the instance profile you are about to delete. Deleting a role or instance profile that is associated with a running instance will break any applications running on the instance.</p> </important> <p>For more information about instance profiles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html">Using instance profiles</a> in the <i>IAM User Guide</i>.</p>
@@ -2905,8 +2905,8 @@ class AsyncIAMClient:
 
     async def delete_open_id_connect_provider(
         self,
-        open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes an OpenID Connect identity provider (IdP) resource object in IAM. Deleting the provider also deletes its trusted identity propagation context provider and removes any IAM Identity Center instance association.</p> <p>Deleting an IAM OIDC provider resource does not update any roles that reference the provider as a principal in their trust policies. Any attempt to assume a role that references a deleted provider fails.</p>
@@ -2952,8 +2952,8 @@ class AsyncIAMClient:
 
     async def delete_policy(
         self,
-        policy_arn: "capo_iam.types.arn_type.arnType",
         *,
+        policy_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified managed policy.</p> <p>Before you can delete a managed policy, you must first detach the policy from all users, groups, and roles that it is attached to. In addition, you must delete all the policy's versions. The following steps describe the process for deleting a managed policy:</p> <ul> <li> <p>Detach the policy from all users, groups, and roles that the policy is attached to, using <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachUserPolicy.html">DetachUserPolicy</a>, <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachGroupPolicy.html">DetachGroupPolicy</a>, or <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachRolePolicy.html">DetachRolePolicy</a>. To list all the users, groups, and roles that a policy is attached to, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListEntitiesForPolicy.html">ListEntitiesForPolicy</a>.</p> </li> <li> <p>Delete all versions of the policy using <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeletePolicyVersion.html">DeletePolicyVersion</a>. To list the policy's versions, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListPolicyVersions.html">ListPolicyVersions</a>. You cannot use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeletePolicyVersion.html">DeletePolicyVersion</a> to delete the version that is marked as the default version. You delete the policy's default version in the next step of the process.</p> </li> <li> <p>Delete the policy (this automatically deletes the policy's default version) using this operation.</p> </li> </ul> <p>For information about managed policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -3000,9 +3000,9 @@ class AsyncIAMClient:
 
     async def delete_policy_version(
         self,
+        *,
         policy_arn: "capo_iam.types.arn_type.arnType",
         version_id: "capo_iam.types.policy_version_id_type.policyVersionIdType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified version from the specified managed policy.</p> <p>You cannot delete the default version from a policy using this operation. To delete the default version from a policy, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeletePolicy.html">DeletePolicy</a>. To find out which version of a policy is marked as the default version, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListPolicyVersions.html">ListPolicyVersions</a>.</p> <p>For information about versions for managed policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-versions.html">Versioning for managed policies</a> in the <i>IAM User Guide</i>.</p>
@@ -3051,8 +3051,8 @@ class AsyncIAMClient:
 
     async def delete_role(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified role. Unlike the Amazon Web Services Management Console, when you delete a role programmatically, you must delete the items attached to the role manually, or the deletion fails. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage_delete.html#roles-managingrole-deleting-cli">Deleting an IAM role</a>. Before attempting to delete a role, remove the following attached items: </p> <ul> <li> <p>Inline policies (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteRolePolicy.html">DeleteRolePolicy</a>)</p> </li> <li> <p>Attached managed policies (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachRolePolicy.html">DetachRolePolicy</a>)</p> </li> <li> <p>Instance profile (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_RemoveRoleFromInstanceProfile.html">RemoveRoleFromInstanceProfile</a>)</p> </li> <li> <p>Optional – Delete instance profile after detaching from role for resource clean up (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteInstanceProfile.html">DeleteInstanceProfile</a>)</p> </li> </ul> <important> <p>Make sure that you do not have any Amazon EC2 instances running with the role you are about to delete. Deleting a role or instance profile that is associated with a running instance will break any applications running on the instance.</p> </important>
@@ -3106,8 +3106,8 @@ class AsyncIAMClient:
 
     async def delete_role_permissions_boundary(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the permissions boundary for the specified IAM role. </p> <p>You cannot set the boundary for a service-linked role.</p> <important> <p>Deleting the permissions boundary for a role might increase its permissions. For example, it might allow anyone who assumes the role to perform all the actions granted in its permissions policies.</p> </important>
@@ -3152,9 +3152,9 @@ class AsyncIAMClient:
 
     async def delete_role_policy(
         self,
+        *,
         role_name: "capo_iam.types.role_name_type.roleNameType",
         policy_name: "capo_iam.types.policy_name_type.policyNameType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified inline policy that is embedded in the specified IAM role.</p> <p>A role can also have managed policies attached to it. To detach a managed policy from a role, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachRolePolicy.html">DetachRolePolicy</a>. For more information about policies, refer to <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -3208,8 +3208,8 @@ class AsyncIAMClient:
 
     async def delete_saml_provider(
         self,
-        saml_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        saml_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes a SAML provider resource in IAM.</p> <p>Deleting the provider resource from IAM does not update any roles that reference the SAML provider resource's ARN as a principal in their trust policies. Any attempt to assume a role that references a non-existent provider resource ARN fails.</p> <note> <p> This operation requires <a href="https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html">Signature Version 4</a>.</p> </note>
@@ -3256,8 +3256,8 @@ class AsyncIAMClient:
 
     async def delete_server_certificate(
         self,
-        server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         *,
+        server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified server certificate.</p> <p>For more information about working with server certificates, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html">Working with server certificates</a> in the <i>IAM User Guide</i>. This topic also includes a list of Amazon Web Services services that can use the server certificates that you manage with IAM.</p> <important> <p> If you are using a server certificate with Elastic Load Balancing, deleting the certificate could have implications for your application. If Elastic Load Balancing doesn't detect the deletion of bound certificates, it may continue to use the certificates. This could cause Elastic Load Balancing to stop accepting traffic. We recommend that you remove the reference to the certificate from Elastic Load Balancing before using this command to delete the certificate. For more information, see <a href="https://docs.aws.amazon.com/ElasticLoadBalancing/latest/APIReference/API_DeleteLoadBalancerListeners.html">DeleteLoadBalancerListeners</a> in the <i>Elastic Load Balancing API Reference</i>.</p> </important>
@@ -3303,8 +3303,8 @@ class AsyncIAMClient:
 
     async def delete_service_linked_role(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.delete_service_linked_role_response.DeleteServiceLinkedRoleResponse":
         """<p>Submits a service-linked role deletion request and returns a <code>DeletionTaskId</code>, which you can use to check the status of the deletion. Before you call this operation, confirm that the role has no active sessions and that any resources used by the role in the linked service are deleted. If you call this operation more than once for the same service-linked role and an earlier deletion task is not complete, then the <code>DeletionTaskId</code> of the earlier request is returned.</p> <p>If you submit a deletion request for a service-linked role whose linked service is still accessing a resource, then the deletion task fails. If it fails, the <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetServiceLinkedRoleDeletionStatus.html">GetServiceLinkedRoleDeletionStatus</a> operation returns the reason for the failure, usually including the resources that must be deleted. To delete the service-linked role, you must first remove those resources from the linked service and then submit the deletion request again. Resources are specific to the service that is linked to the role. For more information about removing resources from a service, see the <a href="http://docs.aws.amazon.com/">Amazon Web Services documentation</a> for your service.</p> <p>For more information about service-linked roles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html#iam-term-service-linked-role">Roles terms and concepts: Amazon Web Services service-linked role</a> in the <i>IAM User Guide</i>.</p>
@@ -3351,8 +3351,8 @@ class AsyncIAMClient:
 
     async def delete_service_specific_credential(
         self,
-        service_specific_credential_id: "capo_iam.types.service_specific_credential_id.serviceSpecificCredentialId",
         *,
+        service_specific_credential_id: "capo_iam.types.service_specific_credential_id.serviceSpecificCredentialId",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         user_name: Optional["capo_iam.types.user_name_type.userNameType"] = None,
     ) -> None:
@@ -3399,8 +3399,8 @@ class AsyncIAMClient:
 
     async def delete_signing_certificate(
         self,
-        certificate_id: "capo_iam.types.certificate_id_type.certificateIdType",
         *,
+        certificate_id: "capo_iam.types.certificate_id_type.certificateIdType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         user_name: Optional[
             "capo_iam.types.existing_user_name_type.existingUserNameType"
@@ -3458,9 +3458,9 @@ class AsyncIAMClient:
 
     async def delete_ssh_public_key(
         self,
+        *,
         user_name: "capo_iam.types.user_name_type.userNameType",
         ssh_public_key_id: "capo_iam.types.public_key_id_type.publicKeyIdType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified SSH public key.</p> <p>The SSH public key deleted by this operation is used only for authenticating the associated IAM user to an CodeCommit repository. For more information about using SSH keys to authenticate to an CodeCommit repository, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/setting-up-credentials-ssh.html">Set up CodeCommit for SSH connections</a> in the <i>CodeCommit User Guide</i>.</p>
@@ -3505,8 +3505,8 @@ class AsyncIAMClient:
 
     async def delete_user(
         self,
-        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         *,
+        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified IAM user. Unlike the Amazon Web Services Management Console, when you delete a user programmatically, you must delete the items attached to the user manually, or the deletion fails. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_manage.html#id_users_deleting_cli">Deleting an IAM user</a>. Before attempting to delete a user, remove the following items:</p> <ul> <li> <p>Password (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteLoginProfile.html">DeleteLoginProfile</a>)</p> </li> <li> <p>Access keys (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteAccessKey.html">DeleteAccessKey</a>)</p> </li> <li> <p>Signing certificate (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteSigningCertificate.html">DeleteSigningCertificate</a>)</p> </li> <li> <p>SSH public key (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteSSHPublicKey.html">DeleteSSHPublicKey</a>)</p> </li> <li> <p>Git credentials (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteServiceSpecificCredential.html">DeleteServiceSpecificCredential</a>)</p> </li> <li> <p>Multi-factor authentication (MFA) device (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeactivateMFADevice.html">DeactivateMFADevice</a>, <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteVirtualMFADevice.html">DeleteVirtualMFADevice</a>)</p> </li> <li> <p>Inline policies (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteUserPolicy.html">DeleteUserPolicy</a>)</p> </li> <li> <p>Attached managed policies (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachUserPolicy.html">DetachUserPolicy</a>)</p> </li> <li> <p>Group memberships (<a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_RemoveUserFromGroup.html">RemoveUserFromGroup</a>)</p> </li> </ul>
@@ -3559,8 +3559,8 @@ class AsyncIAMClient:
 
     async def delete_user_permissions_boundary(
         self,
-        user_name: "capo_iam.types.user_name_type.userNameType",
         *,
+        user_name: "capo_iam.types.user_name_type.userNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the permissions boundary for the specified IAM user.</p> <important> <p>Deleting the permissions boundary for a user might increase its permissions by allowing the user to perform all the actions granted in its permissions policies. </p> </important>
@@ -3604,9 +3604,9 @@ class AsyncIAMClient:
 
     async def delete_user_policy(
         self,
+        *,
         user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         policy_name: "capo_iam.types.policy_name_type.policyNameType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified inline policy that is embedded in the specified IAM user.</p> <p>A user can also have managed policies attached to it. To detach a managed policy from a user, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DetachUserPolicy.html">DetachUserPolicy</a>. For more information about policies, refer to <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -3659,8 +3659,8 @@ class AsyncIAMClient:
 
     async def delete_virtual_mfa_device(
         self,
-        serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         *,
+        serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Deletes a virtual MFA device.</p> <note> <p> You must deactivate a user's virtual MFA device before you can delete it. For information about deactivating MFA devices, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeactivateMFADevice.html">DeactivateMFADevice</a>. </p> </note>
@@ -3713,8 +3713,8 @@ class AsyncIAMClient:
 
     async def delete_workload_identity_provider(
         self,
-        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.delete_workload_identity_provider_response.DeleteWorkloadIdentityProviderResponse":
         """<p>Deletes a workload identity provider.</p> <p>The provider must be empty first. A workload identity template that still references it causes <code>DeleteConflictException</code>. Delete every X.509 outbound signer on the provider before you delete the provider itself. A provider that does not exist returns <code>NoSuchEntityException</code> rather than success, so a mis-addressed ARN cannot read as a completed delete.</p> <p>The response carries a <code>DeletionTaskId</code>, a unique token that expires 24 hours after the call. Pass it to <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html">GetWorkloadIdentityProviderDeletionStatus</a> to read the status of the deletion.</p>
@@ -3763,9 +3763,9 @@ class AsyncIAMClient:
 
     async def delete_workload_identity_provider_outbound_signer(
         self,
+        *,
         workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         outbound_signer: "capo_iam.types.workload_identity_outbound_signer_configuration.WorkloadIdentityOutboundSignerConfiguration",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.delete_workload_identity_provider_outbound_signer_response.DeleteWorkloadIdentityProviderOutboundSignerResponse":
         """<p>Permanently removes one X.509 outbound signer entry from a workload identity provider. The provider stops signing with that entry's certificate authority, and IAM stops publishing the entry's trust material. The certificate authority itself is not deleted.</p> <p>For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.</p> <important> <p>Credentials issued by a deleted signer can no longer be verified. To stop signing while keeping existing credentials verifiable, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html">DisableWorkloadIdentityProviderOutboundSigner</a> and wait until the signer is <code>INACTIVE</code> before you delete it.</p> </important> <p>You can delete a <code>VALIDATING</code> or an <code>INACTIVE</code> entry. IAM rejects an <code>ACTIVE</code> or an <code>IN_TRANSITION</code> entry with <code>InvalidInputException</code>, so disable the signer first.</p> <p>You identify the entry by its certificate authority, through the identifier and the account. IAM removes only that entry, even if the slot holds others. After you delete the last entry in a slot, <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html">CreateWorkloadIdentityProviderOutboundSigner</a> can fill the slot again.</p> <p>IAM releases the association in Amazon Web Services Private CA using your credentials. If Amazon Web Services Private CA refuses to release the association, IAM removes nothing. If Amazon Web Services Private CA reports that the association is already gone, the deletion goes ahead. In neither case is the certificate authority or its certificate deleted. The certificate authority remains in Amazon Web Services Private CA in your account, and deleting it there is a separate action that you take yourself.</p> <p>Delete every X.509 outbound signer on a provider before you delete the provider itself.</p>
@@ -3816,8 +3816,8 @@ class AsyncIAMClient:
 
     async def delete_workload_identity_provider_resource_policy(
         self,
-        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.delete_workload_identity_provider_resource_policy_response.DeleteWorkloadIdentityProviderResourcePolicyResponse":
         """<p>Removes the resource policy from a workload identity provider and leaves the provider in place.</p> <important> <p>Removing the policy while member accounts hold records bound to this provider leaves those members unable to delete their own records, because <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html">DeleteWorkloadIdentityTemplate</a> requires <code>iam:DisassociateWorkloadIdentityTemplate</code> permission on the provider.</p> </important>
@@ -3866,8 +3866,8 @@ class AsyncIAMClient:
 
     async def delete_workload_identity_template(
         self,
-        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.delete_workload_identity_template_response.DeleteWorkloadIdentityTemplateResponse":
         """<p>Deletes a workload identity template, addressed by its own ARN. A template that does not exist returns <code>NoSuchEntityException</code> rather than success, so a mis-addressed ARN cannot read as a completed delete.</p>
@@ -3915,8 +3915,8 @@ class AsyncIAMClient:
 
     async def delete_workload_identity_template_attestation_policy(
         self,
-        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.delete_workload_identity_template_attestation_policy_response.DeleteWorkloadIdentityTemplateAttestationPolicyResponse":
         """<p>Removes a workload identity template's attestation policy and leaves the template itself in place. The template admits nothing until a policy is set again.</p> <p>A template that holds no policy returns <code>NoSuchEntityException</code> rather than success.</p>
@@ -3965,9 +3965,9 @@ class AsyncIAMClient:
 
     async def detach_group_policy(
         self,
+        *,
         group_name: "capo_iam.types.group_name_type.groupNameType",
         policy_arn: "capo_iam.types.arn_type.arnType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified managed policy from the specified IAM group.</p> <p>A group can also have inline policies embedded with it. To delete an inline policy, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteGroupPolicy.html">DeleteGroupPolicy</a>. For information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -4015,9 +4015,9 @@ class AsyncIAMClient:
 
     async def detach_role_policy(
         self,
+        *,
         role_name: "capo_iam.types.role_name_type.roleNameType",
         policy_arn: "capo_iam.types.arn_type.arnType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified managed policy from the specified role.</p> <p>A role can also have inline policies embedded with it. To delete an inline policy, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteRolePolicy.html">DeleteRolePolicy</a>. For information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -4066,9 +4066,9 @@ class AsyncIAMClient:
 
     async def detach_user_policy(
         self,
+        *,
         user_name: "capo_iam.types.user_name_type.userNameType",
         policy_arn: "capo_iam.types.arn_type.arnType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified managed policy from the specified user.</p> <p>A user can also have inline policies embedded with it. To delete an inline policy, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteUserPolicy.html">DeleteUserPolicy</a>. For information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -4289,9 +4289,9 @@ class AsyncIAMClient:
 
     async def disable_workload_identity_provider_outbound_signer(
         self,
+        *,
         workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         signer_type: "capo_iam.types.workload_identity_outbound_signer_type_type.workloadIdentityOutboundSignerTypeType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.disable_workload_identity_provider_outbound_signer_response.DisableWorkloadIdentityProviderOutboundSignerResponse":
         """<p>Immediately stops a workload identity provider from issuing X.509 credentials.</p> <p>For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.</p> <ul> <li> <p> <b>It stops every X.509 signer that is signing or waiting to sign</b> – That includes both halves of a rotation in progress, across all slots. A signing entry gets an <code>EndSigningTime</code> of now, and an entry still in <code>IN_TRANSITION</code> stops before it ever signs.</p> </li> <li> <p> <b>It keeps trust material published for 12 hours</b> – Every stopped entry gets a <code>DiscoveryExpirationTime</code> of now plus 12 hours, so credentials it already issued keep verifying. Stopped entries become <code>VALIDATING</code>, then <code>INACTIVE</code> after 12 hours.</p> </li> <li> <p> <b>It removes nothing</b> – IAM keeps the certificate authority associations and the signer configuration, so <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html">EnableWorkloadIdentityProviderOutboundSigner</a> can resume signing.</p> </li> <li> <p> <b>It is idempotent</b> – Calling it again while a signer is still <code>VALIDATING</code> succeeds and changes nothing.</p> </li> </ul>
@@ -4342,11 +4342,11 @@ class AsyncIAMClient:
 
     async def enable_mfa_device(
         self,
+        *,
         user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         authentication_code1: "capo_iam.types.authentication_code_type.authenticationCodeType",
         authentication_code2: "capo_iam.types.authentication_code_type.authenticationCodeType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Enables the specified MFA device and associates it with the specified IAM user. When enabled, the MFA device is required for every subsequent login by the IAM user associated with the device.</p>
@@ -4577,9 +4577,9 @@ class AsyncIAMClient:
 
     async def enable_workload_identity_provider_outbound_signer(
         self,
+        *,
         workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         signer_type: "capo_iam.types.workload_identity_outbound_signer_type_type.workloadIdentityOutboundSignerTypeType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         signing_delay_in_hours: Optional[
             "capo_iam.types.workload_identity_signing_delay_in_hours_type.workloadIdentitySigningDelayInHoursType"
@@ -4674,8 +4674,8 @@ class AsyncIAMClient:
 
     async def generate_organizations_access_report(
         self,
-        entity_path: "capo_iam.types.organizations_entity_path_type.organizationsEntityPathType",
         *,
+        entity_path: "capo_iam.types.organizations_entity_path_type.organizationsEntityPathType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         organizations_policy_id: Optional[
             "capo_iam.types.organizations_policy_id_type.organizationsPolicyIdType"
@@ -4732,8 +4732,8 @@ class AsyncIAMClient:
 
     async def generate_service_last_accessed_details(
         self,
-        arn: "capo_iam.types.arn_type.arnType",
         *,
+        arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         granularity: Optional[
             "capo_iam.types.access_advisor_usage_granularity_type.AccessAdvisorUsageGranularityType"
@@ -4791,8 +4791,8 @@ class AsyncIAMClient:
 
     async def get_access_key_last_used(
         self,
-        access_key_id: "capo_iam.types.access_key_id_type.accessKeyIdType",
         *,
+        access_key_id: "capo_iam.types.access_key_id_type.accessKeyIdType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> (
         "capo_iam.types.get_access_key_last_used_response.GetAccessKeyLastUsedResponse"
@@ -5044,8 +5044,8 @@ class AsyncIAMClient:
 
     async def get_context_keys_for_custom_policy(
         self,
-        policy_input_list: "capo_iam.types.simulation_policy_list_type.SimulationPolicyListType",
         *,
+        policy_input_list: "capo_iam.types.simulation_policy_list_type.SimulationPolicyListType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_context_keys_for_policy_response.GetContextKeysForPolicyResponse":
         r"""<p>Gets a list of all of the context keys referenced in the input policies. The policies are supplied as a list of one or more strings. To get the context keys from policies associated with an IAM user, group, or role, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetContextKeysForPrincipalPolicy.html">GetContextKeysForPrincipalPolicy</a>.</p> <p>Context keys are variables maintained by Amazon Web Services and its services that provide details about the context of an API query request. Context keys can be evaluated by testing against a value specified in an IAM policy. Use <code>GetContextKeysForCustomPolicy</code> to understand what key names and values you must supply when you call <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_SimulateCustomPolicy.html">SimulateCustomPolicy</a>. Note that all parameters are shown in unencoded form here for clarity but must be URL encoded to be included as a part of a real HTML request.</p>
@@ -5090,8 +5090,8 @@ class AsyncIAMClient:
 
     async def get_context_keys_for_principal_policy(
         self,
-        policy_source_arn: "capo_iam.types.arn_type.arnType",
         *,
+        policy_source_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         policy_input_list: Optional[
             "capo_iam.types.simulation_policy_list_type.SimulationPolicyListType"
@@ -5183,8 +5183,8 @@ class AsyncIAMClient:
 
     async def get_delegation_request(
         self,
-        delegation_request_id: "capo_iam.types.delegation_request_id_type.delegationRequestIdType",
         *,
+        delegation_request_id: "capo_iam.types.delegation_request_id_type.delegationRequestIdType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         delegation_permission_check: Optional[
             "capo_iam.types.boolean_type.booleanType"
@@ -5236,8 +5236,8 @@ class AsyncIAMClient:
 
     async def get_group(
         self,
-        group_name: "capo_iam.types.group_name_type.groupNameType",
         *,
+        group_name: "capo_iam.types.group_name_type.groupNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -5291,8 +5291,8 @@ class AsyncIAMClient:
 
     async def iter_get_group(
         self,
-        group_name: "capo_iam.types.group_name_type.groupNameType",
         *,
+        group_name: "capo_iam.types.group_name_type.groupNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -5300,8 +5300,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.get_group(
-                group_name=group_name,
                 config_overrides=config_overrides,
+                group_name=group_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -5319,9 +5319,9 @@ class AsyncIAMClient:
 
     async def get_group_policy(
         self,
+        *,
         group_name: "capo_iam.types.group_name_type.groupNameType",
         policy_name: "capo_iam.types.policy_name_type.policyNameType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_group_policy_response.GetGroupPolicyResponse":
         """<p>Retrieves the specified inline policy document that is embedded in the specified IAM group.</p> <note> <p>Policies returned by this operation are URL-encoded compliant with <a href="https://tools.ietf.org/html/rfc3986">RFC 3986</a>. You can use a URL decoding method to convert the policy back to plain JSON text. For example, if you use Java, you can use the <code>decode</code> method of the <code>java.net.URLDecoder</code> utility class in the Java SDK. Other languages and SDKs provide similar functionality, and some SDKs do this decoding automatically.</p> </note> <p>An IAM group can also have managed policies attached to it. To retrieve a managed policy document that is attached to a group, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicy.html">GetPolicy</a> to determine the policy's default version, then use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicyVersion.html">GetPolicyVersion</a> to retrieve the policy document.</p> <p>For more information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -5369,8 +5369,8 @@ class AsyncIAMClient:
 
     async def get_human_readable_summary(
         self,
-        entity_arn: "capo_iam.types.arn_type.arnType",
         *,
+        entity_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         locale: Optional["capo_iam.types.locale_type.localeType"] = None,
     ) -> "capo_iam.types.get_human_readable_summary_response.GetHumanReadableSummaryResponse":
@@ -5421,8 +5421,8 @@ class AsyncIAMClient:
 
     async def get_instance_profile(
         self,
-        instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         *,
+        instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_instance_profile_response.GetInstanceProfileResponse":
         """<p> Retrieves information about the specified instance profile, including the instance profile's path, GUID, ARN, and role. For more information about instance profiles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html">Using instance profiles</a> in the <i>IAM User Guide</i>.</p>
@@ -5474,8 +5474,8 @@ class AsyncIAMClient:
 
     async def wait_until_instance_profile_exists(
         self,
-        instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         *,
+        instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 120,
@@ -5484,10 +5484,10 @@ class AsyncIAMClient:
         """Wait for instance_profile_exists.
 
         Args:
-            instance_profile_name (str): <p>The name of the instance profile to get information about.</p> <p>This parameter allows (through its <a href="http://wikipedia.org/wiki/regex">regex pattern</a>) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            instance_profile_name (str): <p>The name of the instance profile to get information about.</p> <p>This parameter allows (through its <a href="http://wikipedia.org/wiki/regex">regex pattern</a>) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5496,8 +5496,8 @@ class AsyncIAMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_instance_profile(  # noqa: F841
-                    instance_profile_name=instance_profile_name,
                     config_overrides=config_overrides,
+                    instance_profile_name=instance_profile_name,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5573,8 +5573,8 @@ class AsyncIAMClient:
 
     async def get_mfa_device(
         self,
-        serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         *,
+        serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         user_name: Optional["capo_iam.types.user_name_type.userNameType"] = None,
     ) -> "capo_iam.types.get_mfa_device_response.GetMFADeviceResponse":
@@ -5624,8 +5624,8 @@ class AsyncIAMClient:
 
     async def get_open_id_connect_provider(
         self,
-        open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_open_id_connect_provider_response.GetOpenIDConnectProviderResponse":
         """<p>Returns information about the specified OpenID Connect (OIDC) provider resource object in IAM.</p>
@@ -5678,8 +5678,8 @@ class AsyncIAMClient:
 
     async def get_organizations_access_report(
         self,
-        job_id: "capo_iam.types.job_id_type.jobIDType",
         *,
+        job_id: "capo_iam.types.job_id_type.jobIDType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
@@ -5779,8 +5779,8 @@ class AsyncIAMClient:
 
     async def get_policy(
         self,
-        policy_arn: "capo_iam.types.arn_type.arnType",
         *,
+        policy_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_policy_response.GetPolicyResponse":
         """<p>Retrieves information about the specified managed policy, including the policy's default version and the total number of IAM users, groups, and roles to which the policy is attached. To retrieve the list of the specific users, groups, and roles that the policy is attached to, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListEntitiesForPolicy.html">ListEntitiesForPolicy</a>. This operation returns metadata about the policy. To retrieve the actual policy document for a specific version of the policy, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicyVersion.html">GetPolicyVersion</a>.</p> <p>This operation retrieves information about managed policies. To retrieve information about an inline policy that is embedded with an IAM user, group, or role, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetUserPolicy.html">GetUserPolicy</a>, <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetGroupPolicy.html">GetGroupPolicy</a>, or <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetRolePolicy.html">GetRolePolicy</a>.</p> <p>For more information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -5827,8 +5827,8 @@ class AsyncIAMClient:
 
     async def wait_until_policy_exists(
         self,
-        policy_arn: "capo_iam.types.arn_type.arnType",
         *,
+        policy_arn: "capo_iam.types.arn_type.arnType",
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 120,
@@ -5837,10 +5837,10 @@ class AsyncIAMClient:
         """Wait for policy_exists.
 
         Args:
-            policy_arn (str): <p>The Amazon Resource Name (ARN) of the managed policy that you want information about.</p> <p>For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            policy_arn (str): <p>The Amazon Resource Name (ARN) of the managed policy that you want information about.</p> <p>For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5851,7 +5851,7 @@ class AsyncIAMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_policy(  # noqa: F841
-                    policy_arn=policy_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, policy_arn=policy_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -5874,9 +5874,9 @@ class AsyncIAMClient:
 
     async def get_policy_version(
         self,
+        *,
         policy_arn: "capo_iam.types.arn_type.arnType",
         version_id: "capo_iam.types.policy_version_id_type.policyVersionIdType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_policy_version_response.GetPolicyVersionResponse":
         """<p>Retrieves information about the specified version of the specified managed policy, including the policy document.</p> <note> <p>Policies returned by this operation are URL-encoded compliant with <a href="https://tools.ietf.org/html/rfc3986">RFC 3986</a>. You can use a URL decoding method to convert the policy back to plain JSON text. For example, if you use Java, you can use the <code>decode</code> method of the <code>java.net.URLDecoder</code> utility class in the Java SDK. Other languages and SDKs provide similar functionality, and some SDKs do this decoding automatically.</p> </note> <p>To list the available versions for a policy, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListPolicyVersions.html">ListPolicyVersions</a>.</p> <p>This operation retrieves information about managed policies. To retrieve information about an inline policy that is embedded in a user, group, or role, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetUserPolicy.html">GetUserPolicy</a>, <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetGroupPolicy.html">GetGroupPolicy</a>, or <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetRolePolicy.html">GetRolePolicy</a>.</p> <p>For more information about the types of policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p> <p>For more information about managed policy versions, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-versions.html">Versioning for managed policies</a> in the <i>IAM User Guide</i>.</p>
@@ -5925,8 +5925,8 @@ class AsyncIAMClient:
 
     async def get_role(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_role_response.GetRoleResponse":
         """<p>Retrieves information about the specified role, including the role's path, GUID, ARN, and the role's trust policy that grants permission to assume the role. For more information about roles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">IAM roles</a> in the <i>IAM User Guide</i>.</p> <note> <p>Policies returned by this operation are URL-encoded compliant with <a href="https://tools.ietf.org/html/rfc3986">RFC 3986</a>. You can use a URL decoding method to convert the policy back to plain JSON text. For example, if you use Java, you can use the <code>decode</code> method of the <code>java.net.URLDecoder</code> utility class in the Java SDK. Other languages and SDKs provide similar functionality, and some SDKs do this decoding automatically.</p> </note>
@@ -5976,8 +5976,8 @@ class AsyncIAMClient:
 
     async def wait_until_role_exists(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 120,
@@ -5986,10 +5986,10 @@ class AsyncIAMClient:
         """Wait for role_exists.
 
         Args:
-            role_name (str): <p>The name of the IAM role to get information about.</p> <p>This parameter allows (through its <a href="http://wikipedia.org/wiki/regex">regex pattern</a>) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            role_name (str): <p>The name of the IAM role to get information about.</p> <p>This parameter allows (through its <a href="http://wikipedia.org/wiki/regex">regex pattern</a>) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5998,7 +5998,7 @@ class AsyncIAMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_role(  # noqa: F841
-                    role_name=role_name, config_overrides=config_overrides
+                    config_overrides=config_overrides, role_name=role_name
                 )
             except ServiceError as e:
                 op_error = e
@@ -6021,9 +6021,9 @@ class AsyncIAMClient:
 
     async def get_role_policy(
         self,
+        *,
         role_name: "capo_iam.types.role_name_type.roleNameType",
         policy_name: "capo_iam.types.policy_name_type.policyNameType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_role_policy_response.GetRolePolicyResponse":
         """<p>Retrieves the specified inline policy document that is embedded with the specified IAM role.</p> <note> <p>Policies returned by this operation are URL-encoded compliant with <a href="https://tools.ietf.org/html/rfc3986">RFC 3986</a>. You can use a URL decoding method to convert the policy back to plain JSON text. For example, if you use Java, you can use the <code>decode</code> method of the <code>java.net.URLDecoder</code> utility class in the Java SDK. Other languages and SDKs provide similar functionality, and some SDKs do this decoding automatically.</p> </note> <p>An IAM role can also have managed policies attached to it. To retrieve a managed policy document that is attached to a role, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicy.html">GetPolicy</a> to determine the policy's default version, then use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicyVersion.html">GetPolicyVersion</a> to retrieve the policy document.</p> <p>For more information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p> <p> For more information about roles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">IAM roles</a> in the <i>IAM User Guide</i>.</p>
@@ -6071,8 +6071,8 @@ class AsyncIAMClient:
 
     async def get_role_template_version(
         self,
-        template_arn: "capo_iam.types.arn_type.arnType",
         *,
+        template_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         minor_version: Optional[
             "capo_iam.types.minor_version_type.minorVersionType"
@@ -6125,8 +6125,8 @@ class AsyncIAMClient:
 
     async def get_saml_provider(
         self,
-        saml_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        saml_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_saml_provider_response.GetSAMLProviderResponse":
         """<p>Returns the SAML provider metadocument that was uploaded when the IAM SAML provider resource object was created or updated.</p> <note> <p>This operation requires <a href="https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html">Signature Version 4</a>.</p> </note>
@@ -6179,8 +6179,8 @@ class AsyncIAMClient:
 
     async def get_server_certificate(
         self,
-        server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         *,
+        server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_server_certificate_response.GetServerCertificateResponse":
         """<p>Retrieves information about the specified server certificate stored in IAM.</p> <p>For more information about working with server certificates, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html">Working with server certificates</a> in the <i>IAM User Guide</i>. This topic includes a list of Amazon Web Services services that can use the server certificates that you manage with IAM.</p>
@@ -6226,8 +6226,8 @@ class AsyncIAMClient:
 
     async def get_service_last_accessed_details(
         self,
-        job_id: "capo_iam.types.job_id_type.jobIDType",
         *,
+        job_id: "capo_iam.types.job_id_type.jobIDType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
@@ -6287,9 +6287,9 @@ class AsyncIAMClient:
 
     async def get_service_last_accessed_details_with_entities(
         self,
+        *,
         job_id: "capo_iam.types.job_id_type.jobIDType",
         service_namespace: "capo_iam.types.service_namespace_type.serviceNamespaceType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
@@ -6352,8 +6352,8 @@ class AsyncIAMClient:
 
     async def get_service_linked_role_deletion_status(
         self,
-        deletion_task_id: "capo_iam.types.deletion_task_id_type.DeletionTaskIdType",
         *,
+        deletion_task_id: "capo_iam.types.deletion_task_id_type.DeletionTaskIdType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_service_linked_role_deletion_status_response.GetServiceLinkedRoleDeletionStatusResponse":
         """<p>Retrieves the status of your service-linked role deletion. After you use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteServiceLinkedRole.html">DeleteServiceLinkedRole</a> to submit a service-linked role for deletion, you can use the <code>DeletionTaskId</code> parameter in <code>GetServiceLinkedRoleDeletionStatus</code> to check the status of the deletion. If the deletion fails, this operation returns the reason that it failed, if that information is returned by the service.</p>
@@ -6400,10 +6400,10 @@ class AsyncIAMClient:
 
     async def get_ssh_public_key(
         self,
+        *,
         user_name: "capo_iam.types.user_name_type.userNameType",
         ssh_public_key_id: "capo_iam.types.public_key_id_type.publicKeyIdType",
         encoding: "capo_iam.types.encoding_type.encodingType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_ssh_public_key_response.GetSSHPublicKeyResponse":
         """<p>Retrieves the specified SSH public key, including metadata about the key.</p> <p>The SSH public key retrieved by this operation is used only for authenticating the associated IAM user to an CodeCommit repository. For more information about using SSH keys to authenticate to an CodeCommit repository, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/setting-up-credentials-ssh.html">Set up CodeCommit for SSH connections</a> in the <i>CodeCommit User Guide</i>.</p>
@@ -6553,9 +6553,9 @@ class AsyncIAMClient:
 
     async def get_user_policy(
         self,
+        *,
         user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         policy_name: "capo_iam.types.policy_name_type.policyNameType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_user_policy_response.GetUserPolicyResponse":
         """<p>Retrieves the specified inline policy document that is embedded in the specified IAM user.</p> <note> <p>Policies returned by this operation are URL-encoded compliant with <a href="https://tools.ietf.org/html/rfc3986">RFC 3986</a>. You can use a URL decoding method to convert the policy back to plain JSON text. For example, if you use Java, you can use the <code>decode</code> method of the <code>java.net.URLDecoder</code> utility class in the Java SDK. Other languages and SDKs provide similar functionality, and some SDKs do this decoding automatically.</p> </note> <p>An IAM user can also have managed policies attached to it. To retrieve a managed policy document that is attached to a user, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicy.html">GetPolicy</a> to determine the policy's default version. Then use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetPolicyVersion.html">GetPolicyVersion</a> to retrieve the policy document.</p> <p>For more information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -6603,8 +6603,8 @@ class AsyncIAMClient:
 
     async def get_workload_identity_provider(
         self,
-        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_workload_identity_provider_response.GetWorkloadIdentityProviderResponse":
         """<p>Retrieves a workload identity provider by ARN, including its tags and its outbound signers.</p>
@@ -6651,8 +6651,8 @@ class AsyncIAMClient:
 
     async def get_workload_identity_provider_deletion_status(
         self,
-        deletion_task_id: "capo_iam.types.deletion_task_id_type.DeletionTaskIdType",
         *,
+        deletion_task_id: "capo_iam.types.deletion_task_id_type.DeletionTaskIdType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_workload_identity_provider_deletion_status_response.GetWorkloadIdentityProviderDeletionStatusResponse":
         """<p>Reads the status of the deletion whose identifier <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html">DeleteWorkloadIdentityProvider</a> returned. Only the account that sent the delete can read it, and only until the identifier expires.</p>
@@ -6700,8 +6700,8 @@ class AsyncIAMClient:
 
     async def get_workload_identity_provider_resource_policy(
         self,
-        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_workload_identity_provider_resource_policy_response.GetWorkloadIdentityProviderResourcePolicyResponse":
         """<p>Reads the resource policy on a workload identity provider.</p> <p> <code>NoSuchEntityException</code> covers both a provider that does not exist and a provider that has no resource policy.</p>
@@ -6749,8 +6749,8 @@ class AsyncIAMClient:
 
     async def get_workload_identity_template(
         self,
-        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_workload_identity_template_response.GetWorkloadIdentityTemplateResponse":
         """<p>Retrieves a workload identity template, including its tags, addressed by its own ARN rather than by any name.</p> <p>The attestation policy is deliberately not returned here. It is read through <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html">GetWorkloadIdentityTemplateAttestationPolicy</a>, so a principal that is granted the template read does not thereby learn what the template will attest.</p>
@@ -6797,8 +6797,8 @@ class AsyncIAMClient:
 
     async def get_workload_identity_template_attestation_policy(
         self,
-        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.get_workload_identity_template_attestation_policy_response.GetWorkloadIdentityTemplateAttestationPolicyResponse":
         """<p>Retrieves a workload identity template's attestation policy.</p> <p> <code>NoSuchEntityException</code> covers both a template that does not exist and a template that holds no policy.</p>
@@ -7021,8 +7021,8 @@ class AsyncIAMClient:
 
     async def list_attached_group_policies(
         self,
-        group_name: "capo_iam.types.group_name_type.groupNameType",
         *,
+        group_name: "capo_iam.types.group_name_type.groupNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path_prefix: Optional["capo_iam.types.policy_path_type.policyPathType"] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
@@ -7081,8 +7081,8 @@ class AsyncIAMClient:
 
     async def iter_list_attached_group_policies(
         self,
-        group_name: "capo_iam.types.group_name_type.groupNameType",
         *,
+        group_name: "capo_iam.types.group_name_type.groupNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path_prefix: Optional["capo_iam.types.policy_path_type.policyPathType"] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
@@ -7091,8 +7091,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_attached_group_policies(
-                group_name=group_name,
                 config_overrides=config_overrides,
+                group_name=group_name,
                 path_prefix=path_prefix,
                 marker=_token,
                 max_items=max_items,
@@ -7111,8 +7111,8 @@ class AsyncIAMClient:
 
     async def list_attached_role_policies(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path_prefix: Optional["capo_iam.types.policy_path_type.policyPathType"] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
@@ -7171,8 +7171,8 @@ class AsyncIAMClient:
 
     async def iter_list_attached_role_policies(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path_prefix: Optional["capo_iam.types.policy_path_type.policyPathType"] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
@@ -7181,8 +7181,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_attached_role_policies(
-                role_name=role_name,
                 config_overrides=config_overrides,
+                role_name=role_name,
                 path_prefix=path_prefix,
                 marker=_token,
                 max_items=max_items,
@@ -7201,8 +7201,8 @@ class AsyncIAMClient:
 
     async def list_attached_user_policies(
         self,
-        user_name: "capo_iam.types.user_name_type.userNameType",
         *,
+        user_name: "capo_iam.types.user_name_type.userNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path_prefix: Optional["capo_iam.types.policy_path_type.policyPathType"] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
@@ -7261,8 +7261,8 @@ class AsyncIAMClient:
 
     async def iter_list_attached_user_policies(
         self,
-        user_name: "capo_iam.types.user_name_type.userNameType",
         *,
+        user_name: "capo_iam.types.user_name_type.userNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path_prefix: Optional["capo_iam.types.policy_path_type.policyPathType"] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
@@ -7271,8 +7271,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_attached_user_policies(
-                user_name=user_name,
                 config_overrides=config_overrides,
+                user_name=user_name,
                 path_prefix=path_prefix,
                 marker=_token,
                 max_items=max_items,
@@ -7347,8 +7347,8 @@ class AsyncIAMClient:
 
     async def list_entities_for_policy(
         self,
-        policy_arn: "capo_iam.types.arn_type.arnType",
         *,
+        policy_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         entity_filter: Optional["capo_iam.types.entity_type.EntityType"] = None,
         path_prefix: Optional["capo_iam.types.path_type.pathType"] = None,
@@ -7419,8 +7419,8 @@ class AsyncIAMClient:
 
     async def iter_list_entities_for_policy(
         self,
-        policy_arn: "capo_iam.types.arn_type.arnType",
         *,
+        policy_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         entity_filter: Optional["capo_iam.types.entity_type.EntityType"] = None,
         path_prefix: Optional["capo_iam.types.path_type.pathType"] = None,
@@ -7433,8 +7433,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_entities_for_policy(
-                policy_arn=policy_arn,
                 config_overrides=config_overrides,
+                policy_arn=policy_arn,
                 entity_filter=entity_filter,
                 path_prefix=path_prefix,
                 policy_usage_filter=policy_usage_filter,
@@ -7453,8 +7453,8 @@ class AsyncIAMClient:
 
     async def list_group_policies(
         self,
-        group_name: "capo_iam.types.group_name_type.groupNameType",
         *,
+        group_name: "capo_iam.types.group_name_type.groupNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -7514,8 +7514,8 @@ class AsyncIAMClient:
 
     async def iter_list_group_policies(
         self,
-        group_name: "capo_iam.types.group_name_type.groupNameType",
         *,
+        group_name: "capo_iam.types.group_name_type.groupNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -7523,8 +7523,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_group_policies(
-                group_name=group_name,
                 config_overrides=config_overrides,
+                group_name=group_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -7630,8 +7630,8 @@ class AsyncIAMClient:
 
     async def list_groups_for_user(
         self,
-        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         *,
+        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -7691,8 +7691,8 @@ class AsyncIAMClient:
 
     async def iter_list_groups_for_user(
         self,
-        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         *,
+        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -7700,8 +7700,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_groups_for_user(
-                user_name=user_name,
                 config_overrides=config_overrides,
+                user_name=user_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -7801,8 +7801,8 @@ class AsyncIAMClient:
 
     async def list_instance_profiles_for_role(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -7856,8 +7856,8 @@ class AsyncIAMClient:
 
     async def iter_list_instance_profiles_for_role(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -7865,8 +7865,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_instance_profiles_for_role(
-                role_name=role_name,
                 config_overrides=config_overrides,
+                role_name=role_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -7884,8 +7884,8 @@ class AsyncIAMClient:
 
     async def list_instance_profile_tags(
         self,
-        instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         *,
+        instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -7939,8 +7939,8 @@ class AsyncIAMClient:
 
     async def iter_list_instance_profile_tags(
         self,
-        instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         *,
+        instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -7948,8 +7948,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_instance_profile_tags(
-                instance_profile_name=instance_profile_name,
                 config_overrides=config_overrides,
+                instance_profile_name=instance_profile_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -8054,8 +8054,8 @@ class AsyncIAMClient:
 
     async def list_mfa_device_tags(
         self,
-        serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         *,
+        serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8110,8 +8110,8 @@ class AsyncIAMClient:
 
     async def iter_list_mfa_device_tags(
         self,
-        serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         *,
+        serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8119,8 +8119,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_mfa_device_tags(
-                serial_number=serial_number,
                 config_overrides=config_overrides,
+                serial_number=serial_number,
                 marker=_token,
                 max_items=max_items,
             )
@@ -8182,8 +8182,8 @@ class AsyncIAMClient:
 
     async def list_open_id_connect_provider_tags(
         self,
-        open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8238,8 +8238,8 @@ class AsyncIAMClient:
 
     async def iter_list_open_id_connect_provider_tags(
         self,
-        open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8247,8 +8247,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_open_id_connect_provider_tags(
-                open_id_connect_provider_arn=open_id_connect_provider_arn,
                 config_overrides=config_overrides,
+                open_id_connect_provider_arn=open_id_connect_provider_arn,
                 marker=_token,
                 max_items=max_items,
             )
@@ -8417,9 +8417,9 @@ class AsyncIAMClient:
 
     async def list_policies_granting_service_access(
         self,
+        *,
         arn: "capo_iam.types.arn_type.arnType",
         service_namespaces: "capo_iam.types.service_namespace_list_type.serviceNamespaceListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
     ) -> "capo_iam.types.list_policies_granting_service_access_response.ListPoliciesGrantingServiceAccessResponse":
@@ -8477,8 +8477,8 @@ class AsyncIAMClient:
 
     async def list_policy_tags(
         self,
-        policy_arn: "capo_iam.types.arn_type.arnType",
         *,
+        policy_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8533,8 +8533,8 @@ class AsyncIAMClient:
 
     async def iter_list_policy_tags(
         self,
-        policy_arn: "capo_iam.types.arn_type.arnType",
         *,
+        policy_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8542,8 +8542,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_policy_tags(
-                policy_arn=policy_arn,
                 config_overrides=config_overrides,
+                policy_arn=policy_arn,
                 marker=_token,
                 max_items=max_items,
             )
@@ -8561,8 +8561,8 @@ class AsyncIAMClient:
 
     async def list_policy_versions(
         self,
-        policy_arn: "capo_iam.types.arn_type.arnType",
         *,
+        policy_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8617,8 +8617,8 @@ class AsyncIAMClient:
 
     async def iter_list_policy_versions(
         self,
-        policy_arn: "capo_iam.types.arn_type.arnType",
         *,
+        policy_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8626,8 +8626,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_policy_versions(
-                policy_arn=policy_arn,
                 config_overrides=config_overrides,
+                policy_arn=policy_arn,
                 marker=_token,
                 max_items=max_items,
             )
@@ -8645,8 +8645,8 @@ class AsyncIAMClient:
 
     async def list_role_policies(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8700,8 +8700,8 @@ class AsyncIAMClient:
 
     async def iter_list_role_policies(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8709,8 +8709,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_role_policies(
-                role_name=role_name,
                 config_overrides=config_overrides,
+                role_name=role_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -8810,8 +8810,8 @@ class AsyncIAMClient:
 
     async def list_role_tags(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8871,8 +8871,8 @@ class AsyncIAMClient:
 
     async def iter_list_role_tags(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8880,8 +8880,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_role_tags(
-                role_name=role_name,
                 config_overrides=config_overrides,
+                role_name=role_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -8943,8 +8943,8 @@ class AsyncIAMClient:
 
     async def list_saml_provider_tags(
         self,
-        saml_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        saml_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -8999,8 +8999,8 @@ class AsyncIAMClient:
 
     async def iter_list_saml_provider_tags(
         self,
-        saml_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        saml_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -9008,8 +9008,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_saml_provider_tags(
-                saml_provider_arn=saml_provider_arn,
                 config_overrides=config_overrides,
+                saml_provider_arn=saml_provider_arn,
                 marker=_token,
                 max_items=max_items,
             )
@@ -9109,8 +9109,8 @@ class AsyncIAMClient:
 
     async def list_server_certificate_tags(
         self,
-        server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         *,
+        server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -9164,8 +9164,8 @@ class AsyncIAMClient:
 
     async def iter_list_server_certificate_tags(
         self,
-        server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         *,
+        server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -9173,8 +9173,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_server_certificate_tags(
-                server_certificate_name=server_certificate_name,
                 config_overrides=config_overrides,
+                server_certificate_name=server_certificate_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -9430,8 +9430,8 @@ class AsyncIAMClient:
 
     async def list_user_policies(
         self,
-        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         *,
+        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -9485,8 +9485,8 @@ class AsyncIAMClient:
 
     async def iter_list_user_policies(
         self,
-        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         *,
+        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -9494,8 +9494,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_user_policies(
-                user_name=user_name,
                 config_overrides=config_overrides,
+                user_name=user_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -9601,8 +9601,8 @@ class AsyncIAMClient:
 
     async def list_user_tags(
         self,
-        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         *,
+        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -9662,8 +9662,8 @@ class AsyncIAMClient:
 
     async def iter_list_user_tags(
         self,
-        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         *,
+        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -9671,8 +9671,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_user_tags(
-                user_name=user_name,
                 config_overrides=config_overrides,
+                user_name=user_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -9793,8 +9793,8 @@ class AsyncIAMClient:
 
     async def list_workload_identity_provider_outbound_signers(
         self,
-        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -9850,8 +9850,8 @@ class AsyncIAMClient:
 
     async def iter_list_workload_identity_provider_outbound_signers(
         self,
-        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -9859,8 +9859,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_workload_identity_provider_outbound_signers(
-                workload_identity_provider_arn=workload_identity_provider_arn,
                 config_overrides=config_overrides,
+                workload_identity_provider_arn=workload_identity_provider_arn,
                 marker=_token,
                 max_items=max_items,
             )
@@ -9965,8 +9965,8 @@ class AsyncIAMClient:
 
     async def list_workload_identity_provider_tags(
         self,
-        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -10021,8 +10021,8 @@ class AsyncIAMClient:
 
     async def iter_list_workload_identity_provider_tags(
         self,
-        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -10030,8 +10030,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_workload_identity_provider_tags(
-                workload_identity_provider_arn=workload_identity_provider_arn,
                 config_overrides=config_overrides,
+                workload_identity_provider_arn=workload_identity_provider_arn,
                 marker=_token,
                 max_items=max_items,
             )
@@ -10049,8 +10049,8 @@ class AsyncIAMClient:
 
     async def list_workload_identity_templates(
         self,
-        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         resource_scope: Optional[
             "capo_iam.types.workload_identity_resource_scope_type.WorkloadIdentityResourceScopeType"
@@ -10117,8 +10117,8 @@ class AsyncIAMClient:
 
     async def iter_list_workload_identity_templates(
         self,
-        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         resource_scope: Optional[
             "capo_iam.types.workload_identity_resource_scope_type.WorkloadIdentityResourceScopeType"
@@ -10132,8 +10132,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_workload_identity_templates(
-                workload_identity_provider_arn=workload_identity_provider_arn,
                 config_overrides=config_overrides,
+                workload_identity_provider_arn=workload_identity_provider_arn,
                 resource_scope=resource_scope,
                 marker=_token,
                 max_items=max_items,
@@ -10153,8 +10153,8 @@ class AsyncIAMClient:
 
     async def list_workload_identity_template_tags(
         self,
-        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -10209,8 +10209,8 @@ class AsyncIAMClient:
 
     async def iter_list_workload_identity_template_tags(
         self,
-        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         *,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         marker: Optional["capo_iam.types.marker_type.markerType"] = None,
         max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
@@ -10218,8 +10218,8 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.list_workload_identity_template_tags(
-                workload_identity_template_arn=workload_identity_template_arn,
                 config_overrides=config_overrides,
+                workload_identity_template_arn=workload_identity_template_arn,
                 marker=_token,
                 max_items=max_items,
             )
@@ -10237,8 +10237,8 @@ class AsyncIAMClient:
 
     async def put_account_properties(
         self,
-        properties: "capo_iam.types.account_properties_map_type.accountPropertiesMapType",
         *,
+        properties: "capo_iam.types.account_properties_map_type.accountPropertiesMapType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.put_account_properties_response.PutAccountPropertiesResponse":
         """<p>Sets account-level properties for the caller's Amazon Web Services account. Account properties are configuration settings that control account-wide IAM features such as Role Manager.</p> <p>Specify properties as key-value pairs in <code>Namespace/PropertyName</code> format. All properties in a single request must belong to the same namespace. Use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetAccountProperties.html">GetAccountProperties</a> to view the current properties.</p>
@@ -10285,10 +10285,10 @@ class AsyncIAMClient:
 
     async def put_group_policy(
         self,
+        *,
         group_name: "capo_iam.types.group_name_type.groupNameType",
         policy_name: "capo_iam.types.policy_name_type.policyNameType",
         policy_document: "capo_iam.types.policy_document_type.policyDocumentType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         r"""<p>Adds or updates an inline policy document that is embedded in the specified IAM group.</p> <p>A user can also have managed policies attached to it. To attach a managed policy to a group, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachGroupPolicy.html"> <code>AttachGroupPolicy</code> </a>. To create a new managed policy, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicy.html"> <code>CreatePolicy</code> </a>. For information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p> <p>For information about the maximum number of inline policies that you can embed in a group, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html">IAM and STS quotas</a> in the <i>IAM User Guide</i>.</p> <note> <p>Because policy documents can be large, you should use POST rather than GET when calling <code>PutGroupPolicy</code>. For general information about using the Query API with IAM, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html">Making query requests</a> in the <i>IAM User Guide</i>.</p> </note>
@@ -10344,9 +10344,9 @@ class AsyncIAMClient:
 
     async def put_role_permissions_boundary(
         self,
+        *,
         role_name: "capo_iam.types.role_name_type.roleNameType",
         permissions_boundary: "capo_iam.types.arn_type.arnType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds or updates the policy that is specified as the IAM role's permissions boundary. You can use an Amazon Web Services managed policy or a customer managed policy to set the boundary for a role. Use the boundary to control the maximum permissions that the role can have. Setting a permissions boundary is an advanced feature that can affect the permissions for the role.</p> <p>You cannot set the boundary for a service-linked role.</p> <important> <p>Policies used as permissions boundaries do not provide permissions. You must also attach a permissions policy to the role. To learn how the effective permissions for a role are evaluated, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html">IAM JSON policy evaluation logic</a> in the IAM User Guide. </p> </important>
@@ -10395,10 +10395,10 @@ class AsyncIAMClient:
 
     async def put_role_policy(
         self,
+        *,
         role_name: "capo_iam.types.role_name_type.roleNameType",
         policy_name: "capo_iam.types.policy_name_type.policyNameType",
         policy_document: "capo_iam.types.policy_document_type.policyDocumentType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         r"""<p>Adds or updates an inline policy document that is embedded in the specified IAM role.</p> <p>When you embed an inline policy in a role, the inline policy is used as part of the role's access (permissions) policy. The role's trust policy is created at the same time as the role, using <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html"> <code>CreateRole</code> </a>. You can update a role's trust policy using <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAssumeRolePolicy.html"> <code>UpdateAssumeRolePolicy</code> </a>. For more information about roles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-toplevel.html">IAM roles</a> in the <i>IAM User Guide</i>.</p> <p>A role can also have a managed policy attached to it. To attach a managed policy to a role, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachRolePolicy.html"> <code>AttachRolePolicy</code> </a>. To create a new managed policy, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicy.html"> <code>CreatePolicy</code> </a>. For information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p> <p>For information about the maximum number of inline policies that you can embed with a role, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html">IAM and STS quotas</a> in the <i>IAM User Guide</i>.</p> <note> <p>Because policy documents can be large, you should use POST rather than GET when calling <code>PutRolePolicy</code>. For general information about using the Query API with IAM, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html">Making query requests</a> in the <i>IAM User Guide</i>.</p> </note>
@@ -10455,9 +10455,9 @@ class AsyncIAMClient:
 
     async def put_user_permissions_boundary(
         self,
+        *,
         user_name: "capo_iam.types.user_name_type.userNameType",
         permissions_boundary: "capo_iam.types.arn_type.arnType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds or updates the policy that is specified as the IAM user's permissions boundary. You can use an Amazon Web Services managed policy or a customer managed policy to set the boundary for a user. Use the boundary to control the maximum permissions that the user can have. Setting a permissions boundary is an advanced feature that can affect the permissions for the user.</p> <important> <p>Policies that are used as permissions boundaries do not provide permissions. You must also attach a permissions policy to the user. To learn how the effective permissions for a user are evaluated, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html">IAM JSON policy evaluation logic</a> in the IAM User Guide. </p> </important>
@@ -10505,10 +10505,10 @@ class AsyncIAMClient:
 
     async def put_user_policy(
         self,
+        *,
         user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         policy_name: "capo_iam.types.policy_name_type.policyNameType",
         policy_document: "capo_iam.types.policy_document_type.policyDocumentType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         r"""<p>Adds or updates an inline policy document that is embedded in the specified IAM user.</p> <p>An IAM user can also have a managed policy attached to it. To attach a managed policy to a user, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachUserPolicy.html"> <code>AttachUserPolicy</code> </a>. To create a new managed policy, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreatePolicy.html"> <code>CreatePolicy</code> </a>. For information about policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p> <p>For information about the maximum number of inline policies that you can embed in a user, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html">IAM and STS quotas</a> in the <i>IAM User Guide</i>.</p> <note> <p>Because policy documents can be large, you should use POST rather than GET when calling <code>PutUserPolicy</code>. For general information about using the Query API with IAM, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/IAM_UsingQueryAPI.html">Making query requests</a> in the <i>IAM User Guide</i>.</p> </note>
@@ -10564,9 +10564,9 @@ class AsyncIAMClient:
 
     async def put_workload_identity_provider_resource_policy(
         self,
+        *,
         workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         policy_document: "capo_iam.types.policy_document_type.policyDocumentType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.put_workload_identity_provider_resource_policy_response.PutWorkloadIdentityProviderResourcePolicyResponse":
         """<p>Attaches a resource policy to a workload identity provider, or replaces the one attached. A provider carries at most one resource policy, and the policy is a property of the provider rather than a resource of its own.</p> <p>A member account binding to an organization-scoped provider needs a matching <code>Allow</code> here for <code>iam:AssociateWorkloadIdentityTemplate</code> or <code>iam:DisassociateWorkloadIdentityTemplate</code>, in addition to its own identity policy.</p>
@@ -10619,9 +10619,9 @@ class AsyncIAMClient:
 
     async def put_workload_identity_template_attestation_policy(
         self,
+        *,
         workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         attestation_policy: "capo_iam.types.policy_document_type.policyDocumentType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.put_workload_identity_template_attestation_policy_response.PutWorkloadIdentityTemplateAttestationPolicyResponse":
         """<p>Sets a workload identity template's attestation policy. The operation is an upsert, so any previous policy is superseded.</p>
@@ -10674,8 +10674,8 @@ class AsyncIAMClient:
 
     async def reject_delegation_request(
         self,
-        delegation_request_id: "capo_iam.types.delegation_request_id_type.delegationRequestIdType",
         *,
+        delegation_request_id: "capo_iam.types.delegation_request_id_type.delegationRequestIdType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         notes: Optional["capo_iam.types.notes_type.notesType"] = None,
     ) -> None:
@@ -10725,9 +10725,9 @@ class AsyncIAMClient:
 
     async def remove_client_id_from_open_id_connect_provider(
         self,
+        *,
         open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         client_id: "capo_iam.types.client_id_type.clientIDType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified client ID (also known as audience) from the list of client IDs registered for the specified IAM OpenID Connect (OIDC) provider resource object.</p> <p>This operation is idempotent; it does not fail or return an error if you try to remove a client ID that does not exist.</p>
@@ -10776,9 +10776,9 @@ class AsyncIAMClient:
 
     async def remove_role_from_instance_profile(
         self,
+        *,
         instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         role_name: "capo_iam.types.role_name_type.roleNameType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified IAM role from the specified Amazon EC2 instance profile.</p> <important> <p>Make sure that you do not have any Amazon EC2 instances running with the role you are about to remove from the instance profile. Removing a role from an instance profile that is associated with a running instance might break any applications running on the instance.</p> </important> <p> For more information about roles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">IAM roles</a> in the <i>IAM User Guide</i>. For more information about instance profiles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html">Using instance profiles</a> in the <i>IAM User Guide</i>.</p>
@@ -10832,9 +10832,9 @@ class AsyncIAMClient:
 
     async def remove_user_from_group(
         self,
+        *,
         group_name: "capo_iam.types.group_name_type.groupNameType",
         user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified user from the specified group.</p>
@@ -10887,8 +10887,8 @@ class AsyncIAMClient:
 
     async def reset_service_specific_credential(
         self,
-        service_specific_credential_id: "capo_iam.types.service_specific_credential_id.serviceSpecificCredentialId",
         *,
+        service_specific_credential_id: "capo_iam.types.service_specific_credential_id.serviceSpecificCredentialId",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         user_name: Optional["capo_iam.types.user_name_type.userNameType"] = None,
     ) -> "capo_iam.types.reset_service_specific_credential_response.ResetServiceSpecificCredentialResponse":
@@ -10949,11 +10949,11 @@ class AsyncIAMClient:
 
     async def resync_mfa_device(
         self,
+        *,
         user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         authentication_code1: "capo_iam.types.authentication_code_type.authenticationCodeType",
         authentication_code2: "capo_iam.types.authentication_code_type.authenticationCodeType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Synchronizes the specified MFA device with its IAM resource object on the Amazon Web Services servers.</p> <p>For more information about creating and working with virtual MFA devices, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_VirtualMFA.html">Using a virtual MFA device</a> in the <i>IAM User Guide</i>.</p>
@@ -11006,8 +11006,8 @@ class AsyncIAMClient:
 
     async def send_delegation_token(
         self,
-        delegation_request_id: "capo_iam.types.delegation_request_id_type.delegationRequestIdType",
         *,
+        delegation_request_id: "capo_iam.types.delegation_request_id_type.delegationRequestIdType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Sends the exchange token for an accepted delegation request.</p> <p>The exchange token is sent to the partner via an asynchronous notification channel, established by the partner.</p> <p>The delegation request must be in the <code>ACCEPTED</code> state when calling this API. After the <code>SendDelegationToken</code> API call is successful, the request transitions to a <code>FINALIZED</code> state and cannot be rolled back. However, a user may reject an accepted request before the <code>SendDelegationToken</code> API is called.</p> <p> For more details, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-temporary-delegation.html#temporary-delegation-managing-permissions"> Managing Permissions for Delegation Requests</a>. </p>
@@ -11053,9 +11053,9 @@ class AsyncIAMClient:
 
     async def set_default_policy_version(
         self,
+        *,
         policy_arn: "capo_iam.types.arn_type.arnType",
         version_id: "capo_iam.types.policy_version_id_type.policyVersionIdType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Sets the specified version of the specified policy as the policy's default (operative) version.</p> <p>This operation affects all users, groups, and roles that the policy is attached to. To list the users, groups, and roles that the policy is attached to, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListEntitiesForPolicy.html">ListEntitiesForPolicy</a>.</p> <p>For information about managed policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html">Managed policies and inline policies</a> in the <i>IAM User Guide</i>.</p>
@@ -11103,8 +11103,8 @@ class AsyncIAMClient:
 
     async def set_security_token_service_preferences(
         self,
-        global_endpoint_token_version: "capo_iam.types.global_endpoint_token_version.globalEndpointTokenVersion",
         *,
+        global_endpoint_token_version: "capo_iam.types.global_endpoint_token_version.globalEndpointTokenVersion",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Sets the specified version of the global endpoint token as the token version used for the Amazon Web Services account.</p> <p>By default, Security Token Service (STS) is available as a global service, and all STS requests go to a single endpoint at <code>https://sts.amazonaws.com</code>. Amazon Web Services recommends using Regional STS endpoints to reduce latency, build in redundancy, and increase session token availability. For information about Regional endpoints for STS, see <a href="https://docs.aws.amazon.com/general/latest/gr/sts.html">Security Token Service endpoints and quotas</a> in the <i>Amazon Web Services General Reference</i>.</p> <p>If you make an STS call to the global endpoint, the resulting session tokens might be valid in some Regions but not others. It depends on the version that is set in this operation. Version 1 tokens are valid only in Amazon Web Services Regions that are available by default. These tokens do not work in manually enabled Regions, such as Asia Pacific (Hong Kong). Version 2 tokens are valid in all Regions. However, version 2 tokens are longer and might affect systems where you temporarily store tokens. For information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_enable-regions.html">Activating and deactivating STS in an Amazon Web Services Region</a> in the <i>IAM User Guide</i>.</p> <p>To view the current session token version, see the <code>GlobalEndpointTokenVersion</code> entry in the response of the <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetAccountSummary.html">GetAccountSummary</a> operation.</p>
@@ -11153,9 +11153,9 @@ class AsyncIAMClient:
 
     async def simulate_custom_policy(
         self,
+        *,
         policy_input_list: "capo_iam.types.simulation_policy_list_type.SimulationPolicyListType",
         action_names: "capo_iam.types.action_name_list_type.ActionNameListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         permissions_boundary_policy_input_list: Optional[
             "capo_iam.types.simulation_policy_list_type.SimulationPolicyListType"
@@ -11263,9 +11263,9 @@ class AsyncIAMClient:
 
     async def iter_simulate_custom_policy(
         self,
+        *,
         policy_input_list: "capo_iam.types.simulation_policy_list_type.SimulationPolicyListType",
         action_names: "capo_iam.types.action_name_list_type.ActionNameListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         permissions_boundary_policy_input_list: Optional[
             "capo_iam.types.simulation_policy_list_type.SimulationPolicyListType"
@@ -11297,11 +11297,11 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.simulate_custom_policy(
-                policy_input_list=policy_input_list,
-                action_names=action_names,
                 config_overrides=config_overrides,
+                policy_input_list=policy_input_list,
                 permissions_boundary_policy_input_list=permissions_boundary_policy_input_list,
                 ordered_organization_policy_input_list=ordered_organization_policy_input_list,
+                action_names=action_names,
                 resource_arns=resource_arns,
                 resource_policy=resource_policy,
                 resource_owner=resource_owner,
@@ -11325,9 +11325,9 @@ class AsyncIAMClient:
 
     async def simulate_principal_policy(
         self,
+        *,
         policy_source_arn: "capo_iam.types.arn_type.arnType",
         action_names: "capo_iam.types.action_name_list_type.ActionNameListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         policy_input_list: Optional[
             "capo_iam.types.simulation_policy_list_type.SimulationPolicyListType"
@@ -11440,9 +11440,9 @@ class AsyncIAMClient:
 
     async def iter_simulate_principal_policy(
         self,
+        *,
         policy_source_arn: "capo_iam.types.arn_type.arnType",
         action_names: "capo_iam.types.action_name_list_type.ActionNameListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         policy_input_list: Optional[
             "capo_iam.types.simulation_policy_list_type.SimulationPolicyListType"
@@ -11477,12 +11477,12 @@ class AsyncIAMClient:
         _token = marker
         while True:
             _response = await self.simulate_principal_policy(
-                policy_source_arn=policy_source_arn,
-                action_names=action_names,
                 config_overrides=config_overrides,
+                policy_source_arn=policy_source_arn,
                 policy_input_list=policy_input_list,
                 permissions_boundary_policy_input_list=permissions_boundary_policy_input_list,
                 policy_exclusion_list=policy_exclusion_list,
+                action_names=action_names,
                 resource_arns=resource_arns,
                 resource_policy=resource_policy,
                 resource_owner=resource_owner,
@@ -11506,9 +11506,9 @@ class AsyncIAMClient:
 
     async def tag_instance_profile(
         self,
+        *,
         instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         tags: "capo_iam.types.tag_list_type.tagListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to an IAM instance profile. If a tag with the same key name already exists, then that tag is overwritten with the new value.</p> <p>Each tag consists of a key name and an associated value. By assigning tags to your resources, you can do the following:</p> <ul> <li> <p> <b>Administrative grouping and discovery</b> - Attach tags to resources to aid in organization and search. For example, you could search for all resources with the key name <i>Project</i> and the value <i>MyImportantProject</i>. Or search for all resources with the key name <i>Cost Center</i> and the value <i>41200</i>. </p> </li> <li> <p> <b>Access control</b> - Include tags in IAM user-based and resource-based policies. You can use tags to restrict access to only an IAM instance profile that has a specified tag attached. For examples of policies that show how to use tags to control access, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html">Control access using IAM tags</a> in the <i>IAM User Guide</i>.</p> </li> </ul> <note> <ul> <li> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> </li> <li> <p>Amazon Web Services always interprets the tag <code>Value</code> as a single string. If you need to store an array, you can store comma-separated values in the string. However, you must interpret the value in your code.</p> </li> </ul> </note>
@@ -11557,9 +11557,9 @@ class AsyncIAMClient:
 
     async def tag_mfa_device(
         self,
+        *,
         serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         tags: "capo_iam.types.tag_list_type.tagListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to an IAM virtual multi-factor authentication (MFA) device. If a tag with the same key name already exists, then that tag is overwritten with the new value.</p> <p>A tag consists of a key name and an associated value. By assigning tags to your resources, you can do the following:</p> <ul> <li> <p> <b>Administrative grouping and discovery</b> - Attach tags to resources to aid in organization and search. For example, you could search for all resources with the key name <i>Project</i> and the value <i>MyImportantProject</i>. Or search for all resources with the key name <i>Cost Center</i> and the value <i>41200</i>. </p> </li> <li> <p> <b>Access control</b> - Include tags in IAM user-based and resource-based policies. You can use tags to restrict access to only an IAM virtual MFA device that has a specified tag attached. For examples of policies that show how to use tags to control access, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html">Control access using IAM tags</a> in the <i>IAM User Guide</i>.</p> </li> </ul> <note> <ul> <li> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> </li> <li> <p>Amazon Web Services always interprets the tag <code>Value</code> as a single string. If you need to store an array, you can store comma-separated values in the string. However, you must interpret the value in your code.</p> </li> </ul> </note>
@@ -11608,9 +11608,9 @@ class AsyncIAMClient:
 
     async def tag_open_id_connect_provider(
         self,
+        *,
         open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         tags: "capo_iam.types.tag_list_type.tagListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to an OpenID Connect (OIDC)-compatible identity provider. For more information about these providers, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html">About web identity federation</a>. If a tag with the same key name already exists, then that tag is overwritten with the new value.</p> <p>A tag consists of a key name and an associated value. By assigning tags to your resources, you can do the following:</p> <ul> <li> <p> <b>Administrative grouping and discovery</b> - Attach tags to resources to aid in organization and search. For example, you could search for all resources with the key name <i>Project</i> and the value <i>MyImportantProject</i>. Or search for all resources with the key name <i>Cost Center</i> and the value <i>41200</i>. </p> </li> <li> <p> <b>Access control</b> - Include tags in IAM identity-based and resource-based policies. You can use tags to restrict access to only an OIDC provider that has a specified tag attached. For examples of policies that show how to use tags to control access, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html">Control access using IAM tags</a> in the <i>IAM User Guide</i>.</p> </li> </ul> <note> <ul> <li> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> </li> <li> <p>Amazon Web Services always interprets the tag <code>Value</code> as a single string. If you need to store an array, you can store comma-separated values in the string. However, you must interpret the value in your code.</p> </li> </ul> </note>
@@ -11659,9 +11659,9 @@ class AsyncIAMClient:
 
     async def tag_policy(
         self,
+        *,
         policy_arn: "capo_iam.types.arn_type.arnType",
         tags: "capo_iam.types.tag_list_type.tagListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to an IAM customer managed policy. If a tag with the same key name already exists, then that tag is overwritten with the new value.</p> <p>A tag consists of a key name and an associated value. By assigning tags to your resources, you can do the following:</p> <ul> <li> <p> <b>Administrative grouping and discovery</b> - Attach tags to resources to aid in organization and search. For example, you could search for all resources with the key name <i>Project</i> and the value <i>MyImportantProject</i>. Or search for all resources with the key name <i>Cost Center</i> and the value <i>41200</i>. </p> </li> <li> <p> <b>Access control</b> - Include tags in IAM user-based and resource-based policies. You can use tags to restrict access to only an IAM customer managed policy that has a specified tag attached. For examples of policies that show how to use tags to control access, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html">Control access using IAM tags</a> in the <i>IAM User Guide</i>.</p> </li> </ul> <note> <ul> <li> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> </li> <li> <p>Amazon Web Services always interprets the tag <code>Value</code> as a single string. If you need to store an array, you can store comma-separated values in the string. However, you must interpret the value in your code.</p> </li> </ul> </note>
@@ -11710,9 +11710,9 @@ class AsyncIAMClient:
 
     async def tag_role(
         self,
+        *,
         role_name: "capo_iam.types.role_name_type.roleNameType",
         tags: "capo_iam.types.tag_list_type.tagListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to an IAM role. The role can be a regular role or a service-linked role. If a tag with the same key name already exists, then that tag is overwritten with the new value.</p> <p>A tag consists of a key name and an associated value. By assigning tags to your resources, you can do the following:</p> <ul> <li> <p> <b>Administrative grouping and discovery</b> - Attach tags to resources to aid in organization and search. For example, you could search for all resources with the key name <i>Project</i> and the value <i>MyImportantProject</i>. Or search for all resources with the key name <i>Cost Center</i> and the value <i>41200</i>. </p> </li> <li> <p> <b>Access control</b> - Include tags in IAM user-based and resource-based policies. You can use tags to restrict access to only an IAM role that has a specified tag attached. You can also restrict access to only those resources that have a certain tag attached. For examples of policies that show how to use tags to control access, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html">Control access using IAM tags</a> in the <i>IAM User Guide</i>.</p> </li> <li> <p> <b>Cost allocation</b> - Use tags to help track which individuals and teams are using which Amazon Web Services resources.</p> </li> </ul> <note> <ul> <li> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> </li> <li> <p>Amazon Web Services always interprets the tag <code>Value</code> as a single string. If you need to store an array, you can store comma-separated values in the string. However, you must interpret the value in your code.</p> </li> </ul> </note> <p>For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM identities</a> in the <i>IAM User Guide</i>.</p>
@@ -11767,9 +11767,9 @@ class AsyncIAMClient:
 
     async def tag_saml_provider(
         self,
+        *,
         saml_provider_arn: "capo_iam.types.arn_type.arnType",
         tags: "capo_iam.types.tag_list_type.tagListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to a Security Assertion Markup Language (SAML) identity provider. For more information about these providers, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html">About SAML 2.0-based federation </a>. If a tag with the same key name already exists, then that tag is overwritten with the new value.</p> <p>A tag consists of a key name and an associated value. By assigning tags to your resources, you can do the following:</p> <ul> <li> <p> <b>Administrative grouping and discovery</b> - Attach tags to resources to aid in organization and search. For example, you could search for all resources with the key name <i>Project</i> and the value <i>MyImportantProject</i>. Or search for all resources with the key name <i>Cost Center</i> and the value <i>41200</i>. </p> </li> <li> <p> <b>Access control</b> - Include tags in IAM user-based and resource-based policies. You can use tags to restrict access to only a SAML identity provider that has a specified tag attached. For examples of policies that show how to use tags to control access, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html">Control access using IAM tags</a> in the <i>IAM User Guide</i>.</p> </li> </ul> <note> <ul> <li> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> </li> <li> <p>Amazon Web Services always interprets the tag <code>Value</code> as a single string. If you need to store an array, you can store comma-separated values in the string. However, you must interpret the value in your code.</p> </li> </ul> </note>
@@ -11818,9 +11818,9 @@ class AsyncIAMClient:
 
     async def tag_server_certificate(
         self,
+        *,
         server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         tags: "capo_iam.types.tag_list_type.tagListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to an IAM server certificate. If a tag with the same key name already exists, then that tag is overwritten with the new value.</p> <note> <p>For certificates in a Region supported by Certificate Manager (ACM), we recommend that you don't use IAM server certificates. Instead, use ACM to provision, manage, and deploy your server certificates. For more information about IAM server certificates, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html">Working with server certificates</a> in the <i>IAM User Guide</i>.</p> </note> <p>A tag consists of a key name and an associated value. By assigning tags to your resources, you can do the following:</p> <ul> <li> <p> <b>Administrative grouping and discovery</b> - Attach tags to resources to aid in organization and search. For example, you could search for all resources with the key name <i>Project</i> and the value <i>MyImportantProject</i>. Or search for all resources with the key name <i>Cost Center</i> and the value <i>41200</i>. </p> </li> <li> <p> <b>Access control</b> - Include tags in IAM user-based and resource-based policies. You can use tags to restrict access to only a server certificate that has a specified tag attached. For examples of policies that show how to use tags to control access, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html">Control access using IAM tags</a> in the <i>IAM User Guide</i>.</p> </li> <li> <p> <b>Cost allocation</b> - Use tags to help track which individuals and teams are using which Amazon Web Services resources.</p> </li> </ul> <note> <ul> <li> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> </li> <li> <p>Amazon Web Services always interprets the tag <code>Value</code> as a single string. If you need to store an array, you can store comma-separated values in the string. However, you must interpret the value in your code.</p> </li> </ul> </note>
@@ -11869,9 +11869,9 @@ class AsyncIAMClient:
 
     async def tag_user(
         self,
+        *,
         user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         tags: "capo_iam.types.tag_list_type.tagListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to an IAM user. If a tag with the same key name already exists, then that tag is overwritten with the new value.</p> <p>A tag consists of a key name and an associated value. By assigning tags to your resources, you can do the following:</p> <ul> <li> <p> <b>Administrative grouping and discovery</b> - Attach tags to resources to aid in organization and search. For example, you could search for all resources with the key name <i>Project</i> and the value <i>MyImportantProject</i>. Or search for all resources with the key name <i>Cost Center</i> and the value <i>41200</i>. </p> </li> <li> <p> <b>Access control</b> - Include tags in IAM identity-based and resource-based policies. You can use tags to restrict access to only an IAM requesting user that has a specified tag attached. You can also restrict access to only those resources that have a certain tag attached. For examples of policies that show how to use tags to control access, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html">Control access using IAM tags</a> in the <i>IAM User Guide</i>.</p> </li> <li> <p> <b>Cost allocation</b> - Use tags to help track which individuals and teams are using which Amazon Web Services resources.</p> </li> </ul> <note> <ul> <li> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> </li> <li> <p>Amazon Web Services always interprets the tag <code>Value</code> as a single string. If you need to store an array, you can store comma-separated values in the string. However, you must interpret the value in your code.</p> </li> </ul> </note> <p>For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM identities</a> in the <i>IAM User Guide</i>.</p>
@@ -11926,9 +11926,9 @@ class AsyncIAMClient:
 
     async def tag_workload_identity_provider(
         self,
+        *,
         workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         tags: "capo_iam.types.tag_list_type.tagListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds tags to the specified workload identity provider. A supplied key replaces the value of an existing tag with that key, and tags with other keys are unchanged. Tag keys are case sensitive. A request that would leave the provider with two tag keys that differ only in case is rejected with <code>InvalidInputException</code>, whether both keys are in the request or one is already attached. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
@@ -11977,9 +11977,9 @@ class AsyncIAMClient:
 
     async def tag_workload_identity_template(
         self,
+        *,
         workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         tags: "capo_iam.types.tag_list_type.tagListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Adds tags to the specified workload identity template. A supplied key replaces the value of an existing tag with that key, and tags with other keys are unchanged. Tag keys are case sensitive. A request that would leave the template with two tag keys that differ only in case is rejected with <code>InvalidInputException</code>, whether both keys are in the request or one is already attached. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
@@ -12028,9 +12028,9 @@ class AsyncIAMClient:
 
     async def untag_instance_profile(
         self,
+        *,
         instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
         tag_keys: "capo_iam.types.tag_key_list_type.tagKeyListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tags from the IAM instance profile. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
@@ -12078,9 +12078,9 @@ class AsyncIAMClient:
 
     async def untag_mfa_device(
         self,
+        *,
         serial_number: "capo_iam.types.serial_number_type.serialNumberType",
         tag_keys: "capo_iam.types.tag_key_list_type.tagKeyListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tags from the IAM virtual multi-factor authentication (MFA) device. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
@@ -12128,9 +12128,9 @@ class AsyncIAMClient:
 
     async def untag_open_id_connect_provider(
         self,
+        *,
         open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         tag_keys: "capo_iam.types.tag_key_list_type.tagKeyListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tags from the specified OpenID Connect (OIDC)-compatible identity provider in IAM. For more information about OIDC providers, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html">About web identity federation</a>. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
@@ -12178,9 +12178,9 @@ class AsyncIAMClient:
 
     async def untag_policy(
         self,
+        *,
         policy_arn: "capo_iam.types.arn_type.arnType",
         tag_keys: "capo_iam.types.tag_key_list_type.tagKeyListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tags from the customer managed policy. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
@@ -12228,9 +12228,9 @@ class AsyncIAMClient:
 
     async def untag_role(
         self,
+        *,
         role_name: "capo_iam.types.role_name_type.roleNameType",
         tag_keys: "capo_iam.types.tag_key_list_type.tagKeyListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tags from the role. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
@@ -12283,9 +12283,9 @@ class AsyncIAMClient:
 
     async def untag_saml_provider(
         self,
+        *,
         saml_provider_arn: "capo_iam.types.arn_type.arnType",
         tag_keys: "capo_iam.types.tag_key_list_type.tagKeyListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tags from the specified Security Assertion Markup Language (SAML) identity provider in IAM. For more information about these providers, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html">About web identity federation</a>. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
@@ -12333,9 +12333,9 @@ class AsyncIAMClient:
 
     async def untag_server_certificate(
         self,
+        *,
         server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         tag_keys: "capo_iam.types.tag_key_list_type.tagKeyListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tags from the IAM server certificate. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> <note> <p>For certificates in a Region supported by Certificate Manager (ACM), we recommend that you don't use IAM server certificates. Instead, use ACM to provision, manage, and deploy your server certificates. For more information about IAM server certificates, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html">Working with server certificates</a> in the <i>IAM User Guide</i>.</p> </note>
@@ -12383,9 +12383,9 @@ class AsyncIAMClient:
 
     async def untag_user(
         self,
+        *,
         user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         tag_keys: "capo_iam.types.tag_key_list_type.tagKeyListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tags from the user. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
@@ -12438,9 +12438,9 @@ class AsyncIAMClient:
 
     async def untag_workload_identity_provider(
         self,
+        *,
         workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         tag_keys: "capo_iam.types.tag_key_list_type.tagKeyListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tag keys from the workload identity provider. In a valid request, IAM ignores keys that are not attached to the resource. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
@@ -12488,9 +12488,9 @@ class AsyncIAMClient:
 
     async def untag_workload_identity_template(
         self,
+        *,
         workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
         tag_keys: "capo_iam.types.tag_key_list_type.tagKeyListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tag keys from the workload identity template. In a valid request, IAM ignores keys that are not attached to the resource. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
@@ -12538,9 +12538,9 @@ class AsyncIAMClient:
 
     async def update_access_key(
         self,
+        *,
         access_key_id: "capo_iam.types.access_key_id_type.accessKeyIdType",
         status: "capo_iam.types.status_type.statusType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         user_name: Optional[
             "capo_iam.types.existing_user_name_type.existingUserNameType"
@@ -12699,9 +12699,9 @@ class AsyncIAMClient:
 
     async def update_assume_role_policy(
         self,
+        *,
         role_name: "capo_iam.types.role_name_type.roleNameType",
         policy_document: "capo_iam.types.policy_document_type.policyDocumentType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         r"""<p>Updates the policy that grants an IAM entity permission to assume a role. This is typically referred to as the "role trust policy". For more information about roles, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/roles-toplevel.html">Using roles to delegate permissions and federate identities</a>.</p>
@@ -12756,8 +12756,8 @@ class AsyncIAMClient:
 
     async def update_delegation_request(
         self,
-        delegation_request_id: "capo_iam.types.delegation_request_id_type.delegationRequestIdType",
         *,
+        delegation_request_id: "capo_iam.types.delegation_request_id_type.delegationRequestIdType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         notes: Optional["capo_iam.types.notes_type.notesType"] = None,
     ) -> None:
@@ -12807,8 +12807,8 @@ class AsyncIAMClient:
 
     async def update_group(
         self,
-        group_name: "capo_iam.types.group_name_type.groupNameType",
         *,
+        group_name: "capo_iam.types.group_name_type.groupNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         new_path: Optional["capo_iam.types.path_type.pathType"] = None,
         new_group_name: Optional["capo_iam.types.group_name_type.groupNameType"] = None,
@@ -12868,8 +12868,8 @@ class AsyncIAMClient:
 
     async def update_login_profile(
         self,
-        user_name: "capo_iam.types.user_name_type.userNameType",
         *,
+        user_name: "capo_iam.types.user_name_type.userNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         password: Optional["capo_iam.types.password_type.passwordType"] = None,
         password_reset_required: Optional[
@@ -12955,8 +12955,8 @@ class AsyncIAMClient:
 
     async def update_open_id_connect_provider(
         self,
-        open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         context_provider: Optional[
             "capo_iam.types.context_provider.ContextProvider"
@@ -13036,9 +13036,9 @@ class AsyncIAMClient:
 
     async def update_open_id_connect_provider_thumbprint(
         self,
+        *,
         open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
         thumbprint_list: "capo_iam.types.thumbprint_list_type.thumbprintListType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Replaces the existing list of server certificate thumbprints associated with an OpenID Connect (OIDC) provider resource object with a new list of thumbprints.</p> <p>The list that you pass with this operation completely replaces the existing list of thumbprints. (The lists are not merged.)</p> <p>Typically, you need to update a thumbprint only when the identity provider certificate changes, which occurs rarely. However, if the provider's certificate <i>does</i> change, any attempt to assume an IAM role that specifies the OIDC provider as a principal fails until the certificate thumbprint is updated.</p> <note> <p>Amazon Web Services secures communication with OIDC identity providers (IdPs) using our library of trusted root certificate authorities (CAs) to verify the JSON Web Key Set (JWKS) endpoint's TLS certificate. If your OIDC IdP relies on a certificate that is not signed by one of these trusted CAs, only then we secure communication using the thumbprints set in the IdP's configuration.</p> </note> <note> <p>Trust for the OIDC provider is derived from the provider certificate and is validated by the thumbprint. Therefore, it is best to limit access to the <code>UpdateOpenIDConnectProviderThumbprint</code> operation to highly privileged users.</p> </note>
@@ -13086,8 +13086,8 @@ class AsyncIAMClient:
 
     async def update_role(
         self,
-        role_name: "capo_iam.types.role_name_type.roleNameType",
         *,
+        role_name: "capo_iam.types.role_name_type.roleNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         description: Optional[
             "capo_iam.types.role_description_type.roleDescriptionType"
@@ -13161,9 +13161,9 @@ class AsyncIAMClient:
 
     async def update_role_description(
         self,
+        *,
         role_name: "capo_iam.types.role_name_type.roleNameType",
         description: "capo_iam.types.role_description_type.roleDescriptionType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> (
         "capo_iam.types.update_role_description_response.UpdateRoleDescriptionResponse"
@@ -13214,8 +13214,8 @@ class AsyncIAMClient:
 
     async def update_saml_provider(
         self,
-        saml_provider_arn: "capo_iam.types.arn_type.arnType",
         *,
+        saml_provider_arn: "capo_iam.types.arn_type.arnType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         saml_metadata_document: Optional[
             "capo_iam.types.saml_metadata_document_type.SAMLMetadataDocumentType"
@@ -13330,8 +13330,8 @@ class AsyncIAMClient:
 
     async def update_server_certificate(
         self,
-        server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         *,
+        server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         new_path: Optional["capo_iam.types.path_type.pathType"] = None,
         new_server_certificate_name: Optional[
@@ -13387,9 +13387,9 @@ class AsyncIAMClient:
 
     async def update_service_specific_credential(
         self,
+        *,
         service_specific_credential_id: "capo_iam.types.service_specific_credential_id.serviceSpecificCredentialId",
         status: "capo_iam.types.status_type.statusType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         user_name: Optional["capo_iam.types.user_name_type.userNameType"] = None,
     ) -> None:
@@ -13438,9 +13438,9 @@ class AsyncIAMClient:
 
     async def update_signing_certificate(
         self,
+        *,
         certificate_id: "capo_iam.types.certificate_id_type.certificateIdType",
         status: "capo_iam.types.status_type.statusType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         user_name: Optional[
             "capo_iam.types.existing_user_name_type.existingUserNameType"
@@ -13500,10 +13500,10 @@ class AsyncIAMClient:
 
     async def update_ssh_public_key(
         self,
+        *,
         user_name: "capo_iam.types.user_name_type.userNameType",
         ssh_public_key_id: "capo_iam.types.public_key_id_type.publicKeyIdType",
         status: "capo_iam.types.status_type.statusType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> None:
         """<p>Sets the status of an IAM user's SSH public key to active or inactive. SSH public keys that are inactive cannot be used for authentication. This operation can be used to disable a user's SSH public key as part of a key rotation work flow.</p> <p>The SSH public key affected by this operation is used only for authenticating the associated IAM user to an CodeCommit repository. For more information about using SSH keys to authenticate to an CodeCommit repository, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/setting-up-credentials-ssh.html">Set up CodeCommit for SSH connections</a> in the <i>CodeCommit User Guide</i>.</p>
@@ -13551,8 +13551,8 @@ class AsyncIAMClient:
 
     async def update_user(
         self,
-        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         *,
+        user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         new_path: Optional["capo_iam.types.path_type.pathType"] = None,
         new_user_name: Optional["capo_iam.types.user_name_type.userNameType"] = None,
@@ -13614,9 +13614,9 @@ class AsyncIAMClient:
 
     async def update_workload_identity_provider_outbound_signer(
         self,
+        *,
         workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
         outbound_signer: "capo_iam.types.workload_identity_outbound_signer_configuration.WorkloadIdentityOutboundSignerConfiguration",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         signing_delay_in_hours: Optional[
             "capo_iam.types.workload_identity_signing_delay_in_hours_type.workloadIdentitySigningDelayInHoursType"
@@ -13674,10 +13674,10 @@ class AsyncIAMClient:
 
     async def upload_server_certificate(
         self,
+        *,
         server_certificate_name: "capo_iam.types.server_certificate_name_type.serverCertificateNameType",
         certificate_body: "capo_iam.types.certificate_body_type.certificateBodyType",
         private_key: "capo_iam.types.private_key_type.privateKeyType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         path: Optional["capo_iam.types.path_type.pathType"] = None,
         certificate_chain: Optional[
@@ -13762,8 +13762,8 @@ class AsyncIAMClient:
 
     async def upload_signing_certificate(
         self,
-        certificate_body: "capo_iam.types.certificate_body_type.certificateBodyType",
         *,
+        certificate_body: "capo_iam.types.certificate_body_type.certificateBodyType",
         config_overrides: Optional[AsyncIAMClientConfig] = None,
         user_name: Optional[
             "capo_iam.types.existing_user_name_type.existingUserNameType"
@@ -13827,9 +13827,9 @@ class AsyncIAMClient:
 
     async def upload_ssh_public_key(
         self,
+        *,
         user_name: "capo_iam.types.user_name_type.userNameType",
         ssh_public_key_body: "capo_iam.types.public_key_material_type.publicKeyMaterialType",
-        *,
         config_overrides: Optional[AsyncIAMClientConfig] = None,
     ) -> "capo_iam.types.upload_ssh_public_key_response.UploadSSHPublicKeyResponse":
         r"""<p>Uploads an SSH public key and associates it with the specified IAM user.</p> <p>The SSH public key uploaded by this operation can be used only for authenticating the associated IAM user to an CodeCommit repository. For more information about using SSH keys to authenticate to an CodeCommit repository, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/setting-up-credentials-ssh.html">Set up CodeCommit for SSH connections</a> in the <i>CodeCommit User Guide</i>.</p>

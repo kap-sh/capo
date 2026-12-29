@@ -47,11 +47,11 @@ class ServiceResource:
 
     def put(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         spec: "capo_proton.types.spec_contents.SpecContents",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         template_minor_version: Optional[
@@ -152,8 +152,8 @@ class ServiceResource:
 
     def read(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_output.GetServiceOutput":
         """<p>Get detailed data for a service.</p>
@@ -205,8 +205,8 @@ class ServiceResource:
 
     def update(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         spec: Optional["capo_proton.types.spec_contents.SpecContents"] = None,
@@ -283,8 +283,8 @@ class ServiceResource:
 
     def delete(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_service_output.DeleteServiceOutput":
         """<p>Delete a service, with its instances and pipeline.</p> <note> <p>You can't delete a service if it has any service instances that have components attached to them.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p> </note>
@@ -408,11 +408,11 @@ class AsyncServiceResource:
 
     async def put(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         spec: "capo_proton.types.spec_contents.SpecContents",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         template_minor_version: Optional[
@@ -514,8 +514,8 @@ class AsyncServiceResource:
 
     async def read(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_output.GetServiceOutput":
         """<p>Get detailed data for a service.</p>
@@ -570,8 +570,8 @@ class AsyncServiceResource:
 
     async def update(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         spec: Optional["capo_proton.types.spec_contents.SpecContents"] = None,
@@ -649,8 +649,8 @@ class AsyncServiceResource:
 
     async def delete(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_service_output.DeleteServiceOutput":
         """<p>Delete a service, with its instances and pipeline.</p> <note> <p>You can't delete a service if it has any service instances that have components attached to them.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p> </note>

@@ -47,10 +47,10 @@ class ServiceInstanceResource:
 
     def put(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
         spec: "capo_proton.types.spec_contents.SpecContents",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         template_major_version: Optional[
             "capo_proton.types.template_version_part.TemplateVersionPart"
@@ -147,9 +147,9 @@ class ServiceInstanceResource:
 
     def read(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_instance_output.GetServiceInstanceOutput":
         """<p>Get detailed data for a service instance. A service instance is an instantiation of service template and it runs in a specific environment.</p>
@@ -209,10 +209,10 @@ class ServiceInstanceResource:
 
     def update(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
         deployment_type: "capo_proton.types.deployment_update_type.DeploymentUpdateType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         spec: Optional["capo_proton.types.spec_contents.SpecContents"] = None,
         template_major_version: Optional[
@@ -399,10 +399,10 @@ class AsyncServiceInstanceResource:
 
     async def put(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
         spec: "capo_proton.types.spec_contents.SpecContents",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         template_major_version: Optional[
             "capo_proton.types.template_version_part.TemplateVersionPart"
@@ -500,9 +500,9 @@ class AsyncServiceInstanceResource:
 
     async def read(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_instance_output.GetServiceInstanceOutput":
         """<p>Get detailed data for a service instance. A service instance is an instantiation of service template and it runs in a specific environment.</p>
@@ -563,10 +563,10 @@ class AsyncServiceInstanceResource:
 
     async def update(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
         deployment_type: "capo_proton.types.deployment_update_type.DeploymentUpdateType",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         spec: Optional["capo_proton.types.spec_contents.SpecContents"] = None,
         template_major_version: Optional[

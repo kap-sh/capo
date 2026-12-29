@@ -45,9 +45,9 @@ class DomainResource:
 
     def create(
         self,
+        *,
         name: "capo_voice_id.types.domain_name.DomainName",
         server_side_encryption_configuration: "capo_voice_id.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration",
-        *,
         config_overrides: Optional[VoiceIDClientConfig] = None,
         description: Optional["capo_voice_id.types.description.Description"] = None,
         client_token: Optional[
@@ -131,8 +131,8 @@ class DomainResource:
 
     def read(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[VoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.describe_domain_response.DescribeDomainResponse":
         """<p>Describes the specified domain.</p>
@@ -188,10 +188,10 @@ class DomainResource:
 
     def update(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         name: "capo_voice_id.types.domain_name.DomainName",
         server_side_encryption_configuration: "capo_voice_id.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration",
-        *,
         config_overrides: Optional[VoiceIDClientConfig] = None,
         description: Optional["capo_voice_id.types.description.Description"] = None,
     ) -> "capo_voice_id.types.update_domain_response.UpdateDomainResponse":
@@ -265,8 +265,8 @@ class DomainResource:
 
     def delete(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[VoiceIDClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified domain from Voice ID.</p>
@@ -380,9 +380,9 @@ class AsyncDomainResource:
 
     async def create(
         self,
+        *,
         name: "capo_voice_id.types.domain_name.DomainName",
         server_side_encryption_configuration: "capo_voice_id.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         description: Optional["capo_voice_id.types.description.Description"] = None,
         client_token: Optional[
@@ -467,8 +467,8 @@ class AsyncDomainResource:
 
     async def read(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.describe_domain_response.DescribeDomainResponse":
         """<p>Describes the specified domain.</p>
@@ -525,10 +525,10 @@ class AsyncDomainResource:
 
     async def update(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         name: "capo_voice_id.types.domain_name.DomainName",
         server_side_encryption_configuration: "capo_voice_id.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         description: Optional["capo_voice_id.types.description.Description"] = None,
     ) -> "capo_voice_id.types.update_domain_response.UpdateDomainResponse":
@@ -603,8 +603,8 @@ class AsyncDomainResource:
 
     async def delete(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified domain from Voice ID.</p>

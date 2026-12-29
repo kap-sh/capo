@@ -176,8 +176,8 @@ class AsyncApplicationCostProfilerClient:
 
     async def delete_report_definition(
         self,
-        report_id: "capo_applicationcostprofiler.types.report_id.ReportId",
         *,
+        report_id: "capo_applicationcostprofiler.types.report_id.ReportId",
         config_overrides: Optional[AsyncApplicationCostProfilerClientConfig] = None,
     ) -> "capo_applicationcostprofiler.types.delete_report_definition_result.DeleteReportDefinitionResult":
         """<p>Deletes the specified report definition in AWS Application Cost Profiler. This stops the report from being generated.</p>
@@ -225,8 +225,8 @@ class AsyncApplicationCostProfilerClient:
 
     async def get_report_definition(
         self,
-        report_id: "capo_applicationcostprofiler.types.report_id.ReportId",
         *,
+        report_id: "capo_applicationcostprofiler.types.report_id.ReportId",
         config_overrides: Optional[AsyncApplicationCostProfilerClientConfig] = None,
     ) -> "capo_applicationcostprofiler.types.get_report_definition_result.GetReportDefinitionResult":
         """<p>Retrieves the definition of a report already configured in AWS Application Cost Profiler.</p>
@@ -274,8 +274,8 @@ class AsyncApplicationCostProfilerClient:
 
     async def import_application_usage(
         self,
-        source_s3_location: "capo_applicationcostprofiler.types.source_s3_location.SourceS3Location",
         *,
+        source_s3_location: "capo_applicationcostprofiler.types.source_s3_location.SourceS3Location",
         config_overrides: Optional[AsyncApplicationCostProfilerClientConfig] = None,
     ) -> "capo_applicationcostprofiler.types.import_application_usage_result.ImportApplicationUsageResult":
         """<p>Ingests application usage data from Amazon Simple Storage Service (Amazon S3).</p> <p>The data must already exist in the S3 location. As part of the action, AWS Application Cost Profiler copies the object from your S3 bucket to an S3 bucket owned by Amazon for processing asynchronously.</p>
@@ -402,12 +402,12 @@ class AsyncApplicationCostProfilerClient:
 
     async def put_report_definition(
         self,
+        *,
         report_id: "capo_applicationcostprofiler.types.report_id.ReportId",
         report_description: "capo_applicationcostprofiler.types.report_description.ReportDescription",
         report_frequency: "capo_applicationcostprofiler.types.report_frequency.ReportFrequency",
         format: "capo_applicationcostprofiler.types.format.Format",
         destination_s3_location: "capo_applicationcostprofiler.types.s3_location.S3Location",
-        *,
         config_overrides: Optional[AsyncApplicationCostProfilerClientConfig] = None,
     ) -> "capo_applicationcostprofiler.types.put_report_definition_result.PutReportDefinitionResult":
         """<p>Creates the report definition for a report in Application Cost Profiler.</p>
@@ -464,12 +464,12 @@ class AsyncApplicationCostProfilerClient:
 
     async def update_report_definition(
         self,
+        *,
         report_id: "capo_applicationcostprofiler.types.report_id.ReportId",
         report_description: "capo_applicationcostprofiler.types.report_description.ReportDescription",
         report_frequency: "capo_applicationcostprofiler.types.report_frequency.ReportFrequency",
         format: "capo_applicationcostprofiler.types.format.Format",
         destination_s3_location: "capo_applicationcostprofiler.types.s3_location.S3Location",
-        *,
         config_overrides: Optional[AsyncApplicationCostProfilerClientConfig] = None,
     ) -> "capo_applicationcostprofiler.types.update_report_definition_result.UpdateReportDefinitionResult":
         """<p>Updates existing report in AWS Application Cost Profiler.</p>

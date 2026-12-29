@@ -43,11 +43,11 @@ class ProcessPaymentResource:
     def create(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_session_id: "capo_bedrock_agentcore.types.payment_session_id.PaymentSessionId",
         payment_instrument_id: "capo_bedrock_agentcore.types.payment_instrument_id.PaymentInstrumentId",
         payment_type: "capo_bedrock_agentcore.types.payment_type.PaymentType",
         payment_input: "capo_bedrock_agentcore.types.payment_input.PaymentInput",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -156,11 +156,11 @@ class AsyncProcessPaymentResource:
     async def create(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_session_id: "capo_bedrock_agentcore.types.payment_session_id.PaymentSessionId",
         payment_instrument_id: "capo_bedrock_agentcore.types.payment_instrument_id.PaymentInstrumentId",
         payment_type: "capo_bedrock_agentcore.types.payment_type.PaymentType",
         payment_input: "capo_bedrock_agentcore.types.payment_input.PaymentInput",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[

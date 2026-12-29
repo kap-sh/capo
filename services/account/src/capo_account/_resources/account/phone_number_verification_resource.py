@@ -84,8 +84,8 @@ class PhoneNumberVerificationResource:
 
     def verify_phone_number(
         self,
-        otp: "capo_account.types.otp.Otp",
         *,
+        otp: "capo_account.types.otp.Otp",
         config_overrides: Optional[AccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> "capo_account.types.verify_phone_number_response.VerifyPhoneNumberResponse":
@@ -204,8 +204,8 @@ class AsyncPhoneNumberVerificationResource:
 
     async def verify_phone_number(
         self,
-        otp: "capo_account.types.otp.Otp",
         *,
+        otp: "capo_account.types.otp.Otp",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> "capo_account.types.verify_phone_number_response.VerifyPhoneNumberResponse":

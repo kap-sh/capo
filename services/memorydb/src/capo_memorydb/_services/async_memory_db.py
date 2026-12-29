@@ -294,8 +294,8 @@ class AsyncMemoryDBClient:
 
     async def batch_update_cluster(
         self,
-        cluster_names: "capo_memorydb.types.cluster_name_list.ClusterNameList",
         *,
+        cluster_names: "capo_memorydb.types.cluster_name_list.ClusterNameList",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         service_update: Optional[
             "capo_memorydb.types.service_update_request.ServiceUpdateRequest"
@@ -359,9 +359,9 @@ class AsyncMemoryDBClient:
 
     async def copy_snapshot(
         self,
+        *,
         source_snapshot_name: "capo_memorydb.types.string.String",
         target_snapshot_name: "capo_memorydb.types.string.String",
-        *,
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         target_bucket: Optional[
             "capo_memorydb.types.target_bucket.TargetBucket"
@@ -441,8 +441,8 @@ class AsyncMemoryDBClient:
 
     async def create_acl(
         self,
-        acl_name: "capo_memorydb.types.string.String",
         *,
+        acl_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         user_names: Optional[
             "capo_memorydb.types.user_name_list_input.UserNameListInput"
@@ -515,10 +515,10 @@ class AsyncMemoryDBClient:
 
     async def create_cluster(
         self,
+        *,
         cluster_name: "capo_memorydb.types.string.String",
         node_type: "capo_memorydb.types.string.String",
         acl_name: "capo_memorydb.types.acl_name.ACLName",
-        *,
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         multi_region_cluster_name: Optional["capo_memorydb.types.string.String"] = None,
         parameter_group_name: Optional["capo_memorydb.types.string.String"] = None,
@@ -704,9 +704,9 @@ class AsyncMemoryDBClient:
 
     async def create_multi_region_cluster(
         self,
+        *,
         multi_region_cluster_name_suffix: "capo_memorydb.types.string.String",
         node_type: "capo_memorydb.types.string.String",
-        *,
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         description: Optional["capo_memorydb.types.string.String"] = None,
         engine: Optional["capo_memorydb.types.string.String"] = None,
@@ -806,9 +806,9 @@ class AsyncMemoryDBClient:
 
     async def create_parameter_group(
         self,
+        *,
         parameter_group_name: "capo_memorydb.types.string.String",
         family: "capo_memorydb.types.string.String",
-        *,
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         description: Optional["capo_memorydb.types.string.String"] = None,
         tags: Optional["capo_memorydb.types.tag_list.TagList"] = None,
@@ -881,9 +881,9 @@ class AsyncMemoryDBClient:
 
     async def create_snapshot(
         self,
+        *,
         cluster_name: "capo_memorydb.types.string.String",
         snapshot_name: "capo_memorydb.types.string.String",
-        *,
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         kms_key_id: Optional["capo_memorydb.types.string.String"] = None,
         tags: Optional["capo_memorydb.types.tag_list.TagList"] = None,
@@ -957,9 +957,9 @@ class AsyncMemoryDBClient:
 
     async def create_subnet_group(
         self,
+        *,
         subnet_group_name: "capo_memorydb.types.string.String",
         subnet_ids: "capo_memorydb.types.subnet_identifier_list.SubnetIdentifierList",
-        *,
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         description: Optional["capo_memorydb.types.string.String"] = None,
         tags: Optional["capo_memorydb.types.tag_list.TagList"] = None,
@@ -1032,10 +1032,10 @@ class AsyncMemoryDBClient:
 
     async def create_user(
         self,
+        *,
         user_name: "capo_memorydb.types.user_name.UserName",
         authentication_mode: "capo_memorydb.types.authentication_mode.AuthenticationMode",
         access_string: "capo_memorydb.types.access_string.AccessString",
-        *,
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         tags: Optional["capo_memorydb.types.tag_list.TagList"] = None,
     ) -> "capo_memorydb.types.create_user_response.CreateUserResponse":
@@ -1105,8 +1105,8 @@ class AsyncMemoryDBClient:
 
     async def delete_acl(
         self,
-        acl_name: "capo_memorydb.types.string.String",
         *,
+        acl_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.delete_acl_response.DeleteACLResponse":
         """<p>Deletes an Access Control List. The ACL must first be disassociated from the cluster before it can be deleted. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/clusters.acls.html">Authenticating users with Access Contol Lists (ACLs)</a>.</p>
@@ -1165,8 +1165,8 @@ class AsyncMemoryDBClient:
 
     async def delete_cluster(
         self,
-        cluster_name: "capo_memorydb.types.string.String",
         *,
+        cluster_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         multi_region_cluster_name: Optional["capo_memorydb.types.string.String"] = None,
         final_snapshot_name: Optional["capo_memorydb.types.string.String"] = None,
@@ -1236,8 +1236,8 @@ class AsyncMemoryDBClient:
 
     async def delete_multi_region_cluster(
         self,
-        multi_region_cluster_name: "capo_memorydb.types.string.String",
         *,
+        multi_region_cluster_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.delete_multi_region_cluster_response.DeleteMultiRegionClusterResponse":
         """<p>Deletes an existing multi-Region cluster.</p>
@@ -1296,8 +1296,8 @@ class AsyncMemoryDBClient:
 
     async def delete_parameter_group(
         self,
-        parameter_group_name: "capo_memorydb.types.string.String",
         *,
+        parameter_group_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.delete_parameter_group_response.DeleteParameterGroupResponse":
         """<p>Deletes the specified parameter group. You cannot delete a parameter group if it is associated with any clusters. You cannot delete the default parameter groups in your account.</p>
@@ -1358,8 +1358,8 @@ class AsyncMemoryDBClient:
 
     async def delete_snapshot(
         self,
-        snapshot_name: "capo_memorydb.types.string.String",
         *,
+        snapshot_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.delete_snapshot_response.DeleteSnapshotResponse":
         """<p>Deletes an existing snapshot. When you receive a successful response from this operation, MemoryDB immediately begins deleting the snapshot; you cannot cancel or revert this operation.</p>
@@ -1420,8 +1420,8 @@ class AsyncMemoryDBClient:
 
     async def delete_subnet_group(
         self,
-        subnet_group_name: "capo_memorydb.types.string.String",
         *,
+        subnet_group_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.delete_subnet_group_response.DeleteSubnetGroupResponse":
         """<p>Deletes a subnet group. You cannot delete a default subnet group or one that is associated with any clusters.</p>
@@ -1480,8 +1480,8 @@ class AsyncMemoryDBClient:
 
     async def delete_user(
         self,
-        user_name: "capo_memorydb.types.user_name.UserName",
         *,
+        user_name: "capo_memorydb.types.user_name.UserName",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.delete_user_response.DeleteUserResponse":
         """<p>Deletes a user. The user will be removed from all ACLs and in turn removed from all clusters.</p>
@@ -2162,8 +2162,8 @@ class AsyncMemoryDBClient:
 
     async def describe_multi_region_parameters(
         self,
-        multi_region_parameter_group_name: "capo_memorydb.types.string.String",
         *,
+        multi_region_parameter_group_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         source: Optional["capo_memorydb.types.string.String"] = None,
         max_results: Optional[
@@ -2334,8 +2334,8 @@ class AsyncMemoryDBClient:
 
     async def describe_parameters(
         self,
-        parameter_group_name: "capo_memorydb.types.string.String",
         *,
+        parameter_group_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         max_results: Optional[
             "capo_memorydb.types.integer_optional.IntegerOptional"
@@ -2405,8 +2405,8 @@ class AsyncMemoryDBClient:
 
     async def iter_describe_parameters(
         self,
-        parameter_group_name: "capo_memorydb.types.string.String",
         *,
+        parameter_group_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         max_results: Optional[
             "capo_memorydb.types.integer_optional.IntegerOptional"
@@ -2416,8 +2416,8 @@ class AsyncMemoryDBClient:
         _token = next_token
         while True:
             _response = await self.describe_parameters(
-                parameter_group_name=parameter_group_name,
                 config_overrides=config_overrides,
+                parameter_group_name=parameter_group_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3105,9 +3105,9 @@ class AsyncMemoryDBClient:
 
     async def failover_shard(
         self,
+        *,
         cluster_name: "capo_memorydb.types.string.String",
         shard_name: "capo_memorydb.types.string.String",
-        *,
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.failover_shard_response.FailoverShardResponse":
         """<p>Used to failover a shard. This API is designed for testing the behavior of your application in case of MemoryDB failover. It is not designed to be used as a production-level tool for initiating a failover to overcome a problem you may have with the cluster. Moreover, in certain conditions such as large scale operational events, Amazon may block this API. </p>
@@ -3173,8 +3173,8 @@ class AsyncMemoryDBClient:
 
     async def list_allowed_multi_region_cluster_updates(
         self,
-        multi_region_cluster_name: "capo_memorydb.types.string.String",
         *,
+        multi_region_cluster_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.list_allowed_multi_region_cluster_updates_response.ListAllowedMultiRegionClusterUpdatesResponse":
         """<p>Lists the allowed updates for a multi-Region cluster.</p>
@@ -3233,8 +3233,8 @@ class AsyncMemoryDBClient:
 
     async def list_allowed_node_type_updates(
         self,
-        cluster_name: "capo_memorydb.types.string.String",
         *,
+        cluster_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.list_allowed_node_type_updates_response.ListAllowedNodeTypeUpdatesResponse":
         """<p>Lists all available node types that you can scale to from your cluster's current node type. When you use the UpdateCluster operation to scale your cluster, the value of the NodeType parameter must be one of the node types returned by this operation.</p>
@@ -3294,8 +3294,8 @@ class AsyncMemoryDBClient:
 
     async def list_tags(
         self,
-        resource_arn: "capo_memorydb.types.string.String",
         *,
+        resource_arn: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.list_tags_response.ListTagsResponse":
         """<p>Lists all tags currently on a named resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track your MemoryDB resources. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html">Tagging your MemoryDB resources</a>.</p> <p>When you add or remove tags from multi region clusters, you might not immediately see the latest effective tags in the ListTags API response due to it being eventually consistent specifically for multi region clusters. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html">Tagging your MemoryDB resources</a>.</p> <p></p>
@@ -3362,8 +3362,8 @@ class AsyncMemoryDBClient:
 
     async def purchase_reserved_nodes_offering(
         self,
-        reserved_nodes_offering_id: "capo_memorydb.types.string.String",
         *,
+        reserved_nodes_offering_id: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         reservation_id: Optional["capo_memorydb.types.string.String"] = None,
         node_count: Optional[
@@ -3440,8 +3440,8 @@ class AsyncMemoryDBClient:
 
     async def reset_parameter_group(
         self,
-        parameter_group_name: "capo_memorydb.types.string.String",
         *,
+        parameter_group_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         all_parameters: Optional["capo_memorydb.types.boolean.Boolean"] = None,
         parameter_names: Optional[
@@ -3514,9 +3514,9 @@ class AsyncMemoryDBClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_memorydb.types.string.String",
         tags: "capo_memorydb.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.tag_resource_response.TagResourceResponse":
         """<p> Use this operation to add tags to a resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html">Tagging your MemoryDB resources</a>.</p> <p>When you add tags to multi region clusters, you might not immediately see the latest effective tags in the ListTags API response due to it being eventually consistent specifically for multi region clusters. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html">Tagging your MemoryDB resources</a>.</p> <p>You can specify cost-allocation tags for your MemoryDB resources, Amazon generates a cost allocation report as a comma-separated value (CSV) file with your usage and costs aggregated by your tags. You can apply tags that represent business categories (such as cost centers, application names, or owners) to organize your costs across multiple services. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/tagging.html">Using Cost Allocation Tags</a>.</p>
@@ -3587,9 +3587,9 @@ class AsyncMemoryDBClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_memorydb.types.string.String",
         tag_keys: "capo_memorydb.types.key_list.KeyList",
-        *,
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.untag_resource_response.UntagResourceResponse":
         """<p>Use this operation to remove tags on a resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html">Tagging your MemoryDB resources</a>.</p> <p>When you remove tags from multi region clusters, you might not immediately see the latest effective tags in the ListTags API response due to it being eventually consistent specifically for multi region clusters. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html">Tagging your MemoryDB resources</a>.</p> <p>You can specify cost-allocation tags for your MemoryDB resources, Amazon generates a cost allocation report as a comma-separated value (CSV) file with your usage and costs aggregated by your tags. You can apply tags that represent business categories (such as cost centers, application names, or owners) to organize your costs across multiple services. For more information, see <a href="https://docs.aws.amazon.com/MemoryDB/latest/devguide/tagging.html">Using Cost Allocation Tags</a>.</p>
@@ -3660,8 +3660,8 @@ class AsyncMemoryDBClient:
 
     async def update_acl(
         self,
-        acl_name: "capo_memorydb.types.string.String",
         *,
+        acl_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         user_names_to_add: Optional[
             "capo_memorydb.types.user_name_list_input.UserNameListInput"
@@ -3736,8 +3736,8 @@ class AsyncMemoryDBClient:
 
     async def update_cluster(
         self,
-        cluster_name: "capo_memorydb.types.string.String",
         *,
+        cluster_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         description: Optional["capo_memorydb.types.string.String"] = None,
         security_group_ids: Optional[
@@ -3877,8 +3877,8 @@ class AsyncMemoryDBClient:
 
     async def update_multi_region_cluster(
         self,
-        multi_region_cluster_name: "capo_memorydb.types.string.String",
         *,
+        multi_region_cluster_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         node_type: Optional["capo_memorydb.types.string.String"] = None,
         description: Optional["capo_memorydb.types.string.String"] = None,
@@ -3970,9 +3970,9 @@ class AsyncMemoryDBClient:
 
     async def update_parameter_group(
         self,
+        *,
         parameter_group_name: "capo_memorydb.types.string.String",
         parameter_name_values: "capo_memorydb.types.parameter_name_value_list.ParameterNameValueList",
-        *,
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
     ) -> "capo_memorydb.types.update_parameter_group_response.UpdateParameterGroupResponse":
         """<p>Updates the parameters of a parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs.</p>
@@ -4035,8 +4035,8 @@ class AsyncMemoryDBClient:
 
     async def update_subnet_group(
         self,
-        subnet_group_name: "capo_memorydb.types.string.String",
         *,
+        subnet_group_name: "capo_memorydb.types.string.String",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         description: Optional["capo_memorydb.types.string.String"] = None,
         subnet_ids: Optional[
@@ -4108,8 +4108,8 @@ class AsyncMemoryDBClient:
 
     async def update_user(
         self,
-        user_name: "capo_memorydb.types.user_name.UserName",
         *,
+        user_name: "capo_memorydb.types.user_name.UserName",
         config_overrides: Optional[AsyncMemoryDBClientConfig] = None,
         authentication_mode: Optional[
             "capo_memorydb.types.authentication_mode.AuthenticationMode"

@@ -107,8 +107,8 @@ class GatewayResource:
 
     def read(
         self,
-        gateway_arn: "capo_mediaconnect.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_mediaconnect.types.gateway_arn.GatewayArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_gateway_response.DescribeGatewayResponse":
         """<p> Displays the details of a gateway. The response includes the gateway Amazon Resource Name (ARN), name, and CIDR blocks, as well as details about the networks.</p>
@@ -158,8 +158,8 @@ class GatewayResource:
 
     def delete(
         self,
-        gateway_arn: "capo_mediaconnect.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_mediaconnect.types.gateway_arn.GatewayArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_gateway_response.DeleteGatewayResponse":
         """<p> Deletes a gateway. Before you can delete a gateway, you must deregister its instances and delete its bridges.</p>
@@ -331,8 +331,8 @@ class AsyncGatewayResource:
 
     async def read(
         self,
-        gateway_arn: "capo_mediaconnect.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_mediaconnect.types.gateway_arn.GatewayArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_gateway_response.DescribeGatewayResponse":
         """<p> Displays the details of a gateway. The response includes the gateway Amazon Resource Name (ARN), name, and CIDR blocks, as well as details about the networks.</p>
@@ -383,8 +383,8 @@ class AsyncGatewayResource:
 
     async def delete(
         self,
-        gateway_arn: "capo_mediaconnect.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_mediaconnect.types.gateway_arn.GatewayArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_gateway_response.DeleteGatewayResponse":
         """<p> Deletes a gateway. Before you can delete a gateway, you must deregister its instances and delete its bridges.</p>

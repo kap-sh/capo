@@ -60,11 +60,11 @@ class Policy:
 
     def create(
         self,
+        *,
         policy_name: "capo_network_security_manager.types.policy_name.PolicyName",
         priority: "capo_network_security_manager.types.priority.Priority",
         firewall_type: "capo_network_security_manager.types.policy_firewall_type.PolicyFirewallType",
         policy_configuration: "capo_network_security_manager.types.policy_configuration.PolicyConfiguration",
-        *,
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -158,8 +158,8 @@ class Policy:
 
     def read(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_policy_output.GetPolicyOutput":
         """<p>Retrieves the details of the specified policy.</p>
@@ -213,10 +213,10 @@ class Policy:
 
     def update(
         self,
+        *,
         policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         policy_description: Optional[
             "capo_network_security_manager.types.description.Description"
@@ -309,8 +309,8 @@ class Policy:
 
     def delete(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified policy.</p>
@@ -430,8 +430,8 @@ class Policy:
 
     def create_policy_snapshot(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -499,8 +499,8 @@ class Policy:
 
     def list_policy_snapshots(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -571,11 +571,11 @@ class AsyncPolicy:
 
     async def create(
         self,
+        *,
         policy_name: "capo_network_security_manager.types.policy_name.PolicyName",
         priority: "capo_network_security_manager.types.priority.Priority",
         firewall_type: "capo_network_security_manager.types.policy_firewall_type.PolicyFirewallType",
         policy_configuration: "capo_network_security_manager.types.policy_configuration.PolicyConfiguration",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -670,8 +670,8 @@ class AsyncPolicy:
 
     async def read(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_policy_output.GetPolicyOutput":
         """<p>Retrieves the details of the specified policy.</p>
@@ -726,10 +726,10 @@ class AsyncPolicy:
 
     async def update(
         self,
+        *,
         policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         policy_description: Optional[
             "capo_network_security_manager.types.description.Description"
@@ -823,8 +823,8 @@ class AsyncPolicy:
 
     async def delete(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified policy.</p>
@@ -946,8 +946,8 @@ class AsyncPolicy:
 
     async def create_policy_snapshot(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -1016,8 +1016,8 @@ class AsyncPolicy:
 
     async def list_policy_snapshots(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"

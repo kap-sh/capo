@@ -207,10 +207,10 @@ class LicenseManagerUserSubscriptionsClient:
 
     def associate_user(
         self,
+        *,
         username: str,
         instance_id: str,
         identity_provider: "capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider",
-        *,
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
         domain: Optional[str] = None,
         tags: Optional[
@@ -284,9 +284,9 @@ class LicenseManagerUserSubscriptionsClient:
 
     def create_license_server_endpoint(
         self,
+        *,
         identity_provider_arn: "capo_license_manager_user_subscriptions.types.arn.Arn",
         license_server_settings: "capo_license_manager_user_subscriptions.types.license_server_settings.LicenseServerSettings",
-        *,
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
         tags: Optional[
             "capo_license_manager_user_subscriptions.types.tags.Tags"
@@ -354,9 +354,9 @@ class LicenseManagerUserSubscriptionsClient:
 
     def delete_license_server_endpoint(
         self,
+        *,
         license_server_endpoint_arn: "capo_license_manager_user_subscriptions.types.arn.Arn",
         server_type: "capo_license_manager_user_subscriptions.types.server_type.ServerType",
-        *,
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
     ) -> "capo_license_manager_user_subscriptions.types.delete_license_server_endpoint_response.DeleteLicenseServerEndpointResponse":
         """<p>Deletes a <code>LicenseServerEndpoint</code> resource.</p>
@@ -814,8 +814,8 @@ class LicenseManagerUserSubscriptionsClient:
 
     def list_product_subscriptions(
         self,
-        identity_provider: "capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider",
         *,
+        identity_provider: "capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider",
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
         product: Optional[str] = None,
         max_results: Optional[
@@ -885,8 +885,8 @@ class LicenseManagerUserSubscriptionsClient:
 
     def iter_list_product_subscriptions(
         self,
-        identity_provider: "capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider",
         *,
+        identity_provider: "capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider",
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
         product: Optional[str] = None,
         max_results: Optional[
@@ -900,9 +900,9 @@ class LicenseManagerUserSubscriptionsClient:
         _token = next_token
         while True:
             _response = self.list_product_subscriptions(
-                identity_provider=identity_provider,
                 config_overrides=config_overrides,
                 product=product,
+                identity_provider=identity_provider,
                 max_results=max_results,
                 filters=filters,
                 next_token=_token,
@@ -917,8 +917,8 @@ class LicenseManagerUserSubscriptionsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_license_manager_user_subscriptions.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_license_manager_user_subscriptions.types.resource_arn.ResourceArn",
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
     ) -> "capo_license_manager_user_subscriptions.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns the list of tags for the specified resource.</p>
@@ -974,9 +974,9 @@ class LicenseManagerUserSubscriptionsClient:
 
     def list_user_associations(
         self,
+        *,
         instance_id: str,
         identity_provider: "capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider",
-        *,
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
         max_results: Optional[
             "capo_license_manager_user_subscriptions.types.box_integer.BoxInteger"
@@ -1044,9 +1044,9 @@ class LicenseManagerUserSubscriptionsClient:
 
     def iter_list_user_associations(
         self,
+        *,
         instance_id: str,
         identity_provider: "capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider",
-        *,
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
         max_results: Optional[
             "capo_license_manager_user_subscriptions.types.box_integer.BoxInteger"
@@ -1059,9 +1059,9 @@ class LicenseManagerUserSubscriptionsClient:
         _token = next_token
         while True:
             _response = self.list_user_associations(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 identity_provider=identity_provider,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 filters=filters,
                 next_token=_token,
@@ -1076,9 +1076,9 @@ class LicenseManagerUserSubscriptionsClient:
 
     def register_identity_provider(
         self,
+        *,
         identity_provider: "capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider",
         product: str,
-        *,
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
         settings: Optional[
             "capo_license_manager_user_subscriptions.types.settings.Settings"
@@ -1152,10 +1152,10 @@ class LicenseManagerUserSubscriptionsClient:
 
     def start_product_subscription(
         self,
+        *,
         username: str,
         identity_provider: "capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider",
         product: str,
-        *,
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
         domain: Optional[str] = None,
         tags: Optional[
@@ -1300,9 +1300,9 @@ class LicenseManagerUserSubscriptionsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_license_manager_user_subscriptions.types.resource_arn.ResourceArn",
         tags: "capo_license_manager_user_subscriptions.types.tags.Tags",
-        *,
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
     ) -> "capo_license_manager_user_subscriptions.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to a resource.</p>
@@ -1360,9 +1360,9 @@ class LicenseManagerUserSubscriptionsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_license_manager_user_subscriptions.types.resource_arn.ResourceArn",
         tag_keys: "capo_license_manager_user_subscriptions.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
     ) -> "capo_license_manager_user_subscriptions.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a resource.</p>
@@ -1419,8 +1419,8 @@ class LicenseManagerUserSubscriptionsClient:
 
     def update_identity_provider_settings(
         self,
-        update_settings: "capo_license_manager_user_subscriptions.types.update_settings.UpdateSettings",
         *,
+        update_settings: "capo_license_manager_user_subscriptions.types.update_settings.UpdateSettings",
         config_overrides: Optional[LicenseManagerUserSubscriptionsClientConfig] = None,
         identity_provider: Optional[
             "capo_license_manager_user_subscriptions.types.identity_provider.IdentityProvider"

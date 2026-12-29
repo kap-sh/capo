@@ -541,8 +541,8 @@ class NetworkManagerClient:
 
     def accept_attachment(
         self,
-        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> (
         "capo_networkmanager.types.accept_attachment_response.AcceptAttachmentResponse"
@@ -593,10 +593,10 @@ class NetworkManagerClient:
 
     def associate_connect_peer(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         connect_peer_id: "capo_networkmanager.types.connect_peer_id.ConnectPeerId",
         device_id: "capo_networkmanager.types.device_id.DeviceId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         link_id: Optional["capo_networkmanager.types.link_id.LinkId"] = None,
     ) -> "capo_networkmanager.types.associate_connect_peer_response.AssociateConnectPeerResponse":
@@ -654,8 +654,8 @@ class NetworkManagerClient:
 
     def associate_context_store(
         self,
-        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         *,
+        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         transit_gateway_arn: Optional[
             "capo_networkmanager.types.transit_gateway_arn.TransitGatewayArn"
@@ -710,10 +710,10 @@ class NetworkManagerClient:
 
     def associate_customer_gateway(
         self,
+        *,
         customer_gateway_arn: "capo_networkmanager.types.customer_gateway_arn.CustomerGatewayArn",
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         device_id: "capo_networkmanager.types.device_id.DeviceId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         link_id: Optional["capo_networkmanager.types.link_id.LinkId"] = None,
     ) -> "capo_networkmanager.types.associate_customer_gateway_response.AssociateCustomerGatewayResponse":
@@ -771,10 +771,10 @@ class NetworkManagerClient:
 
     def associate_link(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         device_id: "capo_networkmanager.types.device_id.DeviceId",
         link_id: "capo_networkmanager.types.link_id.LinkId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.associate_link_response.AssociateLinkResponse":
         """<p>Associates a link to a device. A device can be associated to multiple links and a link can be associated to multiple devices. The device and link must be in the same global network and the same site.</p>
@@ -828,9 +828,9 @@ class NetworkManagerClient:
 
     def associate_network_scope_principal(
         self,
+        *,
         network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
         principal: "capo_networkmanager.types.principal.Principal",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.associate_network_scope_principal_response.AssociateNetworkScopePrincipalResponse":
         """<p>Associates an AWS account with a network scope as a principal. The network scope must be in the <code>AVAILABLE</code> state, and the account can't already be a principal of the network scope in any state. To associate a principal again, disassociate it and wait until <code>ListNetworkScopePrincipals</code> no longer returns it. The principal is returned in a transitional state. To track it, call <code>ListNetworkScopePrincipals</code>. An association becomes <code>ASSOCIATED</code> or <code>FAILED</code>. A disassociated principal is removed and is no longer returned.</p>
@@ -887,10 +887,10 @@ class NetworkManagerClient:
 
     def associate_transit_gateway_connect_peer(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         transit_gateway_connect_peer_arn: "capo_networkmanager.types.transit_gateway_connect_peer_arn.TransitGatewayConnectPeerArn",
         device_id: "capo_networkmanager.types.device_id.DeviceId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         link_id: Optional["capo_networkmanager.types.link_id.LinkId"] = None,
     ) -> "capo_networkmanager.types.associate_transit_gateway_connect_peer_response.AssociateTransitGatewayConnectPeerResponse":
@@ -948,11 +948,11 @@ class NetworkManagerClient:
 
     def create_connect_attachment(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         edge_location: "capo_networkmanager.types.external_region_code.ExternalRegionCode",
         transport_attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         options: "capo_networkmanager.types.connect_attachment_options.ConnectAttachmentOptions",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         routing_policy_label: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -1036,10 +1036,10 @@ class NetworkManagerClient:
 
     def create_connection(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         device_id: "capo_networkmanager.types.device_id.DeviceId",
         connected_device_id: "capo_networkmanager.types.device_id.DeviceId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         link_id: Optional["capo_networkmanager.types.link_id.LinkId"] = None,
         connected_link_id: Optional["capo_networkmanager.types.link_id.LinkId"] = None,
@@ -1112,9 +1112,9 @@ class NetworkManagerClient:
 
     def create_connect_peer(
         self,
+        *,
         connect_attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         peer_address: "capo_networkmanager.types.ip_address.IPAddress",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         core_network_address: Optional[
             "capo_networkmanager.types.ip_address.IPAddress"
@@ -1198,8 +1198,8 @@ class NetworkManagerClient:
 
     def create_context_store(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         description: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -1266,8 +1266,8 @@ class NetworkManagerClient:
 
     def create_core_network(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         description: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -1340,10 +1340,10 @@ class NetworkManagerClient:
 
     def create_core_network_prefix_list_association(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         prefix_list_arn: "capo_networkmanager.types.prefix_list_arn.PrefixListArn",
         prefix_list_alias: "capo_networkmanager.types.constrained_string.ConstrainedString",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         client_token: Optional[
             "capo_networkmanager.types.client_token.ClientToken"
@@ -1404,8 +1404,8 @@ class NetworkManagerClient:
 
     def create_device(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         aws_location: Optional[
             "capo_networkmanager.types.aws_location.AWSLocation"
@@ -1524,10 +1524,10 @@ class NetworkManagerClient:
 
     def create_direct_connect_gateway_attachment(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         direct_connect_gateway_arn: "capo_networkmanager.types.direct_connect_gateway_arn.DirectConnectGatewayArn",
         edge_locations: "capo_networkmanager.types.external_region_code_list.ExternalRegionCodeList",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         routing_policy_label: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -1671,10 +1671,10 @@ class NetworkManagerClient:
 
     def create_link(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         bandwidth: "capo_networkmanager.types.bandwidth.Bandwidth",
         site_id: "capo_networkmanager.types.site_id.SiteId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         description: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -1750,10 +1750,10 @@ class NetworkManagerClient:
 
     def create_network_scope(
         self,
+        *,
         name: "capo_networkmanager.types.resource_name.ResourceName",
         access_mode: "capo_networkmanager.types.network_scope_access_mode.NetworkScopeAccessMode",
         network_scope_regions: "capo_networkmanager.types.network_scope_region_list.NetworkScopeRegionList",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         tags: Optional["capo_networkmanager.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -1822,8 +1822,8 @@ class NetworkManagerClient:
 
     def create_site(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         description: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -1908,9 +1908,9 @@ class NetworkManagerClient:
 
     def create_site_to_site_vpn_attachment(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         vpn_connection_arn: "capo_networkmanager.types.vpn_connection_arn.VpnConnectionArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         routing_policy_label: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -1996,9 +1996,9 @@ class NetworkManagerClient:
 
     def create_sse_connect(
         self,
+        *,
         sse_regions: "capo_networkmanager.types.sse_region_name_list.SseRegionNameList",
         sse_vendor: "capo_networkmanager.types.sse_vendor.SseVendor",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         description: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -2085,9 +2085,9 @@ class NetworkManagerClient:
 
     def create_sse_connect_attachment(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         sse_connect_arn: "capo_networkmanager.types.sse_connect_arn.SseConnectArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         tags: Optional["capo_networkmanager.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -2155,9 +2155,9 @@ class NetworkManagerClient:
 
     def create_sse_connect_transit_gateway_attachment(
         self,
+        *,
         sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
         transit_gateway_arn: "capo_networkmanager.types.transit_gateway_arn.TransitGatewayArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         dry_run: Optional["capo_networkmanager.types.boolean.Boolean"] = None,
         tags: Optional["capo_networkmanager.types.tag_list.TagList"] = None,
@@ -2232,9 +2232,9 @@ class NetworkManagerClient:
 
     def create_transit_gateway_peering(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         transit_gateway_arn: "capo_networkmanager.types.transit_gateway_arn.TransitGatewayArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         tags: Optional["capo_networkmanager.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -2296,9 +2296,9 @@ class NetworkManagerClient:
 
     def create_transit_gateway_route_table_attachment(
         self,
+        *,
         peering_id: "capo_networkmanager.types.peering_id.PeeringId",
         transit_gateway_route_table_arn: "capo_networkmanager.types.transit_gateway_route_table_arn.TransitGatewayRouteTableArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         routing_policy_label: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -2367,10 +2367,10 @@ class NetworkManagerClient:
 
     def create_vpc_attachment(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         vpc_arn: "capo_networkmanager.types.vpc_arn.VpcArn",
         subnet_arns: "capo_networkmanager.types.subnet_arn_list.SubnetArnList",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         options: Optional["capo_networkmanager.types.vpc_options.VpcOptions"] = None,
         routing_policy_label: Optional[
@@ -2456,8 +2456,8 @@ class NetworkManagerClient:
 
     def delete_attachment(
         self,
-        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> (
         "capo_networkmanager.types.delete_attachment_response.DeleteAttachmentResponse"
@@ -2508,9 +2508,9 @@ class NetworkManagerClient:
 
     def delete_connection(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         connection_id: "capo_networkmanager.types.connection_id.ConnectionId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> (
         "capo_networkmanager.types.delete_connection_response.DeleteConnectionResponse"
@@ -2563,8 +2563,8 @@ class NetworkManagerClient:
 
     def delete_connect_peer(
         self,
-        connect_peer_id: "capo_networkmanager.types.connect_peer_id.ConnectPeerId",
         *,
+        connect_peer_id: "capo_networkmanager.types.connect_peer_id.ConnectPeerId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.delete_connect_peer_response.DeleteConnectPeerResponse":
         """<p>Deletes a Connect peer.</p>
@@ -2613,8 +2613,8 @@ class NetworkManagerClient:
 
     def delete_context_store(
         self,
-        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         *,
+        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.delete_context_store_response.DeleteContextStoreResponse":
         """<p>Deletes a context store. The context store must be in the <code>AVAILABLE</code> state. You must disassociate all transit gateways from the context store before you can delete it.</p>
@@ -2663,8 +2663,8 @@ class NetworkManagerClient:
 
     def delete_core_network(
         self,
-        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         *,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.delete_core_network_response.DeleteCoreNetworkResponse":
         """<p>Deletes a core network along with all core network policies. This can only be done if there are no attachments on a core network.</p>
@@ -2713,9 +2713,9 @@ class NetworkManagerClient:
 
     def delete_core_network_policy_version(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         policy_version_id: "capo_networkmanager.types.integer.Integer",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.delete_core_network_policy_version_response.DeleteCoreNetworkPolicyVersionResponse":
         """<p>Deletes a policy version from a core network. You can't delete the current LIVE policy.</p>
@@ -2766,9 +2766,9 @@ class NetworkManagerClient:
 
     def delete_core_network_prefix_list_association(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         prefix_list_arn: "capo_networkmanager.types.prefix_list_arn.PrefixListArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.delete_core_network_prefix_list_association_response.DeleteCoreNetworkPrefixListAssociationResponse":
         """<p>Deletes an association between a core network and a prefix list.</p>
@@ -2820,9 +2820,9 @@ class NetworkManagerClient:
 
     def delete_device(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         device_id: "capo_networkmanager.types.device_id.DeviceId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.delete_device_response.DeleteDeviceResponse":
         """<p>Deletes an existing device. You must first disassociate the device from any links and customer gateways.</p>
@@ -2883,8 +2883,8 @@ class NetworkManagerClient:
 
     def delete_global_network(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.delete_global_network_response.DeleteGlobalNetworkResponse":
         """<p>Deletes an existing global network. You must first delete all global network objects (devices, links, and sites), deregister all transit gateways, and delete any core networks.</p>
@@ -2933,9 +2933,9 @@ class NetworkManagerClient:
 
     def delete_link(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         link_id: "capo_networkmanager.types.link_id.LinkId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.delete_link_response.DeleteLinkResponse":
         """<p>Deletes an existing link. You must first disassociate the link from any devices and customer gateways.</p>
@@ -2986,8 +2986,8 @@ class NetworkManagerClient:
 
     def delete_network_scope(
         self,
-        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
         *,
+        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.delete_network_scope_response.DeleteNetworkScopeResponse":
         """<p>Deletes a network scope. You can delete a network scope that is in the <code>AVAILABLE</code>, <code>UPDATING</code>, or <code>FAILED</code> state. The response returns the network scope in the <code>DELETING</code> state. <code>GetNetworkScope</code> and <code>ListNetworkScopes</code> return the network scope while it's being deleted and for 2 hours after it's deleted. This operation is idempotent: if the network scope is already <code>DELETING</code>, or it became <code>DELETED</code> less than 2 hours ago, the operation returns it unchanged. After that, the operation returns <code>ResourceNotFoundException</code>.</p>
@@ -3041,8 +3041,8 @@ class NetworkManagerClient:
 
     def delete_peering(
         self,
-        peering_id: "capo_networkmanager.types.peering_id.PeeringId",
         *,
+        peering_id: "capo_networkmanager.types.peering_id.PeeringId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.delete_peering_response.DeletePeeringResponse":
         """<p>Deletes an existing peering connection.</p>
@@ -3091,8 +3091,8 @@ class NetworkManagerClient:
 
     def delete_resource_policy(
         self,
-        resource_arn: "capo_networkmanager.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_networkmanager.types.resource_arn.ResourceArn",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.delete_resource_policy_response.DeleteResourcePolicyResponse":
         """<p>Deletes a resource policy for the specified resource. This revokes the access of the principals specified in the resource policy.</p>
@@ -3140,9 +3140,9 @@ class NetworkManagerClient:
 
     def delete_site(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         site_id: "capo_networkmanager.types.site_id.SiteId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.delete_site_response.DeleteSiteResponse":
         """<p>Deletes an existing site. The site cannot be associated with any device or link.</p>
@@ -3203,8 +3203,8 @@ class NetworkManagerClient:
 
     def delete_sse_connect(
         self,
-        sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
         *,
+        sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         dry_run: Optional["capo_networkmanager.types.boolean.Boolean"] = None,
     ) -> (
@@ -3266,8 +3266,8 @@ class NetworkManagerClient:
 
     def delete_sse_connect_transit_gateway_attachment(
         self,
-        sse_connect_transit_gateway_attachment_id: "capo_networkmanager.types.sse_connect_transit_gateway_attachment_id.SseConnectTransitGatewayAttachmentId",
         *,
+        sse_connect_transit_gateway_attachment_id: "capo_networkmanager.types.sse_connect_transit_gateway_attachment_id.SseConnectTransitGatewayAttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         dry_run: Optional["capo_networkmanager.types.boolean.Boolean"] = None,
     ) -> "capo_networkmanager.types.delete_sse_connect_transit_gateway_attachment_response.DeleteSseConnectTransitGatewayAttachmentResponse":
@@ -3328,9 +3328,9 @@ class NetworkManagerClient:
 
     def deregister_transit_gateway(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         transit_gateway_arn: "capo_networkmanager.types.transit_gateway_arn.TransitGatewayArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.deregister_transit_gateway_response.DeregisterTransitGatewayResponse":
         """<p>Deregisters a transit gateway from your global network. This action does not delete your transit gateway, or modify any of its attachments. This action removes any customer gateway associations.</p>
@@ -3470,9 +3470,9 @@ class NetworkManagerClient:
 
     def disassociate_connect_peer(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         connect_peer_id: "capo_networkmanager.types.connect_peer_id.ConnectPeerId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.disassociate_connect_peer_response.DisassociateConnectPeerResponse":
         """<p>Disassociates a core network Connect peer from a device and a link. </p>
@@ -3523,9 +3523,9 @@ class NetworkManagerClient:
 
     def disassociate_context_store(
         self,
+        *,
         context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         transit_gateway_arn: "capo_networkmanager.types.transit_gateway_arn.TransitGatewayArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.disassociate_context_store_response.DisassociateContextStoreResponse":
         """<p>Disassociates a transit gateway from a context store. The association must be in the <code>ASSOCIATED</code> or <code>FAILED</code> state. The association stays in the <code>DISASSOCIATING</code> state until the disassociation completes.</p>
@@ -3576,9 +3576,9 @@ class NetworkManagerClient:
 
     def disassociate_customer_gateway(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         customer_gateway_arn: "capo_networkmanager.types.customer_gateway_arn.CustomerGatewayArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.disassociate_customer_gateway_response.DisassociateCustomerGatewayResponse":
         """<p>Disassociates a customer gateway from a device and a link.</p>
@@ -3629,10 +3629,10 @@ class NetworkManagerClient:
 
     def disassociate_link(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         device_id: "capo_networkmanager.types.device_id.DeviceId",
         link_id: "capo_networkmanager.types.link_id.LinkId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> (
         "capo_networkmanager.types.disassociate_link_response.DisassociateLinkResponse"
@@ -3687,9 +3687,9 @@ class NetworkManagerClient:
 
     def disassociate_network_scope_principal(
         self,
+        *,
         network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
         principal: "capo_networkmanager.types.principal.Principal",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.disassociate_network_scope_principal_response.DisassociateNetworkScopePrincipalResponse":
         """<p>Disassociates a principal from a network scope. The network scope must be in the <code>AVAILABLE</code> state. This operation is idempotent: if the principal is already <code>DISASSOCIATING</code>, the operation returns it unchanged. When the removal is complete, the principal is deleted, and later requests return <code>ResourceNotFoundException</code>. The principal is returned in a transitional state. To track it, call <code>ListNetworkScopePrincipals</code>. An association becomes <code>ASSOCIATED</code> or <code>FAILED</code>. A disassociated principal is removed and is no longer returned.</p>
@@ -3745,9 +3745,9 @@ class NetworkManagerClient:
 
     def disassociate_transit_gateway_connect_peer(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         transit_gateway_connect_peer_arn: "capo_networkmanager.types.transit_gateway_connect_peer_arn.TransitGatewayConnectPeerArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.disassociate_transit_gateway_connect_peer_response.DisassociateTransitGatewayConnectPeerResponse":
         """<p>Disassociates a transit gateway Connect peer from a device and link.</p>
@@ -3798,9 +3798,9 @@ class NetworkManagerClient:
 
     def execute_core_network_change_set(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         policy_version_id: "capo_networkmanager.types.integer.Integer",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.execute_core_network_change_set_response.ExecuteCoreNetworkChangeSetResponse":
         """<p>Executes a change set on your core network. Deploys changes globally based on the policy submitted..</p>
@@ -3851,8 +3851,8 @@ class NetworkManagerClient:
 
     def get_connect_attachment(
         self,
-        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_connect_attachment_response.GetConnectAttachmentResponse":
         """<p>Returns information about a core network Connect attachment.</p>
@@ -3900,8 +3900,8 @@ class NetworkManagerClient:
 
     def get_connections(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         connection_ids: Optional[
             "capo_networkmanager.types.connection_id_list.ConnectionIdList"
@@ -3969,8 +3969,8 @@ class NetworkManagerClient:
 
     def iter_get_connections(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         connection_ids: Optional[
             "capo_networkmanager.types.connection_id_list.ConnectionIdList"
@@ -3984,8 +3984,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_connections(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 connection_ids=connection_ids,
                 device_id=device_id,
                 max_results=max_results,
@@ -4001,8 +4001,8 @@ class NetworkManagerClient:
 
     def get_connect_peer(
         self,
-        connect_peer_id: "capo_networkmanager.types.connect_peer_id.ConnectPeerId",
         *,
+        connect_peer_id: "capo_networkmanager.types.connect_peer_id.ConnectPeerId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_connect_peer_response.GetConnectPeerResponse":
         """<p>Returns information about a core network Connect peer.</p>
@@ -4050,8 +4050,8 @@ class NetworkManagerClient:
 
     def get_connect_peer_associations(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         connect_peer_ids: Optional[
             "capo_networkmanager.types.connect_peer_id_list.ConnectPeerIdList"
@@ -4116,8 +4116,8 @@ class NetworkManagerClient:
 
     def iter_get_connect_peer_associations(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         connect_peer_ids: Optional[
             "capo_networkmanager.types.connect_peer_id_list.ConnectPeerIdList"
@@ -4130,8 +4130,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_connect_peer_associations(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 connect_peer_ids=connect_peer_ids,
                 max_results=max_results,
                 next_token=_token,
@@ -4146,8 +4146,8 @@ class NetworkManagerClient:
 
     def get_context_store(
         self,
-        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         *,
+        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_context_store_response.GetContextStoreResponse":
         """<p>Returns information about a context store.</p>
@@ -4195,9 +4195,9 @@ class NetworkManagerClient:
 
     def get_context_store_association(
         self,
+        *,
         context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         transit_gateway_arn: "capo_networkmanager.types.transit_gateway_arn.TransitGatewayArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_context_store_association_response.GetContextStoreAssociationResponse":
         """<p>Returns information about the association between a context store and a transit gateway.</p>
@@ -4247,8 +4247,8 @@ class NetworkManagerClient:
 
     def get_context_version(
         self,
-        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         *,
+        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_context_version_response.GetContextVersionResponse":
         """<p>Returns the current version of the context entries of a context store. The context store must be in the <code>AVAILABLE</code> state.</p>
@@ -4296,8 +4296,8 @@ class NetworkManagerClient:
 
     def get_core_network(
         self,
-        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         *,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_core_network_response.GetCoreNetworkResponse":
         """<p>Returns information about the LIVE policy for a core network.</p>
@@ -4345,9 +4345,9 @@ class NetworkManagerClient:
 
     def get_core_network_change_events(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         policy_version_id: "capo_networkmanager.types.integer.Integer",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -4407,9 +4407,9 @@ class NetworkManagerClient:
 
     def iter_get_core_network_change_events(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         policy_version_id: "capo_networkmanager.types.integer.Integer",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -4419,9 +4419,9 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_core_network_change_events(
+                config_overrides=config_overrides,
                 core_network_id=core_network_id,
                 policy_version_id=policy_version_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4435,9 +4435,9 @@ class NetworkManagerClient:
 
     def get_core_network_change_set(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         policy_version_id: "capo_networkmanager.types.integer.Integer",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -4497,9 +4497,9 @@ class NetworkManagerClient:
 
     def iter_get_core_network_change_set(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         policy_version_id: "capo_networkmanager.types.integer.Integer",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -4509,9 +4509,9 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_core_network_change_set(
+                config_overrides=config_overrides,
                 core_network_id=core_network_id,
                 policy_version_id=policy_version_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4525,8 +4525,8 @@ class NetworkManagerClient:
 
     def get_core_network_policy(
         self,
-        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         *,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         policy_version_id: Optional["capo_networkmanager.types.integer.Integer"] = None,
         alias: Optional[
@@ -4584,8 +4584,8 @@ class NetworkManagerClient:
 
     def get_customer_gateway_associations(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         customer_gateway_arns: Optional[
             "capo_networkmanager.types.customer_gateway_arn_list.CustomerGatewayArnList"
@@ -4650,8 +4650,8 @@ class NetworkManagerClient:
 
     def iter_get_customer_gateway_associations(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         customer_gateway_arns: Optional[
             "capo_networkmanager.types.customer_gateway_arn_list.CustomerGatewayArnList"
@@ -4664,8 +4664,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_customer_gateway_associations(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 customer_gateway_arns=customer_gateway_arns,
                 max_results=max_results,
                 next_token=_token,
@@ -4680,8 +4680,8 @@ class NetworkManagerClient:
 
     def get_devices(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         device_ids: Optional[
             "capo_networkmanager.types.device_id_list.DeviceIdList"
@@ -4759,8 +4759,8 @@ class NetworkManagerClient:
 
     def iter_get_devices(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         device_ids: Optional[
             "capo_networkmanager.types.device_id_list.DeviceIdList"
@@ -4774,8 +4774,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_devices(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 device_ids=device_ids,
                 site_id=site_id,
                 max_results=max_results,
@@ -4791,8 +4791,8 @@ class NetworkManagerClient:
 
     def get_direct_connect_gateway_attachment(
         self,
-        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_direct_connect_gateway_attachment_response.GetDirectConnectGatewayAttachmentResponse":
         """<p>Returns information about a specific Amazon Web Services Direct Connect gateway attachment.</p>
@@ -4840,8 +4840,8 @@ class NetworkManagerClient:
 
     def get_link_associations(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         device_id: Optional["capo_networkmanager.types.device_id.DeviceId"] = None,
         link_id: Optional["capo_networkmanager.types.link_id.LinkId"] = None,
@@ -4907,8 +4907,8 @@ class NetworkManagerClient:
 
     def iter_get_link_associations(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         device_id: Optional["capo_networkmanager.types.device_id.DeviceId"] = None,
         link_id: Optional["capo_networkmanager.types.link_id.LinkId"] = None,
@@ -4920,8 +4920,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_link_associations(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 device_id=device_id,
                 link_id=link_id,
                 max_results=max_results,
@@ -4937,8 +4937,8 @@ class NetworkManagerClient:
 
     def get_links(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         link_ids: Optional["capo_networkmanager.types.link_id_list.LinkIdList"] = None,
         site_id: Optional["capo_networkmanager.types.site_id.SiteId"] = None,
@@ -5016,8 +5016,8 @@ class NetworkManagerClient:
 
     def iter_get_links(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         link_ids: Optional["capo_networkmanager.types.link_id_list.LinkIdList"] = None,
         site_id: Optional["capo_networkmanager.types.site_id.SiteId"] = None,
@@ -5035,8 +5035,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_links(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 link_ids=link_ids,
                 site_id=site_id,
                 type=type,
@@ -5054,8 +5054,8 @@ class NetworkManagerClient:
 
     def get_network_resource_counts(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         resource_type: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -5118,8 +5118,8 @@ class NetworkManagerClient:
 
     def iter_get_network_resource_counts(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         resource_type: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -5132,8 +5132,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_network_resource_counts(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 resource_type=resource_type,
                 max_results=max_results,
                 next_token=_token,
@@ -5148,8 +5148,8 @@ class NetworkManagerClient:
 
     def get_network_resource_relationships(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         core_network_id: Optional[
             "capo_networkmanager.types.core_network_id.CoreNetworkId"
@@ -5243,8 +5243,8 @@ class NetworkManagerClient:
 
     def iter_get_network_resource_relationships(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         core_network_id: Optional[
             "capo_networkmanager.types.core_network_id.CoreNetworkId"
@@ -5272,8 +5272,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_network_resource_relationships(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 core_network_id=core_network_id,
                 registered_gateway_arn=registered_gateway_arn,
                 aws_region=aws_region,
@@ -5293,8 +5293,8 @@ class NetworkManagerClient:
 
     def get_network_resources(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         core_network_id: Optional[
             "capo_networkmanager.types.core_network_id.CoreNetworkId"
@@ -5388,8 +5388,8 @@ class NetworkManagerClient:
 
     def iter_get_network_resources(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         core_network_id: Optional[
             "capo_networkmanager.types.core_network_id.CoreNetworkId"
@@ -5417,8 +5417,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_network_resources(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 core_network_id=core_network_id,
                 registered_gateway_arn=registered_gateway_arn,
                 aws_region=aws_region,
@@ -5438,9 +5438,9 @@ class NetworkManagerClient:
 
     def get_network_routes(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         route_table_identifier: "capo_networkmanager.types.route_table_identifier.RouteTableIdentifier",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         exact_cidr_matches: Optional[
             "capo_networkmanager.types.constrained_string_list.ConstrainedStringList"
@@ -5550,9 +5550,9 @@ class NetworkManagerClient:
 
     def iter_get_network_routes(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         route_table_identifier: "capo_networkmanager.types.route_table_identifier.RouteTableIdentifier",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         exact_cidr_matches: Optional[
             "capo_networkmanager.types.constrained_string_list.ConstrainedStringList"
@@ -5586,9 +5586,9 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_network_routes(
+                config_overrides=config_overrides,
                 global_network_id=global_network_id,
                 route_table_identifier=route_table_identifier,
-                config_overrides=config_overrides,
                 exact_cidr_matches=exact_cidr_matches,
                 longest_prefix_matches=longest_prefix_matches,
                 subnet_of_matches=subnet_of_matches,
@@ -5610,8 +5610,8 @@ class NetworkManagerClient:
 
     def get_network_scope(
         self,
-        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
         *,
+        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_network_scope_response.GetNetworkScopeResponse":
         """<p>Returns information about a network scope.</p>
@@ -5664,8 +5664,8 @@ class NetworkManagerClient:
 
     def get_network_telemetry(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         core_network_id: Optional[
             "capo_networkmanager.types.core_network_id.CoreNetworkId"
@@ -5759,8 +5759,8 @@ class NetworkManagerClient:
 
     def iter_get_network_telemetry(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         core_network_id: Optional[
             "capo_networkmanager.types.core_network_id.CoreNetworkId"
@@ -5788,8 +5788,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_network_telemetry(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 core_network_id=core_network_id,
                 registered_gateway_arn=registered_gateway_arn,
                 aws_region=aws_region,
@@ -5809,8 +5809,8 @@ class NetworkManagerClient:
 
     def get_resource_policy(
         self,
-        resource_arn: "capo_networkmanager.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_networkmanager.types.resource_arn.ResourceArn",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Returns information about a resource policy.</p>
@@ -5857,9 +5857,9 @@ class NetworkManagerClient:
 
     def get_route_analysis(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         route_analysis_id: "capo_networkmanager.types.constrained_string.ConstrainedString",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> (
         "capo_networkmanager.types.get_route_analysis_response.GetRouteAnalysisResponse"
@@ -5911,8 +5911,8 @@ class NetworkManagerClient:
 
     def get_sites(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         site_ids: Optional["capo_networkmanager.types.site_id_list.SiteIdList"] = None,
         max_results: Optional[
@@ -5981,8 +5981,8 @@ class NetworkManagerClient:
 
     def iter_get_sites(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         site_ids: Optional["capo_networkmanager.types.site_id_list.SiteIdList"] = None,
         max_results: Optional[
@@ -5993,8 +5993,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_sites(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 site_ids=site_ids,
                 max_results=max_results,
                 next_token=_token,
@@ -6009,8 +6009,8 @@ class NetworkManagerClient:
 
     def get_site_to_site_vpn_attachment(
         self,
-        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_site_to_site_vpn_attachment_response.GetSiteToSiteVpnAttachmentResponse":
         """<p>Returns information about a site-to-site VPN attachment.</p>
@@ -6058,8 +6058,8 @@ class NetworkManagerClient:
 
     def get_sse_connect(
         self,
-        sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
         *,
+        sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_sse_connect_response.GetSseConnectResponse":
         """<p>Returns information about an SSE connect, including its state, link status, Regions, and peer health.</p>
@@ -6113,8 +6113,8 @@ class NetworkManagerClient:
 
     def get_sse_connect_attachment(
         self,
-        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_sse_connect_attachment_response.GetSseConnectAttachmentResponse":
         """<p>Returns information about an attachment between an SSE connect and a Cloud WAN core network.</p>
@@ -6168,9 +6168,9 @@ class NetworkManagerClient:
 
     def get_sse_connect_routes(
         self,
+        *,
         sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
         region_name: "capo_networkmanager.types.external_region_code.ExternalRegionCode",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -6248,9 +6248,9 @@ class NetworkManagerClient:
 
     def iter_get_sse_connect_routes(
         self,
+        *,
         sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
         region_name: "capo_networkmanager.types.external_region_code.ExternalRegionCode",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -6266,9 +6266,9 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_sse_connect_routes(
+                config_overrides=config_overrides,
                 sse_connect_id=sse_connect_id,
                 region_name=region_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 destination_filters=destination_filters,
@@ -6284,8 +6284,8 @@ class NetworkManagerClient:
 
     def get_sse_connect_transit_gateway_attachment(
         self,
-        sse_connect_transit_gateway_attachment_id: "capo_networkmanager.types.sse_connect_transit_gateway_attachment_id.SseConnectTransitGatewayAttachmentId",
         *,
+        sse_connect_transit_gateway_attachment_id: "capo_networkmanager.types.sse_connect_transit_gateway_attachment_id.SseConnectTransitGatewayAttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_sse_connect_transit_gateway_attachment_response.GetSseConnectTransitGatewayAttachmentResponse":
         """<p>Returns information about an SSE connect transit gateway attachment, including the ID of the underlying transit gateway attachment.</p>
@@ -6339,8 +6339,8 @@ class NetworkManagerClient:
 
     def get_transit_gateway_connect_peer_associations(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         transit_gateway_connect_peer_arns: Optional[
             "capo_networkmanager.types.transit_gateway_connect_peer_arn_list.TransitGatewayConnectPeerArnList"
@@ -6408,8 +6408,8 @@ class NetworkManagerClient:
 
     def iter_get_transit_gateway_connect_peer_associations(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         transit_gateway_connect_peer_arns: Optional[
             "capo_networkmanager.types.transit_gateway_connect_peer_arn_list.TransitGatewayConnectPeerArnList"
@@ -6422,8 +6422,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_transit_gateway_connect_peer_associations(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 transit_gateway_connect_peer_arns=transit_gateway_connect_peer_arns,
                 max_results=max_results,
                 next_token=_token,
@@ -6440,8 +6440,8 @@ class NetworkManagerClient:
 
     def get_transit_gateway_peering(
         self,
-        peering_id: "capo_networkmanager.types.peering_id.PeeringId",
         *,
+        peering_id: "capo_networkmanager.types.peering_id.PeeringId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_transit_gateway_peering_response.GetTransitGatewayPeeringResponse":
         """<p>Returns information about a transit gateway peer.</p>
@@ -6489,8 +6489,8 @@ class NetworkManagerClient:
 
     def get_transit_gateway_registrations(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         transit_gateway_arns: Optional[
             "capo_networkmanager.types.transit_gateway_arn_list.TransitGatewayArnList"
@@ -6554,8 +6554,8 @@ class NetworkManagerClient:
 
     def iter_get_transit_gateway_registrations(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         transit_gateway_arns: Optional[
             "capo_networkmanager.types.transit_gateway_arn_list.TransitGatewayArnList"
@@ -6568,8 +6568,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.get_transit_gateway_registrations(
-                global_network_id=global_network_id,
                 config_overrides=config_overrides,
+                global_network_id=global_network_id,
                 transit_gateway_arns=transit_gateway_arns,
                 max_results=max_results,
                 next_token=_token,
@@ -6584,8 +6584,8 @@ class NetworkManagerClient:
 
     def get_transit_gateway_route_table_attachment(
         self,
-        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.get_transit_gateway_route_table_attachment_response.GetTransitGatewayRouteTableAttachmentResponse":
         """<p>Returns information about a transit gateway route table attachment.</p>
@@ -6633,8 +6633,8 @@ class NetworkManagerClient:
 
     def get_vpc_attachment(
         self,
-        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> (
         "capo_networkmanager.types.get_vpc_attachment_response.GetVpcAttachmentResponse"
@@ -6789,8 +6789,8 @@ class NetworkManagerClient:
 
     def list_attachment_routing_policy_associations(
         self,
-        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         *,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         attachment_id: Optional[
             "capo_networkmanager.types.attachment_id.AttachmentId"
@@ -6855,8 +6855,8 @@ class NetworkManagerClient:
 
     def iter_list_attachment_routing_policy_associations(
         self,
-        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         *,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         attachment_id: Optional[
             "capo_networkmanager.types.attachment_id.AttachmentId"
@@ -6869,8 +6869,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_attachment_routing_policy_associations(
-                core_network_id=core_network_id,
                 config_overrides=config_overrides,
+                core_network_id=core_network_id,
                 attachment_id=attachment_id,
                 max_results=max_results,
                 next_token=_token,
@@ -7105,9 +7105,9 @@ class NetworkManagerClient:
 
     def list_context_changes(
         self,
+        *,
         context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         from_version_id: "capo_networkmanager.types.constrained_string.ConstrainedString",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -7167,9 +7167,9 @@ class NetworkManagerClient:
 
     def iter_list_context_changes(
         self,
+        *,
         context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         from_version_id: "capo_networkmanager.types.constrained_string.ConstrainedString",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -7179,9 +7179,9 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_context_changes(
+                config_overrides=config_overrides,
                 context_store_id=context_store_id,
                 from_version_id=from_version_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7195,8 +7195,8 @@ class NetworkManagerClient:
 
     def list_contexts(
         self,
-        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         *,
+        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -7254,8 +7254,8 @@ class NetworkManagerClient:
 
     def iter_list_contexts(
         self,
-        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         *,
+        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -7265,8 +7265,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_contexts(
-                context_store_id=context_store_id,
                 config_overrides=config_overrides,
+                context_store_id=context_store_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7280,8 +7280,8 @@ class NetworkManagerClient:
 
     def list_context_store_associations(
         self,
-        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         *,
+        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -7339,8 +7339,8 @@ class NetworkManagerClient:
 
     def iter_list_context_store_associations(
         self,
-        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         *,
+        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -7350,8 +7350,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_context_store_associations(
-                context_store_id=context_store_id,
                 config_overrides=config_overrides,
+                context_store_id=context_store_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7454,10 +7454,10 @@ class NetworkManagerClient:
 
     def list_core_network_dry_run_routes(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         edge_location: "capo_networkmanager.types.external_region_code.ExternalRegionCode",
         policy_version_id: "capo_networkmanager.types.integer.Integer",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         segment_name: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -7596,10 +7596,10 @@ class NetworkManagerClient:
 
     def iter_list_core_network_dry_run_routes(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         edge_location: "capo_networkmanager.types.external_region_code.ExternalRegionCode",
         policy_version_id: "capo_networkmanager.types.integer.Integer",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         segment_name: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -7645,12 +7645,12 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_core_network_dry_run_routes(
+                config_overrides=config_overrides,
                 core_network_id=core_network_id,
                 edge_location=edge_location,
-                policy_version_id=policy_version_id,
-                config_overrides=config_overrides,
                 segment_name=segment_name,
                 network_function_group_name=network_function_group_name,
+                policy_version_id=policy_version_id,
                 exact_cidr_matches=exact_cidr_matches,
                 longest_prefix_matches=longest_prefix_matches,
                 subnet_of_matches=subnet_of_matches,
@@ -7674,8 +7674,8 @@ class NetworkManagerClient:
 
     def list_core_network_policy_versions(
         self,
-        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         *,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -7733,8 +7733,8 @@ class NetworkManagerClient:
 
     def iter_list_core_network_policy_versions(
         self,
-        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         *,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -7744,8 +7744,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_core_network_policy_versions(
-                core_network_id=core_network_id,
                 config_overrides=config_overrides,
+                core_network_id=core_network_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7759,8 +7759,8 @@ class NetworkManagerClient:
 
     def list_core_network_prefix_list_associations(
         self,
-        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         *,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         prefix_list_arn: Optional[
             "capo_networkmanager.types.prefix_list_arn.PrefixListArn"
@@ -7824,8 +7824,8 @@ class NetworkManagerClient:
 
     def iter_list_core_network_prefix_list_associations(
         self,
-        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         *,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         prefix_list_arn: Optional[
             "capo_networkmanager.types.prefix_list_arn.PrefixListArn"
@@ -7838,8 +7838,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_core_network_prefix_list_associations(
-                core_network_id=core_network_id,
                 config_overrides=config_overrides,
+                core_network_id=core_network_id,
                 prefix_list_arn=prefix_list_arn,
                 max_results=max_results,
                 next_token=_token,
@@ -7854,10 +7854,10 @@ class NetworkManagerClient:
 
     def list_core_network_routing_information(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         segment_name: "capo_networkmanager.types.constrained_string.ConstrainedString",
         edge_location: "capo_networkmanager.types.external_region_code.ExternalRegionCode",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         next_hop_filters: Optional[
             "capo_networkmanager.types.filter_map.FilterMap"
@@ -7973,10 +7973,10 @@ class NetworkManagerClient:
 
     def iter_list_core_network_routing_information(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         segment_name: "capo_networkmanager.types.constrained_string.ConstrainedString",
         edge_location: "capo_networkmanager.types.external_region_code.ExternalRegionCode",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         next_hop_filters: Optional[
             "capo_networkmanager.types.filter_map.FilterMap"
@@ -8013,10 +8013,10 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_core_network_routing_information(
+                config_overrides=config_overrides,
                 core_network_id=core_network_id,
                 segment_name=segment_name,
                 edge_location=edge_location,
-                config_overrides=config_overrides,
                 next_hop_filters=next_hop_filters,
                 exact_prefix_matches=exact_prefix_matches,
                 longest_prefix_matches=longest_prefix_matches,
@@ -8119,8 +8119,8 @@ class NetworkManagerClient:
 
     def list_network_scope_principals(
         self,
-        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
         *,
+        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         principals: Optional[
             "capo_networkmanager.types.principal_list.PrincipalList"
@@ -8189,8 +8189,8 @@ class NetworkManagerClient:
 
     def iter_list_network_scope_principals(
         self,
-        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
         *,
+        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         principals: Optional[
             "capo_networkmanager.types.principal_list.PrincipalList"
@@ -8203,8 +8203,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_network_scope_principals(
-                network_scope_id=network_scope_id,
                 config_overrides=config_overrides,
+                network_scope_id=network_scope_id,
                 principals=principals,
                 max_results=max_results,
                 next_token=_token,
@@ -8650,8 +8650,8 @@ class NetworkManagerClient:
 
     def list_sse_regions(
         self,
-        sse_vendor: "capo_networkmanager.types.sse_vendor.SseVendor",
         *,
+        sse_vendor: "capo_networkmanager.types.sse_vendor.SseVendor",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -8714,8 +8714,8 @@ class NetworkManagerClient:
 
     def iter_list_sse_regions(
         self,
-        sse_vendor: "capo_networkmanager.types.sse_vendor.SseVendor",
         *,
+        sse_vendor: "capo_networkmanager.types.sse_vendor.SseVendor",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         max_results: Optional[
             "capo_networkmanager.types.max_results.MaxResults"
@@ -8725,8 +8725,8 @@ class NetworkManagerClient:
         _token = next_token
         while True:
             _response = self.list_sse_regions(
-                sse_vendor=sse_vendor,
                 config_overrides=config_overrides,
+                sse_vendor=sse_vendor,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -8740,8 +8740,8 @@ class NetworkManagerClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_networkmanager.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_networkmanager.types.resource_arn.ResourceArn",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for a specified resource.</p>
@@ -8789,10 +8789,10 @@ class NetworkManagerClient:
 
     def put_attachment_routing_policy_label(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         routing_policy_label: "capo_networkmanager.types.constrained_string.ConstrainedString",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         client_token: Optional[
             "capo_networkmanager.types.client_token.ClientToken"
@@ -8853,9 +8853,9 @@ class NetworkManagerClient:
 
     def put_core_network_policy(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         policy_document: "capo_networkmanager.types.synthesized_json_core_network_policy_document.SynthesizedJsonCoreNetworkPolicyDocument",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         description: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -8924,9 +8924,9 @@ class NetworkManagerClient:
 
     def put_resource_policy(
         self,
+        *,
         policy_document: "capo_networkmanager.types.synthesized_json_resource_policy_document.SynthesizedJsonResourcePolicyDocument",
         resource_arn: "capo_networkmanager.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.put_resource_policy_response.PutResourcePolicyResponse":
         """<p>Creates or updates a resource policy.</p>
@@ -8977,9 +8977,9 @@ class NetworkManagerClient:
 
     def register_transit_gateway(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         transit_gateway_arn: "capo_networkmanager.types.transit_gateway_arn.TransitGatewayArn",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.register_transit_gateway_response.RegisterTransitGatewayResponse":
         """<p>Registers a transit gateway in your global network. Not all Regions support transit gateways for global networks. For a list of the supported Regions, see <a href="https://docs.aws.amazon.com/network-manager/latest/tgwnm/what-are-global-networks.html#nm-available-regions">Region Availability</a> in the <i>Amazon Web Services Transit Gateways for Global Networks User Guide</i>. The transit gateway can be in any of the supported Amazon Web Services Regions, but it must be owned by the same Amazon Web Services account that owns the global network. You cannot register a transit gateway in more than one global network.</p>
@@ -9030,8 +9030,8 @@ class NetworkManagerClient:
 
     def reject_attachment(
         self,
-        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> (
         "capo_networkmanager.types.reject_attachment_response.RejectAttachmentResponse"
@@ -9082,9 +9082,9 @@ class NetworkManagerClient:
 
     def remove_attachment_routing_policy_label(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.remove_attachment_routing_policy_label_response.RemoveAttachmentRoutingPolicyLabelResponse":
         """<p>Removes a routing policy label from an attachment.</p>
@@ -9136,9 +9136,9 @@ class NetworkManagerClient:
 
     def restore_core_network_policy_version(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         policy_version_id: "capo_networkmanager.types.integer.Integer",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.restore_core_network_policy_version_response.RestoreCoreNetworkPolicyVersionResponse":
         """<p>Restores a previous policy version as a new, immutable version of a core network policy. A subsequent change set is created showing the differences between the LIVE policy and restored policy.</p>
@@ -9189,9 +9189,9 @@ class NetworkManagerClient:
 
     def start_core_network_policy_dry_run(
         self,
+        *,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         policy_version_id: "capo_networkmanager.types.integer.Integer",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         client_token: Optional[
             "capo_networkmanager.types.client_token.ClientToken"
@@ -9254,8 +9254,8 @@ class NetworkManagerClient:
 
     def start_organization_service_access_update(
         self,
-        action: "capo_networkmanager.types.action.Action",
         *,
+        action: "capo_networkmanager.types.action.Action",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.start_organization_service_access_update_response.StartOrganizationServiceAccessUpdateResponse":
         """<p>Enables the Network Manager service for an Amazon Web Services Organization. This can only be called by a management account within the organization. </p>
@@ -9304,10 +9304,10 @@ class NetworkManagerClient:
 
     def start_route_analysis(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         source: "capo_networkmanager.types.route_analysis_endpoint_options_specification.RouteAnalysisEndpointOptionsSpecification",
         destination: "capo_networkmanager.types.route_analysis_endpoint_options_specification.RouteAnalysisEndpointOptionsSpecification",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         include_return_path: Optional[
             "capo_networkmanager.types.boolean.Boolean"
@@ -9370,9 +9370,9 @@ class NetworkManagerClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_networkmanager.types.resource_arn.ResourceArn",
         tags: "capo_networkmanager.types.tag_list.TagList",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.tag_resource_response.TagResourceResponse":
         """<p>Tags a specified resource.</p>
@@ -9424,9 +9424,9 @@ class NetworkManagerClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_networkmanager.types.resource_arn.ResourceArn",
         tag_keys: "capo_networkmanager.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a specified resource.</p>
@@ -9477,8 +9477,8 @@ class NetworkManagerClient:
 
     def update_attachment_nat_configuration(
         self,
-        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         nat_gateway_support: Optional[
             "capo_networkmanager.types.nat_gateway_support_value.NatGatewaySupportValue"
@@ -9553,9 +9553,9 @@ class NetworkManagerClient:
 
     def update_connection(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         connection_id: "capo_networkmanager.types.connection_id.ConnectionId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         link_id: Optional["capo_networkmanager.types.link_id.LinkId"] = None,
         connected_link_id: Optional["capo_networkmanager.types.link_id.LinkId"] = None,
@@ -9622,8 +9622,8 @@ class NetworkManagerClient:
 
     def update_context_store(
         self,
-        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         *,
+        context_store_id: "capo_networkmanager.types.context_store_id.ContextStoreId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         description: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -9678,8 +9678,8 @@ class NetworkManagerClient:
 
     def update_core_network(
         self,
-        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         *,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         description: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -9734,9 +9734,9 @@ class NetworkManagerClient:
 
     def update_device(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         device_id: "capo_networkmanager.types.device_id.DeviceId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         aws_location: Optional[
             "capo_networkmanager.types.aws_location.AWSLocation"
@@ -9851,8 +9851,8 @@ class NetworkManagerClient:
 
     def update_direct_connect_gateway_attachment(
         self,
-        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         edge_locations: Optional[
             "capo_networkmanager.types.external_region_code_list.ExternalRegionCodeList"
@@ -9907,8 +9907,8 @@ class NetworkManagerClient:
 
     def update_global_network(
         self,
-        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         *,
+        global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         description: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -9963,9 +9963,9 @@ class NetworkManagerClient:
 
     def update_link(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         link_id: "capo_networkmanager.types.link_id.LinkId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         description: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -10039,10 +10039,10 @@ class NetworkManagerClient:
 
     def update_network_resource_metadata(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         resource_arn: "capo_networkmanager.types.resource_arn.ResourceArn",
         metadata: "capo_networkmanager.types.network_resource_metadata_map.NetworkResourceMetadataMap",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
     ) -> "capo_networkmanager.types.update_network_resource_metadata_response.UpdateNetworkResourceMetadataResponse":
         """<p>Updates the resource metadata for the specified global network.</p>
@@ -10095,8 +10095,8 @@ class NetworkManagerClient:
 
     def update_network_scope(
         self,
-        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
         *,
+        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         name: Optional["capo_networkmanager.types.resource_name.ResourceName"] = None,
         network_scope_regions: Optional[
@@ -10160,9 +10160,9 @@ class NetworkManagerClient:
 
     def update_site(
         self,
+        *,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
         site_id: "capo_networkmanager.types.site_id.SiteId",
-        *,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         description: Optional[
             "capo_networkmanager.types.constrained_string.ConstrainedString"
@@ -10244,8 +10244,8 @@ class NetworkManagerClient:
 
     def update_sse_connect(
         self,
-        sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
         *,
+        sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         sse_regions: Optional[
             "capo_networkmanager.types.sse_region_name_list.SseRegionNameList"
@@ -10319,8 +10319,8 @@ class NetworkManagerClient:
 
     def update_vpc_attachment(
         self,
-        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         *,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         add_subnet_arns: Optional[
             "capo_networkmanager.types.subnet_arn_list.SubnetArnList"

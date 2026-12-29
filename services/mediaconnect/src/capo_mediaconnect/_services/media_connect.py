@@ -576,8 +576,8 @@ class MediaConnectClient:
 
     def list_tags_for_global_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.list_tags_for_global_resource_response.ListTagsForGlobalResourceResponse":
         """<p>Lists the tags associated with a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. </p>
@@ -623,8 +623,8 @@ class MediaConnectClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p> List all tags on a MediaConnect resource in the current region.</p>
@@ -670,8 +670,8 @@ class MediaConnectClient:
 
     def tag_global_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         tags: Optional["capo_mediaconnect.types.__map_of_string.__mapOfString"] = None,
     ) -> None:
@@ -719,8 +719,8 @@ class MediaConnectClient:
 
     def tag_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         tags: Optional["capo_mediaconnect.types.__map_of_string.__mapOfString"] = None,
     ) -> None:
@@ -768,8 +768,8 @@ class MediaConnectClient:
 
     def untag_global_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         tag_keys: Optional[
             "capo_mediaconnect.types.__list_of_string.__listOfString"
@@ -819,8 +819,8 @@ class MediaConnectClient:
 
     def untag_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         tag_keys: Optional[
             "capo_mediaconnect.types.__list_of_string.__listOfString"
@@ -955,8 +955,8 @@ class MediaConnectClient:
 
     def describe_bridge(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_bridge_response.DescribeBridgeResponse":
         """<p> Displays the details of a bridge.</p>
@@ -1006,8 +1006,8 @@ class MediaConnectClient:
 
     def update_bridge(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         egress_gateway_bridge: Optional[
             "capo_mediaconnect.types.update_egress_gateway_bridge_request.UpdateEgressGatewayBridgeRequest"
@@ -1075,8 +1075,8 @@ class MediaConnectClient:
 
     def delete_bridge(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_bridge_response.DeleteBridgeResponse":
         """<p> Deletes a bridge. Before you can delete a bridge, you must stop the bridge.</p>
@@ -1207,8 +1207,8 @@ class MediaConnectClient:
 
     def add_bridge_outputs(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         outputs: Optional[
             "capo_mediaconnect.types.__list_of_add_bridge_output_request.__listOfAddBridgeOutputRequest"
@@ -1264,8 +1264,8 @@ class MediaConnectClient:
 
     def add_bridge_sources(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         sources: Optional[
             "capo_mediaconnect.types.__list_of_add_bridge_source_request.__listOfAddBridgeSourceRequest"
@@ -1321,9 +1321,9 @@ class MediaConnectClient:
 
     def remove_bridge_output(
         self,
+        *,
         bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         output_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_bridge_output_response.RemoveBridgeOutputResponse":
         """<p> Removes an output from a bridge.</p>
@@ -1375,9 +1375,9 @@ class MediaConnectClient:
 
     def remove_bridge_source(
         self,
+        *,
         bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         source_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_bridge_source_response.RemoveBridgeSourceResponse":
         """<p> Removes a source from a bridge.</p>
@@ -1429,9 +1429,9 @@ class MediaConnectClient:
 
     def update_bridge_output(
         self,
+        *,
         bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         output_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         network_output: Optional[
             "capo_mediaconnect.types.update_bridge_network_output_request.UpdateBridgeNetworkOutputRequest"
@@ -1489,9 +1489,9 @@ class MediaConnectClient:
 
     def update_bridge_source(
         self,
+        *,
         bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         source_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         flow_source: Optional[
             "capo_mediaconnect.types.update_bridge_flow_source_request.UpdateBridgeFlowSourceRequest"
@@ -1555,8 +1555,8 @@ class MediaConnectClient:
 
     def update_bridge_state(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         desired_state: Optional[
             "capo_mediaconnect.types.desired_state.DesiredState"
@@ -1614,8 +1614,8 @@ class MediaConnectClient:
 
     def register_destination_endpoint(
         self,
-        configuration: "capo_mediaconnect.types.destination_endpoint_configuration.DestinationEndpointConfiguration",
         *,
+        configuration: "capo_mediaconnect.types.destination_endpoint_configuration.DestinationEndpointConfiguration",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         description: Optional[str] = None,
         region_name: Optional[str] = None,
@@ -1684,8 +1684,8 @@ class MediaConnectClient:
 
     def get_destination_endpoint(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_destination_endpoint_response.GetDestinationEndpointResponse":
         """<p>Retrieves information about a destination endpoint.</p>
@@ -1735,8 +1735,8 @@ class MediaConnectClient:
 
     def wait_until_destination_endpoint_connected(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -1745,10 +1745,10 @@ class MediaConnectClient:
         """Wait until the Destination Endpoint is CONNECTED
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1757,7 +1757,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_destination_endpoint(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -1803,8 +1803,8 @@ class MediaConnectClient:
 
     def wait_until_destination_endpoint_disconnected(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -1813,10 +1813,10 @@ class MediaConnectClient:
         """Wait until the Destination Endpoint is DISCONNECTED
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1825,7 +1825,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_destination_endpoint(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -1871,8 +1871,8 @@ class MediaConnectClient:
 
     def wait_until_destination_endpoint_deregistered(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -1881,10 +1881,10 @@ class MediaConnectClient:
         """Wait until the Destination Endpoint is deregistered
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1893,7 +1893,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_destination_endpoint(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -1935,8 +1935,8 @@ class MediaConnectClient:
 
     def wait_until_destination_endpoint_registered(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -1945,10 +1945,10 @@ class MediaConnectClient:
         """Wait until the Destination Endpoint is registered
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1957,7 +1957,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_destination_endpoint(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -2012,8 +2012,8 @@ class MediaConnectClient:
 
     def update_destination_endpoint(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         description: Optional[str] = None,
         configuration: Optional[
@@ -2073,8 +2073,8 @@ class MediaConnectClient:
 
     def deregister_destination_endpoint(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.deregister_destination_endpoint_response.DeregisterDestinationEndpointResponse":
         """<p>Deregisters a destination endpoint from MediaConnect.</p>
@@ -2209,9 +2209,9 @@ class MediaConnectClient:
 
     def connect_endpoints(
         self,
+        *,
         destination_endpoint_arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         source_endpoint_arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.connect_endpoints_response.ConnectEndpointsResponse":
         """<p>Connects a source endpoint to a destination endpoint.</p>
@@ -2263,9 +2263,9 @@ class MediaConnectClient:
 
     def disconnect_endpoints(
         self,
+        *,
         destination_endpoint_arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         source_endpoint_arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.disconnect_endpoints_response.DisconnectEndpointsResponse":
         """<p>Disconnects a source endpoint from a destination endpoint.</p>
@@ -2317,8 +2317,8 @@ class MediaConnectClient:
 
     def batch_get_destination_endpoint(
         self,
-        arns: "capo_mediaconnect.types.destination_endpoint_arn_list.DestinationEndpointArnList",
         *,
+        arns: "capo_mediaconnect.types.destination_endpoint_arn_list.DestinationEndpointArnList",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_destination_endpoint_response.BatchGetDestinationEndpointResponse":
         """<p>Retrieves information about multiple destination endpoints in a single request.</p>
@@ -2493,8 +2493,8 @@ class MediaConnectClient:
 
     def describe_flow(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_flow_response.DescribeFlowResponse":
         """<p> Displays the details of a flow. The response includes the flow Amazon Resource Name (ARN), name, and Availability Zone, as well as details about the source, outputs, and entitlements.</p>
@@ -2543,8 +2543,8 @@ class MediaConnectClient:
 
     def wait_until_flow_active(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -2553,10 +2553,10 @@ class MediaConnectClient:
         """Wait until a flow is active
 
         Args:
-            flow_arn (str): <p> The ARN of the flow that you want to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            flow_arn (str): <p> The ARN of the flow that you want to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2565,7 +2565,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_flow(  # noqa: F841
-                    flow_arn=flow_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, flow_arn=flow_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -2618,8 +2618,8 @@ class MediaConnectClient:
 
     def wait_until_flow_standby(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -2628,10 +2628,10 @@ class MediaConnectClient:
         """Wait until a flow is in standby mode
 
         Args:
-            flow_arn (str): <p> The ARN of the flow that you want to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            flow_arn (str): <p> The ARN of the flow that you want to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2640,7 +2640,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_flow(  # noqa: F841
-                    flow_arn=flow_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, flow_arn=flow_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -2682,8 +2682,8 @@ class MediaConnectClient:
 
     def wait_until_flow_deleted(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -2692,10 +2692,10 @@ class MediaConnectClient:
         """Wait until a flow is deleted
 
         Args:
-            flow_arn (str): <p> The ARN of the flow that you want to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            flow_arn (str): <p> The ARN of the flow that you want to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2704,7 +2704,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_flow(  # noqa: F841
-                    flow_arn=flow_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, flow_arn=flow_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -2744,8 +2744,8 @@ class MediaConnectClient:
 
     def update_flow(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         source_failover_config: Optional[
             "capo_mediaconnect.types.update_failover_config.UpdateFailoverConfig"
@@ -2825,8 +2825,8 @@ class MediaConnectClient:
 
     def delete_flow(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_flow_response.DeleteFlowResponse":
         """<p> Deletes a flow. Before you can delete a flow, you must stop the flow.</p>
@@ -2949,8 +2949,8 @@ class MediaConnectClient:
 
     def add_flow_media_streams(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         media_streams: Optional[
             "capo_mediaconnect.types.__list_of_add_media_stream_request.__listOfAddMediaStreamRequest"
@@ -3005,8 +3005,8 @@ class MediaConnectClient:
 
     def add_flow_outputs(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         outputs: Optional[
             "capo_mediaconnect.types.__list_of_add_output_request.__listOfAddOutputRequest"
@@ -3062,8 +3062,8 @@ class MediaConnectClient:
 
     def add_flow_sources(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         sources: Optional[
             "capo_mediaconnect.types.__list_of_set_source_request.__listOfSetSourceRequest"
@@ -3118,8 +3118,8 @@ class MediaConnectClient:
 
     def add_flow_vpc_interfaces(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         vpc_interfaces: Optional[
             "capo_mediaconnect.types.__list_of_vpc_interface_request.__listOfVpcInterfaceRequest"
@@ -3174,8 +3174,8 @@ class MediaConnectClient:
 
     def describe_flow_source_metadata(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_flow_source_metadata_response.DescribeFlowSourceMetadataResponse":
         """<p> The <code>DescribeFlowSourceMetadata</code> API is used to view information about the flow's source transport stream and programs. This API displays status messages about the flow's source as well as details about the program's video, audio, and other data. </p>
@@ -3224,8 +3224,8 @@ class MediaConnectClient:
 
     def describe_flow_source_thumbnail(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_flow_source_thumbnail_response.DescribeFlowSourceThumbnailResponse":
         """<p> Describes the thumbnail for the flow source. </p>
@@ -3274,8 +3274,8 @@ class MediaConnectClient:
 
     def grant_flow_entitlements(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         entitlements: Optional[
             "capo_mediaconnect.types.__list_of_grant_entitlement_request.__listOfGrantEntitlementRequest"
@@ -3331,9 +3331,9 @@ class MediaConnectClient:
 
     def remove_flow_media_stream(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         media_stream_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_flow_media_stream_response.RemoveFlowMediaStreamResponse":
         """<p> Removes a media stream from a flow. This action is only available if the media stream is not associated with a source or output.</p>
@@ -3384,9 +3384,9 @@ class MediaConnectClient:
 
     def remove_flow_output(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         output_arn: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_flow_output_response.RemoveFlowOutputResponse":
         """<p> Removes an output from an existing flow. This request can be made only on an output that does not have an entitlement associated with it. If the output has an entitlement, you must revoke the entitlement instead. When an entitlement is revoked from a flow, the service automatically removes the associated output.</p>
@@ -3437,9 +3437,9 @@ class MediaConnectClient:
 
     def remove_flow_source(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         source_arn: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_flow_source_response.RemoveFlowSourceResponse":
         """<p> Removes a source from an existing flow. This request can be made only if there is more than one source on the flow. </p>
@@ -3490,9 +3490,9 @@ class MediaConnectClient:
 
     def remove_flow_vpc_interface(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         vpc_interface_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_flow_vpc_interface_response.RemoveFlowVpcInterfaceResponse":
         """<p> Removes a VPC Interface from an existing flow. This request can be made only on a VPC interface that does not have a Source or Output associated with it. If the VPC interface is referenced by a Source or Output, you must first delete or update the Source or Output to no longer reference the VPC interface.</p>
@@ -3543,9 +3543,9 @@ class MediaConnectClient:
 
     def revoke_flow_entitlement(
         self,
+        *,
         entitlement_arn: str,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.revoke_flow_entitlement_response.RevokeFlowEntitlementResponse":
         """<p> Revokes an entitlement from a flow. Once an entitlement is revoked, the content becomes unavailable to the subscriber and the associated output is removed.</p>
@@ -3596,8 +3596,8 @@ class MediaConnectClient:
 
     def start_flow(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.start_flow_response.StartFlowResponse":
         """<p> Starts a flow.</p>
@@ -3646,8 +3646,8 @@ class MediaConnectClient:
 
     def stop_flow(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.stop_flow_response.StopFlowResponse":
         """<p> Stops a flow.</p>
@@ -3696,9 +3696,9 @@ class MediaConnectClient:
 
     def update_flow_entitlement(
         self,
+        *,
         entitlement_arn: str,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         description: Optional[str] = None,
         encryption: Optional[
@@ -3771,9 +3771,9 @@ class MediaConnectClient:
 
     def update_flow_media_stream(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         media_stream_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         attributes: Optional[
             "capo_mediaconnect.types.media_stream_attributes_request.MediaStreamAttributesRequest"
@@ -3848,9 +3848,9 @@ class MediaConnectClient:
 
     def update_flow_output(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         output_arn: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         cidr_allow_list: Optional[
             "capo_mediaconnect.types.__list_of_string.__listOfString"
@@ -4016,9 +4016,9 @@ class MediaConnectClient:
 
     def update_flow_source(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         source_arn: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         decryption: Optional[
             "capo_mediaconnect.types.update_encryption.UpdateEncryption"
@@ -4175,8 +4175,8 @@ class MediaConnectClient:
 
     def describe_gateway_instance(
         self,
-        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         *,
+        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_gateway_instance_response.DescribeGatewayInstanceResponse":
         """<p> Displays the details of an instance. </p>
@@ -4226,8 +4226,8 @@ class MediaConnectClient:
 
     def update_gateway_instance(
         self,
-        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         *,
+        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         bridge_placement: Optional[
             "capo_mediaconnect.types.bridge_placement.BridgePlacement"
@@ -4283,8 +4283,8 @@ class MediaConnectClient:
 
     def deregister_gateway_instance(
         self,
-        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         *,
+        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_mediaconnect.types.deregister_gateway_instance_response.DeregisterGatewayInstanceResponse":
@@ -4482,8 +4482,8 @@ class MediaConnectClient:
 
     def describe_gateway(
         self,
-        gateway_arn: "capo_mediaconnect.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_mediaconnect.types.gateway_arn.GatewayArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_gateway_response.DescribeGatewayResponse":
         """<p> Displays the details of a gateway. The response includes the gateway Amazon Resource Name (ARN), name, and CIDR blocks, as well as details about the networks.</p>
@@ -4533,8 +4533,8 @@ class MediaConnectClient:
 
     def delete_gateway(
         self,
-        gateway_arn: "capo_mediaconnect.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_mediaconnect.types.gateway_arn.GatewayArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_gateway_response.DeleteGatewayResponse":
         """<p> Deletes a gateway. Before you can delete a gateway, you must deregister its instances and delete its bridges.</p>
@@ -4659,8 +4659,8 @@ class MediaConnectClient:
 
     def describe_offering(
         self,
-        offering_arn: "capo_mediaconnect.types.offering_arn.OfferingArn",
         *,
+        offering_arn: "capo_mediaconnect.types.offering_arn.OfferingArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_offering_response.DescribeOfferingResponse":
         """<p> Displays the details of an offering. The response includes the offering description, duration, outbound bandwidth, price, and Amazon Resource Name (ARN).</p>
@@ -4782,8 +4782,8 @@ class MediaConnectClient:
 
     def purchase_offering(
         self,
-        offering_arn: str,
         *,
+        offering_arn: str,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         reservation_name: Optional[str] = None,
         start: Optional[str] = None,
@@ -4840,8 +4840,8 @@ class MediaConnectClient:
 
     def describe_reservation(
         self,
-        reservation_arn: "capo_mediaconnect.types.reservation_arn.ReservationArn",
         *,
+        reservation_arn: "capo_mediaconnect.types.reservation_arn.ReservationArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_reservation_response.DescribeReservationResponse":
         """<p> Displays the details of a reservation. The response includes the reservation name, state, start date and time, and the details of the offering that make up the rest of the reservation (such as price, duration, and outbound bandwidth).</p>
@@ -4963,12 +4963,12 @@ class MediaConnectClient:
 
     def create_router_input(
         self,
+        *,
         name: str,
         configuration: "capo_mediaconnect.types.router_input_configuration.RouterInputConfiguration",
         maximum_bitrate: int,
         routing_scope: "capo_mediaconnect.types.routing_scope.RoutingScope",
         tier: "capo_mediaconnect.types.router_input_tier.RouterInputTier",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         region_name: Optional[str] = None,
         availability_zone: Optional[str] = None,
@@ -5067,8 +5067,8 @@ class MediaConnectClient:
 
     def get_router_input(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_input_response.GetRouterInputResponse":
         """<p>Retrieves information about a specific router input in AWS Elemental MediaConnect.</p>
@@ -5118,8 +5118,8 @@ class MediaConnectClient:
 
     def wait_until_input_active(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -5128,10 +5128,10 @@ class MediaConnectClient:
         """Wait until the Input is ACTIVE
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5140,7 +5140,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_input(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -5200,8 +5200,8 @@ class MediaConnectClient:
 
     def wait_until_input_standby(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -5210,10 +5210,10 @@ class MediaConnectClient:
         """Wait until the Input is STANDBY
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5222,7 +5222,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_input(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -5270,8 +5270,8 @@ class MediaConnectClient:
 
     def wait_until_input_deleted(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -5280,10 +5280,10 @@ class MediaConnectClient:
         """Wait until the Input is deleted
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5292,7 +5292,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_input(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -5336,8 +5336,8 @@ class MediaConnectClient:
 
     def update_router_input(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         name: Optional[str] = None,
         configuration: Optional[
@@ -5435,8 +5435,8 @@ class MediaConnectClient:
 
     def delete_router_input(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> (
         "capo_mediaconnect.types.delete_router_input_response.DeleteRouterInputResponse"
@@ -5573,8 +5573,8 @@ class MediaConnectClient:
 
     def get_router_input_source_metadata(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_input_source_metadata_response.GetRouterInputSourceMetadataResponse":
         """<p>Retrieves detailed metadata information about a specific router input source, including stream details and connection state.</p>
@@ -5623,8 +5623,8 @@ class MediaConnectClient:
 
     def get_router_input_thumbnail(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_input_thumbnail_response.GetRouterInputThumbnailResponse":
         """<p>Retrieves the thumbnail for a router input in AWS Elemental MediaConnect.</p>
@@ -5673,8 +5673,8 @@ class MediaConnectClient:
 
     def restart_router_input(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.restart_router_input_response.RestartRouterInputResponse":
         """<p>Restarts a router input. This operation can be used to recover from errors or refresh the input state.</p>
@@ -5724,8 +5724,8 @@ class MediaConnectClient:
 
     def start_router_input(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.start_router_input_response.StartRouterInputResponse":
         """<p>Starts a router input in AWS Elemental MediaConnect.</p>
@@ -5775,8 +5775,8 @@ class MediaConnectClient:
 
     def stop_router_input(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.stop_router_input_response.StopRouterInputResponse":
         """<p>Stops a router input in AWS Elemental MediaConnect.</p>
@@ -5826,8 +5826,8 @@ class MediaConnectClient:
 
     def batch_get_router_input(
         self,
-        arns: "capo_mediaconnect.types.router_input_arn_list.RouterInputArnList",
         *,
+        arns: "capo_mediaconnect.types.router_input_arn_list.RouterInputArnList",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse":
         """<p>Retrieves information about multiple router inputs in AWS Elemental MediaConnect.</p>
@@ -5875,9 +5875,9 @@ class MediaConnectClient:
 
     def create_router_network_interface(
         self,
+        *,
         name: str,
         configuration: "capo_mediaconnect.types.router_network_interface_configuration.RouterNetworkInterfaceConfiguration",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         region_name: Optional[str] = None,
         tags: Optional["capo_mediaconnect.types.__map_of_string.__mapOfString"] = None,
@@ -5944,8 +5944,8 @@ class MediaConnectClient:
 
     def get_router_network_interface(
         self,
-        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         *,
+        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_network_interface_response.GetRouterNetworkInterfaceResponse":
         """<p>Retrieves information about a specific router network interface in AWS Elemental MediaConnect.</p>
@@ -5995,8 +5995,8 @@ class MediaConnectClient:
 
     def update_router_network_interface(
         self,
-        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         *,
+        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         name: Optional[str] = None,
         configuration: Optional[
@@ -6055,8 +6055,8 @@ class MediaConnectClient:
 
     def delete_router_network_interface(
         self,
-        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         *,
+        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_router_network_interface_response.DeleteRouterNetworkInterfaceResponse":
         """<p>Deletes a router network interface from AWS Elemental MediaConnect.</p>
@@ -6191,8 +6191,8 @@ class MediaConnectClient:
 
     def batch_get_router_network_interface(
         self,
-        arns: "capo_mediaconnect.types.router_network_interface_arn_list.RouterNetworkInterfaceArnList",
         *,
+        arns: "capo_mediaconnect.types.router_network_interface_arn_list.RouterNetworkInterfaceArnList",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_router_network_interface_response.BatchGetRouterNetworkInterfaceResponse":
         """<p>Retrieves information about multiple router network interfaces in AWS Elemental MediaConnect.</p>
@@ -6240,12 +6240,12 @@ class MediaConnectClient:
 
     def create_router_output(
         self,
+        *,
         name: str,
         configuration: "capo_mediaconnect.types.router_output_configuration.RouterOutputConfiguration",
         maximum_bitrate: int,
         routing_scope: "capo_mediaconnect.types.routing_scope.RoutingScope",
         tier: "capo_mediaconnect.types.router_output_tier.RouterOutputTier",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         region_name: Optional[str] = None,
         availability_zone: Optional[str] = None,
@@ -6340,8 +6340,8 @@ class MediaConnectClient:
 
     def get_router_output(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_output_response.GetRouterOutputResponse":
         """<p>Retrieves information about a specific router output in AWS Elemental MediaConnect.</p>
@@ -6391,8 +6391,8 @@ class MediaConnectClient:
 
     def wait_until_output_active(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -6401,10 +6401,10 @@ class MediaConnectClient:
         """Wait until the Output is ACTIVE
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -6413,7 +6413,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_output(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -6473,8 +6473,8 @@ class MediaConnectClient:
 
     def wait_until_output_deleted(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -6483,10 +6483,10 @@ class MediaConnectClient:
         """Wait until the Output is deleted
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -6495,7 +6495,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_output(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -6539,8 +6539,8 @@ class MediaConnectClient:
 
     def wait_until_output_routed(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -6549,10 +6549,10 @@ class MediaConnectClient:
         """Wait until the Output is ROUTED
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -6561,7 +6561,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_output(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -6600,8 +6600,8 @@ class MediaConnectClient:
 
     def wait_until_output_standby(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -6610,10 +6610,10 @@ class MediaConnectClient:
         """Wait until the Output is STANDBY
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -6622,7 +6622,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_output(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -6670,8 +6670,8 @@ class MediaConnectClient:
 
     def wait_until_output_unrouted(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -6680,10 +6680,10 @@ class MediaConnectClient:
         """Wait until the Output is UNROUTED
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -6692,7 +6692,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_router_output(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -6731,8 +6731,8 @@ class MediaConnectClient:
 
     def update_router_output(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         name: Optional[str] = None,
         configuration: Optional[
@@ -6826,8 +6826,8 @@ class MediaConnectClient:
 
     def delete_router_output(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_router_output_response.DeleteRouterOutputResponse":
         """<p>Deletes a router output from AWS Elemental MediaConnect.</p>
@@ -6964,8 +6964,8 @@ class MediaConnectClient:
 
     def restart_router_output(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.restart_router_output_response.RestartRouterOutputResponse":
         """<p>Restarts a router output. This operation can be used to recover from errors or refresh the output state.</p>
@@ -7015,8 +7015,8 @@ class MediaConnectClient:
 
     def start_router_output(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> (
         "capo_mediaconnect.types.start_router_output_response.StartRouterOutputResponse"
@@ -7068,8 +7068,8 @@ class MediaConnectClient:
 
     def stop_router_output(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.stop_router_output_response.StopRouterOutputResponse":
         """<p>Stops a router output in AWS Elemental MediaConnect.</p>
@@ -7119,8 +7119,8 @@ class MediaConnectClient:
 
     def take_router_input(
         self,
-        router_output_arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        router_output_arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         router_input_arn: Optional[
             "capo_mediaconnect.types.router_input_arn.RouterInputArn"
@@ -7176,8 +7176,8 @@ class MediaConnectClient:
 
     def batch_get_router_output(
         self,
-        arns: "capo_mediaconnect.types.router_output_arn_list.RouterOutputArnList",
         *,
+        arns: "capo_mediaconnect.types.router_output_arn_list.RouterOutputArnList",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_router_output_response.BatchGetRouterOutputResponse":
         """<p>Retrieves information about multiple router outputs in AWS Elemental MediaConnect.</p>
@@ -7225,8 +7225,8 @@ class MediaConnectClient:
 
     def register_source_endpoint(
         self,
-        configuration: "capo_mediaconnect.types.source_endpoint_configuration.SourceEndpointConfiguration",
         *,
+        configuration: "capo_mediaconnect.types.source_endpoint_configuration.SourceEndpointConfiguration",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         region_name: Optional[str] = None,
         description: Optional[str] = None,
@@ -7295,8 +7295,8 @@ class MediaConnectClient:
 
     def get_source_endpoint(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> (
         "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse"
@@ -7347,8 +7347,8 @@ class MediaConnectClient:
 
     def wait_until_source_endpoint_connected(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -7359,10 +7359,10 @@ class MediaConnectClient:
         """Wait until the Source Endpoint is CONNECTED
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -7371,7 +7371,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_source_endpoint(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -7406,8 +7406,8 @@ class MediaConnectClient:
 
     def wait_until_source_endpoint_disconnected(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -7418,10 +7418,10 @@ class MediaConnectClient:
         """Wait until the Source Endpoint is DISCONNECTED
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -7430,7 +7430,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_source_endpoint(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -7465,8 +7465,8 @@ class MediaConnectClient:
 
     def wait_until_source_endpoint_connecting(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -7477,10 +7477,10 @@ class MediaConnectClient:
         """Wait until the Source Endpoint has begun connecting
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -7489,7 +7489,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_source_endpoint(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -7530,8 +7530,8 @@ class MediaConnectClient:
 
     def wait_until_source_endpoint_registered(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -7542,10 +7542,10 @@ class MediaConnectClient:
         """Wait until the Source Endpoint is registered
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -7554,7 +7554,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_source_endpoint(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -7607,8 +7607,8 @@ class MediaConnectClient:
 
     def wait_until_source_endpoint_disconnecting(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -7619,10 +7619,10 @@ class MediaConnectClient:
         """Wait until the Source Endpoint has begun disconnecting
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -7631,7 +7631,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_source_endpoint(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -7672,8 +7672,8 @@ class MediaConnectClient:
 
     def wait_until_source_endpoint_deregistered(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -7682,10 +7682,10 @@ class MediaConnectClient:
         """Wait until the Source Endpoint is deregistered
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -7694,7 +7694,7 @@ class MediaConnectClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_source_endpoint(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -7734,8 +7734,8 @@ class MediaConnectClient:
 
     def update_source_endpoint(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         description: Optional[str] = None,
         configuration: Optional[
@@ -7795,8 +7795,8 @@ class MediaConnectClient:
 
     def deregister_source_endpoint(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.deregister_source_endpoint_response.DeregisterSourceEndpointResponse":
         """<p>Deregisters a source endpoint from MediaConnect.</p>
@@ -7933,8 +7933,8 @@ class MediaConnectClient:
 
     def batch_get_source_endpoint(
         self,
-        arns: "capo_mediaconnect.types.source_endpoint_arn_list.SourceEndpointArnList",
         *,
+        arns: "capo_mediaconnect.types.source_endpoint_arn_list.SourceEndpointArnList",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_source_endpoint_response.BatchGetSourceEndpointResponse":
         """<p>Retrieves information about multiple source endpoints in a single request.</p>

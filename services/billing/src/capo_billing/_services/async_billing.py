@@ -269,9 +269,9 @@ class AsyncBillingClient:
 
     async def associate_contract(
         self,
+        *,
         contract_arn: "capo_billing.types.arn_string.ArnString",
         contract_document_id: "capo_billing.types.contract_document_id.ContractDocumentId",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.associate_contract_response.AssociateContractResponse":
         """<p>Private Pricing contracts let eligible payer accounts manage private pricing agreements with Amazon Web Services. This operation associates a private pricing contract with the caller's Amazon Web Services account. The caller must be a payer (management) account listed on the contract. This operation is idempotent, so retrying a request that already succeeded is safe.</p>
@@ -338,9 +338,9 @@ class AsyncBillingClient:
 
     async def associate_source_views(
         self,
+        *,
         arn: "capo_billing.types.billing_view_arn.BillingViewArn",
         source_views: "capo_billing.types.billing_view_source_views_list.BillingViewSourceViewsList",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.associate_source_views_response.AssociateSourceViewsResponse":
         """<p> Associates one or more source billing views with an existing billing view. This allows creating aggregate billing views that combine data from multiple sources. </p>
@@ -399,10 +399,10 @@ class AsyncBillingClient:
 
     async def cancel_contractual_investment_attestation(
         self,
+        *,
         attestation_id: "capo_billing.types.identifier_string.IdentifierString",
         contract_arn: "capo_billing.types.arn_string.ArnString",
         reason: "capo_billing.types.cancellation_reason.CancellationReason",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.cancel_contractual_investment_attestation_response.CancelContractualInvestmentAttestationResponse":
         """<p>Cancels a contractual investment attestation. This operation is idempotent, so retrying is safe. You can cancel an attestation only while it is still pending (its <code>isCancellable</code> value is <code>true</code>).</p>
@@ -461,9 +461,9 @@ class AsyncBillingClient:
 
     async def create_billing_view(
         self,
+        *,
         name: "capo_billing.types.billing_view_name.BillingViewName",
         source_views: "capo_billing.types.billing_view_source_views_list.BillingViewSourceViewsList",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         description: Optional[
             "capo_billing.types.billing_view_description.BillingViewDescription"
@@ -555,13 +555,13 @@ class AsyncBillingClient:
 
     async def create_contractual_investment_attestation(
         self,
+        *,
         contract_arn: "capo_billing.types.arn_string.ArnString",
         investment_summary_id: "capo_billing.types.identifier_string.IdentifierString",
         investment_id: "capo_billing.types.identifier_string.IdentifierString",
         contract_document_id: "capo_billing.types.contract_document_id.ContractDocumentId",
         approver_details: "capo_billing.types.approver_details.ApproverDetails",
         attestation_details: "capo_billing.types.attestation_details.AttestationDetails",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         investment_disbursed_at: Optional[datetime.datetime] = None,
         additional_recipients: Optional[
@@ -661,8 +661,8 @@ class AsyncBillingClient:
 
     async def delete_billing_view(
         self,
-        arn: "capo_billing.types.billing_view_arn.BillingViewArn",
         *,
+        arn: "capo_billing.types.billing_view_arn.BillingViewArn",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_billing.types.delete_billing_view_response.DeleteBillingViewResponse":
@@ -720,8 +720,8 @@ class AsyncBillingClient:
 
     async def disassociate_contract(
         self,
-        contract_arn: "capo_billing.types.arn_string.ArnString",
         *,
+        contract_arn: "capo_billing.types.arn_string.ArnString",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> (
         "capo_billing.types.disassociate_contract_response.DisassociateContractResponse"
@@ -777,9 +777,9 @@ class AsyncBillingClient:
 
     async def disassociate_source_views(
         self,
+        *,
         arn: "capo_billing.types.billing_view_arn.BillingViewArn",
         source_views: "capo_billing.types.billing_view_source_views_list.BillingViewSourceViewsList",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.disassociate_source_views_response.DisassociateSourceViewsResponse":
         """<p> Removes the association between one or more source billing views and an existing billing view. This allows modifying the composition of aggregate billing views. </p>
@@ -837,8 +837,8 @@ class AsyncBillingClient:
 
     async def get_billing_preferences(
         self,
-        features: "capo_billing.types.billing_features.BillingFeatures",
         *,
+        features: "capo_billing.types.billing_features.BillingFeatures",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         next_token: Optional["capo_billing.types.page_token.PageToken"] = None,
         max_results: Optional[int] = None,
@@ -900,8 +900,8 @@ class AsyncBillingClient:
 
     async def get_billing_view(
         self,
-        arn: "capo_billing.types.billing_view_arn.BillingViewArn",
         *,
+        arn: "capo_billing.types.billing_view_arn.BillingViewArn",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.get_billing_view_response.GetBillingViewResponse":
         """<p>Returns the metadata associated to the specified billing view ARN. </p>
@@ -963,8 +963,8 @@ class AsyncBillingClient:
 
     async def get_contract_information(
         self,
-        contract_arn: "capo_billing.types.arn_string.ArnString",
         *,
+        contract_arn: "capo_billing.types.arn_string.ArnString",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.get_contract_information_response.GetContractInformationResponse":
         """<p>Returns information about a specific private pricing contract, including its term (duration), eligible payer accounts, investment accounts, and legal entities. This operation is read-only.</p>
@@ -1030,10 +1030,10 @@ class AsyncBillingClient:
 
     async def get_credit_allocation_history(
         self,
+        *,
         account_id: "capo_billing.types.account_id.AccountId",
         start_date: datetime.datetime,
         end_date: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         credit_id: Optional[int] = None,
         next_token: Optional["capo_billing.types.page_token.PageToken"] = None,
@@ -1097,10 +1097,10 @@ class AsyncBillingClient:
 
     async def iter_get_credit_allocation_history(
         self,
+        *,
         account_id: "capo_billing.types.account_id.AccountId",
         start_date: datetime.datetime,
         end_date: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         credit_id: Optional[int] = None,
         next_token: Optional["capo_billing.types.page_token.PageToken"] = None,
@@ -1109,11 +1109,11 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.get_credit_allocation_history(
+                config_overrides=config_overrides,
                 account_id=account_id,
+                credit_id=credit_id,
                 start_date=start_date,
                 end_date=end_date,
-                config_overrides=config_overrides,
-                credit_id=credit_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1127,9 +1127,9 @@ class AsyncBillingClient:
 
     async def get_credits(
         self,
+        *,
         account_id: str,
         start_date: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         end_date: Optional[datetime.datetime] = None,
         payer_account_flag: Optional[bool] = None,
@@ -1187,8 +1187,8 @@ class AsyncBillingClient:
 
     async def get_enterprise_support_charge_summary(
         self,
-        billing_month: "capo_billing.types.enterprise_support_billing_month.EnterpriseSupportBillingMonth",
         *,
+        billing_month: "capo_billing.types.enterprise_support_billing_month.EnterpriseSupportBillingMonth",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.get_enterprise_support_charge_summary_response.GetEnterpriseSupportChargeSummaryResponse":
         """<p>Returns a summary of Enterprise Support data aggregated across all accounts in the Enterprise Support profile.</p>
@@ -1237,8 +1237,8 @@ class AsyncBillingClient:
 
     async def get_enterprise_support_contract_details(
         self,
-        billing_month: "capo_billing.types.enterprise_support_billing_month.EnterpriseSupportBillingMonth",
         *,
+        billing_month: "capo_billing.types.enterprise_support_billing_month.EnterpriseSupportBillingMonth",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.get_enterprise_support_contract_details_response.GetEnterpriseSupportContractDetailsResponse":
         """<p>Returns Enterprise Support contract details.</p>
@@ -1287,8 +1287,8 @@ class AsyncBillingClient:
 
     async def get_resource_policy(
         self,
-        resource_arn: "capo_billing.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_billing.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Returns the resource-based policy document attached to the resource in <code>JSON</code> format. </p>
@@ -1592,8 +1592,8 @@ class AsyncBillingClient:
 
     async def list_business_support_account_charges(
         self,
-        billing_month: "capo_billing.types.business_support_billing_month.BusinessSupportBillingMonth",
         *,
+        billing_month: "capo_billing.types.business_support_billing_month.BusinessSupportBillingMonth",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         account_id: Optional["capo_billing.types.account_id.AccountId"] = None,
         max_results: Optional[int] = None,
@@ -1654,8 +1654,8 @@ class AsyncBillingClient:
 
     async def iter_list_business_support_account_charges(
         self,
-        billing_month: "capo_billing.types.business_support_billing_month.BusinessSupportBillingMonth",
         *,
+        billing_month: "capo_billing.types.business_support_billing_month.BusinessSupportBillingMonth",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         account_id: Optional["capo_billing.types.account_id.AccountId"] = None,
         max_results: Optional[int] = None,
@@ -1664,8 +1664,8 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.list_business_support_account_charges(
-                billing_month=billing_month,
                 config_overrides=config_overrides,
+                billing_month=billing_month,
                 account_id=account_id,
                 max_results=max_results,
                 next_token=_token,
@@ -1864,8 +1864,8 @@ class AsyncBillingClient:
 
     async def list_contractual_investment_attestations(
         self,
-        contract_arn: "capo_billing.types.arn_string.ArnString",
         *,
+        contract_arn: "capo_billing.types.arn_string.ArnString",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         investment_summary_id: Optional[
             "capo_billing.types.identifier_string.IdentifierString"
@@ -1933,8 +1933,8 @@ class AsyncBillingClient:
 
     async def iter_list_contractual_investment_attestations(
         self,
-        contract_arn: "capo_billing.types.arn_string.ArnString",
         *,
+        contract_arn: "capo_billing.types.arn_string.ArnString",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         investment_summary_id: Optional[
             "capo_billing.types.identifier_string.IdentifierString"
@@ -1947,8 +1947,8 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.list_contractual_investment_attestations(
-                contract_arn=contract_arn,
                 config_overrides=config_overrides,
+                contract_arn=contract_arn,
                 investment_summary_id=investment_summary_id,
                 next_token=_token,
                 max_results=max_results,
@@ -1963,9 +1963,9 @@ class AsyncBillingClient:
 
     async def list_contractual_investments(
         self,
+        *,
         contract_arn: "capo_billing.types.arn_string.ArnString",
         investment_summary_id: "capo_billing.types.identifier_string.IdentifierString",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         next_token: Optional["capo_billing.types.page_token.PageToken"] = None,
         max_results: Optional[int] = None,
@@ -2029,9 +2029,9 @@ class AsyncBillingClient:
 
     async def iter_list_contractual_investments(
         self,
+        *,
         contract_arn: "capo_billing.types.arn_string.ArnString",
         investment_summary_id: "capo_billing.types.identifier_string.IdentifierString",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         next_token: Optional["capo_billing.types.page_token.PageToken"] = None,
         max_results: Optional[int] = None,
@@ -2039,9 +2039,9 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.list_contractual_investments(
+                config_overrides=config_overrides,
                 contract_arn=contract_arn,
                 investment_summary_id=investment_summary_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2055,8 +2055,8 @@ class AsyncBillingClient:
 
     async def list_contractual_investment_summaries(
         self,
-        contract_arn: "capo_billing.types.arn_string.ArnString",
         *,
+        contract_arn: "capo_billing.types.arn_string.ArnString",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         next_token: Optional["capo_billing.types.page_token.PageToken"] = None,
         max_results: Optional[int] = None,
@@ -2118,8 +2118,8 @@ class AsyncBillingClient:
 
     async def iter_list_contractual_investment_summaries(
         self,
-        contract_arn: "capo_billing.types.arn_string.ArnString",
         *,
+        contract_arn: "capo_billing.types.arn_string.ArnString",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         next_token: Optional["capo_billing.types.page_token.PageToken"] = None,
         max_results: Optional[int] = None,
@@ -2127,8 +2127,8 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.list_contractual_investment_summaries(
-                contract_arn=contract_arn,
                 config_overrides=config_overrides,
+                contract_arn=contract_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2142,8 +2142,8 @@ class AsyncBillingClient:
 
     async def list_enterprise_support_linked_account_charges(
         self,
-        billing_month: "capo_billing.types.enterprise_support_billing_month.EnterpriseSupportBillingMonth",
         *,
+        billing_month: "capo_billing.types.enterprise_support_billing_month.EnterpriseSupportBillingMonth",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         account_id: Optional["capo_billing.types.account_id.AccountId"] = None,
         max_results: Optional[int] = None,
@@ -2205,8 +2205,8 @@ class AsyncBillingClient:
 
     async def iter_list_enterprise_support_linked_account_charges(
         self,
-        billing_month: "capo_billing.types.enterprise_support_billing_month.EnterpriseSupportBillingMonth",
         *,
+        billing_month: "capo_billing.types.enterprise_support_billing_month.EnterpriseSupportBillingMonth",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         account_id: Optional["capo_billing.types.account_id.AccountId"] = None,
         max_results: Optional[int] = None,
@@ -2215,8 +2215,8 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.list_enterprise_support_linked_account_charges(
-                billing_month=billing_month,
                 config_overrides=config_overrides,
+                billing_month=billing_month,
                 account_id=account_id,
                 max_results=max_results,
                 next_token=_token,
@@ -2231,8 +2231,8 @@ class AsyncBillingClient:
 
     async def list_source_views_for_billing_view(
         self,
-        arn: "capo_billing.types.billing_view_arn.BillingViewArn",
         *,
+        arn: "capo_billing.types.billing_view_arn.BillingViewArn",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         max_results: Optional[
             "capo_billing.types.billing_views_max_results.BillingViewsMaxResults"
@@ -2296,8 +2296,8 @@ class AsyncBillingClient:
 
     async def iter_list_source_views_for_billing_view(
         self,
-        arn: "capo_billing.types.billing_view_arn.BillingViewArn",
         *,
+        arn: "capo_billing.types.billing_view_arn.BillingViewArn",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         max_results: Optional[
             "capo_billing.types.billing_views_max_results.BillingViewsMaxResults"
@@ -2307,8 +2307,8 @@ class AsyncBillingClient:
         _token = next_token
         while True:
             _response = await self.list_source_views_for_billing_view(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2322,8 +2322,8 @@ class AsyncBillingClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_billing.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_billing.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> (
         "capo_billing.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -2379,8 +2379,8 @@ class AsyncBillingClient:
 
     async def redeem_credits(
         self,
-        promo_code: "capo_billing.types.promo_code.PromoCode",
         *,
+        promo_code: "capo_billing.types.promo_code.PromoCode",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.redeem_credits_response.RedeemCreditsResponse":
         """<p>Redeems an Amazon Web Services promotional credit code on behalf of the calling account. On success, a new credit is added to the account's credit ledger with the amount, validity period, and applicable products defined by the promotion. The credit is then automatically applied to subsequent bills according to the standard credit application order.</p>
@@ -2428,9 +2428,9 @@ class AsyncBillingClient:
 
     async def split_credit(
         self,
+        *,
         credit_id: "capo_billing.types.credit_id.CreditId",
         portions: "capo_billing.types.split_portions.SplitPortions",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         client_token: Optional["capo_billing.types.client_token.ClientToken"] = None,
         dry_run: Optional[bool] = None,
@@ -2492,9 +2492,9 @@ class AsyncBillingClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_billing.types.resource_arn.ResourceArn",
         resource_tags: "capo_billing.types.resource_tag_list.ResourceTagList",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.tag_resource_response.TagResourceResponse":
         """<p> An API operation for adding one or more tags (key-value pairs) to a resource. </p>
@@ -2551,9 +2551,9 @@ class AsyncBillingClient:
 
     async def transfer_credit(
         self,
+        *,
         credit_id: "capo_billing.types.credit_id.CreditId",
         destination_account_id: "capo_billing.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         client_token: Optional["capo_billing.types.client_token.ClientToken"] = None,
         dry_run: Optional[bool] = None,
@@ -2615,9 +2615,9 @@ class AsyncBillingClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_billing.types.resource_arn.ResourceArn",
         resource_tag_keys: "capo_billing.types.resource_tag_key_list.ResourceTagKeyList",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.untag_resource_response.UntagResourceResponse":
         """<p> Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify the value. </p>
@@ -2673,9 +2673,9 @@ class AsyncBillingClient:
 
     async def update_billing_preferences(
         self,
+        *,
         feature: "capo_billing.types.billing_feature.BillingFeature",
         billing_preferences_per_key: "capo_billing.types.billing_preferences_per_key.BillingPreferencesPerKey",
-        *,
         config_overrides: Optional[AsyncBillingClientConfig] = None,
     ) -> "capo_billing.types.update_billing_preferences_response.UpdateBillingPreferencesResponse":
         """<p>Updates billing preferences for the specified feature. Each feature targets a distinct billing capability and has its own set of supported keys. The action sets the value for each provided key; keys not present in the request are unchanged.</p> <p>To set sharing keys (<code>RI_SHARING</code>, <code>CREDIT_SHARING</code>, <code>CREDIT_LEVEL_SHARING</code>, <code>BENEFIT_LEVEL_SHARING</code>, and sharing keys under <code>CREDIT_PREFERENCE_OPTIONS</code>), you must use the management account of a consolidated billing family. To set the <code>credit/{creditId}/status</code> key, you must own the credit or use the management account of its family.</p>
@@ -2725,8 +2725,8 @@ class AsyncBillingClient:
 
     async def update_billing_view(
         self,
-        arn: "capo_billing.types.billing_view_arn.BillingViewArn",
         *,
+        arn: "capo_billing.types.billing_view_arn.BillingViewArn",
         config_overrides: Optional[AsyncBillingClientConfig] = None,
         name: Optional["capo_billing.types.billing_view_name.BillingViewName"] = None,
         description: Optional[

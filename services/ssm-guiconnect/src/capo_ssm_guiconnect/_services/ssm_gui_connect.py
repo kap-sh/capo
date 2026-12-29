@@ -295,8 +295,8 @@ class SSMGuiConnectClient:
 
     def update_connection_recording_preferences(
         self,
-        connection_recording_preferences: "capo_ssm_guiconnect.types.connection_recording_preferences.ConnectionRecordingPreferences",
         *,
+        connection_recording_preferences: "capo_ssm_guiconnect.types.connection_recording_preferences.ConnectionRecordingPreferences",
         config_overrides: Optional[SSMGuiConnectClientConfig] = None,
         client_token: Optional[
             "capo_ssm_guiconnect.types.client_token.ClientToken"

@@ -49,8 +49,8 @@ class OpportunityBulkJob:
 
     def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -120,10 +120,10 @@ class OpportunityBulkJob:
 
     def get_opportunity_bulk_job_report_url(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         job_id: "capo_partnercentral_selling.types.bulk_job_id.BulkJobId",
         report_format: "capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         report_type: Optional[
             "capo_partnercentral_selling.types.bulk_report_type.BulkReportType"
@@ -194,9 +194,9 @@ class OpportunityBulkJob:
 
     def list_opportunity_bulk_job_results(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         job_id: "capo_partnercentral_selling.types.bulk_job_id.BulkJobId",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -262,10 +262,10 @@ class OpportunityBulkJob:
 
     def start_opportunity_bulk_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
         file_format: "capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -340,8 +340,8 @@ class AsyncOpportunityBulkJob:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -412,10 +412,10 @@ class AsyncOpportunityBulkJob:
 
     async def get_opportunity_bulk_job_report_url(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         job_id: "capo_partnercentral_selling.types.bulk_job_id.BulkJobId",
         report_format: "capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         report_type: Optional[
             "capo_partnercentral_selling.types.bulk_report_type.BulkReportType"
@@ -487,9 +487,9 @@ class AsyncOpportunityBulkJob:
 
     async def list_opportunity_bulk_job_results(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         job_id: "capo_partnercentral_selling.types.bulk_job_id.BulkJobId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -556,10 +556,10 @@ class AsyncOpportunityBulkJob:
 
     async def start_opportunity_bulk_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
         file_format: "capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"

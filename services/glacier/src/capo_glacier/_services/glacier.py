@@ -225,10 +225,10 @@ class GlacierClient:
 
     def abort_multipart_upload(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
         upload_id: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> None:
         """<p>This operation aborts a multipart upload identified by the upload ID.</p> <p>After the Abort Multipart Upload request succeeds, you cannot upload any more parts to the multipart upload or complete the multipart upload. Aborting a completed upload fails. However, aborting an already-aborted upload will succeed, for a short time. For more information about uploading a part and completing a multipart upload, see <a>UploadMultipartPart</a> and <a>CompleteMultipartUpload</a>.</p> <p>This operation is idempotent.</p> <p>An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/using-iam-with-amazon-glacier.html">Access Control Using AWS Identity and Access Management (IAM)</a>.</p> <p> For conceptual information and underlying REST API, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/working-with-archives.html">Working with Archives in Amazon Glacier</a> and <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/api-multipart-abort-upload.html">Abort Multipart Upload</a> in the <i>Amazon Glacier Developer Guide</i>. </p>
@@ -284,9 +284,9 @@ class GlacierClient:
 
     def abort_vault_lock(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> None:
         """<p>This operation aborts the vault locking process if the vault lock is not in the <code>Locked</code> state. If the vault lock is in the <code>Locked</code> state when this operation is requested, the operation returns an <code>AccessDeniedException</code> error. Aborting the vault locking process removes the vault lock policy from the specified vault. </p> <p>A vault lock is put into the <code>InProgress</code> state by calling <a>InitiateVaultLock</a>. A vault lock is put into the <code>Locked</code> state by calling <a>CompleteVaultLock</a>. You can get the state of a vault lock by calling <a>GetVaultLock</a>. For more information about the vault locking process, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html">Amazon Glacier Vault Lock</a>. For more information about vault lock policies, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock-policy.html">Amazon Glacier Access Control with Vault Lock Policies</a>. </p> <p>This operation is idempotent. You can successfully invoke this operation multiple times, if the vault lock is in the <code>InProgress</code> state or if there is no policy associated with the vault.</p>
@@ -340,9 +340,9 @@ class GlacierClient:
 
     def add_tags_to_vault(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         tags: Optional["capo_glacier.types.tag_map.TagMap"] = None,
     ) -> None:
@@ -401,10 +401,10 @@ class GlacierClient:
 
     def complete_multipart_upload(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
         upload_id: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         archive_size: Optional["capo_glacier.types.string.string"] = None,
         checksum: Optional["capo_glacier.types.string.string"] = None,
@@ -470,10 +470,10 @@ class GlacierClient:
 
     def complete_vault_lock(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
         lock_id: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> None:
         """<p>This operation completes the vault locking process by transitioning the vault lock from the <code>InProgress</code> state to the <code>Locked</code> state, which causes the vault lock policy to become unchangeable. A vault lock is put into the <code>InProgress</code> state by calling <a>InitiateVaultLock</a>. You can obtain the state of the vault lock by calling <a>GetVaultLock</a>. For more information about the vault locking process, <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html">Amazon Glacier Vault Lock</a>. </p> <p>This operation is idempotent. This request is always successful if the vault lock is in the <code>Locked</code> state and the provided lock ID matches the lock ID originally used to lock the vault.</p> <p>If an invalid lock ID is passed in the request when the vault lock is in the <code>Locked</code> state, the operation returns an <code>AccessDeniedException</code> error. If an invalid lock ID is passed in the request when the vault lock is in the <code>InProgress</code> state, the operation throws an <code>InvalidParameter</code> error.</p>
@@ -529,9 +529,9 @@ class GlacierClient:
 
     def create_vault(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> "capo_glacier.types.create_vault_output.CreateVaultOutput":
         """<p>This operation creates a new vault with the specified name. The name of the vault must be unique within a region for an AWS account. You can create up to 1,000 vaults per account. If you need to create more vaults, contact Amazon Glacier.</p> <p>You must use the following guidelines when naming a vault.</p> <ul> <li> <p>Names can be between 1 and 255 characters long.</p> </li> <li> <p>Allowed characters are a-z, A-Z, 0-9, '_' (underscore), '-' (hyphen), and '.' (period).</p> </li> </ul> <p>This operation is idempotent.</p> <p>An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/using-iam-with-amazon-glacier.html">Access Control Using AWS Identity and Access Management (IAM)</a>.</p> <p> For conceptual information and underlying REST API, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/creating-vaults.html">Creating a Vault in Amazon Glacier</a> and <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/api-vault-put.html">Create Vault </a> in the <i>Amazon Glacier Developer Guide</i>. </p>
@@ -587,10 +587,10 @@ class GlacierClient:
 
     def delete_archive(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
         archive_id: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> None:
         """<p>This operation deletes an archive from a vault. Subsequent requests to initiate a retrieval of this archive will fail. Archive retrievals that are in progress for this archive ID may or may not succeed according to the following scenarios:</p> <ul> <li> <p>If the archive retrieval job is actively preparing the data for download when Amazon Glacier receives the delete archive request, the archival retrieval operation might fail.</p> </li> <li> <p>If the archive retrieval job has successfully prepared the archive for download when Amazon Glacier receives the delete archive request, you will be able to download the output.</p> </li> </ul> <p>This operation is idempotent. Attempting to delete an already-deleted archive does not result in an error.</p> <p>An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/using-iam-with-amazon-glacier.html">Access Control Using AWS Identity and Access Management (IAM)</a>.</p> <p> For conceptual information and underlying REST API, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/deleting-an-archive.html">Deleting an Archive in Amazon Glacier</a> and <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/api-archive-delete.html">Delete Archive</a> in the <i>Amazon Glacier Developer Guide</i>. </p>
@@ -646,9 +646,9 @@ class GlacierClient:
 
     def delete_vault(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> None:
         """<p>This operation deletes a vault. Amazon Glacier will delete a vault only if there are no archives in the vault as of the last inventory and there have been no writes to the vault since the last inventory. If either of these conditions is not satisfied, the vault deletion fails (that is, the vault is not removed) and Amazon Glacier returns an error. You can use <a>DescribeVault</a> to return the number of archives in a vault, and you can use <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/api-initiate-job-post.html">Initiate a Job (POST jobs)</a> to initiate a new inventory retrieval for a vault. The inventory contains the archive IDs you use to delete archives using <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/api-archive-delete.html">Delete Archive (DELETE archive)</a>.</p> <p>This operation is idempotent.</p> <p>An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/using-iam-with-amazon-glacier.html">Access Control Using AWS Identity and Access Management (IAM)</a>.</p> <p> For conceptual information and underlying REST API, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/deleting-vaults.html">Deleting a Vault in Amazon Glacier</a> and <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/api-vault-delete.html">Delete Vault </a> in the <i>Amazon Glacier Developer Guide</i>. </p>
@@ -702,9 +702,9 @@ class GlacierClient:
 
     def delete_vault_access_policy(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> None:
         """<p>This operation deletes the access policy associated with the specified vault. The operation is eventually consistent; that is, it might take some time for Amazon Glacier to completely remove the access policy, and you might still see the effect of the policy for a short time after you send the delete request.</p> <p>This operation is idempotent. You can invoke delete multiple times, even if there is no policy associated with the vault. For more information about vault access policies, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-access-policy.html">Amazon Glacier Access Control with Vault Access Policies</a>. </p>
@@ -758,9 +758,9 @@ class GlacierClient:
 
     def delete_vault_notifications(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> None:
         """<p>This operation deletes the notification configuration set for a vault. The operation is eventually consistent; that is, it might take some time for Amazon Glacier to completely disable the notifications and you might still receive some notifications for a short time after you send the delete request.</p> <p>An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/using-iam-with-amazon-glacier.html">Access Control Using AWS Identity and Access Management (IAM)</a>.</p> <p> For conceptual information and underlying REST API, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/configuring-notifications.html">Configuring Vault Notifications in Amazon Glacier</a> and <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/api-vault-notifications-delete.html">Delete Vault Notification Configuration </a> in the Amazon Glacier Developer Guide. </p>
@@ -814,10 +814,10 @@ class GlacierClient:
 
     def describe_job(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
         job_id: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> "capo_glacier.types.glacier_job_description.GlacierJobDescription":
         """<p>This operation returns information about a job you previously initiated, including the job initiation date, the user who initiated the job, the job status code/message and the Amazon SNS topic to notify after Amazon Glacier (Glacier) completes the job. For more information about initiating a job, see <a>InitiateJob</a>. </p> <note> <p>This operation enables you to check the status of your job. However, it is strongly recommended that you set up an Amazon SNS topic and specify it in your initiate job request so that Glacier can notify the topic after it completes the job.</p> </note> <p>A job ID will not expire for at least 24 hours after Glacier completes the job.</p> <p>An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/using-iam-with-amazon-glacier.html">Access Control Using AWS Identity and Access Management (IAM)</a>.</p> <p> For more information about using this operation, see the documentation for the underlying REST API <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/api-describe-job-get.html">Describe Job</a> in the <i>Amazon Glacier Developer Guide</i>. </p>
@@ -875,9 +875,9 @@ class GlacierClient:
 
     def describe_vault(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> "capo_glacier.types.describe_vault_output.DescribeVaultOutput":
         """<p>This operation returns information about a vault, including the vault's Amazon Resource Name (ARN), the date the vault was created, the number of archives it contains, and the total size of all the archives in the vault. The number of archives and their total size are as of the last inventory generation. This means that if you add or remove an archive from a vault, and then immediately use Describe Vault, the change in contents will not be immediately reflected. If you want to retrieve the latest inventory of the vault, use <a>InitiateJob</a>. Amazon Glacier generates vault inventories approximately daily. For more information, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-inventory.html">Downloading a Vault Inventory in Amazon Glacier</a>. </p> <p>An AWS account has full permission to perform all operations (actions). However, AWS Identity and Access Management (IAM) users don't have any permissions by default. You must grant them explicit permission to perform specific actions. For more information, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/using-iam-with-amazon-glacier.html">Access Control Using AWS Identity and Access Management (IAM)</a>.</p> <p>For conceptual information and underlying REST API, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/retrieving-vault-info.html">Retrieving Vault Metadata in Amazon Glacier</a> and <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/api-vault-get.html">Describe Vault </a> in the <i>Amazon Glacier Developer Guide</i>. </p>
@@ -933,9 +933,9 @@ class GlacierClient:
 
     def wait_until_vault_exists(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -944,11 +944,11 @@ class GlacierClient:
         """Wait for vault_exists.
 
         Args:
-            account_id (str): <p>The <code>AccountId</code> value is the AWS account ID of the account that owns the vault. You can either specify an AWS account ID or optionally a single '<code>-</code>' (hyphen), in which case Amazon Glacier uses the AWS account ID associated with the credentials used to sign the request. If you use an account ID, do not include any hyphens ('-') in the ID. </p>
-            vault_name (str): <p>The name of the vault.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            account_id (str): <p>The <code>AccountId</code> value is the AWS account ID of the account that owns the vault. You can either specify an AWS account ID or optionally a single '<code>-</code>' (hyphen), in which case Amazon Glacier uses the AWS account ID associated with the credentials used to sign the request. If you use an account ID, do not include any hyphens ('-') in the ID. </p>
+            vault_name (str): <p>The name of the vault.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -957,9 +957,9 @@ class GlacierClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_vault(  # noqa: F841
+                    config_overrides=config_overrides,
                     account_id=account_id,
                     vault_name=vault_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -982,9 +982,9 @@ class GlacierClient:
 
     def wait_until_vault_not_exists(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -993,11 +993,11 @@ class GlacierClient:
         """Wait for vault_not_exists.
 
         Args:
-            account_id (str): <p>The <code>AccountId</code> value is the AWS account ID of the account that owns the vault. You can either specify an AWS account ID or optionally a single '<code>-</code>' (hyphen), in which case Amazon Glacier uses the AWS account ID associated with the credentials used to sign the request. If you use an account ID, do not include any hyphens ('-') in the ID. </p>
-            vault_name (str): <p>The name of the vault.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            account_id (str): <p>The <code>AccountId</code> value is the AWS account ID of the account that owns the vault. You can either specify an AWS account ID or optionally a single '<code>-</code>' (hyphen), in which case Amazon Glacier uses the AWS account ID associated with the credentials used to sign the request. If you use an account ID, do not include any hyphens ('-') in the ID. </p>
+            vault_name (str): <p>The name of the vault.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1006,9 +1006,9 @@ class GlacierClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_vault(  # noqa: F841
+                    config_overrides=config_overrides,
                     account_id=account_id,
                     vault_name=vault_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1031,8 +1031,8 @@ class GlacierClient:
 
     def get_data_retrieval_policy(
         self,
-        account_id: "capo_glacier.types.string.string",
         *,
+        account_id: "capo_glacier.types.string.string",
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> "capo_glacier.types.get_data_retrieval_policy_output.GetDataRetrievalPolicyOutput":
         """<p>This operation returns the current data retrieval policy for the account and region specified in the GET request. For more information about data retrieval policies, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/data-retrieval-policy.html">Amazon Glacier Data Retrieval Policies</a>.</p>
@@ -1086,10 +1086,10 @@ class GlacierClient:
     @contextmanager
     def get_job_output(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
         job_id: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         range: Optional["capo_glacier.types.string.string"] = None,
     ) -> "Generator[capo_glacier.types.get_job_output_output.GetJobOutputOutput]":
@@ -1161,9 +1161,9 @@ class GlacierClient:
 
     def get_vault_access_policy(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> "capo_glacier.types.get_vault_access_policy_output.GetVaultAccessPolicyOutput":
         """<p>This operation retrieves the <code>access-policy</code> subresource set on the vault; for more information on setting this subresource, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/api-SetVaultAccessPolicy.html">Set Vault Access Policy (PUT access-policy)</a>. If there is no access policy set on the vault, the operation returns a <code>404 Not found</code> error. For more information about vault access policies, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-access-policy.html">Amazon Glacier Access Control with Vault Access Policies</a>.</p>
@@ -1219,9 +1219,9 @@ class GlacierClient:
 
     def get_vault_lock(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> "capo_glacier.types.get_vault_lock_output.GetVaultLockOutput":
         """<p>This operation retrieves the following attributes from the <code>lock-policy</code> subresource set on the specified vault: </p> <ul> <li> <p>The vault lock policy set on the vault.</p> </li> <li> <p>The state of the vault lock, which is either <code>InProgess</code> or <code>Locked</code>.</p> </li> <li> <p>When the lock ID expires. The lock ID is used to complete the vault locking process.</p> </li> <li> <p>When the vault lock was initiated and put into the <code>InProgress</code> state.</p> </li> </ul> <p>A vault lock is put into the <code>InProgress</code> state by calling <a>InitiateVaultLock</a>. A vault lock is put into the <code>Locked</code> state by calling <a>CompleteVaultLock</a>. You can abort the vault locking process by calling <a>AbortVaultLock</a>. For more information about the vault locking process, <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html">Amazon Glacier Vault Lock</a>. </p> <p>If there is no vault lock policy set on the vault, the operation returns a <code>404 Not found</code> error. For more information about vault lock policies, <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock-policy.html">Amazon Glacier Access Control with Vault Lock Policies</a>. </p>
@@ -1277,9 +1277,9 @@ class GlacierClient:
 
     def get_vault_notifications(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> (
         "capo_glacier.types.get_vault_notifications_output.GetVaultNotificationsOutput"
@@ -1337,9 +1337,9 @@ class GlacierClient:
 
     def initiate_job(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         job_parameters: Optional[
             "capo_glacier.types.job_parameters.JobParameters"
@@ -1403,9 +1403,9 @@ class GlacierClient:
 
     def initiate_multipart_upload(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         archive_description: Optional["capo_glacier.types.string.string"] = None,
         part_size: Optional["capo_glacier.types.string.string"] = None,
@@ -1469,9 +1469,9 @@ class GlacierClient:
 
     def initiate_vault_lock(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         policy: Optional["capo_glacier.types.vault_lock_policy.VaultLockPolicy"] = None,
     ) -> "capo_glacier.types.initiate_vault_lock_output.InitiateVaultLockOutput":
@@ -1531,9 +1531,9 @@ class GlacierClient:
 
     def list_jobs(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         limit: Optional[int] = None,
         marker: Optional["capo_glacier.types.string.string"] = None,
@@ -1603,9 +1603,9 @@ class GlacierClient:
 
     def iter_list_jobs(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         limit: Optional[int] = None,
         marker: Optional["capo_glacier.types.string.string"] = None,
@@ -1615,9 +1615,9 @@ class GlacierClient:
         _token = marker
         while True:
             _response = self.list_jobs(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 vault_name=vault_name,
-                config_overrides=config_overrides,
                 limit=limit,
                 marker=_token,
                 statuscode=statuscode,
@@ -1633,9 +1633,9 @@ class GlacierClient:
 
     def list_multipart_uploads(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         limit: Optional[int] = None,
         marker: Optional["capo_glacier.types.string.string"] = None,
@@ -1699,9 +1699,9 @@ class GlacierClient:
 
     def iter_list_multipart_uploads(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         limit: Optional[int] = None,
         marker: Optional["capo_glacier.types.string.string"] = None,
@@ -1709,9 +1709,9 @@ class GlacierClient:
         _token = marker
         while True:
             _response = self.list_multipart_uploads(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 vault_name=vault_name,
-                config_overrides=config_overrides,
                 limit=limit,
                 marker=_token,
             )
@@ -1725,10 +1725,10 @@ class GlacierClient:
 
     def list_parts(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
         upload_id: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         marker: Optional["capo_glacier.types.string.string"] = None,
         limit: Optional[int] = None,
@@ -1792,10 +1792,10 @@ class GlacierClient:
 
     def iter_list_parts(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
         upload_id: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         marker: Optional["capo_glacier.types.string.string"] = None,
         limit: Optional[int] = None,
@@ -1803,10 +1803,10 @@ class GlacierClient:
         _token = marker
         while True:
             _response = self.list_parts(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 vault_name=vault_name,
                 upload_id=upload_id,
-                config_overrides=config_overrides,
                 marker=_token,
                 limit=limit,
             )
@@ -1820,8 +1820,8 @@ class GlacierClient:
 
     def list_provisioned_capacity(
         self,
-        account_id: "capo_glacier.types.string.string",
         *,
+        account_id: "capo_glacier.types.string.string",
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> "capo_glacier.types.list_provisioned_capacity_output.ListProvisionedCapacityOutput":
         """<p>This operation lists the provisioned capacity units for the specified AWS account.</p>
@@ -1874,9 +1874,9 @@ class GlacierClient:
 
     def list_tags_for_vault(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> "capo_glacier.types.list_tags_for_vault_output.ListTagsForVaultOutput":
         """<p>This operation lists all the tags attached to a vault. The operation returns an empty map if there are no tags. For more information about tags, see <a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/tagging.html">Tagging Amazon Glacier Resources</a>.</p>
@@ -1932,8 +1932,8 @@ class GlacierClient:
 
     def list_vaults(
         self,
-        account_id: "capo_glacier.types.string.string",
         *,
+        account_id: "capo_glacier.types.string.string",
         config_overrides: Optional[GlacierClientConfig] = None,
         marker: Optional["capo_glacier.types.string.string"] = None,
         limit: Optional[int] = None,
@@ -1995,8 +1995,8 @@ class GlacierClient:
 
     def iter_list_vaults(
         self,
-        account_id: "capo_glacier.types.string.string",
         *,
+        account_id: "capo_glacier.types.string.string",
         config_overrides: Optional[GlacierClientConfig] = None,
         marker: Optional["capo_glacier.types.string.string"] = None,
         limit: Optional[int] = None,
@@ -2004,8 +2004,8 @@ class GlacierClient:
         _token = marker
         while True:
             _response = self.list_vaults(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 marker=_token,
                 limit=limit,
             )
@@ -2019,8 +2019,8 @@ class GlacierClient:
 
     def purchase_provisioned_capacity(
         self,
-        account_id: "capo_glacier.types.string.string",
         *,
+        account_id: "capo_glacier.types.string.string",
         config_overrides: Optional[GlacierClientConfig] = None,
     ) -> "capo_glacier.types.purchase_provisioned_capacity_output.PurchaseProvisionedCapacityOutput":
         """<p>This operation purchases a provisioned capacity unit for an AWS account. </p>
@@ -2074,9 +2074,9 @@ class GlacierClient:
 
     def remove_tags_from_vault(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         tag_keys: Optional["capo_glacier.types.tag_key_list.TagKeyList"] = None,
     ) -> None:
@@ -2134,8 +2134,8 @@ class GlacierClient:
 
     def set_data_retrieval_policy(
         self,
-        account_id: "capo_glacier.types.string.string",
         *,
+        account_id: "capo_glacier.types.string.string",
         config_overrides: Optional[GlacierClientConfig] = None,
         policy: Optional[
             "capo_glacier.types.data_retrieval_policy.DataRetrievalPolicy"
@@ -2192,9 +2192,9 @@ class GlacierClient:
 
     def set_vault_access_policy(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         policy: Optional[
             "capo_glacier.types.vault_access_policy.VaultAccessPolicy"
@@ -2254,9 +2254,9 @@ class GlacierClient:
 
     def set_vault_notifications(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         vault_notification_config: Optional[
             "capo_glacier.types.vault_notification_config.VaultNotificationConfig"
@@ -2316,9 +2316,9 @@ class GlacierClient:
 
     def upload_archive(
         self,
+        *,
         vault_name: "capo_glacier.types.string.string",
         account_id: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         archive_description: Optional["capo_glacier.types.string.string"] = None,
         checksum: Optional["capo_glacier.types.string.string"] = None,
@@ -2396,10 +2396,10 @@ class GlacierClient:
 
     def upload_multipart_part(
         self,
+        *,
         account_id: "capo_glacier.types.string.string",
         vault_name: "capo_glacier.types.string.string",
         upload_id: "capo_glacier.types.string.string",
-        *,
         config_overrides: Optional[GlacierClientConfig] = None,
         checksum: Optional["capo_glacier.types.string.string"] = None,
         range: Optional["capo_glacier.types.string.string"] = None,

@@ -51,9 +51,9 @@ class CustomerAccountBulkJob:
 
     def create(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -121,9 +121,9 @@ class CustomerAccountBulkJob:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_customer_account_bulk_job_response.GetCustomerAccountBulkJobResponse":
         """<p>Use <code>GetCustomerAccountBulkJob</code> to retrieve the status and record counts of a bulk job.</p>
@@ -173,8 +173,8 @@ class CustomerAccountBulkJob:
 
     def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         filter: Optional[
             "capo_partnercentral_selling.types.customer_account_bulk_job_filter.CustomerAccountBulkJobFilter"
@@ -239,9 +239,9 @@ class CustomerAccountBulkJob:
 
     def get_customer_account_bulk_job_report_url(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         report_type: Optional[
             "capo_partnercentral_selling.types.bulk_report_type.BulkReportType"
@@ -310,9 +310,9 @@ class CustomerAccountBulkJob:
 
     def list_customer_account_bulk_job_results(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         status: Optional[
             "capo_partnercentral_selling.types.bulk_record_status.BulkRecordStatus"
@@ -385,9 +385,9 @@ class AsyncCustomerAccountBulkJob:
 
     async def create(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -456,9 +456,9 @@ class AsyncCustomerAccountBulkJob:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_customer_account_bulk_job_response.GetCustomerAccountBulkJobResponse":
         """<p>Use <code>GetCustomerAccountBulkJob</code> to retrieve the status and record counts of a bulk job.</p>
@@ -509,8 +509,8 @@ class AsyncCustomerAccountBulkJob:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         filter: Optional[
             "capo_partnercentral_selling.types.customer_account_bulk_job_filter.CustomerAccountBulkJobFilter"
@@ -576,9 +576,9 @@ class AsyncCustomerAccountBulkJob:
 
     async def get_customer_account_bulk_job_report_url(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         report_type: Optional[
             "capo_partnercentral_selling.types.bulk_report_type.BulkReportType"
@@ -648,9 +648,9 @@ class AsyncCustomerAccountBulkJob:
 
     async def list_customer_account_bulk_job_results(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         status: Optional[
             "capo_partnercentral_selling.types.bulk_record_status.BulkRecordStatus"

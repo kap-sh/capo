@@ -52,10 +52,10 @@ class ConnectionResource:
 
     def create(
         self,
+        *,
         bandwidth: "capo_interconnect.types.connection_bandwidth.ConnectionBandwidth",
         attach_point: "capo_interconnect.types.attach_point.AttachPoint",
         environment_id: "capo_interconnect.types.environment_id.EnvironmentId",
-        *,
         config_overrides: Optional[InterconnectClientConfig] = None,
         description: Optional[
             "capo_interconnect.types.connection_description.ConnectionDescription"
@@ -521,10 +521,10 @@ class AsyncConnectionResource:
 
     async def create(
         self,
+        *,
         bandwidth: "capo_interconnect.types.connection_bandwidth.ConnectionBandwidth",
         attach_point: "capo_interconnect.types.attach_point.AttachPoint",
         environment_id: "capo_interconnect.types.environment_id.EnvironmentId",
-        *,
         config_overrides: Optional[AsyncInterconnectClientConfig] = None,
         description: Optional[
             "capo_interconnect.types.connection_description.ConnectionDescription"

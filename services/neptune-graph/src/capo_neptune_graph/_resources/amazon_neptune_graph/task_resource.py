@@ -69,8 +69,8 @@ class TaskResource:
 
     def cancel_export_task(
         self,
-        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.cancel_export_task_output.CancelExportTaskOutput":
         """<p>Cancel the specified export task.</p>
@@ -118,8 +118,8 @@ class TaskResource:
 
     def cancel_import_task(
         self,
-        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.cancel_import_task_output.CancelImportTaskOutput":
         """<p>Deletes the specified import task.</p>
@@ -167,10 +167,10 @@ class TaskResource:
 
     def create_graph_using_import_task(
         self,
+        *,
         graph_name: "capo_neptune_graph.types.graph_name.GraphName",
         source: str,
         role_arn: "capo_neptune_graph.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
         public_connectivity: Optional[bool] = None,
@@ -290,8 +290,8 @@ class TaskResource:
 
     def get_export_task(
         self,
-        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_export_task_output.GetExportTaskOutput":
         """<p>Retrieves a specified export task.</p>
@@ -338,8 +338,8 @@ class TaskResource:
 
     def get_import_task(
         self,
-        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_import_task_output.GetImportTaskOutput":
         """<p>Retrieves a specified import task.</p>
@@ -506,12 +506,12 @@ class TaskResource:
 
     def start_export_task(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         role_arn: "capo_neptune_graph.types.role_arn.RoleArn",
         format: "capo_neptune_graph.types.export_format.ExportFormat",
         destination: str,
         kms_key_identifier: "capo_neptune_graph.types.kms_key_arn.KmsKeyArn",
-        *,
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
         parquet_type: Optional[
             "capo_neptune_graph.types.parquet_type.ParquetType"
@@ -583,10 +583,10 @@ class TaskResource:
 
     def start_import_task(
         self,
+        *,
         source: str,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         role_arn: "capo_neptune_graph.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
         import_options: Optional[
             "capo_neptune_graph.types.import_options.ImportOptions"
@@ -669,8 +669,8 @@ class AsyncTaskResource:
 
     async def cancel_export_task(
         self,
-        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.cancel_export_task_output.CancelExportTaskOutput":
         """<p>Cancel the specified export task.</p>
@@ -719,8 +719,8 @@ class AsyncTaskResource:
 
     async def cancel_import_task(
         self,
-        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.cancel_import_task_output.CancelImportTaskOutput":
         """<p>Deletes the specified import task.</p>
@@ -769,10 +769,10 @@ class AsyncTaskResource:
 
     async def create_graph_using_import_task(
         self,
+        *,
         graph_name: "capo_neptune_graph.types.graph_name.GraphName",
         source: str,
         role_arn: "capo_neptune_graph.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
         public_connectivity: Optional[bool] = None,
@@ -893,8 +893,8 @@ class AsyncTaskResource:
 
     async def get_export_task(
         self,
-        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_export_task_output.GetExportTaskOutput":
         """<p>Retrieves a specified export task.</p>
@@ -942,8 +942,8 @@ class AsyncTaskResource:
 
     async def get_import_task(
         self,
-        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_import_task_output.GetImportTaskOutput":
         """<p>Retrieves a specified import task.</p>
@@ -1113,12 +1113,12 @@ class AsyncTaskResource:
 
     async def start_export_task(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         role_arn: "capo_neptune_graph.types.role_arn.RoleArn",
         format: "capo_neptune_graph.types.export_format.ExportFormat",
         destination: str,
         kms_key_identifier: "capo_neptune_graph.types.kms_key_arn.KmsKeyArn",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         parquet_type: Optional[
             "capo_neptune_graph.types.parquet_type.ParquetType"
@@ -1191,10 +1191,10 @@ class AsyncTaskResource:
 
     async def start_import_task(
         self,
+        *,
         source: str,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         role_arn: "capo_neptune_graph.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         import_options: Optional[
             "capo_neptune_graph.types.import_options.ImportOptions"

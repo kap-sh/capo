@@ -48,9 +48,9 @@ class AudienceModel:
 
     def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         training_data_start_time: Optional[datetime.datetime] = None,
         training_data_end_time: Optional[datetime.datetime] = None,
@@ -123,8 +123,8 @@ class AudienceModel:
 
     def read(
         self,
-        audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         *,
+        audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_audience_model_response.GetAudienceModelResponse":
         """<p>Returns information about an audience model</p>
@@ -171,8 +171,8 @@ class AudienceModel:
 
     def delete(
         self,
-        audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         *,
+        audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Specifies an audience model that you want to delete. You can't delete an audience model if there are any configured audience models that depend on the audience model.</p>
@@ -274,9 +274,9 @@ class AsyncAudienceModel:
 
     async def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         training_data_start_time: Optional[datetime.datetime] = None,
         training_data_end_time: Optional[datetime.datetime] = None,
@@ -350,8 +350,8 @@ class AsyncAudienceModel:
 
     async def read(
         self,
-        audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         *,
+        audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_audience_model_response.GetAudienceModelResponse":
         """<p>Returns information about an audience model</p>
@@ -399,8 +399,8 @@ class AsyncAudienceModel:
 
     async def delete(
         self,
-        audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         *,
+        audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Specifies an audience model that you want to delete. You can't delete an audience model if there are any configured audience models that depend on the audience model.</p>

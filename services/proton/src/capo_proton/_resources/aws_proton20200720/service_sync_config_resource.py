@@ -39,12 +39,12 @@ class ServiceSyncConfigResource:
 
     def put(
         self,
+        *,
         service_name: "capo_proton.types.resource_name.ResourceName",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
         file_path: "capo_proton.types.ops_file_path.OpsFilePath",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.create_service_sync_config_output.CreateServiceSyncConfigOutput":
         """<p>Create the Proton Ops configuration file.</p>
@@ -101,8 +101,8 @@ class ServiceSyncConfigResource:
 
     def read(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_sync_config_output.GetServiceSyncConfigOutput":
         """<p>Get detailed information for the service sync configuration.</p>
@@ -150,12 +150,12 @@ class ServiceSyncConfigResource:
 
     def update(
         self,
+        *,
         service_name: "capo_proton.types.resource_name.ResourceName",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
         file_path: "capo_proton.types.ops_file_path.OpsFilePath",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.update_service_sync_config_output.UpdateServiceSyncConfigOutput":
         """<p>Update the Proton Ops config file.</p>
@@ -212,8 +212,8 @@ class ServiceSyncConfigResource:
 
     def delete(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_service_sync_config_output.DeleteServiceSyncConfigOutput":
         """<p>Delete the Proton Ops file.</p>
@@ -267,12 +267,12 @@ class AsyncServiceSyncConfigResource:
 
     async def put(
         self,
+        *,
         service_name: "capo_proton.types.resource_name.ResourceName",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
         file_path: "capo_proton.types.ops_file_path.OpsFilePath",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.create_service_sync_config_output.CreateServiceSyncConfigOutput":
         """<p>Create the Proton Ops configuration file.</p>
@@ -330,8 +330,8 @@ class AsyncServiceSyncConfigResource:
 
     async def read(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_sync_config_output.GetServiceSyncConfigOutput":
         """<p>Get detailed information for the service sync configuration.</p>
@@ -380,12 +380,12 @@ class AsyncServiceSyncConfigResource:
 
     async def update(
         self,
+        *,
         service_name: "capo_proton.types.resource_name.ResourceName",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
         file_path: "capo_proton.types.ops_file_path.OpsFilePath",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.update_service_sync_config_output.UpdateServiceSyncConfigOutput":
         """<p>Update the Proton Ops config file.</p>
@@ -443,8 +443,8 @@ class AsyncServiceSyncConfigResource:
 
     async def delete(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_service_sync_config_output.DeleteServiceSyncConfigOutput":
         """<p>Delete the Proton Ops file.</p>

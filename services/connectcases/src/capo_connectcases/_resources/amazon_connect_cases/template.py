@@ -54,9 +54,9 @@ class Template:
 
     def create(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         name: "capo_connectcases.types.template_name.TemplateName",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         description: Optional[
             "capo_connectcases.types.template_description.TemplateDescription"
@@ -144,9 +144,9 @@ class Template:
 
     def read(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         template_id: "capo_connectcases.types.template_id.TemplateId",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -202,9 +202,9 @@ class Template:
 
     def update(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         template_id: "capo_connectcases.types.template_id.TemplateId",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         name: Optional["capo_connectcases.types.template_name.TemplateName"] = None,
         description: Optional[
@@ -302,9 +302,9 @@ class Template:
 
     def delete(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         template_id: "capo_connectcases.types.template_id.TemplateId",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -361,8 +361,8 @@ class Template:
 
     def list(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -429,9 +429,9 @@ class AsyncTemplate:
 
     async def create(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         name: "capo_connectcases.types.template_name.TemplateName",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         description: Optional[
             "capo_connectcases.types.template_description.TemplateDescription"
@@ -520,9 +520,9 @@ class AsyncTemplate:
 
     async def read(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         template_id: "capo_connectcases.types.template_id.TemplateId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -579,9 +579,9 @@ class AsyncTemplate:
 
     async def update(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         template_id: "capo_connectcases.types.template_id.TemplateId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         name: Optional["capo_connectcases.types.template_name.TemplateName"] = None,
         description: Optional[
@@ -680,9 +680,9 @@ class AsyncTemplate:
 
     async def delete(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         template_id: "capo_connectcases.types.template_id.TemplateId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -740,8 +740,8 @@ class AsyncTemplate:
 
     async def list(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,

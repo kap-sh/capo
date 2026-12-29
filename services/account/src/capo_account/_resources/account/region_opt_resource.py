@@ -38,8 +38,8 @@ class RegionOptResource:
 
     def disable_region(
         self,
-        region_name: "capo_account.types.region_name.RegionName",
         *,
+        region_name: "capo_account.types.region_name.RegionName",
         config_overrides: Optional[AccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -89,8 +89,8 @@ class RegionOptResource:
 
     def enable_region(
         self,
-        region_name: "capo_account.types.region_name.RegionName",
         *,
+        region_name: "capo_account.types.region_name.RegionName",
         config_overrides: Optional[AccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -140,8 +140,8 @@ class RegionOptResource:
 
     def get_region_opt_status(
         self,
-        region_name: "capo_account.types.region_name.RegionName",
         *,
+        region_name: "capo_account.types.region_name.RegionName",
         config_overrides: Optional[AccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> "capo_account.types.get_region_opt_status_response.GetRegionOptStatusResponse":
@@ -259,8 +259,8 @@ class AsyncRegionOptResource:
 
     async def disable_region(
         self,
-        region_name: "capo_account.types.region_name.RegionName",
         *,
+        region_name: "capo_account.types.region_name.RegionName",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -311,8 +311,8 @@ class AsyncRegionOptResource:
 
     async def enable_region(
         self,
-        region_name: "capo_account.types.region_name.RegionName",
         *,
+        region_name: "capo_account.types.region_name.RegionName",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -363,8 +363,8 @@ class AsyncRegionOptResource:
 
     async def get_region_opt_status(
         self,
-        region_name: "capo_account.types.region_name.RegionName",
         *,
+        region_name: "capo_account.types.region_name.RegionName",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> "capo_account.types.get_region_opt_status_response.GetRegionOptStatusResponse":

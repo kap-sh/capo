@@ -50,8 +50,8 @@ class IngestionJobResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        ingestion_job_id: "capo_bedrock_agent.types.id.Id",
         *,
+        ingestion_job_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_ingestion_job_response.GetIngestionJobResponse":
         """<p>Gets information about a data ingestion job. Data sources are ingested into your knowledge base so that Large Language Models (LLMs) can use your data.</p>
@@ -244,8 +244,8 @@ class IngestionJobResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        ingestion_job_id: "capo_bedrock_agent.types.id.Id",
         *,
+        ingestion_job_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
     ) -> (
         "capo_bedrock_agent.types.stop_ingestion_job_response.StopIngestionJobResponse"
@@ -307,8 +307,8 @@ class AsyncIngestionJobResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        ingestion_job_id: "capo_bedrock_agent.types.id.Id",
         *,
+        ingestion_job_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_ingestion_job_response.GetIngestionJobResponse":
         """<p>Gets information about a data ingestion job. Data sources are ingested into your knowledge base so that Large Language Models (LLMs) can use your data.</p>
@@ -504,8 +504,8 @@ class AsyncIngestionJobResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        ingestion_job_id: "capo_bedrock_agent.types.id.Id",
         *,
+        ingestion_job_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> (
         "capo_bedrock_agent.types.stop_ingestion_job_response.StopIngestionJobResponse"

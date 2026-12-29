@@ -58,8 +58,8 @@ class LayerVersion:
 
     def list(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         compatible_architecture: Optional[
             "capo_lambda.types.architecture.Architecture"
@@ -132,12 +132,12 @@ class LayerVersion:
 
     def add_layer_version_permission(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
         statement_id: "capo_lambda.types.statement_id.StatementId",
         action: "capo_lambda.types.layer_permission_allowed_action.LayerPermissionAllowedAction",
         principal: "capo_lambda.types.layer_permission_allowed_principal.LayerPermissionAllowedPrincipal",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         organization_id: Optional[
             "capo_lambda.types.organization_id.OrganizationId"
@@ -211,9 +211,9 @@ class LayerVersion:
 
     def delete_layer_version(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
         """<p>Deletes a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it.</p>
@@ -266,9 +266,9 @@ class LayerVersion:
 
     def get_layer_version(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_layer_version_response.GetLayerVersionResponse":
         """<p>Returns information about a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>, with a link to download the layer archive that's valid for 10 minutes.</p>
@@ -323,8 +323,8 @@ class LayerVersion:
 
     def get_layer_version_by_arn(
         self,
-        arn: "capo_lambda.types.layer_version_arn.LayerVersionArn",
         *,
+        arn: "capo_lambda.types.layer_version_arn.LayerVersionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_layer_version_response.GetLayerVersionResponse":
         """<p>Returns information about a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>, with a link to download the layer archive that's valid for 10 minutes.</p>
@@ -377,9 +377,9 @@ class LayerVersion:
 
     def get_layer_version_policy(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_layer_version_policy_response.GetLayerVersionPolicyResponse":
         """<p>Returns the permission policy for a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. For more information, see <a>AddLayerVersionPermission</a>.</p>
@@ -428,9 +428,9 @@ class LayerVersion:
 
     def publish_layer_version(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         content: "capo_lambda.types.layer_version_content_input.LayerVersionContentInput",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         compatible_architectures: Optional[
@@ -516,10 +516,10 @@ class LayerVersion:
 
     def remove_layer_version_permission(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
         statement_id: "capo_lambda.types.statement_id.StatementId",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         revision_id: Optional["capo_lambda.types.string.String"] = None,
     ) -> None:
@@ -585,8 +585,8 @@ class AsyncLayerVersion:
 
     async def list(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         compatible_architecture: Optional[
             "capo_lambda.types.architecture.Architecture"
@@ -660,12 +660,12 @@ class AsyncLayerVersion:
 
     async def add_layer_version_permission(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
         statement_id: "capo_lambda.types.statement_id.StatementId",
         action: "capo_lambda.types.layer_permission_allowed_action.LayerPermissionAllowedAction",
         principal: "capo_lambda.types.layer_permission_allowed_principal.LayerPermissionAllowedPrincipal",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         organization_id: Optional[
             "capo_lambda.types.organization_id.OrganizationId"
@@ -740,9 +740,9 @@ class AsyncLayerVersion:
 
     async def delete_layer_version(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> None:
         """<p>Deletes a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it.</p>
@@ -796,9 +796,9 @@ class AsyncLayerVersion:
 
     async def get_layer_version(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_layer_version_response.GetLayerVersionResponse":
         """<p>Returns information about a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>, with a link to download the layer archive that's valid for 10 minutes.</p>
@@ -854,8 +854,8 @@ class AsyncLayerVersion:
 
     async def get_layer_version_by_arn(
         self,
-        arn: "capo_lambda.types.layer_version_arn.LayerVersionArn",
         *,
+        arn: "capo_lambda.types.layer_version_arn.LayerVersionArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_layer_version_response.GetLayerVersionResponse":
         """<p>Returns information about a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>, with a link to download the layer archive that's valid for 10 minutes.</p>
@@ -909,9 +909,9 @@ class AsyncLayerVersion:
 
     async def get_layer_version_policy(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_layer_version_policy_response.GetLayerVersionPolicyResponse":
         """<p>Returns the permission policy for a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. For more information, see <a>AddLayerVersionPermission</a>.</p>
@@ -961,9 +961,9 @@ class AsyncLayerVersion:
 
     async def publish_layer_version(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         content: "capo_lambda.types.layer_version_content_input.LayerVersionContentInput",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         compatible_architectures: Optional[
@@ -1050,10 +1050,10 @@ class AsyncLayerVersion:
 
     async def remove_layer_version_permission(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
         statement_id: "capo_lambda.types.statement_id.StatementId",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         revision_id: Optional["capo_lambda.types.string.String"] = None,
     ) -> None:

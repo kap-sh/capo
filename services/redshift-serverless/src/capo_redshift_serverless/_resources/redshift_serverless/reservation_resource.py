@@ -46,9 +46,9 @@ class ReservationResource:
 
     def create_reservation(
         self,
+        *,
         capacity: "capo_redshift_serverless.types.capacity.Capacity",
         offering_id: "capo_redshift_serverless.types.offering_id.OfferingId",
-        *,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_redshift_serverless.types.create_reservation_response.CreateReservationResponse":
@@ -105,8 +105,8 @@ class ReservationResource:
 
     def get_reservation(
         self,
-        reservation_id: "capo_redshift_serverless.types.reservation_id.ReservationId",
         *,
+        reservation_id: "capo_redshift_serverless.types.reservation_id.ReservationId",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> (
         "capo_redshift_serverless.types.get_reservation_response.GetReservationResponse"
@@ -155,8 +155,8 @@ class ReservationResource:
 
     def get_reservation_offering(
         self,
-        offering_id: "capo_redshift_serverless.types.offering_id.OfferingId",
         *,
+        offering_id: "capo_redshift_serverless.types.offering_id.OfferingId",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_reservation_offering_response.GetReservationOfferingResponse":
         """<p>Returns the reservation offering. The offering determines the payment schedule for the reservation.</p>
@@ -314,9 +314,9 @@ class AsyncReservationResource:
 
     async def create_reservation(
         self,
+        *,
         capacity: "capo_redshift_serverless.types.capacity.Capacity",
         offering_id: "capo_redshift_serverless.types.offering_id.OfferingId",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_redshift_serverless.types.create_reservation_response.CreateReservationResponse":
@@ -374,8 +374,8 @@ class AsyncReservationResource:
 
     async def get_reservation(
         self,
-        reservation_id: "capo_redshift_serverless.types.reservation_id.ReservationId",
         *,
+        reservation_id: "capo_redshift_serverless.types.reservation_id.ReservationId",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> (
         "capo_redshift_serverless.types.get_reservation_response.GetReservationResponse"
@@ -425,8 +425,8 @@ class AsyncReservationResource:
 
     async def get_reservation_offering(
         self,
-        offering_id: "capo_redshift_serverless.types.offering_id.OfferingId",
         *,
+        offering_id: "capo_redshift_serverless.types.offering_id.OfferingId",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_reservation_offering_response.GetReservationOfferingResponse":
         """<p>Returns the reservation offering. The offering determines the payment schedule for the reservation.</p>

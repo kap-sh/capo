@@ -59,10 +59,10 @@ class Template:
 
     def create(
         self,
+        *,
         template_name: "capo_network_security_manager.types.template_name.TemplateName",
         associated_rule_list: "capo_network_security_manager.types.rule_reference_list.RuleReferenceList",
         firewall_type: "capo_network_security_manager.types.template_firewall_type.TemplateFirewallType",
-        *,
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -146,8 +146,8 @@ class Template:
 
     def read(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_template_output.GetTemplateOutput":
         """<p>Retrieves the details of the specified template.</p>
@@ -201,10 +201,10 @@ class Template:
 
     def update(
         self,
+        *,
         template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         template_description: Optional[
             "capo_network_security_manager.types.description.Description"
@@ -283,8 +283,8 @@ class Template:
 
     def delete(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified template.</p>
@@ -412,8 +412,8 @@ class Template:
 
     def create_template_snapshot(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -481,8 +481,8 @@ class Template:
 
     def list_template_snapshots(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -553,10 +553,10 @@ class AsyncTemplate:
 
     async def create(
         self,
+        *,
         template_name: "capo_network_security_manager.types.template_name.TemplateName",
         associated_rule_list: "capo_network_security_manager.types.rule_reference_list.RuleReferenceList",
         firewall_type: "capo_network_security_manager.types.template_firewall_type.TemplateFirewallType",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -641,8 +641,8 @@ class AsyncTemplate:
 
     async def read(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_template_output.GetTemplateOutput":
         """<p>Retrieves the details of the specified template.</p>
@@ -697,10 +697,10 @@ class AsyncTemplate:
 
     async def update(
         self,
+        *,
         template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         template_description: Optional[
             "capo_network_security_manager.types.description.Description"
@@ -780,8 +780,8 @@ class AsyncTemplate:
 
     async def delete(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified template.</p>
@@ -911,8 +911,8 @@ class AsyncTemplate:
 
     async def create_template_snapshot(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -981,8 +981,8 @@ class AsyncTemplate:
 
     async def list_template_snapshots(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"

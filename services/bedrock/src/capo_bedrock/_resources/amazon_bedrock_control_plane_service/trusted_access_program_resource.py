@@ -326,8 +326,8 @@ class TrustedAccessProgramResource:
     def put_trusted_access_program_account_enrollment(
         self,
         program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
-        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         *,
+        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_trusted_access_program_account_enrollment_response.PutTrustedAccessProgramAccountEnrollmentResponse":
         """<p>Sets your account's enrollment preference for a trusted access program. Amazon Bedrock identifies the account from your authenticated request. To enable enrollment, your account needs applicable approval and no applicable revocation, including when you repeat an enabled setting. Otherwise, Amazon Bedrock returns <code>ConflictException</code> and preserves the stored setting. With the required permissions, you can set <code>disabled</code> or <code>inherit</code> even if your account is ineligible or its eligibility is revoked.</p>
@@ -380,8 +380,8 @@ class TrustedAccessProgramResource:
     def put_trusted_access_program_organization_enrollment(
         self,
         program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
-        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         *,
+        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_trusted_access_program_organization_enrollment_response.PutTrustedAccessProgramOrganizationEnrollmentResponse":
         """<p>Sets the current organization's enrollment preference for a trusted access program. The organization and payer account are derived from the authenticated context. Every write requires operation permission and management-account or Bedrock-specific delegated-administrator authority. Enabling requires approval and no revocation for the organization, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Account approval alone is insufficient. If you have the required permissions, you can set the enrollment preference to <code>disabled</code> or <code>inherit</code> even if your organization is ineligible or its eligibility is revoked.</p>
@@ -435,8 +435,8 @@ class TrustedAccessProgramResource:
         self,
         program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
         project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
-        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         *,
+        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_trusted_access_program_project_enrollment_response.PutTrustedAccessProgramProjectEnrollmentResponse":
         """<p>Sets a named project's enrollment preference for a trusted access program. The project must be active in this Region and owned by the calling account. Enabling requires applicable project, account, or organization approval and no applicable revocation, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Authorized disable and inherit writes are allowed while ineligible or revoked. Archived projects reject all writes with ValidationException.</p>
@@ -959,8 +959,8 @@ class AsyncTrustedAccessProgramResource:
     async def put_trusted_access_program_account_enrollment(
         self,
         program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
-        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         *,
+        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_trusted_access_program_account_enrollment_response.PutTrustedAccessProgramAccountEnrollmentResponse":
         """<p>Sets your account's enrollment preference for a trusted access program. Amazon Bedrock identifies the account from your authenticated request. To enable enrollment, your account needs applicable approval and no applicable revocation, including when you repeat an enabled setting. Otherwise, Amazon Bedrock returns <code>ConflictException</code> and preserves the stored setting. With the required permissions, you can set <code>disabled</code> or <code>inherit</code> even if your account is ineligible or its eligibility is revoked.</p>
@@ -1014,8 +1014,8 @@ class AsyncTrustedAccessProgramResource:
     async def put_trusted_access_program_organization_enrollment(
         self,
         program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
-        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         *,
+        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_trusted_access_program_organization_enrollment_response.PutTrustedAccessProgramOrganizationEnrollmentResponse":
         """<p>Sets the current organization's enrollment preference for a trusted access program. The organization and payer account are derived from the authenticated context. Every write requires operation permission and management-account or Bedrock-specific delegated-administrator authority. Enabling requires approval and no revocation for the organization, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Account approval alone is insufficient. If you have the required permissions, you can set the enrollment preference to <code>disabled</code> or <code>inherit</code> even if your organization is ineligible or its eligibility is revoked.</p>
@@ -1070,8 +1070,8 @@ class AsyncTrustedAccessProgramResource:
         self,
         program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
         project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
-        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         *,
+        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_trusted_access_program_project_enrollment_response.PutTrustedAccessProgramProjectEnrollmentResponse":
         """<p>Sets a named project's enrollment preference for a trusted access program. The project must be active in this Region and owned by the calling account. Enabling requires applicable project, account, or organization approval and no applicable revocation, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Authorized disable and inherit writes are allowed while ineligible or revoked. Archived projects reject all writes with ValidationException.</p>

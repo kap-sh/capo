@@ -37,8 +37,8 @@ class DeploymentResource:
 
     def read(
         self,
-        id: "capo_proton.types.deployment_id.DeploymentId",
         *,
+        id: "capo_proton.types.deployment_id.DeploymentId",
         config_overrides: Optional[ProtonClientConfig] = None,
         environment_name: Optional[
             "capo_proton.types.resource_name.ResourceName"
@@ -112,8 +112,8 @@ class DeploymentResource:
 
     def delete(
         self,
-        id: "capo_proton.types.deployment_id.DeploymentId",
         *,
+        id: "capo_proton.types.deployment_id.DeploymentId",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_deployment_output.DeleteDeploymentOutput":
         """<p>Delete the deployment.</p>
@@ -249,8 +249,8 @@ class AsyncDeploymentResource:
 
     async def read(
         self,
-        id: "capo_proton.types.deployment_id.DeploymentId",
         *,
+        id: "capo_proton.types.deployment_id.DeploymentId",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         environment_name: Optional[
             "capo_proton.types.resource_name.ResourceName"
@@ -325,8 +325,8 @@ class AsyncDeploymentResource:
 
     async def delete(
         self,
-        id: "capo_proton.types.deployment_id.DeploymentId",
         *,
+        id: "capo_proton.types.deployment_id.DeploymentId",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_deployment_output.DeleteDeploymentOutput":
         """<p>Delete the deployment.</p>

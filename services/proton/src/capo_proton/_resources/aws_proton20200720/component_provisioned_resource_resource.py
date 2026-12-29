@@ -31,8 +31,8 @@ class ComponentProvisionedResourceResource:
 
     def list(
         self,
-        component_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        component_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -91,8 +91,8 @@ class AsyncComponentProvisionedResourceResource:
 
     async def list(
         self,
-        component_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        component_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"

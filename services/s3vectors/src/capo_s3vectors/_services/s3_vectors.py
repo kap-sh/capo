@@ -240,8 +240,8 @@ class S3VectorsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_s3vectors.types.resource_arn.ResourceARN",
         *,
+        resource_arn: "capo_s3vectors.types.resource_arn.ResourceARN",
         config_overrides: Optional[S3VectorsClientConfig] = None,
     ) -> "capo_s3vectors.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists all of the tags applied to a specified Amazon S3 Vectors resource. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to resources. </p> <note> <p>For a list of S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing tags for Amazon S3 resources</a>.</p> </note> <dl> <dt>Permissions</dt> <dd> <p>For vector buckets and vector indexes, you must have the <code>s3vectors:ListTagsForResource</code> permission to use this operation.</p> </dd> </dl>
@@ -291,9 +291,9 @@ class S3VectorsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_s3vectors.types.resource_arn.ResourceARN",
         tags: "capo_s3vectors.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[S3VectorsClientConfig] = None,
     ) -> "capo_s3vectors.types.tag_resource_output.TagResourceOutput":
         """<p>Applies one or more user-defined tags to an Amazon S3 Vectors resource or updates existing tags. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to your resources. You can add up to 50 tags for each resource.</p> <note> <p>For a list of S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing tags for Amazon S3 resources</a>.</p> </note> <dl> <dt>Permissions</dt> <dd> <p>For vector buckets and vector indexes, you must have the <code>s3vectors:TagResource</code> permission to use this operation.</p> </dd> </dl>
@@ -346,9 +346,9 @@ class S3VectorsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_s3vectors.types.resource_arn.ResourceARN",
         tag_keys: "capo_s3vectors.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[S3VectorsClientConfig] = None,
     ) -> "capo_s3vectors.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes the specified user-defined tags from an Amazon S3 Vectors resource. You can pass one or more tag keys. </p> <note> <p>For a list of S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing tags for Amazon S3 resources</a>.</p> </note> <dl> <dt>Permissions</dt> <dd> <p>For vector buckets and vector indexes, you must have the <code>s3vectors:UntagResource</code> permission to use this operation.</p> </dd> </dl>
@@ -401,8 +401,8 @@ class S3VectorsClient:
 
     def create_vector_bucket(
         self,
-        vector_bucket_name: "capo_s3vectors.types.vector_bucket_name.VectorBucketName",
         *,
+        vector_bucket_name: "capo_s3vectors.types.vector_bucket_name.VectorBucketName",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         encryption_configuration: Optional[
             "capo_s3vectors.types.encryption_configuration.EncryptionConfiguration"
@@ -853,8 +853,8 @@ class S3VectorsClient:
 
     def put_vector_bucket_default_index_mode(
         self,
-        default_index_mode: "capo_s3vectors.types.index_mode.IndexMode",
         *,
+        default_index_mode: "capo_s3vectors.types.index_mode.IndexMode",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -916,8 +916,8 @@ class S3VectorsClient:
 
     def put_vector_bucket_logging(
         self,
-        vector_bucket_logging_status: "capo_s3vectors.types.vector_bucket_logging_status.VectorBucketLoggingStatus",
         *,
+        vector_bucket_logging_status: "capo_s3vectors.types.vector_bucket_logging_status.VectorBucketLoggingStatus",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -980,8 +980,8 @@ class S3VectorsClient:
 
     def put_vector_bucket_policy(
         self,
-        policy: "capo_s3vectors.types.vector_bucket_policy.VectorBucketPolicy",
         *,
+        policy: "capo_s3vectors.types.vector_bucket_policy.VectorBucketPolicy",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -1043,11 +1043,11 @@ class S3VectorsClient:
 
     def create_index(
         self,
+        *,
         index_name: "capo_s3vectors.types.index_name.IndexName",
         data_type: "capo_s3vectors.types.data_type.DataType",
         dimension: "capo_s3vectors.types.dimension.Dimension",
         distance_metric: "capo_s3vectors.types.distance_metric.DistanceMetric",
-        *,
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -1368,8 +1368,8 @@ class S3VectorsClient:
 
     def update_index_mode(
         self,
-        index_mode: "capo_s3vectors.types.index_mode.IndexMode",
         *,
+        index_mode: "capo_s3vectors.types.index_mode.IndexMode",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -1507,8 +1507,8 @@ class S3VectorsClient:
 
     def delete_vectors(
         self,
-        keys: "capo_s3vectors.types.delete_vectors_input_list.DeleteVectorsInputList",
         *,
+        keys: "capo_s3vectors.types.delete_vectors_input_list.DeleteVectorsInputList",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -1576,8 +1576,8 @@ class S3VectorsClient:
 
     def get_vectors(
         self,
-        keys: "capo_s3vectors.types.get_vectors_input_list.GetVectorsInputList",
         *,
+        keys: "capo_s3vectors.types.get_vectors_input_list.GetVectorsInputList",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -1790,8 +1790,8 @@ class S3VectorsClient:
 
     def put_vectors(
         self,
-        vectors: "capo_s3vectors.types.put_vectors_input_list.PutVectorsInputList",
         *,
+        vectors: "capo_s3vectors.types.put_vectors_input_list.PutVectorsInputList",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -1860,8 +1860,8 @@ class S3VectorsClient:
 
     def query_vectors(
         self,
-        top_k: "capo_s3vectors.types.top_k.TopK",
         *,
+        top_k: "capo_s3vectors.types.top_k.TopK",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -1973,8 +1973,8 @@ class S3VectorsClient:
 
     def iter_query_vectors(
         self,
-        top_k: "capo_s3vectors.types.top_k.TopK",
         *,
+        top_k: "capo_s3vectors.types.top_k.TopK",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -1997,11 +1997,11 @@ class S3VectorsClient:
         _token = next_token
         while True:
             _response = self.query_vectors(
-                top_k=top_k,
                 config_overrides=config_overrides,
                 vector_bucket_name=vector_bucket_name,
                 index_name=index_name,
                 index_arn=index_arn,
+                top_k=top_k,
                 query_vector=query_vector,
                 filter=filter,
                 query_mode=query_mode,

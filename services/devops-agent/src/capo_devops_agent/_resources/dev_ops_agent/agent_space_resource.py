@@ -64,8 +64,8 @@ class AgentSpaceResource:
 
     def create(
         self,
-        name: "capo_devops_agent.types.agent_space_name.AgentSpaceName",
         *,
+        name: "capo_devops_agent.types.agent_space_name.AgentSpaceName",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         description: Optional["capo_devops_agent.types.description.Description"] = None,
         locale: Optional["capo_devops_agent.types.locale.Locale"] = None,
@@ -173,8 +173,8 @@ class AgentSpaceResource:
 
     def read(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         included_data: Optional[
             "capo_devops_agent.types.included_data.IncludedData"
@@ -242,8 +242,8 @@ class AgentSpaceResource:
 
     def update(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         name: Optional[
             "capo_devops_agent.types.agent_space_name.AgentSpaceName"
@@ -344,8 +344,8 @@ class AgentSpaceResource:
 
     def delete(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.delete_agent_space_output.DeleteAgentSpaceOutput":
         """<p>Deletes an AgentSpace. This operation is idempotent and returns a 204 No Content response on success.</p>
@@ -397,8 +397,8 @@ class AgentSpaceResource:
 
     def disable_operator_app(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         auth_flow: Optional["capo_devops_agent.types.auth_flow.AuthFlow"] = None,
     ) -> None:
@@ -453,10 +453,10 @@ class AgentSpaceResource:
 
     def enable_operator_app(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         auth_flow: "capo_devops_agent.types.auth_flow.AuthFlow",
         operator_app_role_arn: "capo_devops_agent.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         idc_instance_arn: Optional[str] = None,
         issuer_url: Optional[str] = None,
@@ -547,8 +547,8 @@ class AgentSpaceResource:
 
     def get_operator_app(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.get_operator_app_output.GetOperatorAppOutput":
         """<p>Get the full auth configuration of operator including any enabled auth flow</p>
@@ -600,8 +600,8 @@ class AgentSpaceResource:
 
     def update_operator_app_idp_config(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         idp_client_secret: Optional[
             "capo_devops_agent.types.idp_client_secret.IdpClientSecret"
@@ -747,8 +747,8 @@ class AsyncAgentSpaceResource:
 
     async def create(
         self,
-        name: "capo_devops_agent.types.agent_space_name.AgentSpaceName",
         *,
+        name: "capo_devops_agent.types.agent_space_name.AgentSpaceName",
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
         description: Optional["capo_devops_agent.types.description.Description"] = None,
         locale: Optional["capo_devops_agent.types.locale.Locale"] = None,
@@ -857,8 +857,8 @@ class AsyncAgentSpaceResource:
 
     async def read(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
         included_data: Optional[
             "capo_devops_agent.types.included_data.IncludedData"
@@ -927,8 +927,8 @@ class AsyncAgentSpaceResource:
 
     async def update(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
         name: Optional[
             "capo_devops_agent.types.agent_space_name.AgentSpaceName"
@@ -1030,8 +1030,8 @@ class AsyncAgentSpaceResource:
 
     async def delete(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.delete_agent_space_output.DeleteAgentSpaceOutput":
         """<p>Deletes an AgentSpace. This operation is idempotent and returns a 204 No Content response on success.</p>
@@ -1084,8 +1084,8 @@ class AsyncAgentSpaceResource:
 
     async def disable_operator_app(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
         auth_flow: Optional["capo_devops_agent.types.auth_flow.AuthFlow"] = None,
     ) -> None:
@@ -1141,10 +1141,10 @@ class AsyncAgentSpaceResource:
 
     async def enable_operator_app(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         auth_flow: "capo_devops_agent.types.auth_flow.AuthFlow",
         operator_app_role_arn: "capo_devops_agent.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
         idc_instance_arn: Optional[str] = None,
         issuer_url: Optional[str] = None,
@@ -1236,8 +1236,8 @@ class AsyncAgentSpaceResource:
 
     async def get_operator_app(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.get_operator_app_output.GetOperatorAppOutput":
         """<p>Get the full auth configuration of operator including any enabled auth flow</p>
@@ -1290,8 +1290,8 @@ class AsyncAgentSpaceResource:
 
     async def update_operator_app_idp_config(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
         idp_client_secret: Optional[
             "capo_devops_agent.types.idp_client_secret.IdpClientSecret"

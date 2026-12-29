@@ -55,11 +55,11 @@ class IngressPointResource:
 
     def create(
         self,
+        *,
         ingress_point_name: "capo_mailmanager.types.ingress_point_name.IngressPointName",
         type: "capo_mailmanager.types.ingress_point_type.IngressPointType",
         rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
-        *,
         config_overrides: Optional[MailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -170,8 +170,8 @@ class IngressPointResource:
 
     def read(
         self,
-        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         *,
+        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         config_overrides: Optional[MailManagerClientConfig] = None,
         include_trust_store_contents: Optional[
             "capo_mailmanager.types.trust_store_response_option.TrustStoreResponseOption"
@@ -251,8 +251,8 @@ class IngressPointResource:
 
     def update(
         self,
-        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         *,
+        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         config_overrides: Optional[MailManagerClientConfig] = None,
         ingress_point_name: Optional[
             "capo_mailmanager.types.ingress_point_name.IngressPointName"
@@ -365,8 +365,8 @@ class IngressPointResource:
 
     def delete(
         self,
-        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         *,
+        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_ingress_point_response.DeleteIngressPointResponse":
         """<p>Delete an ingress endpoint resource.</p>
@@ -508,11 +508,11 @@ class AsyncIngressPointResource:
 
     async def create(
         self,
+        *,
         ingress_point_name: "capo_mailmanager.types.ingress_point_name.IngressPointName",
         type: "capo_mailmanager.types.ingress_point_type.IngressPointType",
         rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -625,8 +625,8 @@ class AsyncIngressPointResource:
 
     async def read(
         self,
-        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         *,
+        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         include_trust_store_contents: Optional[
             "capo_mailmanager.types.trust_store_response_option.TrustStoreResponseOption"
@@ -708,8 +708,8 @@ class AsyncIngressPointResource:
 
     async def update(
         self,
-        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         *,
+        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         ingress_point_name: Optional[
             "capo_mailmanager.types.ingress_point_name.IngressPointName"
@@ -824,8 +824,8 @@ class AsyncIngressPointResource:
 
     async def delete(
         self,
-        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         *,
+        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_ingress_point_response.DeleteIngressPointResponse":
         """<p>Delete an ingress endpoint resource.</p>

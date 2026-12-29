@@ -54,11 +54,11 @@ class ProgramManagementAccountResource:
 
     def create(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         program: "capo_partnercentral_channel.types.program.Program",
         display_name: "capo_partnercentral_channel.types.program_management_account_display_name.ProgramManagementAccountDisplayName",
         account_id: "capo_partnercentral_channel.types.account_id.AccountId",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_channel.types.client_token.ClientToken"
@@ -139,9 +139,9 @@ class ProgramManagementAccountResource:
 
     def update(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         revision: Optional[
             "capo_partnercentral_channel.types.revision.Revision"
@@ -209,9 +209,9 @@ class ProgramManagementAccountResource:
 
     def delete(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_channel.types.client_token.ClientToken"
@@ -274,8 +274,8 @@ class ProgramManagementAccountResource:
 
     def list(
         self,
-        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         max_results: Optional[int] = None,
         display_names: Optional[
@@ -379,11 +379,11 @@ class AsyncProgramManagementAccountResource:
 
     async def create(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         program: "capo_partnercentral_channel.types.program.Program",
         display_name: "capo_partnercentral_channel.types.program_management_account_display_name.ProgramManagementAccountDisplayName",
         account_id: "capo_partnercentral_channel.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_channel.types.client_token.ClientToken"
@@ -465,9 +465,9 @@ class AsyncProgramManagementAccountResource:
 
     async def update(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         revision: Optional[
             "capo_partnercentral_channel.types.revision.Revision"
@@ -536,9 +536,9 @@ class AsyncProgramManagementAccountResource:
 
     async def delete(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_channel.types.client_token.ClientToken"
@@ -602,8 +602,8 @@ class AsyncProgramManagementAccountResource:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         max_results: Optional[int] = None,
         display_names: Optional[

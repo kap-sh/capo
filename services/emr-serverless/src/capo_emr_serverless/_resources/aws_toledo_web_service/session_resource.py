@@ -54,9 +54,9 @@ class SessionResource:
 
     def create(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         execution_role_arn: "capo_emr_serverless.types.iam_role_arn.IAMRoleArn",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         client_token: Optional[
             "capo_emr_serverless.types.client_token.ClientToken"
@@ -143,9 +143,9 @@ class SessionResource:
 
     def read(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         session_id: "capo_emr_serverless.types.session_id.SessionId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.get_session_response.GetSessionResponse":
         """<p>Displays detailed information about a session.</p>
@@ -203,9 +203,9 @@ class SessionResource:
 
     def delete(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         session_id: "capo_emr_serverless.types.session_id.SessionId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> (
         "capo_emr_serverless.types.terminate_session_response.TerminateSessionResponse"
@@ -255,8 +255,8 @@ class SessionResource:
 
     def list(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         next_token: Optional["capo_emr_serverless.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -324,9 +324,9 @@ class SessionResource:
 
     def get_session_endpoint(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         session_id: "capo_emr_serverless.types.session_id.SessionId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.get_session_endpoint_response.GetSessionEndpointResponse":
         """<p>Returns the session endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a client to the session. Call this operation again when the authentication token expires to obtain a new token.</p>
@@ -389,9 +389,9 @@ class AsyncSessionResource:
 
     async def create(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         execution_role_arn: "capo_emr_serverless.types.iam_role_arn.IAMRoleArn",
-        *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         client_token: Optional[
             "capo_emr_serverless.types.client_token.ClientToken"
@@ -479,9 +479,9 @@ class AsyncSessionResource:
 
     async def read(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         session_id: "capo_emr_serverless.types.session_id.SessionId",
-        *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.get_session_response.GetSessionResponse":
         """<p>Displays detailed information about a session.</p>
@@ -540,9 +540,9 @@ class AsyncSessionResource:
 
     async def delete(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         session_id: "capo_emr_serverless.types.session_id.SessionId",
-        *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
     ) -> (
         "capo_emr_serverless.types.terminate_session_response.TerminateSessionResponse"
@@ -593,8 +593,8 @@ class AsyncSessionResource:
 
     async def list(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         next_token: Optional["capo_emr_serverless.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -663,9 +663,9 @@ class AsyncSessionResource:
 
     async def get_session_endpoint(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         session_id: "capo_emr_serverless.types.session_id.SessionId",
-        *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.get_session_endpoint_response.GetSessionEndpointResponse":
         """<p>Returns the session endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a client to the session. Call this operation again when the authentication token expires to obtain a new token.</p>

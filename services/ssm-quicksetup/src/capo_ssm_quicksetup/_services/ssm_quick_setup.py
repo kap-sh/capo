@@ -183,8 +183,8 @@ class SSMQuickSetupClient:
 
     def create_configuration_manager(
         self,
-        configuration_definitions: "capo_ssm_quicksetup.types.configuration_definitions_input_list.ConfigurationDefinitionsInputList",
         *,
+        configuration_definitions: "capo_ssm_quicksetup.types.configuration_definitions_input_list.ConfigurationDefinitionsInputList",
         config_overrides: Optional[SSMQuickSetupClientConfig] = None,
         name: Optional[str] = None,
         description: Optional[str] = None,
@@ -254,8 +254,8 @@ class SSMQuickSetupClient:
 
     def delete_configuration_manager(
         self,
-        manager_arn: str,
         *,
+        manager_arn: str,
         config_overrides: Optional[SSMQuickSetupClientConfig] = None,
     ) -> None:
         """<p>Deletes a configuration manager.</p>
@@ -302,8 +302,8 @@ class SSMQuickSetupClient:
 
     def get_configuration(
         self,
-        configuration_id: str,
         *,
+        configuration_id: str,
         config_overrides: Optional[SSMQuickSetupClientConfig] = None,
     ) -> "capo_ssm_quicksetup.types.get_configuration_output.GetConfigurationOutput":
         """<p>Returns details about the specified configuration.</p>
@@ -352,8 +352,8 @@ class SSMQuickSetupClient:
 
     def get_configuration_manager(
         self,
-        manager_arn: str,
         *,
+        manager_arn: str,
         config_overrides: Optional[SSMQuickSetupClientConfig] = None,
     ) -> "capo_ssm_quicksetup.types.get_configuration_manager_output.GetConfigurationManagerOutput":
         """<p>Returns a configuration manager.</p>
@@ -670,8 +670,8 @@ class SSMQuickSetupClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[SSMQuickSetupClientConfig] = None,
     ) -> "capo_ssm_quicksetup.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns tags assigned to the resource.</p>
@@ -730,9 +730,9 @@ class SSMQuickSetupClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_ssm_quicksetup.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[SSMQuickSetupClientConfig] = None,
     ) -> None:
         """<p>Assigns key-value pairs of metadata to Amazon Web Services resources.</p>
@@ -789,9 +789,9 @@ class SSMQuickSetupClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_ssm_quicksetup.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[SSMQuickSetupClientConfig] = None,
     ) -> None:
         """<p>Removes tags from the specified resource.</p>
@@ -840,9 +840,9 @@ class SSMQuickSetupClient:
 
     def update_configuration_definition(
         self,
+        *,
         manager_arn: str,
         id: str,
-        *,
         config_overrides: Optional[SSMQuickSetupClientConfig] = None,
         type_version: Optional[str] = None,
         parameters: Optional[
@@ -915,8 +915,8 @@ class SSMQuickSetupClient:
 
     def update_configuration_manager(
         self,
-        manager_arn: str,
         *,
+        manager_arn: str,
         config_overrides: Optional[SSMQuickSetupClientConfig] = None,
         name: Optional[str] = None,
         description: Optional[str] = None,

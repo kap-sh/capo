@@ -42,10 +42,10 @@ class FunctionAlias:
 
     def put(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         name: "capo_lambda.types.alias.Alias",
         function_version: "capo_lambda.types.version_with_latest_published.VersionWithLatestPublished",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         routing_config: Optional[
@@ -114,9 +114,9 @@ class FunctionAlias:
 
     def read(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         name: "capo_lambda.types.alias.Alias",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.alias_configuration.AliasConfiguration":
         """<p>Returns details about a Lambda Event Function <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html">alias</a>.</p>
@@ -171,9 +171,9 @@ class FunctionAlias:
 
     def update(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         name: "capo_lambda.types.alias.Alias",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         function_version: Optional[
             "capo_lambda.types.version_with_latest_published.VersionWithLatestPublished"
@@ -250,9 +250,9 @@ class FunctionAlias:
 
     def delete(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         name: "capo_lambda.types.alias.Alias",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
         """<p>Deletes a Lambda Event Function <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html">alias</a>.</p>
@@ -306,8 +306,8 @@ class FunctionAlias:
 
     def list(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         function_version: Optional[
             "capo_lambda.types.version_with_latest_published.VersionWithLatestPublished"
@@ -379,10 +379,10 @@ class AsyncFunctionAlias:
 
     async def put(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         name: "capo_lambda.types.alias.Alias",
         function_version: "capo_lambda.types.version_with_latest_published.VersionWithLatestPublished",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         routing_config: Optional[
@@ -452,9 +452,9 @@ class AsyncFunctionAlias:
 
     async def read(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         name: "capo_lambda.types.alias.Alias",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.alias_configuration.AliasConfiguration":
         """<p>Returns details about a Lambda Event Function <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html">alias</a>.</p>
@@ -510,9 +510,9 @@ class AsyncFunctionAlias:
 
     async def update(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         name: "capo_lambda.types.alias.Alias",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         function_version: Optional[
             "capo_lambda.types.version_with_latest_published.VersionWithLatestPublished"
@@ -590,9 +590,9 @@ class AsyncFunctionAlias:
 
     async def delete(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         name: "capo_lambda.types.alias.Alias",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> None:
         """<p>Deletes a Lambda Event Function <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html">alias</a>.</p>
@@ -647,8 +647,8 @@ class AsyncFunctionAlias:
 
     async def list(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         function_version: Optional[
             "capo_lambda.types.version_with_latest_published.VersionWithLatestPublished"

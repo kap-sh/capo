@@ -77,8 +77,8 @@ class TrackerResource:
 
     def put(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         kms_key_id: Optional["capo_location.types.kms_key_id.KmsKeyId"] = None,
@@ -173,8 +173,8 @@ class TrackerResource:
 
     def read(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.describe_tracker_response.DescribeTrackerResponse":
         """<p>Retrieves the tracker resource details.</p>
@@ -232,8 +232,8 @@ class TrackerResource:
 
     def update(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         pricing_plan_data_source: Optional[str] = None,
@@ -319,8 +319,8 @@ class TrackerResource:
 
     def delete(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.delete_tracker_response.DeleteTrackerResponse":
         """<p>Deletes a tracker resource from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently. If the tracker resource is in use, you may encounter an error. Make sure that the target resource isn't a dependency for your applications.</p> </note>
@@ -428,9 +428,9 @@ class TrackerResource:
 
     def associate_tracker_consumer(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         consumer_arn: "capo_location.types.arn.Arn",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.associate_tracker_consumer_response.AssociateTrackerConsumerResponse":
         """<p>Creates an association between a geofence collection and a tracker resource. This allows the tracker resource to communicate location data to the linked geofence collection. </p> <p>You can associate up to five geofence collections to each tracker resource.</p> <note> <p>Currently not supported — Cross-account configurations, such as creating associations between a tracker resource in one account and a geofence collection in another account.</p> </note>
@@ -482,9 +482,9 @@ class TrackerResource:
 
     def batch_delete_device_position_history(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_ids: "capo_location.types.device_ids_list.DeviceIdsList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.batch_delete_device_position_history_response.BatchDeleteDevicePositionHistoryResponse":
         """<p>Deletes the position history of one or more devices from a tracker resource.</p>
@@ -534,9 +534,9 @@ class TrackerResource:
 
     def batch_get_device_position(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_ids: "capo_location.types.id_list.IdList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.batch_get_device_position_response.BatchGetDevicePositionResponse":
         """<p>Lists the latest device positions for requested devices.</p>
@@ -598,9 +598,9 @@ class TrackerResource:
 
     def batch_update_device_position(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         updates: "capo_location.types.device_position_update_list.DevicePositionUpdateList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.batch_update_device_position_response.BatchUpdateDevicePositionResponse":
         """<p>Uploads position update data for one or more devices to a tracker resource (up to 10 devices per batch). Amazon Location uses the data when it reports the last known device position and position history. Amazon Location retains location data for 30 days.</p> <note> <p>Position updates are handled based on the <code>PositionFiltering</code> property of the tracker. When <code>PositionFiltering</code> is set to <code>TimeBased</code>, updates are evaluated against linked geofence collections, and location data is stored at a maximum of one position per 30 second interval. If your update frequency is more often than every 30 seconds, only one update per 30 seconds is stored for each unique device ID.</p> <p>When <code>PositionFiltering</code> is set to <code>DistanceBased</code> filtering, location data is stored and evaluated against linked geofence collections only if the device has moved more than 30 m (98.4 ft).</p> <p>When <code>PositionFiltering</code> is set to <code>AccuracyBased</code> filtering, location data is stored and evaluated against linked geofence collections only if the device has moved more than the measured accuracy. For example, if two consecutive updates from a device have a horizontal accuracy of 5 m and 10 m, the second update is neither stored or evaluated if the device has moved less than 15 m. If <code>PositionFiltering</code> is set to <code>AccuracyBased</code> filtering, Amazon Location uses the default value <code>{ "Horizontal": 0}</code> when accuracy is not provided on a <code>DevicePositionUpdate</code>.</p> </note>
@@ -673,9 +673,9 @@ class TrackerResource:
 
     def disassociate_tracker_consumer(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         consumer_arn: "capo_location.types.arn.Arn",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.disassociate_tracker_consumer_response.DisassociateTrackerConsumerResponse":
         """<p>Removes the association between a tracker resource and a geofence collection.</p> <note> <p>Once you unlink a tracker resource from a geofence collection, the tracker positions will no longer be automatically evaluated against geofences.</p> </note>
@@ -725,9 +725,9 @@ class TrackerResource:
 
     def get_device_position(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_id: "capo_location.types.id.Id",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.get_device_position_response.GetDevicePositionResponse":
         """<p>Retrieves a device's most recent position according to its sample time.</p> <note> <p>Device positions are deleted after 30 days.</p> </note>
@@ -787,9 +787,9 @@ class TrackerResource:
 
     def get_device_position_history(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_id: "capo_location.types.id.Id",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         next_token: Optional["capo_location.types.token.Token"] = None,
         start_time_inclusive: Optional[
@@ -880,8 +880,8 @@ class TrackerResource:
 
     def list_device_positions(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_location.types.token.Token"] = None,
@@ -967,8 +967,8 @@ class TrackerResource:
 
     def list_tracker_consumers(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_location.types.token.Token"] = None,
@@ -1024,9 +1024,9 @@ class TrackerResource:
 
     def verify_device_position(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_state: "capo_location.types.device_state.DeviceState",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         distance_unit: Optional[
             "capo_location.types.distance_unit.DistanceUnit"
@@ -1110,8 +1110,8 @@ class AsyncTrackerResource:
 
     async def put(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         kms_key_id: Optional["capo_location.types.kms_key_id.KmsKeyId"] = None,
@@ -1207,8 +1207,8 @@ class AsyncTrackerResource:
 
     async def read(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.describe_tracker_response.DescribeTrackerResponse":
         """<p>Retrieves the tracker resource details.</p>
@@ -1267,8 +1267,8 @@ class AsyncTrackerResource:
 
     async def update(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         pricing_plan_data_source: Optional[str] = None,
@@ -1355,8 +1355,8 @@ class AsyncTrackerResource:
 
     async def delete(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.delete_tracker_response.DeleteTrackerResponse":
         """<p>Deletes a tracker resource from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently. If the tracker resource is in use, you may encounter an error. Make sure that the target resource isn't a dependency for your applications.</p> </note>
@@ -1466,9 +1466,9 @@ class AsyncTrackerResource:
 
     async def associate_tracker_consumer(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         consumer_arn: "capo_location.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.associate_tracker_consumer_response.AssociateTrackerConsumerResponse":
         """<p>Creates an association between a geofence collection and a tracker resource. This allows the tracker resource to communicate location data to the linked geofence collection. </p> <p>You can associate up to five geofence collections to each tracker resource.</p> <note> <p>Currently not supported — Cross-account configurations, such as creating associations between a tracker resource in one account and a geofence collection in another account.</p> </note>
@@ -1521,9 +1521,9 @@ class AsyncTrackerResource:
 
     async def batch_delete_device_position_history(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_ids: "capo_location.types.device_ids_list.DeviceIdsList",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.batch_delete_device_position_history_response.BatchDeleteDevicePositionHistoryResponse":
         """<p>Deletes the position history of one or more devices from a tracker resource.</p>
@@ -1574,9 +1574,9 @@ class AsyncTrackerResource:
 
     async def batch_get_device_position(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_ids: "capo_location.types.id_list.IdList",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.batch_get_device_position_response.BatchGetDevicePositionResponse":
         """<p>Lists the latest device positions for requested devices.</p>
@@ -1639,9 +1639,9 @@ class AsyncTrackerResource:
 
     async def batch_update_device_position(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         updates: "capo_location.types.device_position_update_list.DevicePositionUpdateList",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.batch_update_device_position_response.BatchUpdateDevicePositionResponse":
         """<p>Uploads position update data for one or more devices to a tracker resource (up to 10 devices per batch). Amazon Location uses the data when it reports the last known device position and position history. Amazon Location retains location data for 30 days.</p> <note> <p>Position updates are handled based on the <code>PositionFiltering</code> property of the tracker. When <code>PositionFiltering</code> is set to <code>TimeBased</code>, updates are evaluated against linked geofence collections, and location data is stored at a maximum of one position per 30 second interval. If your update frequency is more often than every 30 seconds, only one update per 30 seconds is stored for each unique device ID.</p> <p>When <code>PositionFiltering</code> is set to <code>DistanceBased</code> filtering, location data is stored and evaluated against linked geofence collections only if the device has moved more than 30 m (98.4 ft).</p> <p>When <code>PositionFiltering</code> is set to <code>AccuracyBased</code> filtering, location data is stored and evaluated against linked geofence collections only if the device has moved more than the measured accuracy. For example, if two consecutive updates from a device have a horizontal accuracy of 5 m and 10 m, the second update is neither stored or evaluated if the device has moved less than 15 m. If <code>PositionFiltering</code> is set to <code>AccuracyBased</code> filtering, Amazon Location uses the default value <code>{ "Horizontal": 0}</code> when accuracy is not provided on a <code>DevicePositionUpdate</code>.</p> </note>
@@ -1715,9 +1715,9 @@ class AsyncTrackerResource:
 
     async def disassociate_tracker_consumer(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         consumer_arn: "capo_location.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.disassociate_tracker_consumer_response.DisassociateTrackerConsumerResponse":
         """<p>Removes the association between a tracker resource and a geofence collection.</p> <note> <p>Once you unlink a tracker resource from a geofence collection, the tracker positions will no longer be automatically evaluated against geofences.</p> </note>
@@ -1768,9 +1768,9 @@ class AsyncTrackerResource:
 
     async def get_device_position(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_id: "capo_location.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.get_device_position_response.GetDevicePositionResponse":
         """<p>Retrieves a device's most recent position according to its sample time.</p> <note> <p>Device positions are deleted after 30 days.</p> </note>
@@ -1831,9 +1831,9 @@ class AsyncTrackerResource:
 
     async def get_device_position_history(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_id: "capo_location.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         next_token: Optional["capo_location.types.token.Token"] = None,
         start_time_inclusive: Optional[
@@ -1925,8 +1925,8 @@ class AsyncTrackerResource:
 
     async def list_device_positions(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_location.types.token.Token"] = None,
@@ -2013,8 +2013,8 @@ class AsyncTrackerResource:
 
     async def list_tracker_consumers(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_location.types.token.Token"] = None,
@@ -2071,9 +2071,9 @@ class AsyncTrackerResource:
 
     async def verify_device_position(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_state: "capo_location.types.device_state.DeviceState",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         distance_unit: Optional[
             "capo_location.types.distance_unit.DistanceUnit"

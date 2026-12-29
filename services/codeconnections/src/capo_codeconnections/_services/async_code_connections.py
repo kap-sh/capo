@@ -243,8 +243,8 @@ class AsyncCodeConnectionsClient:
 
     async def create_connection(
         self,
-        connection_name: "capo_codeconnections.types.connection_name.ConnectionName",
         *,
+        connection_name: "capo_codeconnections.types.connection_name.ConnectionName",
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
         provider_type: Optional[
             "capo_codeconnections.types.provider_type.ProviderType"
@@ -323,10 +323,10 @@ class AsyncCodeConnectionsClient:
 
     async def create_host(
         self,
+        *,
         name: "capo_codeconnections.types.host_name.HostName",
         provider_type: "capo_codeconnections.types.provider_type.ProviderType",
         provider_endpoint: "capo_codeconnections.types.url.Url",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
         vpc_configuration: Optional[
             "capo_codeconnections.types.vpc_configuration.VpcConfiguration"
@@ -397,10 +397,10 @@ class AsyncCodeConnectionsClient:
 
     async def create_repository_link(
         self,
+        *,
         connection_arn: "capo_codeconnections.types.connection_arn.ConnectionArn",
         owner_id: "capo_codeconnections.types.owner_id.OwnerId",
         repository_name: "capo_codeconnections.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
         encryption_key_arn: Optional[
             "capo_codeconnections.types.kms_key_arn.KmsKeyArn"
@@ -478,13 +478,13 @@ class AsyncCodeConnectionsClient:
 
     async def create_sync_configuration(
         self,
+        *,
         branch: "capo_codeconnections.types.branch_name.BranchName",
         config_file: "capo_codeconnections.types.deployment_file_path.DeploymentFilePath",
         repository_link_id: "capo_codeconnections.types.repository_link_id.RepositoryLinkId",
         resource_name: "capo_codeconnections.types.resource_name.ResourceName",
         role_arn: "capo_codeconnections.types.iam_role_arn.IamRoleArn",
         sync_type: "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
         publish_deployment_status: Optional[
             "capo_codeconnections.types.publish_deployment_status.PublishDeploymentStatus"
@@ -576,8 +576,8 @@ class AsyncCodeConnectionsClient:
 
     async def delete_connection(
         self,
-        connection_arn: "capo_codeconnections.types.connection_arn.ConnectionArn",
         *,
+        connection_arn: "capo_codeconnections.types.connection_arn.ConnectionArn",
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.delete_connection_output.DeleteConnectionOutput":
         """<p>The connection to be deleted.</p>
@@ -634,8 +634,8 @@ class AsyncCodeConnectionsClient:
 
     async def delete_host(
         self,
-        host_arn: "capo_codeconnections.types.host_arn.HostArn",
         *,
+        host_arn: "capo_codeconnections.types.host_arn.HostArn",
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.delete_host_output.DeleteHostOutput":
         """<p>The host to be deleted. Before you delete a host, all connections associated to the host must be deleted.</p> <note> <p>A host cannot be deleted if it is in the VPC_CONFIG_INITIALIZING or VPC_CONFIG_DELETING state.</p> </note>
@@ -693,8 +693,8 @@ class AsyncCodeConnectionsClient:
 
     async def delete_repository_link(
         self,
-        repository_link_id: "capo_codeconnections.types.repository_link_id.RepositoryLinkId",
         *,
+        repository_link_id: "capo_codeconnections.types.repository_link_id.RepositoryLinkId",
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.delete_repository_link_output.DeleteRepositoryLinkOutput":
         """<p>Deletes the association between your connection and a specified external Git repository.</p>
@@ -758,9 +758,9 @@ class AsyncCodeConnectionsClient:
 
     async def delete_sync_configuration(
         self,
+        *,
         sync_type: "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
         resource_name: "capo_codeconnections.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.delete_sync_configuration_output.DeleteSyncConfigurationOutput":
         """<p>Deletes the sync configuration for a specified repository and connection.</p>
@@ -824,8 +824,8 @@ class AsyncCodeConnectionsClient:
 
     async def get_connection(
         self,
-        connection_arn: "capo_codeconnections.types.connection_arn.ConnectionArn",
         *,
+        connection_arn: "capo_codeconnections.types.connection_arn.ConnectionArn",
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.get_connection_output.GetConnectionOutput":
         """<p>Returns the connection ARN and details such as status, owner, and provider type.</p>
@@ -883,8 +883,8 @@ class AsyncCodeConnectionsClient:
 
     async def get_host(
         self,
-        host_arn: "capo_codeconnections.types.host_arn.HostArn",
         *,
+        host_arn: "capo_codeconnections.types.host_arn.HostArn",
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.get_host_output.GetHostOutput":
         """<p>Returns the host ARN and details such as status, provider type, endpoint, and, if applicable, the VPC configuration.</p>
@@ -942,8 +942,8 @@ class AsyncCodeConnectionsClient:
 
     async def get_repository_link(
         self,
-        repository_link_id: "capo_codeconnections.types.repository_link_id.RepositoryLinkId",
         *,
+        repository_link_id: "capo_codeconnections.types.repository_link_id.RepositoryLinkId",
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> (
         "capo_codeconnections.types.get_repository_link_output.GetRepositoryLinkOutput"
@@ -1007,10 +1007,10 @@ class AsyncCodeConnectionsClient:
 
     async def get_repository_sync_status(
         self,
+        *,
         branch: "capo_codeconnections.types.branch_name.BranchName",
         repository_link_id: "capo_codeconnections.types.repository_link_id.RepositoryLinkId",
         sync_type: "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.get_repository_sync_status_output.GetRepositorySyncStatusOutput":
         """<p>Returns details about the sync status for a repository. A repository sync uses Git sync to push and pull changes from your remote repository.</p>
@@ -1075,9 +1075,9 @@ class AsyncCodeConnectionsClient:
 
     async def get_resource_sync_status(
         self,
+        *,
         resource_name: "capo_codeconnections.types.resource_name.ResourceName",
         sync_type: "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.get_resource_sync_status_output.GetResourceSyncStatusOutput":
         """<p>Returns the status of the sync with the Git repository for a specific Amazon Web Services resource.</p>
@@ -1140,9 +1140,9 @@ class AsyncCodeConnectionsClient:
 
     async def get_sync_blocker_summary(
         self,
+        *,
         sync_type: "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
         resource_name: "capo_codeconnections.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.get_sync_blocker_summary_output.GetSyncBlockerSummaryOutput":
         """<p>Returns a list of the most recent sync blockers.</p>
@@ -1205,9 +1205,9 @@ class AsyncCodeConnectionsClient:
 
     async def get_sync_configuration(
         self,
+        *,
         sync_type: "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
         resource_name: "capo_codeconnections.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.get_sync_configuration_output.GetSyncConfigurationOutput":
         """<p>Returns details about a sync configuration, including the sync type and resource name. A sync configuration allows the configuration to sync (push and pull) changes from the remote repository for a specified branch in a Git repository.</p>
@@ -1552,9 +1552,9 @@ class AsyncCodeConnectionsClient:
 
     async def list_repository_sync_definitions(
         self,
+        *,
         repository_link_id: "capo_codeconnections.types.repository_link_id.RepositoryLinkId",
         sync_type: "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.list_repository_sync_definitions_output.ListRepositorySyncDefinitionsOutput":
         """<p>Lists the repository sync definitions for repository links in your account.</p>
@@ -1617,9 +1617,9 @@ class AsyncCodeConnectionsClient:
 
     async def list_sync_configurations(
         self,
+        *,
         repository_link_id: "capo_codeconnections.types.repository_link_id.RepositoryLinkId",
         sync_type: "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
         max_results: Optional[
             "capo_codeconnections.types.max_results.MaxResults"
@@ -1694,9 +1694,9 @@ class AsyncCodeConnectionsClient:
 
     async def iter_list_sync_configurations(
         self,
+        *,
         repository_link_id: "capo_codeconnections.types.repository_link_id.RepositoryLinkId",
         sync_type: "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
         max_results: Optional[
             "capo_codeconnections.types.max_results.MaxResults"
@@ -1708,11 +1708,11 @@ class AsyncCodeConnectionsClient:
         _token = next_token
         while True:
             _response = await self.list_sync_configurations(
-                repository_link_id=repository_link_id,
-                sync_type=sync_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                repository_link_id=repository_link_id,
+                sync_type=sync_type,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -1722,8 +1722,8 @@ class AsyncCodeConnectionsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_codeconnections.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_codeconnections.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Gets the set of key-value pairs (metadata) that are used to manage the resource.</p>
@@ -1780,9 +1780,9 @@ class AsyncCodeConnectionsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_codeconnections.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_codeconnections.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.tag_resource_output.TagResourceOutput":
         """<p>Adds to or modifies the tags of the given resource. Tags are metadata that can be used to manage a resource.</p>
@@ -1842,9 +1842,9 @@ class AsyncCodeConnectionsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_codeconnections.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_codeconnections.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> "capo_codeconnections.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes tags from an Amazon Web Services resource.</p>
@@ -1903,8 +1903,8 @@ class AsyncCodeConnectionsClient:
 
     async def update_host(
         self,
-        host_arn: "capo_codeconnections.types.host_arn.HostArn",
         *,
+        host_arn: "capo_codeconnections.types.host_arn.HostArn",
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
         provider_endpoint: Optional["capo_codeconnections.types.url.Url"] = None,
         vpc_configuration: Optional[
@@ -1974,8 +1974,8 @@ class AsyncCodeConnectionsClient:
 
     async def update_repository_link(
         self,
-        repository_link_id: "capo_codeconnections.types.repository_link_id.RepositoryLinkId",
         *,
+        repository_link_id: "capo_codeconnections.types.repository_link_id.RepositoryLinkId",
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
         connection_arn: Optional[
             "capo_codeconnections.types.connection_arn.ConnectionArn"
@@ -2050,11 +2050,11 @@ class AsyncCodeConnectionsClient:
 
     async def update_sync_blocker(
         self,
+        *,
         id: "capo_codeconnections.types.id.Id",
         sync_type: "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
         resource_name: "capo_codeconnections.types.resource_name.ResourceName",
         resolved_reason: "capo_codeconnections.types.resolved_reason.ResolvedReason",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
     ) -> (
         "capo_codeconnections.types.update_sync_blocker_output.UpdateSyncBlockerOutput"
@@ -2125,9 +2125,9 @@ class AsyncCodeConnectionsClient:
 
     async def update_sync_configuration(
         self,
+        *,
         resource_name: "capo_codeconnections.types.resource_name.ResourceName",
         sync_type: "capo_codeconnections.types.sync_configuration_type.SyncConfigurationType",
-        *,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
         branch: Optional["capo_codeconnections.types.branch_name.BranchName"] = None,
         config_file: Optional[

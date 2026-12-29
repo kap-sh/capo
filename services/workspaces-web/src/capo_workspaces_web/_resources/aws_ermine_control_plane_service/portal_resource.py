@@ -198,8 +198,8 @@ class PortalResource:
 
     def read(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_portal_response.GetPortalResponse":
         """<p>Gets the web portal.</p>
@@ -257,8 +257,8 @@ class PortalResource:
 
     def update(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         display_name: Optional[
             "capo_workspaces_web.types.display_name.DisplayName"
@@ -359,8 +359,8 @@ class PortalResource:
 
     def delete(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_portal_response.DeletePortalResponse":
         """<p>Deletes a web portal.</p>
@@ -474,9 +474,9 @@ class PortalResource:
 
     def associate_browser_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_browser_settings_response.AssociateBrowserSettingsResponse":
         """<p>Associates a browser settings resource with a web portal.</p>
@@ -527,9 +527,9 @@ class PortalResource:
 
     def associate_data_protection_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_data_protection_settings_response.AssociateDataProtectionSettingsResponse":
         """<p>Associates a data protection settings resource with a web portal.</p>
@@ -580,9 +580,9 @@ class PortalResource:
 
     def associate_ip_access_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_ip_access_settings_response.AssociateIpAccessSettingsResponse":
         """<p>Associates an IP access settings resource with a web portal.</p>
@@ -633,9 +633,9 @@ class PortalResource:
 
     def associate_network_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         network_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_network_settings_response.AssociateNetworkSettingsResponse":
         """<p>Associates a network settings resource with a web portal.</p>
@@ -686,9 +686,9 @@ class PortalResource:
 
     def associate_session_logger(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         session_logger_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_session_logger_response.AssociateSessionLoggerResponse":
         """<p>Associates a session logger with a portal.</p>
@@ -745,9 +745,9 @@ class PortalResource:
 
     def associate_trust_store(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         trust_store_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_trust_store_response.AssociateTrustStoreResponse":
         """<p>Associates a trust store with a web portal.</p>
@@ -798,9 +798,9 @@ class PortalResource:
 
     def associate_user_access_logging_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_user_access_logging_settings_response.AssociateUserAccessLoggingSettingsResponse":
         """<p>Associates a user access logging settings resource with a web portal.</p>
@@ -851,9 +851,9 @@ class PortalResource:
 
     def associate_user_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         user_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_user_settings_response.AssociateUserSettingsResponse":
         """<p>Associates a user settings resource with a web portal.</p>
@@ -904,8 +904,8 @@ class PortalResource:
 
     def disassociate_browser_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_browser_settings_response.DisassociateBrowserSettingsResponse":
         """<p>Disassociates browser settings from a web portal.</p>
@@ -954,8 +954,8 @@ class PortalResource:
 
     def disassociate_data_protection_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_data_protection_settings_response.DisassociateDataProtectionSettingsResponse":
         """<p>Disassociates data protection settings from a web portal.</p>
@@ -1004,8 +1004,8 @@ class PortalResource:
 
     def disassociate_ip_access_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_ip_access_settings_response.DisassociateIpAccessSettingsResponse":
         """<p>Disassociates IP access settings from a web portal.</p>
@@ -1054,8 +1054,8 @@ class PortalResource:
 
     def disassociate_network_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_network_settings_response.DisassociateNetworkSettingsResponse":
         """<p>Disassociates network settings from a web portal.</p>
@@ -1104,8 +1104,8 @@ class PortalResource:
 
     def disassociate_session_logger(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_session_logger_response.DisassociateSessionLoggerResponse":
         """<p>Disassociates a session logger from a portal.</p>
@@ -1159,8 +1159,8 @@ class PortalResource:
 
     def disassociate_trust_store(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_trust_store_response.DisassociateTrustStoreResponse":
         """<p>Disassociates a trust store from a web portal.</p>
@@ -1209,8 +1209,8 @@ class PortalResource:
 
     def disassociate_user_access_logging_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_user_access_logging_settings_response.DisassociateUserAccessLoggingSettingsResponse":
         """<p>Disassociates user access logging settings from a web portal.</p>
@@ -1259,8 +1259,8 @@ class PortalResource:
 
     def disassociate_user_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_user_settings_response.DisassociateUserSettingsResponse":
         """<p>Disassociates user settings from a web portal.</p>
@@ -1309,8 +1309,8 @@ class PortalResource:
 
     def get_portal_service_provider_metadata(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_portal_service_provider_metadata_response.GetPortalServiceProviderMetadataResponse":
         """<p>Gets the service provider metadata.</p>
@@ -1474,8 +1474,8 @@ class AsyncPortalResource:
 
     async def read(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_portal_response.GetPortalResponse":
         """<p>Gets the web portal.</p>
@@ -1534,8 +1534,8 @@ class AsyncPortalResource:
 
     async def update(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         display_name: Optional[
             "capo_workspaces_web.types.display_name.DisplayName"
@@ -1637,8 +1637,8 @@ class AsyncPortalResource:
 
     async def delete(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_portal_response.DeletePortalResponse":
         """<p>Deletes a web portal.</p>
@@ -1754,9 +1754,9 @@ class AsyncPortalResource:
 
     async def associate_browser_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_browser_settings_response.AssociateBrowserSettingsResponse":
         """<p>Associates a browser settings resource with a web portal.</p>
@@ -1808,9 +1808,9 @@ class AsyncPortalResource:
 
     async def associate_data_protection_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_data_protection_settings_response.AssociateDataProtectionSettingsResponse":
         """<p>Associates a data protection settings resource with a web portal.</p>
@@ -1862,9 +1862,9 @@ class AsyncPortalResource:
 
     async def associate_ip_access_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_ip_access_settings_response.AssociateIpAccessSettingsResponse":
         """<p>Associates an IP access settings resource with a web portal.</p>
@@ -1916,9 +1916,9 @@ class AsyncPortalResource:
 
     async def associate_network_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         network_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_network_settings_response.AssociateNetworkSettingsResponse":
         """<p>Associates a network settings resource with a web portal.</p>
@@ -1970,9 +1970,9 @@ class AsyncPortalResource:
 
     async def associate_session_logger(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         session_logger_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_session_logger_response.AssociateSessionLoggerResponse":
         """<p>Associates a session logger with a portal.</p>
@@ -2030,9 +2030,9 @@ class AsyncPortalResource:
 
     async def associate_trust_store(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         trust_store_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_trust_store_response.AssociateTrustStoreResponse":
         """<p>Associates a trust store with a web portal.</p>
@@ -2084,9 +2084,9 @@ class AsyncPortalResource:
 
     async def associate_user_access_logging_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_user_access_logging_settings_response.AssociateUserAccessLoggingSettingsResponse":
         """<p>Associates a user access logging settings resource with a web portal.</p>
@@ -2138,9 +2138,9 @@ class AsyncPortalResource:
 
     async def associate_user_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         user_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_user_settings_response.AssociateUserSettingsResponse":
         """<p>Associates a user settings resource with a web portal.</p>
@@ -2192,8 +2192,8 @@ class AsyncPortalResource:
 
     async def disassociate_browser_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_browser_settings_response.DisassociateBrowserSettingsResponse":
         """<p>Disassociates browser settings from a web portal.</p>
@@ -2243,8 +2243,8 @@ class AsyncPortalResource:
 
     async def disassociate_data_protection_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_data_protection_settings_response.DisassociateDataProtectionSettingsResponse":
         """<p>Disassociates data protection settings from a web portal.</p>
@@ -2294,8 +2294,8 @@ class AsyncPortalResource:
 
     async def disassociate_ip_access_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_ip_access_settings_response.DisassociateIpAccessSettingsResponse":
         """<p>Disassociates IP access settings from a web portal.</p>
@@ -2345,8 +2345,8 @@ class AsyncPortalResource:
 
     async def disassociate_network_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_network_settings_response.DisassociateNetworkSettingsResponse":
         """<p>Disassociates network settings from a web portal.</p>
@@ -2396,8 +2396,8 @@ class AsyncPortalResource:
 
     async def disassociate_session_logger(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_session_logger_response.DisassociateSessionLoggerResponse":
         """<p>Disassociates a session logger from a portal.</p>
@@ -2452,8 +2452,8 @@ class AsyncPortalResource:
 
     async def disassociate_trust_store(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_trust_store_response.DisassociateTrustStoreResponse":
         """<p>Disassociates a trust store from a web portal.</p>
@@ -2503,8 +2503,8 @@ class AsyncPortalResource:
 
     async def disassociate_user_access_logging_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_user_access_logging_settings_response.DisassociateUserAccessLoggingSettingsResponse":
         """<p>Disassociates user access logging settings from a web portal.</p>
@@ -2554,8 +2554,8 @@ class AsyncPortalResource:
 
     async def disassociate_user_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_user_settings_response.DisassociateUserSettingsResponse":
         """<p>Disassociates user settings from a web portal.</p>
@@ -2605,8 +2605,8 @@ class AsyncPortalResource:
 
     async def get_portal_service_provider_metadata(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_portal_service_provider_metadata_response.GetPortalServiceProviderMetadataResponse":
         """<p>Gets the service provider metadata.</p>

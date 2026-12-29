@@ -37,8 +37,8 @@ class Session:
 
     def read(
         self,
-        session_arn: "capo_mpa.types.session_arn.SessionArn",
         *,
+        session_arn: "capo_mpa.types.session_arn.SessionArn",
         config_overrides: Optional[MPAClientConfig] = None,
     ) -> "capo_mpa.types.get_session_response.GetSessionResponse":
         """<p>Returns details for an approval session. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -94,8 +94,8 @@ class Session:
 
     def update(
         self,
-        session_arn: "capo_mpa.types.session_arn.SessionArn",
         *,
+        session_arn: "capo_mpa.types.session_arn.SessionArn",
         config_overrides: Optional[MPAClientConfig] = None,
     ) -> "capo_mpa.types.cancel_session_response.CancelSessionResponse":
         """<p>Cancels an approval session. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -144,8 +144,8 @@ class Session:
 
     def list(
         self,
-        approval_team_arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        approval_team_arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[MPAClientConfig] = None,
         max_results: Optional["capo_mpa.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mpa.types.token.Token"] = None,
@@ -218,8 +218,8 @@ class AsyncSession:
 
     async def read(
         self,
-        session_arn: "capo_mpa.types.session_arn.SessionArn",
         *,
+        session_arn: "capo_mpa.types.session_arn.SessionArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.get_session_response.GetSessionResponse":
         """<p>Returns details for an approval session. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -276,8 +276,8 @@ class AsyncSession:
 
     async def update(
         self,
-        session_arn: "capo_mpa.types.session_arn.SessionArn",
         *,
+        session_arn: "capo_mpa.types.session_arn.SessionArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.cancel_session_response.CancelSessionResponse":
         """<p>Cancels an approval session. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -327,8 +327,8 @@ class AsyncSession:
 
     async def list(
         self,
-        approval_team_arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        approval_team_arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         max_results: Optional["capo_mpa.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mpa.types.token.Token"] = None,

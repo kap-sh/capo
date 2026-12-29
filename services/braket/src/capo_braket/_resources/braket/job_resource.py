@@ -53,13 +53,13 @@ class JobResource:
 
     def create(
         self,
+        *,
         algorithm_specification: "capo_braket.types.algorithm_specification.AlgorithmSpecification",
         output_data_config: "capo_braket.types.job_output_data_config.JobOutputDataConfig",
         job_name: str,
         role_arn: "capo_braket.types.role_arn.RoleArn",
         instance_config: "capo_braket.types.instance_config.InstanceConfig",
         device_config: "capo_braket.types.device_config.DeviceConfig",
-        *,
         config_overrides: Optional[BraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
         input_data_config: Optional[
@@ -157,8 +157,8 @@ class JobResource:
 
     def read(
         self,
-        job_arn: "capo_braket.types.job_arn.JobArn",
         *,
+        job_arn: "capo_braket.types.job_arn.JobArn",
         config_overrides: Optional[BraketClientConfig] = None,
         additional_attribute_names: Optional[
             "capo_braket.types.hybrid_job_additional_attribute_names_list.HybridJobAdditionalAttributeNamesList"
@@ -206,8 +206,8 @@ class JobResource:
 
     def update(
         self,
-        job_arn: "capo_braket.types.job_arn.JobArn",
         *,
+        job_arn: "capo_braket.types.job_arn.JobArn",
         config_overrides: Optional[BraketClientConfig] = None,
     ) -> "capo_braket.types.cancel_job_response.CancelJobResponse":
         """<p>Cancels an Amazon Braket hybrid job.</p>
@@ -256,8 +256,8 @@ class JobResource:
 
     def search_jobs(
         self,
-        filters: "capo_braket.types.search_jobs_filter_list.SearchJobsFilterList",
         *,
+        filters: "capo_braket.types.search_jobs_filter_list.SearchJobsFilterList",
         config_overrides: Optional[BraketClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -317,13 +317,13 @@ class AsyncJobResource:
 
     async def create(
         self,
+        *,
         algorithm_specification: "capo_braket.types.algorithm_specification.AlgorithmSpecification",
         output_data_config: "capo_braket.types.job_output_data_config.JobOutputDataConfig",
         job_name: str,
         role_arn: "capo_braket.types.role_arn.RoleArn",
         instance_config: "capo_braket.types.instance_config.InstanceConfig",
         device_config: "capo_braket.types.device_config.DeviceConfig",
-        *,
         config_overrides: Optional[AsyncBraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
         input_data_config: Optional[
@@ -422,8 +422,8 @@ class AsyncJobResource:
 
     async def read(
         self,
-        job_arn: "capo_braket.types.job_arn.JobArn",
         *,
+        job_arn: "capo_braket.types.job_arn.JobArn",
         config_overrides: Optional[AsyncBraketClientConfig] = None,
         additional_attribute_names: Optional[
             "capo_braket.types.hybrid_job_additional_attribute_names_list.HybridJobAdditionalAttributeNamesList"
@@ -476,8 +476,8 @@ class AsyncJobResource:
 
     async def update(
         self,
-        job_arn: "capo_braket.types.job_arn.JobArn",
         *,
+        job_arn: "capo_braket.types.job_arn.JobArn",
         config_overrides: Optional[AsyncBraketClientConfig] = None,
     ) -> "capo_braket.types.cancel_job_response.CancelJobResponse":
         """<p>Cancels an Amazon Braket hybrid job.</p>
@@ -527,8 +527,8 @@ class AsyncJobResource:
 
     async def search_jobs(
         self,
-        filters: "capo_braket.types.search_jobs_filter_list.SearchJobsFilterList",
         *,
+        filters: "capo_braket.types.search_jobs_filter_list.SearchJobsFilterList",
         config_overrides: Optional[AsyncBraketClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,

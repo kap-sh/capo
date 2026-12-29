@@ -258,8 +258,8 @@ class ServiceDiscoveryClient:
 
     def create_http_namespace(
         self,
-        name: "capo_servicediscovery.types.namespace_name_http.NamespaceNameHttp",
         *,
+        name: "capo_servicediscovery.types.namespace_name_http.NamespaceNameHttp",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         creator_request_id: Optional[
             "capo_servicediscovery.types.resource_id.ResourceId"
@@ -341,9 +341,9 @@ class ServiceDiscoveryClient:
 
     def create_private_dns_namespace(
         self,
+        *,
         name: "capo_servicediscovery.types.namespace_name_private.NamespaceNamePrivate",
         vpc: "capo_servicediscovery.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         creator_request_id: Optional[
             "capo_servicediscovery.types.resource_id.ResourceId"
@@ -433,8 +433,8 @@ class ServiceDiscoveryClient:
 
     def create_public_dns_namespace(
         self,
-        name: "capo_servicediscovery.types.namespace_name_public.NamespaceNamePublic",
         *,
+        name: "capo_servicediscovery.types.namespace_name_public.NamespaceNamePublic",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         creator_request_id: Optional[
             "capo_servicediscovery.types.resource_id.ResourceId"
@@ -522,8 +522,8 @@ class ServiceDiscoveryClient:
 
     def create_service(
         self,
-        name: "capo_servicediscovery.types.service_name.ServiceName",
         *,
+        name: "capo_servicediscovery.types.service_name.ServiceName",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         namespace_id: Optional["capo_servicediscovery.types.arn.Arn"] = None,
         creator_request_id: Optional[
@@ -635,8 +635,8 @@ class ServiceDiscoveryClient:
 
     def delete_namespace(
         self,
-        id: "capo_servicediscovery.types.arn.Arn",
         *,
+        id: "capo_servicediscovery.types.arn.Arn",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> (
         "capo_servicediscovery.types.delete_namespace_response.DeleteNamespaceResponse"
@@ -706,8 +706,8 @@ class ServiceDiscoveryClient:
 
     def delete_service(
         self,
-        id: "capo_servicediscovery.types.arn.Arn",
         *,
+        id: "capo_servicediscovery.types.arn.Arn",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> "capo_servicediscovery.types.delete_service_response.DeleteServiceResponse":
         """<p>Deletes a specified service and all associated service attributes. If the service still contains one or more registered instances, the request fails.</p>
@@ -774,9 +774,9 @@ class ServiceDiscoveryClient:
 
     def delete_service_attributes(
         self,
+        *,
         service_id: "capo_servicediscovery.types.arn.Arn",
         attributes: "capo_servicediscovery.types.service_attribute_key_list.ServiceAttributeKeyList",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> "capo_servicediscovery.types.delete_service_attributes_response.DeleteServiceAttributesResponse":
         """<p>Deletes specific attributes associated with a service.</p>
@@ -844,9 +844,9 @@ class ServiceDiscoveryClient:
 
     def deregister_instance(
         self,
+        *,
         service_id: "capo_servicediscovery.types.arn.Arn",
         instance_id: "capo_servicediscovery.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> "capo_servicediscovery.types.deregister_instance_response.DeregisterInstanceResponse":
         """<p>Deletes the Amazon Route 53 DNS records and health check, if any, that Cloud Map created for the specified instance.</p>
@@ -917,9 +917,9 @@ class ServiceDiscoveryClient:
 
     def discover_instances(
         self,
+        *,
         namespace_name: "capo_servicediscovery.types.namespace_name.NamespaceName",
         service_name: "capo_servicediscovery.types.service_name.ServiceName",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         max_results: Optional[
             "capo_servicediscovery.types.discover_max_results.DiscoverMaxResults"
@@ -1019,9 +1019,9 @@ class ServiceDiscoveryClient:
 
     def discover_instances_revision(
         self,
+        *,
         namespace_name: "capo_servicediscovery.types.namespace_name.NamespaceName",
         service_name: "capo_servicediscovery.types.service_name.ServiceName",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         owner_account: Optional[
             "capo_servicediscovery.types.aws_account_id.AWSAccountId"
@@ -1097,9 +1097,9 @@ class ServiceDiscoveryClient:
 
     def get_instance(
         self,
+        *,
         service_id: "capo_servicediscovery.types.arn.Arn",
         instance_id: "capo_servicediscovery.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> "capo_servicediscovery.types.get_instance_response.GetInstanceResponse":
         """<p>Gets information about a specified instance.</p>
@@ -1168,8 +1168,8 @@ class ServiceDiscoveryClient:
 
     def get_instances_health_status(
         self,
-        service_id: "capo_servicediscovery.types.arn.Arn",
         *,
+        service_id: "capo_servicediscovery.types.arn.Arn",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         instances: Optional[
             "capo_servicediscovery.types.instance_id_list.InstanceIdList"
@@ -1252,8 +1252,8 @@ class ServiceDiscoveryClient:
 
     def iter_get_instances_health_status(
         self,
-        service_id: "capo_servicediscovery.types.arn.Arn",
         *,
+        service_id: "capo_servicediscovery.types.arn.Arn",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         instances: Optional[
             "capo_servicediscovery.types.instance_id_list.InstanceIdList"
@@ -1266,8 +1266,8 @@ class ServiceDiscoveryClient:
         _token = next_token
         while True:
             _response = self.get_instances_health_status(
-                service_id=service_id,
                 config_overrides=config_overrides,
+                service_id=service_id,
                 instances=instances,
                 max_results=max_results,
                 next_token=_token,
@@ -1280,8 +1280,8 @@ class ServiceDiscoveryClient:
 
     def get_namespace(
         self,
-        id: "capo_servicediscovery.types.arn.Arn",
         *,
+        id: "capo_servicediscovery.types.arn.Arn",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> "capo_servicediscovery.types.get_namespace_response.GetNamespaceResponse":
         """<p>Gets information about a namespace.</p>
@@ -1337,8 +1337,8 @@ class ServiceDiscoveryClient:
 
     def get_operation(
         self,
-        operation_id: "capo_servicediscovery.types.operation_id.OperationId",
         *,
+        operation_id: "capo_servicediscovery.types.operation_id.OperationId",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         owner_account: Optional[
             "capo_servicediscovery.types.aws_account_id.AWSAccountId"
@@ -1406,8 +1406,8 @@ class ServiceDiscoveryClient:
 
     def get_service(
         self,
-        id: "capo_servicediscovery.types.arn.Arn",
         *,
+        id: "capo_servicediscovery.types.arn.Arn",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> "capo_servicediscovery.types.get_service_response.GetServiceResponse":
         """<p>Gets the settings for a specified service.</p>
@@ -1469,8 +1469,8 @@ class ServiceDiscoveryClient:
 
     def get_service_attributes(
         self,
-        service_id: "capo_servicediscovery.types.arn.Arn",
         *,
+        service_id: "capo_servicediscovery.types.arn.Arn",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> "capo_servicediscovery.types.get_service_attributes_response.GetServiceAttributesResponse":
         """<p>Returns the attributes associated with a specified service.</p>
@@ -1536,8 +1536,8 @@ class ServiceDiscoveryClient:
 
     def list_instances(
         self,
-        service_id: "capo_servicediscovery.types.arn.Arn",
         *,
+        service_id: "capo_servicediscovery.types.arn.Arn",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         next_token: Optional["capo_servicediscovery.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1613,8 +1613,8 @@ class ServiceDiscoveryClient:
 
     def iter_list_instances(
         self,
-        service_id: "capo_servicediscovery.types.arn.Arn",
         *,
+        service_id: "capo_servicediscovery.types.arn.Arn",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         next_token: Optional["capo_servicediscovery.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1624,8 +1624,8 @@ class ServiceDiscoveryClient:
         _token = next_token
         while True:
             _response = self.list_instances(
-                service_id=service_id,
                 config_overrides=config_overrides,
+                service_id=service_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1941,8 +1941,8 @@ class ServiceDiscoveryClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_servicediscovery.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_servicediscovery.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> "capo_servicediscovery.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists tags for the specified resource.</p>
@@ -2004,10 +2004,10 @@ class ServiceDiscoveryClient:
 
     def register_instance(
         self,
+        *,
         service_id: "capo_servicediscovery.types.arn.Arn",
         instance_id: "capo_servicediscovery.types.instance_id.InstanceId",
         attributes: "capo_servicediscovery.types.attributes.Attributes",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         creator_request_id: Optional[
             "capo_servicediscovery.types.resource_id.ResourceId"
@@ -2087,9 +2087,9 @@ class ServiceDiscoveryClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_servicediscovery.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_servicediscovery.types.tag_list.TagList",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> "capo_servicediscovery.types.tag_resource_response.TagResourceResponse":
         """<p>Adds one or more tags to the specified resource.</p>
@@ -2154,9 +2154,9 @@ class ServiceDiscoveryClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_servicediscovery.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_servicediscovery.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> "capo_servicediscovery.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified resource.</p>
@@ -2220,9 +2220,9 @@ class ServiceDiscoveryClient:
 
     def update_http_namespace(
         self,
+        *,
         id: "capo_servicediscovery.types.arn.Arn",
         namespace: "capo_servicediscovery.types.http_namespace_change.HttpNamespaceChange",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         updater_request_id: Optional[
             "capo_servicediscovery.types.resource_id.ResourceId"
@@ -2299,10 +2299,10 @@ class ServiceDiscoveryClient:
 
     def update_instance_custom_health_status(
         self,
+        *,
         service_id: "capo_servicediscovery.types.arn.Arn",
         instance_id: "capo_servicediscovery.types.resource_id.ResourceId",
         status: "capo_servicediscovery.types.custom_health_status.CustomHealthStatus",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> None:
         """<p>Submits a request to change the health status of a custom health check to healthy or unhealthy.</p> <p>You can use <code>UpdateInstanceCustomHealthStatus</code> to change the status only for custom health checks, which you define using <code>HealthCheckCustomConfig</code> when you create a service. You can't use it to change the status for Route 53 health checks, which you define using <code>HealthCheckConfig</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/cloud-map/latest/api/API_HealthCheckCustomConfig.html">HealthCheckCustomConfig</a>.</p>
@@ -2372,9 +2372,9 @@ class ServiceDiscoveryClient:
 
     def update_private_dns_namespace(
         self,
+        *,
         id: "capo_servicediscovery.types.arn.Arn",
         namespace: "capo_servicediscovery.types.private_dns_namespace_change.PrivateDnsNamespaceChange",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         updater_request_id: Optional[
             "capo_servicediscovery.types.resource_id.ResourceId"
@@ -2451,9 +2451,9 @@ class ServiceDiscoveryClient:
 
     def update_public_dns_namespace(
         self,
+        *,
         id: "capo_servicediscovery.types.arn.Arn",
         namespace: "capo_servicediscovery.types.public_dns_namespace_change.PublicDnsNamespaceChange",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
         updater_request_id: Optional[
             "capo_servicediscovery.types.resource_id.ResourceId"
@@ -2530,9 +2530,9 @@ class ServiceDiscoveryClient:
 
     def update_service(
         self,
+        *,
         id: "capo_servicediscovery.types.arn.Arn",
         service: "capo_servicediscovery.types.service_change.ServiceChange",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> "capo_servicediscovery.types.update_service_response.UpdateServiceResponse":
         """<p>Submits a request to perform the following operations:</p> <ul> <li> <p>Update the TTL setting for existing <code>DnsRecords</code> configurations</p> </li> <li> <p>Add, update, or delete <code>HealthCheckConfig</code> for a specified service</p> <note> <p>You can't add, update, or delete a <code>HealthCheckCustomConfig</code> configuration.</p> </note> </li> </ul> <p>For public and private DNS namespaces, note the following:</p> <ul> <li> <p>If you omit any existing <code>DnsRecords</code> or <code>HealthCheckConfig</code> configurations from an <code>UpdateService</code> request, the configurations are deleted from the service.</p> </li> <li> <p>If you omit an existing <code>HealthCheckCustomConfig</code> configuration from an <code>UpdateService</code> request, the configuration isn't deleted from the service.</p> </li> </ul> <note> <p>You can't call <code>UpdateService</code> and update settings in the following scenarios:</p> <ul> <li> <p>When the service is associated with an HTTP namespace</p> </li> <li> <p>When the service is associated with a shared namespace and contains instances that were registered by Amazon Web Services accounts other than the account making the <code>UpdateService</code> call</p> </li> </ul> </note> <p>When you update settings for a service, Cloud Map also updates the corresponding settings in all the records and health checks that were created by using the specified service.</p>
@@ -2601,9 +2601,9 @@ class ServiceDiscoveryClient:
 
     def update_service_attributes(
         self,
+        *,
         service_id: "capo_servicediscovery.types.arn.Arn",
         attributes: "capo_servicediscovery.types.service_attributes_map.ServiceAttributesMap",
-        *,
         config_overrides: Optional[ServiceDiscoveryClientConfig] = None,
     ) -> "capo_servicediscovery.types.update_service_attributes_response.UpdateServiceAttributesResponse":
         """<p>Submits a request to update a specified service to add service-level attributes.</p>

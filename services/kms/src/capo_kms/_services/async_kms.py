@@ -321,8 +321,8 @@ class AsyncKMSClient:
 
     async def cancel_key_deletion(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> "capo_kms.types.cancel_key_deletion_response.CancelKeyDeletionResponse":
         """<p>Cancels the deletion of a KMS key. When this operation succeeds, the key state of the KMS key is <code>Disabled</code>. To enable the KMS key, use <a>EnableKey</a>. </p> <p>For more information about scheduling and canceling deletion of a KMS key, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html">Deleting KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:CancelKeyDeletion</a> (key policy)</p> <p> <b>Related operations</b>: <a>ScheduleKeyDeletion</a> </p> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -377,8 +377,8 @@ class AsyncKMSClient:
 
     async def connect_custom_key_store(
         self,
-        custom_key_store_id: "capo_kms.types.custom_key_store_id_type.CustomKeyStoreIdType",
         *,
+        custom_key_store_id: "capo_kms.types.custom_key_store_id_type.CustomKeyStoreIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> (
         "capo_kms.types.connect_custom_key_store_response.ConnectCustomKeyStoreResponse"
@@ -435,9 +435,9 @@ class AsyncKMSClient:
 
     async def create_alias(
         self,
+        *,
         alias_name: "capo_kms.types.alias_name_type.AliasNameType",
         target_key_id: "capo_kms.types.key_id_type.KeyIdType",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> None:
         """<p>Creates a friendly name for a KMS key. </p> <note> <p>Adding, deleting, or updating an alias can allow or deny permission to the KMS key. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/abac.html">ABAC for KMS</a> in the <i>Key Management Service Developer Guide</i>.</p> </note> <p>You can use an alias to identify a KMS key in the KMS console, in the <a>DescribeKey</a> operation and in <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html#cryptographic-operations">cryptographic operations</a>, such as <a>Encrypt</a> and <a>GenerateDataKey</a>. You can also change the KMS key that's associated with the alias (<a>UpdateAlias</a>) or delete the alias (<a>DeleteAlias</a>) at any time. These operations don't affect the underlying KMS key. </p> <p>You can associate the alias with any customer managed key in the same Amazon Web Services Region. Each alias is associated with only one KMS key at a time, but a KMS key can have multiple aliases. A valid KMS key is required. You can't create an alias without a KMS key.</p> <p>The alias must be unique in the account and Region, but you can have aliases with the same name in different Regions. For detailed information about aliases, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-alias.html">Aliases in KMS</a> in the <i>Key Management Service Developer Guide</i>.</p> <p>This operation does not return a response. To get the alias that you created, use the <a>ListAliases</a> operation.</p> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on an alias in a different Amazon Web Services account.</p> <p> <b>Required permissions</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:CreateAlias</a> on the alias (IAM policy).</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:CreateAlias</a> on the KMS key (key policy).</p> </li> </ul> <p>For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/alias-access.html">Controlling access to aliases</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>DeleteAlias</a> </p> </li> <li> <p> <a>ListAliases</a> </p> </li> <li> <p> <a>UpdateAlias</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -494,8 +494,8 @@ class AsyncKMSClient:
 
     async def create_custom_key_store(
         self,
-        custom_key_store_name: "capo_kms.types.custom_key_store_name_type.CustomKeyStoreNameType",
         *,
+        custom_key_store_name: "capo_kms.types.custom_key_store_name_type.CustomKeyStoreNameType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         cloud_hsm_cluster_id: Optional[
             "capo_kms.types.cloud_hsm_cluster_id_type.CloudHsmClusterIdType"
@@ -638,9 +638,9 @@ class AsyncKMSClient:
 
     async def create_grant(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         operations: "capo_kms.types.grant_operation_list.GrantOperationList",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         grantee_principal: Optional[
             "capo_kms.types.principal_id_type.PrincipalIdType"
@@ -857,10 +857,10 @@ class AsyncKMSClient:
 
     async def decapsulate(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         shared_secret_ciphertext_blob: "capo_kms.types.ciphertext_type.CiphertextType",
         encapsulation_algorithm: "capo_kms.types.encapsulation_algorithm_spec.EncapsulationAlgorithmSpec",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         grant_tokens: Optional["capo_kms.types.grant_token_list.GrantTokenList"] = None,
         dry_run: Optional[
@@ -1051,8 +1051,8 @@ class AsyncKMSClient:
 
     async def delete_alias(
         self,
-        alias_name: "capo_kms.types.alias_name_type.AliasNameType",
         *,
+        alias_name: "capo_kms.types.alias_name_type.AliasNameType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified alias. </p> <note> <p>Adding, deleting, or updating an alias can allow or deny permission to the KMS key. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/abac.html">ABAC for KMS</a> in the <i>Key Management Service Developer Guide</i>.</p> </note> <p>Because an alias is not a property of a KMS key, you can delete and change the aliases of a KMS key without affecting the KMS key. Also, aliases do not appear in the response from the <a>DescribeKey</a> operation. To get the aliases of all KMS keys, use the <a>ListAliases</a> operation. </p> <p>Each KMS key can have multiple aliases. To change the alias of a KMS key, use <a>DeleteAlias</a> to delete the current alias and <a>CreateAlias</a> to create a new alias. To associate an existing alias with a different KMS key, call <a>UpdateAlias</a>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on an alias in a different Amazon Web Services account.</p> <p> <b>Required permissions</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:DeleteAlias</a> on the alias (IAM policy).</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:DeleteAlias</a> on the KMS key (key policy).</p> </li> </ul> <p>For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-alias.html#alias-access">Controlling access to aliases</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>CreateAlias</a> </p> </li> <li> <p> <a>ListAliases</a> </p> </li> <li> <p> <a>UpdateAlias</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -1104,8 +1104,8 @@ class AsyncKMSClient:
 
     async def delete_custom_key_store(
         self,
-        custom_key_store_id: "capo_kms.types.custom_key_store_id_type.CustomKeyStoreIdType",
         *,
+        custom_key_store_id: "capo_kms.types.custom_key_store_id_type.CustomKeyStoreIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> "capo_kms.types.delete_custom_key_store_response.DeleteCustomKeyStoreResponse":
         """<p>Deletes a <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html">custom key store</a>. This operation does not affect any backing elements of the custom key store. It does not delete the CloudHSM cluster that is associated with an CloudHSM key store, or affect any users or keys in the cluster. For an external key store, it does not affect the external key store proxy, external key manager, or any external keys.</p> <p> This operation is part of the custom key stores feature in KMS, which combines the convenience and extensive integration of KMS with the isolation and control of a key store that you own and manage.</p> <p>The custom key store that you delete cannot contain any <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#kms_keys">KMS keys</a>. Before deleting the key store, verify that you will never need to use any of the KMS keys in the key store for any <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html#cryptographic-operations">cryptographic operations</a>. Then, use <a>ScheduleKeyDeletion</a> to delete the KMS keys from the key store. After the required waiting period expires and all KMS keys are deleted from the custom key store, use <a>DisconnectCustomKeyStore</a> to disconnect the key store from KMS. Then, you can delete the custom key store.</p> <p>For keys in an CloudHSM key store, the <code>ScheduleKeyDeletion</code> operation makes a best effort to delete the key material from the associated cluster. However, you might need to manually <a href="https://docs.aws.amazon.com/kms/latest/developerguide/fix-keystore.html#fix-keystore-orphaned-key">delete the orphaned key material</a> from the cluster and its backups. KMS never creates, manages, or deletes cryptographic keys in the external key manager associated with an external key store. You must manage them using your external key manager tools.</p> <p>Instead of deleting the custom key store, consider using the <a>DisconnectCustomKeyStore</a> operation to disconnect the custom key store from its backing key store. While the key store is disconnected, you cannot create or use the KMS keys in the key store. But, you do not need to delete KMS keys and you can reconnect a disconnected custom key store at any time.</p> <p>If the operation succeeds, it returns a JSON object with no properties.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a custom key store in a different Amazon Web Services account.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:DeleteCustomKeyStore</a> (IAM policy)</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>ConnectCustomKeyStore</a> </p> </li> <li> <p> <a>CreateCustomKeyStore</a> </p> </li> <li> <p> <a>DescribeCustomKeyStores</a> </p> </li> <li> <p> <a>DisconnectCustomKeyStore</a> </p> </li> <li> <p> <a>UpdateCustomKeyStore</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -1159,8 +1159,8 @@ class AsyncKMSClient:
 
     async def delete_imported_key_material(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         key_material_id: Optional[
             "capo_kms.types.backing_key_id_type.BackingKeyIdType"
@@ -1222,10 +1222,10 @@ class AsyncKMSClient:
 
     async def derive_shared_secret(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         key_agreement_algorithm: "capo_kms.types.key_agreement_algorithm_spec.KeyAgreementAlgorithmSpec",
         public_key: "capo_kms.types.public_key_type.PublicKeyType",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         grant_tokens: Optional["capo_kms.types.grant_token_list.GrantTokenList"] = None,
         dry_run: Optional[
@@ -1420,8 +1420,8 @@ class AsyncKMSClient:
 
     async def describe_key(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         grant_tokens: Optional["capo_kms.types.grant_token_list.GrantTokenList"] = None,
     ) -> "capo_kms.types.describe_key_response.DescribeKeyResponse":
@@ -1495,8 +1495,8 @@ class AsyncKMSClient:
 
     async def disable_key(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> None:
         """<p>Sets the state of a KMS key to disabled. This change temporarily prevents use of the KMS key for <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html#cryptographic-operations">cryptographic operations</a>. </p> <p>The KMS key that you use for this operation must be in a compatible key state. For more information about how key state affects the use of a KMS key, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i> <i>Key Management Service Developer Guide</i> </i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:DisableKey</a> (key policy)</p> <p> <b>Related operations</b>: <a>EnableKey</a> </p> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -1549,8 +1549,8 @@ class AsyncKMSClient:
 
     async def disable_key_rotation(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> None:
         """<p>Disables <a href="https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-enable-disable.html">automatic rotation of the key material</a> of the specified symmetric encryption KMS key.</p> <p>Automatic key rotation is supported only on symmetric encryption KMS keys. You cannot enable automatic rotation of <a href="https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html">asymmetric KMS keys</a>, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/hmac.html">HMAC KMS keys</a>, KMS keys with <a href="https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html">imported key material</a>, or KMS keys in a <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html">custom key store</a>. To enable or disable automatic rotation of a set of related <a href="https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html#multi-region-rotate">multi-Region keys</a>, set the property on the primary key.</p> <p>You can enable (<a>EnableKeyRotation</a>) and disable automatic rotation of the key material in <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-mgn-key">customer managed KMS keys</a>. Key material rotation of <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-key">Amazon Web Services managed KMS keys</a> is not configurable. KMS always rotates the key material for every year. Rotation of <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-owned-key">Amazon Web Services owned KMS keys</a> varies.</p> <note> <p>In May 2022, KMS changed the rotation schedule for Amazon Web Services managed keys from every three years to every year. For details, see <a>EnableKeyRotation</a>.</p> </note> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:DisableKeyRotation</a> (key policy)</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>EnableKeyRotation</a> </p> </li> <li> <p> <a>GetKeyRotationStatus</a> </p> </li> <li> <p> <a>ListKeyRotations</a> </p> </li> <li> <p> <a>RotateKeyOnDemand</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -1605,8 +1605,8 @@ class AsyncKMSClient:
 
     async def disconnect_custom_key_store(
         self,
-        custom_key_store_id: "capo_kms.types.custom_key_store_id_type.CustomKeyStoreIdType",
         *,
+        custom_key_store_id: "capo_kms.types.custom_key_store_id_type.CustomKeyStoreIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> "capo_kms.types.disconnect_custom_key_store_response.DisconnectCustomKeyStoreResponse":
         """<p>Disconnects the <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html">custom key store</a> from its backing key store. This operation disconnects an CloudHSM key store from its associated CloudHSM cluster or disconnects an external key store from the external key store proxy that communicates with your external key manager.</p> <p> This operation is part of the custom key stores feature in KMS, which combines the convenience and extensive integration of KMS with the isolation and control of a key store that you own and manage.</p> <p>While a custom key store is disconnected, you can manage the custom key store and its KMS keys, but you cannot create or use its KMS keys. You can reconnect the custom key store at any time.</p> <note> <p>While a custom key store is disconnected, all attempts to create KMS keys in the custom key store or to use existing KMS keys in <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html#cryptographic-operations">cryptographic operations</a> will fail. This action can prevent users from storing and accessing sensitive data.</p> </note> <p>When you disconnect a custom key store, its <code>ConnectionState</code> changes to <code>Disconnected</code>. To find the connection state of a custom key store, use the <a>DescribeCustomKeyStores</a> operation. To reconnect a custom key store, use the <a>ConnectCustomKeyStore</a> operation.</p> <p>If the operation succeeds, it returns a JSON object with no properties.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a custom key store in a different Amazon Web Services account.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:DisconnectCustomKeyStore</a> (IAM policy)</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>ConnectCustomKeyStore</a> </p> </li> <li> <p> <a>CreateCustomKeyStore</a> </p> </li> <li> <p> <a>DeleteCustomKeyStore</a> </p> </li> <li> <p> <a>DescribeCustomKeyStores</a> </p> </li> <li> <p> <a>UpdateCustomKeyStore</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -1659,8 +1659,8 @@ class AsyncKMSClient:
 
     async def enable_key(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> None:
         """<p>Sets the key state of a KMS key to enabled. This allows you to use the KMS key for <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html#cryptographic-operations">cryptographic operations</a>. </p> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:EnableKey</a> (key policy)</p> <p> <b>Related operations</b>: <a>DisableKey</a> </p> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -1712,8 +1712,8 @@ class AsyncKMSClient:
 
     async def enable_key_rotation(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         rotation_period_in_days: Optional[
             "capo_kms.types.rotation_period_in_days_type.RotationPeriodInDaysType"
@@ -1774,9 +1774,9 @@ class AsyncKMSClient:
 
     async def encapsulate(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         encapsulation_algorithm: "capo_kms.types.encapsulation_algorithm_spec.EncapsulationAlgorithmSpec",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         grant_tokens: Optional["capo_kms.types.grant_token_list.GrantTokenList"] = None,
         dry_run: Optional[
@@ -1855,9 +1855,9 @@ class AsyncKMSClient:
 
     async def encrypt(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         plaintext: "capo_kms.types.plaintext_type.PlaintextType",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         encryption_context: Optional[
             "capo_kms.types.encryption_context_type.EncryptionContextType"
@@ -1949,8 +1949,8 @@ class AsyncKMSClient:
 
     async def generate_data_key(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         encryption_context: Optional[
             "capo_kms.types.encryption_context_type.EncryptionContextType"
@@ -2047,9 +2047,9 @@ class AsyncKMSClient:
 
     async def generate_data_key_pair(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         key_pair_spec: "capo_kms.types.data_key_pair_spec.DataKeyPairSpec",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         encryption_context: Optional[
             "capo_kms.types.encryption_context_type.EncryptionContextType"
@@ -2141,9 +2141,9 @@ class AsyncKMSClient:
 
     async def generate_data_key_pair_without_plaintext(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         key_pair_spec: "capo_kms.types.data_key_pair_spec.DataKeyPairSpec",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         encryption_context: Optional[
             "capo_kms.types.encryption_context_type.EncryptionContextType"
@@ -2221,8 +2221,8 @@ class AsyncKMSClient:
 
     async def generate_data_key_without_plaintext(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         encryption_context: Optional[
             "capo_kms.types.encryption_context_type.EncryptionContextType"
@@ -2307,10 +2307,10 @@ class AsyncKMSClient:
 
     async def generate_mac(
         self,
+        *,
         message: "capo_kms.types.plaintext_type.PlaintextType",
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         mac_algorithm: "capo_kms.types.mac_algorithm_spec.MacAlgorithmSpec",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         grant_tokens: Optional["capo_kms.types.grant_token_list.GrantTokenList"] = None,
         dry_run: Optional[
@@ -2466,8 +2466,8 @@ class AsyncKMSClient:
 
     async def get_key_last_usage(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> "capo_kms.types.get_key_last_usage_response.GetKeyLastUsageResponse":
         """<p>Returns usage information about the last successful cryptographic operation performed with a specified KMS key, including the operation type, timestamp, and associated CloudTrail event ID.</p> <p>The <code>TrackingStartDate</code> in the <code>GetKeyLastUsage</code> response indicates the date from which KMS began recording cryptographic activity for a given key. Use this value together with <code>KeyCreationDate</code> to understand the key's usage history:</p> <ul> <li> <p>If the <code>KeyLastUsage</code> response element is <i>present</i>, the key has been used for a successful cryptographic operation since the <code>TrackingStartDate</code>. The response includes the operation type, timestamp, and associated CloudTrail event ID.</p> </li> <li> <p>If the <code>KeyLastUsage</code> response element is <i>empty</i> and <code>KeyCreationDate</code> is on or after <code>TrackingStartDate</code>, the key has not been used for a successful cryptographic operation since it was created.</p> </li> <li> <p>If the <code>KeyLastUsage</code> response element is <i>empty</i> and <code>KeyCreationDate</code> is before <code>TrackingStartDate</code>, there is no record of the key being used for a successful cryptographic operation since the <code>TrackingStartDate</code>. However, the key may have been used before tracking began. To determine whether the key was used before the <code>TrackingStartDate</code>, examine your past CloudTrail logs.</p> </li> </ul> <p>For multi-Region KMS keys, primary and replica keys track last usage independently. Each key in a multi-Region key set maintains its own usage information.</p> <p>The <code>ReEncrypt</code> operation uses two keys: a source key for decryption and a destination key for encryption. Usage information is recorded for both keys independently, each with the CloudTrail event ID from the respective key owner's account.</p> <note> <p>Do not use <code>GetKeyLastUsage</code> as the sole indicator when scheduling a key for deletion. Instead, first <a href="https://docs.aws.amazon.com/kms/latest/developerguide/enabling-keys.html">disable the key</a> and monitor CloudTrail for <code>DisabledException</code> entries, as there could be infrequent workflows that are dependent on the key. By looking for this exception, you can identify potential dependencies and workload failures before they occur. CloudTrail remains the authoritative source for all API calls made to your key.</p> </note> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:GetKeyLastUsage</a> (key policy)</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>DescribeKey</a> </p> </li> <li> <p> <a>DisableKey</a> </p> </li> <li> <p> <a>ScheduleKeyDeletion</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -2521,8 +2521,8 @@ class AsyncKMSClient:
 
     async def get_key_policy(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         policy_name: Optional["capo_kms.types.policy_name_type.PolicyNameType"] = None,
     ) -> "capo_kms.types.get_key_policy_response.GetKeyPolicyResponse":
@@ -2585,8 +2585,8 @@ class AsyncKMSClient:
 
     async def get_key_rotation_status(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> "capo_kms.types.get_key_rotation_status_response.GetKeyRotationStatusResponse":
         """<p>Provides detailed information about the rotation status for a KMS key, including whether <a href="https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-enable-disable.html">automatic rotation of the key material</a> is enabled for the specified KMS key, the <a href="https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html#rotation-period">rotation period</a>, and the next scheduled rotation date.</p> <p>Automatic key rotation is supported only on symmetric encryption KMS keys. You cannot enable automatic rotation of <a href="https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html">asymmetric KMS keys</a>, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/hmac.html">HMAC KMS keys</a>, KMS keys with <a href="https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html">imported key material</a>, or KMS keys in a <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html">custom key store</a>. To enable or disable automatic rotation of a set of related <a href="https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html#multi-region-rotate">multi-Region keys</a>, set the property on the primary key.</p> <p>You can enable (<a>EnableKeyRotation</a>) and disable automatic rotation (<a>DisableKeyRotation</a>) of the key material in customer managed KMS keys. Key material rotation of <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-key">Amazon Web Services managed KMS keys</a> is not configurable. KMS always rotates the key material in Amazon Web Services managed KMS keys every year. The key rotation status for Amazon Web Services managed KMS keys is always <code>true</code>.</p> <p>You can perform on-demand (<a>RotateKeyOnDemand</a>) rotation of the key material in customer managed KMS keys, regardless of whether or not automatic key rotation is enabled. You can use GetKeyRotationStatus to identify the date and time that an in progress on-demand rotation was initiated. You can use <a>ListKeyRotations</a> to view the details of completed rotations.</p> <note> <p>In May 2022, KMS changed the rotation schedule for Amazon Web Services managed keys from every three years to every year. For details, see <a>EnableKeyRotation</a>.</p> </note> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <ul> <li> <p>Disabled: The key rotation status does not change when you disable a KMS key. However, while the KMS key is disabled, KMS does not rotate the key material. When you re-enable the KMS key, rotation resumes. If the key material in the re-enabled KMS key hasn't been rotated in one year, KMS rotates it immediately, and every year thereafter. If it's been less than a year since the key material in the re-enabled KMS key was rotated, the KMS key resumes its prior rotation schedule.</p> </li> <li> <p>Pending deletion: While a KMS key is pending deletion, its key rotation status is <code>false</code> and KMS does not rotate the key material. If you cancel the deletion, the original key rotation status returns to <code>true</code>.</p> </li> </ul> <p> <b>Cross-account use</b>: Yes. To perform this operation on a KMS key in a different Amazon Web Services account, specify the key ARN in the value of the <code>KeyId</code> parameter.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:GetKeyRotationStatus</a> (key policy)</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>DisableKeyRotation</a> </p> </li> <li> <p> <a>EnableKeyRotation</a> </p> </li> <li> <p> <a>ListKeyRotations</a> </p> </li> <li> <p> <a>RotateKeyOnDemand</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -2636,10 +2636,10 @@ class AsyncKMSClient:
 
     async def get_parameters_for_import(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         wrapping_algorithm: "capo_kms.types.algorithm_spec.AlgorithmSpec",
         wrapping_key_spec: "capo_kms.types.wrapping_key_spec.WrappingKeySpec",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> "capo_kms.types.get_parameters_for_import_response.GetParametersForImportResponse":
         """<p>Returns the public key and an import token you need to import or reimport key material for a KMS key. </p> <p>By default, KMS keys are created with key material that KMS generates. This operation supports <a href="https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys.html">Importing key material</a>, an advanced feature that lets you generate and import the cryptographic key material for a KMS key.</p> <p>Before calling <code>GetParametersForImport</code>, use the <a>CreateKey</a> operation with an <code>Origin</code> value of <code>EXTERNAL</code> to create a KMS key with no key material. You can import key material for a symmetric encryption KMS key, HMAC KMS key, asymmetric encryption KMS key, or asymmetric signing KMS key. You can also import key material into a <a href="https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html">multi-Region key</a> of any supported type. However, you can't import key material into a KMS key in a <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html">custom key store</a>. You can also use <code>GetParametersForImport</code> to get a public key and import token to <a href="https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-import-key-material.html#reimport-key-material">reimport the original key material</a> into a KMS key whose key material expired or was deleted.</p> <p> <code>GetParametersForImport</code> returns the items that you need to import your key material.</p> <ul> <li> <p>The public key (or "wrapping key") of an RSA key pair that KMS generates.</p> <p>You will use this public key to encrypt ("wrap") your key material while it's in transit to KMS. </p> </li> <li> <p>A import token that ensures that KMS can decrypt your key material and associate it with the correct KMS key.</p> </li> </ul> <p>The public key and its import token are permanently linked and must be used together. Each public key and import token set is valid for 24 hours. The expiration date and time appear in the <code>ParametersValidTo</code> field in the <code>GetParametersForImport</code> response. You cannot use an expired public key or import token in an <a>ImportKeyMaterial</a> request. If your key and token expire, send another <code>GetParametersForImport</code> request.</p> <p> <code>GetParametersForImport</code> requires the following information:</p> <ul> <li> <p>The key ID of the KMS key for which you are importing the key material.</p> </li> <li> <p>The key spec of the public key ("wrapping key") that you will use to encrypt your key material during import.</p> </li> <li> <p>The wrapping algorithm that you will use with the public key to encrypt your key material.</p> </li> </ul> <p>You can use the same or a different public key spec and wrapping algorithm each time you import or reimport the same key material. </p> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:GetParametersForImport</a> (key policy)</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>ImportKeyMaterial</a> </p> </li> <li> <p> <a>DeleteImportedKeyMaterial</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -2703,8 +2703,8 @@ class AsyncKMSClient:
 
     async def get_public_key(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         grant_tokens: Optional["capo_kms.types.grant_token_list.GrantTokenList"] = None,
     ) -> "capo_kms.types.get_public_key_response.GetPublicKeyResponse":
@@ -2768,10 +2768,10 @@ class AsyncKMSClient:
 
     async def import_key_material(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         import_token: "capo_kms.types.ciphertext_type.CiphertextType",
         encrypted_key_material: "capo_kms.types.ciphertext_type.CiphertextType",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         valid_to: Optional["capo_kms.types.date_type.DateType"] = None,
         expiration_model: Optional[
@@ -2949,8 +2949,8 @@ class AsyncKMSClient:
 
     async def list_grants(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         limit: Optional["capo_kms.types.limit_type.LimitType"] = None,
         marker: Optional["capo_kms.types.marker_type.MarkerType"] = None,
@@ -3025,8 +3025,8 @@ class AsyncKMSClient:
 
     async def iter_list_grants(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         limit: Optional["capo_kms.types.limit_type.LimitType"] = None,
         marker: Optional["capo_kms.types.marker_type.MarkerType"] = None,
@@ -3041,10 +3041,10 @@ class AsyncKMSClient:
         _token = marker
         while True:
             _response = await self.list_grants(
-                key_id=key_id,
                 config_overrides=config_overrides,
                 limit=limit,
                 marker=_token,
+                key_id=key_id,
                 grant_id=grant_id,
                 grantee_principal=grantee_principal,
                 grantee_service_principal=grantee_service_principal,
@@ -3059,8 +3059,8 @@ class AsyncKMSClient:
 
     async def list_key_policies(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         limit: Optional["capo_kms.types.limit_type.LimitType"] = None,
         marker: Optional["capo_kms.types.marker_type.MarkerType"] = None,
@@ -3127,8 +3127,8 @@ class AsyncKMSClient:
 
     async def iter_list_key_policies(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         limit: Optional["capo_kms.types.limit_type.LimitType"] = None,
         marker: Optional["capo_kms.types.marker_type.MarkerType"] = None,
@@ -3136,8 +3136,8 @@ class AsyncKMSClient:
         _token = marker
         while True:
             _response = await self.list_key_policies(
-                key_id=key_id,
                 config_overrides=config_overrides,
+                key_id=key_id,
                 limit=limit,
                 marker=_token,
             )
@@ -3151,8 +3151,8 @@ class AsyncKMSClient:
 
     async def list_key_rotations(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         include_key_material: Optional[
             "capo_kms.types.include_key_material.IncludeKeyMaterial"
@@ -3216,8 +3216,8 @@ class AsyncKMSClient:
 
     async def iter_list_key_rotations(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         include_key_material: Optional[
             "capo_kms.types.include_key_material.IncludeKeyMaterial"
@@ -3228,8 +3228,8 @@ class AsyncKMSClient:
         _token = marker
         while True:
             _response = await self.list_key_rotations(
-                key_id=key_id,
                 config_overrides=config_overrides,
+                key_id=key_id,
                 include_key_material=include_key_material,
                 limit=limit,
                 marker=_token,
@@ -3338,8 +3338,8 @@ class AsyncKMSClient:
 
     async def list_resource_tags(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         limit: Optional["capo_kms.types.limit_type.LimitType"] = None,
         marker: Optional["capo_kms.types.marker_type.MarkerType"] = None,
@@ -3401,8 +3401,8 @@ class AsyncKMSClient:
 
     async def iter_list_resource_tags(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         limit: Optional["capo_kms.types.limit_type.LimitType"] = None,
         marker: Optional["capo_kms.types.marker_type.MarkerType"] = None,
@@ -3410,8 +3410,8 @@ class AsyncKMSClient:
         _token = marker
         while True:
             _response = await self.list_resource_tags(
-                key_id=key_id,
                 config_overrides=config_overrides,
+                key_id=key_id,
                 limit=limit,
                 marker=_token,
             )
@@ -3521,9 +3521,9 @@ class AsyncKMSClient:
 
     async def put_key_policy(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         policy: "capo_kms.types.policy_type.PolicyType",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         policy_name: Optional["capo_kms.types.policy_name_type.PolicyNameType"] = None,
         bypass_policy_lockout_safety_check: Optional[
@@ -3593,8 +3593,8 @@ class AsyncKMSClient:
 
     async def re_encrypt(
         self,
-        destination_key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        destination_key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         ciphertext_blob: Optional[
             "capo_kms.types.ciphertext_type.CiphertextType"
@@ -3707,9 +3707,9 @@ class AsyncKMSClient:
 
     async def replicate_key(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         replica_region: "capo_kms.types.region_type.RegionType",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         policy: Optional["capo_kms.types.policy_type.PolicyType"] = None,
         bypass_policy_lockout_safety_check: Optional[
@@ -3862,9 +3862,9 @@ class AsyncKMSClient:
 
     async def revoke_grant(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         grant_id: "capo_kms.types.grant_id_type.GrantIdType",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         dry_run: Optional[
             "capo_kms.types.nullable_boolean_type.NullableBooleanType"
@@ -3927,8 +3927,8 @@ class AsyncKMSClient:
 
     async def rotate_key_on_demand(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> "capo_kms.types.rotate_key_on_demand_response.RotateKeyOnDemandResponse":
         """<p>Immediately initiates rotation of the key material of the specified symmetric encryption KMS key.</p> <p>You can perform <a href="https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-on-demand.html">on-demand rotation</a> of the key material in customer managed KMS keys, regardless of whether or not <a href="https://docs.aws.amazon.com/kms/latest/developerguide/rotating-keys-enable-disable.html">automatic key rotation</a> is enabled. On-demand rotations do not change existing automatic rotation schedules. For example, consider a KMS key that has automatic key rotation enabled with a rotation period of 730 days. If the key is scheduled to automatically rotate on April 14, 2024, and you perform an on-demand rotation on April 10, 2024, the key will automatically rotate, as scheduled, on April 14, 2024 and every 730 days thereafter.</p> <note> <p>You can perform on-demand key rotation a <b>maximum of 25 times</b> per KMS key. You can use the KMS console to view the number of remaining on-demand rotations available for a KMS key.</p> </note> <p>You can use <a>GetKeyRotationStatus</a> to identify any in progress on-demand rotations. You can use <a>ListKeyRotations</a> to identify the date that completed on-demand rotations were performed. You can monitor rotation of the key material for your KMS keys in CloudTrail and Amazon CloudWatch.</p> <p>On-demand key rotation is supported only on symmetric encryption KMS keys. You cannot perform on-demand rotation of <a href="https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html">asymmetric KMS keys</a>, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/hmac.html">HMAC KMS keys</a>, or KMS keys in a <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html">custom key store</a>. When you initiate on-demand key rotation on a symmetric encryption KMS key with imported key material, you must have already imported <a href="https://docs.aws.amazon.com/kms/latest/developerguide/importing-keys-import-key-material.html">new key material</a> and that key material's state should be <code>PENDING_ROTATION</code>. Use the <code>ListKeyRotations</code> operation to check the state of all key materials associated with a KMS key. To perform on-demand rotation of a set of related <a href="https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html#multi-region-rotate">multi-Region keys</a>, import new key material in the primary Region key, import the same key material in each replica Region key, and invoke the on-demand rotation on the primary Region key.</p> <p>You cannot initiate on-demand rotation of <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-key">Amazon Web Services managed KMS keys</a>. KMS always rotates the key material of Amazon Web Services managed keys every year. Rotation of <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-owned-key">Amazon Web Services owned KMS keys</a> is managed by the Amazon Web Services service that owns the key.</p> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:RotateKeyOnDemand</a> (key policy)</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>EnableKeyRotation</a> </p> </li> <li> <p> <a>DisableKeyRotation</a> </p> </li> <li> <p> <a>GetKeyRotationStatus</a> </p> </li> <li> <p> <a>ImportKeyMaterial</a> </p> </li> <li> <p> <a>ListKeyRotations</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -3987,8 +3987,8 @@ class AsyncKMSClient:
 
     async def schedule_key_deletion(
         self,
-        key_id: "capo_kms.types.key_id_type.KeyIdType",
         *,
+        key_id: "capo_kms.types.key_id_type.KeyIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         pending_window_in_days: Optional[
             "capo_kms.types.pending_window_in_days_type.PendingWindowInDaysType"
@@ -4043,10 +4043,10 @@ class AsyncKMSClient:
 
     async def sign(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         message: "capo_kms.types.plaintext_type.PlaintextType",
         signing_algorithm: "capo_kms.types.signing_algorithm_spec.SigningAlgorithmSpec",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         message_type: Optional["capo_kms.types.message_type.MessageType"] = None,
         grant_tokens: Optional["capo_kms.types.grant_token_list.GrantTokenList"] = None,
@@ -4132,9 +4132,9 @@ class AsyncKMSClient:
 
     async def tag_resource(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         tags: "capo_kms.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> None:
         """<p>Adds or edits tags on a <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-mgn-key">customer managed key</a>.</p> <note> <p>Tagging or untagging a KMS key can allow or deny permission to the KMS key. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/abac.html">ABAC for KMS</a> in the <i>Key Management Service Developer Guide</i>.</p> </note> <p>Each tag consists of a tag key and a tag value, both of which are case-sensitive strings. The tag value can be an empty (null) string. To add a tag, specify a new tag key and a tag value. To edit a tag, specify an existing tag key and a new tag value.</p> <p>You can use this operation to tag a <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-mgn-key">customer managed key</a>, but you cannot tag an <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-key">Amazon Web Services managed key</a>, an <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-owned-key">Amazon Web Services owned key</a>, a <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-store-overview.html">custom key store</a>, or an <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-alias.html">alias</a>.</p> <p>You can also add tags to a KMS key while creating it (<a>CreateKey</a>) or replicating it (<a>ReplicateKey</a>).</p> <p>For information about using tags in KMS, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/tagging-keys.html">Tagging keys</a>. For general information about tags, including the format and syntax, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>. </p> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account. </p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:TagResource</a> (key policy)</p> <p> <b>Related operations</b> </p> <ul> <li> <p> <a>CreateKey</a> </p> </li> <li> <p> <a>ListResourceTags</a> </p> </li> <li> <p> <a>ReplicateKey</a> </p> </li> <li> <p> <a>UntagResource</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -4190,9 +4190,9 @@ class AsyncKMSClient:
 
     async def untag_resource(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         tag_keys: "capo_kms.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> None:
         """<p>Deletes tags from a <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-mgn-key">customer managed key</a>. To delete a tag, specify the tag key and the KMS key.</p> <note> <p>Tagging or untagging a KMS key can allow or deny permission to the KMS key. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/abac.html">ABAC for KMS</a> in the <i>Key Management Service Developer Guide</i>.</p> </note> <p>When it succeeds, the <code>UntagResource</code> operation doesn't return any output. Also, if the specified tag key isn't found on the KMS key, it doesn't throw an exception or return a response. To confirm that the operation worked, use the <a>ListResourceTags</a> operation.</p> <p>For information about using tags in KMS, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/tagging-keys.html">Tagging keys</a>. For general information about tags, including the format and syntax, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>. </p> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account.</p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:UntagResource</a> (key policy)</p> <p> <b>Related operations</b> </p> <ul> <li> <p> <a>CreateKey</a> </p> </li> <li> <p> <a>ListResourceTags</a> </p> </li> <li> <p> <a>ReplicateKey</a> </p> </li> <li> <p> <a>TagResource</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -4247,9 +4247,9 @@ class AsyncKMSClient:
 
     async def update_alias(
         self,
+        *,
         alias_name: "capo_kms.types.alias_name_type.AliasNameType",
         target_key_id: "capo_kms.types.key_id_type.KeyIdType",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> None:
         """<p>Associates an existing KMS alias with a different KMS key. Each alias is associated with only one KMS key at a time, although a KMS key can have multiple aliases. The alias and the KMS key must be in the same Amazon Web Services account and Region.</p> <note> <p>Adding, deleting, or updating an alias can allow or deny permission to the KMS key. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/abac.html">ABAC for KMS</a> in the <i>Key Management Service Developer Guide</i>.</p> </note> <p>The current and new KMS key must be the same type (both symmetric or both asymmetric or both HMAC), and they must have the same key usage. This restriction prevents errors in code that uses aliases. If you must assign an alias to a different type of KMS key, use <a>DeleteAlias</a> to delete the old alias and <a>CreateAlias</a> to create a new alias.</p> <p>You cannot use <code>UpdateAlias</code> to change an alias name. To change an alias name, use <a>DeleteAlias</a> to delete the old alias and <a>CreateAlias</a> to create a new alias.</p> <p>Because an alias is not a property of a KMS key, you can create, update, and delete the aliases of a KMS key without affecting the KMS key. Also, aliases do not appear in the response from the <a>DescribeKey</a> operation. To get the aliases of all KMS keys in the account, use the <a>ListAliases</a> operation. </p> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account. </p> <p> <b>Required permissions</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:UpdateAlias</a> on the alias (IAM policy).</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:UpdateAlias</a> on the current KMS key (key policy).</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:UpdateAlias</a> on the new KMS key (key policy).</p> </li> </ul> <p>For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-alias.html#alias-access">Controlling access to aliases</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>CreateAlias</a> </p> </li> <li> <p> <a>DeleteAlias</a> </p> </li> <li> <p> <a>ListAliases</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -4304,8 +4304,8 @@ class AsyncKMSClient:
 
     async def update_custom_key_store(
         self,
-        custom_key_store_id: "capo_kms.types.custom_key_store_id_type.CustomKeyStoreIdType",
         *,
+        custom_key_store_id: "capo_kms.types.custom_key_store_id_type.CustomKeyStoreIdType",
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         new_custom_key_store_name: Optional[
             "capo_kms.types.custom_key_store_name_type.CustomKeyStoreNameType"
@@ -4458,9 +4458,9 @@ class AsyncKMSClient:
 
     async def update_key_description(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         description: "capo_kms.types.description_type.DescriptionType",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> None:
         """<p>Updates the description of a KMS key. To see the description of a KMS key, use <a>DescribeKey</a>. </p> <p>The KMS key that you use for this operation must be in a compatible key state. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p> <b>Cross-account use</b>: No. You cannot perform this operation on a KMS key in a different Amazon Web Services account. </p> <p> <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:UpdateKeyDescription</a> (key policy)</p> <p> <b>Related operations</b> </p> <ul> <li> <p> <a>CreateKey</a> </p> </li> <li> <p> <a>DescribeKey</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -4515,9 +4515,9 @@ class AsyncKMSClient:
 
     async def update_primary_region(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         primary_region: "capo_kms.types.region_type.RegionType",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
     ) -> None:
         """<p>Changes the primary key of a multi-Region key. </p> <p>This operation changes the replica key in the specified Region to a primary key and changes the former primary key to a replica key. For example, suppose you have a primary key in <code>us-east-1</code> and a replica key in <code>eu-west-2</code>. If you run <code>UpdatePrimaryRegion</code> with a <code>PrimaryRegion</code> value of <code>eu-west-2</code>, the primary key is now the key in <code>eu-west-2</code>, and the key in <code>us-east-1</code> becomes a replica key. For details, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-update.html">Change the primary key in a set of multi-Region keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p>This operation supports <i>multi-Region keys</i>, an KMS feature that lets you create multiple interoperable KMS keys in different Amazon Web Services Regions. Because these KMS keys have the same key ID, key material, and other metadata, you can use them interchangeably to encrypt data in one Amazon Web Services Region and decrypt it in a different Amazon Web Services Region without re-encrypting the data or making a cross-Region call. For more information about multi-Region keys, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html">Multi-Region keys in KMS</a> in the <i>Key Management Service Developer Guide</i>.</p> <p>The <i>primary key</i> of a multi-Region key is the source for properties that are always shared by primary and replica keys, including the key material, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id-key-id">key ID</a>, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-spec">key spec</a>, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-usage">key usage</a>, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-origin">key material origin</a>, and <a href="https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html">automatic key rotation</a>. It's the only key that can be replicated. You cannot <a href="https://docs.aws.amazon.com/kms/latest/APIReference/API_ScheduleKeyDeletion.html">delete the primary key</a> until all replica keys are deleted.</p> <p>The key ID and primary Region that you specify uniquely identify the replica key that will become the primary key. The primary Region must already have a replica key. This operation does not create a KMS key in the specified Region. To find the replica keys, use the <a>DescribeKey</a> operation on the primary key or any replica key. To create a replica key, use the <a>ReplicateKey</a> operation.</p> <p>You can run this operation while using the affected multi-Region keys in cryptographic operations. This operation should not delay, interrupt, or cause failures in cryptographic operations. </p> <p>Even after this operation completes, the process of updating the primary Region might still be in progress for a few more seconds. Operations such as <code>DescribeKey</code> might display both the old and new primary keys as replicas. The old and new primary keys have a transient key state of <code>Updating</code>. The original key state is restored when the update is complete. While the key state is <code>Updating</code>, you can use the keys in cryptographic operations, but you cannot replicate the new primary key or perform certain management operations, such as enabling or disabling these keys. For details about the <code>Updating</code> key state, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">Key states of KMS keys</a> in the <i>Key Management Service Developer Guide</i>.</p> <p>This operation does not return any output. To verify that primary key is changed, use the <a>DescribeKey</a> operation.</p> <p> <b>Cross-account use</b>: No. You cannot use this operation in a different Amazon Web Services account. </p> <p> <b>Required permissions</b>: </p> <ul> <li> <p> <code>kms:UpdatePrimaryRegion</code> on the current primary key (in the primary key's Region). Include this permission primary key's key policy.</p> </li> <li> <p> <code>kms:UpdatePrimaryRegion</code> on the current replica key (in the replica key's Region). Include this permission in the replica key's key policy.</p> </li> </ul> <p> <b>Related operations</b> </p> <ul> <li> <p> <a>CreateKey</a> </p> </li> <li> <p> <a>ReplicateKey</a> </p> </li> </ul> <p> <b>Eventual consistency</b>: The KMS API follows an eventual consistency model. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
@@ -4577,11 +4577,11 @@ class AsyncKMSClient:
 
     async def verify(
         self,
+        *,
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         message: "capo_kms.types.plaintext_type.PlaintextType",
         signature: "capo_kms.types.ciphertext_type.CiphertextType",
         signing_algorithm: "capo_kms.types.signing_algorithm_spec.SigningAlgorithmSpec",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         message_type: Optional["capo_kms.types.message_type.MessageType"] = None,
         grant_tokens: Optional["capo_kms.types.grant_token_list.GrantTokenList"] = None,
@@ -4670,11 +4670,11 @@ class AsyncKMSClient:
 
     async def verify_mac(
         self,
+        *,
         message: "capo_kms.types.plaintext_type.PlaintextType",
         key_id: "capo_kms.types.key_id_type.KeyIdType",
         mac_algorithm: "capo_kms.types.mac_algorithm_spec.MacAlgorithmSpec",
         mac: "capo_kms.types.ciphertext_type.CiphertextType",
-        *,
         config_overrides: Optional[AsyncKMSClientConfig] = None,
         grant_tokens: Optional["capo_kms.types.grant_token_list.GrantTokenList"] = None,
         dry_run: Optional[

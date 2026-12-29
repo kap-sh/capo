@@ -357,8 +357,8 @@ class AsyncS3TablesClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_s3tables.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_s3tables.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all of the tags applied to a specified Amazon S3 Tables resource. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to resources. </p> <note> <p>For a list of S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing tags for Amazon S3 resources</a>.</p> </note> <dl> <dt>Permissions</dt> <dd> <p>For tables, table buckets, and S3 Storage Lens for Tables configurations, you must have the <code>s3tables:ListTagsForResource</code> permission to use this operation.</p> </dd> </dl>
@@ -408,9 +408,9 @@ class AsyncS3TablesClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_s3tables.types.resource_arn.ResourceArn",
         tags: "capo_s3tables.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.tag_resource_response.TagResourceResponse":
         """<p>Applies one or more user-defined tags to an Amazon S3 Tables resource or updates existing tags. Each tag is a label consisting of a key and value pair. Tags can help you organize, track costs for, and control access to your resources. You can add up to 50 tags for each S3 resource. </p> <note> <p>For a list of S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing tags for Amazon S3 resources</a>.</p> </note> <dl> <dt>Permissions</dt> <dd> <p>For tables, table buckets, and S3 Storage Lens for Tables configurations, you must have the <code>s3tables:TagResource</code> permission to use this operation.</p> </dd> </dl>
@@ -462,9 +462,9 @@ class AsyncS3TablesClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_s3tables.types.resource_arn.ResourceArn",
         tag_keys: "capo_s3tables.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified user-defined tags from an Amazon S3 Tables resource. You can pass one or more tag keys. </p> <note> <p>For a list of S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing tags for Amazon S3 resources</a>.</p> </note> <dl> <dt>Permissions</dt> <dd> <p>For tables, table buckets, and S3 Storage Lens for Tables configurations, you must have the <code>s3tables:UntagResource</code> permission to use this operation.</p> </dd> </dl>
@@ -516,9 +516,9 @@ class AsyncS3TablesClient:
 
     async def create_namespace(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_list.NamespaceList",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.create_namespace_response.CreateNamespaceResponse":
         """<p>Creates a namespace. A namespace is a logical grouping of tables within your table bucket, which you can use to organize tables. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-create.html">Create a namespace</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:CreateNamespace</code> permission to use this operation. </p> </dd> </dl>
@@ -570,9 +570,9 @@ class AsyncS3TablesClient:
 
     async def delete_namespace(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Deletes a namespace. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace-delete.html">Delete a namespace</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteNamespace</code> permission to use this operation. </p> </dd> </dl>
@@ -622,9 +622,9 @@ class AsyncS3TablesClient:
 
     async def get_namespace(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_namespace_response.GetNamespaceResponse":
         """<p>Gets details about a namespace. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-namespace.html">Table namespaces</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetNamespace</code> permission to use this operation. </p> </dd> </dl>
@@ -677,8 +677,8 @@ class AsyncS3TablesClient:
 
     async def list_namespaces(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         prefix: Optional[str] = None,
         continuation_token: Optional["capo_s3tables.types.next_token.NextToken"] = None,
@@ -743,8 +743,8 @@ class AsyncS3TablesClient:
 
     async def iter_list_namespaces(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         prefix: Optional[str] = None,
         continuation_token: Optional["capo_s3tables.types.next_token.NextToken"] = None,
@@ -755,8 +755,8 @@ class AsyncS3TablesClient:
         _token = continuation_token
         while True:
             _response = await self.list_namespaces(
-                table_bucket_arn=table_bucket_arn,
                 config_overrides=config_overrides,
+                table_bucket_arn=table_bucket_arn,
                 prefix=prefix,
                 continuation_token=_token,
                 max_namespaces=max_namespaces,
@@ -771,8 +771,8 @@ class AsyncS3TablesClient:
 
     async def delete_storage_lens_configuration(
         self,
-        storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         *,
+        storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Deletes an Amazon S3 Storage Lens for Tables configuration. Send the request to the configuration's home Region. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteStorageLensConfiguration</code> permission to use this operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </dd> </dl>
@@ -820,8 +820,8 @@ class AsyncS3TablesClient:
 
     async def get_storage_lens_configuration(
         self,
-        storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         *,
+        storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_storage_lens_configuration_response.GetStorageLensConfigurationResponse":
         """<p>Gets an Amazon S3 Storage Lens for Tables configuration. Send the request to the configuration's home Region. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>. For a complete list of S3 Storage Lens for Tables metrics, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html">Amazon S3 Storage Lens for Tables metrics glossary</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetStorageLensConfiguration</code> permission to use this operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </dd> </dl>
@@ -942,9 +942,9 @@ class AsyncS3TablesClient:
 
     async def put_storage_lens_configuration(
         self,
+        *,
         storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         storage_lens_configuration: "capo_s3tables.types.storage_lens_configuration.StorageLensConfiguration",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         tags: Optional["capo_s3tables.types.tags.Tags"] = None,
     ) -> "capo_s3tables.types.put_storage_lens_configuration_response.PutStorageLensConfigurationResponse":
@@ -1000,8 +1000,8 @@ class AsyncS3TablesClient:
 
     async def delete_table_bucket_encryption(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Deletes the encryption configuration for a table bucket.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTableBucketEncryption</code> permission to use this operation.</p> </dd> </dl>
@@ -1049,8 +1049,8 @@ class AsyncS3TablesClient:
 
     async def get_table_bucket_encryption(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_bucket_encryption_response.GetTableBucketEncryptionResponse":
         """<p>Gets the encryption configuration for a table bucket.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketEncryption</code> permission to use this operation.</p> </dd> </dl>
@@ -1100,9 +1100,9 @@ class AsyncS3TablesClient:
 
     async def put_table_bucket_encryption(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         encryption_configuration: "capo_s3tables.types.encryption_configuration.EncryptionConfiguration",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Sets the encryption configuration for a table bucket.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketEncryption</code> permission to use this operation.</p> <note> <p>If you choose SSE-KMS encryption you must grant the S3 Tables maintenance principal access to your KMS key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html">Permissions requirements for S3 Tables SSE-KMS encryption</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </note> </dd> </dl>
@@ -1152,8 +1152,8 @@ class AsyncS3TablesClient:
 
     async def get_table_bucket_logging(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_bucket_logging_response.GetTableBucketLoggingResponse":
         """<p>Gets the server access logging configuration for a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-server-logs.html">Server access logging for table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketLogging</code> permission to use this operation.</p> </dd> </dl>
@@ -1213,9 +1213,9 @@ class AsyncS3TablesClient:
 
     async def put_table_bucket_logging(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         table_bucket_logging_status: "capo_s3tables.types.table_bucket_logging_status.TableBucketLoggingStatus",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Sets, updates, or removes the server access logging configuration for a table bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the table bucket and its tables to the target general purpose bucket that you specify. To disable logging, call this operation with an empty <code>tableBucketLoggingStatus</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-server-logs.html">Server access logging for table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketLogging</code> permission to use this operation.</p> </dd> </dl>
@@ -1275,8 +1275,8 @@ class AsyncS3TablesClient:
 
     async def delete_table_bucket_policy(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Deletes a table bucket policy. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-bucket-policy.html#table-bucket-policy-delete">Deleting a table bucket policy</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTableBucketPolicy</code> permission to use this operation. </p> </dd> </dl>
@@ -1324,8 +1324,8 @@ class AsyncS3TablesClient:
 
     async def get_table_bucket_policy(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_bucket_policy_response.GetTableBucketPolicyResponse":
         """<p>Gets details about a table bucket policy. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-bucket-policy.html#table-bucket-policy-get">Viewing a table bucket policy</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketPolicy</code> permission to use this operation. </p> </dd> </dl>
@@ -1375,9 +1375,9 @@ class AsyncS3TablesClient:
 
     async def put_table_bucket_policy(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         resource_policy: "capo_s3tables.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Creates a new table bucket policy or replaces an existing table bucket policy for a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-bucket-policy.html#table-bucket-policy-add">Adding a table bucket policy</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketPolicy</code> permission to use this operation. </p> </dd> </dl>
@@ -1427,8 +1427,8 @@ class AsyncS3TablesClient:
 
     async def delete_table_bucket_replication(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         version_token: Optional[
             "capo_s3tables.types.version_token.VersionToken"
@@ -1483,8 +1483,8 @@ class AsyncS3TablesClient:
 
     async def get_table_bucket_replication(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_bucket_replication_response.GetTableBucketReplicationResponse":
         """<p>Retrieves the replication configuration for a table bucket.This operation returns the IAM role, <code>versionToken</code>, and replication rules that define how tables in this bucket are replicated to other buckets.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketReplication</code> permission to use this operation.</p> </dd> </dl>
@@ -1535,9 +1535,9 @@ class AsyncS3TablesClient:
 
     async def put_table_bucket_replication(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         configuration: "capo_s3tables.types.table_bucket_replication_configuration.TableBucketReplicationConfiguration",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         version_token: Optional[
             "capo_s3tables.types.version_token.VersionToken"
@@ -1596,8 +1596,8 @@ class AsyncS3TablesClient:
 
     async def create_table_bucket(
         self,
-        name: "capo_s3tables.types.table_bucket_name.TableBucketName",
         *,
+        name: "capo_s3tables.types.table_bucket_name.TableBucketName",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         encryption_configuration: Optional[
             "capo_s3tables.types.encryption_configuration.EncryptionConfiguration"
@@ -1663,8 +1663,8 @@ class AsyncS3TablesClient:
 
     async def delete_table_bucket(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Deletes a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-delete.html">Deleting a table bucket</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTableBucket</code> permission to use this operation. </p> </dd> </dl>
@@ -1712,8 +1712,8 @@ class AsyncS3TablesClient:
 
     async def delete_table_bucket_metrics_configuration(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Deletes the metrics configuration for a table bucket.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTableBucketMetricsConfiguration</code> permission to use this operation.</p> </dd> </dl>
@@ -1761,8 +1761,8 @@ class AsyncS3TablesClient:
 
     async def get_table_bucket(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_bucket_response.GetTableBucketResponse":
         """<p>Gets details on a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-buckets-details.html">Viewing details about an Amazon S3 table bucket</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucket</code> permission to use this operation. </p> </dd> </dl>
@@ -1813,8 +1813,8 @@ class AsyncS3TablesClient:
 
     async def get_table_bucket_maintenance_configuration(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_bucket_maintenance_configuration_response.GetTableBucketMaintenanceConfigurationResponse":
         """<p>Gets details about a maintenance configuration for a given table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-table-buckets-maintenance.html">Amazon S3 table bucket maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketMaintenanceConfiguration</code> permission to use this operation. </p> </dd> </dl>
@@ -1864,8 +1864,8 @@ class AsyncS3TablesClient:
 
     async def get_table_bucket_metrics_configuration(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_bucket_metrics_configuration_response.GetTableBucketMetricsConfigurationResponse":
         """<p>Gets the metrics configuration for a table bucket.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketMetricsConfiguration</code> permission to use this operation.</p> </dd> </dl>
@@ -1915,8 +1915,8 @@ class AsyncS3TablesClient:
 
     async def get_table_bucket_storage_class(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_bucket_storage_class_response.GetTableBucketStorageClassResponse":
         """<p>Retrieves the storage class configuration for a specific table. This allows you to view the storage class settings that apply to an individual table, which may differ from the table bucket's default configuration.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketStorageClass</code> permission to use this operation.</p> </dd> </dl>
@@ -2060,10 +2060,10 @@ class AsyncS3TablesClient:
 
     async def put_table_bucket_maintenance_configuration(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         type: "capo_s3tables.types.table_bucket_maintenance_type.TableBucketMaintenanceType",
         value: "capo_s3tables.types.table_bucket_maintenance_configuration_value.TableBucketMaintenanceConfigurationValue",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Creates a new maintenance configuration or replaces an existing maintenance configuration for a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-table-buckets-maintenance.html">Amazon S3 table bucket maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketMaintenanceConfiguration</code> permission to use this operation. </p> </dd> </dl>
@@ -2115,8 +2115,8 @@ class AsyncS3TablesClient:
 
     async def put_table_bucket_metrics_configuration(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Sets the metrics configuration for a table bucket.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketMetricsConfiguration</code> permission to use this operation.</p> </dd> </dl>
@@ -2164,9 +2164,9 @@ class AsyncS3TablesClient:
 
     async def put_table_bucket_storage_class(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         storage_class_configuration: "capo_s3tables.types.storage_class_configuration.StorageClassConfiguration",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Sets or updates the storage class configuration for a table bucket. This configuration serves as the default storage class for all new tables created in the bucket, allowing you to optimize storage costs at the bucket level.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketStorageClass</code> permission to use this operation.</p> </dd> </dl>
@@ -2216,10 +2216,10 @@ class AsyncS3TablesClient:
 
     async def get_table_encryption(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_encryption_response.GetTableEncryptionResponse":
         """<p>Gets the encryption configuration for a table.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableEncryption</code> permission to use this operation.</p> </dd> </dl>
@@ -2273,10 +2273,10 @@ class AsyncS3TablesClient:
 
     async def delete_table_policy(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Deletes a table policy. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-table-policy.html#table-policy-delete">Deleting a table policy</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTablePolicy</code> permission to use this operation. </p> </dd> </dl>
@@ -2328,10 +2328,10 @@ class AsyncS3TablesClient:
 
     async def get_table_policy(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_policy_response.GetTablePolicyResponse":
         """<p>Gets details about a table policy. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-table-policy.html#table-policy-get">Viewing a table policy</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTablePolicy</code> permission to use this operation. </p> </dd> </dl>
@@ -2385,11 +2385,11 @@ class AsyncS3TablesClient:
 
     async def put_table_policy(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
         resource_policy: "capo_s3tables.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Creates a new table policy or replaces an existing table policy for a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-table-policy.html#table-policy-add">Adding a table policy</a> in the <i>Amazon Simple Storage Service User Guide</i>. </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTablePolicy</code> permission to use this operation. </p> </dd> </dl>
@@ -2443,9 +2443,9 @@ class AsyncS3TablesClient:
 
     async def delete_table_replication(
         self,
+        *,
         table_arn: "capo_s3tables.types.table_arn.TableARN",
         version_token: str,
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Deletes the replication configuration for a specific table. After deletion, new updates to this table will no longer be replicated to destination tables, though existing replicated copies will remain in destination buckets.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTableReplication</code> permission to use this operation.</p> </dd> </dl>
@@ -2496,8 +2496,8 @@ class AsyncS3TablesClient:
 
     async def disassociate_table_replication(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.disassociate_table_replication_response.DisassociateTableReplicationResponse":
         """<p>Disassociates a replica table from replication, making it a standalone writable table. Any in-progress replication to the table stops, and in-flight commits fail without being committed to the table. Disassociating a table from replication is permanent and can't be reversed.</p> <p>You can only disassociate a replica table. If you call this operation on a table that isn't a replica table, including a table that you have already disassociated, the request fails.</p> <p>After you disassociate a table from replication, you can write to the table as you do any other table. <code>GetTable</code> no longer returns <code>managedByService</code> and <code>managedTableInformation</code> for the table, and <code>ListTables</code> no longer returns <code>managedByService</code> for it. On the source table, <code>GetTableReplicationStatus</code> reports a failure for this destination the next time replication to it is attempted.</p> <p>Disassociating a table from replication doesn't change its maintenance configuration. Review the maintenance settings of the table, such as compaction, after you disassociate it.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DisassociateTableReplication</code> permission to use this operation.</p> </dd> </dl>
@@ -2548,8 +2548,8 @@ class AsyncS3TablesClient:
 
     async def get_table_replication(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> (
         "capo_s3tables.types.get_table_replication_response.GetTableReplicationResponse"
@@ -2602,8 +2602,8 @@ class AsyncS3TablesClient:
 
     async def get_table_replication_status(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_replication_status_response.GetTableReplicationStatusResponse":
         """<p>Retrieves the replication status for a table, including the status of replication to each destination. This operation provides visibility into replication health and progress.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableReplicationStatus</code> permission to use this operation.</p> </dd> </dl>
@@ -2653,9 +2653,9 @@ class AsyncS3TablesClient:
 
     async def put_table_replication(
         self,
+        *,
         table_arn: "capo_s3tables.types.table_arn.TableARN",
         configuration: "capo_s3tables.types.table_replication_configuration.TableReplicationConfiguration",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         version_token: Optional[str] = None,
     ) -> (
@@ -2714,8 +2714,8 @@ class AsyncS3TablesClient:
 
     async def complete_table_migration(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Completes the migration of a table. The table's most recent migration must be in the <code>succeeded</code>, <code>failed</code> or <code>cancelled</code> state. After you complete the migration, you can't sync the table again, and you can write to and maintain the table as you do any other table: compaction starts, and unreferenced file removal follows the table bucket's configuration. You can't undo this operation. Calling it again for the same table returns a <code>ConflictException</code>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:CompleteTableMigration</code> permission to use this operation.</p> </li> </ul> </dd> </dl>
@@ -2764,11 +2764,11 @@ class AsyncS3TablesClient:
 
     async def create_table(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
         format: "capo_s3tables.types.open_table_format.OpenTableFormat",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         metadata: Optional["capo_s3tables.types.table_metadata.TableMetadata"] = None,
         encryption_configuration: Optional[
@@ -2844,10 +2844,10 @@ class AsyncS3TablesClient:
 
     async def delete_table(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         version_token: Optional[
             "capo_s3tables.types.version_token.VersionToken"
@@ -2905,8 +2905,8 @@ class AsyncS3TablesClient:
 
     async def get_channel(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         channel_id: Optional["capo_s3tables.types.channel_id.ChannelId"] = None,
     ) -> "capo_s3tables.types.get_channel_response.GetChannelResponse":
@@ -3026,10 +3026,10 @@ class AsyncS3TablesClient:
 
     async def get_table_maintenance_configuration(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_maintenance_configuration_response.GetTableMaintenanceConfigurationResponse":
         """<p>Gets details about the maintenance configuration of a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html">S3 Tables maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:GetTableMaintenanceConfiguration</code> permission to use this operation. </p> </li> <li> <p>You must have the <code>s3tables:GetTableData</code> permission to use set the compaction strategy to <code>sort</code> or <code>zorder</code>.</p> </li> </ul> </dd> </dl>
@@ -3083,10 +3083,10 @@ class AsyncS3TablesClient:
 
     async def get_table_maintenance_job_status(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_maintenance_job_status_response.GetTableMaintenanceJobStatusResponse":
         """<p>Gets the status of a maintenance job for a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html">S3 Tables maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableMaintenanceJobStatus</code> permission to use this operation. </p> </dd> </dl>
@@ -3140,10 +3140,10 @@ class AsyncS3TablesClient:
 
     async def get_table_metadata_location(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_metadata_location_response.GetTableMetadataLocationResponse":
         """<p>Gets the location of the table metadata.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableMetadataLocation</code> permission to use this operation. </p> </dd> </dl>
@@ -3252,8 +3252,8 @@ class AsyncS3TablesClient:
 
     async def get_table_record_expiration_configuration(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_record_expiration_configuration_response.GetTableRecordExpirationConfigurationResponse":
         """<p>Retrieves the expiration configuration settings for records in a table, and the status of the configuration. If the status of the configuration is <code>enabled</code>, records expire and are automatically removed from the table after the specified number of days.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableRecordExpirationConfiguration</code> permission to use this operation.</p> </dd> </dl>
@@ -3303,8 +3303,8 @@ class AsyncS3TablesClient:
 
     async def get_table_record_expiration_job_status(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_record_expiration_job_status_response.GetTableRecordExpirationJobStatusResponse":
         """<p>Retrieves the status, metrics, and details of the latest record expiration job for a table. This includes when the job ran, and whether it succeeded or failed. If the job ran successfully, this also includes statistics about the records that were removed.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableRecordExpirationJobStatus</code> permission to use this operation.</p> </dd> </dl>
@@ -3354,10 +3354,10 @@ class AsyncS3TablesClient:
 
     async def get_table_storage_class(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_storage_class_response.GetTableStorageClassResponse":
         """<p>Retrieves the storage class configuration for a specific table. This allows you to view the storage class settings that apply to an individual table, which may differ from the table bucket's default configuration.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableStorageClass</code> permission to use this operation.</p> </dd> </dl>
@@ -3534,8 +3534,8 @@ class AsyncS3TablesClient:
 
     async def list_tables(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         namespace: Optional["capo_s3tables.types.namespace_name.NamespaceName"] = None,
         prefix: Optional[str] = None,
@@ -3603,8 +3603,8 @@ class AsyncS3TablesClient:
 
     async def iter_list_tables(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         namespace: Optional["capo_s3tables.types.namespace_name.NamespaceName"] = None,
         prefix: Optional[str] = None,
@@ -3616,8 +3616,8 @@ class AsyncS3TablesClient:
         _token = continuation_token
         while True:
             _response = await self.list_tables(
-                table_bucket_arn=table_bucket_arn,
                 config_overrides=config_overrides,
+                table_bucket_arn=table_bucket_arn,
                 namespace=namespace,
                 prefix=prefix,
                 continuation_token=_token,
@@ -3633,10 +3633,10 @@ class AsyncS3TablesClient:
 
     async def put_rows(
         self,
+        *,
         table_arn: "capo_s3tables.types.table_arn.TableARN",
         payload: bytes,
         payload_format: "capo_s3tables.types.payload_format.PayloadFormat",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         channel_id: Optional["capo_s3tables.types.channel_id.ChannelId"] = None,
         checksum_algorithm: Optional[
@@ -3700,12 +3700,12 @@ class AsyncS3TablesClient:
 
     async def put_table_maintenance_configuration(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
         type: "capo_s3tables.types.table_maintenance_type.TableMaintenanceType",
         value: "capo_s3tables.types.table_maintenance_configuration_value.TableMaintenanceConfigurationValue",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Creates a new maintenance configuration or replaces an existing maintenance configuration for a table. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html">S3 Tables maintenance</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableMaintenanceConfiguration</code> permission to use this operation. </p> </dd> </dl>
@@ -3761,9 +3761,9 @@ class AsyncS3TablesClient:
 
     async def put_table_record_expiration_configuration(
         self,
+        *,
         table_arn: "capo_s3tables.types.table_arn.TableARN",
         value: "capo_s3tables.types.table_record_expiration_configuration_value.TableRecordExpirationConfigurationValue",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Creates or updates the expiration configuration settings for records in a table, including the status of the configuration. If you enable record expiration for a table, records expire and are automatically removed from the table after the number of days that you specify.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableRecordExpirationConfiguration</code> permission to use this operation.</p> </dd> </dl>
@@ -3813,10 +3813,10 @@ class AsyncS3TablesClient:
 
     async def rename_table(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         new_namespace_name: Optional[
             "capo_s3tables.types.namespace_name.NamespaceName"
@@ -3884,12 +3884,12 @@ class AsyncS3TablesClient:
 
     async def start_table_migration(
         self,
+        *,
         role_arn: "capo_s3tables.types.role_arn.RoleArn",
         destination_table: "capo_s3tables.types.destination_table.DestinationTable",
         source_type: "capo_s3tables.types.migration_source_type.MigrationSourceType",
         source: "capo_s3tables.types.source_configuration.SourceConfiguration",
         migration_output: "capo_s3tables.types.migration_output_configuration.MigrationOutputConfiguration",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         data_migration: Optional[
             "capo_s3tables.types.data_migration_settings.DataMigrationSettings"
@@ -3960,10 +3960,10 @@ class AsyncS3TablesClient:
 
     async def sync_table_migration(
         self,
+        *,
         role_arn: "capo_s3tables.types.role_arn.RoleArn",
         table_arn: "capo_s3tables.types.table_arn.TableARN",
         migration_output: "capo_s3tables.types.migration_output_configuration.MigrationOutputConfiguration",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         review_migration_plan: Optional[bool] = None,
     ) -> "capo_s3tables.types.sync_table_migration_response.SyncTableMigrationResponse":
@@ -4022,12 +4022,12 @@ class AsyncS3TablesClient:
 
     async def update_table_metadata_location(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
         version_token: "capo_s3tables.types.version_token.VersionToken",
         metadata_location: "capo_s3tables.types.metadata_location.MetadataLocation",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.update_table_metadata_location_response.UpdateTableMetadataLocationResponse":
         """<p>Updates the metadata location for a table. The metadata location of a table must be an S3 URI that begins with the table's warehouse location. The metadata location for an Apache Iceberg table must end with <code>.metadata.json</code>, or if the metadata file is Gzip-compressed, <code>.metadata.json.gz</code>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:UpdateTableMetadataLocation</code> permission to use this operation. </p> </dd> </dl>
@@ -4085,8 +4085,8 @@ class AsyncS3TablesClient:
 
     async def update_table_migration(
         self,
-        requested_state: "capo_s3tables.types.migration_requested_state.MigrationRequestedState",
         *,
+        requested_state: "capo_s3tables.types.migration_requested_state.MigrationRequestedState",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         table_arn: Optional["capo_s3tables.types.table_arn.TableARN"] = None,
         migration_id: Optional["capo_s3tables.types.migration_id.MigrationId"] = None,

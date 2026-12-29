@@ -266,9 +266,9 @@ class AsyncCODAClient:
 
     async def accept_delegation(
         self,
+        *,
         delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         acknowledgments: "capo_coda.types.delegation_acknowledgment_list.DelegationAcknowledgmentList",
-        *,
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
         capability_parameters: Optional[
@@ -340,8 +340,8 @@ class AsyncCODAClient:
 
     async def accept_delegation_renewal(
         self,
-        delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         *,
+        delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> (
@@ -398,9 +398,9 @@ class AsyncCODAClient:
 
     async def associate_capability_grant(
         self,
+        *,
         access_group_arn: "capo_coda.types.access_group_arn.AccessGroupArn",
         capability_grant_arn: "capo_coda.types.capability_grant_arn.CapabilityGrantArn",
-        *,
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> "capo_coda.types.associate_capability_grant_output.AssociateCapabilityGrantOutput":
@@ -457,8 +457,8 @@ class AsyncCODAClient:
 
     async def cancel_delegation(
         self,
-        delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         *,
+        delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> "capo_coda.types.cancel_delegation_output.CancelDelegationOutput":
@@ -521,8 +521,8 @@ class AsyncCODAClient:
 
     async def create_access_group(
         self,
-        name: "capo_coda.types.access_group_name.AccessGroupName",
         *,
+        name: "capo_coda.types.access_group_name.AccessGroupName",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
         description: Optional["capo_coda.types.description.Description"] = None,
@@ -585,9 +585,9 @@ class AsyncCODAClient:
 
     async def create_capability(
         self,
+        *,
         name: "capo_coda.types.capability_name.CapabilityName",
         type: "capo_coda.types.capability_type.CapabilityType",
-        *,
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
         description: Optional["capo_coda.types.description.Description"] = None,
@@ -674,11 +674,11 @@ class AsyncCODAClient:
 
     async def create_delegation(
         self,
+        *,
         package_arn: "capo_coda.types.package_arn.PackageArn",
         default_access_group_arn: "capo_coda.types.access_group_arn.AccessGroupArn",
         target: "capo_coda.types.delegation_target.DelegationTarget",
         expires_at: "capo_coda.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
         target_name: Optional["capo_coda.types.target_name.TargetName"] = None,
@@ -781,9 +781,9 @@ class AsyncCODAClient:
 
     async def create_delegation_renewal(
         self,
+        *,
         delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         proposed_expires_at: "capo_coda.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> (
@@ -852,9 +852,9 @@ class AsyncCODAClient:
 
     async def create_package(
         self,
+        *,
         name: "capo_coda.types.package_name.PackageName",
         capability_arns: "capo_coda.types.capability_arn_list.CapabilityArnList",
-        *,
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
         description: Optional["capo_coda.types.description.Description"] = None,
@@ -920,8 +920,8 @@ class AsyncCODAClient:
 
     async def delete_access_group(
         self,
-        access_group_arn: "capo_coda.types.access_group_arn.AccessGroupArn",
         *,
+        access_group_arn: "capo_coda.types.access_group_arn.AccessGroupArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> "capo_coda.types.delete_access_group_output.DeleteAccessGroupOutput":
@@ -976,8 +976,8 @@ class AsyncCODAClient:
 
     async def delete_capability(
         self,
-        capability_arn: "capo_coda.types.capability_arn.CapabilityArn",
         *,
+        capability_arn: "capo_coda.types.capability_arn.CapabilityArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> "capo_coda.types.delete_capability_output.DeleteCapabilityOutput":
@@ -1032,8 +1032,8 @@ class AsyncCODAClient:
 
     async def delete_package(
         self,
-        package_arn: "capo_coda.types.package_arn.PackageArn",
         *,
+        package_arn: "capo_coda.types.package_arn.PackageArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> "capo_coda.types.delete_package_output.DeletePackageOutput":
@@ -1088,9 +1088,9 @@ class AsyncCODAClient:
 
     async def disassociate_capability_grant(
         self,
+        *,
         access_group_arn: "capo_coda.types.access_group_arn.AccessGroupArn",
         capability_grant_arn: "capo_coda.types.capability_grant_arn.CapabilityGrantArn",
-        *,
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> "capo_coda.types.disassociate_capability_grant_output.DisassociateCapabilityGrantOutput":
@@ -1147,8 +1147,8 @@ class AsyncCODAClient:
 
     async def get_access_group(
         self,
-        access_group_arn: "capo_coda.types.access_group_arn.AccessGroupArn",
         *,
+        access_group_arn: "capo_coda.types.access_group_arn.AccessGroupArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
     ) -> "capo_coda.types.get_access_group_output.GetAccessGroupOutput":
         """<p>Returns the specified access group.</p>
@@ -1197,8 +1197,8 @@ class AsyncCODAClient:
 
     async def get_access_group_policy(
         self,
-        access_group_arn: "capo_coda.types.access_group_arn.AccessGroupArn",
         *,
+        access_group_arn: "capo_coda.types.access_group_arn.AccessGroupArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
     ) -> "capo_coda.types.get_access_group_policy_output.GetAccessGroupPolicyOutput":
         """<p>Returns the resource policy of the specified access group.</p>
@@ -1247,8 +1247,8 @@ class AsyncCODAClient:
 
     async def get_capability(
         self,
-        capability_arn: "capo_coda.types.capability_arn.CapabilityArn",
         *,
+        capability_arn: "capo_coda.types.capability_arn.CapabilityArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
     ) -> "capo_coda.types.get_capability_output.GetCapabilityOutput":
         """<p>Returns the specified capability.</p>
@@ -1297,8 +1297,8 @@ class AsyncCODAClient:
 
     async def get_capability_grant(
         self,
-        capability_grant_arn: "capo_coda.types.capability_grant_arn.CapabilityGrantArn",
         *,
+        capability_grant_arn: "capo_coda.types.capability_grant_arn.CapabilityGrantArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
     ) -> "capo_coda.types.get_capability_grant_output.GetCapabilityGrantOutput":
         """<p>Returns the specified capability grant.</p>
@@ -1355,8 +1355,8 @@ class AsyncCODAClient:
 
     async def get_delegation(
         self,
-        delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         *,
+        delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
     ) -> "capo_coda.types.get_delegation_output.GetDelegationOutput":
         """<p>Returns the specified delegation, including the permissions that each capability provisions.</p>
@@ -1413,8 +1413,8 @@ class AsyncCODAClient:
 
     async def get_linked_account(
         self,
-        linked_account_arn: "capo_coda.types.linked_account_arn.LinkedAccountArn",
         *,
+        linked_account_arn: "capo_coda.types.linked_account_arn.LinkedAccountArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
     ) -> "capo_coda.types.get_linked_account_output.GetLinkedAccountOutput":
         """<p>Returns the specified linked account.</p>
@@ -1463,8 +1463,8 @@ class AsyncCODAClient:
 
     async def get_package(
         self,
-        package_arn: "capo_coda.types.package_arn.PackageArn",
         *,
+        package_arn: "capo_coda.types.package_arn.PackageArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
     ) -> "capo_coda.types.get_package_output.GetPackageOutput":
         """<p>Returns the specified package.</p>
@@ -1655,8 +1655,8 @@ class AsyncCODAClient:
 
     async def list_capabilities(
         self,
-        owner_type: "capo_coda.types.owner_type.OwnerType",
         *,
+        owner_type: "capo_coda.types.owner_type.OwnerType",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_coda.types.next_token.NextToken"] = None,
@@ -1722,8 +1722,8 @@ class AsyncCODAClient:
 
     async def iter_list_capabilities(
         self,
-        owner_type: "capo_coda.types.owner_type.OwnerType",
         *,
+        owner_type: "capo_coda.types.owner_type.OwnerType",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_coda.types.next_token.NextToken"] = None,
@@ -1735,10 +1735,10 @@ class AsyncCODAClient:
         _token = next_token
         while True:
             _response = await self.list_capabilities(
-                owner_type=owner_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                owner_type=owner_type,
                 name=name,
                 type=type,
             )
@@ -2178,8 +2178,8 @@ class AsyncCODAClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_coda.types.arn.Arn",
         *,
+        resource_arn: "capo_coda.types.arn.Arn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
     ) -> "capo_coda.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists the tags attached to the specified resource.</p>
@@ -2228,9 +2228,9 @@ class AsyncCODAClient:
 
     async def put_access_group_policy(
         self,
+        *,
         access_group_arn: "capo_coda.types.access_group_arn.AccessGroupArn",
         policy_document: "capo_coda.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> "capo_coda.types.put_access_group_policy_output.PutAccessGroupPolicyOutput":
@@ -2287,8 +2287,8 @@ class AsyncCODAClient:
 
     async def reject_delegation(
         self,
-        delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         *,
+        delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> "capo_coda.types.reject_delegation_output.RejectDelegationOutput":
@@ -2343,8 +2343,8 @@ class AsyncCODAClient:
 
     async def reject_delegation_renewal(
         self,
-        delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         *,
+        delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> (
@@ -2401,8 +2401,8 @@ class AsyncCODAClient:
 
     async def revoke_delegation(
         self,
-        delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         *,
+        delegation_arn: "capo_coda.types.delegation_arn.DelegationArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> "capo_coda.types.revoke_delegation_output.RevokeDelegationOutput":
@@ -2457,9 +2457,9 @@ class AsyncCODAClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_coda.types.arn.Arn",
         tags: "capo_coda.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> "capo_coda.types.tag_resource_output.TagResourceOutput":
@@ -2516,9 +2516,9 @@ class AsyncCODAClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_coda.types.arn.Arn",
         tag_keys: "capo_coda.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> "capo_coda.types.untag_resource_output.UntagResourceOutput":
@@ -2575,8 +2575,8 @@ class AsyncCODAClient:
 
     async def update_access_group(
         self,
-        access_group_arn: "capo_coda.types.access_group_arn.AccessGroupArn",
         *,
+        access_group_arn: "capo_coda.types.access_group_arn.AccessGroupArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
         name: Optional["capo_coda.types.access_group_name.AccessGroupName"] = None,
@@ -2639,8 +2639,8 @@ class AsyncCODAClient:
 
     async def update_linked_account(
         self,
-        linked_account_arn: "capo_coda.types.linked_account_arn.LinkedAccountArn",
         *,
+        linked_account_arn: "capo_coda.types.linked_account_arn.LinkedAccountArn",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
         display_name: Optional["capo_coda.types.display_name.DisplayName"] = None,
@@ -2699,8 +2699,8 @@ class AsyncCODAClient:
 
     async def update_settings(
         self,
-        session_context_mapping: "capo_coda.types.session_context_mapping.SessionContextMapping",
         *,
+        session_context_mapping: "capo_coda.types.session_context_mapping.SessionContextMapping",
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         client_token: Optional["capo_coda.types.client_token.ClientToken"] = None,
     ) -> "capo_coda.types.update_settings_output.UpdateSettingsOutput":

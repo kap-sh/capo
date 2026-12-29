@@ -240,8 +240,8 @@ class FlowResource:
 
     def read(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_flow_response.DescribeFlowResponse":
         """<p> Displays the details of a flow. The response includes the flow Amazon Resource Name (ARN), name, and Availability Zone, as well as details about the source, outputs, and entitlements.</p>
@@ -290,8 +290,8 @@ class FlowResource:
 
     def update(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         source_failover_config: Optional[
             "capo_mediaconnect.types.update_failover_config.UpdateFailoverConfig"
@@ -371,8 +371,8 @@ class FlowResource:
 
     def delete(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_flow_response.DeleteFlowResponse":
         """<p> Deletes a flow. Before you can delete a flow, you must stop the flow.</p>
@@ -473,8 +473,8 @@ class FlowResource:
 
     def add_flow_media_streams(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         media_streams: Optional[
             "capo_mediaconnect.types.__list_of_add_media_stream_request.__listOfAddMediaStreamRequest"
@@ -529,8 +529,8 @@ class FlowResource:
 
     def add_flow_outputs(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         outputs: Optional[
             "capo_mediaconnect.types.__list_of_add_output_request.__listOfAddOutputRequest"
@@ -586,8 +586,8 @@ class FlowResource:
 
     def add_flow_sources(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         sources: Optional[
             "capo_mediaconnect.types.__list_of_set_source_request.__listOfSetSourceRequest"
@@ -642,8 +642,8 @@ class FlowResource:
 
     def add_flow_vpc_interfaces(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         vpc_interfaces: Optional[
             "capo_mediaconnect.types.__list_of_vpc_interface_request.__listOfVpcInterfaceRequest"
@@ -698,8 +698,8 @@ class FlowResource:
 
     def describe_flow_source_metadata(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_flow_source_metadata_response.DescribeFlowSourceMetadataResponse":
         """<p> The <code>DescribeFlowSourceMetadata</code> API is used to view information about the flow's source transport stream and programs. This API displays status messages about the flow's source as well as details about the program's video, audio, and other data. </p>
@@ -748,8 +748,8 @@ class FlowResource:
 
     def describe_flow_source_thumbnail(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_flow_source_thumbnail_response.DescribeFlowSourceThumbnailResponse":
         """<p> Describes the thumbnail for the flow source. </p>
@@ -798,8 +798,8 @@ class FlowResource:
 
     def grant_flow_entitlements(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         entitlements: Optional[
             "capo_mediaconnect.types.__list_of_grant_entitlement_request.__listOfGrantEntitlementRequest"
@@ -855,9 +855,9 @@ class FlowResource:
 
     def remove_flow_media_stream(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         media_stream_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_flow_media_stream_response.RemoveFlowMediaStreamResponse":
         """<p> Removes a media stream from a flow. This action is only available if the media stream is not associated with a source or output.</p>
@@ -908,9 +908,9 @@ class FlowResource:
 
     def remove_flow_output(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         output_arn: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_flow_output_response.RemoveFlowOutputResponse":
         """<p> Removes an output from an existing flow. This request can be made only on an output that does not have an entitlement associated with it. If the output has an entitlement, you must revoke the entitlement instead. When an entitlement is revoked from a flow, the service automatically removes the associated output.</p>
@@ -961,9 +961,9 @@ class FlowResource:
 
     def remove_flow_source(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         source_arn: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_flow_source_response.RemoveFlowSourceResponse":
         """<p> Removes a source from an existing flow. This request can be made only if there is more than one source on the flow. </p>
@@ -1014,9 +1014,9 @@ class FlowResource:
 
     def remove_flow_vpc_interface(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         vpc_interface_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_flow_vpc_interface_response.RemoveFlowVpcInterfaceResponse":
         """<p> Removes a VPC Interface from an existing flow. This request can be made only on a VPC interface that does not have a Source or Output associated with it. If the VPC interface is referenced by a Source or Output, you must first delete or update the Source or Output to no longer reference the VPC interface.</p>
@@ -1067,9 +1067,9 @@ class FlowResource:
 
     def revoke_flow_entitlement(
         self,
+        *,
         entitlement_arn: str,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.revoke_flow_entitlement_response.RevokeFlowEntitlementResponse":
         """<p> Revokes an entitlement from a flow. Once an entitlement is revoked, the content becomes unavailable to the subscriber and the associated output is removed.</p>
@@ -1120,8 +1120,8 @@ class FlowResource:
 
     def start_flow(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.start_flow_response.StartFlowResponse":
         """<p> Starts a flow.</p>
@@ -1170,8 +1170,8 @@ class FlowResource:
 
     def stop_flow(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.stop_flow_response.StopFlowResponse":
         """<p> Stops a flow.</p>
@@ -1220,9 +1220,9 @@ class FlowResource:
 
     def update_flow_entitlement(
         self,
+        *,
         entitlement_arn: str,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         description: Optional[str] = None,
         encryption: Optional[
@@ -1295,9 +1295,9 @@ class FlowResource:
 
     def update_flow_media_stream(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         media_stream_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         attributes: Optional[
             "capo_mediaconnect.types.media_stream_attributes_request.MediaStreamAttributesRequest"
@@ -1372,9 +1372,9 @@ class FlowResource:
 
     def update_flow_output(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         output_arn: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         cidr_allow_list: Optional[
             "capo_mediaconnect.types.__list_of_string.__listOfString"
@@ -1540,9 +1540,9 @@ class FlowResource:
 
     def update_flow_source(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         source_arn: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         decryption: Optional[
             "capo_mediaconnect.types.update_encryption.UpdateEncryption"
@@ -1832,8 +1832,8 @@ class AsyncFlowResource:
 
     async def read(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_flow_response.DescribeFlowResponse":
         """<p> Displays the details of a flow. The response includes the flow Amazon Resource Name (ARN), name, and Availability Zone, as well as details about the source, outputs, and entitlements.</p>
@@ -1883,8 +1883,8 @@ class AsyncFlowResource:
 
     async def update(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         source_failover_config: Optional[
             "capo_mediaconnect.types.update_failover_config.UpdateFailoverConfig"
@@ -1965,8 +1965,8 @@ class AsyncFlowResource:
 
     async def delete(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_flow_response.DeleteFlowResponse":
         """<p> Deletes a flow. Before you can delete a flow, you must stop the flow.</p>
@@ -2069,8 +2069,8 @@ class AsyncFlowResource:
 
     async def add_flow_media_streams(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         media_streams: Optional[
             "capo_mediaconnect.types.__list_of_add_media_stream_request.__listOfAddMediaStreamRequest"
@@ -2126,8 +2126,8 @@ class AsyncFlowResource:
 
     async def add_flow_outputs(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         outputs: Optional[
             "capo_mediaconnect.types.__list_of_add_output_request.__listOfAddOutputRequest"
@@ -2184,8 +2184,8 @@ class AsyncFlowResource:
 
     async def add_flow_sources(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         sources: Optional[
             "capo_mediaconnect.types.__list_of_set_source_request.__listOfSetSourceRequest"
@@ -2241,8 +2241,8 @@ class AsyncFlowResource:
 
     async def add_flow_vpc_interfaces(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         vpc_interfaces: Optional[
             "capo_mediaconnect.types.__list_of_vpc_interface_request.__listOfVpcInterfaceRequest"
@@ -2298,8 +2298,8 @@ class AsyncFlowResource:
 
     async def describe_flow_source_metadata(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_flow_source_metadata_response.DescribeFlowSourceMetadataResponse":
         """<p> The <code>DescribeFlowSourceMetadata</code> API is used to view information about the flow's source transport stream and programs. This API displays status messages about the flow's source as well as details about the program's video, audio, and other data. </p>
@@ -2349,8 +2349,8 @@ class AsyncFlowResource:
 
     async def describe_flow_source_thumbnail(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_flow_source_thumbnail_response.DescribeFlowSourceThumbnailResponse":
         """<p> Describes the thumbnail for the flow source. </p>
@@ -2400,8 +2400,8 @@ class AsyncFlowResource:
 
     async def grant_flow_entitlements(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         entitlements: Optional[
             "capo_mediaconnect.types.__list_of_grant_entitlement_request.__listOfGrantEntitlementRequest"
@@ -2458,9 +2458,9 @@ class AsyncFlowResource:
 
     async def remove_flow_media_stream(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         media_stream_name: str,
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_flow_media_stream_response.RemoveFlowMediaStreamResponse":
         """<p> Removes a media stream from a flow. This action is only available if the media stream is not associated with a source or output.</p>
@@ -2512,9 +2512,9 @@ class AsyncFlowResource:
 
     async def remove_flow_output(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         output_arn: str,
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_flow_output_response.RemoveFlowOutputResponse":
         """<p> Removes an output from an existing flow. This request can be made only on an output that does not have an entitlement associated with it. If the output has an entitlement, you must revoke the entitlement instead. When an entitlement is revoked from a flow, the service automatically removes the associated output.</p>
@@ -2566,9 +2566,9 @@ class AsyncFlowResource:
 
     async def remove_flow_source(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         source_arn: str,
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_flow_source_response.RemoveFlowSourceResponse":
         """<p> Removes a source from an existing flow. This request can be made only if there is more than one source on the flow. </p>
@@ -2620,9 +2620,9 @@ class AsyncFlowResource:
 
     async def remove_flow_vpc_interface(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         vpc_interface_name: str,
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_flow_vpc_interface_response.RemoveFlowVpcInterfaceResponse":
         """<p> Removes a VPC Interface from an existing flow. This request can be made only on a VPC interface that does not have a Source or Output associated with it. If the VPC interface is referenced by a Source or Output, you must first delete or update the Source or Output to no longer reference the VPC interface.</p>
@@ -2674,9 +2674,9 @@ class AsyncFlowResource:
 
     async def revoke_flow_entitlement(
         self,
+        *,
         entitlement_arn: str,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.revoke_flow_entitlement_response.RevokeFlowEntitlementResponse":
         """<p> Revokes an entitlement from a flow. Once an entitlement is revoked, the content becomes unavailable to the subscriber and the associated output is removed.</p>
@@ -2728,8 +2728,8 @@ class AsyncFlowResource:
 
     async def start_flow(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.start_flow_response.StartFlowResponse":
         """<p> Starts a flow.</p>
@@ -2779,8 +2779,8 @@ class AsyncFlowResource:
 
     async def stop_flow(
         self,
-        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         *,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.stop_flow_response.StopFlowResponse":
         """<p> Stops a flow.</p>
@@ -2830,9 +2830,9 @@ class AsyncFlowResource:
 
     async def update_flow_entitlement(
         self,
+        *,
         entitlement_arn: str,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         description: Optional[str] = None,
         encryption: Optional[
@@ -2906,9 +2906,9 @@ class AsyncFlowResource:
 
     async def update_flow_media_stream(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         media_stream_name: str,
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         attributes: Optional[
             "capo_mediaconnect.types.media_stream_attributes_request.MediaStreamAttributesRequest"
@@ -2984,9 +2984,9 @@ class AsyncFlowResource:
 
     async def update_flow_output(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         output_arn: str,
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         cidr_allow_list: Optional[
             "capo_mediaconnect.types.__list_of_string.__listOfString"
@@ -3153,9 +3153,9 @@ class AsyncFlowResource:
 
     async def update_flow_source(
         self,
+        *,
         flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
         source_arn: str,
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         decryption: Optional[
             "capo_mediaconnect.types.update_encryption.UpdateEncryption"

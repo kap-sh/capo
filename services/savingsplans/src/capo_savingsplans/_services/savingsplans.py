@@ -206,9 +206,9 @@ class savingsplansClient:
 
     def create_savings_plan(
         self,
+        *,
         savings_plan_offering_id: "capo_savingsplans.types.savings_plan_offering_id.SavingsPlanOfferingId",
         commitment: "capo_savingsplans.types.amount.Amount",
-        *,
         config_overrides: Optional[savingsplansClientConfig] = None,
         upfront_payment_amount: Optional[
             "capo_savingsplans.types.amount.Amount"
@@ -280,8 +280,8 @@ class savingsplansClient:
 
     def delete_queued_savings_plan(
         self,
-        savings_plan_id: "capo_savingsplans.types.savings_plan_id.SavingsPlanId",
         *,
+        savings_plan_id: "capo_savingsplans.types.savings_plan_id.SavingsPlanId",
         config_overrides: Optional[savingsplansClientConfig] = None,
     ) -> "capo_savingsplans.types.delete_queued_savings_plan_response.DeleteQueuedSavingsPlanResponse":
         """<p>Deletes the queued purchase for the specified Savings Plan.</p>
@@ -328,8 +328,8 @@ class savingsplansClient:
 
     def describe_savings_plan_rates(
         self,
-        savings_plan_id: "capo_savingsplans.types.savings_plan_id.SavingsPlanId",
         *,
+        savings_plan_id: "capo_savingsplans.types.savings_plan_id.SavingsPlanId",
         config_overrides: Optional[savingsplansClientConfig] = None,
         filters: Optional[
             "capo_savingsplans.types.savings_plan_rate_filter_list.SavingsPlanRateFilterList"
@@ -683,8 +683,8 @@ class savingsplansClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_savingsplans.types.savings_plan_arn.SavingsPlanArn",
         *,
+        resource_arn: "capo_savingsplans.types.savings_plan_arn.SavingsPlanArn",
         config_overrides: Optional[savingsplansClientConfig] = None,
     ) -> "capo_savingsplans.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for the specified resource.</p>
@@ -730,8 +730,8 @@ class savingsplansClient:
 
     def return_savings_plan(
         self,
-        savings_plan_id: "capo_savingsplans.types.savings_plan_id.SavingsPlanId",
         *,
+        savings_plan_id: "capo_savingsplans.types.savings_plan_id.SavingsPlanId",
         config_overrides: Optional[savingsplansClientConfig] = None,
         client_token: Optional[
             "capo_savingsplans.types.client_token.ClientToken"
@@ -787,9 +787,9 @@ class savingsplansClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_savingsplans.types.savings_plan_arn.SavingsPlanArn",
         tags: "capo_savingsplans.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[savingsplansClientConfig] = None,
     ) -> "capo_savingsplans.types.tag_resource_response.TagResourceResponse":
         """<p>Adds the specified tags to the specified resource.</p>
@@ -838,9 +838,9 @@ class savingsplansClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_savingsplans.types.savings_plan_arn.SavingsPlanArn",
         tag_keys: "capo_savingsplans.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[savingsplansClientConfig] = None,
     ) -> "capo_savingsplans.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags from the specified resource.</p>

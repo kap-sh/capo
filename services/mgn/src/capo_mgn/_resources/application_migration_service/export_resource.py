@@ -41,9 +41,9 @@ class ExportResource:
 
     def create(
         self,
+        *,
         s3_bucket: "capo_mgn.types.s3_bucket_name.S3BucketName",
         s3_key: "capo_mgn.types.s3_key.S3Key",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         s3_bucket_owner: Optional["capo_mgn.types.account_id.AccountID"] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
@@ -178,8 +178,8 @@ class ExportResource:
 
     def list_export_errors(
         self,
-        export_id: "capo_mgn.types.export_id.ExportID",
         *,
+        export_id: "capo_mgn.types.export_id.ExportID",
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -237,9 +237,9 @@ class AsyncExportResource:
 
     async def create(
         self,
+        *,
         s3_bucket: "capo_mgn.types.s3_bucket_name.S3BucketName",
         s3_key: "capo_mgn.types.s3_key.S3Key",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         s3_bucket_owner: Optional["capo_mgn.types.account_id.AccountID"] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
@@ -376,8 +376,8 @@ class AsyncExportResource:
 
     async def list_export_errors(
         self,
-        export_id: "capo_mgn.types.export_id.ExportID",
         *,
+        export_id: "capo_mgn.types.export_id.ExportID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,

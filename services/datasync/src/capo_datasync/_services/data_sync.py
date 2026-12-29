@@ -357,8 +357,8 @@ class DataSyncClient:
 
     def cancel_task_execution(
         self,
-        task_execution_arn: "capo_datasync.types.task_execution_arn.TaskExecutionArn",
         *,
+        task_execution_arn: "capo_datasync.types.task_execution_arn.TaskExecutionArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> (
         "capo_datasync.types.cancel_task_execution_response.CancelTaskExecutionResponse"
@@ -416,8 +416,8 @@ class DataSyncClient:
 
     def create_agent(
         self,
-        activation_key: "capo_datasync.types.activation_key.ActivationKey",
         *,
+        activation_key: "capo_datasync.types.activation_key.ActivationKey",
         config_overrides: Optional[DataSyncClientConfig] = None,
         agent_name: Optional["capo_datasync.types.tag_value.TagValue"] = None,
         tags: Optional["capo_datasync.types.input_tag_list.InputTagList"] = None,
@@ -499,9 +499,9 @@ class DataSyncClient:
 
     def create_location_azure_blob(
         self,
+        *,
         container_url: "capo_datasync.types.azure_blob_container_url.AzureBlobContainerUrl",
         authentication_type: "capo_datasync.types.azure_blob_authentication_type.AzureBlobAuthenticationType",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
         sas_configuration: Optional[
             "capo_datasync.types.azure_blob_sas_configuration.AzureBlobSasConfiguration"
@@ -619,9 +619,9 @@ class DataSyncClient:
 
     def create_location_efs(
         self,
+        *,
         efs_filesystem_arn: "capo_datasync.types.efs_filesystem_arn.EfsFilesystemArn",
         ec2_config: "capo_datasync.types.ec2_config.Ec2Config",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.efs_subdirectory.EfsSubdirectory"
@@ -707,9 +707,9 @@ class DataSyncClient:
 
     def create_location_fsx_lustre(
         self,
+        *,
         fsx_filesystem_arn: "capo_datasync.types.fsx_filesystem_arn.FsxFilesystemArn",
         security_group_arns: "capo_datasync.types.ec2_security_group_arn_list.Ec2SecurityGroupArnList",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.fsx_lustre_subdirectory.FsxLustreSubdirectory"
@@ -777,10 +777,10 @@ class DataSyncClient:
 
     def create_location_fsx_ontap(
         self,
+        *,
         protocol: "capo_datasync.types.fsx_protocol.FsxProtocol",
         security_group_arns: "capo_datasync.types.ec2_security_group_arn_list.Ec2SecurityGroupArnList",
         storage_virtual_machine_arn: "capo_datasync.types.storage_virtual_machine_arn.StorageVirtualMachineArn",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.fsx_ontap_subdirectory.FsxOntapSubdirectory"
@@ -861,10 +861,10 @@ class DataSyncClient:
 
     def create_location_fsx_open_zfs(
         self,
+        *,
         fsx_filesystem_arn: "capo_datasync.types.fsx_filesystem_arn.FsxFilesystemArn",
         protocol: "capo_datasync.types.fsx_protocol.FsxProtocol",
         security_group_arns: "capo_datasync.types.ec2_security_group_arn_list.Ec2SecurityGroupArnList",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.fsx_open_zfs_subdirectory.FsxOpenZfsSubdirectory"
@@ -944,10 +944,10 @@ class DataSyncClient:
 
     def create_location_fsx_windows(
         self,
+        *,
         fsx_filesystem_arn: "capo_datasync.types.fsx_filesystem_arn.FsxFilesystemArn",
         security_group_arns: "capo_datasync.types.ec2_security_group_arn_list.Ec2SecurityGroupArnList",
         user: "capo_datasync.types.smb_user.SmbUser",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.fsx_windows_subdirectory.FsxWindowsSubdirectory"
@@ -1047,10 +1047,10 @@ class DataSyncClient:
 
     def create_location_hdfs(
         self,
+        *,
         name_nodes: "capo_datasync.types.hdfs_name_node_list.HdfsNameNodeList",
         authentication_type: "capo_datasync.types.hdfs_authentication_type.HdfsAuthenticationType",
         agent_arns: "capo_datasync.types.agent_arn_list.AgentArnList",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.hdfs_subdirectory.HdfsSubdirectory"
@@ -1178,10 +1178,10 @@ class DataSyncClient:
 
     def create_location_nfs(
         self,
+        *,
         subdirectory: "capo_datasync.types.nfs_subdirectory.NfsSubdirectory",
         server_hostname: "capo_datasync.types.server_hostname.ServerHostname",
         on_prem_config: "capo_datasync.types.on_prem_config.OnPremConfig",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
         mount_options: Optional[
             "capo_datasync.types.nfs_mount_options.NfsMountOptions"
@@ -1251,9 +1251,9 @@ class DataSyncClient:
 
     def create_location_object_storage(
         self,
+        *,
         server_hostname: "capo_datasync.types.server_hostname.ServerHostname",
         bucket_name: "capo_datasync.types.object_storage_bucket_name.ObjectStorageBucketName",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
         server_port: Optional[
             "capo_datasync.types.object_storage_server_port.ObjectStorageServerPort"
@@ -1383,9 +1383,9 @@ class DataSyncClient:
 
     def create_location_s3(
         self,
+        *,
         s3_bucket_arn: "capo_datasync.types.s3_bucket_arn.S3BucketArn",
         s3_config: "capo_datasync.types.s3_config.S3Config",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.s3_subdirectory.S3Subdirectory"
@@ -1462,10 +1462,10 @@ class DataSyncClient:
 
     def create_location_smb(
         self,
+        *,
         subdirectory: "capo_datasync.types.smb_subdirectory.SmbSubdirectory",
         server_hostname: "capo_datasync.types.server_hostname.ServerHostname",
         agent_arns: "capo_datasync.types.agent_arn_list.AgentArnList",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
         user: Optional["capo_datasync.types.smb_user.SmbUser"] = None,
         domain: Optional["capo_datasync.types.smb_domain.SmbDomain"] = None,
@@ -1597,9 +1597,9 @@ class DataSyncClient:
 
     def create_task(
         self,
+        *,
         source_location_arn: "capo_datasync.types.location_arn.LocationArn",
         destination_location_arn: "capo_datasync.types.location_arn.LocationArn",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
         cloud_watch_log_group_arn: Optional[
             "capo_datasync.types.log_group_arn.LogGroupArn"
@@ -1703,8 +1703,8 @@ class DataSyncClient:
 
     def delete_agent(
         self,
-        agent_arn: "capo_datasync.types.agent_arn.AgentArn",
         *,
+        agent_arn: "capo_datasync.types.agent_arn.AgentArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.delete_agent_response.DeleteAgentResponse":
         """<p>Removes an DataSync agent resource from your Amazon Web Services account.</p> <p>Keep in mind that this operation (which can't be undone) doesn't remove the agent's virtual machine (VM) or Amazon EC2 instance from your storage environment. For next steps, you can delete the VM or instance from your storage environment or reuse it to <a href="https://docs.aws.amazon.com/datasync/latest/userguide/activate-agent.html">activate a new agent</a>.</p>
@@ -1760,8 +1760,8 @@ class DataSyncClient:
 
     def delete_location(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.delete_location_response.DeleteLocationResponse":
         """<p>Deletes a transfer location resource from DataSync. </p>
@@ -1817,8 +1817,8 @@ class DataSyncClient:
 
     def delete_task(
         self,
-        task_arn: "capo_datasync.types.task_arn.TaskArn",
         *,
+        task_arn: "capo_datasync.types.task_arn.TaskArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.delete_task_response.DeleteTaskResponse":
         """<p>Deletes a transfer task resource from DataSync.</p>
@@ -1874,8 +1874,8 @@ class DataSyncClient:
 
     def describe_agent(
         self,
-        agent_arn: "capo_datasync.types.agent_arn.AgentArn",
         *,
+        agent_arn: "capo_datasync.types.agent_arn.AgentArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.describe_agent_response.DescribeAgentResponse":
         """<p>Returns information about an DataSync agent, such as its name, service endpoint type, and status.</p>
@@ -1931,8 +1931,8 @@ class DataSyncClient:
 
     def describe_location_azure_blob(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.describe_location_azure_blob_response.DescribeLocationAzureBlobResponse":
         """<p>Provides details about how an DataSync transfer location for Microsoft Azure Blob Storage is configured.</p>
@@ -1988,8 +1988,8 @@ class DataSyncClient:
 
     def describe_location_efs(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> (
         "capo_datasync.types.describe_location_efs_response.DescribeLocationEfsResponse"
@@ -2047,8 +2047,8 @@ class DataSyncClient:
 
     def describe_location_fsx_lustre(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.describe_location_fsx_lustre_response.DescribeLocationFsxLustreResponse":
         """<p>Provides details about how an DataSync transfer location for an Amazon FSx for Lustre file system is configured.</p>
@@ -2104,8 +2104,8 @@ class DataSyncClient:
 
     def describe_location_fsx_ontap(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.describe_location_fsx_ontap_response.DescribeLocationFsxOntapResponse":
         """<p>Provides details about how an DataSync transfer location for an Amazon FSx for NetApp ONTAP file system is configured.</p> <note> <p>If your location uses SMB, the <code>DescribeLocationFsxOntap</code> operation doesn't actually return a <code>Password</code>.</p> </note>
@@ -2171,8 +2171,8 @@ class DataSyncClient:
 
     def describe_location_fsx_open_zfs(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.describe_location_fsx_open_zfs_response.DescribeLocationFsxOpenZfsResponse":
         """<p>Provides details about how an DataSync transfer location for an Amazon FSx for OpenZFS file system is configured.</p> <note> <p>Response elements related to <code>SMB</code> aren't supported with the <code>DescribeLocationFsxOpenZfs</code> operation.</p> </note>
@@ -2240,8 +2240,8 @@ class DataSyncClient:
 
     def describe_location_fsx_windows(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.describe_location_fsx_windows_response.DescribeLocationFsxWindowsResponse":
         """<p>Provides details about how an DataSync transfer location for an Amazon FSx for Windows File Server file system is configured.</p>
@@ -2297,8 +2297,8 @@ class DataSyncClient:
 
     def describe_location_hdfs(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.describe_location_hdfs_response.DescribeLocationHdfsResponse":
         """<p>Provides details about how an DataSync transfer location for a Hadoop Distributed File System (HDFS) is configured.</p>
@@ -2354,8 +2354,8 @@ class DataSyncClient:
 
     def describe_location_nfs(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> (
         "capo_datasync.types.describe_location_nfs_response.DescribeLocationNfsResponse"
@@ -2413,8 +2413,8 @@ class DataSyncClient:
 
     def describe_location_object_storage(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.describe_location_object_storage_response.DescribeLocationObjectStorageResponse":
         """<p>Provides details about how an DataSync transfer location for an object storage system is configured.</p>
@@ -2470,8 +2470,8 @@ class DataSyncClient:
 
     def describe_location_s3(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.describe_location_s3_response.DescribeLocationS3Response":
         """<p>Provides details about how an DataSync transfer location for an S3 bucket is configured.</p>
@@ -2527,8 +2527,8 @@ class DataSyncClient:
 
     def describe_location_smb(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> (
         "capo_datasync.types.describe_location_smb_response.DescribeLocationSmbResponse"
@@ -2586,8 +2586,8 @@ class DataSyncClient:
 
     def describe_task(
         self,
-        task_arn: "capo_datasync.types.task_arn.TaskArn",
         *,
+        task_arn: "capo_datasync.types.task_arn.TaskArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.describe_task_response.DescribeTaskResponse":
         """<p>Provides information about a <i>task</i>, which defines where and how DataSync transfers your data.</p>
@@ -2643,8 +2643,8 @@ class DataSyncClient:
 
     def describe_task_execution(
         self,
-        task_execution_arn: "capo_datasync.types.task_execution_arn.TaskExecutionArn",
         *,
+        task_execution_arn: "capo_datasync.types.task_execution_arn.TaskExecutionArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.describe_task_execution_response.DescribeTaskExecutionResponse":
         """<p>Provides information about an execution of your DataSync task. You can use this operation to help monitor the progress of an ongoing data transfer or check the results of the transfer.</p> <note> <p>Some <code>DescribeTaskExecution</code> response elements are only relevant to a specific task mode. For information, see <a href="https://docs.aws.amazon.com/datasync/latest/userguide/choosing-task-mode.html#task-mode-differences">Understanding task mode differences</a> and <a href="https://docs.aws.amazon.com/datasync/latest/userguide/transfer-performance-counters.html">Understanding data transfer performance counters</a>.</p> </note>
@@ -2876,8 +2876,8 @@ class DataSyncClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_datasync.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_datasync.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         max_results: Optional["capo_datasync.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_datasync.types.next_token.NextToken"] = None,
@@ -2941,8 +2941,8 @@ class DataSyncClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_datasync.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_datasync.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         max_results: Optional["capo_datasync.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_datasync.types.next_token.NextToken"] = None,
@@ -2950,8 +2950,8 @@ class DataSyncClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3145,8 +3145,8 @@ class DataSyncClient:
 
     def start_task_execution(
         self,
-        task_arn: "capo_datasync.types.task_arn.TaskArn",
         *,
+        task_arn: "capo_datasync.types.task_arn.TaskArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         override_options: Optional["capo_datasync.types.options.Options"] = None,
         includes: Optional["capo_datasync.types.filter_list.FilterList"] = None,
@@ -3229,9 +3229,9 @@ class DataSyncClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_datasync.types.taggable_resource_arn.TaggableResourceArn",
         tags: "capo_datasync.types.input_tag_list.InputTagList",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.tag_resource_response.TagResourceResponse":
         """<p>Applies a <i>tag</i> to an Amazon Web Services resource. Tags are key-value pairs that can help you manage, filter, and search for your resources.</p> <p>These include DataSync resources, such as locations, tasks, and task executions.</p>
@@ -3289,9 +3289,9 @@ class DataSyncClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_datasync.types.taggable_resource_arn.TaggableResourceArn",
         keys: "capo_datasync.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> "capo_datasync.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from an Amazon Web Services resource.</p>
@@ -3349,8 +3349,8 @@ class DataSyncClient:
 
     def update_agent(
         self,
-        agent_arn: "capo_datasync.types.agent_arn.AgentArn",
         *,
+        agent_arn: "capo_datasync.types.agent_arn.AgentArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         name: Optional["capo_datasync.types.tag_value.TagValue"] = None,
     ) -> "capo_datasync.types.update_agent_response.UpdateAgentResponse":
@@ -3410,8 +3410,8 @@ class DataSyncClient:
 
     def update_location_azure_blob(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.azure_blob_subdirectory.AzureBlobSubdirectory"
@@ -3529,8 +3529,8 @@ class DataSyncClient:
 
     def update_location_efs(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.efs_subdirectory.EfsSubdirectory"
@@ -3610,8 +3610,8 @@ class DataSyncClient:
 
     def update_location_fsx_lustre(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.smb_subdirectory.SmbSubdirectory"
@@ -3673,8 +3673,8 @@ class DataSyncClient:
 
     def update_location_fsx_ontap(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         protocol: Optional[
             "capo_datasync.types.fsx_update_protocol.FsxUpdateProtocol"
@@ -3754,8 +3754,8 @@ class DataSyncClient:
 
     def update_location_fsx_open_zfs(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         protocol: Optional["capo_datasync.types.fsx_protocol.FsxProtocol"] = None,
         subdirectory: Optional[
@@ -3830,8 +3830,8 @@ class DataSyncClient:
 
     def update_location_fsx_windows(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.fsx_windows_subdirectory.FsxWindowsSubdirectory"
@@ -3929,8 +3929,8 @@ class DataSyncClient:
 
     def update_location_hdfs(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.hdfs_subdirectory.HdfsSubdirectory"
@@ -4066,8 +4066,8 @@ class DataSyncClient:
 
     def update_location_nfs(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.nfs_subdirectory.NfsSubdirectory"
@@ -4145,8 +4145,8 @@ class DataSyncClient:
 
     def update_location_object_storage(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         server_port: Optional[
             "capo_datasync.types.object_storage_server_port.ObjectStorageServerPort"
@@ -4276,8 +4276,8 @@ class DataSyncClient:
 
     def update_location_s3(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.s3_subdirectory.S3Subdirectory"
@@ -4348,8 +4348,8 @@ class DataSyncClient:
 
     def update_location_smb(
         self,
-        location_arn: "capo_datasync.types.location_arn.LocationArn",
         *,
+        location_arn: "capo_datasync.types.location_arn.LocationArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         subdirectory: Optional[
             "capo_datasync.types.smb_subdirectory.SmbSubdirectory"
@@ -4488,8 +4488,8 @@ class DataSyncClient:
 
     def update_task(
         self,
-        task_arn: "capo_datasync.types.task_arn.TaskArn",
         *,
+        task_arn: "capo_datasync.types.task_arn.TaskArn",
         config_overrides: Optional[DataSyncClientConfig] = None,
         options: Optional["capo_datasync.types.options.Options"] = None,
         excludes: Optional["capo_datasync.types.filter_list.FilterList"] = None,
@@ -4582,9 +4582,9 @@ class DataSyncClient:
 
     def update_task_execution(
         self,
+        *,
         task_execution_arn: "capo_datasync.types.task_execution_arn.TaskExecutionArn",
         options: "capo_datasync.types.options.Options",
-        *,
         config_overrides: Optional[DataSyncClientConfig] = None,
     ) -> (
         "capo_datasync.types.update_task_execution_response.UpdateTaskExecutionResponse"

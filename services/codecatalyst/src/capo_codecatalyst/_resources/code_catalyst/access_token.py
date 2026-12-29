@@ -40,8 +40,8 @@ class AccessToken:
 
     def create(
         self,
-        name: "capo_codecatalyst.types.access_token_name.AccessTokenName",
         *,
+        name: "capo_codecatalyst.types.access_token_name.AccessTokenName",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         expires_time: Optional["capo_codecatalyst.types.timestamp.Timestamp"] = None,
     ) -> (
@@ -108,8 +108,8 @@ class AccessToken:
 
     def delete(
         self,
-        id: "capo_codecatalyst.types.access_token_id.AccessTokenId",
         *,
+        id: "capo_codecatalyst.types.access_token_id.AccessTokenId",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> (
         "capo_codecatalyst.types.delete_access_token_response.DeleteAccessTokenResponse"
@@ -219,8 +219,8 @@ class AsyncAccessToken:
 
     async def create(
         self,
-        name: "capo_codecatalyst.types.access_token_name.AccessTokenName",
         *,
+        name: "capo_codecatalyst.types.access_token_name.AccessTokenName",
         config_overrides: Optional[AsyncCodeCatalystClientConfig] = None,
         expires_time: Optional["capo_codecatalyst.types.timestamp.Timestamp"] = None,
     ) -> (
@@ -288,8 +288,8 @@ class AsyncAccessToken:
 
     async def delete(
         self,
-        id: "capo_codecatalyst.types.access_token_id.AccessTokenId",
         *,
+        id: "capo_codecatalyst.types.access_token_id.AccessTokenId",
         config_overrides: Optional[AsyncCodeCatalystClientConfig] = None,
     ) -> (
         "capo_codecatalyst.types.delete_access_token_response.DeleteAccessTokenResponse"

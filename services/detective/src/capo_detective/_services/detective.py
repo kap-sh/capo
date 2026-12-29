@@ -224,8 +224,8 @@ class DetectiveClient:
 
     def accept_invitation(
         self,
-        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         *,
+        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> None:
         """<p>Accepts an invitation for the member account to contribute data to a behavior graph. This operation can only be called by an invited member account. </p> <p>The request provides the ARN of behavior graph.</p> <p>The member account status in the graph must be <code>INVITED</code>.</p>
@@ -271,9 +271,9 @@ class DetectiveClient:
 
     def batch_get_graph_member_datasources(
         self,
+        *,
         graph_arn: "capo_detective.types.graph_arn.GraphArn",
         account_ids: "capo_detective.types.account_id_extended_list.AccountIdExtendedList",
-        *,
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> "capo_detective.types.batch_get_graph_member_datasources_response.BatchGetGraphMemberDatasourcesResponse":
         """<p>Gets data source package information for the behavior graph.</p>
@@ -322,8 +322,8 @@ class DetectiveClient:
 
     def batch_get_membership_datasources(
         self,
-        graph_arns: "capo_detective.types.graph_arn_list.GraphArnList",
         *,
+        graph_arns: "capo_detective.types.graph_arn_list.GraphArnList",
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> "capo_detective.types.batch_get_membership_datasources_response.BatchGetMembershipDatasourcesResponse":
         """<p>Gets information on the data source package history for an account.</p>
@@ -418,9 +418,9 @@ class DetectiveClient:
 
     def create_members(
         self,
+        *,
         graph_arn: "capo_detective.types.graph_arn.GraphArn",
         accounts: "capo_detective.types.account_list.AccountList",
-        *,
         config_overrides: Optional[DetectiveClientConfig] = None,
         message: Optional["capo_detective.types.email_message.EmailMessage"] = None,
         disable_email_notification: Optional[
@@ -499,8 +499,8 @@ class DetectiveClient:
 
     def delete_graph(
         self,
-        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         *,
+        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> None:
         """<p>Disables the specified behavior graph and queues it to be deleted. This operation removes the behavior graph from each member account's list of behavior graphs.</p> <p> <code>DeleteGraph</code> can only be called by the administrator account for a behavior graph.</p>
@@ -545,9 +545,9 @@ class DetectiveClient:
 
     def delete_members(
         self,
+        *,
         graph_arn: "capo_detective.types.graph_arn.GraphArn",
         account_ids: "capo_detective.types.account_id_list.AccountIdList",
-        *,
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> "capo_detective.types.delete_members_response.DeleteMembersResponse":
         """<p>Removes the specified member accounts from the behavior graph. The removed accounts no longer contribute data to the behavior graph. This operation can only be called by the administrator account for the behavior graph.</p> <p>For invited accounts, the removed accounts are deleted from the list of accounts in the behavior graph. To restore the account, the administrator account must send another invitation.</p> <p>For organization accounts in the organization behavior graph, the Detective administrator account can always enable the organization account again. Organization accounts that are not enabled as member accounts are not included in the <code>ListMembers</code> results for the organization behavior graph.</p> <p>An administrator account cannot use <code>DeleteMembers</code> to remove their own account from the behavior graph. To disable a behavior graph, the administrator account uses the <code>DeleteGraph</code> API method.</p>
@@ -597,8 +597,8 @@ class DetectiveClient:
 
     def describe_organization_configuration(
         self,
-        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         *,
+        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> "capo_detective.types.describe_organization_configuration_response.DescribeOrganizationConfigurationResponse":
         """<p>Returns information about the configuration for the organization behavior graph. Currently indicates whether to automatically enable new organization accounts as member accounts.</p> <p>Can only be called by the Detective administrator account for the organization. </p>
@@ -680,8 +680,8 @@ class DetectiveClient:
 
     def disassociate_membership(
         self,
-        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         *,
+        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> None:
         """<p>Removes the member account from the specified behavior graph. This operation can only be called by an invited member account that has the <code>ENABLED</code> status.</p> <p> <code>DisassociateMembership</code> cannot be called by an organization account in the organization behavior graph. For the organization behavior graph, the Detective administrator account determines which organization accounts to enable or disable as member accounts.</p>
@@ -727,8 +727,8 @@ class DetectiveClient:
 
     def enable_organization_admin_account(
         self,
-        account_id: "capo_detective.types.account_id.AccountId",
         *,
+        account_id: "capo_detective.types.account_id.AccountId",
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> None:
         """<p>Designates the Detective administrator account for the organization in the current Region.</p> <p>If the account does not have Detective enabled, then enables Detective for that account and creates a new behavior graph.</p> <p>Can only be called by the organization management account.</p> <p>If the organization has a delegated administrator account in Organizations, then the Detective administrator account must be either the delegated administrator account or the organization management account.</p> <p>If the organization does not have a delegated administrator account in Organizations, then you can choose any account in the organization. If you choose an account other than the organization management account, Detective calls Organizations to make that account the delegated administrator account for Detective. The organization management account cannot be the delegated administrator account.</p>
@@ -773,9 +773,9 @@ class DetectiveClient:
 
     def get_investigation(
         self,
+        *,
         graph_arn: "capo_detective.types.graph_arn.GraphArn",
         investigation_id: "capo_detective.types.investigation_id.InvestigationId",
-        *,
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> "capo_detective.types.get_investigation_response.GetInvestigationResponse":
         """<p> Detective investigations lets you investigate IAM users and IAM roles using indicators of compromise. An indicator of compromise (IOC) is an artifact observed in or on a network, system, or environment that can (with a high level of confidence) identify malicious activity or a security incident. <code>GetInvestigation</code> returns the investigation results of an investigation for a behavior graph. </p>
@@ -825,9 +825,9 @@ class DetectiveClient:
 
     def get_members(
         self,
+        *,
         graph_arn: "capo_detective.types.graph_arn.GraphArn",
         account_ids: "capo_detective.types.account_id_list.AccountIdList",
-        *,
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> "capo_detective.types.get_members_response.GetMembersResponse":
         """<p>Returns the membership details for specified member accounts for a behavior graph.</p>
@@ -884,8 +884,8 @@ class DetectiveClient:
 
     def list_datasource_packages(
         self,
-        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         *,
+        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         config_overrides: Optional[DetectiveClientConfig] = None,
         next_token: Optional[
             "capo_detective.types.pagination_token.PaginationToken"
@@ -944,8 +944,8 @@ class DetectiveClient:
 
     def iter_list_datasource_packages(
         self,
-        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         *,
+        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         config_overrides: Optional[DetectiveClientConfig] = None,
         next_token: Optional[
             "capo_detective.types.pagination_token.PaginationToken"
@@ -957,8 +957,8 @@ class DetectiveClient:
         _token = next_token
         while True:
             _response = self.list_datasource_packages(
-                graph_arn=graph_arn,
                 config_overrides=config_overrides,
+                graph_arn=graph_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1049,9 +1049,9 @@ class DetectiveClient:
 
     def list_indicators(
         self,
+        *,
         graph_arn: "capo_detective.types.graph_arn.GraphArn",
         investigation_id: "capo_detective.types.investigation_id.InvestigationId",
-        *,
         config_overrides: Optional[DetectiveClientConfig] = None,
         indicator_type: Optional[
             "capo_detective.types.indicator_type.IndicatorType"
@@ -1117,8 +1117,8 @@ class DetectiveClient:
 
     def list_investigations(
         self,
-        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         *,
+        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         config_overrides: Optional[DetectiveClientConfig] = None,
         next_token: Optional[
             "capo_detective.types.ai_pagination_token.AiPaginationToken"
@@ -1277,8 +1277,8 @@ class DetectiveClient:
 
     def list_members(
         self,
-        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         *,
+        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         config_overrides: Optional[DetectiveClientConfig] = None,
         next_token: Optional[
             "capo_detective.types.pagination_token.PaginationToken"
@@ -1345,8 +1345,8 @@ class DetectiveClient:
 
     def iter_list_members(
         self,
-        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         *,
+        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         config_overrides: Optional[DetectiveClientConfig] = None,
         next_token: Optional[
             "capo_detective.types.pagination_token.PaginationToken"
@@ -1358,8 +1358,8 @@ class DetectiveClient:
         _token = next_token
         while True:
             _response = self.list_members(
-                graph_arn=graph_arn,
                 config_overrides=config_overrides,
+                graph_arn=graph_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1451,8 +1451,8 @@ class DetectiveClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_detective.types.graph_arn.GraphArn",
         *,
+        resource_arn: "capo_detective.types.graph_arn.GraphArn",
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> "capo_detective.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns the tag values that are assigned to a behavior graph.</p>
@@ -1499,8 +1499,8 @@ class DetectiveClient:
 
     def reject_invitation(
         self,
-        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         *,
+        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> None:
         """<p>Rejects an invitation to contribute the account data to a behavior graph. This operation must be called by an invited member account that has the <code>INVITED</code> status.</p> <p> <code>RejectInvitation</code> cannot be called by an organization account in the organization behavior graph. In the organization behavior graph, organization accounts do not receive an invitation.</p>
@@ -1546,11 +1546,11 @@ class DetectiveClient:
 
     def start_investigation(
         self,
+        *,
         graph_arn: "capo_detective.types.graph_arn.GraphArn",
         entity_arn: "capo_detective.types.entity_arn.EntityArn",
         scope_start_time: "capo_detective.types.timestamp.Timestamp",
         scope_end_time: "capo_detective.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> "capo_detective.types.start_investigation_response.StartInvestigationResponse":
         """<p> Detective investigations lets you investigate IAM users and IAM roles using indicators of compromise. An indicator of compromise (IOC) is an artifact observed in or on a network, system, or environment that can (with a high level of confidence) identify malicious activity or a security incident. <code>StartInvestigation</code> initiates an investigation on an entity in a behavior graph. </p>
@@ -1604,9 +1604,9 @@ class DetectiveClient:
 
     def start_monitoring_member(
         self,
+        *,
         graph_arn: "capo_detective.types.graph_arn.GraphArn",
         account_id: "capo_detective.types.account_id.AccountId",
-        *,
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> None:
         """<p>Sends a request to enable data ingest for a member account that has a status of <code>ACCEPTED_BUT_DISABLED</code>.</p> <p>For valid member accounts, the status is updated as follows.</p> <ul> <li> <p>If Detective enabled the member account, then the new status is <code>ENABLED</code>.</p> </li> <li> <p>If Detective cannot enable the member account, the status remains <code>ACCEPTED_BUT_DISABLED</code>. </p> </li> </ul>
@@ -1655,9 +1655,9 @@ class DetectiveClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_detective.types.graph_arn.GraphArn",
         tags: "capo_detective.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> "capo_detective.types.tag_resource_response.TagResourceResponse":
         """<p>Applies tag values to a behavior graph.</p>
@@ -1706,9 +1706,9 @@ class DetectiveClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_detective.types.graph_arn.GraphArn",
         tag_keys: "capo_detective.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> "capo_detective.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a behavior graph.</p>
@@ -1757,9 +1757,9 @@ class DetectiveClient:
 
     def update_datasource_packages(
         self,
+        *,
         graph_arn: "capo_detective.types.graph_arn.GraphArn",
         datasource_packages: "capo_detective.types.datasource_package_list.DatasourcePackageList",
-        *,
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> None:
         """<p>Starts a data source package for the Detective behavior graph.</p>
@@ -1807,10 +1807,10 @@ class DetectiveClient:
 
     def update_investigation_state(
         self,
+        *,
         graph_arn: "capo_detective.types.graph_arn.GraphArn",
         investigation_id: "capo_detective.types.investigation_id.InvestigationId",
         state: "capo_detective.types.state.State",
-        *,
         config_overrides: Optional[DetectiveClientConfig] = None,
     ) -> None:
         """<p>Updates the state of an investigation.</p>
@@ -1860,8 +1860,8 @@ class DetectiveClient:
 
     def update_organization_configuration(
         self,
-        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         *,
+        graph_arn: "capo_detective.types.graph_arn.GraphArn",
         config_overrides: Optional[DetectiveClientConfig] = None,
         auto_enable: Optional["capo_detective.types.boolean.Boolean"] = None,
     ) -> None:

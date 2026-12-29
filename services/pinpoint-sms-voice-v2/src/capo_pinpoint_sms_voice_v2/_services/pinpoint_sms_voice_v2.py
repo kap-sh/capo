@@ -536,9 +536,9 @@ class PinpointSMSVoiceV2Client:
 
     def associate_origination_identity(
         self,
+        *,
         pool_id: "capo_pinpoint_sms_voice_v2.types.pool_id_or_arn.PoolIdOrArn",
         origination_identity: "capo_pinpoint_sms_voice_v2.types.phone_or_sender_id_or_arn.PhoneOrSenderIdOrArn",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         iso_country_code: Optional[
             "capo_pinpoint_sms_voice_v2.types.iso_country_code.IsoCountryCode"
@@ -603,9 +603,9 @@ class PinpointSMSVoiceV2Client:
 
     def associate_protect_configuration(
         self,
+        *,
         protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.associate_protect_configuration_result.AssociateProtectConfigurationResult":
         """<p>Associate a protect configuration with a configuration set. This replaces the configuration sets current protect configuration. A configuration set can only be associated with one protect configuration at a time. A protect configuration can be associated with multiple configuration sets.</p>
@@ -656,8 +656,8 @@ class PinpointSMSVoiceV2Client:
 
     def carrier_lookup(
         self,
-        phone_number: "capo_pinpoint_sms_voice_v2.types.carrier_lookup_input_phone_number_type.CarrierLookupInputPhoneNumberType",
         *,
+        phone_number: "capo_pinpoint_sms_voice_v2.types.carrier_lookup_input_phone_number_type.CarrierLookupInputPhoneNumberType",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         enable_cleansing: Optional[bool] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.carrier_lookup_result.CarrierLookupResult":
@@ -715,8 +715,8 @@ class PinpointSMSVoiceV2Client:
 
     def create_configuration_set(
         self,
-        configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         tags: Optional["capo_pinpoint_sms_voice_v2.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -776,10 +776,10 @@ class PinpointSMSVoiceV2Client:
 
     def create_event_destination(
         self,
+        *,
         configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
         event_destination_name: "capo_pinpoint_sms_voice_v2.types.event_destination_name.EventDestinationName",
         matching_event_types: "capo_pinpoint_sms_voice_v2.types.event_type_list.EventTypeList",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         cloud_watch_logs_destination: Optional[
             "capo_pinpoint_sms_voice_v2.types.cloud_watch_logs_destination.CloudWatchLogsDestination"
@@ -858,10 +858,10 @@ class PinpointSMSVoiceV2Client:
 
     def create_notify_configuration(
         self,
+        *,
         display_name: "capo_pinpoint_sms_voice_v2.types.notify_configuration_display_name.NotifyConfigurationDisplayName",
         use_case: "capo_pinpoint_sms_voice_v2.types.notify_configuration_use_case.NotifyConfigurationUseCase",
         enabled_channels: "capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list.NotifyEnabledChannelsList",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         default_template_id: Optional[
             "capo_pinpoint_sms_voice_v2.types.notify_template_id.NotifyTemplateId"
@@ -954,8 +954,8 @@ class PinpointSMSVoiceV2Client:
 
     def create_opt_out_list(
         self,
-        opt_out_list_name: "capo_pinpoint_sms_voice_v2.types.opt_out_list_name.OptOutListName",
         *,
+        opt_out_list_name: "capo_pinpoint_sms_voice_v2.types.opt_out_list_name.OptOutListName",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         tags: Optional["capo_pinpoint_sms_voice_v2.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -1015,9 +1015,9 @@ class PinpointSMSVoiceV2Client:
 
     def create_pool(
         self,
+        *,
         origination_identity: "capo_pinpoint_sms_voice_v2.types.phone_or_sender_id_or_arn.PhoneOrSenderIdOrArn",
         message_type: "capo_pinpoint_sms_voice_v2.types.message_type.MessageType",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         iso_country_code: Optional[
             "capo_pinpoint_sms_voice_v2.types.iso_country_code.IsoCountryCode"
@@ -1221,8 +1221,8 @@ class PinpointSMSVoiceV2Client:
 
     def create_registration(
         self,
-        registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
         *,
+        registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         tags: Optional["capo_pinpoint_sms_voice_v2.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -1282,9 +1282,9 @@ class PinpointSMSVoiceV2Client:
 
     def create_registration_association(
         self,
+        *,
         registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         resource_id: "capo_pinpoint_sms_voice_v2.types.resource_id_or_arn.ResourceIdOrArn",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.create_registration_association_result.CreateRegistrationAssociationResult":
         """<p>Associate the registration with an origination identity such as a phone number or sender ID.</p>
@@ -1405,8 +1405,8 @@ class PinpointSMSVoiceV2Client:
 
     def create_registration_version(
         self,
-        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         *,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.create_registration_version_result.CreateRegistrationVersionResult":
         """<p>Create a new version of the registration and increase the <b>VersionNumber</b>. The previous version of the registration becomes read-only.</p>
@@ -1456,8 +1456,8 @@ class PinpointSMSVoiceV2Client:
 
     def create_verified_destination_number(
         self,
-        destination_phone_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
         *,
+        destination_phone_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         rcs_agent_id: Optional[
             "capo_pinpoint_sms_voice_v2.types.rcs_agent_id_or_arn.RcsAgentIdOrArn"
@@ -1566,8 +1566,8 @@ class PinpointSMSVoiceV2Client:
 
     def delete_configuration_set(
         self,
-        configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
         *,
+        configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_configuration_set_result.DeleteConfigurationSetResult":
         """<p>Deletes an existing configuration set.</p> <p>A configuration set is a set of rules that you apply to voice and SMS messages that you send. In a configuration set, you can specify a destination for specific types of events related to voice and SMS messages. </p>
@@ -1615,8 +1615,8 @@ class PinpointSMSVoiceV2Client:
 
     def delete_default_message_type(
         self,
-        configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
         *,
+        configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_default_message_type_result.DeleteDefaultMessageTypeResult":
         """<p>Deletes an existing default message type on a configuration set.</p> <p> A message type is a type of messages that you plan to send. If you send account-related messages or time-sensitive messages such as one-time passcodes, choose <b>Transactional</b>. If you plan to send messages that contain marketing material or other promotional content, choose <b>Promotional</b>. This setting applies to your entire Amazon Web Services account. </p>
@@ -1664,8 +1664,8 @@ class PinpointSMSVoiceV2Client:
 
     def delete_default_sender_id(
         self,
-        configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
         *,
+        configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_default_sender_id_result.DeleteDefaultSenderIdResult":
         """<p>Deletes an existing default sender ID on a configuration set.</p> <p>A default sender ID is the identity that appears on recipients' devices when they receive SMS messages. Support for sender ID capabilities varies by country or region.</p>
@@ -1713,9 +1713,9 @@ class PinpointSMSVoiceV2Client:
 
     def delete_event_destination(
         self,
+        *,
         configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
         event_destination_name: "capo_pinpoint_sms_voice_v2.types.event_destination_name.EventDestinationName",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_event_destination_result.DeleteEventDestinationResult":
         """<p>Deletes an existing event destination.</p> <p>An event destination is a location where you send response information about the messages that you send. For example, when a message is delivered successfully, you can send information about that event to an Amazon CloudWatch destination, or send notifications to endpoints that are subscribed to an Amazon SNS topic.</p>
@@ -1765,9 +1765,9 @@ class PinpointSMSVoiceV2Client:
 
     def delete_keyword(
         self,
+        *,
         origination_identity: "capo_pinpoint_sms_voice_v2.types.phone_or_pool_id_or_arn.PhoneOrPoolIdOrArn",
         keyword: "capo_pinpoint_sms_voice_v2.types.keyword.Keyword",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_keyword_result.DeleteKeywordResult":
         """<p>Deletes an existing keyword from an origination phone number or pool.</p> <p>A keyword is a word that you can search for on a particular phone number or pool. It is also a specific word or phrase that an end user can send to your number to elicit a response, such as an informational message or a special offer. When your number receives a message that begins with a keyword, End User Messaging SMS responds with a customizable message.</p> <p>Keywords "HELP" and "STOP" can't be deleted or modified.</p>
@@ -1858,8 +1858,8 @@ class PinpointSMSVoiceV2Client:
 
     def delete_notify_configuration(
         self,
-        notify_configuration_id: "capo_pinpoint_sms_voice_v2.types.notify_configuration_id_or_arn.NotifyConfigurationIdOrArn",
         *,
+        notify_configuration_id: "capo_pinpoint_sms_voice_v2.types.notify_configuration_id_or_arn.NotifyConfigurationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_notify_configuration_result.DeleteNotifyConfigurationResult":
         """<p>Deletes an existing notify configuration.</p> <p>If deletion protection is enabled, an error is returned.</p>
@@ -1960,9 +1960,9 @@ class PinpointSMSVoiceV2Client:
 
     def delete_opted_out_number(
         self,
+        *,
         opt_out_list_name: "capo_pinpoint_sms_voice_v2.types.opt_out_list_name_or_arn.OptOutListNameOrArn",
         opted_out_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_opted_out_number_result.DeleteOptedOutNumberResult":
         """<p>Deletes an existing opted out destination phone number from the specified opt-out list.</p> <p>Each destination phone number can only be deleted once every 30 days.</p> <p>If the specified destination phone number doesn't exist or if the opt-out list doesn't exist, an error is returned.</p>
@@ -2013,8 +2013,8 @@ class PinpointSMSVoiceV2Client:
 
     def delete_opt_out_list(
         self,
-        opt_out_list_name: "capo_pinpoint_sms_voice_v2.types.opt_out_list_name_or_arn.OptOutListNameOrArn",
         *,
+        opt_out_list_name: "capo_pinpoint_sms_voice_v2.types.opt_out_list_name_or_arn.OptOutListNameOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_opt_out_list_result.DeleteOptOutListResult":
         """<p>Deletes an existing opt-out list. All opted out phone numbers in the opt-out list are deleted.</p> <p>If the specified opt-out list name doesn't exist or is in-use by an origination phone number or pool, an error is returned.</p>
@@ -2063,8 +2063,8 @@ class PinpointSMSVoiceV2Client:
 
     def delete_pool(
         self,
-        pool_id: "capo_pinpoint_sms_voice_v2.types.pool_id_or_arn.PoolIdOrArn",
         *,
+        pool_id: "capo_pinpoint_sms_voice_v2.types.pool_id_or_arn.PoolIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_pool_result.DeletePoolResult":
         """<p>Deletes an existing pool. Deleting a pool disassociates all origination identities from that pool.</p> <p>If the pool status isn't active or if deletion protection is enabled, an error is returned.</p> <p>A pool is a collection of phone numbers and SenderIds. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account.</p>
@@ -2113,8 +2113,8 @@ class PinpointSMSVoiceV2Client:
 
     def delete_protect_configuration(
         self,
-        protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         *,
+        protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_protect_configuration_result.DeleteProtectConfigurationResult":
         """<p>Permanently delete the protect configuration. The protect configuration must have deletion protection disabled and must not be associated as the account default protect configuration or associated with a configuration set.</p>
@@ -2163,9 +2163,9 @@ class PinpointSMSVoiceV2Client:
 
     def delete_protect_configuration_rule_set_number_override(
         self,
+        *,
         protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         destination_phone_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_protect_configuration_rule_set_number_override_result.DeleteProtectConfigurationRuleSetNumberOverrideResult":
         """<p>Permanently delete the protect configuration rule set number override.</p>
@@ -2216,8 +2216,8 @@ class PinpointSMSVoiceV2Client:
 
     def delete_rcs_agent(
         self,
-        rcs_agent_id: "capo_pinpoint_sms_voice_v2.types.rcs_agent_id_or_arn.RcsAgentIdOrArn",
         *,
+        rcs_agent_id: "capo_pinpoint_sms_voice_v2.types.rcs_agent_id_or_arn.RcsAgentIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> (
         "capo_pinpoint_sms_voice_v2.types.delete_rcs_agent_result.DeleteRcsAgentResult"
@@ -2308,8 +2308,8 @@ class PinpointSMSVoiceV2Client:
 
     def delete_registration(
         self,
-        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         *,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_registration_result.DeleteRegistrationResult":
         """<p>Permanently delete an existing registration from your account.</p>
@@ -2358,8 +2358,8 @@ class PinpointSMSVoiceV2Client:
 
     def delete_registration_attachment(
         self,
-        registration_attachment_id: "capo_pinpoint_sms_voice_v2.types.registration_attachment_id_or_arn.RegistrationAttachmentIdOrArn",
         *,
+        registration_attachment_id: "capo_pinpoint_sms_voice_v2.types.registration_attachment_id_or_arn.RegistrationAttachmentIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_registration_attachment_result.DeleteRegistrationAttachmentResult":
         """<p>Permanently delete the specified registration attachment.</p>
@@ -2408,9 +2408,9 @@ class PinpointSMSVoiceV2Client:
 
     def delete_registration_field_value(
         self,
+        *,
         registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         field_path: "capo_pinpoint_sms_voice_v2.types.field_path.FieldPath",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_registration_field_value_result.DeleteRegistrationFieldValueResult":
         """<p>Delete the value in a registration form field.</p>
@@ -2461,8 +2461,8 @@ class PinpointSMSVoiceV2Client:
 
     def delete_resource_policy(
         self,
-        resource_arn: "capo_pinpoint_sms_voice_v2.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_pinpoint_sms_voice_v2.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_resource_policy_result.DeleteResourcePolicyResult":
         """<p>Deletes the resource-based policy document attached to the End User Messaging SMS resource. A shared resource can be a Pool, Opt-out list, Sender Id, or Phone number.</p>
@@ -2550,8 +2550,8 @@ class PinpointSMSVoiceV2Client:
 
     def delete_verified_destination_number(
         self,
-        verified_destination_number_id: "capo_pinpoint_sms_voice_v2.types.verified_destination_number_id_or_arn.VerifiedDestinationNumberIdOrArn",
         *,
+        verified_destination_number_id: "capo_pinpoint_sms_voice_v2.types.verified_destination_number_id_or_arn.VerifiedDestinationNumberIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.delete_verified_destination_number_result.DeleteVerifiedDestinationNumberResult":
         """<p>Delete a verified destination phone number.</p>
@@ -2909,8 +2909,8 @@ class PinpointSMSVoiceV2Client:
 
     def describe_keywords(
         self,
-        origination_identity: "capo_pinpoint_sms_voice_v2.types.phone_or_pool_id_or_arn.PhoneOrPoolIdOrArn",
         *,
+        origination_identity: "capo_pinpoint_sms_voice_v2.types.phone_or_pool_id_or_arn.PhoneOrPoolIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         keywords: Optional[
             "capo_pinpoint_sms_voice_v2.types.keyword_list.KeywordList"
@@ -2982,8 +2982,8 @@ class PinpointSMSVoiceV2Client:
 
     def iter_describe_keywords(
         self,
-        origination_identity: "capo_pinpoint_sms_voice_v2.types.phone_or_pool_id_or_arn.PhoneOrPoolIdOrArn",
         *,
+        origination_identity: "capo_pinpoint_sms_voice_v2.types.phone_or_pool_id_or_arn.PhoneOrPoolIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         keywords: Optional[
             "capo_pinpoint_sms_voice_v2.types.keyword_list.KeywordList"
@@ -3001,8 +3001,8 @@ class PinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = self.describe_keywords(
-                origination_identity=origination_identity,
                 config_overrides=config_overrides,
+                origination_identity=origination_identity,
                 keywords=keywords,
                 filters=filters,
                 next_token=_token,
@@ -3236,8 +3236,8 @@ class PinpointSMSVoiceV2Client:
 
     def describe_opted_out_numbers(
         self,
-        opt_out_list_name: "capo_pinpoint_sms_voice_v2.types.opt_out_list_name_or_arn.OptOutListNameOrArn",
         *,
+        opt_out_list_name: "capo_pinpoint_sms_voice_v2.types.opt_out_list_name_or_arn.OptOutListNameOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         opted_out_numbers: Optional[
             "capo_pinpoint_sms_voice_v2.types.opted_out_number_list.OptedOutNumberList"
@@ -3309,8 +3309,8 @@ class PinpointSMSVoiceV2Client:
 
     def iter_describe_opted_out_numbers(
         self,
-        opt_out_list_name: "capo_pinpoint_sms_voice_v2.types.opt_out_list_name_or_arn.OptOutListNameOrArn",
         *,
+        opt_out_list_name: "capo_pinpoint_sms_voice_v2.types.opt_out_list_name_or_arn.OptOutListNameOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         opted_out_numbers: Optional[
             "capo_pinpoint_sms_voice_v2.types.opted_out_number_list.OptedOutNumberList"
@@ -3328,8 +3328,8 @@ class PinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = self.describe_opted_out_numbers(
-                opt_out_list_name=opt_out_list_name,
                 config_overrides=config_overrides,
+                opt_out_list_name=opt_out_list_name,
                 opted_out_numbers=opted_out_numbers,
                 filters=filters,
                 next_token=_token,
@@ -3765,8 +3765,8 @@ class PinpointSMSVoiceV2Client:
 
     def describe_rcs_agent_country_launch_status(
         self,
-        rcs_agent_id: "capo_pinpoint_sms_voice_v2.types.rcs_agent_id_or_arn.RcsAgentIdOrArn",
         *,
+        rcs_agent_id: "capo_pinpoint_sms_voice_v2.types.rcs_agent_id_or_arn.RcsAgentIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         iso_country_codes: Optional[
             "capo_pinpoint_sms_voice_v2.types.iso_country_code_list.IsoCountryCodeList"
@@ -3838,8 +3838,8 @@ class PinpointSMSVoiceV2Client:
 
     def iter_describe_rcs_agent_country_launch_status(
         self,
-        rcs_agent_id: "capo_pinpoint_sms_voice_v2.types.rcs_agent_id_or_arn.RcsAgentIdOrArn",
         *,
+        rcs_agent_id: "capo_pinpoint_sms_voice_v2.types.rcs_agent_id_or_arn.RcsAgentIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         iso_country_codes: Optional[
             "capo_pinpoint_sms_voice_v2.types.iso_country_code_list.IsoCountryCodeList"
@@ -3857,8 +3857,8 @@ class PinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = self.describe_rcs_agent_country_launch_status(
-                rcs_agent_id=rcs_agent_id,
                 config_overrides=config_overrides,
+                rcs_agent_id=rcs_agent_id,
                 iso_country_codes=iso_country_codes,
                 filters=filters,
                 max_results=max_results,
@@ -4086,8 +4086,8 @@ class PinpointSMSVoiceV2Client:
 
     def describe_registration_field_definitions(
         self,
-        registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
         *,
+        registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         section_path: Optional[
             "capo_pinpoint_sms_voice_v2.types.section_path.SectionPath"
@@ -4158,8 +4158,8 @@ class PinpointSMSVoiceV2Client:
 
     def iter_describe_registration_field_definitions(
         self,
-        registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
         *,
+        registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         section_path: Optional[
             "capo_pinpoint_sms_voice_v2.types.section_path.SectionPath"
@@ -4177,8 +4177,8 @@ class PinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = self.describe_registration_field_definitions(
-                registration_type=registration_type,
                 config_overrides=config_overrides,
+                registration_type=registration_type,
                 section_path=section_path,
                 field_paths=field_paths,
                 next_token=_token,
@@ -4194,8 +4194,8 @@ class PinpointSMSVoiceV2Client:
 
     def describe_registration_field_values(
         self,
-        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         *,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         version_number: Optional[
             "capo_pinpoint_sms_voice_v2.types.registration_version_number.RegistrationVersionNumber"
@@ -4273,8 +4273,8 @@ class PinpointSMSVoiceV2Client:
 
     def iter_describe_registration_field_values(
         self,
-        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         *,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         version_number: Optional[
             "capo_pinpoint_sms_voice_v2.types.registration_version_number.RegistrationVersionNumber"
@@ -4295,8 +4295,8 @@ class PinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = self.describe_registration_field_values(
-                registration_id=registration_id,
                 config_overrides=config_overrides,
+                registration_id=registration_id,
                 version_number=version_number,
                 section_path=section_path,
                 field_paths=field_paths,
@@ -4416,8 +4416,8 @@ class PinpointSMSVoiceV2Client:
 
     def describe_registration_section_definitions(
         self,
-        registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
         *,
+        registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         section_paths: Optional[
             "capo_pinpoint_sms_voice_v2.types.section_path_list.SectionPathList"
@@ -4482,8 +4482,8 @@ class PinpointSMSVoiceV2Client:
 
     def iter_describe_registration_section_definitions(
         self,
-        registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
         *,
+        registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         section_paths: Optional[
             "capo_pinpoint_sms_voice_v2.types.section_path_list.SectionPathList"
@@ -4498,8 +4498,8 @@ class PinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = self.describe_registration_section_definitions(
-                registration_type=registration_type,
                 config_overrides=config_overrides,
+                registration_type=registration_type,
                 section_paths=section_paths,
                 next_token=_token,
                 max_results=max_results,
@@ -4616,8 +4616,8 @@ class PinpointSMSVoiceV2Client:
 
     def describe_registration_versions(
         self,
-        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         *,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         version_numbers: Optional[
             "capo_pinpoint_sms_voice_v2.types.registration_version_number_list.RegistrationVersionNumberList"
@@ -4689,8 +4689,8 @@ class PinpointSMSVoiceV2Client:
 
     def iter_describe_registration_versions(
         self,
-        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         *,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         version_numbers: Optional[
             "capo_pinpoint_sms_voice_v2.types.registration_version_number_list.RegistrationVersionNumberList"
@@ -4708,8 +4708,8 @@ class PinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = self.describe_registration_versions(
-                registration_id=registration_id,
                 config_overrides=config_overrides,
+                registration_id=registration_id,
                 version_numbers=version_numbers,
                 filters=filters,
                 next_token=_token,
@@ -5029,9 +5029,9 @@ class PinpointSMSVoiceV2Client:
 
     def disassociate_origination_identity(
         self,
+        *,
         pool_id: "capo_pinpoint_sms_voice_v2.types.pool_id_or_arn.PoolIdOrArn",
         origination_identity: "capo_pinpoint_sms_voice_v2.types.phone_or_sender_id_or_arn.PhoneOrSenderIdOrArn",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         iso_country_code: Optional[
             "capo_pinpoint_sms_voice_v2.types.iso_country_code.IsoCountryCode"
@@ -5095,9 +5095,9 @@ class PinpointSMSVoiceV2Client:
 
     def disassociate_protect_configuration(
         self,
+        *,
         protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.disassociate_protect_configuration_result.DisassociateProtectConfigurationResult":
         """<p>Disassociate a protect configuration from a configuration set.</p>
@@ -5148,8 +5148,8 @@ class PinpointSMSVoiceV2Client:
 
     def discard_registration_version(
         self,
-        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         *,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.discard_registration_version_result.DiscardRegistrationVersionResult":
         """<p>Discard the current version of the registration.</p>
@@ -5198,9 +5198,9 @@ class PinpointSMSVoiceV2Client:
 
     def get_protect_configuration_country_rule_set(
         self,
+        *,
         protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         number_capability: "capo_pinpoint_sms_voice_v2.types.number_capability.NumberCapability",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.get_protect_configuration_country_rule_set_result.GetProtectConfigurationCountryRuleSetResult":
         """<p>Retrieve the CountryRuleSet for the specified NumberCapability from a protect configuration.</p>
@@ -5250,8 +5250,8 @@ class PinpointSMSVoiceV2Client:
 
     def get_resource_policy(
         self,
-        resource_arn: "capo_pinpoint_sms_voice_v2.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_pinpoint_sms_voice_v2.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.get_resource_policy_result.GetResourcePolicyResult":
         """<p>Retrieves the JSON text of the resource-based policy document attached to the End User Messaging SMS resource. A shared resource can be a Pool, Opt-out list, Sender Id, or Phone number.</p>
@@ -5299,10 +5299,10 @@ class PinpointSMSVoiceV2Client:
 
     def list_available_phone_numbers(
         self,
+        *,
         iso_country_code: "capo_pinpoint_sms_voice_v2.types.iso_country_code.IsoCountryCode",
         number_capabilities: "capo_pinpoint_sms_voice_v2.types.number_capability_list.NumberCapabilityList",
         number_type: "capo_pinpoint_sms_voice_v2.types.searchable_number_type.SearchableNumberType",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         registration_id: Optional[
             "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn"
@@ -5385,10 +5385,10 @@ class PinpointSMSVoiceV2Client:
 
     def iter_list_available_phone_numbers(
         self,
+        *,
         iso_country_code: "capo_pinpoint_sms_voice_v2.types.iso_country_code.IsoCountryCode",
         number_capabilities: "capo_pinpoint_sms_voice_v2.types.number_capability_list.NumberCapabilityList",
         number_type: "capo_pinpoint_sms_voice_v2.types.searchable_number_type.SearchableNumberType",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         registration_id: Optional[
             "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn"
@@ -5406,10 +5406,10 @@ class PinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = self.list_available_phone_numbers(
+                config_overrides=config_overrides,
                 iso_country_code=iso_country_code,
                 number_capabilities=number_capabilities,
                 number_type=number_type,
-                config_overrides=config_overrides,
                 registration_id=registration_id,
                 number_preference=number_preference,
                 next_token=_token,
@@ -5543,8 +5543,8 @@ class PinpointSMSVoiceV2Client:
 
     def list_pool_origination_identities(
         self,
-        pool_id: "capo_pinpoint_sms_voice_v2.types.pool_id_or_arn.PoolIdOrArn",
         *,
+        pool_id: "capo_pinpoint_sms_voice_v2.types.pool_id_or_arn.PoolIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         filters: Optional[
             "capo_pinpoint_sms_voice_v2.types.pool_origination_identities_filter_list.PoolOriginationIdentitiesFilterList"
@@ -5610,8 +5610,8 @@ class PinpointSMSVoiceV2Client:
 
     def iter_list_pool_origination_identities(
         self,
-        pool_id: "capo_pinpoint_sms_voice_v2.types.pool_id_or_arn.PoolIdOrArn",
         *,
+        pool_id: "capo_pinpoint_sms_voice_v2.types.pool_id_or_arn.PoolIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         filters: Optional[
             "capo_pinpoint_sms_voice_v2.types.pool_origination_identities_filter_list.PoolOriginationIdentitiesFilterList"
@@ -5626,8 +5626,8 @@ class PinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = self.list_pool_origination_identities(
-                pool_id=pool_id,
                 config_overrides=config_overrides,
+                pool_id=pool_id,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -5642,8 +5642,8 @@ class PinpointSMSVoiceV2Client:
 
     def list_protect_configuration_rule_set_number_overrides(
         self,
-        protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         *,
+        protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         filters: Optional[
             "capo_pinpoint_sms_voice_v2.types.list_protect_configuration_rule_set_number_override_filter.ListProtectConfigurationRuleSetNumberOverrideFilter"
@@ -5710,8 +5710,8 @@ class PinpointSMSVoiceV2Client:
 
     def iter_list_protect_configuration_rule_set_number_overrides(
         self,
-        protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         *,
+        protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         filters: Optional[
             "capo_pinpoint_sms_voice_v2.types.list_protect_configuration_rule_set_number_override_filter.ListProtectConfigurationRuleSetNumberOverrideFilter"
@@ -5726,8 +5726,8 @@ class PinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = self.list_protect_configuration_rule_set_number_overrides(
-                protect_configuration_id=protect_configuration_id,
                 config_overrides=config_overrides,
+                protect_configuration_id=protect_configuration_id,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -5742,8 +5742,8 @@ class PinpointSMSVoiceV2Client:
 
     def list_registration_associations(
         self,
-        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         *,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         filters: Optional[
             "capo_pinpoint_sms_voice_v2.types.registration_association_filter_list.RegistrationAssociationFilterList"
@@ -5809,8 +5809,8 @@ class PinpointSMSVoiceV2Client:
 
     def iter_list_registration_associations(
         self,
-        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         *,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         filters: Optional[
             "capo_pinpoint_sms_voice_v2.types.registration_association_filter_list.RegistrationAssociationFilterList"
@@ -5825,8 +5825,8 @@ class PinpointSMSVoiceV2Client:
         _token = next_token
         while True:
             _response = self.list_registration_associations(
-                registration_id=registration_id,
                 config_overrides=config_overrides,
+                registration_id=registration_id,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -5841,8 +5841,8 @@ class PinpointSMSVoiceV2Client:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_pinpoint_sms_voice_v2.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_pinpoint_sms_voice_v2.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.list_tags_for_resource_result.ListTagsForResourceResult":
         """<p>List all tags associated with a resource.</p>
@@ -5890,10 +5890,10 @@ class PinpointSMSVoiceV2Client:
 
     def put_keyword(
         self,
+        *,
         origination_identity: "capo_pinpoint_sms_voice_v2.types.phone_or_pool_id_or_arn.PhoneOrPoolIdOrArn",
         keyword: "capo_pinpoint_sms_voice_v2.types.keyword.Keyword",
         keyword_message: "capo_pinpoint_sms_voice_v2.types.keyword_message.KeywordMessage",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         keyword_action: Optional[
             "capo_pinpoint_sms_voice_v2.types.keyword_action.KeywordAction"
@@ -5953,9 +5953,9 @@ class PinpointSMSVoiceV2Client:
 
     def put_message_feedback(
         self,
+        *,
         message_id: "capo_pinpoint_sms_voice_v2.types.message_id.MessageId",
         message_feedback_status: "capo_pinpoint_sms_voice_v2.types.message_feedback_status.MessageFeedbackStatus",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.put_message_feedback_result.PutMessageFeedbackResult":
         """<p>Set the MessageFeedbackStatus as <code>RECEIVED</code> or <code>FAILED</code> for the passed in MessageId. </p> <p>If you use message feedback then you must update message feedback record. When you receive a signal that a user has received the message you must use <code>PutMessageFeedback</code> to set the message feedback record as <code>RECEIVED</code>; Otherwise, an hour after the message feedback record is set to <code>FAILED</code>.</p>
@@ -6005,9 +6005,9 @@ class PinpointSMSVoiceV2Client:
 
     def put_opted_out_number(
         self,
+        *,
         opt_out_list_name: "capo_pinpoint_sms_voice_v2.types.opt_out_list_name_or_arn.OptOutListNameOrArn",
         opted_out_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.put_opted_out_number_result.PutOptedOutNumberResult":
         """<p>Creates an opted out destination phone number in the opt-out list.</p> <p>If the destination phone number isn't valid or if the specified opt-out list doesn't exist, an error is returned.</p>
@@ -6057,10 +6057,10 @@ class PinpointSMSVoiceV2Client:
 
     def put_protect_configuration_rule_set_number_override(
         self,
+        *,
         protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         destination_phone_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
         action: "capo_pinpoint_sms_voice_v2.types.protect_configuration_rule_override_action.ProtectConfigurationRuleOverrideAction",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         client_token: Optional[
             "capo_pinpoint_sms_voice_v2.types.client_token.ClientToken"
@@ -6126,9 +6126,9 @@ class PinpointSMSVoiceV2Client:
 
     def put_registration_field_value(
         self,
+        *,
         registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         field_path: "capo_pinpoint_sms_voice_v2.types.field_path.FieldPath",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         select_choices: Optional[
             "capo_pinpoint_sms_voice_v2.types.select_choice_list.SelectChoiceList"
@@ -6197,9 +6197,9 @@ class PinpointSMSVoiceV2Client:
 
     def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_pinpoint_sms_voice_v2.types.amazon_resource_name.AmazonResourceName",
         policy: "capo_pinpoint_sms_voice_v2.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.put_resource_policy_result.PutResourcePolicyResult":
         """<p>Attaches a resource-based policy to a End User Messaging SMS resource(phone number, sender Id, phone poll, or opt-out list) that is used for sharing the resource. A shared resource can be a Pool, Opt-out list, Sender Id, or Phone number. For more information about resource-based policies, see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/shared-resources.html">Working with shared resources</a> in the <i>End User Messaging SMS User Guide</i>. </p>
@@ -6249,8 +6249,8 @@ class PinpointSMSVoiceV2Client:
 
     def release_phone_number(
         self,
-        phone_number_id: "capo_pinpoint_sms_voice_v2.types.phone_number_id_or_arn.PhoneNumberIdOrArn",
         *,
+        phone_number_id: "capo_pinpoint_sms_voice_v2.types.phone_number_id_or_arn.PhoneNumberIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.release_phone_number_result.ReleasePhoneNumberResult":
         """<p>Releases an existing origination phone number in your account. Once released, a phone number is no longer available for sending messages.</p> <p>If the origination phone number has deletion protection enabled or is associated with a pool, an error is returned.</p>
@@ -6299,9 +6299,9 @@ class PinpointSMSVoiceV2Client:
 
     def release_sender_id(
         self,
+        *,
         sender_id: "capo_pinpoint_sms_voice_v2.types.sender_id_or_arn.SenderIdOrArn",
         iso_country_code: "capo_pinpoint_sms_voice_v2.types.iso_country_code.IsoCountryCode",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.release_sender_id_result.ReleaseSenderIdResult":
         """<p>Releases an existing sender ID in your account.</p>
@@ -6352,11 +6352,11 @@ class PinpointSMSVoiceV2Client:
 
     def request_phone_number(
         self,
+        *,
         iso_country_code: "capo_pinpoint_sms_voice_v2.types.iso_country_code.IsoCountryCode",
         message_type: "capo_pinpoint_sms_voice_v2.types.message_type.MessageType",
         number_capabilities: "capo_pinpoint_sms_voice_v2.types.number_capability_list.NumberCapabilityList",
         number_type: "capo_pinpoint_sms_voice_v2.types.requestable_number_type.RequestableNumberType",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         opt_out_list_name: Optional[
             "capo_pinpoint_sms_voice_v2.types.opt_out_list_name_or_arn.OptOutListNameOrArn"
@@ -6455,9 +6455,9 @@ class PinpointSMSVoiceV2Client:
 
     def request_sender_id(
         self,
+        *,
         sender_id: "capo_pinpoint_sms_voice_v2.types.sender_id.SenderId",
         iso_country_code: "capo_pinpoint_sms_voice_v2.types.iso_country_code.IsoCountryCode",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         message_types: Optional[
             "capo_pinpoint_sms_voice_v2.types.message_type_list.MessageTypeList"
@@ -6529,9 +6529,9 @@ class PinpointSMSVoiceV2Client:
 
     def send_destination_number_verification_code(
         self,
+        *,
         verified_destination_number_id: "capo_pinpoint_sms_voice_v2.types.verified_destination_number_id_or_arn.VerifiedDestinationNumberIdOrArn",
         verification_channel: "capo_pinpoint_sms_voice_v2.types.verification_channel.VerificationChannel",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         language_code: Optional[
             "capo_pinpoint_sms_voice_v2.types.language_code.LanguageCode"
@@ -6613,9 +6613,9 @@ class PinpointSMSVoiceV2Client:
 
     def send_media_message(
         self,
+        *,
         destination_phone_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
         origination_identity: "capo_pinpoint_sms_voice_v2.types.media_message_origination_identity.MediaMessageOriginationIdentity",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         message_body: Optional[
             "capo_pinpoint_sms_voice_v2.types.text_message_body.TextMessageBody"
@@ -6717,10 +6717,10 @@ class PinpointSMSVoiceV2Client:
 
     def send_notify_text_message(
         self,
+        *,
         notify_configuration_id: "capo_pinpoint_sms_voice_v2.types.notify_configuration_id_or_arn.NotifyConfigurationIdOrArn",
         destination_phone_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
         template_variables: "capo_pinpoint_sms_voice_v2.types.template_variable_substitution_map.TemplateVariableSubstitutionMap",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         template_id: Optional[
             "capo_pinpoint_sms_voice_v2.types.notify_template_id.NotifyTemplateId"
@@ -6812,10 +6812,10 @@ class PinpointSMSVoiceV2Client:
 
     def send_notify_voice_message(
         self,
+        *,
         notify_configuration_id: "capo_pinpoint_sms_voice_v2.types.notify_configuration_id_or_arn.NotifyConfigurationIdOrArn",
         destination_phone_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
         template_variables: "capo_pinpoint_sms_voice_v2.types.template_variable_substitution_map.TemplateVariableSubstitutionMap",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         template_id: Optional[
             "capo_pinpoint_sms_voice_v2.types.notify_template_id.NotifyTemplateId"
@@ -6911,9 +6911,9 @@ class PinpointSMSVoiceV2Client:
 
     def send_rcs_message(
         self,
+        *,
         destination_phone_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
         origination_identity: "capo_pinpoint_sms_voice_v2.types.rcs_message_origination_identity.RcsMessageOriginationIdentity",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         rcs_message_content: Optional[
             "capo_pinpoint_sms_voice_v2.types.rcs_message_content.RcsMessageContent"
@@ -7023,8 +7023,8 @@ class PinpointSMSVoiceV2Client:
 
     def send_text_message(
         self,
-        destination_phone_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
         *,
+        destination_phone_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         origination_identity: Optional[
             "capo_pinpoint_sms_voice_v2.types.text_message_origination_identity.TextMessageOriginationIdentity"
@@ -7140,9 +7140,9 @@ class PinpointSMSVoiceV2Client:
 
     def send_voice_message(
         self,
+        *,
         destination_phone_number: "capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber",
         origination_identity: "capo_pinpoint_sms_voice_v2.types.voice_message_origination_identity.VoiceMessageOriginationIdentity",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         message_body: Optional[
             "capo_pinpoint_sms_voice_v2.types.voice_message_body.VoiceMessageBody"
@@ -7248,8 +7248,8 @@ class PinpointSMSVoiceV2Client:
 
     def set_account_default_protect_configuration(
         self,
-        protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         *,
+        protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.set_account_default_protect_configuration_result.SetAccountDefaultProtectConfigurationResult":
         """<p>Set a protect configuration as your account default. You can only have one account default protect configuration at a time. The current account default protect configuration is replaced with the provided protect configuration.</p>
@@ -7297,9 +7297,9 @@ class PinpointSMSVoiceV2Client:
 
     def set_default_message_feedback_enabled(
         self,
+        *,
         configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
         message_feedback_enabled: bool,
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.set_default_message_feedback_enabled_result.SetDefaultMessageFeedbackEnabledResult":
         """<p>Sets a configuration set's default for message feedback. </p>
@@ -7349,9 +7349,9 @@ class PinpointSMSVoiceV2Client:
 
     def set_default_message_type(
         self,
+        *,
         configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
         message_type: "capo_pinpoint_sms_voice_v2.types.message_type.MessageType",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.set_default_message_type_result.SetDefaultMessageTypeResult":
         """<p>Sets the default message type on a configuration set.</p> <p>Choose the category of SMS messages that you plan to send from this account. If you send account-related messages or time-sensitive messages such as one-time passcodes, choose <b>Transactional</b>. If you plan to send messages that contain marketing material or other promotional content, choose <b>Promotional</b>. This setting applies to your entire Amazon Web Services account.</p>
@@ -7401,9 +7401,9 @@ class PinpointSMSVoiceV2Client:
 
     def set_default_sender_id(
         self,
+        *,
         configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
         sender_id: "capo_pinpoint_sms_voice_v2.types.sender_id.SenderId",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.set_default_sender_id_result.SetDefaultSenderIdResult":
         """<p>Sets default sender ID on a configuration set.</p> <p>When sending a text message to a destination country that supports sender IDs, the default sender ID on the configuration set specified will be used if no dedicated origination phone numbers or registered sender IDs are available in your account.</p>
@@ -7453,8 +7453,8 @@ class PinpointSMSVoiceV2Client:
 
     def set_media_message_spend_limit_override(
         self,
-        monthly_limit: "capo_pinpoint_sms_voice_v2.types.monthly_limit.MonthlyLimit",
         *,
+        monthly_limit: "capo_pinpoint_sms_voice_v2.types.monthly_limit.MonthlyLimit",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.set_media_message_spend_limit_override_result.SetMediaMessageSpendLimitOverrideResult":
         """<p>Sets an account level monthly spend limit override for sending MMS messages. The requested spend limit must be less than or equal to the <code>MaxLimit</code>, which is set by Amazon Web Services. </p>
@@ -7501,8 +7501,8 @@ class PinpointSMSVoiceV2Client:
 
     def set_notify_message_spend_limit_override(
         self,
-        monthly_limit: "capo_pinpoint_sms_voice_v2.types.monthly_limit.MonthlyLimit",
         *,
+        monthly_limit: "capo_pinpoint_sms_voice_v2.types.monthly_limit.MonthlyLimit",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.set_notify_message_spend_limit_override_result.SetNotifyMessageSpendLimitOverrideResult":
         """<p>Sets an account level monthly spend limit override for sending notify messages. The requested spend limit must be less than or equal to the <code>MaxLimit</code>, which is set by Amazon Web Services. </p>
@@ -7555,8 +7555,8 @@ class PinpointSMSVoiceV2Client:
 
     def set_rcs_message_spend_limit_override(
         self,
-        monthly_limit: "capo_pinpoint_sms_voice_v2.types.monthly_limit.MonthlyLimit",
         *,
+        monthly_limit: "capo_pinpoint_sms_voice_v2.types.monthly_limit.MonthlyLimit",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.set_rcs_message_spend_limit_override_result.SetRcsMessageSpendLimitOverrideResult":
         """<p>Sets an account level monthly spend limit override for sending RCS messages. The requested spend limit must be less than or equal to the <code>MaxLimit</code>, which is set by Amazon Web Services.</p>
@@ -7603,8 +7603,8 @@ class PinpointSMSVoiceV2Client:
 
     def set_text_message_spend_limit_override(
         self,
-        monthly_limit: "capo_pinpoint_sms_voice_v2.types.monthly_limit.MonthlyLimit",
         *,
+        monthly_limit: "capo_pinpoint_sms_voice_v2.types.monthly_limit.MonthlyLimit",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.set_text_message_spend_limit_override_result.SetTextMessageSpendLimitOverrideResult":
         """<p>Sets an account level monthly spend limit override for sending text messages. The requested spend limit must be less than or equal to the <code>MaxLimit</code>, which is set by Amazon Web Services. </p>
@@ -7651,8 +7651,8 @@ class PinpointSMSVoiceV2Client:
 
     def set_voice_message_spend_limit_override(
         self,
-        monthly_limit: "capo_pinpoint_sms_voice_v2.types.monthly_limit.MonthlyLimit",
         *,
+        monthly_limit: "capo_pinpoint_sms_voice_v2.types.monthly_limit.MonthlyLimit",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.set_voice_message_spend_limit_override_result.SetVoiceMessageSpendLimitOverrideResult":
         """<p>Sets an account level monthly spend limit override for sending voice messages. The requested spend limit must be less than or equal to the <code>MaxLimit</code>, which is set by Amazon Web Services. </p>
@@ -7699,8 +7699,8 @@ class PinpointSMSVoiceV2Client:
 
     def submit_registration_version(
         self,
-        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         *,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         aws_review: Optional[bool] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.submit_registration_version_result.SubmitRegistrationVersionResult":
@@ -7753,9 +7753,9 @@ class PinpointSMSVoiceV2Client:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_pinpoint_sms_voice_v2.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_pinpoint_sms_voice_v2.types.non_empty_tag_list.NonEmptyTagList",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.tag_resource_result.TagResourceResult":
         """<p>Adds or overwrites only the specified tags for the specified resource. When you specify an existing tag key, the value is overwritten with the new value. Each tag consists of a key and an optional value. Tag keys must be unique per resource. For more information about tags, see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-tags.html">Tags </a> in the <i>End User Messaging SMS User Guide</i>.</p>
@@ -7806,9 +7806,9 @@ class PinpointSMSVoiceV2Client:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_pinpoint_sms_voice_v2.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_pinpoint_sms_voice_v2.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.untag_resource_result.UntagResourceResult":
         """<p>Removes the association of the specified tags from a resource. For more information on tags see <a href="https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-tags.html">Tags </a> in the <i>End User Messaging SMS User Guide</i>.</p>
@@ -7858,9 +7858,9 @@ class PinpointSMSVoiceV2Client:
 
     def update_event_destination(
         self,
+        *,
         configuration_set_name: "capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn.ConfigurationSetNameOrArn",
         event_destination_name: "capo_pinpoint_sms_voice_v2.types.event_destination_name.EventDestinationName",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         enabled: Optional[bool] = None,
         matching_event_types: Optional[
@@ -7939,8 +7939,8 @@ class PinpointSMSVoiceV2Client:
 
     def update_notify_configuration(
         self,
-        notify_configuration_id: "capo_pinpoint_sms_voice_v2.types.notify_configuration_id_or_arn.NotifyConfigurationIdOrArn",
         *,
+        notify_configuration_id: "capo_pinpoint_sms_voice_v2.types.notify_configuration_id_or_arn.NotifyConfigurationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         default_template_id: Optional[
             "capo_pinpoint_sms_voice_v2.types.notify_template_id.NotifyTemplateId"
@@ -8023,8 +8023,8 @@ class PinpointSMSVoiceV2Client:
 
     def update_phone_number(
         self,
-        phone_number_id: "capo_pinpoint_sms_voice_v2.types.phone_number_id_or_arn.PhoneNumberIdOrArn",
         *,
+        phone_number_id: "capo_pinpoint_sms_voice_v2.types.phone_number_id_or_arn.PhoneNumberIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         two_way_enabled: Optional[bool] = None,
         two_way_channel_arn: Optional[
@@ -8107,8 +8107,8 @@ class PinpointSMSVoiceV2Client:
 
     def update_pool(
         self,
-        pool_id: "capo_pinpoint_sms_voice_v2.types.pool_id_or_arn.PoolIdOrArn",
         *,
+        pool_id: "capo_pinpoint_sms_voice_v2.types.pool_id_or_arn.PoolIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         two_way_enabled: Optional[bool] = None,
         two_way_channel_arn: Optional[
@@ -8191,8 +8191,8 @@ class PinpointSMSVoiceV2Client:
 
     def update_protect_configuration(
         self,
-        protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         *,
+        protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         deletion_protection_enabled: Optional[bool] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.update_protect_configuration_result.UpdateProtectConfigurationResult":
@@ -8244,10 +8244,10 @@ class PinpointSMSVoiceV2Client:
 
     def update_protect_configuration_country_rule_set(
         self,
+        *,
         protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
         number_capability: "capo_pinpoint_sms_voice_v2.types.number_capability.NumberCapability",
         country_rule_set_updates: "capo_pinpoint_sms_voice_v2.types.protect_configuration_country_rule_set.ProtectConfigurationCountryRuleSet",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.update_protect_configuration_country_rule_set_result.UpdateProtectConfigurationCountryRuleSetResult":
         """<p>Update a country rule set to <code>ALLOW</code>, <code>BLOCK</code>, <code>MONITOR</code>, or <code>FILTER</code> messages to be sent to the specified destination counties. You can update one or multiple countries at a time. The updates are only applied to the specified NumberCapability type.</p>
@@ -8300,8 +8300,8 @@ class PinpointSMSVoiceV2Client:
 
     def update_rcs_agent(
         self,
-        rcs_agent_id: "capo_pinpoint_sms_voice_v2.types.rcs_agent_id_or_arn.RcsAgentIdOrArn",
         *,
+        rcs_agent_id: "capo_pinpoint_sms_voice_v2.types.rcs_agent_id_or_arn.RcsAgentIdOrArn",
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         deletion_protection_enabled: Optional[bool] = None,
         opt_out_list_name: Optional[
@@ -8406,9 +8406,9 @@ class PinpointSMSVoiceV2Client:
 
     def update_sender_id(
         self,
+        *,
         sender_id: "capo_pinpoint_sms_voice_v2.types.sender_id_or_arn.SenderIdOrArn",
         iso_country_code: "capo_pinpoint_sms_voice_v2.types.iso_country_code.IsoCountryCode",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
         deletion_protection_enabled: Optional[bool] = None,
     ) -> (
@@ -8464,9 +8464,9 @@ class PinpointSMSVoiceV2Client:
 
     def verify_destination_number(
         self,
+        *,
         verified_destination_number_id: "capo_pinpoint_sms_voice_v2.types.verified_destination_number_id_or_arn.VerifiedDestinationNumberIdOrArn",
         verification_code: "capo_pinpoint_sms_voice_v2.types.verification_code.VerificationCode",
-        *,
         config_overrides: Optional[PinpointSMSVoiceV2ClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice_v2.types.verify_destination_number_result.VerifyDestinationNumberResult":
         """<p>Use the verification code that was received by the verified destination phone number to opt-in the verified destination phone number to receive more messages.</p>

@@ -40,11 +40,11 @@ class DeploymentParameter:
 
     def create(
         self,
+        *,
         catalog: "capo_marketplace_deployment.types.catalog.Catalog",
         product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         agreement_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         deployment_parameter: "capo_marketplace_deployment.types.deployment_parameter_input.DeploymentParameterInput",
-        *,
         config_overrides: Optional[MarketplaceDeploymentClientConfig] = None,
         tags: Optional["capo_marketplace_deployment.types.tags_map.TagsMap"] = None,
         expiration_date: Optional[datetime.datetime] = None,
@@ -140,11 +140,11 @@ class AsyncDeploymentParameter:
 
     async def create(
         self,
+        *,
         catalog: "capo_marketplace_deployment.types.catalog.Catalog",
         product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         agreement_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         deployment_parameter: "capo_marketplace_deployment.types.deployment_parameter_input.DeploymentParameterInput",
-        *,
         config_overrides: Optional[AsyncMarketplaceDeploymentClientConfig] = None,
         tags: Optional["capo_marketplace_deployment.types.tags_map.TagsMap"] = None,
         expiration_date: Optional[datetime.datetime] = None,

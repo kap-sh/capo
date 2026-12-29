@@ -350,9 +350,9 @@ class CloudTrailClient:
 
     def add_tags(
         self,
+        *,
         resource_id: "capo_cloudtrail.types.string.String",
         tags_list: "capo_cloudtrail.types.tags_list.TagsList",
-        *,
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.add_tags_response.AddTagsResponse":
         """<p>Adds one or more tags to a trail, event data store, dashboard, or channel, up to a limit of 50. Overwrites an existing tag's value when a new value is specified for an existing tag key. Tag key names must be unique; you cannot have two keys with the same name but different values. If you specify a key without a value, the tag will be created with the specified key and a value of null. You can tag a trail or event data store that applies to all Amazon Web Services Regions only from the Region in which the trail or event data store was created (also known as its home Region).</p>
@@ -413,8 +413,8 @@ class CloudTrailClient:
 
     def cancel_query(
         self,
-        query_id: "capo_cloudtrail.types.uuid.UUID",
         *,
+        query_id: "capo_cloudtrail.types.uuid.UUID",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         event_data_store: Optional[
             "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn"
@@ -481,10 +481,10 @@ class CloudTrailClient:
 
     def create_channel(
         self,
+        *,
         name: "capo_cloudtrail.types.channel_name.ChannelName",
         source: "capo_cloudtrail.types.source.Source",
         destinations: "capo_cloudtrail.types.destinations.Destinations",
-        *,
         config_overrides: Optional[CloudTrailClientConfig] = None,
         tags: Optional["capo_cloudtrail.types.tags_list.TagsList"] = None,
     ) -> "capo_cloudtrail.types.create_channel_response.CreateChannelResponse":
@@ -546,8 +546,8 @@ class CloudTrailClient:
 
     def create_dashboard(
         self,
-        name: "capo_cloudtrail.types.dashboard_name.DashboardName",
         *,
+        name: "capo_cloudtrail.types.dashboard_name.DashboardName",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         refresh_schedule: Optional[
             "capo_cloudtrail.types.refresh_schedule.RefreshSchedule"
@@ -619,8 +619,8 @@ class CloudTrailClient:
 
     def create_event_data_store(
         self,
-        name: "capo_cloudtrail.types.event_data_store_name.EventDataStoreName",
         *,
+        name: "capo_cloudtrail.types.event_data_store_name.EventDataStoreName",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         advanced_event_selectors: Optional[
             "capo_cloudtrail.types.advanced_event_selectors.AdvancedEventSelectors"
@@ -725,9 +725,9 @@ class CloudTrailClient:
 
     def create_trail(
         self,
+        *,
         name: "capo_cloudtrail.types.string.String",
         s3_bucket_name: "capo_cloudtrail.types.string.String",
-        *,
         config_overrides: Optional[CloudTrailClientConfig] = None,
         s3_key_prefix: Optional["capo_cloudtrail.types.string.String"] = None,
         sns_topic_name: Optional["capo_cloudtrail.types.string.String"] = None,
@@ -856,8 +856,8 @@ class CloudTrailClient:
 
     def delete_channel(
         self,
-        channel: "capo_cloudtrail.types.channel_arn.ChannelArn",
         *,
+        channel: "capo_cloudtrail.types.channel_arn.ChannelArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.delete_channel_response.DeleteChannelResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p>Deletes a channel.</p>
@@ -904,8 +904,8 @@ class CloudTrailClient:
 
     def delete_dashboard(
         self,
-        dashboard_id: "capo_cloudtrail.types.dashboard_arn.DashboardArn",
         *,
+        dashboard_id: "capo_cloudtrail.types.dashboard_arn.DashboardArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.delete_dashboard_response.DeleteDashboardResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p> Deletes the specified dashboard. You cannot delete a dashboard that has termination protection enabled. </p>
@@ -951,8 +951,8 @@ class CloudTrailClient:
 
     def delete_event_data_store(
         self,
-        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         *,
+        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.delete_event_data_store_response.DeleteEventDataStoreResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p>Disables the event data store specified by <code>EventDataStore</code>, which accepts an event data store ARN. After you run <code>DeleteEventDataStore</code>, the event data store enters a <code>PENDING_DELETION</code> state, and is automatically deleted after a wait period of seven days. <code>TerminationProtectionEnabled</code> must be set to <code>False</code> on the event data store and the <code>FederationStatus</code> must be <code>DISABLED</code>. You cannot delete an event data store if <code>TerminationProtectionEnabled</code> is <code>True</code> or the <code>FederationStatus</code> is <code>ENABLED</code>.</p> <p>After you run <code>DeleteEventDataStore</code> on an event data store, you cannot run <code>ListQueries</code>, <code>DescribeQuery</code>, or <code>GetQueryResults</code> on queries that are using an event data store in a <code>PENDING_DELETION</code> state. An event data store in the <code>PENDING_DELETION</code> state does not incur costs.</p>
@@ -1009,8 +1009,8 @@ class CloudTrailClient:
 
     def delete_resource_policy(
         self,
-        resource_arn: "capo_cloudtrail.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_cloudtrail.types.resource_arn.ResourceArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.delete_resource_policy_response.DeleteResourcePolicyResponse":
         """<p> Deletes the resource-based policy attached to the CloudTrail event data store, dashboard, or channel. </p>
@@ -1060,8 +1060,8 @@ class CloudTrailClient:
 
     def delete_trail(
         self,
-        name: "capo_cloudtrail.types.string.String",
         *,
+        name: "capo_cloudtrail.types.string.String",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.delete_trail_response.DeleteTrailResponse":
         """<p>Deletes a trail. This operation must be called from the Region in which the trail was created. <code>DeleteTrail</code> cannot be called on the shadow trails (replicated trails in other Regions) of a trail that is enabled in all Regions.</p> <important> <p> While deleting a CloudTrail trail is an irreversible action, CloudTrail does not delete log files in the Amazon S3 bucket for that trail, the Amazon S3 bucket itself, or the CloudWatchlog group to which the trail delivers events. Deleting a multi-Region trail will stop logging of events in all Amazon Web Services Regions enabled in your Amazon Web Services account. Deleting a single-Region trail will stop logging of events in that Region only. It will not stop logging of events in other Regions even if the trails in those other Regions have identical names to the deleted trail. </p> <p>For information about account closure and deletion of CloudTrail trails, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-account-closure.html">https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-account-closure.html</a>.</p> </important>
@@ -1115,8 +1115,8 @@ class CloudTrailClient:
 
     def deregister_organization_delegated_admin(
         self,
-        delegated_admin_account_id: "capo_cloudtrail.types.account_id.AccountId",
         *,
+        delegated_admin_account_id: "capo_cloudtrail.types.account_id.AccountId",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.deregister_organization_delegated_admin_response.DeregisterOrganizationDelegatedAdminResponse":
         """<p>Removes CloudTrail delegated administrator permissions from a member account in an organization.</p>
@@ -1299,8 +1299,8 @@ class CloudTrailClient:
 
     def disable_federation(
         self,
-        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         *,
+        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.disable_federation_response.DisableFederationResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p> Disables Lake query federation on the specified event data store. When you disable federation, CloudTrail disables the integration with Glue, Lake Formation, and Amazon Athena. After disabling Lake query federation, you can no longer query your event data in Amazon Athena.</p> <p>No CloudTrail Lake data is deleted when you disable federation and you can continue to run queries in CloudTrail Lake.</p>
@@ -1357,9 +1357,9 @@ class CloudTrailClient:
 
     def enable_federation(
         self,
+        *,
         event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         federation_role_arn: "capo_cloudtrail.types.federation_role_arn.FederationRoleArn",
-        *,
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.enable_federation_response.EnableFederationResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p> Enables Lake query federation on the specified event data store. Federating an event data store lets you view the metadata associated with the event data store in the Glue <a href="https://docs.aws.amazon.com/glue/latest/dg/components-overview.html#data-catalog-intro">Data Catalog</a> and run SQL queries against your event data using Amazon Athena. The table metadata stored in the Glue Data Catalog lets the Athena query engine know how to find, read, and process the data that you want to query.</p> <p>When you enable Lake query federation, CloudTrail creates a managed database named <code>aws:cloudtrail</code> (if the database doesn't already exist) and a managed federated table in the Glue Data Catalog. The event data store ID is used for the table name. CloudTrail registers the role ARN and event data store in <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/query-federation-lake-formation.html">Lake Formation</a>, the service responsible for allowing fine-grained access control of the federated resources in the Glue Data Catalog.</p> <p>For more information about Lake query federation, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/query-federation.html">Federate an event data store</a>.</p>
@@ -1419,9 +1419,9 @@ class CloudTrailClient:
 
     def generate_query(
         self,
+        *,
         event_data_stores: "capo_cloudtrail.types.event_data_store_list.EventDataStoreList",
         prompt: "capo_cloudtrail.types.prompt.Prompt",
-        *,
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.generate_query_response.GenerateQueryResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p> Generates a query from a natural language prompt. This operation uses generative artificial intelligence (generative AI) to produce a ready-to-use SQL query from the prompt. </p> <p>The prompt can be a question or a statement about the event data in your event data store. For example, you can enter prompts like "What are my top errors in the past month?" and “Give me a list of users that used SNS.”</p> <p>The prompt must be in English. For information about limitations, permissions, and supported Regions, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/lake-query-generator.html">Create CloudTrail Lake queries from natural language prompts</a> in the <i>CloudTrail </i> user guide.</p> <note> <p>Do not include any personally identifying, confidential, or sensitive information in your prompts.</p> <p>This feature uses generative AI large language models (LLMs); we recommend double-checking the LLM response.</p> </note>
@@ -1474,8 +1474,8 @@ class CloudTrailClient:
 
     def get_channel(
         self,
-        channel: "capo_cloudtrail.types.channel_arn.ChannelArn",
         *,
+        channel: "capo_cloudtrail.types.channel_arn.ChannelArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.get_channel_response.GetChannelResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p> Returns information about a specific channel. </p>
@@ -1522,8 +1522,8 @@ class CloudTrailClient:
 
     def get_dashboard(
         self,
-        dashboard_id: "capo_cloudtrail.types.dashboard_arn.DashboardArn",
         *,
+        dashboard_id: "capo_cloudtrail.types.dashboard_arn.DashboardArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.get_dashboard_response.GetDashboardResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p> Returns the specified dashboard. </p>
@@ -1628,8 +1628,8 @@ class CloudTrailClient:
 
     def get_event_data_store(
         self,
-        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         *,
+        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> (
         "capo_cloudtrail.types.get_event_data_store_response.GetEventDataStoreResponse"
@@ -1680,8 +1680,8 @@ class CloudTrailClient:
 
     def get_event_selectors(
         self,
-        trail_name: "capo_cloudtrail.types.string.String",
         *,
+        trail_name: "capo_cloudtrail.types.string.String",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.get_event_selectors_response.GetEventSelectorsResponse":
         """<p>Describes the settings for the event selectors that you configured for your trail. The information returned for your event selectors includes the following:</p> <ul> <li> <p>If your event selector includes read-only events, write-only events, or all events. This applies to management events, data events, and network activity events.</p> </li> <li> <p>If your event selector includes management events.</p> </li> <li> <p>If your event selector includes network activity events, the event sources for which you are logging network activity events.</p> </li> <li> <p>If your event selector includes data events, the resources on which you are logging data events.</p> </li> </ul> <p>For more information about logging management, data, and network activity events, see the following topics in the <i>CloudTrail User Guide</i>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html">Logging management events</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html">Logging data events</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-network-events-with-cloudtrail.html">Logging network activity events</a> </p> </li> </ul>
@@ -1730,8 +1730,8 @@ class CloudTrailClient:
 
     def get_import(
         self,
-        import_id: "capo_cloudtrail.types.uuid.UUID",
         *,
+        import_id: "capo_cloudtrail.types.uuid.UUID",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.get_import_response.GetImportResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p> Returns information about a specific import. </p>
@@ -1838,8 +1838,8 @@ class CloudTrailClient:
 
     def get_query_results(
         self,
-        query_id: "capo_cloudtrail.types.uuid.UUID",
         *,
+        query_id: "capo_cloudtrail.types.uuid.UUID",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         event_data_store: Optional[
             "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn"
@@ -1919,8 +1919,8 @@ class CloudTrailClient:
 
     def iter_get_query_results(
         self,
-        query_id: "capo_cloudtrail.types.uuid.UUID",
         *,
+        query_id: "capo_cloudtrail.types.uuid.UUID",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         event_data_store: Optional[
             "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn"
@@ -1938,9 +1938,9 @@ class CloudTrailClient:
         _token = next_token
         while True:
             _response = self.get_query_results(
-                query_id=query_id,
                 config_overrides=config_overrides,
                 event_data_store=event_data_store,
+                query_id=query_id,
                 next_token=_token,
                 max_query_results=max_query_results,
                 event_data_store_owner_account_id=event_data_store_owner_account_id,
@@ -1953,8 +1953,8 @@ class CloudTrailClient:
 
     def get_resource_policy(
         self,
-        resource_arn: "capo_cloudtrail.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_cloudtrail.types.resource_arn.ResourceArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p> Retrieves the JSON text of the resource-based policy document attached to the CloudTrail event data store, dashboard, or channel. </p>
@@ -2003,8 +2003,8 @@ class CloudTrailClient:
 
     def get_trail(
         self,
-        name: "capo_cloudtrail.types.string.String",
         *,
+        name: "capo_cloudtrail.types.string.String",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.get_trail_response.GetTrailResponse":
         """<p>Returns settings information for a specified trail.</p>
@@ -2050,8 +2050,8 @@ class CloudTrailClient:
 
     def get_trail_status(
         self,
-        name: "capo_cloudtrail.types.string.String",
         *,
+        name: "capo_cloudtrail.types.string.String",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.get_trail_status_response.GetTrailStatusResponse":
         """<p>Returns a JSON-formatted list of information about the specified trail. Fields include information on delivery errors, Amazon SNS and Amazon S3 errors, and start and stop logging times for each trail. This operation returns trail status from a single Region. To return trail status from all Regions, you must call the operation on each Region.</p>
@@ -2322,8 +2322,8 @@ class CloudTrailClient:
 
     def list_import_failures(
         self,
-        import_id: "capo_cloudtrail.types.uuid.UUID",
         *,
+        import_id: "capo_cloudtrail.types.uuid.UUID",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         max_results: Optional[
             "capo_cloudtrail.types.list_import_failures_max_results_count.ListImportFailuresMaxResultsCount"
@@ -2384,8 +2384,8 @@ class CloudTrailClient:
 
     def iter_list_import_failures(
         self,
-        import_id: "capo_cloudtrail.types.uuid.UUID",
         *,
+        import_id: "capo_cloudtrail.types.uuid.UUID",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         max_results: Optional[
             "capo_cloudtrail.types.list_import_failures_max_results_count.ListImportFailuresMaxResultsCount"
@@ -2399,8 +2399,8 @@ class CloudTrailClient:
         _token = next_token
         while True:
             _response = self.list_import_failures(
-                import_id=import_id,
                 config_overrides=config_overrides,
+                import_id=import_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2517,9 +2517,9 @@ class CloudTrailClient:
 
     def list_insights_data(
         self,
+        *,
         insight_source: "capo_cloudtrail.types.resource_arn.ResourceArn",
         data_type: "capo_cloudtrail.types.list_insights_data_type.ListInsightsDataType",
-        *,
         config_overrides: Optional[CloudTrailClientConfig] = None,
         dimensions: Optional[
             "capo_cloudtrail.types.list_insights_data_dimensions.ListInsightsDataDimensions"
@@ -2593,9 +2593,9 @@ class CloudTrailClient:
 
     def iter_list_insights_data(
         self,
+        *,
         insight_source: "capo_cloudtrail.types.resource_arn.ResourceArn",
         data_type: "capo_cloudtrail.types.list_insights_data_type.ListInsightsDataType",
-        *,
         config_overrides: Optional[CloudTrailClientConfig] = None,
         dimensions: Optional[
             "capo_cloudtrail.types.list_insights_data_dimensions.ListInsightsDataDimensions"
@@ -2612,9 +2612,9 @@ class CloudTrailClient:
         _token = next_token
         while True:
             _response = self.list_insights_data(
+                config_overrides=config_overrides,
                 insight_source=insight_source,
                 data_type=data_type,
-                config_overrides=config_overrides,
                 dimensions=dimensions,
                 start_time=start_time,
                 end_time=end_time,
@@ -2631,10 +2631,10 @@ class CloudTrailClient:
 
     def list_insights_metric_data(
         self,
+        *,
         event_source: "capo_cloudtrail.types.event_source.EventSource",
         event_name: "capo_cloudtrail.types.event_name.EventName",
         insight_type: "capo_cloudtrail.types.insight_type.InsightType",
-        *,
         config_overrides: Optional[CloudTrailClientConfig] = None,
         trail_name: Optional["capo_cloudtrail.types.string.String"] = None,
         error_code: Optional["capo_cloudtrail.types.error_code.ErrorCode"] = None,
@@ -2725,10 +2725,10 @@ class CloudTrailClient:
 
     def iter_list_insights_metric_data(
         self,
+        *,
         event_source: "capo_cloudtrail.types.event_source.EventSource",
         event_name: "capo_cloudtrail.types.event_name.EventName",
         insight_type: "capo_cloudtrail.types.insight_type.InsightType",
-        *,
         config_overrides: Optional[CloudTrailClientConfig] = None,
         trail_name: Optional["capo_cloudtrail.types.string.String"] = None,
         error_code: Optional["capo_cloudtrail.types.error_code.ErrorCode"] = None,
@@ -2750,11 +2750,11 @@ class CloudTrailClient:
         _token = next_token
         while True:
             _response = self.list_insights_metric_data(
+                config_overrides=config_overrides,
+                trail_name=trail_name,
                 event_source=event_source,
                 event_name=event_name,
                 insight_type=insight_type,
-                config_overrides=config_overrides,
-                trail_name=trail_name,
                 error_code=error_code,
                 start_time=start_time,
                 end_time=end_time,
@@ -2851,8 +2851,8 @@ class CloudTrailClient:
 
     def list_queries(
         self,
-        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         *,
+        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         next_token: Optional[
             "capo_cloudtrail.types.pagination_token.PaginationToken"
@@ -2930,8 +2930,8 @@ class CloudTrailClient:
 
     def iter_list_queries(
         self,
-        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         *,
+        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         next_token: Optional[
             "capo_cloudtrail.types.pagination_token.PaginationToken"
@@ -2946,8 +2946,8 @@ class CloudTrailClient:
         _token = next_token
         while True:
             _response = self.list_queries(
-                event_data_store=event_data_store,
                 config_overrides=config_overrides,
+                event_data_store=event_data_store,
                 next_token=_token,
                 max_results=max_results,
                 start_time=start_time,
@@ -2962,8 +2962,8 @@ class CloudTrailClient:
 
     def list_tags(
         self,
-        resource_id_list: "capo_cloudtrail.types.resource_id_list.ResourceIdList",
         *,
+        resource_id_list: "capo_cloudtrail.types.resource_id_list.ResourceIdList",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         next_token: Optional["capo_cloudtrail.types.string.String"] = None,
     ) -> "capo_cloudtrail.types.list_tags_response.ListTagsResponse":
@@ -3022,16 +3022,16 @@ class CloudTrailClient:
 
     def iter_list_tags(
         self,
-        resource_id_list: "capo_cloudtrail.types.resource_id_list.ResourceIdList",
         *,
+        resource_id_list: "capo_cloudtrail.types.resource_id_list.ResourceIdList",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         next_token: Optional["capo_cloudtrail.types.string.String"] = None,
     ) -> "Iterator[capo_cloudtrail.types.resource_tag.ResourceTag]":
         _token = next_token
         while True:
             _response = self.list_tags(
-                resource_id_list=resource_id_list,
                 config_overrides=config_overrides,
+                resource_id_list=resource_id_list,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("resource_tag_list",))
@@ -3304,8 +3304,8 @@ class CloudTrailClient:
 
     def put_event_selectors(
         self,
-        trail_name: "capo_cloudtrail.types.string.String",
         *,
+        trail_name: "capo_cloudtrail.types.string.String",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         event_selectors: Optional[
             "capo_cloudtrail.types.event_selectors.EventSelectors"
@@ -3372,8 +3372,8 @@ class CloudTrailClient:
 
     def put_insight_selectors(
         self,
-        insight_selectors: "capo_cloudtrail.types.insight_selectors.InsightSelectors",
         *,
+        insight_selectors: "capo_cloudtrail.types.insight_selectors.InsightSelectors",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         trail_name: Optional["capo_cloudtrail.types.string.String"] = None,
         event_data_store: Optional[
@@ -3449,9 +3449,9 @@ class CloudTrailClient:
 
     def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_cloudtrail.types.resource_arn.ResourceArn",
         resource_policy: "capo_cloudtrail.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.put_resource_policy_response.PutResourcePolicyResponse":
         """<p> Attaches a resource-based permission policy to a CloudTrail event data store, dashboard, or channel. For more information about resource-based policies, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_resource-based-policy-examples.html">CloudTrail resource-based policy examples</a> in the <i>CloudTrail User Guide</i>. </p>
@@ -3503,8 +3503,8 @@ class CloudTrailClient:
 
     def register_organization_delegated_admin(
         self,
-        member_account_id: "capo_cloudtrail.types.account_id.AccountId",
         *,
+        member_account_id: "capo_cloudtrail.types.account_id.AccountId",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.register_organization_delegated_admin_response.RegisterOrganizationDelegatedAdminResponse":
         """<p>Registers an organization’s member account as the CloudTrail <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-delegated-administrator.html">delegated administrator</a>.</p>
@@ -3561,9 +3561,9 @@ class CloudTrailClient:
 
     def remove_tags(
         self,
+        *,
         resource_id: "capo_cloudtrail.types.string.String",
         tags_list: "capo_cloudtrail.types.tags_list.TagsList",
-        *,
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.remove_tags_response.RemoveTagsResponse":
         """<p>Removes the specified tags from a trail, event data store, dashboard, or channel.</p>
@@ -3623,8 +3623,8 @@ class CloudTrailClient:
 
     def restore_event_data_store(
         self,
-        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         *,
+        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.restore_event_data_store_response.RestoreEventDataStoreResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p>Restores a deleted event data store specified by <code>EventDataStore</code>, which accepts an event data store ARN. You can only restore a deleted event data store within the seven-day wait period after deletion. Restoring an event data store can take several minutes, depending on the size of the event data store.</p>
@@ -3680,8 +3680,8 @@ class CloudTrailClient:
 
     def search_sample_queries(
         self,
-        search_phrase: "capo_cloudtrail.types.search_sample_queries_search_phrase.SearchSampleQueriesSearchPhrase",
         *,
+        search_phrase: "capo_cloudtrail.types.search_sample_queries_search_phrase.SearchSampleQueriesSearchPhrase",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         max_results: Optional[
             "capo_cloudtrail.types.search_sample_queries_max_results.SearchSampleQueriesMaxResults"
@@ -3739,8 +3739,8 @@ class CloudTrailClient:
 
     def start_dashboard_refresh(
         self,
-        dashboard_id: "capo_cloudtrail.types.dashboard_arn.DashboardArn",
         *,
+        dashboard_id: "capo_cloudtrail.types.dashboard_arn.DashboardArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         query_parameter_values: Optional[
             "capo_cloudtrail.types.query_parameter_values.QueryParameterValues"
@@ -3794,8 +3794,8 @@ class CloudTrailClient:
 
     def start_event_data_store_ingestion(
         self,
-        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         *,
+        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.start_event_data_store_ingestion_response.StartEventDataStoreIngestionResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p>Starts the ingestion of live events on an event data store specified as either an ARN or the ID portion of the ARN. To start ingestion, the event data store <code>Status</code> must be <code>STOPPED_INGESTION</code> and the <code>eventCategory</code> must be <code>Management</code>, <code>Data</code>, <code>NetworkActivity</code>, or <code>ConfigurationItem</code>.</p>
@@ -3925,8 +3925,8 @@ class CloudTrailClient:
 
     def start_logging(
         self,
-        name: "capo_cloudtrail.types.string.String",
         *,
+        name: "capo_cloudtrail.types.string.String",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.start_logging_response.StartLoggingResponse":
         """<p>Starts the recording of Amazon Web Services API calls and log file delivery for a trail. For a trail that is enabled in all Regions, this operation must be called from the Region in which the trail was created. This operation cannot be called on the shadow trails (replicated trails in other Regions) of a trail that is enabled in all Regions.</p>
@@ -4064,8 +4064,8 @@ class CloudTrailClient:
 
     def stop_event_data_store_ingestion(
         self,
-        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         *,
+        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.stop_event_data_store_ingestion_response.StopEventDataStoreIngestionResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p>Stops the ingestion of live events on an event data store specified as either an ARN or the ID portion of the ARN. To stop ingestion, the event data store <code>Status</code> must be <code>ENABLED</code> and the <code>eventCategory</code> must be <code>Management</code>, <code>Data</code>, <code>NetworkActivity</code>, or <code>ConfigurationItem</code>.</p>
@@ -4119,8 +4119,8 @@ class CloudTrailClient:
 
     def stop_import(
         self,
-        import_id: "capo_cloudtrail.types.uuid.UUID",
         *,
+        import_id: "capo_cloudtrail.types.uuid.UUID",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.stop_import_response.StopImportResponse":
         """<important> <p>CloudTrail Lake will no longer be open to new customers starting May 31, 2026. If you would like to use CloudTrail Lake, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html">CloudTrail Lake availability change</a>.</p> </important> <p> Stops a specified import. </p>
@@ -4167,8 +4167,8 @@ class CloudTrailClient:
 
     def stop_logging(
         self,
-        name: "capo_cloudtrail.types.string.String",
         *,
+        name: "capo_cloudtrail.types.string.String",
         config_overrides: Optional[CloudTrailClientConfig] = None,
     ) -> "capo_cloudtrail.types.stop_logging_response.StopLoggingResponse":
         """<p>Suspends the recording of Amazon Web Services API calls and log file delivery for the specified trail. Under most circumstances, there is no need to use this action. You can update a trail without stopping it first. This action is the only way to stop recording. For a trail enabled in all Regions, this operation must be called from the Region in which the trail was created, or an <code>InvalidHomeRegionException</code> will occur. This operation cannot be called on the shadow trails (replicated trails in other Regions) of a trail enabled in all Regions.</p>
@@ -4222,8 +4222,8 @@ class CloudTrailClient:
 
     def update_channel(
         self,
-        channel: "capo_cloudtrail.types.channel_arn.ChannelArn",
         *,
+        channel: "capo_cloudtrail.types.channel_arn.ChannelArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         destinations: Optional[
             "capo_cloudtrail.types.destinations.Destinations"
@@ -4286,8 +4286,8 @@ class CloudTrailClient:
 
     def update_dashboard(
         self,
-        dashboard_id: "capo_cloudtrail.types.dashboard_arn.DashboardArn",
         *,
+        dashboard_id: "capo_cloudtrail.types.dashboard_arn.DashboardArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         widgets: Optional[
             "capo_cloudtrail.types.request_widget_list.RequestWidgetList"
@@ -4356,8 +4356,8 @@ class CloudTrailClient:
 
     def update_event_data_store(
         self,
-        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         *,
+        event_data_store: "capo_cloudtrail.types.event_data_store_arn.EventDataStoreArn",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         name: Optional[
             "capo_cloudtrail.types.event_data_store_name.EventDataStoreName"
@@ -4464,8 +4464,8 @@ class CloudTrailClient:
 
     def update_trail(
         self,
-        name: "capo_cloudtrail.types.string.String",
         *,
+        name: "capo_cloudtrail.types.string.String",
         config_overrides: Optional[CloudTrailClientConfig] = None,
         s3_bucket_name: Optional["capo_cloudtrail.types.string.String"] = None,
         s3_key_prefix: Optional["capo_cloudtrail.types.string.String"] = None,

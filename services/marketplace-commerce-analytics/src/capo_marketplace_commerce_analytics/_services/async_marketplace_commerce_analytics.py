@@ -172,12 +172,12 @@ class AsyncMarketplaceCommerceAnalyticsClient:
 
     async def generate_data_set(
         self,
+        *,
         data_set_type: "capo_marketplace_commerce_analytics.types.data_set_type.DataSetType",
         data_set_publication_date: "capo_marketplace_commerce_analytics.types.data_set_publication_date.DataSetPublicationDate",
         role_name_arn: "capo_marketplace_commerce_analytics.types.role_name_arn.RoleNameArn",
         destination_s3_bucket_name: "capo_marketplace_commerce_analytics.types.destination_s3_bucket_name.DestinationS3BucketName",
         sns_topic_arn: "capo_marketplace_commerce_analytics.types.sns_topic_arn.SnsTopicArn",
-        *,
         config_overrides: Optional[
             AsyncMarketplaceCommerceAnalyticsClientConfig
         ] = None,
@@ -244,12 +244,12 @@ class AsyncMarketplaceCommerceAnalyticsClient:
 
     async def start_support_data_export(
         self,
+        *,
         data_set_type: "capo_marketplace_commerce_analytics.types.support_data_set_type.SupportDataSetType",
         from_date: "capo_marketplace_commerce_analytics.types.from_date.FromDate",
         role_name_arn: "capo_marketplace_commerce_analytics.types.role_name_arn.RoleNameArn",
         destination_s3_bucket_name: "capo_marketplace_commerce_analytics.types.destination_s3_bucket_name.DestinationS3BucketName",
         sns_topic_arn: "capo_marketplace_commerce_analytics.types.sns_topic_arn.SnsTopicArn",
-        *,
         config_overrides: Optional[
             AsyncMarketplaceCommerceAnalyticsClientConfig
         ] = None,

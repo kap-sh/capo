@@ -47,8 +47,8 @@ class DomainVerification:
 
     def create(
         self,
-        domain_name: "capo_vpc_lattice.types.domain_name.DomainName",
         *,
+        domain_name: "capo_vpc_lattice.types.domain_name.DomainName",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -108,8 +108,8 @@ class DomainVerification:
 
     def read(
         self,
-        domain_verification_identifier: "capo_vpc_lattice.types.domain_verification_identifier.DomainVerificationIdentifier",
         *,
+        domain_verification_identifier: "capo_vpc_lattice.types.domain_verification_identifier.DomainVerificationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_domain_verification_response.GetDomainVerificationResponse":
         """<p> Retrieves information about a domain verification.ß </p>
@@ -157,8 +157,8 @@ class DomainVerification:
 
     def delete(
         self,
-        domain_verification_identifier: "capo_vpc_lattice.types.domain_verification_identifier.DomainVerificationIdentifier",
         *,
+        domain_verification_identifier: "capo_vpc_lattice.types.domain_verification_identifier.DomainVerificationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_domain_verification_response.DeleteDomainVerificationResponse":
         """<p> Deletes the specified domain verification. </p>
@@ -264,8 +264,8 @@ class AsyncDomainVerification:
 
     async def create(
         self,
-        domain_name: "capo_vpc_lattice.types.domain_name.DomainName",
         *,
+        domain_name: "capo_vpc_lattice.types.domain_name.DomainName",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -326,8 +326,8 @@ class AsyncDomainVerification:
 
     async def read(
         self,
-        domain_verification_identifier: "capo_vpc_lattice.types.domain_verification_identifier.DomainVerificationIdentifier",
         *,
+        domain_verification_identifier: "capo_vpc_lattice.types.domain_verification_identifier.DomainVerificationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_domain_verification_response.GetDomainVerificationResponse":
         """<p> Retrieves information about a domain verification.ß </p>
@@ -376,8 +376,8 @@ class AsyncDomainVerification:
 
     async def delete(
         self,
-        domain_verification_identifier: "capo_vpc_lattice.types.domain_verification_identifier.DomainVerificationIdentifier",
         *,
+        domain_verification_identifier: "capo_vpc_lattice.types.domain_verification_identifier.DomainVerificationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_domain_verification_response.DeleteDomainVerificationResponse":
         """<p> Deletes the specified domain verification. </p>

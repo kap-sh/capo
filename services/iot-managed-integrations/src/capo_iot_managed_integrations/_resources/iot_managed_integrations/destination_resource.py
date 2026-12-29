@@ -50,11 +50,11 @@ class DestinationResource:
 
     def create_destination(
         self,
+        *,
         delivery_destination_arn: "capo_iot_managed_integrations.types.delivery_destination_arn.DeliveryDestinationArn",
         delivery_destination_type: "capo_iot_managed_integrations.types.delivery_destination_type.DeliveryDestinationType",
         name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         role_arn: "capo_iot_managed_integrations.types.delivery_destination_role_arn.DeliveryDestinationRoleArn",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         client_token: Optional[
             "capo_iot_managed_integrations.types.client_token.ClientToken"
@@ -135,8 +135,8 @@ class DestinationResource:
 
     def delete_destination(
         self,
-        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         *,
+        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Deletes a notification destination specified by name. </p>
@@ -182,8 +182,8 @@ class DestinationResource:
 
     def get_destination(
         self,
-        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         *,
+        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_destination_response.GetDestinationResponse":
         """<p>Gets a destination by name. </p>
@@ -297,8 +297,8 @@ class DestinationResource:
 
     def update_destination(
         self,
-        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         *,
+        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         delivery_destination_arn: Optional[
             "capo_iot_managed_integrations.types.delivery_destination_arn.DeliveryDestinationArn"
@@ -373,11 +373,11 @@ class AsyncDestinationResource:
 
     async def create_destination(
         self,
+        *,
         delivery_destination_arn: "capo_iot_managed_integrations.types.delivery_destination_arn.DeliveryDestinationArn",
         delivery_destination_type: "capo_iot_managed_integrations.types.delivery_destination_type.DeliveryDestinationType",
         name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         role_arn: "capo_iot_managed_integrations.types.delivery_destination_role_arn.DeliveryDestinationRoleArn",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         client_token: Optional[
             "capo_iot_managed_integrations.types.client_token.ClientToken"
@@ -459,8 +459,8 @@ class AsyncDestinationResource:
 
     async def delete_destination(
         self,
-        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         *,
+        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Deletes a notification destination specified by name. </p>
@@ -507,8 +507,8 @@ class AsyncDestinationResource:
 
     async def get_destination(
         self,
-        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         *,
+        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_destination_response.GetDestinationResponse":
         """<p>Gets a destination by name. </p>
@@ -624,8 +624,8 @@ class AsyncDestinationResource:
 
     async def update_destination(
         self,
-        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         *,
+        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         delivery_destination_arn: Optional[
             "capo_iot_managed_integrations.types.delivery_destination_arn.DeliveryDestinationArn"

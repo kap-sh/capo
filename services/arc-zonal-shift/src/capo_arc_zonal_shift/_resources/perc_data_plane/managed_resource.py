@@ -41,8 +41,8 @@ class ManagedResource:
 
     def read(
         self,
-        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[ARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.get_managed_resource_response.GetManagedResourceResponse":
         """<p>Get information about a resource that's been registered for zonal shifts with Amazon Application Recovery Controller in this Amazon Web Services Region. Resources that are registered for zonal shifts are managed resources in ARC. You can start zonal shifts and configure zonal autoshift for managed resources.</p>
@@ -144,9 +144,9 @@ class ManagedResource:
 
     def update_zonal_autoshift_configuration(
         self,
+        *,
         resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         zonal_autoshift_status: "capo_arc_zonal_shift.types.zonal_autoshift_status.ZonalAutoshiftStatus",
-        *,
         config_overrides: Optional[ARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.update_zonal_autoshift_configuration_response.UpdateZonalAutoshiftConfigurationResponse":
         """<p>The zonal autoshift configuration for a resource includes the practice run configuration and the status for running autoshifts, zonal autoshift status. When a resource has a practice run configuration, ARC starts weekly zonal shifts for the resource, to shift traffic away from an Availability Zone. Weekly practice runs help you to make sure that your application can continue to operate normally with the loss of one Availability Zone.</p> <p>You can update the zonal autoshift status to enable or disable zonal autoshift. When zonal autoshift is <code>ENABLED</code>, you authorize Amazon Web Services to shift away resource traffic for an application from an Availability Zone during events, on your behalf, to help reduce time to recovery. Traffic is also shifted away for the required weekly practice runs.</p>
@@ -202,8 +202,8 @@ class AsyncManagedResource:
 
     async def read(
         self,
-        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.get_managed_resource_response.GetManagedResourceResponse":
         """<p>Get information about a resource that's been registered for zonal shifts with Amazon Application Recovery Controller in this Amazon Web Services Region. Resources that are registered for zonal shifts are managed resources in ARC. You can start zonal shifts and configure zonal autoshift for managed resources.</p>
@@ -307,9 +307,9 @@ class AsyncManagedResource:
 
     async def update_zonal_autoshift_configuration(
         self,
+        *,
         resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         zonal_autoshift_status: "capo_arc_zonal_shift.types.zonal_autoshift_status.ZonalAutoshiftStatus",
-        *,
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.update_zonal_autoshift_configuration_response.UpdateZonalAutoshiftConfigurationResponse":
         """<p>The zonal autoshift configuration for a resource includes the practice run configuration and the status for running autoshifts, zonal autoshift status. When a resource has a practice run configuration, ARC starts weekly zonal shifts for the resource, to shift traffic away from an Availability Zone. Weekly practice runs help you to make sure that your application can continue to operate normally with the loss of one Availability Zone.</p> <p>You can update the zonal autoshift status to enable or disable zonal autoshift. When zonal autoshift is <code>ENABLED</code>, you authorize Amazon Web Services to shift away resource traffic for an application from an Availability Zone during events, on your behalf, to help reduce time to recovery. Traffic is also shifted away for the required weekly practice runs.</p>

@@ -51,9 +51,9 @@ class Integration:
 
     def create(
         self,
+        *,
         name: "capo_continuum.types.integration_name.IntegrationName",
         provider_configuration: "capo_continuum.types.provider_configuration.ProviderConfiguration",
-        *,
         config_overrides: Optional[ContinuumClientConfig] = None,
         client_token: Optional[
             "capo_continuum.types.integration_client_token.IntegrationClientToken"
@@ -129,8 +129,8 @@ class Integration:
 
     def read(
         self,
-        integration_id: "capo_continuum.types.integration_id.IntegrationId",
         *,
+        integration_id: "capo_continuum.types.integration_id.IntegrationId",
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_integration_output.GetIntegrationOutput":
         """<p>Retrieves information about an integration.</p>
@@ -178,9 +178,9 @@ class Integration:
 
     def update(
         self,
+        *,
         integration_id: "capo_continuum.types.integration_id.IntegrationId",
         provider_configuration: "capo_continuum.types.update_provider_configuration.UpdateProviderConfiguration",
-        *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.update_integration_output.UpdateIntegrationOutput":
         """<p>Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.</p> <p>The caller must have iam:PassRole permission for the supplied role, including when only the external ID changes. Continuum verifies that the role can be assumed with the requested external ID and can access the existing bucket before saving both credentials atomically. Omitting externalId preserves its current value. Repeating both current credentials leaves updatedAt unchanged, but still requires authorization and access validation.</p>
@@ -241,8 +241,8 @@ class Integration:
 
     def delete(
         self,
-        integration_id: "capo_continuum.types.integration_id.IntegrationId",
         *,
+        integration_id: "capo_continuum.types.integration_id.IntegrationId",
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
         """<p>Deletes an integration and releases its name and account quota. Its retained CreateIntegration token receipt can still replay the original result without recreating the integration. Shared provider registrations are retained: deleting one integration does not remove provider access used by another integration. A fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code and a new clientToken.</p>
@@ -346,9 +346,9 @@ class AsyncIntegration:
 
     async def create(
         self,
+        *,
         name: "capo_continuum.types.integration_name.IntegrationName",
         provider_configuration: "capo_continuum.types.provider_configuration.ProviderConfiguration",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         client_token: Optional[
             "capo_continuum.types.integration_client_token.IntegrationClientToken"
@@ -425,8 +425,8 @@ class AsyncIntegration:
 
     async def read(
         self,
-        integration_id: "capo_continuum.types.integration_id.IntegrationId",
         *,
+        integration_id: "capo_continuum.types.integration_id.IntegrationId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_integration_output.GetIntegrationOutput":
         """<p>Retrieves information about an integration.</p>
@@ -475,9 +475,9 @@ class AsyncIntegration:
 
     async def update(
         self,
+        *,
         integration_id: "capo_continuum.types.integration_id.IntegrationId",
         provider_configuration: "capo_continuum.types.update_provider_configuration.UpdateProviderConfiguration",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.update_integration_output.UpdateIntegrationOutput":
         """<p>Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.</p> <p>The caller must have iam:PassRole permission for the supplied role, including when only the external ID changes. Continuum verifies that the role can be assumed with the requested external ID and can access the existing bucket before saving both credentials atomically. Omitting externalId preserves its current value. Repeating both current credentials leaves updatedAt unchanged, but still requires authorization and access validation.</p>
@@ -539,8 +539,8 @@ class AsyncIntegration:
 
     async def delete(
         self,
-        integration_id: "capo_continuum.types.integration_id.IntegrationId",
         *,
+        integration_id: "capo_continuum.types.integration_id.IntegrationId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
         """<p>Deletes an integration and releases its name and account quota. Its retained CreateIntegration token receipt can still replay the original result without recreating the integration. Shared provider registrations are retained: deleting one integration does not remove provider access used by another integration. A fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code and a new clientToken.</p>

@@ -191,8 +191,8 @@ class IoTEventsDataClient:
 
     def batch_acknowledge_alarm(
         self,
-        acknowledge_action_requests: "capo_iot_events_data.types.acknowledge_alarm_action_requests.AcknowledgeAlarmActionRequests",
         *,
+        acknowledge_action_requests: "capo_iot_events_data.types.acknowledge_alarm_action_requests.AcknowledgeAlarmActionRequests",
         config_overrides: Optional[IoTEventsDataClientConfig] = None,
     ) -> "capo_iot_events_data.types.batch_acknowledge_alarm_response.BatchAcknowledgeAlarmResponse":
         """<p>Acknowledges one or more alarms. The alarms change to the <code>ACKNOWLEDGED</code> state after you acknowledge them.</p>
@@ -239,8 +239,8 @@ class IoTEventsDataClient:
 
     def batch_delete_detector(
         self,
-        detectors: "capo_iot_events_data.types.delete_detector_requests.DeleteDetectorRequests",
         *,
+        detectors: "capo_iot_events_data.types.delete_detector_requests.DeleteDetectorRequests",
         config_overrides: Optional[IoTEventsDataClientConfig] = None,
     ) -> "capo_iot_events_data.types.batch_delete_detector_response.BatchDeleteDetectorResponse":
         """<p>Deletes one or more detectors that were created. When a detector is deleted, its state will be cleared and the detector will be removed from the list of detectors. The deleted detector will no longer appear if referenced in the <a href="https://docs.aws.amazon.com/iotevents/latest/apireference/API_iotevents-data_ListDetectors.html">ListDetectors</a> API call.</p>
@@ -287,8 +287,8 @@ class IoTEventsDataClient:
 
     def batch_disable_alarm(
         self,
-        disable_action_requests: "capo_iot_events_data.types.disable_alarm_action_requests.DisableAlarmActionRequests",
         *,
+        disable_action_requests: "capo_iot_events_data.types.disable_alarm_action_requests.DisableAlarmActionRequests",
         config_overrides: Optional[IoTEventsDataClientConfig] = None,
     ) -> "capo_iot_events_data.types.batch_disable_alarm_response.BatchDisableAlarmResponse":
         """<p>Disables one or more alarms. The alarms change to the <code>DISABLED</code> state after you disable them.</p>
@@ -335,8 +335,8 @@ class IoTEventsDataClient:
 
     def batch_enable_alarm(
         self,
-        enable_action_requests: "capo_iot_events_data.types.enable_alarm_action_requests.EnableAlarmActionRequests",
         *,
+        enable_action_requests: "capo_iot_events_data.types.enable_alarm_action_requests.EnableAlarmActionRequests",
         config_overrides: Optional[IoTEventsDataClientConfig] = None,
     ) -> "capo_iot_events_data.types.batch_enable_alarm_response.BatchEnableAlarmResponse":
         """<p>Enables one or more alarms. The alarms change to the <code>NORMAL</code> state after you enable them.</p>
@@ -383,8 +383,8 @@ class IoTEventsDataClient:
 
     def batch_put_message(
         self,
-        messages: "capo_iot_events_data.types.messages.Messages",
         *,
+        messages: "capo_iot_events_data.types.messages.Messages",
         config_overrides: Optional[IoTEventsDataClientConfig] = None,
     ) -> (
         "capo_iot_events_data.types.batch_put_message_response.BatchPutMessageResponse"
@@ -433,8 +433,8 @@ class IoTEventsDataClient:
 
     def batch_reset_alarm(
         self,
-        reset_action_requests: "capo_iot_events_data.types.reset_alarm_action_requests.ResetAlarmActionRequests",
         *,
+        reset_action_requests: "capo_iot_events_data.types.reset_alarm_action_requests.ResetAlarmActionRequests",
         config_overrides: Optional[IoTEventsDataClientConfig] = None,
     ) -> (
         "capo_iot_events_data.types.batch_reset_alarm_response.BatchResetAlarmResponse"
@@ -483,8 +483,8 @@ class IoTEventsDataClient:
 
     def batch_snooze_alarm(
         self,
-        snooze_action_requests: "capo_iot_events_data.types.snooze_alarm_action_requests.SnoozeAlarmActionRequests",
         *,
+        snooze_action_requests: "capo_iot_events_data.types.snooze_alarm_action_requests.SnoozeAlarmActionRequests",
         config_overrides: Optional[IoTEventsDataClientConfig] = None,
     ) -> "capo_iot_events_data.types.batch_snooze_alarm_response.BatchSnoozeAlarmResponse":
         """<p>Changes one or more alarms to the snooze mode. The alarms change to the <code>SNOOZE_DISABLED</code> state after you set them to the snooze mode.</p>
@@ -531,8 +531,8 @@ class IoTEventsDataClient:
 
     def batch_update_detector(
         self,
-        detectors: "capo_iot_events_data.types.update_detector_requests.UpdateDetectorRequests",
         *,
+        detectors: "capo_iot_events_data.types.update_detector_requests.UpdateDetectorRequests",
         config_overrides: Optional[IoTEventsDataClientConfig] = None,
     ) -> "capo_iot_events_data.types.batch_update_detector_response.BatchUpdateDetectorResponse":
         """<p>Updates the state, variable values, and timer settings of one or more detectors (instances) of a specified detector model.</p>
@@ -579,8 +579,8 @@ class IoTEventsDataClient:
 
     def describe_alarm(
         self,
-        alarm_model_name: "capo_iot_events_data.types.alarm_model_name.AlarmModelName",
         *,
+        alarm_model_name: "capo_iot_events_data.types.alarm_model_name.AlarmModelName",
         config_overrides: Optional[IoTEventsDataClientConfig] = None,
         key_value: Optional["capo_iot_events_data.types.key_value.KeyValue"] = None,
     ) -> "capo_iot_events_data.types.describe_alarm_response.DescribeAlarmResponse":
@@ -632,8 +632,8 @@ class IoTEventsDataClient:
 
     def describe_detector(
         self,
-        detector_model_name: "capo_iot_events_data.types.detector_model_name.DetectorModelName",
         *,
+        detector_model_name: "capo_iot_events_data.types.detector_model_name.DetectorModelName",
         config_overrides: Optional[IoTEventsDataClientConfig] = None,
         key_value: Optional["capo_iot_events_data.types.key_value.KeyValue"] = None,
     ) -> (
@@ -687,8 +687,8 @@ class IoTEventsDataClient:
 
     def list_alarms(
         self,
-        alarm_model_name: "capo_iot_events_data.types.alarm_model_name.AlarmModelName",
         *,
+        alarm_model_name: "capo_iot_events_data.types.alarm_model_name.AlarmModelName",
         config_overrides: Optional[IoTEventsDataClientConfig] = None,
         next_token: Optional["capo_iot_events_data.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -746,8 +746,8 @@ class IoTEventsDataClient:
 
     def list_detectors(
         self,
-        detector_model_name: "capo_iot_events_data.types.detector_model_name.DetectorModelName",
         *,
+        detector_model_name: "capo_iot_events_data.types.detector_model_name.DetectorModelName",
         config_overrides: Optional[IoTEventsDataClientConfig] = None,
         state_name: Optional["capo_iot_events_data.types.state_name.StateName"] = None,
         next_token: Optional["capo_iot_events_data.types.next_token.NextToken"] = None,

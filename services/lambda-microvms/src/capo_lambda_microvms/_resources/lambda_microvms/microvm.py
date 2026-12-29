@@ -61,8 +61,8 @@ class Microvm:
 
     def create(
         self,
-        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         *,
+        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
         ingress_network_connectors: Optional[
             "capo_lambda_microvms.types.network_connector_list.NetworkConnectorList"
@@ -175,8 +175,8 @@ class Microvm:
 
     def read(
         self,
-        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         *,
+        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.get_microvm_response.GetMicrovmResponse":
         """<p>Retrieves the details of a specific MicroVM, including its state, endpoint, image information, and configuration. The state field is eventually consistent — determine readiness by connecting to the endpoint.</p>
@@ -224,8 +224,8 @@ class Microvm:
 
     def delete(
         self,
-        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         *,
+        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
     ) -> (
         "capo_lambda_microvms.types.terminate_microvm_response.TerminateMicrovmResponse"
@@ -339,10 +339,10 @@ class Microvm:
 
     def create_microvm_auth_token(
         self,
+        *,
         microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         expiration_in_minutes: "capo_lambda_microvms.types.positive_integer.PositiveInteger",
         allowed_ports: "capo_lambda_microvms.types.list_of_port_specification.ListOfPortSpecification",
-        *,
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.create_microvm_auth_token_response.CreateMicrovmAuthTokenResponse":
         """<p>Creates an authentication token for accessing a running MicroVM. The token grants access to the specified ports on the MicroVM endpoint.</p>
@@ -405,9 +405,9 @@ class Microvm:
 
     def create_microvm_shell_auth_token(
         self,
+        *,
         microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         expiration_in_minutes: "capo_lambda_microvms.types.positive_integer.PositiveInteger",
-        *,
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.create_microvm_shell_auth_token_response.CreateMicrovmShellAuthTokenResponse":
         """<p>Creates a shell authentication token for interactive shell access to a running MicroVM. The MicroVM must have been run with the SHELL_INGRESS network connector attached.</p>
@@ -470,8 +470,8 @@ class Microvm:
 
     def resume_microvm(
         self,
-        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         *,
+        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.resume_microvm_response.ResumeMicrovmResponse":
         """<p>Resumes a suspended MicroVM, restoring it to RUNNING state with all state intact. The MicroVM must be in SUSPENDED state.</p>
@@ -520,8 +520,8 @@ class Microvm:
 
     def suspend_microvm(
         self,
-        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         *,
+        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.suspend_microvm_response.SuspendMicrovmResponse":
         """<p>Suspends a running MicroVM, preserving its full memory and disk state. The MicroVM transitions through SUSPENDING to SUSPENDED. To restore, call ResumeMicrovm or send traffic to the endpoint if autoResumeEnabled is true.</p>
@@ -575,8 +575,8 @@ class AsyncMicrovm:
 
     async def create(
         self,
-        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         *,
+        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
         ingress_network_connectors: Optional[
             "capo_lambda_microvms.types.network_connector_list.NetworkConnectorList"
@@ -690,8 +690,8 @@ class AsyncMicrovm:
 
     async def read(
         self,
-        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         *,
+        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.get_microvm_response.GetMicrovmResponse":
         """<p>Retrieves the details of a specific MicroVM, including its state, endpoint, image information, and configuration. The state field is eventually consistent — determine readiness by connecting to the endpoint.</p>
@@ -740,8 +740,8 @@ class AsyncMicrovm:
 
     async def delete(
         self,
-        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         *,
+        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
     ) -> (
         "capo_lambda_microvms.types.terminate_microvm_response.TerminateMicrovmResponse"
@@ -857,10 +857,10 @@ class AsyncMicrovm:
 
     async def create_microvm_auth_token(
         self,
+        *,
         microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         expiration_in_minutes: "capo_lambda_microvms.types.positive_integer.PositiveInteger",
         allowed_ports: "capo_lambda_microvms.types.list_of_port_specification.ListOfPortSpecification",
-        *,
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.create_microvm_auth_token_response.CreateMicrovmAuthTokenResponse":
         """<p>Creates an authentication token for accessing a running MicroVM. The token grants access to the specified ports on the MicroVM endpoint.</p>
@@ -924,9 +924,9 @@ class AsyncMicrovm:
 
     async def create_microvm_shell_auth_token(
         self,
+        *,
         microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         expiration_in_minutes: "capo_lambda_microvms.types.positive_integer.PositiveInteger",
-        *,
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.create_microvm_shell_auth_token_response.CreateMicrovmShellAuthTokenResponse":
         """<p>Creates a shell authentication token for interactive shell access to a running MicroVM. The MicroVM must have been run with the SHELL_INGRESS network connector attached.</p>
@@ -990,8 +990,8 @@ class AsyncMicrovm:
 
     async def resume_microvm(
         self,
-        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         *,
+        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.resume_microvm_response.ResumeMicrovmResponse":
         """<p>Resumes a suspended MicroVM, restoring it to RUNNING state with all state intact. The MicroVM must be in SUSPENDED state.</p>
@@ -1041,8 +1041,8 @@ class AsyncMicrovm:
 
     async def suspend_microvm(
         self,
-        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         *,
+        microvm_identifier: "capo_lambda_microvms.types.microvm_identifier.MicrovmIdentifier",
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.suspend_microvm_response.SuspendMicrovmResponse":
         """<p>Suspends a running MicroVM, preserving its full memory and disk state. The MicroVM transitions through SUSPENDING to SUSPENDED. To restore, call ResumeMicrovm or send traffic to the endpoint if autoResumeEnabled is true.</p>

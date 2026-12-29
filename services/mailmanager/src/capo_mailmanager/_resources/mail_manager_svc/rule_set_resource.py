@@ -49,9 +49,9 @@ class RuleSetResource:
 
     def create(
         self,
+        *,
         rule_set_name: "capo_mailmanager.types.rule_set_name.RuleSetName",
         rules: "capo_mailmanager.types.rules.Rules",
-        *,
         config_overrides: Optional[MailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -131,8 +131,8 @@ class RuleSetResource:
 
     def read(
         self,
-        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         *,
+        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_rule_set_response.GetRuleSetResponse":
         """<p>Fetch attributes of a rule set.</p>
@@ -196,8 +196,8 @@ class RuleSetResource:
 
     def update(
         self,
-        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         *,
+        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         config_overrides: Optional[MailManagerClientConfig] = None,
         rule_set_name: Optional[
             "capo_mailmanager.types.rule_set_name.RuleSetName"
@@ -274,8 +274,8 @@ class RuleSetResource:
 
     def delete(
         self,
-        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         *,
+        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_rule_set_response.DeleteRuleSetResponse":
         """<p>Delete a rule set.</p>
@@ -402,9 +402,9 @@ class AsyncRuleSetResource:
 
     async def create(
         self,
+        *,
         rule_set_name: "capo_mailmanager.types.rule_set_name.RuleSetName",
         rules: "capo_mailmanager.types.rules.Rules",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -486,8 +486,8 @@ class AsyncRuleSetResource:
 
     async def read(
         self,
-        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         *,
+        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_rule_set_response.GetRuleSetResponse":
         """<p>Fetch attributes of a rule set.</p>
@@ -553,8 +553,8 @@ class AsyncRuleSetResource:
 
     async def update(
         self,
-        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         *,
+        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         rule_set_name: Optional[
             "capo_mailmanager.types.rule_set_name.RuleSetName"
@@ -633,8 +633,8 @@ class AsyncRuleSetResource:
 
     async def delete(
         self,
-        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         *,
+        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_rule_set_response.DeleteRuleSetResponse":
         """<p>Delete a rule set.</p>

@@ -48,9 +48,9 @@ class ServiceNetworkServiceAssociation:
 
     def create(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -113,8 +113,8 @@ class ServiceNetworkServiceAssociation:
 
     def read(
         self,
-        service_network_service_association_identifier: "capo_vpc_lattice.types.service_network_service_association_identifier.ServiceNetworkServiceAssociationIdentifier",
         *,
+        service_network_service_association_identifier: "capo_vpc_lattice.types.service_network_service_association_identifier.ServiceNetworkServiceAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_service_network_service_association_response.GetServiceNetworkServiceAssociationResponse":
         """<p>Retrieves information about the specified association between a service network and a service.</p>
@@ -162,8 +162,8 @@ class ServiceNetworkServiceAssociation:
 
     def delete(
         self,
-        service_network_service_association_identifier: "capo_vpc_lattice.types.service_network_service_association_identifier.ServiceNetworkServiceAssociationIdentifier",
         *,
+        service_network_service_association_identifier: "capo_vpc_lattice.types.service_network_service_association_identifier.ServiceNetworkServiceAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_network_service_association_response.DeleteServiceNetworkServiceAssociationResponse":
         """<p>Deletes the association between a service and a service network. This operation fails if an association is still in progress.</p>
@@ -281,9 +281,9 @@ class AsyncServiceNetworkServiceAssociation:
 
     async def create(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -347,8 +347,8 @@ class AsyncServiceNetworkServiceAssociation:
 
     async def read(
         self,
-        service_network_service_association_identifier: "capo_vpc_lattice.types.service_network_service_association_identifier.ServiceNetworkServiceAssociationIdentifier",
         *,
+        service_network_service_association_identifier: "capo_vpc_lattice.types.service_network_service_association_identifier.ServiceNetworkServiceAssociationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_service_network_service_association_response.GetServiceNetworkServiceAssociationResponse":
         """<p>Retrieves information about the specified association between a service network and a service.</p>
@@ -397,8 +397,8 @@ class AsyncServiceNetworkServiceAssociation:
 
     async def delete(
         self,
-        service_network_service_association_identifier: "capo_vpc_lattice.types.service_network_service_association_identifier.ServiceNetworkServiceAssociationIdentifier",
         *,
+        service_network_service_association_identifier: "capo_vpc_lattice.types.service_network_service_association_identifier.ServiceNetworkServiceAssociationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_network_service_association_response.DeleteServiceNetworkServiceAssociationResponse":
         """<p>Deletes the association between a service and a service network. This operation fails if an association is still in progress.</p>

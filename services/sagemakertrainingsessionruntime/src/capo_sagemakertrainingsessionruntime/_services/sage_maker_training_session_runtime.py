@@ -167,9 +167,9 @@ class SageMakerTrainingSessionRuntimeClient:
 
     def execute_sampling_operation(
         self,
+        *,
         training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         operation_config: "capo_sagemakertrainingsessionruntime.types.sample_operation_config.SampleOperationConfig",
-        *,
         config_overrides: Optional[SageMakerTrainingSessionRuntimeClientConfig] = None,
     ) -> "capo_sagemakertrainingsessionruntime.types.execute_sampling_operation_output.ExecuteSamplingOperationOutput":
         """<p>Submits an asynchronous sampling operation to generate text or compute log-probabilities from the model associated with the specified training session. The session must be in <code>Running</code> or <code>Blocked</code> state. Use <code>GetSamplingOperationResult</code> to poll for the result.</p>
@@ -235,10 +235,10 @@ class SageMakerTrainingSessionRuntimeClient:
 
     def execute_training_operation(
         self,
+        *,
         training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         sequence_number: "capo_sagemakertrainingsessionruntime.types.sequence_number.SequenceNumber",
         operation_config: "capo_sagemakertrainingsessionruntime.types.operation_config.OperationConfig",
-        *,
         config_overrides: Optional[SageMakerTrainingSessionRuntimeClientConfig] = None,
         client_token: Optional[
             "capo_sagemakertrainingsessionruntime.types.client_token.ClientToken"
@@ -312,9 +312,9 @@ class SageMakerTrainingSessionRuntimeClient:
 
     def get_sampling_operation_result(
         self,
+        *,
         training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         operation_id: "capo_sagemakertrainingsessionruntime.types.operation_id.OperationId",
-        *,
         config_overrides: Optional[SageMakerTrainingSessionRuntimeClientConfig] = None,
     ) -> "capo_sagemakertrainingsessionruntime.types.get_sampling_operation_result_output.GetSamplingOperationResultOutput":
         """<p>Retrieves the current status and result of a previously submitted sampling operation. Poll this operation until the status reaches a terminal state (Completed or Failed).</p>
@@ -381,9 +381,9 @@ class SageMakerTrainingSessionRuntimeClient:
 
     def get_training_operation_result(
         self,
+        *,
         training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         operation_id: "capo_sagemakertrainingsessionruntime.types.operation_id.OperationId",
-        *,
         config_overrides: Optional[SageMakerTrainingSessionRuntimeClientConfig] = None,
     ) -> "capo_sagemakertrainingsessionruntime.types.get_training_operation_result_output.GetTrainingOperationResultOutput":
         """<p>Retrieves the current status and result of a previously submitted training operation. Poll this operation until the status reaches a terminal state (Completed, Failed, or Skipped).</p>
@@ -438,8 +438,8 @@ class SageMakerTrainingSessionRuntimeClient:
 
     def sample_training_session(
         self,
-        training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         *,
+        training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         config_overrides: Optional[SageMakerTrainingSessionRuntimeClientConfig] = None,
         content_type: Optional[str] = None,
         accept: Optional[str] = None,
@@ -535,8 +535,8 @@ class SageMakerTrainingSessionRuntimeClient:
     @contextmanager
     def sample_training_session_with_response_stream(
         self,
-        training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         *,
+        training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         config_overrides: Optional[SageMakerTrainingSessionRuntimeClientConfig] = None,
         content_type: Optional[str] = None,
         accept: Optional[str] = None,

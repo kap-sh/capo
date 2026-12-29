@@ -45,9 +45,9 @@ class SecurityPolicy:
 
     def read(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_security_policy_response.GetSecurityPolicyResponse":
         """<p>Returns information about a configured OpenSearch Serverless security policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html">Network access for Amazon OpenSearch Serverless</a> and <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html">Encryption at rest for Amazon OpenSearch Serverless</a>.</p>
@@ -95,10 +95,10 @@ class SecurityPolicy:
 
     def update(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy_version: "capo_opensearchserverless.types.policy_version.PolicyVersion",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -169,9 +169,9 @@ class SecurityPolicy:
 
     def delete(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -227,8 +227,8 @@ class SecurityPolicy:
 
     def list(
         self,
-        type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         *,
+        type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         resource: Optional[
             "capo_opensearchserverless.types.resource_filter.ResourceFilter"
@@ -292,9 +292,9 @@ class AsyncSecurityPolicy:
 
     async def read(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_security_policy_response.GetSecurityPolicyResponse":
         """<p>Returns information about a configured OpenSearch Serverless security policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html">Network access for Amazon OpenSearch Serverless</a> and <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html">Encryption at rest for Amazon OpenSearch Serverless</a>.</p>
@@ -343,10 +343,10 @@ class AsyncSecurityPolicy:
 
     async def update(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy_version: "capo_opensearchserverless.types.policy_version.PolicyVersion",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -418,9 +418,9 @@ class AsyncSecurityPolicy:
 
     async def delete(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -477,8 +477,8 @@ class AsyncSecurityPolicy:
 
     async def list(
         self,
-        type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         *,
+        type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         resource: Optional[
             "capo_opensearchserverless.types.resource_filter.ResourceFilter"

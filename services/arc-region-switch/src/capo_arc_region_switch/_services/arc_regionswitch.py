@@ -252,11 +252,11 @@ class ARCRegionswitchClient:
 
     def approve_plan_execution_step(
         self,
+        *,
         plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         execution_id: "capo_arc_region_switch.types.execution_id.ExecutionId",
         step_name: "capo_arc_region_switch.types.step_name.StepName",
         approval: "capo_arc_region_switch.types.approval.Approval",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         comment: Optional[
             "capo_arc_region_switch.types.execution_comment.ExecutionComment"
@@ -324,9 +324,9 @@ class ARCRegionswitchClient:
 
     def cancel_plan_execution(
         self,
+        *,
         plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         execution_id: "capo_arc_region_switch.types.execution_id.ExecutionId",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         comment: Optional[
             "capo_arc_region_switch.types.execution_comment.ExecutionComment"
@@ -390,8 +390,8 @@ class ARCRegionswitchClient:
 
     def get_plan_evaluation_status(
         self,
-        plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         max_results: Optional[
             "capo_arc_region_switch.types.max_results.MaxResults"
@@ -459,8 +459,8 @@ class ARCRegionswitchClient:
 
     def iter_get_plan_evaluation_status(
         self,
-        plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         max_results: Optional[
             "capo_arc_region_switch.types.max_results.MaxResults"
@@ -472,8 +472,8 @@ class ARCRegionswitchClient:
         _token = next_token
         while True:
             _response = self.get_plan_evaluation_status(
-                plan_arn=plan_arn,
                 config_overrides=config_overrides,
+                plan_arn=plan_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -487,8 +487,8 @@ class ARCRegionswitchClient:
 
     def wait_until_plan_evaluation_status_passed(
         self,
-        plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -503,10 +503,10 @@ class ARCRegionswitchClient:
         """Wait for plan_evaluation_status_passed.
 
         Args:
-            plan_arn (str): <p>The Amazon Resource Name (ARN) of the Region switch plan to retrieve evaluation status for.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            plan_arn (str): <p>The Amazon Resource Name (ARN) of the Region switch plan to retrieve evaluation status for.</p>
             max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
             next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
         """
@@ -517,8 +517,8 @@ class ARCRegionswitchClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_plan_evaluation_status(  # noqa: F841
-                    plan_arn=plan_arn,
                     config_overrides=config_overrides,
+                    plan_arn=plan_arn,
                     max_results=max_results,
                     next_token=next_token,
                 )
@@ -558,9 +558,9 @@ class ARCRegionswitchClient:
 
     def get_plan_execution(
         self,
+        *,
         plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         execution_id: "capo_arc_region_switch.types.execution_id.ExecutionId",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         max_results: Optional[
             "capo_arc_region_switch.types.get_plan_execution_step_states_max_results.GetPlanExecutionStepStatesMaxResults"
@@ -638,9 +638,9 @@ class ARCRegionswitchClient:
 
     def iter_get_plan_execution(
         self,
+        *,
         plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         execution_id: "capo_arc_region_switch.types.execution_id.ExecutionId",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         max_results: Optional[
             "capo_arc_region_switch.types.get_plan_execution_step_states_max_results.GetPlanExecutionStepStatesMaxResults"
@@ -650,9 +650,9 @@ class ARCRegionswitchClient:
         _token = next_token
         while True:
             _response = self.get_plan_execution(
+                config_overrides=config_overrides,
                 plan_arn=plan_arn,
                 execution_id=execution_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -666,9 +666,9 @@ class ARCRegionswitchClient:
 
     def wait_until_plan_execution_completed(
         self,
+        *,
         plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         execution_id: "capo_arc_region_switch.types.execution_id.ExecutionId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -681,11 +681,11 @@ class ARCRegionswitchClient:
         """Wait for plan_execution_completed.
 
         Args:
-            plan_arn (str): <p>The Amazon Resource Name (ARN) of the plan with the execution to retrieve.</p>
-            execution_id (str): <p>The execution identifier of a plan execution.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            plan_arn (str): <p>The Amazon Resource Name (ARN) of the plan with the execution to retrieve.</p>
+            execution_id (str): <p>The execution identifier of a plan execution.</p>
             max_results (int, optional): <p>The number of objects that you want to return with this call.</p>
             next_token (str, optional): <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
         """
@@ -696,9 +696,9 @@ class ARCRegionswitchClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_plan_execution(  # noqa: F841
+                    config_overrides=config_overrides,
                     plan_arn=plan_arn,
                     execution_id=execution_id,
-                    config_overrides=config_overrides,
                     max_results=max_results,
                     next_token=next_token,
                 )
@@ -756,8 +756,8 @@ class ARCRegionswitchClient:
 
     def get_plan_in_region(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.get_plan_in_region_response.GetPlanInRegionResponse":
         """<p>Retrieves information about a Region switch plan in a specific Amazon Web Services Region. This operation is useful for getting Region-specific information about a plan.</p>
@@ -823,9 +823,9 @@ class ARCRegionswitchClient:
 
     def list_plan_execution_events(
         self,
+        *,
         plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         execution_id: "capo_arc_region_switch.types.execution_id.ExecutionId",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         max_results: Optional[
             "capo_arc_region_switch.types.list_execution_events_max_results.ListExecutionEventsMaxResults"
@@ -897,9 +897,9 @@ class ARCRegionswitchClient:
 
     def iter_list_plan_execution_events(
         self,
+        *,
         plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         execution_id: "capo_arc_region_switch.types.execution_id.ExecutionId",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         max_results: Optional[
             "capo_arc_region_switch.types.list_execution_events_max_results.ListExecutionEventsMaxResults"
@@ -910,9 +910,9 @@ class ARCRegionswitchClient:
         _token = next_token
         while True:
             _response = self.list_plan_execution_events(
+                config_overrides=config_overrides,
                 plan_arn=plan_arn,
                 execution_id=execution_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 name=name,
@@ -927,8 +927,8 @@ class ARCRegionswitchClient:
 
     def list_plan_executions(
         self,
-        plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         max_results: Optional[
             "capo_arc_region_switch.types.list_executions_max_results.ListExecutionsMaxResults"
@@ -1000,8 +1000,8 @@ class ARCRegionswitchClient:
 
     def iter_list_plan_executions(
         self,
-        plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         max_results: Optional[
             "capo_arc_region_switch.types.list_executions_max_results.ListExecutionsMaxResults"
@@ -1014,8 +1014,8 @@ class ARCRegionswitchClient:
         _token = next_token
         while True:
             _response = self.list_plan_executions(
-                plan_arn=plan_arn,
                 config_overrides=config_overrides,
+                plan_arn=plan_arn,
                 max_results=max_results,
                 next_token=_token,
                 state=state,
@@ -1120,8 +1120,8 @@ class ARCRegionswitchClient:
 
     def list_route53_health_checks(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         hosted_zone_id: Optional[
             "capo_arc_region_switch.types.route53_hosted_zone_id.Route53HostedZoneId"
@@ -1203,8 +1203,8 @@ class ARCRegionswitchClient:
 
     def iter_list_route53_health_checks(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         hosted_zone_id: Optional[
             "capo_arc_region_switch.types.route53_hosted_zone_id.Route53HostedZoneId"
@@ -1224,8 +1224,8 @@ class ARCRegionswitchClient:
         _token = next_token
         while True:
             _response = self.list_route53_health_checks(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 hosted_zone_id=hosted_zone_id,
                 record_name=record_name,
                 max_results=max_results,
@@ -1241,8 +1241,8 @@ class ARCRegionswitchClient:
 
     def list_route53_health_checks_in_region(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         hosted_zone_id: Optional[
             "capo_arc_region_switch.types.route53_hosted_zone_id.Route53HostedZoneId"
@@ -1329,8 +1329,8 @@ class ARCRegionswitchClient:
 
     def iter_list_route53_health_checks_in_region(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         hosted_zone_id: Optional[
             "capo_arc_region_switch.types.route53_hosted_zone_id.Route53HostedZoneId"
@@ -1350,8 +1350,8 @@ class ARCRegionswitchClient:
         _token = next_token
         while True:
             _response = self.list_route53_health_checks_in_region(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 hosted_zone_id=hosted_zone_id,
                 record_name=record_name,
                 max_results=max_results,
@@ -1468,10 +1468,10 @@ class ARCRegionswitchClient:
 
     def start_plan_execution(
         self,
+        *,
         plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         target_region: str,
         action: "capo_arc_region_switch.types.execution_action.ExecutionAction",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         mode: Optional[
             "capo_arc_region_switch.types.execution_mode.ExecutionMode"
@@ -1561,10 +1561,10 @@ class ARCRegionswitchClient:
 
     def update_plan_execution(
         self,
+        *,
         plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         execution_id: "capo_arc_region_switch.types.execution_id.ExecutionId",
         action: "capo_arc_region_switch.types.update_plan_execution_action.UpdatePlanExecutionAction",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         comment: Optional[
             "capo_arc_region_switch.types.execution_comment.ExecutionComment"
@@ -1631,12 +1631,12 @@ class ARCRegionswitchClient:
 
     def update_plan_execution_step(
         self,
+        *,
         plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         execution_id: "capo_arc_region_switch.types.execution_id.ExecutionId",
         comment: "capo_arc_region_switch.types.execution_comment.ExecutionComment",
         step_name: str,
         action_to_take: "capo_arc_region_switch.types.update_plan_execution_step_action.UpdatePlanExecutionStepAction",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.update_plan_execution_step_response.UpdatePlanExecutionStepResponse":
         """<p>Updates a specific step in an in-progress plan execution. This operation allows you to modify the step's comment or action.</p>
@@ -1700,12 +1700,12 @@ class ARCRegionswitchClient:
 
     def create_plan(
         self,
+        *,
         workflows: "capo_arc_region_switch.types.workflow_list.WorkflowList",
         execution_role: "capo_arc_region_switch.types.iam_role_arn.IamRoleArn",
         name: "capo_arc_region_switch.types.plan_name.PlanName",
         regions: "capo_arc_region_switch.types.region_list.RegionList",
         recovery_approach: "capo_arc_region_switch.types.recovery_approach.RecoveryApproach",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         description: Optional[str] = None,
         recovery_time_objective_minutes: Optional[int] = None,
@@ -1825,8 +1825,8 @@ class ARCRegionswitchClient:
 
     def get_plan(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.get_plan_response.GetPlanResponse":
         """<p>Retrieves detailed information about a Region switch plan. You must specify the ARN of the plan.</p>
@@ -1890,10 +1890,10 @@ class ARCRegionswitchClient:
 
     def update_plan(
         self,
+        *,
         arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         workflows: "capo_arc_region_switch.types.workflow_list.WorkflowList",
         execution_role: "capo_arc_region_switch.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         description: Optional[str] = None,
         recovery_time_objective_minutes: Optional[int] = None,
@@ -2004,8 +2004,8 @@ class ARCRegionswitchClient:
 
     def delete_plan(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.delete_plan_response.DeletePlanResponse":
         """<p>Deletes a Region switch plan. You must specify the ARN of the plan to delete.</p> <p>You cannot delete a plan that has an active execution in progress.</p>
@@ -2150,8 +2150,8 @@ class ARCRegionswitchClient:
 
     def list_tags_for_resource(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags attached to a Region switch resource.</p>
@@ -2207,9 +2207,9 @@ class ARCRegionswitchClient:
 
     def tag_resource(
         self,
+        *,
         arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         tags: "capo_arc_region_switch.types.tags.Tags",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or updates tags for a Region switch resource. You can assign metadata to your resources in the form of tags, which are key-value pairs.</p>
@@ -2267,9 +2267,9 @@ class ARCRegionswitchClient:
 
     def untag_resource(
         self,
+        *,
         arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         resource_tag_keys: "capo_arc_region_switch.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a Region switch resource.</p>

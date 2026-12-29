@@ -48,8 +48,8 @@ class ConnectorResource:
 
     def create(
         self,
-        access_role: "capo_transfer.types.role.Role",
         *,
+        access_role: "capo_transfer.types.role.Role",
         config_overrides: Optional[TransferClientConfig] = None,
         url: Optional["capo_transfer.types.url.Url"] = None,
         as2_config: Optional[
@@ -410,8 +410,8 @@ class AsyncConnectorResource:
 
     async def create(
         self,
-        access_role: "capo_transfer.types.role.Role",
         *,
+        access_role: "capo_transfer.types.role.Role",
         config_overrides: Optional[AsyncTransferClientConfig] = None,
         url: Optional["capo_transfer.types.url.Url"] = None,
         as2_config: Optional[

@@ -75,13 +75,13 @@ class Proxy:
 
     def create(
         self,
+        *,
         name: "capo_elb_proxy.types.proxy_name.ProxyName",
         type: "capo_elb_proxy.types.proxy_type.ProxyType",
         proxy_version: "capo_elb_proxy.types.proxy_version.ProxyVersion",
         role_arn: "capo_elb_proxy.types.iam_role_arn.IamRoleArn",
         configuration: "capo_elb_proxy.types.proxy_configuration.ProxyConfiguration",
         network_configuration: "capo_elb_proxy.types.proxy_network_user_configuration.ProxyNetworkUserConfiguration",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
         attributes: Optional[
             "capo_elb_proxy.types.proxy_attribute_list.ProxyAttributeList"
@@ -176,8 +176,8 @@ class Proxy:
 
     def read(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.get_proxy_response.GetProxyResponse":
         """Retrieves information about the specified proxy.
@@ -230,8 +230,8 @@ class Proxy:
 
     def delete(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.delete_proxy_response.DeleteProxyResponse":
         """Deletes a proxy.
@@ -341,9 +341,9 @@ class Proxy:
 
     def associate_certificate(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         certificate_identifier: "capo_elb_proxy.types.certificate_identifier.CertificateIdentifier",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.associate_certificate_response.AssociateCertificateResponse":
         """Associates an ACM certificate with the specified Proxy.
@@ -401,9 +401,9 @@ class Proxy:
 
     def disassociate_certificate(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         certificate_identifier: "capo_elb_proxy.types.certificate_identifier.CertificateIdentifier",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.disassociate_certificate_response.DisassociateCertificateResponse":
         """Disassociates an ACM certificate from the specified proxy.
@@ -460,8 +460,8 @@ class Proxy:
 
     def get_proxy_attributes(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> (
         "capo_elb_proxy.types.get_proxy_attributes_response.GetProxyAttributesResponse"
@@ -516,8 +516,8 @@ class Proxy:
 
     def get_proxy_configuration_contents(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
         include_config_file: Optional[bool] = None,
         include_config_archive: Optional[bool] = None,
@@ -591,9 +591,9 @@ class Proxy:
 
     def get_proxy_update(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         update_identifier: "capo_elb_proxy.types.proxy_update_identifier.ProxyUpdateIdentifier",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.get_proxy_update_response.GetProxyUpdateResponse":
         """Retrieves information about the specified proxy update.
@@ -649,8 +649,8 @@ class Proxy:
 
     def list_certificate_associations(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_elb_proxy.types.next_token.NextToken"] = None,
@@ -712,8 +712,8 @@ class Proxy:
 
     def list_proxy_updates(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_elb_proxy.types.next_token.NextToken"] = None,
@@ -775,9 +775,9 @@ class Proxy:
 
     def update_proxy_attributes(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         attributes: "capo_elb_proxy.types.proxy_attribute_list.ProxyAttributeList",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.update_proxy_attributes_response.UpdateProxyAttributesResponse":
         """Updates the attributes for the specified proxy.
@@ -844,8 +844,8 @@ class Proxy:
 
     def update_proxy_configuration(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
         configuration_file: Optional[
             "capo_elb_proxy.types.configuration_file.ConfigurationFile"
@@ -936,9 +936,9 @@ class Proxy:
 
     def update_proxy_network_configuration(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         vpc_configuration: "capo_elb_proxy.types.update_proxy_vpc_configuration.UpdateProxyVpcConfiguration",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.update_proxy_network_configuration_response.UpdateProxyNetworkConfigurationResponse":
         """Updates the network configuration for the specified proxy.
@@ -999,13 +999,13 @@ class AsyncProxy:
 
     async def create(
         self,
+        *,
         name: "capo_elb_proxy.types.proxy_name.ProxyName",
         type: "capo_elb_proxy.types.proxy_type.ProxyType",
         proxy_version: "capo_elb_proxy.types.proxy_version.ProxyVersion",
         role_arn: "capo_elb_proxy.types.iam_role_arn.IamRoleArn",
         configuration: "capo_elb_proxy.types.proxy_configuration.ProxyConfiguration",
         network_configuration: "capo_elb_proxy.types.proxy_network_user_configuration.ProxyNetworkUserConfiguration",
-        *,
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
         attributes: Optional[
             "capo_elb_proxy.types.proxy_attribute_list.ProxyAttributeList"
@@ -1101,8 +1101,8 @@ class AsyncProxy:
 
     async def read(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.get_proxy_response.GetProxyResponse":
         """Retrieves information about the specified proxy.
@@ -1156,8 +1156,8 @@ class AsyncProxy:
 
     async def delete(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.delete_proxy_response.DeleteProxyResponse":
         """Deletes a proxy.
@@ -1269,9 +1269,9 @@ class AsyncProxy:
 
     async def associate_certificate(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         certificate_identifier: "capo_elb_proxy.types.certificate_identifier.CertificateIdentifier",
-        *,
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.associate_certificate_response.AssociateCertificateResponse":
         """Associates an ACM certificate with the specified Proxy.
@@ -1330,9 +1330,9 @@ class AsyncProxy:
 
     async def disassociate_certificate(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         certificate_identifier: "capo_elb_proxy.types.certificate_identifier.CertificateIdentifier",
-        *,
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.disassociate_certificate_response.DisassociateCertificateResponse":
         """Disassociates an ACM certificate from the specified proxy.
@@ -1390,8 +1390,8 @@ class AsyncProxy:
 
     async def get_proxy_attributes(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
     ) -> (
         "capo_elb_proxy.types.get_proxy_attributes_response.GetProxyAttributesResponse"
@@ -1447,8 +1447,8 @@ class AsyncProxy:
 
     async def get_proxy_configuration_contents(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
         include_config_file: Optional[bool] = None,
         include_config_archive: Optional[bool] = None,
@@ -1523,9 +1523,9 @@ class AsyncProxy:
 
     async def get_proxy_update(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         update_identifier: "capo_elb_proxy.types.proxy_update_identifier.ProxyUpdateIdentifier",
-        *,
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.get_proxy_update_response.GetProxyUpdateResponse":
         """Retrieves information about the specified proxy update.
@@ -1582,8 +1582,8 @@ class AsyncProxy:
 
     async def list_certificate_associations(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_elb_proxy.types.next_token.NextToken"] = None,
@@ -1646,8 +1646,8 @@ class AsyncProxy:
 
     async def list_proxy_updates(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_elb_proxy.types.next_token.NextToken"] = None,
@@ -1710,9 +1710,9 @@ class AsyncProxy:
 
     async def update_proxy_attributes(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         attributes: "capo_elb_proxy.types.proxy_attribute_list.ProxyAttributeList",
-        *,
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.update_proxy_attributes_response.UpdateProxyAttributesResponse":
         """Updates the attributes for the specified proxy.
@@ -1780,8 +1780,8 @@ class AsyncProxy:
 
     async def update_proxy_configuration(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
         configuration_file: Optional[
             "capo_elb_proxy.types.configuration_file.ConfigurationFile"
@@ -1873,9 +1873,9 @@ class AsyncProxy:
 
     async def update_proxy_network_configuration(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         vpc_configuration: "capo_elb_proxy.types.update_proxy_vpc_configuration.UpdateProxyVpcConfiguration",
-        *,
         config_overrides: Optional[AsyncELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.update_proxy_network_configuration_response.UpdateProxyNetworkConfigurationResponse":
         """Updates the network configuration for the specified proxy.

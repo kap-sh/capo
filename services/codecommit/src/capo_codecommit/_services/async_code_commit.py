@@ -363,9 +363,9 @@ class AsyncCodeCommitClient:
 
     async def associate_approval_rule_template_with_repository(
         self,
+        *,
         approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> None:
         """<p>Creates an association between an approval rule template and a specified repository. Then, the next time a pull request is created in the repository where the destination reference (if specified) matches the destination reference (branch) for the pull request, an approval rule that matches the template conditions is automatically created for that pull request. If no destination references are specified in the template, an approval rule that matches the template contents is created for all pull requests in that repository.</p>
@@ -422,9 +422,9 @@ class AsyncCodeCommitClient:
 
     async def batch_associate_approval_rule_template_with_repositories(
         self,
+        *,
         approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         repository_names: "capo_codecommit.types.repository_name_list.RepositoryNameList",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.batch_associate_approval_rule_template_with_repositories_output.BatchAssociateApprovalRuleTemplateWithRepositoriesOutput":
         """<p>Creates an association between an approval rule template and one or more specified repositories. </p>
@@ -481,11 +481,11 @@ class AsyncCodeCommitClient:
 
     async def batch_describe_merge_conflicts(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         destination_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         source_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         merge_option: "capo_codecommit.types.merge_option_type_enum.MergeOptionTypeEnum",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         max_merge_hunks: Optional[
             "capo_codecommit.types.max_results.MaxResults"
@@ -588,9 +588,9 @@ class AsyncCodeCommitClient:
 
     async def batch_disassociate_approval_rule_template_from_repositories(
         self,
+        *,
         approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         repository_names: "capo_codecommit.types.repository_name_list.RepositoryNameList",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.batch_disassociate_approval_rule_template_from_repositories_output.BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput":
         """<p>Removes the association between an approval rule template and one or more specified repositories. </p>
@@ -647,9 +647,9 @@ class AsyncCodeCommitClient:
 
     async def batch_get_commits(
         self,
+        *,
         commit_ids: "capo_codecommit.types.commit_ids_input_list.CommitIdsInputList",
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.batch_get_commits_output.BatchGetCommitsOutput":
         """<p>Returns information about the contents of one or more commits in a repository.</p>
@@ -705,8 +705,8 @@ class AsyncCodeCommitClient:
 
     async def batch_get_repositories(
         self,
-        repository_names: "capo_codecommit.types.repository_name_list.RepositoryNameList",
         *,
+        repository_names: "capo_codecommit.types.repository_name_list.RepositoryNameList",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> (
         "capo_codecommit.types.batch_get_repositories_output.BatchGetRepositoriesOutput"
@@ -760,9 +760,9 @@ class AsyncCodeCommitClient:
 
     async def create_approval_rule_template(
         self,
+        *,
         approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         approval_rule_template_content: "capo_codecommit.types.approval_rule_template_content.ApprovalRuleTemplateContent",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         approval_rule_template_description: Optional[
             "capo_codecommit.types.approval_rule_template_description.ApprovalRuleTemplateDescription"
@@ -823,10 +823,10 @@ class AsyncCodeCommitClient:
 
     async def create_branch(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         branch_name: "capo_codecommit.types.branch_name.BranchName",
         commit_id: "capo_codecommit.types.commit_id.CommitId",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> None:
         """<p>Creates a branch in a repository and points the branch to a commit.</p> <note> <p>Calling the create branch operation does not set a repository's default branch. To do this, call the update default branch operation.</p> </note>
@@ -886,9 +886,9 @@ class AsyncCodeCommitClient:
 
     async def create_commit(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         branch_name: "capo_codecommit.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         parent_commit_id: Optional["capo_codecommit.types.commit_id.CommitId"] = None,
         author_name: Optional["capo_codecommit.types.name.Name"] = None,
@@ -1012,9 +1012,9 @@ class AsyncCodeCommitClient:
 
     async def create_pull_request(
         self,
+        *,
         title: "capo_codecommit.types.title.Title",
         targets: "capo_codecommit.types.target_list.TargetList",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         description: Optional["capo_codecommit.types.description.Description"] = None,
         client_request_token: Optional[
@@ -1096,10 +1096,10 @@ class AsyncCodeCommitClient:
 
     async def create_pull_request_approval_rule(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         approval_rule_name: "capo_codecommit.types.approval_rule_name.ApprovalRuleName",
         approval_rule_content: "capo_codecommit.types.approval_rule_content.ApprovalRuleContent",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.create_pull_request_approval_rule_output.CreatePullRequestApprovalRuleOutput":
         """<p>Creates an approval rule for a pull request.</p>
@@ -1162,8 +1162,8 @@ class AsyncCodeCommitClient:
 
     async def create_repository(
         self,
-        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         repository_description: Optional[
             "capo_codecommit.types.repository_description.RepositoryDescription"
@@ -1238,11 +1238,11 @@ class AsyncCodeCommitClient:
 
     async def create_unreferenced_merge_commit(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         source_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         destination_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         merge_option: "capo_codecommit.types.merge_option_type_enum.MergeOptionTypeEnum",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         conflict_detail_level: Optional[
             "capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum"
@@ -1364,8 +1364,8 @@ class AsyncCodeCommitClient:
 
     async def delete_approval_rule_template(
         self,
-        approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         *,
+        approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.delete_approval_rule_template_output.DeleteApprovalRuleTemplateOutput":
         """<p>Deletes a specified approval rule template. Deleting a template does not remove approval rules on pull requests already created with the template.</p>
@@ -1412,9 +1412,9 @@ class AsyncCodeCommitClient:
 
     async def delete_branch(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         branch_name: "capo_codecommit.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.delete_branch_output.DeleteBranchOutput":
         """<p>Deletes a branch from a repository, unless that branch is the default branch for the repository. </p>
@@ -1471,8 +1471,8 @@ class AsyncCodeCommitClient:
 
     async def delete_comment_content(
         self,
-        comment_id: "capo_codecommit.types.comment_id.CommentId",
         *,
+        comment_id: "capo_codecommit.types.comment_id.CommentId",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> (
         "capo_codecommit.types.delete_comment_content_output.DeleteCommentContentOutput"
@@ -1522,11 +1522,11 @@ class AsyncCodeCommitClient:
 
     async def delete_file(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         branch_name: "capo_codecommit.types.branch_name.BranchName",
         file_path: "capo_codecommit.types.path.Path",
         parent_commit_id: "capo_codecommit.types.commit_id.CommitId",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         keep_empty_folders: Optional[
             "capo_codecommit.types.keep_empty_folders.KeepEmptyFolders"
@@ -1616,9 +1616,9 @@ class AsyncCodeCommitClient:
 
     async def delete_pull_request_approval_rule(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         approval_rule_name: "capo_codecommit.types.approval_rule_name.ApprovalRuleName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.delete_pull_request_approval_rule_output.DeletePullRequestApprovalRuleOutput":
         """<p>Deletes an approval rule from a specified pull request. Approval rules can be deleted from a pull request only if the pull request is open, and if the approval rule was created specifically for a pull request and not generated from an approval rule template associated with the repository where the pull request was created. You cannot delete an approval rule from a merged or closed pull request.</p>
@@ -1676,8 +1676,8 @@ class AsyncCodeCommitClient:
 
     async def delete_repository(
         self,
-        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.delete_repository_output.DeleteRepositoryOutput":
         """<p>Deletes a repository. If a specified repository was already deleted, a null repository ID is returned.</p> <important> <p>Deleting a repository also deletes all associated objects and metadata. After a repository is deleted, all future push calls to the deleted repository fail.</p> </important>
@@ -1728,12 +1728,12 @@ class AsyncCodeCommitClient:
 
     async def describe_merge_conflicts(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         destination_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         source_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         merge_option: "capo_codecommit.types.merge_option_type_enum.MergeOptionTypeEnum",
         file_path: "capo_codecommit.types.path.Path",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         max_merge_hunks: Optional[
             "capo_codecommit.types.max_results.MaxResults"
@@ -1830,12 +1830,12 @@ class AsyncCodeCommitClient:
 
     async def iter_describe_merge_conflicts(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         destination_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         source_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         merge_option: "capo_codecommit.types.merge_option_type_enum.MergeOptionTypeEnum",
         file_path: "capo_codecommit.types.path.Path",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         max_merge_hunks: Optional[
             "capo_codecommit.types.max_results.MaxResults"
@@ -1851,13 +1851,13 @@ class AsyncCodeCommitClient:
         _token = next_token
         while True:
             _response = await self.describe_merge_conflicts(
+                config_overrides=config_overrides,
                 repository_name=repository_name,
                 destination_commit_specifier=destination_commit_specifier,
                 source_commit_specifier=source_commit_specifier,
                 merge_option=merge_option,
-                file_path=file_path,
-                config_overrides=config_overrides,
                 max_merge_hunks=max_merge_hunks,
+                file_path=file_path,
                 conflict_detail_level=conflict_detail_level,
                 conflict_resolution_strategy=conflict_resolution_strategy,
                 next_token=_token,
@@ -1870,8 +1870,8 @@ class AsyncCodeCommitClient:
 
     async def describe_pull_request_events(
         self,
-        pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         *,
+        pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         pull_request_event_type: Optional[
             "capo_codecommit.types.pull_request_event_type.PullRequestEventType"
@@ -1946,8 +1946,8 @@ class AsyncCodeCommitClient:
 
     async def iter_describe_pull_request_events(
         self,
-        pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         *,
+        pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         pull_request_event_type: Optional[
             "capo_codecommit.types.pull_request_event_type.PullRequestEventType"
@@ -1959,8 +1959,8 @@ class AsyncCodeCommitClient:
         _token = next_token
         while True:
             _response = await self.describe_pull_request_events(
-                pull_request_id=pull_request_id,
                 config_overrides=config_overrides,
+                pull_request_id=pull_request_id,
                 pull_request_event_type=pull_request_event_type,
                 actor_arn=actor_arn,
                 next_token=_token,
@@ -1974,9 +1974,9 @@ class AsyncCodeCommitClient:
 
     async def disassociate_approval_rule_template_from_repository(
         self,
+        *,
         approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> None:
         """<p>Removes the association between a template and a repository so that approval rules based on the template are not automatically created when pull requests are created in the specified repository. This does not delete any approval rules previously created for pull requests through the template association.</p>
@@ -2032,9 +2032,9 @@ class AsyncCodeCommitClient:
 
     async def evaluate_pull_request_approval_rules(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         revision_id: "capo_codecommit.types.revision_id.RevisionId",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.evaluate_pull_request_approval_rules_output.EvaluatePullRequestApprovalRulesOutput":
         """<p>Evaluates whether a pull request has met all the conditions specified in its associated approval rules.</p>
@@ -2091,8 +2091,8 @@ class AsyncCodeCommitClient:
 
     async def get_approval_rule_template(
         self,
-        approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         *,
+        approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.get_approval_rule_template_output.GetApprovalRuleTemplateOutput":
         """<p>Returns information about a specified approval rule template.</p>
@@ -2139,9 +2139,9 @@ class AsyncCodeCommitClient:
 
     async def get_blob(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         blob_id: "capo_codecommit.types.object_id.ObjectId",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.get_blob_output.GetBlobOutput":
         """<p>Returns the base-64 encoded content of an individual blob in a repository.</p>
@@ -2199,9 +2199,9 @@ class AsyncCodeCommitClient:
 
     async def get_blob_differences(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         after_blob_id: "capo_codecommit.types.object_id.ObjectId",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         before_blob_id: Optional["capo_codecommit.types.object_id.ObjectId"] = None,
         context_lines: Optional[
@@ -2286,9 +2286,9 @@ class AsyncCodeCommitClient:
 
     async def iter_get_blob_differences(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         after_blob_id: "capo_codecommit.types.object_id.ObjectId",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         before_blob_id: Optional["capo_codecommit.types.object_id.ObjectId"] = None,
         context_lines: Optional[
@@ -2303,9 +2303,9 @@ class AsyncCodeCommitClient:
         _token = next_token
         while True:
             _response = await self.get_blob_differences(
+                config_overrides=config_overrides,
                 repository_name=repository_name,
                 after_blob_id=after_blob_id,
-                config_overrides=config_overrides,
                 before_blob_id=before_blob_id,
                 context_lines=context_lines,
                 ignore_whitespace=ignore_whitespace,
@@ -2384,8 +2384,8 @@ class AsyncCodeCommitClient:
 
     async def get_comment(
         self,
-        comment_id: "capo_codecommit.types.comment_id.CommentId",
         *,
+        comment_id: "capo_codecommit.types.comment_id.CommentId",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.get_comment_output.GetCommentOutput":
         """<p>Returns the content of a comment made on a change, file, or commit in a repository. </p> <note> <p>Reaction counts might include numbers from user identities who were deleted after the reaction was made. For a count of reactions from active identities, use GetCommentReactions.</p> </note>
@@ -2438,8 +2438,8 @@ class AsyncCodeCommitClient:
 
     async def get_comment_reactions(
         self,
-        comment_id: "capo_codecommit.types.comment_id.CommentId",
         *,
+        comment_id: "capo_codecommit.types.comment_id.CommentId",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         reaction_user_arn: Optional["capo_codecommit.types.arn.Arn"] = None,
         next_token: Optional["capo_codecommit.types.next_token.NextToken"] = None,
@@ -2502,8 +2502,8 @@ class AsyncCodeCommitClient:
 
     async def iter_get_comment_reactions(
         self,
-        comment_id: "capo_codecommit.types.comment_id.CommentId",
         *,
+        comment_id: "capo_codecommit.types.comment_id.CommentId",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         reaction_user_arn: Optional["capo_codecommit.types.arn.Arn"] = None,
         next_token: Optional["capo_codecommit.types.next_token.NextToken"] = None,
@@ -2512,8 +2512,8 @@ class AsyncCodeCommitClient:
         _token = next_token
         while True:
             _response = await self.get_comment_reactions(
-                comment_id=comment_id,
                 config_overrides=config_overrides,
+                comment_id=comment_id,
                 reaction_user_arn=reaction_user_arn,
                 next_token=_token,
                 max_results=max_results,
@@ -2526,9 +2526,9 @@ class AsyncCodeCommitClient:
 
     async def get_comments_for_compared_commit(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         after_commit_id: "capo_codecommit.types.commit_id.CommitId",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         before_commit_id: Optional["capo_codecommit.types.commit_id.CommitId"] = None,
         next_token: Optional["capo_codecommit.types.next_token.NextToken"] = None,
@@ -2599,9 +2599,9 @@ class AsyncCodeCommitClient:
 
     async def iter_get_comments_for_compared_commit(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         after_commit_id: "capo_codecommit.types.commit_id.CommitId",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         before_commit_id: Optional["capo_codecommit.types.commit_id.CommitId"] = None,
         next_token: Optional["capo_codecommit.types.next_token.NextToken"] = None,
@@ -2610,10 +2610,10 @@ class AsyncCodeCommitClient:
         _token = next_token
         while True:
             _response = await self.get_comments_for_compared_commit(
-                repository_name=repository_name,
-                after_commit_id=after_commit_id,
                 config_overrides=config_overrides,
+                repository_name=repository_name,
                 before_commit_id=before_commit_id,
+                after_commit_id=after_commit_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2625,8 +2625,8 @@ class AsyncCodeCommitClient:
 
     async def get_comments_for_pull_request(
         self,
-        pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         *,
+        pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         repository_name: Optional[
             "capo_codecommit.types.repository_name.RepositoryName"
@@ -2709,8 +2709,8 @@ class AsyncCodeCommitClient:
 
     async def iter_get_comments_for_pull_request(
         self,
-        pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         *,
+        pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         repository_name: Optional[
             "capo_codecommit.types.repository_name.RepositoryName"
@@ -2723,8 +2723,8 @@ class AsyncCodeCommitClient:
         _token = next_token
         while True:
             _response = await self.get_comments_for_pull_request(
-                pull_request_id=pull_request_id,
                 config_overrides=config_overrides,
+                pull_request_id=pull_request_id,
                 repository_name=repository_name,
                 before_commit_id=before_commit_id,
                 after_commit_id=after_commit_id,
@@ -2739,9 +2739,9 @@ class AsyncCodeCommitClient:
 
     async def get_commit(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         commit_id: "capo_codecommit.types.object_id.ObjectId",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.get_commit_output.GetCommitOutput":
         """<p>Returns information about a commit, including commit message and committer information.</p>
@@ -2798,9 +2798,9 @@ class AsyncCodeCommitClient:
 
     async def get_differences(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         after_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         before_commit_specifier: Optional[
             "capo_codecommit.types.commit_name.CommitName"
@@ -2884,9 +2884,9 @@ class AsyncCodeCommitClient:
 
     async def iter_get_differences(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         after_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         before_commit_specifier: Optional[
             "capo_codecommit.types.commit_name.CommitName"
@@ -2899,10 +2899,10 @@ class AsyncCodeCommitClient:
         _token = next_token
         while True:
             _response = await self.get_differences(
-                repository_name=repository_name,
-                after_commit_specifier=after_commit_specifier,
                 config_overrides=config_overrides,
+                repository_name=repository_name,
                 before_commit_specifier=before_commit_specifier,
+                after_commit_specifier=after_commit_specifier,
                 before_path=before_path,
                 after_path=after_path,
                 max_results=max_results,
@@ -2916,9 +2916,9 @@ class AsyncCodeCommitClient:
 
     async def get_file(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         file_path: "capo_codecommit.types.path.Path",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         commit_specifier: Optional[
             "capo_codecommit.types.commit_name.CommitName"
@@ -2984,9 +2984,9 @@ class AsyncCodeCommitClient:
 
     async def get_folder(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         folder_path: "capo_codecommit.types.path.Path",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         commit_specifier: Optional[
             "capo_codecommit.types.commit_name.CommitName"
@@ -3051,10 +3051,10 @@ class AsyncCodeCommitClient:
 
     async def get_merge_commit(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         source_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         destination_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         conflict_detail_level: Optional[
             "capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum"
@@ -3127,11 +3127,11 @@ class AsyncCodeCommitClient:
 
     async def get_merge_conflicts(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         destination_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         source_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         merge_option: "capo_codecommit.types.merge_option_type_enum.MergeOptionTypeEnum",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         conflict_detail_level: Optional[
             "capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum"
@@ -3225,11 +3225,11 @@ class AsyncCodeCommitClient:
 
     async def iter_get_merge_conflicts(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         destination_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         source_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         merge_option: "capo_codecommit.types.merge_option_type_enum.MergeOptionTypeEnum",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         conflict_detail_level: Optional[
             "capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum"
@@ -3245,11 +3245,11 @@ class AsyncCodeCommitClient:
         _token = next_token
         while True:
             _response = await self.get_merge_conflicts(
+                config_overrides=config_overrides,
                 repository_name=repository_name,
                 destination_commit_specifier=destination_commit_specifier,
                 source_commit_specifier=source_commit_specifier,
                 merge_option=merge_option,
-                config_overrides=config_overrides,
                 conflict_detail_level=conflict_detail_level,
                 max_conflict_files=max_conflict_files,
                 conflict_resolution_strategy=conflict_resolution_strategy,
@@ -3263,10 +3263,10 @@ class AsyncCodeCommitClient:
 
     async def get_merge_options(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         source_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         destination_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         conflict_detail_level: Optional[
             "capo_codecommit.types.conflict_detail_level_type_enum.ConflictDetailLevelTypeEnum"
@@ -3342,8 +3342,8 @@ class AsyncCodeCommitClient:
 
     async def get_pull_request(
         self,
-        pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         *,
+        pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.get_pull_request_output.GetPullRequestOutput":
         """<p>Gets information about a pull request in a specified repository.</p>
@@ -3395,9 +3395,9 @@ class AsyncCodeCommitClient:
 
     async def get_pull_request_approval_states(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         revision_id: "capo_codecommit.types.revision_id.RevisionId",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.get_pull_request_approval_states_output.GetPullRequestApprovalStatesOutput":
         """<p>Gets information about the approval states for a specified pull request. Approval states only apply to pull requests that have one or more approval rules applied to them.</p>
@@ -3453,9 +3453,9 @@ class AsyncCodeCommitClient:
 
     async def get_pull_request_override_state(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         revision_id: "capo_codecommit.types.revision_id.RevisionId",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.get_pull_request_override_state_output.GetPullRequestOverrideStateOutput":
         """<p>Returns information about whether approval rules have been set aside (overridden) for a pull request, and if so, the Amazon Resource Name (ARN) of the user or identity that overrode the rules and their requirements for the pull request.</p>
@@ -3511,8 +3511,8 @@ class AsyncCodeCommitClient:
 
     async def get_repository(
         self,
-        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.get_repository_output.GetRepositoryOutput":
         """<p>Returns information about a repository.</p> <note> <p>The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.</p> </note>
@@ -3564,8 +3564,8 @@ class AsyncCodeCommitClient:
 
     async def get_repository_triggers(
         self,
-        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.get_repository_triggers_output.GetRepositoryTriggersOutput":
         """<p>Gets information about triggers configured for a repository.</p>
@@ -3688,8 +3688,8 @@ class AsyncCodeCommitClient:
 
     async def list_associated_approval_rule_templates_for_repository(
         self,
-        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         next_token: Optional["capo_codecommit.types.next_token.NextToken"] = None,
         max_results: Optional["capo_codecommit.types.max_results.MaxResults"] = None,
@@ -3752,8 +3752,8 @@ class AsyncCodeCommitClient:
 
     async def iter_list_associated_approval_rule_templates_for_repository(
         self,
-        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         next_token: Optional["capo_codecommit.types.next_token.NextToken"] = None,
         max_results: Optional["capo_codecommit.types.max_results.MaxResults"] = None,
@@ -3762,8 +3762,8 @@ class AsyncCodeCommitClient:
         while True:
             _response = (
                 await self.list_associated_approval_rule_templates_for_repository(
-                    repository_name=repository_name,
                     config_overrides=config_overrides,
+                    repository_name=repository_name,
                     next_token=_token,
                     max_results=max_results,
                 )
@@ -3776,8 +3776,8 @@ class AsyncCodeCommitClient:
 
     async def list_branches(
         self,
-        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         next_token: Optional["capo_codecommit.types.next_token.NextToken"] = None,
     ) -> "capo_codecommit.types.list_branches_output.ListBranchesOutput":
@@ -3834,16 +3834,16 @@ class AsyncCodeCommitClient:
 
     async def iter_list_branches(
         self,
-        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         next_token: Optional["capo_codecommit.types.next_token.NextToken"] = None,
     ) -> "AsyncIterator[capo_codecommit.types.branch_name.BranchName]":
         _token = next_token
         while True:
             _response = await self.list_branches(
-                repository_name=repository_name,
                 config_overrides=config_overrides,
+                repository_name=repository_name,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("branches",))
@@ -3856,9 +3856,9 @@ class AsyncCodeCommitClient:
 
     async def list_file_commit_history(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         file_path: "capo_codecommit.types.path.Path",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         commit_specifier: Optional[
             "capo_codecommit.types.commit_name.CommitName"
@@ -3932,9 +3932,9 @@ class AsyncCodeCommitClient:
 
     async def iter_list_file_commit_history(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         file_path: "capo_codecommit.types.path.Path",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         commit_specifier: Optional[
             "capo_codecommit.types.commit_name.CommitName"
@@ -3945,10 +3945,10 @@ class AsyncCodeCommitClient:
         _token = next_token
         while True:
             _response = await self.list_file_commit_history(
-                repository_name=repository_name,
-                file_path=file_path,
                 config_overrides=config_overrides,
+                repository_name=repository_name,
                 commit_specifier=commit_specifier,
+                file_path=file_path,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3960,8 +3960,8 @@ class AsyncCodeCommitClient:
 
     async def list_pull_requests(
         self,
-        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         author_arn: Optional["capo_codecommit.types.arn.Arn"] = None,
         pull_request_status: Optional[
@@ -4036,8 +4036,8 @@ class AsyncCodeCommitClient:
 
     async def iter_list_pull_requests(
         self,
-        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         author_arn: Optional["capo_codecommit.types.arn.Arn"] = None,
         pull_request_status: Optional[
@@ -4049,8 +4049,8 @@ class AsyncCodeCommitClient:
         _token = next_token
         while True:
             _response = await self.list_pull_requests(
-                repository_name=repository_name,
                 config_overrides=config_overrides,
+                repository_name=repository_name,
                 author_arn=author_arn,
                 pull_request_status=pull_request_status,
                 next_token=_token,
@@ -4144,8 +4144,8 @@ class AsyncCodeCommitClient:
 
     async def list_repositories_for_approval_rule_template(
         self,
-        approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         *,
+        approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         next_token: Optional["capo_codecommit.types.next_token.NextToken"] = None,
         max_results: Optional["capo_codecommit.types.max_results.MaxResults"] = None,
@@ -4208,8 +4208,8 @@ class AsyncCodeCommitClient:
 
     async def iter_list_repositories_for_approval_rule_template(
         self,
-        approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         *,
+        approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         next_token: Optional["capo_codecommit.types.next_token.NextToken"] = None,
         max_results: Optional["capo_codecommit.types.max_results.MaxResults"] = None,
@@ -4217,8 +4217,8 @@ class AsyncCodeCommitClient:
         _token = next_token
         while True:
             _response = await self.list_repositories_for_approval_rule_template(
-                approval_rule_template_name=approval_rule_template_name,
                 config_overrides=config_overrides,
+                approval_rule_template_name=approval_rule_template_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4230,8 +4230,8 @@ class AsyncCodeCommitClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_codecommit.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_codecommit.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         next_token: Optional["capo_codecommit.types.next_token.NextToken"] = None,
     ) -> (
@@ -4285,10 +4285,10 @@ class AsyncCodeCommitClient:
 
     async def merge_branches_by_fast_forward(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         source_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         destination_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         target_branch: Optional["capo_codecommit.types.branch_name.BranchName"] = None,
     ) -> "capo_codecommit.types.merge_branches_by_fast_forward_output.MergeBranchesByFastForwardOutput":
@@ -4359,10 +4359,10 @@ class AsyncCodeCommitClient:
 
     async def merge_branches_by_squash(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         source_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         destination_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         target_branch: Optional["capo_codecommit.types.branch_name.BranchName"] = None,
         conflict_detail_level: Optional[
@@ -4489,10 +4489,10 @@ class AsyncCodeCommitClient:
 
     async def merge_branches_by_three_way(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         source_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
         destination_commit_specifier: "capo_codecommit.types.commit_name.CommitName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         target_branch: Optional["capo_codecommit.types.branch_name.BranchName"] = None,
         conflict_detail_level: Optional[
@@ -4619,9 +4619,9 @@ class AsyncCodeCommitClient:
 
     async def merge_pull_request_by_fast_forward(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         source_commit_id: Optional["capo_codecommit.types.object_id.ObjectId"] = None,
     ) -> "capo_codecommit.types.merge_pull_request_by_fast_forward_output.MergePullRequestByFastForwardOutput":
@@ -4690,9 +4690,9 @@ class AsyncCodeCommitClient:
 
     async def merge_pull_request_by_squash(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         source_commit_id: Optional["capo_codecommit.types.object_id.ObjectId"] = None,
         conflict_detail_level: Optional[
@@ -4816,9 +4816,9 @@ class AsyncCodeCommitClient:
 
     async def merge_pull_request_by_three_way(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         source_commit_id: Optional["capo_codecommit.types.object_id.ObjectId"] = None,
         conflict_detail_level: Optional[
@@ -4942,10 +4942,10 @@ class AsyncCodeCommitClient:
 
     async def override_pull_request_approval_rules(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         revision_id: "capo_codecommit.types.revision_id.RevisionId",
         override_status: "capo_codecommit.types.override_status.OverrideStatus",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> None:
         """<p>Sets aside (overrides) all approval rule requirements for a specified pull request.</p>
@@ -5006,10 +5006,10 @@ class AsyncCodeCommitClient:
 
     async def post_comment_for_compared_commit(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         after_commit_id: "capo_codecommit.types.commit_id.CommitId",
         content: "capo_codecommit.types.content.Content",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         before_commit_id: Optional["capo_codecommit.types.commit_id.CommitId"] = None,
         location: Optional["capo_codecommit.types.location.Location"] = None,
@@ -5095,12 +5095,12 @@ class AsyncCodeCommitClient:
 
     async def post_comment_for_pull_request(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         before_commit_id: "capo_codecommit.types.commit_id.CommitId",
         after_commit_id: "capo_codecommit.types.commit_id.CommitId",
         content: "capo_codecommit.types.content.Content",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         location: Optional["capo_codecommit.types.location.Location"] = None,
         client_request_token: Optional[
@@ -5190,9 +5190,9 @@ class AsyncCodeCommitClient:
 
     async def post_comment_reply(
         self,
+        *,
         in_reply_to: "capo_codecommit.types.comment_id.CommentId",
         content: "capo_codecommit.types.content.Content",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         client_request_token: Optional[
             "capo_codecommit.types.client_request_token.ClientRequestToken"
@@ -5253,9 +5253,9 @@ class AsyncCodeCommitClient:
 
     async def put_comment_reaction(
         self,
+        *,
         comment_id: "capo_codecommit.types.comment_id.CommentId",
         reaction_value: "capo_codecommit.types.reaction_value.ReactionValue",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> None:
         """<p>Adds or updates a reaction to a specified comment for the user whose identity is used to make the request. You can only add or update a reaction for yourself. You cannot add, modify, or delete a reaction for another user.</p>
@@ -5306,11 +5306,11 @@ class AsyncCodeCommitClient:
 
     async def put_file(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         branch_name: "capo_codecommit.types.branch_name.BranchName",
         file_content: "capo_codecommit.types.file_content.FileContent",
         file_path: "capo_codecommit.types.path.Path",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         file_mode: Optional[
             "capo_codecommit.types.file_mode_type_enum.FileModeTypeEnum"
@@ -5412,9 +5412,9 @@ class AsyncCodeCommitClient:
 
     async def put_repository_triggers(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         triggers: "capo_codecommit.types.repository_triggers_list.RepositoryTriggersList",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.put_repository_triggers_output.PutRepositoryTriggersOutput":
         """<p>Replaces all triggers for a repository. Used to create or delete triggers.</p>
@@ -5481,9 +5481,9 @@ class AsyncCodeCommitClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_codecommit.types.resource_arn.ResourceArn",
         tags: "capo_codecommit.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> None:
         """<p>Adds or updates tags for a resource in CodeCommit. For a list of valid resources in CodeCommit, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control-iam-access-control-identity-based.html#arn-formats"> CodeCommit Resources and Operations</a> in the <i> CodeCommit User Guide</i>.</p>
@@ -5536,9 +5536,9 @@ class AsyncCodeCommitClient:
 
     async def test_repository_triggers(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         triggers: "capo_codecommit.types.repository_triggers_list.RepositoryTriggersList",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.test_repository_triggers_output.TestRepositoryTriggersOutput":
         """<p>Tests the functionality of repository triggers by sending information to the trigger target. If real data is available in the repository, the test sends data from the last commit. If no data is available, sample data is generated.</p>
@@ -5605,9 +5605,9 @@ class AsyncCodeCommitClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_codecommit.types.resource_arn.ResourceArn",
         tag_keys: "capo_codecommit.types.tag_keys_list.TagKeysList",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> None:
         """<p>Removes tags for a resource in CodeCommit. For a list of valid resources in CodeCommit, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control-iam-access-control-identity-based.html#arn-formats"> CodeCommit Resources and Operations</a> in the <i> CodeCommit User Guide</i>.</p>
@@ -5660,9 +5660,9 @@ class AsyncCodeCommitClient:
 
     async def update_approval_rule_template_content(
         self,
+        *,
         approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         new_rule_content: "capo_codecommit.types.approval_rule_template_content.ApprovalRuleTemplateContent",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         existing_rule_content_sha256: Optional[
             "capo_codecommit.types.rule_content_sha256.RuleContentSha256"
@@ -5720,9 +5720,9 @@ class AsyncCodeCommitClient:
 
     async def update_approval_rule_template_description(
         self,
+        *,
         approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         approval_rule_template_description: "capo_codecommit.types.approval_rule_template_description.ApprovalRuleTemplateDescription",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.update_approval_rule_template_description_output.UpdateApprovalRuleTemplateDescriptionOutput":
         """<p>Updates the description for a specified approval rule template.</p>
@@ -5772,9 +5772,9 @@ class AsyncCodeCommitClient:
 
     async def update_approval_rule_template_name(
         self,
+        *,
         old_approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
         new_approval_rule_template_name: "capo_codecommit.types.approval_rule_template_name.ApprovalRuleTemplateName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.update_approval_rule_template_name_output.UpdateApprovalRuleTemplateNameOutput":
         """<p>Updates the name of a specified approval rule template.</p>
@@ -5824,9 +5824,9 @@ class AsyncCodeCommitClient:
 
     async def update_comment(
         self,
+        *,
         comment_id: "capo_codecommit.types.comment_id.CommentId",
         content: "capo_codecommit.types.content.Content",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.update_comment_output.UpdateCommentOutput":
         """<p>Replaces the contents of a comment.</p>
@@ -5879,9 +5879,9 @@ class AsyncCodeCommitClient:
 
     async def update_default_branch(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         default_branch_name: "capo_codecommit.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> None:
         """<p>Sets or changes the default branch name for the specified repository.</p> <note> <p>If you use this operation to change the default branch name to the current default branch name, a success message is returned even though the default branch did not change.</p> </note>
@@ -5936,10 +5936,10 @@ class AsyncCodeCommitClient:
 
     async def update_pull_request_approval_rule_content(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         approval_rule_name: "capo_codecommit.types.approval_rule_name.ApprovalRuleName",
         new_rule_content: "capo_codecommit.types.approval_rule_content.ApprovalRuleContent",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         existing_rule_content_sha256: Optional[
             "capo_codecommit.types.rule_content_sha256.RuleContentSha256"
@@ -6009,10 +6009,10 @@ class AsyncCodeCommitClient:
 
     async def update_pull_request_approval_state(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         revision_id: "capo_codecommit.types.revision_id.RevisionId",
         approval_state: "capo_codecommit.types.approval_state.ApprovalState",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> None:
         """<p>Updates the state of a user's approval on a pull request. The user is derived from the signed-in account when the request is made.</p>
@@ -6074,9 +6074,9 @@ class AsyncCodeCommitClient:
 
     async def update_pull_request_description(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         description: "capo_codecommit.types.description.Description",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.update_pull_request_description_output.UpdatePullRequestDescriptionOutput":
         """<p>Replaces the contents of the description of a pull request.</p>
@@ -6127,9 +6127,9 @@ class AsyncCodeCommitClient:
 
     async def update_pull_request_status(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         pull_request_status: "capo_codecommit.types.pull_request_status_enum.PullRequestStatusEnum",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.update_pull_request_status_output.UpdatePullRequestStatusOutput":
         """<p>Updates the status of a pull request. </p>
@@ -6186,9 +6186,9 @@ class AsyncCodeCommitClient:
 
     async def update_pull_request_title(
         self,
+        *,
         pull_request_id: "capo_codecommit.types.pull_request_id.PullRequestId",
         title: "capo_codecommit.types.title.Title",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.update_pull_request_title_output.UpdatePullRequestTitleOutput":
         """<p>Replaces the title of a pull request.</p>
@@ -6240,8 +6240,8 @@ class AsyncCodeCommitClient:
 
     async def update_repository_description(
         self,
-        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
         repository_description: Optional[
             "capo_codecommit.types.repository_description.RepositoryDescription"
@@ -6298,9 +6298,9 @@ class AsyncCodeCommitClient:
 
     async def update_repository_encryption_key(
         self,
+        *,
         repository_name: "capo_codecommit.types.repository_name.RepositoryName",
         kms_key_id: "capo_codecommit.types.kms_key_id.KmsKeyId",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> "capo_codecommit.types.update_repository_encryption_key_output.UpdateRepositoryEncryptionKeyOutput":
         """<p>Updates the Key Management Service encryption key used to encrypt and decrypt a CodeCommit repository.</p>
@@ -6357,9 +6357,9 @@ class AsyncCodeCommitClient:
 
     async def update_repository_name(
         self,
+        *,
         old_name: "capo_codecommit.types.repository_name.RepositoryName",
         new_name: "capo_codecommit.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsyncCodeCommitClientConfig] = None,
     ) -> None:
         """<p>Renames a repository. The repository name must be unique across the calling Amazon Web Services account. Repository names are limited to 100 alphanumeric, dash, and underscore characters, and cannot include certain characters. The suffix .git is prohibited. For more information about the limits on repository names, see <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/limits.html">Quotas</a> in the CodeCommit User Guide.</p>

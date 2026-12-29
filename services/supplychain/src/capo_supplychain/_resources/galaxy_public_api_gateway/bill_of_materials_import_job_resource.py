@@ -39,9 +39,9 @@ class BillOfMaterialsImportJobResource:
 
     def create(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         s3uri: "capo_supplychain.types.configuration_s3_uri.ConfigurationS3Uri",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         client_token: Optional[
             "capo_supplychain.types.client_token.ClientToken"
@@ -105,9 +105,9 @@ class BillOfMaterialsImportJobResource:
 
     def read(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         job_id: "capo_supplychain.types.uuid.UUID",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_bill_of_materials_import_job_response.GetBillOfMaterialsImportJobResponse":
         """<p>Get status and details of a BillOfMaterialsImportJob.</p>
@@ -172,9 +172,9 @@ class AsyncBillOfMaterialsImportJobResource:
 
     async def create(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         s3uri: "capo_supplychain.types.configuration_s3_uri.ConfigurationS3Uri",
-        *,
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
         client_token: Optional[
             "capo_supplychain.types.client_token.ClientToken"
@@ -239,9 +239,9 @@ class AsyncBillOfMaterialsImportJobResource:
 
     async def read(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         job_id: "capo_supplychain.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_bill_of_materials_import_job_response.GetBillOfMaterialsImportJobResponse":
         """<p>Get status and details of a BillOfMaterialsImportJob.</p>

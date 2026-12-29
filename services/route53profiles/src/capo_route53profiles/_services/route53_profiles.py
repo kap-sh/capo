@@ -205,10 +205,10 @@ class Route53ProfilesClient:
 
     def associate_profile(
         self,
+        *,
         profile_id: "capo_route53profiles.types.resource_id.ResourceId",
         resource_id: "capo_route53profiles.types.resource_id.ResourceId",
         name: "capo_route53profiles.types.name.Name",
-        *,
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
         tags: Optional["capo_route53profiles.types.tag_list.TagList"] = None,
         priority: Optional["capo_route53profiles.types.priority.Priority"] = None,
@@ -273,10 +273,10 @@ class Route53ProfilesClient:
 
     def associate_resource_to_profile(
         self,
+        *,
         profile_id: "capo_route53profiles.types.resource_id.ResourceId",
         resource_arn: "capo_route53profiles.types.arn.Arn",
         name: "capo_route53profiles.types.name.Name",
-        *,
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
         resource_properties: Optional[
             "capo_route53profiles.types.resource_properties.ResourceProperties"
@@ -337,8 +337,8 @@ class Route53ProfilesClient:
 
     def create_profile(
         self,
-        name: "capo_route53profiles.types.name.Name",
         *,
+        name: "capo_route53profiles.types.name.Name",
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
         client_token: Optional[
             "capo_route53profiles.types.creator_request_id.CreatorRequestId"
@@ -397,8 +397,8 @@ class Route53ProfilesClient:
 
     def delete_profile(
         self,
-        profile_id: "capo_route53profiles.types.resource_id.ResourceId",
         *,
+        profile_id: "capo_route53profiles.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
     ) -> "capo_route53profiles.types.delete_profile_response.DeleteProfileResponse":
         """<p> Deletes the specified Route 53 Profile. Before you can delete a profile, you must first disassociate it from all VPCs. </p>
@@ -446,9 +446,9 @@ class Route53ProfilesClient:
 
     def disassociate_profile(
         self,
+        *,
         profile_id: "capo_route53profiles.types.resource_id.ResourceId",
         resource_id: "capo_route53profiles.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
     ) -> "capo_route53profiles.types.disassociate_profile_response.DisassociateProfileResponse":
         """<p> Dissociates a specified Route 53 Profile from the specified VPC. </p>
@@ -499,9 +499,9 @@ class Route53ProfilesClient:
 
     def disassociate_resource_from_profile(
         self,
+        *,
         profile_id: "capo_route53profiles.types.resource_id.ResourceId",
         resource_arn: "capo_route53profiles.types.arn.Arn",
-        *,
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
     ) -> "capo_route53profiles.types.disassociate_resource_from_profile_response.DisassociateResourceFromProfileResponse":
         """<p> Dissoaciated a specified resource, from the Route 53 Profile. </p>
@@ -554,8 +554,8 @@ class Route53ProfilesClient:
 
     def get_profile(
         self,
-        profile_id: "capo_route53profiles.types.resource_id.ResourceId",
         *,
+        profile_id: "capo_route53profiles.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
     ) -> "capo_route53profiles.types.get_profile_response.GetProfileResponse":
         """<p> Returns information about a specified Route 53 Profile, such as whether whether the Profile is shared, and the current status of the Profile. </p>
@@ -602,8 +602,8 @@ class Route53ProfilesClient:
 
     def get_profile_association(
         self,
-        profile_association_id: "capo_route53profiles.types.resource_id.ResourceId",
         *,
+        profile_association_id: "capo_route53profiles.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
     ) -> "capo_route53profiles.types.get_profile_association_response.GetProfileAssociationResponse":
         """<p> Retrieves a Route 53 Profile association for a VPC. A VPC can have up to two Profile associations, and a Profile can be associated with up to 1,000 VPCs. </p>
@@ -650,8 +650,8 @@ class Route53ProfilesClient:
 
     def get_profile_resource_association(
         self,
-        profile_resource_association_id: "capo_route53profiles.types.resource_id.ResourceId",
         *,
+        profile_resource_association_id: "capo_route53profiles.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
     ) -> "capo_route53profiles.types.get_profile_resource_association_response.GetProfileResourceAssociationResponse":
         """<p> Returns information about a specified Route 53 Profile resource association. </p>
@@ -798,8 +798,8 @@ class Route53ProfilesClient:
 
     def list_profile_resource_associations(
         self,
-        profile_id: "capo_route53profiles.types.resource_id.ResourceId",
         *,
+        profile_id: "capo_route53profiles.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
         resource_type: Optional["capo_route53profiles.types.string.String"] = None,
         resource_arn: Optional["capo_route53profiles.types.arn.Arn"] = None,
@@ -867,8 +867,8 @@ class Route53ProfilesClient:
 
     def iter_list_profile_resource_associations(
         self,
-        profile_id: "capo_route53profiles.types.resource_id.ResourceId",
         *,
+        profile_id: "capo_route53profiles.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
         resource_type: Optional["capo_route53profiles.types.string.String"] = None,
         resource_arn: Optional["capo_route53profiles.types.arn.Arn"] = None,
@@ -880,8 +880,8 @@ class Route53ProfilesClient:
         _token = next_token
         while True:
             _response = self.list_profile_resource_associations(
-                profile_id=profile_id,
                 config_overrides=config_overrides,
+                profile_id=profile_id,
                 resource_type=resource_type,
                 resource_arn=resource_arn,
                 max_results=max_results,
@@ -976,8 +976,8 @@ class Route53ProfilesClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_route53profiles.types.arn.Arn",
         *,
+        resource_arn: "capo_route53profiles.types.arn.Arn",
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
     ) -> "capo_route53profiles.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p> Lists the tags that you associated with the specified resource. </p>
@@ -1025,9 +1025,9 @@ class Route53ProfilesClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_route53profiles.types.arn.Arn",
         tags: "capo_route53profiles.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
     ) -> "capo_route53profiles.types.tag_resource_response.TagResourceResponse":
         """<p> Adds one or more tags to a specified resource. </p>
@@ -1076,9 +1076,9 @@ class Route53ProfilesClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_route53profiles.types.arn.Arn",
         tag_keys: "capo_route53profiles.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
     ) -> "capo_route53profiles.types.untag_resource_response.UntagResourceResponse":
         """<p> Removes one or more tags from a specified resource. </p>
@@ -1128,8 +1128,8 @@ class Route53ProfilesClient:
 
     def update_profile_association(
         self,
-        profile_association_id: "capo_route53profiles.types.resource_id.ResourceId",
         *,
+        profile_association_id: "capo_route53profiles.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
         name: Optional["capo_route53profiles.types.name.Name"] = None,
         priority: Optional["capo_route53profiles.types.priority.Priority"] = None,
@@ -1188,8 +1188,8 @@ class Route53ProfilesClient:
 
     def update_profile_resource_association(
         self,
-        profile_resource_association_id: "capo_route53profiles.types.resource_id.ResourceId",
         *,
+        profile_resource_association_id: "capo_route53profiles.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ProfilesClientConfig] = None,
         name: Optional["capo_route53profiles.types.name.Name"] = None,
         resource_properties: Optional[

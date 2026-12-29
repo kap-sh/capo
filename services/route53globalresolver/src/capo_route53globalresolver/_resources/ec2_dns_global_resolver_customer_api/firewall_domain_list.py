@@ -54,9 +54,9 @@ class FirewallDomainList:
 
     def create(
         self,
+        *,
         global_resolver_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         name: "capo_route53globalresolver.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         client_token: Optional[
             "capo_route53globalresolver.types.client_token.ClientToken"
@@ -125,8 +125,8 @@ class FirewallDomainList:
 
     def read(
         self,
-        firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.get_firewall_domain_list_output.GetFirewallDomainListOutput":
         """<p>Retrieves information about a firewall domain list.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -174,8 +174,8 @@ class FirewallDomainList:
 
     def delete(
         self,
-        firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.delete_firewall_domain_list_output.DeleteFirewallDomainListOutput":
         """<p>Deletes a firewall domain list. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -283,10 +283,10 @@ class FirewallDomainList:
 
     def import_firewall_domains(
         self,
+        *,
         domain_file_url: str,
         firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         operation: str,
-        *,
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.import_firewall_domains_output.ImportFirewallDomainsOutput":
         """<p>Imports a list of domains from an Amazon S3 file into a firewall domain list. The file should contain one domain per line.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -340,8 +340,8 @@ class FirewallDomainList:
 
     def list_firewall_domains(
         self,
-        firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -397,10 +397,10 @@ class FirewallDomainList:
 
     def update_firewall_domains(
         self,
+        *,
         domains: "capo_route53globalresolver.types.domains.Domains",
         firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         operation: str,
-        *,
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.update_firewall_domains_output.UpdateFirewallDomainsOutput":
         """<p>Updates a DNS Firewall domain list from an array of specified domains.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -459,9 +459,9 @@ class AsyncFirewallDomainList:
 
     async def create(
         self,
+        *,
         global_resolver_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         name: "capo_route53globalresolver.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         client_token: Optional[
             "capo_route53globalresolver.types.client_token.ClientToken"
@@ -531,8 +531,8 @@ class AsyncFirewallDomainList:
 
     async def read(
         self,
-        firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.get_firewall_domain_list_output.GetFirewallDomainListOutput":
         """<p>Retrieves information about a firewall domain list.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -581,8 +581,8 @@ class AsyncFirewallDomainList:
 
     async def delete(
         self,
-        firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.delete_firewall_domain_list_output.DeleteFirewallDomainListOutput":
         """<p>Deletes a firewall domain list. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -692,10 +692,10 @@ class AsyncFirewallDomainList:
 
     async def import_firewall_domains(
         self,
+        *,
         domain_file_url: str,
         firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         operation: str,
-        *,
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.import_firewall_domains_output.ImportFirewallDomainsOutput":
         """<p>Imports a list of domains from an Amazon S3 file into a firewall domain list. The file should contain one domain per line.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -750,8 +750,8 @@ class AsyncFirewallDomainList:
 
     async def list_firewall_domains(
         self,
-        firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -808,10 +808,10 @@ class AsyncFirewallDomainList:
 
     async def update_firewall_domains(
         self,
+        *,
         domains: "capo_route53globalresolver.types.domains.Domains",
         firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         operation: str,
-        *,
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.update_firewall_domains_output.UpdateFirewallDomainsOutput":
         """<p>Updates a DNS Firewall domain list from an array of specified domains.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>

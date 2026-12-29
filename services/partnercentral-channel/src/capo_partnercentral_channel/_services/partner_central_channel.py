@@ -260,8 +260,8 @@ class PartnerCentralChannelClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_partnercentral_channel.types.taggable_arn.TaggableArn",
         *,
+        resource_arn: "capo_partnercentral_channel.types.taggable_arn.TaggableArn",
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists tags associated with a specific resource.</p>
@@ -314,9 +314,9 @@ class PartnerCentralChannelClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_channel.types.taggable_arn.TaggableArn",
         tags: "capo_partnercentral_channel.types.tag_list.TagList",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or updates tags for a specified resource.</p>
@@ -375,9 +375,9 @@ class PartnerCentralChannelClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_channel.types.taggable_arn.TaggableArn",
         tag_keys: "capo_partnercentral_channel.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a specified resource.</p>
@@ -433,10 +433,10 @@ class PartnerCentralChannelClient:
 
     def create_channel_contract(
         self,
+        *,
         contract_type: "capo_partnercentral_channel.types.channel_contract_type.ChannelContractType",
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         payload: "capo_partnercentral_channel.types.channel_contract_payload.ChannelContractPayload",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_channel.types.client_token.ClientToken"
@@ -516,9 +516,9 @@ class PartnerCentralChannelClient:
 
     def get_channel_contract(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_contract_identifier.ChannelContractIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.get_channel_contract_response.GetChannelContractResponse":
         """<p>Retrieves details of a specific channel contract.</p>
@@ -586,9 +586,9 @@ class PartnerCentralChannelClient:
 
     def list_channel_contracts(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         contract_type: "capo_partnercentral_channel.types.channel_contract_type.ChannelContractType",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         statuses: Optional[
             "capo_partnercentral_channel.types.channel_contract_status_filter_list.ChannelContractStatusFilterList"
@@ -694,9 +694,9 @@ class PartnerCentralChannelClient:
 
     def iter_list_channel_contracts(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         contract_type: "capo_partnercentral_channel.types.channel_contract_type.ChannelContractType",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         statuses: Optional[
             "capo_partnercentral_channel.types.channel_contract_status_filter_list.ChannelContractStatusFilterList"
@@ -715,9 +715,9 @@ class PartnerCentralChannelClient:
         _token = next_token
         while True:
             _response = self.list_channel_contracts(
+                config_overrides=config_overrides,
                 catalog=catalog,
                 contract_type=contract_type,
-                config_overrides=config_overrides,
                 statuses=statuses,
                 contract_type_filters=contract_type_filters,
                 contract_type_sort=contract_type_sort,
@@ -734,9 +734,9 @@ class PartnerCentralChannelClient:
 
     def cancel_channel_contract(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_contract_identifier.ChannelContractIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         reason: Optional[
             "capo_partnercentral_channel.types.cancellation_reason.CancellationReason"
@@ -805,10 +805,10 @@ class PartnerCentralChannelClient:
 
     def create_channel_handshake(
         self,
+        *,
         handshake_type: "capo_partnercentral_channel.types.handshake_type.HandshakeType",
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         associated_resource_identifier: "capo_partnercentral_channel.types.associated_resource_identifier.AssociatedResourceIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         payload: Optional[
             "capo_partnercentral_channel.types.channel_handshake_payload.ChannelHandshakePayload"
@@ -893,10 +893,10 @@ class PartnerCentralChannelClient:
 
     def list_channel_handshakes(
         self,
+        *,
         handshake_type: "capo_partnercentral_channel.types.handshake_type.HandshakeType",
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         participant_type: "capo_partnercentral_channel.types.participant_type.ParticipantType",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         max_results: Optional[int] = None,
         statuses: Optional[
@@ -993,10 +993,10 @@ class PartnerCentralChannelClient:
 
     def iter_list_channel_handshakes(
         self,
+        *,
         handshake_type: "capo_partnercentral_channel.types.handshake_type.HandshakeType",
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         participant_type: "capo_partnercentral_channel.types.participant_type.ParticipantType",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         max_results: Optional[int] = None,
         statuses: Optional[
@@ -1018,10 +1018,10 @@ class PartnerCentralChannelClient:
         _token = next_token
         while True:
             _response = self.list_channel_handshakes(
+                config_overrides=config_overrides,
                 handshake_type=handshake_type,
                 catalog=catalog,
                 participant_type=participant_type,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 statuses=statuses,
                 associated_resource_identifiers=associated_resource_identifiers,
@@ -1039,9 +1039,9 @@ class PartnerCentralChannelClient:
 
     def accept_channel_handshake(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_handshake_identifier.ChannelHandshakeIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.accept_channel_handshake_response.AcceptChannelHandshakeResponse":
         """<p>Accepts a pending channel handshake request from another AWS account.</p>
@@ -1096,9 +1096,9 @@ class PartnerCentralChannelClient:
 
     def cancel_channel_handshake(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_handshake_identifier.ChannelHandshakeIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.cancel_channel_handshake_response.CancelChannelHandshakeResponse":
         """<p>Cancels a pending channel handshake request.</p>
@@ -1153,9 +1153,9 @@ class PartnerCentralChannelClient:
 
     def reject_channel_handshake(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_handshake_identifier.ChannelHandshakeIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.reject_channel_handshake_response.RejectChannelHandshakeResponse":
         """<p>Rejects a pending channel handshake request.</p>
@@ -1210,11 +1210,11 @@ class PartnerCentralChannelClient:
 
     def create_program_management_account(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         program: "capo_partnercentral_channel.types.program.Program",
         display_name: "capo_partnercentral_channel.types.program_management_account_display_name.ProgramManagementAccountDisplayName",
         account_id: "capo_partnercentral_channel.types.account_id.AccountId",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_channel.types.client_token.ClientToken"
@@ -1295,9 +1295,9 @@ class PartnerCentralChannelClient:
 
     def update_program_management_account(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         revision: Optional[
             "capo_partnercentral_channel.types.revision.Revision"
@@ -1365,9 +1365,9 @@ class PartnerCentralChannelClient:
 
     def delete_program_management_account(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_channel.types.client_token.ClientToken"
@@ -1430,8 +1430,8 @@ class PartnerCentralChannelClient:
 
     def list_program_management_accounts(
         self,
-        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         max_results: Optional[int] = None,
         display_names: Optional[
@@ -1530,8 +1530,8 @@ class PartnerCentralChannelClient:
 
     def iter_list_program_management_accounts(
         self,
-        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         max_results: Optional[int] = None,
         display_names: Optional[
@@ -1559,8 +1559,8 @@ class PartnerCentralChannelClient:
         _token = next_token
         while True:
             _response = self.list_program_management_accounts(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 display_names=display_names,
                 programs=programs,
@@ -1580,12 +1580,12 @@ class PartnerCentralChannelClient:
 
     def create_relationship(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         association_type: "capo_partnercentral_channel.types.association_type.AssociationType",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
         display_name: "capo_partnercentral_channel.types.relationship_display_name.RelationshipDisplayName",
         sector: "capo_partnercentral_channel.types.sector.Sector",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         associated_account_id: Optional[
             "capo_partnercentral_channel.types.account_id.AccountId"
@@ -1692,10 +1692,10 @@ class PartnerCentralChannelClient:
 
     def get_relationship(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
         identifier: "capo_partnercentral_channel.types.relationship_identifier.RelationshipIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.get_relationship_response.GetRelationshipResponse":
         """<p>Retrieves details of a specific partner relationship.</p>
@@ -1755,10 +1755,10 @@ class PartnerCentralChannelClient:
 
     def update_relationship(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.relationship_identifier.RelationshipIdentifier",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         revision: Optional[
             "capo_partnercentral_channel.types.revision.Revision"
@@ -1834,10 +1834,10 @@ class PartnerCentralChannelClient:
 
     def delete_relationship(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.relationship_identifier.RelationshipIdentifier",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_channel.types.client_token.ClientToken"
@@ -1902,8 +1902,8 @@ class PartnerCentralChannelClient:
 
     def list_relationships(
         self,
-        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         max_results: Optional[int] = None,
         associated_account_ids: Optional[
@@ -1998,8 +1998,8 @@ class PartnerCentralChannelClient:
 
     def iter_list_relationships(
         self,
-        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         max_results: Optional[int] = None,
         associated_account_ids: Optional[
@@ -2024,8 +2024,8 @@ class PartnerCentralChannelClient:
         _token = next_token
         while True:
             _response = self.list_relationships(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 associated_account_ids=associated_account_ids,
                 association_types=association_types,

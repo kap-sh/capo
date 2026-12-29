@@ -230,8 +230,8 @@ class ArtifactClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_artifact.types.long_string_attribute.LongStringAttribute",
         *,
+        resource_arn: "capo_artifact.types.long_string_attribute.LongStringAttribute",
         config_overrides: Optional[ArtifactClientConfig] = None,
     ) -> "capo_artifact.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>List tags for a resource.</p>
@@ -279,9 +279,9 @@ class ArtifactClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_artifact.types.long_string_attribute.LongStringAttribute",
         tags: "capo_artifact.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[ArtifactClientConfig] = None,
     ) -> "capo_artifact.types.tag_resource_response.TagResourceResponse":
         """<p>Add tags to a resource.</p>
@@ -331,9 +331,9 @@ class ArtifactClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_artifact.types.long_string_attribute.LongStringAttribute",
         tag_keys: "capo_artifact.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[ArtifactClientConfig] = None,
     ) -> "capo_artifact.types.untag_resource_response.UntagResourceResponse":
         """<p>Remove tags from a resource.</p>
@@ -493,9 +493,9 @@ class ArtifactClient:
 
     def create_compliance_inquiry(
         self,
+        *,
         name: "capo_artifact.types.inquiry_name.InquiryName",
         inquiry_content: "capo_artifact.types.inquiry_content.InquiryContent",
-        *,
         config_overrides: Optional[ArtifactClientConfig] = None,
         client_token: Optional[
             "capo_artifact.types.idempotent_client_token.IdempotentClientToken"
@@ -580,8 +580,8 @@ class ArtifactClient:
 
     def export_compliance_inquiry(
         self,
-        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         *,
+        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         config_overrides: Optional[ArtifactClientConfig] = None,
         query_identifiers: Optional[
             "capo_artifact.types.query_identifiers_list.QueryIdentifiersList"
@@ -657,8 +657,8 @@ class ArtifactClient:
 
     def get_compliance_inquiry_metadata(
         self,
-        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         *,
+        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         config_overrides: Optional[ArtifactClientConfig] = None,
     ) -> "capo_artifact.types.get_compliance_inquiry_metadata_response.GetComplianceInquiryMetadataResponse":
         """<p>Get the metadata for a single compliance inquiry.</p>
@@ -801,8 +801,8 @@ class ArtifactClient:
 
     def list_compliance_inquiry_queries(
         self,
-        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         *,
+        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         config_overrides: Optional[ArtifactClientConfig] = None,
         max_results: Optional[
             "capo_artifact.types.max_results_attribute.MaxResultsAttribute"
@@ -868,8 +868,8 @@ class ArtifactClient:
 
     def iter_list_compliance_inquiry_queries(
         self,
-        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         *,
+        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         config_overrides: Optional[ArtifactClientConfig] = None,
         max_results: Optional[
             "capo_artifact.types.max_results_attribute.MaxResultsAttribute"
@@ -881,8 +881,8 @@ class ArtifactClient:
         _token = next_token
         while True:
             _response = self.list_compliance_inquiry_queries(
-                compliance_inquiry_id=compliance_inquiry_id,
                 config_overrides=config_overrides,
+                compliance_inquiry_id=compliance_inquiry_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -896,9 +896,9 @@ class ArtifactClient:
 
     def put_compliance_inquiry_feedback(
         self,
+        *,
         compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         rating: "capo_artifact.types.feedback_rating.FeedbackRating",
-        *,
         config_overrides: Optional[ArtifactClientConfig] = None,
         query_identifier: Optional[int] = None,
         response_revision_id: Optional[int] = None,
@@ -1076,8 +1076,8 @@ class ArtifactClient:
 
     def get_report_metadata(
         self,
-        report_id: "capo_artifact.types.report_id.ReportId",
         *,
+        report_id: "capo_artifact.types.report_id.ReportId",
         config_overrides: Optional[ArtifactClientConfig] = None,
         report_version: Optional[
             "capo_artifact.types.version_attribute.VersionAttribute"
@@ -1229,9 +1229,9 @@ class ArtifactClient:
 
     def get_report(
         self,
+        *,
         report_id: "capo_artifact.types.report_id.ReportId",
         term_token: "capo_artifact.types.short_string_attribute.ShortStringAttribute",
-        *,
         config_overrides: Optional[ArtifactClientConfig] = None,
         report_version: Optional[
             "capo_artifact.types.version_attribute.VersionAttribute"
@@ -1298,8 +1298,8 @@ class ArtifactClient:
 
     def get_term_for_report(
         self,
-        report_id: "capo_artifact.types.report_id.ReportId",
         *,
+        report_id: "capo_artifact.types.report_id.ReportId",
         config_overrides: Optional[ArtifactClientConfig] = None,
         report_version: Optional[
             "capo_artifact.types.version_attribute.VersionAttribute"
@@ -1362,8 +1362,8 @@ class ArtifactClient:
 
     def list_report_versions(
         self,
-        report_id: "capo_artifact.types.report_id.ReportId",
         *,
+        report_id: "capo_artifact.types.report_id.ReportId",
         config_overrides: Optional[ArtifactClientConfig] = None,
         max_results: Optional[
             "capo_artifact.types.max_results_attribute.MaxResultsAttribute"
@@ -1431,8 +1431,8 @@ class ArtifactClient:
 
     def iter_list_report_versions(
         self,
-        report_id: "capo_artifact.types.report_id.ReportId",
         *,
+        report_id: "capo_artifact.types.report_id.ReportId",
         config_overrides: Optional[ArtifactClientConfig] = None,
         max_results: Optional[
             "capo_artifact.types.max_results_attribute.MaxResultsAttribute"
@@ -1444,8 +1444,8 @@ class ArtifactClient:
         _token = next_token
         while True:
             _response = self.list_report_versions(
-                report_id=report_id,
                 config_overrides=config_overrides,
+                report_id=report_id,
                 max_results=max_results,
                 next_token=_token,
             )

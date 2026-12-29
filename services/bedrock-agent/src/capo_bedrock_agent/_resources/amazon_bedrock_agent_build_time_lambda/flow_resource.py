@@ -57,8 +57,8 @@ class FlowResource:
     def create(
         self,
         name: "capo_bedrock_agent.types.flow_name.FlowName",
-        execution_role_arn: "capo_bedrock_agent.types.flow_execution_role_arn.FlowExecutionRoleArn",
         *,
+        execution_role_arn: "capo_bedrock_agent.types.flow_execution_role_arn.FlowExecutionRoleArn",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.flow_description.FlowDescription"
@@ -219,10 +219,10 @@ class FlowResource:
 
     def update(
         self,
-        name: "capo_bedrock_agent.types.flow_name.FlowName",
-        execution_role_arn: "capo_bedrock_agent.types.flow_execution_role_arn.FlowExecutionRoleArn",
         flow_identifier: "capo_bedrock_agent.types.flow_identifier.FlowIdentifier",
         *,
+        name: "capo_bedrock_agent.types.flow_name.FlowName",
+        execution_role_arn: "capo_bedrock_agent.types.flow_execution_role_arn.FlowExecutionRoleArn",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.flow_description.FlowDescription"
@@ -476,8 +476,8 @@ class AsyncFlowResource:
     async def create(
         self,
         name: "capo_bedrock_agent.types.flow_name.FlowName",
-        execution_role_arn: "capo_bedrock_agent.types.flow_execution_role_arn.FlowExecutionRoleArn",
         *,
+        execution_role_arn: "capo_bedrock_agent.types.flow_execution_role_arn.FlowExecutionRoleArn",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.flow_description.FlowDescription"
@@ -640,10 +640,10 @@ class AsyncFlowResource:
 
     async def update(
         self,
-        name: "capo_bedrock_agent.types.flow_name.FlowName",
-        execution_role_arn: "capo_bedrock_agent.types.flow_execution_role_arn.FlowExecutionRoleArn",
         flow_identifier: "capo_bedrock_agent.types.flow_identifier.FlowIdentifier",
         *,
+        name: "capo_bedrock_agent.types.flow_name.FlowName",
+        execution_role_arn: "capo_bedrock_agent.types.flow_execution_role_arn.FlowExecutionRoleArn",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.flow_description.FlowDescription"

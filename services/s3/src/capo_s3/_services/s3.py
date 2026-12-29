@@ -594,8 +594,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
-        upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
         *,
+        upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
         config_overrides: Optional[S3ClientConfig] = None,
         request_payer: Optional["capo_s3.types.request_payer.RequestPayer"] = None,
         expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
@@ -664,8 +664,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
-        upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
         *,
+        upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
         config_overrides: Optional[S3ClientConfig] = None,
         multipart_upload: Optional[
             "capo_s3.types.completed_multipart_upload.CompletedMultipartUpload"
@@ -843,9 +843,9 @@ class S3Client:
     def copy_object(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        copy_source: "capo_s3.types.copy_source.CopySource",
         key: "capo_s3.types.object_key.ObjectKey",
         *,
+        copy_source: "capo_s3.types.copy_source.CopySource",
         config_overrides: Optional[S3ClientConfig] = None,
         acl: Optional["capo_s3.types.object_canned_acl.ObjectCannedACL"] = None,
         cache_control: Optional["capo_s3.types.cache_control.CacheControl"] = None,
@@ -1259,8 +1259,8 @@ class S3Client:
     def create_bucket_metadata_configuration(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        metadata_configuration: "capo_s3.types.metadata_configuration.MetadataConfiguration",
         *,
+        metadata_configuration: "capo_s3.types.metadata_configuration.MetadataConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -1318,8 +1318,8 @@ class S3Client:
     def create_bucket_metadata_table_configuration(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        metadata_table_configuration: "capo_s3.types.metadata_table_configuration.MetadataTableConfiguration",
         *,
+        metadata_table_configuration: "capo_s3.types.metadata_table_configuration.MetadataTableConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -2544,8 +2544,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
-        annotation_name: "capo_s3.types.annotation_name.AnnotationName",
         *,
+        annotation_name: "capo_s3.types.annotation_name.AnnotationName",
         config_overrides: Optional[S3ClientConfig] = None,
         version_id: Optional["capo_s3.types.object_version_id.ObjectVersionId"] = None,
         request_payer: Optional["capo_s3.types.request_payer.RequestPayer"] = None,
@@ -2610,8 +2610,8 @@ class S3Client:
     def delete_objects(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        delete: "capo_s3.types.delete.Delete",
         *,
+        delete: "capo_s3.types.delete.Delete",
         config_overrides: Optional[S3ClientConfig] = None,
         mfa: Optional["capo_s3.types.mfa.MFA"] = None,
         request_payer: Optional["capo_s3.types.request_payer.RequestPayer"] = None,
@@ -4284,8 +4284,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
-        annotation_name: "capo_s3.types.annotation_name.AnnotationName",
         *,
+        annotation_name: "capo_s3.types.annotation_name.AnnotationName",
         config_overrides: Optional[S3ClientConfig] = None,
         version_id: Optional["capo_s3.types.object_version_id.ObjectVersionId"] = None,
         request_payer: Optional["capo_s3.types.request_payer.RequestPayer"] = None,
@@ -4362,8 +4362,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
-        object_attributes: "capo_s3.types.object_attributes_list.ObjectAttributesList",
         *,
+        object_attributes: "capo_s3.types.object_attributes_list.ObjectAttributesList",
         config_overrides: Optional[S3ClientConfig] = None,
         version_id: Optional["capo_s3.types.object_version_id.ObjectVersionId"] = None,
         max_parts: Optional["capo_s3.types.max_parts.MaxParts"] = None,
@@ -4764,9 +4764,9 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
+        *,
         upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
         part_number: "capo_s3.types.part_number.PartNumber",
-        *,
         config_overrides: Optional[S3ClientConfig] = None,
         range: Optional["capo_s3.types.range.Range"] = None,
         request_payer: Optional["capo_s3.types.request_payer.RequestPayer"] = None,
@@ -6347,8 +6347,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
-        upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
         *,
+        upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
         config_overrides: Optional[S3ClientConfig] = None,
         max_parts: Optional["capo_s3.types.max_parts.MaxParts"] = None,
         part_number_marker: Optional[
@@ -6441,8 +6441,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
-        upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
         *,
+        upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
         config_overrides: Optional[S3ClientConfig] = None,
         max_parts: Optional["capo_s3.types.max_parts.MaxParts"] = None,
         part_number_marker: Optional[
@@ -6465,10 +6465,10 @@ class S3Client:
             _response = self.list_parts(
                 bucket=bucket,
                 key=key,
-                upload_id=upload_id,
                 config_overrides=config_overrides,
                 max_parts=max_parts,
                 part_number_marker=_token,
+                upload_id=upload_id,
                 request_payer=request_payer,
                 expected_bucket_owner=expected_bucket_owner,
                 sse_customer_algorithm=sse_customer_algorithm,
@@ -6490,8 +6490,8 @@ class S3Client:
     def put_bucket_abac(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        abac_status: "capo_s3.types.abac_status.AbacStatus",
         *,
+        abac_status: "capo_s3.types.abac_status.AbacStatus",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -6549,8 +6549,8 @@ class S3Client:
     def put_bucket_accelerate_configuration(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        accelerate_configuration: "capo_s3.types.accelerate_configuration.AccelerateConfiguration",
         *,
+        accelerate_configuration: "capo_s3.types.accelerate_configuration.AccelerateConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
         checksum_algorithm: Optional[
@@ -6699,8 +6699,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         id: "capo_s3.types.analytics_id.AnalyticsId",
-        analytics_configuration: "capo_s3.types.analytics_configuration.AnalyticsConfiguration",
         *,
+        analytics_configuration: "capo_s3.types.analytics_configuration.AnalyticsConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
     ) -> None:
@@ -6750,8 +6750,8 @@ class S3Client:
     def put_bucket_cors(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        cors_configuration: "capo_s3.types.cors_configuration.CORSConfiguration",
         *,
+        cors_configuration: "capo_s3.types.cors_configuration.CORSConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -6815,8 +6815,8 @@ class S3Client:
     def put_bucket_default_storage_class(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        default_storage_class_configuration: "capo_s3.types.default_storage_class_configuration.DefaultStorageClassConfiguration",
         *,
+        default_storage_class_configuration: "capo_s3.types.default_storage_class_configuration.DefaultStorageClassConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -6874,8 +6874,8 @@ class S3Client:
     def put_bucket_encryption(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        server_side_encryption_configuration: "capo_s3.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration",
         *,
+        server_side_encryption_configuration: "capo_s3.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -6941,8 +6941,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         id: "capo_s3.types.intelligent_tiering_id.IntelligentTieringId",
-        intelligent_tiering_configuration: "capo_s3.types.intelligent_tiering_configuration.IntelligentTieringConfiguration",
         *,
+        intelligent_tiering_configuration: "capo_s3.types.intelligent_tiering_configuration.IntelligentTieringConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
     ) -> None:
@@ -6994,8 +6994,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         id: "capo_s3.types.inventory_id.InventoryId",
-        inventory_configuration: "capo_s3.types.inventory_configuration.InventoryConfiguration",
         *,
+        inventory_configuration: "capo_s3.types.inventory_configuration.InventoryConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
     ) -> None:
@@ -7131,8 +7131,8 @@ class S3Client:
     def put_bucket_logging(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        bucket_logging_status: "capo_s3.types.bucket_logging_status.BucketLoggingStatus",
         *,
+        bucket_logging_status: "capo_s3.types.bucket_logging_status.BucketLoggingStatus",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -7197,8 +7197,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         id: "capo_s3.types.metrics_id.MetricsId",
-        metrics_configuration: "capo_s3.types.metrics_configuration.MetricsConfiguration",
         *,
+        metrics_configuration: "capo_s3.types.metrics_configuration.MetricsConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
     ) -> None:
@@ -7248,8 +7248,8 @@ class S3Client:
     def put_bucket_notification_configuration(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        notification_configuration: "capo_s3.types.notification_configuration.NotificationConfiguration",
         *,
+        notification_configuration: "capo_s3.types.notification_configuration.NotificationConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
         skip_destination_validation: Optional[
@@ -7308,8 +7308,8 @@ class S3Client:
     def put_bucket_ownership_controls(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        ownership_controls: "capo_s3.types.ownership_controls.OwnershipControls",
         *,
+        ownership_controls: "capo_s3.types.ownership_controls.OwnershipControls",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         expected_bucket_owner: Optional["capo_s3.types.account_id.AccountId"] = None,
@@ -7367,8 +7367,8 @@ class S3Client:
     def put_bucket_policy(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        policy: "capo_s3.types.policy.Policy",
         *,
+        policy: "capo_s3.types.policy.Policy",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -7440,8 +7440,8 @@ class S3Client:
     def put_bucket_replication(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        replication_configuration: "capo_s3.types.replication_configuration.ReplicationConfiguration",
         *,
+        replication_configuration: "capo_s3.types.replication_configuration.ReplicationConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -7508,8 +7508,8 @@ class S3Client:
     def put_bucket_request_payment(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        request_payment_configuration: "capo_s3.types.request_payment_configuration.RequestPaymentConfiguration",
         *,
+        request_payment_configuration: "capo_s3.types.request_payment_configuration.RequestPaymentConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -7573,8 +7573,8 @@ class S3Client:
     def put_bucket_tagging(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        tagging: "capo_s3.types.tagging.Tagging",
         *,
+        tagging: "capo_s3.types.tagging.Tagging",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -7638,8 +7638,8 @@ class S3Client:
     def put_bucket_versioning(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        versioning_configuration: "capo_s3.types.versioning_configuration.VersioningConfiguration",
         *,
+        versioning_configuration: "capo_s3.types.versioning_configuration.VersioningConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -7707,8 +7707,8 @@ class S3Client:
     def put_bucket_website(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        website_configuration: "capo_s3.types.website_configuration.WebsiteConfiguration",
         *,
+        website_configuration: "capo_s3.types.website_configuration.WebsiteConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -8218,9 +8218,9 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
+        *,
         annotation_name: "capo_s3.types.annotation_name.AnnotationName",
         annotation_payload: Body[Iterator[bytes]] | Iterator[bytes] | bytes,
-        *,
         config_overrides: Optional[S3ClientConfig] = None,
         version_id: Optional["capo_s3.types.object_version_id.ObjectVersionId"] = None,
         object_if_match: Optional["capo_s3.types.object_if_match.ObjectIfMatch"] = None,
@@ -8591,8 +8591,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
-        tagging: "capo_s3.types.tagging.Tagging",
         *,
+        tagging: "capo_s3.types.tagging.Tagging",
         config_overrides: Optional[S3ClientConfig] = None,
         version_id: Optional["capo_s3.types.object_version_id.ObjectVersionId"] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
@@ -8668,8 +8668,8 @@ class S3Client:
     def put_public_access_block(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        public_access_block_configuration: "capo_s3.types.public_access_block_configuration.PublicAccessBlockConfiguration",
         *,
+        public_access_block_configuration: "capo_s3.types.public_access_block_configuration.PublicAccessBlockConfiguration",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -8728,8 +8728,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
-        rename_source: "capo_s3.types.rename_source.RenameSource",
         *,
+        rename_source: "capo_s3.types.rename_source.RenameSource",
         config_overrides: Optional[S3ClientConfig] = None,
         destination_if_match: Optional["capo_s3.types.if_match.IfMatch"] = None,
         destination_if_none_match: Optional[
@@ -8913,11 +8913,11 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
+        *,
         expression: "capo_s3.types.expression.Expression",
         expression_type: "capo_s3.types.expression_type.ExpressionType",
         input_serialization: "capo_s3.types.input_serialization.InputSerialization",
         output_serialization: "capo_s3.types.output_serialization.OutputSerialization",
-        *,
         config_overrides: Optional[S3ClientConfig] = None,
         sse_customer_algorithm: Optional[
             "capo_s3.types.sse_customer_algorithm.SSECustomerAlgorithm"
@@ -9025,8 +9025,8 @@ class S3Client:
     def update_bucket_metadata_annotation_table_configuration(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        annotation_table_configuration: "capo_s3.types.annotation_table_configuration_updates.AnnotationTableConfigurationUpdates",
         *,
+        annotation_table_configuration: "capo_s3.types.annotation_table_configuration_updates.AnnotationTableConfigurationUpdates",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -9085,8 +9085,8 @@ class S3Client:
     def update_bucket_metadata_inventory_table_configuration(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        inventory_table_configuration: "capo_s3.types.inventory_table_configuration_updates.InventoryTableConfigurationUpdates",
         *,
+        inventory_table_configuration: "capo_s3.types.inventory_table_configuration_updates.InventoryTableConfigurationUpdates",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -9145,8 +9145,8 @@ class S3Client:
     def update_bucket_metadata_journal_table_configuration(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        journal_table_configuration: "capo_s3.types.journal_table_configuration_updates.JournalTableConfigurationUpdates",
         *,
+        journal_table_configuration: "capo_s3.types.journal_table_configuration_updates.JournalTableConfigurationUpdates",
         config_overrides: Optional[S3ClientConfig] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,
         checksum_algorithm: Optional[
@@ -9206,8 +9206,8 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
-        object_encryption: "capo_s3.types.object_encryption.ObjectEncryption",
         *,
+        object_encryption: "capo_s3.types.object_encryption.ObjectEncryption",
         config_overrides: Optional[S3ClientConfig] = None,
         version_id: Optional["capo_s3.types.object_version_id.ObjectVersionId"] = None,
         request_payer: Optional["capo_s3.types.request_payer.RequestPayer"] = None,
@@ -9292,9 +9292,9 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
+        *,
         part_number: "capo_s3.types.part_number.PartNumber",
         upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
-        *,
         config_overrides: Optional[S3ClientConfig] = None,
         body: Optional[Body[Iterator[bytes]] | Iterator[bytes] | bytes] = None,
         content_length: Optional["capo_s3.types.content_length.ContentLength"] = None,
@@ -9463,11 +9463,11 @@ class S3Client:
     def upload_part_copy(
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
-        copy_source: "capo_s3.types.copy_source.CopySource",
         key: "capo_s3.types.object_key.ObjectKey",
+        *,
+        copy_source: "capo_s3.types.copy_source.CopySource",
         part_number: "capo_s3.types.part_number.PartNumber",
         upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
-        *,
         config_overrides: Optional[S3ClientConfig] = None,
         copy_source_if_match: Optional[
             "capo_s3.types.copy_source_if_match.CopySourceIfMatch"
@@ -9630,9 +9630,9 @@ class S3Client:
 
     def write_get_object_response(
         self,
+        *,
         request_route: "capo_s3.types.request_route.RequestRoute",
         request_token: "capo_s3.types.request_token.RequestToken",
-        *,
         config_overrides: Optional[S3ClientConfig] = None,
         body: Optional[Body[Iterator[bytes]] | Iterator[bytes] | bytes] = None,
         status_code: Optional[
@@ -10514,10 +10514,10 @@ class S3Client:
         self,
         bucket: "capo_s3.types.bucket_name.BucketName",
         key: "capo_s3.types.object_key.ObjectKey",
-        part_number: "capo_s3.types.part_number.PartNumber",
-        upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
         expire_in: int = 3600,
         *,
+        part_number: "capo_s3.types.part_number.PartNumber",
+        upload_id: "capo_s3.types.multipart_upload_id.MultipartUploadId",
         config_overrides: Optional[S3ClientConfig] = None,
         content_length: Optional["capo_s3.types.content_length.ContentLength"] = None,
         content_md5: Optional["capo_s3.types.content_md5.ContentMD5"] = None,

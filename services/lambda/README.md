@@ -24,7 +24,7 @@ async def main():
     async with AsyncLambdaClient(region="us-east-1") as lambda_:
         # The event your handler receives, as JSON bytes
         response = await lambda_.invoke(
-            "my-function",
+            function_name="my-function",
             payload=json.dumps({"name": "Ada"}).encode(),
         )
 
@@ -42,7 +42,7 @@ from capo_lambda import LambdaClient
 def main():
     with LambdaClient(region="us-east-1") as lambda_:
         # The sync client: the same methods, without async and await
-        response = lambda_.invoke("my-function", payload=json.dumps({"name": "Ada"}).encode())
+        response = lambda_.invoke(function_name="my-function", payload=json.dumps({"name": "Ada"}).encode())
         print(json.loads(response.get("payload", b"null")))
 ```
 
@@ -60,7 +60,7 @@ async def main():
         # An exception in your handler is not raised here: the call succeeds,
         # function_error is set ("Unhandled") and the payload describes the error.
         # log_type="Tail" also returns the last 4 KB of the log, base64-encoded
-        response = await lambda_.invoke("my-function", payload=b"{}", log_type="Tail")
+        response = await lambda_.invoke(function_name="my-function", payload=b"{}", log_type="Tail")
         if "function_error" in response:
             error = json.loads(response.get("payload", b"{}"))
             print(error["errorType"], error["errorMessage"])
@@ -80,7 +80,7 @@ async def main():
         # Event queues the event and returns at once with status 202; Lambda runs
         # the function in the background and retries it if it fails
         response = await lambda_.invoke(
-            "my-function",
+            function_name="my-function",
             payload=json.dumps({"order_id": 42}).encode(),
             invocation_type="Event",
         )
@@ -88,7 +88,7 @@ async def main():
 
         # DryRun checks the parameters and your permission to invoke the
         # function without running it, and returns status 204
-        response = await lambda_.invoke("my-function", invocation_type="DryRun")
+        response = await lambda_.invoke(function_name="my-function", invocation_type="DryRun")
 ```
 
 ## Stream a Lambda function's response
@@ -103,7 +103,7 @@ async def main():
     async with AsyncLambdaClient(region="us-east-1") as lambda_:
         # For a function that streams its response: chunks arrive as it writes them
         async with lambda_.invoke_with_response_stream(
-            "my-streaming-function",
+            function_name="my-streaming-function",
             payload=json.dumps({"prompt": "Tell me a story"}).encode(),
         ) as response:
             if "event_stream" not in response:
@@ -131,7 +131,7 @@ async def main():
 
         # The role is the IAM role the function runs as
         await lambda_.create_function(
-            "my-function",
+            function_name="my-function",
             role="arn:aws:iam::123456789012:role/my-function-role",
             code={"zip_file": code},
             runtime="python3.13",
@@ -140,7 +140,7 @@ async def main():
 
         # A new function is Pending for a few seconds: wait until it is Active
         # before invoking it
-        await lambda_.wait_until_function_active_v2("my-function", max_wait_time=300)
+        await lambda_.wait_until_function_active_v2(function_name="my-function", max_wait_time=300)
 ```
 
 ## Update a Lambda function's code
@@ -152,11 +152,11 @@ from capo_lambda import AsyncLambdaClient
 async def main():
     async with AsyncLambdaClient(region="us-east-1") as lambda_:
         with open("function.zip", "rb") as f:
-            await lambda_.update_function_code("my-function", zip_file=f.read())
+            await lambda_.update_function_code(function_name="my-function", zip_file=f.read())
 
         # The update finishes in the background. Until it does, invocations run the
         # old code and another update fails with ResourceConflictException
-        await lambda_.wait_until_function_updated_v2("my-function", max_wait_time=300)
+        await lambda_.wait_until_function_updated_v2(function_name="my-function", max_wait_time=300)
 ```
 
 ## Publish a Lambda version and point an alias to it
@@ -169,12 +169,16 @@ async def main():
     async with AsyncLambdaClient(region="us-east-1") as lambda_:
         # A version is a numbered snapshot of the code and settings that never changes;
         # an alias is a name that points to one, so callers keep the same name
-        match await lambda_.publish_version("my-function"):
+        match await lambda_.publish_version(function_name="my-function"):
             case {"version": version}:
-                await lambda_.create_alias("my-function", "live", version)
+                await lambda_.create_alias(
+                    function_name="my-function",
+                    name="live",
+                    function_version=version,
+                )
 
         # Invoke the version the alias points to
-        await lambda_.invoke("my-function", qualifier="live", payload=b"{}")
+        await lambda_.invoke(function_name="my-function", qualifier="live", payload=b"{}")
 ```
 
 ## List Lambda functions
@@ -201,7 +205,7 @@ async def main():
     async with AsyncLambdaClient(region="us-east-1") as lambda_:
         # An error the API describes has its own class
         try:
-            await lambda_.invoke("no-such-function", payload=b"{}")
+            await lambda_.invoke(function_name="no-such-function", payload=b"{}")
         except ResourceNotFoundException as e:
             print(e.code, e.message)
         except TooManyRequestsException as e:
@@ -223,7 +227,7 @@ async def main():
     async with AsyncLambdaClient(region="us-east-1", retry_max_attempts=5) as lambda_:
         # Throttling, server errors and network failures are retried. Every call
         # of this client gets five attempts instead of the default three
-        await lambda_.invoke("my-function", payload=b"{}")
+        await lambda_.invoke(function_name="my-function", payload=b"{}")
 ```
 
 ```python
@@ -234,7 +238,7 @@ async def main():
     async with AsyncLambdaClient(region="us-east-1") as lambda_:
         # No retries for this call
         await lambda_.invoke(
-            "my-function",
+            function_name="my-function",
             payload=b"{}",
             config_overrides={"retry_max_attempts": 1},
         )

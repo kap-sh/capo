@@ -52,8 +52,8 @@ class AgentSpaceResource:
 
     def create(
         self,
-        name: "capo_securityagent.types.agent_name.AgentName",
         *,
+        name: "capo_securityagent.types.agent_name.AgentName",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
         description: Optional[str] = None,
         aws_resources: Optional[
@@ -126,8 +126,8 @@ class AgentSpaceResource:
 
     def update(
         self,
-        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
         name: Optional["capo_securityagent.types.agent_name.AgentName"] = None,
         description: Optional[str] = None,
@@ -196,8 +196,8 @@ class AgentSpaceResource:
 
     def delete(
         self,
-        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_agent_space_output.DeleteAgentSpaceOutput":
         """<p>Deletes an agent space and all of its associated resources, including pentests, findings, and artifacts.</p>
@@ -288,8 +288,8 @@ class AgentSpaceResource:
 
     def batch_get_agent_spaces(
         self,
-        agent_space_ids: "capo_securityagent.types.agent_space_id_list.AgentSpaceIdList",
         *,
+        agent_space_ids: "capo_securityagent.types.agent_space_id_list.AgentSpaceIdList",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_agent_spaces_output.BatchGetAgentSpacesOutput":
         """<p>Retrieves information about one or more agent spaces.</p>
@@ -337,8 +337,8 @@ class AsyncAgentSpaceResource:
 
     async def create(
         self,
-        name: "capo_securityagent.types.agent_name.AgentName",
         *,
+        name: "capo_securityagent.types.agent_name.AgentName",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         description: Optional[str] = None,
         aws_resources: Optional[
@@ -412,8 +412,8 @@ class AsyncAgentSpaceResource:
 
     async def update(
         self,
-        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         name: Optional["capo_securityagent.types.agent_name.AgentName"] = None,
         description: Optional[str] = None,
@@ -483,8 +483,8 @@ class AsyncAgentSpaceResource:
 
     async def delete(
         self,
-        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_agent_space_output.DeleteAgentSpaceOutput":
         """<p>Deletes an agent space and all of its associated resources, including pentests, findings, and artifacts.</p>
@@ -577,8 +577,8 @@ class AsyncAgentSpaceResource:
 
     async def batch_get_agent_spaces(
         self,
-        agent_space_ids: "capo_securityagent.types.agent_space_id_list.AgentSpaceIdList",
         *,
+        agent_space_ids: "capo_securityagent.types.agent_space_id_list.AgentSpaceIdList",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_agent_spaces_output.BatchGetAgentSpacesOutput":
         """<p>Retrieves information about one or more agent spaces.</p>

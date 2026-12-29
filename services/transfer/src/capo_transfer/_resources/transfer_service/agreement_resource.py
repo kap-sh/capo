@@ -50,10 +50,10 @@ class AgreementResource:
     def create(
         self,
         server_id: "capo_transfer.types.server_id.ServerId",
+        *,
         local_profile_id: "capo_transfer.types.profile_id.ProfileId",
         partner_profile_id: "capo_transfer.types.profile_id.ProfileId",
         access_role: "capo_transfer.types.role.Role",
-        *,
         config_overrides: Optional[TransferClientConfig] = None,
         description: Optional["capo_transfer.types.description.Description"] = None,
         base_directory: Optional[
@@ -147,8 +147,8 @@ class AgreementResource:
     def read(
         self,
         agreement_id: "capo_transfer.types.agreement_id.AgreementId",
-        server_id: "capo_transfer.types.server_id.ServerId",
         *,
+        server_id: "capo_transfer.types.server_id.ServerId",
         config_overrides: Optional[TransferClientConfig] = None,
     ) -> "capo_transfer.types.describe_agreement_response.DescribeAgreementResponse":
         """<p>Describes the agreement that's identified by the <code>AgreementId</code>.</p>
@@ -198,8 +198,8 @@ class AgreementResource:
     def update(
         self,
         agreement_id: "capo_transfer.types.agreement_id.AgreementId",
-        server_id: "capo_transfer.types.server_id.ServerId",
         *,
+        server_id: "capo_transfer.types.server_id.ServerId",
         config_overrides: Optional[TransferClientConfig] = None,
         description: Optional["capo_transfer.types.description.Description"] = None,
         status: Optional[
@@ -297,8 +297,8 @@ class AgreementResource:
     def delete(
         self,
         agreement_id: "capo_transfer.types.agreement_id.AgreementId",
-        server_id: "capo_transfer.types.server_id.ServerId",
         *,
+        server_id: "capo_transfer.types.server_id.ServerId",
         config_overrides: Optional[TransferClientConfig] = None,
     ) -> None:
         """<p>Delete the agreement that's specified in the provided <code>AgreementId</code>.</p>
@@ -408,10 +408,10 @@ class AsyncAgreementResource:
     async def create(
         self,
         server_id: "capo_transfer.types.server_id.ServerId",
+        *,
         local_profile_id: "capo_transfer.types.profile_id.ProfileId",
         partner_profile_id: "capo_transfer.types.profile_id.ProfileId",
         access_role: "capo_transfer.types.role.Role",
-        *,
         config_overrides: Optional[AsyncTransferClientConfig] = None,
         description: Optional["capo_transfer.types.description.Description"] = None,
         base_directory: Optional[
@@ -506,8 +506,8 @@ class AsyncAgreementResource:
     async def read(
         self,
         agreement_id: "capo_transfer.types.agreement_id.AgreementId",
-        server_id: "capo_transfer.types.server_id.ServerId",
         *,
+        server_id: "capo_transfer.types.server_id.ServerId",
         config_overrides: Optional[AsyncTransferClientConfig] = None,
     ) -> "capo_transfer.types.describe_agreement_response.DescribeAgreementResponse":
         """<p>Describes the agreement that's identified by the <code>AgreementId</code>.</p>
@@ -558,8 +558,8 @@ class AsyncAgreementResource:
     async def update(
         self,
         agreement_id: "capo_transfer.types.agreement_id.AgreementId",
-        server_id: "capo_transfer.types.server_id.ServerId",
         *,
+        server_id: "capo_transfer.types.server_id.ServerId",
         config_overrides: Optional[AsyncTransferClientConfig] = None,
         description: Optional["capo_transfer.types.description.Description"] = None,
         status: Optional[
@@ -658,8 +658,8 @@ class AsyncAgreementResource:
     async def delete(
         self,
         agreement_id: "capo_transfer.types.agreement_id.AgreementId",
-        server_id: "capo_transfer.types.server_id.ServerId",
         *,
+        server_id: "capo_transfer.types.server_id.ServerId",
         config_overrides: Optional[AsyncTransferClientConfig] = None,
     ) -> None:
         """<p>Delete the agreement that's specified in the provided <code>AgreementId</code>.</p>

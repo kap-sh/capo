@@ -47,10 +47,10 @@ class AccessPolicy:
 
     def put(
         self,
+        *,
         type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy: "capo_opensearchserverless.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -114,9 +114,9 @@ class AccessPolicy:
 
     def read(
         self,
+        *,
         type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_access_policy_response.GetAccessPolicyResponse":
         """<p>Returns an OpenSearch Serverless access policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html">Data access control for Amazon OpenSearch Serverless</a>.</p>
@@ -164,10 +164,10 @@ class AccessPolicy:
 
     def update(
         self,
+        *,
         type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy_version: "capo_opensearchserverless.types.policy_version.PolicyVersion",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -237,9 +237,9 @@ class AccessPolicy:
 
     def delete(
         self,
+        *,
         type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -295,8 +295,8 @@ class AccessPolicy:
 
     def list(
         self,
-        type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         *,
+        type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         resource: Optional[
             "capo_opensearchserverless.types.resource_filter.ResourceFilter"
@@ -360,10 +360,10 @@ class AsyncAccessPolicy:
 
     async def put(
         self,
+        *,
         type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy: "capo_opensearchserverless.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -428,9 +428,9 @@ class AsyncAccessPolicy:
 
     async def read(
         self,
+        *,
         type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_access_policy_response.GetAccessPolicyResponse":
         """<p>Returns an OpenSearch Serverless access policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html">Data access control for Amazon OpenSearch Serverless</a>.</p>
@@ -479,10 +479,10 @@ class AsyncAccessPolicy:
 
     async def update(
         self,
+        *,
         type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy_version: "capo_opensearchserverless.types.policy_version.PolicyVersion",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -553,9 +553,9 @@ class AsyncAccessPolicy:
 
     async def delete(
         self,
+        *,
         type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -612,8 +612,8 @@ class AsyncAccessPolicy:
 
     async def list(
         self,
-        type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         *,
+        type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         resource: Optional[
             "capo_opensearchserverless.types.resource_filter.ResourceFilter"

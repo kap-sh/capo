@@ -303,9 +303,9 @@ class CodePipelineClient:
 
     def acknowledge_job(
         self,
+        *,
         job_id: "capo_codepipeline.types.job_id.JobId",
         nonce: "capo_codepipeline.types.nonce.Nonce",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.acknowledge_job_output.AcknowledgeJobOutput":
         """<p>Returns information about a specified job and whether that job has been received by the job worker. Used for custom actions only.</p>
@@ -364,10 +364,10 @@ class CodePipelineClient:
 
     def acknowledge_third_party_job(
         self,
+        *,
         job_id: "capo_codepipeline.types.third_party_job_id.ThirdPartyJobId",
         nonce: "capo_codepipeline.types.nonce.Nonce",
         client_token: "capo_codepipeline.types.client_token.ClientToken",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.acknowledge_third_party_job_output.AcknowledgeThirdPartyJobOutput":
         """<p>Confirms a job worker has received the specified job. Used for partner actions only.</p>
@@ -429,12 +429,12 @@ class CodePipelineClient:
 
     def create_custom_action_type(
         self,
+        *,
         category: "capo_codepipeline.types.action_category.ActionCategory",
         provider: "capo_codepipeline.types.action_provider.ActionProvider",
         version: "capo_codepipeline.types.version.Version",
         input_artifact_details: "capo_codepipeline.types.artifact_details.ArtifactDetails",
         output_artifact_details: "capo_codepipeline.types.artifact_details.ArtifactDetails",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
         settings: Optional[
             "capo_codepipeline.types.action_type_settings.ActionTypeSettings"
@@ -517,8 +517,8 @@ class CodePipelineClient:
 
     def create_pipeline(
         self,
-        pipeline: "capo_codepipeline.types.pipeline_declaration.PipelineDeclaration",
         *,
+        pipeline: "capo_codepipeline.types.pipeline_declaration.PipelineDeclaration",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         tags: Optional["capo_codepipeline.types.tag_list.TagList"] = None,
     ) -> "capo_codepipeline.types.create_pipeline_output.CreatePipelineOutput":
@@ -586,10 +586,10 @@ class CodePipelineClient:
 
     def delete_custom_action_type(
         self,
+        *,
         category: "capo_codepipeline.types.action_category.ActionCategory",
         provider: "capo_codepipeline.types.action_provider.ActionProvider",
         version: "capo_codepipeline.types.version.Version",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> None:
         """<p>Marks a custom action as deleted. <code>PollForJobs</code> for the custom action fails after the action is marked for deletion. Used for custom actions only.</p> <important> <p>To re-create a custom action after it has been deleted you must use a string in the version field that has never been used before. This string can be an incremented version number, for example. To restore a deleted custom action, use a JSON file that is identical to the deleted action, including the original string in the version field.</p> </important>
@@ -647,8 +647,8 @@ class CodePipelineClient:
 
     def delete_pipeline(
         self,
-        name: "capo_codepipeline.types.pipeline_name.PipelineName",
         *,
+        name: "capo_codepipeline.types.pipeline_name.PipelineName",
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified pipeline.</p>
@@ -702,8 +702,8 @@ class CodePipelineClient:
 
     def delete_webhook(
         self,
-        name: "capo_codepipeline.types.webhook_name.WebhookName",
         *,
+        name: "capo_codepipeline.types.webhook_name.WebhookName",
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.delete_webhook_output.DeleteWebhookOutput":
         """<p>Deletes a previously created webhook by name. Deleting the webhook stops CodePipeline from starting a pipeline every time an external event occurs. The API returns successfully when trying to delete a webhook that is already deleted. If a deleted webhook is re-created by calling PutWebhook with the same name, it will have a different URL.</p>
@@ -818,11 +818,11 @@ class CodePipelineClient:
 
     def disable_stage_transition(
         self,
+        *,
         pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         stage_name: "capo_codepipeline.types.stage_name.StageName",
         transition_type: "capo_codepipeline.types.stage_transition_type.StageTransitionType",
         reason: "capo_codepipeline.types.disabled_reason.DisabledReason",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> None:
         """<p>Prevents artifacts in a pipeline from transitioning to the next stage in the pipeline.</p>
@@ -883,10 +883,10 @@ class CodePipelineClient:
 
     def enable_stage_transition(
         self,
+        *,
         pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         stage_name: "capo_codepipeline.types.stage_name.StageName",
         transition_type: "capo_codepipeline.types.stage_transition_type.StageTransitionType",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> None:
         """<p>Enables artifacts in a pipeline to transition to a stage in a pipeline.</p>
@@ -945,11 +945,11 @@ class CodePipelineClient:
 
     def get_action_type(
         self,
+        *,
         category: "capo_codepipeline.types.action_category.ActionCategory",
         owner: "capo_codepipeline.types.action_type_owner.ActionTypeOwner",
         provider: "capo_codepipeline.types.action_provider.ActionProvider",
         version: "capo_codepipeline.types.version.Version",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.get_action_type_output.GetActionTypeOutput":
         """<p>Returns information about an action type created for an external provider, where the action is to be used by customers of the external provider. The action can be created with any supported integration model.</p>
@@ -1011,8 +1011,8 @@ class CodePipelineClient:
 
     def get_job_details(
         self,
-        job_id: "capo_codepipeline.types.job_id.JobId",
         *,
+        job_id: "capo_codepipeline.types.job_id.JobId",
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.get_job_details_output.GetJobDetailsOutput":
         """<p>Returns information about a job. Used for custom actions only.</p> <important> <p>When this API is called, CodePipeline returns temporary credentials for the S3 bucket used to store artifacts for the pipeline, if the action requires access to that S3 bucket for input or output artifacts. This API also returns any secret values defined for the action.</p> </important>
@@ -1078,8 +1078,8 @@ class CodePipelineClient:
 
     def get_pipeline(
         self,
-        name: "capo_codepipeline.types.pipeline_name.PipelineName",
         *,
+        name: "capo_codepipeline.types.pipeline_name.PipelineName",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         version: Optional[
             "capo_codepipeline.types.pipeline_version.PipelineVersion"
@@ -1142,9 +1142,9 @@ class CodePipelineClient:
 
     def get_pipeline_execution(
         self,
+        *,
         pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         pipeline_execution_id: "capo_codepipeline.types.pipeline_execution_id.PipelineExecutionId",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.get_pipeline_execution_output.GetPipelineExecutionOutput":
         """<p>Returns information about an execution of a pipeline, including details about artifacts, the pipeline execution ID, and the name, version, and status of the pipeline.</p>
@@ -1203,8 +1203,8 @@ class CodePipelineClient:
 
     def get_pipeline_state(
         self,
-        name: "capo_codepipeline.types.pipeline_name.PipelineName",
         *,
+        name: "capo_codepipeline.types.pipeline_name.PipelineName",
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.get_pipeline_state_output.GetPipelineStateOutput":
         """<p>Returns information about the state of a pipeline, including the stages and actions.</p> <note> <p>Values returned in the <code>revisionId</code> and <code>revisionUrl</code> fields indicate the source revision information, such as the commit ID, for the current state.</p> </note>
@@ -1260,9 +1260,9 @@ class CodePipelineClient:
 
     def get_third_party_job_details(
         self,
+        *,
         job_id: "capo_codepipeline.types.third_party_job_id.ThirdPartyJobId",
         client_token: "capo_codepipeline.types.client_token.ClientToken",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.get_third_party_job_details_output.GetThirdPartyJobDetailsOutput":
         """<p>Requests the details of a job for a third party action. Used for partner actions only.</p> <important> <p>When this API is called, CodePipeline returns temporary credentials for the S3 bucket used to store artifacts for the pipeline, if the action requires access to that S3 bucket for input or output artifacts. This API also returns any secret values defined for the action.</p> </important>
@@ -1332,8 +1332,8 @@ class CodePipelineClient:
 
     def list_action_executions(
         self,
-        pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         *,
+        pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         filter: Optional[
             "capo_codepipeline.types.action_execution_filter.ActionExecutionFilter"
@@ -1405,8 +1405,8 @@ class CodePipelineClient:
 
     def iter_list_action_executions(
         self,
-        pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         *,
+        pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         filter: Optional[
             "capo_codepipeline.types.action_execution_filter.ActionExecutionFilter"
@@ -1417,8 +1417,8 @@ class CodePipelineClient:
         _token = next_token
         while True:
             _response = self.list_action_executions(
-                pipeline_name=pipeline_name,
                 config_overrides=config_overrides,
+                pipeline_name=pipeline_name,
                 filter=filter,
                 max_results=max_results,
                 next_token=_token,
@@ -1530,8 +1530,8 @@ class CodePipelineClient:
 
     def list_deploy_action_execution_targets(
         self,
-        action_execution_id: "capo_codepipeline.types.action_execution_id.ActionExecutionId",
         *,
+        action_execution_id: "capo_codepipeline.types.action_execution_id.ActionExecutionId",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         pipeline_name: Optional[
             "capo_codepipeline.types.pipeline_name.PipelineName"
@@ -1609,8 +1609,8 @@ class CodePipelineClient:
 
     def iter_list_deploy_action_execution_targets(
         self,
-        action_execution_id: "capo_codepipeline.types.action_execution_id.ActionExecutionId",
         *,
+        action_execution_id: "capo_codepipeline.types.action_execution_id.ActionExecutionId",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         pipeline_name: Optional[
             "capo_codepipeline.types.pipeline_name.PipelineName"
@@ -1624,9 +1624,9 @@ class CodePipelineClient:
         _token = next_token
         while True:
             _response = self.list_deploy_action_execution_targets(
-                action_execution_id=action_execution_id,
                 config_overrides=config_overrides,
                 pipeline_name=pipeline_name,
+                action_execution_id=action_execution_id,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -1641,8 +1641,8 @@ class CodePipelineClient:
 
     def list_pipeline_executions(
         self,
-        pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         *,
+        pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         max_results: Optional["capo_codepipeline.types.max_results.MaxResults"] = None,
         filter: Optional[
@@ -1713,8 +1713,8 @@ class CodePipelineClient:
 
     def iter_list_pipeline_executions(
         self,
-        pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         *,
+        pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         max_results: Optional["capo_codepipeline.types.max_results.MaxResults"] = None,
         filter: Optional[
@@ -1725,8 +1725,8 @@ class CodePipelineClient:
         _token = next_token
         while True:
             _response = self.list_pipeline_executions(
-                pipeline_name=pipeline_name,
                 config_overrides=config_overrides,
+                pipeline_name=pipeline_name,
                 max_results=max_results,
                 filter=filter,
                 next_token=_token,
@@ -1828,8 +1828,8 @@ class CodePipelineClient:
 
     def list_rule_executions(
         self,
-        pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         *,
+        pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         filter: Optional[
             "capo_codepipeline.types.rule_execution_filter.RuleExecutionFilter"
@@ -1901,8 +1901,8 @@ class CodePipelineClient:
 
     def iter_list_rule_executions(
         self,
-        pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         *,
+        pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         filter: Optional[
             "capo_codepipeline.types.rule_execution_filter.RuleExecutionFilter"
@@ -1913,8 +1913,8 @@ class CodePipelineClient:
         _token = next_token
         while True:
             _response = self.list_rule_executions(
-                pipeline_name=pipeline_name,
                 config_overrides=config_overrides,
+                pipeline_name=pipeline_name,
                 filter=filter,
                 max_results=max_results,
                 next_token=_token,
@@ -1994,8 +1994,8 @@ class CodePipelineClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_codepipeline.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_codepipeline.types.resource_arn.ResourceArn",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         next_token: Optional["capo_codepipeline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_codepipeline.types.max_results.MaxResults"] = None,
@@ -2061,8 +2061,8 @@ class CodePipelineClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_codepipeline.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_codepipeline.types.resource_arn.ResourceArn",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         next_token: Optional["capo_codepipeline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_codepipeline.types.max_results.MaxResults"] = None,
@@ -2070,8 +2070,8 @@ class CodePipelineClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2168,11 +2168,11 @@ class CodePipelineClient:
 
     def override_stage_condition(
         self,
+        *,
         pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         stage_name: "capo_codepipeline.types.stage_name.StageName",
         pipeline_execution_id: "capo_codepipeline.types.pipeline_execution_id.PipelineExecutionId",
         condition_type: "capo_codepipeline.types.condition_type.ConditionType",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> None:
         """<p>Used to override a stage condition. For more information about conditions, see <a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-conditions.html">Stage conditions</a> and <a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works-conditions.html">How do stage conditions work?</a>.</p>
@@ -2237,8 +2237,8 @@ class CodePipelineClient:
 
     def poll_for_jobs(
         self,
-        action_type_id: "capo_codepipeline.types.action_type_id.ActionTypeId",
         *,
+        action_type_id: "capo_codepipeline.types.action_type_id.ActionTypeId",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         max_batch_size: Optional[
             "capo_codepipeline.types.max_batch_size.MaxBatchSize"
@@ -2314,8 +2314,8 @@ class CodePipelineClient:
 
     def poll_for_third_party_jobs(
         self,
-        action_type_id: "capo_codepipeline.types.action_type_id.ActionTypeId",
         *,
+        action_type_id: "capo_codepipeline.types.action_type_id.ActionTypeId",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         max_batch_size: Optional[
             "capo_codepipeline.types.max_batch_size.MaxBatchSize"
@@ -2377,11 +2377,11 @@ class CodePipelineClient:
 
     def put_action_revision(
         self,
+        *,
         pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         stage_name: "capo_codepipeline.types.stage_name.StageName",
         action_name: "capo_codepipeline.types.action_name.ActionName",
         action_revision: "capo_codepipeline.types.action_revision.ActionRevision",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.put_action_revision_output.PutActionRevisionOutput":
         """<p>Provides information to CodePipeline about new revisions to a source.</p>
@@ -2446,12 +2446,12 @@ class CodePipelineClient:
 
     def put_approval_result(
         self,
+        *,
         pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         stage_name: "capo_codepipeline.types.stage_name.StageName",
         action_name: "capo_codepipeline.types.action_name.ActionName",
         result: "capo_codepipeline.types.approval_result.ApprovalResult",
         token: "capo_codepipeline.types.approval_token.ApprovalToken",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.put_approval_result_output.PutApprovalResultOutput":
         """<p>Provides the response to a manual approval request to CodePipeline. Valid responses include Approved and Rejected.</p>
@@ -2519,9 +2519,9 @@ class CodePipelineClient:
 
     def put_job_failure_result(
         self,
+        *,
         job_id: "capo_codepipeline.types.job_id.JobId",
         failure_details: "capo_codepipeline.types.failure_details.FailureDetails",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> None:
         """<p>Represents the failure of a job as returned to the pipeline by a job worker. Used for custom actions only.</p>
@@ -2578,8 +2578,8 @@ class CodePipelineClient:
 
     def put_job_success_result(
         self,
-        job_id: "capo_codepipeline.types.job_id.JobId",
         *,
+        job_id: "capo_codepipeline.types.job_id.JobId",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         current_revision: Optional[
             "capo_codepipeline.types.current_revision.CurrentRevision"
@@ -2659,10 +2659,10 @@ class CodePipelineClient:
 
     def put_third_party_job_failure_result(
         self,
+        *,
         job_id: "capo_codepipeline.types.third_party_job_id.ThirdPartyJobId",
         client_token: "capo_codepipeline.types.client_token.ClientToken",
         failure_details: "capo_codepipeline.types.failure_details.FailureDetails",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> None:
         """<p>Represents the failure of a third party job as returned to the pipeline by a job worker. Used for partner actions only.</p>
@@ -2722,9 +2722,9 @@ class CodePipelineClient:
 
     def put_third_party_job_success_result(
         self,
+        *,
         job_id: "capo_codepipeline.types.third_party_job_id.ThirdPartyJobId",
         client_token: "capo_codepipeline.types.client_token.ClientToken",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
         current_revision: Optional[
             "capo_codepipeline.types.current_revision.CurrentRevision"
@@ -2800,8 +2800,8 @@ class CodePipelineClient:
 
     def put_webhook(
         self,
-        webhook: "capo_codepipeline.types.webhook_definition.WebhookDefinition",
         *,
+        webhook: "capo_codepipeline.types.webhook_definition.WebhookDefinition",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         tags: Optional["capo_codepipeline.types.tag_list.TagList"] = None,
     ) -> "capo_codepipeline.types.put_webhook_output.PutWebhookOutput":
@@ -2926,11 +2926,11 @@ class CodePipelineClient:
 
     def retry_stage_execution(
         self,
+        *,
         pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         stage_name: "capo_codepipeline.types.stage_name.StageName",
         pipeline_execution_id: "capo_codepipeline.types.pipeline_execution_id.PipelineExecutionId",
         retry_mode: "capo_codepipeline.types.stage_retry_mode.StageRetryMode",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> (
         "capo_codepipeline.types.retry_stage_execution_output.RetryStageExecutionOutput"
@@ -2999,10 +2999,10 @@ class CodePipelineClient:
 
     def rollback_stage(
         self,
+        *,
         pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         stage_name: "capo_codepipeline.types.stage_name.StageName",
         target_pipeline_execution_id: "capo_codepipeline.types.pipeline_execution_id.PipelineExecutionId",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.rollback_stage_output.RollbackStageOutput":
         """<p>Rolls back a stage execution.</p>
@@ -3067,8 +3067,8 @@ class CodePipelineClient:
 
     def start_pipeline_execution(
         self,
-        name: "capo_codepipeline.types.pipeline_name.PipelineName",
         *,
+        name: "capo_codepipeline.types.pipeline_name.PipelineName",
         config_overrides: Optional[CodePipelineClientConfig] = None,
         variables: Optional[
             "capo_codepipeline.types.pipeline_variable_list.PipelineVariableList"
@@ -3145,9 +3145,9 @@ class CodePipelineClient:
 
     def stop_pipeline_execution(
         self,
+        *,
         pipeline_name: "capo_codepipeline.types.pipeline_name.PipelineName",
         pipeline_execution_id: "capo_codepipeline.types.pipeline_execution_id.PipelineExecutionId",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
         abandon: Optional["capo_codepipeline.types.boolean.Boolean"] = None,
         reason: Optional[
@@ -3218,9 +3218,9 @@ class CodePipelineClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_codepipeline.types.resource_arn.ResourceArn",
         tags: "capo_codepipeline.types.tag_list.TagList",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.tag_resource_output.TagResourceOutput":
         """<p>Adds to or modifies the tags of the given resource. Tags are metadata that can be used to manage a resource. </p>
@@ -3282,9 +3282,9 @@ class CodePipelineClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_codepipeline.types.resource_arn.ResourceArn",
         tag_keys: "capo_codepipeline.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes tags from an Amazon Web Services resource.</p>
@@ -3345,8 +3345,8 @@ class CodePipelineClient:
 
     def update_action_type(
         self,
-        action_type: "capo_codepipeline.types.action_type_declaration.ActionTypeDeclaration",
         *,
+        action_type: "capo_codepipeline.types.action_type_declaration.ActionTypeDeclaration",
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> None:
         """<p>Updates an action type that was created with any supported integration model, where the action type is to be used by customers of the action type provider. Use a JSON file with the action definition and <code>UpdateActionType</code> to provide the full structure.</p>
@@ -3401,8 +3401,8 @@ class CodePipelineClient:
 
     def update_pipeline(
         self,
-        pipeline: "capo_codepipeline.types.pipeline_declaration.PipelineDeclaration",
         *,
+        pipeline: "capo_codepipeline.types.pipeline_declaration.PipelineDeclaration",
         config_overrides: Optional[CodePipelineClientConfig] = None,
     ) -> "capo_codepipeline.types.update_pipeline_output.UpdatePipelineOutput":
         """<p>Updates a specified pipeline with edits or changes to its structure. Use a JSON file with the pipeline structure and <code>UpdatePipeline</code> to provide the full structure of the pipeline. Updating the pipeline increases the version number of the pipeline by 1.</p>

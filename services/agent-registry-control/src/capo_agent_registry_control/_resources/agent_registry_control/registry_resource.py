@@ -63,8 +63,8 @@ class RegistryResource:
 
     def create(
         self,
-        name: "capo_agent_registry_control.types.registry_name.RegistryName",
         *,
+        name: "capo_agent_registry_control.types.registry_name.RegistryName",
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
         description: Optional[
             "capo_agent_registry_control.types.description.Description"
@@ -178,8 +178,8 @@ class RegistryResource:
 
     def read(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.get_registry_response.GetRegistryResponse":
         """<p>Gets a registry by identifier (ARN or ID)</p>
@@ -237,8 +237,8 @@ class RegistryResource:
 
     def update(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
         name: Optional[
             "capo_agent_registry_control.types.registry_name.RegistryName"
@@ -355,8 +355,8 @@ class RegistryResource:
 
     def delete(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.delete_registry_response.DeleteRegistryResponse":
         """<p>Deletes a registry. Deletion is asynchronous: the registry transitions to the DELETING status and is removed along with its registry records.</p>
@@ -482,8 +482,8 @@ class AsyncRegistryResource:
 
     async def create(
         self,
-        name: "capo_agent_registry_control.types.registry_name.RegistryName",
         *,
+        name: "capo_agent_registry_control.types.registry_name.RegistryName",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         description: Optional[
             "capo_agent_registry_control.types.description.Description"
@@ -598,8 +598,8 @@ class AsyncRegistryResource:
 
     async def read(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.get_registry_response.GetRegistryResponse":
         """<p>Gets a registry by identifier (ARN or ID)</p>
@@ -658,8 +658,8 @@ class AsyncRegistryResource:
 
     async def update(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         name: Optional[
             "capo_agent_registry_control.types.registry_name.RegistryName"
@@ -777,8 +777,8 @@ class AsyncRegistryResource:
 
     async def delete(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.delete_registry_response.DeleteRegistryResponse":
         """<p>Deletes a registry. Deletion is asynchronous: the registry transitions to the DELETING status and is removed along with its registry records.</p>

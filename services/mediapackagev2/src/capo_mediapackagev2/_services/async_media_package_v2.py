@@ -262,8 +262,8 @@ class AsyncMediaPackageV2Client:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_mediapackagev2.types.tag_arn.TagArn",
         *,
+        resource_arn: "capo_mediapackagev2.types.tag_arn.TagArn",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags assigned to a resource.</p>
@@ -313,9 +313,9 @@ class AsyncMediaPackageV2Client:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_mediapackagev2.types.tag_arn.TagArn",
         tags: "capo_mediapackagev2.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> None:
         """<p>Assigns one of more tags (key-value pairs) to the specified MediaPackage resource.</p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only resources with certain tag values. You can use the TagResource operation with a resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p>
@@ -365,9 +365,9 @@ class AsyncMediaPackageV2Client:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_mediapackagev2.types.tag_arn.TagArn",
         tag_keys: "capo_mediapackagev2.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> None:
         """<p>Removes one or more tags from the specified resource.</p>
@@ -417,8 +417,8 @@ class AsyncMediaPackageV2Client:
 
     async def create_channel_group(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         client_token: Optional[
             "capo_mediapackagev2.types.idempotency_token.IdempotencyToken"
@@ -491,8 +491,8 @@ class AsyncMediaPackageV2Client:
 
     async def get_channel_group(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.get_channel_group_response.GetChannelGroupResponse":
         """<p>Retrieves the specified channel group that's configured in AWS Elemental MediaPackage.</p>
@@ -546,8 +546,8 @@ class AsyncMediaPackageV2Client:
 
     async def update_channel_group(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         e_tag: Optional["capo_mediapackagev2.types.entity_tag.EntityTag"] = None,
         description: Optional[
@@ -612,8 +612,8 @@ class AsyncMediaPackageV2Client:
 
     async def delete_channel_group(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.delete_channel_group_response.DeleteChannelGroupResponse":
         """<p>Delete a channel group. You must delete the channel group's channels and origin endpoints before you can delete the channel group. If you delete a channel group, you'll lose access to the egress domain and will have to create a new channel group to replace it.</p>
@@ -751,9 +751,9 @@ class AsyncMediaPackageV2Client:
 
     async def create_channel(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         client_token: Optional[
             "capo_mediapackagev2.types.idempotency_token.IdempotencyToken"
@@ -859,9 +859,9 @@ class AsyncMediaPackageV2Client:
 
     async def get_channel(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.get_channel_response.GetChannelResponse":
         """<p>Retrieves the specified channel that's configured in AWS Elemental MediaPackage.</p>
@@ -920,9 +920,9 @@ class AsyncMediaPackageV2Client:
 
     async def update_channel(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         e_tag: Optional["capo_mediapackagev2.types.entity_tag.EntityTag"] = None,
         description: Optional[
@@ -1010,9 +1010,9 @@ class AsyncMediaPackageV2Client:
 
     async def delete_channel(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.delete_channel_response.DeleteChannelResponse":
         """<p>Delete a channel to stop AWS Elemental MediaPackage from receiving further content. You must delete the channel's origin endpoints before you can delete the channel.</p>
@@ -1068,8 +1068,8 @@ class AsyncMediaPackageV2Client:
 
     async def list_channels(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         max_results: Optional[
             "capo_mediapackagev2.types.list_resource_max_results.ListResourceMaxResults"
@@ -1133,8 +1133,8 @@ class AsyncMediaPackageV2Client:
 
     async def iter_list_channels(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         max_results: Optional[
             "capo_mediapackagev2.types.list_resource_max_results.ListResourceMaxResults"
@@ -1144,8 +1144,8 @@ class AsyncMediaPackageV2Client:
         _token = next_token
         while True:
             _response = await self.list_channels(
-                channel_group_name=channel_group_name,
                 config_overrides=config_overrides,
+                channel_group_name=channel_group_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1159,9 +1159,9 @@ class AsyncMediaPackageV2Client:
 
     async def reset_channel_state(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.reset_channel_state_response.ResetChannelStateResponse":
         """<p>Resetting the channel can help to clear errors from misconfigurations in the encoder. A reset refreshes the ingest stream and removes previous content. </p> <p> Be sure to stop the encoder before you reset the channel, and wait at least 30 seconds before you restart the encoder. </p>
@@ -1218,10 +1218,10 @@ class AsyncMediaPackageV2Client:
 
     async def put_channel_policy(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         policy: "capo_mediapackagev2.types.policy_text.PolicyText",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> (
         "capo_mediapackagev2.types.put_channel_policy_response.PutChannelPolicyResponse"
@@ -1282,9 +1282,9 @@ class AsyncMediaPackageV2Client:
 
     async def get_channel_policy(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> (
         "capo_mediapackagev2.types.get_channel_policy_response.GetChannelPolicyResponse"
@@ -1342,9 +1342,9 @@ class AsyncMediaPackageV2Client:
 
     async def delete_channel_policy(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.delete_channel_policy_response.DeleteChannelPolicyResponse":
         """<p>Delete a channel policy.</p>
@@ -1400,11 +1400,11 @@ class AsyncMediaPackageV2Client:
 
     async def create_origin_endpoint(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         container_type: "capo_mediapackagev2.types.container_type.ContainerType",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         segment: Optional["capo_mediapackagev2.types.segment.Segment"] = None,
         client_token: Optional[
@@ -1541,10 +1541,10 @@ class AsyncMediaPackageV2Client:
 
     async def get_origin_endpoint(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.get_origin_endpoint_response.GetOriginEndpointResponse":
         """<p>Retrieves the specified origin endpoint that's configured in AWS Elemental MediaPackage to obtain its playback URL and to view the packaging settings that it's currently using.</p>
@@ -1605,11 +1605,11 @@ class AsyncMediaPackageV2Client:
 
     async def update_origin_endpoint(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         container_type: "capo_mediapackagev2.types.container_type.ContainerType",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         segment: Optional["capo_mediapackagev2.types.segment.Segment"] = None,
         description: Optional[
@@ -1736,10 +1736,10 @@ class AsyncMediaPackageV2Client:
 
     async def delete_origin_endpoint(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.delete_origin_endpoint_response.DeleteOriginEndpointResponse":
         """<p>Origin endpoints can serve content until they're deleted. Delete the endpoint if it should no longer respond to playback requests. You must delete all endpoints from a channel before you can delete the channel.</p>
@@ -1796,9 +1796,9 @@ class AsyncMediaPackageV2Client:
 
     async def list_origin_endpoints(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         max_results: Optional[
             "capo_mediapackagev2.types.list_resource_max_results.ListResourceMaxResults"
@@ -1864,9 +1864,9 @@ class AsyncMediaPackageV2Client:
 
     async def iter_list_origin_endpoints(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         max_results: Optional[
             "capo_mediapackagev2.types.list_resource_max_results.ListResourceMaxResults"
@@ -1876,9 +1876,9 @@ class AsyncMediaPackageV2Client:
         _token = next_token
         while True:
             _response = await self.list_origin_endpoints(
+                config_overrides=config_overrides,
                 channel_group_name=channel_group_name,
                 channel_name=channel_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1892,10 +1892,10 @@ class AsyncMediaPackageV2Client:
 
     async def reset_origin_endpoint_state(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.reset_origin_endpoint_state_response.ResetOriginEndpointStateResponse":
         """<p>Resetting the origin endpoint can help to resolve unexpected behavior and other content packaging issues. It also helps to preserve special events when you don't want the previous content to be available for viewing. A reset clears out all previous content from the origin endpoint.</p> <p>MediaPackage might return old content from this endpoint in the first 30 seconds after the endpoint reset. For best results, when possible, wait 30 seconds from endpoint reset to send playback requests to this endpoint. </p>
@@ -1954,11 +1954,11 @@ class AsyncMediaPackageV2Client:
 
     async def put_origin_endpoint_policy(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         policy: "capo_mediapackagev2.types.policy_text.PolicyText",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         cdn_auth_configuration: Optional[
             "capo_mediapackagev2.types.cdn_auth_configuration.CdnAuthConfiguration"
@@ -2025,10 +2025,10 @@ class AsyncMediaPackageV2Client:
 
     async def get_origin_endpoint_policy(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.get_origin_endpoint_policy_response.GetOriginEndpointPolicyResponse":
         """<p>Retrieves the specified origin endpoint policy that's configured in AWS Elemental MediaPackage.</p>
@@ -2086,10 +2086,10 @@ class AsyncMediaPackageV2Client:
 
     async def delete_origin_endpoint_policy(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.delete_origin_endpoint_policy_response.DeleteOriginEndpointPolicyResponse":
         """<p>Delete an origin endpoint policy.</p>
@@ -2147,13 +2147,13 @@ class AsyncMediaPackageV2Client:
 
     async def create_harvest_job(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         harvested_manifests: "capo_mediapackagev2.types.harvested_manifests.HarvestedManifests",
         schedule_configuration: "capo_mediapackagev2.types.harvester_schedule_configuration.HarvesterScheduleConfiguration",
         destination: "capo_mediapackagev2.types.destination.Destination",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         description: Optional[
             "capo_mediapackagev2.types.resource_description.ResourceDescription"
@@ -2244,11 +2244,11 @@ class AsyncMediaPackageV2Client:
 
     async def get_harvest_job(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         harvest_job_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.get_harvest_job_response.GetHarvestJobResponse":
         """<p>Retrieves the details of a specific harvest job.</p>
@@ -2308,11 +2308,11 @@ class AsyncMediaPackageV2Client:
 
     async def wait_until_harvest_job_finished(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         harvest_job_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -2321,13 +2321,13 @@ class AsyncMediaPackageV2Client:
         """Wait for harvest_job_finished.
 
         Args:
+            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
+            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
             channel_group_name (str): <p>The name of the channel group containing the channel associated with the harvest job.</p>
             channel_name (str): <p>The name of the channel associated with the harvest job.</p>
             origin_endpoint_name (str): <p>The name of the origin endpoint associated with the harvest job.</p>
             harvest_job_name (str): <p>The name of the harvest job to retrieve.</p>
-            max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
-            min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
-            max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
         """
         start = time.monotonic()
         attempt = 0
@@ -2336,11 +2336,11 @@ class AsyncMediaPackageV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_harvest_job(  # noqa: F841
+                    config_overrides=config_overrides,
                     channel_group_name=channel_group_name,
                     channel_name=channel_name,
                     origin_endpoint_name=origin_endpoint_name,
                     harvest_job_name=harvest_job_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2382,11 +2382,11 @@ class AsyncMediaPackageV2Client:
 
     async def cancel_harvest_job(
         self,
+        *,
         channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         harvest_job_name: "capo_mediapackagev2.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         e_tag: Optional["capo_mediapackagev2.types.entity_tag.EntityTag"] = None,
     ) -> (
@@ -2453,8 +2453,8 @@ class AsyncMediaPackageV2Client:
 
     async def list_harvest_jobs(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         channel_name: Optional[
             "capo_mediapackagev2.types.resource_name.ResourceName"
@@ -2548,8 +2548,8 @@ class AsyncMediaPackageV2Client:
 
     async def iter_list_harvest_jobs(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         channel_name: Optional[
             "capo_mediapackagev2.types.resource_name.ResourceName"
@@ -2568,8 +2568,8 @@ class AsyncMediaPackageV2Client:
         _token = next_token
         while True:
             _response = await self.list_harvest_jobs(
-                channel_group_name=channel_group_name,
                 config_overrides=config_overrides,
+                channel_group_name=channel_group_name,
                 channel_name=channel_name,
                 origin_endpoint_name=origin_endpoint_name,
                 status=status,

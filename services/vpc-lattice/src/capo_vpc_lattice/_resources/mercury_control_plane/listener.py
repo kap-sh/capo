@@ -53,11 +53,11 @@ class Listener:
 
     def create(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         name: "capo_vpc_lattice.types.listener_name.ListenerName",
         protocol: "capo_vpc_lattice.types.listener_protocol.ListenerProtocol",
         default_action: "capo_vpc_lattice.types.rule_action.RuleAction",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         port: Optional["capo_vpc_lattice.types.port.Port"] = None,
         client_token: Optional[
@@ -128,9 +128,9 @@ class Listener:
 
     def read(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_listener_response.GetListenerResponse":
         """<p>Retrieves information about the specified listener for the specified service.</p>
@@ -180,10 +180,10 @@ class Listener:
 
     def update(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         default_action: "capo_vpc_lattice.types.rule_action.RuleAction",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.update_listener_response.UpdateListenerResponse":
         """<p>Updates the specified listener for the specified service.</p>
@@ -237,9 +237,9 @@ class Listener:
 
     def delete(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_listener_response.DeleteListenerResponse":
         """<p>Deletes the specified listener.</p>
@@ -290,8 +290,8 @@ class Listener:
 
     def list(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -352,11 +352,11 @@ class AsyncListener:
 
     async def create(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         name: "capo_vpc_lattice.types.listener_name.ListenerName",
         protocol: "capo_vpc_lattice.types.listener_protocol.ListenerProtocol",
         default_action: "capo_vpc_lattice.types.rule_action.RuleAction",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         port: Optional["capo_vpc_lattice.types.port.Port"] = None,
         client_token: Optional[
@@ -428,9 +428,9 @@ class AsyncListener:
 
     async def read(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_listener_response.GetListenerResponse":
         """<p>Retrieves information about the specified listener for the specified service.</p>
@@ -481,10 +481,10 @@ class AsyncListener:
 
     async def update(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         default_action: "capo_vpc_lattice.types.rule_action.RuleAction",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.update_listener_response.UpdateListenerResponse":
         """<p>Updates the specified listener for the specified service.</p>
@@ -539,9 +539,9 @@ class AsyncListener:
 
     async def delete(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_listener_response.DeleteListenerResponse":
         """<p>Deletes the specified listener.</p>
@@ -593,8 +593,8 @@ class AsyncListener:
 
     async def list(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,

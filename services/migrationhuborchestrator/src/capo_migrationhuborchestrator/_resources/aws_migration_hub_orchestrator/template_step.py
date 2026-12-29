@@ -41,10 +41,10 @@ class TemplateStep:
 
     def read(
         self,
+        *,
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
         template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_template_step_response.GetTemplateStepResponse":
         """<p>Get a specific step in a template.</p>
@@ -96,9 +96,9 @@ class TemplateStep:
 
     def list(
         self,
+        *,
         template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         max_results: Optional[
             "capo_migrationhuborchestrator.types.max_results.MaxResults"
@@ -165,10 +165,10 @@ class AsyncTemplateStep:
 
     async def read(
         self,
+        *,
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
         template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_template_step_response.GetTemplateStepResponse":
         """<p>Get a specific step in a template.</p>
@@ -221,9 +221,9 @@ class AsyncTemplateStep:
 
     async def list(
         self,
+        *,
         template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         max_results: Optional[
             "capo_migrationhuborchestrator.types.max_results.MaxResults"

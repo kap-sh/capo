@@ -409,8 +409,8 @@ class AsyncdrsClient:
 
     async def cancel_recovery_plan_execution(
         self,
-        recovery_plan_execution_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_execution_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.cancel_recovery_plan_execution_response.CancelRecoveryPlanExecutionResponse":
         """<p>Cancels an in-progress Recovery Plan execution. Remaining steps are skipped.</p>
@@ -475,8 +475,8 @@ class AsyncdrsClient:
 
     async def create_extended_source_server(
         self,
-        source_server_arn: "capo_drs.types.source_server_arn.SourceServerARN",
         *,
+        source_server_arn: "capo_drs.types.source_server_arn.SourceServerARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,
     ) -> "capo_drs.types.create_extended_source_server_response.CreateExtendedSourceServerResponse":
@@ -558,10 +558,10 @@ class AsyncdrsClient:
 
     async def create_recovery_plan_step(
         self,
+        *,
         recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         step_name: "capo_drs.types.recovery_plan_step_name.RecoveryPlanStepName",
         configuration: "capo_drs.types.recovery_plan_step_configuration.RecoveryPlanStepConfiguration",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         step_order: Optional[
             "capo_drs.types.recovery_plan_step_order.RecoveryPlanStepOrder"
@@ -627,9 +627,9 @@ class AsyncdrsClient:
 
     async def delete_launch_action(
         self,
+        *,
         resource_id: "capo_drs.types.launch_action_resource_id.LaunchActionResourceId",
         action_id: "capo_drs.types.launch_action_id.LaunchActionId",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_launch_action_response.DeleteLaunchActionResponse":
         """<p>Deletes a resource launch action.</p>
@@ -676,8 +676,8 @@ class AsyncdrsClient:
 
     async def delete_recovery_plan(
         self,
-        recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_recovery_plan_response.DeleteRecoveryPlanResponse":
         """<p>Deletes a Recovery Plan. Cannot delete a plan that has an execution in a non-terminal status (<code>CREATED</code>, <code>IN_PROGRESS</code>).</p>
@@ -728,8 +728,8 @@ class AsyncdrsClient:
 
     async def delete_recovery_plan_execution(
         self,
-        recovery_plan_execution_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_execution_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_recovery_plan_execution_response.DeleteRecoveryPlanExecutionResponse":
         """<p>Deletes a Recovery Plan execution record. Must be in a terminal status.</p>
@@ -780,8 +780,8 @@ class AsyncdrsClient:
 
     async def delete_recovery_plan_step(
         self,
-        recovery_plan_step_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_step_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_recovery_plan_step_response.DeleteRecoveryPlanStepResponse":
         """<p>Deletes a step from a Recovery Plan.</p>
@@ -832,8 +832,8 @@ class AsyncdrsClient:
 
     async def get_recovery_plan(
         self,
-        recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.get_recovery_plan_response.GetRecoveryPlanResponse":
         """<p>Gets a Recovery Plan by ARN.</p>
@@ -891,8 +891,8 @@ class AsyncdrsClient:
 
     async def get_recovery_plan_execution(
         self,
-        recovery_plan_execution_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_execution_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.get_recovery_plan_execution_response.GetRecoveryPlanExecutionResponse":
         """<p>Gets the details of a Recovery Plan execution.</p>
@@ -952,8 +952,8 @@ class AsyncdrsClient:
 
     async def get_recovery_plan_execution_step(
         self,
-        recovery_plan_execution_step_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_execution_step_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.get_recovery_plan_execution_step_response.GetRecoveryPlanExecutionStepResponse":
         """<p>Gets the details of a step within a Recovery Plan execution.</p>
@@ -1003,8 +1003,8 @@ class AsyncdrsClient:
 
     async def get_recovery_plan_step(
         self,
-        recovery_plan_step_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_step_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.get_recovery_plan_step_response.GetRecoveryPlanStepResponse":
         """<p>Gets a Recovery Plan step by ARN.</p>
@@ -1095,8 +1095,8 @@ class AsyncdrsClient:
 
     async def list_extensible_source_servers(
         self,
-        staging_account_id: "capo_drs.types.account_id.AccountID",
         *,
+        staging_account_id: "capo_drs.types.account_id.AccountID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         max_results: Optional[
             "capo_drs.types.max_results_replicating_source_servers.MaxResultsReplicatingSourceServers"
@@ -1169,8 +1169,8 @@ class AsyncdrsClient:
 
     async def iter_list_extensible_source_servers(
         self,
-        staging_account_id: "capo_drs.types.account_id.AccountID",
         *,
+        staging_account_id: "capo_drs.types.account_id.AccountID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         max_results: Optional[
             "capo_drs.types.max_results_replicating_source_servers.MaxResultsReplicatingSourceServers"
@@ -1180,8 +1180,8 @@ class AsyncdrsClient:
         _token = next_token
         while True:
             _response = await self.list_extensible_source_servers(
-                staging_account_id=staging_account_id,
                 config_overrides=config_overrides,
+                staging_account_id=staging_account_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1195,8 +1195,8 @@ class AsyncdrsClient:
 
     async def list_launch_actions(
         self,
-        resource_id: "capo_drs.types.launch_action_resource_id.LaunchActionResourceId",
         *,
+        resource_id: "capo_drs.types.launch_action_resource_id.LaunchActionResourceId",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         filters: Optional[
             "capo_drs.types.launch_actions_request_filters.LaunchActionsRequestFilters"
@@ -1258,8 +1258,8 @@ class AsyncdrsClient:
 
     async def iter_list_launch_actions(
         self,
-        resource_id: "capo_drs.types.launch_action_resource_id.LaunchActionResourceId",
         *,
+        resource_id: "capo_drs.types.launch_action_resource_id.LaunchActionResourceId",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         filters: Optional[
             "capo_drs.types.launch_actions_request_filters.LaunchActionsRequestFilters"
@@ -1270,8 +1270,8 @@ class AsyncdrsClient:
         _token = next_token
         while True:
             _response = await self.list_launch_actions(
-                resource_id=resource_id,
                 config_overrides=config_overrides,
+                resource_id=resource_id,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -1378,8 +1378,8 @@ class AsyncdrsClient:
 
     async def list_recovery_plan_execution_steps(
         self,
-        recovery_plan_execution_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_execution_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         filter: Optional[
             "capo_drs.types.list_recovery_plan_execution_steps_filter.ListRecoveryPlanExecutionStepsFilter"
@@ -1443,8 +1443,8 @@ class AsyncdrsClient:
 
     async def iter_list_recovery_plan_execution_steps(
         self,
-        recovery_plan_execution_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_execution_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         filter: Optional[
             "capo_drs.types.list_recovery_plan_execution_steps_filter.ListRecoveryPlanExecutionStepsFilter"
@@ -1455,8 +1455,8 @@ class AsyncdrsClient:
         _token = next_token
         while True:
             _response = await self.list_recovery_plan_execution_steps(
-                recovery_plan_execution_arn=recovery_plan_execution_arn,
                 config_overrides=config_overrides,
+                recovery_plan_execution_arn=recovery_plan_execution_arn,
                 filter=filter,
                 max_results=max_results,
                 next_token=_token,
@@ -1547,8 +1547,8 @@ class AsyncdrsClient:
 
     async def list_recovery_plan_steps(
         self,
-        recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         max_results: Optional["capo_drs.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_drs.types.pagination_token.PaginationToken"] = None,
@@ -1608,8 +1608,8 @@ class AsyncdrsClient:
 
     async def iter_list_recovery_plan_steps(
         self,
-        recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         max_results: Optional["capo_drs.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_drs.types.pagination_token.PaginationToken"] = None,
@@ -1617,8 +1617,8 @@ class AsyncdrsClient:
         _token = next_token
         while True:
             _response = await self.list_recovery_plan_steps(
-                recovery_plan_arn=recovery_plan_arn,
                 config_overrides=config_overrides,
+                recovery_plan_arn=recovery_plan_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1708,8 +1708,8 @@ class AsyncdrsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_drs.types.arn.ARN",
         *,
+        resource_arn: "capo_drs.types.arn.ARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>List all tags for your Elastic Disaster Recovery resources.</p>
@@ -1768,6 +1768,7 @@ class AsyncdrsClient:
 
     async def put_launch_action(
         self,
+        *,
         resource_id: "capo_drs.types.launch_action_resource_id.LaunchActionResourceId",
         action_code: "capo_drs.types.ssm_document_name.SsmDocumentName",
         order: "capo_drs.types.launch_action_order.LaunchActionOrder",
@@ -1778,7 +1779,6 @@ class AsyncdrsClient:
         action_version: "capo_drs.types.launch_action_version.LaunchActionVersion",
         category: "capo_drs.types.launch_action_category.LaunchActionCategory",
         description: "capo_drs.types.launch_action_description.LaunchActionDescription",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         parameters: Optional[
             "capo_drs.types.launch_action_parameters.LaunchActionParameters"
@@ -1844,9 +1844,9 @@ class AsyncdrsClient:
 
     async def reorder_recovery_plan_steps(
         self,
+        *,
         recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         ordered_step_arns: "capo_drs.types.recovery_plan_step_arn_list.RecoveryPlanStepArnList",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.reorder_recovery_plan_steps_response.ReorderRecoveryPlanStepsResponse":
         """<p>Reorders steps in a Recovery Plan. Accepts a complete ordered list of step ARNs.</p>
@@ -1899,8 +1899,8 @@ class AsyncdrsClient:
 
     async def retry_recovery_plan_execution_step(
         self,
-        recovery_plan_execution_step_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_execution_step_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.retry_recovery_plan_execution_step_response.RetryRecoveryPlanExecutionStepResponse":
         """<p>Retries a failed <code>SERVER</code> type execution step.</p>
@@ -1951,9 +1951,9 @@ class AsyncdrsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_drs.types.arn.ARN",
         tags: "capo_drs.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> None:
         """<p>Adds or overwrites only the specified tags for the specified Elastic Disaster Recovery resource or resources. When you specify an existing tag key, the value is overwritten with the new value. Each resource can have a maximum of 50 tags. Each tag consists of a key and optional value.</p>
@@ -2010,9 +2010,9 @@ class AsyncdrsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_drs.types.arn.ARN",
         tag_keys: "capo_drs.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified set of tags from the specified set of Elastic Disaster Recovery resources.</p>
@@ -2069,8 +2069,8 @@ class AsyncdrsClient:
 
     async def update_recovery_plan(
         self,
-        recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         name: Optional["capo_drs.types.recovery_plan_name.RecoveryPlanName"] = None,
         description: Optional[
@@ -2137,8 +2137,8 @@ class AsyncdrsClient:
 
     async def update_recovery_plan_execution_step(
         self,
-        recovery_plan_execution_step_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_execution_step_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         status: Optional[
             "capo_drs.types.recovery_plan_execution_step_status.RecoveryPlanExecutionStepStatus"
@@ -2207,8 +2207,8 @@ class AsyncdrsClient:
 
     async def update_recovery_plan_step(
         self,
-        recovery_plan_step_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         *,
+        recovery_plan_step_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         step_name: Optional[
             "capo_drs.types.recovery_plan_step_name.RecoveryPlanStepName"
@@ -2269,8 +2269,8 @@ class AsyncdrsClient:
 
     async def delete_job(
         self,
-        job_id: "capo_drs.types.job_id.JobID",
         *,
+        job_id: "capo_drs.types.job_id.JobID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_job_response.DeleteJobResponse":
         """<p>Deletes a single Job by ID.</p>
@@ -2414,8 +2414,8 @@ class AsyncdrsClient:
 
     async def describe_job_log_items(
         self,
-        job_id: "capo_drs.types.job_id.JobID",
         *,
+        job_id: "capo_drs.types.job_id.JobID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         max_results: Optional[
             "capo_drs.types.strictly_positive_integer.StrictlyPositiveInteger"
@@ -2473,8 +2473,8 @@ class AsyncdrsClient:
 
     async def iter_describe_job_log_items(
         self,
-        job_id: "capo_drs.types.job_id.JobID",
         *,
+        job_id: "capo_drs.types.job_id.JobID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         max_results: Optional[
             "capo_drs.types.strictly_positive_integer.StrictlyPositiveInteger"
@@ -2484,8 +2484,8 @@ class AsyncdrsClient:
         _token = next_token
         while True:
             _response = await self.describe_job_log_items(
-                job_id=job_id,
                 config_overrides=config_overrides,
+                job_id=job_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2615,8 +2615,8 @@ class AsyncdrsClient:
 
     async def update_launch_configuration_template(
         self,
-        launch_configuration_template_id: "capo_drs.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_drs.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         launch_disposition: Optional[
             "capo_drs.types.launch_disposition.LaunchDisposition"
@@ -2720,8 +2720,8 @@ class AsyncdrsClient:
 
     async def delete_launch_configuration_template(
         self,
-        launch_configuration_template_id: "capo_drs.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_drs.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_launch_configuration_template_response.DeleteLaunchConfigurationTemplateResponse":
         """<p>Deletes a single Launch Configuration Template by ID.</p>
@@ -2969,8 +2969,8 @@ class AsyncdrsClient:
 
     async def delete_recovery_instance(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> None:
         """<p>Deletes a single Recovery Instance by ID. This deletes the Recovery Instance resource from Elastic Disaster Recovery. The Recovery Instance must be disconnected first in order to delete it.</p>
@@ -3017,8 +3017,8 @@ class AsyncdrsClient:
 
     async def disconnect_recovery_instance(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> None:
         """<p>Disconnect a Recovery Instance from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Recovery Instance will be terminated / deleted within 90 minutes. If the agent on the Recovery Instance has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the Recovery Instance will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.</p>
@@ -3066,8 +3066,8 @@ class AsyncdrsClient:
 
     async def get_failback_replication_configuration(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.get_failback_replication_configuration_response.GetFailbackReplicationConfigurationResponse":
         """<p>Lists all Failback ReplicationConfigurations, filtered by Recovery Instance ID.</p>
@@ -3115,8 +3115,8 @@ class AsyncdrsClient:
 
     async def reverse_replication(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.reverse_replication_response.ReverseReplicationResponse":
         """<p>Start replication to origin / target region - applies only to protected instances that originated in EC2. For recovery instances on target region - starts replication back to origin region. For failback instances on origin region - starts replication to target region to re-protect them. </p>
@@ -3167,8 +3167,8 @@ class AsyncdrsClient:
 
     async def stop_failback(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> None:
         """<p>Stops the failback process for a specified Recovery Instance. This changes the Failback State of the Recovery Instance back to FAILBACK_NOT_STARTED.</p>
@@ -3214,8 +3214,8 @@ class AsyncdrsClient:
 
     async def update_failback_replication_configuration(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         name: Optional["capo_drs.types.bounded_string.BoundedString"] = None,
         bandwidth_throttling: Optional[
@@ -3282,8 +3282,8 @@ class AsyncdrsClient:
 
     async def start_failback_launch(
         self,
-        recovery_instance_i_ds: "capo_drs.types.start_failback_request_recovery_instance_i_ds.StartFailbackRequestRecoveryInstanceIDs",
         *,
+        recovery_instance_i_ds: "capo_drs.types.start_failback_request_recovery_instance_i_ds.StartFailbackRequestRecoveryInstanceIDs",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,
     ) -> "capo_drs.types.start_failback_launch_response.StartFailbackLaunchResponse":
@@ -3358,8 +3358,8 @@ class AsyncdrsClient:
 
     async def terminate_recovery_instances(
         self,
-        recovery_instance_i_ds: "capo_drs.types.recovery_instances_for_termination_request.RecoveryInstancesForTerminationRequest",
         *,
+        recovery_instance_i_ds: "capo_drs.types.recovery_instances_for_termination_request.RecoveryInstancesForTerminationRequest",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.terminate_recovery_instances_response.TerminateRecoveryInstancesResponse":
         """<p>Initiates a Job for terminating the EC2 resources associated with the specified Recovery Instances, and then will delete the Recovery Instances from the Elastic Disaster Recovery service.</p>
@@ -3422,8 +3422,8 @@ class AsyncdrsClient:
 
     async def create_recovery_plan(
         self,
-        name: "capo_drs.types.recovery_plan_name.RecoveryPlanName",
         *,
+        name: "capo_drs.types.recovery_plan_name.RecoveryPlanName",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         description: Optional[
             "capo_drs.types.recovery_plan_description.RecoveryPlanDescription"
@@ -3508,9 +3508,9 @@ class AsyncdrsClient:
 
     async def start_recovery_plan_execution(
         self,
+        *,
         recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         mode: "capo_drs.types.recovery_plan_execution_mode.RecoveryPlanExecutionMode",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         client_token: Optional[
             "capo_drs.types.client_idempotency_token.ClientIdempotencyToken"
@@ -3608,13 +3608,13 @@ class AsyncdrsClient:
 
     async def create_replication_configuration_template(
         self,
+        *,
         staging_area_subnet_id: "capo_drs.types.subnet_id.SubnetID",
         replication_servers_security_groups_i_ds: "capo_drs.types.replication_servers_security_groups_i_ds.ReplicationServersSecurityGroupsIDs",
         ebs_encryption: "capo_drs.types.replication_configuration_ebs_encryption.ReplicationConfigurationEbsEncryption",
         bandwidth_throttling: "capo_drs.types.positive_integer.PositiveInteger",
         staging_area_tags: "capo_drs.types.tags_map.TagsMap",
         pit_policy: "capo_drs.types.pit_policy.PITPolicy",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         associate_default_security_group: Optional[bool] = None,
         replication_server_instance_type: Optional[
@@ -3751,8 +3751,8 @@ class AsyncdrsClient:
 
     async def update_replication_configuration_template(
         self,
-        replication_configuration_template_id: "capo_drs.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         *,
+        replication_configuration_template_id: "capo_drs.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         arn: Optional["capo_drs.types.arn.ARN"] = None,
         staging_area_subnet_id: Optional["capo_drs.types.subnet_id.SubnetID"] = None,
@@ -3911,8 +3911,8 @@ class AsyncdrsClient:
 
     async def delete_replication_configuration_template(
         self,
-        replication_configuration_template_id: "capo_drs.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         *,
+        replication_configuration_template_id: "capo_drs.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_replication_configuration_template_response.DeleteReplicationConfigurationTemplateResponse":
         """<p>Deletes a single Replication Configuration Template by ID</p>
@@ -4066,10 +4066,10 @@ class AsyncdrsClient:
 
     async def create_source_network(
         self,
+        *,
         vpc_id: "capo_drs.types.vpc_id.VpcID",
         origin_account_id: "capo_drs.types.account_id.AccountID",
         origin_region: "capo_drs.types.aws_region.AwsRegion",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,
     ) -> "capo_drs.types.create_source_network_response.CreateSourceNetworkResponse":
@@ -4136,8 +4136,8 @@ class AsyncdrsClient:
 
     async def delete_source_network(
         self,
-        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         *,
+        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_source_network_response.DeleteSourceNetworkResponse":
         """<p>Delete Source Network resource.</p>
@@ -4285,9 +4285,9 @@ class AsyncdrsClient:
 
     async def associate_source_network_stack(
         self,
+        *,
         source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         cfn_stack_name: "capo_drs.types.cfn_stack_name.CfnStackName",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.associate_source_network_stack_response.AssociateSourceNetworkStackResponse":
         """<p>Associate a Source Network to an existing CloudFormation Stack and modify launch templates to use this network. Can be used for reverting to previously deployed CloudFormation stacks.</p>
@@ -4367,8 +4367,8 @@ class AsyncdrsClient:
 
     async def export_source_network_cfn_template(
         self,
-        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         *,
+        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.export_source_network_cfn_template_response.ExportSourceNetworkCfnTemplateResponse":
         """<p>Export the Source Network CloudFormation template to an S3 bucket.</p>
@@ -4418,8 +4418,8 @@ class AsyncdrsClient:
 
     async def start_source_network_replication(
         self,
-        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         *,
+        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.start_source_network_replication_response.StartSourceNetworkReplicationResponse":
         """<p>Starts replication for a Source Network. This action would make the Source Network protected.</p>
@@ -4480,8 +4480,8 @@ class AsyncdrsClient:
 
     async def stop_source_network_replication(
         self,
-        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         *,
+        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.stop_source_network_replication_response.StopSourceNetworkReplicationResponse":
         """<p>Stops replication for a Source Network. This action would make the Source Network unprotected.</p>
@@ -4543,8 +4543,8 @@ class AsyncdrsClient:
 
     async def start_source_network_recovery(
         self,
-        source_networks: "capo_drs.types.start_source_network_recovery_request_network_entries.StartSourceNetworkRecoveryRequestNetworkEntries",
         *,
+        source_networks: "capo_drs.types.start_source_network_recovery_request_network_entries.StartSourceNetworkRecoveryRequestNetworkEntries",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         deploy_as_new: Optional[bool] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,
@@ -4629,8 +4629,8 @@ class AsyncdrsClient:
 
     async def delete_source_server(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_source_server_response.DeleteSourceServerResponse":
         """<p>Deletes a single Source Server by ID. The Source Server must be disconnected first.</p>
@@ -4780,8 +4780,8 @@ class AsyncdrsClient:
 
     async def describe_recovery_snapshots(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         filters: Optional[
             "capo_drs.types.describe_recovery_snapshots_request_filters.DescribeRecoverySnapshotsRequestFilters"
@@ -4852,8 +4852,8 @@ class AsyncdrsClient:
 
     async def iter_describe_recovery_snapshots(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         filters: Optional[
             "capo_drs.types.describe_recovery_snapshots_request_filters.DescribeRecoverySnapshotsRequestFilters"
@@ -4869,8 +4869,8 @@ class AsyncdrsClient:
         _token = next_token
         while True:
             _response = await self.describe_recovery_snapshots(
-                source_server_id=source_server_id,
                 config_overrides=config_overrides,
+                source_server_id=source_server_id,
                 filters=filters,
                 order=order,
                 max_results=max_results,
@@ -4886,8 +4886,8 @@ class AsyncdrsClient:
 
     async def disconnect_source_server(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.source_server.SourceServer":
         """<p>Disconnects a specific Source Server from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Source Server will be terminated / deleted within 90 minutes. You cannot disconnect a Source Server if it has a Recovery Instance. If the agent on the Source Server has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.</p>
@@ -4942,8 +4942,8 @@ class AsyncdrsClient:
 
     async def get_launch_configuration(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.launch_configuration.LaunchConfiguration":
         """<p>Gets a LaunchConfiguration, filtered by Source Server IDs.</p>
@@ -4991,8 +4991,8 @@ class AsyncdrsClient:
 
     async def get_replication_configuration(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.replication_configuration.ReplicationConfiguration":
         """<p>Gets a ReplicationConfiguration, filtered by Source Server ID.</p>
@@ -5051,8 +5051,8 @@ class AsyncdrsClient:
 
     async def retry_data_replication(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.source_server.SourceServer":
         """<p>WARNING: RetryDataReplication is deprecated. Causes the data replication initiation sequence to begin immediately upon next Handshake for the specified Source Server ID, regardless of when the previous initiation started. This command will work only if the Source Server is stalled or is in a DISCONNECTED or STOPPED state. </p>
@@ -5107,8 +5107,8 @@ class AsyncdrsClient:
 
     async def start_replication(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.start_replication_response.StartReplicationResponse":
         """<p>Starts replication for a stopped Source Server. This action would make the Source Server protected again and restart billing for it.</p>
@@ -5165,8 +5165,8 @@ class AsyncdrsClient:
 
     async def stop_replication(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.stop_replication_response.StopReplicationResponse":
         """<p>Stops replication for a Source Server. This action would make the Source Server unprotected, delete its existing snapshots and stop billing for it.</p>
@@ -5223,8 +5223,8 @@ class AsyncdrsClient:
 
     async def update_launch_configuration(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         name: Optional["capo_drs.types.small_bounded_string.SmallBoundedString"] = None,
         launch_disposition: Optional[
@@ -5318,8 +5318,8 @@ class AsyncdrsClient:
 
     async def update_replication_configuration(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         name: Optional["capo_drs.types.small_bounded_string.SmallBoundedString"] = None,
         staging_area_subnet_id: Optional["capo_drs.types.subnet_id.SubnetID"] = None,
@@ -5483,8 +5483,8 @@ class AsyncdrsClient:
 
     async def start_recovery(
         self,
-        source_servers: "capo_drs.types.start_recovery_request_source_servers.StartRecoveryRequestSourceServers",
         *,
+        source_servers: "capo_drs.types.start_recovery_request_source_servers.StartRecoveryRequestSourceServers",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         is_drill: Optional[bool] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,

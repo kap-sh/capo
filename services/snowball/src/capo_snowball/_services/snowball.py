@@ -249,8 +249,8 @@ class SnowballClient:
 
     def cancel_cluster(
         self,
-        cluster_id: "capo_snowball.types.cluster_id.ClusterId",
         *,
+        cluster_id: "capo_snowball.types.cluster_id.ClusterId",
         config_overrides: Optional[SnowballClientConfig] = None,
     ) -> "capo_snowball.types.cancel_cluster_result.CancelClusterResult":
         """<p>Cancels a cluster job. You can only cancel a cluster job while it's in the <code>AwaitingQuorum</code> status. You'll have at least an hour after creating a cluster job to cancel it.</p>
@@ -313,8 +313,8 @@ class SnowballClient:
 
     def cancel_job(
         self,
-        job_id: "capo_snowball.types.job_id.JobId",
         *,
+        job_id: "capo_snowball.types.job_id.JobId",
         config_overrides: Optional[SnowballClientConfig] = None,
     ) -> "capo_snowball.types.cancel_job_result.CancelJobResult":
         """<p>Cancels the specified job. You can only cancel a job before its <code>JobState</code> value changes to <code>PreparingAppliance</code>. Requesting the <code>ListJobs</code> or <code>DescribeJob</code> action returns a job's <code>JobState</code> as part of the response element data returned.</p>
@@ -375,8 +375,8 @@ class SnowballClient:
 
     def create_address(
         self,
-        address: "capo_snowball.types.address.Address",
         *,
+        address: "capo_snowball.types.address.Address",
         config_overrides: Optional[SnowballClientConfig] = None,
     ) -> "capo_snowball.types.create_address_result.CreateAddressResult":
         """<p>Creates an address for a Snow device to be shipped to. In most regions, addresses are validated at the time of creation. The address you provide must be located within the serviceable area of your region. If the address is invalid or unsupported, then an exception is thrown. If providing an address as a JSON file through the <code>cli-input-json</code> option, include the full file path. For example, <code>--cli-input-json file://create-address.json</code>.</p>
@@ -438,11 +438,11 @@ class SnowballClient:
 
     def create_cluster(
         self,
+        *,
         job_type: "capo_snowball.types.job_type.JobType",
         address_id: "capo_snowball.types.address_id.AddressId",
         snowball_type: "capo_snowball.types.snowball_type.SnowballType",
         shipping_option: "capo_snowball.types.shipping_option.ShippingOption",
-        *,
         config_overrides: Optional[SnowballClientConfig] = None,
         resources: Optional["capo_snowball.types.job_resource.JobResource"] = None,
         on_device_service_configuration: Optional[
@@ -741,9 +741,9 @@ class SnowballClient:
 
     def create_long_term_pricing(
         self,
+        *,
         long_term_pricing_type: "capo_snowball.types.long_term_pricing_type.LongTermPricingType",
         snowball_type: "capo_snowball.types.snowball_type.SnowballType",
-        *,
         config_overrides: Optional[SnowballClientConfig] = None,
         is_long_term_pricing_auto_renew: Optional[
             "capo_snowball.types.java_boolean.JavaBoolean"
@@ -806,8 +806,8 @@ class SnowballClient:
 
     def create_return_shipping_label(
         self,
-        job_id: "capo_snowball.types.job_id.JobId",
         *,
+        job_id: "capo_snowball.types.job_id.JobId",
         config_overrides: Optional[SnowballClientConfig] = None,
         shipping_option: Optional[
             "capo_snowball.types.shipping_option.ShippingOption"
@@ -872,8 +872,8 @@ class SnowballClient:
 
     def describe_address(
         self,
-        address_id: "capo_snowball.types.address_id.AddressId",
         *,
+        address_id: "capo_snowball.types.address_id.AddressId",
         config_overrides: Optional[SnowballClientConfig] = None,
     ) -> "capo_snowball.types.describe_address_result.DescribeAddressResult":
         """<p>Takes an <code>AddressId</code> and returns specific details about that address in the form of an <code>Address</code> object.</p>
@@ -1023,8 +1023,8 @@ class SnowballClient:
 
     def describe_cluster(
         self,
-        cluster_id: "capo_snowball.types.cluster_id.ClusterId",
         *,
+        cluster_id: "capo_snowball.types.cluster_id.ClusterId",
         config_overrides: Optional[SnowballClientConfig] = None,
     ) -> "capo_snowball.types.describe_cluster_result.DescribeClusterResult":
         """<p>Returns information about a specific cluster including shipping information, cluster status, and other important metadata.</p>
@@ -1079,8 +1079,8 @@ class SnowballClient:
 
     def describe_job(
         self,
-        job_id: "capo_snowball.types.job_id.JobId",
         *,
+        job_id: "capo_snowball.types.job_id.JobId",
         config_overrides: Optional[SnowballClientConfig] = None,
     ) -> "capo_snowball.types.describe_job_result.DescribeJobResult":
         """<p>Returns information about a specific job including shipping information, job status, and other important metadata. </p>
@@ -1143,8 +1143,8 @@ class SnowballClient:
 
     def describe_return_shipping_label(
         self,
-        job_id: "capo_snowball.types.job_id.JobId",
         *,
+        job_id: "capo_snowball.types.job_id.JobId",
         config_overrides: Optional[SnowballClientConfig] = None,
     ) -> "capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult":
         """<p>Information on the shipping label of a Snow device that is being returned to Amazon Web Services.</p>
@@ -1201,8 +1201,8 @@ class SnowballClient:
 
     def get_job_manifest(
         self,
-        job_id: "capo_snowball.types.job_id.JobId",
         *,
+        job_id: "capo_snowball.types.job_id.JobId",
         config_overrides: Optional[SnowballClientConfig] = None,
     ) -> "capo_snowball.types.get_job_manifest_result.GetJobManifestResult":
         """<p>Returns a link to an Amazon S3 presigned URL for the manifest file associated with the specified <code>JobId</code> value. You can access the manifest file for up to 60 minutes after this request has been made. To access the manifest file after 60 minutes have passed, you'll have to make another call to the <code>GetJobManifest</code> action.</p> <p>The manifest is an encrypted file that you can download after your job enters the <code>WithCustomer</code> status. This is the only valid status for calling this API as the manifest and <code>UnlockCode</code> code value are used for securing your device and should only be used when you have the device. The manifest is decrypted by using the <code>UnlockCode</code> code value, when you pass both values to the Snow device through the Snowball client when the client is started for the first time. </p> <p>As a best practice, we recommend that you don't save a copy of an <code>UnlockCode</code> value in the same location as the manifest file for that job. Saving these separately helps prevent unauthorized parties from gaining access to the Snow device associated with that job.</p> <p>The credentials of a given job, including its manifest file and unlock code, expire 360 days after the job is created.</p>
@@ -1270,8 +1270,8 @@ class SnowballClient:
 
     def get_job_unlock_code(
         self,
-        job_id: "capo_snowball.types.job_id.JobId",
         *,
+        job_id: "capo_snowball.types.job_id.JobId",
         config_overrides: Optional[SnowballClientConfig] = None,
     ) -> "capo_snowball.types.get_job_unlock_code_result.GetJobUnlockCodeResult":
         """<p>Returns the <code>UnlockCode</code> code value for the specified job. A particular <code>UnlockCode</code> value can be accessed for up to 360 days after the associated job has been created.</p> <p>The <code>UnlockCode</code> value is a 29-character code with 25 alphanumeric characters and 4 hyphens. This code is used to decrypt the manifest file when it is passed along with the manifest to the Snow device through the Snowball client when the client is started for the first time. The only valid status for calling this API is <code>WithCustomer</code> as the manifest and <code>Unlock</code> code values are used for securing your device and should only be used when you have the device.</p> <p>As a best practice, we recommend that you don't save a copy of the <code>UnlockCode</code> in the same location as the manifest file for that job. Saving these separately helps prevent unauthorized parties from gaining access to the Snow device associated with that job.</p>
@@ -1392,8 +1392,8 @@ class SnowballClient:
 
     def get_software_updates(
         self,
-        job_id: "capo_snowball.types.job_id.JobId",
         *,
+        job_id: "capo_snowball.types.job_id.JobId",
         config_overrides: Optional[SnowballClientConfig] = None,
     ) -> "capo_snowball.types.get_software_updates_result.GetSoftwareUpdatesResult":
         """<p>Returns an Amazon S3 presigned URL for an update file associated with a specified <code>JobId</code>.</p>
@@ -1449,8 +1449,8 @@ class SnowballClient:
 
     def list_cluster_jobs(
         self,
-        cluster_id: "capo_snowball.types.cluster_id.ClusterId",
         *,
+        cluster_id: "capo_snowball.types.cluster_id.ClusterId",
         config_overrides: Optional[SnowballClientConfig] = None,
         max_results: Optional["capo_snowball.types.list_limit.ListLimit"] = None,
         next_token: Optional["capo_snowball.types.string.String"] = None,
@@ -1514,8 +1514,8 @@ class SnowballClient:
 
     def iter_list_cluster_jobs(
         self,
-        cluster_id: "capo_snowball.types.cluster_id.ClusterId",
         *,
+        cluster_id: "capo_snowball.types.cluster_id.ClusterId",
         config_overrides: Optional[SnowballClientConfig] = None,
         max_results: Optional["capo_snowball.types.list_limit.ListLimit"] = None,
         next_token: Optional["capo_snowball.types.string.String"] = None,
@@ -1523,8 +1523,8 @@ class SnowballClient:
         _token = next_token
         while True:
             _response = self.list_cluster_jobs(
-                cluster_id=cluster_id,
                 config_overrides=config_overrides,
+                cluster_id=cluster_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1952,8 +1952,8 @@ class SnowballClient:
 
     def list_service_versions(
         self,
-        service_name: "capo_snowball.types.service_name.ServiceName",
         *,
+        service_name: "capo_snowball.types.service_name.ServiceName",
         config_overrides: Optional[SnowballClientConfig] = None,
         dependent_services: Optional[
             "capo_snowball.types.dependent_service_list.DependentServiceList"
@@ -2023,8 +2023,8 @@ class SnowballClient:
 
     def update_cluster(
         self,
-        cluster_id: "capo_snowball.types.cluster_id.ClusterId",
         *,
+        cluster_id: "capo_snowball.types.cluster_id.ClusterId",
         config_overrides: Optional[SnowballClientConfig] = None,
         role_arn: Optional["capo_snowball.types.role_arn.RoleARN"] = None,
         description: Optional["capo_snowball.types.string.String"] = None,
@@ -2127,8 +2127,8 @@ class SnowballClient:
 
     def update_job(
         self,
-        job_id: "capo_snowball.types.job_id.JobId",
         *,
+        job_id: "capo_snowball.types.job_id.JobId",
         config_overrides: Optional[SnowballClientConfig] = None,
         role_arn: Optional["capo_snowball.types.role_arn.RoleARN"] = None,
         notification: Optional["capo_snowball.types.notification.Notification"] = None,
@@ -2248,9 +2248,9 @@ class SnowballClient:
 
     def update_job_shipment_state(
         self,
+        *,
         job_id: "capo_snowball.types.job_id.JobId",
         shipment_state: "capo_snowball.types.shipment_state.ShipmentState",
-        *,
         config_overrides: Optional[SnowballClientConfig] = None,
     ) -> "capo_snowball.types.update_job_shipment_state_result.UpdateJobShipmentStateResult":
         """<p>Updates the state when a shipment state changes to a different state.</p>
@@ -2308,8 +2308,8 @@ class SnowballClient:
 
     def update_long_term_pricing(
         self,
-        long_term_pricing_id: "capo_snowball.types.long_term_pricing_id.LongTermPricingId",
         *,
+        long_term_pricing_id: "capo_snowball.types.long_term_pricing_id.LongTermPricingId",
         config_overrides: Optional[SnowballClientConfig] = None,
         replacement_job: Optional["capo_snowball.types.job_id.JobId"] = None,
         is_long_term_pricing_auto_renew: Optional[

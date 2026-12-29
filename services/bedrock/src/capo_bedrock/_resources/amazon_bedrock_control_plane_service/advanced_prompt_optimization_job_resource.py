@@ -104,10 +104,10 @@ class AdvancedPromptOptimizationJobResource:
     def create_advanced_prompt_optimization_job(
         self,
         job_name: "capo_bedrock.types.advanced_prompt_optimization_job_name.AdvancedPromptOptimizationJobName",
+        *,
         input_config: "capo_bedrock.types.advanced_prompt_optimization_input_config.AdvancedPromptOptimizationInputConfig",
         output_config: "capo_bedrock.types.advanced_prompt_optimization_output_config.AdvancedPromptOptimizationOutputConfig",
         model_configurations: "capo_bedrock.types.model_configurations.ModelConfigurations",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         job_description: Optional[
             "capo_bedrock.types.advanced_prompt_optimization_job_description.AdvancedPromptOptimizationJobDescription"
@@ -402,10 +402,10 @@ class AsyncAdvancedPromptOptimizationJobResource:
     async def create_advanced_prompt_optimization_job(
         self,
         job_name: "capo_bedrock.types.advanced_prompt_optimization_job_name.AdvancedPromptOptimizationJobName",
+        *,
         input_config: "capo_bedrock.types.advanced_prompt_optimization_input_config.AdvancedPromptOptimizationInputConfig",
         output_config: "capo_bedrock.types.advanced_prompt_optimization_output_config.AdvancedPromptOptimizationOutputConfig",
         model_configurations: "capo_bedrock.types.model_configurations.ModelConfigurations",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         job_description: Optional[
             "capo_bedrock.types.advanced_prompt_optimization_job_description.AdvancedPromptOptimizationJobDescription"

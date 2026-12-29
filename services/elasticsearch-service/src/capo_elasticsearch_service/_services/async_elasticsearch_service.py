@@ -309,8 +309,8 @@ class AsyncElasticsearchServiceClient:
 
     async def accept_inbound_cross_cluster_search_connection(
         self,
-        cross_cluster_search_connection_id: "capo_elasticsearch_service.types.cross_cluster_search_connection_id.CrossClusterSearchConnectionId",
         *,
+        cross_cluster_search_connection_id: "capo_elasticsearch_service.types.cross_cluster_search_connection_id.CrossClusterSearchConnectionId",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.accept_inbound_cross_cluster_search_connection_response.AcceptInboundCrossClusterSearchConnectionResponse":
         """<p>Allows the destination domain owner to accept an inbound cross-cluster search connection request.</p>
@@ -358,9 +358,9 @@ class AsyncElasticsearchServiceClient:
 
     async def add_tags(
         self,
+        *,
         arn: "capo_elasticsearch_service.types.arn.ARN",
         tag_list: "capo_elasticsearch_service.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> None:
         """<p>Attaches tags to an existing Elasticsearch domain. Tags are a set of case-sensitive key value pairs. An Elasticsearch domain may have up to 10 tags. See <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-managedomains.html#es-managedomains-awsresorcetagging" target="_blank"> Tagging Amazon Elasticsearch Service Domains for more information.</a></p>
@@ -408,9 +408,9 @@ class AsyncElasticsearchServiceClient:
 
     async def associate_package(
         self,
+        *,
         package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.associate_package_response.AssociatePackageResponse":
         """<p>Associates a package with an Amazon ES domain.</p>
@@ -462,9 +462,9 @@ class AsyncElasticsearchServiceClient:
 
     async def authorize_vpc_endpoint_access(
         self,
+        *,
         domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         account: "capo_elasticsearch_service.types.aws_account.AWSAccount",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.authorize_vpc_endpoint_access_response.AuthorizeVpcEndpointAccessResponse":
         """<p>Provides access to an Amazon OpenSearch Service domain through the use of an interface VPC endpoint.</p>
@@ -516,8 +516,8 @@ class AsyncElasticsearchServiceClient:
 
     async def cancel_domain_config_change(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         dry_run: Optional["capo_elasticsearch_service.types.dry_run.DryRun"] = None,
     ) -> "capo_elasticsearch_service.types.cancel_domain_config_change_response.CancelDomainConfigChangeResponse":
@@ -570,8 +570,8 @@ class AsyncElasticsearchServiceClient:
 
     async def cancel_elasticsearch_service_software_update(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.cancel_elasticsearch_service_software_update_response.CancelElasticsearchServiceSoftwareUpdateResponse":
         """<p>Cancels a scheduled service software update for an Amazon ES domain. You can only perform this operation before the <code>AutomatedUpdateDate</code> and when the <code>UpdateStatus</code> is in the <code>PENDING_UPDATE</code> state.</p>
@@ -620,8 +620,8 @@ class AsyncElasticsearchServiceClient:
 
     async def create_elasticsearch_domain(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         elasticsearch_version: Optional[
             "capo_elasticsearch_service.types.elasticsearch_version_string.ElasticsearchVersionString"
@@ -802,10 +802,10 @@ class AsyncElasticsearchServiceClient:
 
     async def create_outbound_cross_cluster_search_connection(
         self,
+        *,
         source_domain_info: "capo_elasticsearch_service.types.domain_information.DomainInformation",
         destination_domain_info: "capo_elasticsearch_service.types.domain_information.DomainInformation",
         connection_alias: "capo_elasticsearch_service.types.connection_alias.ConnectionAlias",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.create_outbound_cross_cluster_search_connection_response.CreateOutboundCrossClusterSearchConnectionResponse":
         """<p>Creates a new cross-cluster search connection from a source domain to a destination domain.</p>
@@ -858,10 +858,10 @@ class AsyncElasticsearchServiceClient:
 
     async def create_package(
         self,
+        *,
         package_name: "capo_elasticsearch_service.types.package_name.PackageName",
         package_type: "capo_elasticsearch_service.types.package_type.PackageType",
         package_source: "capo_elasticsearch_service.types.package_source.PackageSource",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         package_description: Optional[
             "capo_elasticsearch_service.types.package_description.PackageDescription"
@@ -924,9 +924,9 @@ class AsyncElasticsearchServiceClient:
 
     async def create_vpc_endpoint(
         self,
+        *,
         domain_arn: "capo_elasticsearch_service.types.domain_arn.DomainArn",
         vpc_options: "capo_elasticsearch_service.types.vpc_options.VPCOptions",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         client_token: Optional[
             "capo_elasticsearch_service.types.client_token.ClientToken"
@@ -984,8 +984,8 @@ class AsyncElasticsearchServiceClient:
 
     async def delete_elasticsearch_domain(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.delete_elasticsearch_domain_response.DeleteElasticsearchDomainResponse":
         """<p>Permanently deletes the specified Elasticsearch domain and all of its data. Once a domain is deleted, it cannot be recovered.</p>
@@ -1072,8 +1072,8 @@ class AsyncElasticsearchServiceClient:
 
     async def delete_inbound_cross_cluster_search_connection(
         self,
-        cross_cluster_search_connection_id: "capo_elasticsearch_service.types.cross_cluster_search_connection_id.CrossClusterSearchConnectionId",
         *,
+        cross_cluster_search_connection_id: "capo_elasticsearch_service.types.cross_cluster_search_connection_id.CrossClusterSearchConnectionId",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.delete_inbound_cross_cluster_search_connection_response.DeleteInboundCrossClusterSearchConnectionResponse":
         """<p>Allows the destination domain owner to delete an existing inbound cross-cluster search connection.</p>
@@ -1120,8 +1120,8 @@ class AsyncElasticsearchServiceClient:
 
     async def delete_outbound_cross_cluster_search_connection(
         self,
-        cross_cluster_search_connection_id: "capo_elasticsearch_service.types.cross_cluster_search_connection_id.CrossClusterSearchConnectionId",
         *,
+        cross_cluster_search_connection_id: "capo_elasticsearch_service.types.cross_cluster_search_connection_id.CrossClusterSearchConnectionId",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.delete_outbound_cross_cluster_search_connection_response.DeleteOutboundCrossClusterSearchConnectionResponse":
         """<p>Allows the source domain owner to delete an existing outbound cross-cluster search connection.</p>
@@ -1168,8 +1168,8 @@ class AsyncElasticsearchServiceClient:
 
     async def delete_package(
         self,
-        package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         *,
+        package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> (
         "capo_elasticsearch_service.types.delete_package_response.DeletePackageResponse"
@@ -1221,8 +1221,8 @@ class AsyncElasticsearchServiceClient:
 
     async def delete_vpc_endpoint(
         self,
-        vpc_endpoint_id: "capo_elasticsearch_service.types.vpc_endpoint_id.VpcEndpointId",
         *,
+        vpc_endpoint_id: "capo_elasticsearch_service.types.vpc_endpoint_id.VpcEndpointId",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.delete_vpc_endpoint_response.DeleteVpcEndpointResponse":
         """<p>Deletes an Amazon OpenSearch Service-managed interface VPC endpoint.</p>
@@ -1270,8 +1270,8 @@ class AsyncElasticsearchServiceClient:
 
     async def describe_domain_auto_tunes(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         max_results: Optional[
             "capo_elasticsearch_service.types.max_results.MaxResults"
@@ -1331,8 +1331,8 @@ class AsyncElasticsearchServiceClient:
 
     async def iter_describe_domain_auto_tunes(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         max_results: Optional[
             "capo_elasticsearch_service.types.max_results.MaxResults"
@@ -1344,8 +1344,8 @@ class AsyncElasticsearchServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_domain_auto_tunes(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1357,8 +1357,8 @@ class AsyncElasticsearchServiceClient:
 
     async def describe_domain_change_progress(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         change_id: Optional["capo_elasticsearch_service.types.guid.GUID"] = None,
     ) -> "capo_elasticsearch_service.types.describe_domain_change_progress_response.DescribeDomainChangeProgressResponse":
@@ -1410,8 +1410,8 @@ class AsyncElasticsearchServiceClient:
 
     async def describe_elasticsearch_domain(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.describe_elasticsearch_domain_response.DescribeElasticsearchDomainResponse":
         """<p>Returns domain configuration information about the specified Elasticsearch domain, including the domain ID, domain endpoint, and domain ARN.</p>
@@ -1459,8 +1459,8 @@ class AsyncElasticsearchServiceClient:
 
     async def describe_elasticsearch_domain_config(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.describe_elasticsearch_domain_config_response.DescribeElasticsearchDomainConfigResponse":
         """<p>Provides cluster configuration information about the specified Elasticsearch domain, such as the state, creation date, update version, and update date for cluster options.</p>
@@ -1508,8 +1508,8 @@ class AsyncElasticsearchServiceClient:
 
     async def describe_elasticsearch_domains(
         self,
-        domain_names: "capo_elasticsearch_service.types.domain_name_list.DomainNameList",
         *,
+        domain_names: "capo_elasticsearch_service.types.domain_name_list.DomainNameList",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.describe_elasticsearch_domains_response.DescribeElasticsearchDomainsResponse":
         """<p>Returns domain configuration information about the specified Elasticsearch domains, including the domain ID, domain endpoint, and domain ARN.</p>
@@ -1556,9 +1556,9 @@ class AsyncElasticsearchServiceClient:
 
     async def describe_elasticsearch_instance_type_limits(
         self,
+        *,
         instance_type: "capo_elasticsearch_service.types.es_partition_instance_type.ESPartitionInstanceType",
         elasticsearch_version: "capo_elasticsearch_service.types.elasticsearch_version_string.ElasticsearchVersionString",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         domain_name: Optional[
             "capo_elasticsearch_service.types.domain_name.DomainName"
@@ -2076,8 +2076,8 @@ class AsyncElasticsearchServiceClient:
 
     async def describe_vpc_endpoints(
         self,
-        vpc_endpoint_ids: "capo_elasticsearch_service.types.vpc_endpoint_id_list.VpcEndpointIdList",
         *,
+        vpc_endpoint_ids: "capo_elasticsearch_service.types.vpc_endpoint_id_list.VpcEndpointIdList",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.describe_vpc_endpoints_response.DescribeVpcEndpointsResponse":
         """<p>Describes one or more Amazon OpenSearch Service-managed VPC endpoints.</p>
@@ -2125,9 +2125,9 @@ class AsyncElasticsearchServiceClient:
 
     async def dissociate_package(
         self,
+        *,
         package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.dissociate_package_response.DissociatePackageResponse":
         """<p>Dissociates a package from the Amazon ES domain.</p>
@@ -2228,8 +2228,8 @@ class AsyncElasticsearchServiceClient:
 
     async def get_package_version_history(
         self,
-        package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         *,
+        package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         max_results: Optional[
             "capo_elasticsearch_service.types.max_results.MaxResults"
@@ -2290,8 +2290,8 @@ class AsyncElasticsearchServiceClient:
 
     async def iter_get_package_version_history(
         self,
-        package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         *,
+        package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         max_results: Optional[
             "capo_elasticsearch_service.types.max_results.MaxResults"
@@ -2303,8 +2303,8 @@ class AsyncElasticsearchServiceClient:
         _token = next_token
         while True:
             _response = await self.get_package_version_history(
-                package_id=package_id,
                 config_overrides=config_overrides,
+                package_id=package_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2316,8 +2316,8 @@ class AsyncElasticsearchServiceClient:
 
     async def get_upgrade_history(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         max_results: Optional[
             "capo_elasticsearch_service.types.max_results.MaxResults"
@@ -2373,8 +2373,8 @@ class AsyncElasticsearchServiceClient:
 
     async def iter_get_upgrade_history(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         max_results: Optional[
             "capo_elasticsearch_service.types.max_results.MaxResults"
@@ -2386,8 +2386,8 @@ class AsyncElasticsearchServiceClient:
         _token = next_token
         while True:
             _response = await self.get_upgrade_history(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2399,8 +2399,8 @@ class AsyncElasticsearchServiceClient:
 
     async def get_upgrade_status(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.get_upgrade_status_response.GetUpgradeStatusResponse":
         """<p>Retrieves the latest status of the last upgrade or upgrade eligibility check that was performed on the domain.</p>
@@ -2495,8 +2495,8 @@ class AsyncElasticsearchServiceClient:
 
     async def list_domains_for_package(
         self,
-        package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         *,
+        package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         max_results: Optional[
             "capo_elasticsearch_service.types.max_results.MaxResults"
@@ -2557,8 +2557,8 @@ class AsyncElasticsearchServiceClient:
 
     async def iter_list_domains_for_package(
         self,
-        package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         *,
+        package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         max_results: Optional[
             "capo_elasticsearch_service.types.max_results.MaxResults"
@@ -2570,8 +2570,8 @@ class AsyncElasticsearchServiceClient:
         _token = next_token
         while True:
             _response = await self.list_domains_for_package(
-                package_id=package_id,
                 config_overrides=config_overrides,
+                package_id=package_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2583,8 +2583,8 @@ class AsyncElasticsearchServiceClient:
 
     async def list_elasticsearch_instance_types(
         self,
-        elasticsearch_version: "capo_elasticsearch_service.types.elasticsearch_version_string.ElasticsearchVersionString",
         *,
+        elasticsearch_version: "capo_elasticsearch_service.types.elasticsearch_version_string.ElasticsearchVersionString",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         domain_name: Optional[
             "capo_elasticsearch_service.types.domain_name.DomainName"
@@ -2650,8 +2650,8 @@ class AsyncElasticsearchServiceClient:
 
     async def iter_list_elasticsearch_instance_types(
         self,
-        elasticsearch_version: "capo_elasticsearch_service.types.elasticsearch_version_string.ElasticsearchVersionString",
         *,
+        elasticsearch_version: "capo_elasticsearch_service.types.elasticsearch_version_string.ElasticsearchVersionString",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         domain_name: Optional[
             "capo_elasticsearch_service.types.domain_name.DomainName"
@@ -2666,8 +2666,8 @@ class AsyncElasticsearchServiceClient:
         _token = next_token
         while True:
             _response = await self.list_elasticsearch_instance_types(
-                elasticsearch_version=elasticsearch_version,
                 config_overrides=config_overrides,
+                elasticsearch_version=elasticsearch_version,
                 domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
@@ -2760,8 +2760,8 @@ class AsyncElasticsearchServiceClient:
 
     async def list_packages_for_domain(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         max_results: Optional[
             "capo_elasticsearch_service.types.max_results.MaxResults"
@@ -2822,8 +2822,8 @@ class AsyncElasticsearchServiceClient:
 
     async def iter_list_packages_for_domain(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         max_results: Optional[
             "capo_elasticsearch_service.types.max_results.MaxResults"
@@ -2835,8 +2835,8 @@ class AsyncElasticsearchServiceClient:
         _token = next_token
         while True:
             _response = await self.list_packages_for_domain(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2848,8 +2848,8 @@ class AsyncElasticsearchServiceClient:
 
     async def list_tags(
         self,
-        arn: "capo_elasticsearch_service.types.arn.ARN",
         *,
+        arn: "capo_elasticsearch_service.types.arn.ARN",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.list_tags_response.ListTagsResponse":
         """<p>Returns all tags for the given Elasticsearch domain.</p>
@@ -2897,8 +2897,8 @@ class AsyncElasticsearchServiceClient:
 
     async def list_vpc_endpoint_access(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         next_token: Optional[
             "capo_elasticsearch_service.types.next_token.NextToken"
@@ -3002,8 +3002,8 @@ class AsyncElasticsearchServiceClient:
 
     async def list_vpc_endpoints_for_domain(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         next_token: Optional[
             "capo_elasticsearch_service.types.next_token.NextToken"
@@ -3057,9 +3057,9 @@ class AsyncElasticsearchServiceClient:
 
     async def purchase_reserved_elasticsearch_instance_offering(
         self,
+        *,
         reserved_elasticsearch_instance_offering_id: "capo_elasticsearch_service.types.guid.GUID",
         reservation_name: "capo_elasticsearch_service.types.reservation_token.ReservationToken",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         instance_count: Optional[
             "capo_elasticsearch_service.types.instance_count.InstanceCount"
@@ -3118,8 +3118,8 @@ class AsyncElasticsearchServiceClient:
 
     async def reject_inbound_cross_cluster_search_connection(
         self,
-        cross_cluster_search_connection_id: "capo_elasticsearch_service.types.cross_cluster_search_connection_id.CrossClusterSearchConnectionId",
         *,
+        cross_cluster_search_connection_id: "capo_elasticsearch_service.types.cross_cluster_search_connection_id.CrossClusterSearchConnectionId",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.reject_inbound_cross_cluster_search_connection_response.RejectInboundCrossClusterSearchConnectionResponse":
         """<p>Allows the destination domain owner to reject an inbound cross-cluster search connection request.</p>
@@ -3166,9 +3166,9 @@ class AsyncElasticsearchServiceClient:
 
     async def remove_tags(
         self,
+        *,
         arn: "capo_elasticsearch_service.types.arn.ARN",
         tag_keys: "capo_elasticsearch_service.types.string_list.StringList",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> None:
         """<p>Removes the specified set of tags from the specified Elasticsearch domain.</p>
@@ -3215,9 +3215,9 @@ class AsyncElasticsearchServiceClient:
 
     async def revoke_vpc_endpoint_access(
         self,
+        *,
         domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         account: "capo_elasticsearch_service.types.aws_account.AWSAccount",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.revoke_vpc_endpoint_access_response.RevokeVpcEndpointAccessResponse":
         """<p>Revokes access to an Amazon OpenSearch Service domain that was provided through an interface VPC endpoint.</p>
@@ -3268,8 +3268,8 @@ class AsyncElasticsearchServiceClient:
 
     async def start_elasticsearch_service_software_update(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.start_elasticsearch_service_software_update_response.StartElasticsearchServiceSoftwareUpdateResponse":
         """<p>Schedules a service software update for an Amazon ES domain.</p>
@@ -3318,8 +3318,8 @@ class AsyncElasticsearchServiceClient:
 
     async def update_clone(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         traffic_split_options: Optional[
             "capo_elasticsearch_service.types.traffic_split_request_options.TrafficSplitRequestOptions"
@@ -3386,8 +3386,8 @@ class AsyncElasticsearchServiceClient:
 
     async def update_elasticsearch_domain_config(
         self,
-        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         *,
+        domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         elasticsearch_cluster_config: Optional[
             "capo_elasticsearch_service.types.elasticsearch_cluster_config.ElasticsearchClusterConfig"
@@ -3563,9 +3563,9 @@ class AsyncElasticsearchServiceClient:
 
     async def update_package(
         self,
+        *,
         package_id: "capo_elasticsearch_service.types.package_id.PackageID",
         package_source: "capo_elasticsearch_service.types.package_source.PackageSource",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         package_description: Optional[
             "capo_elasticsearch_service.types.package_description.PackageDescription"
@@ -3630,9 +3630,9 @@ class AsyncElasticsearchServiceClient:
 
     async def update_vpc_endpoint(
         self,
+        *,
         vpc_endpoint_id: "capo_elasticsearch_service.types.vpc_endpoint_id.VpcEndpointId",
         vpc_options: "capo_elasticsearch_service.types.vpc_options.VPCOptions",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
     ) -> "capo_elasticsearch_service.types.update_vpc_endpoint_response.UpdateVpcEndpointResponse":
         """<p>Modifies an Amazon OpenSearch Service-managed interface VPC endpoint.</p>
@@ -3684,9 +3684,9 @@ class AsyncElasticsearchServiceClient:
 
     async def upgrade_elasticsearch_domain(
         self,
+        *,
         domain_name: "capo_elasticsearch_service.types.domain_name.DomainName",
         target_version: "capo_elasticsearch_service.types.elasticsearch_version_string.ElasticsearchVersionString",
-        *,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         perform_check_only: Optional[
             "capo_elasticsearch_service.types.boolean.Boolean"

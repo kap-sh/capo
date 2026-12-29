@@ -354,9 +354,9 @@ class STSClient:
     def assume_role_with_saml(
         self,
         role_arn: "capo_sts.types.arn_type.arnType",
+        *,
         principal_arn: "capo_sts.types.arn_type.arnType",
         saml_assertion: "capo_sts.types.saml_assertion_type.SAMLAssertionType",
-        *,
         config_overrides: Optional[STSClientConfig] = None,
         policy_arns: Optional[
             "capo_sts.types.policy_descriptor_list_type.policyDescriptorListType"
@@ -459,8 +459,8 @@ class STSClient:
     def assume_role_with_web_identity(
         self,
         role_arn: "capo_sts.types.arn_type.arnType",
-        web_identity_token: "capo_sts.types.client_token_type.clientTokenType",
         *,
+        web_identity_token: "capo_sts.types.client_token_type.clientTokenType",
         config_overrides: Optional[STSClientConfig] = None,
         role_session_name: Optional[
             "capo_sts.types.role_session_name_type.roleSessionNameType"
@@ -578,8 +578,8 @@ class STSClient:
     def assume_root(
         self,
         target_principal: "capo_sts.types.target_principal_type.TargetPrincipalType",
-        task_policy_arn: "capo_sts.types.policy_descriptor_type.PolicyDescriptorType",
         *,
+        task_policy_arn: "capo_sts.types.policy_descriptor_type.PolicyDescriptorType",
         config_overrides: Optional[STSClientConfig] = None,
         duration_seconds: Optional[
             "capo_sts.types.root_duration_seconds_type.RootDurationSecondsType"
@@ -1217,9 +1217,9 @@ class STSClient:
 
     def get_web_identity_token(
         self,
+        *,
         audience: "capo_sts.types.web_identity_token_audience_list_type.webIdentityTokenAudienceListType",
         signing_algorithm: "capo_sts.types.jwt_algorithm_type.jwtAlgorithmType",
-        *,
         config_overrides: Optional[STSClientConfig] = None,
         duration_seconds: Optional[
             "capo_sts.types.web_identity_token_duration_seconds_type.webIdentityTokenDurationSecondsType"

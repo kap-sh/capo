@@ -487,8 +487,8 @@ class AsyncPinpointClient:
 
     async def create_campaign(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         write_campaign_request: Optional[
             "capo_pinpoint.types.write_campaign_request.WriteCampaignRequest"
@@ -544,8 +544,8 @@ class AsyncPinpointClient:
 
     async def create_email_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         email_template_request: Optional[
             "capo_pinpoint.types.email_template_request.EmailTemplateRequest"
@@ -601,8 +601,8 @@ class AsyncPinpointClient:
 
     async def create_export_job(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         export_job_request: Optional[
             "capo_pinpoint.types.export_job_request.ExportJobRequest"
@@ -658,8 +658,8 @@ class AsyncPinpointClient:
 
     async def create_import_job(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         import_job_request: Optional[
             "capo_pinpoint.types.import_job_request.ImportJobRequest"
@@ -715,8 +715,8 @@ class AsyncPinpointClient:
 
     async def create_in_app_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         in_app_template_request: Optional[
             "capo_pinpoint.types.in_app_template_request.InAppTemplateRequest"
@@ -770,8 +770,8 @@ class AsyncPinpointClient:
 
     async def create_journey(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         write_journey_request: Optional[
             "capo_pinpoint.types.write_journey_request.WriteJourneyRequest"
@@ -827,8 +827,8 @@ class AsyncPinpointClient:
 
     async def create_push_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         push_notification_template_request: Optional[
             "capo_pinpoint.types.push_notification_template_request.PushNotificationTemplateRequest"
@@ -937,8 +937,8 @@ class AsyncPinpointClient:
 
     async def create_segment(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         write_segment_request: Optional[
             "capo_pinpoint.types.write_segment_request.WriteSegmentRequest"
@@ -994,8 +994,8 @@ class AsyncPinpointClient:
 
     async def create_sms_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         sms_template_request: Optional[
             "capo_pinpoint.types.sms_template_request.SMSTemplateRequest"
@@ -1049,8 +1049,8 @@ class AsyncPinpointClient:
 
     async def create_voice_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         voice_template_request: Optional[
             "capo_pinpoint.types.voice_template_request.VoiceTemplateRequest"
@@ -1106,8 +1106,8 @@ class AsyncPinpointClient:
 
     async def delete_adm_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_adm_channel_response.DeleteAdmChannelResponse":
         """<p>Disables the ADM channel for an application and deletes any existing settings for the channel.</p>
@@ -1158,8 +1158,8 @@ class AsyncPinpointClient:
 
     async def delete_apns_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_apns_channel_response.DeleteApnsChannelResponse":
         """<p>Disables the APNs channel for an application and deletes any existing settings for the channel.</p>
@@ -1210,8 +1210,8 @@ class AsyncPinpointClient:
 
     async def delete_apns_sandbox_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_apns_sandbox_channel_response.DeleteApnsSandboxChannelResponse":
         """<p>Disables the APNs sandbox channel for an application and deletes any existing settings for the channel.</p>
@@ -1262,8 +1262,8 @@ class AsyncPinpointClient:
 
     async def delete_apns_voip_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_apns_voip_channel_response.DeleteApnsVoipChannelResponse":
         """<p>Disables the APNs VoIP channel for an application and deletes any existing settings for the channel.</p>
@@ -1314,8 +1314,8 @@ class AsyncPinpointClient:
 
     async def delete_apns_voip_sandbox_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_apns_voip_sandbox_channel_response.DeleteApnsVoipSandboxChannelResponse":
         """<p>Disables the APNs VoIP sandbox channel for an application and deletes any existing settings for the channel.</p>
@@ -1366,8 +1366,8 @@ class AsyncPinpointClient:
 
     async def delete_app(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_app_response.DeleteAppResponse":
         """<p>Deletes an application.</p>
@@ -1418,8 +1418,8 @@ class AsyncPinpointClient:
 
     async def delete_baidu_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_baidu_channel_response.DeleteBaiduChannelResponse":
         """<p>Disables the Baidu channel for an application and deletes any existing settings for the channel.</p>
@@ -1470,9 +1470,9 @@ class AsyncPinpointClient:
 
     async def delete_campaign(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         campaign_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_campaign_response.DeleteCampaignResponse":
         """<p>Deletes a campaign from an application.</p>
@@ -1525,8 +1525,8 @@ class AsyncPinpointClient:
 
     async def delete_email_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_email_channel_response.DeleteEmailChannelResponse":
         """<p>Disables the email channel for an application and deletes any existing settings for the channel.</p>
@@ -1577,8 +1577,8 @@ class AsyncPinpointClient:
 
     async def delete_email_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         version: Optional["capo_pinpoint.types.__string.__string"] = None,
     ) -> (
@@ -1635,9 +1635,9 @@ class AsyncPinpointClient:
 
     async def delete_endpoint(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         endpoint_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_endpoint_response.DeleteEndpointResponse":
         """<p>Deletes an endpoint from an application.</p>
@@ -1690,8 +1690,8 @@ class AsyncPinpointClient:
 
     async def delete_event_stream(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_event_stream_response.DeleteEventStreamResponse":
         """<p>Deletes the event stream for an application.</p>
@@ -1742,8 +1742,8 @@ class AsyncPinpointClient:
 
     async def delete_gcm_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_gcm_channel_response.DeleteGcmChannelResponse":
         """<p>Disables the GCM channel for an application and deletes any existing settings for the channel.</p>
@@ -1794,8 +1794,8 @@ class AsyncPinpointClient:
 
     async def delete_in_app_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         version: Optional["capo_pinpoint.types.__string.__string"] = None,
     ) -> "capo_pinpoint.types.delete_in_app_template_response.DeleteInAppTemplateResponse":
@@ -1850,9 +1850,9 @@ class AsyncPinpointClient:
 
     async def delete_journey(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         journey_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_journey_response.DeleteJourneyResponse":
         """<p>Deletes a journey from an application.</p>
@@ -1905,8 +1905,8 @@ class AsyncPinpointClient:
 
     async def delete_push_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         version: Optional["capo_pinpoint.types.__string.__string"] = None,
     ) -> "capo_pinpoint.types.delete_push_template_response.DeletePushTemplateResponse":
@@ -1961,8 +1961,8 @@ class AsyncPinpointClient:
 
     async def delete_recommender_configuration(
         self,
-        recommender_id: "capo_pinpoint.types.__string.__string",
         *,
+        recommender_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_recommender_configuration_response.DeleteRecommenderConfigurationResponse":
         """<p>Deletes an Amazon Pinpoint configuration for a recommender model.</p>
@@ -2013,9 +2013,9 @@ class AsyncPinpointClient:
 
     async def delete_segment(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         segment_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_segment_response.DeleteSegmentResponse":
         """<p>Deletes a segment from an application.</p>
@@ -2068,8 +2068,8 @@ class AsyncPinpointClient:
 
     async def delete_sms_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_sms_channel_response.DeleteSmsChannelResponse":
         """<p>Disables the SMS channel for an application and deletes any existing settings for the channel.</p>
@@ -2120,8 +2120,8 @@ class AsyncPinpointClient:
 
     async def delete_sms_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         version: Optional["capo_pinpoint.types.__string.__string"] = None,
     ) -> "capo_pinpoint.types.delete_sms_template_response.DeleteSmsTemplateResponse":
@@ -2176,9 +2176,9 @@ class AsyncPinpointClient:
 
     async def delete_user_endpoints(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         user_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> (
         "capo_pinpoint.types.delete_user_endpoints_response.DeleteUserEndpointsResponse"
@@ -2233,8 +2233,8 @@ class AsyncPinpointClient:
 
     async def delete_voice_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.delete_voice_channel_response.DeleteVoiceChannelResponse":
         """<p>Disables the voice channel for an application and deletes any existing settings for the channel.</p>
@@ -2285,8 +2285,8 @@ class AsyncPinpointClient:
 
     async def delete_voice_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         version: Optional["capo_pinpoint.types.__string.__string"] = None,
     ) -> (
@@ -2343,8 +2343,8 @@ class AsyncPinpointClient:
 
     async def get_adm_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_adm_channel_response.GetAdmChannelResponse":
         """<p>Retrieves information about the status and settings of the ADM channel for an application.</p>
@@ -2395,8 +2395,8 @@ class AsyncPinpointClient:
 
     async def get_apns_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_apns_channel_response.GetApnsChannelResponse":
         """<p>Retrieves information about the status and settings of the APNs channel for an application.</p>
@@ -2447,8 +2447,8 @@ class AsyncPinpointClient:
 
     async def get_apns_sandbox_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_apns_sandbox_channel_response.GetApnsSandboxChannelResponse":
         """<p>Retrieves information about the status and settings of the APNs sandbox channel for an application.</p>
@@ -2499,8 +2499,8 @@ class AsyncPinpointClient:
 
     async def get_apns_voip_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> (
         "capo_pinpoint.types.get_apns_voip_channel_response.GetApnsVoipChannelResponse"
@@ -2553,8 +2553,8 @@ class AsyncPinpointClient:
 
     async def get_apns_voip_sandbox_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_apns_voip_sandbox_channel_response.GetApnsVoipSandboxChannelResponse":
         """<p>Retrieves information about the status and settings of the APNs VoIP sandbox channel for an application.</p>
@@ -2605,8 +2605,8 @@ class AsyncPinpointClient:
 
     async def get_app(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_app_response.GetAppResponse":
         """<p>Retrieves information about an application.</p>
@@ -2657,9 +2657,9 @@ class AsyncPinpointClient:
 
     async def get_application_date_range_kpi(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         kpi_name: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         end_time: Optional[
             "capo_pinpoint.types.__timestamp_iso8601.__timestampIso8601"
@@ -2732,8 +2732,8 @@ class AsyncPinpointClient:
 
     async def get_application_settings(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_application_settings_response.GetApplicationSettingsResponse":
         """<p>Retrieves information about the settings for an application.</p>
@@ -2840,8 +2840,8 @@ class AsyncPinpointClient:
 
     async def get_baidu_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_baidu_channel_response.GetBaiduChannelResponse":
         """<p>Retrieves information about the status and settings of the Baidu channel for an application.</p>
@@ -2892,9 +2892,9 @@ class AsyncPinpointClient:
 
     async def get_campaign(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         campaign_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_campaign_response.GetCampaignResponse":
         """<p>Retrieves information about the status, configuration, and other settings for a campaign.</p>
@@ -2947,9 +2947,9 @@ class AsyncPinpointClient:
 
     async def get_campaign_activities(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         campaign_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
         token: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -3010,10 +3010,10 @@ class AsyncPinpointClient:
 
     async def get_campaign_date_range_kpi(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         campaign_id: "capo_pinpoint.types.__string.__string",
         kpi_name: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         end_time: Optional[
             "capo_pinpoint.types.__timestamp_iso8601.__timestampIso8601"
@@ -3088,8 +3088,8 @@ class AsyncPinpointClient:
 
     async def get_campaigns(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
         token: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -3148,10 +3148,10 @@ class AsyncPinpointClient:
 
     async def get_campaign_version(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         campaign_id: "capo_pinpoint.types.__string.__string",
         version: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_campaign_version_response.GetCampaignVersionResponse":
         """<p>Retrieves information about the status, configuration, and other settings for a specific version of a campaign.</p>
@@ -3206,9 +3206,9 @@ class AsyncPinpointClient:
 
     async def get_campaign_versions(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         campaign_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
         token: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -3271,8 +3271,8 @@ class AsyncPinpointClient:
 
     async def get_channels(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_channels_response.GetChannelsResponse":
         """<p>Retrieves information about the history and status of each channel for an application.</p>
@@ -3323,8 +3323,8 @@ class AsyncPinpointClient:
 
     async def get_email_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_email_channel_response.GetEmailChannelResponse":
         """<p>Retrieves information about the status and settings of the email channel for an application.</p>
@@ -3375,8 +3375,8 @@ class AsyncPinpointClient:
 
     async def get_email_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         version: Optional["capo_pinpoint.types.__string.__string"] = None,
     ) -> "capo_pinpoint.types.get_email_template_response.GetEmailTemplateResponse":
@@ -3431,9 +3431,9 @@ class AsyncPinpointClient:
 
     async def get_endpoint(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         endpoint_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_endpoint_response.GetEndpointResponse":
         """<p>Retrieves information about the settings and attributes of a specific endpoint for an application.</p>
@@ -3486,8 +3486,8 @@ class AsyncPinpointClient:
 
     async def get_event_stream(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_event_stream_response.GetEventStreamResponse":
         """<p>Retrieves information about the event stream settings for an application.</p>
@@ -3538,9 +3538,9 @@ class AsyncPinpointClient:
 
     async def get_export_job(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         job_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_export_job_response.GetExportJobResponse":
         """<p>Retrieves information about the status and settings of a specific export job for an application.</p>
@@ -3593,8 +3593,8 @@ class AsyncPinpointClient:
 
     async def get_export_jobs(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
         token: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -3653,8 +3653,8 @@ class AsyncPinpointClient:
 
     async def get_gcm_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_gcm_channel_response.GetGcmChannelResponse":
         """<p>Retrieves information about the status and settings of the GCM channel for an application.</p>
@@ -3705,9 +3705,9 @@ class AsyncPinpointClient:
 
     async def get_import_job(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         job_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_import_job_response.GetImportJobResponse":
         """<p>Retrieves information about the status and settings of a specific import job for an application.</p>
@@ -3760,8 +3760,8 @@ class AsyncPinpointClient:
 
     async def get_import_jobs(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
         token: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -3820,9 +3820,9 @@ class AsyncPinpointClient:
 
     async def get_in_app_messages(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         endpoint_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_in_app_messages_response.GetInAppMessagesResponse":
         """<p>Retrieves the in-app messages targeted for the provided endpoint ID.</p>
@@ -3875,8 +3875,8 @@ class AsyncPinpointClient:
 
     async def get_in_app_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         version: Optional["capo_pinpoint.types.__string.__string"] = None,
     ) -> "capo_pinpoint.types.get_in_app_template_response.GetInAppTemplateResponse":
@@ -3931,9 +3931,9 @@ class AsyncPinpointClient:
 
     async def get_journey(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         journey_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_journey_response.GetJourneyResponse":
         """<p>Retrieves information about the status, configuration, and other settings for a journey.</p>
@@ -3986,10 +3986,10 @@ class AsyncPinpointClient:
 
     async def get_journey_date_range_kpi(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         journey_id: "capo_pinpoint.types.__string.__string",
         kpi_name: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         end_time: Optional[
             "capo_pinpoint.types.__timestamp_iso8601.__timestampIso8601"
@@ -4064,10 +4064,10 @@ class AsyncPinpointClient:
 
     async def get_journey_execution_activity_metrics(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         journey_activity_id: "capo_pinpoint.types.__string.__string",
         journey_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         next_token: Optional["capo_pinpoint.types.__string.__string"] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -4130,9 +4130,9 @@ class AsyncPinpointClient:
 
     async def get_journey_execution_metrics(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         journey_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         next_token: Optional["capo_pinpoint.types.__string.__string"] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -4193,11 +4193,11 @@ class AsyncPinpointClient:
 
     async def get_journey_run_execution_activity_metrics(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         journey_activity_id: "capo_pinpoint.types.__string.__string",
         journey_id: "capo_pinpoint.types.__string.__string",
         run_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         next_token: Optional["capo_pinpoint.types.__string.__string"] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -4268,10 +4268,10 @@ class AsyncPinpointClient:
 
     async def get_journey_run_execution_metrics(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         journey_id: "capo_pinpoint.types.__string.__string",
         run_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         next_token: Optional["capo_pinpoint.types.__string.__string"] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -4340,9 +4340,9 @@ class AsyncPinpointClient:
 
     async def get_journey_runs(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         journey_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
         token: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -4409,8 +4409,8 @@ class AsyncPinpointClient:
 
     async def get_push_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         version: Optional["capo_pinpoint.types.__string.__string"] = None,
     ) -> "capo_pinpoint.types.get_push_template_response.GetPushTemplateResponse":
@@ -4465,8 +4465,8 @@ class AsyncPinpointClient:
 
     async def get_recommender_configuration(
         self,
-        recommender_id: "capo_pinpoint.types.__string.__string",
         *,
+        recommender_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_recommender_configuration_response.GetRecommenderConfigurationResponse":
         """<p>Retrieves information about an Amazon Pinpoint configuration for a recommender model.</p>
@@ -4573,9 +4573,9 @@ class AsyncPinpointClient:
 
     async def get_segment(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         segment_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_segment_response.GetSegmentResponse":
         """<p>Retrieves information about the configuration, dimension, and other settings for a specific segment that's associated with an application.</p>
@@ -4628,9 +4628,9 @@ class AsyncPinpointClient:
 
     async def get_segment_export_jobs(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         segment_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
         token: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -4691,9 +4691,9 @@ class AsyncPinpointClient:
 
     async def get_segment_import_jobs(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         segment_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
         token: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -4754,8 +4754,8 @@ class AsyncPinpointClient:
 
     async def get_segments(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
         token: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -4814,10 +4814,10 @@ class AsyncPinpointClient:
 
     async def get_segment_version(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         segment_id: "capo_pinpoint.types.__string.__string",
         version: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_segment_version_response.GetSegmentVersionResponse":
         """<p>Retrieves information about the configuration, dimension, and other settings for a specific version of a segment that's associated with an application.</p>
@@ -4872,9 +4872,9 @@ class AsyncPinpointClient:
 
     async def get_segment_versions(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         segment_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
         token: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -4935,8 +4935,8 @@ class AsyncPinpointClient:
 
     async def get_sms_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_sms_channel_response.GetSmsChannelResponse":
         """<p>Retrieves information about the status and settings of the SMS channel for an application.</p>
@@ -4987,8 +4987,8 @@ class AsyncPinpointClient:
 
     async def get_sms_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         version: Optional["capo_pinpoint.types.__string.__string"] = None,
     ) -> "capo_pinpoint.types.get_sms_template_response.GetSmsTemplateResponse":
@@ -5043,9 +5043,9 @@ class AsyncPinpointClient:
 
     async def get_user_endpoints(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         user_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_user_endpoints_response.GetUserEndpointsResponse":
         """<p>Retrieves information about all the endpoints that are associated with a specific user ID.</p>
@@ -5098,8 +5098,8 @@ class AsyncPinpointClient:
 
     async def get_voice_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.get_voice_channel_response.GetVoiceChannelResponse":
         """<p>Retrieves information about the status and settings of the voice channel for an application.</p>
@@ -5150,8 +5150,8 @@ class AsyncPinpointClient:
 
     async def get_voice_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         version: Optional["capo_pinpoint.types.__string.__string"] = None,
     ) -> "capo_pinpoint.types.get_voice_template_response.GetVoiceTemplateResponse":
@@ -5206,8 +5206,8 @@ class AsyncPinpointClient:
 
     async def list_journeys(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
         token: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -5266,8 +5266,8 @@ class AsyncPinpointClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_pinpoint.types.__string.__string",
         *,
+        resource_arn: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
     ) -> "capo_pinpoint.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves all the tags (keys and values) that are associated with an application, campaign, message template, or segment.</p>
@@ -5373,9 +5373,9 @@ class AsyncPinpointClient:
 
     async def list_template_versions(
         self,
+        *,
         template_name: "capo_pinpoint.types.__string.__string",
         template_type: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         next_token: Optional["capo_pinpoint.types.__string.__string"] = None,
         page_size: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -5489,8 +5489,8 @@ class AsyncPinpointClient:
 
     async def put_events(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         events_request: Optional[
             "capo_pinpoint.types.events_request.EventsRequest"
@@ -5546,8 +5546,8 @@ class AsyncPinpointClient:
 
     async def put_event_stream(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         write_event_stream: Optional[
             "capo_pinpoint.types.write_event_stream.WriteEventStream"
@@ -5603,9 +5603,9 @@ class AsyncPinpointClient:
 
     async def remove_attributes(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         attribute_type: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         update_attributes_request: Optional[
             "capo_pinpoint.types.update_attributes_request.UpdateAttributesRequest"
@@ -5663,8 +5663,8 @@ class AsyncPinpointClient:
 
     async def send_messages(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         message_request: Optional[
             "capo_pinpoint.types.message_request.MessageRequest"
@@ -5720,8 +5720,8 @@ class AsyncPinpointClient:
 
     async def send_otp_message(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         send_otp_message_request_parameters: Optional[
             "capo_pinpoint.types.send_otp_message_request_parameters.SendOTPMessageRequestParameters"
@@ -5779,8 +5779,8 @@ class AsyncPinpointClient:
 
     async def send_users_messages(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         send_users_message_request: Optional[
             "capo_pinpoint.types.send_users_message_request.SendUsersMessageRequest"
@@ -5836,8 +5836,8 @@ class AsyncPinpointClient:
 
     async def tag_resource(
         self,
-        resource_arn: "capo_pinpoint.types.__string.__string",
         *,
+        resource_arn: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         tags_model: Optional["capo_pinpoint.types.tags_model.TagsModel"] = None,
     ) -> None:
@@ -5882,8 +5882,8 @@ class AsyncPinpointClient:
 
     async def untag_resource(
         self,
-        resource_arn: "capo_pinpoint.types.__string.__string",
         *,
+        resource_arn: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         tag_keys: Optional["capo_pinpoint.types.list_of__string.ListOf__string"] = None,
     ) -> None:
@@ -5929,8 +5929,8 @@ class AsyncPinpointClient:
 
     async def update_adm_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         adm_channel_request: Optional[
             "capo_pinpoint.types.adm_channel_request.ADMChannelRequest"
@@ -5986,8 +5986,8 @@ class AsyncPinpointClient:
 
     async def update_apns_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         apns_channel_request: Optional[
             "capo_pinpoint.types.apns_channel_request.APNSChannelRequest"
@@ -6043,8 +6043,8 @@ class AsyncPinpointClient:
 
     async def update_apns_sandbox_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         apns_sandbox_channel_request: Optional[
             "capo_pinpoint.types.apns_sandbox_channel_request.APNSSandboxChannelRequest"
@@ -6100,8 +6100,8 @@ class AsyncPinpointClient:
 
     async def update_apns_voip_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         apns_voip_channel_request: Optional[
             "capo_pinpoint.types.apns_voip_channel_request.APNSVoipChannelRequest"
@@ -6157,8 +6157,8 @@ class AsyncPinpointClient:
 
     async def update_apns_voip_sandbox_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         apns_voip_sandbox_channel_request: Optional[
             "capo_pinpoint.types.apns_voip_sandbox_channel_request.APNSVoipSandboxChannelRequest"
@@ -6216,8 +6216,8 @@ class AsyncPinpointClient:
 
     async def update_application_settings(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         write_application_settings_request: Optional[
             "capo_pinpoint.types.write_application_settings_request.WriteApplicationSettingsRequest"
@@ -6275,8 +6275,8 @@ class AsyncPinpointClient:
 
     async def update_baidu_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         baidu_channel_request: Optional[
             "capo_pinpoint.types.baidu_channel_request.BaiduChannelRequest"
@@ -6332,9 +6332,9 @@ class AsyncPinpointClient:
 
     async def update_campaign(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         campaign_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         write_campaign_request: Optional[
             "capo_pinpoint.types.write_campaign_request.WriteCampaignRequest"
@@ -6392,8 +6392,8 @@ class AsyncPinpointClient:
 
     async def update_email_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         email_channel_request: Optional[
             "capo_pinpoint.types.email_channel_request.EmailChannelRequest"
@@ -6449,8 +6449,8 @@ class AsyncPinpointClient:
 
     async def update_email_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         create_new_version: Optional["capo_pinpoint.types.__boolean.__boolean"] = None,
         email_template_request: Optional[
@@ -6516,9 +6516,9 @@ class AsyncPinpointClient:
 
     async def update_endpoint(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         endpoint_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         endpoint_request: Optional[
             "capo_pinpoint.types.endpoint_request.EndpointRequest"
@@ -6576,8 +6576,8 @@ class AsyncPinpointClient:
 
     async def update_endpoints_batch(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         endpoint_batch_request: Optional[
             "capo_pinpoint.types.endpoint_batch_request.EndpointBatchRequest"
@@ -6633,8 +6633,8 @@ class AsyncPinpointClient:
 
     async def update_gcm_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         gcm_channel_request: Optional[
             "capo_pinpoint.types.gcm_channel_request.GCMChannelRequest"
@@ -6690,8 +6690,8 @@ class AsyncPinpointClient:
 
     async def update_in_app_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         create_new_version: Optional["capo_pinpoint.types.__boolean.__boolean"] = None,
         in_app_template_request: Optional[
@@ -6755,9 +6755,9 @@ class AsyncPinpointClient:
 
     async def update_journey(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         journey_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         write_journey_request: Optional[
             "capo_pinpoint.types.write_journey_request.WriteJourneyRequest"
@@ -6816,9 +6816,9 @@ class AsyncPinpointClient:
 
     async def update_journey_state(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         journey_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         journey_state_request: Optional[
             "capo_pinpoint.types.journey_state_request.JourneyStateRequest"
@@ -6876,8 +6876,8 @@ class AsyncPinpointClient:
 
     async def update_push_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         create_new_version: Optional["capo_pinpoint.types.__boolean.__boolean"] = None,
         push_notification_template_request: Optional[
@@ -6943,8 +6943,8 @@ class AsyncPinpointClient:
 
     async def update_recommender_configuration(
         self,
-        recommender_id: "capo_pinpoint.types.__string.__string",
         *,
+        recommender_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         update_recommender_configuration: Optional[
             "capo_pinpoint.types.update_recommender_configuration_shape.UpdateRecommenderConfigurationShape"
@@ -7002,9 +7002,9 @@ class AsyncPinpointClient:
 
     async def update_segment(
         self,
+        *,
         application_id: "capo_pinpoint.types.__string.__string",
         segment_id: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         write_segment_request: Optional[
             "capo_pinpoint.types.write_segment_request.WriteSegmentRequest"
@@ -7062,8 +7062,8 @@ class AsyncPinpointClient:
 
     async def update_sms_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         sms_channel_request: Optional[
             "capo_pinpoint.types.sms_channel_request.SMSChannelRequest"
@@ -7119,8 +7119,8 @@ class AsyncPinpointClient:
 
     async def update_sms_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         create_new_version: Optional["capo_pinpoint.types.__boolean.__boolean"] = None,
         sms_template_request: Optional[
@@ -7184,9 +7184,9 @@ class AsyncPinpointClient:
 
     async def update_template_active_version(
         self,
+        *,
         template_name: "capo_pinpoint.types.__string.__string",
         template_type: "capo_pinpoint.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         template_active_version_request: Optional[
             "capo_pinpoint.types.template_active_version_request.TemplateActiveVersionRequest"
@@ -7244,8 +7244,8 @@ class AsyncPinpointClient:
 
     async def update_voice_channel(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         voice_channel_request: Optional[
             "capo_pinpoint.types.voice_channel_request.VoiceChannelRequest"
@@ -7301,8 +7301,8 @@ class AsyncPinpointClient:
 
     async def update_voice_template(
         self,
-        template_name: "capo_pinpoint.types.__string.__string",
         *,
+        template_name: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         create_new_version: Optional["capo_pinpoint.types.__boolean.__boolean"] = None,
         version: Optional["capo_pinpoint.types.__string.__string"] = None,
@@ -7368,8 +7368,8 @@ class AsyncPinpointClient:
 
     async def verify_otp_message(
         self,
-        application_id: "capo_pinpoint.types.__string.__string",
         *,
+        application_id: "capo_pinpoint.types.__string.__string",
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         verify_otp_message_request_parameters: Optional[
             "capo_pinpoint.types.verify_otp_message_request_parameters.VerifyOTPMessageRequestParameters"

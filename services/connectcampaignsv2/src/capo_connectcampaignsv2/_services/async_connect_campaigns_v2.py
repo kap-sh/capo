@@ -234,9 +234,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def create_campaign(
         self,
+        *,
         name: "capo_connectcampaignsv2.types.campaign_name.CampaignName",
         connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
         channel_subtype_config: Optional[
             "capo_connectcampaignsv2.types.channel_subtype_config.ChannelSubtypeConfig"
@@ -338,8 +338,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def delete_campaign(
         self,
-        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Deletes a campaign from the specified Amazon Connect account.
@@ -382,9 +382,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def delete_campaign_channel_subtype_config(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         channel_subtype: "capo_connectcampaignsv2.types.channel_subtype.ChannelSubtype",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Deletes the channel subtype config of a campaign. This API is idempotent.
@@ -429,9 +429,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def delete_campaign_communication_limits(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         config: "capo_connectcampaignsv2.types.communication_limits_config_type.CommunicationLimitsConfigType",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Deletes the communication limits config for a campaign. This API is idempotent.
@@ -477,9 +477,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def delete_campaign_communication_time(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         config: "capo_connectcampaignsv2.types.communication_time_config_type.CommunicationTimeConfigType",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Deletes the communication time config for a campaign. This API is idempotent.
@@ -525,8 +525,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def delete_campaign_entry_limits(
         self,
-        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Deletes the entry limits config for a campaign. This API is idempotent.
@@ -571,8 +571,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def delete_connect_instance_config(
         self,
-        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         *,
+        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
         campaign_deletion_policy: Optional[
             "capo_connectcampaignsv2.types.campaign_deletion_policy.CampaignDeletionPolicy"
@@ -622,9 +622,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def delete_connect_instance_integration(
         self,
+        *,
         connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         integration_identifier: "capo_connectcampaignsv2.types.integration_identifier.IntegrationIdentifier",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Delete the integration for the specified Amazon Connect instance.
@@ -669,8 +669,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def delete_instance_onboarding_job(
         self,
-        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         *,
+        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Delete the Connect Campaigns onboarding job for the specified Amazon Connect instance.
@@ -714,8 +714,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def describe_campaign(
         self,
-        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> "capo_connectcampaignsv2.types.describe_campaign_response.DescribeCampaignResponse":
         """Describes the specific campaign.
@@ -770,8 +770,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def get_campaign_state(
         self,
-        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> "capo_connectcampaignsv2.types.get_campaign_state_response.GetCampaignStateResponse":
         """Get state of a campaign for the specified Amazon Connect account.
@@ -817,8 +817,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def get_campaign_state_batch(
         self,
-        campaign_ids: "capo_connectcampaignsv2.types.campaign_id_list.CampaignIdList",
         *,
+        campaign_ids: "capo_connectcampaignsv2.types.campaign_id_list.CampaignIdList",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> "capo_connectcampaignsv2.types.get_campaign_state_batch_response.GetCampaignStateBatchResponse":
         """Get state of campaigns for the specified Amazon Connect account.
@@ -863,8 +863,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def get_connect_instance_config(
         self,
-        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         *,
+        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> "capo_connectcampaignsv2.types.get_connect_instance_config_response.GetConnectInstanceConfigResponse":
         """Get the specific Connect instance config.
@@ -909,8 +909,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def get_instance_communication_limits(
         self,
-        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         *,
+        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> "capo_connectcampaignsv2.types.get_instance_communication_limits_response.GetInstanceCommunicationLimitsResponse":
         """Get the instance communication limits.
@@ -955,8 +955,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def get_instance_onboarding_job_status(
         self,
-        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         *,
+        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> "capo_connectcampaignsv2.types.get_instance_onboarding_job_status_response.GetInstanceOnboardingJobStatusResponse":
         """Get the specific instance onboarding job status.
@@ -1090,8 +1090,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def list_connect_instance_integrations(
         self,
-        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         *,
+        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
         max_results: Optional[
             "capo_connectcampaignsv2.types.max_results.MaxResults"
@@ -1147,8 +1147,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def iter_list_connect_instance_integrations(
         self,
-        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         *,
+        connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
         max_results: Optional[
             "capo_connectcampaignsv2.types.max_results.MaxResults"
@@ -1160,8 +1160,8 @@ class AsyncConnectCampaignsV2Client:
         _token = next_token
         while True:
             _response = await self.list_connect_instance_integrations(
-                connect_instance_id=connect_instance_id,
                 config_overrides=config_overrides,
+                connect_instance_id=connect_instance_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1175,8 +1175,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def list_tags_for_resource(
         self,
-        arn: "capo_connectcampaignsv2.types.arn.Arn",
         *,
+        arn: "capo_connectcampaignsv2.types.arn.Arn",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> "capo_connectcampaignsv2.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """List tags for a resource.
@@ -1222,8 +1222,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def pause_campaign(
         self,
-        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Pauses a campaign for the specified Amazon Connect account.
@@ -1269,9 +1269,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def put_connect_instance_integration(
         self,
+        *,
         connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         integration_config: "capo_connectcampaignsv2.types.integration_config.IntegrationConfig",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Put or update the integration for the specified Amazon Connect instance.
@@ -1317,9 +1317,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def put_instance_communication_limits(
         self,
+        *,
         connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         communication_limits_config: "capo_connectcampaignsv2.types.instance_communication_limits_config.InstanceCommunicationLimitsConfig",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Put the instance communication limits. This API is idempotent.
@@ -1364,9 +1364,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def put_outbound_request_batch(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         outbound_requests: "capo_connectcampaignsv2.types.outbound_request_list.OutboundRequestList",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> "capo_connectcampaignsv2.types.put_outbound_request_batch_response.PutOutboundRequestBatchResponse":
         """Creates outbound requests for the specified campaign Amazon Connect account. This API is idempotent.
@@ -1425,9 +1425,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def put_profile_outbound_request_batch(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         profile_outbound_requests: "capo_connectcampaignsv2.types.profile_outbound_request_list.ProfileOutboundRequestList",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> "capo_connectcampaignsv2.types.put_profile_outbound_request_batch_response.PutProfileOutboundRequestBatchResponse":
         """Takes in a list of profile outbound requests to be placed as part of an outbound campaign. This API is idempotent.
@@ -1476,8 +1476,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def resume_campaign(
         self,
-        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Stops a campaign for the specified Amazon Connect account.
@@ -1523,8 +1523,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def start_campaign(
         self,
-        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Starts a campaign for the specified Amazon Connect account.
@@ -1570,9 +1570,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def start_instance_onboarding_job(
         self,
+        *,
         connect_instance_id: "capo_connectcampaignsv2.types.instance_id.InstanceId",
         encryption_config: "capo_connectcampaignsv2.types.encryption_config.EncryptionConfig",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> "capo_connectcampaignsv2.types.start_instance_onboarding_job_response.StartInstanceOnboardingJobResponse":
         """Onboard the specific Amazon Connect instance to Connect Campaigns.
@@ -1620,8 +1620,8 @@ class AsyncConnectCampaignsV2Client:
 
     async def stop_campaign(
         self,
-        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Stops a campaign for the specified Amazon Connect account.
@@ -1667,9 +1667,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def tag_resource(
         self,
+        *,
         arn: "capo_connectcampaignsv2.types.arn.Arn",
         tags: "capo_connectcampaignsv2.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Tag a resource.
@@ -1714,9 +1714,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def untag_resource(
         self,
+        *,
         arn: "capo_connectcampaignsv2.types.arn.Arn",
         tag_keys: "capo_connectcampaignsv2.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Untag a resource.
@@ -1761,9 +1761,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def update_campaign_channel_subtype_config(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         channel_subtype_config: "capo_connectcampaignsv2.types.channel_subtype_config.ChannelSubtypeConfig",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Updates the channel subtype config of a campaign. This API is idempotent.
@@ -1820,9 +1820,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def update_campaign_communication_limits(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         communication_limits_override: "capo_connectcampaignsv2.types.communication_limits_config.CommunicationLimitsConfig",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Updates the communication limits config for a campaign. This API is idempotent.
@@ -1868,9 +1868,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def update_campaign_communication_time(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         communication_time_config: "capo_connectcampaignsv2.types.communication_time_config.CommunicationTimeConfig",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Updates the communication time config for a campaign. This API is idempotent.
@@ -1916,9 +1916,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def update_campaign_entry_limits(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         entry_limits_config: "capo_connectcampaignsv2.types.entry_limits_config.EntryLimitsConfig",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Updates the entry limits config for a campaign. This API is idempotent.
@@ -1964,9 +1964,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def update_campaign_flow_association(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         connect_campaign_flow_arn: "capo_connectcampaignsv2.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Updates the campaign flow associated with a campaign. This API is idempotent.
@@ -2012,9 +2012,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def update_campaign_name(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         name: "capo_connectcampaignsv2.types.campaign_name.CampaignName",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Updates the name of a campaign. This API is idempotent.
@@ -2059,9 +2059,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def update_campaign_schedule(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         schedule: "capo_connectcampaignsv2.types.schedule.Schedule",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Updates the schedule for a campaign. This API is idempotent.
@@ -2107,9 +2107,9 @@ class AsyncConnectCampaignsV2Client:
 
     async def update_campaign_source(
         self,
+        *,
         id: "capo_connectcampaignsv2.types.campaign_id.CampaignId",
         source: "capo_connectcampaignsv2.types.source.Source",
-        *,
         config_overrides: Optional[AsyncConnectCampaignsV2ClientConfig] = None,
     ) -> None:
         """Updates the campaign source with a campaign. This API is idempotent.

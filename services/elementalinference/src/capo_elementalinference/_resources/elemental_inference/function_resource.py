@@ -49,10 +49,10 @@ class FunctionResource:
 
     def create(
         self,
+        *,
         name: "capo_elementalinference.types.resource_name.ResourceName",
         target: "capo_elementalinference.types.function_target.FunctionTarget",
         request_expression: "capo_elementalinference.types.jsonata_expression.JsonataExpression",
-        *,
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         response_expression: Optional[
             "capo_elementalinference.types.jsonata_expression.JsonataExpression"
@@ -156,8 +156,8 @@ class FunctionResource:
 
     def read(
         self,
-        id: "capo_elementalinference.types.function_id.FunctionId",
         *,
+        id: "capo_elementalinference.types.function_id.FunctionId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_function_response.GetFunctionResponse":
         """<p>Retrieves the details of a function, including its expressions, the media context that Elemental Inference derived from the request expression, and the feeds that currently reference it. </p>
@@ -215,8 +215,8 @@ class FunctionResource:
 
     def update(
         self,
-        id: "capo_elementalinference.types.function_id.FunctionId",
         *,
+        id: "capo_elementalinference.types.function_id.FunctionId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         name: Optional[
             "capo_elementalinference.types.resource_name.ResourceName"
@@ -330,8 +330,8 @@ class FunctionResource:
 
     def delete(
         self,
-        id: "capo_elementalinference.types.function_id.FunctionId",
         *,
+        id: "capo_elementalinference.types.function_id.FunctionId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> (
         "capo_elementalinference.types.delete_function_response.DeleteFunctionResponse"
@@ -451,10 +451,10 @@ class AsyncFunctionResource:
 
     async def create(
         self,
+        *,
         name: "capo_elementalinference.types.resource_name.ResourceName",
         target: "capo_elementalinference.types.function_target.FunctionTarget",
         request_expression: "capo_elementalinference.types.jsonata_expression.JsonataExpression",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         response_expression: Optional[
             "capo_elementalinference.types.jsonata_expression.JsonataExpression"
@@ -559,8 +559,8 @@ class AsyncFunctionResource:
 
     async def read(
         self,
-        id: "capo_elementalinference.types.function_id.FunctionId",
         *,
+        id: "capo_elementalinference.types.function_id.FunctionId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_function_response.GetFunctionResponse":
         """<p>Retrieves the details of a function, including its expressions, the media context that Elemental Inference derived from the request expression, and the feeds that currently reference it. </p>
@@ -619,8 +619,8 @@ class AsyncFunctionResource:
 
     async def update(
         self,
-        id: "capo_elementalinference.types.function_id.FunctionId",
         *,
+        id: "capo_elementalinference.types.function_id.FunctionId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         name: Optional[
             "capo_elementalinference.types.resource_name.ResourceName"
@@ -735,8 +735,8 @@ class AsyncFunctionResource:
 
     async def delete(
         self,
-        id: "capo_elementalinference.types.function_id.FunctionId",
         *,
+        id: "capo_elementalinference.types.function_id.FunctionId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> (
         "capo_elementalinference.types.delete_function_response.DeleteFunctionResponse"

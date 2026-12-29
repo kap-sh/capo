@@ -121,8 +121,8 @@ class RunGroupResource:
 
     def read(
         self,
-        id: "capo_omics.types.run_group_id.RunGroupId",
         *,
+        id: "capo_omics.types.run_group_id.RunGroupId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_run_group_response.GetRunGroupResponse":
         """<p>Gets information about a run group and returns its metadata.</p>
@@ -171,8 +171,8 @@ class RunGroupResource:
 
     def update(
         self,
-        id: "capo_omics.types.run_group_id.RunGroupId",
         *,
+        id: "capo_omics.types.run_group_id.RunGroupId",
         config_overrides: Optional[OmicsClientConfig] = None,
         name: Optional["capo_omics.types.run_group_name.RunGroupName"] = None,
         max_cpus: Optional[int] = None,
@@ -241,8 +241,8 @@ class RunGroupResource:
 
     def delete(
         self,
-        id: "capo_omics.types.run_group_id.RunGroupId",
         *,
+        id: "capo_omics.types.run_group_id.RunGroupId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a run group and returns a response with no body if the operation is successful.</p> <p>To verify that the run group is deleted:</p> <ul> <li> <p>Use <code>ListRunGroups</code> to confirm the workflow no longer appears in the list.</p> </li> <li> <p>Use <code>GetRunGroup</code> to verify the workflow cannot be found.</p> </li> </ul>
@@ -437,8 +437,8 @@ class AsyncRunGroupResource:
 
     async def read(
         self,
-        id: "capo_omics.types.run_group_id.RunGroupId",
         *,
+        id: "capo_omics.types.run_group_id.RunGroupId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.get_run_group_response.GetRunGroupResponse":
         """<p>Gets information about a run group and returns its metadata.</p>
@@ -488,8 +488,8 @@ class AsyncRunGroupResource:
 
     async def update(
         self,
-        id: "capo_omics.types.run_group_id.RunGroupId",
         *,
+        id: "capo_omics.types.run_group_id.RunGroupId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         name: Optional["capo_omics.types.run_group_name.RunGroupName"] = None,
         max_cpus: Optional[int] = None,
@@ -559,8 +559,8 @@ class AsyncRunGroupResource:
 
     async def delete(
         self,
-        id: "capo_omics.types.run_group_id.RunGroupId",
         *,
+        id: "capo_omics.types.run_group_id.RunGroupId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a run group and returns a response with no body if the operation is successful.</p> <p>To verify that the run group is deleted:</p> <ul> <li> <p>Use <code>ListRunGroups</code> to confirm the workflow no longer appears in the list.</p> </li> <li> <p>Use <code>GetRunGroup</code> to verify the workflow cannot be found.</p> </li> </ul>

@@ -360,8 +360,8 @@ class AsyncARCZonalShiftClient:
 
     async def update_autoshift_observer_notification_status(
         self,
-        status: "capo_arc_zonal_shift.types.autoshift_observer_notification_status.AutoshiftObserverNotificationStatus",
         *,
+        status: "capo_arc_zonal_shift.types.autoshift_observer_notification_status.AutoshiftObserverNotificationStatus",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.update_autoshift_observer_notification_status_response.UpdateAutoshiftObserverNotificationStatusResponse":
         """<p>Update the status of autoshift observer notification. Autoshift observer notification enables you to be notified, through Amazon EventBridge, when there is an autoshift event for zonal autoshift.</p> <p>If the status is <code>ENABLED</code>, ARC includes all autoshift events when you use the EventBridge pattern <code>Autoshift In Progress</code>. When the status is <code>DISABLED</code>, ARC includes only autoshift events for autoshifts when one or more of your resources is included in the autoshift.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-autoshift.how-it-works.html#ZAShiftNotification"> Notifications for practice runs and autoshifts</a> in the Amazon Application Recovery Controller Developer Guide.</p>
@@ -410,8 +410,8 @@ class AsyncARCZonalShiftClient:
 
     async def get_managed_resource(
         self,
-        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.get_managed_resource_response.GetManagedResourceResponse":
         """<p>Get information about a resource that's been registered for zonal shifts with Amazon Application Recovery Controller in this Amazon Web Services Region. Resources that are registered for zonal shifts are managed resources in ARC. You can start zonal shifts and configure zonal autoshift for managed resources.</p>
@@ -539,9 +539,9 @@ class AsyncARCZonalShiftClient:
 
     async def update_zonal_autoshift_configuration(
         self,
+        *,
         resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         zonal_autoshift_status: "capo_arc_zonal_shift.types.zonal_autoshift_status.ZonalAutoshiftStatus",
-        *,
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.update_zonal_autoshift_configuration_response.UpdateZonalAutoshiftConfigurationResponse":
         """<p>The zonal autoshift configuration for a resource includes the practice run configuration and the status for running autoshifts, zonal autoshift status. When a resource has a practice run configuration, ARC starts weekly zonal shifts for the resource, to shift traffic away from an Availability Zone. Weekly practice runs help you to make sure that your application can continue to operate normally with the loss of one Availability Zone.</p> <p>You can update the zonal autoshift status to enable or disable zonal autoshift. When zonal autoshift is <code>ENABLED</code>, you authorize Amazon Web Services to shift away resource traffic for an application from an Availability Zone during events, on your behalf, to help reduce time to recovery. Traffic is also shifted away for the required weekly practice runs.</p>
@@ -593,8 +593,8 @@ class AsyncARCZonalShiftClient:
 
     async def update_practice_run_configuration(
         self,
-        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
         blocked_windows: Optional[
             "capo_arc_zonal_shift.types.blocked_windows.BlockedWindows"
@@ -674,8 +674,8 @@ class AsyncARCZonalShiftClient:
 
     async def delete_practice_run_configuration(
         self,
-        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.delete_practice_run_configuration_response.DeletePracticeRunConfigurationResponse":
         """<p>Deletes the practice run configuration for a resource. Before you can delete a practice run configuration for a resource., you must disable zonal autoshift for the resource. Practice runs must be configured for zonal autoshift to be enabled.</p>
@@ -725,9 +725,9 @@ class AsyncARCZonalShiftClient:
 
     async def create_practice_run_configuration(
         self,
+        *,
         resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         outcome_alarms: "capo_arc_zonal_shift.types.outcome_alarms.OutcomeAlarms",
-        *,
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
         blocked_windows: Optional[
             "capo_arc_zonal_shift.types.blocked_windows.BlockedWindows"
@@ -803,8 +803,8 @@ class AsyncARCZonalShiftClient:
 
     async def cancel_practice_run(
         self,
-        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         *,
+        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.cancel_practice_run_response.CancelPracticeRunResponse":
         """<p>Cancel an in-progress practice run zonal shift in Amazon Application Recovery Controller.</p>
@@ -854,8 +854,8 @@ class AsyncARCZonalShiftClient:
 
     async def cancel_zonal_shift(
         self,
-        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         *,
+        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.zonal_shift.ZonalShift":
         """<p>Cancel a zonal shift in Amazon Application Recovery Controller. To cancel the zonal shift, specify the zonal shift ID.</p> <p>A zonal shift can be one that you've started for a resource in your Amazon Web Services account in an Amazon Web Services Region, or it can be a zonal shift started by a practice run with zonal autoshift. </p>
@@ -905,8 +905,8 @@ class AsyncARCZonalShiftClient:
 
     async def update_zonal_shift(
         self,
-        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         *,
+        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
         comment: Optional[
             "capo_arc_zonal_shift.types.zonal_shift_comment.ZonalShiftComment"
@@ -1067,10 +1067,10 @@ class AsyncARCZonalShiftClient:
 
     async def start_practice_run(
         self,
+        *,
         resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         away_from: "capo_arc_zonal_shift.types.availability_zone.AvailabilityZone",
         comment: "capo_arc_zonal_shift.types.zonal_shift_comment.ZonalShiftComment",
-        *,
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.start_practice_run_response.StartPracticeRunResponse":
         """<p>Start an on-demand practice run zonal shift in Amazon Application Recovery Controller. With zonal autoshift enabled, you can start an on-demand practice run to verify preparedness at any time. Amazon Web Services also runs automated practice runs about weekly when you have enabled zonal autoshift.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-autoshift.considerations.html"> Considerations when you configure zonal autoshift</a> in the Amazon Application Recovery Controller Developer Guide.</p>
@@ -1124,11 +1124,11 @@ class AsyncARCZonalShiftClient:
 
     async def start_zonal_shift(
         self,
+        *,
         resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         away_from: "capo_arc_zonal_shift.types.availability_zone.AvailabilityZone",
         expires_in: "capo_arc_zonal_shift.types.expires_in.ExpiresIn",
         comment: "capo_arc_zonal_shift.types.zonal_shift_comment.ZonalShiftComment",
-        *,
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.zonal_shift.ZonalShift":
         """<p>You start a zonal shift to temporarily move load balancer traffic away from an Availability Zone in an Amazon Web Services Region, to help your application recover immediately, for example, from a developer's bad code deployment or from an Amazon Web Services infrastructure failure in a single Availability Zone. You can start a zonal shift in ARC only for managed resources in your Amazon Web Services account in an Amazon Web Services Region. Resources are automatically registered with ARC by Amazon Web Services services.</p> <p>Amazon Application Recovery Controller currently supports enabling the following resources for zonal shift and zonal autoshift:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.resource-types.ec2-auto-scaling-groups.html">Amazon EC2 Auto Scaling groups</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.resource-types.eks.html">Amazon Elastic Kubernetes Service</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.resource-types.app-load-balancers.html">Application Load Balancer</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.resource-types.network-load-balancers.html">Network Load Balancer</a> </p> </li> </ul> <p>When you start a zonal shift, traffic for the resource is no longer routed to the Availability Zone. The zonal shift is created immediately in ARC. However, it can take a short time, typically up to a few minutes, for existing, in-progress connections in the Availability Zone to complete.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.html">Zonal shift</a> in the Amazon Application Recovery Controller Developer Guide.</p>

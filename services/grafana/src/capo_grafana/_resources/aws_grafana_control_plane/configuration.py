@@ -35,8 +35,8 @@ class Configuration:
 
     def describe_workspace_configuration(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[grafanaClientConfig] = None,
     ) -> "capo_grafana.types.describe_workspace_configuration_response.DescribeWorkspaceConfigurationResponse":
         """<p>Gets the current configuration string for the given workspace.</p>
@@ -83,9 +83,9 @@ class Configuration:
 
     def update_workspace_configuration(
         self,
+        *,
         configuration: "capo_grafana.types.overridable_configuration_json.OverridableConfigurationJson",
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[grafanaClientConfig] = None,
         grafana_version: Optional[
             "capo_grafana.types.grafana_version.GrafanaVersion"
@@ -147,8 +147,8 @@ class AsyncConfiguration:
 
     async def describe_workspace_configuration(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.describe_workspace_configuration_response.DescribeWorkspaceConfigurationResponse":
         """<p>Gets the current configuration string for the given workspace.</p>
@@ -196,9 +196,9 @@ class AsyncConfiguration:
 
     async def update_workspace_configuration(
         self,
+        *,
         configuration: "capo_grafana.types.overridable_configuration_json.OverridableConfigurationJson",
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         grafana_version: Optional[
             "capo_grafana.types.grafana_version.GrafanaVersion"

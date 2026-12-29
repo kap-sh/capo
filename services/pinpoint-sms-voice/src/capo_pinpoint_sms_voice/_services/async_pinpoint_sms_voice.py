@@ -227,8 +227,8 @@ class AsyncPinpointSMSVoiceClient:
 
     async def create_configuration_set_event_destination(
         self,
-        configuration_set_name: "capo_pinpoint_sms_voice.types.__string.__string",
         *,
+        configuration_set_name: "capo_pinpoint_sms_voice.types.__string.__string",
         config_overrides: Optional[AsyncPinpointSMSVoiceClientConfig] = None,
         event_destination: Optional[
             "capo_pinpoint_sms_voice.types.event_destination_definition.EventDestinationDefinition"
@@ -289,8 +289,8 @@ class AsyncPinpointSMSVoiceClient:
 
     async def delete_configuration_set(
         self,
-        configuration_set_name: "capo_pinpoint_sms_voice.types.__string.__string",
         *,
+        configuration_set_name: "capo_pinpoint_sms_voice.types.__string.__string",
         config_overrides: Optional[AsyncPinpointSMSVoiceClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice.types.delete_configuration_set_response.DeleteConfigurationSetResponse":
         """Deletes an existing configuration set.
@@ -338,9 +338,9 @@ class AsyncPinpointSMSVoiceClient:
 
     async def delete_configuration_set_event_destination(
         self,
+        *,
         configuration_set_name: "capo_pinpoint_sms_voice.types.__string.__string",
         event_destination_name: "capo_pinpoint_sms_voice.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointSMSVoiceClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice.types.delete_configuration_set_event_destination_response.DeleteConfigurationSetEventDestinationResponse":
         """Deletes an event destination in a configuration set.
@@ -390,8 +390,8 @@ class AsyncPinpointSMSVoiceClient:
 
     async def get_configuration_set_event_destinations(
         self,
-        configuration_set_name: "capo_pinpoint_sms_voice.types.__string.__string",
         *,
+        configuration_set_name: "capo_pinpoint_sms_voice.types.__string.__string",
         config_overrides: Optional[AsyncPinpointSMSVoiceClientConfig] = None,
     ) -> "capo_pinpoint_sms_voice.types.get_configuration_set_event_destinations_response.GetConfigurationSetEventDestinationsResponse":
         """Obtain information about an event destination, including the types of events it reports, the Amazon Resource Name (ARN) of the destination, and the name of the event destination.
@@ -562,9 +562,9 @@ class AsyncPinpointSMSVoiceClient:
 
     async def update_configuration_set_event_destination(
         self,
+        *,
         configuration_set_name: "capo_pinpoint_sms_voice.types.__string.__string",
         event_destination_name: "capo_pinpoint_sms_voice.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncPinpointSMSVoiceClientConfig] = None,
         event_destination: Optional[
             "capo_pinpoint_sms_voice.types.event_destination_definition.EventDestinationDefinition"

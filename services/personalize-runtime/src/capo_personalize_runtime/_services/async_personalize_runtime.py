@@ -245,10 +245,10 @@ class AsyncPersonalizeRuntimeClient:
 
     async def get_personalized_ranking(
         self,
+        *,
         campaign_arn: "capo_personalize_runtime.types.arn.Arn",
         input_list: "capo_personalize_runtime.types.input_list.InputList",
         user_id: "capo_personalize_runtime.types.user_id.UserID",
-        *,
         config_overrides: Optional[AsyncPersonalizeRuntimeClientConfig] = None,
         context: Optional["capo_personalize_runtime.types.context.Context"] = None,
         filter_arn: Optional["capo_personalize_runtime.types.arn.Arn"] = None,

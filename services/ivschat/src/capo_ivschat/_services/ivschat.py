@@ -211,9 +211,9 @@ class ivschatClient:
 
     def create_chat_token(
         self,
+        *,
         room_identifier: "capo_ivschat.types.room_identifier.RoomIdentifier",
         user_id: "capo_ivschat.types.user_id.UserID",
-        *,
         config_overrides: Optional[ivschatClientConfig] = None,
         capabilities: Optional[
             "capo_ivschat.types.chat_token_capabilities.ChatTokenCapabilities"
@@ -301,8 +301,8 @@ class ivschatClient:
 
     def create_logging_configuration(
         self,
-        destination_configuration: "capo_ivschat.types.destination_configuration.DestinationConfiguration",
         *,
+        destination_configuration: "capo_ivschat.types.destination_configuration.DestinationConfiguration",
         config_overrides: Optional[ivschatClientConfig] = None,
         name: Optional[
             "capo_ivschat.types.logging_configuration_name.LoggingConfigurationName"
@@ -441,8 +441,8 @@ class ivschatClient:
 
     def delete_logging_configuration(
         self,
-        identifier: "capo_ivschat.types.logging_configuration_identifier.LoggingConfigurationIdentifier",
         *,
+        identifier: "capo_ivschat.types.logging_configuration_identifier.LoggingConfigurationIdentifier",
         config_overrides: Optional[ivschatClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified logging configuration.</p>
@@ -488,9 +488,9 @@ class ivschatClient:
 
     def delete_message(
         self,
+        *,
         room_identifier: "capo_ivschat.types.room_identifier.RoomIdentifier",
         id: "capo_ivschat.types.message_id.MessageID",
-        *,
         config_overrides: Optional[ivschatClientConfig] = None,
         reason: Optional["capo_ivschat.types.reason.Reason"] = None,
     ) -> "capo_ivschat.types.delete_message_response.DeleteMessageResponse":
@@ -544,8 +544,8 @@ class ivschatClient:
 
     def delete_room(
         self,
-        identifier: "capo_ivschat.types.room_identifier.RoomIdentifier",
         *,
+        identifier: "capo_ivschat.types.room_identifier.RoomIdentifier",
         config_overrides: Optional[ivschatClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified room.</p>
@@ -590,9 +590,9 @@ class ivschatClient:
 
     def disconnect_user(
         self,
+        *,
         room_identifier: "capo_ivschat.types.room_identifier.RoomIdentifier",
         user_id: "capo_ivschat.types.user_id.UserID",
-        *,
         config_overrides: Optional[ivschatClientConfig] = None,
         reason: Optional["capo_ivschat.types.reason.Reason"] = None,
     ) -> "capo_ivschat.types.disconnect_user_response.DisconnectUserResponse":
@@ -654,8 +654,8 @@ class ivschatClient:
 
     def get_logging_configuration(
         self,
-        identifier: "capo_ivschat.types.logging_configuration_identifier.LoggingConfigurationIdentifier",
         *,
+        identifier: "capo_ivschat.types.logging_configuration_identifier.LoggingConfigurationIdentifier",
         config_overrides: Optional[ivschatClientConfig] = None,
     ) -> "capo_ivschat.types.get_logging_configuration_response.GetLoggingConfigurationResponse":
         """<p>Gets the specified logging configuration.</p>
@@ -701,8 +701,8 @@ class ivschatClient:
 
     def get_room(
         self,
-        identifier: "capo_ivschat.types.room_identifier.RoomIdentifier",
         *,
+        identifier: "capo_ivschat.types.room_identifier.RoomIdentifier",
         config_overrides: Optional[ivschatClientConfig] = None,
     ) -> "capo_ivschat.types.get_room_response.GetRoomResponse":
         """<p>Gets the specified room.</p>
@@ -931,8 +931,8 @@ class ivschatClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_ivschat.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_ivschat.types.resource_arn.ResourceArn",
         config_overrides: Optional[ivschatClientConfig] = None,
     ) -> (
         "capo_ivschat.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -980,9 +980,9 @@ class ivschatClient:
 
     def send_event(
         self,
+        *,
         room_identifier: "capo_ivschat.types.room_identifier.RoomIdentifier",
         event_name: "capo_ivschat.types.event_name.EventName",
-        *,
         config_overrides: Optional[ivschatClientConfig] = None,
         attributes: Optional[
             "capo_ivschat.types.event_attributes.EventAttributes"
@@ -1038,9 +1038,9 @@ class ivschatClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_ivschat.types.resource_arn.ResourceArn",
         tags: "capo_ivschat.types.tags.Tags",
-        *,
         config_overrides: Optional[ivschatClientConfig] = None,
     ) -> "capo_ivschat.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or updates tags for the AWS resource with the specified ARN.</p>
@@ -1088,9 +1088,9 @@ class ivschatClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_ivschat.types.resource_arn.ResourceArn",
         tag_keys: "capo_ivschat.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ivschatClientConfig] = None,
     ) -> "capo_ivschat.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from the resource with the specified ARN.</p>
@@ -1138,8 +1138,8 @@ class ivschatClient:
 
     def update_logging_configuration(
         self,
-        identifier: "capo_ivschat.types.logging_configuration_identifier.LoggingConfigurationIdentifier",
         *,
+        identifier: "capo_ivschat.types.logging_configuration_identifier.LoggingConfigurationIdentifier",
         config_overrides: Optional[ivschatClientConfig] = None,
         name: Optional[
             "capo_ivschat.types.logging_configuration_name.LoggingConfigurationName"
@@ -1199,8 +1199,8 @@ class ivschatClient:
 
     def update_room(
         self,
-        identifier: "capo_ivschat.types.room_identifier.RoomIdentifier",
         *,
+        identifier: "capo_ivschat.types.room_identifier.RoomIdentifier",
         config_overrides: Optional[ivschatClientConfig] = None,
         name: Optional["capo_ivschat.types.room_name.RoomName"] = None,
         maximum_message_rate_per_second: Optional[

@@ -292,9 +292,9 @@ class WickrClient:
 
     def batch_create_user(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         users: "capo_wickr.types.batch_create_user_request_items.BatchCreateUserRequestItems",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
     ) -> "capo_wickr.types.batch_create_user_response.BatchCreateUserResponse":
@@ -378,9 +378,9 @@ class WickrClient:
 
     def batch_delete_user(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         user_ids: "capo_wickr.types.user_ids.UserIds",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
     ) -> "capo_wickr.types.batch_delete_user_response.BatchDeleteUserResponse":
@@ -453,9 +453,9 @@ class WickrClient:
 
     def batch_lookup_user_uname(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         unames: "capo_wickr.types.unames.Unames",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
     ) -> (
@@ -532,9 +532,9 @@ class WickrClient:
 
     def batch_reinvite_user(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         user_ids: "capo_wickr.types.user_ids.UserIds",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
     ) -> "capo_wickr.types.batch_reinvite_user_response.BatchReinviteUserResponse":
@@ -610,10 +610,10 @@ class WickrClient:
 
     def batch_reset_devices_for_user(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         user_id: "capo_wickr.types.user_id.UserId",
         app_ids: "capo_wickr.types.app_ids.AppIds",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
     ) -> "capo_wickr.types.batch_reset_devices_for_user_response.BatchResetDevicesForUserResponse":
@@ -695,10 +695,10 @@ class WickrClient:
 
     def batch_toggle_user_suspend_status(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         suspend: bool,
         user_ids: "capo_wickr.types.user_ids.UserIds",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
     ) -> "capo_wickr.types.batch_toggle_user_suspend_status_response.BatchToggleUserSuspendStatusResponse":
@@ -777,11 +777,11 @@ class WickrClient:
 
     def create_bot(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         username: "capo_wickr.types.generic_string.GenericString",
         group_id: "capo_wickr.types.generic_string.GenericString",
         challenge: "capo_wickr.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         display_name: Optional["capo_wickr.types.generic_string.GenericString"] = None,
     ) -> "capo_wickr.types.create_bot_response.CreateBotResponse":
@@ -859,8 +859,8 @@ class WickrClient:
 
     def create_data_retention_bot(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.create_data_retention_bot_response.CreateDataRetentionBotResponse":
         """<p>Creates a data retention bot in a Wickr network. Data retention bots are specialized bots that handle message archiving and compliance by capturing and storing messages for regulatory or organizational requirements.</p>
@@ -918,8 +918,8 @@ class WickrClient:
 
     def create_data_retention_bot_challenge(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.create_data_retention_bot_challenge_response.CreateDataRetentionBotChallengeResponse":
         """<p>Creates a new challenge password for the data retention bot. This password is used for authentication when the bot connects to the network.</p>
@@ -986,10 +986,10 @@ class WickrClient:
 
     def create_security_group(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         name: "capo_wickr.types.generic_string.GenericString",
         security_group_settings: "capo_wickr.types.security_group_settings_request.SecurityGroupSettingsRequest",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
     ) -> "capo_wickr.types.create_security_group_response.CreateSecurityGroupResponse":
@@ -1066,9 +1066,9 @@ class WickrClient:
 
     def delete_bot(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         bot_id: "capo_wickr.types.bot_id.BotId",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.delete_bot_response.DeleteBotResponse":
         """<p>Deletes a bot from a specified Wickr network. This operation permanently removes the bot account and its associated data from the network.</p>
@@ -1128,8 +1128,8 @@ class WickrClient:
 
     def delete_data_retention_bot(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.delete_data_retention_bot_response.DeleteDataRetentionBotResponse":
         """<p>Deletes the data retention bot from a Wickr network. This operation permanently removes the bot and all its associated data from the database.</p>
@@ -1184,9 +1184,9 @@ class WickrClient:
 
     def delete_security_group(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         group_id: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.delete_security_group_response.DeleteSecurityGroupResponse":
         """<p>Deletes a security group from a Wickr network. This operation cannot be performed on the default security group.</p>
@@ -1246,9 +1246,9 @@ class WickrClient:
 
     def get_bot(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         bot_id: "capo_wickr.types.bot_id.BotId",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.get_bot_response.GetBotResponse":
         """<p>Retrieves detailed information about a specific bot in a Wickr network, including its status, group membership, and authentication details.</p>
@@ -1306,8 +1306,8 @@ class WickrClient:
 
     def get_bots_count(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.get_bots_count_response.GetBotsCountResponse":
         """<p>Retrieves the count of bots in a Wickr network, categorized by their status (pending, active, and total).</p>
@@ -1365,8 +1365,8 @@ class WickrClient:
 
     def get_data_retention_bot(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.get_data_retention_bot_response.GetDataRetentionBotResponse":
         """<p>Retrieves information about the data retention bot in a Wickr network, including its status and whether the data retention service is enabled.</p>
@@ -1424,8 +1424,8 @@ class WickrClient:
 
     def get_guest_user_history_count(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.get_guest_user_history_count_response.GetGuestUserHistoryCountResponse":
         """<p>Retrieves historical guest user count data for a Wickr network, showing the number of guest users per billing period over the past 90 days.</p>
@@ -1483,8 +1483,8 @@ class WickrClient:
 
     def get_network_settings(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.get_network_settings_response.GetNetworkSettingsResponse":
         """<p>Retrieves all network-level settings for a Wickr network, including client metrics, data retention, and other configuration options.</p>
@@ -1545,8 +1545,8 @@ class WickrClient:
 
     def get_oidc_info(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         client_id: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         code: Optional["capo_wickr.types.generic_string.GenericString"] = None,
@@ -1655,8 +1655,8 @@ class WickrClient:
 
     def get_opentdf_config(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.get_opentdf_config_response.GetOpentdfConfigResponse":
         """<p>Retrieves the OpenTDF integration configuration for a Wickr network.</p>
@@ -1722,9 +1722,9 @@ class WickrClient:
 
     def get_security_group(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         group_id: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.get_security_group_response.GetSecurityGroupResponse":
         """<p>Retrieves detailed information about a specific security group in a Wickr network, including its settings, member counts, and configuration.</p>
@@ -1784,8 +1784,8 @@ class WickrClient:
 
     def get_serverless_data_retention_resources(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.get_serverless_data_retention_resources_response.GetServerlessDataRetentionResourcesResponse":
         """<p>Retrieves the serverless data retention resources configured for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS keys.</p>
@@ -1840,9 +1840,9 @@ class WickrClient:
 
     def get_user(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         user_id: "capo_wickr.types.user_id.UserId",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         start_time: Optional[datetime.datetime] = None,
         end_time: Optional[datetime.datetime] = None,
@@ -1921,8 +1921,8 @@ class WickrClient:
 
     def get_users_count(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.get_users_count_response.GetUsersCountResponse":
         """<p>Retrieves the count of users in a Wickr network, categorized by their status (pending, active, rejected) and showing how many users can still be added.</p>
@@ -1980,8 +1980,8 @@ class WickrClient:
 
     def list_blocked_guest_users(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         max_results: Optional[int] = None,
         sort_direction: Optional[
@@ -2068,8 +2068,8 @@ class WickrClient:
 
     def iter_list_blocked_guest_users(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         max_results: Optional[int] = None,
         sort_direction: Optional[
@@ -2083,8 +2083,8 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_blocked_guest_users(
-                network_id=network_id,
                 config_overrides=config_overrides,
+                network_id=network_id,
                 max_results=max_results,
                 sort_direction=sort_direction,
                 sort_fields=sort_fields,
@@ -2102,8 +2102,8 @@ class WickrClient:
 
     def list_bots(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         max_results: Optional[int] = None,
@@ -2193,8 +2193,8 @@ class WickrClient:
 
     def iter_list_bots(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         max_results: Optional[int] = None,
@@ -2210,8 +2210,8 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_bots(
-                network_id=network_id,
                 config_overrides=config_overrides,
+                network_id=network_id,
                 next_token=_token,
                 max_results=max_results,
                 sort_fields=sort_fields,
@@ -2231,9 +2231,9 @@ class WickrClient:
 
     def list_devices_for_user(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         user_id: "capo_wickr.types.user_id.UserId",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         max_results: Optional[int] = None,
@@ -2314,9 +2314,9 @@ class WickrClient:
 
     def iter_list_devices_for_user(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         user_id: "capo_wickr.types.user_id.UserId",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         max_results: Optional[int] = None,
@@ -2328,9 +2328,9 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_devices_for_user(
+                config_overrides=config_overrides,
                 network_id=network_id,
                 user_id=user_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 sort_fields=sort_fields,
@@ -2346,8 +2346,8 @@ class WickrClient:
 
     def list_guest_users(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         max_results: Optional[int] = None,
         sort_direction: Optional[
@@ -2436,8 +2436,8 @@ class WickrClient:
 
     def iter_list_guest_users(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         max_results: Optional[int] = None,
         sort_direction: Optional[
@@ -2453,8 +2453,8 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_guest_users(
-                network_id=network_id,
                 config_overrides=config_overrides,
+                network_id=network_id,
                 max_results=max_results,
                 sort_direction=sort_direction,
                 sort_fields=sort_fields,
@@ -2472,8 +2472,8 @@ class WickrClient:
 
     def list_security_groups(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         max_results: Optional[int] = None,
@@ -2549,8 +2549,8 @@ class WickrClient:
 
     def iter_list_security_groups(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         max_results: Optional[int] = None,
@@ -2562,8 +2562,8 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_security_groups(
-                network_id=network_id,
                 config_overrides=config_overrides,
+                network_id=network_id,
                 next_token=_token,
                 max_results=max_results,
                 sort_fields=sort_fields,
@@ -2579,9 +2579,9 @@ class WickrClient:
 
     def list_security_group_users(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         group_id: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         max_results: Optional[int] = None,
@@ -2666,9 +2666,9 @@ class WickrClient:
 
     def iter_list_security_group_users(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         group_id: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         max_results: Optional[int] = None,
@@ -2680,9 +2680,9 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_security_group_users(
+                config_overrides=config_overrides,
                 network_id=network_id,
                 group_id=group_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 sort_fields=sort_fields,
@@ -2698,8 +2698,8 @@ class WickrClient:
 
     def list_tags_for_resource(
         self,
-        arn: "capo_wickr.types.network_resource_arn.NetworkResourceArn",
         *,
+        arn: "capo_wickr.types.network_resource_arn.NetworkResourceArn",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags associated with a specified Wickr network.</p>
@@ -2749,8 +2749,8 @@ class WickrClient:
 
     def list_users(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         max_results: Optional[int] = None,
@@ -2868,8 +2868,8 @@ class WickrClient:
 
     def iter_list_users(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         max_results: Optional[int] = None,
@@ -2888,8 +2888,8 @@ class WickrClient:
         _token = next_token
         while True:
             _response = self.list_users(
-                network_id=network_id,
                 config_overrides=config_overrides,
+                network_id=network_id,
                 next_token=_token,
                 max_results=max_results,
                 sort_fields=sort_fields,
@@ -2910,10 +2910,10 @@ class WickrClient:
 
     def put_serverless_data_retention_resources(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         s3_bucket_name: "capo_wickr.types.generic_string.GenericString",
         kms_key_arn: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         password_recovery_kms_key_arn: Optional[
             "capo_wickr.types.generic_string.GenericString"
@@ -2978,11 +2978,11 @@ class WickrClient:
 
     def register_oidc_config(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         company_id: "capo_wickr.types.generic_string.GenericString",
         issuer: "capo_wickr.types.generic_string.GenericString",
         scopes: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         custom_username: Optional[
             "capo_wickr.types.generic_string.GenericString"
@@ -3096,10 +3096,10 @@ class WickrClient:
 
     def register_oidc_config_test(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         issuer: "capo_wickr.types.generic_string.GenericString",
         scopes: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         extra_auth_params: Optional[
             "capo_wickr.types.generic_string.GenericString"
@@ -3174,12 +3174,12 @@ class WickrClient:
 
     def register_opentdf_config(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         client_id: "capo_wickr.types.generic_string.GenericString",
         client_secret: "capo_wickr.types.sensitive_string.SensitiveString",
         domain: "capo_wickr.types.generic_string.GenericString",
         provider: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         dry_run: Optional[bool] = None,
     ) -> "capo_wickr.types.register_opentdf_config_response.RegisterOpentdfConfigResponse":
@@ -3281,8 +3281,8 @@ class WickrClient:
 
     def register_serverless_data_retention_portfolio(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.register_serverless_data_retention_portfolio_response.RegisterServerlessDataRetentionPortfolioResponse":
         """<p>Registers a Wickr network for serverless data retention by associating the network with a Service Catalog portfolio, and returns the portfolio identifier.</p>
@@ -3338,8 +3338,8 @@ class WickrClient:
 
     def start_serverless_data_retention_bot_device(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.start_serverless_data_retention_bot_device_response.StartServerlessDataRetentionBotDeviceResponse":
         """<p>Starts the serverless data retention bot device for a Wickr network.</p>
@@ -3394,9 +3394,9 @@ class WickrClient:
 
     def stop_data_retention_bot_device(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         data_retention_type: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.stop_data_retention_bot_device_response.StopDataRetentionBotDeviceResponse":
         """<p>Stops the data retention bot device for a Wickr network.</p>
@@ -3456,9 +3456,9 @@ class WickrClient:
 
     def tag_resource(
         self,
+        *,
         arn: "capo_wickr.types.network_resource_arn.NetworkResourceArn",
         tags: "capo_wickr.types.network_tags.NetworkTags",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> None:
         """<p>Adds or updates tags for a specified Wickr network. If a tag key is already associated with the network, this operation replaces its value.</p>
@@ -3508,9 +3508,9 @@ class WickrClient:
 
     def untag_resource(
         self,
+        *,
         arn: "capo_wickr.types.network_resource_arn.NetworkResourceArn",
         tag_keys: "capo_wickr.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tag keys from a Wickr network.</p>
@@ -3560,9 +3560,9 @@ class WickrClient:
 
     def update_bot(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         bot_id: "capo_wickr.types.bot_id.BotId",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         display_name: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         group_id: Optional["capo_wickr.types.generic_string.GenericString"] = None,
@@ -3645,9 +3645,9 @@ class WickrClient:
 
     def update_data_retention(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         action_type: "capo_wickr.types.data_retention_action_type.DataRetentionActionType",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.update_data_retention_response.UpdateDataRetentionResponse":
         """<p>Updates the data retention bot settings, allowing you to enable or disable the data retention service, or acknowledge the public key message.</p>
@@ -3710,10 +3710,10 @@ class WickrClient:
 
     def update_guest_user(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         username_hash: "capo_wickr.types.generic_string.GenericString",
         block: bool,
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.update_guest_user_response.UpdateGuestUserResponse":
         """<p>Updates the block status of a guest user in a Wickr network. This operation allows you to block or unblock a guest user from accessing the network.</p>
@@ -3778,9 +3778,9 @@ class WickrClient:
 
     def update_network_settings(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         settings: "capo_wickr.types.network_settings.NetworkSettings",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.update_network_settings_response.UpdateNetworkSettingsResponse":
         """<p>Updates network-level settings for a Wickr network. You can modify settings such as client metrics, data retention, and other network-wide options.</p>
@@ -3852,9 +3852,9 @@ class WickrClient:
 
     def update_security_group(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         group_id: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         name: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         security_group_settings: Optional[
@@ -3924,9 +3924,9 @@ class WickrClient:
 
     def update_user(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         user_id: "capo_wickr.types.user_id.UserId",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         user_details: Optional[
             "capo_wickr.types.update_user_details.UpdateUserDetails"
@@ -4015,9 +4015,9 @@ class WickrClient:
 
     def create_network(
         self,
+        *,
         network_name: "capo_wickr.types.generic_string.GenericString",
         access_level: "capo_wickr.types.access_level.AccessLevel",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         enable_premium_free_trial: Optional[bool] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
@@ -4107,8 +4107,8 @@ class WickrClient:
 
     def get_network(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.get_network_response.GetNetworkResponse":
         """<p>Retrieves detailed information about a specific Wickr network, including its configuration, access level, and status.</p>
@@ -4166,9 +4166,9 @@ class WickrClient:
 
     def update_network(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         network_name: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
         encryption_key_arn: Optional[
@@ -4250,8 +4250,8 @@ class WickrClient:
 
     def delete_network(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
     ) -> "capo_wickr.types.delete_network_response.DeleteNetworkResponse":

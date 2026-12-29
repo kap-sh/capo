@@ -174,10 +174,10 @@ class AsyncS3OutpostsClient:
 
     async def create_endpoint(
         self,
+        *,
         outpost_id: "capo_s3outposts.types.outpost_id.OutpostId",
         subnet_id: "capo_s3outposts.types.subnet_id.SubnetId",
         security_group_id: "capo_s3outposts.types.security_group_id.SecurityGroupId",
-        *,
         config_overrides: Optional[AsyncS3OutpostsClientConfig] = None,
         access_type: Optional[
             "capo_s3outposts.types.endpoint_access_type.EndpointAccessType"
@@ -244,9 +244,9 @@ class AsyncS3OutpostsClient:
 
     async def delete_endpoint(
         self,
+        *,
         endpoint_id: "capo_s3outposts.types.endpoint_id.EndpointId",
         outpost_id: "capo_s3outposts.types.outpost_id.OutpostId",
-        *,
         config_overrides: Optional[AsyncS3OutpostsClientConfig] = None,
     ) -> None:
         """<p>Deletes an endpoint.</p> <note> <p>It can take up to 5 minutes for this action to finish.</p> </note> <p></p> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3outposts_CreateEndpoint.html">CreateEndpoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3outposts_ListEndpoints.html">ListEndpoints</a> </p> </li> </ul>
@@ -447,8 +447,8 @@ class AsyncS3OutpostsClient:
 
     async def list_shared_endpoints(
         self,
-        outpost_id: "capo_s3outposts.types.outpost_id.OutpostId",
         *,
+        outpost_id: "capo_s3outposts.types.outpost_id.OutpostId",
         config_overrides: Optional[AsyncS3OutpostsClientConfig] = None,
         next_token: Optional["capo_s3outposts.types.next_token.NextToken"] = None,
         max_results: Optional["capo_s3outposts.types.max_results.MaxResults"] = None,
@@ -505,8 +505,8 @@ class AsyncS3OutpostsClient:
 
     async def iter_list_shared_endpoints(
         self,
-        outpost_id: "capo_s3outposts.types.outpost_id.OutpostId",
         *,
+        outpost_id: "capo_s3outposts.types.outpost_id.OutpostId",
         config_overrides: Optional[AsyncS3OutpostsClientConfig] = None,
         next_token: Optional["capo_s3outposts.types.next_token.NextToken"] = None,
         max_results: Optional["capo_s3outposts.types.max_results.MaxResults"] = None,
@@ -514,10 +514,10 @@ class AsyncS3OutpostsClient:
         _token = next_token
         while True:
             _response = await self.list_shared_endpoints(
-                outpost_id=outpost_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                outpost_id=outpost_id,
             )
             _page = _resolve_path(_response, ("endpoints",))
             for _item in _page or []:

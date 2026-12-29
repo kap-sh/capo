@@ -40,8 +40,8 @@ class ReservationResource:
 
     def create(
         self,
-        offering_arn: str,
         *,
+        offering_arn: str,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         reservation_name: Optional[str] = None,
         start: Optional[str] = None,
@@ -98,8 +98,8 @@ class ReservationResource:
 
     def read(
         self,
-        reservation_arn: "capo_mediaconnect.types.reservation_arn.ReservationArn",
         *,
+        reservation_arn: "capo_mediaconnect.types.reservation_arn.ReservationArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_reservation_response.DescribeReservationResponse":
         """<p> Displays the details of a reservation. The response includes the reservation name, state, start date and time, and the details of the offering that make up the rest of the reservation (such as price, duration, and outbound bandwidth).</p>
@@ -204,8 +204,8 @@ class AsyncReservationResource:
 
     async def create(
         self,
-        offering_arn: str,
         *,
+        offering_arn: str,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         reservation_name: Optional[str] = None,
         start: Optional[str] = None,
@@ -263,8 +263,8 @@ class AsyncReservationResource:
 
     async def read(
         self,
-        reservation_arn: "capo_mediaconnect.types.reservation_arn.ReservationArn",
         *,
+        reservation_arn: "capo_mediaconnect.types.reservation_arn.ReservationArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_reservation_response.DescribeReservationResponse":
         """<p> Displays the details of a reservation. The response includes the reservation name, state, start date and time, and the details of the offering that make up the rest of the reservation (such as price, duration, and outbound bandwidth).</p>

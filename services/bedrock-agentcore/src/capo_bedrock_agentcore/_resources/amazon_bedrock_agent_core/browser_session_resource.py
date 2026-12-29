@@ -114,8 +114,8 @@ class BrowserSessionResource:
         self,
         browser_identifier: str,
         session_id: "capo_bedrock_agentcore.types.browser_session_id.BrowserSessionId",
-        action: "capo_bedrock_agentcore.types.browser_action.BrowserAction",
         *,
+        action: "capo_bedrock_agentcore.types.browser_action.BrowserAction",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.invoke_browser_response.InvokeBrowserResponse":
         """<p>Invokes an operating system-level action on a browser session in Amazon Bedrock AgentCore. This operation provides direct OS-level control over browser sessions, enabling mouse actions, keyboard input, and screenshots that the WebSocket-based Chrome DevTools Protocol (CDP) cannot handle — such as interacting with print dialogs, context menus, and JavaScript alerts.</p> <p>You send a request with exactly one action in the <code>BrowserAction</code> union, and receive a corresponding result in the <code>BrowserActionResult</code> union.</p> <p>The following operations are related to <code>InvokeBrowser</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html">StartBrowserSession</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html">GetBrowserSession</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopBrowserSession.html">StopBrowserSession</a> </p> </li> </ul>
@@ -422,8 +422,8 @@ class BrowserSessionResource:
         self,
         browser_identifier: str,
         session_id: "capo_bedrock_agentcore.types.browser_session_id.BrowserSessionId",
-        stream_update: "capo_bedrock_agentcore.types.stream_update.StreamUpdate",
         *,
+        stream_update: "capo_bedrock_agentcore.types.stream_update.StreamUpdate",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore.types.client_token.ClientToken"
@@ -544,8 +544,8 @@ class AsyncBrowserSessionResource:
         self,
         browser_identifier: str,
         session_id: "capo_bedrock_agentcore.types.browser_session_id.BrowserSessionId",
-        action: "capo_bedrock_agentcore.types.browser_action.BrowserAction",
         *,
+        action: "capo_bedrock_agentcore.types.browser_action.BrowserAction",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.invoke_browser_response.InvokeBrowserResponse":
         """<p>Invokes an operating system-level action on a browser session in Amazon Bedrock AgentCore. This operation provides direct OS-level control over browser sessions, enabling mouse actions, keyboard input, and screenshots that the WebSocket-based Chrome DevTools Protocol (CDP) cannot handle — such as interacting with print dialogs, context menus, and JavaScript alerts.</p> <p>You send a request with exactly one action in the <code>BrowserAction</code> union, and receive a corresponding result in the <code>BrowserActionResult</code> union.</p> <p>The following operations are related to <code>InvokeBrowser</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html">StartBrowserSession</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html">GetBrowserSession</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopBrowserSession.html">StopBrowserSession</a> </p> </li> </ul>
@@ -856,8 +856,8 @@ class AsyncBrowserSessionResource:
         self,
         browser_identifier: str,
         session_id: "capo_bedrock_agentcore.types.browser_session_id.BrowserSessionId",
-        stream_update: "capo_bedrock_agentcore.types.stream_update.StreamUpdate",
         *,
+        stream_update: "capo_bedrock_agentcore.types.stream_update.StreamUpdate",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore.types.client_token.ClientToken"

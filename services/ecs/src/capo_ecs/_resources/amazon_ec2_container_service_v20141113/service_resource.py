@@ -82,8 +82,8 @@ class ServiceResource:
         self,
         cluster: "capo_ecs.types.string.String",
         service: "capo_ecs.types.string.String",
-        primary_task_set: "capo_ecs.types.string.String",
         *,
+        primary_task_set: "capo_ecs.types.string.String",
         config_overrides: Optional[ECSClientConfig] = None,
     ) -> "capo_ecs.types.update_service_primary_task_set_response.UpdateServicePrimaryTaskSetResponse":
         """<p>Modifies which task set in a service is the primary task set. Any parameters that are updated on the primary task set in a service will transition to the service. This is used when a service uses the <code>EXTERNAL</code> deployment controller type. For more information, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html">Amazon ECS Deployment Types</a> in the <i>Amazon Elastic Container Service Developer Guide</i>.</p>
@@ -145,8 +145,8 @@ class ServiceResource:
 
     def create_express_gateway_service(
         self,
-        infrastructure_role_arn: "capo_ecs.types.string.String",
         *,
+        infrastructure_role_arn: "capo_ecs.types.string.String",
         config_overrides: Optional[ECSClientConfig] = None,
         execution_role_arn: Optional["capo_ecs.types.string.String"] = None,
         service_name: Optional["capo_ecs.types.string.String"] = None,
@@ -1316,8 +1316,8 @@ class AsyncServiceResource:
         self,
         cluster: "capo_ecs.types.string.String",
         service: "capo_ecs.types.string.String",
-        primary_task_set: "capo_ecs.types.string.String",
         *,
+        primary_task_set: "capo_ecs.types.string.String",
         config_overrides: Optional[AsyncECSClientConfig] = None,
     ) -> "capo_ecs.types.update_service_primary_task_set_response.UpdateServicePrimaryTaskSetResponse":
         """<p>Modifies which task set in a service is the primary task set. Any parameters that are updated on the primary task set in a service will transition to the service. This is used when a service uses the <code>EXTERNAL</code> deployment controller type. For more information, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html">Amazon ECS Deployment Types</a> in the <i>Amazon Elastic Container Service Developer Guide</i>.</p>
@@ -1380,8 +1380,8 @@ class AsyncServiceResource:
 
     async def create_express_gateway_service(
         self,
-        infrastructure_role_arn: "capo_ecs.types.string.String",
         *,
+        infrastructure_role_arn: "capo_ecs.types.string.String",
         config_overrides: Optional[AsyncECSClientConfig] = None,
         execution_role_arn: Optional["capo_ecs.types.string.String"] = None,
         service_name: Optional["capo_ecs.types.string.String"] = None,

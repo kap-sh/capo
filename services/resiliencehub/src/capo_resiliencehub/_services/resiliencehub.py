@@ -332,9 +332,9 @@ class resiliencehubClient:
 
     def accept_resource_grouping_recommendations(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         entries: "capo_resiliencehub.types.accept_grouping_recommendation_entries.AcceptGroupingRecommendationEntries",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.accept_resource_grouping_recommendations_response.AcceptResourceGroupingRecommendationsResponse":
         """<p>Accepts the resource grouping recommendations suggested by Resilience Hub for your application.</p>
@@ -384,9 +384,9 @@ class resiliencehubClient:
 
     def add_draft_app_version_resource_mappings(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         resource_mappings: "capo_resiliencehub.types.resource_mapping_list.ResourceMappingList",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.add_draft_app_version_resource_mappings_response.AddDraftAppVersionResourceMappingsResponse":
         """<p>Adds the source of resource-maps to the draft version of an application. During assessment, Resilience Hub will use these resource-maps to resolve the latest physical ID for each resource in the application template. For more information about different types of resources supported by Resilience Hub and how to add them in your application, see <a href="https://docs.aws.amazon.com/resilience-hub/latest/userguide/how-app-manage.html">Step 2: How is your application managed?</a> in the Resilience Hub User Guide.</p>
@@ -438,9 +438,9 @@ class resiliencehubClient:
 
     def batch_update_recommendation_status(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         request_entries: "capo_resiliencehub.types.update_recommendation_status_request_entries.UpdateRecommendationStatusRequestEntries",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.batch_update_recommendation_status_response.BatchUpdateRecommendationStatusResponse":
         """<p>Enables you to include or exclude one or more operational recommendations.</p>
@@ -490,8 +490,8 @@ class resiliencehubClient:
 
     def create_app(
         self,
-        name: "capo_resiliencehub.types.entity_name.EntityName",
         *,
+        name: "capo_resiliencehub.types.entity_name.EntityName",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         description: Optional[
             "capo_resiliencehub.types.entity_description.EntityDescription"
@@ -601,10 +601,10 @@ class resiliencehubClient:
 
     def create_app_version_app_component(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         name: "capo_resiliencehub.types.string255.String255",
         type: "capo_resiliencehub.types.string255.String255",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         id: Optional["capo_resiliencehub.types.string255.String255"] = None,
         additional_info: Optional[
@@ -675,12 +675,12 @@ class resiliencehubClient:
 
     def create_app_version_resource(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         logical_resource_id: "capo_resiliencehub.types.logical_resource_id.LogicalResourceId",
         physical_resource_id: "capo_resiliencehub.types.string2048.String2048",
         resource_type: "capo_resiliencehub.types.string255.String255",
         app_components: "capo_resiliencehub.types.app_component_name_list.AppComponentNameList",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         resource_name: Optional[
             "capo_resiliencehub.types.entity_name.EntityName"
@@ -767,9 +767,9 @@ class resiliencehubClient:
 
     def create_recommendation_template(
         self,
+        *,
         assessment_arn: "capo_resiliencehub.types.arn.Arn",
         name: "capo_resiliencehub.types.entity_name.EntityName",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         recommendation_ids: Optional[
             "capo_resiliencehub.types.recommendation_id_list.RecommendationIdList"
@@ -877,10 +877,10 @@ class resiliencehubClient:
 
     def create_resiliency_policy(
         self,
+        *,
         policy_name: "capo_resiliencehub.types.entity_name.EntityName",
         tier: "capo_resiliencehub.types.resiliency_policy_tier.ResiliencyPolicyTier",
         policy: "capo_resiliencehub.types.disruption_policy.DisruptionPolicy",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         policy_description: Optional[
             "capo_resiliencehub.types.entity_description.EntityDescription"
@@ -979,8 +979,8 @@ class resiliencehubClient:
 
     def delete_app(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         force_delete: Optional[
             "capo_resiliencehub.types.boolean_optional.BooleanOptional"
@@ -1041,8 +1041,8 @@ class resiliencehubClient:
 
     def delete_app_assessment(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         client_token: Optional[
             "capo_resiliencehub.types.client_token.ClientToken"
@@ -1098,8 +1098,8 @@ class resiliencehubClient:
 
     def delete_app_input_source(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         source_arn: Optional["capo_resiliencehub.types.arn.Arn"] = None,
         terraform_source: Optional[
@@ -1171,9 +1171,9 @@ class resiliencehubClient:
 
     def delete_app_version_app_component(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         id: "capo_resiliencehub.types.string255.String255",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         client_token: Optional[
             "capo_resiliencehub.types.client_token.ClientToken"
@@ -1231,8 +1231,8 @@ class resiliencehubClient:
 
     def delete_app_version_resource(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         resource_name: Optional[
             "capo_resiliencehub.types.entity_name.EntityName"
@@ -1316,8 +1316,8 @@ class resiliencehubClient:
 
     def delete_recommendation_template(
         self,
-        recommendation_template_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        recommendation_template_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         client_token: Optional[
             "capo_resiliencehub.types.client_token.ClientToken"
@@ -1372,8 +1372,8 @@ class resiliencehubClient:
 
     def delete_resiliency_policy(
         self,
-        policy_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        policy_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         client_token: Optional[
             "capo_resiliencehub.types.client_token.ClientToken"
@@ -1429,8 +1429,8 @@ class resiliencehubClient:
 
     def describe_app(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.describe_app_response.DescribeAppResponse":
         """<p>Describes an Resilience Hub application.</p>
@@ -1488,8 +1488,8 @@ class resiliencehubClient:
 
     def describe_app_assessment(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.describe_app_assessment_response.DescribeAppAssessmentResponse":
         """<p>Describes an assessment for an Resilience Hub application.</p>
@@ -1547,9 +1547,9 @@ class resiliencehubClient:
 
     def describe_app_version(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.describe_app_version_response.DescribeAppVersionResponse":
         """<p>Describes the Resilience Hub application version.</p>
@@ -1599,10 +1599,10 @@ class resiliencehubClient:
 
     def describe_app_version_app_component(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
         id: "capo_resiliencehub.types.string255.String255",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.describe_app_version_app_component_response.DescribeAppVersionAppComponentResponse":
         """<p>Describes an Application Component in the Resilience Hub application.</p>
@@ -1655,9 +1655,9 @@ class resiliencehubClient:
 
     def describe_app_version_resource(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         resource_name: Optional[
             "capo_resiliencehub.types.entity_name.EntityName"
@@ -1736,9 +1736,9 @@ class resiliencehubClient:
 
     def describe_app_version_resources_resolution_status(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         resolution_id: Optional["capo_resiliencehub.types.string255.String255"] = None,
     ) -> "capo_resiliencehub.types.describe_app_version_resources_resolution_status_response.DescribeAppVersionResourcesResolutionStatusResponse":
@@ -1793,9 +1793,9 @@ class resiliencehubClient:
 
     def describe_app_version_template(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.describe_app_version_template_response.DescribeAppVersionTemplateResponse":
         """<p>Describes details about an Resilience Hub application.</p>
@@ -1845,8 +1845,8 @@ class resiliencehubClient:
 
     def describe_draft_app_version_resources_import_status(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.describe_draft_app_version_resources_import_status_response.DescribeDraftAppVersionResourcesImportStatusResponse":
         """<p>Describes the status of importing resources to an application version.</p> <note> <p>If you get a 404 error with <code>ResourceImportStatusNotFoundAppMetadataException</code>, you must call <code>importResourcesToDraftAppVersion</code> after creating the application and before calling <code>describeDraftAppVersionResourcesImportStatus</code> to obtain the status.</p> </note>
@@ -1895,8 +1895,8 @@ class resiliencehubClient:
 
     def describe_metrics_export(
         self,
-        metrics_export_id: "capo_resiliencehub.types.string255.String255",
         *,
+        metrics_export_id: "capo_resiliencehub.types.string255.String255",
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.describe_metrics_export_response.DescribeMetricsExportResponse":
         """<p>Describes the metrics of the application configuration being exported.</p>
@@ -1944,8 +1944,8 @@ class resiliencehubClient:
 
     def describe_resiliency_policy(
         self,
-        policy_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        policy_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.describe_resiliency_policy_response.DescribeResiliencyPolicyResponse":
         """<p>Describes a specified resiliency policy for an Resilience Hub application. The returned policy object includes creation time, data location constraints, the Amazon Resource Name (ARN) for the policy, tags, tier, and more.</p>
@@ -2003,8 +2003,8 @@ class resiliencehubClient:
 
     def describe_resource_grouping_recommendation_task(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         grouping_id: Optional["capo_resiliencehub.types.string255.String255"] = None,
     ) -> "capo_resiliencehub.types.describe_resource_grouping_recommendation_task_response.DescribeResourceGroupingRecommendationTaskResponse":
@@ -2057,8 +2057,8 @@ class resiliencehubClient:
 
     def import_resources_to_draft_app_version(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         source_arns: Optional["capo_resiliencehub.types.arn_list.ArnList"] = None,
         terraform_sources: Optional[
@@ -2130,8 +2130,8 @@ class resiliencehubClient:
 
     def list_alarm_recommendations(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2187,8 +2187,8 @@ class resiliencehubClient:
 
     def iter_list_alarm_recommendations(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2196,8 +2196,8 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_alarm_recommendations(
-                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
+                assessment_arn=assessment_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2209,8 +2209,8 @@ class resiliencehubClient:
 
     def list_app_assessment_compliance_drifts(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2265,8 +2265,8 @@ class resiliencehubClient:
 
     def iter_list_app_assessment_compliance_drifts(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2274,8 +2274,8 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_app_assessment_compliance_drifts(
-                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
+                assessment_arn=assessment_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2287,8 +2287,8 @@ class resiliencehubClient:
 
     def list_app_assessment_resource_drifts(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2343,8 +2343,8 @@ class resiliencehubClient:
 
     def iter_list_app_assessment_resource_drifts(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2352,8 +2352,8 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_app_assessment_resource_drifts(
-                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
+                assessment_arn=assessment_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2496,8 +2496,8 @@ class resiliencehubClient:
 
     def list_app_component_compliances(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2553,8 +2553,8 @@ class resiliencehubClient:
 
     def iter_list_app_component_compliances(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2562,10 +2562,10 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_app_component_compliances(
-                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                assessment_arn=assessment_arn,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -2575,8 +2575,8 @@ class resiliencehubClient:
 
     def list_app_component_recommendations(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2632,8 +2632,8 @@ class resiliencehubClient:
 
     def iter_list_app_component_recommendations(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2641,8 +2641,8 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_app_component_recommendations(
-                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
+                assessment_arn=assessment_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2654,9 +2654,9 @@ class resiliencehubClient:
 
     def list_app_input_sources(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2714,9 +2714,9 @@ class resiliencehubClient:
 
     def iter_list_app_input_sources(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2724,9 +2724,9 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_app_input_sources(
+                config_overrides=config_overrides,
                 app_arn=app_arn,
                 app_version=app_version,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2858,9 +2858,9 @@ class resiliencehubClient:
 
     def list_app_version_app_components(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2919,9 +2919,9 @@ class resiliencehubClient:
 
     def iter_list_app_version_app_components(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -2929,9 +2929,9 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_app_version_app_components(
+                config_overrides=config_overrides,
                 app_arn=app_arn,
                 app_version=app_version,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2943,9 +2943,9 @@ class resiliencehubClient:
 
     def list_app_version_resource_mappings(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -3003,9 +3003,9 @@ class resiliencehubClient:
 
     def iter_list_app_version_resource_mappings(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -3013,9 +3013,9 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_app_version_resource_mappings(
+                config_overrides=config_overrides,
                 app_arn=app_arn,
                 app_version=app_version,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3027,9 +3027,9 @@ class resiliencehubClient:
 
     def list_app_version_resources(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         resolution_id: Optional["capo_resiliencehub.types.string255.String255"] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
@@ -3092,9 +3092,9 @@ class resiliencehubClient:
 
     def iter_list_app_version_resources(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         resolution_id: Optional["capo_resiliencehub.types.string255.String255"] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
@@ -3103,9 +3103,9 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_app_version_resources(
+                config_overrides=config_overrides,
                 app_arn=app_arn,
                 app_version=app_version,
-                config_overrides=config_overrides,
                 resolution_id=resolution_id,
                 next_token=_token,
                 max_results=max_results,
@@ -3118,8 +3118,8 @@ class resiliencehubClient:
 
     def list_app_versions(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -3182,8 +3182,8 @@ class resiliencehubClient:
 
     def iter_list_app_versions(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -3193,8 +3193,8 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_app_versions(
-                app_arn=app_arn,
                 config_overrides=config_overrides,
+                app_arn=app_arn,
                 next_token=_token,
                 max_results=max_results,
                 start_time=start_time,
@@ -3606,8 +3606,8 @@ class resiliencehubClient:
 
     def list_sop_recommendations(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -3664,8 +3664,8 @@ class resiliencehubClient:
 
     def iter_list_sop_recommendations(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -3673,10 +3673,10 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_sop_recommendations(
-                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                assessment_arn=assessment_arn,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -3771,8 +3771,8 @@ class resiliencehubClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        resource_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for your resources in your Resilience Hub applications.</p>
@@ -3830,8 +3830,8 @@ class resiliencehubClient:
 
     def list_test_recommendations(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -3888,8 +3888,8 @@ class resiliencehubClient:
 
     def iter_list_test_recommendations(
         self,
-        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        assessment_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_resiliencehub.types.max_results.MaxResults"] = None,
@@ -3897,10 +3897,10 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_test_recommendations(
-                assessment_arn=assessment_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                assessment_arn=assessment_arn,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -3910,9 +3910,9 @@ class resiliencehubClient:
 
     def list_unsupported_app_version_resources(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         resolution_id: Optional["capo_resiliencehub.types.string255.String255"] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
@@ -3975,9 +3975,9 @@ class resiliencehubClient:
 
     def iter_list_unsupported_app_version_resources(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         resolution_id: Optional["capo_resiliencehub.types.string255.String255"] = None,
         next_token: Optional["capo_resiliencehub.types.next_token.NextToken"] = None,
@@ -3986,9 +3986,9 @@ class resiliencehubClient:
         _token = next_token
         while True:
             _response = self.list_unsupported_app_version_resources(
+                config_overrides=config_overrides,
                 app_arn=app_arn,
                 app_version=app_version,
-                config_overrides=config_overrides,
                 resolution_id=resolution_id,
                 next_token=_token,
                 max_results=max_results,
@@ -4001,8 +4001,8 @@ class resiliencehubClient:
 
     def publish_app_version(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         version_name: Optional[
             "capo_resiliencehub.types.entity_version.EntityVersion"
@@ -4057,9 +4057,9 @@ class resiliencehubClient:
 
     def put_draft_app_version_template(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_template_body: "capo_resiliencehub.types.app_template_body.AppTemplateBody",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.put_draft_app_version_template_response.PutDraftAppVersionTemplateResponse":
         """<p>Adds or updates the app template for an Resilience Hub application draft version.</p>
@@ -4110,9 +4110,9 @@ class resiliencehubClient:
 
     def reject_resource_grouping_recommendations(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         entries: "capo_resiliencehub.types.reject_grouping_recommendation_entries.RejectGroupingRecommendationEntries",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.reject_resource_grouping_recommendations_response.RejectResourceGroupingRecommendationsResponse":
         """<p>Rejects resource grouping recommendations.</p>
@@ -4162,8 +4162,8 @@ class resiliencehubClient:
 
     def remove_draft_app_version_resource_mappings(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         resource_names: Optional[
             "capo_resiliencehub.types.entity_name_list.EntityNameList"
@@ -4248,9 +4248,9 @@ class resiliencehubClient:
 
     def resolve_app_version_resources(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.resolve_app_version_resources_response.ResolveAppVersionResourcesResponse":
         """<p>Resolves the resources for an application version.</p>
@@ -4301,10 +4301,10 @@ class resiliencehubClient:
 
     def start_app_assessment(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         app_version: "capo_resiliencehub.types.entity_version.EntityVersion",
         assessment_name: "capo_resiliencehub.types.entity_name.EntityName",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         client_token: Optional[
             "capo_resiliencehub.types.client_token.ClientToken"
@@ -4453,8 +4453,8 @@ class resiliencehubClient:
 
     def start_resource_grouping_recommendation_task(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.start_resource_grouping_recommendation_task_response.StartResourceGroupingRecommendationTaskResponse":
         """<p>Starts grouping recommendation task.</p>
@@ -4504,9 +4504,9 @@ class resiliencehubClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_resiliencehub.types.arn.Arn",
         tags: "capo_resiliencehub.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.tag_resource_response.TagResourceResponse":
         """<p>Applies one or more tags to a resource.</p>
@@ -4566,9 +4566,9 @@ class resiliencehubClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_resiliencehub.types.arn.Arn",
         tag_keys: "capo_resiliencehub.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
     ) -> "capo_resiliencehub.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from a resource.</p>
@@ -4628,8 +4628,8 @@ class resiliencehubClient:
 
     def update_app(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         description: Optional[
             "capo_resiliencehub.types.entity_description.EntityDescription"
@@ -4720,8 +4720,8 @@ class resiliencehubClient:
 
     def update_app_version(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         additional_info: Optional[
             "capo_resiliencehub.types.additional_info_map.AdditionalInfoMap"
@@ -4778,9 +4778,9 @@ class resiliencehubClient:
 
     def update_app_version_app_component(
         self,
+        *,
         app_arn: "capo_resiliencehub.types.arn.Arn",
         id: "capo_resiliencehub.types.string255.String255",
-        *,
         config_overrides: Optional[resiliencehubClientConfig] = None,
         name: Optional["capo_resiliencehub.types.string255.String255"] = None,
         type: Optional["capo_resiliencehub.types.string255.String255"] = None,
@@ -4845,8 +4845,8 @@ class resiliencehubClient:
 
     def update_app_version_resource(
         self,
-        app_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        app_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         resource_name: Optional[
             "capo_resiliencehub.types.entity_name.EntityName"
@@ -4946,8 +4946,8 @@ class resiliencehubClient:
 
     def update_resiliency_policy(
         self,
-        policy_arn: "capo_resiliencehub.types.arn.Arn",
         *,
+        policy_arn: "capo_resiliencehub.types.arn.Arn",
         config_overrides: Optional[resiliencehubClientConfig] = None,
         policy_name: Optional["capo_resiliencehub.types.entity_name.EntityName"] = None,
         policy_description: Optional[

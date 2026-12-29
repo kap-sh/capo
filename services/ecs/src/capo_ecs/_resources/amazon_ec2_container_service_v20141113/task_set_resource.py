@@ -44,9 +44,9 @@ class TaskSetResource:
         self,
         cluster: "capo_ecs.types.string.String",
         service: "capo_ecs.types.string.String",
+        *,
         task_set: "capo_ecs.types.string.String",
         scale: "capo_ecs.types.scale.Scale",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
     ) -> "capo_ecs.types.update_task_set_response.UpdateTaskSetResponse":
         """<p>Modifies a task set. This is used when a service uses the <code>EXTERNAL</code> deployment controller type. For more information, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html">Amazon ECS Deployment Types</a> in the <i>Amazon Elastic Container Service Developer Guide</i>.</p>
@@ -113,8 +113,8 @@ class TaskSetResource:
         self,
         cluster: "capo_ecs.types.string.String",
         service: "capo_ecs.types.string.String",
-        task_set: "capo_ecs.types.string.String",
         *,
+        task_set: "capo_ecs.types.string.String",
         config_overrides: Optional[ECSClientConfig] = None,
         force: Optional["capo_ecs.types.boxed_boolean.BoxedBoolean"] = None,
     ) -> "capo_ecs.types.delete_task_set_response.DeleteTaskSetResponse":
@@ -182,9 +182,9 @@ class TaskSetResource:
     def create_task_set(
         self,
         service: "capo_ecs.types.string.String",
+        *,
         cluster: "capo_ecs.types.string.String",
         task_definition: "capo_ecs.types.string.String",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
         external_id: Optional["capo_ecs.types.string.String"] = None,
         network_configuration: Optional[
@@ -371,9 +371,9 @@ class AsyncTaskSetResource:
         self,
         cluster: "capo_ecs.types.string.String",
         service: "capo_ecs.types.string.String",
+        *,
         task_set: "capo_ecs.types.string.String",
         scale: "capo_ecs.types.scale.Scale",
-        *,
         config_overrides: Optional[AsyncECSClientConfig] = None,
     ) -> "capo_ecs.types.update_task_set_response.UpdateTaskSetResponse":
         """<p>Modifies a task set. This is used when a service uses the <code>EXTERNAL</code> deployment controller type. For more information, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html">Amazon ECS Deployment Types</a> in the <i>Amazon Elastic Container Service Developer Guide</i>.</p>
@@ -441,8 +441,8 @@ class AsyncTaskSetResource:
         self,
         cluster: "capo_ecs.types.string.String",
         service: "capo_ecs.types.string.String",
-        task_set: "capo_ecs.types.string.String",
         *,
+        task_set: "capo_ecs.types.string.String",
         config_overrides: Optional[AsyncECSClientConfig] = None,
         force: Optional["capo_ecs.types.boxed_boolean.BoxedBoolean"] = None,
     ) -> "capo_ecs.types.delete_task_set_response.DeleteTaskSetResponse":
@@ -511,9 +511,9 @@ class AsyncTaskSetResource:
     async def create_task_set(
         self,
         service: "capo_ecs.types.string.String",
+        *,
         cluster: "capo_ecs.types.string.String",
         task_definition: "capo_ecs.types.string.String",
-        *,
         config_overrides: Optional[AsyncECSClientConfig] = None,
         external_id: Optional["capo_ecs.types.string.String"] = None,
         network_configuration: Optional[

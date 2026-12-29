@@ -211,8 +211,8 @@ class WorkSpacesThinClientClient:
 
     def create_environment(
         self,
-        desktop_arn: "capo_workspaces_thin_client.types.arn.Arn",
         *,
+        desktop_arn: "capo_workspaces_thin_client.types.arn.Arn",
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
         name: Optional[
             "capo_workspaces_thin_client.types.environment_name.EnvironmentName"
@@ -344,8 +344,8 @@ class WorkSpacesThinClientClient:
 
     def delete_device(
         self,
-        id: "capo_workspaces_thin_client.types.device_id.DeviceId",
         *,
+        id: "capo_workspaces_thin_client.types.device_id.DeviceId",
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
         client_token: Optional[
             "capo_workspaces_thin_client.types.client_token.ClientToken"
@@ -403,8 +403,8 @@ class WorkSpacesThinClientClient:
 
     def delete_environment(
         self,
-        id: "capo_workspaces_thin_client.types.environment_id.EnvironmentId",
         *,
+        id: "capo_workspaces_thin_client.types.environment_id.EnvironmentId",
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
         client_token: Optional[
             "capo_workspaces_thin_client.types.client_token.ClientToken"
@@ -460,8 +460,8 @@ class WorkSpacesThinClientClient:
 
     def deregister_device(
         self,
-        id: "capo_workspaces_thin_client.types.device_id.DeviceId",
         *,
+        id: "capo_workspaces_thin_client.types.device_id.DeviceId",
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
         target_device_status: Optional[
             "capo_workspaces_thin_client.types.target_device_status.TargetDeviceStatus"
@@ -523,8 +523,8 @@ class WorkSpacesThinClientClient:
 
     def get_device(
         self,
-        id: "capo_workspaces_thin_client.types.device_id.DeviceId",
         *,
+        id: "capo_workspaces_thin_client.types.device_id.DeviceId",
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
     ) -> "capo_workspaces_thin_client.types.get_device_response.GetDeviceResponse":
         """<p>Returns information for a thin client device.</p>
@@ -584,8 +584,8 @@ class WorkSpacesThinClientClient:
 
     def get_environment(
         self,
-        id: "capo_workspaces_thin_client.types.environment_id.EnvironmentId",
         *,
+        id: "capo_workspaces_thin_client.types.environment_id.EnvironmentId",
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
     ) -> "capo_workspaces_thin_client.types.get_environment_response.GetEnvironmentResponse":
         """<p>Returns information for an environment.</p>
@@ -643,8 +643,8 @@ class WorkSpacesThinClientClient:
 
     def get_software_set(
         self,
-        id: "capo_workspaces_thin_client.types.software_set_id.SoftwareSetId",
         *,
+        id: "capo_workspaces_thin_client.types.software_set_id.SoftwareSetId",
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
     ) -> "capo_workspaces_thin_client.types.get_software_set_response.GetSoftwareSetResponse":
         """<p>Returns information for a software set.</p>
@@ -958,8 +958,8 @@ class WorkSpacesThinClientClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
     ) -> "capo_workspaces_thin_client.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags for a resource.</p>
@@ -1017,9 +1017,9 @@ class WorkSpacesThinClientClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_workspaces_thin_client.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
     ) -> "capo_workspaces_thin_client.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified resource.</p>
@@ -1082,9 +1082,9 @@ class WorkSpacesThinClientClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_workspaces_thin_client.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
     ) -> "capo_workspaces_thin_client.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag or tags from a resource.</p>
@@ -1145,8 +1145,8 @@ class WorkSpacesThinClientClient:
 
     def update_device(
         self,
-        id: "capo_workspaces_thin_client.types.device_id.DeviceId",
         *,
+        id: "capo_workspaces_thin_client.types.device_id.DeviceId",
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
         name: Optional[
             "capo_workspaces_thin_client.types.device_name.DeviceName"
@@ -1235,8 +1235,8 @@ class WorkSpacesThinClientClient:
 
     def update_environment(
         self,
-        id: "capo_workspaces_thin_client.types.environment_id.EnvironmentId",
         *,
+        id: "capo_workspaces_thin_client.types.environment_id.EnvironmentId",
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
         name: Optional[
             "capo_workspaces_thin_client.types.environment_name.EnvironmentName"
@@ -1354,9 +1354,9 @@ class WorkSpacesThinClientClient:
 
     def update_software_set(
         self,
+        *,
         id: "capo_workspaces_thin_client.types.software_set_id.SoftwareSetId",
         validation_status: "capo_workspaces_thin_client.types.software_set_validation_status.SoftwareSetValidationStatus",
-        *,
         config_overrides: Optional[WorkSpacesThinClientClientConfig] = None,
     ) -> "capo_workspaces_thin_client.types.update_software_set_response.UpdateSoftwareSetResponse":
         """<p>Updates a software set.</p>

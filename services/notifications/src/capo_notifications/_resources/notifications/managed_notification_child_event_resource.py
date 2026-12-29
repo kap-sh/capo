@@ -43,8 +43,8 @@ class ManagedNotificationChildEventResource:
 
     def read(
         self,
-        arn: "capo_notifications.types.managed_notification_child_event_arn.ManagedNotificationChildEventArn",
         *,
+        arn: "capo_notifications.types.managed_notification_child_event_arn.ManagedNotificationChildEventArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
         locale: Optional["capo_notifications.types.locale_code.LocaleCode"] = None,
     ) -> "capo_notifications.types.get_managed_notification_child_event_response.GetManagedNotificationChildEventResponse":
@@ -96,8 +96,8 @@ class ManagedNotificationChildEventResource:
 
     def list(
         self,
-        aggregate_managed_notification_event_arn: "capo_notifications.types.managed_notification_event_arn.ManagedNotificationEventArn",
         *,
+        aggregate_managed_notification_event_arn: "capo_notifications.types.managed_notification_event_arn.ManagedNotificationEventArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
         start_time: Optional[datetime.datetime] = None,
         end_time: Optional[datetime.datetime] = None,
@@ -181,8 +181,8 @@ class AsyncManagedNotificationChildEventResource:
 
     async def read(
         self,
-        arn: "capo_notifications.types.managed_notification_child_event_arn.ManagedNotificationChildEventArn",
         *,
+        arn: "capo_notifications.types.managed_notification_child_event_arn.ManagedNotificationChildEventArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         locale: Optional["capo_notifications.types.locale_code.LocaleCode"] = None,
     ) -> "capo_notifications.types.get_managed_notification_child_event_response.GetManagedNotificationChildEventResponse":
@@ -235,8 +235,8 @@ class AsyncManagedNotificationChildEventResource:
 
     async def list(
         self,
-        aggregate_managed_notification_event_arn: "capo_notifications.types.managed_notification_event_arn.ManagedNotificationEventArn",
         *,
+        aggregate_managed_notification_event_arn: "capo_notifications.types.managed_notification_event_arn.ManagedNotificationEventArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         start_time: Optional[datetime.datetime] = None,
         end_time: Optional[datetime.datetime] = None,

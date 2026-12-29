@@ -203,9 +203,9 @@ class AsyncChimeSDKMeetingsClient:
 
     async def batch_create_attendee(
         self,
+        *,
         meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         attendees: "capo_chime_sdk_meetings.types.create_attendee_request_item_list.CreateAttendeeRequestItemList",
-        *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
     ) -> "capo_chime_sdk_meetings.types.batch_create_attendee_response.BatchCreateAttendeeResponse":
         """<p>Creates up to 100 attendees for an active Amazon Chime SDK meeting. For more information about the Amazon Chime SDK, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/meetings-sdk.html">Using the Amazon Chime SDK</a> in the <i>Amazon Chime Developer Guide</i>.</p>
@@ -283,10 +283,10 @@ class AsyncChimeSDKMeetingsClient:
 
     async def batch_update_attendee_capabilities_except(
         self,
+        *,
         meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         excluded_attendee_ids: "capo_chime_sdk_meetings.types.attendee_ids_list.AttendeeIdsList",
         capabilities: "capo_chime_sdk_meetings.types.attendee_capabilities.AttendeeCapabilities",
-        *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
     ) -> None:
         """<p>Updates <code>AttendeeCapabilities</code> except the capabilities listed in an <code>ExcludedAttendeeIds</code> table.</p> <note> <p>You use the capabilities with a set of values that control what the capabilities can do, such as <code>SendReceive</code> data. For more information about those values, see .</p> </note> <p>When using capabilities, be aware of these corner cases:</p> <ul> <li> <p>If you specify <code>MeetingFeatures:Video:MaxResolution:None</code> when you create a meeting, all API requests that include <code>SendReceive</code>, <code>Send</code>, or <code>Receive</code> for <code>AttendeeCapabilities:Video</code> will be rejected with <code>ValidationError 400</code>.</p> </li> <li> <p>If you specify <code>MeetingFeatures:Content:MaxResolution:None</code> when you create a meeting, all API requests that include <code>SendReceive</code>, <code>Send</code>, or <code>Receive</code> for <code>AttendeeCapabilities:Content</code> will be rejected with <code>ValidationError 400</code>.</p> </li> <li> <p>You can't set <code>content</code> capabilities to <code>SendReceive</code> or <code>Receive</code> unless you also set <code>video</code> capabilities to <code>SendReceive</code> or <code>Receive</code>. If you don't set the <code>video</code> capability to receive, the response will contain an HTTP 400 Bad Request status code. However, you can set your <code>video</code> capability to receive and you set your <code>content</code> capability to not receive.</p> </li> <li> <p>If meeting features is defined as <code>Video:MaxResolution:None</code> but <code>Content:MaxResolution</code> is defined as something other than <code>None</code> and attendee capabilities are not defined in the API request, then the default attendee video capability is set to <code>Receive</code> and attendee content capability is set to <code>SendReceive</code>. This is because content <code>SendReceive</code> requires video to be at least <code>Receive</code>.</p> </li> <li> <p>When you change an <code>audio</code> capability from <code>None</code> or <code>Receive</code> to <code>Send</code> or <code>SendReceive</code> , and if the attendee left their microphone unmuted, audio will flow from the attendee to the other meeting participants.</p> </li> <li> <p>When you change a <code>video</code> or <code>content</code> capability from <code>None</code> or <code>Receive</code> to <code>Send</code> or <code>SendReceive</code> , and if the attendee turned on their video or content streams, remote attendees can receive those streams, but only after media renegotiation between the client and the Amazon Chime back-end server.</p> </li> </ul>
@@ -340,9 +340,9 @@ class AsyncChimeSDKMeetingsClient:
 
     async def create_attendee(
         self,
+        *,
         meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         external_user_id: "capo_chime_sdk_meetings.types.external_user_id.ExternalUserId",
-        *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
         capabilities: Optional[
             "capo_chime_sdk_meetings.types.attendee_capabilities.AttendeeCapabilities"
@@ -432,9 +432,9 @@ class AsyncChimeSDKMeetingsClient:
 
     async def create_meeting(
         self,
+        *,
         media_region: "capo_chime_sdk_meetings.types.media_region.MediaRegion",
         external_meeting_id: "capo_chime_sdk_meetings.types.external_meeting_id.ExternalMeetingId",
-        *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
         client_request_token: Optional[
             "capo_chime_sdk_meetings.types.client_request_token.ClientRequestToken"
@@ -562,10 +562,10 @@ class AsyncChimeSDKMeetingsClient:
 
     async def create_meeting_with_attendees(
         self,
+        *,
         media_region: "capo_chime_sdk_meetings.types.media_region.MediaRegion",
         external_meeting_id: "capo_chime_sdk_meetings.types.external_meeting_id.ExternalMeetingId",
         attendees: "capo_chime_sdk_meetings.types.create_meeting_with_attendees_request_item_list.CreateMeetingWithAttendeesRequestItemList",
-        *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
         client_request_token: Optional[
             "capo_chime_sdk_meetings.types.client_request_token.ClientRequestToken"
@@ -691,9 +691,9 @@ class AsyncChimeSDKMeetingsClient:
 
     async def delete_attendee(
         self,
+        *,
         meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         attendee_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
-        *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
     ) -> None:
         """<p>Deletes an attendee from the specified Amazon Chime SDK meeting and deletes their <code>JoinToken</code>. Attendees are automatically deleted when a Amazon Chime SDK meeting is deleted. For more information about the Amazon Chime SDK, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/meetings-sdk.html">Using the Amazon Chime SDK</a> in the <i>Amazon Chime Developer Guide</i>.</p>
@@ -744,8 +744,8 @@ class AsyncChimeSDKMeetingsClient:
 
     async def delete_meeting(
         self,
-        meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         *,
+        meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified Amazon Chime SDK meeting. The operation deletes all attendees, disconnects all clients, and prevents new clients from joining the meeting. For more information about the Amazon Chime SDK, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/meetings-sdk.html">Using the Amazon Chime SDK</a> in the <i>Amazon Chime Developer Guide</i>.</p>
@@ -794,9 +794,9 @@ class AsyncChimeSDKMeetingsClient:
 
     async def get_attendee(
         self,
+        *,
         meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         attendee_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
-        *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
     ) -> "capo_chime_sdk_meetings.types.get_attendee_response.GetAttendeeResponse":
         """<p> Gets the Amazon Chime SDK attendee details for a specified meeting ID and attendee ID. For more information about the Amazon Chime SDK, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/meetings-sdk.html">Using the Amazon Chime SDK</a> in the <i>Amazon Chime Developer Guide</i>. </p>
@@ -859,8 +859,8 @@ class AsyncChimeSDKMeetingsClient:
 
     async def get_meeting(
         self,
-        meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         *,
+        meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
     ) -> "capo_chime_sdk_meetings.types.get_meeting_response.GetMeetingResponse":
         """<p>Gets the Amazon Chime SDK meeting details for the specified meeting ID. For more information about the Amazon Chime SDK, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/meetings-sdk.html">Using the Amazon Chime SDK</a> in the <i>Amazon Chime Developer Guide</i>.</p>
@@ -921,8 +921,8 @@ class AsyncChimeSDKMeetingsClient:
 
     async def list_attendees(
         self,
-        meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         *,
+        meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
         next_token: Optional["capo_chime_sdk_meetings.types.string.String"] = None,
         max_results: Optional[
@@ -995,8 +995,8 @@ class AsyncChimeSDKMeetingsClient:
 
     async def iter_list_attendees(
         self,
-        meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         *,
+        meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
         next_token: Optional["capo_chime_sdk_meetings.types.string.String"] = None,
         max_results: Optional[
@@ -1006,8 +1006,8 @@ class AsyncChimeSDKMeetingsClient:
         _token = next_token
         while True:
             _response = await self.list_attendees(
-                meeting_id=meeting_id,
                 config_overrides=config_overrides,
+                meeting_id=meeting_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1019,8 +1019,8 @@ class AsyncChimeSDKMeetingsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_chime_sdk_meetings.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_chime_sdk_meetings.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
     ) -> "capo_chime_sdk_meetings.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of the tags available for the specified resource.</p>
@@ -1072,9 +1072,9 @@ class AsyncChimeSDKMeetingsClient:
 
     async def start_meeting_transcription(
         self,
+        *,
         meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         transcription_configuration: "capo_chime_sdk_meetings.types.transcription_configuration.TranscriptionConfiguration",
-        *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
     ) -> None:
         """<p>Starts transcription for the specified <code>meetingId</code>. For more information, refer to <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/meeting-transcription.html"> Using Amazon Chime SDK live transcription </a> in the <i>Amazon Chime SDK Developer Guide</i>.</p> <p>If you specify an invalid configuration, a <code>TranscriptFailed</code> event will be sent with the contents of the <code>BadRequestException</code> generated by Amazon Transcribe. For more information on each parameter and which combinations are valid, refer to the <a href="https://docs.aws.amazon.com/transcribe/latest/APIReference/API_streaming_StartStreamTranscription.html">StartStreamTranscription</a> API in the <i>Amazon Transcribe Developer Guide</i>.</p> <note> <p>By default, Amazon Transcribe may use and store audio content processed by the service to develop and improve Amazon Web Services AI/ML services as further described in section 50 of the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a>. Using Amazon Transcribe may be subject to federal and state laws or regulations regarding the recording or interception of electronic communications. It is your and your end users’ responsibility to comply with all applicable laws regarding the recording, including properly notifying all participants in a recorded session or communication that the session or communication is being recorded, and obtaining all necessary consents. You can opt out from Amazon Web Services using audio content to develop and improve AWS AI/ML services by configuring an AI services opt out policy using Amazon Web Services Organizations.</p> </note>
@@ -1127,8 +1127,8 @@ class AsyncChimeSDKMeetingsClient:
 
     async def stop_meeting_transcription(
         self,
-        meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         *,
+        meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
     ) -> None:
         """<p>Stops transcription for the specified <code>meetingId</code>. For more information, refer to <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/meeting-transcription.html"> Using Amazon Chime SDK live transcription </a> in the <i>Amazon Chime SDK Developer Guide</i>.</p> <important> <p>By default, Amazon Transcribe may use and store audio content processed by the service to develop and improve Amazon Web Services AI/ML services as further described in section 50 of the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a>. Using Amazon Transcribe may be subject to federal and state laws or regulations regarding the recording or interception of electronic communications. It is your and your end users’ responsibility to comply with all applicable laws regarding the recording, including properly notifying all participants in a recorded session or communication that the session or communication is being recorded, and obtaining all necessary consents. You can opt out from Amazon Web Services using audio content to develop and improve Amazon Web Services AI/ML services by configuring an AI services opt out policy using Amazon Web Services Organizations.</p> </important>
@@ -1178,9 +1178,9 @@ class AsyncChimeSDKMeetingsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_chime_sdk_meetings.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_chime_sdk_meetings.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
     ) -> "capo_chime_sdk_meetings.types.tag_resource_response.TagResourceResponse":
         """<p>The resource that supports tags.</p>
@@ -1235,9 +1235,9 @@ class AsyncChimeSDKMeetingsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_chime_sdk_meetings.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_chime_sdk_meetings.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
     ) -> "capo_chime_sdk_meetings.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags from the specified resources. When you specify a tag key, the action removes both that key and its associated value. The operation succeeds even if you attempt to remove tags from a resource that were already removed. Note the following:</p> <ul> <li> <p>To remove tags from a resource, you need the necessary permissions for the service that the resource belongs to as well as permissions for removing tags. For more information, see the documentation for the service whose resource you want to untag.</p> </li> <li> <p>You can only tag resources that are located in the specified Amazon Web Services Region for the calling Amazon Web Services account.</p> </li> </ul> <p> <b>Minimum permissions</b> </p> <p>In addition to the <code>tag:UntagResources</code> permission required by this operation, you must also have the remove tags permission defined by the service that created the resource. For example, to remove the tags from an Amazon EC2 instance using the <code>UntagResources</code> operation, you must have both of the following permissions:</p> <p> <code>tag:UntagResource</code> </p> <p> <code>ChimeSDKMeetings:DeleteTags</code> </p>
@@ -1291,10 +1291,10 @@ class AsyncChimeSDKMeetingsClient:
 
     async def update_attendee_capabilities(
         self,
+        *,
         meeting_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         attendee_id: "capo_chime_sdk_meetings.types.guid_string.GuidString",
         capabilities: "capo_chime_sdk_meetings.types.attendee_capabilities.AttendeeCapabilities",
-        *,
         config_overrides: Optional[AsyncChimeSDKMeetingsClientConfig] = None,
     ) -> "capo_chime_sdk_meetings.types.update_attendee_capabilities_response.UpdateAttendeeCapabilitiesResponse":
         """<p>The capabilities that you want to update.</p> <note> <p>You use the capabilities with a set of values that control what the capabilities can do, such as <code>SendReceive</code> data. For more information about those values, see .</p> </note> <p>When using capabilities, be aware of these corner cases:</p> <ul> <li> <p>If you specify <code>MeetingFeatures:Video:MaxResolution:None</code> when you create a meeting, all API requests that include <code>SendReceive</code>, <code>Send</code>, or <code>Receive</code> for <code>AttendeeCapabilities:Video</code> will be rejected with <code>ValidationError 400</code>.</p> </li> <li> <p>If you specify <code>MeetingFeatures:Content:MaxResolution:None</code> when you create a meeting, all API requests that include <code>SendReceive</code>, <code>Send</code>, or <code>Receive</code> for <code>AttendeeCapabilities:Content</code> will be rejected with <code>ValidationError 400</code>.</p> </li> <li> <p>You can't set <code>content</code> capabilities to <code>SendReceive</code> or <code>Receive</code> unless you also set <code>video</code> capabilities to <code>SendReceive</code> or <code>Receive</code>. If you don't set the <code>video</code> capability to receive, the response will contain an HTTP 400 Bad Request status code. However, you can set your <code>video</code> capability to receive and you set your <code>content</code> capability to not receive.</p> </li> <li> <p>If meeting features is defined as <code>Video:MaxResolution:None</code> but <code>Content:MaxResolution</code> is defined as something other than <code>None</code> and attendee capabilities are not defined in the API request, then the default attendee video capability is set to <code>Receive</code> and attendee content capability is set to <code>SendReceive</code>. This is because content <code>SendReceive</code> requires video to be at least <code>Receive</code>.</p> </li> <li> <p>When you change an <code>audio</code> capability from <code>None</code> or <code>Receive</code> to <code>Send</code> or <code>SendReceive</code> , and if the attendee left their microphone unmuted, audio will flow from the attendee to the other meeting participants.</p> </li> <li> <p>When you change a <code>video</code> or <code>content</code> capability from <code>None</code> or <code>Receive</code> to <code>Send</code> or <code>SendReceive</code> , and if the attendee turned on their video or content streams, remote attendees can receive those streams, but only after media renegotiation between the client and the Amazon Chime back-end server.</p> </li> </ul>

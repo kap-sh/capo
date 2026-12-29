@@ -361,8 +361,8 @@ class KafkaClient:
 
     def batch_associate_scram_secret(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         secret_arn_list: Optional[
             "capo_kafka.types.__list_of__string.__listOf__string"
@@ -418,8 +418,8 @@ class KafkaClient:
 
     def batch_disassociate_scram_secret(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         secret_arn_list: Optional[
             "capo_kafka.types.__list_of__string.__listOf__string"
@@ -475,8 +475,8 @@ class KafkaClient:
 
     def create_assessment(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         assessment_parameters: Optional[
             "capo_kafka.types.assessment_parameters.AssessmentParameters"
@@ -543,8 +543,8 @@ class KafkaClient:
 
     def create_channel(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         channel_name: Optional["capo_kafka.types.__string.__string"] = None,
         encryption_configuration: Optional[
@@ -971,8 +971,8 @@ class KafkaClient:
 
     def create_topic(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         topic_name: Optional["capo_kafka.types.__string.__string"] = None,
         partition_count: Optional[
@@ -1125,9 +1125,9 @@ class KafkaClient:
 
     def delete_assessment(
         self,
+        *,
         assessment_arn: "capo_kafka.types.__string.__string",
         cluster_arn: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.delete_assessment_response.DeleteAssessmentResponse":
         """<p>Deletes an assessment and its findings. Frees one slot against the cluster's assessment quota.</p>
@@ -1180,9 +1180,9 @@ class KafkaClient:
 
     def delete_channel(
         self,
+        *,
         channel_arn: "capo_kafka.types.__string.__string",
         cluster_arn: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.delete_channel_response.DeleteChannelResponse":
         """<p>Deletes the channel specified by channelArn from the cluster specified by clusterArn. The channel transitions through DELETING and is removed when the asynchronous delete completes.</p>
@@ -1234,8 +1234,8 @@ class KafkaClient:
 
     def delete_cluster(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         current_version: Optional["capo_kafka.types.__string.__string"] = None,
     ) -> "capo_kafka.types.delete_cluster_response.DeleteClusterResponse":
@@ -1286,8 +1286,8 @@ class KafkaClient:
 
     def delete_cluster_policy(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.delete_cluster_policy_response.DeleteClusterPolicyResponse":
         """<p>Deletes the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request.</p>
@@ -1334,8 +1334,8 @@ class KafkaClient:
 
     def delete_configuration(
         self,
-        arn: "capo_kafka.types.__string.__string",
         *,
+        arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.delete_configuration_response.DeleteConfigurationResponse":
         """<p>Deletes an MSK Configuration.</p>
@@ -1382,8 +1382,8 @@ class KafkaClient:
 
     def delete_replicator(
         self,
-        replicator_arn: "capo_kafka.types.__string.__string",
         *,
+        replicator_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         current_version: Optional["capo_kafka.types.__string.__string"] = None,
     ) -> "capo_kafka.types.delete_replicator_response.DeleteReplicatorResponse":
@@ -1437,9 +1437,9 @@ class KafkaClient:
 
     def delete_topic(
         self,
+        *,
         cluster_arn: "capo_kafka.types.__string.__string",
         topic_name: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.delete_topic_response.DeleteTopicResponse":
         """<p>Deletes a topic in the specified MSK cluster.</p>
@@ -1496,8 +1496,8 @@ class KafkaClient:
 
     def delete_vpc_connection(
         self,
-        arn: "capo_kafka.types.__string.__string",
         *,
+        arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.delete_vpc_connection_response.DeleteVpcConnectionResponse":
         """<p>Deletes a MSK VPC connection.</p>
@@ -1544,9 +1544,9 @@ class KafkaClient:
 
     def describe_assessment(
         self,
+        *,
         assessment_arn: "capo_kafka.types.__string.__string",
         cluster_arn: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.describe_assessment_response.DescribeAssessmentResponse":
         """<p>Returns the status and summary of an assessment.</p>
@@ -1598,9 +1598,9 @@ class KafkaClient:
 
     def describe_channel(
         self,
+        *,
         channel_arn: "capo_kafka.types.__string.__string",
         cluster_arn: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.describe_channel_response.DescribeChannelResponse":
         """<p>Returns the current configuration and state of a channel.</p>
@@ -1652,8 +1652,8 @@ class KafkaClient:
 
     def describe_cluster(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.describe_cluster_response.DescribeClusterResponse":
         """<p>Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is specified in the request.</p>
@@ -1701,8 +1701,8 @@ class KafkaClient:
 
     def describe_cluster_operation(
         self,
-        cluster_operation_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_operation_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.describe_cluster_operation_response.DescribeClusterOperationResponse":
         """<p>Returns a description of the cluster operation specified by the ARN.</p>
@@ -1750,8 +1750,8 @@ class KafkaClient:
 
     def describe_cluster_operation_v2(
         self,
-        cluster_operation_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_operation_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.describe_cluster_operation_v2_response.DescribeClusterOperationV2Response":
         """<p>Returns a description of the cluster operation specified by the ARN.</p>
@@ -1801,8 +1801,8 @@ class KafkaClient:
 
     def describe_cluster_v2(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.describe_cluster_v2_response.DescribeClusterV2Response":
         """<p>Returns a description of the MSK cluster whose Amazon Resource Name (ARN) is specified in the request.</p>
@@ -1850,8 +1850,8 @@ class KafkaClient:
 
     def describe_configuration(
         self,
-        arn: "capo_kafka.types.__string.__string",
         *,
+        arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> (
         "capo_kafka.types.describe_configuration_response.DescribeConfigurationResponse"
@@ -1902,9 +1902,9 @@ class KafkaClient:
 
     def describe_configuration_revision(
         self,
+        *,
         arn: "capo_kafka.types.__string.__string",
         revision: "capo_kafka.types.__long.__long",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.describe_configuration_revision_response.DescribeConfigurationRevisionResponse":
         """<p>Returns a description of this revision of the configuration.</p>
@@ -1955,8 +1955,8 @@ class KafkaClient:
 
     def describe_replicator(
         self,
-        replicator_arn: "capo_kafka.types.__string.__string",
         *,
+        replicator_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.describe_replicator_response.DescribeReplicatorResponse":
         """<p>Describes a replicator.</p>
@@ -2006,9 +2006,9 @@ class KafkaClient:
 
     def describe_topic(
         self,
+        *,
         cluster_arn: "capo_kafka.types.__string.__string",
         topic_name: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.describe_topic_response.DescribeTopicResponse":
         """<p>Returns topic details of this topic on a MSK cluster.</p>
@@ -2058,9 +2058,9 @@ class KafkaClient:
 
     def describe_topic_partitions(
         self,
+        *,
         cluster_arn: "capo_kafka.types.__string.__string",
         topic_name: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -2118,9 +2118,9 @@ class KafkaClient:
 
     def iter_describe_topic_partitions(
         self,
+        *,
         cluster_arn: "capo_kafka.types.__string.__string",
         topic_name: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -2128,9 +2128,9 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.describe_topic_partitions(
+                config_overrides=config_overrides,
                 cluster_arn=cluster_arn,
                 topic_name=topic_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2144,9 +2144,9 @@ class KafkaClient:
 
     def describe_topic_reassignment(
         self,
+        *,
         cluster_arn: "capo_kafka.types.__string.__string",
         topic_reassignment_operation_arn: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.describe_topic_reassignment_response.DescribeTopicReassignmentResponse":
         """<p>Returns the status and progress of a topic reassignment operation.</p>
@@ -2198,8 +2198,8 @@ class KafkaClient:
 
     def describe_vpc_connection(
         self,
-        arn: "capo_kafka.types.__string.__string",
         *,
+        arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.describe_vpc_connection_response.DescribeVpcConnectionResponse":
         """<p>Returns a description of this MSK VPC connection.</p>
@@ -2248,8 +2248,8 @@ class KafkaClient:
 
     def get_bootstrap_brokers(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.get_bootstrap_brokers_response.GetBootstrapBrokersResponse":
         """<p>A list of brokers that a client application can use to bootstrap. This list doesn't necessarily include all of the brokers in the cluster. The following Python 3.6 example shows how you can use the Amazon Resource Name (ARN) of a cluster to get its bootstrap brokers. If you don't know the ARN of your cluster, you can use the <code>ListClusters</code> operation to get the ARNs of all the clusters in this account and Region.</p>
@@ -2297,8 +2297,8 @@ class KafkaClient:
 
     def get_cluster_policy(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.get_cluster_policy_response.GetClusterPolicyResponse":
         """<p>Get the MSK cluster policy specified by the Amazon Resource Name (ARN) in the request.</p>
@@ -2396,9 +2396,9 @@ class KafkaClient:
 
     def list_assessment_findings(
         self,
+        *,
         assessment_arn: "capo_kafka.types.__string.__string",
         cluster_arn: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
         category: Optional["capo_kafka.types.__string.__string"] = None,
         max_results: Optional[
@@ -2469,9 +2469,9 @@ class KafkaClient:
 
     def iter_list_assessment_findings(
         self,
+        *,
         assessment_arn: "capo_kafka.types.__string.__string",
         cluster_arn: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
         category: Optional["capo_kafka.types.__string.__string"] = None,
         max_results: Optional[
@@ -2483,10 +2483,10 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_assessment_findings(
-                assessment_arn=assessment_arn,
-                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
+                assessment_arn=assessment_arn,
                 category=category,
+                cluster_arn=cluster_arn,
                 max_results=max_results,
                 next_token=_token,
                 severity=severity,
@@ -2501,8 +2501,8 @@ class KafkaClient:
 
     def list_assessments(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         assessment_type: Optional["capo_kafka.types.__string.__string"] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
@@ -2564,8 +2564,8 @@ class KafkaClient:
 
     def iter_list_assessments(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         assessment_type: Optional["capo_kafka.types.__string.__string"] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
@@ -2574,9 +2574,9 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_assessments(
-                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
                 assessment_type=assessment_type,
+                cluster_arn=cluster_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2590,8 +2590,8 @@ class KafkaClient:
 
     def list_channels(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -2653,8 +2653,8 @@ class KafkaClient:
 
     def list_client_vpc_connections(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -2710,8 +2710,8 @@ class KafkaClient:
 
     def iter_list_client_vpc_connections(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -2719,8 +2719,8 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_client_vpc_connections(
-                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
+                cluster_arn=cluster_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2734,8 +2734,8 @@ class KafkaClient:
 
     def list_cluster_operations(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -2790,8 +2790,8 @@ class KafkaClient:
 
     def iter_list_cluster_operations(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -2799,8 +2799,8 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_cluster_operations(
-                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
+                cluster_arn=cluster_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2814,8 +2814,8 @@ class KafkaClient:
 
     def list_cluster_operations_v2(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -2873,8 +2873,8 @@ class KafkaClient:
 
     def iter_list_cluster_operations_v2(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -2882,8 +2882,8 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_cluster_operations_v2(
-                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
+                cluster_arn=cluster_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3063,8 +3063,8 @@ class KafkaClient:
 
     def list_configuration_revisions(
         self,
-        arn: "capo_kafka.types.__string.__string",
         *,
+        arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -3121,8 +3121,8 @@ class KafkaClient:
 
     def iter_list_configuration_revisions(
         self,
-        arn: "capo_kafka.types.__string.__string",
         *,
+        arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -3130,8 +3130,8 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_configuration_revisions(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3294,8 +3294,8 @@ class KafkaClient:
 
     def list_nodes(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -3348,8 +3348,8 @@ class KafkaClient:
 
     def iter_list_nodes(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -3357,8 +3357,8 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_nodes(
-                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
+                cluster_arn=cluster_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3455,8 +3455,8 @@ class KafkaClient:
 
     def list_scram_secrets(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -3514,8 +3514,8 @@ class KafkaClient:
 
     def iter_list_scram_secrets(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -3523,8 +3523,8 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_scram_secrets(
-                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
+                cluster_arn=cluster_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3538,8 +3538,8 @@ class KafkaClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_kafka.types.__string.__string",
         *,
+        resource_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of the tags associated with the specified resource.</p>
@@ -3585,8 +3585,8 @@ class KafkaClient:
 
     def list_topic_reassignments(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -3648,8 +3648,8 @@ class KafkaClient:
 
     def iter_list_topic_reassignments(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -3658,8 +3658,8 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_topic_reassignments(
-                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
+                cluster_arn=cluster_arn,
                 max_results=max_results,
                 next_token=_token,
                 status_filter=status_filter,
@@ -3674,8 +3674,8 @@ class KafkaClient:
 
     def list_topics(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -3735,8 +3735,8 @@ class KafkaClient:
 
     def iter_list_topics(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafka.types.__string.__string"] = None,
@@ -3745,8 +3745,8 @@ class KafkaClient:
         _token = next_token
         while True:
             _response = self.list_topics(
-                cluster_arn=cluster_arn,
                 config_overrides=config_overrides,
+                cluster_arn=cluster_arn,
                 max_results=max_results,
                 next_token=_token,
                 topic_name_filter=topic_name_filter,
@@ -3836,8 +3836,8 @@ class KafkaClient:
 
     def put_cluster_policy(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         current_version: Optional["capo_kafka.types.__string.__string"] = None,
         policy: Optional["capo_kafka.types.__string.__string"] = None,
@@ -3891,8 +3891,8 @@ class KafkaClient:
 
     def reboot_broker(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         broker_ids: Optional[
             "capo_kafka.types.__list_of__string.__listOf__string"
@@ -3948,8 +3948,8 @@ class KafkaClient:
 
     def reject_client_vpc_connection(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         vpc_connection_arn: Optional["capo_kafka.types.__string.__string"] = None,
     ) -> "capo_kafka.types.reject_client_vpc_connection_response.RejectClientVpcConnectionResponse":
@@ -4001,8 +4001,8 @@ class KafkaClient:
 
     def start_topic_reassignment(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         client_token: Optional[
             "capo_kafka.types.__string_min1_max64.__stringMin1Max64"
@@ -4077,9 +4077,9 @@ class KafkaClient:
 
     def stop_topic_reassignment(
         self,
+        *,
         cluster_arn: "capo_kafka.types.__string.__string",
         topic_reassignment_operation_arn: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
     ) -> "capo_kafka.types.stop_topic_reassignment_response.StopTopicReassignmentResponse":
         """<p>Stops an active topic reassignment operation.</p>
@@ -4131,8 +4131,8 @@ class KafkaClient:
 
     def tag_resource(
         self,
-        resource_arn: "capo_kafka.types.__string.__string",
         *,
+        resource_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         tags: Optional["capo_kafka.types.__map_of__string.__mapOf__string"] = None,
     ) -> None:
@@ -4180,8 +4180,8 @@ class KafkaClient:
 
     def untag_resource(
         self,
-        resource_arn: "capo_kafka.types.__string.__string",
         *,
+        resource_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         tag_keys: Optional[
             "capo_kafka.types.__list_of__string.__listOf__string"
@@ -4231,8 +4231,8 @@ class KafkaClient:
 
     def update_broker_count(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         current_version: Optional["capo_kafka.types.__string.__string"] = None,
         target_number_of_broker_nodes: Optional[
@@ -4290,8 +4290,8 @@ class KafkaClient:
 
     def update_broker_storage(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         current_version: Optional["capo_kafka.types.__string.__string"] = None,
         target_broker_ebs_volume_info: Optional[
@@ -4349,8 +4349,8 @@ class KafkaClient:
 
     def update_broker_type(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         current_version: Optional["capo_kafka.types.__string.__string"] = None,
         target_instance_type: Optional["capo_kafka.types.__string.__string"] = None,
@@ -4414,9 +4414,9 @@ class KafkaClient:
 
     def update_channel(
         self,
+        *,
         channel_arn: "capo_kafka.types.__string.__string",
         cluster_arn: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
         iceberg_destination_update: Optional[
             "capo_kafka.types.iceberg_destination_update.IcebergDestinationUpdate"
@@ -4480,8 +4480,8 @@ class KafkaClient:
 
     def update_cluster_configuration(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         configuration_info: Optional[
             "capo_kafka.types.configuration_info.ConfigurationInfo"
@@ -4540,8 +4540,8 @@ class KafkaClient:
 
     def update_cluster_kafka_version(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         configuration_info: Optional[
             "capo_kafka.types.configuration_info.ConfigurationInfo"
@@ -4605,8 +4605,8 @@ class KafkaClient:
 
     def update_configuration(
         self,
-        arn: "capo_kafka.types.__string.__string",
         *,
+        arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         description: Optional["capo_kafka.types.__string.__string"] = None,
         server_properties: Optional["capo_kafka.types.__blob.__blob"] = None,
@@ -4663,8 +4663,8 @@ class KafkaClient:
 
     def update_connectivity(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         connectivity_info: Optional[
             "capo_kafka.types.connectivity_info.ConnectivityInfo"
@@ -4729,8 +4729,8 @@ class KafkaClient:
 
     def update_monitoring(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         current_version: Optional["capo_kafka.types.__string.__string"] = None,
         enhanced_monitoring: Optional[
@@ -4797,8 +4797,8 @@ class KafkaClient:
 
     def update_rebalancing(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         current_version: Optional["capo_kafka.types.__string.__string"] = None,
         rebalancing: Optional["capo_kafka.types.rebalancing.Rebalancing"] = None,
@@ -4856,8 +4856,8 @@ class KafkaClient:
 
     def update_replication_info(
         self,
-        replicator_arn: "capo_kafka.types.__string.__string",
         *,
+        replicator_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         consumer_group_replication: Optional[
             "capo_kafka.types.consumer_group_replication_update.ConsumerGroupReplicationUpdate"
@@ -4943,8 +4943,8 @@ class KafkaClient:
 
     def update_security(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         client_authentication: Optional[
             "capo_kafka.types.client_authentication.ClientAuthentication"
@@ -5010,8 +5010,8 @@ class KafkaClient:
 
     def update_storage(
         self,
-        cluster_arn: "capo_kafka.types.__string.__string",
         *,
+        cluster_arn: "capo_kafka.types.__string.__string",
         config_overrides: Optional[KafkaClientConfig] = None,
         current_version: Optional["capo_kafka.types.__string.__string"] = None,
         provisioned_throughput: Optional[
@@ -5079,9 +5079,9 @@ class KafkaClient:
 
     def update_topic(
         self,
+        *,
         cluster_arn: "capo_kafka.types.__string.__string",
         topic_name: "capo_kafka.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaClientConfig] = None,
         configs: Optional["capo_kafka.types.__string.__string"] = None,
         partition_count: Optional["capo_kafka.types.__integer.__integer"] = None,

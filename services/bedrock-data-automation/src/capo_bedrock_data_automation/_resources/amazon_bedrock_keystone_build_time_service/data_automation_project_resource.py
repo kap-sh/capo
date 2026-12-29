@@ -62,8 +62,8 @@ class DataAutomationProjectResource:
     def create(
         self,
         project_name: "capo_bedrock_data_automation.types.data_automation_project_name.DataAutomationProjectName",
-        standard_output_configuration: "capo_bedrock_data_automation.types.standard_output_configuration.StandardOutputConfiguration",
         *,
+        standard_output_configuration: "capo_bedrock_data_automation.types.standard_output_configuration.StandardOutputConfiguration",
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         project_description: Optional[
             "capo_bedrock_data_automation.types.data_automation_project_description.DataAutomationProjectDescription"
@@ -232,8 +232,8 @@ class DataAutomationProjectResource:
     def update(
         self,
         project_arn: "capo_bedrock_data_automation.types.data_automation_project_arn.DataAutomationProjectArn",
-        standard_output_configuration: "capo_bedrock_data_automation.types.standard_output_configuration.StandardOutputConfiguration",
         *,
+        standard_output_configuration: "capo_bedrock_data_automation.types.standard_output_configuration.StandardOutputConfiguration",
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         project_stage: Optional[
             "capo_bedrock_data_automation.types.data_automation_project_stage.DataAutomationProjectStage"
@@ -466,8 +466,8 @@ class AsyncDataAutomationProjectResource:
     async def create(
         self,
         project_name: "capo_bedrock_data_automation.types.data_automation_project_name.DataAutomationProjectName",
-        standard_output_configuration: "capo_bedrock_data_automation.types.standard_output_configuration.StandardOutputConfiguration",
         *,
+        standard_output_configuration: "capo_bedrock_data_automation.types.standard_output_configuration.StandardOutputConfiguration",
         config_overrides: Optional[AsyncBedrockDataAutomationClientConfig] = None,
         project_description: Optional[
             "capo_bedrock_data_automation.types.data_automation_project_description.DataAutomationProjectDescription"
@@ -638,8 +638,8 @@ class AsyncDataAutomationProjectResource:
     async def update(
         self,
         project_arn: "capo_bedrock_data_automation.types.data_automation_project_arn.DataAutomationProjectArn",
-        standard_output_configuration: "capo_bedrock_data_automation.types.standard_output_configuration.StandardOutputConfiguration",
         *,
+        standard_output_configuration: "capo_bedrock_data_automation.types.standard_output_configuration.StandardOutputConfiguration",
         config_overrides: Optional[AsyncBedrockDataAutomationClientConfig] = None,
         project_stage: Optional[
             "capo_bedrock_data_automation.types.data_automation_project_stage.DataAutomationProjectStage"

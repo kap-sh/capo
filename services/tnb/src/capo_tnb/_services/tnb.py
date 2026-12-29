@@ -239,8 +239,8 @@ class tnbClient:
 
     def cancel_sol_network_operation(
         self,
-        ns_lcm_op_occ_id: "capo_tnb.types.ns_lcm_op_occ_id.NsLcmOpOccId",
         *,
+        ns_lcm_op_occ_id: "capo_tnb.types.ns_lcm_op_occ_id.NsLcmOpOccId",
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> None:
         """<p>Cancels a network operation.</p> <p>A network operation is any operation that is done to your network, such as network instance instantiation or termination.</p>
@@ -368,9 +368,9 @@ class tnbClient:
 
     def create_sol_network_instance(
         self,
+        *,
         nsd_info_id: "capo_tnb.types.nsd_info_id.NsdInfoId",
         ns_name: str,
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
         ns_description: Optional[str] = None,
         tags: Optional["capo_tnb.types.tag_map.TagMap"] = None,
@@ -536,8 +536,8 @@ class tnbClient:
 
     def delete_sol_function_package(
         self,
-        vnf_pkg_id: "capo_tnb.types.vnf_pkg_id.VnfPkgId",
         *,
+        vnf_pkg_id: "capo_tnb.types.vnf_pkg_id.VnfPkgId",
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> None:
         """<p>Deletes a function package.</p> <p>A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network.</p> <p>To delete a function package, the package must be in a disabled state. To disable a function package, see <a href="https://docs.aws.amazon.com/tnb/latest/APIReference/API_UpdateSolFunctionPackage.html">UpdateSolFunctionPackage</a>. </p>
@@ -588,8 +588,8 @@ class tnbClient:
 
     def delete_sol_network_instance(
         self,
-        ns_instance_id: "capo_tnb.types.ns_instance_id.NsInstanceId",
         *,
+        ns_instance_id: "capo_tnb.types.ns_instance_id.NsInstanceId",
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> None:
         """<p>Deletes a network instance.</p> <p>A network instance is a single network created in Amazon Web Services TNB that can be deployed and on which life-cycle operations (like terminate, update, and delete) can be performed.</p> <p>To delete a network instance, the instance must be in a stopped or terminated state. To terminate a network instance, see <a href="https://docs.aws.amazon.com/tnb/latest/APIReference/API_TerminateSolNetworkInstance.html">TerminateSolNetworkInstance</a>.</p>
@@ -640,8 +640,8 @@ class tnbClient:
 
     def delete_sol_network_package(
         self,
-        nsd_info_id: "capo_tnb.types.nsd_info_id.NsdInfoId",
         *,
+        nsd_info_id: "capo_tnb.types.nsd_info_id.NsdInfoId",
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> None:
         """<p>Deletes network package.</p> <p>A network package is a .zip file in CSAR (Cloud Service Archive) format defines the function packages you want to deploy and the Amazon Web Services infrastructure you want to deploy them on.</p> <p>To delete a network package, the package must be in a disable state. To disable a network package, see <a href="https://docs.aws.amazon.com/tnb/latest/APIReference/API_UpdateSolNetworkPackage.html">UpdateSolNetworkPackage</a>.</p>
@@ -692,8 +692,8 @@ class tnbClient:
 
     def get_sol_function_instance(
         self,
-        vnf_instance_id: "capo_tnb.types.vnf_instance_id.VnfInstanceId",
         *,
+        vnf_instance_id: "capo_tnb.types.vnf_instance_id.VnfInstanceId",
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.get_sol_function_instance_output.GetSolFunctionInstanceOutput":
         """<p>Gets the details of a network function instance, including the instantiation state and metadata from the function package descriptor in the network function package.</p> <p>A network function instance is a function in a function package .</p>
@@ -756,8 +756,8 @@ class tnbClient:
 
     def get_sol_function_package(
         self,
-        vnf_pkg_id: "capo_tnb.types.vnf_pkg_id.VnfPkgId",
         *,
+        vnf_pkg_id: "capo_tnb.types.vnf_pkg_id.VnfPkgId",
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.get_sol_function_package_output.GetSolFunctionPackageOutput":
         """<p>Gets the details of an individual function package, such as the operational state and whether the package is in use.</p> <p>A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network..</p>
@@ -820,9 +820,9 @@ class tnbClient:
 
     def get_sol_function_package_content(
         self,
+        *,
         vnf_pkg_id: "capo_tnb.types.vnf_pkg_id.VnfPkgId",
         accept: "capo_tnb.types.package_content_type.PackageContentType",
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.get_sol_function_package_content_output.GetSolFunctionPackageContentOutput":
         """<p>Gets the contents of a function package.</p> <p>A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network.</p>
@@ -877,9 +877,9 @@ class tnbClient:
 
     def get_sol_function_package_descriptor(
         self,
+        *,
         vnf_pkg_id: "capo_tnb.types.vnf_pkg_id.VnfPkgId",
         accept: "capo_tnb.types.descriptor_content_type.DescriptorContentType",
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.get_sol_function_package_descriptor_output.GetSolFunctionPackageDescriptorOutput":
         """<p>Gets a function package descriptor in a function package.</p> <p>A function package descriptor is a .yaml file in a function package that uses the TOSCA standard to describe how the network function in the function package should run on your network.</p> <p>A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network.</p>
@@ -934,8 +934,8 @@ class tnbClient:
 
     def get_sol_network_instance(
         self,
-        ns_instance_id: "capo_tnb.types.ns_instance_id.NsInstanceId",
         *,
+        ns_instance_id: "capo_tnb.types.ns_instance_id.NsInstanceId",
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.get_sol_network_instance_output.GetSolNetworkInstanceOutput":
         """<p>Gets the details of the network instance.</p> <p>A network instance is a single network created in Amazon Web Services TNB that can be deployed and on which life-cycle operations (like terminate, update, and delete) can be performed.</p>
@@ -998,8 +998,8 @@ class tnbClient:
 
     def get_sol_network_operation(
         self,
-        ns_lcm_op_occ_id: "capo_tnb.types.ns_lcm_op_occ_id.NsLcmOpOccId",
         *,
+        ns_lcm_op_occ_id: "capo_tnb.types.ns_lcm_op_occ_id.NsLcmOpOccId",
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.get_sol_network_operation_output.GetSolNetworkOperationOutput":
         """<p>Gets the details of a network operation, including the tasks involved in the network operation and the status of the tasks.</p> <p>A network operation is any operation that is done to your network, such as network instance instantiation or termination.</p>
@@ -1071,8 +1071,8 @@ class tnbClient:
 
     def get_sol_network_package(
         self,
-        nsd_info_id: "capo_tnb.types.nsd_info_id.NsdInfoId",
         *,
+        nsd_info_id: "capo_tnb.types.nsd_info_id.NsdInfoId",
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.get_sol_network_package_output.GetSolNetworkPackageOutput":
         """<p>Gets the details of a network package.</p> <p>A network package is a .zip file in CSAR (Cloud Service Archive) format defines the function packages you want to deploy and the Amazon Web Services infrastructure you want to deploy them on.</p>
@@ -1135,9 +1135,9 @@ class tnbClient:
 
     def get_sol_network_package_content(
         self,
+        *,
         nsd_info_id: "capo_tnb.types.nsd_info_id.NsdInfoId",
         accept: "capo_tnb.types.package_content_type.PackageContentType",
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.get_sol_network_package_content_output.GetSolNetworkPackageContentOutput":
         """<p>Gets the contents of a network package.</p> <p>A network package is a .zip file in CSAR (Cloud Service Archive) format defines the function packages you want to deploy and the Amazon Web Services infrastructure you want to deploy them on.</p>
@@ -1192,8 +1192,8 @@ class tnbClient:
 
     def get_sol_network_package_descriptor(
         self,
-        nsd_info_id: "capo_tnb.types.nsd_info_id.NsdInfoId",
         *,
+        nsd_info_id: "capo_tnb.types.nsd_info_id.NsdInfoId",
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.get_sol_network_package_descriptor_output.GetSolNetworkPackageDescriptorOutput":
         """<p>Gets the content of the network service descriptor.</p> <p>A network service descriptor is a .yaml file in a network package that uses the TOSCA standard to describe the network functions you want to deploy and the Amazon Web Services infrastructure you want to deploy the network functions on.</p>
@@ -1246,8 +1246,8 @@ class tnbClient:
 
     def instantiate_sol_network_instance(
         self,
-        ns_instance_id: "capo_tnb.types.ns_instance_id.NsInstanceId",
         *,
+        ns_instance_id: "capo_tnb.types.ns_instance_id.NsInstanceId",
         config_overrides: Optional[tnbClientConfig] = None,
         dry_run: Optional[bool] = None,
         additional_params_for_ns: Optional[object] = None,
@@ -1775,8 +1775,8 @@ class tnbClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_tnb.types.tnb_resource_arn.TNBResourceArn",
         *,
+        resource_arn: "capo_tnb.types.tnb_resource_arn.TNBResourceArn",
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists tags for AWS TNB resources.</p>
@@ -1832,9 +1832,9 @@ class tnbClient:
 
     def put_sol_function_package_content(
         self,
+        *,
         vnf_pkg_id: "capo_tnb.types.vnf_pkg_id.VnfPkgId",
         file: "capo_tnb.types.sensitive_blob.SensitiveBlob",
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
         content_type: Optional[
             "capo_tnb.types.package_content_type.PackageContentType"
@@ -1909,9 +1909,9 @@ class tnbClient:
 
     def put_sol_network_package_content(
         self,
+        *,
         nsd_info_id: "capo_tnb.types.nsd_info_id.NsdInfoId",
         file: "capo_tnb.types.sensitive_blob.SensitiveBlob",
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
         content_type: Optional[
             "capo_tnb.types.package_content_type.PackageContentType"
@@ -1984,9 +1984,9 @@ class tnbClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_tnb.types.tnb_resource_arn.TNBResourceArn",
         tags: "capo_tnb.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.tag_resource_output.TagResourceOutput":
         """<p>Tags an AWS TNB resource.</p> <p>A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value. You can use tags to search and filter your resources or track your Amazon Web Services costs.</p>
@@ -2040,8 +2040,8 @@ class tnbClient:
 
     def terminate_sol_network_instance(
         self,
-        ns_instance_id: "capo_tnb.types.ns_instance_id.NsInstanceId",
         *,
+        ns_instance_id: "capo_tnb.types.ns_instance_id.NsInstanceId",
         config_overrides: Optional[tnbClientConfig] = None,
         tags: Optional["capo_tnb.types.tag_map.TagMap"] = None,
     ) -> "capo_tnb.types.terminate_sol_network_instance_output.TerminateSolNetworkInstanceOutput":
@@ -2124,9 +2124,9 @@ class tnbClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_tnb.types.tnb_resource_arn.TNBResourceArn",
         tag_keys: "capo_tnb.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.untag_resource_output.UntagResourceOutput":
         """<p>Untags an AWS TNB resource.</p> <p>A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value. You can use tags to search and filter your resources or track your Amazon Web Services costs.</p>
@@ -2176,9 +2176,9 @@ class tnbClient:
 
     def update_sol_function_package(
         self,
+        *,
         vnf_pkg_id: "capo_tnb.types.vnf_pkg_id.VnfPkgId",
         operational_state: "capo_tnb.types.operational_state.OperationalState",
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> "capo_tnb.types.update_sol_function_package_output.UpdateSolFunctionPackageOutput":
         """<p>Updates the operational state of function package.</p> <p>A function package is a .zip file in CSAR (Cloud Service Archive) format that contains a network function (an ETSI standard telecommunication application) and function package descriptor that uses the TOSCA standard to describe how the network functions should run on your network.</p>
@@ -2236,9 +2236,9 @@ class tnbClient:
 
     def update_sol_network_instance(
         self,
+        *,
         ns_instance_id: "capo_tnb.types.ns_instance_id.NsInstanceId",
         update_type: "capo_tnb.types.update_sol_network_type.UpdateSolNetworkType",
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
         modify_vnf_info_data: Optional[
             "capo_tnb.types.update_sol_network_modify.UpdateSolNetworkModify"
@@ -2336,9 +2336,9 @@ class tnbClient:
 
     def update_sol_network_package(
         self,
+        *,
         nsd_info_id: "capo_tnb.types.nsd_info_id.NsdInfoId",
         nsd_operational_state: "capo_tnb.types.nsd_operational_state.NsdOperationalState",
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
     ) -> (
         "capo_tnb.types.update_sol_network_package_output.UpdateSolNetworkPackageOutput"
@@ -2398,9 +2398,9 @@ class tnbClient:
 
     def validate_sol_function_package_content(
         self,
+        *,
         vnf_pkg_id: "capo_tnb.types.vnf_pkg_id.VnfPkgId",
         file: "capo_tnb.types.sensitive_blob.SensitiveBlob",
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
         content_type: Optional[
             "capo_tnb.types.package_content_type.PackageContentType"
@@ -2473,9 +2473,9 @@ class tnbClient:
 
     def validate_sol_network_package_content(
         self,
+        *,
         nsd_info_id: "capo_tnb.types.nsd_info_id.NsdInfoId",
         file: "capo_tnb.types.sensitive_blob.SensitiveBlob",
-        *,
         config_overrides: Optional[tnbClientConfig] = None,
         content_type: Optional[
             "capo_tnb.types.package_content_type.PackageContentType"

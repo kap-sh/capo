@@ -73,8 +73,8 @@ class AllowlistResource:
 
     def put_use_case_for_model_access(
         self,
-        form_data: "capo_bedrock.types.acknowledgement_form_data_body.AcknowledgementFormDataBody",
         *,
+        form_data: "capo_bedrock.types.acknowledgement_form_data_body.AcknowledgementFormDataBody",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_use_case_for_model_access_response.PutUseCaseForModelAccessResponse":
         """<p>Put usecase for model access.</p>
@@ -167,8 +167,8 @@ class AsyncAllowlistResource:
 
     async def put_use_case_for_model_access(
         self,
-        form_data: "capo_bedrock.types.acknowledgement_form_data_body.AcknowledgementFormDataBody",
         *,
+        form_data: "capo_bedrock.types.acknowledgement_form_data_body.AcknowledgementFormDataBody",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_use_case_for_model_access_response.PutUseCaseForModelAccessResponse":
         """<p>Put usecase for model access.</p>

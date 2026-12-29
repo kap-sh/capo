@@ -261,8 +261,8 @@ class neptunedataClient:
 
     def cancel_gremlin_query(
         self,
-        query_id: str,
         *,
+        query_id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
     ) -> "capo_neptunedata.types.cancel_gremlin_query_output.CancelGremlinQueryOutput":
         """<p>Cancels a Gremlin query. See <a href="https://docs.aws.amazon.com/neptune/latest/userguide/gremlin-api-status-cancel.html">Gremlin query cancellation</a> for more information.</p> <p>When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#cancelquery">neptune-db:CancelQuery</a> IAM action in that cluster.</p>
@@ -319,8 +319,8 @@ class neptunedataClient:
 
     def cancel_index_rebuild(
         self,
-        rebuild_id: str,
         *,
+        rebuild_id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
     ) -> "capo_neptunedata.types.cancel_index_rebuild_output.CancelIndexRebuildOutput":
         """<p>Cancels an in-progress index rebuild operation.</p> <p>When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#cancelindexrebuild">neptune-db:CancelIndexRebuild</a> IAM action in that cluster.</p>
@@ -379,8 +379,8 @@ class neptunedataClient:
 
     def cancel_loader_job(
         self,
-        load_id: str,
         *,
+        load_id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
     ) -> "capo_neptunedata.types.cancel_loader_job_output.CancelLoaderJobOutput":
         """<p>Cancels a specified load job. This is an HTTP <code>DELETE</code> request. See <a href="https://docs.aws.amazon.com/neptune/latest/userguide/load-api-reference-status.htm">Neptune Loader Get-Status API</a> for more information.</p> <p>When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#cancelloaderjob">neptune-db:CancelLoaderJob</a> IAM action in that cluster..</p>
@@ -436,8 +436,8 @@ class neptunedataClient:
 
     def cancel_ml_data_processing_job(
         self,
-        id: str,
         *,
+        id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         neptune_iam_role_arn: Optional[str] = None,
         clean: Optional[bool] = None,
@@ -499,8 +499,8 @@ class neptunedataClient:
 
     def cancel_ml_model_training_job(
         self,
-        id: str,
         *,
+        id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         neptune_iam_role_arn: Optional[str] = None,
         clean: Optional[bool] = None,
@@ -562,8 +562,8 @@ class neptunedataClient:
 
     def cancel_ml_model_transform_job(
         self,
-        id: str,
         *,
+        id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         neptune_iam_role_arn: Optional[str] = None,
         clean: Optional[bool] = None,
@@ -625,8 +625,8 @@ class neptunedataClient:
 
     def cancel_open_cypher_query(
         self,
-        query_id: str,
         *,
+        query_id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         silent: Optional[bool] = None,
     ) -> "capo_neptunedata.types.cancel_open_cypher_query_output.CancelOpenCypherQueryOutput":
@@ -775,8 +775,8 @@ class neptunedataClient:
 
     def delete_ml_endpoint(
         self,
-        id: str,
         *,
+        id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         neptune_iam_role_arn: Optional[str] = None,
         clean: Optional[bool] = None,
@@ -934,8 +934,8 @@ class neptunedataClient:
 
     def execute_fast_reset(
         self,
-        action: "capo_neptunedata.types.action.Action",
         *,
+        action: "capo_neptunedata.types.action.Action",
         config_overrides: Optional[neptunedataClientConfig] = None,
         token: Optional[str] = None,
     ) -> "capo_neptunedata.types.execute_fast_reset_output.ExecuteFastResetOutput":
@@ -995,8 +995,8 @@ class neptunedataClient:
 
     def execute_gremlin_explain_query(
         self,
-        gremlin_query: str,
         *,
+        gremlin_query: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
     ) -> "capo_neptunedata.types.execute_gremlin_explain_query_output.ExecuteGremlinExplainQueryOutput":
         """<p>Executes a Gremlin Explain query.</p> <p>Amazon Neptune has added a Gremlin feature named <code>explain</code> that provides is a self-service tool for understanding the execution approach being taken by the Neptune engine for the query. You invoke it by adding an <code>explain</code> parameter to an HTTP call that submits a Gremlin query.</p> <p>The explain feature provides information about the logical structure of query execution plans. You can use this information to identify potential evaluation and execution bottlenecks and to tune your query, as explained in <a href="https://docs.aws.amazon.com/neptune/latest/userguide/gremlin-traversal-tuning.html">Tuning Gremlin queries</a>. You can also use query hints to improve query execution plans.</p> <p>When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows one of the following IAM actions in that cluster, depending on the query:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#readdataviaquery">neptune-db:ReadDataViaQuery</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#writedataviaquery">neptune-db:WriteDataViaQuery</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#deletedataviaquery">neptune-db:DeleteDataViaQuery</a> </p> </li> </ul> <p>Note that the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-data-condition-keys.html#iam-neptune-condition-keys">neptune-db:QueryLanguage:Gremlin</a> IAM condition key can be used in the policy document to restrict the use of Gremlin queries (see <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-data-condition-keys.html">Condition keys available in Neptune IAM data-access policy statements</a>).</p>
@@ -1060,8 +1060,8 @@ class neptunedataClient:
 
     def execute_gremlin_profile_query(
         self,
-        gremlin_query: str,
         *,
+        gremlin_query: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         results: Optional[bool] = None,
         chop: Optional[int] = None,
@@ -1141,8 +1141,8 @@ class neptunedataClient:
 
     def execute_gremlin_query(
         self,
-        gremlin_query: str,
         *,
+        gremlin_query: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         serializer: Optional[str] = None,
     ) -> (
@@ -1212,9 +1212,9 @@ class neptunedataClient:
 
     def execute_open_cypher_explain_query(
         self,
+        *,
         open_cypher_query: str,
         explain_mode: "capo_neptunedata.types.open_cypher_explain_mode.OpenCypherExplainMode",
-        *,
         config_overrides: Optional[neptunedataClientConfig] = None,
         parameters: Optional[str] = None,
     ) -> "capo_neptunedata.types.execute_open_cypher_explain_query_output.ExecuteOpenCypherExplainQueryOutput":
@@ -1285,8 +1285,8 @@ class neptunedataClient:
 
     def execute_open_cypher_query(
         self,
-        open_cypher_query: str,
         *,
+        open_cypher_query: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         parameters: Optional[str] = None,
     ) -> "capo_neptunedata.types.execute_open_cypher_query_output.ExecuteOpenCypherQueryOutput":
@@ -1398,8 +1398,8 @@ class neptunedataClient:
 
     def get_gremlin_query_status(
         self,
-        query_id: str,
         *,
+        query_id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
     ) -> "capo_neptunedata.types.get_gremlin_query_status_output.GetGremlinQueryStatusOutput":
         """<p>Gets the status of a specified Gremlin query.</p> <p>When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getquerystatus">neptune-db:GetQueryStatus</a> IAM action in that cluster.</p> <p>Note that the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-data-condition-keys.html#iam-neptune-condition-keys">neptune-db:QueryLanguage:Gremlin</a> IAM condition key can be used in the policy document to restrict the use of Gremlin queries (see <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-data-condition-keys.html">Condition keys available in Neptune IAM data-access policy statements</a>).</p>
@@ -1458,8 +1458,8 @@ class neptunedataClient:
 
     def get_index_rebuild_status(
         self,
-        rebuild_id: str,
         *,
+        rebuild_id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
     ) -> "capo_neptunedata.types.get_index_rebuild_status_output.GetIndexRebuildStatusOutput":
         """<p>Retrieves the status of an index rebuild operation.</p> <p>When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getindexrebuildstatus">neptune-db:GetIndexRebuildStatus</a> IAM action in that cluster.</p>
@@ -1514,8 +1514,8 @@ class neptunedataClient:
 
     def get_loader_job_status(
         self,
-        load_id: str,
         *,
+        load_id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         details: Optional[bool] = None,
         errors: Optional[bool] = None,
@@ -1591,8 +1591,8 @@ class neptunedataClient:
 
     def get_ml_data_processing_job(
         self,
-        id: str,
         *,
+        id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         neptune_iam_role_arn: Optional[str] = None,
     ) -> "capo_neptunedata.types.get_ml_data_processing_job_output.GetMLDataProcessingJobOutput":
@@ -1650,8 +1650,8 @@ class neptunedataClient:
 
     def get_ml_endpoint(
         self,
-        id: str,
         *,
+        id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         neptune_iam_role_arn: Optional[str] = None,
     ) -> "capo_neptunedata.types.get_ml_endpoint_output.GetMLEndpointOutput":
@@ -1709,8 +1709,8 @@ class neptunedataClient:
 
     def get_ml_model_training_job(
         self,
-        id: str,
         *,
+        id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         neptune_iam_role_arn: Optional[str] = None,
     ) -> "capo_neptunedata.types.get_ml_model_training_job_output.GetMLModelTrainingJobOutput":
@@ -1768,8 +1768,8 @@ class neptunedataClient:
 
     def get_ml_model_transform_job(
         self,
-        id: str,
         *,
+        id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         neptune_iam_role_arn: Optional[str] = None,
     ) -> "capo_neptunedata.types.get_ml_model_transform_job_output.GetMLModelTransformJobOutput":
@@ -1827,8 +1827,8 @@ class neptunedataClient:
 
     def get_open_cypher_query_status(
         self,
-        query_id: str,
         *,
+        query_id: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
     ) -> "capo_neptunedata.types.get_open_cypher_query_status_output.GetOpenCypherQueryStatusOutput":
         """<p>Retrieves the status of a specified openCypher query.</p> <p>When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getquerystatus">neptune-db:GetQueryStatus</a> IAM action in that cluster.</p> <p>Note that the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-data-condition-keys.html#iam-neptune-condition-keys">neptune-db:QueryLanguage:OpenCypher</a> IAM condition key can be used in the policy document to restrict the use of openCypher queries (see <a href="https://docs.aws.amazon.com/neptune/latest/userguide/iam-data-condition-keys.html">Condition keys available in Neptune IAM data-access policy statements</a>).</p>
@@ -2967,11 +2967,11 @@ class neptunedataClient:
 
     def start_loader_job(
         self,
+        *,
         source: str,
         format: "capo_neptunedata.types.format.Format",
         s3_bucket_region: "capo_neptunedata.types.s3_bucket_region.S3BucketRegion",
         iam_role_arn: str,
-        *,
         config_overrides: Optional[neptunedataClientConfig] = None,
         mode: Optional["capo_neptunedata.types.mode.Mode"] = None,
         fail_on_error: Optional[bool] = None,
@@ -3074,9 +3074,9 @@ class neptunedataClient:
 
     def start_ml_data_processing_job(
         self,
+        *,
         input_data_s3_location: str,
         processed_data_s3_location: str,
-        *,
         config_overrides: Optional[neptunedataClientConfig] = None,
         id: Optional[str] = None,
         previous_data_processing_job_id: Optional[str] = None,
@@ -3188,9 +3188,9 @@ class neptunedataClient:
 
     def start_ml_model_training_job(
         self,
+        *,
         data_processing_job_id: str,
         train_model_s3_location: str,
-        *,
         config_overrides: Optional[neptunedataClientConfig] = None,
         id: Optional[str] = None,
         previous_model_training_job_id: Optional[str] = None,
@@ -3318,8 +3318,8 @@ class neptunedataClient:
 
     def start_ml_model_transform_job(
         self,
-        model_transform_output_s3_location: str,
         *,
+        model_transform_output_s3_location: str,
         config_overrides: Optional[neptunedataClientConfig] = None,
         id: Optional[str] = None,
         data_processing_job_id: Optional[str] = None,

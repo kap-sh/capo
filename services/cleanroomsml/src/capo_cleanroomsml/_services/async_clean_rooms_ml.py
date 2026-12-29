@@ -382,8 +382,8 @@ class AsyncCleanRoomsMLClient:
 
     async def list_collaboration_configured_model_algorithm_associations(
         self,
-        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -439,8 +439,8 @@ class AsyncCleanRoomsMLClient:
 
     async def iter_list_collaboration_configured_model_algorithm_associations(
         self,
-        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -449,10 +449,10 @@ class AsyncCleanRoomsMLClient:
         while True:
             _response = (
                 await self.list_collaboration_configured_model_algorithm_associations(
-                    collaboration_identifier=collaboration_identifier,
                     config_overrides=config_overrides,
                     next_token=_token,
                     max_results=max_results,
+                    collaboration_identifier=collaboration_identifier,
                 )
             )
             _page = _resolve_path(
@@ -467,8 +467,8 @@ class AsyncCleanRoomsMLClient:
 
     async def list_collaboration_ml_input_channels(
         self,
-        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -523,8 +523,8 @@ class AsyncCleanRoomsMLClient:
 
     async def iter_list_collaboration_ml_input_channels(
         self,
-        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -532,10 +532,10 @@ class AsyncCleanRoomsMLClient:
         _token = next_token
         while True:
             _response = await self.list_collaboration_ml_input_channels(
-                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                collaboration_identifier=collaboration_identifier,
             )
             _page = _resolve_path(_response, ("collaboration_ml_input_channels_list",))
             for _item in _page or []:
@@ -547,9 +547,9 @@ class AsyncCleanRoomsMLClient:
 
     async def list_collaboration_trained_model_export_jobs(
         self,
+        *,
         collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -615,9 +615,9 @@ class AsyncCleanRoomsMLClient:
 
     async def iter_list_collaboration_trained_model_export_jobs(
         self,
+        *,
         collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -628,11 +628,11 @@ class AsyncCleanRoomsMLClient:
         _token = next_token
         while True:
             _response = await self.list_collaboration_trained_model_export_jobs(
-                collaboration_identifier=collaboration_identifier,
-                trained_model_arn=trained_model_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                collaboration_identifier=collaboration_identifier,
+                trained_model_arn=trained_model_arn,
                 trained_model_version_identifier=trained_model_version_identifier,
             )
             _page = _resolve_path(
@@ -647,8 +647,8 @@ class AsyncCleanRoomsMLClient:
 
     async def list_collaboration_trained_model_inference_jobs(
         self,
-        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -718,8 +718,8 @@ class AsyncCleanRoomsMLClient:
 
     async def iter_list_collaboration_trained_model_inference_jobs(
         self,
-        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -733,10 +733,10 @@ class AsyncCleanRoomsMLClient:
         _token = next_token
         while True:
             _response = await self.list_collaboration_trained_model_inference_jobs(
-                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                collaboration_identifier=collaboration_identifier,
                 trained_model_arn=trained_model_arn,
                 trained_model_version_identifier=trained_model_version_identifier,
             )
@@ -752,8 +752,8 @@ class AsyncCleanRoomsMLClient:
 
     async def list_collaboration_trained_models(
         self,
-        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -808,8 +808,8 @@ class AsyncCleanRoomsMLClient:
 
     async def iter_list_collaboration_trained_models(
         self,
-        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -817,10 +817,10 @@ class AsyncCleanRoomsMLClient:
         _token = next_token
         while True:
             _response = await self.list_collaboration_trained_models(
-                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                collaboration_identifier=collaboration_identifier,
             )
             _page = _resolve_path(_response, ("collaboration_trained_models",))
             for _item in _page or []:
@@ -832,8 +832,8 @@ class AsyncCleanRoomsMLClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_cleanroomsml.types.taggable_arn.TaggableArn",
         *,
+        resource_arn: "capo_cleanroomsml.types.taggable_arn.TaggableArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags for a provided resource.</p>
@@ -880,9 +880,9 @@ class AsyncCleanRoomsMLClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_cleanroomsml.types.taggable_arn.TaggableArn",
         tags: "capo_cleanroomsml.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.tag_resource_response.TagResourceResponse":
         """<p>Adds metadata tags to a specified resource.</p>
@@ -931,9 +931,9 @@ class AsyncCleanRoomsMLClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_cleanroomsml.types.taggable_arn.TaggableArn",
         tag_keys: "capo_cleanroomsml.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes metadata tags from a specified resource.</p>
@@ -982,10 +982,10 @@ class AsyncCleanRoomsMLClient:
 
     async def start_audience_export_job(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         audience_size: "capo_cleanroomsml.types.audience_size.AudienceSize",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -1126,10 +1126,10 @@ class AsyncCleanRoomsMLClient:
 
     async def start_audience_generation_job(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         seed_audience: "capo_cleanroomsml.types.audience_generation_job_data_source.AudienceGenerationJobDataSource",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         include_seed_in_output: Optional[bool] = None,
         collaboration_id: Optional["capo_cleanroomsml.types.uuid.UUID"] = None,
@@ -1211,8 +1211,8 @@ class AsyncCleanRoomsMLClient:
 
     async def get_audience_generation_job(
         self,
-        audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         *,
+        audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_audience_generation_job_response.GetAudienceGenerationJobResponse":
         """<p>Returns information about an audience generation job.</p>
@@ -1270,8 +1270,8 @@ class AsyncCleanRoomsMLClient:
 
     async def delete_audience_generation_job(
         self,
-        audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         *,
+        audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified audience generation job, and removes all data associated with the job.</p>
@@ -1408,9 +1408,9 @@ class AsyncCleanRoomsMLClient:
 
     async def create_audience_model(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         training_data_start_time: Optional[datetime.datetime] = None,
         training_data_end_time: Optional[datetime.datetime] = None,
@@ -1484,8 +1484,8 @@ class AsyncCleanRoomsMLClient:
 
     async def get_audience_model(
         self,
-        audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         *,
+        audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_audience_model_response.GetAudienceModelResponse":
         """<p>Returns information about an audience model</p>
@@ -1533,8 +1533,8 @@ class AsyncCleanRoomsMLClient:
 
     async def delete_audience_model(
         self,
-        audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         *,
+        audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Specifies an audience model that you want to delete. You can't delete an audience model if there are any configured audience models that depend on the audience model.</p>
@@ -1655,11 +1655,11 @@ class AsyncCleanRoomsMLClient:
 
     async def create_configured_audience_model(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         output_config: "capo_cleanroomsml.types.configured_audience_model_output_config.ConfiguredAudienceModelOutputConfig",
         shared_audience_metrics: "capo_cleanroomsml.types.metrics_list.MetricsList",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -1745,8 +1745,8 @@ class AsyncCleanRoomsMLClient:
 
     async def get_configured_audience_model(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_configured_audience_model_response.GetConfiguredAudienceModelResponse":
         """<p>Returns information about a specified configured audience model.</p>
@@ -1794,8 +1794,8 @@ class AsyncCleanRoomsMLClient:
 
     async def update_configured_audience_model(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         output_config: Optional[
             "capo_cleanroomsml.types.configured_audience_model_output_config.ConfiguredAudienceModelOutputConfig"
@@ -1880,8 +1880,8 @@ class AsyncCleanRoomsMLClient:
 
     async def delete_configured_audience_model(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified configured audience model. You can't delete a configured audience model if there are any lookalike models that use the configured audience model. If you delete a configured audience model, it will be removed from any collaborations that it is associated to.</p>
@@ -2002,9 +2002,9 @@ class AsyncCleanRoomsMLClient:
 
     async def put_configured_audience_model_policy(
         self,
+        *,
         configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         configured_audience_model_policy: "capo_cleanroomsml.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         previous_policy_hash: Optional["capo_cleanroomsml.types.hash.Hash"] = None,
         policy_existence_condition: Optional[
@@ -2064,8 +2064,8 @@ class AsyncCleanRoomsMLClient:
 
     async def get_configured_audience_model_policy(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_configured_audience_model_policy_response.GetConfiguredAudienceModelPolicyResponse":
         """<p>Returns information about a configured audience model policy.</p>
@@ -2113,8 +2113,8 @@ class AsyncCleanRoomsMLClient:
 
     async def delete_configured_audience_model_policy(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified configured audience model policy.</p>
@@ -2160,9 +2160,9 @@ class AsyncCleanRoomsMLClient:
 
     async def create_configured_model_algorithm(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         role_arn: "capo_cleanroomsml.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -2239,8 +2239,8 @@ class AsyncCleanRoomsMLClient:
 
     async def get_configured_model_algorithm(
         self,
-        configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         *,
+        configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_configured_model_algorithm_response.GetConfiguredModelAlgorithmResponse":
         """<p>Returns information about a configured model algorithm.</p>
@@ -2288,8 +2288,8 @@ class AsyncCleanRoomsMLClient:
 
     async def delete_configured_model_algorithm(
         self,
-        configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         *,
+        configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes a configured model algorithm.</p>
@@ -2410,10 +2410,10 @@ class AsyncCleanRoomsMLClient:
 
     async def create_configured_model_algorithm_association(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         name: "capo_cleanroomsml.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -2484,9 +2484,9 @@ class AsyncCleanRoomsMLClient:
 
     async def get_configured_model_algorithm_association(
         self,
+        *,
         configured_model_algorithm_association_arn: "capo_cleanroomsml.types.configured_model_algorithm_association_arn.ConfiguredModelAlgorithmAssociationArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_configured_model_algorithm_association_response.GetConfiguredModelAlgorithmAssociationResponse":
         """<p>Returns information about a configured model algorithm association.</p>
@@ -2536,9 +2536,9 @@ class AsyncCleanRoomsMLClient:
 
     async def delete_configured_model_algorithm_association(
         self,
+        *,
         configured_model_algorithm_association_arn: "capo_cleanroomsml.types.configured_model_algorithm_association_arn.ConfiguredModelAlgorithmAssociationArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes a configured model algorithm association.</p>
@@ -2588,8 +2588,8 @@ class AsyncCleanRoomsMLClient:
 
     async def list_configured_model_algorithm_associations(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -2645,8 +2645,8 @@ class AsyncCleanRoomsMLClient:
 
     async def iter_list_configured_model_algorithm_associations(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -2654,10 +2654,10 @@ class AsyncCleanRoomsMLClient:
         _token = next_token
         while True:
             _response = await self.list_configured_model_algorithm_associations(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                membership_identifier=membership_identifier,
             )
             _page = _resolve_path(
                 _response, ("configured_model_algorithm_associations",)
@@ -2671,9 +2671,9 @@ class AsyncCleanRoomsMLClient:
 
     async def get_collaboration_configured_model_algorithm_association(
         self,
+        *,
         configured_model_algorithm_association_arn: "capo_cleanroomsml.types.configured_model_algorithm_association_arn.ConfiguredModelAlgorithmAssociationArn",
         collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_collaboration_configured_model_algorithm_association_response.GetCollaborationConfiguredModelAlgorithmAssociationResponse":
         """<p>Returns information about the configured model algorithm association in a collaboration.</p>
@@ -2724,9 +2724,9 @@ class AsyncCleanRoomsMLClient:
 
     async def put_ml_configuration(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         default_output_location: "capo_cleanroomsml.types.ml_output_configuration.MLOutputConfiguration",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Assigns information about an ML configuration.</p>
@@ -2773,8 +2773,8 @@ class AsyncCleanRoomsMLClient:
 
     async def get_ml_configuration(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_ml_configuration_response.GetMLConfigurationResponse":
         """<p>Returns information about a specific ML configuration.</p>
@@ -2822,8 +2822,8 @@ class AsyncCleanRoomsMLClient:
 
     async def delete_ml_configuration(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes a ML modeling configuration.</p>
@@ -2869,12 +2869,12 @@ class AsyncCleanRoomsMLClient:
 
     async def create_ml_input_channel(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         configured_model_algorithm_associations: "capo_cleanroomsml.types.configured_model_algorithm_association_arn_list.ConfiguredModelAlgorithmAssociationArnList",
         input_channel: "capo_cleanroomsml.types.input_channel.InputChannel",
         name: "capo_cleanroomsml.types.name_string.NameString",
         retention_in_days: int,
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -2962,9 +2962,9 @@ class AsyncCleanRoomsMLClient:
 
     async def get_ml_input_channel(
         self,
+        *,
         ml_input_channel_arn: "capo_cleanroomsml.types.ml_input_channel_arn.MLInputChannelArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_ml_input_channel_response.GetMLInputChannelResponse":
         """<p>Returns information about an ML input channel.</p>
@@ -3026,9 +3026,9 @@ class AsyncCleanRoomsMLClient:
 
     async def delete_ml_input_channel_data(
         self,
+        *,
         ml_input_channel_arn: "capo_cleanroomsml.types.ml_input_channel_arn.MLInputChannelArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Provides the information necessary to delete an ML input channel.</p>
@@ -3077,8 +3077,8 @@ class AsyncCleanRoomsMLClient:
 
     async def list_ml_input_channels(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -3133,8 +3133,8 @@ class AsyncCleanRoomsMLClient:
 
     async def iter_list_ml_input_channels(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -3142,10 +3142,10 @@ class AsyncCleanRoomsMLClient:
         _token = next_token
         while True:
             _response = await self.list_ml_input_channels(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                membership_identifier=membership_identifier,
             )
             _page = _resolve_path(_response, ("ml_input_channels_list",))
             for _item in _page or []:
@@ -3157,9 +3157,9 @@ class AsyncCleanRoomsMLClient:
 
     async def get_collaboration_ml_input_channel(
         self,
+        *,
         ml_input_channel_arn: "capo_cleanroomsml.types.ml_input_channel_arn.MLInputChannelArn",
         collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_collaboration_ml_input_channel_response.GetCollaborationMLInputChannelResponse":
         """<p>Returns information about a specific ML input channel in a collaboration.</p>
@@ -3209,12 +3209,12 @@ class AsyncCleanRoomsMLClient:
 
     async def create_trained_model(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         name: "capo_cleanroomsml.types.name_string.NameString",
         configured_model_algorithm_association_arn: "capo_cleanroomsml.types.configured_model_algorithm_association_arn.ConfiguredModelAlgorithmAssociationArn",
         resource_config: "capo_cleanroomsml.types.resource_config.ResourceConfig",
         data_channels: "capo_cleanroomsml.types.model_training_data_channels.ModelTrainingDataChannels",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         hyperparameters: Optional[
             "capo_cleanroomsml.types.hyper_parameters.HyperParameters"
@@ -3325,9 +3325,9 @@ class AsyncCleanRoomsMLClient:
 
     async def get_trained_model(
         self,
+        *,
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         version_identifier: Optional["capo_cleanroomsml.types.uuid.UUID"] = None,
     ) -> "capo_cleanroomsml.types.get_trained_model_response.GetTrainedModelResponse":
@@ -3381,9 +3381,9 @@ class AsyncCleanRoomsMLClient:
 
     async def delete_trained_model_output(
         self,
+        *,
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         version_identifier: Optional["capo_cleanroomsml.types.uuid.UUID"] = None,
     ) -> None:
@@ -3436,8 +3436,8 @@ class AsyncCleanRoomsMLClient:
 
     async def list_trained_models(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -3494,8 +3494,8 @@ class AsyncCleanRoomsMLClient:
 
     async def iter_list_trained_models(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -3503,10 +3503,10 @@ class AsyncCleanRoomsMLClient:
         _token = next_token
         while True:
             _response = await self.list_trained_models(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                membership_identifier=membership_identifier,
             )
             _page = _resolve_path(_response, ("trained_models",))
             for _item in _page or []:
@@ -3518,9 +3518,9 @@ class AsyncCleanRoomsMLClient:
 
     async def cancel_trained_model(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         version_identifier: Optional["capo_cleanroomsml.types.uuid.UUID"] = None,
     ) -> None:
@@ -3573,9 +3573,9 @@ class AsyncCleanRoomsMLClient:
 
     async def get_collaboration_trained_model(
         self,
+        *,
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
         collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         version_identifier: Optional["capo_cleanroomsml.types.uuid.UUID"] = None,
     ) -> "capo_cleanroomsml.types.get_collaboration_trained_model_response.GetCollaborationTrainedModelResponse":
@@ -3629,9 +3629,9 @@ class AsyncCleanRoomsMLClient:
 
     async def list_trained_model_versions(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -3695,9 +3695,9 @@ class AsyncCleanRoomsMLClient:
 
     async def iter_list_trained_model_versions(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -3708,11 +3708,11 @@ class AsyncCleanRoomsMLClient:
         _token = next_token
         while True:
             _response = await self.list_trained_model_versions(
-                membership_identifier=membership_identifier,
-                trained_model_arn=trained_model_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                membership_identifier=membership_identifier,
+                trained_model_arn=trained_model_arn,
                 status=status,
             )
             _page = _resolve_path(_response, ("trained_models",))
@@ -3725,11 +3725,11 @@ class AsyncCleanRoomsMLClient:
 
     async def start_trained_model_export_job(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         output_configuration: "capo_cleanroomsml.types.trained_model_export_output_configuration.TrainedModelExportOutputConfiguration",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         trained_model_version_identifier: Optional[
             "capo_cleanroomsml.types.uuid.UUID"
@@ -3796,13 +3796,13 @@ class AsyncCleanRoomsMLClient:
 
     async def start_trained_model_inference_job(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         name: "capo_cleanroomsml.types.name_string.NameString",
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
         resource_config: "capo_cleanroomsml.types.inference_resource_config.InferenceResourceConfig",
         output_configuration: "capo_cleanroomsml.types.inference_output_configuration.InferenceOutputConfiguration",
         data_source: "capo_cleanroomsml.types.model_inference_data_source.ModelInferenceDataSource",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         trained_model_version_identifier: Optional[
             "capo_cleanroomsml.types.uuid.UUID"
@@ -3912,9 +3912,9 @@ class AsyncCleanRoomsMLClient:
 
     async def get_trained_model_inference_job(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         trained_model_inference_job_arn: "capo_cleanroomsml.types.trained_model_inference_job_arn.TrainedModelInferenceJobArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_trained_model_inference_job_response.GetTrainedModelInferenceJobResponse":
         """<p>Returns information about a trained model inference job.</p>
@@ -3964,8 +3964,8 @@ class AsyncCleanRoomsMLClient:
 
     async def list_trained_model_inference_jobs(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -4034,8 +4034,8 @@ class AsyncCleanRoomsMLClient:
 
     async def iter_list_trained_model_inference_jobs(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -4049,10 +4049,10 @@ class AsyncCleanRoomsMLClient:
         _token = next_token
         while True:
             _response = await self.list_trained_model_inference_jobs(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                membership_identifier=membership_identifier,
                 trained_model_arn=trained_model_arn,
                 trained_model_version_identifier=trained_model_version_identifier,
             )
@@ -4066,9 +4066,9 @@ class AsyncCleanRoomsMLClient:
 
     async def cancel_trained_model_inference_job(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         trained_model_inference_job_arn: "capo_cleanroomsml.types.trained_model_inference_job_arn.TrainedModelInferenceJobArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Submits a request to cancel a trained model inference job.</p>
@@ -4117,10 +4117,10 @@ class AsyncCleanRoomsMLClient:
 
     async def create_training_dataset(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         role_arn: "capo_cleanroomsml.types.iam_role_arn.IamRoleArn",
         training_data: "capo_cleanroomsml.types.dataset_list.DatasetList",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         tags: Optional["capo_cleanroomsml.types.tag_map.TagMap"] = None,
         description: Optional[
@@ -4182,8 +4182,8 @@ class AsyncCleanRoomsMLClient:
 
     async def get_training_dataset(
         self,
-        training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
         *,
+        training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_training_dataset_response.GetTrainingDatasetResponse":
         """<p>Returns information about a training dataset.</p>
@@ -4231,8 +4231,8 @@ class AsyncCleanRoomsMLClient:
 
     async def delete_training_dataset(
         self,
-        training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
         *,
+        training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Specifies a training dataset that you want to delete. You can't delete a training dataset if there are any audience models that depend on the training dataset. In Clean Rooms ML, the <code>TrainingDataset</code> is metadata that points to a Glue table, which is read only during <code>AudienceModel</code> creation. This action deletes the metadata.</p>

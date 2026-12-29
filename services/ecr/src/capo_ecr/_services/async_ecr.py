@@ -354,8 +354,8 @@ class AsyncECRClient:
     async def batch_check_layer_availability(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        layer_digests: "capo_ecr.types.batched_operation_layer_digest_list.BatchedOperationLayerDigestList",
         *,
+        layer_digests: "capo_ecr.types.batched_operation_layer_digest_list.BatchedOperationLayerDigestList",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr.types.batch_check_layer_availability_response.BatchCheckLayerAvailabilityResponse":
@@ -409,8 +409,8 @@ class AsyncECRClient:
     async def batch_delete_image(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        image_ids: "capo_ecr.types.image_identifier_list.ImageIdentifierList",
         *,
+        image_ids: "capo_ecr.types.image_identifier_list.ImageIdentifierList",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr.types.batch_delete_image_response.BatchDeleteImageResponse":
@@ -470,8 +470,8 @@ class AsyncECRClient:
     async def batch_get_image(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        image_ids: "capo_ecr.types.image_identifier_list.ImageIdentifierList",
         *,
+        image_ids: "capo_ecr.types.image_identifier_list.ImageIdentifierList",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
         accepted_media_types: Optional[
@@ -589,9 +589,9 @@ class AsyncECRClient:
     async def complete_layer_upload(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
+        *,
         upload_id: "capo_ecr.types.upload_id.UploadId",
         layer_digests: "capo_ecr.types.layer_digest_list.LayerDigestList",
-        *,
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr.types.complete_layer_upload_response.CompleteLayerUploadResponse":
@@ -653,8 +653,8 @@ class AsyncECRClient:
     async def create_pull_through_cache_rule(
         self,
         ecr_repository_prefix: "capo_ecr.types.pull_through_cache_rule_repository_prefix.PullThroughCacheRuleRepositoryPrefix",
-        upstream_registry_url: "capo_ecr.types.url.Url",
         *,
+        upstream_registry_url: "capo_ecr.types.url.Url",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
         upstream_registry: Optional[
@@ -834,8 +834,8 @@ class AsyncECRClient:
     async def create_repository_creation_template(
         self,
         prefix: "capo_ecr.types.prefix.Prefix",
-        applied_for: "capo_ecr.types.rct_applied_for_list.RCTAppliedForList",
         *,
+        applied_for: "capo_ecr.types.rct_applied_for_list.RCTAppliedForList",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         description: Optional[
             "capo_ecr.types.repository_template_description.RepositoryTemplateDescription"
@@ -1353,8 +1353,8 @@ class AsyncECRClient:
     async def describe_image_replication_status(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         *,
+        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr.types.describe_image_replication_status_response.DescribeImageReplicationStatusResponse":
@@ -1516,8 +1516,8 @@ class AsyncECRClient:
     async def describe_image_scan_findings(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         *,
+        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
         next_token: Optional["capo_ecr.types.next_token.NextToken"] = None,
@@ -1581,8 +1581,8 @@ class AsyncECRClient:
     async def iter_describe_image_scan_findings(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         *,
+        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
         next_token: Optional["capo_ecr.types.next_token.NextToken"] = None,
@@ -1592,9 +1592,9 @@ class AsyncECRClient:
         while True:
             _response = await self.describe_image_scan_findings(
                 repository_name=repository_name,
-                image_id=image_id,
                 config_overrides=config_overrides,
                 registry_id=registry_id,
+                image_id=image_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1607,8 +1607,8 @@ class AsyncECRClient:
     async def wait_until_image_scan_complete(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         *,
+        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -1636,9 +1636,9 @@ class AsyncECRClient:
             try:
                 op_output = await self.describe_image_scan_findings(  # noqa: F841
                     repository_name=repository_name,
-                    image_id=image_id,
                     config_overrides=config_overrides,
                     registry_id=registry_id,
+                    image_id=image_id,
                     next_token=next_token,
                     max_results=max_results,
                 )
@@ -1675,8 +1675,8 @@ class AsyncECRClient:
     async def describe_image_signing_status(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         *,
+        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr.types.describe_image_signing_status_response.DescribeImageSigningStatusResponse":
@@ -2769,8 +2769,8 @@ class AsyncECRClient:
     async def list_image_referrers(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        subject_id: "capo_ecr.types.subject_identifier.SubjectIdentifier",
         *,
+        subject_id: "capo_ecr.types.subject_identifier.SubjectIdentifier",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
         filter: Optional[
@@ -3201,8 +3201,8 @@ class AsyncECRClient:
     async def put_image(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        image_manifest: "capo_ecr.types.image_manifest.ImageManifest",
         *,
+        image_manifest: "capo_ecr.types.image_manifest.ImageManifest",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
         image_manifest_media_type: Optional[
@@ -3277,8 +3277,8 @@ class AsyncECRClient:
     async def put_image_scanning_configuration(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        image_scanning_configuration: "capo_ecr.types.image_scanning_configuration.ImageScanningConfiguration",
         *,
+        image_scanning_configuration: "capo_ecr.types.image_scanning_configuration.ImageScanningConfiguration",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr.types.put_image_scanning_configuration_response.PutImageScanningConfigurationResponse":
@@ -3333,8 +3333,8 @@ class AsyncECRClient:
     async def put_image_tag_mutability(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        image_tag_mutability: "capo_ecr.types.image_tag_mutability.ImageTagMutability",
         *,
+        image_tag_mutability: "capo_ecr.types.image_tag_mutability.ImageTagMutability",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
         image_tag_mutability_exclusion_filters: Optional[
@@ -3398,8 +3398,8 @@ class AsyncECRClient:
     async def put_lifecycle_policy(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        lifecycle_policy_text: "capo_ecr.types.lifecycle_policy_text.LifecyclePolicyText",
         *,
+        lifecycle_policy_text: "capo_ecr.types.lifecycle_policy_text.LifecyclePolicyText",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr.types.put_lifecycle_policy_response.PutLifecyclePolicyResponse":
@@ -3556,8 +3556,8 @@ class AsyncECRClient:
 
     async def put_replication_configuration(
         self,
-        replication_configuration: "capo_ecr.types.replication_configuration.ReplicationConfiguration",
         *,
+        replication_configuration: "capo_ecr.types.replication_configuration.ReplicationConfiguration",
         config_overrides: Optional[AsyncECRClientConfig] = None,
     ) -> "capo_ecr.types.put_replication_configuration_response.PutReplicationConfigurationResponse":
         """<p>Creates or updates the replication configuration for a registry. The existing replication configuration for a repository can be retrieved with the <a>DescribeRegistry</a> API action. The first time the PutReplicationConfiguration API is called, a service-linked IAM role is created in your account for the replication process. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/using-service-linked-roles.html">Using service-linked roles for Amazon ECR</a> in the <i>Amazon Elastic Container Registry User Guide</i>. For more information on the custom role for replication, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication-creation-templates.html#roles-creatingrole-user-console">Creating an IAM role for replication</a>.</p> <note> <p>When configuring cross-account replication, the destination account must grant the source account permission to replicate. This permission is controlled using a registry permissions policy. For more information, see <a>PutRegistryPolicy</a>.</p> </note>
@@ -3604,8 +3604,8 @@ class AsyncECRClient:
 
     async def put_signing_configuration(
         self,
-        signing_configuration: "capo_ecr.types.signing_configuration.SigningConfiguration",
         *,
+        signing_configuration: "capo_ecr.types.signing_configuration.SigningConfiguration",
         config_overrides: Optional[AsyncECRClientConfig] = None,
     ) -> "capo_ecr.types.put_signing_configuration_response.PutSigningConfigurationResponse":
         """<p>Creates or updates the registry's signing configuration, which defines rules for automatically signing images with Amazon Web Services Signer.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/managed-signing.html">Managed signing</a> in the <i>Amazon Elastic Container Registry User Guide</i>.</p> <note> <p>To successfully generate a signature, the IAM principal pushing images must have permission to sign payloads with the Amazon Web Services Signer signing profile referenced in the signing configuration.</p> </note>
@@ -3703,8 +3703,8 @@ class AsyncECRClient:
     async def set_repository_policy(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        policy_text: "capo_ecr.types.repository_policy_text.RepositoryPolicyText",
         *,
+        policy_text: "capo_ecr.types.repository_policy_text.RepositoryPolicyText",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
         force: Optional["capo_ecr.types.force_flag.ForceFlag"] = None,
@@ -3762,8 +3762,8 @@ class AsyncECRClient:
     async def start_image_scan(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
-        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         *,
+        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr.types.start_image_scan_response.StartImageScanResponse":
@@ -3881,8 +3881,8 @@ class AsyncECRClient:
 
     async def start_replication_backfill(
         self,
-        destination: "capo_ecr.types.replication_destination.ReplicationDestination",
         *,
+        destination: "capo_ecr.types.replication_destination.ReplicationDestination",
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr.types.start_replication_backfill_response.StartReplicationBackfillResponse":
@@ -3990,8 +3990,8 @@ class AsyncECRClient:
     async def tag_resource(
         self,
         resource_arn: "capo_ecr.types.arn.Arn",
-        tags: "capo_ecr.types.tag_list.TagList",
         *,
+        tags: "capo_ecr.types.tag_list.TagList",
         config_overrides: Optional[AsyncECRClientConfig] = None,
     ) -> "capo_ecr.types.tag_resource_response.TagResourceResponse":
         """<p>Adds specified tags to a resource with the specified ARN. Existing tags on a resource are not changed if they are not specified in the request parameters.</p>
@@ -4043,8 +4043,8 @@ class AsyncECRClient:
     async def untag_resource(
         self,
         resource_arn: "capo_ecr.types.arn.Arn",
-        tag_keys: "capo_ecr.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_ecr.types.tag_key_list.TagKeyList",
         config_overrides: Optional[AsyncECRClientConfig] = None,
     ) -> "capo_ecr.types.untag_resource_response.UntagResourceResponse":
         """<p>Deletes specified tags from a resource.</p>
@@ -4096,9 +4096,9 @@ class AsyncECRClient:
     async def update_image_storage_class(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
+        *,
         image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
         target_storage_class: "capo_ecr.types.target_storage_class.TargetStorageClass",
-        *,
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr.types.update_image_storage_class_response.UpdateImageStorageClassResponse":
@@ -4340,11 +4340,11 @@ class AsyncECRClient:
     async def upload_layer_part(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
+        *,
         upload_id: "capo_ecr.types.upload_id.UploadId",
         part_first_byte: "capo_ecr.types.part_size.PartSize",
         part_last_byte: "capo_ecr.types.part_size.PartSize",
         layer_part_blob: "capo_ecr.types.layer_part_blob.LayerPartBlob",
-        *,
         config_overrides: Optional[AsyncECRClientConfig] = None,
         registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr.types.upload_layer_part_response.UploadLayerPartResponse":

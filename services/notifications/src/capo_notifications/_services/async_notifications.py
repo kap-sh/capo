@@ -321,8 +321,8 @@ class AsyncNotificationsClient:
 
     async def list_managed_notification_channel_associations(
         self,
-        managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
         *,
+        managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -380,8 +380,8 @@ class AsyncNotificationsClient:
 
     async def iter_list_managed_notification_channel_associations(
         self,
-        managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
         *,
+        managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -389,8 +389,8 @@ class AsyncNotificationsClient:
         _token = next_token
         while True:
             _response = await self.list_managed_notification_channel_associations(
-                managed_notification_configuration_arn=managed_notification_configuration_arn,
                 config_overrides=config_overrides,
+                managed_notification_configuration_arn=managed_notification_configuration_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -404,8 +404,8 @@ class AsyncNotificationsClient:
 
     async def list_member_accounts(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -480,8 +480,8 @@ class AsyncNotificationsClient:
 
     async def iter_list_member_accounts(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -498,8 +498,8 @@ class AsyncNotificationsClient:
         _token = next_token
         while True:
             _response = await self.list_member_accounts(
-                notification_configuration_arn=notification_configuration_arn,
                 config_overrides=config_overrides,
+                notification_configuration_arn=notification_configuration_arn,
                 max_results=max_results,
                 next_token=_token,
                 member_account=member_account,
@@ -516,8 +516,8 @@ class AsyncNotificationsClient:
 
     async def list_tags_for_resource(
         self,
-        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags for a specified Amazon Resource Name (ARN).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html">Tagging your Amazon Web Services resources</a> in the <i>Tagging Amazon Web Services Resources User Guide</i>.</p> <note> <p>This is only supported for <code>NotificationConfigurations</code>.</p> </note>
@@ -566,9 +566,9 @@ class AsyncNotificationsClient:
 
     async def tag_resource(
         self,
+        *,
         arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         tags: "capo_notifications.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.tag_resource_response.TagResourceResponse":
         """<p>Tags the resource with a tag key and value.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html">Tagging your Amazon Web Services resources</a> in the <i>Tagging Amazon Web Services Resources User Guide</i>.</p> <note> <p>This is only supported for <code>NotificationConfigurations</code>.</p> </note>
@@ -619,9 +619,9 @@ class AsyncNotificationsClient:
 
     async def untag_resource(
         self,
+        *,
         arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         tag_keys: "capo_notifications.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.untag_resource_response.UntagResourceResponse":
         """<p>Untags a resource with a specified Amazon Resource Name (ARN).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html">Tagging your Amazon Web Services resources</a> in the <i>Tagging Amazon Web Services Resources User Guide</i>.</p>
@@ -672,9 +672,9 @@ class AsyncNotificationsClient:
 
     async def update_managed_notification_channel_association(
         self,
+        *,
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
         channel_identifier: "capo_notifications.types.managed_notification_channel_identifier.ManagedNotificationChannelIdentifier",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         is_sensitive_events_subscribed: Optional[bool] = None,
     ) -> "capo_notifications.types.update_managed_notification_channel_association_response.UpdateManagedNotificationChannelAssociationResponse":
@@ -731,9 +731,9 @@ class AsyncNotificationsClient:
 
     async def associate_channel(
         self,
+        *,
         arn: "capo_notifications.types.channel_arn.ChannelArn",
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.associate_channel_response.AssociateChannelResponse":
         """<p>Associates a delivery <a href="https://docs.aws.amazon.com/notifications/latest/userguide/managing-delivery-channels.html">Channel</a> with a particular <code>NotificationConfiguration</code>. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
@@ -786,9 +786,9 @@ class AsyncNotificationsClient:
 
     async def disassociate_channel(
         self,
+        *,
         arn: "capo_notifications.types.channel_arn.ChannelArn",
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.disassociate_channel_response.DisassociateChannelResponse":
         """<p>Disassociates a Channel from a specified <code>NotificationConfiguration</code>. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
@@ -839,8 +839,8 @@ class AsyncNotificationsClient:
 
     async def list_channels(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -897,8 +897,8 @@ class AsyncNotificationsClient:
 
     async def iter_list_channels(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -906,8 +906,8 @@ class AsyncNotificationsClient:
         _token = next_token
         while True:
             _response = await self.list_channels(
-                notification_configuration_arn=notification_configuration_arn,
                 config_overrides=config_overrides,
+                notification_configuration_arn=notification_configuration_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -921,11 +921,11 @@ class AsyncNotificationsClient:
 
     async def create_event_rule(
         self,
+        *,
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         source: "capo_notifications.types.source.Source",
         event_type: "capo_notifications.types.event_type.EventType",
         regions: "capo_notifications.types.regions.Regions",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         event_pattern: Optional[
             "capo_notifications.types.event_rule_event_pattern.EventRuleEventPattern"
@@ -988,8 +988,8 @@ class AsyncNotificationsClient:
 
     async def update_event_rule(
         self,
-        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         *,
+        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         event_pattern: Optional[
             "capo_notifications.types.event_rule_event_pattern.EventRuleEventPattern"
@@ -1049,8 +1049,8 @@ class AsyncNotificationsClient:
 
     async def get_event_rule(
         self,
-        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         *,
+        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.get_event_rule_response.GetEventRuleResponse":
         """<p>Returns a specified <code>EventRule</code>.</p>
@@ -1099,8 +1099,8 @@ class AsyncNotificationsClient:
 
     async def delete_event_rule(
         self,
-        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         *,
+        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.delete_event_rule_response.DeleteEventRuleResponse":
         """<p>Deletes an <code>EventRule</code>.</p>
@@ -1150,8 +1150,8 @@ class AsyncNotificationsClient:
 
     async def list_event_rules(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -1208,8 +1208,8 @@ class AsyncNotificationsClient:
 
     async def iter_list_event_rules(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -1217,8 +1217,8 @@ class AsyncNotificationsClient:
         _token = next_token
         while True:
             _response = await self.list_event_rules(
-                notification_configuration_arn=notification_configuration_arn,
                 config_overrides=config_overrides,
+                notification_configuration_arn=notification_configuration_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1232,9 +1232,9 @@ class AsyncNotificationsClient:
 
     async def associate_managed_notification_account_contact(
         self,
+        *,
         contact_identifier: "capo_notifications.types.account_contact_type.AccountContactType",
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         is_sensitive_events_subscribed: Optional[bool] = None,
     ) -> "capo_notifications.types.associate_managed_notification_account_contact_response.AssociateManagedNotificationAccountContactResponse":
@@ -1292,9 +1292,9 @@ class AsyncNotificationsClient:
 
     async def disassociate_managed_notification_account_contact(
         self,
+        *,
         contact_identifier: "capo_notifications.types.account_contact_type.AccountContactType",
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.disassociate_managed_notification_account_contact_response.DisassociateManagedNotificationAccountContactResponse":
         """<p>Disassociates an Account Contact with a particular <code>ManagedNotificationConfiguration</code>.</p>
@@ -1347,9 +1347,9 @@ class AsyncNotificationsClient:
 
     async def associate_managed_notification_additional_channel(
         self,
+        *,
         channel_arn: "capo_notifications.types.channel_arn.ChannelArn",
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         is_sensitive_events_subscribed: Optional[bool] = None,
     ) -> "capo_notifications.types.associate_managed_notification_additional_channel_response.AssociateManagedNotificationAdditionalChannelResponse":
@@ -1407,9 +1407,9 @@ class AsyncNotificationsClient:
 
     async def disassociate_managed_notification_additional_channel(
         self,
+        *,
         channel_arn: "capo_notifications.types.channel_arn.ChannelArn",
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.disassociate_managed_notification_additional_channel_response.DisassociateManagedNotificationAdditionalChannelResponse":
         """<p>Disassociates an additional Channel from a particular <code>ManagedNotificationConfiguration</code>.</p> <p>Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
@@ -1461,8 +1461,8 @@ class AsyncNotificationsClient:
 
     async def get_managed_notification_child_event(
         self,
-        arn: "capo_notifications.types.managed_notification_child_event_arn.ManagedNotificationChildEventArn",
         *,
+        arn: "capo_notifications.types.managed_notification_child_event_arn.ManagedNotificationChildEventArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         locale: Optional["capo_notifications.types.locale_code.LocaleCode"] = None,
     ) -> "capo_notifications.types.get_managed_notification_child_event_response.GetManagedNotificationChildEventResponse":
@@ -1515,8 +1515,8 @@ class AsyncNotificationsClient:
 
     async def list_managed_notification_child_events(
         self,
-        aggregate_managed_notification_event_arn: "capo_notifications.types.managed_notification_event_arn.ManagedNotificationEventArn",
         *,
+        aggregate_managed_notification_event_arn: "capo_notifications.types.managed_notification_event_arn.ManagedNotificationEventArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         start_time: Optional[datetime.datetime] = None,
         end_time: Optional[datetime.datetime] = None,
@@ -1596,8 +1596,8 @@ class AsyncNotificationsClient:
 
     async def iter_list_managed_notification_child_events(
         self,
-        aggregate_managed_notification_event_arn: "capo_notifications.types.managed_notification_event_arn.ManagedNotificationEventArn",
         *,
+        aggregate_managed_notification_event_arn: "capo_notifications.types.managed_notification_event_arn.ManagedNotificationEventArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         start_time: Optional[datetime.datetime] = None,
         end_time: Optional[datetime.datetime] = None,
@@ -1614,8 +1614,8 @@ class AsyncNotificationsClient:
         _token = next_token
         while True:
             _response = await self.list_managed_notification_child_events(
-                aggregate_managed_notification_event_arn=aggregate_managed_notification_event_arn,
                 config_overrides=config_overrides,
+                aggregate_managed_notification_event_arn=aggregate_managed_notification_event_arn,
                 start_time=start_time,
                 end_time=end_time,
                 locale=locale,
@@ -1634,8 +1634,8 @@ class AsyncNotificationsClient:
 
     async def get_managed_notification_configuration(
         self,
-        arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
         *,
+        arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.get_managed_notification_configuration_response.GetManagedNotificationConfigurationResponse":
         """<p>Returns a specified <code>ManagedNotificationConfiguration</code>.</p>
@@ -1769,8 +1769,8 @@ class AsyncNotificationsClient:
 
     async def get_managed_notification_event(
         self,
-        arn: "capo_notifications.types.managed_notification_event_arn.ManagedNotificationEventArn",
         *,
+        arn: "capo_notifications.types.managed_notification_event_arn.ManagedNotificationEventArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         locale: Optional["capo_notifications.types.locale_code.LocaleCode"] = None,
     ) -> "capo_notifications.types.get_managed_notification_event_response.GetManagedNotificationEventResponse":
@@ -1960,9 +1960,9 @@ class AsyncNotificationsClient:
 
     async def create_notification_configuration(
         self,
+        *,
         name: "capo_notifications.types.notification_configuration_name.NotificationConfigurationName",
         description: "capo_notifications.types.notification_configuration_description.NotificationConfigurationDescription",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         aggregation_duration: Optional[
             "capo_notifications.types.aggregation_duration.AggregationDuration"
@@ -2024,8 +2024,8 @@ class AsyncNotificationsClient:
 
     async def update_notification_configuration(
         self,
-        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         name: Optional[
             "capo_notifications.types.notification_configuration_name.NotificationConfigurationName"
@@ -2093,8 +2093,8 @@ class AsyncNotificationsClient:
 
     async def get_notification_configuration(
         self,
-        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.get_notification_configuration_response.GetNotificationConfigurationResponse":
         """<p>Returns a specified <code>NotificationConfiguration</code>.</p>
@@ -2143,8 +2143,8 @@ class AsyncNotificationsClient:
 
     async def delete_notification_configuration(
         self,
-        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.delete_notification_configuration_response.DeleteNotificationConfigurationResponse":
         """<p>Deletes a <code>NotificationConfiguration</code>.</p>
@@ -2301,8 +2301,8 @@ class AsyncNotificationsClient:
 
     async def get_notification_event(
         self,
-        arn: "capo_notifications.types.notification_event_arn.NotificationEventArn",
         *,
+        arn: "capo_notifications.types.notification_event_arn.NotificationEventArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         locale: Optional["capo_notifications.types.locale_code.LocaleCode"] = None,
     ) -> "capo_notifications.types.get_notification_event_response.GetNotificationEventResponse":
@@ -2482,8 +2482,8 @@ class AsyncNotificationsClient:
 
     async def register_notification_hub(
         self,
-        notification_hub_region: "capo_notifications.types.region.Region",
         *,
+        notification_hub_region: "capo_notifications.types.region.Region",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.register_notification_hub_response.RegisterNotificationHubResponse":
         """<p>Registers a <code>NotificationHub</code> in the specified Region.</p> <p>There is a maximum of one <code>NotificationHub</code> per Region. You can have a maximum of 3 <code>NotificationHub</code> resources at a time.</p>
@@ -2533,8 +2533,8 @@ class AsyncNotificationsClient:
 
     async def deregister_notification_hub(
         self,
-        notification_hub_region: "capo_notifications.types.region.Region",
         *,
+        notification_hub_region: "capo_notifications.types.region.Region",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.deregister_notification_hub_response.DeregisterNotificationHubResponse":
         """<p>Deregisters a <code>NotificationHub</code> in the specified Region.</p> <note> <p>You can't deregister the last <code>NotificationHub</code> in the account. <code>NotificationEvents</code> stored in the deregistered <code>NotificationHub</code> are no longer visible. Recreating a new <code>NotificationHub</code> in the same Region restores access to those <code>NotificationEvents</code>.</p> </note>
@@ -2790,9 +2790,9 @@ class AsyncNotificationsClient:
 
     async def associate_organizational_unit(
         self,
+        *,
         organizational_unit_id: "capo_notifications.types.organizational_unit_id.OrganizationalUnitId",
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.associate_organizational_unit_response.AssociateOrganizationalUnitResponse":
         """<p>Associates an organizational unit with a notification configuration.</p>
@@ -2845,9 +2845,9 @@ class AsyncNotificationsClient:
 
     async def disassociate_organizational_unit(
         self,
+        *,
         organizational_unit_id: "capo_notifications.types.organizational_unit_id.OrganizationalUnitId",
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.disassociate_organizational_unit_response.DisassociateOrganizationalUnitResponse":
         """<p>Removes the association between an organizational unit and a notification configuration.</p>
@@ -2898,8 +2898,8 @@ class AsyncNotificationsClient:
 
     async def list_organizational_units(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -2956,8 +2956,8 @@ class AsyncNotificationsClient:
 
     async def iter_list_organizational_units(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -2965,8 +2965,8 @@ class AsyncNotificationsClient:
         _token = next_token
         while True:
             _response = await self.list_organizational_units(
-                notification_configuration_arn=notification_configuration_arn,
                 config_overrides=config_overrides,
+                notification_configuration_arn=notification_configuration_arn,
                 max_results=max_results,
                 next_token=_token,
             )

@@ -46,8 +46,8 @@ class CfnView:
 
     def create(
         self,
-        view_name: "capo_resource_explorer_2.types.view_name.ViewName",
         *,
+        view_name: "capo_resource_explorer_2.types.view_name.ViewName",
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
         client_token: Optional[str] = None,
         included_properties: Optional[
@@ -143,8 +143,8 @@ class CfnView:
 
     def read(
         self,
-        view_arn: str,
         *,
+        view_arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.get_view_output.GetViewOutput":
         """<p>Retrieves details of the specified view.</p>
@@ -202,8 +202,8 @@ class CfnView:
 
     def update(
         self,
-        view_arn: str,
         *,
+        view_arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
         included_properties: Optional[
             "capo_resource_explorer_2.types.included_property_list.IncludedPropertyList"
@@ -285,8 +285,8 @@ class CfnView:
 
     def delete(
         self,
-        view_arn: str,
         *,
+        view_arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.delete_view_output.DeleteViewOutput":
         """<p>Deletes the specified view.</p> <p>If the specified view is the default view for its Amazon Web Services Region, then all <a>Search</a> operations in that Region must explicitly specify the view to use until you configure a new default by calling the <a>AssociateDefaultView</a> operation.</p>
@@ -392,8 +392,8 @@ class AsyncCfnView:
 
     async def create(
         self,
-        view_name: "capo_resource_explorer_2.types.view_name.ViewName",
         *,
+        view_name: "capo_resource_explorer_2.types.view_name.ViewName",
         config_overrides: Optional[AsyncResourceExplorer2ClientConfig] = None,
         client_token: Optional[str] = None,
         included_properties: Optional[
@@ -490,8 +490,8 @@ class AsyncCfnView:
 
     async def read(
         self,
-        view_arn: str,
         *,
+        view_arn: str,
         config_overrides: Optional[AsyncResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.get_view_output.GetViewOutput":
         """<p>Retrieves details of the specified view.</p>
@@ -550,8 +550,8 @@ class AsyncCfnView:
 
     async def update(
         self,
-        view_arn: str,
         *,
+        view_arn: str,
         config_overrides: Optional[AsyncResourceExplorer2ClientConfig] = None,
         included_properties: Optional[
             "capo_resource_explorer_2.types.included_property_list.IncludedPropertyList"
@@ -634,8 +634,8 @@ class AsyncCfnView:
 
     async def delete(
         self,
-        view_arn: str,
         *,
+        view_arn: str,
         config_overrides: Optional[AsyncResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.delete_view_output.DeleteViewOutput":
         """<p>Deletes the specified view.</p> <p>If the specified view is the default view for its Amazon Web Services Region, then all <a>Search</a> operations in that Region must explicitly specify the view to use until you configure a new default by calling the <a>AssociateDefaultView</a> operation.</p>

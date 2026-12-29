@@ -299,8 +299,8 @@ class schemasClient:
 
     def create_registry(
         self,
-        registry_name: "capo_schemas.types.__string.__string",
         *,
+        registry_name: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
         description: Optional[
             "capo_schemas.types.__string_min0_max256.__stringMin0Max256"
@@ -359,9 +359,9 @@ class schemasClient:
 
     def create_schema(
         self,
+        *,
         registry_name: "capo_schemas.types.__string.__string",
         schema_name: "capo_schemas.types.__string.__string",
-        *,
         config_overrides: Optional[schemasClientConfig] = None,
         content: Optional[
             "capo_schemas.types.__string_min1_max100000.__stringMin1Max100000"
@@ -430,8 +430,8 @@ class schemasClient:
 
     def delete_discoverer(
         self,
-        discoverer_id: "capo_schemas.types.__string.__string",
         *,
+        discoverer_id: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
     ) -> None:
         """<p>Deletes a discoverer.</p>
@@ -478,8 +478,8 @@ class schemasClient:
 
     def delete_registry(
         self,
-        registry_name: "capo_schemas.types.__string.__string",
         *,
+        registry_name: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
     ) -> None:
         """<p>Deletes a Registry.</p>
@@ -574,9 +574,9 @@ class schemasClient:
 
     def delete_schema(
         self,
+        *,
         registry_name: "capo_schemas.types.__string.__string",
         schema_name: "capo_schemas.types.__string.__string",
-        *,
         config_overrides: Optional[schemasClientConfig] = None,
     ) -> None:
         """<p>Delete a schema definition.</p>
@@ -625,10 +625,10 @@ class schemasClient:
 
     def delete_schema_version(
         self,
+        *,
         registry_name: "capo_schemas.types.__string.__string",
         schema_name: "capo_schemas.types.__string.__string",
         schema_version: "capo_schemas.types.__string.__string",
-        *,
         config_overrides: Optional[schemasClientConfig] = None,
     ) -> None:
         """<p>Delete the schema version definition</p>
@@ -679,10 +679,10 @@ class schemasClient:
 
     def describe_code_binding(
         self,
+        *,
         language: "capo_schemas.types.__string.__string",
         registry_name: "capo_schemas.types.__string.__string",
         schema_name: "capo_schemas.types.__string.__string",
-        *,
         config_overrides: Optional[schemasClientConfig] = None,
         schema_version: Optional["capo_schemas.types.__string.__string"] = None,
     ) -> (
@@ -741,10 +741,10 @@ class schemasClient:
 
     def wait_until_code_binding_exists(
         self,
+        *,
         language: "capo_schemas.types.__string.__string",
         registry_name: "capo_schemas.types.__string.__string",
         schema_name: "capo_schemas.types.__string.__string",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -756,12 +756,12 @@ class schemasClient:
         """Wait until code binding is generated
 
         Args:
-            language (str): <p>The language of the code binding.</p>
-            registry_name (str): <p>The name of the registry.</p>
-            schema_name (str): <p>The name of the schema.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            language (str): <p>The language of the code binding.</p>
+            registry_name (str): <p>The name of the registry.</p>
+            schema_name (str): <p>The name of the schema.</p>
             schema_version (str, optional): <p>Specifying this limits the results to only this schema version.</p>
         """
         start = time.monotonic()
@@ -771,10 +771,10 @@ class schemasClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_code_binding(  # noqa: F841
+                    config_overrides=config_overrides,
                     language=language,
                     registry_name=registry_name,
                     schema_name=schema_name,
-                    config_overrides=config_overrides,
                     schema_version=schema_version,
                 )
             except ServiceError as e:
@@ -815,8 +815,8 @@ class schemasClient:
 
     def describe_discoverer(
         self,
-        discoverer_id: "capo_schemas.types.__string.__string",
         *,
+        discoverer_id: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
     ) -> "capo_schemas.types.describe_discoverer_response.DescribeDiscovererResponse":
         """<p>Describes the discoverer.</p>
@@ -865,8 +865,8 @@ class schemasClient:
 
     def describe_registry(
         self,
-        registry_name: "capo_schemas.types.__string.__string",
         *,
+        registry_name: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
     ) -> "capo_schemas.types.describe_registry_response.DescribeRegistryResponse":
         """<p>Describes the registry.</p>
@@ -915,9 +915,9 @@ class schemasClient:
 
     def describe_schema(
         self,
+        *,
         registry_name: "capo_schemas.types.__string.__string",
         schema_name: "capo_schemas.types.__string.__string",
-        *,
         config_overrides: Optional[schemasClientConfig] = None,
         schema_version: Optional["capo_schemas.types.__string.__string"] = None,
     ) -> "capo_schemas.types.describe_schema_response.DescribeSchemaResponse":
@@ -972,9 +972,9 @@ class schemasClient:
 
     def export_schema(
         self,
+        *,
         registry_name: "capo_schemas.types.__string.__string",
         schema_name: "capo_schemas.types.__string.__string",
-        *,
         config_overrides: Optional[schemasClientConfig] = None,
         schema_version: Optional["capo_schemas.types.__string.__string"] = None,
         type: Optional["capo_schemas.types.__string.__string"] = None,
@@ -1033,10 +1033,10 @@ class schemasClient:
 
     def get_code_binding_source(
         self,
+        *,
         language: "capo_schemas.types.__string.__string",
         registry_name: "capo_schemas.types.__string.__string",
         schema_name: "capo_schemas.types.__string.__string",
-        *,
         config_overrides: Optional[schemasClientConfig] = None,
         schema_version: Optional["capo_schemas.types.__string.__string"] = None,
     ) -> "capo_schemas.types.get_code_binding_source_response.GetCodeBindingSourceResponse":
@@ -1372,8 +1372,8 @@ class schemasClient:
 
     def list_schemas(
         self,
-        registry_name: "capo_schemas.types.__string.__string",
         *,
+        registry_name: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
         limit: Optional["capo_schemas.types.__integer.__integer"] = None,
         next_token: Optional["capo_schemas.types.__string.__string"] = None,
@@ -1432,8 +1432,8 @@ class schemasClient:
 
     def iter_list_schemas(
         self,
-        registry_name: "capo_schemas.types.__string.__string",
         *,
+        registry_name: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
         limit: Optional["capo_schemas.types.__integer.__integer"] = None,
         next_token: Optional["capo_schemas.types.__string.__string"] = None,
@@ -1442,10 +1442,10 @@ class schemasClient:
         _token = next_token
         while True:
             _response = self.list_schemas(
-                registry_name=registry_name,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
+                registry_name=registry_name,
                 schema_name_prefix=schema_name_prefix,
             )
             _page = _resolve_path(_response, ("schemas",))
@@ -1458,9 +1458,9 @@ class schemasClient:
 
     def list_schema_versions(
         self,
+        *,
         registry_name: "capo_schemas.types.__string.__string",
         schema_name: "capo_schemas.types.__string.__string",
-        *,
         config_overrides: Optional[schemasClientConfig] = None,
         limit: Optional["capo_schemas.types.__integer.__integer"] = None,
         next_token: Optional["capo_schemas.types.__string.__string"] = None,
@@ -1518,9 +1518,9 @@ class schemasClient:
 
     def iter_list_schema_versions(
         self,
+        *,
         registry_name: "capo_schemas.types.__string.__string",
         schema_name: "capo_schemas.types.__string.__string",
-        *,
         config_overrides: Optional[schemasClientConfig] = None,
         limit: Optional["capo_schemas.types.__integer.__integer"] = None,
         next_token: Optional["capo_schemas.types.__string.__string"] = None,
@@ -1528,11 +1528,11 @@ class schemasClient:
         _token = next_token
         while True:
             _response = self.list_schema_versions(
-                registry_name=registry_name,
-                schema_name=schema_name,
                 config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
+                registry_name=registry_name,
+                schema_name=schema_name,
             )
             _page = _resolve_path(_response, ("schema_versions",))
             for _item in _page or []:
@@ -1544,8 +1544,8 @@ class schemasClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_schemas.types.__string.__string",
         *,
+        resource_arn: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
     ) -> (
         "capo_schemas.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -1594,10 +1594,10 @@ class schemasClient:
 
     def put_code_binding(
         self,
+        *,
         language: "capo_schemas.types.__string.__string",
         registry_name: "capo_schemas.types.__string.__string",
         schema_name: "capo_schemas.types.__string.__string",
-        *,
         config_overrides: Optional[schemasClientConfig] = None,
         schema_version: Optional["capo_schemas.types.__string.__string"] = None,
     ) -> "capo_schemas.types.put_code_binding_response.PutCodeBindingResponse":
@@ -1716,8 +1716,8 @@ class schemasClient:
 
     def search_schemas(
         self,
-        registry_name: "capo_schemas.types.__string.__string",
         *,
+        registry_name: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
         keywords: Optional["capo_schemas.types.__string.__string"] = None,
         limit: Optional["capo_schemas.types.__integer.__integer"] = None,
@@ -1776,8 +1776,8 @@ class schemasClient:
 
     def iter_search_schemas(
         self,
-        registry_name: "capo_schemas.types.__string.__string",
         *,
+        registry_name: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
         keywords: Optional["capo_schemas.types.__string.__string"] = None,
         limit: Optional["capo_schemas.types.__integer.__integer"] = None,
@@ -1786,11 +1786,11 @@ class schemasClient:
         _token = next_token
         while True:
             _response = self.search_schemas(
-                registry_name=registry_name,
                 config_overrides=config_overrides,
                 keywords=keywords,
                 limit=limit,
                 next_token=_token,
+                registry_name=registry_name,
             )
             _page = _resolve_path(_response, ("schemas",))
             for _item in _page or []:
@@ -1802,8 +1802,8 @@ class schemasClient:
 
     def start_discoverer(
         self,
-        discoverer_id: "capo_schemas.types.__string.__string",
         *,
+        discoverer_id: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
     ) -> "capo_schemas.types.start_discoverer_response.StartDiscovererResponse":
         """<p>Starts the discoverer</p>
@@ -1852,8 +1852,8 @@ class schemasClient:
 
     def stop_discoverer(
         self,
-        discoverer_id: "capo_schemas.types.__string.__string",
         *,
+        discoverer_id: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
     ) -> "capo_schemas.types.stop_discoverer_response.StopDiscovererResponse":
         """<p>Stops the discoverer</p>
@@ -1902,8 +1902,8 @@ class schemasClient:
 
     def tag_resource(
         self,
-        resource_arn: "capo_schemas.types.__string.__string",
         *,
+        resource_arn: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
         tags: Optional["capo_schemas.types.tags.Tags"] = None,
     ) -> None:
@@ -1952,8 +1952,8 @@ class schemasClient:
 
     def untag_resource(
         self,
-        resource_arn: "capo_schemas.types.__string.__string",
         *,
+        resource_arn: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
         tag_keys: Optional[
             "capo_schemas.types.__list_of__string.__listOf__string"
@@ -2004,8 +2004,8 @@ class schemasClient:
 
     def update_discoverer(
         self,
-        discoverer_id: "capo_schemas.types.__string.__string",
         *,
+        discoverer_id: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
         description: Optional[
             "capo_schemas.types.__string_min0_max256.__stringMin0Max256"
@@ -2064,8 +2064,8 @@ class schemasClient:
 
     def update_registry(
         self,
-        registry_name: "capo_schemas.types.__string.__string",
         *,
+        registry_name: "capo_schemas.types.__string.__string",
         config_overrides: Optional[schemasClientConfig] = None,
         description: Optional[
             "capo_schemas.types.__string_min0_max256.__stringMin0Max256"
@@ -2120,9 +2120,9 @@ class schemasClient:
 
     def update_schema(
         self,
+        *,
         registry_name: "capo_schemas.types.__string.__string",
         schema_name: "capo_schemas.types.__string.__string",
-        *,
         config_overrides: Optional[schemasClientConfig] = None,
         client_token_id: Optional[
             "capo_schemas.types.__string_min0_max36.__stringMin0Max36"

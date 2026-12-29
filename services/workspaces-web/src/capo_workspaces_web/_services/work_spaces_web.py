@@ -398,9 +398,9 @@ class WorkSpacesWebClient:
 
     def expire_session(
         self,
+        *,
         portal_id: "capo_workspaces_web.types.portal_id.PortalId",
         session_id: "capo_workspaces_web.types.session_id.SessionId",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.expire_session_response.ExpireSessionResponse":
         """<p>Expires an active secure browser session.</p>
@@ -450,9 +450,9 @@ class WorkSpacesWebClient:
 
     def get_session(
         self,
+        *,
         portal_id: "capo_workspaces_web.types.portal_id.PortalId",
         session_id: "capo_workspaces_web.types.session_id.SessionId",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_session_response.GetSessionResponse":
         """<p>Gets information for a secure browser session.</p>
@@ -512,8 +512,8 @@ class WorkSpacesWebClient:
 
     def list_sessions(
         self,
-        portal_id: "capo_workspaces_web.types.portal_id.PortalId",
         *,
+        portal_id: "capo_workspaces_web.types.portal_id.PortalId",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         username: Optional["capo_workspaces_web.types.username.Username"] = None,
         session_id: Optional["capo_workspaces_web.types.session_id.SessionId"] = None,
@@ -614,8 +614,8 @@ class WorkSpacesWebClient:
 
     def iter_list_sessions(
         self,
-        portal_id: "capo_workspaces_web.types.portal_id.PortalId",
         *,
+        portal_id: "capo_workspaces_web.types.portal_id.PortalId",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         username: Optional["capo_workspaces_web.types.username.Username"] = None,
         session_id: Optional["capo_workspaces_web.types.session_id.SessionId"] = None,
@@ -635,8 +635,8 @@ class WorkSpacesWebClient:
         _token = next_token
         while True:
             _response = self.list_sessions(
-                portal_id=portal_id,
                 config_overrides=config_overrides,
+                portal_id=portal_id,
                 username=username,
                 session_id=session_id,
                 sort_by=sort_by,
@@ -654,8 +654,8 @@ class WorkSpacesWebClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        resource_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves a list of tags for a resource.</p>
@@ -713,9 +713,9 @@ class WorkSpacesWebClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_workspaces_web.types.arn.ARN",
         tags: "capo_workspaces_web.types.tag_list.TagList",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         client_token: Optional[
             "capo_workspaces_web.types.client_token.ClientToken"
@@ -783,9 +783,9 @@ class WorkSpacesWebClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_workspaces_web.types.arn.ARN",
         tag_keys: "capo_workspaces_web.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified resource.</p>
@@ -937,8 +937,8 @@ class WorkSpacesWebClient:
 
     def get_browser_settings(
         self,
-        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_browser_settings_response.GetBrowserSettingsResponse":
         """<p>Gets browser settings.</p>
@@ -996,8 +996,8 @@ class WorkSpacesWebClient:
 
     def update_browser_settings(
         self,
-        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         browser_policy: Optional[
             "capo_workspaces_web.types.browser_policy.BrowserPolicy"
@@ -1087,8 +1087,8 @@ class WorkSpacesWebClient:
 
     def delete_browser_settings(
         self,
-        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_browser_settings_response.DeleteBrowserSettingsResponse":
         """<p>Deletes browser settings.</p>
@@ -1316,8 +1316,8 @@ class WorkSpacesWebClient:
 
     def get_data_protection_settings(
         self,
-        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_data_protection_settings_response.GetDataProtectionSettingsResponse":
         """<p>Gets the data protection settings.</p>
@@ -1375,8 +1375,8 @@ class WorkSpacesWebClient:
 
     def update_data_protection_settings(
         self,
-        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         inline_redaction_configuration: Optional[
             "capo_workspaces_web.types.inline_redaction_configuration.InlineRedactionConfiguration"
@@ -1472,8 +1472,8 @@ class WorkSpacesWebClient:
 
     def delete_data_protection_settings(
         self,
-        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_data_protection_settings_response.DeleteDataProtectionSettingsResponse":
         """<p>Deletes data protection settings.</p>
@@ -1615,11 +1615,11 @@ class WorkSpacesWebClient:
 
     def create_identity_provider(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         identity_provider_name: "capo_workspaces_web.types.identity_provider_name.IdentityProviderName",
         identity_provider_type: "capo_workspaces_web.types.identity_provider_type.IdentityProviderType",
         identity_provider_details: "capo_workspaces_web.types.identity_provider_details.IdentityProviderDetails",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         client_token: Optional[
             "capo_workspaces_web.types.client_token.ClientToken"
@@ -1696,8 +1696,8 @@ class WorkSpacesWebClient:
 
     def get_identity_provider(
         self,
-        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         *,
+        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_identity_provider_response.GetIdentityProviderResponse":
         """<p>Gets the identity provider.</p>
@@ -1755,8 +1755,8 @@ class WorkSpacesWebClient:
 
     def update_identity_provider(
         self,
-        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         *,
+        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         identity_provider_name: Optional[
             "capo_workspaces_web.types.identity_provider_name.IdentityProviderName"
@@ -1852,8 +1852,8 @@ class WorkSpacesWebClient:
 
     def delete_identity_provider(
         self,
-        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         *,
+        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_identity_provider_response.DeleteIdentityProviderResponse":
         """<p>Deletes the identity provider.</p>
@@ -1901,8 +1901,8 @@ class WorkSpacesWebClient:
 
     def list_identity_providers(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         next_token: Optional[
             "capo_workspaces_web.types.pagination_token.PaginationToken"
@@ -1971,8 +1971,8 @@ class WorkSpacesWebClient:
 
     def iter_list_identity_providers(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         next_token: Optional[
             "capo_workspaces_web.types.pagination_token.PaginationToken"
@@ -1984,10 +1984,10 @@ class WorkSpacesWebClient:
         _token = next_token
         while True:
             _response = self.list_identity_providers(
-                portal_arn=portal_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                portal_arn=portal_arn,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -1997,8 +1997,8 @@ class WorkSpacesWebClient:
 
     def create_ip_access_settings(
         self,
-        ip_rules: "capo_workspaces_web.types.ip_rule_list.IpRuleList",
         *,
+        ip_rules: "capo_workspaces_web.types.ip_rule_list.IpRuleList",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         display_name: Optional[
             "capo_workspaces_web.types.display_name.DisplayName"
@@ -2092,8 +2092,8 @@ class WorkSpacesWebClient:
 
     def get_ip_access_settings(
         self,
-        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_ip_access_settings_response.GetIpAccessSettingsResponse":
         """<p>Gets the IP access settings.</p>
@@ -2151,8 +2151,8 @@ class WorkSpacesWebClient:
 
     def update_ip_access_settings(
         self,
-        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         display_name: Optional[
             "capo_workspaces_web.types.display_name.DisplayName"
@@ -2246,8 +2246,8 @@ class WorkSpacesWebClient:
 
     def delete_ip_access_settings(
         self,
-        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_ip_access_settings_response.DeleteIpAccessSettingsResponse":
         """<p>Deletes IP access settings.</p>
@@ -2385,10 +2385,10 @@ class WorkSpacesWebClient:
 
     def create_network_settings(
         self,
+        *,
         vpc_id: "capo_workspaces_web.types.vpc_id.VpcId",
         subnet_ids: "capo_workspaces_web.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_workspaces_web.types.security_group_id_list.SecurityGroupIdList",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         tags: Optional["capo_workspaces_web.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -2462,8 +2462,8 @@ class WorkSpacesWebClient:
 
     def get_network_settings(
         self,
-        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_network_settings_response.GetNetworkSettingsResponse":
         """<p>Gets the network settings.</p>
@@ -2511,8 +2511,8 @@ class WorkSpacesWebClient:
 
     def update_network_settings(
         self,
-        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         vpc_id: Optional["capo_workspaces_web.types.vpc_id.VpcId"] = None,
         subnet_ids: Optional[
@@ -2583,8 +2583,8 @@ class WorkSpacesWebClient:
 
     def delete_network_settings(
         self,
-        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_network_settings_response.DeleteNetworkSettingsResponse":
         """<p>Deletes network settings.</p>
@@ -2822,8 +2822,8 @@ class WorkSpacesWebClient:
 
     def get_portal(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_portal_response.GetPortalResponse":
         """<p>Gets the web portal.</p>
@@ -2881,8 +2881,8 @@ class WorkSpacesWebClient:
 
     def update_portal(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         display_name: Optional[
             "capo_workspaces_web.types.display_name.DisplayName"
@@ -2983,8 +2983,8 @@ class WorkSpacesWebClient:
 
     def delete_portal(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_portal_response.DeletePortalResponse":
         """<p>Deletes a web portal.</p>
@@ -3124,9 +3124,9 @@ class WorkSpacesWebClient:
 
     def associate_browser_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_browser_settings_response.AssociateBrowserSettingsResponse":
         """<p>Associates a browser settings resource with a web portal.</p>
@@ -3177,9 +3177,9 @@ class WorkSpacesWebClient:
 
     def associate_data_protection_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_data_protection_settings_response.AssociateDataProtectionSettingsResponse":
         """<p>Associates a data protection settings resource with a web portal.</p>
@@ -3230,9 +3230,9 @@ class WorkSpacesWebClient:
 
     def associate_ip_access_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_ip_access_settings_response.AssociateIpAccessSettingsResponse":
         """<p>Associates an IP access settings resource with a web portal.</p>
@@ -3283,9 +3283,9 @@ class WorkSpacesWebClient:
 
     def associate_network_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         network_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_network_settings_response.AssociateNetworkSettingsResponse":
         """<p>Associates a network settings resource with a web portal.</p>
@@ -3336,9 +3336,9 @@ class WorkSpacesWebClient:
 
     def associate_session_logger(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         session_logger_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_session_logger_response.AssociateSessionLoggerResponse":
         """<p>Associates a session logger with a portal.</p>
@@ -3395,9 +3395,9 @@ class WorkSpacesWebClient:
 
     def associate_trust_store(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         trust_store_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_trust_store_response.AssociateTrustStoreResponse":
         """<p>Associates a trust store with a web portal.</p>
@@ -3448,9 +3448,9 @@ class WorkSpacesWebClient:
 
     def associate_user_access_logging_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_user_access_logging_settings_response.AssociateUserAccessLoggingSettingsResponse":
         """<p>Associates a user access logging settings resource with a web portal.</p>
@@ -3501,9 +3501,9 @@ class WorkSpacesWebClient:
 
     def associate_user_settings(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         user_settings_arn: "capo_workspaces_web.types.arn.ARN",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.associate_user_settings_response.AssociateUserSettingsResponse":
         """<p>Associates a user settings resource with a web portal.</p>
@@ -3554,8 +3554,8 @@ class WorkSpacesWebClient:
 
     def disassociate_browser_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_browser_settings_response.DisassociateBrowserSettingsResponse":
         """<p>Disassociates browser settings from a web portal.</p>
@@ -3604,8 +3604,8 @@ class WorkSpacesWebClient:
 
     def disassociate_data_protection_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_data_protection_settings_response.DisassociateDataProtectionSettingsResponse":
         """<p>Disassociates data protection settings from a web portal.</p>
@@ -3654,8 +3654,8 @@ class WorkSpacesWebClient:
 
     def disassociate_ip_access_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_ip_access_settings_response.DisassociateIpAccessSettingsResponse":
         """<p>Disassociates IP access settings from a web portal.</p>
@@ -3704,8 +3704,8 @@ class WorkSpacesWebClient:
 
     def disassociate_network_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_network_settings_response.DisassociateNetworkSettingsResponse":
         """<p>Disassociates network settings from a web portal.</p>
@@ -3754,8 +3754,8 @@ class WorkSpacesWebClient:
 
     def disassociate_session_logger(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_session_logger_response.DisassociateSessionLoggerResponse":
         """<p>Disassociates a session logger from a portal.</p>
@@ -3809,8 +3809,8 @@ class WorkSpacesWebClient:
 
     def disassociate_trust_store(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_trust_store_response.DisassociateTrustStoreResponse":
         """<p>Disassociates a trust store from a web portal.</p>
@@ -3859,8 +3859,8 @@ class WorkSpacesWebClient:
 
     def disassociate_user_access_logging_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_user_access_logging_settings_response.DisassociateUserAccessLoggingSettingsResponse":
         """<p>Disassociates user access logging settings from a web portal.</p>
@@ -3909,8 +3909,8 @@ class WorkSpacesWebClient:
 
     def disassociate_user_settings(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.disassociate_user_settings_response.DisassociateUserSettingsResponse":
         """<p>Disassociates user settings from a web portal.</p>
@@ -3959,8 +3959,8 @@ class WorkSpacesWebClient:
 
     def get_portal_service_provider_metadata(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_portal_service_provider_metadata_response.GetPortalServiceProviderMetadataResponse":
         """<p>Gets the service provider metadata.</p>
@@ -4008,9 +4008,9 @@ class WorkSpacesWebClient:
 
     def create_session_logger(
         self,
+        *,
         event_filter: "capo_workspaces_web.types.event_filter.EventFilter",
         log_configuration: "capo_workspaces_web.types.log_configuration.LogConfiguration",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         display_name: Optional[
             "capo_workspaces_web.types.display_name_safe.DisplayNameSafe"
@@ -4110,8 +4110,8 @@ class WorkSpacesWebClient:
 
     def get_session_logger(
         self,
-        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> (
         "capo_workspaces_web.types.get_session_logger_response.GetSessionLoggerResponse"
@@ -4183,8 +4183,8 @@ class WorkSpacesWebClient:
 
     def update_session_logger(
         self,
-        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         event_filter: Optional[
             "capo_workspaces_web.types.event_filter.EventFilter"
@@ -4283,8 +4283,8 @@ class WorkSpacesWebClient:
 
     def delete_session_logger(
         self,
-        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_session_logger_response.DeleteSessionLoggerResponse":
         """<p>Deletes a session logger resource.</p>
@@ -4440,8 +4440,8 @@ class WorkSpacesWebClient:
 
     def create_trust_store(
         self,
-        certificate_list: "capo_workspaces_web.types.certificate_list.CertificateList",
         *,
+        certificate_list: "capo_workspaces_web.types.certificate_list.CertificateList",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         tags: Optional["capo_workspaces_web.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -4515,8 +4515,8 @@ class WorkSpacesWebClient:
 
     def get_trust_store(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_trust_store_response.GetTrustStoreResponse":
         """<p>Gets the trust store.</p>
@@ -4564,8 +4564,8 @@ class WorkSpacesWebClient:
 
     def update_trust_store(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         certificates_to_add: Optional[
             "capo_workspaces_web.types.certificate_list.CertificateList"
@@ -4635,8 +4635,8 @@ class WorkSpacesWebClient:
 
     def delete_trust_store(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> (
         "capo_workspaces_web.types.delete_trust_store_response.DeleteTrustStoreResponse"
@@ -4766,9 +4766,9 @@ class WorkSpacesWebClient:
 
     def get_trust_store_certificate(
         self,
+        *,
         trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         thumbprint: "capo_workspaces_web.types.certificate_thumbprint.CertificateThumbprint",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_trust_store_certificate_response.GetTrustStoreCertificateResponse":
         """<p>Gets the trust store certificate.</p>
@@ -4818,8 +4818,8 @@ class WorkSpacesWebClient:
 
     def list_trust_store_certificates(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         next_token: Optional[
             "capo_workspaces_web.types.pagination_token.PaginationToken"
@@ -4879,8 +4879,8 @@ class WorkSpacesWebClient:
 
     def iter_list_trust_store_certificates(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         next_token: Optional[
             "capo_workspaces_web.types.pagination_token.PaginationToken"
@@ -4892,8 +4892,8 @@ class WorkSpacesWebClient:
         _token = next_token
         while True:
             _response = self.list_trust_store_certificates(
-                trust_store_arn=trust_store_arn,
                 config_overrides=config_overrides,
+                trust_store_arn=trust_store_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4905,8 +4905,8 @@ class WorkSpacesWebClient:
 
     def create_user_access_logging_settings(
         self,
-        kinesis_stream_arn: "capo_workspaces_web.types.kinesis_stream_arn.KinesisStreamArn",
         *,
+        kinesis_stream_arn: "capo_workspaces_web.types.kinesis_stream_arn.KinesisStreamArn",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         tags: Optional["capo_workspaces_web.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -4978,8 +4978,8 @@ class WorkSpacesWebClient:
 
     def get_user_access_logging_settings(
         self,
-        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_user_access_logging_settings_response.GetUserAccessLoggingSettingsResponse":
         """<p>Gets user access logging settings.</p>
@@ -5027,8 +5027,8 @@ class WorkSpacesWebClient:
 
     def update_user_access_logging_settings(
         self,
-        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         kinesis_stream_arn: Optional[
             "capo_workspaces_web.types.kinesis_stream_arn.KinesisStreamArn"
@@ -5089,8 +5089,8 @@ class WorkSpacesWebClient:
 
     def delete_user_access_logging_settings(
         self,
-        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_user_access_logging_settings_response.DeleteUserAccessLoggingSettingsResponse":
         """<p>Deletes user access logging settings.</p>
@@ -5218,12 +5218,12 @@ class WorkSpacesWebClient:
 
     def create_user_settings(
         self,
+        *,
         copy_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
         paste_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
         download_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
         upload_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
         print_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         tags: Optional["capo_workspaces_web.types.tag_list.TagList"] = None,
         disconnect_timeout_in_minutes: Optional[
@@ -5362,8 +5362,8 @@ class WorkSpacesWebClient:
 
     def get_user_settings(
         self,
-        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_user_settings_response.GetUserSettingsResponse":
         """<p>Gets user settings.</p>
@@ -5423,8 +5423,8 @@ class WorkSpacesWebClient:
 
     def update_user_settings(
         self,
-        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         copy_allowed: Optional[
             "capo_workspaces_web.types.enabled_type.EnabledType"
@@ -5580,8 +5580,8 @@ class WorkSpacesWebClient:
 
     def delete_user_settings(
         self,
-        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_user_settings_response.DeleteUserSettingsResponse":
         """<p>Deletes user settings.</p>

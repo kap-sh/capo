@@ -48,10 +48,10 @@ class Layout:
 
     def create(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         name: "capo_connectcases.types.layout_name.LayoutName",
         content: "capo_connectcases.types.layout_content.LayoutContent",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.create_layout_response.CreateLayoutResponse":
         """<p>Creates a layout in the Cases domain. Layouts define the following configuration in the top section and More Info tab of the Cases user interface:</p> <ul> <li> <p>Fields to display to the users</p> </li> <li> <p>Field ordering</p> </li> </ul> <note> <p>Title and Status fields cannot be part of layouts since they are not configurable.</p> </note>
@@ -105,9 +105,9 @@ class Layout:
 
     def read(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -163,9 +163,9 @@ class Layout:
 
     def update(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         name: Optional["capo_connectcases.types.layout_name.LayoutName"] = None,
         content: Optional[
@@ -233,9 +233,9 @@ class Layout:
 
     def delete(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -292,8 +292,8 @@ class Layout:
 
     def list(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -354,10 +354,10 @@ class AsyncLayout:
 
     async def create(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         name: "capo_connectcases.types.layout_name.LayoutName",
         content: "capo_connectcases.types.layout_content.LayoutContent",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.create_layout_response.CreateLayoutResponse":
         """<p>Creates a layout in the Cases domain. Layouts define the following configuration in the top section and More Info tab of the Cases user interface:</p> <ul> <li> <p>Fields to display to the users</p> </li> <li> <p>Field ordering</p> </li> </ul> <note> <p>Title and Status fields cannot be part of layouts since they are not configurable.</p> </note>
@@ -412,9 +412,9 @@ class AsyncLayout:
 
     async def read(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -471,9 +471,9 @@ class AsyncLayout:
 
     async def update(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         name: Optional["capo_connectcases.types.layout_name.LayoutName"] = None,
         content: Optional[
@@ -542,9 +542,9 @@ class AsyncLayout:
 
     async def delete(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -602,8 +602,8 @@ class AsyncLayout:
 
     async def list(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,

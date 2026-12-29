@@ -273,8 +273,8 @@ class PinpointEmailClient:
 
     def create_configuration_set(
         self,
-        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         tracking_options: Optional[
             "capo_pinpoint_email.types.tracking_options.TrackingOptions"
@@ -351,10 +351,10 @@ class PinpointEmailClient:
 
     def create_configuration_set_event_destination(
         self,
+        *,
         configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         event_destination_name: "capo_pinpoint_email.types.event_destination_name.EventDestinationName",
         event_destination: "capo_pinpoint_email.types.event_destination_definition.EventDestinationDefinition",
-        *,
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.create_configuration_set_event_destination_response.CreateConfigurationSetEventDestinationResponse":
         """<p>Create an event destination. In Amazon Pinpoint, <i>events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon SNS to receive notifications when you receive bounces or complaints, or you can use Amazon Kinesis Data Firehose to stream data to Amazon S3 for long-term storage.</p> <p>A single configuration set can include more than one event destination.</p>
@@ -406,8 +406,8 @@ class PinpointEmailClient:
 
     def create_dedicated_ip_pool(
         self,
-        pool_name: "capo_pinpoint_email.types.pool_name.PoolName",
         *,
+        pool_name: "capo_pinpoint_email.types.pool_name.PoolName",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         tags: Optional["capo_pinpoint_email.types.tag_list.TagList"] = None,
     ) -> "capo_pinpoint_email.types.create_dedicated_ip_pool_response.CreateDedicatedIpPoolResponse":
@@ -459,9 +459,9 @@ class PinpointEmailClient:
 
     def create_deliverability_test_report(
         self,
+        *,
         from_email_address: "capo_pinpoint_email.types.email_address.EmailAddress",
         content: "capo_pinpoint_email.types.email_content.EmailContent",
-        *,
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         report_name: Optional[
             "capo_pinpoint_email.types.report_name.ReportName"
@@ -525,8 +525,8 @@ class PinpointEmailClient:
 
     def create_email_identity(
         self,
-        email_identity: "capo_pinpoint_email.types.identity.Identity",
         *,
+        email_identity: "capo_pinpoint_email.types.identity.Identity",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         tags: Optional["capo_pinpoint_email.types.tag_list.TagList"] = None,
     ) -> "capo_pinpoint_email.types.create_email_identity_response.CreateEmailIdentityResponse":
@@ -577,8 +577,8 @@ class PinpointEmailClient:
 
     def delete_configuration_set(
         self,
-        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.delete_configuration_set_response.DeleteConfigurationSetResponse":
         """<p>Delete an existing configuration set.</p> <p>In Amazon Pinpoint, <i>configuration sets</i> are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.</p>
@@ -625,9 +625,9 @@ class PinpointEmailClient:
 
     def delete_configuration_set_event_destination(
         self,
+        *,
         configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         event_destination_name: "capo_pinpoint_email.types.event_destination_name.EventDestinationName",
-        *,
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.delete_configuration_set_event_destination_response.DeleteConfigurationSetEventDestinationResponse":
         """<p>Delete an event destination.</p> <p>In Amazon Pinpoint, <i>events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon SNS to receive notifications when you receive bounces or complaints, or you can use Amazon Kinesis Data Firehose to stream data to Amazon S3 for long-term storage.</p>
@@ -675,8 +675,8 @@ class PinpointEmailClient:
 
     def delete_dedicated_ip_pool(
         self,
-        pool_name: "capo_pinpoint_email.types.pool_name.PoolName",
         *,
+        pool_name: "capo_pinpoint_email.types.pool_name.PoolName",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.delete_dedicated_ip_pool_response.DeleteDedicatedIpPoolResponse":
         """<p>Delete a dedicated IP pool.</p>
@@ -723,8 +723,8 @@ class PinpointEmailClient:
 
     def delete_email_identity(
         self,
-        email_identity: "capo_pinpoint_email.types.identity.Identity",
         *,
+        email_identity: "capo_pinpoint_email.types.identity.Identity",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.delete_email_identity_response.DeleteEmailIdentityResponse":
         """<p>Deletes an email identity that you previously verified for use with Amazon Pinpoint. An identity can be either an email address or a domain name.</p>
@@ -809,8 +809,8 @@ class PinpointEmailClient:
 
     def get_blacklist_reports(
         self,
-        blacklist_item_names: "capo_pinpoint_email.types.blacklist_item_names.BlacklistItemNames",
         *,
+        blacklist_item_names: "capo_pinpoint_email.types.blacklist_item_names.BlacklistItemNames",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.get_blacklist_reports_response.GetBlacklistReportsResponse":
         """<p>Retrieve a list of the blacklists that your dedicated IP addresses appear on.</p>
@@ -856,8 +856,8 @@ class PinpointEmailClient:
 
     def get_configuration_set(
         self,
-        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.get_configuration_set_response.GetConfigurationSetResponse":
         """<p>Get information about an existing configuration set, including the dedicated IP pool that it's associated with, whether or not it's enabled for sending email, and more.</p> <p>In Amazon Pinpoint, <i>configuration sets</i> are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.</p>
@@ -903,8 +903,8 @@ class PinpointEmailClient:
 
     def get_configuration_set_event_destinations(
         self,
-        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.get_configuration_set_event_destinations_response.GetConfigurationSetEventDestinationsResponse":
         """<p>Retrieve a list of event destinations that are associated with a configuration set.</p> <p>In Amazon Pinpoint, <i>events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon SNS to receive notifications when you receive bounces or complaints, or you can use Amazon Kinesis Data Firehose to stream data to Amazon S3 for long-term storage.</p>
@@ -950,8 +950,8 @@ class PinpointEmailClient:
 
     def get_dedicated_ip(
         self,
-        ip: "capo_pinpoint_email.types.ip.Ip",
         *,
+        ip: "capo_pinpoint_email.types.ip.Ip",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.get_dedicated_ip_response.GetDedicatedIpResponse":
         """<p>Get information about a dedicated IP address, including the name of the dedicated IP pool that it's associated with, as well information about the automatic warm-up process for the address.</p>
@@ -1113,8 +1113,8 @@ class PinpointEmailClient:
 
     def get_deliverability_test_report(
         self,
-        report_id: "capo_pinpoint_email.types.report_id.ReportId",
         *,
+        report_id: "capo_pinpoint_email.types.report_id.ReportId",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.get_deliverability_test_report_response.GetDeliverabilityTestReportResponse":
         """<p>Retrieve the results of a predictive inbox placement test.</p>
@@ -1160,8 +1160,8 @@ class PinpointEmailClient:
 
     def get_domain_deliverability_campaign(
         self,
-        campaign_id: "capo_pinpoint_email.types.campaign_id.CampaignId",
         *,
+        campaign_id: "capo_pinpoint_email.types.campaign_id.CampaignId",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.get_domain_deliverability_campaign_response.GetDomainDeliverabilityCampaignResponse":
         """<p>Retrieve all the deliverability data for a specific campaign. This data is available for a campaign only if the campaign sent email by using a domain that the Deliverability dashboard is enabled for (<code>PutDeliverabilityDashboardOption</code> operation).</p>
@@ -1207,10 +1207,10 @@ class PinpointEmailClient:
 
     def get_domain_statistics_report(
         self,
+        *,
         domain: "capo_pinpoint_email.types.identity.Identity",
         start_date: "capo_pinpoint_email.types.timestamp.Timestamp",
         end_date: "capo_pinpoint_email.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.get_domain_statistics_report_response.GetDomainStatisticsReportResponse":
         """<p>Retrieve inbox placement and engagement rates for the domains that you use to send email.</p>
@@ -1260,8 +1260,8 @@ class PinpointEmailClient:
 
     def get_email_identity(
         self,
-        email_identity: "capo_pinpoint_email.types.identity.Identity",
         *,
+        email_identity: "capo_pinpoint_email.types.identity.Identity",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> (
         "capo_pinpoint_email.types.get_email_identity_response.GetEmailIdentityResponse"
@@ -1520,10 +1520,10 @@ class PinpointEmailClient:
 
     def list_domain_deliverability_campaigns(
         self,
+        *,
         start_date: "capo_pinpoint_email.types.timestamp.Timestamp",
         end_date: "capo_pinpoint_email.types.timestamp.Timestamp",
         subscribed_domain: "capo_pinpoint_email.types.domain.Domain",
-        *,
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         next_token: Optional["capo_pinpoint_email.types.next_token.NextToken"] = None,
         page_size: Optional["capo_pinpoint_email.types.max_items.MaxItems"] = None,
@@ -1581,10 +1581,10 @@ class PinpointEmailClient:
 
     def iter_list_domain_deliverability_campaigns(
         self,
+        *,
         start_date: "capo_pinpoint_email.types.timestamp.Timestamp",
         end_date: "capo_pinpoint_email.types.timestamp.Timestamp",
         subscribed_domain: "capo_pinpoint_email.types.domain.Domain",
-        *,
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         next_token: Optional["capo_pinpoint_email.types.next_token.NextToken"] = None,
         page_size: Optional["capo_pinpoint_email.types.max_items.MaxItems"] = None,
@@ -1592,10 +1592,10 @@ class PinpointEmailClient:
         _token = next_token
         while True:
             _response = self.list_domain_deliverability_campaigns(
+                config_overrides=config_overrides,
                 start_date=start_date,
                 end_date=end_date,
                 subscribed_domain=subscribed_domain,
-                config_overrides=config_overrides,
                 next_token=_token,
                 page_size=page_size,
             )
@@ -1677,8 +1677,8 @@ class PinpointEmailClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_pinpoint_email.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_pinpoint_email.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieve a list of the tags (keys and values) that are associated with a specified resource. A <i>tag</i> is a label that you optionally define and associate with a resource in Amazon Pinpoint. Each tag consists of a required <i>tag key</i> and an optional associated <i>tag value</i>. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.</p>
@@ -1818,8 +1818,8 @@ class PinpointEmailClient:
 
     def put_configuration_set_delivery_options(
         self,
-        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         tls_policy: Optional["capo_pinpoint_email.types.tls_policy.TlsPolicy"] = None,
         sending_pool_name: Optional[
@@ -1875,8 +1875,8 @@ class PinpointEmailClient:
 
     def put_configuration_set_reputation_options(
         self,
-        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         reputation_metrics_enabled: Optional[
             "capo_pinpoint_email.types.enabled.Enabled"
@@ -1928,8 +1928,8 @@ class PinpointEmailClient:
 
     def put_configuration_set_sending_options(
         self,
-        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         sending_enabled: Optional["capo_pinpoint_email.types.enabled.Enabled"] = None,
     ) -> "capo_pinpoint_email.types.put_configuration_set_sending_options_response.PutConfigurationSetSendingOptionsResponse":
@@ -1979,8 +1979,8 @@ class PinpointEmailClient:
 
     def put_configuration_set_tracking_options(
         self,
-        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         custom_redirect_domain: Optional[
             "capo_pinpoint_email.types.custom_redirect_domain.CustomRedirectDomain"
@@ -2032,9 +2032,9 @@ class PinpointEmailClient:
 
     def put_dedicated_ip_in_pool(
         self,
+        *,
         ip: "capo_pinpoint_email.types.ip.Ip",
         destination_pool_name: "capo_pinpoint_email.types.pool_name.PoolName",
-        *,
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.put_dedicated_ip_in_pool_response.PutDedicatedIpInPoolResponse":
         """<p>Move a dedicated IP address to an existing dedicated IP pool.</p> <note> <p>The dedicated IP address that you specify must already exist, and must be associated with your Amazon Pinpoint account. </p> <p>The dedicated IP pool you specify must already exist. You can create a new pool by using the <code>CreateDedicatedIpPool</code> operation.</p> </note>
@@ -2082,9 +2082,9 @@ class PinpointEmailClient:
 
     def put_dedicated_ip_warmup_attributes(
         self,
+        *,
         ip: "capo_pinpoint_email.types.ip.Ip",
         warmup_percentage: "capo_pinpoint_email.types.percentage100_wrapper.Percentage100Wrapper",
-        *,
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.put_dedicated_ip_warmup_attributes_response.PutDedicatedIpWarmupAttributesResponse":
         """<p></p>
@@ -2132,8 +2132,8 @@ class PinpointEmailClient:
 
     def put_deliverability_dashboard_option(
         self,
-        dashboard_enabled: "capo_pinpoint_email.types.enabled.Enabled",
         *,
+        dashboard_enabled: "capo_pinpoint_email.types.enabled.Enabled",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         subscribed_domains: Optional[
             "capo_pinpoint_email.types.domain_deliverability_tracking_options.DomainDeliverabilityTrackingOptions"
@@ -2187,8 +2187,8 @@ class PinpointEmailClient:
 
     def put_email_identity_dkim_attributes(
         self,
-        email_identity: "capo_pinpoint_email.types.identity.Identity",
         *,
+        email_identity: "capo_pinpoint_email.types.identity.Identity",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         signing_enabled: Optional["capo_pinpoint_email.types.enabled.Enabled"] = None,
     ) -> "capo_pinpoint_email.types.put_email_identity_dkim_attributes_response.PutEmailIdentityDkimAttributesResponse":
@@ -2238,8 +2238,8 @@ class PinpointEmailClient:
 
     def put_email_identity_feedback_attributes(
         self,
-        email_identity: "capo_pinpoint_email.types.identity.Identity",
         *,
+        email_identity: "capo_pinpoint_email.types.identity.Identity",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         email_forwarding_enabled: Optional[
             "capo_pinpoint_email.types.enabled.Enabled"
@@ -2291,8 +2291,8 @@ class PinpointEmailClient:
 
     def put_email_identity_mail_from_attributes(
         self,
-        email_identity: "capo_pinpoint_email.types.identity.Identity",
         *,
+        email_identity: "capo_pinpoint_email.types.identity.Identity",
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         mail_from_domain: Optional[
             "capo_pinpoint_email.types.mail_from_domain_name.MailFromDomainName"
@@ -2350,9 +2350,9 @@ class PinpointEmailClient:
 
     def send_email(
         self,
+        *,
         destination: "capo_pinpoint_email.types.destination.Destination",
         content: "capo_pinpoint_email.types.email_content.EmailContent",
-        *,
         config_overrides: Optional[PinpointEmailClientConfig] = None,
         from_email_address: Optional[
             "capo_pinpoint_email.types.email_address.EmailAddress"
@@ -2437,9 +2437,9 @@ class PinpointEmailClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_pinpoint_email.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_pinpoint_email.types.tag_list.TagList",
-        *,
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.tag_resource_response.TagResourceResponse":
         """<p>Add one or more tags (keys and values) to a specified resource. A <i>tag</i> is a label that you optionally define and associate with a resource in Amazon Pinpoint. Tags can help you categorize and manage resources in different ways, such as by purpose, owner, environment, or other criteria. A resource can have as many as 50 tags.</p> <p>Each tag consists of a required <i>tag key</i> and an associated <i>tag value</i>, both of which you define. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.</p>
@@ -2488,9 +2488,9 @@ class PinpointEmailClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_pinpoint_email.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_pinpoint_email.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.untag_resource_response.UntagResourceResponse":
         """<p>Remove one or more tags (keys and values) from a specified resource.</p>
@@ -2539,10 +2539,10 @@ class PinpointEmailClient:
 
     def update_configuration_set_event_destination(
         self,
+        *,
         configuration_set_name: "capo_pinpoint_email.types.configuration_set_name.ConfigurationSetName",
         event_destination_name: "capo_pinpoint_email.types.event_destination_name.EventDestinationName",
         event_destination: "capo_pinpoint_email.types.event_destination_definition.EventDestinationDefinition",
-        *,
         config_overrides: Optional[PinpointEmailClientConfig] = None,
     ) -> "capo_pinpoint_email.types.update_configuration_set_event_destination_response.UpdateConfigurationSetEventDestinationResponse":
         """<p>Update the configuration of an event destination for a configuration set.</p> <p>In Amazon Pinpoint, <i>events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon SNS to receive notifications when you receive bounces or complaints, or you can use Amazon Kinesis Data Firehose to stream data to Amazon S3 for long-term storage.</p>

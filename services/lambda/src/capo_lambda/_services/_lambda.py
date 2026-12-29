@@ -541,8 +541,8 @@ class LambdaClient:
 
     def delete_function(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -602,8 +602,8 @@ class LambdaClient:
 
     def delete_function_event_invoke_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -661,8 +661,8 @@ class LambdaClient:
 
     def delete_resource_policy(
         self,
-        resource_arn: "capo_lambda.types.policy_resource_arn.PolicyResourceArn",
         *,
+        resource_arn: "capo_lambda.types.policy_resource_arn.PolicyResourceArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         revision_id: Optional["capo_lambda.types.revision_id.RevisionId"] = None,
     ) -> None:
@@ -758,8 +758,8 @@ class LambdaClient:
 
     def get_function_event_invoke_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -818,8 +818,8 @@ class LambdaClient:
 
     def get_resource_policy(
         self,
-        resource_arn: "capo_lambda.types.policy_resource_arn.PolicyResourceArn",
         *,
+        resource_arn: "capo_lambda.types.policy_resource_arn.PolicyResourceArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Retrieves the <a href="https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html">resource-based policy</a> attached to a Lambda resource.</p>
@@ -866,8 +866,8 @@ class LambdaClient:
 
     def list_function_event_invoke_configs(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional[
@@ -930,8 +930,8 @@ class LambdaClient:
 
     def iter_list_function_event_invoke_configs(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional[
@@ -941,8 +941,8 @@ class LambdaClient:
         _token = marker
         while True:
             _response = self.list_function_event_invoke_configs(
-                function_name=function_name,
                 config_overrides=config_overrides,
+                function_name=function_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -956,8 +956,8 @@ class LambdaClient:
 
     def list_tags(
         self,
-        resource: "capo_lambda.types.taggable_resource.TaggableResource",
         *,
+        resource: "capo_lambda.types.taggable_resource.TaggableResource",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.list_tags_response.ListTagsResponse":
         """<p>Returns the <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a> of a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. You can also view function tags with <a>GetFunction</a>.</p>
@@ -1008,8 +1008,8 @@ class LambdaClient:
 
     def put_function_event_invoke_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -1087,9 +1087,9 @@ class LambdaClient:
 
     def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_lambda.types.policy_resource_arn.PolicyResourceArn",
         policy: "capo_lambda.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         revision_id: Optional["capo_lambda.types.revision_id.RevisionId"] = None,
     ) -> "capo_lambda.types.put_resource_policy_response.PutResourcePolicyResponse":
@@ -1146,8 +1146,8 @@ class LambdaClient:
 
     def send_durable_execution_callback_failure(
         self,
-        callback_id: "capo_lambda.types.callback_id.CallbackId",
         *,
+        callback_id: "capo_lambda.types.callback_id.CallbackId",
         config_overrides: Optional[LambdaClientConfig] = None,
         error: Optional["capo_lambda.types.error_object.ErrorObject"] = None,
     ) -> "capo_lambda.types.send_durable_execution_callback_failure_response.SendDurableExecutionCallbackFailureResponse":
@@ -1215,8 +1215,8 @@ class LambdaClient:
 
     def send_durable_execution_callback_heartbeat(
         self,
-        callback_id: "capo_lambda.types.callback_id.CallbackId",
         *,
+        callback_id: "capo_lambda.types.callback_id.CallbackId",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.send_durable_execution_callback_heartbeat_response.SendDurableExecutionCallbackHeartbeatResponse":
         """<p>Sends a heartbeat signal for a long-running callback operation to prevent timeout. Use this API to extend the callback timeout period while the external operation is still in progress.</p>
@@ -1264,8 +1264,8 @@ class LambdaClient:
 
     def send_durable_execution_callback_success(
         self,
-        callback_id: "capo_lambda.types.callback_id.CallbackId",
         *,
+        callback_id: "capo_lambda.types.callback_id.CallbackId",
         config_overrides: Optional[LambdaClientConfig] = None,
         result: Optional[
             "capo_lambda.types.binary_operation_payload.BinaryOperationPayload"
@@ -1335,9 +1335,9 @@ class LambdaClient:
 
     def tag_resource(
         self,
+        *,
         resource: "capo_lambda.types.taggable_resource.TaggableResource",
         tags: "capo_lambda.types.tags.Tags",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
         """<p>Adds <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a> to a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.</p>
@@ -1391,9 +1391,9 @@ class LambdaClient:
 
     def untag_resource(
         self,
+        *,
         resource: "capo_lambda.types.taggable_resource.TaggableResource",
         tag_keys: "capo_lambda.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
         """<p>Removes <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a> from a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.</p>
@@ -1447,8 +1447,8 @@ class LambdaClient:
 
     def update_function_event_invoke_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -1526,10 +1526,10 @@ class LambdaClient:
 
     def create_capacity_provider(
         self,
+        *,
         capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         vpc_config: "capo_lambda.types.capacity_provider_vpc_config.CapacityProviderVpcConfig",
         permissions_config: "capo_lambda.types.capacity_provider_permissions_config.CapacityProviderPermissionsConfig",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         instance_requirements: Optional[
             "capo_lambda.types.instance_requirements.InstanceRequirements"
@@ -1617,8 +1617,8 @@ class LambdaClient:
 
     def get_capacity_provider(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_capacity_provider_response.GetCapacityProviderResponse":
         """<p>Retrieves information about a specific capacity provider, including its configuration, state, and associated resources.</p>
@@ -1665,8 +1665,8 @@ class LambdaClient:
 
     def update_capacity_provider(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[LambdaClientConfig] = None,
         capacity_provider_scaling_config: Optional[
             "capo_lambda.types.capacity_provider_scaling_config.CapacityProviderScalingConfig"
@@ -1733,8 +1733,8 @@ class LambdaClient:
 
     def delete_capacity_provider(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.delete_capacity_provider_response.DeleteCapacityProviderResponse":
         """<p>Deletes a capacity provider. You cannot delete a capacity provider that is currently being used by Lambda functions.</p>
@@ -1869,8 +1869,8 @@ class LambdaClient:
 
     def list_function_versions_by_capacity_provider(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional[
@@ -1927,8 +1927,8 @@ class LambdaClient:
 
     def iter_list_function_versions_by_capacity_provider(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional[
@@ -1938,8 +1938,8 @@ class LambdaClient:
         _token = marker
         while True:
             _response = self.list_function_versions_by_capacity_provider(
-                capacity_provider_name=capacity_provider_name,
                 config_overrides=config_overrides,
+                capacity_provider_name=capacity_provider_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -1953,8 +1953,8 @@ class LambdaClient:
 
     def create_code_signing_config(
         self,
-        allowed_publishers: "capo_lambda.types.allowed_publishers.AllowedPublishers",
         *,
+        allowed_publishers: "capo_lambda.types.allowed_publishers.AllowedPublishers",
         config_overrides: Optional[LambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         code_signing_policies: Optional[
@@ -2085,8 +2085,8 @@ class LambdaClient:
 
     def delete_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.delete_code_signing_config_response.DeleteCodeSigningConfigResponse":
         """<p>Deletes the code signing configuration. You can delete the code signing configuration only if no function is using it. </p>
@@ -2133,8 +2133,8 @@ class LambdaClient:
 
     def get_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_code_signing_config_response.GetCodeSigningConfigResponse":
         """<p>Returns information about the specified code signing configuration.</p>
@@ -2180,8 +2180,8 @@ class LambdaClient:
 
     def list_functions_by_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,
@@ -2235,8 +2235,8 @@ class LambdaClient:
 
     def iter_list_functions_by_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,
@@ -2244,8 +2244,8 @@ class LambdaClient:
         _token = marker
         while True:
             _response = self.list_functions_by_code_signing_config(
-                code_signing_config_arn=code_signing_config_arn,
                 config_overrides=config_overrides,
+                code_signing_config_arn=code_signing_config_arn,
                 marker=_token,
                 max_items=max_items,
             )
@@ -2259,8 +2259,8 @@ class LambdaClient:
 
     def update_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         allowed_publishers: Optional[
@@ -2322,8 +2322,8 @@ class LambdaClient:
 
     def get_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         include_execution_data: Optional[
             "capo_lambda.types.include_execution_data.IncludeExecutionData"
@@ -2390,9 +2390,9 @@ class LambdaClient:
 
     def checkpoint_durable_execution(
         self,
+        *,
         durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         checkpoint_token: "capo_lambda.types.checkpoint_token.CheckpointToken",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         updates: Optional[
             "capo_lambda.types.operation_updates.OperationUpdates"
@@ -2480,8 +2480,8 @@ class LambdaClient:
 
     def delete_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.delete_durable_execution_response.DeleteDurableExecutionResponse":
         """<p>Deletes a completed Lambda <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable execution</a> and its data. The execution must be in a terminal state (<code>SUCCEEDED</code>, <code>FAILED</code>, <code>STOPPED</code>, or <code>TIMED_OUT</code>). Otherwise, this operation returns a <code>ResourceConflictException</code>.</p> <p>The execution has <code>DELETING</code> status until the deletion finishes. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-delete.html">Deleting durable executions</a>.</p>
@@ -2529,8 +2529,8 @@ class LambdaClient:
 
     def get_durable_execution_history(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         include_execution_data: Optional[
             "capo_lambda.types.include_execution_data.IncludeExecutionData"
@@ -2611,8 +2611,8 @@ class LambdaClient:
 
     def iter_get_durable_execution_history(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         include_execution_data: Optional[
             "capo_lambda.types.include_execution_data.IncludeExecutionData"
@@ -2624,8 +2624,8 @@ class LambdaClient:
         _token = marker
         while True:
             _response = self.get_durable_execution_history(
-                durable_execution_arn=durable_execution_arn,
                 config_overrides=config_overrides,
+                durable_execution_arn=durable_execution_arn,
                 include_execution_data=include_execution_data,
                 max_items=max_items,
                 marker=_token,
@@ -2641,9 +2641,9 @@ class LambdaClient:
 
     def get_durable_execution_state(
         self,
+        *,
         durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         checkpoint_token: "capo_lambda.types.checkpoint_token.CheckpointToken",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.item_count.ItemCount"] = None,
@@ -2715,9 +2715,9 @@ class LambdaClient:
 
     def iter_get_durable_execution_state(
         self,
+        *,
         durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         checkpoint_token: "capo_lambda.types.checkpoint_token.CheckpointToken",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.item_count.ItemCount"] = None,
@@ -2725,9 +2725,9 @@ class LambdaClient:
         _token = marker
         while True:
             _response = self.get_durable_execution_state(
+                config_overrides=config_overrides,
                 durable_execution_arn=durable_execution_arn,
                 checkpoint_token=checkpoint_token,
-                config_overrides=config_overrides,
                 marker=_token,
                 max_items=max_items,
             )
@@ -2741,8 +2741,8 @@ class LambdaClient:
 
     def pause_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         client_token: Optional["capo_lambda.types.client_token.ClientToken"] = None,
         reason: Optional["capo_lambda.types.pause_reason.PauseReason"] = None,
@@ -2820,8 +2820,8 @@ class LambdaClient:
 
     def resume_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         client_token: Optional["capo_lambda.types.client_token.ClientToken"] = None,
         reason: Optional["capo_lambda.types.resume_reason.ResumeReason"] = None,
@@ -2892,8 +2892,8 @@ class LambdaClient:
 
     def stop_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         error: Optional["capo_lambda.types.error_object.ErrorObject"] = None,
     ) -> (
@@ -2960,8 +2960,8 @@ class LambdaClient:
 
     def create_event_source_mapping(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         event_source_arn: Optional["capo_lambda.types.arn.Arn"] = None,
         enabled: Optional["capo_lambda.types.enabled.Enabled"] = None,
@@ -3167,8 +3167,8 @@ class LambdaClient:
 
     def get_event_source_mapping(
         self,
-        uuid: "capo_lambda.types.uuid_string.UUIDString",
         *,
+        uuid: "capo_lambda.types.uuid_string.UUIDString",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.event_source_mapping_configuration.EventSourceMappingConfiguration":
         """<p>Returns details about an event source mapping. You can get the identifier of a mapping from the output of <a>ListEventSourceMappings</a>.</p>
@@ -3221,8 +3221,8 @@ class LambdaClient:
 
     def update_event_source_mapping(
         self,
-        uuid: "capo_lambda.types.uuid_string.UUIDString",
         *,
+        uuid: "capo_lambda.types.uuid_string.UUIDString",
         config_overrides: Optional[LambdaClientConfig] = None,
         function_name: Optional[
             "capo_lambda.types.namespaced_function_name.NamespacedFunctionName"
@@ -3400,8 +3400,8 @@ class LambdaClient:
 
     def delete_event_source_mapping(
         self,
-        uuid: "capo_lambda.types.uuid_string.UUIDString",
         *,
+        uuid: "capo_lambda.types.uuid_string.UUIDString",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.event_source_mapping_configuration.EventSourceMappingConfiguration":
         """<p>Deletes an <a href="https://docs.aws.amazon.com/lambda/latest/dg/intro-invocation-modes.html">event source mapping</a>. You can get the identifier of a mapping from the output of <a>ListEventSourceMappings</a>.</p> <p>When you delete an event source mapping, it enters a <code>Deleting</code> state and might not be completely deleted for several seconds.</p>
@@ -3552,10 +3552,10 @@ class LambdaClient:
 
     def create_function(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         role: "capo_lambda.types.role_arn.RoleArn",
         code: "capo_lambda.types.function_code.FunctionCode",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         runtime: Optional["capo_lambda.types.runtime.Runtime"] = None,
         handler: Optional["capo_lambda.types.handler.Handler"] = None,
@@ -3874,8 +3874,8 @@ class LambdaClient:
 
     def delete_function_concurrency(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
         """<p>Removes a concurrent execution limit from a Lambda Event Function.</p>
@@ -3927,8 +3927,8 @@ class LambdaClient:
 
     def get_function_concurrency(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_function_concurrency_response.GetFunctionConcurrencyResponse":
         """<p>Returns details about the reserved concurrency configuration for a function. To set a concurrency limit for a function, use <a>PutFunctionConcurrency</a>.</p>
@@ -3981,8 +3981,8 @@ class LambdaClient:
 
     def list_provisioned_concurrency_configs(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional[
@@ -4045,8 +4045,8 @@ class LambdaClient:
 
     def iter_list_provisioned_concurrency_configs(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional[
@@ -4056,8 +4056,8 @@ class LambdaClient:
         _token = marker
         while True:
             _response = self.list_provisioned_concurrency_configs(
-                function_name=function_name,
                 config_overrides=config_overrides,
+                function_name=function_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -4071,9 +4071,9 @@ class LambdaClient:
 
     def put_function_concurrency(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         reserved_concurrent_executions: "capo_lambda.types.reserved_concurrent_executions.ReservedConcurrentExecutions",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.concurrency.Concurrency":
         """<p>Sets the maximum number of simultaneous executions for a Lambda Event Function, and reserves capacity for that concurrency level.</p> <p>Concurrency settings apply to the function as a whole, including all published versions and the unpublished version. Reserving concurrency both ensures that your function has capacity to process the specified number of events simultaneously, and prevents it from scaling beyond that level. Use <a>GetFunction</a> to see the current setting for a function.</p> <p>Use <a>GetAccountSettings</a> to see your Regional concurrency limit. You can reserve concurrency for as many functions as you like, as long as you leave at least 100 simultaneous executions unreserved for functions that aren't configured with a per-function limit. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-scaling.html">Lambda function scaling</a>.</p>
@@ -4127,8 +4127,8 @@ class LambdaClient:
 
     def update_function_code(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         zip_file: Optional["capo_lambda.types.blob.Blob"] = None,
         s3_bucket: Optional["capo_lambda.types.s3_bucket.S3Bucket"] = None,
@@ -4264,8 +4264,8 @@ class LambdaClient:
 
     def update_function_configuration(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         role: Optional["capo_lambda.types.role_arn.RoleArn"] = None,
         handler: Optional["capo_lambda.types.handler.Handler"] = None,
@@ -4450,9 +4450,9 @@ class LambdaClient:
 
     def cancel_durable_execution_job(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         job_id: "capo_lambda.types.durable_execution_job_id.DurableExecutionJobId",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.cancel_durable_execution_job_response.CancelDurableExecutionJobResponse":
         """<p>Cancels a job. The job status changes to <code>CANCELLING</code>, and then to <code>CANCELLED</code>. If the job finishes before Lambda processes the cancellation, its status changes to <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code> instead. Executions that the job already stopped stay stopped.</p> <p>If the job status is already <code>CANCELLING</code> or <code>CANCELLED</code>, this operation returns a successful response with the current status. If the job already finished with the status <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code>, this operation returns a <code>ResourceConflictException</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel">Cancelling a job</a>.</p>
@@ -4502,9 +4502,9 @@ class LambdaClient:
 
     def create_function_url_config(
         self,
+        *,
         function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         auth_type: "capo_lambda.types.function_url_auth_type.FunctionUrlAuthType",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.function_url_qualifier.FunctionUrlQualifier"
@@ -4568,8 +4568,8 @@ class LambdaClient:
 
     def delete_function_code_signing_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
         """<p>Removes the code signing configuration from the function.</p>
@@ -4616,8 +4616,8 @@ class LambdaClient:
 
     def delete_function_url_config(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.function_url_qualifier.FunctionUrlQualifier"
@@ -4669,9 +4669,9 @@ class LambdaClient:
 
     def get_durable_execution_job(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         job_id: "capo_lambda.types.durable_execution_job_id.DurableExecutionJobId",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_durable_execution_job_response.GetDurableExecutionJobResponse":
         """<p>Returns details about a job, including its status. For a <code>StopDurableExecutionsByFunction</code> job, the response also includes the filters that you specified and how many executions the job has stopped. Lambda keeps a job for at least 90 days after it finishes.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking jobs</a>.</p>
@@ -4720,8 +4720,8 @@ class LambdaClient:
 
     def get_function(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -4788,8 +4788,8 @@ class LambdaClient:
 
     def wait_until_function_active_v2(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 300,
@@ -4801,10 +4801,10 @@ class LambdaClient:
         """Waits for the function's State to be Active. This waiter uses GetFunction API. This should be used after new function creation.
 
         Args:
-            function_name (str): <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            function_name (str): <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             qualifier (str, optional): <p>Specify a version or alias to get details about a published version of the function.</p>
         """
         start = time.monotonic()
@@ -4814,8 +4814,8 @@ class LambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_function(  # noqa: F841
-                    function_name=function_name,
                     config_overrides=config_overrides,
+                    function_name=function_name,
                     qualifier=qualifier,
                 )
             except ServiceError as e:
@@ -4856,8 +4856,8 @@ class LambdaClient:
 
     def wait_until_function_exists(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 20,
@@ -4869,10 +4869,10 @@ class LambdaClient:
         """Wait for function_exists.
 
         Args:
-            function_name (str): <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            function_name (str): <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             qualifier (str, optional): <p>Specify a version or alias to get details about a published version of the function.</p>
         """
         start = time.monotonic()
@@ -4882,8 +4882,8 @@ class LambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_function(  # noqa: F841
-                    function_name=function_name,
                     config_overrides=config_overrides,
+                    function_name=function_name,
                     qualifier=qualifier,
                 )
             except ServiceError as e:
@@ -4907,8 +4907,8 @@ class LambdaClient:
 
     def wait_until_function_updated_v2(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 300,
@@ -4920,10 +4920,10 @@ class LambdaClient:
         """Waits for the function's LastUpdateStatus to be Successful. This waiter uses GetFunction API. This should be used after function updates.
 
         Args:
-            function_name (str): <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            function_name (str): <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             qualifier (str, optional): <p>Specify a version or alias to get details about a published version of the function.</p>
         """
         start = time.monotonic()
@@ -4933,8 +4933,8 @@ class LambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_function(  # noqa: F841
-                    function_name=function_name,
                     config_overrides=config_overrides,
+                    function_name=function_name,
                     qualifier=qualifier,
                 )
             except ServiceError as e:
@@ -4975,8 +4975,8 @@ class LambdaClient:
 
     def get_function_code_signing_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_function_code_signing_config_response.GetFunctionCodeSigningConfigResponse":
         """<p>Returns the code signing configuration for the specified function.</p>
@@ -5024,8 +5024,8 @@ class LambdaClient:
 
     def get_function_configuration(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -5092,8 +5092,8 @@ class LambdaClient:
 
     def wait_until_function_active(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 300,
@@ -5105,10 +5105,10 @@ class LambdaClient:
         """Waits for the function's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new function creation.
 
         Args:
-            function_name (str): <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            function_name (str): <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             qualifier (str, optional): <p>Specify a version or alias to get details about a published version of the function.</p>
         """
         start = time.monotonic()
@@ -5118,8 +5118,8 @@ class LambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_function_configuration(  # noqa: F841
-                    function_name=function_name,
                     config_overrides=config_overrides,
+                    function_name=function_name,
                     qualifier=qualifier,
                 )
             except ServiceError as e:
@@ -5154,8 +5154,8 @@ class LambdaClient:
 
     def wait_until_function_updated(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 300,
@@ -5167,10 +5167,10 @@ class LambdaClient:
         """Waits for the function's LastUpdateStatus to be Successful. This waiter uses GetFunctionConfiguration API. This should be used after function updates.
 
         Args:
-            function_name (str): <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            function_name (str): <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             qualifier (str, optional): <p>Specify a version or alias to get details about a published version of the function.</p>
         """
         start = time.monotonic()
@@ -5180,8 +5180,8 @@ class LambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_function_configuration(  # noqa: F841
-                    function_name=function_name,
                     config_overrides=config_overrides,
+                    function_name=function_name,
                     qualifier=qualifier,
                 )
             except ServiceError as e:
@@ -5222,8 +5222,8 @@ class LambdaClient:
 
     def wait_until_published_version_active(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 1560,
@@ -5235,10 +5235,10 @@ class LambdaClient:
         """Waits for the published version's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new version is published.
 
         Args:
-            function_name (str): <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            function_name (str): <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             qualifier (str, optional): <p>Specify a version or alias to get details about a published version of the function.</p>
         """
         start = time.monotonic()
@@ -5248,8 +5248,8 @@ class LambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_function_configuration(  # noqa: F841
-                    function_name=function_name,
                     config_overrides=config_overrides,
+                    function_name=function_name,
                     qualifier=qualifier,
                 )
             except ServiceError as e:
@@ -5284,8 +5284,8 @@ class LambdaClient:
 
     def get_function_recursion_config(
         self,
-        function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         *,
+        function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_function_recursion_config_response.GetFunctionRecursionConfigResponse":
         """<p>Returns your function's <a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html">recursive loop detection</a> configuration. </p>
@@ -5332,9 +5332,9 @@ class LambdaClient:
 
     def get_function_scaling_config(
         self,
+        *,
         function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         qualifier: "capo_lambda.types.published_function_qualifier.PublishedFunctionQualifier",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_function_scaling_config_response.GetFunctionScalingConfigResponse":
         """<p>Retrieves the scaling configuration for a Lambda Managed Instances function.</p>
@@ -5383,8 +5383,8 @@ class LambdaClient:
 
     def get_function_url_config(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.function_url_qualifier.FunctionUrlQualifier"
@@ -5437,8 +5437,8 @@ class LambdaClient:
 
     def get_policy(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -5497,8 +5497,8 @@ class LambdaClient:
 
     def get_runtime_management_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -5551,8 +5551,8 @@ class LambdaClient:
 
     def invoke(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         invocation_type: Optional[
             "capo_lambda.types.invocation_type.InvocationType"
@@ -5701,9 +5701,9 @@ class LambdaClient:
 
     def invoke_async(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         invoke_args: Body[Iterator[bytes]] | Iterator[bytes] | bytes,
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.invoke_async_response.InvokeAsyncResponse":
         """<note> <p>For asynchronous function invocation, use <a>Invoke</a>.</p> </note> <p>Invokes a function asynchronously.</p> <note> <p>The payload limit is 256KB. For larger payloads, for up to 1MB, use <a>Invoke</a>.</p> </note> <note> <p>If you do use the InvokeAsync action, note that it doesn't support the use of X-Ray active tracing. Trace ID is not propagated to the function, even if X-Ray active tracing is turned on.</p> </note>
@@ -5793,8 +5793,8 @@ class LambdaClient:
     @contextmanager
     def invoke_with_response_stream(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         log_type: Optional["capo_lambda.types.log_type.LogType"] = None,
         client_context: Optional["capo_lambda.types.string.String"] = None,
@@ -5937,8 +5937,8 @@ class LambdaClient:
 
     def list_durable_execution_jobs(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -6017,8 +6017,8 @@ class LambdaClient:
 
     def iter_list_durable_execution_jobs(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -6038,8 +6038,8 @@ class LambdaClient:
         _token = marker
         while True:
             _response = self.list_durable_execution_jobs(
-                function_name=function_name,
                 config_overrides=config_overrides,
+                function_name=function_name,
                 qualifier=qualifier,
                 job_statuses=job_statuses,
                 job_type=job_type,
@@ -6057,8 +6057,8 @@ class LambdaClient:
 
     def list_durable_executions_by_function(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -6147,8 +6147,8 @@ class LambdaClient:
 
     def iter_list_durable_executions_by_function(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -6172,8 +6172,8 @@ class LambdaClient:
         _token = marker
         while True:
             _response = self.list_durable_executions_by_function(
-                function_name=function_name,
                 config_overrides=config_overrides,
+                function_name=function_name,
                 qualifier=qualifier,
                 durable_execution_name=durable_execution_name,
                 statuses=statuses,
@@ -6193,8 +6193,8 @@ class LambdaClient:
 
     def list_function_url_configs(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.max_items.MaxItems"] = None,
@@ -6249,8 +6249,8 @@ class LambdaClient:
 
     def iter_list_function_url_configs(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.max_items.MaxItems"] = None,
@@ -6258,8 +6258,8 @@ class LambdaClient:
         _token = marker
         while True:
             _response = self.list_function_url_configs(
-                function_name=function_name,
                 config_overrides=config_overrides,
+                function_name=function_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -6273,9 +6273,9 @@ class LambdaClient:
 
     def put_function_code_signing_config(
         self,
+        *,
         code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.put_function_code_signing_config_response.PutFunctionCodeSigningConfigResponse":
         """<p>Update the code signing configuration for the function. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. </p>
@@ -6326,9 +6326,9 @@ class LambdaClient:
 
     def put_function_recursion_config(
         self,
+        *,
         function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         recursive_loop: "capo_lambda.types.recursive_loop.RecursiveLoop",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.put_function_recursion_config_response.PutFunctionRecursionConfigResponse":
         """<p>Sets the <a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html">recursive loop detection</a> configuration for a Lambda Event Function.</p> <p>When you configure a Lambda function to output to the same service or resource that invokes the function, it's possible to create an infinite recursive loop. For example, a Lambda function might write a message to an Amazon Simple Queue Service (Amazon SQS) queue, which then invokes the same function. This invocation causes the function to write another message to the queue, which in turn invokes the function again.</p> <p>Lambda can detect certain types of recursive loops shortly after they occur. When Lambda detects a recursive loop and your function's recursive loop detection configuration is set to <code>Terminate</code>, it stops your function being invoked and notifies you.</p>
@@ -6378,9 +6378,9 @@ class LambdaClient:
 
     def put_function_scaling_config(
         self,
+        *,
         function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         qualifier: "capo_lambda.types.published_function_qualifier.PublishedFunctionQualifier",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         function_scaling_config: Optional[
             "capo_lambda.types.function_scaling_config.FunctionScalingConfig"
@@ -6436,9 +6436,9 @@ class LambdaClient:
 
     def put_runtime_management_config(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         update_runtime_on: "capo_lambda.types.update_runtime_on.UpdateRuntimeOn",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -6500,9 +6500,9 @@ class LambdaClient:
 
     def stop_durable_executions_by_function(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         execution_statuses: "capo_lambda.types.stop_durable_executions_by_function_status_filter_list.StopDurableExecutionsByFunctionStatusFilterList",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -6572,8 +6572,8 @@ class LambdaClient:
 
     def update_function_url_config(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.function_url_qualifier.FunctionUrlQualifier"
@@ -6641,10 +6641,10 @@ class LambdaClient:
 
     def create_alias(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         name: "capo_lambda.types.alias.Alias",
         function_version: "capo_lambda.types.version_with_latest_published.VersionWithLatestPublished",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         routing_config: Optional[
@@ -6713,9 +6713,9 @@ class LambdaClient:
 
     def get_alias(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         name: "capo_lambda.types.alias.Alias",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.alias_configuration.AliasConfiguration":
         """<p>Returns details about a Lambda Event Function <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html">alias</a>.</p>
@@ -6770,9 +6770,9 @@ class LambdaClient:
 
     def update_alias(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         name: "capo_lambda.types.alias.Alias",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         function_version: Optional[
             "capo_lambda.types.version_with_latest_published.VersionWithLatestPublished"
@@ -6849,9 +6849,9 @@ class LambdaClient:
 
     def delete_alias(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         name: "capo_lambda.types.alias.Alias",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
         """<p>Deletes a Lambda Event Function <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html">alias</a>.</p>
@@ -6905,8 +6905,8 @@ class LambdaClient:
 
     def list_aliases(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         function_version: Optional[
             "capo_lambda.types.version_with_latest_published.VersionWithLatestPublished"
@@ -6973,8 +6973,8 @@ class LambdaClient:
 
     def iter_list_aliases(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         function_version: Optional[
             "capo_lambda.types.version_with_latest_published.VersionWithLatestPublished"
@@ -6985,8 +6985,8 @@ class LambdaClient:
         _token = marker
         while True:
             _response = self.list_aliases(
-                function_name=function_name,
                 config_overrides=config_overrides,
+                function_name=function_name,
                 function_version=function_version,
                 marker=_token,
                 max_items=max_items,
@@ -7001,8 +7001,8 @@ class LambdaClient:
 
     def publish_version(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         code_sha256: Optional["capo_lambda.types.string.String"] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
@@ -7085,8 +7085,8 @@ class LambdaClient:
 
     def list_versions_by_function(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,
@@ -7159,8 +7159,8 @@ class LambdaClient:
 
     def iter_list_versions_by_function(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,
@@ -7168,8 +7168,8 @@ class LambdaClient:
         _token = marker
         while True:
             _response = self.list_versions_by_function(
-                function_name=function_name,
                 config_overrides=config_overrides,
+                function_name=function_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -7183,8 +7183,8 @@ class LambdaClient:
 
     def create_layer(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         tags: Optional["capo_lambda.types.tags.Tags"] = None,
@@ -7239,8 +7239,8 @@ class LambdaClient:
 
     def get_layer(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_layer_response.GetLayerResponse":
         """<p>Gets information about an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> resource, including its state and description. To get information about a version of the layer, use <a>GetLayerVersion</a>.</p> <p>If the layer name has versions but no layer resource, GetLayer returns <code>ResourceNotFoundException</code>. To get information about those versions, use <a>ListLayerVersions</a> and <a>GetLayerVersion</a>.</p>
@@ -7285,8 +7285,8 @@ class LambdaClient:
 
     def wait_until_layer_active(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 300,
@@ -7295,10 +7295,10 @@ class LambdaClient:
         """Waits for the layer's State to be Active. This waiter uses GetLayer API. This should be used after new layer creation.
 
         Args:
-            layer_name (str): <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            layer_name (str): <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -7307,7 +7307,7 @@ class LambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_layer(  # noqa: F841
-                    layer_name=layer_name, config_overrides=config_overrides
+                    config_overrides=config_overrides, layer_name=layer_name
                 )
             except ServiceError as e:
                 op_error = e
@@ -7340,8 +7340,8 @@ class LambdaClient:
 
     def wait_until_layer_updated(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 300,
@@ -7350,10 +7350,10 @@ class LambdaClient:
         """Waits for the layer's LastUpdateStatus to be Successful. This waiter uses GetLayer API. This should be used after layer updates.
 
         Args:
-            layer_name (str): <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            layer_name (str): <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -7362,7 +7362,7 @@ class LambdaClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_layer(  # noqa: F841
-                    layer_name=layer_name, config_overrides=config_overrides
+                    config_overrides=config_overrides, layer_name=layer_name
                 )
             except ServiceError as e:
                 op_error = e
@@ -7402,8 +7402,8 @@ class LambdaClient:
 
     def update_layer(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
     ) -> "capo_lambda.types.update_layer_response.UpdateLayerResponse":
@@ -7455,8 +7455,8 @@ class LambdaClient:
 
     def delete_layer(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.delete_layer_response.DeleteLayerResponse":
         """<p>Deletes an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer.</p> <p>The layer enters the <code>Deleting</code> state and might not be deleted immediately. You can't recover a deleted layer. After you delete a layer, it can take several minutes before you can create a layer with the same name. If the layer name has versions but no layer resource, <code>DeleteLayer</code> returns <code>ResourceNotFoundException</code>.</p>
@@ -7613,8 +7613,8 @@ class LambdaClient:
 
     def list_layer_versions(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         compatible_architecture: Optional[
             "capo_lambda.types.architecture.Architecture"
@@ -7687,8 +7687,8 @@ class LambdaClient:
 
     def iter_list_layer_versions(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         compatible_architecture: Optional[
             "capo_lambda.types.architecture.Architecture"
@@ -7702,10 +7702,10 @@ class LambdaClient:
         _token = marker
         while True:
             _response = self.list_layer_versions(
-                layer_name=layer_name,
                 config_overrides=config_overrides,
                 compatible_architecture=compatible_architecture,
                 compatible_runtime=compatible_runtime,
+                layer_name=layer_name,
                 marker=_token,
                 max_items=max_items,
             )
@@ -7719,12 +7719,12 @@ class LambdaClient:
 
     def add_layer_version_permission(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
         statement_id: "capo_lambda.types.statement_id.StatementId",
         action: "capo_lambda.types.layer_permission_allowed_action.LayerPermissionAllowedAction",
         principal: "capo_lambda.types.layer_permission_allowed_principal.LayerPermissionAllowedPrincipal",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         organization_id: Optional[
             "capo_lambda.types.organization_id.OrganizationId"
@@ -7798,9 +7798,9 @@ class LambdaClient:
 
     def delete_layer_version(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
         """<p>Deletes a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it.</p>
@@ -7853,9 +7853,9 @@ class LambdaClient:
 
     def get_layer_version(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_layer_version_response.GetLayerVersionResponse":
         """<p>Returns information about a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>, with a link to download the layer archive that's valid for 10 minutes.</p>
@@ -7910,8 +7910,8 @@ class LambdaClient:
 
     def get_layer_version_by_arn(
         self,
-        arn: "capo_lambda.types.layer_version_arn.LayerVersionArn",
         *,
+        arn: "capo_lambda.types.layer_version_arn.LayerVersionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_layer_version_response.GetLayerVersionResponse":
         """<p>Returns information about a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>, with a link to download the layer archive that's valid for 10 minutes.</p>
@@ -7964,9 +7964,9 @@ class LambdaClient:
 
     def get_layer_version_policy(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_layer_version_policy_response.GetLayerVersionPolicyResponse":
         """<p>Returns the permission policy for a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. For more information, see <a>AddLayerVersionPermission</a>.</p>
@@ -8015,9 +8015,9 @@ class LambdaClient:
 
     def publish_layer_version(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         content: "capo_lambda.types.layer_version_content_input.LayerVersionContentInput",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         compatible_architectures: Optional[
@@ -8103,10 +8103,10 @@ class LambdaClient:
 
     def remove_layer_version_permission(
         self,
+        *,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber",
         statement_id: "capo_lambda.types.statement_id.StatementId",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         revision_id: Optional["capo_lambda.types.string.String"] = None,
     ) -> None:
@@ -8167,11 +8167,11 @@ class LambdaClient:
 
     def add_permission(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         statement_id: "capo_lambda.types.statement_id.StatementId",
         action: "capo_lambda.types.action.Action",
         principal: "capo_lambda.types.principal.Principal",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         source_arn: Optional["capo_lambda.types.arn.Arn"] = None,
         function_url_auth_type: Optional[
@@ -8280,9 +8280,9 @@ class LambdaClient:
 
     def remove_permission(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         statement_id: "capo_lambda.types.namespaced_statement_id.NamespacedStatementId",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -8348,10 +8348,10 @@ class LambdaClient:
 
     def put_provisioned_concurrency_config(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         qualifier: "capo_lambda.types.qualifier.Qualifier",
         provisioned_concurrent_executions: "capo_lambda.types.positive_integer.PositiveInteger",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.put_provisioned_concurrency_config_response.PutProvisionedConcurrencyConfigResponse":
         """<p>Adds a provisioned concurrency configuration to a function's alias or version.</p>
@@ -8409,9 +8409,9 @@ class LambdaClient:
 
     def get_provisioned_concurrency_config(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         qualifier: "capo_lambda.types.qualifier.Qualifier",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_provisioned_concurrency_config_response.GetProvisionedConcurrencyConfigResponse":
         """<p>Retrieves the provisioned concurrency configuration for a function's alias or version.</p>
@@ -8471,9 +8471,9 @@ class LambdaClient:
 
     def delete_provisioned_concurrency_config(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         qualifier: "capo_lambda.types.qualifier.Qualifier",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
         """<p>Deletes the provisioned concurrency configuration for a function.</p>

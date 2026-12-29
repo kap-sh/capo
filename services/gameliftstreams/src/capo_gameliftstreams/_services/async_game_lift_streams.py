@@ -263,9 +263,9 @@ class AsyncGameLiftStreamsClient:
 
     async def add_stream_group_locations(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         location_configurations: "capo_gameliftstreams.types.location_configurations.LocationConfigurations",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.add_stream_group_locations_output.AddStreamGroupLocationsOutput":
         """<p> Add locations that can host stream sessions. To add a location, the stream group must be in <code>ACTIVE</code> status. You configure locations and their corresponding capacity for each stream group. Creating a stream group in a location that's nearest to your end users can help minimize latency and improve quality. </p> <p> This operation provisions stream capacity at the specified locations. By default, all locations have 1 or 2 capacity, depending on the stream class option: 2 for 'High' and 1 for 'Ultra' and 'Win2022'. This operation also copies the content files of all associated applications to an internal S3 bucket at each location. This allows Amazon GameLift Streams to host performant stream sessions. </p>
@@ -317,9 +317,9 @@ class AsyncGameLiftStreamsClient:
 
     async def associate_applications(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         application_identifiers: "capo_gameliftstreams.types.identifiers.Identifiers",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.associate_applications_output.AssociateApplicationsOutput":
         """<p>When you associate, or link, an application with a stream group, then Amazon GameLift Streams can launch the application using the stream group's allocated compute resources. The stream group must be in <code>ACTIVE</code> status. You can reverse this action by using <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_DisassociateApplications.html">DisassociateApplications</a>.</p> <p>If a stream group does not already have a linked application, Amazon GameLift Streams will automatically assign the first application provided in <code>ApplicationIdentifiers</code> as the default.</p>
@@ -371,9 +371,9 @@ class AsyncGameLiftStreamsClient:
 
     async def create_stream_session_admin_shell(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         stream_session_identifier: "capo_gameliftstreams.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.create_stream_session_admin_shell_output.CreateStreamSessionAdminShellOutput":
         """<p>Creates an administrative terminal session with full access to the live runtime environment of the Amazon GameLift Streams stream session. Use the returned credentials (<code>SessionId</code>, <code>StreamUrl</code> and <code>TokenValue</code>) with the Amazon Web Services Systems Manager <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html">Session Manager plugin</a> for the CLI to access the terminal session.</p> <p>The stream session must be in one of the following statuses: <code>ACTIVE</code>, <code>CONNECTED</code>, <code>PENDING_CLIENT_RECONNECTION</code>, or <code>RECONNECTING</code>.</p> <p>The <code>StreamUrl</code> is valid for 60 seconds. After it expires, call this operation again to get a new URL.</p> <important> <p>The returned credentials grant full access to the live runtime environment of the Amazon GameLift Streams stream session. The operator who connects to the terminal session has the same level of access that your Amazon GameLift Streams applications have, including potentially user input, screen images, and application data files. Grant permissions to call this operation only to trusted IAM identities that require live runtime environment access.</p> </important>
@@ -437,10 +437,10 @@ class AsyncGameLiftStreamsClient:
 
     async def create_stream_session_connection(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         stream_session_identifier: "capo_gameliftstreams.types.identifier.Identifier",
         signal_request: "capo_gameliftstreams.types.signal_request.SignalRequest",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         client_token: Optional[
             "capo_gameliftstreams.types.client_token.ClientToken"
@@ -524,12 +524,12 @@ class AsyncGameLiftStreamsClient:
 
     async def create_stream_url(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         application_identifier: "capo_gameliftstreams.types.identifier.Identifier",
         protocol: "capo_gameliftstreams.types.protocol.Protocol",
         url_expires_after_minutes: "capo_gameliftstreams.types.url_expires_after_minutes.UrlExpiresAfterMinutes",
         locations: "capo_gameliftstreams.types.location_list.LocationList",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         usage_limit: Optional[
             "capo_gameliftstreams.types.usage_limit.UsageLimit"
@@ -660,9 +660,9 @@ class AsyncGameLiftStreamsClient:
 
     async def disassociate_applications(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         application_identifiers: "capo_gameliftstreams.types.identifiers.Identifiers",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.disassociate_applications_output.DisassociateApplicationsOutput":
         """<p> When you disassociate, or unlink, an application from a stream group, you can no longer stream this application by using that stream group's allocated compute resources. Any streams in process will continue until they terminate, which helps avoid interrupting an end-user's stream. Amazon GameLift Streams will not initiate new streams in the stream group using the disassociated application. The disassociate action does not affect the stream capacity of a stream group. To disassociate an application, the stream group must be in <code>ACTIVE</code> status. </p> <p> If you disassociate the default application, Amazon GameLift Streams will automatically choose a new default application from the remaining associated applications. To change which application is the default application, call <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_UpdateStreamGroup.html">UpdateStreamGroup</a> and specify a new <code>DefaultApplicationIdentifier</code>. </p>
@@ -713,10 +713,10 @@ class AsyncGameLiftStreamsClient:
 
     async def export_stream_session_files(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         stream_session_identifier: "capo_gameliftstreams.types.identifier.Identifier",
         output_uri: "capo_gameliftstreams.types.output_uri.OutputUri",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.export_stream_session_files_output.ExportStreamSessionFilesOutput":
         """<p> Export the files that your application modifies or generates in a stream session, which can help you debug or verify your application. When your application runs, it generates output files such as logs, diagnostic information, crash dumps, save files, user data, screenshots, and so on. The files can be defined by the engine or frameworks that your application uses, or information that you've programmed your application to output. </p> <p> You can only call this action on a stream session that is in progress, specifically in one of the following statuses <code>ACTIVE</code>, <code>CONNECTED</code>, <code>PENDING_CLIENT_RECONNECTION</code>, and <code>RECONNECTING</code>. You must provide an Amazon Simple Storage Service (Amazon S3) bucket to store the files in. When the session ends, Amazon GameLift Streams produces a compressed folder that contains all of the files and directories that were modified or created by the application during the stream session. AWS uses your security credentials to authenticate and authorize access to your Amazon S3 bucket. </p> <p>Amazon GameLift Streams collects the following generated and modified files. Find them in the corresponding folders in the <code>.zip</code> archive.</p> <ul> <li> <p> <code>application/</code>: The folder where your application or game is stored. </p> </li> </ul> <ul> <li> <p> <code>profile/</code>: The user profile folder.</p> </li> <li> <p> <code>temp/</code>: The system temp folder.</p> </li> </ul> <p/> <p>To verify the status of the exported files, use GetStreamSession. </p> <p>To delete the files, delete the object in the S3 bucket. </p>
@@ -769,9 +769,9 @@ class AsyncGameLiftStreamsClient:
 
     async def get_stream_session(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         stream_session_identifier: "capo_gameliftstreams.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.get_stream_session_output.GetStreamSessionOutput":
         """<p>Retrieves properties for a Amazon GameLift Streams stream session resource. Specify the Amazon Resource Name (ARN) of the stream session that you want to retrieve and its stream group ARN. If the operation is successful, it returns properties for the requested resource.</p>
@@ -834,9 +834,9 @@ class AsyncGameLiftStreamsClient:
 
     async def wait_until_stream_session_active(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         stream_session_identifier: "capo_gameliftstreams.types.identifier.Identifier",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -845,11 +845,11 @@ class AsyncGameLiftStreamsClient:
         """Waits until a stream session is active
 
         Args:
-            identifier (str): <p>The stream group that runs this stream session.</p> <p>This value is an <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the stream group resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:streamgroup/sg-1AB2C3De4</code>. Example ID: <code>sg-1AB2C3De4</code>. </p>
-            stream_session_identifier (str): <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the stream session resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:streamsession/sg-1AB2C3De4/ABC123def4567</code>. Example ID: <code>ABC123def4567</code>. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            identifier (str): <p>The stream group that runs this stream session.</p> <p>This value is an <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the stream group resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:streamgroup/sg-1AB2C3De4</code>. Example ID: <code>sg-1AB2C3De4</code>. </p>
+            stream_session_identifier (str): <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the stream session resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:streamsession/sg-1AB2C3De4/ABC123def4567</code>. Example ID: <code>ABC123def4567</code>. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -858,9 +858,9 @@ class AsyncGameLiftStreamsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_stream_session(  # noqa: F841
+                    config_overrides=config_overrides,
                     identifier=identifier,
                     stream_session_identifier=stream_session_identifier,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -890,9 +890,9 @@ class AsyncGameLiftStreamsClient:
 
     async def get_stream_url(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         stream_url_identifier: "capo_gameliftstreams.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.get_stream_url_output.GetStreamUrlOutput":
         """<p>Retrieves properties for a stream URL, including its current status, usage, and the stream sessions started through it.</p> <p>If you delete the stream group or application that backs the stream URL, this operation updates the status of the stream URL to <code>REVOKED</code>.</p>
@@ -953,8 +953,8 @@ class AsyncGameLiftStreamsClient:
 
     async def list_application_shader_caches(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.list_application_shader_caches_output.ListApplicationShaderCachesOutput":
         """<p>Lists the shader caches associated with an Amazon GameLift Streams application. Each shader cache entry includes its status, associated stream groups, and size in bytes.</p> <p>Returns shader caches associated with the specified Amazon GameLift Streams application in all statuses.</p>
@@ -1003,8 +1003,8 @@ class AsyncGameLiftStreamsClient:
 
     async def list_stream_sessions(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         status: Optional[
             "capo_gameliftstreams.types.stream_session_status.StreamSessionStatus"
@@ -1087,8 +1087,8 @@ class AsyncGameLiftStreamsClient:
 
     async def iter_list_stream_sessions(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         status: Optional[
             "capo_gameliftstreams.types.stream_session_status.StreamSessionStatus"
@@ -1104,12 +1104,12 @@ class AsyncGameLiftStreamsClient:
         _token = next_token
         while True:
             _response = await self.list_stream_sessions(
-                identifier=identifier,
                 config_overrides=config_overrides,
                 status=status,
                 export_files_status=export_files_status,
                 next_token=_token,
                 max_results=max_results,
+                identifier=identifier,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -1343,8 +1343,8 @@ class AsyncGameLiftStreamsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_gameliftstreams.types.arn.Arn",
         *,
+        resource_arn: "capo_gameliftstreams.types.arn.Arn",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves all tags assigned to a Amazon GameLift Streams resource. To list tags for a resource, specify the ARN value for the resource.</p> <p> <b>Learn more</b> </p> <p> <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services Resources</a> in the <i>Amazon Web Services General Reference</i> </p> <p> <a href="http://aws.amazon.com/answers/account-management/aws-tagging-strategies/"> Amazon Web Services Tagging Strategies</a> </p>
@@ -1392,9 +1392,9 @@ class AsyncGameLiftStreamsClient:
 
     async def remove_stream_group_locations(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         locations: "capo_gameliftstreams.types.locations_list.LocationsList",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> None:
         """<p> Removes a set of remote locations from this stream group. To remove a location, the stream group must be in <code>ACTIVE</code> status. When you remove a location, Amazon GameLift Streams releases allocated compute resources in that location. Stream sessions can no longer start from removed locations in a stream group. Amazon GameLift Streams also deletes the content files of all associated applications that were in Amazon GameLift Streams's internal Amazon S3 bucket at this location. </p> <p> You cannot remove the Amazon Web Services Region location where you initially created this stream group, known as the primary location. However, you can set the stream capacity to zero to avoid incurring costs for allocated compute resources in that location. </p>
@@ -1443,9 +1443,9 @@ class AsyncGameLiftStreamsClient:
 
     async def revoke_stream_url(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         stream_url_identifier: "capo_gameliftstreams.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         revocation_mode: Optional[
             "capo_gameliftstreams.types.revocation_mode.RevocationMode"
@@ -1500,11 +1500,11 @@ class AsyncGameLiftStreamsClient:
 
     async def start_stream_session(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         protocol: "capo_gameliftstreams.types.protocol.Protocol",
         signal_request: "capo_gameliftstreams.types.signal_request.SignalRequest",
         application_identifier: "capo_gameliftstreams.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         client_token: Optional[
             "capo_gameliftstreams.types.client_token.ClientToken"
@@ -1652,9 +1652,9 @@ class AsyncGameLiftStreamsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_gameliftstreams.types.arn.Arn",
         tags: "capo_gameliftstreams.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags to a Amazon GameLift Streams resource. Use tags to organize Amazon Web Services resources for a range of purposes. You can assign tags to the following Amazon GameLift Streams resource types:</p> <ul> <li> <p>Application</p> </li> <li> <p>StreamGroup</p> </li> </ul> <p> <b>Learn more</b> </p> <p> <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services Resources</a> in the <i>Amazon Web Services General Reference</i> </p> <p> <a href="http://aws.amazon.com/answers/account-management/aws-tagging-strategies/"> Amazon Web Services Tagging Strategies</a> </p>
@@ -1704,9 +1704,9 @@ class AsyncGameLiftStreamsClient:
 
     async def terminate_stream_session(
         self,
+        *,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
         stream_session_identifier: "capo_gameliftstreams.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> None:
         """<p>Permanently terminates an active stream session. When called, the stream session status changes to <code>TERMINATING</code>. You can terminate a stream session in any status except <code>ACTIVATING</code>. If the stream session is in <code>ACTIVATING</code> status, an exception is thrown.</p>
@@ -1755,9 +1755,9 @@ class AsyncGameLiftStreamsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_gameliftstreams.types.arn.Arn",
         tag_keys: "capo_gameliftstreams.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from a Amazon GameLift Streams resource. To remove tags, specify the Amazon GameLift Streams resource and a list of one or more tags to remove.</p>
@@ -1807,11 +1807,11 @@ class AsyncGameLiftStreamsClient:
 
     async def create_application(
         self,
+        *,
         description: "capo_gameliftstreams.types.description.Description",
         runtime_environment: "capo_gameliftstreams.types.runtime_environment.RuntimeEnvironment",
         executable_path: "capo_gameliftstreams.types.executable_path.ExecutablePath",
         application_source_uri: "capo_gameliftstreams.types.application_source_uri.ApplicationSourceUri",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         application_log_paths: Optional[
             "capo_gameliftstreams.types.file_paths.FilePaths"
@@ -1890,8 +1890,8 @@ class AsyncGameLiftStreamsClient:
 
     async def get_application(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.get_application_output.GetApplicationOutput":
         """<p>Retrieves properties for an Amazon GameLift Streams application resource. Specify the ID of the application that you want to retrieve. If the operation is successful, it returns properties for the requested application.</p>
@@ -1940,8 +1940,8 @@ class AsyncGameLiftStreamsClient:
 
     async def wait_until_application_ready(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -1950,10 +1950,10 @@ class AsyncGameLiftStreamsClient:
         """Waits until an application is ready
 
         Args:
-            identifier (str): <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the application resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:application/a-9ZY8X7Wv6</code>. Example ID: <code>a-9ZY8X7Wv6</code>. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            identifier (str): <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the application resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:application/a-9ZY8X7Wv6</code>. Example ID: <code>a-9ZY8X7Wv6</code>. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1962,7 +1962,7 @@ class AsyncGameLiftStreamsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_application(  # noqa: F841
-                    identifier=identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, identifier=identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -1992,8 +1992,8 @@ class AsyncGameLiftStreamsClient:
 
     async def wait_until_application_deleted(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -2002,10 +2002,10 @@ class AsyncGameLiftStreamsClient:
         """Waits until an application is deleted
 
         Args:
-            identifier (str): <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the application resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:application/a-9ZY8X7Wv6</code>. Example ID: <code>a-9ZY8X7Wv6</code>. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            identifier (str): <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the application resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:application/a-9ZY8X7Wv6</code>. Example ID: <code>a-9ZY8X7Wv6</code>. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2014,7 +2014,7 @@ class AsyncGameLiftStreamsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_application(  # noqa: F841
-                    identifier=identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, identifier=identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -2035,8 +2035,8 @@ class AsyncGameLiftStreamsClient:
 
     async def update_application(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         description: Optional[
             "capo_gameliftstreams.types.description.Description"
@@ -2103,8 +2103,8 @@ class AsyncGameLiftStreamsClient:
 
     async def delete_application(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> None:
         """<p>Permanently deletes an Amazon GameLift Streams application resource. This also deletes the application content files stored with Amazon GameLift Streams. However, this does not delete the original files that you uploaded to your Amazon S3 bucket; you can delete these any time after Amazon GameLift Streams creates an application, which is the only time Amazon GameLift Streams accesses your Amazon S3 bucket.</p> <p> You can only delete an application that meets the following conditions: </p> <ul> <li> <p>The application is in <code>READY</code> or <code>ERROR</code> status. You cannot delete an application that's in <code>PROCESSING</code> or <code>INITIALIZED</code> status.</p> </li> <li> <p>The application is not the default application of any stream groups. You must first delete the stream group by using <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_DeleteStreamGroup.html">DeleteStreamGroup</a>.</p> </li> <li> <p>The application is not linked to any stream groups. You must first unlink the stream group by using <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_DisassociateApplications.html">DisassociateApplications</a>.</p> </li> <li> <p> An application is not streaming in any ongoing stream session. You must wait until the client ends the stream session or call <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_TerminateStreamSession.html">TerminateStreamSession</a> to end the stream. </p> </li> </ul> <p>If any active stream groups exist for this application, this request returns a <code>ValidationException</code>. </p>
@@ -2231,9 +2231,9 @@ class AsyncGameLiftStreamsClient:
 
     async def create_stream_group(
         self,
+        *,
         description: "capo_gameliftstreams.types.description.Description",
         stream_class: "capo_gameliftstreams.types.stream_class.StreamClass",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         default_application_identifier: Optional[
             "capo_gameliftstreams.types.identifier.Identifier"
@@ -2311,8 +2311,8 @@ class AsyncGameLiftStreamsClient:
 
     async def get_stream_group(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.get_stream_group_output.GetStreamGroupOutput":
         """<p>Retrieves properties for a Amazon GameLift Streams stream group resource. Specify the ID of the stream group that you want to retrieve. If the operation is successful, it returns properties for the requested stream group.</p>
@@ -2361,8 +2361,8 @@ class AsyncGameLiftStreamsClient:
 
     async def wait_until_stream_group_active(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 3600,
@@ -2371,10 +2371,10 @@ class AsyncGameLiftStreamsClient:
         """Waits until a stream group is active
 
         Args:
-            identifier (str): <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the stream group resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:streamgroup/sg-1AB2C3De4</code>. Example ID: <code>sg-1AB2C3De4</code>. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            identifier (str): <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the stream group resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:streamgroup/sg-1AB2C3De4</code>. Example ID: <code>sg-1AB2C3De4</code>. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2383,7 +2383,7 @@ class AsyncGameLiftStreamsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_stream_group(  # noqa: F841
-                    identifier=identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, identifier=identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -2429,8 +2429,8 @@ class AsyncGameLiftStreamsClient:
 
     async def wait_until_stream_group_deleted(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 1800,
@@ -2439,10 +2439,10 @@ class AsyncGameLiftStreamsClient:
         """Waits until a stream group is deleted
 
         Args:
-            identifier (str): <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the stream group resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:streamgroup/sg-1AB2C3De4</code>. Example ID: <code>sg-1AB2C3De4</code>. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            identifier (str): <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the stream group resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:streamgroup/sg-1AB2C3De4</code>. Example ID: <code>sg-1AB2C3De4</code>. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2451,7 +2451,7 @@ class AsyncGameLiftStreamsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_stream_group(  # noqa: F841
-                    identifier=identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, identifier=identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -2472,8 +2472,8 @@ class AsyncGameLiftStreamsClient:
 
     async def update_stream_group(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         location_configurations: Optional[
             "capo_gameliftstreams.types.location_configurations.LocationConfigurations"
@@ -2544,8 +2544,8 @@ class AsyncGameLiftStreamsClient:
 
     async def delete_stream_group(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> None:
         """<p>Permanently deletes all compute resources and information related to a stream group. To delete a stream group, specify the unique stream group identifier. During the deletion process, the stream group's status is <code>DELETING</code>. This operation stops streams in progress and prevents new streams from starting. As a best practice, before deleting the stream group, call <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_ListStreamSessions.html">ListStreamSessions</a> to check for streams in progress and take action to stop them. When you delete a stream group, any application associations referring to that stream group are automatically removed.</p>

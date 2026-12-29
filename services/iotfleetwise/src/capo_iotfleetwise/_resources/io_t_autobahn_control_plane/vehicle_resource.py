@@ -58,10 +58,10 @@ class VehicleResource:
 
     def put(
         self,
+        *,
         vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         model_manifest_arn: "capo_iotfleetwise.types.arn.arn",
         decoder_manifest_arn: "capo_iotfleetwise.types.arn.arn",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         attributes: Optional[
             "capo_iotfleetwise.types.attributes_map.attributesMap"
@@ -137,8 +137,8 @@ class VehicleResource:
 
     def read(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_vehicle_response.GetVehicleResponse":
         """<p> Retrieves information about a vehicle. </p>
@@ -186,8 +186,8 @@ class VehicleResource:
 
     def update(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         model_manifest_arn: Optional["capo_iotfleetwise.types.arn.arn"] = None,
         decoder_manifest_arn: Optional["capo_iotfleetwise.types.arn.arn"] = None,
@@ -275,8 +275,8 @@ class VehicleResource:
 
     def delete(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_vehicle_response.DeleteVehicleResponse":
         """<p> Deletes a vehicle and removes it from any campaigns.</p>
@@ -399,9 +399,9 @@ class VehicleResource:
 
     def associate_vehicle_fleet(
         self,
+        *,
         vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.associate_vehicle_fleet_response.AssociateVehicleFleetResponse":
         """<p> Adds, or associates, a vehicle with a fleet. </p>
@@ -452,9 +452,9 @@ class VehicleResource:
 
     def disassociate_vehicle_fleet(
         self,
+        *,
         vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.disassociate_vehicle_fleet_response.DisassociateVehicleFleetResponse":
         """<p>Removes, or disassociates, a vehicle from a fleet. Disassociating a vehicle from a fleet doesn't delete the vehicle.</p>
@@ -509,10 +509,10 @@ class AsyncVehicleResource:
 
     async def put(
         self,
+        *,
         vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         model_manifest_arn: "capo_iotfleetwise.types.arn.arn",
         decoder_manifest_arn: "capo_iotfleetwise.types.arn.arn",
-        *,
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         attributes: Optional[
             "capo_iotfleetwise.types.attributes_map.attributesMap"
@@ -589,8 +589,8 @@ class AsyncVehicleResource:
 
     async def read(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_vehicle_response.GetVehicleResponse":
         """<p> Retrieves information about a vehicle. </p>
@@ -639,8 +639,8 @@ class AsyncVehicleResource:
 
     async def update(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         model_manifest_arn: Optional["capo_iotfleetwise.types.arn.arn"] = None,
         decoder_manifest_arn: Optional["capo_iotfleetwise.types.arn.arn"] = None,
@@ -729,8 +729,8 @@ class AsyncVehicleResource:
 
     async def delete(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_vehicle_response.DeleteVehicleResponse":
         """<p> Deletes a vehicle and removes it from any campaigns.</p>
@@ -855,9 +855,9 @@ class AsyncVehicleResource:
 
     async def associate_vehicle_fleet(
         self,
+        *,
         vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
-        *,
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.associate_vehicle_fleet_response.AssociateVehicleFleetResponse":
         """<p> Adds, or associates, a vehicle with a fleet. </p>
@@ -909,9 +909,9 @@ class AsyncVehicleResource:
 
     async def disassociate_vehicle_fleet(
         self,
+        *,
         vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
-        *,
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.disassociate_vehicle_fleet_response.DisassociateVehicleFleetResponse":
         """<p>Removes, or disassociates, a vehicle from a fleet. Disassociating a vehicle from a fleet doesn't delete the vehicle.</p>

@@ -620,7 +620,7 @@ class TestAsyncTransferManager:  # unasync: generate
             async for _ in upload:
                 break
         # as a lifecycle rule that aborts incomplete multipart uploads would
-        await async_s3.abort_multipart_upload(bucket, "expired.bin", checkpoint["upload_id"])
+        await async_s3.abort_multipart_upload(bucket, "expired.bin", upload_id=checkpoint["upload_id"])
 
         with pytest.raises(ServiceError) as info:
             await async_transfer_manager.resume_upload(checkpoint)
@@ -1357,7 +1357,7 @@ class TestTransferManager:  # unasync: generated
             for _ in upload:
                 break
         # as a lifecycle rule that aborts incomplete multipart uploads would
-        s3.abort_multipart_upload(bucket, "expired.bin", checkpoint["upload_id"])
+        s3.abort_multipart_upload(bucket, "expired.bin", upload_id=checkpoint["upload_id"])
 
         with pytest.raises(ServiceError) as info:
             transfer_manager.resume_upload(checkpoint)

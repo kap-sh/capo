@@ -45,10 +45,10 @@ class RemoteSourceActionJobResource:
 
     def create(
         self,
+        *,
         remote_source_action_arns: "capo_mgn.types.remote_source_action_arns.RemoteSourceActionArns",
         connector_arn: "capo_mgn.types.connector_arn.ConnectorArn",
         source_server_arns: "capo_mgn.types.source_server_arns.SourceServerArns",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         client_token: Optional[
             "capo_mgn.types.client_idempotency_token.ClientIdempotencyToken"
@@ -216,8 +216,8 @@ class RemoteSourceActionJobResource:
 
     def list_remote_source_action_invocations(
         self,
-        remote_source_action_job_id: "capo_mgn.types.remote_source_action_job_id.RemoteSourceActionJobID",
         *,
+        remote_source_action_job_id: "capo_mgn.types.remote_source_action_job_id.RemoteSourceActionJobID",
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_remote_source_action_invocations_request_filters.ListRemoteSourceActionInvocationsRequestFilters"
@@ -286,10 +286,10 @@ class AsyncRemoteSourceActionJobResource:
 
     async def create(
         self,
+        *,
         remote_source_action_arns: "capo_mgn.types.remote_source_action_arns.RemoteSourceActionArns",
         connector_arn: "capo_mgn.types.connector_arn.ConnectorArn",
         source_server_arns: "capo_mgn.types.source_server_arns.SourceServerArns",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         client_token: Optional[
             "capo_mgn.types.client_idempotency_token.ClientIdempotencyToken"
@@ -459,8 +459,8 @@ class AsyncRemoteSourceActionJobResource:
 
     async def list_remote_source_action_invocations(
         self,
-        remote_source_action_job_id: "capo_mgn.types.remote_source_action_job_id.RemoteSourceActionJobID",
         *,
+        remote_source_action_job_id: "capo_mgn.types.remote_source_action_job_id.RemoteSourceActionJobID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_remote_source_action_invocations_request_filters.ListRemoteSourceActionInvocationsRequestFilters"

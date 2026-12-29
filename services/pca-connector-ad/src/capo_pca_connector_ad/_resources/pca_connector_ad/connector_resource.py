@@ -48,10 +48,10 @@ class ConnectorResource:
 
     def create(
         self,
+        *,
         directory_id: "capo_pca_connector_ad.types.directory_id.DirectoryId",
         certificate_authority_arn: "capo_pca_connector_ad.types.certificate_authority_arn.CertificateAuthorityArn",
         vpc_information: "capo_pca_connector_ad.types.vpc_information.VpcInformation",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -118,8 +118,8 @@ class ConnectorResource:
 
     def read(
         self,
-        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_connector_response.GetConnectorResponse":
         """<p>Lists information about your connector. You specify the connector on input by its ARN (Amazon Resource Name). </p>
@@ -167,8 +167,8 @@ class ConnectorResource:
 
     def delete(
         self,
-        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes a connector for Active Directory. You must provide the Amazon Resource Name (ARN) of the connector that you want to delete. You can find the ARN by calling the <a href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors">https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors</a> action. Deleting a connector does not deregister your directory with Amazon Web Services Private CA. You can deregister your directory by calling the <a href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration">https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration</a> action.</p>
@@ -274,10 +274,10 @@ class AsyncConnectorResource:
 
     async def create(
         self,
+        *,
         directory_id: "capo_pca_connector_ad.types.directory_id.DirectoryId",
         certificate_authority_arn: "capo_pca_connector_ad.types.certificate_authority_arn.CertificateAuthorityArn",
         vpc_information: "capo_pca_connector_ad.types.vpc_information.VpcInformation",
-        *,
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -345,8 +345,8 @@ class AsyncConnectorResource:
 
     async def read(
         self,
-        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_connector_response.GetConnectorResponse":
         """<p>Lists information about your connector. You specify the connector on input by its ARN (Amazon Resource Name). </p>
@@ -395,8 +395,8 @@ class AsyncConnectorResource:
 
     async def delete(
         self,
-        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes a connector for Active Directory. You must provide the Amazon Resource Name (ARN) of the connector that you want to delete. You can find the ARN by calling the <a href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors">https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors</a> action. Deleting a connector does not deregister your directory with Amazon Web Services Private CA. You can deregister your directory by calling the <a href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration">https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration</a> action.</p>

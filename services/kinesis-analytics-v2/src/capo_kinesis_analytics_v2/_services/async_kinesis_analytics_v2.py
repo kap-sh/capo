@@ -297,9 +297,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def add_application_cloud_watch_logging_option(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         cloud_watch_logging_option: "capo_kinesis_analytics_v2.types.cloud_watch_logging_option.CloudWatchLoggingOption",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         current_application_version_id: Optional[
             "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId"
@@ -363,10 +363,10 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def add_application_input(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId",
         input: "capo_kinesis_analytics_v2.types.input.Input",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.add_application_input_response.AddApplicationInputResponse":
         """<p> Adds a streaming source to your SQL-based Kinesis Data Analytics application. </p> <p>You can add a streaming source when you create an application, or you can use this operation to add a streaming source after you create an application. For more information, see <a>CreateApplication</a>.</p> <p>Any configuration update, including adding a streaming source using this operation, results in a new version of the application. You can use the <a>DescribeApplication</a> operation to find the current application version. </p>
@@ -420,11 +420,11 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def add_application_input_processing_configuration(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId",
         input_id: "capo_kinesis_analytics_v2.types.id.Id",
         input_processing_configuration: "capo_kinesis_analytics_v2.types.input_processing_configuration.InputProcessingConfiguration",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.add_application_input_processing_configuration_response.AddApplicationInputProcessingConfigurationResponse":
         """<p>Adds an <a>InputProcessingConfiguration</a> to a SQL-based Kinesis Data Analytics application. An input processor pre-processes records on the input stream before the application's SQL code executes. Currently, the only input processor available is <a href="https://docs.aws.amazon.com/lambda/">Amazon Lambda</a>.</p>
@@ -480,10 +480,10 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def add_application_output(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId",
         output: "capo_kinesis_analytics_v2.types.output.Output",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.add_application_output_response.AddApplicationOutputResponse":
         """<p>Adds an external destination to your SQL-based Kinesis Data Analytics application.</p> <p>If you want Kinesis Data Analytics to deliver data from an in-application stream within your application to an external destination (such as an Kinesis data stream, a Kinesis Data Firehose delivery stream, or an Amazon Lambda function), you add the relevant configuration to your application using this operation. You can configure one or more outputs for your application. Each output configuration maps an in-application stream and an external destination.</p> <p> You can use one of the output configurations to deliver data from your in-application error stream to an external destination so that you can analyze the errors. </p> <p> Any configuration update, including adding a streaming source using this operation, results in a new version of the application. You can use the <a>DescribeApplication</a> operation to find the current application version.</p>
@@ -536,10 +536,10 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def add_application_reference_data_source(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId",
         reference_data_source: "capo_kinesis_analytics_v2.types.reference_data_source.ReferenceDataSource",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.add_application_reference_data_source_response.AddApplicationReferenceDataSourceResponse":
         """<p>Adds a reference data source to an existing SQL-based Kinesis Data Analytics application.</p> <p>Kinesis Data Analytics reads reference data (that is, an Amazon S3 object) and creates an in-application table within your application. In the request, you provide the source (S3 bucket name and object key name), name of the in-application table to create, and the necessary mapping information that describes how data in an Amazon S3 object maps to columns in the resulting in-application table.</p>
@@ -592,9 +592,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def add_application_vpc_configuration(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         vpc_configuration: "capo_kinesis_analytics_v2.types.vpc_configuration.VpcConfiguration",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         current_application_version_id: Optional[
             "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId"
@@ -657,10 +657,10 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def create_application(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         runtime_environment: "capo_kinesis_analytics_v2.types.runtime_environment.RuntimeEnvironment",
         service_execution_role: "capo_kinesis_analytics_v2.types.role_arn.RoleARN",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         application_description: Optional[
             "capo_kinesis_analytics_v2.types.application_description.ApplicationDescription"
@@ -744,9 +744,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def create_application_presigned_url(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         url_type: "capo_kinesis_analytics_v2.types.url_type.UrlType",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         session_expiration_duration_in_seconds: Optional[
             "capo_kinesis_analytics_v2.types.session_expiration_duration_in_seconds.SessionExpirationDurationInSeconds"
@@ -803,9 +803,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def create_application_snapshot(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_name.SnapshotName",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.create_application_snapshot_response.CreateApplicationSnapshotResponse":
         """<p>Creates a snapshot of the application's state data.</p>
@@ -858,9 +858,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def create_snapshot(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_v2_name.SnapshotV2Name",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         snapshot_description: Optional[
             "capo_kinesis_analytics_v2.types.snapshot_v2_description.SnapshotV2Description"
@@ -922,9 +922,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def delete_application(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         create_timestamp: "capo_kinesis_analytics_v2.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes the specified application. Managed Service for Apache Flink halts application execution and deletes the application.</p>
@@ -976,9 +976,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def delete_application_cloud_watch_logging_option(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         cloud_watch_logging_option_id: "capo_kinesis_analytics_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         current_application_version_id: Optional[
             "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId"
@@ -1043,10 +1043,10 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def delete_application_input_processing_configuration(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId",
         input_id: "capo_kinesis_analytics_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.delete_application_input_processing_configuration_response.DeleteApplicationInputProcessingConfigurationResponse":
         """<p>Deletes an <a>InputProcessingConfiguration</a> from an input.</p>
@@ -1100,10 +1100,10 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def delete_application_output(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId",
         output_id: "capo_kinesis_analytics_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.delete_application_output_response.DeleteApplicationOutputResponse":
         """<p>Deletes the output destination configuration from your SQL-based Kinesis Data Analytics application's configuration. Kinesis Data Analytics will no longer write data from the corresponding in-application stream to the external output destination.</p>
@@ -1156,10 +1156,10 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def delete_application_reference_data_source(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId",
         reference_id: "capo_kinesis_analytics_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.delete_application_reference_data_source_response.DeleteApplicationReferenceDataSourceResponse":
         """<p>Deletes a reference data source configuration from the specified SQL-based Kinesis Data Analytics application's configuration.</p> <p>If the application is running, Kinesis Data Analytics immediately removes the in-application table that you created using the <a>AddApplicationReferenceDataSource</a> operation. </p>
@@ -1212,10 +1212,10 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def delete_application_snapshot(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_name.SnapshotName",
         snapshot_creation_timestamp: "capo_kinesis_analytics_v2.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.delete_application_snapshot_response.DeleteApplicationSnapshotResponse":
         """<p>Deletes a snapshot of application state.</p>
@@ -1269,9 +1269,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def delete_application_vpc_configuration(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         vpc_configuration_id: "capo_kinesis_analytics_v2.types.id.Id",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         current_application_version_id: Optional[
             "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId"
@@ -1334,9 +1334,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def delete_snapshot(
         self,
+        *,
         snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_v2_name.SnapshotV2Name",
         snapshot_creation_timestamp: "capo_kinesis_analytics_v2.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.delete_snapshot_response.DeleteSnapshotResponse":
         """<p>Deletes an enhanced snapshot. Snapshots are not scoped to an application, so you can delete a snapshot independently of the application that it was created from.</p> <p>This operation is asynchronous. The response returns the snapshot ARN with the <code>DELETING</code> status. To track the progress of the operation, use <code>DescribeSnapshotOperation</code>.</p> <p>You can delete a snapshot in the <code>READY</code> or <code>FAILED</code> status. If a snapshot operation, such as an export, uses the snapshot, Managed Service for Apache Flink waits for that operation to finish before it deletes the snapshot. For a snapshot in any other status, <code>ResourceInUseException</code> is returned.</p>
@@ -1387,8 +1387,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def describe_application(
         self,
-        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         include_additional_details: Optional[
             "capo_kinesis_analytics_v2.types.boolean_object.BooleanObject"
@@ -1441,9 +1441,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def describe_application_operation(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         operation_id: "capo_kinesis_analytics_v2.types.operation_id.OperationId",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.describe_application_operation_response.DescribeApplicationOperationResponse":
         """<p>Provides a detailed description of a specified application operation. To see a list of all the operations of an application, invoke the <a>ListApplicationOperations</a> operation.</p> <note> <p>This operation is supported only for Managed Service for Apache Flink.</p> </note>
@@ -1488,9 +1488,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def describe_application_snapshot(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_name.SnapshotName",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.describe_application_snapshot_response.DescribeApplicationSnapshotResponse":
         """<p>Returns information about a snapshot of application state data.</p>
@@ -1539,9 +1539,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def describe_application_version(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         application_version_id: "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.describe_application_version_response.DescribeApplicationVersionResponse":
         """<p>Provides a detailed description of a specified version of the application. To see a list of all the versions of an application, invoke the <a>ListApplicationVersions</a> operation.</p> <note> <p>This operation is supported only for Managed Service for Apache Flink.</p> </note>
@@ -1590,8 +1590,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def describe_snapshot(
         self,
-        snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_v2_name.SnapshotV2Name",
         *,
+        snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_v2_name.SnapshotV2Name",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.describe_snapshot_response.DescribeSnapshotResponse":
         """<p>Returns information about an enhanced snapshot. To see a list of the snapshots in your account, use <code>ListSnapshots</code>.</p>
@@ -1638,9 +1638,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def describe_snapshot_operation(
         self,
+        *,
         snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_v2_name.SnapshotV2Name",
         snapshot_operation_id: "capo_kinesis_analytics_v2.types.snapshot_operation_id.SnapshotOperationId",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.describe_snapshot_operation_response.DescribeSnapshotOperationResponse":
         """<p>Provides a detailed description of a specified operation that was performed on an enhanced snapshot. To see a list of the operations of a snapshot, use <code>ListSnapshotOperations</code>.</p> <p>Snapshot operations are available for 90 days after they are created.</p>
@@ -1689,8 +1689,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def discover_input_schema(
         self,
-        service_execution_role: "capo_kinesis_analytics_v2.types.role_arn.RoleARN",
         *,
+        service_execution_role: "capo_kinesis_analytics_v2.types.role_arn.RoleARN",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         resource_arn: Optional[
             "capo_kinesis_analytics_v2.types.resource_arn.ResourceARN"
@@ -1766,9 +1766,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def export_snapshot(
         self,
+        *,
         snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_v2_name.SnapshotV2Name",
         export_destination_configuration: "capo_kinesis_analytics_v2.types.export_destination_configuration.ExportDestinationConfiguration",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.export_snapshot_response.ExportSnapshotResponse":
         """<p>Exports the data of an enhanced snapshot to an Amazon S3 location. Managed Service for Apache Flink assumes the IAM role that you specify in <code>ExportDestinationConfiguration</code> to write the snapshot data. The snapshot must be in the <code>READY</code> status.</p> <p>This operation is asynchronous. To track the progress of the export, use <code>DescribeSnapshotOperation</code>.</p> <p>A snapshot can have only one export in progress at a time. If an export of the snapshot is already in progress, <code>LimitExceededException</code> is returned.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/managed-flink/latest/java/snapshots-import-export.html">Import and export</a>.</p>
@@ -1820,9 +1820,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def import_snapshot(
         self,
+        *,
         snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_v2_name.SnapshotV2Name",
         import_source_configuration: "capo_kinesis_analytics_v2.types.import_source_configuration.ImportSourceConfiguration",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         destination_encryption_configuration: Optional[
             "capo_kinesis_analytics_v2.types.snapshot_encryption_configuration.SnapshotEncryptionConfiguration"
@@ -1898,8 +1898,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def list_application_operations(
         self,
-        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         limit: Optional[
             "capo_kinesis_analytics_v2.types.list_application_operations_input_limit.ListApplicationOperationsInputLimit"
@@ -1963,8 +1963,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def iter_list_application_operations(
         self,
-        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         limit: Optional[
             "capo_kinesis_analytics_v2.types.list_application_operations_input_limit.ListApplicationOperationsInputLimit"
@@ -1982,8 +1982,8 @@ class AsyncKinesisAnalyticsV2Client:
         _token = next_token
         while True:
             _response = await self.list_application_operations(
-                application_name=application_name,
                 config_overrides=config_overrides,
+                application_name=application_name,
                 limit=limit,
                 next_token=_token,
                 operation=operation,
@@ -2079,8 +2079,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def list_application_snapshots(
         self,
-        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         limit: Optional[
             "capo_kinesis_analytics_v2.types.list_snapshots_input_limit.ListSnapshotsInputLimit"
@@ -2138,8 +2138,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def iter_list_application_snapshots(
         self,
-        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         limit: Optional[
             "capo_kinesis_analytics_v2.types.list_snapshots_input_limit.ListSnapshotsInputLimit"
@@ -2151,8 +2151,8 @@ class AsyncKinesisAnalyticsV2Client:
         _token = next_token
         while True:
             _response = await self.list_application_snapshots(
-                application_name=application_name,
                 config_overrides=config_overrides,
+                application_name=application_name,
                 limit=limit,
                 next_token=_token,
             )
@@ -2166,8 +2166,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def list_application_versions(
         self,
-        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         limit: Optional[
             "capo_kinesis_analytics_v2.types.list_application_versions_input_limit.ListApplicationVersionsInputLimit"
@@ -2226,8 +2226,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def iter_list_application_versions(
         self,
-        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         limit: Optional[
             "capo_kinesis_analytics_v2.types.list_application_versions_input_limit.ListApplicationVersionsInputLimit"
@@ -2239,8 +2239,8 @@ class AsyncKinesisAnalyticsV2Client:
         _token = next_token
         while True:
             _response = await self.list_application_versions(
-                application_name=application_name,
                 config_overrides=config_overrides,
+                application_name=application_name,
                 limit=limit,
                 next_token=_token,
             )
@@ -2254,8 +2254,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def list_snapshot_operations(
         self,
-        snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_v2_name.SnapshotV2Name",
         *,
+        snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_v2_name.SnapshotV2Name",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         snapshot_operation: Optional[
             "capo_kinesis_analytics_v2.types.snapshot_operation.SnapshotOperation"
@@ -2325,8 +2325,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def iter_list_snapshot_operations(
         self,
-        snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_v2_name.SnapshotV2Name",
         *,
+        snapshot_name: "capo_kinesis_analytics_v2.types.snapshot_v2_name.SnapshotV2Name",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         snapshot_operation: Optional[
             "capo_kinesis_analytics_v2.types.snapshot_operation.SnapshotOperation"
@@ -2344,8 +2344,8 @@ class AsyncKinesisAnalyticsV2Client:
         _token = next_token
         while True:
             _response = await self.list_snapshot_operations(
-                snapshot_name=snapshot_name,
                 config_overrides=config_overrides,
+                snapshot_name=snapshot_name,
                 snapshot_operation=snapshot_operation,
                 snapshot_operation_status=snapshot_operation_status,
                 limit=limit,
@@ -2482,8 +2482,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_kinesis_analytics_v2.types.kinesis_analytics_arn.KinesisAnalyticsARN",
         *,
+        resource_arn: "capo_kinesis_analytics_v2.types.kinesis_analytics_arn.KinesisAnalyticsARN",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves the list of key-value tags assigned to the application. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html">Using Tagging</a>.</p>
@@ -2530,9 +2530,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def rollback_application(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.rollback_application_response.RollbackApplicationResponse":
         """<p>Reverts the application to the previous running version. You can roll back an application if you suspect it is stuck in a transient status or in the running status. </p> <p>You can roll back an application only if it is in the <code>UPDATING</code>, <code>AUTOSCALING</code>, or <code>RUNNING</code> statuses.</p> <p>When you rollback an application, it loads state data from the last successful snapshot. If the application has no snapshots, Managed Service for Apache Flink rejects the rollback request.</p>
@@ -2584,8 +2584,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def start_application(
         self,
-        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         run_configuration: Optional[
             "capo_kinesis_analytics_v2.types.run_configuration.RunConfiguration"
@@ -2641,8 +2641,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def stop_application(
         self,
-        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         force: Optional[
             "capo_kinesis_analytics_v2.types.boolean_object.BooleanObject"
@@ -2698,9 +2698,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_kinesis_analytics_v2.types.kinesis_analytics_arn.KinesisAnalyticsARN",
         tags: "capo_kinesis_analytics_v2.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.tag_resource_response.TagResourceResponse":
         """<p>Adds one or more key-value tags to a Managed Service for Apache Flink application. Note that the maximum number of application tags includes system tags. The maximum number of user-defined application tags is 50. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/how-tagging.html">Using Tagging</a>.</p>
@@ -2751,9 +2751,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_kinesis_analytics_v2.types.kinesis_analytics_arn.KinesisAnalyticsARN",
         tag_keys: "capo_kinesis_analytics_v2.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> (
         "capo_kinesis_analytics_v2.types.untag_resource_response.UntagResourceResponse"
@@ -2806,8 +2806,8 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def update_application(
         self,
-        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
         current_application_version_id: Optional[
             "capo_kinesis_analytics_v2.types.application_version_id.ApplicationVersionId"
@@ -2906,9 +2906,9 @@ class AsyncKinesisAnalyticsV2Client:
 
     async def update_application_maintenance_configuration(
         self,
+        *,
         application_name: "capo_kinesis_analytics_v2.types.application_name.ApplicationName",
         application_maintenance_configuration_update: "capo_kinesis_analytics_v2.types.application_maintenance_configuration_update.ApplicationMaintenanceConfigurationUpdate",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsV2ClientConfig] = None,
     ) -> "capo_kinesis_analytics_v2.types.update_application_maintenance_configuration_response.UpdateApplicationMaintenanceConfigurationResponse":
         """<p>Updates the maintenance configuration of the Managed Service for Apache Flink application. </p> <p>You can invoke this operation on an application that is in one of the two following states: <code>READY</code> or <code>RUNNING</code>. If you invoke it when the application is in a state other than these two states, it throws a <code>ResourceInUseException</code>. The service makes use of the updated configuration the next time it schedules maintenance for the application. If you invoke this operation after the service schedules maintenance, the service will apply the configuration update the next time it schedules maintenance for the application. This means that you might not see the maintenance configuration update applied to the maintenance process that follows a successful invocation of this operation, but to the following maintenance process instead.</p> <p>To see the current maintenance configuration of your application, invoke the <a>DescribeApplication</a> operation.</p> <p>For information about application maintenance, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/java/maintenance.html">Managed Service for Apache Flink for Apache Flink Maintenance</a>.</p> <note> <p>This operation is supported only for Managed Service for Apache Flink.</p> </note>

@@ -43,8 +43,8 @@ class RetrieveAndGenerateStreamResource:
     @contextmanager
     def retrieve_and_generate_stream(
         self,
-        input: "capo_bedrock_agent_runtime.types.retrieve_and_generate_input.RetrieveAndGenerateInput",
         *,
+        input: "capo_bedrock_agent_runtime.types.retrieve_and_generate_input.RetrieveAndGenerateInput",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         session_id: Optional[
             "capo_bedrock_agent_runtime.types.session_id.SessionId"
@@ -154,8 +154,8 @@ class AsyncRetrieveAndGenerateStreamResource:
     @asynccontextmanager
     async def retrieve_and_generate_stream(
         self,
-        input: "capo_bedrock_agent_runtime.types.retrieve_and_generate_input.RetrieveAndGenerateInput",
         *,
+        input: "capo_bedrock_agent_runtime.types.retrieve_and_generate_input.RetrieveAndGenerateInput",
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
         session_id: Optional[
             "capo_bedrock_agent_runtime.types.session_id.SessionId"

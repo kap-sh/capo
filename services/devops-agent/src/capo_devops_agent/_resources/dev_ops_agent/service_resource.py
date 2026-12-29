@@ -49,9 +49,9 @@ class ServiceResource:
 
     def create(
         self,
+        *,
         service: "capo_devops_agent.types.post_register_service_supported_service.PostRegisterServiceSupportedService",
         service_details: "capo_devops_agent.types.service_details.ServiceDetails",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         kms_key_arn: Optional["capo_devops_agent.types.kms_key_arn.KmsKeyArn"] = None,
         private_connection_name: Optional[
@@ -150,8 +150,8 @@ class ServiceResource:
 
     def read(
         self,
-        service_id: "capo_devops_agent.types.service_id.ServiceId",
         *,
+        service_id: "capo_devops_agent.types.service_id.ServiceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.get_service_output.GetServiceOutput":
         """<p>Retrieves given service by it's unique identifier</p>
@@ -211,8 +211,8 @@ class ServiceResource:
 
     def delete(
         self,
-        service_id: "capo_devops_agent.types.service_id.ServiceId",
         *,
+        service_id: "capo_devops_agent.types.service_id.ServiceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.deregister_service_output.DeregisterServiceOutput":
         """<p>Deregister a service</p>
@@ -338,9 +338,9 @@ class AsyncServiceResource:
 
     async def create(
         self,
+        *,
         service: "capo_devops_agent.types.post_register_service_supported_service.PostRegisterServiceSupportedService",
         service_details: "capo_devops_agent.types.service_details.ServiceDetails",
-        *,
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
         kms_key_arn: Optional["capo_devops_agent.types.kms_key_arn.KmsKeyArn"] = None,
         private_connection_name: Optional[
@@ -440,8 +440,8 @@ class AsyncServiceResource:
 
     async def read(
         self,
-        service_id: "capo_devops_agent.types.service_id.ServiceId",
         *,
+        service_id: "capo_devops_agent.types.service_id.ServiceId",
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.get_service_output.GetServiceOutput":
         """<p>Retrieves given service by it's unique identifier</p>
@@ -502,8 +502,8 @@ class AsyncServiceResource:
 
     async def delete(
         self,
-        service_id: "capo_devops_agent.types.service_id.ServiceId",
         *,
+        service_id: "capo_devops_agent.types.service_id.ServiceId",
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.deregister_service_output.DeregisterServiceOutput":
         """<p>Deregister a service</p>

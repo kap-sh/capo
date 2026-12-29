@@ -393,9 +393,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def associate_phone_numbers_with_voice_connector(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         e164_phone_numbers: "capo_chime_sdk_voice.types.e164_phone_number_list.E164PhoneNumberList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         force_associate: Optional[
             "capo_chime_sdk_voice.types.nullable_boolean.NullableBoolean"
@@ -479,9 +479,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def associate_phone_numbers_with_voice_connector_group(
         self,
+        *,
         voice_connector_group_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         e164_phone_numbers: "capo_chime_sdk_voice.types.e164_phone_number_list.E164PhoneNumberList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         force_associate: Optional[
             "capo_chime_sdk_voice.types.nullable_boolean.NullableBoolean"
@@ -564,8 +564,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def batch_delete_phone_number(
         self,
-        phone_number_ids: "capo_chime_sdk_voice.types.non_empty_string_list.NonEmptyStringList",
         *,
+        phone_number_ids: "capo_chime_sdk_voice.types.non_empty_string_list.NonEmptyStringList",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.batch_delete_phone_number_response.BatchDeletePhoneNumberResponse":
         """<p> Moves phone numbers into the <b>Deletion queue</b>. Phone numbers must be disassociated from any users or Amazon Chime SDK Voice Connectors before they can be deleted. </p> <p> Phone numbers remain in the <b>Deletion queue</b> for 7 days before they are deleted permanently. </p>
@@ -626,8 +626,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def batch_update_phone_number(
         self,
-        update_phone_number_request_items: "capo_chime_sdk_voice.types.update_phone_number_request_item_list.UpdatePhoneNumberRequestItemList",
         *,
+        update_phone_number_request_items: "capo_chime_sdk_voice.types.update_phone_number_request_item_list.UpdatePhoneNumberRequestItemList",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.batch_update_phone_number_response.BatchUpdatePhoneNumberResponse":
         """<p>Updates phone number product types, calling names, or phone number names. You can update one attribute at a time for each <code>UpdatePhoneNumberRequestItem</code>. For example, you can update the product type, the calling name, or phone name. </p> <note> <p>You cannot have a duplicate <code>phoneNumberId</code> in a request.</p> </note>
@@ -701,9 +701,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def create_phone_number_order(
         self,
+        *,
         product_type: "capo_chime_sdk_voice.types.phone_number_product_type.PhoneNumberProductType",
         e164_phone_numbers: "capo_chime_sdk_voice.types.e164_phone_number_list.E164PhoneNumberList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         name: Optional[
             "capo_chime_sdk_voice.types.phone_number_name.PhoneNumberName"
@@ -786,10 +786,10 @@ class AsyncChimeSDKVoiceClient:
 
     async def create_proxy_session(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         participant_phone_numbers: "capo_chime_sdk_voice.types.participant_phone_number_list.ParticipantPhoneNumberList",
         capabilities: "capo_chime_sdk_voice.types.capability_list.CapabilityList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         name: Optional[
             "capo_chime_sdk_voice.types.proxy_session_name_string.ProxySessionNameString"
@@ -897,10 +897,10 @@ class AsyncChimeSDKVoiceClient:
 
     async def create_sip_media_application(
         self,
+        *,
         aws_region: "capo_chime_sdk_voice.types.string.String",
         name: "capo_chime_sdk_voice.types.sip_media_application_name.SipMediaApplicationName",
         endpoints: "capo_chime_sdk_voice.types.sip_media_application_endpoint_list.SipMediaApplicationEndpointList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         tags: Optional["capo_chime_sdk_voice.types.tag_list.TagList"] = None,
     ) -> "capo_chime_sdk_voice.types.create_sip_media_application_response.CreateSipMediaApplicationResponse":
@@ -984,10 +984,10 @@ class AsyncChimeSDKVoiceClient:
 
     async def create_sip_media_application_call(
         self,
+        *,
         from_phone_number: "capo_chime_sdk_voice.types.e164_phone_number.E164PhoneNumber",
         to_phone_number: "capo_chime_sdk_voice.types.e164_phone_number.E164PhoneNumber",
         sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         sip_headers: Optional[
             "capo_chime_sdk_voice.types.sip_headers_map.SipHeadersMap"
@@ -1067,11 +1067,11 @@ class AsyncChimeSDKVoiceClient:
 
     async def create_sip_rule(
         self,
+        *,
         name: "capo_chime_sdk_voice.types.sip_rule_name.SipRuleName",
         trigger_type: "capo_chime_sdk_voice.types.sip_rule_trigger_type.SipRuleTriggerType",
         trigger_value: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         target_applications: "capo_chime_sdk_voice.types.sip_rule_target_application_list.SipRuleTargetApplicationList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         disabled: Optional[
             "capo_chime_sdk_voice.types.nullable_boolean.NullableBoolean"
@@ -1136,9 +1136,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def create_voice_connector(
         self,
+        *,
         name: "capo_chime_sdk_voice.types.voice_connector_name.VoiceConnectorName",
         require_encryption: "capo_chime_sdk_voice.types.boolean.Boolean",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         aws_region: Optional[
             "capo_chime_sdk_voice.types.voice_connector_aws_region.VoiceConnectorAwsRegion"
@@ -1224,8 +1224,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def create_voice_connector_group(
         self,
-        name: "capo_chime_sdk_voice.types.voice_connector_group_name.VoiceConnectorGroupName",
         *,
+        name: "capo_chime_sdk_voice.types.voice_connector_group_name.VoiceConnectorGroupName",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         voice_connector_items: Optional[
             "capo_chime_sdk_voice.types.voice_connector_item_list.VoiceConnectorItemList"
@@ -1289,8 +1289,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def create_voice_profile(
         self,
-        speaker_search_task_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         *,
+        speaker_search_task_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.create_voice_profile_response.CreateVoiceProfileResponse":
         """<p>Creates a voice profile, which consists of an enrolled user and their latest voice print.</p> <important> <p>Before creating any voice profiles, you must provide all notices and obtain all consents from the speaker as required under applicable privacy and biometrics laws, and as required under the <a href="https://aws.amazon.com/service-terms/">AWS service terms</a> for the Amazon Chime SDK.</p> </important> <p>For more information about voice profiles and voice analytics, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/dg/pstn-voice-analytics.html">Using Amazon Chime SDK Voice Analytics</a> in the <i>Amazon Chime SDK Developer Guide</i>.</p>
@@ -1355,9 +1355,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def create_voice_profile_domain(
         self,
+        *,
         name: "capo_chime_sdk_voice.types.voice_profile_domain_name.VoiceProfileDomainName",
         server_side_encryption_configuration: "capo_chime_sdk_voice.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         description: Optional[
             "capo_chime_sdk_voice.types.voice_profile_domain_description.VoiceProfileDomainDescription"
@@ -1451,8 +1451,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_phone_number(
         self,
-        phone_number_id: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         *,
+        phone_number_id: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Moves the specified phone number into the <b>Deletion queue</b>. A phone number must be disassociated from any users or Amazon Chime SDK Voice Connectors before it can be deleted.</p> <p>Deleted phone numbers remain in the <b>Deletion queue</b> queue for 7 days before they are deleted permanently.</p>
@@ -1513,9 +1513,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_proxy_session(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         proxy_session_id: "capo_chime_sdk_voice.types.non_empty_string128.NonEmptyString128",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified proxy session from the specified Amazon Chime SDK Voice Connector.</p> <important> <p>End of support notice: On April 7, 2026, AWS will end support for Amazon Chime SDK proxy sessions.</p> </important>
@@ -1566,8 +1566,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_sip_media_application(
         self,
-        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         *,
+        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes a SIP media application.</p>
@@ -1617,8 +1617,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_sip_rule(
         self,
-        sip_rule_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         *,
+        sip_rule_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes a SIP rule.</p>
@@ -1668,8 +1668,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_voice_connector(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes an Amazon Chime SDK Voice Connector. Any phone numbers associated with the Amazon Chime SDK Voice Connector must be disassociated from it before it can be deleted.</p>
@@ -1719,8 +1719,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_voice_connector_emergency_calling_configuration(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the emergency calling details from the specified Amazon Chime SDK Voice Connector.</p>
@@ -1771,8 +1771,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_voice_connector_external_systems_configuration(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the external systems configuration for a Voice Connector.</p>
@@ -1823,8 +1823,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_voice_connector_group(
         self,
-        voice_connector_group_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         *,
+        voice_connector_group_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes an Amazon Chime SDK Voice Connector group. Any <code>VoiceConnectorItems</code> and phone numbers associated with the group must be removed before it can be deleted.</p>
@@ -1874,8 +1874,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_voice_connector_origination(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the origination settings for the specified Amazon Chime SDK Voice Connector. </p> <note> <p>If emergency calling is configured for the Voice Connector, it must be deleted prior to deleting the origination settings.</p> </note>
@@ -1925,8 +1925,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_voice_connector_proxy(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the proxy configuration from the specified Amazon Chime SDK Voice Connector.</p> <important> <p>End of support notice: On April 7, 2026, AWS will end support for Amazon Chime SDK proxy sessions.</p> </important>
@@ -1975,8 +1975,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_voice_connector_streaming_configuration(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes a Voice Connector's streaming configuration.</p>
@@ -2027,8 +2027,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_voice_connector_termination(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the termination settings for the specified Amazon Chime SDK Voice Connector.</p> <note> <p>If emergency calling is configured for the Voice Connector, it must be deleted prior to deleting the termination settings.</p> </note>
@@ -2078,9 +2078,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_voice_connector_termination_credentials(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         usernames: "capo_chime_sdk_voice.types.sensitive_string_list.SensitiveStringList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified SIP credentials used by your equipment to authenticate during call termination.</p>
@@ -2144,8 +2144,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_voice_profile(
         self,
-        voice_profile_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         *,
+        voice_profile_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes a voice profile, including its voice print and enrollment data. WARNING: This action is not reversible.</p>
@@ -2196,8 +2196,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def delete_voice_profile_domain(
         self,
-        voice_profile_domain_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         *,
+        voice_profile_domain_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Deletes all voice profiles in the domain. WARNING: This action is not reversible.</p>
@@ -2248,9 +2248,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def disassociate_phone_numbers_from_voice_connector(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         e164_phone_numbers: "capo_chime_sdk_voice.types.e164_phone_number_list.E164PhoneNumberList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_response.DisassociatePhoneNumbersFromVoiceConnectorResponse":
         """<p>Disassociates the specified phone numbers from the specified Amazon Chime SDK Voice Connector.</p>
@@ -2327,9 +2327,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def disassociate_phone_numbers_from_voice_connector_group(
         self,
+        *,
         voice_connector_group_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         e164_phone_numbers: "capo_chime_sdk_voice.types.e164_phone_number_list.E164PhoneNumberList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.disassociate_phone_numbers_from_voice_connector_group_response.DisassociatePhoneNumbersFromVoiceConnectorGroupResponse":
         """<p>Disassociates the specified phone numbers from the specified Amazon Chime SDK Voice Connector group.</p>
@@ -2447,8 +2447,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_phone_number(
         self,
-        phone_number_id: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         *,
+        phone_number_id: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_phone_number_response.GetPhoneNumberResponse":
         """<p>Retrieves details for the specified phone number ID, such as associations, capabilities, and product type.</p>
@@ -2524,8 +2524,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_phone_number_order(
         self,
-        phone_number_order_id: "capo_chime_sdk_voice.types.guid_string.GuidString",
         *,
+        phone_number_order_id: "capo_chime_sdk_voice.types.guid_string.GuidString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_phone_number_order_response.GetPhoneNumberOrderResponse":
         """<p>Retrieves details for the specified phone number order, such as the order creation timestamp, phone numbers in E.164 format, product type, and order status.</p>
@@ -2638,9 +2638,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_proxy_session(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         proxy_session_id: "capo_chime_sdk_voice.types.non_empty_string128.NonEmptyString128",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> (
         "capo_chime_sdk_voice.types.get_proxy_session_response.GetProxySessionResponse"
@@ -2707,8 +2707,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_sip_media_application(
         self,
-        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         *,
+        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_sip_media_application_response.GetSipMediaApplicationResponse":
         """<p>Retrieves the information for a SIP media application, including name, AWS Region, and endpoints.</p>
@@ -2769,8 +2769,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_sip_media_application_alexa_skill_configuration(
         self,
-        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         *,
+        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_sip_media_application_alexa_skill_configuration_response.GetSipMediaApplicationAlexaSkillConfigurationResponse":
         """<p>Gets the Alexa Skill configuration for the SIP media application.</p> <important> <p>Due to changes made by the Amazon Alexa service, this API is no longer available for use. For more information, refer to the <a href="https://developer.amazon.com/en-US/alexa/alexasmartproperties">Alexa Smart Properties</a> page.</p> </important>
@@ -2835,8 +2835,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_sip_media_application_logging_configuration(
         self,
-        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         *,
+        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_sip_media_application_logging_configuration_response.GetSipMediaApplicationLoggingConfigurationResponse":
         """<p>Retrieves the logging configuration for the specified SIP media application.</p>
@@ -2888,8 +2888,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_sip_rule(
         self,
-        sip_rule_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         *,
+        sip_rule_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_sip_rule_response.GetSipRuleResponse":
         """<p>Retrieves the details of a SIP rule, such as the rule ID, name, triggers, and target endpoints.</p>
@@ -2940,9 +2940,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_speaker_search_task(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         speaker_search_task_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_speaker_search_task_response.GetSpeakerSearchTaskResponse":
         """<p>Retrieves the details of the specified speaker search task.</p>
@@ -2997,8 +2997,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_connector(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_voice_connector_response.GetVoiceConnectorResponse":
         """<p>Retrieves details for the specified Amazon Chime SDK Voice Connector, such as timestamps,name, outbound host, and encryption requirements.</p>
@@ -3049,8 +3049,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_connector_emergency_calling_configuration(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_voice_connector_emergency_calling_configuration_response.GetVoiceConnectorEmergencyCallingConfigurationResponse":
         """<p>Retrieves the emergency calling configuration details for the specified Voice Connector.</p>
@@ -3114,8 +3114,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_connector_external_systems_configuration(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_voice_connector_external_systems_configuration_response.GetVoiceConnectorExternalSystemsConfigurationResponse":
         """<p>Gets information about an external systems configuration for a Voice Connector.</p>
@@ -3167,8 +3167,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_connector_group(
         self,
-        voice_connector_group_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         *,
+        voice_connector_group_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_voice_connector_group_response.GetVoiceConnectorGroupResponse":
         """<p>Retrieves details for the specified Amazon Chime SDK Voice Connector group, such as timestamps,name, and associated <code>VoiceConnectorItems</code>.</p>
@@ -3219,8 +3219,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_connector_logging_configuration(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_voice_connector_logging_configuration_response.GetVoiceConnectorLoggingConfigurationResponse":
         """<p>Retrieves the logging configuration settings for the specified Voice Connector. Shows whether SIP message logs are enabled for sending to Amazon CloudWatch Logs.</p>
@@ -3271,8 +3271,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_connector_origination(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_voice_connector_origination_response.GetVoiceConnectorOriginationResponse":
         """<p>Retrieves the origination settings for the specified Voice Connector.</p>
@@ -3323,8 +3323,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_connector_proxy(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_voice_connector_proxy_response.GetVoiceConnectorProxyResponse":
         """<p>Retrieves the proxy configuration details for the specified Amazon Chime SDK Voice Connector.</p> <important> <p>End of support notice: On April 7, 2026, AWS will end support for Amazon Chime SDK proxy sessions.</p> </important>
@@ -3385,8 +3385,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_connector_streaming_configuration(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_voice_connector_streaming_configuration_response.GetVoiceConnectorStreamingConfigurationResponse":
         """<p>Retrieves the streaming configuration details for the specified Amazon Chime SDK Voice Connector. Shows whether media streaming is enabled for sending to Amazon Kinesis. It also shows the retention period, in hours, for the Amazon Kinesis data.</p>
@@ -3449,8 +3449,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_connector_termination(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_voice_connector_termination_response.GetVoiceConnectorTerminationResponse":
         """<p>Retrieves the termination setting details for the specified Voice Connector.</p>
@@ -3513,8 +3513,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_connector_termination_health(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_voice_connector_termination_health_response.GetVoiceConnectorTerminationHealthResponse":
         """<p>Retrieves information about the last time a <code>SIP OPTIONS</code> ping was received from your SIP infrastructure for the specified Amazon Chime SDK Voice Connector.</p>
@@ -3565,8 +3565,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_profile(
         self,
-        voice_profile_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         *,
+        voice_profile_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> (
         "capo_chime_sdk_voice.types.get_voice_profile_response.GetVoiceProfileResponse"
@@ -3632,8 +3632,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_profile_domain(
         self,
-        voice_profile_domain_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         *,
+        voice_profile_domain_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_voice_profile_domain_response.GetVoiceProfileDomainResponse":
         """<p>Retrieves the details of the specified voice profile domain.</p>
@@ -3695,10 +3695,10 @@ class AsyncChimeSDKVoiceClient:
 
     async def get_voice_tone_analysis_task(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         voice_tone_analysis_task_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         is_caller: "capo_chime_sdk_voice.types.boolean.Boolean",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.get_voice_tone_analysis_task_response.GetVoiceToneAnalysisTaskResponse":
         """<p>Retrieves the details of a voice tone analysis task.</p>
@@ -4006,8 +4006,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def list_proxy_sessions(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         status: Optional[
             "capo_chime_sdk_voice.types.proxy_session_status.ProxySessionStatus"
@@ -4084,8 +4084,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def iter_list_proxy_sessions(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         status: Optional[
             "capo_chime_sdk_voice.types.proxy_session_status.ProxySessionStatus"
@@ -4098,8 +4098,8 @@ class AsyncChimeSDKVoiceClient:
         _token = next_token
         while True:
             _response = await self.list_proxy_sessions(
-                voice_connector_id=voice_connector_id,
                 config_overrides=config_overrides,
+                voice_connector_id=voice_connector_id,
                 status=status,
                 next_token=_token,
                 max_results=max_results,
@@ -4295,8 +4295,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def list_supported_phone_number_countries(
         self,
-        product_type: "capo_chime_sdk_voice.types.phone_number_product_type.PhoneNumberProductType",
         *,
+        product_type: "capo_chime_sdk_voice.types.phone_number_product_type.PhoneNumberProductType",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.list_supported_phone_number_countries_response.ListSupportedPhoneNumberCountriesResponse":
         """<p>Lists the countries that you can order phone numbers from.</p>
@@ -4347,8 +4347,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_chime_sdk_voice.types.arn.Arn",
         *,
+        resource_arn: "capo_chime_sdk_voice.types.arn.Arn",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of the tags in a given resource.</p>
@@ -4571,8 +4571,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def list_voice_connector_termination_credentials(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.list_voice_connector_termination_credentials_response.ListVoiceConnectorTerminationCredentialsResponse":
         """<p>Lists the SIP credentials for the specified Amazon Chime SDK Voice Connector.</p>
@@ -4721,8 +4721,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def list_voice_profiles(
         self,
-        voice_profile_domain_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         *,
+        voice_profile_domain_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         next_token: Optional["capo_chime_sdk_voice.types.string.String"] = None,
         max_results: Optional["capo_chime_sdk_voice.types.result_max.ResultMax"] = None,
@@ -4791,8 +4791,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def iter_list_voice_profiles(
         self,
-        voice_profile_domain_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         *,
+        voice_profile_domain_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         next_token: Optional["capo_chime_sdk_voice.types.string.String"] = None,
         max_results: Optional["capo_chime_sdk_voice.types.result_max.ResultMax"] = None,
@@ -4800,8 +4800,8 @@ class AsyncChimeSDKVoiceClient:
         _token = next_token
         while True:
             _response = await self.list_voice_profiles(
-                voice_profile_domain_id=voice_profile_domain_id,
                 config_overrides=config_overrides,
+                voice_profile_domain_id=voice_profile_domain_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4813,8 +4813,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def put_sip_media_application_alexa_skill_configuration(
         self,
-        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         *,
+        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         sip_media_application_alexa_skill_configuration: Optional[
             "capo_chime_sdk_voice.types.sip_media_application_alexa_skill_configuration.SipMediaApplicationAlexaSkillConfiguration"
@@ -4897,8 +4897,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def put_sip_media_application_logging_configuration(
         self,
-        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         *,
+        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         sip_media_application_logging_configuration: Optional[
             "capo_chime_sdk_voice.types.sip_media_application_logging_configuration.SipMediaApplicationLoggingConfiguration"
@@ -4958,9 +4958,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def put_voice_connector_emergency_calling_configuration(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         emergency_calling_configuration: "capo_chime_sdk_voice.types.emergency_calling_configuration.EmergencyCallingConfiguration",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.put_voice_connector_emergency_calling_configuration_response.PutVoiceConnectorEmergencyCallingConfigurationResponse":
         """<p>Updates a Voice Connector's emergency calling configuration.</p>
@@ -5037,8 +5037,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def put_voice_connector_external_systems_configuration(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         session_border_controller_types: Optional[
             "capo_chime_sdk_voice.types.session_border_controller_type_list.SessionBorderControllerTypeList"
@@ -5103,9 +5103,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def put_voice_connector_logging_configuration(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         logging_configuration: "capo_chime_sdk_voice.types.logging_configuration.LoggingConfiguration",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.put_voice_connector_logging_configuration_response.PutVoiceConnectorLoggingConfigurationResponse":
         """<p>Updates a Voice Connector's logging configuration.</p>
@@ -5159,9 +5159,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def put_voice_connector_origination(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         origination: "capo_chime_sdk_voice.types.origination.Origination",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.put_voice_connector_origination_response.PutVoiceConnectorOriginationResponse":
         """<p>Updates a Voice Connector's origination settings.</p>
@@ -5216,10 +5216,10 @@ class AsyncChimeSDKVoiceClient:
 
     async def put_voice_connector_proxy(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         default_session_expiry_minutes: "capo_chime_sdk_voice.types.integer.Integer",
         phone_number_pool_countries: "capo_chime_sdk_voice.types.country_list.CountryList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         fall_back_phone_number: Optional[
             "capo_chime_sdk_voice.types.e164_phone_number.E164PhoneNumber"
@@ -5308,9 +5308,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def put_voice_connector_streaming_configuration(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         streaming_configuration: "capo_chime_sdk_voice.types.streaming_configuration.StreamingConfiguration",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.put_voice_connector_streaming_configuration_response.PutVoiceConnectorStreamingConfigurationResponse":
         """<p>Updates a Voice Connector's streaming configuration settings.</p>
@@ -5387,9 +5387,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def put_voice_connector_termination(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         termination: "capo_chime_sdk_voice.types.termination.Termination",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.put_voice_connector_termination_response.PutVoiceConnectorTerminationResponse":
         """<p>Updates a Voice Connector's termination settings.</p>
@@ -5467,8 +5467,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def put_voice_connector_termination_credentials(
         self,
-        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         *,
+        voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         credentials: Optional[
             "capo_chime_sdk_voice.types.credential_list.CredentialList"
@@ -5536,8 +5536,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def restore_phone_number(
         self,
-        phone_number_id: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         *,
+        phone_number_id: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.restore_phone_number_response.RestorePhoneNumberResponse":
         """<p>Restores a deleted phone number.</p>
@@ -5752,10 +5752,10 @@ class AsyncChimeSDKVoiceClient:
 
     async def start_speaker_search_task(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         transaction_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         voice_profile_domain_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         client_request_token: Optional[
             "capo_chime_sdk_voice.types.client_request_id.ClientRequestId"
@@ -5827,10 +5827,10 @@ class AsyncChimeSDKVoiceClient:
 
     async def start_voice_tone_analysis_task(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         transaction_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         language_code: "capo_chime_sdk_voice.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         client_request_token: Optional[
             "capo_chime_sdk_voice.types.client_request_id.ClientRequestId"
@@ -5896,9 +5896,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def stop_speaker_search_task(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         speaker_search_task_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Stops a speaker search task.</p>
@@ -5952,9 +5952,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def stop_voice_tone_analysis_task(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         voice_tone_analysis_task_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Stops a voice tone analysis task.</p>
@@ -6008,9 +6008,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_chime_sdk_voice.types.arn.Arn",
         tags: "capo_chime_sdk_voice.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Adds a tag to the specified resource.</p>
@@ -6071,9 +6071,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_chime_sdk_voice.types.arn.Arn",
         tag_keys: "capo_chime_sdk_voice.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Removes tags from a resource.</p>
@@ -6133,8 +6133,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def update_global_settings(
         self,
-        voice_connector: "capo_chime_sdk_voice.types.voice_connector_settings.VoiceConnectorSettings",
         *,
+        voice_connector: "capo_chime_sdk_voice.types.voice_connector_settings.VoiceConnectorSettings",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Updates global settings for the Amazon Chime SDK Voice Connectors in an AWS account.</p>
@@ -6182,8 +6182,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def update_phone_number(
         self,
-        phone_number_id: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         *,
+        phone_number_id: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         product_type: Optional[
             "capo_chime_sdk_voice.types.phone_number_product_type.PhoneNumberProductType"
@@ -6278,8 +6278,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def update_phone_number_settings(
         self,
-        calling_name: "capo_chime_sdk_voice.types.calling_name.CallingName",
         *,
+        calling_name: "capo_chime_sdk_voice.types.calling_name.CallingName",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> None:
         """<p>Updates the phone number settings for the administrator's AWS account, such as the default outbound calling name. You can update the default outbound calling name once every seven days. Outbound calling names can take up to 72 hours to update.</p>
@@ -6337,10 +6337,10 @@ class AsyncChimeSDKVoiceClient:
 
     async def update_proxy_session(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         proxy_session_id: "capo_chime_sdk_voice.types.non_empty_string128.NonEmptyString128",
         capabilities: "capo_chime_sdk_voice.types.capability_list.CapabilityList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         expiry_minutes: Optional[
             "capo_chime_sdk_voice.types.positive_integer.PositiveInteger"
@@ -6411,8 +6411,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def update_sip_media_application(
         self,
-        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         *,
+        sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         name: Optional[
             "capo_chime_sdk_voice.types.sip_media_application_name.SipMediaApplicationName"
@@ -6499,10 +6499,10 @@ class AsyncChimeSDKVoiceClient:
 
     async def update_sip_media_application_call(
         self,
+        *,
         sip_media_application_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         transaction_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         arguments: "capo_chime_sdk_voice.types.sma_update_call_arguments_map.SMAUpdateCallArgumentsMap",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.update_sip_media_application_call_response.UpdateSipMediaApplicationCallResponse":
         """<p>Invokes the AWS Lambda function associated with the SIP media application and transaction ID in an update request. The Lambda function can then return a new set of actions.</p>
@@ -6570,9 +6570,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def update_sip_rule(
         self,
+        *,
         sip_rule_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         name: "capo_chime_sdk_voice.types.sip_rule_name.SipRuleName",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         disabled: Optional[
             "capo_chime_sdk_voice.types.nullable_boolean.NullableBoolean"
@@ -6639,10 +6639,10 @@ class AsyncChimeSDKVoiceClient:
 
     async def update_voice_connector(
         self,
+        *,
         voice_connector_id: "capo_chime_sdk_voice.types.voice_connector_id.VoiceConnectorId",
         name: "capo_chime_sdk_voice.types.voice_connector_name.VoiceConnectorName",
         require_encryption: "capo_chime_sdk_voice.types.boolean.Boolean",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.update_voice_connector_response.UpdateVoiceConnectorResponse":
         """<p>Updates the details for the specified Amazon Chime SDK Voice Connector.</p>
@@ -6698,10 +6698,10 @@ class AsyncChimeSDKVoiceClient:
 
     async def update_voice_connector_group(
         self,
+        *,
         voice_connector_group_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         name: "capo_chime_sdk_voice.types.voice_connector_group_name.VoiceConnectorGroupName",
         voice_connector_items: "capo_chime_sdk_voice.types.voice_connector_item_list.VoiceConnectorItemList",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         call_distribution_type: Optional[
             "capo_chime_sdk_voice.types.call_distribution_type.CallDistributionType"
@@ -6762,9 +6762,9 @@ class AsyncChimeSDKVoiceClient:
 
     async def update_voice_profile(
         self,
+        *,
         voice_profile_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         speaker_search_task_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.update_voice_profile_response.UpdateVoiceProfileResponse":
         """<p>Updates the specified voice profile’s voice print and refreshes its expiration timestamp.</p> <important> <p>As a condition of using this feature, you acknowledge that the collection, use, storage, and retention of your caller’s biometric identifiers and biometric information (“biometric data”) in the form of a digital voiceprint requires the caller’s informed consent via a written release. Such consent is required under various state laws, including biometrics laws in Illinois, Texas, Washington and other state privacy laws.</p> <p>You must provide a written release to each caller through a process that clearly reflects each caller’s informed consent before using Amazon Chime SDK Voice Insights service, as required under the terms of your agreement with AWS governing your use of the service.</p> </important>
@@ -6830,8 +6830,8 @@ class AsyncChimeSDKVoiceClient:
 
     async def update_voice_profile_domain(
         self,
-        voice_profile_domain_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         *,
+        voice_profile_domain_id: "capo_chime_sdk_voice.types.non_empty_string256.NonEmptyString256",
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
         name: Optional[
             "capo_chime_sdk_voice.types.voice_profile_domain_name.VoiceProfileDomainName"
@@ -6905,6 +6905,7 @@ class AsyncChimeSDKVoiceClient:
 
     async def validate_e911_address(
         self,
+        *,
         aws_account_id: "capo_chime_sdk_voice.types.non_empty_string.NonEmptyString",
         street_number: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         street_info: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
@@ -6912,7 +6913,6 @@ class AsyncChimeSDKVoiceClient:
         state: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         country: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         postal_code: "capo_chime_sdk_voice.types.sensitive_non_empty_string.SensitiveNonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeSDKVoiceClientConfig] = None,
     ) -> "capo_chime_sdk_voice.types.validate_e911_address_response.ValidateE911AddressResponse":
         """<p>Validates an address to be used for 911 calls made with Amazon Chime SDK Voice Connectors. You can use validated addresses in a Presence Information Data Format Location Object file that you include in SIP requests. That helps ensure that addresses are routed to the appropriate Public Safety Answering Point.</p>

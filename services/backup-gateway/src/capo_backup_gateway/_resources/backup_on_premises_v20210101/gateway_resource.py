@@ -65,10 +65,10 @@ class GatewayResource:
 
     def create(
         self,
+        *,
         activation_key: "capo_backup_gateway.types.activation_key.ActivationKey",
         gateway_display_name: "capo_backup_gateway.types.name.Name",
         gateway_type: "capo_backup_gateway.types.gateway_type.GatewayType",
-        *,
         config_overrides: Optional[BackupGatewayClientConfig] = None,
         tags: Optional["capo_backup_gateway.types.tags.Tags"] = None,
     ) -> "capo_backup_gateway.types.create_gateway_output.CreateGatewayOutput":
@@ -133,8 +133,8 @@ class GatewayResource:
 
     def read(
         self,
-        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         config_overrides: Optional[BackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.get_gateway_output.GetGatewayOutput":
         """<p>By providing the ARN (Amazon Resource Name), this API returns the gateway.</p>
@@ -192,8 +192,8 @@ class GatewayResource:
 
     def update(
         self,
-        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         config_overrides: Optional[BackupGatewayClientConfig] = None,
         gateway_display_name: Optional["capo_backup_gateway.types.name.Name"] = None,
     ) -> "capo_backup_gateway.types.update_gateway_information_output.UpdateGatewayInformationOutput":
@@ -256,8 +256,8 @@ class GatewayResource:
 
     def delete(
         self,
-        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         config_overrides: Optional[BackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.delete_gateway_output.DeleteGatewayOutput":
         """<p>Deletes a backup gateway.</p>
@@ -379,9 +379,9 @@ class GatewayResource:
 
     def associate_gateway_to_server(
         self,
+        *,
         gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         server_arn: "capo_backup_gateway.types.server_arn.ServerArn",
-        *,
         config_overrides: Optional[BackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.associate_gateway_to_server_output.AssociateGatewayToServerOutput":
         """<p>Associates a backup gateway with your server. After you complete the association process, you can back up and restore your VMs through the gateway.</p>
@@ -441,8 +441,8 @@ class GatewayResource:
 
     def disassociate_gateway_from_server(
         self,
-        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         config_overrides: Optional[BackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.disassociate_gateway_from_server_output.DisassociateGatewayFromServerOutput":
         """<p>Disassociates a backup gateway from the specified server. After the disassociation process finishes, the gateway can no longer access the virtual machines on the server.</p>
@@ -501,10 +501,10 @@ class GatewayResource:
 
     def put_maintenance_start_time(
         self,
+        *,
         gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         hour_of_day: "capo_backup_gateway.types.hour_of_day.HourOfDay",
         minute_of_hour: "capo_backup_gateway.types.minute_of_hour.MinuteOfHour",
-        *,
         config_overrides: Optional[BackupGatewayClientConfig] = None,
         day_of_week: Optional["capo_backup_gateway.types.day_of_week.DayOfWeek"] = None,
         day_of_month: Optional[
@@ -577,9 +577,9 @@ class GatewayResource:
 
     def test_hypervisor_configuration(
         self,
+        *,
         gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         host: "capo_backup_gateway.types.host.Host",
-        *,
         config_overrides: Optional[BackupGatewayClientConfig] = None,
         username: Optional["capo_backup_gateway.types.username.Username"] = None,
         password: Optional["capo_backup_gateway.types.password.Password"] = None,
@@ -658,8 +658,8 @@ class GatewayResource:
 
     def update_gateway_software_now(
         self,
-        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         config_overrides: Optional[BackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.update_gateway_software_now_output.UpdateGatewaySoftwareNowOutput":
         """<p>Updates the gateway virtual machine (VM) software. The request immediately triggers the software update.</p> <note> <p>When you make this request, you get a <code>200 OK</code> success response immediately. However, it might take some time for the update to complete.</p> </note>
@@ -722,10 +722,10 @@ class AsyncGatewayResource:
 
     async def create(
         self,
+        *,
         activation_key: "capo_backup_gateway.types.activation_key.ActivationKey",
         gateway_display_name: "capo_backup_gateway.types.name.Name",
         gateway_type: "capo_backup_gateway.types.gateway_type.GatewayType",
-        *,
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
         tags: Optional["capo_backup_gateway.types.tags.Tags"] = None,
     ) -> "capo_backup_gateway.types.create_gateway_output.CreateGatewayOutput":
@@ -792,8 +792,8 @@ class AsyncGatewayResource:
 
     async def read(
         self,
-        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.get_gateway_output.GetGatewayOutput":
         """<p>By providing the ARN (Amazon Resource Name), this API returns the gateway.</p>
@@ -853,8 +853,8 @@ class AsyncGatewayResource:
 
     async def update(
         self,
-        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
         gateway_display_name: Optional["capo_backup_gateway.types.name.Name"] = None,
     ) -> "capo_backup_gateway.types.update_gateway_information_output.UpdateGatewayInformationOutput":
@@ -919,8 +919,8 @@ class AsyncGatewayResource:
 
     async def delete(
         self,
-        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.delete_gateway_output.DeleteGatewayOutput":
         """<p>Deletes a backup gateway.</p>
@@ -1046,9 +1046,9 @@ class AsyncGatewayResource:
 
     async def associate_gateway_to_server(
         self,
+        *,
         gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         server_arn: "capo_backup_gateway.types.server_arn.ServerArn",
-        *,
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.associate_gateway_to_server_output.AssociateGatewayToServerOutput":
         """<p>Associates a backup gateway with your server. After you complete the association process, you can back up and restore your VMs through the gateway.</p>
@@ -1110,8 +1110,8 @@ class AsyncGatewayResource:
 
     async def disassociate_gateway_from_server(
         self,
-        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.disassociate_gateway_from_server_output.DisassociateGatewayFromServerOutput":
         """<p>Disassociates a backup gateway from the specified server. After the disassociation process finishes, the gateway can no longer access the virtual machines on the server.</p>
@@ -1172,10 +1172,10 @@ class AsyncGatewayResource:
 
     async def put_maintenance_start_time(
         self,
+        *,
         gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         hour_of_day: "capo_backup_gateway.types.hour_of_day.HourOfDay",
         minute_of_hour: "capo_backup_gateway.types.minute_of_hour.MinuteOfHour",
-        *,
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
         day_of_week: Optional["capo_backup_gateway.types.day_of_week.DayOfWeek"] = None,
         day_of_month: Optional[
@@ -1250,9 +1250,9 @@ class AsyncGatewayResource:
 
     async def test_hypervisor_configuration(
         self,
+        *,
         gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         host: "capo_backup_gateway.types.host.Host",
-        *,
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
         username: Optional["capo_backup_gateway.types.username.Username"] = None,
         password: Optional["capo_backup_gateway.types.password.Password"] = None,
@@ -1333,8 +1333,8 @@ class AsyncGatewayResource:
 
     async def update_gateway_software_now(
         self,
-        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         *,
+        gateway_arn: "capo_backup_gateway.types.gateway_arn.GatewayArn",
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.update_gateway_software_now_output.UpdateGatewaySoftwareNowOutput":
         """<p>Updates the gateway virtual machine (VM) software. The request immediately triggers the software update.</p> <note> <p>When you make this request, you get a <code>200 OK</code> success response immediately. However, it might take some time for the update to complete.</p> </note>

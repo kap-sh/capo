@@ -53,11 +53,11 @@ class DataSource:
 
     def create(
         self,
+        *,
         name: "capo_datazone.types.name.Name",
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: str,
         type: "capo_datazone.types.data_source_type.DataSourceType",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         environment_identifier: Optional[str] = None,
@@ -186,9 +186,9 @@ class DataSource:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_data_source_output.GetDataSourceOutput":
         """<p>Gets an Amazon DataZone data source.</p>
@@ -249,9 +249,9 @@ class DataSource:
 
     def update(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional["capo_datazone.types.name.Name"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -373,9 +373,9 @@ class DataSource:
 
     def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional[str] = None,
         retain_permissions_on_revoke_failure: Optional[bool] = None,
@@ -449,9 +449,9 @@ class DataSource:
 
     def list(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         environment_identifier: Optional[str] = None,
         connection_identifier: Optional[str] = None,
@@ -560,11 +560,11 @@ class AsyncDataSource:
 
     async def create(
         self,
+        *,
         name: "capo_datazone.types.name.Name",
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: str,
         type: "capo_datazone.types.data_source_type.DataSourceType",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         environment_identifier: Optional[str] = None,
@@ -694,9 +694,9 @@ class AsyncDataSource:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_data_source_output.GetDataSourceOutput":
         """<p>Gets an Amazon DataZone data source.</p>
@@ -758,9 +758,9 @@ class AsyncDataSource:
 
     async def update(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         name: Optional["capo_datazone.types.name.Name"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -883,9 +883,9 @@ class AsyncDataSource:
 
     async def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         client_token: Optional[str] = None,
         retain_permissions_on_revoke_failure: Optional[bool] = None,
@@ -960,9 +960,9 @@ class AsyncDataSource:
 
     async def list(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: str,
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         environment_identifier: Optional[str] = None,
         connection_identifier: Optional[str] = None,

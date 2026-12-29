@@ -44,8 +44,8 @@ class ReportResource:
 
     def read(
         self,
-        report_id: "capo_artifact.types.report_id.ReportId",
         *,
+        report_id: "capo_artifact.types.report_id.ReportId",
         config_overrides: Optional[ArtifactClientConfig] = None,
         report_version: Optional[
             "capo_artifact.types.version_attribute.VersionAttribute"
@@ -171,9 +171,9 @@ class ReportResource:
 
     def get_report(
         self,
+        *,
         report_id: "capo_artifact.types.report_id.ReportId",
         term_token: "capo_artifact.types.short_string_attribute.ShortStringAttribute",
-        *,
         config_overrides: Optional[ArtifactClientConfig] = None,
         report_version: Optional[
             "capo_artifact.types.version_attribute.VersionAttribute"
@@ -240,8 +240,8 @@ class ReportResource:
 
     def get_term_for_report(
         self,
-        report_id: "capo_artifact.types.report_id.ReportId",
         *,
+        report_id: "capo_artifact.types.report_id.ReportId",
         config_overrides: Optional[ArtifactClientConfig] = None,
         report_version: Optional[
             "capo_artifact.types.version_attribute.VersionAttribute"
@@ -304,8 +304,8 @@ class ReportResource:
 
     def list_report_versions(
         self,
-        report_id: "capo_artifact.types.report_id.ReportId",
         *,
+        report_id: "capo_artifact.types.report_id.ReportId",
         config_overrides: Optional[ArtifactClientConfig] = None,
         max_results: Optional[
             "capo_artifact.types.max_results_attribute.MaxResultsAttribute"
@@ -378,8 +378,8 @@ class AsyncReportResource:
 
     async def read(
         self,
-        report_id: "capo_artifact.types.report_id.ReportId",
         *,
+        report_id: "capo_artifact.types.report_id.ReportId",
         config_overrides: Optional[AsyncArtifactClientConfig] = None,
         report_version: Optional[
             "capo_artifact.types.version_attribute.VersionAttribute"
@@ -507,9 +507,9 @@ class AsyncReportResource:
 
     async def get_report(
         self,
+        *,
         report_id: "capo_artifact.types.report_id.ReportId",
         term_token: "capo_artifact.types.short_string_attribute.ShortStringAttribute",
-        *,
         config_overrides: Optional[AsyncArtifactClientConfig] = None,
         report_version: Optional[
             "capo_artifact.types.version_attribute.VersionAttribute"
@@ -577,8 +577,8 @@ class AsyncReportResource:
 
     async def get_term_for_report(
         self,
-        report_id: "capo_artifact.types.report_id.ReportId",
         *,
+        report_id: "capo_artifact.types.report_id.ReportId",
         config_overrides: Optional[AsyncArtifactClientConfig] = None,
         report_version: Optional[
             "capo_artifact.types.version_attribute.VersionAttribute"
@@ -642,8 +642,8 @@ class AsyncReportResource:
 
     async def list_report_versions(
         self,
-        report_id: "capo_artifact.types.report_id.ReportId",
         *,
+        report_id: "capo_artifact.types.report_id.ReportId",
         config_overrides: Optional[AsyncArtifactClientConfig] = None,
         max_results: Optional[
             "capo_artifact.types.max_results_attribute.MaxResultsAttribute"

@@ -52,10 +52,10 @@ class EngagementInvitation:
 
     def create(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         invitation: "capo_partnercentral_selling.types.invitation.Invitation",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -126,9 +126,9 @@ class EngagementInvitation:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_engagement_invitation_response.GetEngagementInvitationResponse":
         """<p>Retrieves the details of an engagement invitation shared by AWS with a partner. The information includes aspects such as customer, project details, and lifecycle information. To connect an engagement invitation with an opportunity, match the invitation’s <code>Payload.Project.Title</code> with opportunity <code>Project.Title</code>.</p>
@@ -188,9 +188,9 @@ class EngagementInvitation:
 
     def list(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         participant_type: "capo_partnercentral_selling.types.participant_type.ParticipantType",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -303,9 +303,9 @@ class EngagementInvitation:
 
     def accept_engagement_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Use the <code>AcceptEngagementInvitation</code> action to accept an engagement invitation shared by AWS. Accepting the invitation indicates your willingness to participate in the engagement, granting you access to all engagement-related data.</p>
@@ -354,9 +354,9 @@ class EngagementInvitation:
 
     def reject_engagement_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         rejection_reason: Optional[
             "capo_partnercentral_selling.types.rejection_reason_string.RejectionReasonString"
@@ -416,10 +416,10 @@ class AsyncEngagementInvitation:
 
     async def create(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         invitation: "capo_partnercentral_selling.types.invitation.Invitation",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -491,9 +491,9 @@ class AsyncEngagementInvitation:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_engagement_invitation_response.GetEngagementInvitationResponse":
         """<p>Retrieves the details of an engagement invitation shared by AWS with a partner. The information includes aspects such as customer, project details, and lifecycle information. To connect an engagement invitation with an opportunity, match the invitation’s <code>Payload.Project.Title</code> with opportunity <code>Project.Title</code>.</p>
@@ -554,9 +554,9 @@ class AsyncEngagementInvitation:
 
     async def list(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         participant_type: "capo_partnercentral_selling.types.participant_type.ParticipantType",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -670,9 +670,9 @@ class AsyncEngagementInvitation:
 
     async def accept_engagement_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Use the <code>AcceptEngagementInvitation</code> action to accept an engagement invitation shared by AWS. Accepting the invitation indicates your willingness to participate in the engagement, granting you access to all engagement-related data.</p>
@@ -722,9 +722,9 @@ class AsyncEngagementInvitation:
 
     async def reject_engagement_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         rejection_reason: Optional[
             "capo_partnercentral_selling.types.rejection_reason_string.RejectionReasonString"

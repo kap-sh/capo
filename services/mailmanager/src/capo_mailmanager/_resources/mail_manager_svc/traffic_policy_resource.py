@@ -50,10 +50,10 @@ class TrafficPolicyResource:
 
     def create(
         self,
+        *,
         traffic_policy_name: "capo_mailmanager.types.traffic_policy_name.TrafficPolicyName",
         policy_statements: "capo_mailmanager.types.policy_statement_list.PolicyStatementList",
         default_action: "capo_mailmanager.types.accept_action.AcceptAction",
-        *,
         config_overrides: Optional[MailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -136,8 +136,8 @@ class TrafficPolicyResource:
 
     def read(
         self,
-        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         *,
+        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_traffic_policy_response.GetTrafficPolicyResponse":
         """<p>Fetch attributes of a traffic policy resource.</p>
@@ -198,8 +198,8 @@ class TrafficPolicyResource:
 
     def update(
         self,
-        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         *,
+        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         config_overrides: Optional[MailManagerClientConfig] = None,
         traffic_policy_name: Optional[
             "capo_mailmanager.types.traffic_policy_name.TrafficPolicyName"
@@ -291,8 +291,8 @@ class TrafficPolicyResource:
 
     def delete(
         self,
-        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         *,
+        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_traffic_policy_response.DeleteTrafficPolicyResponse":
         """<p>Delete a traffic policy resource.</p>
@@ -432,10 +432,10 @@ class AsyncTrafficPolicyResource:
 
     async def create(
         self,
+        *,
         traffic_policy_name: "capo_mailmanager.types.traffic_policy_name.TrafficPolicyName",
         policy_statements: "capo_mailmanager.types.policy_statement_list.PolicyStatementList",
         default_action: "capo_mailmanager.types.accept_action.AcceptAction",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -520,8 +520,8 @@ class AsyncTrafficPolicyResource:
 
     async def read(
         self,
-        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         *,
+        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_traffic_policy_response.GetTrafficPolicyResponse":
         """<p>Fetch attributes of a traffic policy resource.</p>
@@ -584,8 +584,8 @@ class AsyncTrafficPolicyResource:
 
     async def update(
         self,
-        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         *,
+        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         traffic_policy_name: Optional[
             "capo_mailmanager.types.traffic_policy_name.TrafficPolicyName"
@@ -679,8 +679,8 @@ class AsyncTrafficPolicyResource:
 
     async def delete(
         self,
-        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         *,
+        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_traffic_policy_response.DeleteTrafficPolicyResponse":
         """<p>Delete a traffic policy resource.</p>

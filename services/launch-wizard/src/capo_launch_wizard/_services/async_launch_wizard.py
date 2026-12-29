@@ -214,8 +214,8 @@ class AsyncLaunchWizardClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists the tags associated with a specified resource.</p>
@@ -267,9 +267,9 @@ class AsyncLaunchWizardClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_launch_wizard.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.tag_resource_output.TagResourceOutput":
         """<p>Adds the specified tags to the given resource.</p>
@@ -323,9 +323,9 @@ class AsyncLaunchWizardClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_launch_wizard.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes the specified tags from the given resource.</p>
@@ -379,11 +379,11 @@ class AsyncLaunchWizardClient:
 
     async def create_deployment(
         self,
+        *,
         workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         deployment_pattern_name: "capo_launch_wizard.types.deployment_pattern_name.DeploymentPatternName",
         name: "capo_launch_wizard.types.deployment_name.DeploymentName",
         specifications: "capo_launch_wizard.types.deployment_specifications.DeploymentSpecifications",
-        *,
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
         dry_run: Optional[bool] = None,
         tags: Optional["capo_launch_wizard.types.tags.Tags"] = None,
@@ -463,8 +463,8 @@ class AsyncLaunchWizardClient:
 
     async def get_deployment(
         self,
-        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.get_deployment_output.GetDeploymentOutput":
         """<p>Returns information about the deployment.</p>
@@ -526,9 +526,9 @@ class AsyncLaunchWizardClient:
 
     async def update_deployment(
         self,
+        *,
         deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         specifications: "capo_launch_wizard.types.deployment_specifications.DeploymentSpecifications",
-        *,
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
         workload_version_name: Optional[
             "capo_launch_wizard.types.workload_version_name.WorkloadVersionName"
@@ -616,8 +616,8 @@ class AsyncLaunchWizardClient:
 
     async def delete_deployment(
         self,
-        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.delete_deployment_output.DeleteDeploymentOutput":
         """<p>Deletes a deployment.</p>
@@ -762,8 +762,8 @@ class AsyncLaunchWizardClient:
 
     async def list_deployment_events(
         self,
-        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
         max_results: Optional[
             "capo_launch_wizard.types.max_deployment_event_results.MaxDeploymentEventResults"
@@ -825,8 +825,8 @@ class AsyncLaunchWizardClient:
 
     async def iter_list_deployment_events(
         self,
-        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
         max_results: Optional[
             "capo_launch_wizard.types.max_deployment_event_results.MaxDeploymentEventResults"
@@ -836,8 +836,8 @@ class AsyncLaunchWizardClient:
         _token = next_token
         while True:
             _response = await self.list_deployment_events(
-                deployment_id=deployment_id,
                 config_overrides=config_overrides,
+                deployment_id=deployment_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -851,8 +851,8 @@ class AsyncLaunchWizardClient:
 
     async def get_workload(
         self,
-        workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         *,
+        workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.get_workload_output.GetWorkloadOutput":
         """<p>Returns information about a workload.</p>
@@ -986,9 +986,9 @@ class AsyncLaunchWizardClient:
 
     async def get_workload_deployment_pattern(
         self,
+        *,
         workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         deployment_pattern_name: "capo_launch_wizard.types.deployment_pattern_name.DeploymentPatternName",
-        *,
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.get_workload_deployment_pattern_output.GetWorkloadDeploymentPatternOutput":
         """<p>Returns details for a given workload and deployment pattern, including the available specifications. You can use the <a href="https://docs.aws.amazon.com/launchwizard/latest/APIReference/API_ListWorkloads.html">ListWorkloads</a> operation to discover the available workload names and the <a href="https://docs.aws.amazon.com/launchwizard/latest/APIReference/API_ListWorkloadDeploymentPatterns.html">ListWorkloadDeploymentPatterns</a> operation to discover the available deployment pattern names of a given workload.</p>
@@ -1042,8 +1042,8 @@ class AsyncLaunchWizardClient:
 
     async def list_workload_deployment_patterns(
         self,
-        workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         *,
+        workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
         max_results: Optional[
             "capo_launch_wizard.types.max_workload_deployment_pattern_results.MaxWorkloadDeploymentPatternResults"
@@ -1105,8 +1105,8 @@ class AsyncLaunchWizardClient:
 
     async def iter_list_workload_deployment_patterns(
         self,
-        workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         *,
+        workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
         max_results: Optional[
             "capo_launch_wizard.types.max_workload_deployment_pattern_results.MaxWorkloadDeploymentPatternResults"
@@ -1116,8 +1116,8 @@ class AsyncLaunchWizardClient:
         _token = next_token
         while True:
             _response = await self.list_workload_deployment_patterns(
-                workload_name=workload_name,
                 config_overrides=config_overrides,
+                workload_name=workload_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1131,10 +1131,10 @@ class AsyncLaunchWizardClient:
 
     async def get_deployment_pattern_version(
         self,
+        *,
         workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         deployment_pattern_name: "capo_launch_wizard.types.deployment_pattern_name.DeploymentPatternName",
         deployment_pattern_version_name: "capo_launch_wizard.types.deployment_pattern_version_name.DeploymentPatternVersionName",
-        *,
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.get_deployment_pattern_version_output.GetDeploymentPatternVersionOutput":
         """<p>Returns information about a deployment pattern version.</p>
@@ -1184,9 +1184,9 @@ class AsyncLaunchWizardClient:
 
     async def list_deployment_pattern_versions(
         self,
+        *,
         workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         deployment_pattern_name: "capo_launch_wizard.types.deployment_pattern_name.DeploymentPatternName",
-        *,
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
         max_results: Optional[
             "capo_launch_wizard.types.max_workload_results.MaxWorkloadResults"
@@ -1257,9 +1257,9 @@ class AsyncLaunchWizardClient:
 
     async def iter_list_deployment_pattern_versions(
         self,
+        *,
         workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         deployment_pattern_name: "capo_launch_wizard.types.deployment_pattern_name.DeploymentPatternName",
-        *,
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
         max_results: Optional[
             "capo_launch_wizard.types.max_workload_results.MaxWorkloadResults"
@@ -1270,9 +1270,9 @@ class AsyncLaunchWizardClient:
         _token = next_token
         while True:
             _response = await self.list_deployment_pattern_versions(
+                config_overrides=config_overrides,
                 workload_name=workload_name,
                 deployment_pattern_name=deployment_pattern_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 filters=filters,

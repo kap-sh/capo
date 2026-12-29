@@ -127,8 +127,8 @@ class OtaTaskConfigurationResource:
 
     def delete_ota_task_configuration(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_configuration_id.OtaTaskConfigurationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_configuration_id.OtaTaskConfigurationId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete the over-the-air (OTA) task configuration.</p>
@@ -174,8 +174,8 @@ class OtaTaskConfigurationResource:
 
     def get_ota_task_configuration(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_configuration_id.OtaTaskConfigurationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_configuration_id.OtaTaskConfigurationId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_ota_task_configuration_response.GetOtaTaskConfigurationResponse":
         """<p>Get a configuraiton for the over-the-air (OTA) task.</p>
@@ -385,8 +385,8 @@ class AsyncOtaTaskConfigurationResource:
 
     async def delete_ota_task_configuration(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_configuration_id.OtaTaskConfigurationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_configuration_id.OtaTaskConfigurationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete the over-the-air (OTA) task configuration.</p>
@@ -433,8 +433,8 @@ class AsyncOtaTaskConfigurationResource:
 
     async def get_ota_task_configuration(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_configuration_id.OtaTaskConfigurationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_configuration_id.OtaTaskConfigurationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_ota_task_configuration_response.GetOtaTaskConfigurationResponse":
         """<p>Get a configuraiton for the over-the-air (OTA) task.</p>

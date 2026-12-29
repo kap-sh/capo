@@ -37,9 +37,9 @@ class ManagedNotificationAdditionalChannelAssociation:
 
     def put(
         self,
+        *,
         channel_arn: "capo_notifications.types.channel_arn.ChannelArn",
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
-        *,
         config_overrides: Optional[NotificationsClientConfig] = None,
         is_sensitive_events_subscribed: Optional[bool] = None,
     ) -> "capo_notifications.types.associate_managed_notification_additional_channel_response.AssociateManagedNotificationAdditionalChannelResponse":
@@ -96,9 +96,9 @@ class ManagedNotificationAdditionalChannelAssociation:
 
     def delete(
         self,
+        *,
         channel_arn: "capo_notifications.types.channel_arn.ChannelArn",
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
-        *,
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.disassociate_managed_notification_additional_channel_response.DisassociateManagedNotificationAdditionalChannelResponse":
         """<p>Disassociates an additional Channel from a particular <code>ManagedNotificationConfiguration</code>.</p> <p>Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
@@ -154,9 +154,9 @@ class AsyncManagedNotificationAdditionalChannelAssociation:
 
     async def put(
         self,
+        *,
         channel_arn: "capo_notifications.types.channel_arn.ChannelArn",
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         is_sensitive_events_subscribed: Optional[bool] = None,
     ) -> "capo_notifications.types.associate_managed_notification_additional_channel_response.AssociateManagedNotificationAdditionalChannelResponse":
@@ -214,9 +214,9 @@ class AsyncManagedNotificationAdditionalChannelAssociation:
 
     async def delete(
         self,
+        *,
         channel_arn: "capo_notifications.types.channel_arn.ChannelArn",
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.disassociate_managed_notification_additional_channel_response.DisassociateManagedNotificationAdditionalChannelResponse":
         """<p>Disassociates an additional Channel from a particular <code>ManagedNotificationConfiguration</code>.</p> <p>Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>

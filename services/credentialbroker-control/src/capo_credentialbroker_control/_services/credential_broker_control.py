@@ -207,8 +207,8 @@ class CredentialBrokerControlClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_credentialbroker_control.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_credentialbroker_control.types.resource_arn.ResourceArn",
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
     ) -> "capo_credentialbroker_control.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags attached to a credential provider pool or a credential provider. Returns an empty map when the resource has no tags.</p>
@@ -256,9 +256,9 @@ class CredentialBrokerControlClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_credentialbroker_control.types.resource_arn.ResourceArn",
         tags: "capo_credentialbroker_control.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
     ) -> (
         "capo_credentialbroker_control.types.tag_resource_response.TagResourceResponse"
@@ -310,9 +310,9 @@ class CredentialBrokerControlClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_credentialbroker_control.types.resource_arn.ResourceArn",
         tag_keys: "capo_credentialbroker_control.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
     ) -> "capo_credentialbroker_control.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a credential provider pool or a credential provider. Keys that are not present on the resource are ignored, so removing the same keys twice succeeds. Takes effect immediately.</p> <p>The operation is idempotent.</p>
@@ -362,8 +362,8 @@ class CredentialBrokerControlClient:
 
     def create_credential_provider_pool(
         self,
-        name: "capo_credentialbroker_control.types.pool_name.PoolName",
         *,
+        name: "capo_credentialbroker_control.types.pool_name.PoolName",
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
         client_token: Optional[
             "capo_credentialbroker_control.types.client_token.ClientToken"
@@ -435,8 +435,8 @@ class CredentialBrokerControlClient:
 
     def get_credential_provider_pool(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
     ) -> "capo_credentialbroker_control.types.get_credential_provider_pool_response.GetCredentialProviderPoolResponse":
         """<p>Retrieves a CredentialProviderPool by identifier. The response does not include the pool's tags; call <code>ListTagsForResource</code> for those.</p> <p>This is also the operation to poll while an asynchronous create, update, or delete settles: <code>status</code> reports the transition. Once a delete finishes the pool no longer exists, so this operation returns <code>ResourceNotFoundException</code> rather than a deleted status.</p>
@@ -484,8 +484,8 @@ class CredentialBrokerControlClient:
 
     def wait_until_credential_provider_pool_ready(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -494,10 +494,10 @@ class CredentialBrokerControlClient:
         """Poll until an async create or update reaches a terminal lifecycle state.
 
         Args:
-            credential_provider_pool_identifier (str): <p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            credential_provider_pool_identifier (str): <p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -506,8 +506,8 @@ class CredentialBrokerControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_credential_provider_pool(  # noqa: F841
-                    credential_provider_pool_identifier=credential_provider_pool_identifier,
                     config_overrides=config_overrides,
+                    credential_provider_pool_identifier=credential_provider_pool_identifier,
                 )
             except ServiceError as e:
                 op_error = e
@@ -539,8 +539,8 @@ class CredentialBrokerControlClient:
 
     def wait_until_credential_provider_pool_deleted(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -549,10 +549,10 @@ class CredentialBrokerControlClient:
         """Poll until an async delete removes the pool.
 
         Args:
-            credential_provider_pool_identifier (str): <p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            credential_provider_pool_identifier (str): <p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -561,8 +561,8 @@ class CredentialBrokerControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_credential_provider_pool(  # noqa: F841
-                    credential_provider_pool_identifier=credential_provider_pool_identifier,
                     config_overrides=config_overrides,
+                    credential_provider_pool_identifier=credential_provider_pool_identifier,
                 )
             except ServiceError as e:
                 op_error = e
@@ -585,8 +585,8 @@ class CredentialBrokerControlClient:
 
     def update_credential_provider_pool(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
         name: Optional["capo_credentialbroker_control.types.pool_name.PoolName"] = None,
         encryption_configuration: Optional[
@@ -652,8 +652,8 @@ class CredentialBrokerControlClient:
 
     def delete_credential_provider_pool(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
     ) -> "capo_credentialbroker_control.types.delete_credential_provider_pool_response.DeleteCredentialProviderPoolResponse":
         """<p>Deletes a CredentialProviderPool. Deletion is asynchronous; the pool transitions to DELETING.</p> <p>The operation is idempotent. Poll <code>GetCredentialProviderPool</code> until it returns a resource-not-found error to observe that deletion has finished.</p> <p> <b>Required permissions:</b> in addition to permission for this operation, the service performs <code>sso:DeleteApplication</code> on your behalf, but only when the pool is associated with an IAM Identity Center instance.</p>
@@ -790,10 +790,10 @@ class CredentialBrokerControlClient:
 
     def create_credential_provider(
         self,
+        *,
         credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         name: "capo_credentialbroker_control.types.provider_name.ProviderName",
         provider_configuration_input: "capo_credentialbroker_control.types.credential_provider_configuration_input.CredentialProviderConfigurationInput",
-        *,
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
         client_token: Optional[
             "capo_credentialbroker_control.types.client_token.ClientToken"
@@ -868,9 +868,9 @@ class CredentialBrokerControlClient:
 
     def get_credential_provider(
         self,
+        *,
         credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         credential_provider_identifier: "capo_credentialbroker_control.types.credential_provider_identifier.CredentialProviderIdentifier",
-        *,
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
     ) -> "capo_credentialbroker_control.types.get_credential_provider_response.GetCredentialProviderResponse":
         """<p>Retrieves a CredentialProvider of any provider type. Credential material is never returned: the response reports the Amazon Resource Name of the secret holding each credential, not its value. Nor does the response include the provider's tags; call <code>ListTagsForResource</code> for those.</p> <p>This is also the operation to poll while an asynchronous create, update, or delete settles: <code>status</code> reports the transition. Once a delete finishes the provider no longer exists, so this operation returns <code>ResourceNotFoundException</code> rather than a deleted status.</p>
@@ -920,9 +920,9 @@ class CredentialBrokerControlClient:
 
     def wait_until_credential_provider_ready(
         self,
+        *,
         credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         credential_provider_identifier: "capo_credentialbroker_control.types.credential_provider_identifier.CredentialProviderIdentifier",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -931,11 +931,11 @@ class CredentialBrokerControlClient:
         """Poll until an async create or update reaches a terminal lifecycle state.
 
         Args:
-            credential_provider_pool_identifier (str): <p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>
-            credential_provider_identifier (str): <p>Identifies a credential provider. Accepts either the provider's ARN or its service-generated ID; both refer to the same provider.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            credential_provider_pool_identifier (str): <p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>
+            credential_provider_identifier (str): <p>Identifies a credential provider. Accepts either the provider's ARN or its service-generated ID; both refer to the same provider.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -944,9 +944,9 @@ class CredentialBrokerControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_credential_provider(  # noqa: F841
+                    config_overrides=config_overrides,
                     credential_provider_pool_identifier=credential_provider_pool_identifier,
                     credential_provider_identifier=credential_provider_identifier,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -976,9 +976,9 @@ class CredentialBrokerControlClient:
 
     def wait_until_credential_provider_deleted(
         self,
+        *,
         credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         credential_provider_identifier: "capo_credentialbroker_control.types.credential_provider_identifier.CredentialProviderIdentifier",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -987,11 +987,11 @@ class CredentialBrokerControlClient:
         """Poll until an async delete removes the provider.
 
         Args:
-            credential_provider_pool_identifier (str): <p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>
-            credential_provider_identifier (str): <p>Identifies a credential provider. Accepts either the provider's ARN or its service-generated ID; both refer to the same provider.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            credential_provider_pool_identifier (str): <p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>
+            credential_provider_identifier (str): <p>Identifies a credential provider. Accepts either the provider's ARN or its service-generated ID; both refer to the same provider.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1000,9 +1000,9 @@ class CredentialBrokerControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_credential_provider(  # noqa: F841
+                    config_overrides=config_overrides,
                     credential_provider_pool_identifier=credential_provider_pool_identifier,
                     credential_provider_identifier=credential_provider_identifier,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1023,9 +1023,9 @@ class CredentialBrokerControlClient:
 
     def update_credential_provider(
         self,
+        *,
         credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         credential_provider_identifier: "capo_credentialbroker_control.types.credential_provider_identifier.CredentialProviderIdentifier",
-        *,
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
         name: Optional[
             "capo_credentialbroker_control.types.provider_name.ProviderName"
@@ -1098,9 +1098,9 @@ class CredentialBrokerControlClient:
 
     def delete_credential_provider(
         self,
+        *,
         credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         credential_provider_identifier: "capo_credentialbroker_control.types.credential_provider_identifier.CredentialProviderIdentifier",
-        *,
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
     ) -> "capo_credentialbroker_control.types.delete_credential_provider_response.DeleteCredentialProviderResponse":
         """<p>Accepts an asynchronous request to delete a CredentialProvider of any provider type.</p> <p>The operation is idempotent. Poll <code>GetCredentialProvider</code> until it returns a resource-not-found error to observe that deletion has finished.</p> <p> <b>Required permissions:</b> in addition to permission for this operation, the service performs <code>secretsmanager:DeleteSecret</code> on your behalf, but only when the provider's credential is held in a secret the service created. A provider that references a secret you own leaves that secret untouched.</p>
@@ -1151,8 +1151,8 @@ class CredentialBrokerControlClient:
 
     def list_credential_providers(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
         name_contains: Optional[
             "capo_credentialbroker_control.types.name_filter.NameFilter"
@@ -1222,8 +1222,8 @@ class CredentialBrokerControlClient:
 
     def iter_list_credential_providers(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
         name_contains: Optional[
             "capo_credentialbroker_control.types.name_filter.NameFilter"
@@ -1239,8 +1239,8 @@ class CredentialBrokerControlClient:
         _token = next_token
         while True:
             _response = self.list_credential_providers(
-                credential_provider_pool_identifier=credential_provider_pool_identifier,
                 config_overrides=config_overrides,
+                credential_provider_pool_identifier=credential_provider_pool_identifier,
                 name_contains=name_contains,
                 provider_types=provider_types,
                 max_results=max_results,

@@ -169,8 +169,8 @@ class CredentialBrokerClient:
 
     def complete_o_auth_session_binding(
         self,
-        session_uri: "capo_credentialbroker.types.session_uri.SessionUri",
         *,
+        session_uri: "capo_credentialbroker.types.session_uri.SessionUri",
         config_overrides: Optional[CredentialBrokerClientConfig] = None,
     ) -> "capo_credentialbroker.types.complete_o_auth_session_binding_response.CompleteOAuthSessionBindingResponse":
         """<p>Completes a consent session. Call this from the handler at your session-binding URL, over a session carrying the same end-user identity that started the flow. On a match the broker obtains the token and holds it for later retrieval. On a mismatch it fails with AccessDeniedException and reason SESSION_BINDING_IDENTITY_MISMATCH, and no token is kept.</p>
@@ -220,8 +220,8 @@ class CredentialBrokerClient:
 
     def get_api_key(
         self,
-        credential_provider_arn: "capo_credentialbroker.types.credential_provider_arn.CredentialProviderArn",
         *,
+        credential_provider_arn: "capo_credentialbroker.types.credential_provider_arn.CredentialProviderArn",
         config_overrides: Optional[CredentialBrokerClientConfig] = None,
     ) -> "capo_credentialbroker.types.get_api_key_response.GetApiKeyResponse":
         """<p>Retrieves the API key held by an API key credential provider. The broker reads the key from the AWS Secrets Manager secret the provider was configured with and returns it, so your workload does not need its own access to that secret.</p>
@@ -279,9 +279,9 @@ class CredentialBrokerClient:
 
     def get_o_auth_token(
         self,
+        *,
         credential_provider_arn: "capo_credentialbroker.types.credential_provider_arn.CredentialProviderArn",
         grant_type: "capo_credentialbroker.types.grant_type.GrantType",
-        *,
         config_overrides: Optional[CredentialBrokerClientConfig] = None,
         scopes: Optional["capo_credentialbroker.types.scopes.Scopes"] = None,
         resources: Optional["capo_credentialbroker.types.resources.Resources"] = None,
@@ -388,9 +388,9 @@ class CredentialBrokerClient:
 
     def start_o_auth_session(
         self,
+        *,
         credential_provider_arn: "capo_credentialbroker.types.credential_provider_arn.CredentialProviderArn",
         session_binding_url: "capo_credentialbroker.types.session_binding_url.SessionBindingUrl",
-        *,
         config_overrides: Optional[CredentialBrokerClientConfig] = None,
         scopes: Optional["capo_credentialbroker.types.scopes.Scopes"] = None,
         resources: Optional["capo_credentialbroker.types.resources.Resources"] = None,

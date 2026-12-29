@@ -196,9 +196,9 @@ class AsyncGeoMapsClient:
 
     async def get_glyphs(
         self,
+        *,
         font_stack: str,
         font_unicode_range: str,
-        *,
         config_overrides: Optional[AsyncGeoMapsClientConfig] = None,
     ) -> "capo_geo_maps.types.get_glyphs_response.GetGlyphsResponse":
         """<p> <code>GetGlyphs</code> returns the map's glyphs.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/styling-labels-with-glyphs.html">Style labels with glyphs</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
@@ -244,11 +244,11 @@ class AsyncGeoMapsClient:
 
     async def get_sprites(
         self,
+        *,
         file_name: str,
         style: "capo_geo_maps.types.map_style.MapStyle",
         color_scheme: "capo_geo_maps.types.color_scheme.ColorScheme",
         variant: "capo_geo_maps.types.variant.Variant",
-        *,
         config_overrides: Optional[AsyncGeoMapsClientConfig] = None,
     ) -> "capo_geo_maps.types.get_sprites_response.GetSpritesResponse":
         r"""<p> <code>GetSprites</code> returns the map's sprites.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/styling-iconography-with-sprites.html">Style iconography with sprites</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
@@ -298,10 +298,10 @@ class AsyncGeoMapsClient:
 
     async def get_static_map(
         self,
+        *,
         height: "capo_geo_maps.types.sensitive_integer.SensitiveInteger",
         file_name: str,
         width: "capo_geo_maps.types.sensitive_integer.SensitiveInteger",
-        *,
         config_overrides: Optional[AsyncGeoMapsClientConfig] = None,
         bounding_box: Optional[
             "capo_geo_maps.types.position_list_string.PositionListString"
@@ -443,8 +443,8 @@ class AsyncGeoMapsClient:
 
     async def get_style_descriptor(
         self,
-        style: "capo_geo_maps.types.map_style.MapStyle",
         *,
+        style: "capo_geo_maps.types.map_style.MapStyle",
         config_overrides: Optional[AsyncGeoMapsClientConfig] = None,
         color_scheme: Optional["capo_geo_maps.types.color_scheme.ColorScheme"] = None,
         political_view: Optional["capo_geo_maps.types.country_code.CountryCode"] = None,
@@ -544,11 +544,11 @@ class AsyncGeoMapsClient:
 
     async def get_tile(
         self,
+        *,
         tileset: "capo_geo_maps.types.tileset.Tileset",
         z: "capo_geo_maps.types.sensitive_string.SensitiveString",
         x: "capo_geo_maps.types.sensitive_string.SensitiveString",
         y: "capo_geo_maps.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[AsyncGeoMapsClientConfig] = None,
         additional_features: Optional[
             "capo_geo_maps.types.tile_additional_feature_list.TileAdditionalFeatureList"

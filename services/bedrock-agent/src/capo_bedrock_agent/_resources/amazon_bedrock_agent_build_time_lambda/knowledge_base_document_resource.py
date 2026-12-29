@@ -49,8 +49,8 @@ class KnowledgeBaseDocumentResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        document_identifiers: "capo_bedrock_agent.types.document_identifiers.DocumentIdentifiers",
         *,
+        document_identifiers: "capo_bedrock_agent.types.document_identifiers.DocumentIdentifiers",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -112,8 +112,8 @@ class KnowledgeBaseDocumentResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        document_identifiers: "capo_bedrock_agent.types.document_identifiers.DocumentIdentifiers",
         *,
+        document_identifiers: "capo_bedrock_agent.types.document_identifiers.DocumentIdentifiers",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_knowledge_base_documents_response.GetKnowledgeBaseDocumentsResponse":
         """<p>Retrieves specific documents from a data source that is connected to a knowledge base. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
@@ -168,8 +168,8 @@ class KnowledgeBaseDocumentResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        documents: "capo_bedrock_agent.types.knowledge_base_documents.KnowledgeBaseDocuments",
         *,
+        documents: "capo_bedrock_agent.types.knowledge_base_documents.KnowledgeBaseDocuments",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -309,8 +309,8 @@ class AsyncKnowledgeBaseDocumentResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        document_identifiers: "capo_bedrock_agent.types.document_identifiers.DocumentIdentifiers",
         *,
+        document_identifiers: "capo_bedrock_agent.types.document_identifiers.DocumentIdentifiers",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -373,8 +373,8 @@ class AsyncKnowledgeBaseDocumentResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        document_identifiers: "capo_bedrock_agent.types.document_identifiers.DocumentIdentifiers",
         *,
+        document_identifiers: "capo_bedrock_agent.types.document_identifiers.DocumentIdentifiers",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_knowledge_base_documents_response.GetKnowledgeBaseDocumentsResponse":
         """<p>Retrieves specific documents from a data source that is connected to a knowledge base. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
@@ -430,8 +430,8 @@ class AsyncKnowledgeBaseDocumentResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        documents: "capo_bedrock_agent.types.knowledge_base_documents.KnowledgeBaseDocuments",
         *,
+        documents: "capo_bedrock_agent.types.knowledge_base_documents.KnowledgeBaseDocuments",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"

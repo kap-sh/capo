@@ -38,11 +38,11 @@ class ServiceAccountToken:
 
     def create_workspace_service_account_token(
         self,
+        *,
         name: "capo_grafana.types.service_account_token_name.ServiceAccountTokenName",
         seconds_to_live: int,
         service_account_id: str,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[grafanaClientConfig] = None,
     ) -> "capo_grafana.types.create_workspace_service_account_token_response.CreateWorkspaceServiceAccountTokenResponse":
         """<p>Creates a token that can be used to authenticate and authorize Grafana HTTP API operations for the given <a href="https://docs.aws.amazon.com/grafana/latest/userguide/service-accounts.html">workspace service account</a>. The service account acts as a user for the API operations, and defines the permissions that are used by the API.</p> <important> <p>When you create the service account token, you will receive a key that is used when calling Grafana APIs. Do not lose this key, as it will not be retrievable again.</p> <p>If you do lose the key, you can delete the token and recreate it to receive a new key. This will disable the initial key.</p> </important> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
@@ -110,10 +110,10 @@ class ServiceAccountToken:
 
     def delete_workspace_service_account_token(
         self,
+        *,
         token_id: str,
         service_account_id: str,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[grafanaClientConfig] = None,
     ) -> "capo_grafana.types.delete_workspace_service_account_token_response.DeleteWorkspaceServiceAccountTokenResponse":
         """<p>Deletes a token for the workspace service account.</p> <p>This will disable the key associated with the token. If any automation is currently using the key, it will no longer be authenticated or authorized to perform actions with the Grafana HTTP APIs.</p> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
@@ -166,9 +166,9 @@ class ServiceAccountToken:
 
     def list_workspace_service_account_tokens(
         self,
+        *,
         service_account_id: str,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[grafanaClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -234,11 +234,11 @@ class AsyncServiceAccountToken:
 
     async def create_workspace_service_account_token(
         self,
+        *,
         name: "capo_grafana.types.service_account_token_name.ServiceAccountTokenName",
         seconds_to_live: int,
         service_account_id: str,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.create_workspace_service_account_token_response.CreateWorkspaceServiceAccountTokenResponse":
         """<p>Creates a token that can be used to authenticate and authorize Grafana HTTP API operations for the given <a href="https://docs.aws.amazon.com/grafana/latest/userguide/service-accounts.html">workspace service account</a>. The service account acts as a user for the API operations, and defines the permissions that are used by the API.</p> <important> <p>When you create the service account token, you will receive a key that is used when calling Grafana APIs. Do not lose this key, as it will not be retrievable again.</p> <p>If you do lose the key, you can delete the token and recreate it to receive a new key. This will disable the initial key.</p> </important> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
@@ -307,10 +307,10 @@ class AsyncServiceAccountToken:
 
     async def delete_workspace_service_account_token(
         self,
+        *,
         token_id: str,
         service_account_id: str,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.delete_workspace_service_account_token_response.DeleteWorkspaceServiceAccountTokenResponse":
         """<p>Deletes a token for the workspace service account.</p> <p>This will disable the key associated with the token. If any automation is currently using the key, it will no longer be authenticated or authorized to perform actions with the Grafana HTTP APIs.</p> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
@@ -364,9 +364,9 @@ class AsyncServiceAccountToken:
 
     async def list_workspace_service_account_tokens(
         self,
+        *,
         service_account_id: str,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[

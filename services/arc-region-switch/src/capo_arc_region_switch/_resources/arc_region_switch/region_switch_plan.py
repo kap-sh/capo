@@ -60,12 +60,12 @@ class RegionSwitchPlan:
 
     def create(
         self,
+        *,
         workflows: "capo_arc_region_switch.types.workflow_list.WorkflowList",
         execution_role: "capo_arc_region_switch.types.iam_role_arn.IamRoleArn",
         name: "capo_arc_region_switch.types.plan_name.PlanName",
         regions: "capo_arc_region_switch.types.region_list.RegionList",
         recovery_approach: "capo_arc_region_switch.types.recovery_approach.RecoveryApproach",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         description: Optional[str] = None,
         recovery_time_objective_minutes: Optional[int] = None,
@@ -185,8 +185,8 @@ class RegionSwitchPlan:
 
     def read(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.get_plan_response.GetPlanResponse":
         """<p>Retrieves detailed information about a Region switch plan. You must specify the ARN of the plan.</p>
@@ -250,10 +250,10 @@ class RegionSwitchPlan:
 
     def update(
         self,
+        *,
         arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         workflows: "capo_arc_region_switch.types.workflow_list.WorkflowList",
         execution_role: "capo_arc_region_switch.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
         description: Optional[str] = None,
         recovery_time_objective_minutes: Optional[int] = None,
@@ -364,8 +364,8 @@ class RegionSwitchPlan:
 
     def delete(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.delete_plan_response.DeletePlanResponse":
         """<p>Deletes a Region switch plan. You must specify the ARN of the plan to delete.</p> <p>You cannot delete a plan that has an active execution in progress.</p>
@@ -484,8 +484,8 @@ class RegionSwitchPlan:
 
     def list_tags_for_resource(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags attached to a Region switch resource.</p>
@@ -541,9 +541,9 @@ class RegionSwitchPlan:
 
     def tag_resource(
         self,
+        *,
         arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         tags: "capo_arc_region_switch.types.tags.Tags",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or updates tags for a Region switch resource. You can assign metadata to your resources in the form of tags, which are key-value pairs.</p>
@@ -601,9 +601,9 @@ class RegionSwitchPlan:
 
     def untag_resource(
         self,
+        *,
         arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         resource_tag_keys: "capo_arc_region_switch.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[ARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a Region switch resource.</p>
@@ -666,12 +666,12 @@ class AsyncRegionSwitchPlan:
 
     async def create(
         self,
+        *,
         workflows: "capo_arc_region_switch.types.workflow_list.WorkflowList",
         execution_role: "capo_arc_region_switch.types.iam_role_arn.IamRoleArn",
         name: "capo_arc_region_switch.types.plan_name.PlanName",
         regions: "capo_arc_region_switch.types.region_list.RegionList",
         recovery_approach: "capo_arc_region_switch.types.recovery_approach.RecoveryApproach",
-        *,
         config_overrides: Optional[AsyncARCRegionswitchClientConfig] = None,
         description: Optional[str] = None,
         recovery_time_objective_minutes: Optional[int] = None,
@@ -793,8 +793,8 @@ class AsyncRegionSwitchPlan:
 
     async def read(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[AsyncARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.get_plan_response.GetPlanResponse":
         """<p>Retrieves detailed information about a Region switch plan. You must specify the ARN of the plan.</p>
@@ -860,10 +860,10 @@ class AsyncRegionSwitchPlan:
 
     async def update(
         self,
+        *,
         arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         workflows: "capo_arc_region_switch.types.workflow_list.WorkflowList",
         execution_role: "capo_arc_region_switch.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[AsyncARCRegionswitchClientConfig] = None,
         description: Optional[str] = None,
         recovery_time_objective_minutes: Optional[int] = None,
@@ -976,8 +976,8 @@ class AsyncRegionSwitchPlan:
 
     async def delete(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[AsyncARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.delete_plan_response.DeletePlanResponse":
         """<p>Deletes a Region switch plan. You must specify the ARN of the plan to delete.</p> <p>You cannot delete a plan that has an active execution in progress.</p>
@@ -1100,8 +1100,8 @@ class AsyncRegionSwitchPlan:
 
     async def list_tags_for_resource(
         self,
-        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         *,
+        arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         config_overrides: Optional[AsyncARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags attached to a Region switch resource.</p>
@@ -1159,9 +1159,9 @@ class AsyncRegionSwitchPlan:
 
     async def tag_resource(
         self,
+        *,
         arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         tags: "capo_arc_region_switch.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or updates tags for a Region switch resource. You can assign metadata to your resources in the form of tags, which are key-value pairs.</p>
@@ -1221,9 +1221,9 @@ class AsyncRegionSwitchPlan:
 
     async def untag_resource(
         self,
+        *,
         arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
         resource_tag_keys: "capo_arc_region_switch.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncARCRegionswitchClientConfig] = None,
     ) -> "capo_arc_region_switch.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a Region switch resource.</p>

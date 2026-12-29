@@ -251,8 +251,8 @@ class AsyncGreengrassV2Client:
 
     async def associate_service_role_to_account(
         self,
-        role_arn: "capo_greengrassv2.types.string.String",
         *,
+        role_arn: "capo_greengrassv2.types.string.String",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> "capo_greengrassv2.types.associate_service_role_to_account_response.AssociateServiceRoleToAccountResponse":
         """<p>Associates a Greengrass service role with IoT Greengrass for your Amazon Web Services account in this Amazon Web Services Region. IoT Greengrass uses this role to verify the identity of client devices and manage core device connectivity information. The role must include the <a href="https://console.aws.amazon.com/iam/home#/policies/arn:awsiam::aws:policy/service-role/AWSGreengrassResourceAccessRolePolicy">AWSGreengrassResourceAccessRolePolicy</a> managed policy or a custom policy that defines equivalent permissions for the IoT Greengrass features that you use. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/greengrass-service-role.html">Greengrass service role</a> in the <i>IoT Greengrass Version 2 Developer Guide</i>.</p>
@@ -298,8 +298,8 @@ class AsyncGreengrassV2Client:
 
     async def batch_associate_client_device_with_core_device(
         self,
-        core_device_thing_name: "capo_greengrassv2.types.io_t_thing_name.IoTThingName",
         *,
+        core_device_thing_name: "capo_greengrassv2.types.io_t_thing_name.IoTThingName",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         entries: Optional[
             "capo_greengrassv2.types.associate_client_device_with_core_device_entry_list.AssociateClientDeviceWithCoreDeviceEntryList"
@@ -355,8 +355,8 @@ class AsyncGreengrassV2Client:
 
     async def batch_disassociate_client_device_from_core_device(
         self,
-        core_device_thing_name: "capo_greengrassv2.types.io_t_thing_name.IoTThingName",
         *,
+        core_device_thing_name: "capo_greengrassv2.types.io_t_thing_name.IoTThingName",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         entries: Optional[
             "capo_greengrassv2.types.disassociate_client_device_from_core_device_entry_list.DisassociateClientDeviceFromCoreDeviceEntryList"
@@ -412,8 +412,8 @@ class AsyncGreengrassV2Client:
 
     async def cancel_deployment(
         self,
-        deployment_id: "capo_greengrassv2.types.non_empty_string.NonEmptyString",
         *,
+        deployment_id: "capo_greengrassv2.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> "capo_greengrassv2.types.cancel_deployment_response.CancelDeploymentResponse":
         """<p>Cancels a deployment. This operation cancels the deployment for devices that haven't yet received it. If a device already received the deployment, this operation doesn't change anything for that device.</p>
@@ -534,8 +534,8 @@ class AsyncGreengrassV2Client:
 
     async def create_deployment(
         self,
-        target_arn: "capo_greengrassv2.types.target_arn.TargetARN",
         *,
+        target_arn: "capo_greengrassv2.types.target_arn.TargetARN",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         deployment_name: Optional[
             "capo_greengrassv2.types.deployment_name_string.DeploymentNameString"
@@ -627,8 +627,8 @@ class AsyncGreengrassV2Client:
 
     async def delete_component(
         self,
-        arn: "capo_greengrassv2.types.component_version_arn.ComponentVersionARN",
         *,
+        arn: "capo_greengrassv2.types.component_version_arn.ComponentVersionARN",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a version of a component from IoT Greengrass.</p> <note> <p>This operation deletes the component's recipe and artifacts. As a result, deployments that refer to this component version will fail. If you have deployments that use this component version, you can remove the component from the deployment or update the deployment to use a valid version.</p> </note>
@@ -676,8 +676,8 @@ class AsyncGreengrassV2Client:
 
     async def delete_core_device(
         self,
-        core_device_thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         *,
+        core_device_thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a Greengrass core device, which is an IoT thing. This operation removes the core device from the list of core devices. This operation doesn't delete the IoT thing. For more information about how to delete the IoT thing, see <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_DeleteThing.html">DeleteThing</a> in the <i>IoT API Reference</i>.</p>
@@ -725,8 +725,8 @@ class AsyncGreengrassV2Client:
 
     async def delete_deployment(
         self,
-        deployment_id: "capo_greengrassv2.types.non_empty_string.NonEmptyString",
         *,
+        deployment_id: "capo_greengrassv2.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a deployment. To delete an active deployment, you must first cancel it. For more information, see <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_CancelDeployment.html">CancelDeployment</a>.</p> <p>Deleting a deployment doesn't affect core devices that run that deployment, because core devices store the deployment's configuration on the device. Additionally, core devices can roll back to a previous deployment that has been deleted.</p>
@@ -774,8 +774,8 @@ class AsyncGreengrassV2Client:
 
     async def describe_component(
         self,
-        arn: "capo_greengrassv2.types.component_version_arn.ComponentVersionARN",
         *,
+        arn: "capo_greengrassv2.types.component_version_arn.ComponentVersionARN",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> (
         "capo_greengrassv2.types.describe_component_response.DescribeComponentResponse"
@@ -864,8 +864,8 @@ class AsyncGreengrassV2Client:
 
     async def get_component(
         self,
-        arn: "capo_greengrassv2.types.component_version_arn.ComponentVersionARN",
         *,
+        arn: "capo_greengrassv2.types.component_version_arn.ComponentVersionARN",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         recipe_output_format: Optional[
             "capo_greengrassv2.types.recipe_output_format.RecipeOutputFormat"
@@ -920,9 +920,9 @@ class AsyncGreengrassV2Client:
 
     async def get_component_version_artifact(
         self,
+        *,
         arn: "capo_greengrassv2.types.component_version_arn.ComponentVersionARN",
         artifact_name: "capo_greengrassv2.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         s3_endpoint_type: Optional[
             "capo_greengrassv2.types.s3_endpoint_type.S3EndpointType"
@@ -985,8 +985,8 @@ class AsyncGreengrassV2Client:
 
     async def get_connectivity_info(
         self,
-        thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         *,
+        thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> "capo_greengrassv2.types.get_connectivity_info_response.GetConnectivityInfoResponse":
         """<p>Retrieves connectivity information for a Greengrass core device.</p> <p>Connectivity information includes endpoints and ports where client devices can connect to an MQTT broker on the core device. When a client device calls the <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/greengrass-discover-api.html">IoT Greengrass discovery API</a>, IoT Greengrass returns connectivity information for all of the core devices where the client device can connect. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/connect-client-devices.html">Connect client devices to core devices</a> in the <i>IoT Greengrass Version 2 Developer Guide</i>.</p>
@@ -1032,8 +1032,8 @@ class AsyncGreengrassV2Client:
 
     async def get_core_device(
         self,
-        core_device_thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         *,
+        core_device_thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> "capo_greengrassv2.types.get_core_device_response.GetCoreDeviceResponse":
         """<p>Retrieves metadata for a Greengrass core device.</p> <note> <p>IoT Greengrass relies on individual devices to send status updates to the Amazon Web Services Cloud. If the IoT Greengrass Core software isn't running on the device, or if device isn't connected to the Amazon Web Services Cloud, then the reported status of that device might not reflect its current status. The status timestamp indicates when the device status was last updated.</p> <p>Core devices send status updates at the following times:</p> <ul> <li> <p>When the IoT Greengrass Core software starts</p> </li> <li> <p>When the core device receives a deployment from the Amazon Web Services Cloud</p> </li> <li> <p>When the status of any component on the core device becomes <code>BROKEN</code> </p> </li> <li> <p>At a <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/greengrass-nucleus-component.html#greengrass-nucleus-component-configuration-fss">regular interval that you can configure</a>, which defaults to 24 hours</p> </li> <li> <p>For IoT Greengrass Core v2.7.0, the core device sends status updates upon local deployment and cloud deployment</p> </li> </ul> </note>
@@ -1082,8 +1082,8 @@ class AsyncGreengrassV2Client:
 
     async def get_deployment(
         self,
-        deployment_id: "capo_greengrassv2.types.non_empty_string.NonEmptyString",
         *,
+        deployment_id: "capo_greengrassv2.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> "capo_greengrassv2.types.get_deployment_response.GetDeploymentResponse":
         """<p>Gets a deployment. Deployments define the components that run on Greengrass core devices.</p>
@@ -1170,8 +1170,8 @@ class AsyncGreengrassV2Client:
 
     async def list_client_devices_associated_with_core_device(
         self,
-        core_device_thing_name: "capo_greengrassv2.types.io_t_thing_name.IoTThingName",
         *,
+        core_device_thing_name: "capo_greengrassv2.types.io_t_thing_name.IoTThingName",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         max_results: Optional[
             "capo_greengrassv2.types.default_max_results.DefaultMaxResults"
@@ -1233,8 +1233,8 @@ class AsyncGreengrassV2Client:
 
     async def iter_list_client_devices_associated_with_core_device(
         self,
-        core_device_thing_name: "capo_greengrassv2.types.io_t_thing_name.IoTThingName",
         *,
+        core_device_thing_name: "capo_greengrassv2.types.io_t_thing_name.IoTThingName",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         max_results: Optional[
             "capo_greengrassv2.types.default_max_results.DefaultMaxResults"
@@ -1246,8 +1246,8 @@ class AsyncGreengrassV2Client:
         _token = next_token
         while True:
             _response = await self.list_client_devices_associated_with_core_device(
-                core_device_thing_name=core_device_thing_name,
                 config_overrides=config_overrides,
+                core_device_thing_name=core_device_thing_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1355,8 +1355,8 @@ class AsyncGreengrassV2Client:
 
     async def list_component_versions(
         self,
-        arn: "capo_greengrassv2.types.component_arn.ComponentARN",
         *,
+        arn: "capo_greengrassv2.types.component_arn.ComponentARN",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         max_results: Optional[
             "capo_greengrassv2.types.default_max_results.DefaultMaxResults"
@@ -1417,8 +1417,8 @@ class AsyncGreengrassV2Client:
 
     async def iter_list_component_versions(
         self,
-        arn: "capo_greengrassv2.types.component_arn.ComponentARN",
         *,
+        arn: "capo_greengrassv2.types.component_arn.ComponentARN",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         max_results: Optional[
             "capo_greengrassv2.types.default_max_results.DefaultMaxResults"
@@ -1430,8 +1430,8 @@ class AsyncGreengrassV2Client:
         _token = next_token
         while True:
             _response = await self.list_component_versions(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1667,8 +1667,8 @@ class AsyncGreengrassV2Client:
 
     async def list_effective_deployments(
         self,
-        core_device_thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         *,
+        core_device_thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         max_results: Optional[
             "capo_greengrassv2.types.default_max_results.DefaultMaxResults"
@@ -1729,8 +1729,8 @@ class AsyncGreengrassV2Client:
 
     async def iter_list_effective_deployments(
         self,
-        core_device_thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         *,
+        core_device_thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         max_results: Optional[
             "capo_greengrassv2.types.default_max_results.DefaultMaxResults"
@@ -1742,8 +1742,8 @@ class AsyncGreengrassV2Client:
         _token = next_token
         while True:
             _response = await self.list_effective_deployments(
-                core_device_thing_name=core_device_thing_name,
                 config_overrides=config_overrides,
+                core_device_thing_name=core_device_thing_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1757,8 +1757,8 @@ class AsyncGreengrassV2Client:
 
     async def list_installed_components(
         self,
-        core_device_thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         *,
+        core_device_thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         max_results: Optional[
             "capo_greengrassv2.types.default_max_results.DefaultMaxResults"
@@ -1825,8 +1825,8 @@ class AsyncGreengrassV2Client:
 
     async def iter_list_installed_components(
         self,
-        core_device_thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         *,
+        core_device_thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
         max_results: Optional[
             "capo_greengrassv2.types.default_max_results.DefaultMaxResults"
@@ -1843,8 +1843,8 @@ class AsyncGreengrassV2Client:
         _token = next_token
         while True:
             _response = await self.list_installed_components(
-                core_device_thing_name=core_device_thing_name,
                 config_overrides=config_overrides,
+                core_device_thing_name=core_device_thing_name,
                 max_results=max_results,
                 next_token=_token,
                 topology_filter=topology_filter,
@@ -1859,8 +1859,8 @@ class AsyncGreengrassV2Client:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_greengrassv2.types.generic_v2_arn.GenericV2ARN",
         *,
+        resource_arn: "capo_greengrassv2.types.generic_v2_arn.GenericV2ARN",
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> "capo_greengrassv2.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves the list of tags for an IoT Greengrass resource.</p>
@@ -1966,9 +1966,9 @@ class AsyncGreengrassV2Client:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_greengrassv2.types.generic_v2_arn.GenericV2ARN",
         tags: "capo_greengrassv2.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> "capo_greengrassv2.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to an IoT Greengrass resource. If a tag already exists for the resource, this operation updates the tag's value.</p>
@@ -2017,9 +2017,9 @@ class AsyncGreengrassV2Client:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_greengrassv2.types.generic_v2_arn.GenericV2ARN",
         tag_keys: "capo_greengrassv2.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> "capo_greengrassv2.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag from an IoT Greengrass resource.</p>
@@ -2068,9 +2068,9 @@ class AsyncGreengrassV2Client:
 
     async def update_connectivity_info(
         self,
+        *,
         thing_name: "capo_greengrassv2.types.core_device_thing_name.CoreDeviceThingName",
         connectivity_info: "capo_greengrassv2.types.connectivity_info_list.connectivityInfoList",
-        *,
         config_overrides: Optional[AsyncGreengrassV2ClientConfig] = None,
     ) -> "capo_greengrassv2.types.update_connectivity_info_response.UpdateConnectivityInfoResponse":
         """<p>Updates connectivity information for a Greengrass core device.</p> <p>Connectivity information includes endpoints and ports where client devices can connect to an MQTT broker on the core device. When a client device calls the <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/greengrass-discover-api.html">IoT Greengrass discovery API</a>, IoT Greengrass returns connectivity information for all of the core devices where the client device can connect. For more information, see <a href="https://docs.aws.amazon.com/greengrass/v2/developerguide/connect-client-devices.html">Connect client devices to core devices</a> in the <i>IoT Greengrass Version 2 Developer Guide</i>.</p>

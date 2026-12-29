@@ -48,8 +48,8 @@ class PrivateConnectionResource:
 
     def read(
         self,
-        private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         *,
+        private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.describe_private_connection_output.DescribePrivateConnectionOutput":
         """<p>Retrieves the details of a private connection.</p>
@@ -97,8 +97,8 @@ class PrivateConnectionResource:
 
     def delete(
         self,
-        private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         *,
+        private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_private_connection_output.DeletePrivateConnectionOutput":
         """<p>Deletes a private connection.</p>
@@ -199,9 +199,9 @@ class PrivateConnectionResource:
 
     def create_private_connection(
         self,
+        *,
         private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         mode: "capo_securityagent.types.private_connection_mode.PrivateConnectionMode",
-        *,
         config_overrides: Optional[SecurityAgentClientConfig] = None,
         tags: Optional["capo_securityagent.types.tag_map.TagMap"] = None,
     ) -> "capo_securityagent.types.create_private_connection_output.CreatePrivateConnectionOutput":
@@ -266,9 +266,9 @@ class PrivateConnectionResource:
 
     def update_private_connection_certificate(
         self,
+        *,
         private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         certificate: "capo_securityagent.types.certificate_chain.CertificateChain",
-        *,
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.update_private_connection_certificate_output.UpdatePrivateConnectionCertificateOutput":
         """<p>Updates the certificate associated with a private connection. Certificates can be added or replaced but not removed.</p>
@@ -336,8 +336,8 @@ class AsyncPrivateConnectionResource:
 
     async def read(
         self,
-        private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         *,
+        private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.describe_private_connection_output.DescribePrivateConnectionOutput":
         """<p>Retrieves the details of a private connection.</p>
@@ -386,8 +386,8 @@ class AsyncPrivateConnectionResource:
 
     async def delete(
         self,
-        private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         *,
+        private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_private_connection_output.DeletePrivateConnectionOutput":
         """<p>Deletes a private connection.</p>
@@ -490,9 +490,9 @@ class AsyncPrivateConnectionResource:
 
     async def create_private_connection(
         self,
+        *,
         private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         mode: "capo_securityagent.types.private_connection_mode.PrivateConnectionMode",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         tags: Optional["capo_securityagent.types.tag_map.TagMap"] = None,
     ) -> "capo_securityagent.types.create_private_connection_output.CreatePrivateConnectionOutput":
@@ -558,9 +558,9 @@ class AsyncPrivateConnectionResource:
 
     async def update_private_connection_certificate(
         self,
+        *,
         private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         certificate: "capo_securityagent.types.certificate_chain.CertificateChain",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.update_private_connection_certificate_output.UpdatePrivateConnectionCertificateOutput":
         """<p>Updates the certificate associated with a private connection. Certificates can be added or replaced but not removed.</p>

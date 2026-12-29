@@ -37,9 +37,9 @@ class MLConfiguration:
 
     def put(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         default_output_location: "capo_cleanroomsml.types.ml_output_configuration.MLOutputConfiguration",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Assigns information about an ML configuration.</p>
@@ -85,8 +85,8 @@ class MLConfiguration:
 
     def read(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_ml_configuration_response.GetMLConfigurationResponse":
         """<p>Returns information about a specific ML configuration.</p>
@@ -133,8 +133,8 @@ class MLConfiguration:
 
     def delete(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes a ML modeling configuration.</p>
@@ -184,9 +184,9 @@ class AsyncMLConfiguration:
 
     async def put(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         default_output_location: "capo_cleanroomsml.types.ml_output_configuration.MLOutputConfiguration",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Assigns information about an ML configuration.</p>
@@ -233,8 +233,8 @@ class AsyncMLConfiguration:
 
     async def read(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_ml_configuration_response.GetMLConfigurationResponse":
         """<p>Returns information about a specific ML configuration.</p>
@@ -282,8 +282,8 @@ class AsyncMLConfiguration:
 
     async def delete(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes a ML modeling configuration.</p>

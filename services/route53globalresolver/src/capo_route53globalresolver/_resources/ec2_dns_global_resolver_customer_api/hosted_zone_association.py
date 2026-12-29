@@ -44,10 +44,10 @@ class HostedZoneAssociation:
 
     def create(
         self,
+        *,
         hosted_zone_id: "capo_route53globalresolver.types.hosted_zone_id.HostedZoneId",
         resource_arn: "capo_route53globalresolver.types.resource_arn.ResourceArn",
         name: "capo_route53globalresolver.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.associate_hosted_zone_output.AssociateHostedZoneOutput":
         """<p>Associates a Route 53 private hosted zone with a Route 53 Global Resolver resource. This allows the resolver to resolve DNS queries for the private hosted zone from anywhere globally.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -101,8 +101,8 @@ class HostedZoneAssociation:
 
     def read(
         self,
-        hosted_zone_association_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        hosted_zone_association_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.get_hosted_zone_association_output.GetHostedZoneAssociationOutput":
         """<p>Retrieves information about a hosted zone association.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -150,8 +150,8 @@ class HostedZoneAssociation:
 
     def update(
         self,
-        hosted_zone_association_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        hosted_zone_association_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         name: Optional[
             "capo_route53globalresolver.types.resource_name.ResourceName"
@@ -271,10 +271,10 @@ class AsyncHostedZoneAssociation:
 
     async def create(
         self,
+        *,
         hosted_zone_id: "capo_route53globalresolver.types.hosted_zone_id.HostedZoneId",
         resource_arn: "capo_route53globalresolver.types.resource_arn.ResourceArn",
         name: "capo_route53globalresolver.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.associate_hosted_zone_output.AssociateHostedZoneOutput":
         """<p>Associates a Route 53 private hosted zone with a Route 53 Global Resolver resource. This allows the resolver to resolve DNS queries for the private hosted zone from anywhere globally.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -329,8 +329,8 @@ class AsyncHostedZoneAssociation:
 
     async def read(
         self,
-        hosted_zone_association_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        hosted_zone_association_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.get_hosted_zone_association_output.GetHostedZoneAssociationOutput":
         """<p>Retrieves information about a hosted zone association.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -379,8 +379,8 @@ class AsyncHostedZoneAssociation:
 
     async def update(
         self,
-        hosted_zone_association_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        hosted_zone_association_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         name: Optional[
             "capo_route53globalresolver.types.resource_name.ResourceName"

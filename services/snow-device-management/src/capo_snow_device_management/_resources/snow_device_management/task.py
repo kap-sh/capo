@@ -50,9 +50,9 @@ class Task:
 
     def create(
         self,
+        *,
         targets: "capo_snow_device_management.types.target_list.TargetList",
         command: "capo_snow_device_management.types.command.Command",
-        *,
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
         description: Optional[
             "capo_snow_device_management.types.task_description_string.TaskDescriptionString"
@@ -120,8 +120,8 @@ class Task:
 
     def read(
         self,
-        task_id: "capo_snow_device_management.types.task_id.TaskId",
         *,
+        task_id: "capo_snow_device_management.types.task_id.TaskId",
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
     ) -> "capo_snow_device_management.types.describe_task_output.DescribeTaskOutput":
         """<p>Checks the metadata for a given task on a device. </p>
@@ -231,8 +231,8 @@ class Task:
 
     def cancel_task(
         self,
-        task_id: "capo_snow_device_management.types.task_id.TaskId",
         *,
+        task_id: "capo_snow_device_management.types.task_id.TaskId",
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
     ) -> "capo_snow_device_management.types.cancel_task_output.CancelTaskOutput":
         """<p>Sends a cancel request for a specified task. You can cancel a task only if it's still in a <code>QUEUED</code> state. Tasks that are already running can't be cancelled.</p> <note> <p>A task might still run if it's processed from the queue before the <code>CancelTask</code> operation changes the task's state.</p> </note>
@@ -285,9 +285,9 @@ class AsyncTask:
 
     async def create(
         self,
+        *,
         targets: "capo_snow_device_management.types.target_list.TargetList",
         command: "capo_snow_device_management.types.command.Command",
-        *,
         config_overrides: Optional[AsyncSnowDeviceManagementClientConfig] = None,
         description: Optional[
             "capo_snow_device_management.types.task_description_string.TaskDescriptionString"
@@ -356,8 +356,8 @@ class AsyncTask:
 
     async def read(
         self,
-        task_id: "capo_snow_device_management.types.task_id.TaskId",
         *,
+        task_id: "capo_snow_device_management.types.task_id.TaskId",
         config_overrides: Optional[AsyncSnowDeviceManagementClientConfig] = None,
     ) -> "capo_snow_device_management.types.describe_task_output.DescribeTaskOutput":
         """<p>Checks the metadata for a given task on a device. </p>
@@ -469,8 +469,8 @@ class AsyncTask:
 
     async def cancel_task(
         self,
-        task_id: "capo_snow_device_management.types.task_id.TaskId",
         *,
+        task_id: "capo_snow_device_management.types.task_id.TaskId",
         config_overrides: Optional[AsyncSnowDeviceManagementClientConfig] = None,
     ) -> "capo_snow_device_management.types.cancel_task_output.CancelTaskOutput":
         """<p>Sends a cancel request for a specified task. You can cancel a task only if it's still in a <code>QUEUED</code> state. Tasks that are already running can't be cancelled.</p> <note> <p>A task might still run if it's processed from the queue before the <code>CancelTask</code> operation changes the task's state.</p> </note>

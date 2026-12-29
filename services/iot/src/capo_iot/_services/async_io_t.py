@@ -1003,8 +1003,8 @@ class AsyncIoTClient:
 
     async def accept_certificate_transfer(
         self,
-        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         *,
+        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         set_as_active: Optional["capo_iot.types.set_as_active.SetAsActive"] = None,
     ) -> None:
@@ -1195,10 +1195,10 @@ class AsyncIoTClient:
 
     async def associate_sbom_with_package_version(
         self,
+        *,
         package_name: "capo_iot.types.package_name.PackageName",
         version_name: "capo_iot.types.version_name.VersionName",
         sbom: "capo_iot.types.sbom.Sbom",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         client_token: Optional["capo_iot.types.client_token.ClientToken"] = None,
     ) -> "capo_iot.types.associate_sbom_with_package_version_response.AssociateSbomWithPackageVersionResponse":
@@ -1256,9 +1256,9 @@ class AsyncIoTClient:
 
     async def associate_targets_with_job(
         self,
+        *,
         targets: "capo_iot.types.job_targets.JobTargets",
         job_id: "capo_iot.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         comment: Optional["capo_iot.types.comment.Comment"] = None,
         namespace_id: Optional["capo_iot.types.namespace_id.NamespaceId"] = None,
@@ -1317,9 +1317,9 @@ class AsyncIoTClient:
 
     async def attach_policy(
         self,
+        *,
         policy_name: "capo_iot.types.policy_name.PolicyName",
         target: "capo_iot.types.policy_target.PolicyTarget",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Attaches the specified policy to the specified principal (certificate or other credential).</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">AttachPolicy</a> action.</p>
@@ -1370,9 +1370,9 @@ class AsyncIoTClient:
 
     async def attach_principal_policy(
         self,
+        *,
         policy_name: "capo_iot.types.policy_name.PolicyName",
         principal: "capo_iot.types.principal.Principal",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Attaches the specified policy to the specified principal (certificate or other credential).</p> <p> <b>Note:</b> This action is deprecated and works as expected for backward compatibility, but we won't add enhancements. Use <a>AttachPolicy</a> instead.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">AttachPrincipalPolicy</a> action.</p>
@@ -1423,9 +1423,9 @@ class AsyncIoTClient:
 
     async def attach_security_profile(
         self,
+        *,
         security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         security_profile_target_arn: "capo_iot.types.security_profile_target_arn.SecurityProfileTargetArn",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> (
         "capo_iot.types.attach_security_profile_response.AttachSecurityProfileResponse"
@@ -1479,9 +1479,9 @@ class AsyncIoTClient:
 
     async def attach_thing_principal(
         self,
+        *,
         thing_name: "capo_iot.types.thing_name.ThingName",
         principal: "capo_iot.types.principal.Principal",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         thing_principal_type: Optional[
             "capo_iot.types.thing_principal_type.ThingPrincipalType"
@@ -1539,8 +1539,8 @@ class AsyncIoTClient:
 
     async def cancel_audit_mitigation_actions_task(
         self,
-        task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         *,
+        task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.cancel_audit_mitigation_actions_task_response.CancelAuditMitigationActionsTaskResponse":
         """<p>Cancels a mitigation action task that is in progress. If the task is not in progress, an InvalidRequestException occurs.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CancelAuditMitigationActionsTask</a> action.</p>
@@ -1588,8 +1588,8 @@ class AsyncIoTClient:
 
     async def cancel_audit_task(
         self,
-        task_id: "capo_iot.types.audit_task_id.AuditTaskId",
         *,
+        task_id: "capo_iot.types.audit_task_id.AuditTaskId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.cancel_audit_task_response.CancelAuditTaskResponse":
         """<p>Cancels an audit that is in progress. The audit can be either scheduled or on demand. If the audit isn't in progress, an "InvalidRequestException" occurs.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CancelAuditTask</a> action.</p>
@@ -1637,8 +1637,8 @@ class AsyncIoTClient:
 
     async def cancel_certificate_transfer(
         self,
-        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         *,
+        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Cancels a pending transfer for the specified certificate.</p> <p> <b>Note</b> Only the transfer source account can use this operation to cancel a transfer. (Transfer destinations can use <a>RejectCertificateTransfer</a> instead.) After transfer, IoT returns the certificate to the source account in the INACTIVE state. After the destination account has accepted the transfer, the transfer cannot be cancelled.</p> <p>After a certificate transfer is cancelled, the status of the certificate changes from PENDING_TRANSFER to INACTIVE.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CancelCertificateTransfer</a> action.</p>
@@ -1687,8 +1687,8 @@ class AsyncIoTClient:
 
     async def cancel_detect_mitigation_actions_task(
         self,
-        task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         *,
+        task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.cancel_detect_mitigation_actions_task_response.CancelDetectMitigationActionsTaskResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Cancels a Device Defender ML Detect mitigation action. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CancelDetectMitigationActionsTask</a> action.</p>
@@ -1736,8 +1736,8 @@ class AsyncIoTClient:
 
     async def cancel_job(
         self,
-        job_id: "capo_iot.types.job_id.JobId",
         *,
+        job_id: "capo_iot.types.job_id.JobId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         reason_code: Optional["capo_iot.types.reason_code.ReasonCode"] = None,
         comment: Optional["capo_iot.types.comment.Comment"] = None,
@@ -1796,9 +1796,9 @@ class AsyncIoTClient:
 
     async def cancel_job_execution(
         self,
+        *,
         job_id: "capo_iot.types.job_id.JobId",
         thing_name: "capo_iot.types.thing_name.ThingName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         force: Optional["capo_iot.types.force_flag.ForceFlag"] = None,
         expected_version: Optional[
@@ -1905,8 +1905,8 @@ class AsyncIoTClient:
 
     async def confirm_topic_rule_destination(
         self,
-        confirmation_token: "capo_iot.types.confirmation_token.ConfirmationToken",
         *,
+        confirmation_token: "capo_iot.types.confirmation_token.ConfirmationToken",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.confirm_topic_rule_destination_response.ConfirmTopicRuleDestinationResponse":
         """<p>Confirms a topic rule destination. When you create a rule requiring a destination, IoT sends a confirmation message to the endpoint or base address you specify. The message includes a token which you pass back when calling <code>ConfirmTopicRuleDestination</code> to confirm that you own or have access to the endpoint.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ConfirmTopicRuleDestination</a> action.</p>
@@ -1955,9 +1955,9 @@ class AsyncIoTClient:
 
     async def create_audit_suppression(
         self,
+        *,
         check_name: "capo_iot.types.audit_check_name.AuditCheckName",
         resource_identifier: "capo_iot.types.resource_identifier.ResourceIdentifier",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         expiration_date: Optional["capo_iot.types.timestamp.Timestamp"] = None,
         suppress_indefinitely: Optional[
@@ -2029,9 +2029,9 @@ class AsyncIoTClient:
 
     async def create_authorizer(
         self,
+        *,
         authorizer_name: "capo_iot.types.authorizer_name.AuthorizerName",
         authorizer_function_arn: "capo_iot.types.authorizer_function_arn.AuthorizerFunctionArn",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         token_key_name: Optional["capo_iot.types.token_key_name.TokenKeyName"] = None,
         token_signing_public_keys: Optional[
@@ -2112,8 +2112,8 @@ class AsyncIoTClient:
 
     async def create_billing_group(
         self,
-        billing_group_name: "capo_iot.types.billing_group_name.BillingGroupName",
         *,
+        billing_group_name: "capo_iot.types.billing_group_name.BillingGroupName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         billing_group_properties: Optional[
             "capo_iot.types.billing_group_properties.BillingGroupProperties"
@@ -2171,8 +2171,8 @@ class AsyncIoTClient:
 
     async def create_certificate_from_csr(
         self,
-        certificate_signing_request: "capo_iot.types.certificate_signing_request.CertificateSigningRequest",
         *,
+        certificate_signing_request: "capo_iot.types.certificate_signing_request.CertificateSigningRequest",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         set_as_active: Optional["capo_iot.types.set_as_active.SetAsActive"] = None,
     ) -> "capo_iot.types.create_certificate_from_csr_response.CreateCertificateFromCsrResponse":
@@ -2225,10 +2225,10 @@ class AsyncIoTClient:
 
     async def create_certificate_provider(
         self,
+        *,
         certificate_provider_name: "capo_iot.types.certificate_provider_name.CertificateProviderName",
         lambda_function_arn: "capo_iot.types.certificate_provider_function_arn.CertificateProviderFunctionArn",
         account_default_for_operations: "capo_iot.types.certificate_provider_account_default_for_operations.CertificateProviderAccountDefaultForOperations",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         client_token: Optional["capo_iot.types.client_token.ClientToken"] = None,
         tags: Optional["capo_iot.types.tag_list.TagList"] = None,
@@ -2292,8 +2292,8 @@ class AsyncIoTClient:
 
     async def create_command(
         self,
-        command_id: "capo_iot.types.command_id.CommandId",
         *,
+        command_id: "capo_iot.types.command_id.CommandId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         namespace: Optional["capo_iot.types.command_namespace.CommandNamespace"] = None,
         display_name: Optional["capo_iot.types.display_name.DisplayName"] = None,
@@ -2386,9 +2386,9 @@ class AsyncIoTClient:
 
     async def create_custom_metric(
         self,
+        *,
         metric_name: "capo_iot.types.metric_name.MetricName",
         metric_type: "capo_iot.types.custom_metric_type.CustomMetricType",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         display_name: Optional[
             "capo_iot.types.custom_metric_display_name.CustomMetricDisplayName"
@@ -2456,10 +2456,10 @@ class AsyncIoTClient:
 
     async def create_dimension(
         self,
+        *,
         name: "capo_iot.types.dimension_name.DimensionName",
         type: "capo_iot.types.dimension_type.DimensionType",
         string_values: "capo_iot.types.dimension_string_values.DimensionStringValues",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         tags: Optional["capo_iot.types.tag_list.TagList"] = None,
         client_request_token: Optional[
@@ -2523,8 +2523,8 @@ class AsyncIoTClient:
 
     async def create_domain_configuration(
         self,
-        domain_configuration_name: "capo_iot.types.domain_configuration_name.DomainConfigurationName",
         *,
+        domain_configuration_name: "capo_iot.types.domain_configuration_name.DomainConfigurationName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         domain_name: Optional["capo_iot.types.domain_name.DomainName"] = None,
         server_certificate_arns: Optional[
@@ -2634,9 +2634,9 @@ class AsyncIoTClient:
 
     async def create_dynamic_thing_group(
         self,
+        *,
         thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         query_string: "capo_iot.types.query_string.QueryString",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         thing_group_properties: Optional[
             "capo_iot.types.thing_group_properties.ThingGroupProperties"
@@ -2707,12 +2707,12 @@ class AsyncIoTClient:
 
     async def create_fleet_metric(
         self,
+        *,
         metric_name: "capo_iot.types.fleet_metric_name.FleetMetricName",
         query_string: "capo_iot.types.query_string.QueryString",
         aggregation_type: "capo_iot.types.aggregation_type.AggregationType",
         period: "capo_iot.types.fleet_metric_period.FleetMetricPeriod",
         aggregation_field: "capo_iot.types.aggregation_field.AggregationField",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         description: Optional[
             "capo_iot.types.fleet_metric_description.FleetMetricDescription"
@@ -2797,9 +2797,9 @@ class AsyncIoTClient:
 
     async def create_job(
         self,
+        *,
         job_id: "capo_iot.types.job_id.JobId",
         targets: "capo_iot.types.job_targets.JobTargets",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         document_source: Optional[
             "capo_iot.types.job_document_source.JobDocumentSource"
@@ -2929,9 +2929,9 @@ class AsyncIoTClient:
 
     async def create_job_template(
         self,
+        *,
         job_template_id: "capo_iot.types.job_template_id.JobTemplateId",
         description: "capo_iot.types.job_description.JobDescription",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         job_arn: Optional["capo_iot.types.job_arn.JobArn"] = None,
         document_source: Optional[
@@ -3095,10 +3095,10 @@ class AsyncIoTClient:
 
     async def create_mitigation_action(
         self,
+        *,
         action_name: "capo_iot.types.mitigation_action_name.MitigationActionName",
         role_arn: "capo_iot.types.role_arn.RoleArn",
         action_params: "capo_iot.types.mitigation_action_params.MitigationActionParams",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         tags: Optional["capo_iot.types.tag_list.TagList"] = None,
     ) -> "capo_iot.types.create_mitigation_action_response.CreateMitigationActionResponse":
@@ -3155,11 +3155,11 @@ class AsyncIoTClient:
 
     async def create_ota_update(
         self,
+        *,
         ota_update_id: "capo_iot.types.ota_update_id.OTAUpdateId",
         targets: "capo_iot.types.targets.Targets",
         files: "capo_iot.types.ota_update_files.OTAUpdateFiles",
         role_arn: "capo_iot.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         description: Optional[
             "capo_iot.types.ota_update_description.OTAUpdateDescription"
@@ -3269,8 +3269,8 @@ class AsyncIoTClient:
 
     async def create_package(
         self,
-        package_name: "capo_iot.types.package_name.PackageName",
         *,
+        package_name: "capo_iot.types.package_name.PackageName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         description: Optional[
             "capo_iot.types.resource_description.ResourceDescription"
@@ -3353,9 +3353,9 @@ class AsyncIoTClient:
 
     async def create_package_version(
         self,
+        *,
         package_name: "capo_iot.types.package_name.PackageName",
         version_name: "capo_iot.types.version_name.VersionName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         description: Optional[
             "capo_iot.types.resource_description.ResourceDescription"
@@ -3462,9 +3462,9 @@ class AsyncIoTClient:
 
     async def create_policy(
         self,
+        *,
         policy_name: "capo_iot.types.policy_name.PolicyName",
         policy_document: "capo_iot.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         tags: Optional["capo_iot.types.tag_list.TagList"] = None,
     ) -> "capo_iot.types.create_policy_response.CreatePolicyResponse":
@@ -3521,9 +3521,9 @@ class AsyncIoTClient:
 
     async def create_policy_version(
         self,
+        *,
         policy_name: "capo_iot.types.policy_name.PolicyName",
         policy_document: "capo_iot.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         set_as_default: Optional["capo_iot.types.set_as_default.SetAsDefault"] = None,
     ) -> "capo_iot.types.create_policy_version_response.CreatePolicyVersionResponse":
@@ -3581,8 +3581,8 @@ class AsyncIoTClient:
 
     async def create_provisioning_claim(
         self,
-        template_name: "capo_iot.types.template_name.TemplateName",
         *,
+        template_name: "capo_iot.types.template_name.TemplateName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.create_provisioning_claim_response.CreateProvisioningClaimResponse":
         """<p>Creates a provisioning claim.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateProvisioningClaim</a> action.</p>
@@ -3642,10 +3642,10 @@ class AsyncIoTClient:
 
     async def create_provisioning_template(
         self,
+        *,
         template_name: "capo_iot.types.template_name.TemplateName",
         template_body: "capo_iot.types.template_body.TemplateBody",
         provisioning_role_arn: "capo_iot.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         description: Optional[
             "capo_iot.types.template_description.TemplateDescription"
@@ -3723,9 +3723,9 @@ class AsyncIoTClient:
 
     async def create_provisioning_template_version(
         self,
+        *,
         template_name: "capo_iot.types.template_name.TemplateName",
         template_body: "capo_iot.types.template_body.TemplateBody",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         set_as_default: Optional["capo_iot.types.set_as_default.SetAsDefault"] = None,
     ) -> "capo_iot.types.create_provisioning_template_version_response.CreateProvisioningTemplateVersionResponse":
@@ -3782,9 +3782,9 @@ class AsyncIoTClient:
 
     async def create_role_alias(
         self,
+        *,
         role_alias: "capo_iot.types.role_alias.RoleAlias",
         role_arn: "capo_iot.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         credential_duration_seconds: Optional[
             "capo_iot.types.credential_duration_seconds.CredentialDurationSeconds"
@@ -3847,10 +3847,10 @@ class AsyncIoTClient:
 
     async def create_scheduled_audit(
         self,
+        *,
         frequency: "capo_iot.types.audit_frequency.AuditFrequency",
         target_check_names: "capo_iot.types.target_audit_check_names.TargetAuditCheckNames",
         scheduled_audit_name: "capo_iot.types.scheduled_audit_name.ScheduledAuditName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         day_of_month: Optional["capo_iot.types.day_of_month.DayOfMonth"] = None,
         day_of_week: Optional["capo_iot.types.day_of_week.DayOfWeek"] = None,
@@ -3915,8 +3915,8 @@ class AsyncIoTClient:
 
     async def create_security_profile(
         self,
-        security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         *,
+        security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         security_profile_description: Optional[
             "capo_iot.types.security_profile_description.SecurityProfileDescription"
@@ -4002,10 +4002,10 @@ class AsyncIoTClient:
 
     async def create_stream(
         self,
+        *,
         stream_id: "capo_iot.types.stream_id.StreamId",
         files: "capo_iot.types.stream_files.StreamFiles",
         role_arn: "capo_iot.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         description: Optional[
             "capo_iot.types.stream_description.StreamDescription"
@@ -4071,8 +4071,8 @@ class AsyncIoTClient:
 
     async def create_thing(
         self,
-        thing_name: "capo_iot.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         thing_type_name: Optional[
             "capo_iot.types.thing_type_name.ThingTypeName"
@@ -4141,8 +4141,8 @@ class AsyncIoTClient:
 
     async def create_thing_group(
         self,
-        thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         *,
+        thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         parent_group_name: Optional[
             "capo_iot.types.thing_group_name.ThingGroupName"
@@ -4206,8 +4206,8 @@ class AsyncIoTClient:
 
     async def create_thing_type(
         self,
-        thing_type_name: "capo_iot.types.thing_type_name.ThingTypeName",
         *,
+        thing_type_name: "capo_iot.types.thing_type_name.ThingTypeName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         thing_type_properties: Optional[
             "capo_iot.types.thing_type_properties.ThingTypeProperties"
@@ -4267,9 +4267,9 @@ class AsyncIoTClient:
 
     async def create_topic_rule(
         self,
+        *,
         rule_name: "capo_iot.types.rule_name.RuleName",
         topic_rule_payload: "capo_iot.types.topic_rule_payload.TopicRulePayload",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         tags: Optional["capo_iot.types.string.String"] = None,
     ) -> None:
@@ -4324,8 +4324,8 @@ class AsyncIoTClient:
 
     async def create_topic_rule_destination(
         self,
-        destination_configuration: "capo_iot.types.topic_rule_destination_configuration.TopicRuleDestinationConfiguration",
         *,
+        destination_configuration: "capo_iot.types.topic_rule_destination_configuration.TopicRuleDestinationConfiguration",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.create_topic_rule_destination_response.CreateTopicRuleDestinationResponse":
         """<p>Creates a topic rule destination. The destination must be confirmed prior to use.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">CreateTopicRuleDestination</a> action.</p>
@@ -4426,9 +4426,9 @@ class AsyncIoTClient:
 
     async def delete_audit_suppression(
         self,
+        *,
         check_name: "capo_iot.types.audit_check_name.AuditCheckName",
         resource_identifier: "capo_iot.types.resource_identifier.ResourceIdentifier",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_audit_suppression_response.DeleteAuditSuppressionResponse":
         """<p> Deletes a Device Defender audit suppression. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteAuditSuppression</a> action.</p>
@@ -4473,8 +4473,8 @@ class AsyncIoTClient:
 
     async def delete_authorizer(
         self,
-        authorizer_name: "capo_iot.types.authorizer_name.AuthorizerName",
         *,
+        authorizer_name: "capo_iot.types.authorizer_name.AuthorizerName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_authorizer_response.DeleteAuthorizerResponse":
         """<p>Deletes an authorizer.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteAuthorizer</a> action.</p>
@@ -4525,8 +4525,8 @@ class AsyncIoTClient:
 
     async def delete_billing_group(
         self,
-        billing_group_name: "capo_iot.types.billing_group_name.BillingGroupName",
         *,
+        billing_group_name: "capo_iot.types.billing_group_name.BillingGroupName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         expected_version: Optional[
             "capo_iot.types.optional_version.OptionalVersion"
@@ -4580,8 +4580,8 @@ class AsyncIoTClient:
 
     async def delete_ca_certificate(
         self,
-        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         *,
+        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_ca_certificate_response.DeleteCACertificateResponse":
         """<p>Deletes a registered CA certificate.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteCACertificate</a> action.</p>
@@ -4632,8 +4632,8 @@ class AsyncIoTClient:
 
     async def delete_certificate(
         self,
-        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         *,
+        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         force_delete: Optional["capo_iot.types.force_delete.ForceDelete"] = None,
     ) -> None:
@@ -4687,8 +4687,8 @@ class AsyncIoTClient:
 
     async def delete_certificate_provider(
         self,
-        certificate_provider_name: "capo_iot.types.certificate_provider_name.CertificateProviderName",
         *,
+        certificate_provider_name: "capo_iot.types.certificate_provider_name.CertificateProviderName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_certificate_provider_response.DeleteCertificateProviderResponse":
         """<p>Deletes a certificate provider.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteCertificateProvider</a> action. </p> <p>If you delete the certificate provider resource, the behavior of <code>CreateCertificateFromCsr</code> will resume, and IoT will create certificates signed by IoT from a certificate signing request (CSR).</p>
@@ -4739,8 +4739,8 @@ class AsyncIoTClient:
 
     async def delete_command(
         self,
-        command_id: "capo_iot.types.command_id.CommandId",
         *,
+        command_id: "capo_iot.types.command_id.CommandId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_command_response.DeleteCommandResponse":
         """<p>Delete a command resource.</p>
@@ -4788,9 +4788,9 @@ class AsyncIoTClient:
 
     async def delete_command_execution(
         self,
+        *,
         execution_id: "capo_iot.types.command_execution_id.CommandExecutionId",
         target_arn: "capo_iot.types.target_arn.TargetArn",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_command_execution_response.DeleteCommandExecutionResponse":
         """<p>Delete a command execution.</p> <note> <p>Only command executions that enter a terminal state can be deleted from your account.</p> </note>
@@ -4840,8 +4840,8 @@ class AsyncIoTClient:
 
     async def delete_custom_metric(
         self,
-        metric_name: "capo_iot.types.metric_name.MetricName",
         *,
+        metric_name: "capo_iot.types.metric_name.MetricName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_custom_metric_response.DeleteCustomMetricResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Deletes a Device Defender detect custom metric. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteCustomMetric</a> action.</p> <note> <p>Before you can delete a custom metric, you must first remove the custom metric from all security profiles it's a part of. The security profile associated with the custom metric can be found using the <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_ListSecurityProfiles.html">ListSecurityProfiles</a> API with <code>metricName</code> set to your custom metric name.</p> </note>
@@ -4888,8 +4888,8 @@ class AsyncIoTClient:
 
     async def delete_dimension(
         self,
-        name: "capo_iot.types.dimension_name.DimensionName",
         *,
+        name: "capo_iot.types.dimension_name.DimensionName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_dimension_response.DeleteDimensionResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Removes the specified dimension from your Amazon Web Services accounts.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteDimension</a> action.</p>
@@ -4936,8 +4936,8 @@ class AsyncIoTClient:
 
     async def delete_domain_configuration(
         self,
-        domain_configuration_name: "capo_iot.types.domain_configuration_name.DomainConfigurationName",
         *,
+        domain_configuration_name: "capo_iot.types.domain_configuration_name.DomainConfigurationName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_domain_configuration_response.DeleteDomainConfigurationResponse":
         """<p>Deletes the specified domain configuration.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteDomainConfiguration</a> action.</p>
@@ -4987,8 +4987,8 @@ class AsyncIoTClient:
 
     async def delete_dynamic_thing_group(
         self,
-        thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         *,
+        thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         expected_version: Optional[
             "capo_iot.types.optional_version.OptionalVersion"
@@ -5042,8 +5042,8 @@ class AsyncIoTClient:
 
     async def delete_fleet_metric(
         self,
-        metric_name: "capo_iot.types.fleet_metric_name.FleetMetricName",
         *,
+        metric_name: "capo_iot.types.fleet_metric_name.FleetMetricName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         expected_version: Optional[
             "capo_iot.types.optional_version.OptionalVersion"
@@ -5097,8 +5097,8 @@ class AsyncIoTClient:
 
     async def delete_job(
         self,
-        job_id: "capo_iot.types.job_id.JobId",
         *,
+        job_id: "capo_iot.types.job_id.JobId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         force: Optional["capo_iot.types.force_flag.ForceFlag"] = None,
         namespace_id: Optional["capo_iot.types.namespace_id.NamespaceId"] = None,
@@ -5152,10 +5152,10 @@ class AsyncIoTClient:
 
     async def delete_job_execution(
         self,
+        *,
         job_id: "capo_iot.types.job_id.JobId",
         thing_name: "capo_iot.types.thing_name.ThingName",
         execution_number: "capo_iot.types.execution_number.ExecutionNumber",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         force: Optional["capo_iot.types.force_flag.ForceFlag"] = None,
         namespace_id: Optional["capo_iot.types.namespace_id.NamespaceId"] = None,
@@ -5214,8 +5214,8 @@ class AsyncIoTClient:
 
     async def delete_job_template(
         self,
-        job_template_id: "capo_iot.types.job_template_id.JobTemplateId",
         *,
+        job_template_id: "capo_iot.types.job_template_id.JobTemplateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified job template.</p>
@@ -5261,8 +5261,8 @@ class AsyncIoTClient:
 
     async def delete_mitigation_action(
         self,
-        action_name: "capo_iot.types.mitigation_action_name.MitigationActionName",
         *,
+        action_name: "capo_iot.types.mitigation_action_name.MitigationActionName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_mitigation_action_response.DeleteMitigationActionResponse":
         """<p>Deletes a defined mitigation action from your Amazon Web Services accounts.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteMitigationAction</a> action.</p>
@@ -5309,8 +5309,8 @@ class AsyncIoTClient:
 
     async def delete_ota_update(
         self,
-        ota_update_id: "capo_iot.types.ota_update_id.OTAUpdateId",
         *,
+        ota_update_id: "capo_iot.types.ota_update_id.OTAUpdateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         delete_stream: Optional["capo_iot.types.delete_stream_.DeleteStream_"] = None,
         force_delete_aws_job: Optional[
@@ -5371,8 +5371,8 @@ class AsyncIoTClient:
 
     async def delete_package(
         self,
-        package_name: "capo_iot.types.package_name.PackageName",
         *,
+        package_name: "capo_iot.types.package_name.PackageName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         client_token: Optional["capo_iot.types.client_token.ClientToken"] = None,
     ) -> "capo_iot.types.delete_package_response.DeletePackageResponse":
@@ -5424,9 +5424,9 @@ class AsyncIoTClient:
 
     async def delete_package_version(
         self,
+        *,
         package_name: "capo_iot.types.package_name.PackageName",
         version_name: "capo_iot.types.version_name.VersionName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         client_token: Optional["capo_iot.types.client_token.ClientToken"] = None,
     ) -> "capo_iot.types.delete_package_version_response.DeletePackageVersionResponse":
@@ -5480,8 +5480,8 @@ class AsyncIoTClient:
 
     async def delete_policy(
         self,
-        policy_name: "capo_iot.types.policy_name.PolicyName",
         *,
+        policy_name: "capo_iot.types.policy_name.PolicyName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified policy.</p> <p>A policy cannot be deleted if it has non-default versions or it is attached to any certificate.</p> <p>To delete a policy, use the <a>DeletePolicyVersion</a> action to delete all non-default versions of the policy; use the <a>DetachPolicy</a> action to detach the policy from any certificate; and then use the DeletePolicy action to delete the policy.</p> <p>When a policy is deleted using DeletePolicy, its default version is deleted with it.</p> <note> <p>Because of the distributed nature of Amazon Web Services, it can take up to five minutes after a policy is detached before it's ready to be deleted.</p> </note> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeletePolicy</a> action.</p>
@@ -5530,9 +5530,9 @@ class AsyncIoTClient:
 
     async def delete_policy_version(
         self,
+        *,
         policy_name: "capo_iot.types.policy_name.PolicyName",
         policy_version_id: "capo_iot.types.policy_version_id.PolicyVersionId",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified version of the specified policy. You cannot delete the default version of a policy using this action. To delete the default version of a policy, use <a>DeletePolicy</a>. To find out which version of a policy is marked as the default version, use ListPolicyVersions.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeletePolicyVersion</a> action.</p>
@@ -5583,8 +5583,8 @@ class AsyncIoTClient:
 
     async def delete_provisioning_template(
         self,
-        template_name: "capo_iot.types.template_name.TemplateName",
         *,
+        template_name: "capo_iot.types.template_name.TemplateName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_provisioning_template_response.DeleteProvisioningTemplateResponse":
         """<p>Deletes a provisioning template.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteProvisioningTemplate</a> action.</p>
@@ -5635,9 +5635,9 @@ class AsyncIoTClient:
 
     async def delete_provisioning_template_version(
         self,
+        *,
         template_name: "capo_iot.types.template_name.TemplateName",
         version_id: "capo_iot.types.template_version_id.TemplateVersionId",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_provisioning_template_version_response.DeleteProvisioningTemplateVersionResponse":
         """<p>Deletes a provisioning template version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteProvisioningTemplateVersion</a> action.</p>
@@ -5732,8 +5732,8 @@ class AsyncIoTClient:
 
     async def delete_role_alias(
         self,
-        role_alias: "capo_iot.types.role_alias.RoleAlias",
         *,
+        role_alias: "capo_iot.types.role_alias.RoleAlias",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_role_alias_response.DeleteRoleAliasResponse":
         """<p>Deletes a role alias</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteRoleAlias</a> action.</p>
@@ -5784,8 +5784,8 @@ class AsyncIoTClient:
 
     async def delete_scheduled_audit(
         self,
-        scheduled_audit_name: "capo_iot.types.scheduled_audit_name.ScheduledAuditName",
         *,
+        scheduled_audit_name: "capo_iot.types.scheduled_audit_name.ScheduledAuditName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_scheduled_audit_response.DeleteScheduledAuditResponse":
         """<p>Deletes a scheduled audit.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteScheduledAudit</a> action.</p>
@@ -5833,8 +5833,8 @@ class AsyncIoTClient:
 
     async def delete_security_profile(
         self,
-        security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         *,
+        security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         expected_version: Optional[
             "capo_iot.types.optional_version.OptionalVersion"
@@ -5890,8 +5890,8 @@ class AsyncIoTClient:
 
     async def delete_stream(
         self,
-        stream_id: "capo_iot.types.stream_id.StreamId",
         *,
+        stream_id: "capo_iot.types.stream_id.StreamId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_stream_response.DeleteStreamResponse":
         """<p>Deletes a stream.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteStream</a> action.</p>
@@ -5942,8 +5942,8 @@ class AsyncIoTClient:
 
     async def delete_thing(
         self,
-        thing_name: "capo_iot.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         expected_version: Optional[
             "capo_iot.types.optional_version.OptionalVersion"
@@ -6000,8 +6000,8 @@ class AsyncIoTClient:
 
     async def delete_thing_group(
         self,
-        thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         *,
+        thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         expected_version: Optional[
             "capo_iot.types.optional_version.OptionalVersion"
@@ -6055,8 +6055,8 @@ class AsyncIoTClient:
 
     async def delete_thing_type(
         self,
-        thing_type_name: "capo_iot.types.thing_type_name.ThingTypeName",
         *,
+        thing_type_name: "capo_iot.types.thing_type_name.ThingTypeName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_thing_type_response.DeleteThingTypeResponse":
         """<p>Deletes the specified thing type. You cannot delete a thing type if it has things associated with it. To delete a thing type, first mark it as deprecated by calling <a>DeprecateThingType</a>, then remove any associated things by calling <a>UpdateThing</a> to change the thing type on any associated thing, and finally use <a>DeleteThingType</a> to delete the thing type.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteThingType</a> action.</p>
@@ -6106,8 +6106,8 @@ class AsyncIoTClient:
 
     async def delete_topic_rule(
         self,
-        rule_name: "capo_iot.types.rule_name.RuleName",
         *,
+        rule_name: "capo_iot.types.rule_name.RuleName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Deletes the rule.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteTopicRule</a> action.</p>
@@ -6154,8 +6154,8 @@ class AsyncIoTClient:
 
     async def delete_topic_rule_destination(
         self,
-        arn: "capo_iot.types.aws_arn.AwsArn",
         *,
+        arn: "capo_iot.types.aws_arn.AwsArn",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.delete_topic_rule_destination_response.DeleteTopicRuleDestinationResponse":
         """<p>Deletes a topic rule destination.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteTopicRuleDestination</a> action.</p>
@@ -6204,9 +6204,9 @@ class AsyncIoTClient:
 
     async def delete_v2_logging_level(
         self,
+        *,
         target_type: "capo_iot.types.log_target_type.LogTargetType",
         target_name: "capo_iot.types.log_target_name.LogTargetName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Deletes a logging level.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteV2LoggingLevel</a> action.</p>
@@ -6253,8 +6253,8 @@ class AsyncIoTClient:
 
     async def deprecate_thing_type(
         self,
-        thing_type_name: "capo_iot.types.thing_type_name.ThingTypeName",
         *,
+        thing_type_name: "capo_iot.types.thing_type_name.ThingTypeName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         undo_deprecate: Optional["capo_iot.types.undo_deprecate.UndoDeprecate"] = None,
     ) -> "capo_iot.types.deprecate_thing_type_response.DeprecateThingTypeResponse":
@@ -6347,8 +6347,8 @@ class AsyncIoTClient:
 
     async def describe_audit_finding(
         self,
-        finding_id: "capo_iot.types.finding_id.FindingId",
         *,
+        finding_id: "capo_iot.types.finding_id.FindingId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_audit_finding_response.DescribeAuditFindingResponse":
         """<p>Gets information about a single audit finding. Properties include the reason for noncompliance, the severity of the issue, and the start time when the audit that returned the finding.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeAuditFinding</a> action.</p>
@@ -6396,8 +6396,8 @@ class AsyncIoTClient:
 
     async def describe_audit_mitigation_actions_task(
         self,
-        task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         *,
+        task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_audit_mitigation_actions_task_response.DescribeAuditMitigationActionsTaskResponse":
         """<p>Gets information about an audit mitigation task that is used to apply mitigation actions to a set of audit findings. Properties include the actions being applied, the audit checks to which they're being applied, the task status, and aggregated task statistics.</p>
@@ -6445,9 +6445,9 @@ class AsyncIoTClient:
 
     async def describe_audit_suppression(
         self,
+        *,
         check_name: "capo_iot.types.audit_check_name.AuditCheckName",
         resource_identifier: "capo_iot.types.resource_identifier.ResourceIdentifier",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_audit_suppression_response.DescribeAuditSuppressionResponse":
         """<p> Gets information about a Device Defender audit suppression. </p>
@@ -6493,8 +6493,8 @@ class AsyncIoTClient:
 
     async def describe_audit_task(
         self,
-        task_id: "capo_iot.types.audit_task_id.AuditTaskId",
         *,
+        task_id: "capo_iot.types.audit_task_id.AuditTaskId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_audit_task_response.DescribeAuditTaskResponse":
         """<p>Gets information about a Device Defender audit.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeAuditTask</a> action.</p>
@@ -6542,8 +6542,8 @@ class AsyncIoTClient:
 
     async def describe_authorizer(
         self,
-        authorizer_name: "capo_iot.types.authorizer_name.AuthorizerName",
         *,
+        authorizer_name: "capo_iot.types.authorizer_name.AuthorizerName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_authorizer_response.DescribeAuthorizerResponse":
         """<p>Describes an authorizer.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeAuthorizer</a> action.</p>
@@ -6593,8 +6593,8 @@ class AsyncIoTClient:
 
     async def describe_billing_group(
         self,
-        billing_group_name: "capo_iot.types.billing_group_name.BillingGroupName",
         *,
+        billing_group_name: "capo_iot.types.billing_group_name.BillingGroupName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_billing_group_response.DescribeBillingGroupResponse":
         """<p>Returns information about a billing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeBillingGroup</a> action.</p>
@@ -6642,8 +6642,8 @@ class AsyncIoTClient:
 
     async def describe_ca_certificate(
         self,
-        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         *,
+        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> (
         "capo_iot.types.describe_ca_certificate_response.DescribeCACertificateResponse"
@@ -6695,8 +6695,8 @@ class AsyncIoTClient:
 
     async def describe_certificate(
         self,
-        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         *,
+        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_certificate_response.DescribeCertificateResponse":
         """<p>Gets information about the specified certificate.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeCertificate</a> action.</p>
@@ -6746,8 +6746,8 @@ class AsyncIoTClient:
 
     async def describe_certificate_provider(
         self,
-        certificate_provider_name: "capo_iot.types.certificate_provider_name.CertificateProviderName",
         *,
+        certificate_provider_name: "capo_iot.types.certificate_provider_name.CertificateProviderName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_certificate_provider_response.DescribeCertificateProviderResponse":
         """<p>Describes a certificate provider.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeCertificateProvider</a> action. </p>
@@ -6797,8 +6797,8 @@ class AsyncIoTClient:
 
     async def describe_custom_metric(
         self,
-        metric_name: "capo_iot.types.metric_name.MetricName",
         *,
+        metric_name: "capo_iot.types.metric_name.MetricName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_custom_metric_response.DescribeCustomMetricResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Gets information about a Device Defender detect custom metric. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeCustomMetric</a> action.</p>
@@ -6889,8 +6889,8 @@ class AsyncIoTClient:
 
     async def describe_detect_mitigation_actions_task(
         self,
-        task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         *,
+        task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_detect_mitigation_actions_task_response.DescribeDetectMitigationActionsTaskResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p> Gets information about a Device Defender ML Detect mitigation action. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeDetectMitigationActionsTask</a> action.</p>
@@ -6938,8 +6938,8 @@ class AsyncIoTClient:
 
     async def describe_dimension(
         self,
-        name: "capo_iot.types.dimension_name.DimensionName",
         *,
+        name: "capo_iot.types.dimension_name.DimensionName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_dimension_response.DescribeDimensionResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Provides details about a dimension that is defined in your Amazon Web Services accounts.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeDimension</a> action.</p>
@@ -6987,8 +6987,8 @@ class AsyncIoTClient:
 
     async def describe_domain_configuration(
         self,
-        domain_configuration_name: "capo_iot.types.reserved_domain_configuration_name.ReservedDomainConfigurationName",
         *,
+        domain_configuration_name: "capo_iot.types.reserved_domain_configuration_name.ReservedDomainConfigurationName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_domain_configuration_response.DescribeDomainConfigurationResponse":
         """<p>Gets summary information about a domain configuration.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeDomainConfiguration</a> action.</p>
@@ -7168,8 +7168,8 @@ class AsyncIoTClient:
 
     async def describe_fleet_metric(
         self,
-        metric_name: "capo_iot.types.fleet_metric_name.FleetMetricName",
         *,
+        metric_name: "capo_iot.types.fleet_metric_name.FleetMetricName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_fleet_metric_response.DescribeFleetMetricResponse":
         """<p>Gets information about the specified fleet metric.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeFleetMetric</a> action.</p>
@@ -7219,8 +7219,8 @@ class AsyncIoTClient:
 
     async def describe_index(
         self,
-        index_name: "capo_iot.types.index_name.IndexName",
         *,
+        index_name: "capo_iot.types.index_name.IndexName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_index_response.DescribeIndexResponse":
         """<p>Describes a search index.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeIndex</a> action.</p>
@@ -7270,8 +7270,8 @@ class AsyncIoTClient:
 
     async def describe_job(
         self,
-        job_id: "capo_iot.types.job_id.JobId",
         *,
+        job_id: "capo_iot.types.job_id.JobId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         before_substitution: Optional[
             "capo_iot.types.before_substitution_flag.BeforeSubstitutionFlag"
@@ -7325,9 +7325,9 @@ class AsyncIoTClient:
 
     async def describe_job_execution(
         self,
+        *,
         job_id: "capo_iot.types.job_id.JobId",
         thing_name: "capo_iot.types.thing_name.ThingName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         execution_number: Optional[
             "capo_iot.types.execution_number.ExecutionNumber"
@@ -7383,8 +7383,8 @@ class AsyncIoTClient:
 
     async def describe_job_template(
         self,
-        job_template_id: "capo_iot.types.job_template_id.JobTemplateId",
         *,
+        job_template_id: "capo_iot.types.job_template_id.JobTemplateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_job_template_response.DescribeJobTemplateResponse":
         """<p>Returns information about a job template.</p>
@@ -7432,8 +7432,8 @@ class AsyncIoTClient:
 
     async def describe_managed_job_template(
         self,
-        template_name: "capo_iot.types.managed_job_template_name.ManagedJobTemplateName",
         *,
+        template_name: "capo_iot.types.managed_job_template_name.ManagedJobTemplateName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         template_version: Optional[
             "capo_iot.types.managed_template_version.ManagedTemplateVersion"
@@ -7487,8 +7487,8 @@ class AsyncIoTClient:
 
     async def describe_mitigation_action(
         self,
-        action_name: "capo_iot.types.mitigation_action_name.MitigationActionName",
         *,
+        action_name: "capo_iot.types.mitigation_action_name.MitigationActionName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_mitigation_action_response.DescribeMitigationActionResponse":
         """<p>Gets information about a mitigation action.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeMitigationAction</a> action.</p>
@@ -7536,8 +7536,8 @@ class AsyncIoTClient:
 
     async def describe_provisioning_template(
         self,
-        template_name: "capo_iot.types.template_name.TemplateName",
         *,
+        template_name: "capo_iot.types.template_name.TemplateName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_provisioning_template_response.DescribeProvisioningTemplateResponse":
         """<p>Returns information about a provisioning template.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeProvisioningTemplate</a> action.</p>
@@ -7586,9 +7586,9 @@ class AsyncIoTClient:
 
     async def describe_provisioning_template_version(
         self,
+        *,
         template_name: "capo_iot.types.template_name.TemplateName",
         version_id: "capo_iot.types.template_version_id.TemplateVersionId",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_provisioning_template_version_response.DescribeProvisioningTemplateVersionResponse":
         """<p>Returns information about a provisioning template version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeProvisioningTemplateVersion</a> action.</p>
@@ -7639,8 +7639,8 @@ class AsyncIoTClient:
 
     async def describe_role_alias(
         self,
-        role_alias: "capo_iot.types.role_alias.RoleAlias",
         *,
+        role_alias: "capo_iot.types.role_alias.RoleAlias",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_role_alias_response.DescribeRoleAliasResponse":
         """<p>Describes a role alias.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeRoleAlias</a> action.</p>
@@ -7690,8 +7690,8 @@ class AsyncIoTClient:
 
     async def describe_scheduled_audit(
         self,
-        scheduled_audit_name: "capo_iot.types.scheduled_audit_name.ScheduledAuditName",
         *,
+        scheduled_audit_name: "capo_iot.types.scheduled_audit_name.ScheduledAuditName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_scheduled_audit_response.DescribeScheduledAuditResponse":
         """<p>Gets information about a scheduled audit.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeScheduledAudit</a> action.</p>
@@ -7739,8 +7739,8 @@ class AsyncIoTClient:
 
     async def describe_security_profile(
         self,
-        security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         *,
+        security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_security_profile_response.DescribeSecurityProfileResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Gets information about a Device Defender security profile.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeSecurityProfile</a> action.</p>
@@ -7788,8 +7788,8 @@ class AsyncIoTClient:
 
     async def describe_stream(
         self,
-        stream_id: "capo_iot.types.stream_id.StreamId",
         *,
+        stream_id: "capo_iot.types.stream_id.StreamId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_stream_response.DescribeStreamResponse":
         """<p>Gets information about a stream.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeStream</a> action.</p>
@@ -7839,8 +7839,8 @@ class AsyncIoTClient:
 
     async def describe_thing(
         self,
-        thing_name: "capo_iot.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_thing_response.DescribeThingResponse":
         """<p>Gets information about the specified thing.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeThing</a> action.</p>
@@ -7890,8 +7890,8 @@ class AsyncIoTClient:
 
     async def describe_thing_group(
         self,
-        thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         *,
+        thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_thing_group_response.DescribeThingGroupResponse":
         """<p>Describe a thing group.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeThingGroup</a> action.</p>
@@ -7939,8 +7939,8 @@ class AsyncIoTClient:
 
     async def describe_thing_registration_task(
         self,
-        task_id: "capo_iot.types.task_id.TaskId",
         *,
+        task_id: "capo_iot.types.task_id.TaskId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_thing_registration_task_response.DescribeThingRegistrationTaskResponse":
         """<p>Describes a bulk thing provisioning task.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeThingRegistrationTask</a> action.</p>
@@ -7989,8 +7989,8 @@ class AsyncIoTClient:
 
     async def describe_thing_type(
         self,
-        thing_type_name: "capo_iot.types.thing_type_name.ThingTypeName",
         *,
+        thing_type_name: "capo_iot.types.thing_type_name.ThingTypeName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.describe_thing_type_response.DescribeThingTypeResponse":
         """<p>Gets information about the specified thing type.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DescribeThingType</a> action.</p>
@@ -8040,9 +8040,9 @@ class AsyncIoTClient:
 
     async def detach_policy(
         self,
+        *,
         policy_name: "capo_iot.types.policy_name.PolicyName",
         target: "capo_iot.types.policy_target.PolicyTarget",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Detaches a policy from the specified target.</p> <note> <p>Because of the distributed nature of Amazon Web Services, it can take up to five minutes after a policy is detached before it's ready to be deleted.</p> </note> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DetachPolicy</a> action.</p>
@@ -8092,9 +8092,9 @@ class AsyncIoTClient:
 
     async def detach_principal_policy(
         self,
+        *,
         policy_name: "capo_iot.types.policy_name.PolicyName",
         principal: "capo_iot.types.principal.Principal",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Removes the specified policy from the specified certificate.</p> <p> <b>Note:</b> This action is deprecated and works as expected for backward compatibility, but we won't add enhancements. Use <a>DetachPolicy</a> instead.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DetachPrincipalPolicy</a> action.</p>
@@ -8144,9 +8144,9 @@ class AsyncIoTClient:
 
     async def detach_security_profile(
         self,
+        *,
         security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         security_profile_target_arn: "capo_iot.types.security_profile_target_arn.SecurityProfileTargetArn",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> (
         "capo_iot.types.detach_security_profile_response.DetachSecurityProfileResponse"
@@ -8198,9 +8198,9 @@ class AsyncIoTClient:
 
     async def detach_thing_principal(
         self,
+        *,
         thing_name: "capo_iot.types.thing_name.ThingName",
         principal: "capo_iot.types.principal.Principal",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.detach_thing_principal_response.DetachThingPrincipalResponse":
         """<p>Detaches the specified principal from the specified thing. A principal can be X.509 certificates, IAM users, groups, and roles, Amazon Cognito identities or federated identities.</p> <note> <p>This call is asynchronous. It might take several seconds for the detachment to propagate.</p> </note> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DetachThingPrincipal</a> action.</p>
@@ -8252,8 +8252,8 @@ class AsyncIoTClient:
 
     async def disable_topic_rule(
         self,
-        rule_name: "capo_iot.types.rule_name.RuleName",
         *,
+        rule_name: "capo_iot.types.rule_name.RuleName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Disables the rule.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DisableTopicRule</a> action.</p>
@@ -8300,9 +8300,9 @@ class AsyncIoTClient:
 
     async def disassociate_sbom_from_package_version(
         self,
+        *,
         package_name: "capo_iot.types.package_name.PackageName",
         version_name: "capo_iot.types.version_name.VersionName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         client_token: Optional["capo_iot.types.client_token.ClientToken"] = None,
     ) -> "capo_iot.types.disassociate_sbom_from_package_version_response.DisassociateSbomFromPackageVersionResponse":
@@ -8358,8 +8358,8 @@ class AsyncIoTClient:
 
     async def enable_topic_rule(
         self,
-        rule_name: "capo_iot.types.rule_name.RuleName",
         *,
+        rule_name: "capo_iot.types.rule_name.RuleName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Enables the rule.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">EnableTopicRule</a> action.</p>
@@ -8491,10 +8491,10 @@ class AsyncIoTClient:
 
     async def get_buckets_aggregation(
         self,
+        *,
         query_string: "capo_iot.types.query_string.QueryString",
         aggregation_field: "capo_iot.types.aggregation_field.AggregationField",
         buckets_aggregation_type: "capo_iot.types.buckets_aggregation_type.BucketsAggregationType",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         index_name: Optional["capo_iot.types.index_name.IndexName"] = None,
         query_version: Optional["capo_iot.types.query_version.QueryVersion"] = None,
@@ -8561,8 +8561,8 @@ class AsyncIoTClient:
 
     async def get_cardinality(
         self,
-        query_string: "capo_iot.types.query_string.QueryString",
         *,
+        query_string: "capo_iot.types.query_string.QueryString",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         index_name: Optional["capo_iot.types.index_name.IndexName"] = None,
         aggregation_field: Optional[
@@ -8629,8 +8629,8 @@ class AsyncIoTClient:
 
     async def get_command(
         self,
-        command_id: "capo_iot.types.command_id.CommandId",
         *,
+        command_id: "capo_iot.types.command_id.CommandId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.get_command_response.GetCommandResponse":
         """<p>Gets information about the specified command.</p>
@@ -8678,9 +8678,9 @@ class AsyncIoTClient:
 
     async def get_command_execution(
         self,
+        *,
         execution_id: "capo_iot.types.command_execution_id.CommandExecutionId",
         target_arn: "capo_iot.types.target_arn.TargetArn",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         include_result: Optional[
             "capo_iot.types.boolean_wrapper_object.BooleanWrapperObject"
@@ -8840,8 +8840,8 @@ class AsyncIoTClient:
 
     async def get_job_document(
         self,
-        job_id: "capo_iot.types.job_id.JobId",
         *,
+        job_id: "capo_iot.types.job_id.JobId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         before_substitution: Optional[
             "capo_iot.types.before_substitution_flag.BeforeSubstitutionFlag"
@@ -8935,8 +8935,8 @@ class AsyncIoTClient:
 
     async def get_ota_update(
         self,
-        ota_update_id: "capo_iot.types.ota_update_id.OTAUpdateId",
         *,
+        ota_update_id: "capo_iot.types.ota_update_id.OTAUpdateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.get_ota_update_response.GetOTAUpdateResponse":
         """<p>Gets an OTA update.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetOTAUpdate</a> action.</p>
@@ -8986,8 +8986,8 @@ class AsyncIoTClient:
 
     async def get_package(
         self,
-        package_name: "capo_iot.types.package_name.PackageName",
         *,
+        package_name: "capo_iot.types.package_name.PackageName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.get_package_response.GetPackageResponse":
         """<p>Gets information about the specified software package.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetPackage</a> action.</p>
@@ -9082,9 +9082,9 @@ class AsyncIoTClient:
 
     async def get_package_version(
         self,
+        *,
         package_name: "capo_iot.types.package_name.PackageName",
         version_name: "capo_iot.types.version_name.VersionName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.get_package_version_response.GetPackageVersionResponse":
         """<p>Gets information about the specified package version. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetPackageVersion</a> action.</p>
@@ -9142,8 +9142,8 @@ class AsyncIoTClient:
 
     async def get_percentiles(
         self,
-        query_string: "capo_iot.types.query_string.QueryString",
         *,
+        query_string: "capo_iot.types.query_string.QueryString",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         index_name: Optional["capo_iot.types.index_name.IndexName"] = None,
         aggregation_field: Optional[
@@ -9214,8 +9214,8 @@ class AsyncIoTClient:
 
     async def get_policy(
         self,
-        policy_name: "capo_iot.types.policy_name.PolicyName",
         *,
+        policy_name: "capo_iot.types.policy_name.PolicyName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.get_policy_response.GetPolicyResponse":
         """<p>Gets information about the specified policy with the policy document of the default version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetPolicy</a> action.</p>
@@ -9265,9 +9265,9 @@ class AsyncIoTClient:
 
     async def get_policy_version(
         self,
+        *,
         policy_name: "capo_iot.types.policy_name.PolicyName",
         policy_version_id: "capo_iot.types.policy_version_id.PolicyVersionId",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.get_policy_version_response.GetPolicyVersionResponse":
         """<p>Gets information about the specified policy version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetPolicyVersion</a> action.</p>
@@ -9361,8 +9361,8 @@ class AsyncIoTClient:
 
     async def get_statistics(
         self,
-        query_string: "capo_iot.types.query_string.QueryString",
         *,
+        query_string: "capo_iot.types.query_string.QueryString",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         index_name: Optional["capo_iot.types.index_name.IndexName"] = None,
         aggregation_field: Optional[
@@ -9429,8 +9429,8 @@ class AsyncIoTClient:
 
     async def get_thing_connectivity_data(
         self,
-        thing_name: "capo_iot.types.connectivity_api_thing_name.ConnectivityApiThingName",
         *,
+        thing_name: "capo_iot.types.connectivity_api_thing_name.ConnectivityApiThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         include_socket_information: Optional["capo_iot.types.boolean.Boolean"] = None,
     ) -> "capo_iot.types.get_thing_connectivity_data_response.GetThingConnectivityDataResponse":
@@ -9508,8 +9508,8 @@ class AsyncIoTClient:
 
     async def get_topic_rule(
         self,
-        rule_name: "capo_iot.types.rule_name.RuleName",
         *,
+        rule_name: "capo_iot.types.rule_name.RuleName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.get_topic_rule_response.GetTopicRuleResponse":
         """<p>Gets information about the rule.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetTopicRule</a> action.</p>
@@ -9557,8 +9557,8 @@ class AsyncIoTClient:
 
     async def get_topic_rule_destination(
         self,
-        arn: "capo_iot.types.aws_arn.AwsArn",
         *,
+        arn: "capo_iot.types.aws_arn.AwsArn",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.get_topic_rule_destination_response.GetTopicRuleDestinationResponse":
         """<p>Gets information about a topic rule destination.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetTopicRuleDestination</a> action.</p>
@@ -9779,8 +9779,8 @@ class AsyncIoTClient:
 
     async def list_attached_policies(
         self,
-        target: "capo_iot.types.policy_target.PolicyTarget",
         *,
+        target: "capo_iot.types.policy_target.PolicyTarget",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         recursive: Optional["capo_iot.types.recursive.Recursive"] = None,
         marker: Optional["capo_iot.types.marker.Marker"] = None,
@@ -9843,8 +9843,8 @@ class AsyncIoTClient:
 
     async def iter_list_attached_policies(
         self,
-        target: "capo_iot.types.policy_target.PolicyTarget",
         *,
+        target: "capo_iot.types.policy_target.PolicyTarget",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         recursive: Optional["capo_iot.types.recursive.Recursive"] = None,
         marker: Optional["capo_iot.types.marker.Marker"] = None,
@@ -9853,8 +9853,8 @@ class AsyncIoTClient:
         _token = marker
         while True:
             _response = await self.list_attached_policies(
-                target=target,
                 config_overrides=config_overrides,
+                target=target,
                 recursive=recursive,
                 marker=_token,
                 page_size=page_size,
@@ -9987,9 +9987,9 @@ class AsyncIoTClient:
 
     async def list_audit_mitigation_actions_executions(
         self,
+        *,
         task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         finding_id: "capo_iot.types.finding_id.FindingId",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         action_status: Optional[
             "capo_iot.types.audit_mitigation_actions_execution_status.AuditMitigationActionsExecutionStatus"
@@ -10052,9 +10052,9 @@ class AsyncIoTClient:
 
     async def iter_list_audit_mitigation_actions_executions(
         self,
+        *,
         task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         finding_id: "capo_iot.types.finding_id.FindingId",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         action_status: Optional[
             "capo_iot.types.audit_mitigation_actions_execution_status.AuditMitigationActionsExecutionStatus"
@@ -10065,10 +10065,10 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_audit_mitigation_actions_executions(
-                task_id=task_id,
-                finding_id=finding_id,
                 config_overrides=config_overrides,
+                task_id=task_id,
                 action_status=action_status,
+                finding_id=finding_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -10082,9 +10082,9 @@ class AsyncIoTClient:
 
     async def list_audit_mitigation_actions_tasks(
         self,
+        *,
         start_time: "capo_iot.types.timestamp.Timestamp",
         end_time: "capo_iot.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         audit_task_id: Optional["capo_iot.types.audit_task_id.AuditTaskId"] = None,
         finding_id: Optional["capo_iot.types.finding_id.FindingId"] = None,
@@ -10155,9 +10155,9 @@ class AsyncIoTClient:
 
     async def iter_list_audit_mitigation_actions_tasks(
         self,
+        *,
         start_time: "capo_iot.types.timestamp.Timestamp",
         end_time: "capo_iot.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         audit_task_id: Optional["capo_iot.types.audit_task_id.AuditTaskId"] = None,
         finding_id: Optional["capo_iot.types.finding_id.FindingId"] = None,
@@ -10170,14 +10170,14 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_audit_mitigation_actions_tasks(
-                start_time=start_time,
-                end_time=end_time,
                 config_overrides=config_overrides,
                 audit_task_id=audit_task_id,
                 finding_id=finding_id,
                 task_status=task_status,
                 max_results=max_results,
                 next_token=_token,
+                start_time=start_time,
+                end_time=end_time,
             )
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
@@ -10289,9 +10289,9 @@ class AsyncIoTClient:
 
     async def list_audit_tasks(
         self,
+        *,
         start_time: "capo_iot.types.timestamp.Timestamp",
         end_time: "capo_iot.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         task_type: Optional["capo_iot.types.audit_task_type.AuditTaskType"] = None,
         task_status: Optional[
@@ -10358,9 +10358,9 @@ class AsyncIoTClient:
 
     async def iter_list_audit_tasks(
         self,
+        *,
         start_time: "capo_iot.types.timestamp.Timestamp",
         end_time: "capo_iot.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         task_type: Optional["capo_iot.types.audit_task_type.AuditTaskType"] = None,
         task_status: Optional[
@@ -10372,9 +10372,9 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_audit_tasks(
+                config_overrides=config_overrides,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 task_type=task_type,
                 task_status=task_status,
                 next_token=_token,
@@ -10805,8 +10805,8 @@ class AsyncIoTClient:
 
     async def list_certificates_by_ca(
         self,
-        ca_certificate_id: "capo_iot.types.certificate_id.CertificateId",
         *,
+        ca_certificate_id: "capo_iot.types.certificate_id.CertificateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         page_size: Optional["capo_iot.types.page_size.PageSize"] = None,
         marker: Optional["capo_iot.types.marker.Marker"] = None,
@@ -10869,8 +10869,8 @@ class AsyncIoTClient:
 
     async def iter_list_certificates_by_ca(
         self,
-        ca_certificate_id: "capo_iot.types.certificate_id.CertificateId",
         *,
+        ca_certificate_id: "capo_iot.types.certificate_id.CertificateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         page_size: Optional["capo_iot.types.page_size.PageSize"] = None,
         marker: Optional["capo_iot.types.marker.Marker"] = None,
@@ -10881,8 +10881,8 @@ class AsyncIoTClient:
         _token = marker
         while True:
             _response = await self.list_certificates_by_ca(
-                ca_certificate_id=ca_certificate_id,
                 config_overrides=config_overrides,
+                ca_certificate_id=ca_certificate_id,
                 page_size=page_size,
                 marker=_token,
                 ascending_order=ascending_order,
@@ -11310,9 +11310,9 @@ class AsyncIoTClient:
 
     async def list_detect_mitigation_actions_tasks(
         self,
+        *,
         start_time: "capo_iot.types.timestamp.Timestamp",
         end_time: "capo_iot.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         max_results: Optional["capo_iot.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
@@ -11369,9 +11369,9 @@ class AsyncIoTClient:
 
     async def iter_list_detect_mitigation_actions_tasks(
         self,
+        *,
         start_time: "capo_iot.types.timestamp.Timestamp",
         end_time: "capo_iot.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         max_results: Optional["capo_iot.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
@@ -11379,11 +11379,11 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_detect_mitigation_actions_tasks(
-                start_time=start_time,
-                end_time=end_time,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                start_time=start_time,
+                end_time=end_time,
             )
             _page = _resolve_path(_response, ("tasks",))
             for _item in _page or []:
@@ -11709,8 +11709,8 @@ class AsyncIoTClient:
 
     async def list_job_executions_for_job(
         self,
-        job_id: "capo_iot.types.job_id.JobId",
         *,
+        job_id: "capo_iot.types.job_id.JobId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         status: Optional[
             "capo_iot.types.job_execution_status.JobExecutionStatus"
@@ -11774,8 +11774,8 @@ class AsyncIoTClient:
 
     async def iter_list_job_executions_for_job(
         self,
-        job_id: "capo_iot.types.job_id.JobId",
         *,
+        job_id: "capo_iot.types.job_id.JobId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         status: Optional[
             "capo_iot.types.job_execution_status.JobExecutionStatus"
@@ -11788,8 +11788,8 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_job_executions_for_job(
-                job_id=job_id,
                 config_overrides=config_overrides,
+                job_id=job_id,
                 status=status,
                 max_results=max_results,
                 next_token=_token,
@@ -11804,8 +11804,8 @@ class AsyncIoTClient:
 
     async def list_job_executions_for_thing(
         self,
-        thing_name: "capo_iot.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         status: Optional[
             "capo_iot.types.job_execution_status.JobExecutionStatus"
@@ -11877,8 +11877,8 @@ class AsyncIoTClient:
 
     async def iter_list_job_executions_for_thing(
         self,
-        thing_name: "capo_iot.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         status: Optional[
             "capo_iot.types.job_execution_status.JobExecutionStatus"
@@ -11893,8 +11893,8 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_job_executions_for_thing(
-                thing_name=thing_name,
                 config_overrides=config_overrides,
+                thing_name=thing_name,
                 status=status,
                 namespace_id=namespace_id,
                 max_results=max_results,
@@ -12195,11 +12195,11 @@ class AsyncIoTClient:
 
     async def list_metric_values(
         self,
+        *,
         thing_name: "capo_iot.types.device_defender_thing_name.DeviceDefenderThingName",
         metric_name: "capo_iot.types.behavior_metric.BehaviorMetric",
         start_time: "capo_iot.types.timestamp.Timestamp",
         end_time: "capo_iot.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         dimension_name: Optional["capo_iot.types.dimension_name.DimensionName"] = None,
         dimension_value_operator: Optional[
@@ -12271,11 +12271,11 @@ class AsyncIoTClient:
 
     async def iter_list_metric_values(
         self,
+        *,
         thing_name: "capo_iot.types.device_defender_thing_name.DeviceDefenderThingName",
         metric_name: "capo_iot.types.behavior_metric.BehaviorMetric",
         start_time: "capo_iot.types.timestamp.Timestamp",
         end_time: "capo_iot.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         dimension_name: Optional["capo_iot.types.dimension_name.DimensionName"] = None,
         dimension_value_operator: Optional[
@@ -12287,13 +12287,13 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_metric_values(
+                config_overrides=config_overrides,
                 thing_name=thing_name,
                 metric_name=metric_name,
-                start_time=start_time,
-                end_time=end_time,
-                config_overrides=config_overrides,
                 dimension_name=dimension_name,
                 dimension_value_operator=dimension_value_operator,
+                start_time=start_time,
+                end_time=end_time,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -12643,8 +12643,8 @@ class AsyncIoTClient:
 
     async def list_package_versions(
         self,
-        package_name: "capo_iot.types.package_name.PackageName",
         *,
+        package_name: "capo_iot.types.package_name.PackageName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         status: Optional[
             "capo_iot.types.package_version_status.PackageVersionStatus"
@@ -12707,8 +12707,8 @@ class AsyncIoTClient:
 
     async def iter_list_package_versions(
         self,
-        package_name: "capo_iot.types.package_name.PackageName",
         *,
+        package_name: "capo_iot.types.package_name.PackageName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         status: Optional[
             "capo_iot.types.package_version_status.PackageVersionStatus"
@@ -12721,8 +12721,8 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_package_versions(
-                package_name=package_name,
                 config_overrides=config_overrides,
+                package_name=package_name,
                 status=status,
                 max_results=max_results,
                 next_token=_token,
@@ -12823,8 +12823,8 @@ class AsyncIoTClient:
 
     async def list_policy_principals(
         self,
-        policy_name: "capo_iot.types.policy_name.PolicyName",
         *,
+        policy_name: "capo_iot.types.policy_name.PolicyName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         marker: Optional["capo_iot.types.marker.Marker"] = None,
         page_size: Optional["capo_iot.types.page_size.PageSize"] = None,
@@ -12888,8 +12888,8 @@ class AsyncIoTClient:
 
     async def iter_list_policy_principals(
         self,
-        policy_name: "capo_iot.types.policy_name.PolicyName",
         *,
+        policy_name: "capo_iot.types.policy_name.PolicyName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         marker: Optional["capo_iot.types.marker.Marker"] = None,
         page_size: Optional["capo_iot.types.page_size.PageSize"] = None,
@@ -12900,8 +12900,8 @@ class AsyncIoTClient:
         _token = marker
         while True:
             _response = await self.list_policy_principals(
-                policy_name=policy_name,
                 config_overrides=config_overrides,
+                policy_name=policy_name,
                 marker=_token,
                 page_size=page_size,
                 ascending_order=ascending_order,
@@ -12916,8 +12916,8 @@ class AsyncIoTClient:
 
     async def list_policy_versions(
         self,
-        policy_name: "capo_iot.types.policy_name.PolicyName",
         *,
+        policy_name: "capo_iot.types.policy_name.PolicyName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.list_policy_versions_response.ListPolicyVersionsResponse":
         """<p>Lists the versions of the specified policy and identifies the default version.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListPolicyVersions</a> action.</p>
@@ -12967,8 +12967,8 @@ class AsyncIoTClient:
 
     async def list_principal_policies(
         self,
-        principal: "capo_iot.types.principal.Principal",
         *,
+        principal: "capo_iot.types.principal.Principal",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         marker: Optional["capo_iot.types.marker.Marker"] = None,
         page_size: Optional["capo_iot.types.page_size.PageSize"] = None,
@@ -13034,8 +13034,8 @@ class AsyncIoTClient:
 
     async def iter_list_principal_policies(
         self,
-        principal: "capo_iot.types.principal.Principal",
         *,
+        principal: "capo_iot.types.principal.Principal",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         marker: Optional["capo_iot.types.marker.Marker"] = None,
         page_size: Optional["capo_iot.types.page_size.PageSize"] = None,
@@ -13046,8 +13046,8 @@ class AsyncIoTClient:
         _token = marker
         while True:
             _response = await self.list_principal_policies(
-                principal=principal,
                 config_overrides=config_overrides,
+                principal=principal,
                 marker=_token,
                 page_size=page_size,
                 ascending_order=ascending_order,
@@ -13062,8 +13062,8 @@ class AsyncIoTClient:
 
     async def list_principal_things(
         self,
-        principal: "capo_iot.types.principal.Principal",
         *,
+        principal: "capo_iot.types.principal.Principal",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -13123,8 +13123,8 @@ class AsyncIoTClient:
 
     async def iter_list_principal_things(
         self,
-        principal: "capo_iot.types.principal.Principal",
         *,
+        principal: "capo_iot.types.principal.Principal",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -13134,10 +13134,10 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_principal_things(
-                principal=principal,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                principal=principal,
             )
             _page = _resolve_path(_response, ("things",))
             for _item in _page or []:
@@ -13149,8 +13149,8 @@ class AsyncIoTClient:
 
     async def list_principal_things_v2(
         self,
-        principal: "capo_iot.types.principal.Principal",
         *,
+        principal: "capo_iot.types.principal.Principal",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -13218,8 +13218,8 @@ class AsyncIoTClient:
 
     async def iter_list_principal_things_v2(
         self,
-        principal: "capo_iot.types.principal.Principal",
         *,
+        principal: "capo_iot.types.principal.Principal",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -13232,10 +13232,10 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_principal_things_v2(
-                principal=principal,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                principal=principal,
                 thing_principal_type=thing_principal_type,
             )
             _page = _resolve_path(_response, ("principal_thing_objects",))
@@ -13323,8 +13323,8 @@ class AsyncIoTClient:
 
     async def list_provisioning_template_versions(
         self,
-        template_name: "capo_iot.types.template_name.TemplateName",
         *,
+        template_name: "capo_iot.types.template_name.TemplateName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         max_results: Optional["capo_iot.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
@@ -13381,8 +13381,8 @@ class AsyncIoTClient:
 
     async def iter_list_provisioning_template_versions(
         self,
-        template_name: "capo_iot.types.template_name.TemplateName",
         *,
+        template_name: "capo_iot.types.template_name.TemplateName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         max_results: Optional["capo_iot.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
@@ -13390,8 +13390,8 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_provisioning_template_versions(
-                template_name=template_name,
                 config_overrides=config_overrides,
+                template_name=template_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -13405,8 +13405,8 @@ class AsyncIoTClient:
 
     async def list_related_resources_for_audit_finding(
         self,
-        finding_id: "capo_iot.types.finding_id.FindingId",
         *,
+        finding_id: "capo_iot.types.finding_id.FindingId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iot.types.max_results.MaxResults"] = None,
@@ -13462,8 +13462,8 @@ class AsyncIoTClient:
 
     async def iter_list_related_resources_for_audit_finding(
         self,
-        finding_id: "capo_iot.types.finding_id.FindingId",
         *,
+        finding_id: "capo_iot.types.finding_id.FindingId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iot.types.max_results.MaxResults"] = None,
@@ -13471,8 +13471,8 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_related_resources_for_audit_finding(
-                finding_id=finding_id,
                 config_overrides=config_overrides,
+                finding_id=finding_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13572,9 +13572,9 @@ class AsyncIoTClient:
 
     async def list_sbom_validation_results(
         self,
+        *,
         package_name: "capo_iot.types.package_name.PackageName",
         version_name: "capo_iot.types.version_name.VersionName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         validation_result: Optional[
             "capo_iot.types.sbom_validation_result.SbomValidationResult"
@@ -13640,9 +13640,9 @@ class AsyncIoTClient:
 
     async def iter_list_sbom_validation_results(
         self,
+        *,
         package_name: "capo_iot.types.package_name.PackageName",
         version_name: "capo_iot.types.version_name.VersionName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         validation_result: Optional[
             "capo_iot.types.sbom_validation_result.SbomValidationResult"
@@ -13655,9 +13655,9 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_sbom_validation_results(
+                config_overrides=config_overrides,
                 package_name=package_name,
                 version_name=version_name,
-                config_overrides=config_overrides,
                 validation_result=validation_result,
                 max_results=max_results,
                 next_token=_token,
@@ -13835,8 +13835,8 @@ class AsyncIoTClient:
 
     async def list_security_profiles_for_target(
         self,
-        security_profile_target_arn: "capo_iot.types.security_profile_target_arn.SecurityProfileTargetArn",
         *,
+        security_profile_target_arn: "capo_iot.types.security_profile_target_arn.SecurityProfileTargetArn",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iot.types.max_results.MaxResults"] = None,
@@ -13896,8 +13896,8 @@ class AsyncIoTClient:
 
     async def iter_list_security_profiles_for_target(
         self,
-        security_profile_target_arn: "capo_iot.types.security_profile_target_arn.SecurityProfileTargetArn",
         *,
+        security_profile_target_arn: "capo_iot.types.security_profile_target_arn.SecurityProfileTargetArn",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iot.types.max_results.MaxResults"] = None,
@@ -13906,11 +13906,11 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_security_profiles_for_target(
-                security_profile_target_arn=security_profile_target_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 recursive=recursive,
+                security_profile_target_arn=security_profile_target_arn,
             )
             _page = _resolve_path(_response, ("security_profile_target_mappings",))
             for _item in _page or []:
@@ -14008,8 +14008,8 @@ class AsyncIoTClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_iot.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_iot.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
     ) -> "capo_iot.types.list_tags_for_resource_response.ListTagsForResourceResponse":
@@ -14061,16 +14061,16 @@ class AsyncIoTClient:
 
     async def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_iot.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_iot.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
     ) -> "AsyncIterator[capo_iot.types.tag.Tag]":
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("tags",))
@@ -14083,8 +14083,8 @@ class AsyncIoTClient:
 
     async def list_targets_for_policy(
         self,
-        policy_name: "capo_iot.types.policy_name.PolicyName",
         *,
+        policy_name: "capo_iot.types.policy_name.PolicyName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         marker: Optional["capo_iot.types.marker.Marker"] = None,
         page_size: Optional["capo_iot.types.page_size.PageSize"] = None,
@@ -14143,8 +14143,8 @@ class AsyncIoTClient:
 
     async def iter_list_targets_for_policy(
         self,
-        policy_name: "capo_iot.types.policy_name.PolicyName",
         *,
+        policy_name: "capo_iot.types.policy_name.PolicyName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         marker: Optional["capo_iot.types.marker.Marker"] = None,
         page_size: Optional["capo_iot.types.page_size.PageSize"] = None,
@@ -14152,8 +14152,8 @@ class AsyncIoTClient:
         _token = marker
         while True:
             _response = await self.list_targets_for_policy(
-                policy_name=policy_name,
                 config_overrides=config_overrides,
+                policy_name=policy_name,
                 marker=_token,
                 page_size=page_size,
             )
@@ -14167,8 +14167,8 @@ class AsyncIoTClient:
 
     async def list_targets_for_security_profile(
         self,
-        security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         *,
+        security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iot.types.max_results.MaxResults"] = None,
@@ -14224,8 +14224,8 @@ class AsyncIoTClient:
 
     async def iter_list_targets_for_security_profile(
         self,
-        security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         *,
+        security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iot.types.max_results.MaxResults"] = None,
@@ -14233,8 +14233,8 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_targets_for_security_profile(
-                security_profile_name=security_profile_name,
                 config_overrides=config_overrides,
+                security_profile_name=security_profile_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -14353,8 +14353,8 @@ class AsyncIoTClient:
 
     async def list_thing_groups_for_thing(
         self,
-        thing_name: "capo_iot.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -14412,8 +14412,8 @@ class AsyncIoTClient:
 
     async def iter_list_thing_groups_for_thing(
         self,
-        thing_name: "capo_iot.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -14423,8 +14423,8 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_thing_groups_for_thing(
-                thing_name=thing_name,
                 config_overrides=config_overrides,
+                thing_name=thing_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -14438,8 +14438,8 @@ class AsyncIoTClient:
 
     async def list_thing_principals(
         self,
-        thing_name: "capo_iot.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -14499,8 +14499,8 @@ class AsyncIoTClient:
 
     async def iter_list_thing_principals(
         self,
-        thing_name: "capo_iot.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -14510,10 +14510,10 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_thing_principals(
-                thing_name=thing_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                thing_name=thing_name,
             )
             _page = _resolve_path(_response, ("principals",))
             for _item in _page or []:
@@ -14525,8 +14525,8 @@ class AsyncIoTClient:
 
     async def list_thing_principals_v2(
         self,
-        thing_name: "capo_iot.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -14594,8 +14594,8 @@ class AsyncIoTClient:
 
     async def iter_list_thing_principals_v2(
         self,
-        thing_name: "capo_iot.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -14608,10 +14608,10 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_thing_principals_v2(
-                thing_name=thing_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                thing_name=thing_name,
                 thing_principal_type=thing_principal_type,
             )
             _page = _resolve_path(_response, ("thing_principal_objects",))
@@ -14624,9 +14624,9 @@ class AsyncIoTClient:
 
     async def list_thing_registration_task_reports(
         self,
+        *,
         task_id: "capo_iot.types.task_id.TaskId",
         report_type: "capo_iot.types.report_type.ReportType",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -14686,9 +14686,9 @@ class AsyncIoTClient:
 
     async def iter_list_thing_registration_task_reports(
         self,
+        *,
         task_id: "capo_iot.types.task_id.TaskId",
         report_type: "capo_iot.types.report_type.ReportType",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -14698,9 +14698,9 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_thing_registration_task_reports(
+                config_overrides=config_overrides,
                 task_id=task_id,
                 report_type=report_type,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -14915,8 +14915,8 @@ class AsyncIoTClient:
 
     async def list_things_in_billing_group(
         self,
-        billing_group_name: "capo_iot.types.billing_group_name.BillingGroupName",
         *,
+        billing_group_name: "capo_iot.types.billing_group_name.BillingGroupName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -14974,8 +14974,8 @@ class AsyncIoTClient:
 
     async def iter_list_things_in_billing_group(
         self,
-        billing_group_name: "capo_iot.types.billing_group_name.BillingGroupName",
         *,
+        billing_group_name: "capo_iot.types.billing_group_name.BillingGroupName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -14985,8 +14985,8 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_things_in_billing_group(
-                billing_group_name=billing_group_name,
                 config_overrides=config_overrides,
+                billing_group_name=billing_group_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -15000,8 +15000,8 @@ class AsyncIoTClient:
 
     async def list_things_in_thing_group(
         self,
-        thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         *,
+        thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         recursive: Optional["capo_iot.types.recursive.Recursive"] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
@@ -15063,8 +15063,8 @@ class AsyncIoTClient:
 
     async def iter_list_things_in_thing_group(
         self,
-        thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         *,
+        thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         recursive: Optional["capo_iot.types.recursive.Recursive"] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
@@ -15075,8 +15075,8 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_things_in_thing_group(
-                thing_group_name=thing_group_name,
                 config_overrides=config_overrides,
+                thing_group_name=thing_group_name,
                 recursive=recursive,
                 next_token=_token,
                 max_results=max_results,
@@ -15438,9 +15438,9 @@ class AsyncIoTClient:
 
     async def list_violation_events(
         self,
+        *,
         start_time: "capo_iot.types.timestamp.Timestamp",
         end_time: "capo_iot.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         thing_name: Optional[
             "capo_iot.types.device_defender_thing_name.DeviceDefenderThingName"
@@ -15527,9 +15527,9 @@ class AsyncIoTClient:
 
     async def iter_list_violation_events(
         self,
+        *,
         start_time: "capo_iot.types.timestamp.Timestamp",
         end_time: "capo_iot.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         thing_name: Optional[
             "capo_iot.types.device_defender_thing_name.DeviceDefenderThingName"
@@ -15552,9 +15552,9 @@ class AsyncIoTClient:
         _token = next_token
         while True:
             _response = await self.list_violation_events(
+                config_overrides=config_overrides,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 thing_name=thing_name,
                 security_profile_name=security_profile_name,
                 behavior_criteria_type=behavior_criteria_type,
@@ -15573,9 +15573,9 @@ class AsyncIoTClient:
 
     async def put_verification_state_on_violation(
         self,
+        *,
         violation_id: "capo_iot.types.violation_id.ViolationId",
         verification_state: "capo_iot.types.verification_state.VerificationState",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         verification_state_description: Optional[
             "capo_iot.types.verification_state_description.VerificationStateDescription"
@@ -15630,8 +15630,8 @@ class AsyncIoTClient:
 
     async def register_ca_certificate(
         self,
-        ca_certificate: "capo_iot.types.certificate_pem.CertificatePem",
         *,
+        ca_certificate: "capo_iot.types.certificate_pem.CertificatePem",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         verification_certificate: Optional[
             "capo_iot.types.certificate_pem.CertificatePem"
@@ -15719,8 +15719,8 @@ class AsyncIoTClient:
 
     async def register_certificate(
         self,
-        certificate_pem: "capo_iot.types.certificate_pem.CertificatePem",
         *,
+        certificate_pem: "capo_iot.types.certificate_pem.CertificatePem",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         ca_certificate_pem: Optional[
             "capo_iot.types.certificate_pem.CertificatePem"
@@ -15789,8 +15789,8 @@ class AsyncIoTClient:
 
     async def register_certificate_without_ca(
         self,
-        certificate_pem: "capo_iot.types.certificate_pem.CertificatePem",
         *,
+        certificate_pem: "capo_iot.types.certificate_pem.CertificatePem",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         status: Optional["capo_iot.types.certificate_status.CertificateStatus"] = None,
     ) -> "capo_iot.types.register_certificate_without_ca_response.RegisterCertificateWithoutCAResponse":
@@ -15846,8 +15846,8 @@ class AsyncIoTClient:
 
     async def register_thing(
         self,
-        template_body: "capo_iot.types.template_body.TemplateBody",
         *,
+        template_body: "capo_iot.types.template_body.TemplateBody",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         parameters: Optional["capo_iot.types.parameters.Parameters"] = None,
     ) -> "capo_iot.types.register_thing_response.RegisterThingResponse":
@@ -15902,8 +15902,8 @@ class AsyncIoTClient:
 
     async def reject_certificate_transfer(
         self,
-        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         *,
+        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         reject_reason: Optional["capo_iot.types.message.Message"] = None,
     ) -> None:
@@ -16086,9 +16086,9 @@ class AsyncIoTClient:
 
     async def replace_topic_rule(
         self,
+        *,
         rule_name: "capo_iot.types.rule_name.RuleName",
         topic_rule_payload: "capo_iot.types.topic_rule_payload.TopicRulePayload",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Replaces the rule. You must specify all parameters for the new rule. Creating rules is an administrator-level action. Any user who has permission to create rules will be able to access data processed by the rule.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ReplaceTopicRule</a> action.</p>
@@ -16138,8 +16138,8 @@ class AsyncIoTClient:
 
     async def search_index(
         self,
-        query_string: "capo_iot.types.query_string.QueryString",
         *,
+        query_string: "capo_iot.types.query_string.QueryString",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         index_name: Optional["capo_iot.types.index_name.IndexName"] = None,
         next_token: Optional["capo_iot.types.next_token.NextToken"] = None,
@@ -16209,8 +16209,8 @@ class AsyncIoTClient:
 
     async def set_default_authorizer(
         self,
-        authorizer_name: "capo_iot.types.authorizer_name.AuthorizerName",
         *,
+        authorizer_name: "capo_iot.types.authorizer_name.AuthorizerName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.set_default_authorizer_response.SetDefaultAuthorizerResponse":
         """<p>Sets the default authorizer. This will be used if a websocket connection is made without specifying an authorizer.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">SetDefaultAuthorizer</a> action.</p>
@@ -16261,9 +16261,9 @@ class AsyncIoTClient:
 
     async def set_default_policy_version(
         self,
+        *,
         policy_name: "capo_iot.types.policy_name.PolicyName",
         policy_version_id: "capo_iot.types.policy_version_id.PolicyVersionId",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Sets the specified version of the specified policy as the policy's default (operative) version. This action affects all certificates to which the policy is attached. To list the principals the policy is attached to, use the <a>ListPrincipalPolicies</a> action.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">SetDefaultPolicyVersion</a> action.</p>
@@ -16313,8 +16313,8 @@ class AsyncIoTClient:
 
     async def set_logging_options(
         self,
-        logging_options_payload: "capo_iot.types.logging_options_payload.LoggingOptionsPayload",
         *,
+        logging_options_payload: "capo_iot.types.logging_options_payload.LoggingOptionsPayload",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Sets the logging options.</p> <p>NOTE: use of this command is not recommended. Use <code>SetV2LoggingOptions</code> instead.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">SetLoggingOptions</a> action.</p>
@@ -16359,9 +16359,9 @@ class AsyncIoTClient:
 
     async def set_v2_logging_level(
         self,
+        *,
         log_target: "capo_iot.types.log_target.LogTarget",
         log_level: "capo_iot.types.log_level.LogLevel",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Sets the logging level.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">SetV2LoggingLevel</a> action.</p>
@@ -16472,10 +16472,10 @@ class AsyncIoTClient:
 
     async def start_audit_mitigation_actions_task(
         self,
+        *,
         task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         target: "capo_iot.types.audit_mitigation_actions_task_target.AuditMitigationActionsTaskTarget",
         audit_check_to_actions_mapping: "capo_iot.types.audit_check_to_actions_mapping.AuditCheckToActionsMapping",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         client_request_token: Optional[
             "capo_iot.types.client_request_token.ClientRequestToken"
@@ -16535,10 +16535,10 @@ class AsyncIoTClient:
 
     async def start_detect_mitigation_actions_task(
         self,
+        *,
         task_id: "capo_iot.types.mitigation_actions_task_id.MitigationActionsTaskId",
         target: "capo_iot.types.detect_mitigation_actions_task_target.DetectMitigationActionsTaskTarget",
         actions: "capo_iot.types.detect_mitigation_actions_to_execute_list.DetectMitigationActionsToExecuteList",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         violation_event_occurrence_range: Optional[
             "capo_iot.types.violation_event_occurrence_range.ViolationEventOccurrenceRange"
@@ -16618,8 +16618,8 @@ class AsyncIoTClient:
 
     async def start_on_demand_audit_task(
         self,
-        target_check_names: "capo_iot.types.target_audit_check_names.TargetAuditCheckNames",
         *,
+        target_check_names: "capo_iot.types.target_audit_check_names.TargetAuditCheckNames",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.start_on_demand_audit_task_response.StartOnDemandAuditTaskResponse":
         """<p>Starts an on-demand Device Defender audit.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StartOnDemandAuditTask</a> action.</p>
@@ -16667,11 +16667,11 @@ class AsyncIoTClient:
 
     async def start_thing_registration_task(
         self,
+        *,
         template_body: "capo_iot.types.template_body.TemplateBody",
         input_file_bucket: "capo_iot.types.registry_s3_bucket_name.RegistryS3BucketName",
         input_file_key: "capo_iot.types.registry_s3_key_name.RegistryS3KeyName",
         role_arn: "capo_iot.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.start_thing_registration_task_response.StartThingRegistrationTaskResponse":
         """<p>Creates a bulk thing provisioning task.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StartThingRegistrationTask</a> action.</p>
@@ -16725,8 +16725,8 @@ class AsyncIoTClient:
 
     async def stop_thing_registration_task(
         self,
-        task_id: "capo_iot.types.task_id.TaskId",
         *,
+        task_id: "capo_iot.types.task_id.TaskId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.stop_thing_registration_task_response.StopThingRegistrationTaskResponse":
         """<p>Cancels a bulk thing provisioning task.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StopThingRegistrationTask</a> action.</p>
@@ -16775,9 +16775,9 @@ class AsyncIoTClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_iot.types.resource_arn.ResourceArn",
         tags: "capo_iot.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.tag_resource_response.TagResourceResponse":
         """<p>Adds to or modifies the tags of the given resource. Tags are metadata which can be used to manage a resource.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">TagResource</a> action.</p>
@@ -16828,8 +16828,8 @@ class AsyncIoTClient:
 
     async def test_authorization(
         self,
-        auth_infos: "capo_iot.types.auth_infos.AuthInfos",
         *,
+        auth_infos: "capo_iot.types.auth_infos.AuthInfos",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         principal: Optional["capo_iot.types.principal.Principal"] = None,
         cognito_identity_pool_id: Optional[
@@ -16904,8 +16904,8 @@ class AsyncIoTClient:
 
     async def test_invoke_authorizer(
         self,
-        authorizer_name: "capo_iot.types.authorizer_name.AuthorizerName",
         *,
+        authorizer_name: "capo_iot.types.authorizer_name.AuthorizerName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         token: Optional["capo_iot.types.token.Token"] = None,
         token_signature: Optional[
@@ -16978,9 +16978,9 @@ class AsyncIoTClient:
 
     async def transfer_certificate(
         self,
+        *,
         certificate_id: "capo_iot.types.certificate_id.CertificateId",
         target_aws_account: "capo_iot.types.aws_account_id.AwsAccountId",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         transfer_message: Optional["capo_iot.types.message.Message"] = None,
     ) -> "capo_iot.types.transfer_certificate_response.TransferCertificateResponse":
@@ -17038,9 +17038,9 @@ class AsyncIoTClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_iot.types.resource_arn.ResourceArn",
         tag_keys: "capo_iot.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the given tags (metadata) from the resource.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UntagResource</a> action.</p>
@@ -17152,9 +17152,9 @@ class AsyncIoTClient:
 
     async def update_audit_suppression(
         self,
+        *,
         check_name: "capo_iot.types.audit_check_name.AuditCheckName",
         resource_identifier: "capo_iot.types.resource_identifier.ResourceIdentifier",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         expiration_date: Optional["capo_iot.types.timestamp.Timestamp"] = None,
         suppress_indefinitely: Optional[
@@ -17218,8 +17218,8 @@ class AsyncIoTClient:
 
     async def update_authorizer(
         self,
-        authorizer_name: "capo_iot.types.authorizer_name.AuthorizerName",
         *,
+        authorizer_name: "capo_iot.types.authorizer_name.AuthorizerName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         authorizer_function_arn: Optional[
             "capo_iot.types.authorizer_function_arn.AuthorizerFunctionArn"
@@ -17296,9 +17296,9 @@ class AsyncIoTClient:
 
     async def update_billing_group(
         self,
+        *,
         billing_group_name: "capo_iot.types.billing_group_name.BillingGroupName",
         billing_group_properties: "capo_iot.types.billing_group_properties.BillingGroupProperties",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         expected_version: Optional[
             "capo_iot.types.optional_version.OptionalVersion"
@@ -17355,8 +17355,8 @@ class AsyncIoTClient:
 
     async def update_ca_certificate(
         self,
-        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         *,
+        certificate_id: "capo_iot.types.certificate_id.CertificateId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         new_status: Optional[
             "capo_iot.types.ca_certificate_status.CACertificateStatus"
@@ -17428,9 +17428,9 @@ class AsyncIoTClient:
 
     async def update_certificate(
         self,
+        *,
         certificate_id: "capo_iot.types.certificate_id.CertificateId",
         new_status: "capo_iot.types.certificate_status.CertificateStatus",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> None:
         """<p>Updates the status of the specified certificate. This operation is idempotent.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateCertificate</a> action.</p> <p>Certificates must be in the ACTIVE state to authenticate devices that use a certificate to connect to IoT.</p> <p>Within a few minutes of updating a certificate from the ACTIVE state to any other state, IoT disconnects all devices that used that certificate to connect. Devices cannot use a certificate that is not in the ACTIVE state to reconnect.</p>
@@ -17481,8 +17481,8 @@ class AsyncIoTClient:
 
     async def update_certificate_provider(
         self,
-        certificate_provider_name: "capo_iot.types.certificate_provider_name.CertificateProviderName",
         *,
+        certificate_provider_name: "capo_iot.types.certificate_provider_name.CertificateProviderName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         lambda_function_arn: Optional[
             "capo_iot.types.certificate_provider_function_arn.CertificateProviderFunctionArn"
@@ -17544,8 +17544,8 @@ class AsyncIoTClient:
 
     async def update_command(
         self,
-        command_id: "capo_iot.types.command_id.CommandId",
         *,
+        command_id: "capo_iot.types.command_id.CommandId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         display_name: Optional["capo_iot.types.display_name.DisplayName"] = None,
         description: Optional[
@@ -17608,9 +17608,9 @@ class AsyncIoTClient:
 
     async def update_custom_metric(
         self,
+        *,
         metric_name: "capo_iot.types.metric_name.MetricName",
         display_name: "capo_iot.types.custom_metric_display_name.CustomMetricDisplayName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.update_custom_metric_response.UpdateCustomMetricResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Updates a Device Defender detect custom metric. </p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateCustomMetric</a> action.</p>
@@ -17660,9 +17660,9 @@ class AsyncIoTClient:
 
     async def update_dimension(
         self,
+        *,
         name: "capo_iot.types.dimension_name.DimensionName",
         string_values: "capo_iot.types.dimension_string_values.DimensionStringValues",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.update_dimension_response.UpdateDimensionResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Updates the definition for a dimension. You cannot change the type of a dimension after it is created (you can delete it and recreate it).</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateDimension</a> action.</p>
@@ -17712,8 +17712,8 @@ class AsyncIoTClient:
 
     async def update_domain_configuration(
         self,
-        domain_configuration_name: "capo_iot.types.reserved_domain_configuration_name.ReservedDomainConfigurationName",
         *,
+        domain_configuration_name: "capo_iot.types.reserved_domain_configuration_name.ReservedDomainConfigurationName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         authorizer_config: Optional[
             "capo_iot.types.authorizer_config.AuthorizerConfig"
@@ -17810,9 +17810,9 @@ class AsyncIoTClient:
 
     async def update_dynamic_thing_group(
         self,
+        *,
         thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         thing_group_properties: "capo_iot.types.thing_group_properties.ThingGroupProperties",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         expected_version: Optional[
             "capo_iot.types.optional_version.OptionalVersion"
@@ -17882,8 +17882,8 @@ class AsyncIoTClient:
 
     async def update_encryption_configuration(
         self,
-        encryption_type: "capo_iot.types.encryption_type.EncryptionType",
         *,
+        encryption_type: "capo_iot.types.encryption_type.EncryptionType",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         kms_key_arn: Optional["capo_iot.types.kms_key_arn.KmsKeyArn"] = None,
         kms_access_role_arn: Optional[
@@ -17998,9 +17998,9 @@ class AsyncIoTClient:
 
     async def update_fleet_metric(
         self,
+        *,
         metric_name: "capo_iot.types.fleet_metric_name.FleetMetricName",
         index_name: "capo_iot.types.index_name.IndexName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         query_string: Optional["capo_iot.types.query_string.QueryString"] = None,
         aggregation_type: Optional[
@@ -18154,8 +18154,8 @@ class AsyncIoTClient:
 
     async def update_job(
         self,
-        job_id: "capo_iot.types.job_id.JobId",
         *,
+        job_id: "capo_iot.types.job_id.JobId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         description: Optional["capo_iot.types.job_description.JobDescription"] = None,
         presigned_url_config: Optional[
@@ -18233,8 +18233,8 @@ class AsyncIoTClient:
 
     async def update_mitigation_action(
         self,
-        action_name: "capo_iot.types.mitigation_action_name.MitigationActionName",
         *,
+        action_name: "capo_iot.types.mitigation_action_name.MitigationActionName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         role_arn: Optional["capo_iot.types.role_arn.RoleArn"] = None,
         action_params: Optional[
@@ -18292,8 +18292,8 @@ class AsyncIoTClient:
 
     async def update_package(
         self,
-        package_name: "capo_iot.types.package_name.PackageName",
         *,
+        package_name: "capo_iot.types.package_name.PackageName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         description: Optional[
             "capo_iot.types.resource_description.ResourceDescription"
@@ -18429,9 +18429,9 @@ class AsyncIoTClient:
 
     async def update_package_version(
         self,
+        *,
         package_name: "capo_iot.types.package_name.PackageName",
         version_name: "capo_iot.types.version_name.VersionName",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         description: Optional[
             "capo_iot.types.resource_description.ResourceDescription"
@@ -18527,8 +18527,8 @@ class AsyncIoTClient:
 
     async def update_provisioning_template(
         self,
-        template_name: "capo_iot.types.template_name.TemplateName",
         *,
+        template_name: "capo_iot.types.template_name.TemplateName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         description: Optional[
             "capo_iot.types.template_description.TemplateDescription"
@@ -18609,8 +18609,8 @@ class AsyncIoTClient:
 
     async def update_role_alias(
         self,
-        role_alias: "capo_iot.types.role_alias.RoleAlias",
         *,
+        role_alias: "capo_iot.types.role_alias.RoleAlias",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         role_arn: Optional["capo_iot.types.role_arn.RoleArn"] = None,
         credential_duration_seconds: Optional[
@@ -18670,8 +18670,8 @@ class AsyncIoTClient:
 
     async def update_scheduled_audit(
         self,
-        scheduled_audit_name: "capo_iot.types.scheduled_audit_name.ScheduledAuditName",
         *,
+        scheduled_audit_name: "capo_iot.types.scheduled_audit_name.ScheduledAuditName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         frequency: Optional["capo_iot.types.audit_frequency.AuditFrequency"] = None,
         day_of_month: Optional["capo_iot.types.day_of_month.DayOfMonth"] = None,
@@ -18737,8 +18737,8 @@ class AsyncIoTClient:
 
     async def update_security_profile(
         self,
-        security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         *,
+        security_profile_name: "capo_iot.types.security_profile_name.SecurityProfileName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         security_profile_description: Optional[
             "capo_iot.types.security_profile_description.SecurityProfileDescription"
@@ -18853,8 +18853,8 @@ class AsyncIoTClient:
 
     async def update_stream(
         self,
-        stream_id: "capo_iot.types.stream_id.StreamId",
         *,
+        stream_id: "capo_iot.types.stream_id.StreamId",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         description: Optional[
             "capo_iot.types.stream_description.StreamDescription"
@@ -18919,8 +18919,8 @@ class AsyncIoTClient:
 
     async def update_thing(
         self,
-        thing_name: "capo_iot.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         thing_type_name: Optional[
             "capo_iot.types.thing_type_name.ThingTypeName"
@@ -18995,9 +18995,9 @@ class AsyncIoTClient:
 
     async def update_thing_group(
         self,
+        *,
         thing_group_name: "capo_iot.types.thing_group_name.ThingGroupName",
         thing_group_properties: "capo_iot.types.thing_group_properties.ThingGroupProperties",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         expected_version: Optional[
             "capo_iot.types.optional_version.OptionalVersion"
@@ -19121,8 +19121,8 @@ class AsyncIoTClient:
 
     async def update_thing_type(
         self,
-        thing_type_name: "capo_iot.types.thing_type_name.ThingTypeName",
         *,
+        thing_type_name: "capo_iot.types.thing_type_name.ThingTypeName",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
         thing_type_properties: Optional[
             "capo_iot.types.thing_type_properties.ThingTypeProperties"
@@ -19177,9 +19177,9 @@ class AsyncIoTClient:
 
     async def update_topic_rule_destination(
         self,
+        *,
         arn: "capo_iot.types.aws_arn.AwsArn",
         status: "capo_iot.types.topic_rule_destination_status.TopicRuleDestinationStatus",
-        *,
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.update_topic_rule_destination_response.UpdateTopicRuleDestinationResponse":
         """<p>Updates a topic rule destination. You use this to change the status, endpoint URL, or confirmation URL of the destination.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">UpdateTopicRuleDestination</a> action.</p>
@@ -19230,8 +19230,8 @@ class AsyncIoTClient:
 
     async def validate_security_profile_behaviors(
         self,
-        behaviors: "capo_iot.types.behaviors.Behaviors",
         *,
+        behaviors: "capo_iot.types.behaviors.Behaviors",
         config_overrides: Optional[AsyncIoTClientConfig] = None,
     ) -> "capo_iot.types.validate_security_profile_behaviors_response.ValidateSecurityProfileBehaviorsResponse":
         """<note> <p>The IoT Device Defender detect feature will no longer be available to new customers starting August 31, 2026. If you would like to use the detect feature, sign up prior to August 31, 2026. To learn about alternatives to IoT Device Defender detect, see IoT Device Defender detect feature availability change in the IoT Device Defender Developer Guide. There is no change to IoT Device Defender audit availability.</p> </note> <p>Validates a Device Defender security profile behaviors specification.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ValidateSecurityProfileBehaviors</a> action.</p>

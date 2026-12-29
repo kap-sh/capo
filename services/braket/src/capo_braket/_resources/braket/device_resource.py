@@ -35,8 +35,8 @@ class DeviceResource:
 
     def read(
         self,
-        device_arn: "capo_braket.types.device_arn.DeviceArn",
         *,
+        device_arn: "capo_braket.types.device_arn.DeviceArn",
         config_overrides: Optional[BraketClientConfig] = None,
     ) -> "capo_braket.types.get_device_response.GetDeviceResponse":
         """<p>Retrieves the devices available in Amazon Braket.</p> <note> <p>For backwards compatibility with older versions of BraketSchemas, OpenQASM information is omitted from GetDevice API calls. To get this information the user-agent needs to present a recent version of the BraketSchemas (1.8.0 or later). The Braket SDK automatically reports this for you. If you do not see OpenQASM results in the GetDevice response when using a Braket SDK, you may need to set AWS_EXECUTION_ENV environment variable to configure user-agent. See the code examples provided below for how to do this for the AWS CLI, Boto3, and the Go, Java, and JavaScript/TypeScript SDKs.</p> </note>
@@ -84,8 +84,8 @@ class DeviceResource:
 
     def list(
         self,
-        filters: "capo_braket.types.search_devices_filter_list.SearchDevicesFilterList",
         *,
+        filters: "capo_braket.types.search_devices_filter_list.SearchDevicesFilterList",
         config_overrides: Optional[BraketClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -145,8 +145,8 @@ class AsyncDeviceResource:
 
     async def read(
         self,
-        device_arn: "capo_braket.types.device_arn.DeviceArn",
         *,
+        device_arn: "capo_braket.types.device_arn.DeviceArn",
         config_overrides: Optional[AsyncBraketClientConfig] = None,
     ) -> "capo_braket.types.get_device_response.GetDeviceResponse":
         """<p>Retrieves the devices available in Amazon Braket.</p> <note> <p>For backwards compatibility with older versions of BraketSchemas, OpenQASM information is omitted from GetDevice API calls. To get this information the user-agent needs to present a recent version of the BraketSchemas (1.8.0 or later). The Braket SDK automatically reports this for you. If you do not see OpenQASM results in the GetDevice response when using a Braket SDK, you may need to set AWS_EXECUTION_ENV environment variable to configure user-agent. See the code examples provided below for how to do this for the AWS CLI, Boto3, and the Go, Java, and JavaScript/TypeScript SDKs.</p> </note>
@@ -195,8 +195,8 @@ class AsyncDeviceResource:
 
     async def list(
         self,
-        filters: "capo_braket.types.search_devices_filter_list.SearchDevicesFilterList",
         *,
+        filters: "capo_braket.types.search_devices_filter_list.SearchDevicesFilterList",
         config_overrides: Optional[AsyncBraketClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,

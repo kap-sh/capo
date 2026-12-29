@@ -308,10 +308,10 @@ class AsyncChimeClient:
 
     async def associate_phone_number_with_user(
         self,
+        *,
         account_id: "capo_chime.types.string.String",
         user_id: "capo_chime.types.string.String",
         e164_phone_number: "capo_chime.types.e164_phone_number.E164PhoneNumber",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.associate_phone_number_with_user_response.AssociatePhoneNumberWithUserResponse":
         """<p>Associates a phone number with the specified Amazon Chime user.</p>
@@ -379,9 +379,9 @@ class AsyncChimeClient:
 
     async def associate_signin_delegate_groups_with_account(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         signin_delegate_groups: "capo_chime.types.signin_delegate_group_list.SigninDelegateGroupList",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.associate_signin_delegate_groups_with_account_response.AssociateSigninDelegateGroupsWithAccountResponse":
         """<p>Associates the specified sign-in delegate groups with the specified Amazon Chime account.</p>
@@ -435,10 +435,10 @@ class AsyncChimeClient:
 
     async def batch_create_room_membership(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         room_id: "capo_chime.types.non_empty_string.NonEmptyString",
         membership_item_list: "capo_chime.types.membership_item_list.MembershipItemList",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.batch_create_room_membership_response.BatchCreateRoomMembershipResponse":
         """<p>Adds up to 50 members to a chat room in an Amazon Chime Enterprise account. Members can be users or bots. The member role designates whether the member is a chat room administrator or a general chat room member.</p>
@@ -493,8 +493,8 @@ class AsyncChimeClient:
 
     async def batch_delete_phone_number(
         self,
-        phone_number_ids: "capo_chime.types.non_empty_string_list.NonEmptyStringList",
         *,
+        phone_number_ids: "capo_chime.types.non_empty_string_list.NonEmptyStringList",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.batch_delete_phone_number_response.BatchDeletePhoneNumberResponse":
         """<p> Moves phone numbers into the <b>Deletion queue</b>. Phone numbers must be disassociated from any users or Amazon Chime Voice Connectors before they can be deleted. </p> <p> Phone numbers remain in the <b>Deletion queue</b> for 7 days before they are deleted permanently. </p>
@@ -545,9 +545,9 @@ class AsyncChimeClient:
 
     async def batch_suspend_user(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         user_id_list: "capo_chime.types.user_id_list.UserIdList",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.batch_suspend_user_response.BatchSuspendUserResponse":
         """<p>Suspends up to 50 users from a <code>Team</code> or <code>EnterpriseLWA</code> Amazon Chime account. For more information about different account types, see <a href="https://docs.aws.amazon.com/chime/latest/ag/manage-chime-account.html">Managing Your Amazon Chime Accounts</a> in the <i>Amazon Chime Administration Guide</i>.</p> <p>Users suspended from a <code>Team</code> account are disassociated from the account,but they can continue to use Amazon Chime as free users. To remove the suspension from suspended <code>Team</code> account users, invite them to the <code>Team</code> account again. You can use the <a>InviteUsers</a> action to do so.</p> <p>Users suspended from an <code>EnterpriseLWA</code> account are immediately signed out of Amazon Chime and can no longer sign in. To remove the suspension from suspended <code>EnterpriseLWA</code> account users, use the <a>BatchUnsuspendUser</a> action.</p> <p> To sign out users without suspending them, use the <a>LogoutUser</a> action.</p>
@@ -600,9 +600,9 @@ class AsyncChimeClient:
 
     async def batch_unsuspend_user(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         user_id_list: "capo_chime.types.user_id_list.UserIdList",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.batch_unsuspend_user_response.BatchUnsuspendUserResponse":
         """<p>Removes the suspension from up to 50 previously suspended users for the specified Amazon Chime <code>EnterpriseLWA</code> account. Only users on <code>EnterpriseLWA</code> accounts can be unsuspended using this action. For more information about different account types, see <a href="https://docs.aws.amazon.com/chime/latest/ag/manage-chime-account.html"> Managing Your Amazon Chime Accounts </a> in the account types, in the <i>Amazon Chime Administration Guide</i>. </p> <p>Previously suspended users who are unsuspended using this action are returned to <code>Registered</code> status. Users who are not previously suspended are ignored.</p>
@@ -655,8 +655,8 @@ class AsyncChimeClient:
 
     async def batch_update_phone_number(
         self,
-        update_phone_number_request_items: "capo_chime.types.update_phone_number_request_item_list.UpdatePhoneNumberRequestItemList",
         *,
+        update_phone_number_request_items: "capo_chime.types.update_phone_number_request_item_list.UpdatePhoneNumberRequestItemList",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.batch_update_phone_number_response.BatchUpdatePhoneNumberResponse":
         """<p>Updates phone number product types or calling names. You can update one attribute at a time for each <code>UpdatePhoneNumberRequestItem</code>. For example, you can update the product type or the calling name.</p> <p>For toll-free numbers, you cannot use the Amazon Chime Business Calling product type. For numbers outside the U.S., you must use the Amazon Chime SIP Media Application Dial-In product type.</p> <p>Updates to outbound calling names can take up to 72 hours to complete. Pending updates to outbound calling names must be complete before you can request another update.</p>
@@ -717,9 +717,9 @@ class AsyncChimeClient:
 
     async def batch_update_user(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         update_user_request_items: "capo_chime.types.update_user_request_item_list.UpdateUserRequestItemList",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.batch_update_user_response.BatchUpdateUserResponse":
         """<p>Updates user details within the <a>UpdateUserRequestItem</a> object for up to 20 users for the specified Amazon Chime account. Currently, only <code>LicenseType</code> updates are supported for this action.</p>
@@ -780,8 +780,8 @@ class AsyncChimeClient:
 
     async def create_account(
         self,
-        name: "capo_chime.types.account_name.AccountName",
         *,
+        name: "capo_chime.types.account_name.AccountName",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.create_account_response.CreateAccountResponse":
         """<p>Creates an Amazon Chime account under the administrator's AWS account. Only <code>Team</code> account types are currently supported for this action. For more information about different account types, see <a href="https://docs.aws.amazon.com/chime/latest/ag/manage-chime-account.html">Managing Your Amazon Chime Accounts</a> in the <i>Amazon Chime Administration Guide</i>.</p>
@@ -832,9 +832,9 @@ class AsyncChimeClient:
 
     async def create_bot(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         display_name: "capo_chime.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         domain: Optional["capo_chime.types.non_empty_string.NonEmptyString"] = None,
     ) -> "capo_chime.types.create_bot_response.CreateBotResponse":
@@ -909,11 +909,11 @@ class AsyncChimeClient:
 
     async def create_meeting_dial_out(
         self,
+        *,
         meeting_id: "capo_chime.types.guid_string.GuidString",
         from_phone_number: "capo_chime.types.e164_phone_number.E164PhoneNumber",
         to_phone_number: "capo_chime.types.e164_phone_number.E164PhoneNumber",
         join_token: "capo_chime.types.join_token_string.JoinTokenString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> (
         "capo_chime.types.create_meeting_dial_out_response.CreateMeetingDialOutResponse"
@@ -983,9 +983,9 @@ class AsyncChimeClient:
 
     async def create_phone_number_order(
         self,
+        *,
         product_type: "capo_chime.types.phone_number_product_type.PhoneNumberProductType",
         e164_phone_numbers: "capo_chime.types.e164_phone_number_list.E164PhoneNumberList",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.create_phone_number_order_response.CreatePhoneNumberOrderResponse":
         """<p>Creates an order for phone numbers to be provisioned. For toll-free numbers, you cannot use the Amazon Chime Business Calling product type. For numbers outside the U.S., you must use the Amazon Chime SIP Media Application Dial-In product type.</p>
@@ -1062,9 +1062,9 @@ class AsyncChimeClient:
 
     async def create_room(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         name: "capo_chime.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         client_request_token: Optional[
             "capo_chime.types.client_request_token.ClientRequestToken"
@@ -1142,10 +1142,10 @@ class AsyncChimeClient:
 
     async def create_room_membership(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         room_id: "capo_chime.types.non_empty_string.NonEmptyString",
         member_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         role: Optional[
             "capo_chime.types.room_membership_role.RoomMembershipRole"
@@ -1220,8 +1220,8 @@ class AsyncChimeClient:
 
     async def create_user(
         self,
-        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         username: Optional["capo_chime.types.string.String"] = None,
         email: Optional["capo_chime.types.email_address.EmailAddress"] = None,
@@ -1302,8 +1302,8 @@ class AsyncChimeClient:
 
     async def delete_account(
         self,
-        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.delete_account_response.DeleteAccountResponse":
         """<p>Deletes the specified Amazon Chime account. You must suspend all users before deleting <code>Team</code> account. You can use the <a>BatchSuspendUser</a> action to dodo.</p> <p>For <code>EnterpriseLWA</code> and <code>EnterpriseAD</code> accounts, you must release the claimed domains for your Amazon Chime account before deletion. As soon as you release the domain, all users under that account are suspended.</p> <p>Deleted accounts appear in your <code>Disabled</code> accounts list for 90 days. To restore deleted account from your <code>Disabled</code> accounts list, you must contact AWS Support.</p> <p>After 90 days, deleted accounts are permanently removed from your <code>Disabled</code> accounts list.</p>
@@ -1355,9 +1355,9 @@ class AsyncChimeClient:
 
     async def delete_events_configuration(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         bot_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> None:
         """<p>Deletes the events configuration that allows a bot to receive outgoing events.</p>
@@ -1407,8 +1407,8 @@ class AsyncChimeClient:
 
     async def delete_phone_number(
         self,
-        phone_number_id: "capo_chime.types.string.String",
         *,
+        phone_number_id: "capo_chime.types.string.String",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> None:
         """<p>Moves the specified phone number into the <b>Deletion queue</b>. A phone number must be disassociated from any users or Amazon Chime Voice Connectors before it can be deleted.</p> <p>Deleted phone numbers remain in the <b>Deletion queue</b> for 7 days before they are deleted permanently.</p>
@@ -1457,9 +1457,9 @@ class AsyncChimeClient:
 
     async def delete_room(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         room_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> None:
         """<p>Deletes a chat room in an Amazon Chime Enterprise account.</p>
@@ -1510,10 +1510,10 @@ class AsyncChimeClient:
 
     async def delete_room_membership(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         room_id: "capo_chime.types.non_empty_string.NonEmptyString",
         member_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> None:
         """<p>Removes a member from a chat room in an Amazon Chime Enterprise account.</p>
@@ -1566,9 +1566,9 @@ class AsyncChimeClient:
 
     async def disassociate_phone_number_from_user(
         self,
+        *,
         account_id: "capo_chime.types.string.String",
         user_id: "capo_chime.types.string.String",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.disassociate_phone_number_from_user_response.DisassociatePhoneNumberFromUserResponse":
         """<p>Disassociates the primary provisioned phone number from the specified Amazon Chime user.</p>
@@ -1621,9 +1621,9 @@ class AsyncChimeClient:
 
     async def disassociate_signin_delegate_groups_from_account(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         group_names: "capo_chime.types.non_empty_string_list.NonEmptyStringList",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.disassociate_signin_delegate_groups_from_account_response.DisassociateSigninDelegateGroupsFromAccountResponse":
         """<p>Disassociates the specified sign-in delegate groups from the specified Amazon Chime account.</p>
@@ -1677,8 +1677,8 @@ class AsyncChimeClient:
 
     async def get_account(
         self,
-        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.get_account_response.GetAccountResponse":
         """<p>Retrieves details for the specified Amazon Chime account, such as account type and supported licenses.</p>
@@ -1729,8 +1729,8 @@ class AsyncChimeClient:
 
     async def get_account_settings(
         self,
-        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.get_account_settings_response.GetAccountSettingsResponse":
         """<p>Retrieves account settings for the specified Amazon Chime account ID, such as remote control and dialout settings. For more information about these settings, see <a href="https://docs.aws.amazon.com/chime/latest/ag/policies.html">Use the Policies Page</a> in the <i>Amazon Chime Administration Guide</i>. </p>
@@ -1781,9 +1781,9 @@ class AsyncChimeClient:
 
     async def get_bot(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         bot_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.get_bot_response.GetBotResponse":
         """<p>Retrieves details for the specified bot, such as bot email address, bot type, status, and display name.</p>
@@ -1841,9 +1841,9 @@ class AsyncChimeClient:
 
     async def get_events_configuration(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         bot_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.get_events_configuration_response.GetEventsConfigurationResponse":
         """<p>Gets details for an events configuration that allows a bot to receive outgoing events, such as an HTTPS endpoint or Lambda function ARN.</p>
@@ -1948,8 +1948,8 @@ class AsyncChimeClient:
 
     async def get_phone_number(
         self,
-        phone_number_id: "capo_chime.types.string.String",
         *,
+        phone_number_id: "capo_chime.types.string.String",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.get_phone_number_response.GetPhoneNumberResponse":
         """<p>Retrieves details for the specified phone number ID, such as associations, capabilities, and product type.</p>
@@ -2008,8 +2008,8 @@ class AsyncChimeClient:
 
     async def get_phone_number_order(
         self,
-        phone_number_order_id: "capo_chime.types.guid_string.GuidString",
         *,
+        phone_number_order_id: "capo_chime.types.guid_string.GuidString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.get_phone_number_order_response.GetPhoneNumberOrderResponse":
         """<p>Retrieves details for the specified phone number order, such as the order creation timestamp, phone numbers in E.164 format, product type, and order status.</p>
@@ -2122,8 +2122,8 @@ class AsyncChimeClient:
 
     async def get_retention_settings(
         self,
-        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> (
         "capo_chime.types.get_retention_settings_response.GetRetentionSettingsResponse"
@@ -2176,9 +2176,9 @@ class AsyncChimeClient:
 
     async def get_room(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         room_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.get_room_response.GetRoomResponse":
         """<p>Retrieves room details, such as the room name, for a room in an Amazon Chime Enterprise account.</p>
@@ -2238,9 +2238,9 @@ class AsyncChimeClient:
 
     async def get_user(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         user_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.get_user_response.GetUserResponse":
         """<p>Retrieves details for the specified user ID, such as primary email address, license type,and personal meeting PIN.</p> <p> To retrieve user details with an email address instead of a user ID, use the <a>ListUsers</a> action, and then filter by email address. </p>
@@ -2300,9 +2300,9 @@ class AsyncChimeClient:
 
     async def get_user_settings(
         self,
+        *,
         account_id: "capo_chime.types.string.String",
         user_id: "capo_chime.types.string.String",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.get_user_settings_response.GetUserSettingsResponse":
         """<p>Retrieves settings for the specified user ID, such as any associated phone number settings.</p>
@@ -2355,9 +2355,9 @@ class AsyncChimeClient:
 
     async def invite_users(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         user_email_list: "capo_chime.types.user_email_list.UserEmailList",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         user_type: Optional["capo_chime.types.user_type.UserType"] = None,
     ) -> "capo_chime.types.invite_users_response.InviteUsersResponse":
@@ -2531,8 +2531,8 @@ class AsyncChimeClient:
 
     async def list_bots(
         self,
-        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         max_results: Optional["capo_chime.types.result_max.ResultMax"] = None,
         next_token: Optional["capo_chime.types.string.String"] = None,
@@ -2598,8 +2598,8 @@ class AsyncChimeClient:
 
     async def iter_list_bots(
         self,
-        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         max_results: Optional["capo_chime.types.result_max.ResultMax"] = None,
         next_token: Optional["capo_chime.types.string.String"] = None,
@@ -2607,8 +2607,8 @@ class AsyncChimeClient:
         _token = next_token
         while True:
             _response = await self.list_bots(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2825,9 +2825,9 @@ class AsyncChimeClient:
 
     async def list_room_memberships(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         room_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         max_results: Optional["capo_chime.types.result_max.ResultMax"] = None,
         next_token: Optional["capo_chime.types.string.String"] = None,
@@ -2898,9 +2898,9 @@ class AsyncChimeClient:
 
     async def iter_list_room_memberships(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         room_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         max_results: Optional["capo_chime.types.result_max.ResultMax"] = None,
         next_token: Optional["capo_chime.types.string.String"] = None,
@@ -2908,9 +2908,9 @@ class AsyncChimeClient:
         _token = next_token
         while True:
             _response = await self.list_room_memberships(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 room_id=room_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2922,8 +2922,8 @@ class AsyncChimeClient:
 
     async def list_rooms(
         self,
-        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         member_id: Optional["capo_chime.types.string.String"] = None,
         max_results: Optional["capo_chime.types.result_max.ResultMax"] = None,
@@ -2994,8 +2994,8 @@ class AsyncChimeClient:
 
     async def iter_list_rooms(
         self,
-        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         member_id: Optional["capo_chime.types.string.String"] = None,
         max_results: Optional["capo_chime.types.result_max.ResultMax"] = None,
@@ -3004,8 +3004,8 @@ class AsyncChimeClient:
         _token = next_token
         while True:
             _response = await self.list_rooms(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 member_id=member_id,
                 max_results=max_results,
                 next_token=_token,
@@ -3018,8 +3018,8 @@ class AsyncChimeClient:
 
     async def list_supported_phone_number_countries(
         self,
-        product_type: "capo_chime.types.phone_number_product_type.PhoneNumberProductType",
         *,
+        product_type: "capo_chime.types.phone_number_product_type.PhoneNumberProductType",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.list_supported_phone_number_countries_response.ListSupportedPhoneNumberCountriesResponse":
         """<p>Lists supported phone number countries.</p>
@@ -3070,8 +3070,8 @@ class AsyncChimeClient:
 
     async def list_users(
         self,
-        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         user_email: Optional["capo_chime.types.email_address.EmailAddress"] = None,
         user_type: Optional["capo_chime.types.user_type.UserType"] = None,
@@ -3157,8 +3157,8 @@ class AsyncChimeClient:
 
     async def iter_list_users(
         self,
-        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         user_email: Optional["capo_chime.types.email_address.EmailAddress"] = None,
         user_type: Optional["capo_chime.types.user_type.UserType"] = None,
@@ -3170,8 +3170,8 @@ class AsyncChimeClient:
         _token = next_token
         while True:
             _response = await self.list_users(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 user_email=user_email,
                 user_type=user_type,
                 max_results=max_results,
@@ -3185,9 +3185,9 @@ class AsyncChimeClient:
 
     async def logout_user(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         user_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.logout_user_response.LogoutUserResponse":
         """<p>Logs out the specified user from all of the devices they are currently logged into.</p>
@@ -3240,9 +3240,9 @@ class AsyncChimeClient:
 
     async def put_events_configuration(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         bot_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         outbound_events_https_endpoint: Optional[
             "capo_chime.types.sensitive_string.SensitiveString"
@@ -3330,9 +3330,9 @@ class AsyncChimeClient:
 
     async def put_retention_settings(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         retention_settings: "capo_chime.types.retention_settings.RetentionSettings",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> (
         "capo_chime.types.put_retention_settings_response.PutRetentionSettingsResponse"
@@ -3388,10 +3388,10 @@ class AsyncChimeClient:
 
     async def redact_conversation_message(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         conversation_id: "capo_chime.types.non_empty_string.NonEmptyString",
         message_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.redact_conversation_message_response.RedactConversationMessageResponse":
         """<p>Redacts the specified message from the specified Amazon Chime conversation.</p>
@@ -3446,10 +3446,10 @@ class AsyncChimeClient:
 
     async def redact_room_message(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         room_id: "capo_chime.types.non_empty_string.NonEmptyString",
         message_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.redact_room_message_response.RedactRoomMessageResponse":
         """<p>Redacts the specified message from the specified Amazon Chime channel.</p>
@@ -3504,9 +3504,9 @@ class AsyncChimeClient:
 
     async def regenerate_security_token(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         bot_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.regenerate_security_token_response.RegenerateSecurityTokenResponse":
         """<p>Regenerates the security token for a bot.</p>
@@ -3569,9 +3569,9 @@ class AsyncChimeClient:
 
     async def reset_personal_pin(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         user_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.reset_personal_pin_response.ResetPersonalPINResponse":
         """<p>Resets the personal meeting PIN for the specified user on an Amazon Chime account. Returns the <a>User</a> object with the updated personal meeting PIN.</p>
@@ -3632,8 +3632,8 @@ class AsyncChimeClient:
 
     async def restore_phone_number(
         self,
-        phone_number_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        phone_number_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.restore_phone_number_response.RestorePhoneNumberResponse":
         """<p>Moves a phone number from the <b>Deletion queue</b> back into the phone number <b>Inventory</b>.</p>
@@ -3835,8 +3835,8 @@ class AsyncChimeClient:
 
     async def update_account(
         self,
-        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         *,
+        account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         name: Optional["capo_chime.types.account_name.AccountName"] = None,
         default_license: Optional["capo_chime.types.license.License"] = None,
@@ -3895,9 +3895,9 @@ class AsyncChimeClient:
 
     async def update_account_settings(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         account_settings: "capo_chime.types.account_settings.AccountSettings",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> "capo_chime.types.update_account_settings_response.UpdateAccountSettingsResponse":
         """<p>Updates the settings for the specified Amazon Chime account. You can update settings for remote control of shared screens, or for the dial-out option. For more information about these settings, see <a href="https://docs.aws.amazon.com/chime/latest/ag/policies.html">Use the Policies Page</a> in the <i>Amazon Chime Administration Guide</i>.</p>
@@ -3951,9 +3951,9 @@ class AsyncChimeClient:
 
     async def update_bot(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         bot_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         disabled: Optional["capo_chime.types.nullable_boolean.NullableBoolean"] = None,
     ) -> "capo_chime.types.update_bot_response.UpdateBotResponse":
@@ -4075,8 +4075,8 @@ class AsyncChimeClient:
 
     async def update_phone_number(
         self,
-        phone_number_id: "capo_chime.types.string.String",
         *,
+        phone_number_id: "capo_chime.types.string.String",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         product_type: Optional[
             "capo_chime.types.phone_number_product_type.PhoneNumberProductType"
@@ -4159,8 +4159,8 @@ class AsyncChimeClient:
 
     async def update_phone_number_settings(
         self,
-        calling_name: "capo_chime.types.calling_name.CallingName",
         *,
+        calling_name: "capo_chime.types.calling_name.CallingName",
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> None:
         """<p>Updates the phone number settings for the administrator's AWS account, such as the default outbound calling name. You can update the default outbound calling name once every seven days. Outbound calling names can take up to 72 hours to update.</p>
@@ -4220,9 +4220,9 @@ class AsyncChimeClient:
 
     async def update_room(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         room_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         name: Optional["capo_chime.types.sensitive_string.SensitiveString"] = None,
     ) -> "capo_chime.types.update_room_response.UpdateRoomResponse":
@@ -4296,10 +4296,10 @@ class AsyncChimeClient:
 
     async def update_room_membership(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         room_id: "capo_chime.types.non_empty_string.NonEmptyString",
         member_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         role: Optional[
             "capo_chime.types.room_membership_role.RoomMembershipRole"
@@ -4372,9 +4372,9 @@ class AsyncChimeClient:
 
     async def update_user(
         self,
+        *,
         account_id: "capo_chime.types.non_empty_string.NonEmptyString",
         user_id: "capo_chime.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
         license_type: Optional["capo_chime.types.license.License"] = None,
         user_type: Optional["capo_chime.types.user_type.UserType"] = None,
@@ -4458,10 +4458,10 @@ class AsyncChimeClient:
 
     async def update_user_settings(
         self,
+        *,
         account_id: "capo_chime.types.string.String",
         user_id: "capo_chime.types.string.String",
         user_settings: "capo_chime.types.user_settings.UserSettings",
-        *,
         config_overrides: Optional[AsyncChimeClientConfig] = None,
     ) -> None:
         """<p>Updates the settings for the specified user, such as phone number settings.</p>

@@ -138,8 +138,8 @@ class EnforcedGuardrailConfigurationResource:
 
     def put_enforced_guardrail_configuration(
         self,
-        guardrail_inference_config: "capo_bedrock.types.account_enforced_guardrail_inference_input_configuration.AccountEnforcedGuardrailInferenceInputConfiguration",
         *,
+        guardrail_inference_config: "capo_bedrock.types.account_enforced_guardrail_inference_input_configuration.AccountEnforcedGuardrailInferenceInputConfiguration",
         config_overrides: Optional[BedrockClientConfig] = None,
         config_id: Optional[
             "capo_bedrock.types.account_enforced_guardrail_configuration_id.AccountEnforcedGuardrailConfigurationId"
@@ -301,8 +301,8 @@ class AsyncEnforcedGuardrailConfigurationResource:
 
     async def put_enforced_guardrail_configuration(
         self,
-        guardrail_inference_config: "capo_bedrock.types.account_enforced_guardrail_inference_input_configuration.AccountEnforcedGuardrailInferenceInputConfiguration",
         *,
+        guardrail_inference_config: "capo_bedrock.types.account_enforced_guardrail_inference_input_configuration.AccountEnforcedGuardrailInferenceInputConfiguration",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         config_id: Optional[
             "capo_bedrock.types.account_enforced_guardrail_configuration_id.AccountEnforcedGuardrailConfigurationId"

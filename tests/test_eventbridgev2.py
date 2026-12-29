@@ -31,7 +31,7 @@ DESCRIPTION = "capo integration test, safe to delete"
 async def async_wait_until_active(client: AsyncEventBridgeV2Client, arn: str) -> None:
     """Poll a bus out of CREATING; it takes a few seconds, and only then can it be deleted."""
     for _ in range(60):
-        if (await client.describe_event_bus(arn)).get("state") == "ACTIVE":
+        if (await client.describe_event_bus(event_bus_arn=arn)).get("state") == "ACTIVE":
             return
         await anyio.sleep(1)
     raise TimeoutError(f"{arn} did not become ACTIVE")
@@ -40,7 +40,7 @@ async def async_wait_until_active(client: AsyncEventBridgeV2Client, arn: str) ->
 def wait_until_active(client: EventBridgeV2Client, arn: str) -> None:
     """Sync twin of :func:`async_wait_until_active`."""
     for _ in range(60):
-        if client.describe_event_bus(arn).get("state") == "ACTIVE":
+        if client.describe_event_bus(event_bus_arn=arn).get("state") == "ACTIVE":
             return
         time.sleep(1)
     raise TimeoutError(f"{arn} did not become ACTIVE")
@@ -61,13 +61,13 @@ async def async_eventbridge(async_aws_credentials: Credentials) -> AsyncIterator
 @pytest.fixture
 def event_bus(eventbridge: EventBridgeV2Client) -> Iterator[str]:
     """ARN of a fresh ACTIVE event bus, deleted after the test."""
-    created = eventbridge.create_event_bus(unique_name(), description=DESCRIPTION, tags={"project": "capo"})
+    created = eventbridge.create_event_bus(name=unique_name(), description=DESCRIPTION, tags={"project": "capo"})
     arn = created.get("event_bus_arn", "")
     wait_until_active(eventbridge, arn)
     try:
         yield arn
     finally:
-        eventbridge.delete_event_bus(arn)
+        eventbridge.delete_event_bus(event_bus_arn=arn)
 
 
 class TestAsyncReadOnly:  # unasync: generate
@@ -77,7 +77,7 @@ class TestAsyncReadOnly:  # unasync: generate
 
     async def test_invalid_input_is_a_modeled_error(self, async_eventbridge: AsyncEventBridgeV2Client):
         with pytest.raises(InvalidInputException) as info:
-            await async_eventbridge.create_event_bus("not a valid name!")
+            await async_eventbridge.create_event_bus(name="not a valid name!")
         assert "not a valid name!" in info.value.data.get("message", "")
 
 
@@ -88,7 +88,7 @@ class TestReadOnly:  # unasync: generated
 
     def test_invalid_input_is_a_modeled_error(self, eventbridge: EventBridgeV2Client):
         with pytest.raises(InvalidInputException) as info:
-            eventbridge.create_event_bus("not a valid name!")
+            eventbridge.create_event_bus(name="not a valid name!")
         assert "not a valid name!" in info.value.data.get("message", "")
 
 
@@ -98,7 +98,7 @@ class TestAsyncEventBus:  # unasync: generate
     async def test_create_describe_update_delete(self, async_eventbridge: AsyncEventBridgeV2Client):
         name = unique_name()
         created = await async_eventbridge.create_event_bus(
-            name, description=DESCRIPTION, storage_configuration={"retention_period_in_days": 2}
+            name=name, description=DESCRIPTION, storage_configuration={"retention_period_in_days": 2}
         )
         arn = created.get("event_bus_arn", "")
         await async_wait_until_active(async_eventbridge, arn)
@@ -110,28 +110,28 @@ class TestAsyncEventBus:  # unasync: generate
             creation_time = created.get("creation_time")
             assert creation_time is not None and creation_time.tzinfo is not None
 
-            described = await async_eventbridge.describe_event_bus(arn)
+            described = await async_eventbridge.describe_event_bus(event_bus_arn=arn)
             assert described.get("description") == DESCRIPTION
             assert described.get("creation_time") == creation_time
 
-            updated = await async_eventbridge.update_event_bus(arn, description="updated")
+            updated = await async_eventbridge.update_event_bus(event_bus_arn=arn, description="updated")
             assert updated.get("description") == "updated"
-            assert (await async_eventbridge.describe_event_bus(arn)).get("description") == "updated"
+            assert (await async_eventbridge.describe_event_bus(event_bus_arn=arn)).get("description") == "updated"
         finally:
-            await async_eventbridge.delete_event_bus(arn)
+            await async_eventbridge.delete_event_bus(event_bus_arn=arn)
 
         with pytest.raises(ResourceNotFoundException):
             for _ in range(60):  # DELETING for a few seconds, then gone
-                await async_eventbridge.describe_event_bus(arn)
+                await async_eventbridge.describe_event_bus(event_bus_arn=arn)
                 await anyio.sleep(1)
 
     async def test_duplicate_name_raises(self, async_eventbridge: AsyncEventBridgeV2Client, event_bus: str):
         with pytest.raises(ResourceAlreadyExistsException):
-            await async_eventbridge.create_event_bus(event_bus.split("/")[1])
+            await async_eventbridge.create_event_bus(name=event_bus.split("/")[1])
 
     async def test_list_paginates(self, async_eventbridge: AsyncEventBridgeV2Client, event_bus: str):
         name = event_bus.split("/")[1]
-        created = await async_eventbridge.create_event_bus(f"{name}-b", description=DESCRIPTION)
+        created = await async_eventbridge.create_event_bus(name=f"{name}-b", description=DESCRIPTION)
         second = created.get("event_bus_arn", "")
         await async_wait_until_active(async_eventbridge, second)
         try:
@@ -142,24 +142,26 @@ class TestAsyncEventBus:  # unasync: generate
             listed = [bus async for bus in async_eventbridge.iter_list_event_buses(name_prefix=name, max_results=1)]
             assert sorted(bus.get("event_bus_arn", "") for bus in listed) == sorted([event_bus, second])
         finally:
-            await async_eventbridge.delete_event_bus(second)
+            await async_eventbridge.delete_event_bus(event_bus_arn=second)
 
     async def test_tags(self, async_eventbridge: AsyncEventBridgeV2Client, event_bus: str):
-        assert (await async_eventbridge.list_tags_for_resource(event_bus)).get("tags") == {"project": "capo"}
+        assert (await async_eventbridge.list_tags_for_resource(resource_arn=event_bus)).get("tags") == {
+            "project": "capo",
+        }
 
-        await async_eventbridge.tag_resource(event_bus, {"stage": "test"})
-        assert (await async_eventbridge.list_tags_for_resource(event_bus)).get("tags") == {
+        await async_eventbridge.tag_resource(resource_arn=event_bus, tags={"stage": "test"})
+        assert (await async_eventbridge.list_tags_for_resource(resource_arn=event_bus)).get("tags") == {
             "project": "capo",
             "stage": "test",
         }
 
-        await async_eventbridge.untag_resource(event_bus, ["project"])
-        assert (await async_eventbridge.list_tags_for_resource(event_bus)).get("tags") == {"stage": "test"}
+        await async_eventbridge.untag_resource(resource_arn=event_bus, tag_keys=["project"])
+        assert (await async_eventbridge.list_tags_for_resource(resource_arn=event_bus)).get("tags") == {"stage": "test"}
 
     async def test_put_events_reports_each_entry(self, async_eventbridge: AsyncEventBridgeV2Client, event_bus: str):
         out = await async_eventbridge.put_events(
-            event_bus,
-            [
+            event_bus_arn=event_bus,
+            entries=[
                 {
                     "source": "capo.test",
                     "detail_type": "integration",
@@ -177,8 +179,8 @@ class TestAsyncEventBus:  # unasync: generate
 
     async def test_put_raw_events_sends_binary_data(self, async_eventbridge: AsyncEventBridgeV2Client, event_bus: str):
         out = await async_eventbridge.put_raw_events(
-            event_bus,
-            [
+            event_bus_arn=event_bus,
+            entries=[
                 {
                     "data": b'{"hello": "capo"}',
                     "system_metadata": {"content_type": "application/json"},
@@ -196,14 +198,14 @@ class TestAsyncEventBus:  # unasync: generate
         with pytest.raises(ResourceNotFoundException):
             # entries are validated before the bus is looked up, so this one has to be valid
             await async_eventbridge.put_events(
-                missing,
-                [{"source": "capo.test", "detail_type": "integration", "detail": "{}"}],
+                event_bus_arn=missing,
+                entries=[{"source": "capo.test", "detail_type": "integration", "detail": "{}"}],
             )
 
     async def test_resource_policy(self, async_eventbridge: AsyncEventBridgeV2Client, event_bus: str):
         account = event_bus.split(":")[4]
         with pytest.raises(ResourceNotFoundException):
-            await async_eventbridge.get_resource_policy(event_bus)
+            await async_eventbridge.get_resource_policy(resource_arn=event_bus)
 
         statement = {"Sid": "capo", "Effect": "Allow", "Action": "events:PutEvents", "Resource": event_bus}
         document = json.dumps(
@@ -212,25 +214,32 @@ class TestAsyncEventBus:  # unasync: generate
                 "Statement": [{**statement, "Principal": {"AWS": f"arn:aws:iam::{account}:root"}}],
             }
         )
-        put = await async_eventbridge.put_resource_policy(event_bus, document, expected_revision_id="NO_POLICY")
+        put = await async_eventbridge.put_resource_policy(
+            resource_arn=event_bus, policy_document=document, expected_revision_id="NO_POLICY"
+        )
         assert put.get("policy_name") == "default"
 
-        got = await async_eventbridge.get_resource_policy(event_bus)
+        got = await async_eventbridge.get_resource_policy(resource_arn=event_bus)
         assert json.loads(got.get("policy_document", "")) == json.loads(document)
         assert got.get("revision_id") == put.get("revision_id")
-        assert (await async_eventbridge.list_resource_policies(event_bus)).get("policy_summaries") == [
+        assert (await async_eventbridge.list_resource_policies(resource_arn=event_bus)).get("policy_summaries") == [
             {"policy_name": "default", "revision_id": put.get("revision_id")}
         ]
 
         # the create-only precondition no longer holds
         with pytest.raises(ConflictException):
-            await async_eventbridge.put_resource_policy(event_bus, document, expected_revision_id="NO_POLICY")
+            await async_eventbridge.put_resource_policy(
+                resource_arn=event_bus, policy_document=document, expected_revision_id="NO_POLICY"
+            )
         public = json.dumps({"Version": "2012-10-17", "Statement": [{**statement, "Principal": "*"}]})
         with pytest.raises(PublicPolicyException):
-            await async_eventbridge.put_resource_policy(event_bus, public)
+            await async_eventbridge.put_resource_policy(resource_arn=event_bus, policy_document=public)
 
-        await async_eventbridge.delete_resource_policy(event_bus, expected_revision_id=put.get("revision_id"))
-        assert (await async_eventbridge.list_resource_policies(event_bus)).get("policy_summaries") == []
+        await async_eventbridge.delete_resource_policy(
+            resource_arn=event_bus,
+            expected_revision_id=put.get("revision_id"),
+        )
+        assert (await async_eventbridge.list_resource_policies(resource_arn=event_bus)).get("policy_summaries") == []
 
 
 class TestEventBus:  # unasync: generated
@@ -239,7 +248,7 @@ class TestEventBus:  # unasync: generated
     def test_create_describe_update_delete(self, eventbridge: EventBridgeV2Client):
         name = unique_name()
         created = eventbridge.create_event_bus(
-            name, description=DESCRIPTION, storage_configuration={"retention_period_in_days": 2}
+            name=name, description=DESCRIPTION, storage_configuration={"retention_period_in_days": 2}
         )
         arn = created.get("event_bus_arn", "")
         wait_until_active(eventbridge, arn)
@@ -251,28 +260,28 @@ class TestEventBus:  # unasync: generated
             creation_time = created.get("creation_time")
             assert creation_time is not None and creation_time.tzinfo is not None
 
-            described = eventbridge.describe_event_bus(arn)
+            described = eventbridge.describe_event_bus(event_bus_arn=arn)
             assert described.get("description") == DESCRIPTION
             assert described.get("creation_time") == creation_time
 
-            updated = eventbridge.update_event_bus(arn, description="updated")
+            updated = eventbridge.update_event_bus(event_bus_arn=arn, description="updated")
             assert updated.get("description") == "updated"
-            assert (eventbridge.describe_event_bus(arn)).get("description") == "updated"
+            assert (eventbridge.describe_event_bus(event_bus_arn=arn)).get("description") == "updated"
         finally:
-            eventbridge.delete_event_bus(arn)
+            eventbridge.delete_event_bus(event_bus_arn=arn)
 
         with pytest.raises(ResourceNotFoundException):
             for _ in range(60):  # DELETING for a few seconds, then gone
-                eventbridge.describe_event_bus(arn)
+                eventbridge.describe_event_bus(event_bus_arn=arn)
                 time.sleep(1)
 
     def test_duplicate_name_raises(self, eventbridge: EventBridgeV2Client, event_bus: str):
         with pytest.raises(ResourceAlreadyExistsException):
-            eventbridge.create_event_bus(event_bus.split("/")[1])
+            eventbridge.create_event_bus(name=event_bus.split("/")[1])
 
     def test_list_paginates(self, eventbridge: EventBridgeV2Client, event_bus: str):
         name = event_bus.split("/")[1]
-        created = eventbridge.create_event_bus(f"{name}-b", description=DESCRIPTION)
+        created = eventbridge.create_event_bus(name=f"{name}-b", description=DESCRIPTION)
         second = created.get("event_bus_arn", "")
         wait_until_active(eventbridge, second)
         try:
@@ -283,24 +292,26 @@ class TestEventBus:  # unasync: generated
             listed = [bus for bus in eventbridge.iter_list_event_buses(name_prefix=name, max_results=1)]
             assert sorted(bus.get("event_bus_arn", "") for bus in listed) == sorted([event_bus, second])
         finally:
-            eventbridge.delete_event_bus(second)
+            eventbridge.delete_event_bus(event_bus_arn=second)
 
     def test_tags(self, eventbridge: EventBridgeV2Client, event_bus: str):
-        assert (eventbridge.list_tags_for_resource(event_bus)).get("tags") == {"project": "capo"}
+        assert (eventbridge.list_tags_for_resource(resource_arn=event_bus)).get("tags") == {
+            "project": "capo",
+        }
 
-        eventbridge.tag_resource(event_bus, {"stage": "test"})
-        assert (eventbridge.list_tags_for_resource(event_bus)).get("tags") == {
+        eventbridge.tag_resource(resource_arn=event_bus, tags={"stage": "test"})
+        assert (eventbridge.list_tags_for_resource(resource_arn=event_bus)).get("tags") == {
             "project": "capo",
             "stage": "test",
         }
 
-        eventbridge.untag_resource(event_bus, ["project"])
-        assert (eventbridge.list_tags_for_resource(event_bus)).get("tags") == {"stage": "test"}
+        eventbridge.untag_resource(resource_arn=event_bus, tag_keys=["project"])
+        assert (eventbridge.list_tags_for_resource(resource_arn=event_bus)).get("tags") == {"stage": "test"}
 
     def test_put_events_reports_each_entry(self, eventbridge: EventBridgeV2Client, event_bus: str):
         out = eventbridge.put_events(
-            event_bus,
-            [
+            event_bus_arn=event_bus,
+            entries=[
                 {
                     "source": "capo.test",
                     "detail_type": "integration",
@@ -318,8 +329,8 @@ class TestEventBus:  # unasync: generated
 
     def test_put_raw_events_sends_binary_data(self, eventbridge: EventBridgeV2Client, event_bus: str):
         out = eventbridge.put_raw_events(
-            event_bus,
-            [
+            event_bus_arn=event_bus,
+            entries=[
                 {
                     "data": b'{"hello": "capo"}',
                     "system_metadata": {"content_type": "application/json"},
@@ -337,14 +348,14 @@ class TestEventBus:  # unasync: generated
         with pytest.raises(ResourceNotFoundException):
             # entries are validated before the bus is looked up, so this one has to be valid
             eventbridge.put_events(
-                missing,
-                [{"source": "capo.test", "detail_type": "integration", "detail": "{}"}],
+                event_bus_arn=missing,
+                entries=[{"source": "capo.test", "detail_type": "integration", "detail": "{}"}],
             )
 
     def test_resource_policy(self, eventbridge: EventBridgeV2Client, event_bus: str):
         account = event_bus.split(":")[4]
         with pytest.raises(ResourceNotFoundException):
-            eventbridge.get_resource_policy(event_bus)
+            eventbridge.get_resource_policy(resource_arn=event_bus)
 
         statement = {"Sid": "capo", "Effect": "Allow", "Action": "events:PutEvents", "Resource": event_bus}
         document = json.dumps(
@@ -353,22 +364,29 @@ class TestEventBus:  # unasync: generated
                 "Statement": [{**statement, "Principal": {"AWS": f"arn:aws:iam::{account}:root"}}],
             }
         )
-        put = eventbridge.put_resource_policy(event_bus, document, expected_revision_id="NO_POLICY")
+        put = eventbridge.put_resource_policy(
+            resource_arn=event_bus, policy_document=document, expected_revision_id="NO_POLICY"
+        )
         assert put.get("policy_name") == "default"
 
-        got = eventbridge.get_resource_policy(event_bus)
+        got = eventbridge.get_resource_policy(resource_arn=event_bus)
         assert json.loads(got.get("policy_document", "")) == json.loads(document)
         assert got.get("revision_id") == put.get("revision_id")
-        assert (eventbridge.list_resource_policies(event_bus)).get("policy_summaries") == [
+        assert (eventbridge.list_resource_policies(resource_arn=event_bus)).get("policy_summaries") == [
             {"policy_name": "default", "revision_id": put.get("revision_id")}
         ]
 
         # the create-only precondition no longer holds
         with pytest.raises(ConflictException):
-            eventbridge.put_resource_policy(event_bus, document, expected_revision_id="NO_POLICY")
+            eventbridge.put_resource_policy(
+                resource_arn=event_bus, policy_document=document, expected_revision_id="NO_POLICY"
+            )
         public = json.dumps({"Version": "2012-10-17", "Statement": [{**statement, "Principal": "*"}]})
         with pytest.raises(PublicPolicyException):
-            eventbridge.put_resource_policy(event_bus, public)
+            eventbridge.put_resource_policy(resource_arn=event_bus, policy_document=public)
 
-        eventbridge.delete_resource_policy(event_bus, expected_revision_id=put.get("revision_id"))
-        assert (eventbridge.list_resource_policies(event_bus)).get("policy_summaries") == []
+        eventbridge.delete_resource_policy(
+            resource_arn=event_bus,
+            expected_revision_id=put.get("revision_id"),
+        )
+        assert (eventbridge.list_resource_policies(resource_arn=event_bus)).get("policy_summaries") == []

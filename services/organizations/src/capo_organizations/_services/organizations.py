@@ -305,8 +305,8 @@ class OrganizationsClient:
 
     def accept_handshake(
         self,
-        handshake_id: "capo_organizations.types.handshake_id.HandshakeId",
         *,
+        handshake_id: "capo_organizations.types.handshake_id.HandshakeId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         one_time_passcode: Optional[
             "capo_organizations.types.one_time_passcode.OneTimePasscode"
@@ -391,9 +391,9 @@ class OrganizationsClient:
 
     def attach_policy(
         self,
+        *,
         policy_id: "capo_organizations.types.policy_id.PolicyId",
         target_id: "capo_organizations.types.policy_target_id.PolicyTargetId",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Attaches a policy to a root, an organizational unit (OU), or an individual account. How the policy affects accounts depends on the type of policy. Refer to the <i>Organizations User Guide</i> for information about each policy type:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scp.html">SERVICE_CONTROL_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html">RESOURCE_CONTROL_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html">DECLARATIVE_POLICY_EC2</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html">BACKUP_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html">TAG_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html">CHATBOT_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html">AISERVICES_OPT_OUT_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html">SECURITYHUB_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html">UPGRADE_ROLLOUT_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html">INSPECTOR_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html">BEDROCK_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html">S3_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html">NETWORK_SECURITY_DIRECTOR_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html">GUARDDUTY_POLICY</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html">SECURITYHUB_CSPM_POLICY</a> </p> </li> </ul> <p>You can only call this operation from the management account or a member account that is a delegated administrator.</p>
@@ -461,8 +461,8 @@ class OrganizationsClient:
 
     def cancel_handshake(
         self,
-        handshake_id: "capo_organizations.types.handshake_id.HandshakeId",
         *,
+        handshake_id: "capo_organizations.types.handshake_id.HandshakeId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> "capo_organizations.types.cancel_handshake_response.CancelHandshakeResponse":
         """<p>Cancels a <a>Handshake</a>.</p> <p>Only the account that sent a handshake can call this operation. The recipient of the handshake can't cancel it, but can use <a>DeclineHandshake</a> to decline. After a handshake is canceled, the recipient can no longer respond to the handshake.</p> <p>You can view canceled handshakes in API responses for 30 days before they are deleted.</p>
@@ -523,8 +523,8 @@ class OrganizationsClient:
 
     def close_account(
         self,
-        account_id: "capo_organizations.types.account_id.AccountId",
         *,
+        account_id: "capo_organizations.types.account_id.AccountId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Closes an Amazon Web Services member account within an organization. You can close an account when <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html">all features are enabled </a>. You can't close the management account with this API. This is an asynchronous request that Amazon Web Services performs in the background. Because <code>CloseAccount</code> operates asynchronously, it can return a successful completion message even though account closure might still be in progress. You need to wait a few minutes before the account is fully closed. To check the status of the request, do one of the following:</p> <ul> <li> <p>Use the <code>AccountId</code> that you sent in the <code>CloseAccount</code> request to provide as a parameter to the <a>DescribeAccount</a> operation. </p> <p>While the close account request is in progress, Account status will indicate PENDING_CLOSURE. When the close account request completes, the status will change to SUSPENDED. </p> </li> <li> <p>Check the CloudTrail log for the <code>CloseAccountResult</code> event that gets published after the account closes successfully. For information on using CloudTrail with Organizations, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_security_incident-response.html#orgs_cloudtrail-integration">Logging and monitoring in Organizations</a> in the <i>Organizations User Guide</i>.</p> </li> </ul> <note> <ul> <li> <p>Resources remaining within the account after closing will be automatically deleted after 90 days. During this 90-day period, the resources won't be available unless you contact Amazon Web Services Support to reopen the account. After 90 days, you can't reopen an account. You might still receive a <a href="https://repost.aws/knowledge-center/closed-account-bill">bill after account closure</a>. </p> </li> <li> <p>Within a rolling 30 day period you can close the higher of either 250 or 20% of the member accounts in your organization, up to a maximum of 1,000. This quota is not bound by a calendar month, but starts when you close an account. After you reach this limit, you can't close additional accounts. For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_close.html">Closing a member account in your organization</a> and <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_reference_limits.html">Quotas for Organizations</a> in the <i>Organizations User Guide</i>. </p> </li> <li> <p>To reinstate a closed account, contact Amazon Web Services Support within the 90-day grace period while the account is in SUSPENDED status. </p> </li> <li> <p>If the Amazon Web Services account you attempt to close is linked to an Amazon Web Services GovCloud (US) account, the <code>CloseAccount</code> request will close both accounts. To learn important pre-closure details, see <a href="https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/Closing-govcloud-account.html"> Closing an Amazon Web Services GovCloud (US) account</a> in the <i> Amazon Web Services GovCloud User Guide</i>.</p> </li> </ul> </note> <p>After the permanent termination of the account after the 90-day waiting period, Organizations logs a membership event in CloudTrail. The event is an <code>AccountDepartedOrganization</code> event with <code>departureMethod:CLEANED</code> and <code>departureTime</code>. This event is available only in the management account's event history.</p>
@@ -576,9 +576,9 @@ class OrganizationsClient:
 
     def create_account(
         self,
+        *,
         email: "capo_organizations.types.email.Email",
         account_name: "capo_organizations.types.create_account_name.CreateAccountName",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
         role_name: Optional["capo_organizations.types.role_name.RoleName"] = None,
         iam_user_access_to_billing: Optional[
@@ -677,9 +677,9 @@ class OrganizationsClient:
 
     def create_gov_cloud_account(
         self,
+        *,
         email: "capo_organizations.types.email.Email",
         account_name: "capo_organizations.types.create_account_name.CreateAccountName",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
         role_name: Optional["capo_organizations.types.role_name.RoleName"] = None,
         iam_user_access_to_billing: Optional[
@@ -850,9 +850,9 @@ class OrganizationsClient:
 
     def create_organizational_unit(
         self,
+        *,
         parent_id: "capo_organizations.types.parent_id.ParentId",
         name: "capo_organizations.types.organizational_unit_name.OrganizationalUnitName",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
         tags: Optional["capo_organizations.types.tags.Tags"] = None,
     ) -> "capo_organizations.types.create_organizational_unit_response.CreateOrganizationalUnitResponse":
@@ -918,11 +918,11 @@ class OrganizationsClient:
 
     def create_policy(
         self,
+        *,
         content: "capo_organizations.types.policy_content.PolicyContent",
         description: "capo_organizations.types.policy_description.PolicyDescription",
         name: "capo_organizations.types.policy_name.PolicyName",
         type: "capo_organizations.types.policy_type.PolicyType",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
         tags: Optional["capo_organizations.types.tags.Tags"] = None,
     ) -> "capo_organizations.types.create_policy_response.CreatePolicyResponse":
@@ -994,8 +994,8 @@ class OrganizationsClient:
 
     def decline_handshake(
         self,
-        handshake_id: "capo_organizations.types.handshake_id.HandshakeId",
         *,
+        handshake_id: "capo_organizations.types.handshake_id.HandshakeId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> "capo_organizations.types.decline_handshake_response.DeclineHandshakeResponse":
         """<p>Declines a <a>Handshake</a>.</p> <p>Only the account that receives a handshake can call this operation. The sender of the handshake can use <a>CancelHandshake</a> to cancel if the handshake hasn't yet been responded to.</p> <p>You can view canceled handshakes in API responses for 30 days before they are deleted.</p>
@@ -1101,8 +1101,8 @@ class OrganizationsClient:
 
     def delete_organizational_unit(
         self,
-        organizational_unit_id: "capo_organizations.types.organizational_unit_id.OrganizationalUnitId",
         *,
+        organizational_unit_id: "capo_organizations.types.organizational_unit_id.OrganizationalUnitId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Deletes an organizational unit (OU) from a root or another OU. You must first remove all accounts and child OUs from the OU that you want to delete.</p> <p>You can only call this operation from the management account.</p>
@@ -1159,8 +1159,8 @@ class OrganizationsClient:
 
     def delete_policy(
         self,
-        policy_id: "capo_organizations.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_organizations.types.policy_id.PolicyId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified policy from your organization. Before you perform this operation, you must first detach the policy from all organizational units (OUs), roots, and accounts.</p> <p>You can only call this operation from the management account or a member account that is a delegated administrator.</p>
@@ -1257,9 +1257,9 @@ class OrganizationsClient:
 
     def deregister_delegated_administrator(
         self,
+        *,
         account_id: "capo_organizations.types.account_id.AccountId",
         service_principal: "capo_organizations.types.service_principal.ServicePrincipal",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Removes the specified member Amazon Web Services account as a delegated administrator for the specified Amazon Web Services service.</p> <important> <p>Deregistering a delegated administrator can have unintended impacts on the functionality of the enabled Amazon Web Services service. See the documentation for the enabled service before you deregister a delegated administrator so that you understand any potential impacts.</p> </important> <p>You can run this action only for Amazon Web Services services that support this feature. For a current list of services that support it, see the column <i>Supports Delegated Administrator</i> in the table at <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services_list.html">Amazon Web Services Services that you can use with Organizations</a> in the <i>Organizations User Guide.</i> </p> <p>You can only call this operation from the management account.</p>
@@ -1312,8 +1312,8 @@ class OrganizationsClient:
 
     def describe_account(
         self,
-        account_id: "capo_organizations.types.account_id.AccountId",
         *,
+        account_id: "capo_organizations.types.account_id.AccountId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> "capo_organizations.types.describe_account_response.DescribeAccountResponse":
         """<p>Retrieves Organizations-related information about the specified account.</p> <p>You can only call this operation from the management account or a member account that is a delegated administrator.</p>
@@ -1378,8 +1378,8 @@ class OrganizationsClient:
 
     def describe_create_account_status(
         self,
-        create_account_request_id: "capo_organizations.types.create_account_request_id.CreateAccountRequestId",
         *,
+        create_account_request_id: "capo_organizations.types.create_account_request_id.CreateAccountRequestId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> "capo_organizations.types.describe_create_account_status_response.DescribeCreateAccountStatusResponse":
         """<p>Retrieves the current status of an asynchronous request to create an account.</p> <p>You can only call this operation from the management account or a member account that is a delegated administrator.</p>
@@ -1447,8 +1447,8 @@ class OrganizationsClient:
 
     def describe_effective_policy(
         self,
-        policy_type: "capo_organizations.types.effective_policy_type.EffectivePolicyType",
         *,
+        policy_type: "capo_organizations.types.effective_policy_type.EffectivePolicyType",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         target_id: Optional[
             "capo_organizations.types.policy_target_id.PolicyTargetId"
@@ -1506,8 +1506,8 @@ class OrganizationsClient:
 
     def describe_handshake(
         self,
-        handshake_id: "capo_organizations.types.handshake_id.HandshakeId",
         *,
+        handshake_id: "capo_organizations.types.handshake_id.HandshakeId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> (
         "capo_organizations.types.describe_handshake_response.DescribeHandshakeResponse"
@@ -1632,8 +1632,8 @@ class OrganizationsClient:
 
     def describe_organizational_unit(
         self,
-        organizational_unit_id: "capo_organizations.types.organizational_unit_id.OrganizationalUnitId",
         *,
+        organizational_unit_id: "capo_organizations.types.organizational_unit_id.OrganizationalUnitId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> "capo_organizations.types.describe_organizational_unit_response.DescribeOrganizationalUnitResponse":
         """<p>Retrieves information about an organizational unit (OU).</p> <p>You can only call this operation from the management account or a member account that is a delegated administrator.</p>
@@ -1688,8 +1688,8 @@ class OrganizationsClient:
 
     def describe_policy(
         self,
-        policy_id: "capo_organizations.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_organizations.types.policy_id.PolicyId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> "capo_organizations.types.describe_policy_response.DescribePolicyResponse":
         """<p>Retrieves information about a policy.</p> <p>You can only call this operation from the management account or a member account that is a delegated administrator.</p>
@@ -1787,8 +1787,8 @@ class OrganizationsClient:
 
     def describe_responsibility_transfer(
         self,
-        id: "capo_organizations.types.responsibility_transfer_id.ResponsibilityTransferId",
         *,
+        id: "capo_organizations.types.responsibility_transfer_id.ResponsibilityTransferId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> "capo_organizations.types.describe_responsibility_transfer_response.DescribeResponsibilityTransferResponse":
         """<p>Returns details for a transfer. A <i>transfer</i> is an arrangement between two management accounts where one account designates the other with specified responsibilities for their organization.</p>
@@ -1850,9 +1850,9 @@ class OrganizationsClient:
 
     def detach_policy(
         self,
+        *,
         policy_id: "capo_organizations.types.policy_id.PolicyId",
         target_id: "capo_organizations.types.policy_target_id.PolicyTargetId",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Detaches a policy from a target root, organizational unit (OU), or account.</p> <important> <p>If the policy being detached is a service control policy (SCP), the changes to permissions for Identity and Access Management (IAM) users and roles in affected accounts are immediate.</p> </important> <p>Every root, OU, and account must have at least one SCP attached. If you want to replace the default <code>FullAWSAccess</code> policy with an SCP that limits the permissions that can be delegated, you must attach the replacement SCP before you can remove the default SCP. This is the authorization strategy of an "<a href="https://docs.aws.amazon.com/organizations/latest/userguide/SCP_strategies.html#orgs_policies_allowlist">allow list</a>". If you instead attach a second SCP and leave the <code>FullAWSAccess</code> SCP still attached, and specify <code>"Effect": "Deny"</code> in the second SCP to override the <code>"Effect": "Allow"</code> in the <code>FullAWSAccess</code> policy (or any other attached SCP), you're using the authorization strategy of a "<a href="https://docs.aws.amazon.com/organizations/latest/userguide/SCP_strategies.html#orgs_policies_denylist">deny list</a>".</p> <p>You can only call this operation from the management account or a member account that is a delegated administrator.</p>
@@ -1913,8 +1913,8 @@ class OrganizationsClient:
 
     def disable_aws_service_access(
         self,
-        service_principal: "capo_organizations.types.service_principal.ServicePrincipal",
         *,
+        service_principal: "capo_organizations.types.service_principal.ServicePrincipal",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Disables the integration of an Amazon Web Services service (the service that is specified by <code>ServicePrincipal</code>) with Organizations. When you disable integration, the specified service no longer can create a <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html">service-linked role</a> in <i>new</i> accounts in your organization. This means the service can't perform operations on your behalf on any new accounts in your organization. The service can still perform operations in older accounts until the service completes its clean-up from Organizations.</p> <important> <p>We <b> <i>strongly recommend</i> </b> that you don't use this command to disable integration between Organizations and the specified Amazon Web Services service. Instead, use the console or commands that are provided by the specified service. This lets the trusted service perform any required initialization when enabling trusted access, such as creating any required resources and any required clean up of resources when disabling trusted access. </p> <p>For information about how to disable trusted service access to your organization using the trusted service, see the <b>Learn more</b> link under the <b>Supports Trusted Access</b> column at <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services_list.html">Amazon Web Services services that you can use with Organizations</a>. on this page.</p> <p>If you disable access by using this command, it causes the following actions to occur:</p> <ul> <li> <p>The service can no longer create a service-linked role in the accounts in your organization. This means that the service can't perform operations on your behalf on any new accounts in your organization. The service can still perform operations in older accounts until the service completes its clean-up from Organizations. </p> </li> <li> <p>The service can no longer perform tasks in the member accounts in the organization, unless those operations are explicitly permitted by the IAM policies that are attached to your roles. This includes any data aggregation from the member accounts to the management account, or to a delegated administrator account, where relevant.</p> </li> <li> <p>Some services detect this and clean up any remaining data or resources related to the integration, while other services stop accessing the organization but leave any historical data and configuration in place to support a possible re-enabling of the integration.</p> </li> </ul> <p>Using the other service's console or commands to disable the integration ensures that the other service is aware that it can clean up any resources that are required only for the integration. How the service cleans up its resources in the organization's accounts depends on that service. For more information, see the documentation for the other Amazon Web Services service. </p> </important> <p>After you perform the <code>DisableAWSServiceAccess</code> operation, the specified service can no longer perform operations in your organization's accounts </p> <p>For more information about integrating other services with Organizations, including the list of services that work with Organizations, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">Using Organizations with other Amazon Web Services services</a> in the <i>Organizations User Guide</i>.</p> <p>You can only call this operation from the management account.</p>
@@ -1963,9 +1963,9 @@ class OrganizationsClient:
 
     def disable_policy_type(
         self,
+        *,
         root_id: "capo_organizations.types.root_id.RootId",
         policy_type: "capo_organizations.types.policy_type.PolicyType",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> "capo_organizations.types.disable_policy_type_response.DisablePolicyTypeResponse":
         """<p>Disables an organizational policy type in a root. A policy of a certain type can be attached to entities in a root only if that type is enabled in the root. After you perform this operation, you no longer can attach policies of the specified type to that root or to any organizational unit (OU) or account in that root. You can undo this by using the <a>EnablePolicyType</a> operation.</p> <p>This is an asynchronous request that Amazon Web Services performs in the background. If you disable a policy type for a root, it still appears enabled for the organization if <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_support-all-features.html">all features</a> are enabled for the organization. Amazon Web Services recommends that you first use <a>ListRoots</a> to see the status of policy types for a specified root, and then use this operation.</p> <p>You can only call this operation from the management account or a member account that is a delegated administrator.</p> <p> To view the status of available policy types in the organization, use <a>ListRoots</a>.</p>
@@ -2089,8 +2089,8 @@ class OrganizationsClient:
 
     def enable_aws_service_access(
         self,
-        service_principal: "capo_organizations.types.service_principal.ServicePrincipal",
         *,
+        service_principal: "capo_organizations.types.service_principal.ServicePrincipal",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Provides an Amazon Web Services service (the service that is specified by <code>ServicePrincipal</code>) with permissions to view the structure of an organization, create a <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html">service-linked role</a> in all the accounts in the organization, and allow the service to perform operations on behalf of the organization and its accounts. Establishing these permissions can be a first step in enabling the integration of an Amazon Web Services service with Organizations.</p> <important> <p>We recommend that you enable integration between Organizations and the specified Amazon Web Services service by using the console or commands that are provided by the specified service. Doing so ensures that the service is aware that it can create the resources that are required for the integration. How the service creates those resources in the organization's accounts depends on that service. For more information, see the documentation for the other Amazon Web Services service.</p> </important> <p>For more information about enabling services to integrate with Organizations, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html">Using Organizations with other Amazon Web Services services</a> in the <i>Organizations User Guide</i>.</p> <p>You can only call this operation from the management account.</p>
@@ -2139,9 +2139,9 @@ class OrganizationsClient:
 
     def enable_policy_type(
         self,
+        *,
         root_id: "capo_organizations.types.root_id.RootId",
         policy_type: "capo_organizations.types.policy_type.PolicyType",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> (
         "capo_organizations.types.enable_policy_type_response.EnablePolicyTypeResponse"
@@ -2206,8 +2206,8 @@ class OrganizationsClient:
 
     def invite_account_to_organization(
         self,
-        target: "capo_organizations.types.handshake_party.HandshakeParty",
         *,
+        target: "capo_organizations.types.handshake_party.HandshakeParty",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         notes: Optional[
             "capo_organizations.types.handshake_notes.HandshakeNotes"
@@ -2300,11 +2300,11 @@ class OrganizationsClient:
 
     def invite_organization_to_transfer_responsibility(
         self,
+        *,
         type: "capo_organizations.types.responsibility_transfer_type.ResponsibilityTransferType",
         target: "capo_organizations.types.handshake_party.HandshakeParty",
         start_timestamp: "capo_organizations.types.timestamp.Timestamp",
         source_name: "capo_organizations.types.responsibility_transfer_name.ResponsibilityTransferName",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
         notes: Optional[
             "capo_organizations.types.handshake_notes.HandshakeNotes"
@@ -2527,8 +2527,8 @@ class OrganizationsClient:
 
     def list_accounts_for_parent(
         self,
-        parent_id: "capo_organizations.types.parent_id.ParentId",
         *,
+        parent_id: "capo_organizations.types.parent_id.ParentId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -2601,8 +2601,8 @@ class OrganizationsClient:
 
     def iter_list_accounts_for_parent(
         self,
-        parent_id: "capo_organizations.types.parent_id.ParentId",
         *,
+        parent_id: "capo_organizations.types.parent_id.ParentId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -2610,8 +2610,8 @@ class OrganizationsClient:
         _token = next_token
         while True:
             _response = self.list_accounts_for_parent(
-                parent_id=parent_id,
                 config_overrides=config_overrides,
+                parent_id=parent_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2623,8 +2623,8 @@ class OrganizationsClient:
 
     def list_accounts_with_invalid_effective_policy(
         self,
-        policy_type: "capo_organizations.types.effective_policy_type.EffectivePolicyType",
         *,
+        policy_type: "capo_organizations.types.effective_policy_type.EffectivePolicyType",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -2701,8 +2701,8 @@ class OrganizationsClient:
 
     def iter_list_accounts_with_invalid_effective_policy(
         self,
-        policy_type: "capo_organizations.types.effective_policy_type.EffectivePolicyType",
         *,
+        policy_type: "capo_organizations.types.effective_policy_type.EffectivePolicyType",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -2710,8 +2710,8 @@ class OrganizationsClient:
         _token = next_token
         while True:
             _response = self.list_accounts_with_invalid_effective_policy(
-                policy_type=policy_type,
                 config_overrides=config_overrides,
+                policy_type=policy_type,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2800,9 +2800,9 @@ class OrganizationsClient:
 
     def list_children(
         self,
+        *,
         parent_id: "capo_organizations.types.parent_id.ParentId",
         child_type: "capo_organizations.types.child_type.ChildType",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -2867,9 +2867,9 @@ class OrganizationsClient:
 
     def iter_list_children(
         self,
+        *,
         parent_id: "capo_organizations.types.parent_id.ParentId",
         child_type: "capo_organizations.types.child_type.ChildType",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -2879,9 +2879,9 @@ class OrganizationsClient:
         _token = next_token
         while True:
             _response = self.list_children(
+                config_overrides=config_overrides,
                 parent_id=parent_id,
                 child_type=child_type,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3096,8 +3096,8 @@ class OrganizationsClient:
 
     def list_delegated_services_for_account(
         self,
-        account_id: "capo_organizations.types.account_id.AccountId",
         *,
+        account_id: "capo_organizations.types.account_id.AccountId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3157,8 +3157,8 @@ class OrganizationsClient:
 
     def iter_list_delegated_services_for_account(
         self,
-        account_id: "capo_organizations.types.account_id.AccountId",
         *,
+        account_id: "capo_organizations.types.account_id.AccountId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3166,8 +3166,8 @@ class OrganizationsClient:
         _token = next_token
         while True:
             _response = self.list_delegated_services_for_account(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3181,9 +3181,9 @@ class OrganizationsClient:
 
     def list_effective_policy_validation_errors(
         self,
+        *,
         account_id: "capo_organizations.types.account_id.AccountId",
         policy_type: "capo_organizations.types.effective_policy_type.EffectivePolicyType",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3245,9 +3245,9 @@ class OrganizationsClient:
 
     def iter_list_effective_policy_validation_errors(
         self,
+        *,
         account_id: "capo_organizations.types.account_id.AccountId",
         policy_type: "capo_organizations.types.effective_policy_type.EffectivePolicyType",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3255,9 +3255,9 @@ class OrganizationsClient:
         _token = next_token
         while True:
             _response = self.list_effective_policy_validation_errors(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 policy_type=policy_type,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3472,8 +3472,8 @@ class OrganizationsClient:
 
     def list_inbound_responsibility_transfers(
         self,
-        type: "capo_organizations.types.responsibility_transfer_type.ResponsibilityTransferType",
         *,
+        type: "capo_organizations.types.responsibility_transfer_type.ResponsibilityTransferType",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         id: Optional[
             "capo_organizations.types.responsibility_transfer_id.ResponsibilityTransferId"
@@ -3550,8 +3550,8 @@ class OrganizationsClient:
 
     def list_organizational_units_for_parent(
         self,
-        parent_id: "capo_organizations.types.parent_id.ParentId",
         *,
+        parent_id: "capo_organizations.types.parent_id.ParentId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3614,8 +3614,8 @@ class OrganizationsClient:
 
     def iter_list_organizational_units_for_parent(
         self,
-        parent_id: "capo_organizations.types.parent_id.ParentId",
         *,
+        parent_id: "capo_organizations.types.parent_id.ParentId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3623,8 +3623,8 @@ class OrganizationsClient:
         _token = next_token
         while True:
             _response = self.list_organizational_units_for_parent(
-                parent_id=parent_id,
                 config_overrides=config_overrides,
+                parent_id=parent_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3636,8 +3636,8 @@ class OrganizationsClient:
 
     def list_outbound_responsibility_transfers(
         self,
-        type: "capo_organizations.types.responsibility_transfer_type.ResponsibilityTransferType",
         *,
+        type: "capo_organizations.types.responsibility_transfer_type.ResponsibilityTransferType",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3707,8 +3707,8 @@ class OrganizationsClient:
 
     def list_parents(
         self,
-        child_id: "capo_organizations.types.child_id.ChildId",
         *,
+        child_id: "capo_organizations.types.child_id.ChildId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3771,8 +3771,8 @@ class OrganizationsClient:
 
     def iter_list_parents(
         self,
-        child_id: "capo_organizations.types.child_id.ChildId",
         *,
+        child_id: "capo_organizations.types.child_id.ChildId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3780,8 +3780,8 @@ class OrganizationsClient:
         _token = next_token
         while True:
             _response = self.list_parents(
-                child_id=child_id,
                 config_overrides=config_overrides,
+                child_id=child_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3793,8 +3793,8 @@ class OrganizationsClient:
 
     def list_policies(
         self,
-        filter: "capo_organizations.types.policy_type.PolicyType",
         *,
+        filter: "capo_organizations.types.policy_type.PolicyType",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3857,8 +3857,8 @@ class OrganizationsClient:
 
     def iter_list_policies(
         self,
-        filter: "capo_organizations.types.policy_type.PolicyType",
         *,
+        filter: "capo_organizations.types.policy_type.PolicyType",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3868,8 +3868,8 @@ class OrganizationsClient:
         _token = next_token
         while True:
             _response = self.list_policies(
-                filter=filter,
                 config_overrides=config_overrides,
+                filter=filter,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3881,9 +3881,9 @@ class OrganizationsClient:
 
     def list_policies_for_target(
         self,
+        *,
         target_id: "capo_organizations.types.policy_target_id.PolicyTargetId",
         filter: "capo_organizations.types.policy_type.PolicyType",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3949,9 +3949,9 @@ class OrganizationsClient:
 
     def iter_list_policies_for_target(
         self,
+        *,
         target_id: "capo_organizations.types.policy_target_id.PolicyTargetId",
         filter: "capo_organizations.types.policy_type.PolicyType",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -3959,9 +3959,9 @@ class OrganizationsClient:
         _token = next_token
         while True:
             _response = self.list_policies_for_target(
+                config_overrides=config_overrides,
                 target_id=target_id,
                 filter=filter,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4052,8 +4052,8 @@ class OrganizationsClient:
 
     def list_tags_for_resource(
         self,
-        resource_id: "capo_organizations.types.taggable_resource_id.TaggableResourceId",
         *,
+        resource_id: "capo_organizations.types.taggable_resource_id.TaggableResourceId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
     ) -> "capo_organizations.types.list_tags_for_resource_response.ListTagsForResourceResponse":
@@ -4106,16 +4106,16 @@ class OrganizationsClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_id: "capo_organizations.types.taggable_resource_id.TaggableResourceId",
         *,
+        resource_id: "capo_organizations.types.taggable_resource_id.TaggableResourceId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
     ) -> "Iterator[capo_organizations.types.tag.Tag]":
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_id=resource_id,
                 config_overrides=config_overrides,
+                resource_id=resource_id,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("tags",))
@@ -4128,8 +4128,8 @@ class OrganizationsClient:
 
     def list_targets_for_policy(
         self,
-        policy_id: "capo_organizations.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_organizations.types.policy_id.PolicyId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -4193,8 +4193,8 @@ class OrganizationsClient:
 
     def iter_list_targets_for_policy(
         self,
-        policy_id: "capo_organizations.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_organizations.types.policy_id.PolicyId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         next_token: Optional["capo_organizations.types.next_token.NextToken"] = None,
         max_results: Optional["capo_organizations.types.max_results.MaxResults"] = None,
@@ -4202,8 +4202,8 @@ class OrganizationsClient:
         _token = next_token
         while True:
             _response = self.list_targets_for_policy(
-                policy_id=policy_id,
                 config_overrides=config_overrides,
+                policy_id=policy_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4215,10 +4215,10 @@ class OrganizationsClient:
 
     def move_account(
         self,
+        *,
         account_id: "capo_organizations.types.account_id.AccountId",
         source_parent_id: "capo_organizations.types.parent_id.ParentId",
         destination_parent_id: "capo_organizations.types.parent_id.ParentId",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Moves an account from its current source parent root or organizational unit (OU) to the specified destination parent root or OU.</p> <p>You can only call this operation from the management account.</p>
@@ -4279,8 +4279,8 @@ class OrganizationsClient:
 
     def put_resource_policy(
         self,
-        content: "capo_organizations.types.resource_policy_content.ResourcePolicyContent",
         *,
+        content: "capo_organizations.types.resource_policy_content.ResourcePolicyContent",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         tags: Optional["capo_organizations.types.tags.Tags"] = None,
     ) -> "capo_organizations.types.put_resource_policy_response.PutResourcePolicyResponse":
@@ -4335,9 +4335,9 @@ class OrganizationsClient:
 
     def register_delegated_administrator(
         self,
+        *,
         account_id: "capo_organizations.types.account_id.AccountId",
         service_principal: "capo_organizations.types.service_principal.ServicePrincipal",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Enables the specified member account to administer the Organizations features of the specified Amazon Web Services service. It grants read-only access to Organizations service data. The account still requires IAM permissions to access and administer the Amazon Web Services service.</p> <p>You can run this action only for Amazon Web Services services that support this feature. For a current list of services that support it, see the column <i>Supports Delegated Administrator</i> in the table at <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services_list.html">Amazon Web Services Services that you can use with Organizations</a> in the <i>Organizations User Guide.</i> </p> <p>You can only call this operation from the management account.</p>
@@ -4390,8 +4390,8 @@ class OrganizationsClient:
 
     def remove_account_from_organization(
         self,
-        account_id: "capo_organizations.types.account_id.AccountId",
         *,
+        account_id: "capo_organizations.types.account_id.AccountId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Removes the specified account from the organization.</p> <p>The removed account becomes a standalone account that isn't a member of any organization. It's no longer subject to any policies and is responsible for its own bill payments. The organization's management account is no longer charged for any expenses accrued by the member account after it's removed from the organization.</p> <p>You can only call this operation from the management account. Member accounts can remove themselves with <a>LeaveOrganization</a> instead.</p> <p>When an account is removed from an organization, Organizations logs a membership event in CloudTrail. The event is an <code>AccountDepartedOrganization</code> event with <code>departureMethod:REMOVED</code> and <code>departureTime</code>. This event is available only in the management account's event history.</p> <important> <ul> <li> <p>You can remove an account from your organization only if the account is configured with the information required to operate as a standalone account. When you create an account in an organization using the Organizations console, API, or CLI commands, the information required of standalone accounts is <i>not</i> automatically collected. For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html">Considerations before removing an account from an organization</a> in the <i>Organizations User Guide</i>.</p> </li> <li> <p>The account that you want to leave must not be a delegated administrator account for any Amazon Web Services service enabled for your organization. If the account is a delegated administrator, you must first change the delegated administrator account to another account that is remaining in the organization.</p> </li> <li> <p>After the account leaves the organization, all tags that were attached to the account object in the organization are deleted. Amazon Web Services accounts outside of an organization do not support tags.</p> </li> </ul> </important>
@@ -4447,8 +4447,8 @@ class OrganizationsClient:
 
     def resend_one_time_passcode(
         self,
-        resource_id: "capo_organizations.types.one_time_passcode_resource_id.OneTimePasscodeResourceId",
         *,
+        resource_id: "capo_organizations.types.one_time_passcode_resource_id.OneTimePasscodeResourceId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> "capo_organizations.types.resend_one_time_passcode_response.ResendOneTimePasscodeResponse":
         """<p>Sends a new one-time passcode for a resource that requires one. We send the passcode to the primary email address of the account. The new passcode replaces the previous one, which no longer works. The new passcode is valid for 15 minutes.</p> <p>You can request up to three new passcodes for each resource. If you request one too soon after the previous one was sent, the operation fails with <code>OneTimePasscodeResendCooldownException</code>, which tells you when you can request the next passcode.</p> <p>Only the account that receives the one-time passcode can call this operation.</p>
@@ -4506,9 +4506,9 @@ class OrganizationsClient:
 
     def tag_resource(
         self,
+        *,
         resource_id: "capo_organizations.types.taggable_resource_id.TaggableResourceId",
         tags: "capo_organizations.types.tags.Tags",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to the specified resource.</p> <p>Currently, you can attach tags to the following resources in Organizations.</p> <ul> <li> <p>Amazon Web Services account</p> </li> <li> <p>Organization root</p> </li> <li> <p>Organizational unit (OU)</p> </li> <li> <p>Policy (any type)</p> </li> </ul> <p>You can only call this operation from the management account or a member account that is a delegated administrator.</p>
@@ -4559,8 +4559,8 @@ class OrganizationsClient:
 
     def terminate_responsibility_transfer(
         self,
-        id: "capo_organizations.types.responsibility_transfer_id.ResponsibilityTransferId",
         *,
+        id: "capo_organizations.types.responsibility_transfer_id.ResponsibilityTransferId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         end_timestamp: Optional["capo_organizations.types.timestamp.Timestamp"] = None,
     ) -> "capo_organizations.types.terminate_responsibility_transfer_response.TerminateResponsibilityTransferResponse":
@@ -4630,9 +4630,9 @@ class OrganizationsClient:
 
     def untag_resource(
         self,
+        *,
         resource_id: "capo_organizations.types.taggable_resource_id.TaggableResourceId",
         tag_keys: "capo_organizations.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> None:
         """<p>Removes any tags with the specified keys from the specified resource.</p> <p>You can attach tags to the following resources in Organizations.</p> <ul> <li> <p>Amazon Web Services account</p> </li> <li> <p>Organization root</p> </li> <li> <p>Organizational unit (OU)</p> </li> <li> <p>Policy (any type)</p> </li> </ul> <p>You can only call this operation from the management account or a member account that is a delegated administrator.</p>
@@ -4683,8 +4683,8 @@ class OrganizationsClient:
 
     def update_organizational_unit(
         self,
-        organizational_unit_id: "capo_organizations.types.organizational_unit_id.OrganizationalUnitId",
         *,
+        organizational_unit_id: "capo_organizations.types.organizational_unit_id.OrganizationalUnitId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         name: Optional[
             "capo_organizations.types.organizational_unit_name.OrganizationalUnitName"
@@ -4747,8 +4747,8 @@ class OrganizationsClient:
 
     def update_policy(
         self,
-        policy_id: "capo_organizations.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_organizations.types.policy_id.PolicyId",
         config_overrides: Optional[OrganizationsClientConfig] = None,
         name: Optional["capo_organizations.types.policy_name.PolicyName"] = None,
         description: Optional[
@@ -4829,9 +4829,9 @@ class OrganizationsClient:
 
     def update_responsibility_transfer(
         self,
+        *,
         id: "capo_organizations.types.responsibility_transfer_id.ResponsibilityTransferId",
         name: "capo_organizations.types.responsibility_transfer_name.ResponsibilityTransferName",
-        *,
         config_overrides: Optional[OrganizationsClientConfig] = None,
     ) -> "capo_organizations.types.update_responsibility_transfer_response.UpdateResponsibilityTransferResponse":
         """<p>Updates a transfer. A <i>transfer</i> is the arrangement between two management accounts where one account designates the other with specified responsibilities for their organization.</p> <p>You can update the name assigned to a transfer.</p>

@@ -334,9 +334,9 @@ class AsyncAppMonetizationClient:
 
     async def archive_metric(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         metric_id: "capo_appmonetization.types.metric_id.MetricId",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.archive_metric_response.ArchiveMetricResponse":
         """Archives a metric, removing its definition from the app's draft configuration. The removal takes effect on the next call to PublishDraft. Already-recorded usage events and usage history are retained; archiving only stops the metric from aggregating further usage. Any plan quota or usage pack keyed to the metric is removed with it. If the metric was published, its metric ID and display name are permanently retired and cannot be reused.
@@ -391,9 +391,9 @@ class AsyncAppMonetizationClient:
 
     async def archive_plan(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         plan_id: "capo_appmonetization.types.plan_id.PlanId",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.archive_plan_response.ArchivePlanResponse":
         """Archives a plan, removing it from the app's draft configuration so that it can no longer be subscribed to. The removal takes effect on the next call to PublishDraft. Existing subscriptions to the plan are unaffected, and the plan's display name is freed for reuse. The plan's included quotas are removed with it.
@@ -448,11 +448,11 @@ class AsyncAppMonetizationClient:
 
     async def cancel_subscription(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         effective_at: "capo_appmonetization.types.timestamp.Timestamp",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.cancel_subscription_response.CancelSubscriptionResponse":
         """Cancels a user's subscription at the end of the current billing period.
@@ -508,8 +508,8 @@ class AsyncAppMonetizationClient:
 
     async def create_app(
         self,
-        name: "capo_appmonetization.types.app_name.AppName",
         *,
+        name: "capo_appmonetization.types.app_name.AppName",
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         description: Optional[
             "capo_appmonetization.types.app_description.AppDescription"
@@ -583,11 +583,11 @@ class AsyncAppMonetizationClient:
 
     async def create_app_payment_registration(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         return_url: "capo_appmonetization.types.url.Url",
         refresh_url: "capo_appmonetization.types.url.Url",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         legal_name: Optional["capo_appmonetization.types.legal_name.LegalName"] = None,
         developer_address: Optional[
@@ -716,12 +716,12 @@ class AsyncAppMonetizationClient:
 
     async def create_billing_portal_session(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         return_url: "capo_appmonetization.types.url.Url",
         refresh_url: "capo_appmonetization.types.url.Url",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         session_duration_seconds: Optional[
             "capo_appmonetization.types.session_duration_seconds.SessionDurationSeconds"
@@ -803,13 +803,13 @@ class AsyncAppMonetizationClient:
 
     async def create_metric(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         name: "capo_appmonetization.types.metric_display_name.MetricDisplayName",
         description: "capo_appmonetization.types.metric_description.MetricDescription",
         event_type: "capo_appmonetization.types.source_event_type.SourceEventType",
         unit_name: "capo_appmonetization.types.unit_name.UnitName",
         definition: "capo_appmonetization.types.metric_definition.MetricDefinition",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         client_token: Optional[
             "capo_appmonetization.types.client_token.ClientToken"
@@ -884,12 +884,12 @@ class AsyncAppMonetizationClient:
 
     async def create_one_time_checkout_session(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         items: "capo_appmonetization.types.checkout_item_list.CheckoutItemList",
         return_url: "capo_appmonetization.types.url.Url",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         client_token: Optional[
             "capo_appmonetization.types.client_token.ClientToken"
@@ -955,9 +955,9 @@ class AsyncAppMonetizationClient:
 
     async def create_one_time_price(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         definition: "capo_appmonetization.types.one_time_price_definition.OneTimePriceDefinition",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         client_token: Optional[
             "capo_appmonetization.types.client_token.ClientToken"
@@ -1024,9 +1024,9 @@ class AsyncAppMonetizationClient:
 
     async def create_plan(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         definition: "capo_appmonetization.types.plan_definition.PlanDefinition",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         client_token: Optional[
             "capo_appmonetization.types.client_token.ClientToken"
@@ -1093,12 +1093,12 @@ class AsyncAppMonetizationClient:
 
     async def create_subscription_checkout_session(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         return_url: "capo_appmonetization.types.url.Url",
         refresh_url: "capo_appmonetization.types.url.Url",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         plan_id: Optional["capo_appmonetization.types.plan_id.PlanId"] = None,
         session_duration_seconds: Optional[
@@ -1186,8 +1186,8 @@ class AsyncAppMonetizationClient:
 
     async def delete_app(
         self,
-        app_id: "capo_appmonetization.types.app_id.AppId",
         *,
+        app_id: "capo_appmonetization.types.app_id.AppId",
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         identifier: Optional[
             "capo_appmonetization.types.resource_arn.ResourceArn"
@@ -1247,9 +1247,9 @@ class AsyncAppMonetizationClient:
 
     async def delete_one_time_price(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         one_time_price_id: "capo_appmonetization.types.one_time_price_id.OneTimePriceId",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         client_token: Optional[
             "capo_appmonetization.types.client_token.ClientToken"
@@ -1310,9 +1310,9 @@ class AsyncAppMonetizationClient:
 
     async def delete_third_party_cost(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         cost_id: "capo_appmonetization.types.third_party_cost_id.ThirdPartyCostId",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.delete_third_party_cost_response.DeleteThirdPartyCostResponse":
         """Removes a third-party cost. This operation is idempotent: removing a cost that is already absent still succeeds. A missing or unauthorized parent app returns a ResourceNotFoundException.
@@ -1363,8 +1363,8 @@ class AsyncAppMonetizationClient:
 
     async def get_app(
         self,
-        app_id: "capo_appmonetization.types.app_id.AppId",
         *,
+        app_id: "capo_appmonetization.types.app_id.AppId",
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         identifier: Optional[
             "capo_appmonetization.types.resource_arn.ResourceArn"
@@ -1423,12 +1423,12 @@ class AsyncAppMonetizationClient:
 
     async def get_app_infra_cost_summary(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         started_at: "capo_appmonetization.types.timestamp.Timestamp",
         ended_at: "capo_appmonetization.types.timestamp.Timestamp",
         cost_type: "capo_appmonetization.types.cost_type.CostType",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         group_by: Optional[
             "capo_appmonetization.types.infra_cost_summary_dimension.InfraCostSummaryDimension"
@@ -1497,9 +1497,9 @@ class AsyncAppMonetizationClient:
 
     async def get_app_payment_registration(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.get_app_payment_registration_response.GetAppPaymentRegistrationResponse":
         """Returns the current payment registration status and seller profile for an app.
@@ -1560,9 +1560,9 @@ class AsyncAppMonetizationClient:
 
     async def get_app_revenue_summary(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         period: Optional[
             "capo_appmonetization.types.billing_period.BillingPeriod"
@@ -1631,9 +1631,9 @@ class AsyncAppMonetizationClient:
 
     async def get_app_subscription_summary(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         group_by: Optional[
             "capo_appmonetization.types.subscription_summary_dimension.SubscriptionSummaryDimension"
@@ -1696,11 +1696,11 @@ class AsyncAppMonetizationClient:
 
     async def get_app_usage_summary(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         started_at: "capo_appmonetization.types.timestamp.Timestamp",
         ended_at: "capo_appmonetization.types.timestamp.Timestamp",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         group_by: Optional[
             "capo_appmonetization.types.usage_summary_dimension.UsageSummaryDimension"
@@ -1767,12 +1767,12 @@ class AsyncAppMonetizationClient:
 
     async def get_entitlement_decision(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         event_type: "capo_appmonetization.types.source_event_type.SourceEventType",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
         quantity: "capo_appmonetization.types.quantity.Quantity",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         properties: Optional[
             "capo_appmonetization.types.event_properties.EventProperties"
@@ -1835,10 +1835,10 @@ class AsyncAppMonetizationClient:
 
     async def get_metric(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         metric_id: "capo_appmonetization.types.metric_id.MetricId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         stage: Optional["capo_appmonetization.types.plan_stage.PlanStage"] = None,
     ) -> "capo_appmonetization.types.get_metric_response.GetMetricResponse":
@@ -1895,12 +1895,12 @@ class AsyncAppMonetizationClient:
 
     async def get_metric_usage(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         started_at: "capo_appmonetization.types.timestamp.Timestamp",
         ended_at: "capo_appmonetization.types.timestamp.Timestamp",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         max_results: Optional[
             "capo_appmonetization.types.get_metric_usage_max_results.GetMetricUsageMaxResults"
@@ -1967,12 +1967,12 @@ class AsyncAppMonetizationClient:
 
     async def iter_get_metric_usage(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         started_at: "capo_appmonetization.types.timestamp.Timestamp",
         ended_at: "capo_appmonetization.types.timestamp.Timestamp",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         max_results: Optional[
             "capo_appmonetization.types.get_metric_usage_max_results.GetMetricUsageMaxResults"
@@ -1982,12 +1982,12 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.get_metric_usage(
+                config_overrides=config_overrides,
                 app_id=app_id,
                 user_id=user_id,
                 started_at=started_at,
                 ended_at=ended_at,
                 scope=scope,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2001,10 +2001,10 @@ class AsyncAppMonetizationClient:
 
     async def get_one_time_price(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         one_time_price_id: "capo_appmonetization.types.one_time_price_id.OneTimePriceId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> (
         "capo_appmonetization.types.get_one_time_price_response.GetOneTimePriceResponse"
@@ -2059,10 +2059,10 @@ class AsyncAppMonetizationClient:
 
     async def get_plan(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         plan_id: "capo_appmonetization.types.plan_id.PlanId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         stage: Optional["capo_appmonetization.types.plan_stage.PlanStage"] = None,
     ) -> "capo_appmonetization.types.get_plan_response.GetPlanResponse":
@@ -2119,10 +2119,10 @@ class AsyncAppMonetizationClient:
 
     async def get_plan_recommendation(
         self,
+        *,
         segment: "capo_appmonetization.types.customer_segment.CustomerSegment",
         app_type: "capo_appmonetization.types.plan_recommendation_app_type.PlanRecommendationAppType",
         actions: "capo_appmonetization.types.billable_action_list.BillableActionList",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         app_name: Optional[
             "capo_appmonetization.types.plan_recommendation_app_name.PlanRecommendationAppName"
@@ -2253,10 +2253,10 @@ class AsyncAppMonetizationClient:
 
     async def get_subscription(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.get_subscription_response.GetSubscriptionResponse":
         """Returns a user's current subscription and any pending change.
@@ -2309,10 +2309,10 @@ class AsyncAppMonetizationClient:
 
     async def get_subscription_history(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         effective_after: Optional[
             "capo_appmonetization.types.timestamp.Timestamp"
@@ -2386,10 +2386,10 @@ class AsyncAppMonetizationClient:
 
     async def iter_get_subscription_history(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         effective_after: Optional[
             "capo_appmonetization.types.timestamp.Timestamp"
@@ -2405,14 +2405,14 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.get_subscription_history(
+                config_overrides=config_overrides,
                 app_id=app_id,
                 user_id=user_id,
-                scope=scope,
-                config_overrides=config_overrides,
                 effective_after=effective_after,
                 effective_before=effective_before,
                 max_results=max_results,
                 next_token=_token,
+                scope=scope,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -2424,9 +2424,9 @@ class AsyncAppMonetizationClient:
 
     async def get_third_party_cost(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         cost_id: "capo_appmonetization.types.third_party_cost_id.ThirdPartyCostId",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.get_third_party_cost_response.GetThirdPartyCostResponse":
         """Returns a single third-party cost by its identifier. An unknown cost identifier returns a ResourceNotFoundException.
@@ -2556,9 +2556,9 @@ class AsyncAppMonetizationClient:
 
     async def list_metrics(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         stage: Optional["capo_appmonetization.types.plan_stage.PlanStage"] = None,
         max_results: Optional[
@@ -2623,9 +2623,9 @@ class AsyncAppMonetizationClient:
 
     async def iter_list_metrics(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         stage: Optional["capo_appmonetization.types.plan_stage.PlanStage"] = None,
         max_results: Optional[
@@ -2636,12 +2636,12 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.list_metrics(
-                app_id=app_id,
-                scope=scope,
                 config_overrides=config_overrides,
+                app_id=app_id,
                 stage=stage,
                 max_results=max_results,
                 next_token=_token,
+                scope=scope,
             )
             _page = _resolve_path(_response, ("metrics",))
             for _item in _page or []:
@@ -2653,9 +2653,9 @@ class AsyncAppMonetizationClient:
 
     async def list_one_time_prices(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         stage: Optional["capo_appmonetization.types.plan_stage.PlanStage"] = None,
         max_results: Optional[int] = None,
@@ -2718,9 +2718,9 @@ class AsyncAppMonetizationClient:
 
     async def iter_list_one_time_prices(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         stage: Optional["capo_appmonetization.types.plan_stage.PlanStage"] = None,
         max_results: Optional[int] = None,
@@ -2729,12 +2729,12 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.list_one_time_prices(
-                app_id=app_id,
-                scope=scope,
                 config_overrides=config_overrides,
+                app_id=app_id,
                 stage=stage,
                 max_results=max_results,
                 next_token=_token,
+                scope=scope,
             )
             _page = _resolve_path(_response, ("one_time_prices",))
             for _item in _page or []:
@@ -2746,9 +2746,9 @@ class AsyncAppMonetizationClient:
 
     async def list_plans(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         stage: Optional["capo_appmonetization.types.plan_stage.PlanStage"] = None,
         max_results: Optional[
@@ -2813,9 +2813,9 @@ class AsyncAppMonetizationClient:
 
     async def iter_list_plans(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         stage: Optional["capo_appmonetization.types.plan_stage.PlanStage"] = None,
         max_results: Optional[
@@ -2826,12 +2826,12 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.list_plans(
-                app_id=app_id,
-                scope=scope,
                 config_overrides=config_overrides,
+                app_id=app_id,
                 stage=stage,
                 max_results=max_results,
                 next_token=_token,
+                scope=scope,
             )
             _page = _resolve_path(_response, ("plans",))
             for _item in _page or []:
@@ -2843,9 +2843,9 @@ class AsyncAppMonetizationClient:
 
     async def list_subscriptions(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         max_results: Optional[
             "capo_appmonetization.types.max_results.MaxResults"
@@ -2905,9 +2905,9 @@ class AsyncAppMonetizationClient:
 
     async def iter_list_subscriptions(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         max_results: Optional[
             "capo_appmonetization.types.max_results.MaxResults"
@@ -2917,11 +2917,11 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.list_subscriptions(
-                app_id=app_id,
-                scope=scope,
                 config_overrides=config_overrides,
+                app_id=app_id,
                 max_results=max_results,
                 next_token=_token,
+                scope=scope,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -2933,8 +2933,8 @@ class AsyncAppMonetizationClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_appmonetization.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_appmonetization.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """Lists the tags on an app, pricing plan, billing metric or one-time price.
@@ -2983,8 +2983,8 @@ class AsyncAppMonetizationClient:
 
     async def list_third_party_costs(
         self,
-        app_id: "capo_appmonetization.types.app_id.AppId",
         *,
+        app_id: "capo_appmonetization.types.app_id.AppId",
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         max_results: Optional[
             "capo_appmonetization.types.max_results.MaxResults"
@@ -3043,8 +3043,8 @@ class AsyncAppMonetizationClient:
 
     async def iter_list_third_party_costs(
         self,
-        app_id: "capo_appmonetization.types.app_id.AppId",
         *,
+        app_id: "capo_appmonetization.types.app_id.AppId",
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         max_results: Optional[
             "capo_appmonetization.types.max_results.MaxResults"
@@ -3054,8 +3054,8 @@ class AsyncAppMonetizationClient:
         _token = next_token
         while True:
             _response = await self.list_third_party_costs(
-                app_id=app_id,
                 config_overrides=config_overrides,
+                app_id=app_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3069,8 +3069,8 @@ class AsyncAppMonetizationClient:
 
     async def publish_draft(
         self,
-        app_id: "capo_appmonetization.types.app_id.AppId",
         *,
+        app_id: "capo_appmonetization.types.app_id.AppId",
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.publish_draft_response.PublishDraftResponse":
         """Publishes the app's current draft configuration to live in a single atomic operation. The published configuration includes all plans, metrics, capabilities, usage packs, add-ons, and free trials. A draft with more plans than the Published plans per app quota allows is refused with ServiceQuotaExceededException.
@@ -3122,13 +3122,13 @@ class AsyncAppMonetizationClient:
 
     async def put_aws_service_event(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         service: "capo_appmonetization.types.service_name.ServiceName",
         operation: "capo_appmonetization.types.operation_name.OperationName",
         timestamp: "capo_appmonetization.types.timestamp.Timestamp",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         client_token: Optional[
             "capo_appmonetization.types.client_token.ClientToken"
@@ -3209,11 +3209,11 @@ class AsyncAppMonetizationClient:
 
     async def put_custom_charges(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         charges: "capo_appmonetization.types.custom_charge_list.CustomChargeList",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.put_custom_charges_response.PutCustomChargesResponse":
         """Adds charges that you compute to the end user's next subscription invoice. The charges go to the billing period of the user's current subscription that contains the current time. You don't specify a period. Each charge has a `chargeId` that you choose. If you submit a `chargeId` again in the same billing period, the existing charge is replaced instead of added again. A `chargeId` belongs to the first billing period that accepts it, so use a value that is unique for this user across all billing periods, such as a UUID or your own invoice line ID. The request succeeds or fails as a whole: either every charge is accepted or none is. A successful response means that every charge was accepted. If you submit a `chargeId` after its billing period has ended, the request fails with a `ConflictException`. The charge is already recorded. Don't submit it again under a new `chargeId`, because that bills it twice. A billing period holds at most 100 `chargeId` values for each user. If a request would exceed 100, it fails with a `ServiceQuotaExceededException`. Submitting a `chargeId` that is already in the period doesn't count toward the limit.
@@ -3270,13 +3270,13 @@ class AsyncAppMonetizationClient:
 
     async def put_event(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         user_id: "capo_appmonetization.types.user_id.UserId",
         event_type: "capo_appmonetization.types.source_event_type.SourceEventType",
         quantity: "capo_appmonetization.types.quantity.Quantity",
         timestamp: "capo_appmonetization.types.timestamp.Timestamp",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         client_token: Optional[
             "capo_appmonetization.types.client_token.ClientToken"
@@ -3348,10 +3348,10 @@ class AsyncAppMonetizationClient:
 
     async def put_third_party_cost(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         label: "capo_appmonetization.types.third_party_cost_label.ThirdPartyCostLabel",
         amount: "capo_appmonetization.types.cost_value.CostValue",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         cost_id: Optional[
             "capo_appmonetization.types.third_party_cost_id.ThirdPartyCostId"
@@ -3446,9 +3446,9 @@ class AsyncAppMonetizationClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_appmonetization.types.taggable_resource_arn.TaggableResourceArn",
         tags: "capo_appmonetization.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.tag_resource_response.TagResourceResponse":
         """Adds or overwrites tags on an app, pricing plan, billing metric or one-time price.
@@ -3500,9 +3500,9 @@ class AsyncAppMonetizationClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_appmonetization.types.taggable_resource_arn.TaggableResourceArn",
         tag_keys: "capo_appmonetization.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.untag_resource_response.UntagResourceResponse":
         """Removes tags from an app, pricing plan, billing metric or one-time price.
@@ -3554,8 +3554,8 @@ class AsyncAppMonetizationClient:
 
     async def update_app(
         self,
-        app_id: "capo_appmonetization.types.app_id.AppId",
         *,
+        app_id: "capo_appmonetization.types.app_id.AppId",
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         name: Optional["capo_appmonetization.types.app_name.AppName"] = None,
         description: Optional[
@@ -3631,9 +3631,9 @@ class AsyncAppMonetizationClient:
 
     async def update_app_payment_registration(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         scope: "capo_appmonetization.types.request_scope.RequestScope",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         payment_registration_id: Optional[
             "capo_appmonetization.types.payment_registration_id.PaymentRegistrationId"
@@ -3762,9 +3762,9 @@ class AsyncAppMonetizationClient:
 
     async def update_metric(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         metric_id: "capo_appmonetization.types.metric_id.MetricId",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         name: Optional[
             "capo_appmonetization.types.metric_display_name.MetricDisplayName"
@@ -3847,10 +3847,10 @@ class AsyncAppMonetizationClient:
 
     async def update_one_time_price(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         one_time_price_id: "capo_appmonetization.types.one_time_price_id.OneTimePriceId",
         definition: "capo_appmonetization.types.one_time_price_definition.OneTimePriceDefinition",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
         client_token: Optional[
             "capo_appmonetization.types.client_token.ClientToken"
@@ -3915,10 +3915,10 @@ class AsyncAppMonetizationClient:
 
     async def update_plan(
         self,
+        *,
         app_id: "capo_appmonetization.types.app_id.AppId",
         plan_id: "capo_appmonetization.types.plan_id.PlanId",
         definition: "capo_appmonetization.types.plan_definition.PlanDefinition",
-        *,
         config_overrides: Optional[AsyncAppMonetizationClientConfig] = None,
     ) -> "capo_appmonetization.types.update_plan_response.UpdatePlanResponse":
         """Updates an existing plan. Only a draft plan, one that has never been published, can be modified. After a plan is published, all of its fields are frozen and any update is rejected with a ConflictException. To change the terms of a published plan, archive it and create a new plan.

@@ -255,8 +255,8 @@ class MTurkClient:
 
     def accept_qualification_request(
         self,
-        qualification_request_id: "capo_mturk.types.string.String",
         *,
+        qualification_request_id: "capo_mturk.types.string.String",
         config_overrides: Optional[MTurkClientConfig] = None,
         integer_value: Optional["capo_mturk.types.integer.Integer"] = None,
     ) -> "capo_mturk.types.accept_qualification_request_response.AcceptQualificationRequestResponse":
@@ -305,8 +305,8 @@ class MTurkClient:
 
     def approve_assignment(
         self,
-        assignment_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        assignment_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
         requester_feedback: Optional["capo_mturk.types.string.String"] = None,
         override_rejection: Optional["capo_mturk.types.boolean.Boolean"] = None,
@@ -359,9 +359,9 @@ class MTurkClient:
 
     def associate_qualification_with_worker(
         self,
+        *,
         qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         worker_id: "capo_mturk.types.customer_id.CustomerId",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
         integer_value: Optional["capo_mturk.types.integer.Integer"] = None,
         send_notification: Optional["capo_mturk.types.boolean.Boolean"] = None,
@@ -416,9 +416,9 @@ class MTurkClient:
 
     def create_additional_assignments_for_hit(
         self,
+        *,
         hit_id: "capo_mturk.types.entity_id.EntityId",
         number_of_additional_assignments: "capo_mturk.types.integer.Integer",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
         unique_request_token: Optional[
             "capo_mturk.types.idempotency_token.IdempotencyToken"
@@ -471,12 +471,12 @@ class MTurkClient:
 
     def create_hit(
         self,
+        *,
         lifetime_in_seconds: "capo_mturk.types.long.Long",
         assignment_duration_in_seconds: "capo_mturk.types.long.Long",
         reward: "capo_mturk.types.currency_amount.CurrencyAmount",
         title: "capo_mturk.types.string.String",
         description: "capo_mturk.types.string.String",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
         max_assignments: Optional["capo_mturk.types.integer.Integer"] = None,
         auto_approval_delay_in_seconds: Optional["capo_mturk.types.long.Long"] = None,
@@ -583,11 +583,11 @@ class MTurkClient:
 
     def create_hit_type(
         self,
+        *,
         assignment_duration_in_seconds: "capo_mturk.types.long.Long",
         reward: "capo_mturk.types.currency_amount.CurrencyAmount",
         title: "capo_mturk.types.string.String",
         description: "capo_mturk.types.string.String",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
         auto_approval_delay_in_seconds: Optional["capo_mturk.types.long.Long"] = None,
         keywords: Optional["capo_mturk.types.string.String"] = None,
@@ -652,9 +652,9 @@ class MTurkClient:
 
     def create_hit_with_hit_type(
         self,
+        *,
         hit_type_id: "capo_mturk.types.entity_id.EntityId",
         lifetime_in_seconds: "capo_mturk.types.long.Long",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
         max_assignments: Optional["capo_mturk.types.integer.Integer"] = None,
         question: Optional["capo_mturk.types.string.String"] = None,
@@ -741,10 +741,10 @@ class MTurkClient:
 
     def create_qualification_type(
         self,
+        *,
         name: "capo_mturk.types.string.String",
         description: "capo_mturk.types.string.String",
         qualification_type_status: "capo_mturk.types.qualification_type_status.QualificationTypeStatus",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
         keywords: Optional["capo_mturk.types.string.String"] = None,
         retry_delay_in_seconds: Optional["capo_mturk.types.long.Long"] = None,
@@ -821,9 +821,9 @@ class MTurkClient:
 
     def create_worker_block(
         self,
+        *,
         worker_id: "capo_mturk.types.customer_id.CustomerId",
         reason: "capo_mturk.types.string.String",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> "capo_mturk.types.create_worker_block_response.CreateWorkerBlockResponse":
         """<p>The <code>CreateWorkerBlock</code> operation allows you to prevent a Worker from working on your HITs. For example, you can block a Worker who is producing poor quality work. You can block up to 100,000 Workers.</p>
@@ -870,8 +870,8 @@ class MTurkClient:
 
     def delete_hit(
         self,
-        hit_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        hit_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> "capo_mturk.types.delete_hit_response.DeleteHITResponse":
         """<p> The <code>DeleteHIT</code> operation is used to delete HIT that is no longer needed. Only the Requester who created the HIT can delete it. </p> <p> You can only dispose of HITs that are in the <code>Reviewable</code> state, with all of their submitted assignments already either approved or rejected. If you call the DeleteHIT operation on a HIT that is not in the <code>Reviewable</code> state (for example, that has not expired, or still has active assignments), or on a HIT that is Reviewable but without all of its submitted assignments already approved or rejected, the service will return an error. </p> <note> <ul> <li> <p> HITs are automatically disposed of after 120 days. </p> </li> <li> <p> After you dispose of a HIT, you can no longer approve the HIT's rejected assignments. </p> </li> <li> <p> Disposed HITs are not returned in results for the ListHITs operation. </p> </li> <li> <p> Disposing HITs can improve the performance of operations such as ListReviewableHITs and ListHITs. </p> </li> </ul> </note>
@@ -916,8 +916,8 @@ class MTurkClient:
 
     def delete_qualification_type(
         self,
-        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> "capo_mturk.types.delete_qualification_type_response.DeleteQualificationTypeResponse":
         """<p> The <code>DeleteQualificationType</code> deletes a Qualification type and deletes any HIT types that are associated with the Qualification type. </p> <p>This operation does not revoke Qualifications already assigned to Workers because the Qualifications might be needed for active HITs. If there are any pending requests for the Qualification type, Amazon Mechanical Turk rejects those requests. After you delete a Qualification type, you can no longer use it to create HITs or HIT types.</p> <note> <p>DeleteQualificationType must wait for all the HITs that use the deleted Qualification type to be deleted before completing. It may take up to 48 hours before DeleteQualificationType completes and the unique name of the Qualification type is available for reuse with CreateQualificationType.</p> </note>
@@ -962,8 +962,8 @@ class MTurkClient:
 
     def delete_worker_block(
         self,
-        worker_id: "capo_mturk.types.customer_id.CustomerId",
         *,
+        worker_id: "capo_mturk.types.customer_id.CustomerId",
         config_overrides: Optional[MTurkClientConfig] = None,
         reason: Optional["capo_mturk.types.string.String"] = None,
     ) -> "capo_mturk.types.delete_worker_block_response.DeleteWorkerBlockResponse":
@@ -1012,9 +1012,9 @@ class MTurkClient:
 
     def disassociate_qualification_from_worker(
         self,
+        *,
         worker_id: "capo_mturk.types.customer_id.CustomerId",
         qualification_type_id: "capo_mturk.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
         reason: Optional["capo_mturk.types.string.String"] = None,
     ) -> "capo_mturk.types.disassociate_qualification_from_worker_response.DisassociateQualificationFromWorkerResponse":
@@ -1103,8 +1103,8 @@ class MTurkClient:
 
     def get_assignment(
         self,
-        assignment_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        assignment_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> "capo_mturk.types.get_assignment_response.GetAssignmentResponse":
         """<p> The <code>GetAssignment</code> operation retrieves the details of the specified Assignment. </p>
@@ -1149,9 +1149,9 @@ class MTurkClient:
 
     def get_file_upload_url(
         self,
+        *,
         assignment_id: "capo_mturk.types.entity_id.EntityId",
         question_identifier: "capo_mturk.types.string.String",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> "capo_mturk.types.get_file_upload_url_response.GetFileUploadURLResponse":
         """<p> The <code>GetFileUploadURL</code> operation generates and returns a temporary URL. You use the temporary URL to retrieve a file uploaded by a Worker as an answer to a FileUploadAnswer question for a HIT. The temporary URL is generated the instant the GetFileUploadURL operation is called, and is valid for 60 seconds. You can get a temporary file upload URL any time until the HIT is disposed. After the HIT is disposed, any uploaded files are deleted, and cannot be retrieved. Pending Deprecation on December 12, 2017. The Answer Specification structure will no longer support the <code>FileUploadAnswer</code> element to be used for the QuestionForm data structure. Instead, we recommend that Requesters who want to create HITs asking Workers to upload files to use Amazon S3. </p>
@@ -1198,8 +1198,8 @@ class MTurkClient:
 
     def get_hit(
         self,
-        hit_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        hit_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> "capo_mturk.types.get_hit_response.GetHITResponse":
         """<p> The <code>GetHIT</code> operation retrieves the details of the specified HIT. </p>
@@ -1240,9 +1240,9 @@ class MTurkClient:
 
     def get_qualification_score(
         self,
+        *,
         qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         worker_id: "capo_mturk.types.customer_id.CustomerId",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> "capo_mturk.types.get_qualification_score_response.GetQualificationScoreResponse":
         """<p> The <code>GetQualificationScore</code> operation returns the value of a Worker's Qualification for a given Qualification type. </p> <p> To get a Worker's Qualification, you must know the Worker's ID. The Worker's ID is included in the assignment data returned by the <code>ListAssignmentsForHIT</code> operation. </p> <p>Only the owner of a Qualification type can query the value of a Worker's Qualification of that type.</p>
@@ -1289,8 +1289,8 @@ class MTurkClient:
 
     def get_qualification_type(
         self,
-        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> (
         "capo_mturk.types.get_qualification_type_response.GetQualificationTypeResponse"
@@ -1337,8 +1337,8 @@ class MTurkClient:
 
     def list_assignments_for_hit(
         self,
-        hit_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        hit_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
         next_token: Optional[
             "capo_mturk.types.pagination_token.PaginationToken"
@@ -1398,8 +1398,8 @@ class MTurkClient:
 
     def iter_list_assignments_for_hit(
         self,
-        hit_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        hit_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
         next_token: Optional[
             "capo_mturk.types.pagination_token.PaginationToken"
@@ -1412,8 +1412,8 @@ class MTurkClient:
         _token = next_token
         while True:
             _response = self.list_assignments_for_hit(
-                hit_id=hit_id,
                 config_overrides=config_overrides,
+                hit_id=hit_id,
                 next_token=_token,
                 max_results=max_results,
                 assignment_statuses=assignment_statuses,
@@ -1582,8 +1582,8 @@ class MTurkClient:
 
     def list_hi_ts_for_qualification_type(
         self,
-        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
         next_token: Optional[
             "capo_mturk.types.pagination_token.PaginationToken"
@@ -1638,8 +1638,8 @@ class MTurkClient:
 
     def iter_list_hi_ts_for_qualification_type(
         self,
-        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
         next_token: Optional[
             "capo_mturk.types.pagination_token.PaginationToken"
@@ -1649,8 +1649,8 @@ class MTurkClient:
         _token = next_token
         while True:
             _response = self.list_hi_ts_for_qualification_type(
-                qualification_type_id=qualification_type_id,
                 config_overrides=config_overrides,
+                qualification_type_id=qualification_type_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1741,8 +1741,8 @@ class MTurkClient:
 
     def list_qualification_types(
         self,
-        must_be_requestable: "capo_mturk.types.boolean.Boolean",
         *,
+        must_be_requestable: "capo_mturk.types.boolean.Boolean",
         config_overrides: Optional[MTurkClientConfig] = None,
         query: Optional["capo_mturk.types.string.String"] = None,
         must_be_owned_by_caller: Optional["capo_mturk.types.boolean.Boolean"] = None,
@@ -1804,8 +1804,8 @@ class MTurkClient:
 
     def iter_list_qualification_types(
         self,
-        must_be_requestable: "capo_mturk.types.boolean.Boolean",
         *,
+        must_be_requestable: "capo_mturk.types.boolean.Boolean",
         config_overrides: Optional[MTurkClientConfig] = None,
         query: Optional["capo_mturk.types.string.String"] = None,
         must_be_owned_by_caller: Optional["capo_mturk.types.boolean.Boolean"] = None,
@@ -1817,9 +1817,9 @@ class MTurkClient:
         _token = next_token
         while True:
             _response = self.list_qualification_types(
-                must_be_requestable=must_be_requestable,
                 config_overrides=config_overrides,
                 query=query,
+                must_be_requestable=must_be_requestable,
                 must_be_owned_by_caller=must_be_owned_by_caller,
                 next_token=_token,
                 max_results=max_results,
@@ -1922,8 +1922,8 @@ class MTurkClient:
 
     def list_review_policy_results_for_hit(
         self,
-        hit_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        hit_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
         policy_levels: Optional[
             "capo_mturk.types.review_policy_level_list.ReviewPolicyLevelList"
@@ -1992,8 +1992,8 @@ class MTurkClient:
 
     def iter_list_review_policy_results_for_hit(
         self,
-        hit_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        hit_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
         policy_levels: Optional[
             "capo_mturk.types.review_policy_level_list.ReviewPolicyLevelList"
@@ -2008,8 +2008,8 @@ class MTurkClient:
         _token = next_token
         while True:
             _response = self.list_review_policy_results_for_hit(
-                hit_id=hit_id,
                 config_overrides=config_overrides,
+                hit_id=hit_id,
                 policy_levels=policy_levels,
                 retrieve_actions=retrieve_actions,
                 retrieve_results=retrieve_results,
@@ -2097,8 +2097,8 @@ class MTurkClient:
 
     def list_workers_with_qualification_type(
         self,
-        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
         status: Optional[
             "capo_mturk.types.qualification_status.QualificationStatus"
@@ -2159,8 +2159,8 @@ class MTurkClient:
 
     def iter_list_workers_with_qualification_type(
         self,
-        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
         status: Optional[
             "capo_mturk.types.qualification_status.QualificationStatus"
@@ -2173,8 +2173,8 @@ class MTurkClient:
         _token = next_token
         while True:
             _response = self.list_workers_with_qualification_type(
-                qualification_type_id=qualification_type_id,
                 config_overrides=config_overrides,
+                qualification_type_id=qualification_type_id,
                 status=status,
                 next_token=_token,
                 max_results=max_results,
@@ -2187,10 +2187,10 @@ class MTurkClient:
 
     def notify_workers(
         self,
+        *,
         subject: "capo_mturk.types.string.String",
         message_text: "capo_mturk.types.string.String",
         worker_ids: "capo_mturk.types.customer_id_list.CustomerIdList",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> "capo_mturk.types.notify_workers_response.NotifyWorkersResponse":
         """<p> The <code>NotifyWorkers</code> operation sends an email to one or more Workers that you specify with the Worker ID. You can specify up to 100 Worker IDs to send the same message with a single call to the NotifyWorkers operation. The NotifyWorkers operation will send a notification email to a Worker only if you have previously approved or rejected work from the Worker. </p>
@@ -2239,9 +2239,9 @@ class MTurkClient:
 
     def reject_assignment(
         self,
+        *,
         assignment_id: "capo_mturk.types.entity_id.EntityId",
         requester_feedback: "capo_mturk.types.string.String",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> "capo_mturk.types.reject_assignment_response.RejectAssignmentResponse":
         """<p> The <code>RejectAssignment</code> operation rejects the results of a completed assignment. </p> <p> You can include an optional feedback message with the rejection, which the Worker can see in the Status section of the web site. When you include a feedback message with the rejection, it helps the Worker understand why the assignment was rejected, and can improve the quality of the results the Worker submits in the future. </p> <p> Only the Requester who created the HIT can reject an assignment for the HIT. </p>
@@ -2288,8 +2288,8 @@ class MTurkClient:
 
     def reject_qualification_request(
         self,
-        qualification_request_id: "capo_mturk.types.string.String",
         *,
+        qualification_request_id: "capo_mturk.types.string.String",
         config_overrides: Optional[MTurkClientConfig] = None,
         reason: Optional["capo_mturk.types.string.String"] = None,
     ) -> "capo_mturk.types.reject_qualification_request_response.RejectQualificationRequestResponse":
@@ -2338,11 +2338,11 @@ class MTurkClient:
 
     def send_bonus(
         self,
+        *,
         worker_id: "capo_mturk.types.customer_id.CustomerId",
         bonus_amount: "capo_mturk.types.currency_amount.CurrencyAmount",
         assignment_id: "capo_mturk.types.entity_id.EntityId",
         reason: "capo_mturk.types.string.String",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
         unique_request_token: Optional[
             "capo_mturk.types.idempotency_token.IdempotencyToken"
@@ -2399,9 +2399,9 @@ class MTurkClient:
 
     def send_test_event_notification(
         self,
+        *,
         notification: "capo_mturk.types.notification_specification.NotificationSpecification",
         test_event_type: "capo_mturk.types.event_type.EventType",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> "capo_mturk.types.send_test_event_notification_response.SendTestEventNotificationResponse":
         """<p> The <code>SendTestEventNotification</code> operation causes Amazon Mechanical Turk to send a notification message as if a HIT event occurred, according to the provided notification specification. This allows you to test notifications without setting up notifications for a real HIT type and trying to trigger them using the website. When you call this operation, the service attempts to send the test notification immediately. </p>
@@ -2448,9 +2448,9 @@ class MTurkClient:
 
     def update_expiration_for_hit(
         self,
+        *,
         hit_id: "capo_mturk.types.entity_id.EntityId",
         expire_at: "capo_mturk.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> "capo_mturk.types.update_expiration_for_hit_response.UpdateExpirationForHITResponse":
         """<p> The <code>UpdateExpirationForHIT</code> operation allows you update the expiration time of a HIT. If you update it to a time in the past, the HIT will be immediately expired. </p>
@@ -2497,8 +2497,8 @@ class MTurkClient:
 
     def update_hit_review_status(
         self,
-        hit_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        hit_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
         revert: Optional["capo_mturk.types.boolean.Boolean"] = None,
     ) -> "capo_mturk.types.update_hit_review_status_response.UpdateHITReviewStatusResponse":
@@ -2547,9 +2547,9 @@ class MTurkClient:
 
     def update_hit_type_of_hit(
         self,
+        *,
         hit_id: "capo_mturk.types.entity_id.EntityId",
         hit_type_id: "capo_mturk.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[MTurkClientConfig] = None,
     ) -> "capo_mturk.types.update_hit_type_of_hit_response.UpdateHITTypeOfHITResponse":
         """<p> The <code>UpdateHITTypeOfHIT</code> operation allows you to change the HITType properties of a HIT. This operation disassociates the HIT from its old HITType properties and associates it with the new HITType properties. The HIT takes on the properties of the new HITType in place of the old ones. </p>
@@ -2596,8 +2596,8 @@ class MTurkClient:
 
     def update_notification_settings(
         self,
-        hit_type_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        hit_type_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
         notification: Optional[
             "capo_mturk.types.notification_specification.NotificationSpecification"
@@ -2652,8 +2652,8 @@ class MTurkClient:
 
     def update_qualification_type(
         self,
-        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         *,
+        qualification_type_id: "capo_mturk.types.entity_id.EntityId",
         config_overrides: Optional[MTurkClientConfig] = None,
         description: Optional["capo_mturk.types.string.String"] = None,
         qualification_type_status: Optional[

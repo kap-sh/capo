@@ -183,8 +183,8 @@ class AsyncIoTSecureTunnelingClient:
 
     async def close_tunnel(
         self,
-        tunnel_id: "capo_iotsecuretunneling.types.tunnel_id.TunnelId",
         *,
+        tunnel_id: "capo_iotsecuretunneling.types.tunnel_id.TunnelId",
         config_overrides: Optional[AsyncIoTSecureTunnelingClientConfig] = None,
         delete: Optional["capo_iotsecuretunneling.types.delete_flag.DeleteFlag"] = None,
     ) -> "capo_iotsecuretunneling.types.close_tunnel_response.CloseTunnelResponse":
@@ -233,8 +233,8 @@ class AsyncIoTSecureTunnelingClient:
 
     async def describe_tunnel(
         self,
-        tunnel_id: "capo_iotsecuretunneling.types.tunnel_id.TunnelId",
         *,
+        tunnel_id: "capo_iotsecuretunneling.types.tunnel_id.TunnelId",
         config_overrides: Optional[AsyncIoTSecureTunnelingClientConfig] = None,
     ) -> (
         "capo_iotsecuretunneling.types.describe_tunnel_response.DescribeTunnelResponse"
@@ -281,8 +281,8 @@ class AsyncIoTSecureTunnelingClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_iotsecuretunneling.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_iotsecuretunneling.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncIoTSecureTunnelingClientConfig] = None,
     ) -> "capo_iotsecuretunneling.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for the specified resource.</p>
@@ -488,9 +488,9 @@ class AsyncIoTSecureTunnelingClient:
 
     async def rotate_tunnel_access_token(
         self,
+        *,
         tunnel_id: "capo_iotsecuretunneling.types.tunnel_id.TunnelId",
         client_mode: "capo_iotsecuretunneling.types.client_mode.ClientMode",
-        *,
         config_overrides: Optional[AsyncIoTSecureTunnelingClientConfig] = None,
         destination_config: Optional[
             "capo_iotsecuretunneling.types.destination_config.DestinationConfig"
@@ -552,9 +552,9 @@ class AsyncIoTSecureTunnelingClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_iotsecuretunneling.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_iotsecuretunneling.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncIoTSecureTunnelingClientConfig] = None,
     ) -> "capo_iotsecuretunneling.types.tag_resource_response.TagResourceResponse":
         """<p>A resource tag.</p>
@@ -601,9 +601,9 @@ class AsyncIoTSecureTunnelingClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_iotsecuretunneling.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_iotsecuretunneling.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncIoTSecureTunnelingClientConfig] = None,
     ) -> "capo_iotsecuretunneling.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag from a resource.</p>

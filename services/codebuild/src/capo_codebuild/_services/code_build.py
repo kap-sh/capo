@@ -356,8 +356,8 @@ class CodeBuildClient:
 
     def batch_delete_builds(
         self,
-        ids: "capo_codebuild.types.build_ids.BuildIds",
         *,
+        ids: "capo_codebuild.types.build_ids.BuildIds",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.batch_delete_builds_output.BatchDeleteBuildsOutput":
         """<p>Deletes one or more builds.</p>
@@ -412,8 +412,8 @@ class CodeBuildClient:
 
     def batch_get_build_batches(
         self,
-        ids: "capo_codebuild.types.build_batch_ids.BuildBatchIds",
         *,
+        ids: "capo_codebuild.types.build_batch_ids.BuildBatchIds",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> (
         "capo_codebuild.types.batch_get_build_batches_output.BatchGetBuildBatchesOutput"
@@ -470,8 +470,8 @@ class CodeBuildClient:
 
     def batch_get_builds(
         self,
-        ids: "capo_codebuild.types.build_ids.BuildIds",
         *,
+        ids: "capo_codebuild.types.build_ids.BuildIds",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.batch_get_builds_output.BatchGetBuildsOutput":
         """<p>Gets information about one or more builds.</p>
@@ -526,9 +526,9 @@ class CodeBuildClient:
 
     def batch_get_command_executions(
         self,
+        *,
         sandbox_id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         command_execution_ids: "capo_codebuild.types.command_execution_ids.CommandExecutionIds",
-        *,
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.batch_get_command_executions_output.BatchGetCommandExecutionsOutput":
         """<p>Gets information about the command executions.</p>
@@ -595,8 +595,8 @@ class CodeBuildClient:
 
     def batch_get_fleets(
         self,
-        names: "capo_codebuild.types.fleet_names.FleetNames",
         *,
+        names: "capo_codebuild.types.fleet_names.FleetNames",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.batch_get_fleets_output.BatchGetFleetsOutput":
         """<p>Gets information about one or more compute fleets.</p>
@@ -651,8 +651,8 @@ class CodeBuildClient:
 
     def batch_get_projects(
         self,
-        names: "capo_codebuild.types.project_names.ProjectNames",
         *,
+        names: "capo_codebuild.types.project_names.ProjectNames",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.batch_get_projects_output.BatchGetProjectsOutput":
         """<p>Gets information about one or more build projects.</p>
@@ -707,8 +707,8 @@ class CodeBuildClient:
 
     def batch_get_report_groups(
         self,
-        report_group_arns: "capo_codebuild.types.report_group_arns.ReportGroupArns",
         *,
+        report_group_arns: "capo_codebuild.types.report_group_arns.ReportGroupArns",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> (
         "capo_codebuild.types.batch_get_report_groups_output.BatchGetReportGroupsOutput"
@@ -765,8 +765,8 @@ class CodeBuildClient:
 
     def batch_get_reports(
         self,
-        report_arns: "capo_codebuild.types.report_arns.ReportArns",
         *,
+        report_arns: "capo_codebuild.types.report_arns.ReportArns",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.batch_get_reports_output.BatchGetReportsOutput":
         """<p> Returns an array of reports. </p>
@@ -821,8 +821,8 @@ class CodeBuildClient:
 
     def batch_get_sandboxes(
         self,
-        ids: "capo_codebuild.types.sandbox_ids.SandboxIds",
         *,
+        ids: "capo_codebuild.types.sandbox_ids.SandboxIds",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.batch_get_sandboxes_output.BatchGetSandboxesOutput":
         """<p>Gets information about the sandbox status.</p>
@@ -877,11 +877,11 @@ class CodeBuildClient:
 
     def create_fleet(
         self,
+        *,
         name: "capo_codebuild.types.fleet_name.FleetName",
         base_capacity: "capo_codebuild.types.fleet_capacity.FleetCapacity",
         environment_type: "capo_codebuild.types.environment_type.EnvironmentType",
         compute_type: "capo_codebuild.types.compute_type.ComputeType",
-        *,
         config_overrides: Optional[CodeBuildClientConfig] = None,
         compute_configuration: Optional[
             "capo_codebuild.types.compute_configuration.ComputeConfiguration"
@@ -987,12 +987,12 @@ class CodeBuildClient:
 
     def create_project(
         self,
+        *,
         name: "capo_codebuild.types.project_name.ProjectName",
         source: "capo_codebuild.types.project_source.ProjectSource",
         artifacts: "capo_codebuild.types.project_artifacts.ProjectArtifacts",
         environment: "capo_codebuild.types.project_environment.ProjectEnvironment",
         service_role: "capo_codebuild.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[CodeBuildClientConfig] = None,
         description: Optional[
             "capo_codebuild.types.project_description.ProjectDescription"
@@ -1149,10 +1149,10 @@ class CodeBuildClient:
 
     def create_report_group(
         self,
+        *,
         name: "capo_codebuild.types.report_group_name.ReportGroupName",
         type: "capo_codebuild.types.report_type.ReportType",
         export_config: "capo_codebuild.types.report_export_config.ReportExportConfig",
-        *,
         config_overrides: Optional[CodeBuildClientConfig] = None,
         tags: Optional["capo_codebuild.types.tag_list.TagList"] = None,
     ) -> "capo_codebuild.types.create_report_group_output.CreateReportGroupOutput":
@@ -1217,8 +1217,8 @@ class CodeBuildClient:
 
     def create_webhook(
         self,
-        project_name: "capo_codebuild.types.project_name.ProjectName",
         *,
+        project_name: "capo_codebuild.types.project_name.ProjectName",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         branch_filter: Optional["capo_codebuild.types.string.String"] = None,
         filter_groups: Optional[
@@ -1310,8 +1310,8 @@ class CodeBuildClient:
 
     def delete_build_batch(
         self,
-        id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.delete_build_batch_output.DeleteBuildBatchOutput":
         """<p>Deletes a batch build.</p>
@@ -1366,8 +1366,8 @@ class CodeBuildClient:
 
     def delete_fleet(
         self,
-        arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.delete_fleet_output.DeleteFleetOutput":
         """<p>Deletes a compute fleet. When you delete a compute fleet, its builds are not deleted.</p>
@@ -1420,8 +1420,8 @@ class CodeBuildClient:
 
     def delete_project(
         self,
-        name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.delete_project_output.DeleteProjectOutput":
         """<p> Deletes a build project. When you delete a project, its builds are not deleted. </p>
@@ -1476,8 +1476,8 @@ class CodeBuildClient:
 
     def delete_report(
         self,
-        arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.delete_report_output.DeleteReportOutput":
         """<p> Deletes a report. </p>
@@ -1532,8 +1532,8 @@ class CodeBuildClient:
 
     def delete_report_group(
         self,
-        arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         delete_reports: Optional["capo_codebuild.types.boolean.Boolean"] = None,
     ) -> "capo_codebuild.types.delete_report_group_output.DeleteReportGroupOutput":
@@ -1592,8 +1592,8 @@ class CodeBuildClient:
 
     def delete_resource_policy(
         self,
-        resource_arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        resource_arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> (
         "capo_codebuild.types.delete_resource_policy_output.DeleteResourcePolicyOutput"
@@ -1650,8 +1650,8 @@ class CodeBuildClient:
 
     def delete_source_credentials(
         self,
-        arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.delete_source_credentials_output.DeleteSourceCredentialsOutput":
         """<p> Deletes a set of GitHub, GitHub Enterprise, or Bitbucket source credentials. </p>
@@ -1707,8 +1707,8 @@ class CodeBuildClient:
 
     def delete_webhook(
         self,
-        project_name: "capo_codebuild.types.project_name.ProjectName",
         *,
+        project_name: "capo_codebuild.types.project_name.ProjectName",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.delete_webhook_output.DeleteWebhookOutput":
         """<p>For an existing CodeBuild build project that has its source code stored in a GitHub or Bitbucket repository, stops CodeBuild from rebuilding the source code every time a code change is pushed to the repository.</p>
@@ -1765,8 +1765,8 @@ class CodeBuildClient:
 
     def describe_code_coverages(
         self,
-        report_arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        report_arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         next_token: Optional["capo_codebuild.types.string.String"] = None,
         max_results: Optional["capo_codebuild.types.page_size.PageSize"] = None,
@@ -1853,8 +1853,8 @@ class CodeBuildClient:
 
     def iter_describe_code_coverages(
         self,
-        report_arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        report_arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         next_token: Optional["capo_codebuild.types.string.String"] = None,
         max_results: Optional["capo_codebuild.types.page_size.PageSize"] = None,
@@ -1874,8 +1874,8 @@ class CodeBuildClient:
         _token = next_token
         while True:
             _response = self.describe_code_coverages(
-                report_arn=report_arn,
                 config_overrides=config_overrides,
+                report_arn=report_arn,
                 next_token=_token,
                 max_results=max_results,
                 sort_order=sort_order,
@@ -1893,8 +1893,8 @@ class CodeBuildClient:
 
     def describe_test_cases(
         self,
-        report_arn: "capo_codebuild.types.string.String",
         *,
+        report_arn: "capo_codebuild.types.string.String",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         next_token: Optional["capo_codebuild.types.string.String"] = None,
         max_results: Optional["capo_codebuild.types.page_size.PageSize"] = None,
@@ -1962,8 +1962,8 @@ class CodeBuildClient:
 
     def iter_describe_test_cases(
         self,
-        report_arn: "capo_codebuild.types.string.String",
         *,
+        report_arn: "capo_codebuild.types.string.String",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         next_token: Optional["capo_codebuild.types.string.String"] = None,
         max_results: Optional["capo_codebuild.types.page_size.PageSize"] = None,
@@ -1972,8 +1972,8 @@ class CodeBuildClient:
         _token = next_token
         while True:
             _response = self.describe_test_cases(
-                report_arn=report_arn,
                 config_overrides=config_overrides,
+                report_arn=report_arn,
                 next_token=_token,
                 max_results=max_results,
                 filter=filter,
@@ -1988,9 +1988,9 @@ class CodeBuildClient:
 
     def get_report_group_trend(
         self,
+        *,
         report_group_arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         trend_field: "capo_codebuild.types.report_group_trend_field_type.ReportGroupTrendFieldType",
-        *,
         config_overrides: Optional[CodeBuildClientConfig] = None,
         num_of_reports: Optional["capo_codebuild.types.page_size.PageSize"] = None,
     ) -> "capo_codebuild.types.get_report_group_trend_output.GetReportGroupTrendOutput":
@@ -2052,8 +2052,8 @@ class CodeBuildClient:
 
     def get_resource_policy(
         self,
-        resource_arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        resource_arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.get_resource_policy_output.GetResourcePolicyOutput":
         """<p> Gets a resource policy that is identified by its resource ARN. </p>
@@ -2109,10 +2109,10 @@ class CodeBuildClient:
 
     def import_source_credentials(
         self,
+        *,
         token: "capo_codebuild.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         server_type: "capo_codebuild.types.server_type.ServerType",
         auth_type: "capo_codebuild.types.auth_type.AuthType",
-        *,
         config_overrides: Optional[CodeBuildClientConfig] = None,
         username: Optional[
             "capo_codebuild.types.non_empty_string.NonEmptyString"
@@ -2197,8 +2197,8 @@ class CodeBuildClient:
 
     def invalidate_project_cache(
         self,
-        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.invalidate_project_cache_output.InvalidateProjectCacheOutput":
         """<p>Resets the cache for a project.</p>
@@ -2555,8 +2555,8 @@ class CodeBuildClient:
 
     def list_builds_for_project(
         self,
-        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         sort_order: Optional[
             "capo_codebuild.types.sort_order_type.SortOrderType"
@@ -2624,8 +2624,8 @@ class CodeBuildClient:
 
     def iter_list_builds_for_project(
         self,
-        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         sort_order: Optional[
             "capo_codebuild.types.sort_order_type.SortOrderType"
@@ -2635,8 +2635,8 @@ class CodeBuildClient:
         _token = next_token
         while True:
             _response = self.list_builds_for_project(
-                project_name=project_name,
                 config_overrides=config_overrides,
+                project_name=project_name,
                 sort_order=sort_order,
                 next_token=_token,
             )
@@ -2650,8 +2650,8 @@ class CodeBuildClient:
 
     def list_command_executions_for_sandbox(
         self,
-        sandbox_id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        sandbox_id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         max_results: Optional["capo_codebuild.types.page_size.PageSize"] = None,
         sort_order: Optional[
@@ -2746,8 +2746,8 @@ class CodeBuildClient:
 
     def iter_list_command_executions_for_sandbox(
         self,
-        sandbox_id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        sandbox_id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         max_results: Optional["capo_codebuild.types.page_size.PageSize"] = None,
         sort_order: Optional[
@@ -2760,8 +2760,8 @@ class CodeBuildClient:
         _token = next_token
         while True:
             _response = self.list_command_executions_for_sandbox(
-                sandbox_id=sandbox_id,
                 config_overrides=config_overrides,
+                sandbox_id=sandbox_id,
                 max_results=max_results,
                 sort_order=sort_order,
                 next_token=_token,
@@ -3234,8 +3234,8 @@ class CodeBuildClient:
 
     def list_reports_for_report_group(
         self,
-        report_group_arn: "capo_codebuild.types.string.String",
         *,
+        report_group_arn: "capo_codebuild.types.string.String",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         next_token: Optional["capo_codebuild.types.string.String"] = None,
         sort_order: Optional[
@@ -3309,8 +3309,8 @@ class CodeBuildClient:
 
     def iter_list_reports_for_report_group(
         self,
-        report_group_arn: "capo_codebuild.types.string.String",
         *,
+        report_group_arn: "capo_codebuild.types.string.String",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         next_token: Optional["capo_codebuild.types.string.String"] = None,
         sort_order: Optional[
@@ -3322,8 +3322,8 @@ class CodeBuildClient:
         _token = next_token
         while True:
             _response = self.list_reports_for_report_group(
-                report_group_arn=report_group_arn,
                 config_overrides=config_overrides,
+                report_group_arn=report_group_arn,
                 next_token=_token,
                 sort_order=sort_order,
                 max_results=max_results,
@@ -3431,8 +3431,8 @@ class CodeBuildClient:
 
     def list_sandboxes_for_project(
         self,
-        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         max_results: Optional["capo_codebuild.types.page_size.PageSize"] = None,
         sort_order: Optional[
@@ -3516,8 +3516,8 @@ class CodeBuildClient:
 
     def iter_list_sandboxes_for_project(
         self,
-        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         max_results: Optional["capo_codebuild.types.page_size.PageSize"] = None,
         sort_order: Optional[
@@ -3530,8 +3530,8 @@ class CodeBuildClient:
         _token = next_token
         while True:
             _response = self.list_sandboxes_for_project(
-                project_name=project_name,
                 config_overrides=config_overrides,
+                project_name=project_name,
                 max_results=max_results,
                 sort_order=sort_order,
                 next_token=_token,
@@ -3802,9 +3802,9 @@ class CodeBuildClient:
 
     def put_resource_policy(
         self,
+        *,
         policy: "capo_codebuild.types.non_empty_string.NonEmptyString",
         resource_arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.put_resource_policy_output.PutResourcePolicyOutput":
         """<p> Stores a resource policy for the ARN of a <code>Project</code> or <code>ReportGroup</code> object. </p>
@@ -3991,8 +3991,8 @@ class CodeBuildClient:
 
     def start_build(
         self,
-        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         secondary_sources_override: Optional[
             "capo_codebuild.types.project_sources.ProjectSources"
@@ -4243,8 +4243,8 @@ class CodeBuildClient:
 
     def start_build_batch(
         self,
-        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        project_name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         secondary_sources_override: Optional[
             "capo_codebuild.types.project_sources.ProjectSources"
@@ -4480,9 +4480,9 @@ class CodeBuildClient:
 
     def start_command_execution(
         self,
+        *,
         sandbox_id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         command: "capo_codebuild.types.sensitive_non_empty_string.SensitiveNonEmptyString",
-        *,
         config_overrides: Optional[CodeBuildClientConfig] = None,
         type: Optional["capo_codebuild.types.command_type.CommandType"] = None,
     ) -> "capo_codebuild.types.start_command_execution_output.StartCommandExecutionOutput":
@@ -4641,8 +4641,8 @@ class CodeBuildClient:
 
     def start_sandbox_connection(
         self,
-        sandbox_id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        sandbox_id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.start_sandbox_connection_output.StartSandboxConnectionOutput":
         """<p>Starts a sandbox connection.</p>
@@ -4698,8 +4698,8 @@ class CodeBuildClient:
 
     def stop_build(
         self,
-        id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.stop_build_output.StopBuildOutput":
         """<p>Attempts to stop running a build.</p>
@@ -4753,8 +4753,8 @@ class CodeBuildClient:
 
     def stop_build_batch(
         self,
-        id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.stop_build_batch_output.StopBuildBatchOutput":
         """<p>Stops a running batch build.</p>
@@ -4810,8 +4810,8 @@ class CodeBuildClient:
 
     def stop_sandbox(
         self,
-        id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        id: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
     ) -> "capo_codebuild.types.stop_sandbox_output.StopSandboxOutput":
         """<p>Stops a sandbox.</p>
@@ -4865,8 +4865,8 @@ class CodeBuildClient:
 
     def update_fleet(
         self,
-        arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         base_capacity: Optional[
             "capo_codebuild.types.fleet_capacity.FleetCapacity"
@@ -4980,8 +4980,8 @@ class CodeBuildClient:
 
     def update_project(
         self,
-        name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        name: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         description: Optional[
             "capo_codebuild.types.project_description.ProjectDescription"
@@ -5150,9 +5150,9 @@ class CodeBuildClient:
 
     def update_project_visibility(
         self,
+        *,
         project_arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         project_visibility: "capo_codebuild.types.project_visibility_type.ProjectVisibilityType",
-        *,
         config_overrides: Optional[CodeBuildClientConfig] = None,
         resource_access_role: Optional[
             "capo_codebuild.types.non_empty_string.NonEmptyString"
@@ -5215,8 +5215,8 @@ class CodeBuildClient:
 
     def update_report_group(
         self,
-        arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         *,
+        arn: "capo_codebuild.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         export_config: Optional[
             "capo_codebuild.types.report_export_config.ReportExportConfig"
@@ -5282,8 +5282,8 @@ class CodeBuildClient:
 
     def update_webhook(
         self,
-        project_name: "capo_codebuild.types.project_name.ProjectName",
         *,
+        project_name: "capo_codebuild.types.project_name.ProjectName",
         config_overrides: Optional[CodeBuildClientConfig] = None,
         branch_filter: Optional["capo_codebuild.types.string.String"] = None,
         rotate_secret: Optional["capo_codebuild.types.boolean.Boolean"] = None,

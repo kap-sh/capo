@@ -194,8 +194,8 @@ class BackupSearchClient:
 
     def list_search_job_backups(
         self,
-        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[BackupSearchClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -251,8 +251,8 @@ class BackupSearchClient:
 
     def iter_list_search_job_backups(
         self,
-        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[BackupSearchClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -260,8 +260,8 @@ class BackupSearchClient:
         _token = next_token
         while True:
             _response = self.list_search_job_backups(
-                search_job_identifier=search_job_identifier,
                 config_overrides=config_overrides,
+                search_job_identifier=search_job_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -275,8 +275,8 @@ class BackupSearchClient:
 
     def list_search_job_results(
         self,
-        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[BackupSearchClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -344,8 +344,8 @@ class BackupSearchClient:
 
     def iter_list_search_job_results(
         self,
-        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[BackupSearchClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -353,8 +353,8 @@ class BackupSearchClient:
         _token = next_token
         while True:
             _response = self.list_search_job_results(
-                search_job_identifier=search_job_identifier,
                 config_overrides=config_overrides,
+                search_job_identifier=search_job_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -368,8 +368,8 @@ class BackupSearchClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[BackupSearchClientConfig] = None,
     ) -> "capo_backupsearch.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>This operation returns the tags for a resource type.</p>
@@ -417,9 +417,9 @@ class BackupSearchClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_backupsearch.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[BackupSearchClientConfig] = None,
     ) -> "capo_backupsearch.types.tag_resource_response.TagResourceResponse":
         """<p>This operation puts tags on the resource you indicate.</p>
@@ -469,9 +469,9 @@ class BackupSearchClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_backupsearch.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[BackupSearchClientConfig] = None,
     ) -> "capo_backupsearch.types.untag_resource_response.UntagResourceResponse":
         """<p>This operation removes tags from the specified resource.</p>
@@ -521,8 +521,8 @@ class BackupSearchClient:
 
     def start_search_job(
         self,
-        search_scope: "capo_backupsearch.types.search_scope.SearchScope",
         *,
+        search_scope: "capo_backupsearch.types.search_scope.SearchScope",
         config_overrides: Optional[BackupSearchClientConfig] = None,
         tags: Optional["capo_backupsearch.types.tag_map.TagMap"] = None,
         name: Optional[str] = None,
@@ -596,8 +596,8 @@ class BackupSearchClient:
 
     def get_search_job(
         self,
-        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[BackupSearchClientConfig] = None,
     ) -> "capo_backupsearch.types.get_search_job_output.GetSearchJobOutput":
         """<p>This operation retrieves metadata of a search job, including its progress.</p>
@@ -645,8 +645,8 @@ class BackupSearchClient:
 
     def stop_search_job(
         self,
-        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[BackupSearchClientConfig] = None,
     ) -> "capo_backupsearch.types.stop_search_job_output.StopSearchJobOutput":
         """<p>This operations ends a search job.</p> <p>Only a search job with a status of <code>RUNNING</code> can be stopped.</p>
@@ -779,9 +779,9 @@ class BackupSearchClient:
 
     def start_search_result_export_job(
         self,
+        *,
         search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         export_specification: "capo_backupsearch.types.export_specification.ExportSpecification",
-        *,
         config_overrides: Optional[BackupSearchClientConfig] = None,
         client_token: Optional[str] = None,
         tags: Optional["capo_backupsearch.types.tag_map.TagMap"] = None,
@@ -845,8 +845,8 @@ class BackupSearchClient:
 
     def get_search_result_export_job(
         self,
-        export_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        export_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[BackupSearchClientConfig] = None,
     ) -> "capo_backupsearch.types.get_search_result_export_job_output.GetSearchResultExportJobOutput":
         """<p>This operation retrieves the metadata of an export job.</p> <p>An export job is an operation that transmits the results of a search job to a specified S3 bucket in a .csv file.</p> <p>An export job allows you to retain results of a search beyond the search job's scheduled retention of 7 days.</p>

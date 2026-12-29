@@ -162,9 +162,9 @@ class AsyncEC2InstanceConnectClient:
 
     async def send_serial_console_ssh_public_key(
         self,
+        *,
         instance_id: "capo_ec2_instance_connect.types.instance_id.InstanceId",
         ssh_public_key: "capo_ec2_instance_connect.types.ssh_public_key.SSHPublicKey",
-        *,
         config_overrides: Optional[AsyncEC2InstanceConnectClientConfig] = None,
         serial_port: Optional[
             "capo_ec2_instance_connect.types.serial_port.SerialPort"
@@ -228,10 +228,10 @@ class AsyncEC2InstanceConnectClient:
 
     async def send_ssh_public_key(
         self,
+        *,
         instance_id: "capo_ec2_instance_connect.types.instance_id.InstanceId",
         instance_os_user: "capo_ec2_instance_connect.types.instance_os_user.InstanceOSUser",
         ssh_public_key: "capo_ec2_instance_connect.types.ssh_public_key.SSHPublicKey",
-        *,
         config_overrides: Optional[AsyncEC2InstanceConnectClientConfig] = None,
         availability_zone: Optional[
             "capo_ec2_instance_connect.types.availability_zone.AvailabilityZone"

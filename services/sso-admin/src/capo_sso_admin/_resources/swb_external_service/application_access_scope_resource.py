@@ -38,9 +38,9 @@ class ApplicationAccessScopeResource:
 
     def put(
         self,
+        *,
         scope: "capo_sso_admin.types.scope.Scope",
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         authorized_targets: Optional[
             "capo_sso_admin.types.scope_targets.ScopeTargets"
@@ -95,9 +95,9 @@ class ApplicationAccessScopeResource:
 
     def read(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         scope: "capo_sso_admin.types.scope.Scope",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.get_application_access_scope_response.GetApplicationAccessScopeResponse":
         """<p>Retrieves the authorized targets for an IAM Identity Center access scope for an application.</p>
@@ -147,9 +147,9 @@ class ApplicationAccessScopeResource:
 
     def delete(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         scope: "capo_sso_admin.types.scope.Scope",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> None:
         """<p>Deletes an IAM Identity Center access scope from an application.</p>
@@ -198,8 +198,8 @@ class ApplicationAccessScopeResource:
 
     def list(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -260,9 +260,9 @@ class AsyncApplicationAccessScopeResource:
 
     async def put(
         self,
+        *,
         scope: "capo_sso_admin.types.scope.Scope",
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
-        *,
         config_overrides: Optional[AsyncSSOAdminClientConfig] = None,
         authorized_targets: Optional[
             "capo_sso_admin.types.scope_targets.ScopeTargets"
@@ -318,9 +318,9 @@ class AsyncApplicationAccessScopeResource:
 
     async def read(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         scope: "capo_sso_admin.types.scope.Scope",
-        *,
         config_overrides: Optional[AsyncSSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.get_application_access_scope_response.GetApplicationAccessScopeResponse":
         """<p>Retrieves the authorized targets for an IAM Identity Center access scope for an application.</p>
@@ -371,9 +371,9 @@ class AsyncApplicationAccessScopeResource:
 
     async def delete(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         scope: "capo_sso_admin.types.scope.Scope",
-        *,
         config_overrides: Optional[AsyncSSOAdminClientConfig] = None,
     ) -> None:
         """<p>Deletes an IAM Identity Center access scope from an application.</p>
@@ -423,8 +423,8 @@ class AsyncApplicationAccessScopeResource:
 
     async def list(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[AsyncSSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,

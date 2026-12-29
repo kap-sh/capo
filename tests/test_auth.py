@@ -157,7 +157,7 @@ class TestAsyncPathSigning:  # unasync: generate
         # "/things/{thingName}/jobs/$next": the "$" is sent as is and signed as "%24".
         async with AsyncIoTJobsDataPlaneClient(region=AWS_REGION, credentials=async_aws_credentials) as jobs:
             with pytest.raises(IoTJobsUnknownServiceError) as info:
-                await jobs.start_next_pending_job_execution("capo-test-no-such-thing")
+                await jobs.start_next_pending_job_execution(thing_name="capo-test-no-such-thing")
         # The signature was accepted: this API only answers on the account's own data endpoint.
         assert info.value.code == "AccessDeniedException"
         assert "Invalid endpoint" in str(info.value)
@@ -178,7 +178,7 @@ class TestPathSigning:  # unasync: generated
         # "/things/{thingName}/jobs/$next": the "$" is sent as is and signed as "%24".
         with IoTJobsDataPlaneClient(region=AWS_REGION, credentials=aws_credentials) as jobs:
             with pytest.raises(IoTJobsUnknownServiceError) as info:
-                jobs.start_next_pending_job_execution("capo-test-no-such-thing")
+                jobs.start_next_pending_job_execution(thing_name="capo-test-no-such-thing")
         # The signature was accepted: this API only answers on the account's own data endpoint.
         assert info.value.code == "AccessDeniedException"
         assert "Invalid endpoint" in str(info.value)

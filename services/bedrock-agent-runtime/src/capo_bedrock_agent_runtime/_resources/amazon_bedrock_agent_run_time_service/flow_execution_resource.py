@@ -56,8 +56,8 @@ class FlowExecutionResource:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         *,
+        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.get_execution_flow_snapshot_response.GetExecutionFlowSnapshotResponse":
         """<p>Retrieves the flow definition snapshot used for a flow execution. The snapshot represents the flow metadata and definition as it existed at the time the execution was started. Note that even if the flow is edited after an execution starts, the snapshot connected to the execution remains unchanged.</p> <note> <p>Flow executions is in preview release for Amazon Bedrock and is subject to change.</p> </note>
@@ -111,8 +111,8 @@ class FlowExecutionResource:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         *,
+        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.get_flow_execution_response.GetFlowExecutionResponse":
         """<p>Retrieves details about a specific flow execution, including its status, start and end times, and any errors that occurred during execution.</p>
@@ -166,9 +166,9 @@ class FlowExecutionResource:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
+        *,
         execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         event_type: "capo_bedrock_agent_runtime.types.flow_execution_event_type.FlowExecutionEventType",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         max_results: Optional[
             "capo_bedrock_agent_runtime.types.max_results.MaxResults"
@@ -313,8 +313,8 @@ class FlowExecutionResource:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        inputs: "capo_bedrock_agent_runtime.types.flow_inputs.FlowInputs",
         *,
+        inputs: "capo_bedrock_agent_runtime.types.flow_inputs.FlowInputs",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         flow_execution_name: Optional[
             "capo_bedrock_agent_runtime.types.flow_execution_name.FlowExecutionName"
@@ -394,8 +394,8 @@ class FlowExecutionResource:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         *,
+        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.stop_flow_execution_response.StopFlowExecutionResponse":
         """<p>Stops an Amazon Bedrock flow's execution. This operation prevents further processing of the flow and changes the execution status to <code>Aborted</code>.</p>
@@ -457,8 +457,8 @@ class AsyncFlowExecutionResource:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         *,
+        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.get_execution_flow_snapshot_response.GetExecutionFlowSnapshotResponse":
         """<p>Retrieves the flow definition snapshot used for a flow execution. The snapshot represents the flow metadata and definition as it existed at the time the execution was started. Note that even if the flow is edited after an execution starts, the snapshot connected to the execution remains unchanged.</p> <note> <p>Flow executions is in preview release for Amazon Bedrock and is subject to change.</p> </note>
@@ -513,8 +513,8 @@ class AsyncFlowExecutionResource:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         *,
+        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.get_flow_execution_response.GetFlowExecutionResponse":
         """<p>Retrieves details about a specific flow execution, including its status, start and end times, and any errors that occurred during execution.</p>
@@ -569,9 +569,9 @@ class AsyncFlowExecutionResource:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
+        *,
         execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         event_type: "capo_bedrock_agent_runtime.types.flow_execution_event_type.FlowExecutionEventType",
-        *,
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
         max_results: Optional[
             "capo_bedrock_agent_runtime.types.max_results.MaxResults"
@@ -718,8 +718,8 @@ class AsyncFlowExecutionResource:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        inputs: "capo_bedrock_agent_runtime.types.flow_inputs.FlowInputs",
         *,
+        inputs: "capo_bedrock_agent_runtime.types.flow_inputs.FlowInputs",
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
         flow_execution_name: Optional[
             "capo_bedrock_agent_runtime.types.flow_execution_name.FlowExecutionName"
@@ -800,8 +800,8 @@ class AsyncFlowExecutionResource:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         *,
+        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.stop_flow_execution_response.StopFlowExecutionResponse":
         """<p>Stops an Amazon Bedrock flow's execution. This operation prevents further processing of the flow and changes the execution status to <code>Aborted</code>.</p>

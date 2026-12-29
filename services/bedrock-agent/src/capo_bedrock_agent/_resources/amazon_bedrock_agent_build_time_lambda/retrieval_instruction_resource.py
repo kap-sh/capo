@@ -61,8 +61,8 @@ class RetrievalInstructionResource:
     def create(
         self,
         name: "capo_bedrock_agent.types.retrieval_instruction_name.RetrievalInstructionName",
-        instruction: "capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent",
         *,
+        instruction: "capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -225,8 +225,8 @@ class RetrievalInstructionResource:
     def update(
         self,
         retrieval_instruction_id: "capo_bedrock_agent.types.retrieval_instruction_id.RetrievalInstructionId",
-        instruction: "capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent",
         *,
+        instruction: "capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.retrieval_instruction_description.RetrievalInstructionDescription"
@@ -584,8 +584,8 @@ class AsyncRetrievalInstructionResource:
     async def create(
         self,
         name: "capo_bedrock_agent.types.retrieval_instruction_name.RetrievalInstructionName",
-        instruction: "capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent",
         *,
+        instruction: "capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -750,8 +750,8 @@ class AsyncRetrievalInstructionResource:
     async def update(
         self,
         retrieval_instruction_id: "capo_bedrock_agent.types.retrieval_instruction_id.RetrievalInstructionId",
-        instruction: "capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent",
         *,
+        instruction: "capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.retrieval_instruction_description.RetrievalInstructionDescription"

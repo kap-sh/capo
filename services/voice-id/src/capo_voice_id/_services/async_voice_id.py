@@ -246,10 +246,10 @@ class AsyncVoiceIDClient:
 
     async def associate_fraudster(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         watchlist_id: "capo_voice_id.types.watchlist_id.WatchlistId",
         fraudster_id: "capo_voice_id.types.fraudster_id.FraudsterId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.associate_fraudster_response.AssociateFraudsterResponse":
         """<p>Associates the fraudsters with the watchlist specified in the same domain. </p>
@@ -314,9 +314,9 @@ class AsyncVoiceIDClient:
 
     async def create_watchlist(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         name: "capo_voice_id.types.watchlist_name.WatchlistName",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         description: Optional[
             "capo_voice_id.types.watchlist_description.WatchlistDescription"
@@ -403,9 +403,9 @@ class AsyncVoiceIDClient:
 
     async def delete_fraudster(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         fraudster_id: "capo_voice_id.types.fraudster_id.FraudsterId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified fraudster from Voice ID. This action disassociates the fraudster from any watchlists it is a part of.</p>
@@ -463,9 +463,9 @@ class AsyncVoiceIDClient:
 
     async def delete_speaker(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         speaker_id: "capo_voice_id.types.speaker_id.SpeakerId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified speaker from Voice ID.</p>
@@ -523,9 +523,9 @@ class AsyncVoiceIDClient:
 
     async def delete_watchlist(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         watchlist_id: "capo_voice_id.types.watchlist_id.WatchlistId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified watchlist from Voice ID. This API throws an exception when there are fraudsters in the watchlist that you are trying to delete. You must delete the fraudsters, and then delete the watchlist. Every domain has a default watchlist which cannot be deleted. </p>
@@ -575,9 +575,9 @@ class AsyncVoiceIDClient:
 
     async def describe_fraudster(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         fraudster_id: "capo_voice_id.types.fraudster_id.FraudsterId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.describe_fraudster_response.DescribeFraudsterResponse":
         """<p>Describes the specified fraudster.</p>
@@ -638,9 +638,9 @@ class AsyncVoiceIDClient:
 
     async def describe_fraudster_registration_job(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         job_id: "capo_voice_id.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.describe_fraudster_registration_job_response.DescribeFraudsterRegistrationJobResponse":
         """<p>Describes the specified fraudster registration job.</p>
@@ -703,9 +703,9 @@ class AsyncVoiceIDClient:
 
     async def describe_speaker(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         speaker_id: "capo_voice_id.types.speaker_id.SpeakerId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.describe_speaker_response.DescribeSpeakerResponse":
         """<p>Describes the specified speaker.</p>
@@ -777,9 +777,9 @@ class AsyncVoiceIDClient:
 
     async def describe_speaker_enrollment_job(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         job_id: "capo_voice_id.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.describe_speaker_enrollment_job_response.DescribeSpeakerEnrollmentJobResponse":
         """<p>Describes the specified speaker enrollment job.</p>
@@ -842,9 +842,9 @@ class AsyncVoiceIDClient:
 
     async def describe_watchlist(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         watchlist_id: "capo_voice_id.types.watchlist_id.WatchlistId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.describe_watchlist_response.DescribeWatchlistResponse":
         """<p>Describes the specified watchlist.</p>
@@ -905,10 +905,10 @@ class AsyncVoiceIDClient:
 
     async def disassociate_fraudster(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         watchlist_id: "capo_voice_id.types.watchlist_id.WatchlistId",
         fraudster_id: "capo_voice_id.types.fraudster_id.FraudsterId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.disassociate_fraudster_response.DisassociateFraudsterResponse":
         """<p>Disassociates the fraudsters from the watchlist specified. Voice ID always expects a fraudster to be a part of at least one watchlist. If you try to disassociate a fraudster from its only watchlist, a <code>ValidationException</code> is thrown. </p>
@@ -972,9 +972,9 @@ class AsyncVoiceIDClient:
 
     async def evaluate_session(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         session_name_or_id: "capo_voice_id.types.session_name_or_id.SessionNameOrId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.evaluate_session_response.EvaluateSessionResponse":
         """<p>Evaluates a specified session based on audio data accumulated during a streaming Amazon Connect Voice ID call.</p>
@@ -1036,8 +1036,8 @@ class AsyncVoiceIDClient:
 
     async def list_fraudster_registration_jobs(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         job_status: Optional[
             "capo_voice_id.types.fraudster_registration_job_status.FraudsterRegistrationJobStatus"
@@ -1114,8 +1114,8 @@ class AsyncVoiceIDClient:
 
     async def iter_list_fraudster_registration_jobs(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         job_status: Optional[
             "capo_voice_id.types.fraudster_registration_job_status.FraudsterRegistrationJobStatus"
@@ -1128,8 +1128,8 @@ class AsyncVoiceIDClient:
         _token = next_token
         while True:
             _response = await self.list_fraudster_registration_jobs(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 job_status=job_status,
                 max_results=max_results,
                 next_token=_token,
@@ -1144,8 +1144,8 @@ class AsyncVoiceIDClient:
 
     async def list_fraudsters(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         watchlist_id: Optional["capo_voice_id.types.watchlist_id.WatchlistId"] = None,
         max_results: Optional[
@@ -1208,8 +1208,8 @@ class AsyncVoiceIDClient:
 
     async def iter_list_fraudsters(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         watchlist_id: Optional["capo_voice_id.types.watchlist_id.WatchlistId"] = None,
         max_results: Optional[
@@ -1220,8 +1220,8 @@ class AsyncVoiceIDClient:
         _token = next_token
         while True:
             _response = await self.list_fraudsters(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 watchlist_id=watchlist_id,
                 max_results=max_results,
                 next_token=_token,
@@ -1236,8 +1236,8 @@ class AsyncVoiceIDClient:
 
     async def list_speaker_enrollment_jobs(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         job_status: Optional[
             "capo_voice_id.types.speaker_enrollment_job_status.SpeakerEnrollmentJobStatus"
@@ -1312,8 +1312,8 @@ class AsyncVoiceIDClient:
 
     async def iter_list_speaker_enrollment_jobs(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         job_status: Optional[
             "capo_voice_id.types.speaker_enrollment_job_status.SpeakerEnrollmentJobStatus"
@@ -1326,8 +1326,8 @@ class AsyncVoiceIDClient:
         _token = next_token
         while True:
             _response = await self.list_speaker_enrollment_jobs(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 job_status=job_status,
                 max_results=max_results,
                 next_token=_token,
@@ -1342,8 +1342,8 @@ class AsyncVoiceIDClient:
 
     async def list_speakers(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         max_results: Optional[
             "capo_voice_id.types.max_results_for_list.MaxResultsForList"
@@ -1410,8 +1410,8 @@ class AsyncVoiceIDClient:
 
     async def iter_list_speakers(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         max_results: Optional[
             "capo_voice_id.types.max_results_for_list.MaxResultsForList"
@@ -1421,8 +1421,8 @@ class AsyncVoiceIDClient:
         _token = next_token
         while True:
             _response = await self.list_speakers(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1436,8 +1436,8 @@ class AsyncVoiceIDClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_voice_id.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_voice_id.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all tags associated with a specified Voice ID resource.</p>
@@ -1496,8 +1496,8 @@ class AsyncVoiceIDClient:
 
     async def list_watchlists(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         max_results: Optional[
             "capo_voice_id.types.max_results_for_list.MaxResultsForList"
@@ -1564,8 +1564,8 @@ class AsyncVoiceIDClient:
 
     async def iter_list_watchlists(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         max_results: Optional[
             "capo_voice_id.types.max_results_for_list.MaxResultsForList"
@@ -1575,8 +1575,8 @@ class AsyncVoiceIDClient:
         _token = next_token
         while True:
             _response = await self.list_watchlists(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1590,9 +1590,9 @@ class AsyncVoiceIDClient:
 
     async def opt_out_speaker(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         speaker_id: "capo_voice_id.types.speaker_id.SpeakerId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.opt_out_speaker_response.OptOutSpeakerResponse":
         """<p>Opts out a speaker from Voice ID. A speaker can be opted out regardless of whether or not they already exist in Voice ID. If they don't yet exist, a new speaker is created in an opted out state. If they already exist, their existing status is overridden and they are opted out. Enrollment and evaluation authentication requests are rejected for opted out speakers, and opted out speakers have no voice embeddings stored in Voice ID.</p>
@@ -1664,11 +1664,11 @@ class AsyncVoiceIDClient:
 
     async def start_fraudster_registration_job(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         data_access_role_arn: "capo_voice_id.types.iam_role_arn.IamRoleArn",
         input_data_config: "capo_voice_id.types.input_data_config.InputDataConfig",
         output_data_config: "capo_voice_id.types.output_data_config.OutputDataConfig",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         client_token: Optional[
             "capo_voice_id.types.client_token_string.ClientTokenString"
@@ -1765,11 +1765,11 @@ class AsyncVoiceIDClient:
 
     async def start_speaker_enrollment_job(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         data_access_role_arn: "capo_voice_id.types.iam_role_arn.IamRoleArn",
         input_data_config: "capo_voice_id.types.input_data_config.InputDataConfig",
         output_data_config: "capo_voice_id.types.output_data_config.OutputDataConfig",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         client_token: Optional[
             "capo_voice_id.types.client_token_string.ClientTokenString"
@@ -1866,9 +1866,9 @@ class AsyncVoiceIDClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_voice_id.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_voice_id.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.tag_resource_response.TagResourceResponse":
         """<p>Tags a Voice ID resource with the provided list of tags.</p>
@@ -1928,9 +1928,9 @@ class AsyncVoiceIDClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_voice_id.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_voice_id.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes specified tags from a specified Amazon Connect Voice ID resource.</p>
@@ -1990,9 +1990,9 @@ class AsyncVoiceIDClient:
 
     async def update_watchlist(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         watchlist_id: "capo_voice_id.types.watchlist_id.WatchlistId",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         name: Optional["capo_voice_id.types.watchlist_name.WatchlistName"] = None,
         description: Optional[
@@ -2075,9 +2075,9 @@ class AsyncVoiceIDClient:
 
     async def create_domain(
         self,
+        *,
         name: "capo_voice_id.types.domain_name.DomainName",
         server_side_encryption_configuration: "capo_voice_id.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         description: Optional["capo_voice_id.types.description.Description"] = None,
         client_token: Optional[
@@ -2162,8 +2162,8 @@ class AsyncVoiceIDClient:
 
     async def describe_domain(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> "capo_voice_id.types.describe_domain_response.DescribeDomainResponse":
         """<p>Describes the specified domain.</p>
@@ -2220,10 +2220,10 @@ class AsyncVoiceIDClient:
 
     async def update_domain(
         self,
+        *,
         domain_id: "capo_voice_id.types.domain_id.DomainId",
         name: "capo_voice_id.types.domain_name.DomainName",
         server_side_encryption_configuration: "capo_voice_id.types.server_side_encryption_configuration.ServerSideEncryptionConfiguration",
-        *,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         description: Optional["capo_voice_id.types.description.Description"] = None,
     ) -> "capo_voice_id.types.update_domain_response.UpdateDomainResponse":
@@ -2298,8 +2298,8 @@ class AsyncVoiceIDClient:
 
     async def delete_domain(
         self,
-        domain_id: "capo_voice_id.types.domain_id.DomainId",
         *,
+        domain_id: "capo_voice_id.types.domain_id.DomainId",
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified domain from Voice ID.</p>

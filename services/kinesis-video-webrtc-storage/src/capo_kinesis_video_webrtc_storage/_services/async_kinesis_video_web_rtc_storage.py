@@ -205,8 +205,8 @@ class AsyncKinesisVideoWebRTCStorageClient:
     async def join_storage_session_as_viewer(
         self,
         channel_arn: "capo_kinesis_video_webrtc_storage.types.channel_arn.ChannelArn",
-        client_id: "capo_kinesis_video_webrtc_storage.types.client_id.ClientId",
         *,
+        client_id: "capo_kinesis_video_webrtc_storage.types.client_id.ClientId",
         config_overrides: Optional[AsyncKinesisVideoWebRTCStorageClientConfig] = None,
     ) -> None:
         """<p> Join the ongoing one way-video and/or multi-way audio WebRTC session as a viewer for an input channel. If there’s no existing session for the channel, create a new streaming session and provide the Amazon Resource Name (ARN) of the signaling channel (<code>channelArn</code>) and client id (<code>clientId</code>). </p> <p>Currently for <code>SINGLE_MASTER</code> type, a video producing device is able to ingest both audio and video media into a stream, while viewers can only ingest audio. Both a video producing device and viewers can join a session first and wait for other participants. While participants are having peer to peer conversations through WebRTC, the ingested media session will be stored into the Kinesis Video Stream. Multiple viewers are able to playback real-time media. </p> <p>Customers can also use existing Kinesis Video Streams features like <code>HLS</code> or <code>DASH</code> playback, Image generation, and more with ingested WebRTC media. If there’s an existing session with the same <code>clientId</code> that's found in the join session request, the new request takes precedence.</p>

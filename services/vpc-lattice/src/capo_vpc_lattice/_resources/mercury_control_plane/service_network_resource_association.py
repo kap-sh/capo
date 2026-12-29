@@ -50,9 +50,9 @@ class ServiceNetworkResourceAssociation:
 
     def create(
         self,
+        *,
         resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         service_network_identifier: "capo_vpc_lattice.types.service_network_identifier_without_regex.ServiceNetworkIdentifierWithoutRegex",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -120,8 +120,8 @@ class ServiceNetworkResourceAssociation:
 
     def read(
         self,
-        service_network_resource_association_identifier: "capo_vpc_lattice.types.service_network_resource_association_identifier.ServiceNetworkResourceAssociationIdentifier",
         *,
+        service_network_resource_association_identifier: "capo_vpc_lattice.types.service_network_resource_association_identifier.ServiceNetworkResourceAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_service_network_resource_association_response.GetServiceNetworkResourceAssociationResponse":
         """<p>Retrieves information about the specified association between a service network and a resource configuration.</p>
@@ -169,8 +169,8 @@ class ServiceNetworkResourceAssociation:
 
     def delete(
         self,
-        service_network_resource_association_identifier: "capo_vpc_lattice.types.service_network_resource_association_identifier.ServiceNetworkResourceAssociationIdentifier",
         *,
+        service_network_resource_association_identifier: "capo_vpc_lattice.types.service_network_resource_association_identifier.ServiceNetworkResourceAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_network_resource_association_response.DeleteServiceNetworkResourceAssociationResponse":
         """<p>Deletes the association between a service network and a resource configuration.</p>
@@ -295,9 +295,9 @@ class AsyncServiceNetworkResourceAssociation:
 
     async def create(
         self,
+        *,
         resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         service_network_identifier: "capo_vpc_lattice.types.service_network_identifier_without_regex.ServiceNetworkIdentifierWithoutRegex",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -366,8 +366,8 @@ class AsyncServiceNetworkResourceAssociation:
 
     async def read(
         self,
-        service_network_resource_association_identifier: "capo_vpc_lattice.types.service_network_resource_association_identifier.ServiceNetworkResourceAssociationIdentifier",
         *,
+        service_network_resource_association_identifier: "capo_vpc_lattice.types.service_network_resource_association_identifier.ServiceNetworkResourceAssociationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_service_network_resource_association_response.GetServiceNetworkResourceAssociationResponse":
         """<p>Retrieves information about the specified association between a service network and a resource configuration.</p>
@@ -416,8 +416,8 @@ class AsyncServiceNetworkResourceAssociation:
 
     async def delete(
         self,
-        service_network_resource_association_identifier: "capo_vpc_lattice.types.service_network_resource_association_identifier.ServiceNetworkResourceAssociationIdentifier",
         *,
+        service_network_resource_association_identifier: "capo_vpc_lattice.types.service_network_resource_association_identifier.ServiceNetworkResourceAssociationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_network_resource_association_response.DeleteServiceNetworkResourceAssociationResponse":
         """<p>Deletes the association between a service network and a resource configuration.</p>

@@ -277,8 +277,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_verifiedpermissions.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_verifiedpermissions.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Returns the tags associated with the specified Amazon Verified Permissions resource. In Verified Permissions, policy stores can be tagged.</p>
@@ -333,9 +333,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_verifiedpermissions.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_verifiedpermissions.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.tag_resource_output.TagResourceOutput":
         """<p>Assigns one or more tags (key-value pairs) to the specified Amazon Verified Permissions resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. In Verified Permissions, policy stores can be tagged.</p> <p>Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters.</p> <p>You can use the TagResource action with a resource that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a resource.</p>
@@ -393,9 +393,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_verifiedpermissions.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_verifiedpermissions.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes one or more tags from the specified Amazon Verified Permissions resource. In Verified Permissions, policy stores can be tagged.</p>
@@ -452,8 +452,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def create_policy_store(
         self,
-        validation_settings: "capo_verifiedpermissions.types.validation_settings.ValidationSettings",
         *,
+        validation_settings: "capo_verifiedpermissions.types.validation_settings.ValidationSettings",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         client_token: Optional[
             "capo_verifiedpermissions.types.idempotency_token.IdempotencyToken"
@@ -552,8 +552,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def get_policy_store(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         tags: Optional[bool] = None,
     ) -> "capo_verifiedpermissions.types.get_policy_store_output.GetPolicyStoreOutput":
@@ -628,9 +628,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def update_policy_store(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         validation_settings: "capo_verifiedpermissions.types.validation_settings.ValidationSettings",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         deletion_protection: Optional[
             "capo_verifiedpermissions.types.deletion_protection.DeletionProtection"
@@ -710,8 +710,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def delete_policy_store(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.delete_policy_store_output.DeletePolicyStoreOutput":
         """<p>Deletes the specified policy store.</p> <p>This operation is idempotent. If you specify a policy store that does not exist, the request response will still return a successful HTTP 200 status code.</p>
@@ -865,9 +865,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def batch_is_authorized(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         requests: "capo_verifiedpermissions.types.batch_is_authorized_input_list.BatchIsAuthorizedInputList",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         entities: Optional[
             "capo_verifiedpermissions.types.entities_definition.EntitiesDefinition"
@@ -953,9 +953,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def batch_is_authorized_with_token(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         requests: "capo_verifiedpermissions.types.batch_is_authorized_with_token_input_list.BatchIsAuthorizedWithTokenInputList",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         identity_token: Optional["capo_verifiedpermissions.types.token.Token"] = None,
         access_token: Optional["capo_verifiedpermissions.types.token.Token"] = None,
@@ -1049,8 +1049,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def get_schema(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.get_schema_output.GetSchemaOutput":
         r"""<p>Retrieve the details for the specified schema in the specified policy store.</p>
@@ -1120,8 +1120,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def is_authorized(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         principal: Optional[
             "capo_verifiedpermissions.types.entity_identifier.EntityIdentifier"
@@ -1233,8 +1233,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def is_authorized_with_token(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         identity_token: Optional["capo_verifiedpermissions.types.token.Token"] = None,
         access_token: Optional["capo_verifiedpermissions.types.token.Token"] = None,
@@ -1350,9 +1350,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def put_schema(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         definition: "capo_verifiedpermissions.types.schema_definition.SchemaDefinition",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.put_schema_output.PutSchemaOutput":
         r"""<p>Creates or updates the policy schema in the specified policy store. The schema is used to validate any Cedar policies and policy templates submitted to the policy store. Any changes to the schema validate only policies and templates submitted after the schema change. Existing policies and templates are not re-evaluated against the changed schema. If you later update a policy, then it is evaluated against the new schema at that time.</p> <note> <p>Verified Permissions is <i> <a href="https://wikipedia.org/wiki/Eventual_consistency">eventually consistent</a> </i>. It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.</p> </note>
@@ -1437,8 +1437,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def batch_get_policy(
         self,
-        requests: "capo_verifiedpermissions.types.batch_get_policy_input_list.BatchGetPolicyInputList",
         *,
+        requests: "capo_verifiedpermissions.types.batch_get_policy_input_list.BatchGetPolicyInputList",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.batch_get_policy_output.BatchGetPolicyOutput":
         """<p>Retrieves information about a group (batch) of policies.</p> <note> <p>The <code>BatchGetPolicy</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>verifiedpermissions:GetPolicy</code> in their IAM policies.</p> </note>
@@ -1508,9 +1508,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def create_identity_source(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         configuration: "capo_verifiedpermissions.types.configuration.Configuration",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         client_token: Optional[
             "capo_verifiedpermissions.types.idempotency_token.IdempotencyToken"
@@ -1592,9 +1592,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def get_identity_source(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         identity_source_id: "capo_verifiedpermissions.types.identity_source_id.IdentitySourceId",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.get_identity_source_output.GetIdentitySourceOutput":
         """<p>Retrieves the details about the specified identity source.</p>
@@ -1661,10 +1661,10 @@ class AsyncVerifiedPermissionsClient:
 
     async def update_identity_source(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         identity_source_id: "capo_verifiedpermissions.types.identity_source_id.IdentitySourceId",
         update_configuration: "capo_verifiedpermissions.types.update_configuration.UpdateConfiguration",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         principal_entity_type: Optional[
             "capo_verifiedpermissions.types.principal_entity_type.PrincipalEntityType"
@@ -1740,9 +1740,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def delete_identity_source(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         identity_source_id: "capo_verifiedpermissions.types.identity_source_id.IdentitySourceId",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.delete_identity_source_output.DeleteIdentitySourceOutput":
         """<p>Deletes an identity source that references an identity provider (IdP) such as Amazon Cognito. After you delete the identity source, you can no longer use tokens for identities from that identity source to represent principals in authorization queries made using <a href="https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_IsAuthorizedWithToken.html">IsAuthorizedWithToken</a>. operations.</p>
@@ -1800,8 +1800,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def list_identity_sources(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         next_token: Optional[
             "capo_verifiedpermissions.types.next_token.NextToken"
@@ -1897,8 +1897,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def iter_list_identity_sources(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         next_token: Optional[
             "capo_verifiedpermissions.types.next_token.NextToken"
@@ -1913,8 +1913,8 @@ class AsyncVerifiedPermissionsClient:
         _token = next_token
         while True:
             _response = await self.list_identity_sources(
-                policy_store_id=policy_store_id,
                 config_overrides=config_overrides,
+                policy_store_id=policy_store_id,
                 next_token=_token,
                 max_results=max_results,
                 filters=filters,
@@ -1929,9 +1929,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def create_policy(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         definition: "capo_verifiedpermissions.types.policy_definition.PolicyDefinition",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         client_token: Optional[
             "capo_verifiedpermissions.types.idempotency_token.IdempotencyToken"
@@ -2026,9 +2026,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def get_policy(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         policy_id: "capo_verifiedpermissions.types.policy_id.PolicyId",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.get_policy_output.GetPolicyOutput":
         """<p>Retrieves information about the specified policy.</p>
@@ -2099,9 +2099,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def update_policy(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         policy_id: "capo_verifiedpermissions.types.policy_id.PolicyId",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         definition: Optional[
             "capo_verifiedpermissions.types.update_policy_definition.UpdatePolicyDefinition"
@@ -2191,9 +2191,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def delete_policy(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         policy_id: "capo_verifiedpermissions.types.policy_id.PolicyId",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.delete_policy_output.DeletePolicyOutput":
         """<p>Deletes the specified policy from the policy store.</p> <p>This operation is idempotent; if you specify a policy that doesn't exist, the request response returns a successful <code>HTTP 200</code> status code.</p>
@@ -2251,8 +2251,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def list_policies(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         next_token: Optional[
             "capo_verifiedpermissions.types.next_token.NextToken"
@@ -2354,8 +2354,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def iter_list_policies(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         next_token: Optional[
             "capo_verifiedpermissions.types.next_token.NextToken"
@@ -2370,8 +2370,8 @@ class AsyncVerifiedPermissionsClient:
         _token = next_token
         while True:
             _response = await self.list_policies(
-                policy_store_id=policy_store_id,
                 config_overrides=config_overrides,
+                policy_store_id=policy_store_id,
                 next_token=_token,
                 max_results=max_results,
                 filter=filter,
@@ -2386,9 +2386,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def create_policy_template(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         statement: "capo_verifiedpermissions.types.policy_statement.PolicyStatement",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         client_token: Optional[
             "capo_verifiedpermissions.types.idempotency_token.IdempotencyToken"
@@ -2476,9 +2476,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def get_policy_template(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         policy_template_id: "capo_verifiedpermissions.types.policy_template_id.PolicyTemplateId",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.get_policy_template_output.GetPolicyTemplateOutput":
         """<p>Retrieve the details for the specified policy template in the specified policy store.</p>
@@ -2549,10 +2549,10 @@ class AsyncVerifiedPermissionsClient:
 
     async def update_policy_template(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         policy_template_id: "capo_verifiedpermissions.types.policy_template_id.PolicyTemplateId",
         statement: "capo_verifiedpermissions.types.policy_statement.PolicyStatement",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         description: Optional[
             "capo_verifiedpermissions.types.policy_template_description.PolicyTemplateDescription"
@@ -2639,9 +2639,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def delete_policy_template(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         policy_template_id: "capo_verifiedpermissions.types.policy_template_id.PolicyTemplateId",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.delete_policy_template_output.DeletePolicyTemplateOutput":
         """<p>Deletes the specified policy template from the policy store.</p> <important> <p>This operation also deletes any policies that were created from the specified policy template. Those policies are immediately removed from all future API responses, and are asynchronously deleted from the policy store.</p> </important>
@@ -2699,8 +2699,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def list_policy_templates(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         next_token: Optional[
             "capo_verifiedpermissions.types.next_token.NextToken"
@@ -2777,8 +2777,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def iter_list_policy_templates(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         next_token: Optional[
             "capo_verifiedpermissions.types.next_token.NextToken"
@@ -2790,8 +2790,8 @@ class AsyncVerifiedPermissionsClient:
         _token = next_token
         while True:
             _response = await self.list_policy_templates(
-                policy_store_id=policy_store_id,
                 config_overrides=config_overrides,
+                policy_store_id=policy_store_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2805,9 +2805,9 @@ class AsyncVerifiedPermissionsClient:
 
     async def create_policy_store_alias(
         self,
+        *,
         alias_name: "capo_verifiedpermissions.types.alias.Alias",
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.create_policy_store_alias_output.CreatePolicyStoreAliasOutput":
         """<p>Creates a policy store alias for the specified policy store. A policy store alias is an alternative identifier that you can use to reference a policy store in API operations.</p> <p>This operation is idempotent. If multiple CreatePolicyStoreAlias requests are made where the <code>aliasName</code> and <code>policyStoreId</code> fields are the same between the requests, subsequent requests will be ignored. For each duplicate CreatePolicyStoreAlias request, a Success response will be returned and a new policy store alias will not be created.</p> <note> <p>Verified Permissions is <i> <a href="https://wikipedia.org/wiki/Eventual_consistency">eventually consistent</a> </i>. It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.</p> </note>
@@ -2866,8 +2866,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def get_policy_store_alias(
         self,
-        alias_name: "capo_verifiedpermissions.types.alias.Alias",
         *,
+        alias_name: "capo_verifiedpermissions.types.alias.Alias",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.get_policy_store_alias_output.GetPolicyStoreAliasOutput":
         """<p>Retrieves details about the specified policy store alias.</p>
@@ -2922,8 +2922,8 @@ class AsyncVerifiedPermissionsClient:
 
     async def delete_policy_store_alias(
         self,
-        alias_name: "capo_verifiedpermissions.types.alias.Alias",
         *,
+        alias_name: "capo_verifiedpermissions.types.alias.Alias",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         deletion_mode: Optional[
             "capo_verifiedpermissions.types.deletion_mode.DeletionMode"

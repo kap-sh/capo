@@ -39,9 +39,9 @@ class SubscriptionResource:
 
     def create_foundation_model_agreement(
         self,
-        offer_token: "capo_bedrock.types.offer_token.OfferToken",
         model_id: "capo_bedrock.types.bedrock_model_id.BedrockModelId",
         *,
+        offer_token: "capo_bedrock.types.offer_token.OfferToken",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.create_foundation_model_agreement_response.CreateFoundationModelAgreementResponse":
         """<p>Request a model access agreement for the specified model.</p>
@@ -249,9 +249,9 @@ class AsyncSubscriptionResource:
 
     async def create_foundation_model_agreement(
         self,
-        offer_token: "capo_bedrock.types.offer_token.OfferToken",
         model_id: "capo_bedrock.types.bedrock_model_id.BedrockModelId",
         *,
+        offer_token: "capo_bedrock.types.offer_token.OfferToken",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.create_foundation_model_agreement_response.CreateFoundationModelAgreementResponse":
         """<p>Request a model access agreement for the specified model.</p>

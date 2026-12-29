@@ -204,8 +204,8 @@ class AsyncRedshiftDataClient:
 
     async def batch_execute_statement(
         self,
-        sqls: "capo_redshift_data.types.sql_list.SqlList",
         *,
+        sqls: "capo_redshift_data.types.sql_list.SqlList",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         cluster_identifier: Optional[
             "capo_redshift_data.types.cluster_identifier_string.ClusterIdentifierString"
@@ -330,8 +330,8 @@ class AsyncRedshiftDataClient:
 
     async def cancel_statement(
         self,
-        id: "capo_redshift_data.types.uuid.UUID",
         *,
+        id: "capo_redshift_data.types.uuid.UUID",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
     ) -> "capo_redshift_data.types.cancel_statement_response.CancelStatementResponse":
         """<p>Cancels a running query. To be canceled, a query must be running. </p> <p>For more information about the Amazon Redshift Data API and CLI usage examples, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the Amazon Redshift Data API</a> in the <i>Amazon Redshift Management Guide</i>. </p>
@@ -380,8 +380,8 @@ class AsyncRedshiftDataClient:
 
     async def describe_statement(
         self,
-        id: "capo_redshift_data.types.uuid.UUID",
         *,
+        id: "capo_redshift_data.types.uuid.UUID",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         wait_time_seconds: Optional[
             "capo_redshift_data.types.wait_time_seconds.WaitTimeSeconds"
@@ -437,8 +437,8 @@ class AsyncRedshiftDataClient:
 
     async def describe_table(
         self,
-        database: "capo_redshift_data.types.string.String",
         *,
+        database: "capo_redshift_data.types.string.String",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         cluster_identifier: Optional[
             "capo_redshift_data.types.cluster_identifier_string.ClusterIdentifierString"
@@ -527,8 +527,8 @@ class AsyncRedshiftDataClient:
 
     async def iter_describe_table(
         self,
-        database: "capo_redshift_data.types.string.String",
         *,
+        database: "capo_redshift_data.types.string.String",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         cluster_identifier: Optional[
             "capo_redshift_data.types.cluster_identifier_string.ClusterIdentifierString"
@@ -547,11 +547,11 @@ class AsyncRedshiftDataClient:
         _token = next_token
         while True:
             _response = await self.describe_table(
-                database=database,
                 config_overrides=config_overrides,
                 cluster_identifier=cluster_identifier,
                 secret_arn=secret_arn,
                 db_user=db_user,
+                database=database,
                 connected_database=connected_database,
                 schema=schema,
                 table=table,
@@ -569,8 +569,8 @@ class AsyncRedshiftDataClient:
 
     async def execute_statement(
         self,
-        sql: "capo_redshift_data.types.statement_string.StatementString",
         *,
+        sql: "capo_redshift_data.types.statement_string.StatementString",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         cluster_identifier: Optional[
             "capo_redshift_data.types.cluster_identifier_string.ClusterIdentifierString"
@@ -689,8 +689,8 @@ class AsyncRedshiftDataClient:
 
     async def get_statement_result(
         self,
-        id: "capo_redshift_data.types.uuid.UUID",
         *,
+        id: "capo_redshift_data.types.uuid.UUID",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         next_token: Optional["capo_redshift_data.types.string.String"] = None,
         wait_time_seconds: Optional[
@@ -748,8 +748,8 @@ class AsyncRedshiftDataClient:
 
     async def iter_get_statement_result(
         self,
-        id: "capo_redshift_data.types.uuid.UUID",
         *,
+        id: "capo_redshift_data.types.uuid.UUID",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         next_token: Optional["capo_redshift_data.types.string.String"] = None,
         wait_time_seconds: Optional[
@@ -759,8 +759,8 @@ class AsyncRedshiftDataClient:
         _token = next_token
         while True:
             _response = await self.get_statement_result(
-                id=id,
                 config_overrides=config_overrides,
+                id=id,
                 next_token=_token,
                 wait_time_seconds=wait_time_seconds,
             )
@@ -774,8 +774,8 @@ class AsyncRedshiftDataClient:
 
     async def get_statement_result_v2(
         self,
-        id: "capo_redshift_data.types.uuid.UUID",
         *,
+        id: "capo_redshift_data.types.uuid.UUID",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         next_token: Optional["capo_redshift_data.types.string.String"] = None,
         wait_time_seconds: Optional[
@@ -833,8 +833,8 @@ class AsyncRedshiftDataClient:
 
     async def iter_get_statement_result_v2(
         self,
-        id: "capo_redshift_data.types.uuid.UUID",
         *,
+        id: "capo_redshift_data.types.uuid.UUID",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         next_token: Optional["capo_redshift_data.types.string.String"] = None,
         wait_time_seconds: Optional[
@@ -844,8 +844,8 @@ class AsyncRedshiftDataClient:
         _token = next_token
         while True:
             _response = await self.get_statement_result_v2(
-                id=id,
                 config_overrides=config_overrides,
+                id=id,
                 next_token=_token,
                 wait_time_seconds=wait_time_seconds,
             )
@@ -973,8 +973,8 @@ class AsyncRedshiftDataClient:
 
     async def list_schemas(
         self,
-        database: "capo_redshift_data.types.string.String",
         *,
+        database: "capo_redshift_data.types.string.String",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         cluster_identifier: Optional[
             "capo_redshift_data.types.cluster_identifier_string.ClusterIdentifierString"
@@ -1059,8 +1059,8 @@ class AsyncRedshiftDataClient:
 
     async def iter_list_schemas(
         self,
-        database: "capo_redshift_data.types.string.String",
         *,
+        database: "capo_redshift_data.types.string.String",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         cluster_identifier: Optional[
             "capo_redshift_data.types.cluster_identifier_string.ClusterIdentifierString"
@@ -1078,11 +1078,11 @@ class AsyncRedshiftDataClient:
         _token = next_token
         while True:
             _response = await self.list_schemas(
-                database=database,
                 config_overrides=config_overrides,
                 cluster_identifier=cluster_identifier,
                 secret_arn=secret_arn,
                 db_user=db_user,
+                database=database,
                 connected_database=connected_database,
                 schema_pattern=schema_pattern,
                 next_token=_token,
@@ -1351,8 +1351,8 @@ class AsyncRedshiftDataClient:
 
     async def list_tables(
         self,
-        database: "capo_redshift_data.types.string.String",
         *,
+        database: "capo_redshift_data.types.string.String",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         cluster_identifier: Optional[
             "capo_redshift_data.types.cluster_identifier_string.ClusterIdentifierString"
@@ -1441,8 +1441,8 @@ class AsyncRedshiftDataClient:
 
     async def iter_list_tables(
         self,
-        database: "capo_redshift_data.types.string.String",
         *,
+        database: "capo_redshift_data.types.string.String",
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         cluster_identifier: Optional[
             "capo_redshift_data.types.cluster_identifier_string.ClusterIdentifierString"
@@ -1461,11 +1461,11 @@ class AsyncRedshiftDataClient:
         _token = next_token
         while True:
             _response = await self.list_tables(
-                database=database,
                 config_overrides=config_overrides,
                 cluster_identifier=cluster_identifier,
                 secret_arn=secret_arn,
                 db_user=db_user,
+                database=database,
                 connected_database=connected_database,
                 schema_pattern=schema_pattern,
                 table_pattern=table_pattern,

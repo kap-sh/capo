@@ -89,9 +89,9 @@ class Assistant:
 
     def create(
         self,
+        *,
         name: "capo_qconnect.types.name.Name",
         type: "capo_qconnect.types.assistant_type.AssistantType",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
         description: Optional["capo_qconnect.types.description.Description"] = None,
@@ -162,8 +162,8 @@ class Assistant:
 
     def read(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[QConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_assistant_response.GetAssistantResponse":
         """<p>Retrieves information about an assistant.</p>
@@ -210,8 +210,8 @@ class Assistant:
 
     def delete(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[QConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_assistant_response.DeleteAssistantResponse":
         """<p>Deletes an assistant.</p>
@@ -309,9 +309,9 @@ class Assistant:
 
     def get_recommendations(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
         wait_time_seconds: Optional[
@@ -389,8 +389,8 @@ class Assistant:
 
     def list_models(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[QConnectClientConfig] = None,
         ai_prompt_type: Optional[
             "capo_qconnect.types.ai_prompt_type.AIPromptType"
@@ -459,10 +459,10 @@ class Assistant:
 
     def notify_recommendations_received(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         recommendation_ids: "capo_qconnect.types.recommendation_id_list.RecommendationIdList",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
     ) -> "capo_qconnect.types.notify_recommendations_received_response.NotifyRecommendationsReceivedResponse":
         """<p>Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_GetRecommendations.html">GetRecommendations</a> and a <code>waitTimeSeconds</code> input for long-polling behavior and avoiding duplicate recommendations.</p>
@@ -512,11 +512,11 @@ class Assistant:
 
     def put_feedback(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         target_id: "capo_qconnect.types.uuid.Uuid",
         target_type: "capo_qconnect.types.target_type.TargetType",
         content_feedback: "capo_qconnect.types.content_feedback_data.ContentFeedbackData",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
     ) -> "capo_qconnect.types.put_feedback_response.PutFeedbackResponse":
         """<p>Provides feedback against the specified assistant for the specified target. This API only supports generative targets.</p>
@@ -568,8 +568,8 @@ class Assistant:
 
     def query_assistant(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[QConnectClientConfig] = None,
         query_text: Optional["capo_qconnect.types.query_text.QueryText"] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
@@ -671,9 +671,9 @@ class Assistant:
 
     def register_assistant_replica_key(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         replica_kms_key: "capo_qconnect.types.replica_kms_key.ReplicaKmsKey",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
     ) -> "capo_qconnect.types.register_assistant_replica_key_response.RegisterAssistantReplicaKeyResponse":
@@ -729,9 +729,9 @@ class Assistant:
 
     def remove_assistant_ai_agent(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_type: "capo_qconnect.types.ai_agent_type.AIAgentType",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         orchestrator_use_case: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -787,10 +787,10 @@ class Assistant:
 
     def retrieve(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         retrieval_configuration: "capo_qconnect.types.retrieval_configuration.RetrievalConfiguration",
         retrieval_query: "capo_qconnect.types.non_empty_sensitive_string.NonEmptySensitiveString",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
     ) -> "capo_qconnect.types.retrieve_response.RetrieveResponse":
         """<p>Retrieves content from knowledge sources based on a query.</p>
@@ -862,9 +862,9 @@ class Assistant:
 
     def search_sessions(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -921,10 +921,10 @@ class Assistant:
 
     def update_assistant_ai_agent(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_type: "capo_qconnect.types.ai_agent_type.AIAgentType",
         configuration: "capo_qconnect.types.ai_agent_configuration_data.AIAgentConfigurationData",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         orchestrator_use_case: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -987,9 +987,9 @@ class AsyncAssistant:
 
     async def create(
         self,
+        *,
         name: "capo_qconnect.types.name.Name",
         type: "capo_qconnect.types.assistant_type.AssistantType",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
         description: Optional["capo_qconnect.types.description.Description"] = None,
@@ -1061,8 +1061,8 @@ class AsyncAssistant:
 
     async def read(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_assistant_response.GetAssistantResponse":
         """<p>Retrieves information about an assistant.</p>
@@ -1110,8 +1110,8 @@ class AsyncAssistant:
 
     async def delete(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_assistant_response.DeleteAssistantResponse":
         """<p>Deletes an assistant.</p>
@@ -1211,9 +1211,9 @@ class AsyncAssistant:
 
     async def get_recommendations(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
         wait_time_seconds: Optional[
@@ -1292,8 +1292,8 @@ class AsyncAssistant:
 
     async def list_models(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         ai_prompt_type: Optional[
             "capo_qconnect.types.ai_prompt_type.AIPromptType"
@@ -1363,10 +1363,10 @@ class AsyncAssistant:
 
     async def notify_recommendations_received(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         recommendation_ids: "capo_qconnect.types.recommendation_id_list.RecommendationIdList",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.notify_recommendations_received_response.NotifyRecommendationsReceivedResponse":
         """<p>Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_GetRecommendations.html">GetRecommendations</a> and a <code>waitTimeSeconds</code> input for long-polling behavior and avoiding duplicate recommendations.</p>
@@ -1417,11 +1417,11 @@ class AsyncAssistant:
 
     async def put_feedback(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         target_id: "capo_qconnect.types.uuid.Uuid",
         target_type: "capo_qconnect.types.target_type.TargetType",
         content_feedback: "capo_qconnect.types.content_feedback_data.ContentFeedbackData",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.put_feedback_response.PutFeedbackResponse":
         """<p>Provides feedback against the specified assistant for the specified target. This API only supports generative targets.</p>
@@ -1474,8 +1474,8 @@ class AsyncAssistant:
 
     async def query_assistant(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         query_text: Optional["capo_qconnect.types.query_text.QueryText"] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
@@ -1578,9 +1578,9 @@ class AsyncAssistant:
 
     async def register_assistant_replica_key(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         replica_kms_key: "capo_qconnect.types.replica_kms_key.ReplicaKmsKey",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
     ) -> "capo_qconnect.types.register_assistant_replica_key_response.RegisterAssistantReplicaKeyResponse":
@@ -1637,9 +1637,9 @@ class AsyncAssistant:
 
     async def remove_assistant_ai_agent(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_type: "capo_qconnect.types.ai_agent_type.AIAgentType",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         orchestrator_use_case: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -1696,10 +1696,10 @@ class AsyncAssistant:
 
     async def retrieve(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         retrieval_configuration: "capo_qconnect.types.retrieval_configuration.RetrievalConfiguration",
         retrieval_query: "capo_qconnect.types.non_empty_sensitive_string.NonEmptySensitiveString",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.retrieve_response.RetrieveResponse":
         """<p>Retrieves content from knowledge sources based on a query.</p>
@@ -1772,9 +1772,9 @@ class AsyncAssistant:
 
     async def search_sessions(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -1832,10 +1832,10 @@ class AsyncAssistant:
 
     async def update_assistant_ai_agent(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_type: "capo_qconnect.types.ai_agent_type.AIAgentType",
         configuration: "capo_qconnect.types.ai_agent_configuration_data.AIAgentConfigurationData",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         orchestrator_use_case: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"

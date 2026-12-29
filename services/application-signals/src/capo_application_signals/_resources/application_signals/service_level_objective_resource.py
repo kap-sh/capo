@@ -58,8 +58,8 @@ class ServiceLevelObjectiveResource:
 
     def create(
         self,
-        name: "capo_application_signals.types.service_level_objective_name.ServiceLevelObjectiveName",
         *,
+        name: "capo_application_signals.types.service_level_objective_name.ServiceLevelObjectiveName",
         config_overrides: Optional[ApplicationSignalsClientConfig] = None,
         description: Optional[
             "capo_application_signals.types.service_level_objective_description.ServiceLevelObjectiveDescription"
@@ -147,8 +147,8 @@ class ServiceLevelObjectiveResource:
 
     def read(
         self,
-        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         *,
+        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         config_overrides: Optional[ApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.get_service_level_objective_output.GetServiceLevelObjectiveOutput":
         """<p>Returns information about one SLO created in the account. </p>
@@ -194,8 +194,8 @@ class ServiceLevelObjectiveResource:
 
     def update(
         self,
-        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         *,
+        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         config_overrides: Optional[ApplicationSignalsClientConfig] = None,
         description: Optional[
             "capo_application_signals.types.service_level_objective_description.ServiceLevelObjectiveDescription"
@@ -273,8 +273,8 @@ class ServiceLevelObjectiveResource:
 
     def delete(
         self,
-        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         *,
+        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         config_overrides: Optional[ApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.delete_service_level_objective_output.DeleteServiceLevelObjectiveOutput":
         """<p>Deletes the specified service level objective.</p>
@@ -419,8 +419,8 @@ class AsyncServiceLevelObjectiveResource:
 
     async def create(
         self,
-        name: "capo_application_signals.types.service_level_objective_name.ServiceLevelObjectiveName",
         *,
+        name: "capo_application_signals.types.service_level_objective_name.ServiceLevelObjectiveName",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         description: Optional[
             "capo_application_signals.types.service_level_objective_description.ServiceLevelObjectiveDescription"
@@ -509,8 +509,8 @@ class AsyncServiceLevelObjectiveResource:
 
     async def read(
         self,
-        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         *,
+        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.get_service_level_objective_output.GetServiceLevelObjectiveOutput":
         """<p>Returns information about one SLO created in the account. </p>
@@ -557,8 +557,8 @@ class AsyncServiceLevelObjectiveResource:
 
     async def update(
         self,
-        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         *,
+        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         description: Optional[
             "capo_application_signals.types.service_level_objective_description.ServiceLevelObjectiveDescription"
@@ -637,8 +637,8 @@ class AsyncServiceLevelObjectiveResource:
 
     async def delete(
         self,
-        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         *,
+        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.delete_service_level_objective_output.DeleteServiceLevelObjectiveOutput":
         """<p>Deletes the specified service level objective.</p>

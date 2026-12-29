@@ -37,9 +37,9 @@ class ManagedThingCommandResource:
 
     def send_managed_thing_command(
         self,
+        *,
         managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         endpoints: "capo_iot_managed_integrations.types.command_endpoints.CommandEndpoints",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         connector_association_id: Optional[
             "capo_iot_managed_integrations.types.connector_association_id.ConnectorAssociationId"
@@ -118,9 +118,9 @@ class AsyncManagedThingCommandResource:
 
     async def send_managed_thing_command(
         self,
+        *,
         managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         endpoints: "capo_iot_managed_integrations.types.command_endpoints.CommandEndpoints",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         connector_association_id: Optional[
             "capo_iot_managed_integrations.types.connector_association_id.ConnectorAssociationId"

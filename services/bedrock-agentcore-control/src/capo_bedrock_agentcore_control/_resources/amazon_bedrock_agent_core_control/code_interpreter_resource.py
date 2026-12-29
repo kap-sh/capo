@@ -54,8 +54,8 @@ class CodeInterpreterResource:
     def create(
         self,
         name: "capo_bedrock_agentcore_control.types.sandbox_name.SandboxName",
-        network_configuration: "capo_bedrock_agentcore_control.types.code_interpreter_network_configuration.CodeInterpreterNetworkConfiguration",
         *,
+        network_configuration: "capo_bedrock_agentcore_control.types.code_interpreter_network_configuration.CodeInterpreterNetworkConfiguration",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"
@@ -346,8 +346,8 @@ class AsyncCodeInterpreterResource:
     async def create(
         self,
         name: "capo_bedrock_agentcore_control.types.sandbox_name.SandboxName",
-        network_configuration: "capo_bedrock_agentcore_control.types.code_interpreter_network_configuration.CodeInterpreterNetworkConfiguration",
         *,
+        network_configuration: "capo_bedrock_agentcore_control.types.code_interpreter_network_configuration.CodeInterpreterNetworkConfiguration",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"

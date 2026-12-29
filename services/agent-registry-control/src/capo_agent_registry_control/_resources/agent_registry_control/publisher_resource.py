@@ -48,8 +48,8 @@ class PublisherResource:
 
     def create(
         self,
-        value: "capo_agent_registry_control.types.identifier.Identifier",
         *,
+        value: "capo_agent_registry_control.types.identifier.Identifier",
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
         tags: Optional["capo_agent_registry_control.types.tag_map.TagMap"] = None,
         client_token: Optional[
@@ -119,8 +119,8 @@ class PublisherResource:
 
     def read(
         self,
-        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         *,
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.publisher.Publisher":
         """<p>Gets a publisher, including its domain verification status and the Domain Name System (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>
@@ -174,8 +174,8 @@ class PublisherResource:
 
     def delete(
         self,
-        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         *,
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> None:
         """<p>Deletes a publisher. You can't delete a publisher that has registry record associations. Call <code>DisassociatePublisher</code> for each associated registry record first. The request fails with <code>ConflictException</code> while the publisher has associations or while another delete of the publisher is in progress. Association removals can take a few seconds to take effect, so a delete that follows a disassociation can briefly fail with <code>ConflictException</code>. Retry after a short wait. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>
@@ -278,8 +278,8 @@ class PublisherResource:
 
     def validate_publisher(
         self,
-        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         *,
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.validate_publisher_response.ValidatePublisherResponse":
         """<p>Restarts domain verification for a publisher that is <code>FAILED</code> or <code>SUSPENDED</code>. The publisher returns to <code>ACTION_REQUIRED</code> with a new <code>domainChallenge</code>, which the response includes. Update the Domain Name System (DNS) TXT record with the new <code>recordValue</code>. The previous value no longer verifies the domain. The request fails with <code>ConflictException</code> if the publisher is <code>ACTIVE</code>, verification is already in progress (<code>ACTION_REQUIRED</code>), or the publisher is being deleted.</p>
@@ -342,8 +342,8 @@ class AsyncPublisherResource:
 
     async def create(
         self,
-        value: "capo_agent_registry_control.types.identifier.Identifier",
         *,
+        value: "capo_agent_registry_control.types.identifier.Identifier",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         tags: Optional["capo_agent_registry_control.types.tag_map.TagMap"] = None,
         client_token: Optional[
@@ -414,8 +414,8 @@ class AsyncPublisherResource:
 
     async def read(
         self,
-        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         *,
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.publisher.Publisher":
         """<p>Gets a publisher, including its domain verification status and the Domain Name System (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>
@@ -472,8 +472,8 @@ class AsyncPublisherResource:
 
     async def delete(
         self,
-        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         *,
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> None:
         """<p>Deletes a publisher. You can't delete a publisher that has registry record associations. Call <code>DisassociatePublisher</code> for each associated registry record first. The request fails with <code>ConflictException</code> while the publisher has associations or while another delete of the publisher is in progress. Association removals can take a few seconds to take effect, so a delete that follows a disassociation can briefly fail with <code>ConflictException</code>. Retry after a short wait. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>
@@ -578,8 +578,8 @@ class AsyncPublisherResource:
 
     async def validate_publisher(
         self,
-        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         *,
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.validate_publisher_response.ValidatePublisherResponse":
         """<p>Restarts domain verification for a publisher that is <code>FAILED</code> or <code>SUSPENDED</code>. The publisher returns to <code>ACTION_REQUIRED</code> with a new <code>domainChallenge</code>, which the response includes. Update the Domain Name System (DNS) TXT record with the new <code>recordValue</code>. The previous value no longer verifies the domain. The request fails with <code>ConflictException</code> if the publisher is <code>ACTIVE</code>, verification is already in progress (<code>ACTION_REQUIRED</code>), or the publisher is being deleted.</p>

@@ -199,8 +199,8 @@ class AsyncIoTDataPlaneClient:
 
     async def delete_connection(
         self,
-        client_id: "capo_iot_data_plane.types.client_id.ClientId",
         *,
+        client_id: "capo_iot_data_plane.types.client_id.ClientId",
         config_overrides: Optional[AsyncIoTDataPlaneClientConfig] = None,
         clean_session: Optional[
             "capo_iot_data_plane.types.clean_session.CleanSession"
@@ -259,8 +259,8 @@ class AsyncIoTDataPlaneClient:
 
     async def delete_thing_shadow(
         self,
-        thing_name: "capo_iot_data_plane.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot_data_plane.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTDataPlaneClientConfig] = None,
         shadow_name: Optional[
             "capo_iot_data_plane.types.shadow_name.ShadowName"
@@ -318,8 +318,8 @@ class AsyncIoTDataPlaneClient:
 
     async def get_connection(
         self,
-        client_id: "capo_iot_data_plane.types.client_id.ClientId",
         *,
+        client_id: "capo_iot_data_plane.types.client_id.ClientId",
         config_overrides: Optional[AsyncIoTDataPlaneClientConfig] = None,
         include_socket_information: Optional[
             "capo_iot_data_plane.types.include_socket_information.IncludeSocketInformation"
@@ -374,8 +374,8 @@ class AsyncIoTDataPlaneClient:
 
     async def get_retained_message(
         self,
-        topic: "capo_iot_data_plane.types.topic.Topic",
         *,
+        topic: "capo_iot_data_plane.types.topic.Topic",
         config_overrides: Optional[AsyncIoTDataPlaneClientConfig] = None,
     ) -> "capo_iot_data_plane.types.get_retained_message_response.GetRetainedMessageResponse":
         """<p>Gets the details of a single retained message for the specified topic.</p> <p>This action returns the message payload of the retained message, which can incur messaging costs. To list only the topic names of the retained messages, call <a href="https://docs.aws.amazon.com/iot/latest/apireference/API_iotdata_ListRetainedMessages.html">ListRetainedMessages</a>.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html">GetRetainedMessage</a> action.</p> <p>For more information about messaging costs, see <a href="http://aws.amazon.com/iot-core/pricing/#Messaging">Amazon Web Services IoT Core pricing - Messaging</a>.</p>
@@ -426,8 +426,8 @@ class AsyncIoTDataPlaneClient:
 
     async def get_thing_shadow(
         self,
-        thing_name: "capo_iot_data_plane.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot_data_plane.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTDataPlaneClientConfig] = None,
         shadow_name: Optional[
             "capo_iot_data_plane.types.shadow_name.ShadowName"
@@ -485,8 +485,8 @@ class AsyncIoTDataPlaneClient:
 
     async def list_named_shadows_for_thing(
         self,
-        thing_name: "capo_iot_data_plane.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot_data_plane.types.thing_name.ThingName",
         config_overrides: Optional[AsyncIoTDataPlaneClientConfig] = None,
         next_token: Optional["capo_iot_data_plane.types.next_token.NextToken"] = None,
         page_size: Optional["capo_iot_data_plane.types.page_size.PageSize"] = None,
@@ -626,8 +626,8 @@ class AsyncIoTDataPlaneClient:
 
     async def list_subscriptions(
         self,
-        client_id: "capo_iot_data_plane.types.client_id.ClientId",
         *,
+        client_id: "capo_iot_data_plane.types.client_id.ClientId",
         config_overrides: Optional[AsyncIoTDataPlaneClientConfig] = None,
         next_token: Optional["capo_iot_data_plane.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -686,8 +686,8 @@ class AsyncIoTDataPlaneClient:
 
     async def iter_list_subscriptions(
         self,
-        client_id: "capo_iot_data_plane.types.client_id.ClientId",
         *,
+        client_id: "capo_iot_data_plane.types.client_id.ClientId",
         config_overrides: Optional[AsyncIoTDataPlaneClientConfig] = None,
         next_token: Optional["capo_iot_data_plane.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -697,8 +697,8 @@ class AsyncIoTDataPlaneClient:
         _token = next_token
         while True:
             _response = await self.list_subscriptions(
-                client_id=client_id,
                 config_overrides=config_overrides,
+                client_id=client_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -712,8 +712,8 @@ class AsyncIoTDataPlaneClient:
 
     async def publish(
         self,
-        topic: "capo_iot_data_plane.types.topic.Topic",
         *,
+        topic: "capo_iot_data_plane.types.topic.Topic",
         config_overrides: Optional[AsyncIoTDataPlaneClientConfig] = None,
         qos: Optional["capo_iot_data_plane.types.qos.Qos"] = None,
         retain: Optional["capo_iot_data_plane.types.retain.Retain"] = None,
@@ -808,9 +808,9 @@ class AsyncIoTDataPlaneClient:
 
     async def send_direct_message(
         self,
+        *,
         client_id: "capo_iot_data_plane.types.client_id.ClientId",
         topic: "capo_iot_data_plane.types.topic.Topic",
-        *,
         config_overrides: Optional[AsyncIoTDataPlaneClientConfig] = None,
         content_type: Optional[
             "capo_iot_data_plane.types.content_type.ContentType"
@@ -910,9 +910,9 @@ class AsyncIoTDataPlaneClient:
 
     async def update_thing_shadow(
         self,
+        *,
         thing_name: "capo_iot_data_plane.types.thing_name.ThingName",
         payload: "capo_iot_data_plane.types.json_document.JsonDocument",
-        *,
         config_overrides: Optional[AsyncIoTDataPlaneClientConfig] = None,
         shadow_name: Optional[
             "capo_iot_data_plane.types.shadow_name.ShadowName"

@@ -47,9 +47,9 @@ class Config:
 
     def create(
         self,
+        *,
         name: "capo_groundstation.types.safe_name.SafeName",
         config_data: "capo_groundstation.types.config_type_data.ConfigTypeData",
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
         tags: Optional["capo_groundstation.types.tags_map.TagsMap"] = None,
     ) -> "capo_groundstation.types.config_id_response.ConfigIdResponse":
@@ -102,9 +102,9 @@ class Config:
 
     def read(
         self,
+        *,
         config_id: "capo_groundstation.types.uuid.Uuid",
         config_type: "capo_groundstation.types.config_capability_type.ConfigCapabilityType",
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_config_response.GetConfigResponse":
         """<p>Returns <code>Config</code> information.</p> <p>Only one <code>Config</code> response can be returned.</p>
@@ -152,11 +152,11 @@ class Config:
 
     def update(
         self,
+        *,
         config_id: "capo_groundstation.types.uuid.Uuid",
         name: "capo_groundstation.types.safe_name.SafeName",
         config_type: "capo_groundstation.types.config_capability_type.ConfigCapabilityType",
         config_data: "capo_groundstation.types.config_type_data.ConfigTypeData",
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.config_id_response.ConfigIdResponse":
         """<p>Updates the <code>Config</code> used when scheduling contacts.</p> <p>Updating a <code>Config</code> will not update the execution parameters for existing future contacts scheduled with this <code>Config</code>.</p>
@@ -208,9 +208,9 @@ class Config:
 
     def delete(
         self,
+        *,
         config_id: "capo_groundstation.types.uuid.Uuid",
         config_type: "capo_groundstation.types.config_capability_type.ConfigCapabilityType",
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.config_id_response.ConfigIdResponse":
         """<p>Deletes a <code>Config</code>.</p>
@@ -318,9 +318,9 @@ class AsyncConfig:
 
     async def create(
         self,
+        *,
         name: "capo_groundstation.types.safe_name.SafeName",
         config_data: "capo_groundstation.types.config_type_data.ConfigTypeData",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         tags: Optional["capo_groundstation.types.tags_map.TagsMap"] = None,
     ) -> "capo_groundstation.types.config_id_response.ConfigIdResponse":
@@ -374,9 +374,9 @@ class AsyncConfig:
 
     async def read(
         self,
+        *,
         config_id: "capo_groundstation.types.uuid.Uuid",
         config_type: "capo_groundstation.types.config_capability_type.ConfigCapabilityType",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_config_response.GetConfigResponse":
         """<p>Returns <code>Config</code> information.</p> <p>Only one <code>Config</code> response can be returned.</p>
@@ -425,11 +425,11 @@ class AsyncConfig:
 
     async def update(
         self,
+        *,
         config_id: "capo_groundstation.types.uuid.Uuid",
         name: "capo_groundstation.types.safe_name.SafeName",
         config_type: "capo_groundstation.types.config_capability_type.ConfigCapabilityType",
         config_data: "capo_groundstation.types.config_type_data.ConfigTypeData",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.config_id_response.ConfigIdResponse":
         """<p>Updates the <code>Config</code> used when scheduling contacts.</p> <p>Updating a <code>Config</code> will not update the execution parameters for existing future contacts scheduled with this <code>Config</code>.</p>
@@ -482,9 +482,9 @@ class AsyncConfig:
 
     async def delete(
         self,
+        *,
         config_id: "capo_groundstation.types.uuid.Uuid",
         config_type: "capo_groundstation.types.config_capability_type.ConfigCapabilityType",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.config_id_response.ConfigIdResponse":
         """<p>Deletes a <code>Config</code>.</p>

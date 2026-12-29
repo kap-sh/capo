@@ -108,7 +108,7 @@ async def main():
         print(cluster["identifier"], cluster["status"])
 
         # Its endpoint is the hostname to connect to
-        cluster = await dsql.get_cluster(cluster["identifier"])
+        cluster = await dsql.get_cluster(identifier=cluster["identifier"])
         print(cluster.get("endpoint"))
 ```
 
@@ -125,8 +125,8 @@ async def main():
             print(cluster["identifier"], cluster["arn"])
 
         # Delete a cluster and wait until it is gone
-        await dsql.delete_cluster("abc123")
-        await dsql.wait_until_cluster_not_exists("abc123", max_wait_time=600)
+        await dsql.delete_cluster(identifier="abc123")
+        await dsql.wait_until_cluster_not_exists(identifier="abc123", max_wait_time=600)
 ```
 
 ## Handle Aurora DSQL errors
@@ -140,7 +140,7 @@ async def main():
     async with AsyncDSQLClient(region="us-east-1") as dsql:
         # An error the API describes has its own class
         try:
-            await dsql.get_cluster("no-such-cluster")
+            await dsql.get_cluster(identifier="no-such-cluster")
         except ResourceNotFoundException as e:
             print(e.code, e.message)
 
@@ -159,7 +159,7 @@ async def main():
     async with AsyncDSQLClient(region="us-east-1", retry_max_attempts=5) as dsql:
         # Throttling, server errors and network failures are retried. Every call
         # of this client gets five attempts instead of the default three
-        await dsql.get_cluster("abc123")
+        await dsql.get_cluster(identifier="abc123")
 ```
 
 ```python
@@ -169,5 +169,5 @@ from capo_dsql import AsyncDSQLClient
 async def main():
     async with AsyncDSQLClient(region="us-east-1") as dsql:
         # No retries for this call
-        await dsql.get_cluster("abc123", config_overrides={"retry_max_attempts": 1})
+        await dsql.get_cluster(identifier="abc123", config_overrides={"retry_max_attempts": 1})
 ```

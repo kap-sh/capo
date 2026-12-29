@@ -39,9 +39,9 @@ class ConnectorResource:
 
     def create(
         self,
+        *,
         name: "capo_mgn.types.connector_name.ConnectorName",
         ssm_instance_id: "capo_mgn.types.ssm_instance_id.SsmInstanceID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
         ssm_command_config: Optional[
@@ -115,8 +115,8 @@ class ConnectorResource:
 
     def update(
         self,
-        connector_id: "capo_mgn.types.connector_id.ConnectorID",
         *,
+        connector_id: "capo_mgn.types.connector_id.ConnectorID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional["capo_mgn.types.connector_name.ConnectorName"] = None,
         ssm_command_config: Optional[
@@ -178,8 +178,8 @@ class ConnectorResource:
 
     def delete(
         self,
-        connector_id: "capo_mgn.types.connector_id.ConnectorID",
         *,
+        connector_id: "capo_mgn.types.connector_id.ConnectorID",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> None:
         """<p>Delete Connector.</p>
@@ -292,9 +292,9 @@ class AsyncConnectorResource:
 
     async def create(
         self,
+        *,
         name: "capo_mgn.types.connector_name.ConnectorName",
         ssm_instance_id: "capo_mgn.types.ssm_instance_id.SsmInstanceID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
         ssm_command_config: Optional[
@@ -369,8 +369,8 @@ class AsyncConnectorResource:
 
     async def update(
         self,
-        connector_id: "capo_mgn.types.connector_id.ConnectorID",
         *,
+        connector_id: "capo_mgn.types.connector_id.ConnectorID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         name: Optional["capo_mgn.types.connector_name.ConnectorName"] = None,
         ssm_command_config: Optional[
@@ -433,8 +433,8 @@ class AsyncConnectorResource:
 
     async def delete(
         self,
-        connector_id: "capo_mgn.types.connector_id.ConnectorID",
         *,
+        connector_id: "capo_mgn.types.connector_id.ConnectorID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
     ) -> None:
         """<p>Delete Connector.</p>

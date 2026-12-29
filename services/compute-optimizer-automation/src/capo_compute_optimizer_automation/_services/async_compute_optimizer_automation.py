@@ -255,8 +255,8 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def associate_accounts(
         self,
-        account_ids: "capo_compute_optimizer_automation.types.account_id_list.AccountIdList",
         *,
+        account_ids: "capo_compute_optimizer_automation.types.account_id_list.AccountIdList",
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         client_token: Optional[
             "capo_compute_optimizer_automation.types.client_token.ClientToken"
@@ -329,12 +329,12 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def create_automation_rule(
         self,
+        *,
         name: "capo_compute_optimizer_automation.types.rule_name.RuleName",
         rule_type: "capo_compute_optimizer_automation.types.rule_type.RuleType",
         recommended_action_types: "capo_compute_optimizer_automation.types.recommended_action_type_list.RecommendedActionTypeList",
         schedule: "capo_compute_optimizer_automation.types.schedule.Schedule",
         status: "capo_compute_optimizer_automation.types.rule_status.RuleStatus",
-        *,
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         description: Optional[
             "capo_compute_optimizer_automation.types.rule_description.RuleDescription"
@@ -444,9 +444,9 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def delete_automation_rule(
         self,
+        *,
         rule_arn: "capo_compute_optimizer_automation.types.rule_arn.RuleArn",
         rule_revision: int,
-        *,
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         client_token: Optional[
             "capo_compute_optimizer_automation.types.client_token.ClientToken"
@@ -521,9 +521,9 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def delete_organization_enrollment_configuration(
         self,
+        *,
         target: "capo_compute_optimizer_automation.types.organization_target.OrganizationTarget",
         configuration_types: "capo_compute_optimizer_automation.types.organization_enrollment_configuration_types.OrganizationEnrollmentConfigurationTypes",
-        *,
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         client_token: Optional[
             "capo_compute_optimizer_automation.types.client_token.ClientToken"
@@ -599,8 +599,8 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def disassociate_accounts(
         self,
-        account_ids: "capo_compute_optimizer_automation.types.account_id_list.AccountIdList",
         *,
+        account_ids: "capo_compute_optimizer_automation.types.account_id_list.AccountIdList",
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         client_token: Optional[
             "capo_compute_optimizer_automation.types.client_token.ClientToken"
@@ -673,8 +673,8 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def get_automation_event(
         self,
-        event_id: "capo_compute_optimizer_automation.types.event_id.EventId",
         *,
+        event_id: "capo_compute_optimizer_automation.types.event_id.EventId",
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
     ) -> "capo_compute_optimizer_automation.types.get_automation_event_response.GetAutomationEventResponse":
         """<p> Retrieves details about a specific automation event. </p>
@@ -738,8 +738,8 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def get_automation_rule(
         self,
-        rule_arn: "capo_compute_optimizer_automation.types.rule_arn.RuleArn",
         *,
+        rule_arn: "capo_compute_optimizer_automation.types.rule_arn.RuleArn",
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
     ) -> "capo_compute_optimizer_automation.types.get_automation_rule_response.GetAutomationRuleResponse":
         """<p> Retrieves details about a specific automation rule. </p>
@@ -1083,8 +1083,8 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def list_automation_event_steps(
         self,
-        event_id: "capo_compute_optimizer_automation.types.event_id.EventId",
         *,
+        event_id: "capo_compute_optimizer_automation.types.event_id.EventId",
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -1158,8 +1158,8 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def iter_list_automation_event_steps(
         self,
-        event_id: "capo_compute_optimizer_automation.types.event_id.EventId",
         *,
+        event_id: "capo_compute_optimizer_automation.types.event_id.EventId",
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -1169,8 +1169,8 @@ class AsyncComputeOptimizerAutomationClient:
         _token = next_token
         while True:
             _response = await self.list_automation_event_steps(
-                event_id=event_id,
                 config_overrides=config_overrides,
+                event_id=event_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1310,9 +1310,9 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def list_automation_rule_preview(
         self,
+        *,
         rule_type: "capo_compute_optimizer_automation.types.rule_type.RuleType",
         recommended_action_types: "capo_compute_optimizer_automation.types.recommended_action_type_list.RecommendedActionTypeList",
-        *,
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         organization_scope: Optional[
             "capo_compute_optimizer_automation.types.organization_scope.OrganizationScope"
@@ -1399,9 +1399,9 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def iter_list_automation_rule_preview(
         self,
+        *,
         rule_type: "capo_compute_optimizer_automation.types.rule_type.RuleType",
         recommended_action_types: "capo_compute_optimizer_automation.types.recommended_action_type_list.RecommendedActionTypeList",
-        *,
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         organization_scope: Optional[
             "capo_compute_optimizer_automation.types.organization_scope.OrganizationScope"
@@ -1417,10 +1417,10 @@ class AsyncComputeOptimizerAutomationClient:
         _token = next_token
         while True:
             _response = await self.list_automation_rule_preview(
-                rule_type=rule_type,
-                recommended_action_types=recommended_action_types,
                 config_overrides=config_overrides,
+                rule_type=rule_type,
                 organization_scope=organization_scope,
+                recommended_action_types=recommended_action_types,
                 criteria=criteria,
                 max_results=max_results,
                 next_token=_token,
@@ -1435,9 +1435,9 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def list_automation_rule_preview_summaries(
         self,
+        *,
         rule_type: "capo_compute_optimizer_automation.types.rule_type.RuleType",
         recommended_action_types: "capo_compute_optimizer_automation.types.recommended_action_type_list.RecommendedActionTypeList",
-        *,
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         organization_scope: Optional[
             "capo_compute_optimizer_automation.types.organization_scope.OrganizationScope"
@@ -1523,9 +1523,9 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def iter_list_automation_rule_preview_summaries(
         self,
+        *,
         rule_type: "capo_compute_optimizer_automation.types.rule_type.RuleType",
         recommended_action_types: "capo_compute_optimizer_automation.types.recommended_action_type_list.RecommendedActionTypeList",
-        *,
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         organization_scope: Optional[
             "capo_compute_optimizer_automation.types.organization_scope.OrganizationScope"
@@ -1541,10 +1541,10 @@ class AsyncComputeOptimizerAutomationClient:
         _token = next_token
         while True:
             _response = await self.list_automation_rule_preview_summaries(
-                rule_type=rule_type,
-                recommended_action_types=recommended_action_types,
                 config_overrides=config_overrides,
+                rule_type=rule_type,
                 organization_scope=organization_scope,
+                recommended_action_types=recommended_action_types,
                 criteria=criteria,
                 max_results=max_results,
                 next_token=_token,
@@ -2102,8 +2102,8 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_compute_optimizer_automation.types.rule_arn.RuleArn",
         *,
+        resource_arn: "capo_compute_optimizer_automation.types.rule_arn.RuleArn",
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
     ) -> "capo_compute_optimizer_automation.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p> Lists the tags for a specified resource. </p>
@@ -2167,8 +2167,8 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def put_organization_enrollment_configuration(
         self,
-        target: "capo_compute_optimizer_automation.types.organization_target.OrganizationTarget",
         *,
+        target: "capo_compute_optimizer_automation.types.organization_target.OrganizationTarget",
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         organization_rule_mode: Optional[
             "capo_compute_optimizer_automation.types.organization_rule_mode.OrganizationRuleMode"
@@ -2247,8 +2247,8 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def rollback_automation_event(
         self,
-        event_id: "capo_compute_optimizer_automation.types.event_id.EventId",
         *,
+        event_id: "capo_compute_optimizer_automation.types.event_id.EventId",
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         client_token: Optional[
             "capo_compute_optimizer_automation.types.client_token.ClientToken"
@@ -2321,8 +2321,8 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def start_automation_event(
         self,
-        recommended_action_id: "capo_compute_optimizer_automation.types.recommended_action_id.RecommendedActionId",
         *,
+        recommended_action_id: "capo_compute_optimizer_automation.types.recommended_action_id.RecommendedActionId",
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         client_token: Optional[
             "capo_compute_optimizer_automation.types.client_token.ClientToken"
@@ -2396,10 +2396,10 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_compute_optimizer_automation.types.rule_arn.RuleArn",
         rule_revision: int,
         tags: "capo_compute_optimizer_automation.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         client_token: Optional[
             "capo_compute_optimizer_automation.types.client_token.ClientToken"
@@ -2476,10 +2476,10 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_compute_optimizer_automation.types.rule_arn.RuleArn",
         rule_revision: int,
         tag_keys: "capo_compute_optimizer_automation.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         client_token: Optional[
             "capo_compute_optimizer_automation.types.client_token.ClientToken"
@@ -2556,9 +2556,9 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def update_automation_rule(
         self,
+        *,
         rule_arn: "capo_compute_optimizer_automation.types.rule_arn.RuleArn",
         rule_revision: int,
-        *,
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         name: Optional[
             "capo_compute_optimizer_automation.types.rule_name.RuleName"
@@ -2684,8 +2684,8 @@ class AsyncComputeOptimizerAutomationClient:
 
     async def update_enrollment_configuration(
         self,
-        status: "capo_compute_optimizer_automation.types.enrollment_status.EnrollmentStatus",
         *,
+        status: "capo_compute_optimizer_automation.types.enrollment_status.EnrollmentStatus",
         config_overrides: Optional[AsyncComputeOptimizerAutomationClientConfig] = None,
         client_token: Optional[
             "capo_compute_optimizer_automation.types.client_token.ClientToken"

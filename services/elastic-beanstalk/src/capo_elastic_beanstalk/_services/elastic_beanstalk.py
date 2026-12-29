@@ -352,8 +352,8 @@ class ElasticBeanstalkClient:
 
     def apply_environment_managed_action(
         self,
-        action_id: "capo_elastic_beanstalk.types.string.String",
         *,
+        action_id: "capo_elastic_beanstalk.types.string.String",
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         environment_name: Optional["capo_elastic_beanstalk.types.string.String"] = None,
         environment_id: Optional["capo_elastic_beanstalk.types.string.String"] = None,
@@ -406,9 +406,9 @@ class ElasticBeanstalkClient:
 
     def associate_environment_operations_role(
         self,
+        *,
         environment_name: "capo_elastic_beanstalk.types.environment_name.EnvironmentName",
         operations_role: "capo_elastic_beanstalk.types.operations_role.OperationsRole",
-        *,
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
     ) -> None:
         """<important> <p>The operations role feature of Elastic Beanstalk is in beta release and is subject to change.</p> </important> <p>Add or change the operations role used by an environment. After this call is made, Elastic Beanstalk uses the associated operations role for permissions to downstream services during subsequent calls acting on this environment.</p>
@@ -452,8 +452,8 @@ class ElasticBeanstalkClient:
 
     def check_dns_availability(
         self,
-        cname_prefix: "capo_elastic_beanstalk.types.dns_cname_prefix.DNSCnamePrefix",
         *,
+        cname_prefix: "capo_elastic_beanstalk.types.dns_cname_prefix.DNSCnamePrefix",
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
     ) -> "capo_elastic_beanstalk.types.check_dns_availability_result_message.CheckDNSAvailabilityResultMessage":
         """<p>Checks if the specified CNAME is available.</p>
@@ -562,8 +562,8 @@ class ElasticBeanstalkClient:
 
     def create_application(
         self,
-        application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         *,
+        application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         description: Optional[
             "capo_elastic_beanstalk.types.description.Description"
@@ -629,9 +629,9 @@ class ElasticBeanstalkClient:
 
     def create_application_version(
         self,
+        *,
         application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         version_label: "capo_elastic_beanstalk.types.version_label.VersionLabel",
-        *,
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         description: Optional[
             "capo_elastic_beanstalk.types.description.Description"
@@ -733,9 +733,9 @@ class ElasticBeanstalkClient:
 
     def create_configuration_template(
         self,
+        *,
         application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         template_name: "capo_elastic_beanstalk.types.configuration_template_name.ConfigurationTemplateName",
-        *,
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         solution_stack_name: Optional[
             "capo_elastic_beanstalk.types.solution_stack_name.SolutionStackName"
@@ -829,8 +829,8 @@ class ElasticBeanstalkClient:
 
     def create_environment(
         self,
-        application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         *,
+        application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         environment_name: Optional[
             "capo_elastic_beanstalk.types.environment_name.EnvironmentName"
@@ -957,10 +957,10 @@ class ElasticBeanstalkClient:
 
     def create_platform_version(
         self,
+        *,
         platform_name: "capo_elastic_beanstalk.types.platform_name.PlatformName",
         platform_version: "capo_elastic_beanstalk.types.platform_version.PlatformVersion",
         platform_definition_bundle: "capo_elastic_beanstalk.types.s3_location.S3Location",
-        *,
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         environment_name: Optional[
             "capo_elastic_beanstalk.types.environment_name.EnvironmentName"
@@ -1070,8 +1070,8 @@ class ElasticBeanstalkClient:
 
     def delete_application(
         self,
-        application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         *,
+        application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         terminate_env_by_force: Optional[
             "capo_elastic_beanstalk.types.terminate_env_force.TerminateEnvForce"
@@ -1125,9 +1125,9 @@ class ElasticBeanstalkClient:
 
     def delete_application_version(
         self,
+        *,
         application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         version_label: "capo_elastic_beanstalk.types.version_label.VersionLabel",
-        *,
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         delete_source_bundle: Optional[
             "capo_elastic_beanstalk.types.delete_source_bundle.DeleteSourceBundle"
@@ -1186,9 +1186,9 @@ class ElasticBeanstalkClient:
 
     def delete_configuration_template(
         self,
+        *,
         application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         template_name: "capo_elastic_beanstalk.types.configuration_template_name.ConfigurationTemplateName",
-        *,
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified configuration template.</p> <note> <p>When you launch an environment using a configuration template, the environment gets a copy of the template. You can delete or modify the environment's copy of the template without affecting the running environment.</p> </note>
@@ -1238,9 +1238,9 @@ class ElasticBeanstalkClient:
 
     def delete_environment_configuration(
         self,
+        *,
         application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         environment_name: "capo_elastic_beanstalk.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
     ) -> None:
         """<p>Deletes the draft configuration associated with the running environment.</p> <p>Updating a running environment with any configuration changes creates a draft configuration set. You can get the draft configuration using <a>DescribeConfigurationSettings</a> while the update is in progress or if the update fails. The <code>DeploymentStatus</code> for the draft configuration indicates whether the deployment is in process or has failed. The draft configuration remains in existence until it is deleted with this action.</p>
@@ -1578,8 +1578,8 @@ class ElasticBeanstalkClient:
 
     def describe_configuration_settings(
         self,
-        application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         *,
+        application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         template_name: Optional[
             "capo_elastic_beanstalk.types.configuration_template_name.ConfigurationTemplateName"
@@ -2576,8 +2576,8 @@ class ElasticBeanstalkClient:
 
     def disassociate_environment_operations_role(
         self,
-        environment_name: "capo_elastic_beanstalk.types.environment_name.EnvironmentName",
         *,
+        environment_name: "capo_elastic_beanstalk.types.environment_name.EnvironmentName",
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
     ) -> None:
         """<important> <p>The operations role feature of Elastic Beanstalk is in beta release and is subject to change.</p> </important> <p>Disassociate the operations role from an environment. After this call is made, Elastic Beanstalk uses the caller's permissions for permissions to downstream services during subsequent calls acting on this environment.</p>
@@ -2828,8 +2828,8 @@ class ElasticBeanstalkClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_elastic_beanstalk.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_elastic_beanstalk.types.resource_arn.ResourceArn",
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
     ) -> "capo_elastic_beanstalk.types.resource_tags_description_message.ResourceTagsDescriptionMessage":
         """<p>Return the tags applied to an Elastic Beanstalk resource. The response contains a list of tag key-value pairs.</p> <p>Elastic Beanstalk supports tagging of all of its resources. For details about resource tagging, see <a href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/applications-tagging-resources.html">Tagging Application Resources</a>.</p> <p>This action only returns information about resources that the calling principle has IAM permissions to access. For example, consider a case where a user only has permission to access one of three resources. When the user calls the this action, the response will only include the one resource that the user has permission to access instead of all three resources. If the user doesn’t have access to any of the resources an empty result is returned.</p> <note> <p>The <a href="https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSElasticBeanstalkReadOnly.html">AWSElasticBeanstalkReadOnly</a> managed policy allows operators to view information about resources related to Elastic Beanstalk. For more information, see <a href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.iam.managed-policies.html"> Managing Elastic Beanstalk user policies</a> in the <i>Elastic Beanstalk Developer Guide</i>. For detailed instructions to attach a policy to a user or group, see the section <a href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.iam.managed-policies.html#iam-userpolicies-managed"> Controlling access with managed policies</a> in the same topic.</p> </note>
@@ -2932,8 +2932,8 @@ class ElasticBeanstalkClient:
 
     def request_environment_info(
         self,
-        info_type: "capo_elastic_beanstalk.types.environment_info_type.EnvironmentInfoType",
         *,
+        info_type: "capo_elastic_beanstalk.types.environment_info_type.EnvironmentInfoType",
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         environment_id: Optional[
             "capo_elastic_beanstalk.types.environment_id.EnvironmentId"
@@ -3048,8 +3048,8 @@ class ElasticBeanstalkClient:
 
     def retrieve_environment_info(
         self,
-        info_type: "capo_elastic_beanstalk.types.environment_info_type.EnvironmentInfoType",
         *,
+        info_type: "capo_elastic_beanstalk.types.environment_info_type.EnvironmentInfoType",
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         environment_id: Optional[
             "capo_elastic_beanstalk.types.environment_id.EnvironmentId"
@@ -3249,8 +3249,8 @@ class ElasticBeanstalkClient:
 
     def update_application(
         self,
-        application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         *,
+        application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         description: Optional[
             "capo_elastic_beanstalk.types.description.Description"
@@ -3305,9 +3305,9 @@ class ElasticBeanstalkClient:
 
     def update_application_resource_lifecycle(
         self,
+        *,
         application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         resource_lifecycle_config: "capo_elastic_beanstalk.types.application_resource_lifecycle_config.ApplicationResourceLifecycleConfig",
-        *,
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
     ) -> "capo_elastic_beanstalk.types.application_resource_lifecycle_description_message.ApplicationResourceLifecycleDescriptionMessage":
         """<p>Modifies lifecycle settings for an application.</p>
@@ -3353,9 +3353,9 @@ class ElasticBeanstalkClient:
 
     def update_application_version(
         self,
+        *,
         application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         version_label: "capo_elastic_beanstalk.types.version_label.VersionLabel",
-        *,
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         description: Optional[
             "capo_elastic_beanstalk.types.description.Description"
@@ -3412,9 +3412,9 @@ class ElasticBeanstalkClient:
 
     def update_configuration_template(
         self,
+        *,
         application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         template_name: "capo_elastic_beanstalk.types.configuration_template_name.ConfigurationTemplateName",
-        *,
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         description: Optional[
             "capo_elastic_beanstalk.types.description.Description"
@@ -3609,8 +3609,8 @@ class ElasticBeanstalkClient:
 
     def update_tags_for_resource(
         self,
-        resource_arn: "capo_elastic_beanstalk.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_elastic_beanstalk.types.resource_arn.ResourceArn",
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         tags_to_add: Optional["capo_elastic_beanstalk.types.tag_list.TagList"] = None,
         tags_to_remove: Optional[
@@ -3666,9 +3666,9 @@ class ElasticBeanstalkClient:
 
     def validate_configuration_settings(
         self,
+        *,
         application_name: "capo_elastic_beanstalk.types.application_name.ApplicationName",
         option_settings: "capo_elastic_beanstalk.types.configuration_option_settings_list.ConfigurationOptionSettingsList",
-        *,
         config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
         template_name: Optional[
             "capo_elastic_beanstalk.types.configuration_template_name.ConfigurationTemplateName"

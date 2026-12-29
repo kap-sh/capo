@@ -190,9 +190,9 @@ class BCMDataExportsClient:
 
     def get_execution(
         self,
+        *,
         export_arn: "capo_bcm_data_exports.types.arn.Arn",
         execution_id: "capo_bcm_data_exports.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
     ) -> "capo_bcm_data_exports.types.get_execution_response.GetExecutionResponse":
         """<p>Exports data based on the source data update.</p>
@@ -241,8 +241,8 @@ class BCMDataExportsClient:
 
     def get_table(
         self,
-        table_name: "capo_bcm_data_exports.types.table_name.TableName",
         *,
+        table_name: "capo_bcm_data_exports.types.table_name.TableName",
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
         table_properties: Optional[
             "capo_bcm_data_exports.types.table_properties.TableProperties"
@@ -294,8 +294,8 @@ class BCMDataExportsClient:
 
     def list_executions(
         self,
-        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         *,
+        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
         max_results: Optional[
             "capo_bcm_data_exports.types.max_results.MaxResults"
@@ -354,8 +354,8 @@ class BCMDataExportsClient:
 
     def iter_list_executions(
         self,
-        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         *,
+        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
         max_results: Optional[
             "capo_bcm_data_exports.types.max_results.MaxResults"
@@ -367,8 +367,8 @@ class BCMDataExportsClient:
         _token = next_token
         while True:
             _response = self.list_executions(
-                export_arn=export_arn,
                 config_overrides=config_overrides,
+                export_arn=export_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -463,8 +463,8 @@ class BCMDataExportsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_bcm_data_exports.types.arn.Arn",
         *,
+        resource_arn: "capo_bcm_data_exports.types.arn.Arn",
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
         max_results: Optional[
             "capo_bcm_data_exports.types.max_results.MaxResults"
@@ -524,9 +524,9 @@ class BCMDataExportsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_bcm_data_exports.types.arn.Arn",
         resource_tags: "capo_bcm_data_exports.types.resource_tag_list.ResourceTagList",
-        *,
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
     ) -> "capo_bcm_data_exports.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags for an existing data export definition.</p>
@@ -576,9 +576,9 @@ class BCMDataExportsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_bcm_data_exports.types.arn.Arn",
         resource_tag_keys: "capo_bcm_data_exports.types.resource_tag_key_list.ResourceTagKeyList",
-        *,
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
     ) -> "capo_bcm_data_exports.types.untag_resource_response.UntagResourceResponse":
         """<p>Deletes tags associated with an existing data export definition.</p>
@@ -628,8 +628,8 @@ class BCMDataExportsClient:
 
     def create_export(
         self,
-        export: "capo_bcm_data_exports.types.export.Export",
         *,
+        export: "capo_bcm_data_exports.types.export.Export",
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
         resource_tags: Optional[
             "capo_bcm_data_exports.types.resource_tag_list.ResourceTagList"
@@ -683,8 +683,8 @@ class BCMDataExportsClient:
 
     def get_export(
         self,
-        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         *,
+        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
     ) -> "capo_bcm_data_exports.types.get_export_response.GetExportResponse":
         """<p>Views the definition of an existing data export.</p>
@@ -731,9 +731,9 @@ class BCMDataExportsClient:
 
     def update_export(
         self,
+        *,
         export_arn: "capo_bcm_data_exports.types.arn.Arn",
         export: "capo_bcm_data_exports.types.export.Export",
-        *,
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
     ) -> "capo_bcm_data_exports.types.update_export_response.UpdateExportResponse":
         """<p>Updates an existing data export by overwriting all export parameters. All export parameters must be provided in the UpdateExport request.</p>
@@ -782,8 +782,8 @@ class BCMDataExportsClient:
 
     def delete_export(
         self,
-        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         *,
+        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
     ) -> "capo_bcm_data_exports.types.delete_export_response.DeleteExportResponse":
         """<p>Deletes an existing data export.</p>

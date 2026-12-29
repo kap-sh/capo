@@ -55,10 +55,10 @@ class MigrationWorkflow:
 
     def create(
         self,
+        *,
         name: str,
         template_id: str,
         input_parameters: "capo_migrationhuborchestrator.types.step_input_parameters.StepInputParameters",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         description: Optional[str] = None,
         application_configuration_id: Optional[str] = None,
@@ -152,8 +152,8 @@ class MigrationWorkflow:
 
     def read(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_migration_workflow_response.GetMigrationWorkflowResponse":
         """<p>Get migration workflow.</p>
@@ -211,8 +211,8 @@ class MigrationWorkflow:
 
     def update(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         name: Optional[str] = None,
         description: Optional[str] = None,
@@ -303,8 +303,8 @@ class MigrationWorkflow:
 
     def delete(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.delete_migration_workflow_response.DeleteMigrationWorkflowResponse":
         """<p>Delete a migration workflow. You must pause a running workflow in Migration Hub Orchestrator console to delete it.</p>
@@ -433,8 +433,8 @@ class MigrationWorkflow:
 
     def start_workflow(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.start_migration_workflow_response.StartMigrationWorkflowResponse":
         """<p>Start a migration workflow.</p>
@@ -482,8 +482,8 @@ class MigrationWorkflow:
 
     def stop_workflow(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.stop_migration_workflow_response.StopMigrationWorkflowResponse":
         """<p>Stop an ongoing migration workflow.</p>
@@ -536,10 +536,10 @@ class AsyncMigrationWorkflow:
 
     async def create(
         self,
+        *,
         name: str,
         template_id: str,
         input_parameters: "capo_migrationhuborchestrator.types.step_input_parameters.StepInputParameters",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         description: Optional[str] = None,
         application_configuration_id: Optional[str] = None,
@@ -634,8 +634,8 @@ class AsyncMigrationWorkflow:
 
     async def read(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_migration_workflow_response.GetMigrationWorkflowResponse":
         """<p>Get migration workflow.</p>
@@ -694,8 +694,8 @@ class AsyncMigrationWorkflow:
 
     async def update(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         name: Optional[str] = None,
         description: Optional[str] = None,
@@ -787,8 +787,8 @@ class AsyncMigrationWorkflow:
 
     async def delete(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.delete_migration_workflow_response.DeleteMigrationWorkflowResponse":
         """<p>Delete a migration workflow. You must pause a running workflow in Migration Hub Orchestrator console to delete it.</p>
@@ -919,8 +919,8 @@ class AsyncMigrationWorkflow:
 
     async def start_workflow(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.start_migration_workflow_response.StartMigrationWorkflowResponse":
         """<p>Start a migration workflow.</p>
@@ -969,8 +969,8 @@ class AsyncMigrationWorkflow:
 
     async def stop_workflow(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.stop_migration_workflow_response.StopMigrationWorkflowResponse":
         """<p>Stop an ongoing migration workflow.</p>

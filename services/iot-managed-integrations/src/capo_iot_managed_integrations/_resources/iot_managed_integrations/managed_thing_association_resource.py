@@ -42,9 +42,9 @@ class ManagedThingAssociationResource:
 
     def deregister_account_association(
         self,
+        *,
         managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Deregister an account association from a managed thing.</p>
@@ -161,10 +161,10 @@ class ManagedThingAssociationResource:
 
     def register_account_association(
         self,
+        *,
         managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         device_discovery_id: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.register_account_association_response.RegisterAccountAssociationResponse":
         """<p>Registers an account association with a managed thing, establishing a connection between a device and a third-party account.</p>
@@ -222,9 +222,9 @@ class AsyncManagedThingAssociationResource:
 
     async def deregister_account_association(
         self,
+        *,
         managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Deregister an account association from a managed thing.</p>
@@ -343,10 +343,10 @@ class AsyncManagedThingAssociationResource:
 
     async def register_account_association(
         self,
+        *,
         managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         device_discovery_id: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.register_account_association_response.RegisterAccountAssociationResponse":
         """<p>Registers an account association with a managed thing, establishing a connection between a device and a third-party account.</p>

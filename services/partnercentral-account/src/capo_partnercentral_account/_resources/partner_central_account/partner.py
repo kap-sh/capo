@@ -80,12 +80,12 @@ class Partner:
 
     def create(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         legal_name: "capo_partnercentral_account.types.sensitive_unicode_string.SensitiveUnicodeString",
         primary_solution_type: "capo_partnercentral_account.types.primary_solution_type.PrimarySolutionType",
         alliance_lead_contact: "capo_partnercentral_account.types.alliance_lead_contact.AllianceLeadContact",
         email_verification_code: "capo_partnercentral_account.types.email_verification_code.EmailVerificationCode",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -175,9 +175,9 @@ class Partner:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_partner_response.GetPartnerResponse":
         """<p>Retrieves detailed information about a specific partner account.</p>
@@ -239,8 +239,8 @@ class Partner:
 
     def list(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         next_token: Optional[
             "capo_partnercentral_account.types.next_token.NextToken"
@@ -305,11 +305,11 @@ class Partner:
 
     def associate_aws_training_certification_email_domain(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         email: "capo_partnercentral_account.types.email.Email",
         email_verification_code: "capo_partnercentral_account.types.email_verification_code.EmailVerificationCode",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -384,10 +384,10 @@ class Partner:
 
     def cancel_profile_update_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         task_id: "capo_partnercentral_account.types.profile_task_id.ProfileTaskId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -447,10 +447,10 @@ class Partner:
 
     def disassociate_aws_training_certification_email_domain(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         domain_name: "capo_partnercentral_account.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -510,9 +510,9 @@ class Partner:
 
     def get_alliance_lead_contact(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_alliance_lead_contact_response.GetAllianceLeadContactResponse":
         """<p>Retrieves the alliance lead contact information for a partner account.</p>
@@ -572,9 +572,9 @@ class Partner:
 
     def get_profile_update_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_profile_update_task_response.GetProfileUpdateTaskResponse":
         """<p>Retrieves information about a specific profile update task.</p>
@@ -624,9 +624,9 @@ class Partner:
 
     def get_profile_visibility(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_profile_visibility_response.GetProfileVisibilityResponse":
         """<p>Retrieves the visibility settings for a partner profile, determining who can see the profile information.</p>
@@ -676,9 +676,9 @@ class Partner:
 
     def get_qualifications_association_details(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_qualifications_association_details_response.GetQualificationsAssociationDetailsResponse":
         """<p>Returns your current qualifications association status, the primary partner, and the full list of partners associated under the primary partner.</p>
@@ -728,9 +728,9 @@ class Partner:
 
     def get_qualifications_association_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_qualifications_association_task_response.GetQualificationsAssociationTaskResponse":
         """<p>Retrieves the status and details of the most recent qualifications association task for your partner account. Use this operation to poll the progress of an association task initiated by <code>StartQualificationsAssociationTask</code>.</p>
@@ -780,9 +780,9 @@ class Partner:
 
     def get_qualifications_disassociation_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_qualifications_disassociation_task_response.GetQualificationsDisassociationTaskResponse":
         """<p>Retrieves the status and details of the most recent qualifications disassociation task for your partner account. Use this operation to poll the progress of a disassociation task initiated by <code>StartQualificationsDisassociationTask</code>.</p>
@@ -832,10 +832,10 @@ class Partner:
 
     def put_alliance_lead_contact(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         alliance_lead_contact: "capo_partnercentral_account.types.alliance_lead_contact.AllianceLeadContact",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         email_verification_code: Optional[
             "capo_partnercentral_account.types.email_verification_code.EmailVerificationCode"
@@ -916,10 +916,10 @@ class Partner:
 
     def put_profile_visibility(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         visibility: "capo_partnercentral_account.types.profile_visibility.ProfileVisibility",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.put_profile_visibility_response.PutProfileVisibilityResponse":
         """<p>Sets the visibility level for a partner profile, controlling who can view the profile information.</p>
@@ -972,10 +972,10 @@ class Partner:
 
     def start_profile_update_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         task_details: "capo_partnercentral_account.types.task_details.TaskDetails",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -1036,10 +1036,10 @@ class Partner:
 
     def start_qualifications_association_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         primary_partner: "capo_partnercentral_account.types.qualifications_association_partner.QualificationsAssociationPartner",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -1099,10 +1099,10 @@ class Partner:
 
     def start_qualifications_disassociation_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         associated_partner: "capo_partnercentral_account.types.qualifications_association_partner.QualificationsAssociationPartner",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -1167,12 +1167,12 @@ class AsyncPartner:
 
     async def create(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         legal_name: "capo_partnercentral_account.types.sensitive_unicode_string.SensitiveUnicodeString",
         primary_solution_type: "capo_partnercentral_account.types.primary_solution_type.PrimarySolutionType",
         alliance_lead_contact: "capo_partnercentral_account.types.alliance_lead_contact.AllianceLeadContact",
         email_verification_code: "capo_partnercentral_account.types.email_verification_code.EmailVerificationCode",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -1263,9 +1263,9 @@ class AsyncPartner:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_partner_response.GetPartnerResponse":
         """<p>Retrieves detailed information about a specific partner account.</p>
@@ -1328,8 +1328,8 @@ class AsyncPartner:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         next_token: Optional[
             "capo_partnercentral_account.types.next_token.NextToken"
@@ -1395,11 +1395,11 @@ class AsyncPartner:
 
     async def associate_aws_training_certification_email_domain(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         email: "capo_partnercentral_account.types.email.Email",
         email_verification_code: "capo_partnercentral_account.types.email_verification_code.EmailVerificationCode",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -1475,10 +1475,10 @@ class AsyncPartner:
 
     async def cancel_profile_update_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         task_id: "capo_partnercentral_account.types.profile_task_id.ProfileTaskId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -1539,10 +1539,10 @@ class AsyncPartner:
 
     async def disassociate_aws_training_certification_email_domain(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         domain_name: "capo_partnercentral_account.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -1603,9 +1603,9 @@ class AsyncPartner:
 
     async def get_alliance_lead_contact(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_alliance_lead_contact_response.GetAllianceLeadContactResponse":
         """<p>Retrieves the alliance lead contact information for a partner account.</p>
@@ -1666,9 +1666,9 @@ class AsyncPartner:
 
     async def get_profile_update_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_profile_update_task_response.GetProfileUpdateTaskResponse":
         """<p>Retrieves information about a specific profile update task.</p>
@@ -1719,9 +1719,9 @@ class AsyncPartner:
 
     async def get_profile_visibility(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_profile_visibility_response.GetProfileVisibilityResponse":
         """<p>Retrieves the visibility settings for a partner profile, determining who can see the profile information.</p>
@@ -1772,9 +1772,9 @@ class AsyncPartner:
 
     async def get_qualifications_association_details(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_qualifications_association_details_response.GetQualificationsAssociationDetailsResponse":
         """<p>Returns your current qualifications association status, the primary partner, and the full list of partners associated under the primary partner.</p>
@@ -1825,9 +1825,9 @@ class AsyncPartner:
 
     async def get_qualifications_association_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_qualifications_association_task_response.GetQualificationsAssociationTaskResponse":
         """<p>Retrieves the status and details of the most recent qualifications association task for your partner account. Use this operation to poll the progress of an association task initiated by <code>StartQualificationsAssociationTask</code>.</p>
@@ -1878,9 +1878,9 @@ class AsyncPartner:
 
     async def get_qualifications_disassociation_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_qualifications_disassociation_task_response.GetQualificationsDisassociationTaskResponse":
         """<p>Retrieves the status and details of the most recent qualifications disassociation task for your partner account. Use this operation to poll the progress of a disassociation task initiated by <code>StartQualificationsDisassociationTask</code>.</p>
@@ -1931,10 +1931,10 @@ class AsyncPartner:
 
     async def put_alliance_lead_contact(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         alliance_lead_contact: "capo_partnercentral_account.types.alliance_lead_contact.AllianceLeadContact",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         email_verification_code: Optional[
             "capo_partnercentral_account.types.email_verification_code.EmailVerificationCode"
@@ -2016,10 +2016,10 @@ class AsyncPartner:
 
     async def put_profile_visibility(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         visibility: "capo_partnercentral_account.types.profile_visibility.ProfileVisibility",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.put_profile_visibility_response.PutProfileVisibilityResponse":
         """<p>Sets the visibility level for a partner profile, controlling who can view the profile information.</p>
@@ -2073,10 +2073,10 @@ class AsyncPartner:
 
     async def start_profile_update_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         task_details: "capo_partnercentral_account.types.task_details.TaskDetails",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -2138,10 +2138,10 @@ class AsyncPartner:
 
     async def start_qualifications_association_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         primary_partner: "capo_partnercentral_account.types.qualifications_association_partner.QualificationsAssociationPartner",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -2202,10 +2202,10 @@ class AsyncPartner:
 
     async def start_qualifications_disassociation_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         associated_partner: "capo_partnercentral_account.types.qualifications_association_partner.QualificationsAssociationPartner",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"

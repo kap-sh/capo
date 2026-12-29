@@ -232,8 +232,8 @@ class MigrationHubStrategyClient:
 
     def get_application_component_details(
         self,
-        application_component_id: "capo_migrationhubstrategy.types.application_component_id.ApplicationComponentId",
         *,
+        application_component_id: "capo_migrationhubstrategy.types.application_component_id.ApplicationComponentId",
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
     ) -> "capo_migrationhubstrategy.types.get_application_component_details_response.GetApplicationComponentDetailsResponse":
         """<p> Retrieves details about an application component. </p>
@@ -279,8 +279,8 @@ class MigrationHubStrategyClient:
 
     def get_application_component_strategies(
         self,
-        application_component_id: "capo_migrationhubstrategy.types.application_component_id.ApplicationComponentId",
         *,
+        application_component_id: "capo_migrationhubstrategy.types.application_component_id.ApplicationComponentId",
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
     ) -> "capo_migrationhubstrategy.types.get_application_component_strategies_response.GetApplicationComponentStrategiesResponse":
         """<p> Retrieves a list of all the recommended strategies and tools for an application component running on a server. </p>
@@ -326,8 +326,8 @@ class MigrationHubStrategyClient:
 
     def get_assessment(
         self,
-        id: "capo_migrationhubstrategy.types.async_task_id.AsyncTaskId",
         *,
+        id: "capo_migrationhubstrategy.types.async_task_id.AsyncTaskId",
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
     ) -> (
         "capo_migrationhubstrategy.types.get_assessment_response.GetAssessmentResponse"
@@ -376,8 +376,8 @@ class MigrationHubStrategyClient:
 
     def get_import_file_task(
         self,
-        id: "capo_migrationhubstrategy.types.string.String",
         *,
+        id: "capo_migrationhubstrategy.types.string.String",
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
     ) -> "capo_migrationhubstrategy.types.get_import_file_task_response.GetImportFileTaskResponse":
         """<p> Retrieves the details about a specific import task. </p>
@@ -544,8 +544,8 @@ class MigrationHubStrategyClient:
 
     def get_recommendation_report_details(
         self,
-        id: "capo_migrationhubstrategy.types.recommendation_task_id.RecommendationTaskId",
         *,
+        id: "capo_migrationhubstrategy.types.recommendation_task_id.RecommendationTaskId",
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
     ) -> "capo_migrationhubstrategy.types.get_recommendation_report_details_response.GetRecommendationReportDetailsResponse":
         """<p> Retrieves detailed information about the specified recommendation report. </p>
@@ -593,8 +593,8 @@ class MigrationHubStrategyClient:
 
     def get_server_details(
         self,
-        server_id: "capo_migrationhubstrategy.types.server_id.ServerId",
         *,
+        server_id: "capo_migrationhubstrategy.types.server_id.ServerId",
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
         next_token: Optional[
             "capo_migrationhubstrategy.types.next_token.NextToken"
@@ -654,8 +654,8 @@ class MigrationHubStrategyClient:
 
     def iter_get_server_details(
         self,
-        server_id: "capo_migrationhubstrategy.types.server_id.ServerId",
         *,
+        server_id: "capo_migrationhubstrategy.types.server_id.ServerId",
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
         next_token: Optional[
             "capo_migrationhubstrategy.types.next_token.NextToken"
@@ -667,8 +667,8 @@ class MigrationHubStrategyClient:
         _token = next_token
         while True:
             _response = self.get_server_details(
-                server_id=server_id,
                 config_overrides=config_overrides,
+                server_id=server_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -682,8 +682,8 @@ class MigrationHubStrategyClient:
 
     def get_server_strategies(
         self,
-        server_id: "capo_migrationhubstrategy.types.server_id.ServerId",
         *,
+        server_id: "capo_migrationhubstrategy.types.server_id.ServerId",
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
     ) -> "capo_migrationhubstrategy.types.get_server_strategies_response.GetServerStrategiesResponse":
         """<p> Retrieves recommended strategies and tools for the specified server. </p>
@@ -1345,10 +1345,10 @@ class MigrationHubStrategyClient:
 
     def start_import_file_task(
         self,
+        *,
         name: "capo_migrationhubstrategy.types.string.String",
         s3_bucket: "capo_migrationhubstrategy.types.import_s3_bucket.importS3Bucket",
         s3key: "capo_migrationhubstrategy.types.string.String",
-        *,
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
         data_source_type: Optional[
             "capo_migrationhubstrategy.types.data_source_type.DataSourceType"
@@ -1473,8 +1473,8 @@ class MigrationHubStrategyClient:
 
     def stop_assessment(
         self,
-        assessment_id: "capo_migrationhubstrategy.types.async_task_id.AsyncTaskId",
         *,
+        assessment_id: "capo_migrationhubstrategy.types.async_task_id.AsyncTaskId",
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
     ) -> "capo_migrationhubstrategy.types.stop_assessment_response.StopAssessmentResponse":
         """<p> Stops the assessment of an on-premises environment. </p>
@@ -1521,8 +1521,8 @@ class MigrationHubStrategyClient:
 
     def update_application_component_config(
         self,
-        application_component_id: "capo_migrationhubstrategy.types.application_component_id.ApplicationComponentId",
         *,
+        application_component_id: "capo_migrationhubstrategy.types.application_component_id.ApplicationComponentId",
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
         inclusion_status: Optional[
             "capo_migrationhubstrategy.types.inclusion_status.InclusionStatus"
@@ -1615,8 +1615,8 @@ class MigrationHubStrategyClient:
 
     def update_server_config(
         self,
-        server_id: "capo_migrationhubstrategy.types.server_id.ServerId",
         *,
+        server_id: "capo_migrationhubstrategy.types.server_id.ServerId",
         config_overrides: Optional[MigrationHubStrategyClientConfig] = None,
         strategy_option: Optional[
             "capo_migrationhubstrategy.types.strategy_option.StrategyOption"

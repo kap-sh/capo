@@ -223,8 +223,8 @@ class GeoRoutesClient:
 
     def calculate_isolines(
         self,
-        thresholds: "capo_geo_routes.types.isoline_thresholds.IsolineThresholds",
         *,
+        thresholds: "capo_geo_routes.types.isoline_thresholds.IsolineThresholds",
         config_overrides: Optional[GeoRoutesClientConfig] = None,
         allow: Optional[
             "capo_geo_routes.types.isoline_allow_options.IsolineAllowOptions"
@@ -390,9 +390,9 @@ class GeoRoutesClient:
 
     def calculate_route_matrix(
         self,
+        *,
         destinations: "capo_geo_routes.types.route_matrix_destination_list.RouteMatrixDestinationList",
         origins: "capo_geo_routes.types.route_matrix_origin_list.RouteMatrixOriginList",
-        *,
         config_overrides: Optional[GeoRoutesClientConfig] = None,
         allow: Optional[
             "capo_geo_routes.types.route_matrix_allow_options.RouteMatrixAllowOptions"
@@ -532,9 +532,9 @@ class GeoRoutesClient:
 
     def calculate_routes(
         self,
+        *,
         destination: "capo_geo_routes.types.position.Position",
         origin: "capo_geo_routes.types.position.Position",
-        *,
         config_overrides: Optional[GeoRoutesClientConfig] = None,
         allow: Optional[
             "capo_geo_routes.types.route_allow_options.RouteAllowOptions"
@@ -740,8 +740,8 @@ class GeoRoutesClient:
 
     def optimize_waypoints(
         self,
-        origin: "capo_geo_routes.types.position.Position",
         *,
+        origin: "capo_geo_routes.types.position.Position",
         config_overrides: Optional[GeoRoutesClientConfig] = None,
         avoid: Optional[
             "capo_geo_routes.types.waypoint_optimization_avoidance_options.WaypointOptimizationAvoidanceOptions"
@@ -891,8 +891,8 @@ class GeoRoutesClient:
 
     def snap_to_roads(
         self,
-        trace_points: "capo_geo_routes.types.road_snap_trace_point_list.RoadSnapTracePointList",
         *,
+        trace_points: "capo_geo_routes.types.road_snap_trace_point_list.RoadSnapTracePointList",
         config_overrides: Optional[GeoRoutesClientConfig] = None,
         key: Optional["capo_geo_routes.types.api_key.ApiKey"] = None,
         snapped_geometry_format: Optional[

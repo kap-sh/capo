@@ -63,10 +63,10 @@ class PricingRule:
 
     def create(
         self,
+        *,
         name: "capo_billingconductor.types.pricing_rule_name.PricingRuleName",
         scope: "capo_billingconductor.types.pricing_rule_scope.PricingRuleScope",
         type: "capo_billingconductor.types.pricing_rule_type.PricingRuleType",
-        *,
         config_overrides: Optional[billingconductorClientConfig] = None,
         client_token: Optional[
             "capo_billingconductor.types.client_token.ClientToken"
@@ -180,8 +180,8 @@ class PricingRule:
 
     def update(
         self,
-        arn: "capo_billingconductor.types.pricing_rule_arn.PricingRuleArn",
         *,
+        arn: "capo_billingconductor.types.pricing_rule_arn.PricingRuleArn",
         config_overrides: Optional[billingconductorClientConfig] = None,
         name: Optional[
             "capo_billingconductor.types.pricing_rule_name.PricingRuleName"
@@ -289,8 +289,8 @@ class PricingRule:
 
     def delete(
         self,
-        arn: "capo_billingconductor.types.pricing_rule_arn.PricingRuleArn",
         *,
+        arn: "capo_billingconductor.types.pricing_rule_arn.PricingRuleArn",
         config_overrides: Optional[billingconductorClientConfig] = None,
     ) -> (
         "capo_billingconductor.types.delete_pricing_rule_output.DeletePricingRuleOutput"
@@ -418,8 +418,8 @@ class PricingRule:
 
     def list_pricing_rules_associated_to_pricing_plan(
         self,
-        pricing_plan_arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         *,
+        pricing_plan_arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         config_overrides: Optional[billingconductorClientConfig] = None,
         billing_period: Optional[
             "capo_billingconductor.types.billing_period.BillingPeriod"
@@ -489,10 +489,10 @@ class AsyncPricingRule:
 
     async def create(
         self,
+        *,
         name: "capo_billingconductor.types.pricing_rule_name.PricingRuleName",
         scope: "capo_billingconductor.types.pricing_rule_scope.PricingRuleScope",
         type: "capo_billingconductor.types.pricing_rule_type.PricingRuleType",
-        *,
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         client_token: Optional[
             "capo_billingconductor.types.client_token.ClientToken"
@@ -607,8 +607,8 @@ class AsyncPricingRule:
 
     async def update(
         self,
-        arn: "capo_billingconductor.types.pricing_rule_arn.PricingRuleArn",
         *,
+        arn: "capo_billingconductor.types.pricing_rule_arn.PricingRuleArn",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         name: Optional[
             "capo_billingconductor.types.pricing_rule_name.PricingRuleName"
@@ -717,8 +717,8 @@ class AsyncPricingRule:
 
     async def delete(
         self,
-        arn: "capo_billingconductor.types.pricing_rule_arn.PricingRuleArn",
         *,
+        arn: "capo_billingconductor.types.pricing_rule_arn.PricingRuleArn",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
     ) -> (
         "capo_billingconductor.types.delete_pricing_rule_output.DeletePricingRuleOutput"
@@ -848,8 +848,8 @@ class AsyncPricingRule:
 
     async def list_pricing_rules_associated_to_pricing_plan(
         self,
-        pricing_plan_arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         *,
+        pricing_plan_arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         billing_period: Optional[
             "capo_billingconductor.types.billing_period.BillingPeriod"

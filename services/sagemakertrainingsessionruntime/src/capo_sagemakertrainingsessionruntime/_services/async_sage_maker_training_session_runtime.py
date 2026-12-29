@@ -173,9 +173,9 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
 
     async def execute_sampling_operation(
         self,
+        *,
         training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         operation_config: "capo_sagemakertrainingsessionruntime.types.sample_operation_config.SampleOperationConfig",
-        *,
         config_overrides: Optional[
             AsyncSageMakerTrainingSessionRuntimeClientConfig
         ] = None,
@@ -244,10 +244,10 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
 
     async def execute_training_operation(
         self,
+        *,
         training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         sequence_number: "capo_sagemakertrainingsessionruntime.types.sequence_number.SequenceNumber",
         operation_config: "capo_sagemakertrainingsessionruntime.types.operation_config.OperationConfig",
-        *,
         config_overrides: Optional[
             AsyncSageMakerTrainingSessionRuntimeClientConfig
         ] = None,
@@ -324,9 +324,9 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
 
     async def get_sampling_operation_result(
         self,
+        *,
         training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         operation_id: "capo_sagemakertrainingsessionruntime.types.operation_id.OperationId",
-        *,
         config_overrides: Optional[
             AsyncSageMakerTrainingSessionRuntimeClientConfig
         ] = None,
@@ -396,9 +396,9 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
 
     async def get_training_operation_result(
         self,
+        *,
         training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         operation_id: "capo_sagemakertrainingsessionruntime.types.operation_id.OperationId",
-        *,
         config_overrides: Optional[
             AsyncSageMakerTrainingSessionRuntimeClientConfig
         ] = None,
@@ -456,8 +456,8 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
 
     async def sample_training_session(
         self,
-        training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         *,
+        training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         config_overrides: Optional[
             AsyncSageMakerTrainingSessionRuntimeClientConfig
         ] = None,
@@ -556,8 +556,8 @@ class AsyncSageMakerTrainingSessionRuntimeClient:
     @asynccontextmanager
     async def sample_training_session_with_response_stream(
         self,
-        training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         *,
+        training_session_name: "capo_sagemakertrainingsessionruntime.types.training_session_name.TrainingSessionName",
         config_overrides: Optional[
             AsyncSageMakerTrainingSessionRuntimeClientConfig
         ] = None,

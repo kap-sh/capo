@@ -49,11 +49,11 @@ class ActResource:
 
     def create(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
         session_id: "capo_nova_act.types.uuid_string.UuidString",
         task: "capo_nova_act.types.task.Task",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         tool_specs: Optional["capo_nova_act.types.tool_specs.ToolSpecs"] = None,
         client_token: Optional["capo_nova_act.types.client_token.ClientToken"] = None,
@@ -125,8 +125,8 @@ class ActResource:
 
     def list(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[NovaActClientConfig] = None,
         workflow_run_id: Optional["capo_nova_act.types.uuid_string.UuidString"] = None,
         session_id: Optional["capo_nova_act.types.uuid_string.UuidString"] = None,
@@ -195,12 +195,12 @@ class ActResource:
 
     def invoke_act_step(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
         session_id: "capo_nova_act.types.uuid_string.UuidString",
         act_id: "capo_nova_act.types.uuid_string.UuidString",
         call_results: "capo_nova_act.types.call_results.CallResults",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         previous_step_id: Optional["capo_nova_act.types.uuid_string.UuidString"] = None,
     ) -> "capo_nova_act.types.invoke_act_step_response.InvokeActStepResponse":
@@ -281,12 +281,12 @@ class ActResource:
 
     def update_act(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
         session_id: "capo_nova_act.types.uuid_string.UuidString",
         act_id: "capo_nova_act.types.uuid_string.UuidString",
         status: "capo_nova_act.types.act_status.ActStatus",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         error: Optional["capo_nova_act.types.act_error.ActError"] = None,
     ) -> "capo_nova_act.types.update_act_response.UpdateActResponse":
@@ -359,11 +359,11 @@ class AsyncActResource:
 
     async def create(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
         session_id: "capo_nova_act.types.uuid_string.UuidString",
         task: "capo_nova_act.types.task.Task",
-        *,
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
         tool_specs: Optional["capo_nova_act.types.tool_specs.ToolSpecs"] = None,
         client_token: Optional["capo_nova_act.types.client_token.ClientToken"] = None,
@@ -436,8 +436,8 @@ class AsyncActResource:
 
     async def list(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
         workflow_run_id: Optional["capo_nova_act.types.uuid_string.UuidString"] = None,
         session_id: Optional["capo_nova_act.types.uuid_string.UuidString"] = None,
@@ -507,12 +507,12 @@ class AsyncActResource:
 
     async def invoke_act_step(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
         session_id: "capo_nova_act.types.uuid_string.UuidString",
         act_id: "capo_nova_act.types.uuid_string.UuidString",
         call_results: "capo_nova_act.types.call_results.CallResults",
-        *,
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
         previous_step_id: Optional["capo_nova_act.types.uuid_string.UuidString"] = None,
     ) -> "capo_nova_act.types.invoke_act_step_response.InvokeActStepResponse":
@@ -594,12 +594,12 @@ class AsyncActResource:
 
     async def update_act(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
         session_id: "capo_nova_act.types.uuid_string.UuidString",
         act_id: "capo_nova_act.types.uuid_string.UuidString",
         status: "capo_nova_act.types.act_status.ActStatus",
-        *,
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
         error: Optional["capo_nova_act.types.act_error.ActError"] = None,
     ) -> "capo_nova_act.types.update_act_response.UpdateActResponse":

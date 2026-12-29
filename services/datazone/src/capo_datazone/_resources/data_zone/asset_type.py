@@ -41,11 +41,11 @@ class AssetType:
 
     def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.type_name.TypeName",
         forms_input: "capo_datazone.types.forms_input_map.FormsInputMap",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
     ) -> "capo_datazone.types.create_asset_type_output.CreateAssetTypeOutput":
@@ -124,9 +124,9 @@ class AssetType:
 
     def delete_asset_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_type_identifier.AssetTypeIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_asset_type_output.DeleteAssetTypeOutput":
         """<p>Deletes an asset type in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The asset type must exist in the domain. </p> </li> <li> <p>You must have DeleteAssetType permission.</p> </li> <li> <p>The asset type must not be in use (e.g., assigned to any asset). If used, deletion will fail.</p> </li> <li> <p>You should retrieve the asset type using get-asset-type to confirm its presence before deletion.</p> </li> </ul>
@@ -178,9 +178,9 @@ class AssetType:
 
     def get_asset_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_type_identifier.AssetTypeIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_asset_type_output.GetAssetTypeOutput":
@@ -248,11 +248,11 @@ class AsyncAssetType:
 
     async def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.type_name.TypeName",
         forms_input: "capo_datazone.types.forms_input_map.FormsInputMap",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
     ) -> "capo_datazone.types.create_asset_type_output.CreateAssetTypeOutput":
@@ -332,9 +332,9 @@ class AsyncAssetType:
 
     async def delete_asset_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_type_identifier.AssetTypeIdentifier",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_asset_type_output.DeleteAssetTypeOutput":
         """<p>Deletes an asset type in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The asset type must exist in the domain. </p> </li> <li> <p>You must have DeleteAssetType permission.</p> </li> <li> <p>The asset type must not be in use (e.g., assigned to any asset). If used, deletion will fail.</p> </li> <li> <p>You should retrieve the asset type using get-asset-type to confirm its presence before deletion.</p> </li> </ul>
@@ -387,9 +387,9 @@ class AsyncAssetType:
 
     async def get_asset_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_type_identifier.AssetTypeIdentifier",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_asset_type_output.GetAssetTypeOutput":

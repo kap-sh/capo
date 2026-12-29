@@ -45,9 +45,9 @@ class SchemaVersionResource:
 
     def read(
         self,
+        *,
         type: "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
         schema_versioned_id: "capo_iot_managed_integrations.types.schema_versioned_id.SchemaVersionedId",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         format: Optional[
             "capo_iot_managed_integrations.types.schema_version_format.SchemaVersionFormat"
@@ -116,8 +116,8 @@ class SchemaVersionResource:
 
     def list(
         self,
-        type: "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
         *,
+        type: "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         max_results: Optional[
             "capo_iot_managed_integrations.types.max_results.MaxResults"
@@ -218,9 +218,9 @@ class AsyncSchemaVersionResource:
 
     async def read(
         self,
+        *,
         type: "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
         schema_versioned_id: "capo_iot_managed_integrations.types.schema_versioned_id.SchemaVersionedId",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         format: Optional[
             "capo_iot_managed_integrations.types.schema_version_format.SchemaVersionFormat"
@@ -290,8 +290,8 @@ class AsyncSchemaVersionResource:
 
     async def list(
         self,
-        type: "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
         *,
+        type: "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         max_results: Optional[
             "capo_iot_managed_integrations.types.max_results.MaxResults"

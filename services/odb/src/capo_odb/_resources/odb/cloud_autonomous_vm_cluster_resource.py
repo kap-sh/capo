@@ -46,6 +46,7 @@ class CloudAutonomousVmClusterResource:
 
     def create(
         self,
+        *,
         cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
@@ -53,7 +54,6 @@ class CloudAutonomousVmClusterResource:
         cpu_core_count_per_node: int,
         memory_per_oracle_compute_unit_in_g_bs: int,
         total_container_databases: int,
-        *,
         config_overrides: Optional[odbClientConfig] = None,
         client_token: Optional[
             "capo_odb.types.general_input_string.GeneralInputString"
@@ -160,8 +160,8 @@ class CloudAutonomousVmClusterResource:
 
     def read(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.get_cloud_autonomous_vm_cluster_output.GetCloudAutonomousVmClusterOutput":
         """<p>Gets information about a specific Autonomous VM cluster.</p>
@@ -209,8 +209,8 @@ class CloudAutonomousVmClusterResource:
 
     def update(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
         autonomous_data_storage_size_in_t_bs: Optional[float] = None,
         cpu_core_count_per_node: Optional[int] = None,
@@ -293,8 +293,8 @@ class CloudAutonomousVmClusterResource:
 
     def delete(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.delete_cloud_autonomous_vm_cluster_output.DeleteCloudAutonomousVmClusterOutput":
         """<p>Deletes an Autonomous VM cluster.</p>
@@ -401,8 +401,8 @@ class CloudAutonomousVmClusterResource:
 
     def list_autonomous_virtual_machines(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -463,6 +463,7 @@ class AsyncCloudAutonomousVmClusterResource:
 
     async def create(
         self,
+        *,
         cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
@@ -470,7 +471,6 @@ class AsyncCloudAutonomousVmClusterResource:
         cpu_core_count_per_node: int,
         memory_per_oracle_compute_unit_in_g_bs: int,
         total_container_databases: int,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         client_token: Optional[
             "capo_odb.types.general_input_string.GeneralInputString"
@@ -578,8 +578,8 @@ class AsyncCloudAutonomousVmClusterResource:
 
     async def read(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_cloud_autonomous_vm_cluster_output.GetCloudAutonomousVmClusterOutput":
         """<p>Gets information about a specific Autonomous VM cluster.</p>
@@ -628,8 +628,8 @@ class AsyncCloudAutonomousVmClusterResource:
 
     async def update(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         autonomous_data_storage_size_in_t_bs: Optional[float] = None,
         cpu_core_count_per_node: Optional[int] = None,
@@ -713,8 +713,8 @@ class AsyncCloudAutonomousVmClusterResource:
 
     async def delete(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_cloud_autonomous_vm_cluster_output.DeleteCloudAutonomousVmClusterOutput":
         """<p>Deletes an Autonomous VM cluster.</p>
@@ -823,8 +823,8 @@ class AsyncCloudAutonomousVmClusterResource:
 
     async def list_autonomous_virtual_machines(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,

@@ -36,8 +36,8 @@ class TableBucketReplicationResource:
 
     def delete_table_bucket_replication(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[S3TablesClientConfig] = None,
         version_token: Optional[
             "capo_s3tables.types.version_token.VersionToken"
@@ -91,8 +91,8 @@ class TableBucketReplicationResource:
 
     def get_table_bucket_replication(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[S3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_bucket_replication_response.GetTableBucketReplicationResponse":
         """<p>Retrieves the replication configuration for a table bucket.This operation returns the IAM role, <code>versionToken</code>, and replication rules that define how tables in this bucket are replicated to other buckets.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketReplication</code> permission to use this operation.</p> </dd> </dl>
@@ -142,9 +142,9 @@ class TableBucketReplicationResource:
 
     def put_table_bucket_replication(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         configuration: "capo_s3tables.types.table_bucket_replication_configuration.TableBucketReplicationConfiguration",
-        *,
         config_overrides: Optional[S3TablesClientConfig] = None,
         version_token: Optional[
             "capo_s3tables.types.version_token.VersionToken"
@@ -207,8 +207,8 @@ class AsyncTableBucketReplicationResource:
 
     async def delete_table_bucket_replication(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         version_token: Optional[
             "capo_s3tables.types.version_token.VersionToken"
@@ -263,8 +263,8 @@ class AsyncTableBucketReplicationResource:
 
     async def get_table_bucket_replication(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_bucket_replication_response.GetTableBucketReplicationResponse":
         """<p>Retrieves the replication configuration for a table bucket.This operation returns the IAM role, <code>versionToken</code>, and replication rules that define how tables in this bucket are replicated to other buckets.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketReplication</code> permission to use this operation.</p> </dd> </dl>
@@ -315,9 +315,9 @@ class AsyncTableBucketReplicationResource:
 
     async def put_table_bucket_replication(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         configuration: "capo_s3tables.types.table_bucket_replication_configuration.TableBucketReplicationConfiguration",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         version_token: Optional[
             "capo_s3tables.types.version_token.VersionToken"

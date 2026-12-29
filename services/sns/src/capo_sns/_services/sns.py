@@ -267,11 +267,11 @@ class SNSClient:
 
     def add_permission(
         self,
+        *,
         topic_arn: "capo_sns.types.topic_arn.topicARN",
         label: "capo_sns.types.label.label",
         aws_account_id: "capo_sns.types.delegates_list.DelegatesList",
         action_name: "capo_sns.types.actions_list.ActionsList",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> None:
         """<p>Adds a statement to a topic's access control policy, granting access for the specified Amazon Web Services accounts to the specified actions.</p> <note> <p>To remove the ability to change topic permissions, you must deny permissions to the <code>AddPermission</code>, <code>RemovePermission</code>, and <code>SetTopicAttributes</code> actions in your IAM policy.</p> </note>
@@ -322,8 +322,8 @@ class SNSClient:
 
     def check_if_phone_number_is_opted_out(
         self,
-        phone_number: "capo_sns.types.phone_number.PhoneNumber",
         *,
+        phone_number: "capo_sns.types.phone_number.PhoneNumber",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.check_if_phone_number_is_opted_out_response.CheckIfPhoneNumberIsOptedOutResponse":
         """<p>Accepts a phone number and indicates whether the phone holder has opted out of receiving SMS messages from your Amazon Web Services account. You cannot send SMS messages to a number that is opted out.</p> <p>To resume sending messages, you can opt in the number by using the <code>OptInPhoneNumber</code> action.</p>
@@ -382,9 +382,9 @@ class SNSClient:
 
     def confirm_subscription(
         self,
+        *,
         topic_arn: "capo_sns.types.topic_arn.topicARN",
         token: "capo_sns.types.token.token",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
         authenticate_on_unsubscribe: Optional[
             "capo_sns.types.authenticate_on_unsubscribe.authenticateOnUnsubscribe"
@@ -442,10 +442,10 @@ class SNSClient:
 
     def create_platform_application(
         self,
+        *,
         name: "capo_sns.types.string.String",
         platform: "capo_sns.types.string.String",
         attributes: "capo_sns.types.map_string_to_string.MapStringToString",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.create_platform_application_response.CreatePlatformApplicationResponse":
         """<p>Creates a platform application object for one of the supported push notification services, such as APNS and GCM (Firebase Cloud Messaging), to which devices and mobile apps may register. You must specify <code>PlatformPrincipal</code> and <code>PlatformCredential</code> attributes when using the <code>CreatePlatformApplication</code> action.</p> <p> <code>PlatformPrincipal</code> and <code>PlatformCredential</code> are received from the notification service.</p> <ul> <li> <p>For ADM, <code>PlatformPrincipal</code> is <code>client id</code> and <code>PlatformCredential</code> is <code>client secret</code>.</p> </li> <li> <p>For APNS and <code>APNS_SANDBOX</code> using certificate credentials, <code>PlatformPrincipal</code> is <code>SSL certificate</code> and <code>PlatformCredential</code> is <code>private key</code>.</p> </li> <li> <p>For APNS and <code>APNS_SANDBOX</code> using token credentials, <code>PlatformPrincipal</code> is <code>signing key ID</code> and <code>PlatformCredential</code> is <code>signing key</code>.</p> </li> <li> <p>For Baidu, <code>PlatformPrincipal</code> is <code>API key</code> and <code>PlatformCredential</code> is <code>secret key</code>.</p> </li> <li> <p>For GCM (Firebase Cloud Messaging) using key credentials, there is no <code>PlatformPrincipal</code>. The <code>PlatformCredential</code> is <code>API key</code>.</p> </li> <li> <p>For GCM (Firebase Cloud Messaging) using token credentials, there is no <code>PlatformPrincipal</code>. The <code>PlatformCredential</code> is a JSON formatted private key file. When using the Amazon Web Services CLI or Amazon Web Services SDKs, the file must be in string format and special characters must be ignored. To format the file correctly, Amazon SNS recommends using the following command: <code>SERVICE_JSON=$(jq @json < service.json)</code>.</p> </li> <li> <p>For MPNS, <code>PlatformPrincipal</code> is <code>TLS certificate</code> and <code>PlatformCredential</code> is <code>private key</code>.</p> </li> <li> <p>For WNS, <code>PlatformPrincipal</code> is <code>Package Security Identifier</code> and <code>PlatformCredential</code> is <code>secret key</code>.</p> </li> </ul> <p>You can use the returned <code>PlatformApplicationArn</code> as an attribute for the <code>CreatePlatformEndpoint</code> action.</p>
@@ -495,9 +495,9 @@ class SNSClient:
 
     def create_platform_endpoint(
         self,
+        *,
         platform_application_arn: "capo_sns.types.string.String",
         token: "capo_sns.types.string.String",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
         custom_user_data: Optional["capo_sns.types.string.String"] = None,
         attributes: Optional[
@@ -556,8 +556,8 @@ class SNSClient:
 
     def create_sms_sandbox_phone_number(
         self,
-        phone_number: "capo_sns.types.phone_number_string.PhoneNumberString",
         *,
+        phone_number: "capo_sns.types.phone_number_string.PhoneNumberString",
         config_overrides: Optional[SNSClientConfig] = None,
         language_code: Optional[
             "capo_sns.types.language_code_string.LanguageCodeString"
@@ -624,8 +624,8 @@ class SNSClient:
 
     def create_topic(
         self,
-        name: "capo_sns.types.topic_name.topicName",
         *,
+        name: "capo_sns.types.topic_name.topicName",
         config_overrides: Optional[SNSClientConfig] = None,
         attributes: Optional[
             "capo_sns.types.topic_attributes_map.TopicAttributesMap"
@@ -691,8 +691,8 @@ class SNSClient:
 
     def delete_endpoint(
         self,
-        endpoint_arn: "capo_sns.types.string.String",
         *,
+        endpoint_arn: "capo_sns.types.string.String",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> None:
         """<p>Deletes the endpoint for a device and mobile app from Amazon SNS. This action is idempotent. For more information, see <a href="https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html">Using Amazon SNS Mobile Push Notifications</a>. </p> <p>When you delete an endpoint that is also subscribed to a topic, then you must also unsubscribe the endpoint from the topic.</p>
@@ -736,8 +736,8 @@ class SNSClient:
 
     def delete_platform_application(
         self,
-        platform_application_arn: "capo_sns.types.string.String",
         *,
+        platform_application_arn: "capo_sns.types.string.String",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> None:
         """<p>Deletes a platform application object for one of the supported push notification services, such as APNS and GCM (Firebase Cloud Messaging). For more information, see <a href="https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html">Using Amazon SNS Mobile Push Notifications</a>. </p>
@@ -781,8 +781,8 @@ class SNSClient:
 
     def delete_sms_sandbox_phone_number(
         self,
-        phone_number: "capo_sns.types.phone_number_string.PhoneNumberString",
         *,
+        phone_number: "capo_sns.types.phone_number_string.PhoneNumberString",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.delete_sms_sandbox_phone_number_result.DeleteSMSSandboxPhoneNumberResult":
         """<p>Deletes an Amazon Web Services account's verified or pending phone number from the SMS sandbox.</p> <p>When you start using Amazon SNS to send SMS messages, your Amazon Web Services account is in the <i>SMS sandbox</i>. The SMS sandbox provides a safe environment for you to try Amazon SNS features without risking your reputation as an SMS sender. While your Amazon Web Services account is in the SMS sandbox, you can use all of the features of Amazon SNS. However, you can send SMS messages only to verified destination phone numbers. For more information, including how to move out of the sandbox to send messages without restrictions, see <a href="https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html">SMS sandbox</a> in the <i>Amazon SNS Developer Guide</i>.</p>
@@ -843,8 +843,8 @@ class SNSClient:
 
     def delete_topic(
         self,
-        topic_arn: "capo_sns.types.topic_arn.topicARN",
         *,
+        topic_arn: "capo_sns.types.topic_arn.topicARN",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> None:
         """<p>Deletes a topic and all its subscriptions. Deleting a topic might prevent some messages previously sent to the topic from being delivered to subscribers. This action is idempotent, so deleting a topic that does not exist does not result in an error.</p>
@@ -893,8 +893,8 @@ class SNSClient:
 
     def get_data_protection_policy(
         self,
-        resource_arn: "capo_sns.types.topic_arn.topicARN",
         *,
+        resource_arn: "capo_sns.types.topic_arn.topicARN",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.get_data_protection_policy_response.GetDataProtectionPolicyResponse":
         """<important> <p>Amazon SNS message data protection is no longer available to new customers. For more information and guidance on alternatives, see <a href="https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html">Amazon SNS message data protection availability change</a>.</p> </important> <p>Retrieves the specified inline <code>DataProtectionPolicy</code> document that is stored in the specified Amazon SNS topic. </p>
@@ -942,8 +942,8 @@ class SNSClient:
 
     def get_endpoint_attributes(
         self,
-        endpoint_arn: "capo_sns.types.string.String",
         *,
+        endpoint_arn: "capo_sns.types.string.String",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> (
         "capo_sns.types.get_endpoint_attributes_response.GetEndpointAttributesResponse"
@@ -992,8 +992,8 @@ class SNSClient:
 
     def get_platform_application_attributes(
         self,
-        platform_application_arn: "capo_sns.types.string.String",
         *,
+        platform_application_arn: "capo_sns.types.string.String",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.get_platform_application_attributes_response.GetPlatformApplicationAttributesResponse":
         """<p>Retrieves the attributes of the platform application object for the supported push notification services, such as APNS and GCM (Firebase Cloud Messaging). For more information, see <a href="https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html">Using Amazon SNS Mobile Push Notifications</a>. </p>
@@ -1127,8 +1127,8 @@ class SNSClient:
 
     def get_subscription_attributes(
         self,
-        subscription_arn: "capo_sns.types.subscription_arn.subscriptionARN",
         *,
+        subscription_arn: "capo_sns.types.subscription_arn.subscriptionARN",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.get_subscription_attributes_response.GetSubscriptionAttributesResponse":
         """<p>Returns all of the properties of a subscription.</p>
@@ -1175,8 +1175,8 @@ class SNSClient:
 
     def get_topic_attributes(
         self,
-        topic_arn: "capo_sns.types.topic_arn.topicARN",
         *,
+        topic_arn: "capo_sns.types.topic_arn.topicARN",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.get_topic_attributes_response.GetTopicAttributesResponse":
         """<p>Returns all of the properties of a topic. Topic properties returned might differ based on the authorization of the user.</p>
@@ -1224,8 +1224,8 @@ class SNSClient:
 
     def list_endpoints_by_platform_application(
         self,
-        platform_application_arn: "capo_sns.types.string.String",
         *,
+        platform_application_arn: "capo_sns.types.string.String",
         config_overrides: Optional[SNSClientConfig] = None,
         next_token: Optional["capo_sns.types.string.String"] = None,
     ) -> "capo_sns.types.list_endpoints_by_platform_application_response.ListEndpointsByPlatformApplicationResponse":
@@ -1276,16 +1276,16 @@ class SNSClient:
 
     def iter_list_endpoints_by_platform_application(
         self,
-        platform_application_arn: "capo_sns.types.string.String",
         *,
+        platform_application_arn: "capo_sns.types.string.String",
         config_overrides: Optional[SNSClientConfig] = None,
         next_token: Optional["capo_sns.types.string.String"] = None,
     ) -> "Iterator[capo_sns.types.endpoint.Endpoint]":
         _token = next_token
         while True:
             _response = self.list_endpoints_by_platform_application(
-                platform_application_arn=platform_application_arn,
                 config_overrides=config_overrides,
+                platform_application_arn=platform_application_arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("endpoints",))
@@ -1690,8 +1690,8 @@ class SNSClient:
 
     def list_subscriptions_by_topic(
         self,
-        topic_arn: "capo_sns.types.topic_arn.topicARN",
         *,
+        topic_arn: "capo_sns.types.topic_arn.topicARN",
         config_overrides: Optional[SNSClientConfig] = None,
         next_token: Optional["capo_sns.types.next_token.nextToken"] = None,
     ) -> "capo_sns.types.list_subscriptions_by_topic_response.ListSubscriptionsByTopicResponse":
@@ -1742,16 +1742,16 @@ class SNSClient:
 
     def iter_list_subscriptions_by_topic(
         self,
-        topic_arn: "capo_sns.types.topic_arn.topicARN",
         *,
+        topic_arn: "capo_sns.types.topic_arn.topicARN",
         config_overrides: Optional[SNSClientConfig] = None,
         next_token: Optional["capo_sns.types.next_token.nextToken"] = None,
     ) -> "Iterator[capo_sns.types.subscription.Subscription]":
         _token = next_token
         while True:
             _response = self.list_subscriptions_by_topic(
-                topic_arn=topic_arn,
                 config_overrides=config_overrides,
+                topic_arn=topic_arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("subscriptions",))
@@ -1764,8 +1764,8 @@ class SNSClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_sns.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_sns.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>List all tags added to the specified Amazon SNS topic. For an overview, see <a href="https://docs.aws.amazon.com/sns/latest/dg/sns-tags.html">Amazon SNS Tags</a> in the <i>Amazon Simple Notification Service Developer Guide</i>.</p>
@@ -1880,8 +1880,8 @@ class SNSClient:
 
     def opt_in_phone_number(
         self,
-        phone_number: "capo_sns.types.phone_number.PhoneNumber",
         *,
+        phone_number: "capo_sns.types.phone_number.PhoneNumber",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.opt_in_phone_number_response.OptInPhoneNumberResponse":
         """<p>Use this request to opt in a phone number that is opted out, which enables you to resume sending SMS messages to the number.</p> <p>You can opt in a phone number only once every 30 days.</p>
@@ -1936,8 +1936,8 @@ class SNSClient:
 
     def publish(
         self,
-        message: "capo_sns.types.message.message",
         *,
+        message: "capo_sns.types.message.message",
         config_overrides: Optional[SNSClientConfig] = None,
         topic_arn: Optional["capo_sns.types.topic_arn.topicARN"] = None,
         target_arn: Optional["capo_sns.types.string.String"] = None,
@@ -2034,9 +2034,9 @@ class SNSClient:
 
     def publish_batch(
         self,
+        *,
         topic_arn: "capo_sns.types.topic_arn.topicARN",
         publish_batch_request_entries: "capo_sns.types.publish_batch_request_entry_list.PublishBatchRequestEntryList",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.publish_batch_response.PublishBatchResponse":
         """<p>Publishes up to 10 messages to the specified topic in a single batch. This is a batch version of the <code>Publish</code> API. If you try to send more than 10 messages in a single batch request, you will receive a <code>TooManyEntriesInBatchRequest</code> exception.</p> <p>For FIFO topics, multiple messages within a single batch are published in the order they are sent, and messages are deduplicated within the batch and across batches for five minutes.</p> <p>The result of publishing each message is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.</p> <p>By default, the maximum allowed individual message size and the maximum total payload size (the sum of the individual lengths of all of the batched messages) are both 256 KiB (262,144 bytes). To publish larger batches, set the topic's <code>MaximumMessageSize</code> attribute, which supports values up to 1 MiB (1,048,576 bytes). The combined size of all messages in the batch, including each message's body and attributes, must not exceed the topic's <code>MaximumMessageSize</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/sns/latest/dg/large-message-payloads.html">Large message payloads</a> in the <i>Amazon SNS Developer Guide.</i> </p> <important> <p>The <code>PublishBatch</code> API can send up to 10 messages at a time. If you attempt to send more than 10 messages in one request, you will encounter a <code>TooManyEntriesInBatchRequest</code> exception. In such cases, split your messages into multiple requests, each containing no more than 10 messages.</p> </important> <p>Some actions take lists of parameters. These lists are specified using the <code>param.n</code> notation. Values of <code>n</code> are integers starting from <b>1</b>. For example, a parameter list with two elements looks like this:</p> <p> <code>&AttributeName.1=first</code> </p> <p> <code>&AttributeName.2=second</code> </p> <p>If you send a batch message to a topic, Amazon SNS publishes the batch message to each endpoint that is subscribed to the topic. The format of the batch message depends on the notification protocol for each subscribed endpoint.</p> <p>When a <code>messageId</code> is returned, the batch message is saved, and Amazon SNS immediately delivers the message to subscribers.</p>
@@ -2101,9 +2101,9 @@ class SNSClient:
 
     def put_data_protection_policy(
         self,
+        *,
         resource_arn: "capo_sns.types.topic_arn.topicARN",
         data_protection_policy: "capo_sns.types.attribute_value.attributeValue",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> None:
         """<important> <p>Amazon SNS message data protection is no longer available to new customers. For more information and guidance on alternatives, see <a href="https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html">Amazon SNS message data protection availability change</a>.</p> </important> <p>Adds or updates an inline policy document that is stored in the specified Amazon SNS topic.</p>
@@ -2151,9 +2151,9 @@ class SNSClient:
 
     def remove_permission(
         self,
+        *,
         topic_arn: "capo_sns.types.topic_arn.topicARN",
         label: "capo_sns.types.label.label",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> None:
         """<p>Removes a statement from a topic's access control policy.</p> <note> <p>To remove the ability to change topic permissions, you must deny permissions to the <code>AddPermission</code>, <code>RemovePermission</code>, and <code>SetTopicAttributes</code> actions in your IAM policy.</p> </note>
@@ -2200,9 +2200,9 @@ class SNSClient:
 
     def set_endpoint_attributes(
         self,
+        *,
         endpoint_arn: "capo_sns.types.string.String",
         attributes: "capo_sns.types.map_string_to_string.MapStringToString",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> None:
         """<p>Sets the attributes for an endpoint for a device on one of the supported push notification services, such as GCM (Firebase Cloud Messaging) and APNS. For more information, see <a href="https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html">Using Amazon SNS Mobile Push Notifications</a>. </p>
@@ -2249,9 +2249,9 @@ class SNSClient:
 
     def set_platform_application_attributes(
         self,
+        *,
         platform_application_arn: "capo_sns.types.string.String",
         attributes: "capo_sns.types.map_string_to_string.MapStringToString",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> None:
         """<p>Sets the attributes of the platform application object for the supported push notification services, such as APNS and GCM (Firebase Cloud Messaging). For more information, see <a href="https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html">Using Amazon SNS Mobile Push Notifications</a>. For information on configuring attributes for message delivery status, see <a href="https://docs.aws.amazon.com/sns/latest/dg/sns-msg-status.html">Using Amazon SNS Application Attributes for Message Delivery Status</a>. </p>
@@ -2298,8 +2298,8 @@ class SNSClient:
 
     def set_sms_attributes(
         self,
-        attributes: "capo_sns.types.map_string_to_string.MapStringToString",
         *,
+        attributes: "capo_sns.types.map_string_to_string.MapStringToString",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.set_sms_attributes_response.SetSMSAttributesResponse":
         """<p>Use this request to set the default settings for sending SMS messages and receiving daily SMS usage reports.</p> <p>You can override some of these settings for a single message when you use the <code>Publish</code> action with the <code>MessageAttributes.entry.N</code> parameter. For more information, see <a href="https://docs.aws.amazon.com/sns/latest/dg/sms_publish-to-phone.html">Publishing to a mobile phone</a> in the <i>Amazon SNS Developer Guide</i>.</p> <note> <p>To use this operation, you must grant the Amazon SNS service principal (<code>sns.amazonaws.com</code>) permission to perform the <code>s3:ListBucket</code> action. </p> </note>
@@ -2346,9 +2346,9 @@ class SNSClient:
 
     def set_subscription_attributes(
         self,
+        *,
         subscription_arn: "capo_sns.types.subscription_arn.subscriptionARN",
         attribute_name: "capo_sns.types.attribute_name.attributeName",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
         attribute_value: Optional[
             "capo_sns.types.attribute_value.attributeValue"
@@ -2403,9 +2403,9 @@ class SNSClient:
 
     def set_topic_attributes(
         self,
+        *,
         topic_arn: "capo_sns.types.topic_arn.topicARN",
         attribute_name: "capo_sns.types.attribute_name.attributeName",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
         attribute_value: Optional[
             "capo_sns.types.attribute_value.attributeValue"
@@ -2459,9 +2459,9 @@ class SNSClient:
 
     def subscribe(
         self,
+        *,
         topic_arn: "capo_sns.types.topic_arn.topicARN",
         protocol: "capo_sns.types.protocol.protocol",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
         endpoint: Optional["capo_sns.types.endpoint2.Endpoint2"] = None,
         attributes: Optional[
@@ -2526,9 +2526,9 @@ class SNSClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_sns.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_sns.types.tag_list.TagList",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.tag_resource_response.TagResourceResponse":
         """<p>Add tags to the specified Amazon SNS topic. For an overview, see <a href="https://docs.aws.amazon.com/sns/latest/dg/sns-tags.html">Amazon SNS Tags</a> in the <i>Amazon SNS Developer Guide</i>.</p> <p>When you use topic tags, keep the following guidelines in mind:</p> <ul> <li> <p>Adding more than 50 tags to a topic isn't recommended.</p> </li> <li> <p>Tags don't have any semantic meaning. Amazon SNS interprets tags as character strings.</p> </li> <li> <p>Tags are case-sensitive.</p> </li> <li> <p>A new tag with a key identical to that of an existing tag overwrites the existing tag.</p> </li> <li> <p>Tagging actions are limited to 10 TPS per Amazon Web Services account, per Amazon Web Services Region. If your application requires a higher throughput, file a <a href="https://console.aws.amazon.com/support/home#/case/create?issueType=technical">technical support request</a>.</p> </li> </ul>
@@ -2580,8 +2580,8 @@ class SNSClient:
 
     def unsubscribe(
         self,
-        subscription_arn: "capo_sns.types.subscription_arn.subscriptionARN",
         *,
+        subscription_arn: "capo_sns.types.subscription_arn.subscriptionARN",
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> None:
         """<p>Deletes a subscription. If the subscription requires authentication for deletion, only the owner of the subscription or the topic's owner can unsubscribe, and an Amazon Web Services signature is required. If the <code>Unsubscribe</code> call does not require authentication and the requester is not the subscription owner, a final cancellation message is delivered to the endpoint, so that the endpoint owner can easily resubscribe to the topic if the <code>Unsubscribe</code> request was unintended.</p> <p>This action is throttled at 100 transactions per second (TPS).</p>
@@ -2627,9 +2627,9 @@ class SNSClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_sns.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_sns.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.untag_resource_response.UntagResourceResponse":
         """<p>Remove tags from the specified Amazon SNS topic. For an overview, see <a href="https://docs.aws.amazon.com/sns/latest/dg/sns-tags.html">Amazon SNS Tags</a> in the <i>Amazon SNS Developer Guide</i>.</p>
@@ -2681,9 +2681,9 @@ class SNSClient:
 
     def verify_sms_sandbox_phone_number(
         self,
+        *,
         phone_number: "capo_sns.types.phone_number_string.PhoneNumberString",
         one_time_password: "capo_sns.types.otp_code.OTPCode",
-        *,
         config_overrides: Optional[SNSClientConfig] = None,
     ) -> "capo_sns.types.verify_sms_sandbox_phone_number_result.VerifySMSSandboxPhoneNumberResult":
         """<p>Verifies a destination phone number with a one-time password (OTP) for the calling Amazon Web Services account.</p> <p>When you start using Amazon SNS to send SMS messages, your Amazon Web Services account is in the <i>SMS sandbox</i>. The SMS sandbox provides a safe environment for you to try Amazon SNS features without risking your reputation as an SMS sender. While your Amazon Web Services account is in the SMS sandbox, you can use all of the features of Amazon SNS. However, you can send SMS messages only to verified destination phone numbers. For more information, including how to move out of the sandbox to send messages without restrictions, see <a href="https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html">SMS sandbox</a> in the <i>Amazon SNS Developer Guide</i>.</p>

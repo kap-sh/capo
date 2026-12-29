@@ -59,9 +59,9 @@ class OtaTaskResource:
 
     def create(
         self,
+        *,
         s3_url: "capo_iot_managed_integrations.types.s3_url.S3Url",
         ota_type: "capo_iot_managed_integrations.types.ota_type.OtaType",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         description: Optional[
             "capo_iot_managed_integrations.types.ota_description.OtaDescription"
@@ -178,8 +178,8 @@ class OtaTaskResource:
 
     def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_ota_task_response.GetOtaTaskResponse":
         """<p>Get details of the over-the-air (OTA) task by its task id.</p>
@@ -237,8 +237,8 @@ class OtaTaskResource:
 
     def update(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         description: Optional[
             "capo_iot_managed_integrations.types.ota_description.OtaDescription"
@@ -296,8 +296,8 @@ class OtaTaskResource:
 
     def delete(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete the over-the-air (OTA) task.</p>
@@ -401,8 +401,8 @@ class OtaTaskResource:
 
     def list_ota_task_executions(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         next_token: Optional[
             "capo_iot_managed_integrations.types.ota_next_token.OtaNextToken"
@@ -467,9 +467,9 @@ class AsyncOtaTaskResource:
 
     async def create(
         self,
+        *,
         s3_url: "capo_iot_managed_integrations.types.s3_url.S3Url",
         ota_type: "capo_iot_managed_integrations.types.ota_type.OtaType",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         description: Optional[
             "capo_iot_managed_integrations.types.ota_description.OtaDescription"
@@ -587,8 +587,8 @@ class AsyncOtaTaskResource:
 
     async def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_ota_task_response.GetOtaTaskResponse":
         """<p>Get details of the over-the-air (OTA) task by its task id.</p>
@@ -647,8 +647,8 @@ class AsyncOtaTaskResource:
 
     async def update(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         description: Optional[
             "capo_iot_managed_integrations.types.ota_description.OtaDescription"
@@ -707,8 +707,8 @@ class AsyncOtaTaskResource:
 
     async def delete(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete the over-the-air (OTA) task.</p>
@@ -814,8 +814,8 @@ class AsyncOtaTaskResource:
 
     async def list_ota_task_executions(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         next_token: Optional[
             "capo_iot_managed_integrations.types.ota_next_token.OtaNextToken"

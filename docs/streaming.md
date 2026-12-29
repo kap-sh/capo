@@ -128,7 +128,7 @@ async def input_events():
 
 
 async with AsyncBedrockRuntimeClient(region="us-east-1") as bedrock:
-    async with bedrock.invoke_model_with_bidirectional_stream("amazon.nova-sonic-v1:0", input_events()) as response:
+    async with bedrock.invoke_model_with_bidirectional_stream("amazon.nova-sonic-v1:0", body=input_events()) as response:
         async for event in response["body"]:
             if "chunk" in event:
                 print(event["chunk"]["bytes"])

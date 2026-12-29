@@ -40,9 +40,9 @@ class SessionResource:
 
     def create(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         client_token: Optional["capo_nova_act.types.client_token.ClientToken"] = None,
     ) -> "capo_nova_act.types.create_session_response.CreateSessionResponse":
@@ -99,9 +99,9 @@ class SessionResource:
 
     def list(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         max_results: Optional["capo_nova_act.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_nova_act.types.next_token.NextToken"] = None,
@@ -169,9 +169,9 @@ class AsyncSessionResource:
 
     async def create(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
         client_token: Optional["capo_nova_act.types.client_token.ClientToken"] = None,
     ) -> "capo_nova_act.types.create_session_response.CreateSessionResponse":
@@ -229,9 +229,9 @@ class AsyncSessionResource:
 
     async def list(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
         max_results: Optional["capo_nova_act.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_nova_act.types.next_token.NextToken"] = None,

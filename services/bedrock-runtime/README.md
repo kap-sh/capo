@@ -297,7 +297,7 @@ async def main():
     role = stage = None
     async with AsyncBedrockRuntimeClient(region="us-east-1") as bedrock:
         async with bedrock.invoke_model_with_bidirectional_stream(
-            "amazon.nova-2-sonic-v1:0", conversation(speech, replied)
+            "amazon.nova-2-sonic-v1:0", body=conversation(speech, replied)
         ) as response:
             async for output in response["body"]:
                 match output:

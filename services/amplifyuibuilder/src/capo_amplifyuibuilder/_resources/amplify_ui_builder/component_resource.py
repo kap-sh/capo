@@ -49,10 +49,10 @@ class ComponentResource:
 
     def create(
         self,
+        *,
         app_id: str,
         environment_name: str,
         component_to_create: "capo_amplifyuibuilder.types.create_component_data.CreateComponentData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -110,10 +110,10 @@ class ComponentResource:
 
     def read(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_component_response.GetComponentResponse":
         """<p>Returns an existing component for an Amplify app.</p>
@@ -163,11 +163,11 @@ class ComponentResource:
 
     def update(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
         updated_component: "capo_amplifyuibuilder.types.update_component_data.UpdateComponentData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -226,10 +226,10 @@ class ComponentResource:
 
     def delete(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> None:
         """<p>Deletes a component from an Amplify app.</p>
@@ -277,9 +277,9 @@ class ComponentResource:
 
     def list(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -336,9 +336,9 @@ class ComponentResource:
 
     def export_components(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.export_components_response.ExportComponentsResponse":
@@ -394,10 +394,10 @@ class AsyncComponentResource:
 
     async def create(
         self,
+        *,
         app_id: str,
         environment_name: str,
         component_to_create: "capo_amplifyuibuilder.types.create_component_data.CreateComponentData",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -456,10 +456,10 @@ class AsyncComponentResource:
 
     async def read(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_component_response.GetComponentResponse":
         """<p>Returns an existing component for an Amplify app.</p>
@@ -510,11 +510,11 @@ class AsyncComponentResource:
 
     async def update(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
         updated_component: "capo_amplifyuibuilder.types.update_component_data.UpdateComponentData",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -574,10 +574,10 @@ class AsyncComponentResource:
 
     async def delete(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
     ) -> None:
         """<p>Deletes a component from an Amplify app.</p>
@@ -626,9 +626,9 @@ class AsyncComponentResource:
 
     async def list(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -686,9 +686,9 @@ class AsyncComponentResource:
 
     async def export_components(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.export_components_response.ExportComponentsResponse":

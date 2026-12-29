@@ -48,10 +48,10 @@ class EnvironmentBlueprintConfiguration:
 
     def put(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_blueprint_identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
         enabled_regions: "capo_datazone.types.enabled_region_list.EnabledRegionList",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         provisioning_role_arn: Optional["capo_datazone.types.role_arn.RoleArn"] = None,
         manage_access_role_arn: Optional["capo_datazone.types.role_arn.RoleArn"] = None,
@@ -151,9 +151,9 @@ class EnvironmentBlueprintConfiguration:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_blueprint_identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_environment_blueprint_configuration_output.GetEnvironmentBlueprintConfigurationOutput":
         """<p>Gets the blueprint configuration in Amazon DataZone.</p>
@@ -204,9 +204,9 @@ class EnvironmentBlueprintConfiguration:
 
     def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_blueprint_identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_environment_blueprint_configuration_output.DeleteEnvironmentBlueprintConfigurationOutput":
         """<p>Deletes the blueprint configuration in Amazon DataZone.</p>
@@ -257,8 +257,8 @@ class EnvironmentBlueprintConfiguration:
 
     def list(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -322,10 +322,10 @@ class AsyncEnvironmentBlueprintConfiguration:
 
     async def put(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_blueprint_identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
         enabled_regions: "capo_datazone.types.enabled_region_list.EnabledRegionList",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         provisioning_role_arn: Optional["capo_datazone.types.role_arn.RoleArn"] = None,
         manage_access_role_arn: Optional["capo_datazone.types.role_arn.RoleArn"] = None,
@@ -426,9 +426,9 @@ class AsyncEnvironmentBlueprintConfiguration:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_blueprint_identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_environment_blueprint_configuration_output.GetEnvironmentBlueprintConfigurationOutput":
         """<p>Gets the blueprint configuration in Amazon DataZone.</p>
@@ -480,9 +480,9 @@ class AsyncEnvironmentBlueprintConfiguration:
 
     async def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_blueprint_identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_environment_blueprint_configuration_output.DeleteEnvironmentBlueprintConfigurationOutput":
         """<p>Deletes the blueprint configuration in Amazon DataZone.</p>
@@ -534,8 +534,8 @@ class AsyncEnvironmentBlueprintConfiguration:
 
     async def list(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[

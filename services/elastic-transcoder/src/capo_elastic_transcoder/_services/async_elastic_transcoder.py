@@ -225,8 +225,8 @@ class AsyncElasticTranscoderClient:
 
     async def cancel_job(
         self,
-        id: "capo_elastic_transcoder.types.id.Id",
         *,
+        id: "capo_elastic_transcoder.types.id.Id",
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
     ) -> "capo_elastic_transcoder.types.cancel_job_response.CancelJobResponse":
         """<p>The CancelJob operation cancels an unfinished job.</p> <note> <p>You can only cancel a job that has a status of <code>Submitted</code>. To prevent a pipeline from starting to process a job while you're getting the job identifier, use <a>UpdatePipelineStatus</a> to temporarily pause the pipeline.</p> </note>
@@ -276,8 +276,8 @@ class AsyncElasticTranscoderClient:
 
     async def create_job(
         self,
-        pipeline_id: "capo_elastic_transcoder.types.id.Id",
         *,
+        pipeline_id: "capo_elastic_transcoder.types.id.Id",
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
         input: Optional["capo_elastic_transcoder.types.job_input.JobInput"] = None,
         inputs: Optional["capo_elastic_transcoder.types.job_inputs.JobInputs"] = None,
@@ -363,10 +363,10 @@ class AsyncElasticTranscoderClient:
 
     async def create_pipeline(
         self,
+        *,
         name: "capo_elastic_transcoder.types.name.Name",
         input_bucket: "capo_elastic_transcoder.types.bucket_name.BucketName",
         role: "capo_elastic_transcoder.types.role.Role",
-        *,
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
         output_bucket: Optional[
             "capo_elastic_transcoder.types.bucket_name.BucketName"
@@ -452,9 +452,9 @@ class AsyncElasticTranscoderClient:
 
     async def create_preset(
         self,
+        *,
         name: "capo_elastic_transcoder.types.name.Name",
         container: "capo_elastic_transcoder.types.preset_container.PresetContainer",
-        *,
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
         description: Optional[
             "capo_elastic_transcoder.types.description.Description"
@@ -529,8 +529,8 @@ class AsyncElasticTranscoderClient:
 
     async def delete_pipeline(
         self,
-        id: "capo_elastic_transcoder.types.id.Id",
         *,
+        id: "capo_elastic_transcoder.types.id.Id",
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
     ) -> (
         "capo_elastic_transcoder.types.delete_pipeline_response.DeletePipelineResponse"
@@ -582,8 +582,8 @@ class AsyncElasticTranscoderClient:
 
     async def delete_preset(
         self,
-        id: "capo_elastic_transcoder.types.id.Id",
         *,
+        id: "capo_elastic_transcoder.types.id.Id",
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
     ) -> "capo_elastic_transcoder.types.delete_preset_response.DeletePresetResponse":
         """<p>The DeletePreset operation removes a preset that you've added in an AWS region.</p> <note> <p>You can't delete the default presets that are included with Elastic Transcoder.</p> </note>
@@ -632,8 +632,8 @@ class AsyncElasticTranscoderClient:
 
     async def list_jobs_by_pipeline(
         self,
-        pipeline_id: "capo_elastic_transcoder.types.id.Id",
         *,
+        pipeline_id: "capo_elastic_transcoder.types.id.Id",
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
         ascending: Optional["capo_elastic_transcoder.types.ascending.Ascending"] = None,
         page_token: Optional["capo_elastic_transcoder.types.id.Id"] = None,
@@ -690,8 +690,8 @@ class AsyncElasticTranscoderClient:
 
     async def iter_list_jobs_by_pipeline(
         self,
-        pipeline_id: "capo_elastic_transcoder.types.id.Id",
         *,
+        pipeline_id: "capo_elastic_transcoder.types.id.Id",
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
         ascending: Optional["capo_elastic_transcoder.types.ascending.Ascending"] = None,
         page_token: Optional["capo_elastic_transcoder.types.id.Id"] = None,
@@ -699,8 +699,8 @@ class AsyncElasticTranscoderClient:
         _token = page_token
         while True:
             _response = await self.list_jobs_by_pipeline(
-                pipeline_id=pipeline_id,
                 config_overrides=config_overrides,
+                pipeline_id=pipeline_id,
                 ascending=ascending,
                 page_token=_token,
             )
@@ -714,8 +714,8 @@ class AsyncElasticTranscoderClient:
 
     async def list_jobs_by_status(
         self,
-        status: "capo_elastic_transcoder.types.job_status.JobStatus",
         *,
+        status: "capo_elastic_transcoder.types.job_status.JobStatus",
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
         ascending: Optional["capo_elastic_transcoder.types.ascending.Ascending"] = None,
         page_token: Optional["capo_elastic_transcoder.types.id.Id"] = None,
@@ -772,8 +772,8 @@ class AsyncElasticTranscoderClient:
 
     async def iter_list_jobs_by_status(
         self,
-        status: "capo_elastic_transcoder.types.job_status.JobStatus",
         *,
+        status: "capo_elastic_transcoder.types.job_status.JobStatus",
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
         ascending: Optional["capo_elastic_transcoder.types.ascending.Ascending"] = None,
         page_token: Optional["capo_elastic_transcoder.types.id.Id"] = None,
@@ -781,8 +781,8 @@ class AsyncElasticTranscoderClient:
         _token = page_token
         while True:
             _response = await self.list_jobs_by_status(
-                status=status,
                 config_overrides=config_overrides,
+                status=status,
                 ascending=ascending,
                 page_token=_token,
             )
@@ -946,8 +946,8 @@ class AsyncElasticTranscoderClient:
 
     async def read_job(
         self,
-        id: "capo_elastic_transcoder.types.id.Id",
         *,
+        id: "capo_elastic_transcoder.types.id.Id",
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
     ) -> "capo_elastic_transcoder.types.read_job_response.ReadJobResponse":
         """<p>The ReadJob operation returns detailed information about a job.</p>
@@ -996,8 +996,8 @@ class AsyncElasticTranscoderClient:
 
     async def wait_until_job_complete(
         self,
-        id: "capo_elastic_transcoder.types.id.Id",
         *,
+        id: "capo_elastic_transcoder.types.id.Id",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -1006,10 +1006,10 @@ class AsyncElasticTranscoderClient:
         """Wait for job_complete.
 
         Args:
-            id (str): <p>The identifier of the job for which you want to get detailed information.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The identifier of the job for which you want to get detailed information.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1018,7 +1018,7 @@ class AsyncElasticTranscoderClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.read_job(  # noqa: F841
-                    id=id, config_overrides=config_overrides
+                    config_overrides=config_overrides, id=id
                 )
             except ServiceError as e:
                 op_error = e
@@ -1055,8 +1055,8 @@ class AsyncElasticTranscoderClient:
 
     async def read_pipeline(
         self,
-        id: "capo_elastic_transcoder.types.id.Id",
         *,
+        id: "capo_elastic_transcoder.types.id.Id",
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
     ) -> "capo_elastic_transcoder.types.read_pipeline_response.ReadPipelineResponse":
         """<p>The ReadPipeline operation gets detailed information about a pipeline.</p>
@@ -1105,8 +1105,8 @@ class AsyncElasticTranscoderClient:
 
     async def read_preset(
         self,
-        id: "capo_elastic_transcoder.types.id.Id",
         *,
+        id: "capo_elastic_transcoder.types.id.Id",
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
     ) -> "capo_elastic_transcoder.types.read_preset_response.ReadPresetResponse":
         """<p>The ReadPreset operation gets detailed information about a preset.</p>
@@ -1155,11 +1155,11 @@ class AsyncElasticTranscoderClient:
 
     async def test_role(
         self,
+        *,
         role: "capo_elastic_transcoder.types.role.Role",
         input_bucket: "capo_elastic_transcoder.types.bucket_name.BucketName",
         output_bucket: "capo_elastic_transcoder.types.bucket_name.BucketName",
         topics: "capo_elastic_transcoder.types.sns_topics.SnsTopics",
-        *,
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
     ) -> "capo_elastic_transcoder.types.test_role_response.TestRoleResponse":
         """<p>The TestRole operation tests the IAM role used to create the pipeline.</p> <p>The <code>TestRole</code> action lets you determine whether the IAM role you are using has sufficient permissions to let Elastic Transcoder perform tasks associated with the transcoding process. The action attempts to assume the specified IAM role, checks read access to the input and output buckets, and tries to send a test notification to Amazon SNS topics that you specify.</p>
@@ -1214,8 +1214,8 @@ class AsyncElasticTranscoderClient:
 
     async def update_pipeline(
         self,
-        id: "capo_elastic_transcoder.types.id.Id",
         *,
+        id: "capo_elastic_transcoder.types.id.Id",
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
         name: Optional["capo_elastic_transcoder.types.name.Name"] = None,
         input_bucket: Optional[
@@ -1305,9 +1305,9 @@ class AsyncElasticTranscoderClient:
 
     async def update_pipeline_notifications(
         self,
+        *,
         id: "capo_elastic_transcoder.types.id.Id",
         notifications: "capo_elastic_transcoder.types.notifications.Notifications",
-        *,
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
     ) -> "capo_elastic_transcoder.types.update_pipeline_notifications_response.UpdatePipelineNotificationsResponse":
         """<p>With the UpdatePipelineNotifications operation, you can update Amazon Simple Notification Service (Amazon SNS) notifications for a pipeline.</p> <p>When you update notifications for a pipeline, Elastic Transcoder returns the values that you specified in the request.</p>
@@ -1359,9 +1359,9 @@ class AsyncElasticTranscoderClient:
 
     async def update_pipeline_status(
         self,
+        *,
         id: "capo_elastic_transcoder.types.id.Id",
         status: "capo_elastic_transcoder.types.pipeline_status.PipelineStatus",
-        *,
         config_overrides: Optional[AsyncElasticTranscoderClientConfig] = None,
     ) -> "capo_elastic_transcoder.types.update_pipeline_status_response.UpdatePipelineStatusResponse":
         """<p>The UpdatePipelineStatus operation pauses or reactivates a pipeline, so that the pipeline stops or restarts the processing of jobs.</p> <p>Changing the pipeline status is useful if you want to cancel one or more jobs. You can't cancel jobs after Elastic Transcoder has started processing them; if you pause the pipeline to which you submitted the jobs, you have more time to get the job IDs for the jobs that you want to cancel, and to send a <a>CancelJob</a> request. </p>

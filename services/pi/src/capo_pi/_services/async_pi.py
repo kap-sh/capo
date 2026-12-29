@@ -215,10 +215,10 @@ class AsyncPIClient:
 
     async def create_performance_analysis_report(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         start_time: "capo_pi.types.iso_timestamp.ISOTimestamp",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         end_time: Optional["capo_pi.types.iso_timestamp.ISOTimestamp"] = None,
         tags: Optional["capo_pi.types.tag_list.TagList"] = None,
@@ -289,10 +289,10 @@ class AsyncPIClient:
 
     async def delete_performance_analysis_report(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         analysis_report_id: "capo_pi.types.analysis_report_id.AnalysisReportId",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
     ) -> "capo_pi.types.delete_performance_analysis_report_response.DeletePerformanceAnalysisReportResponse":
         """<p>Deletes a performance analysis report.</p>
@@ -355,13 +355,13 @@ class AsyncPIClient:
 
     async def describe_dimension_keys(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         start_time: "capo_pi.types.iso_timestamp.ISOTimestamp",
         end_time: "capo_pi.types.iso_timestamp.ISOTimestamp",
         metric: "capo_pi.types.request_string.RequestString",
         group_by: "capo_pi.types.dimension_group.DimensionGroup",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         period_in_seconds: Optional["capo_pi.types.integer.Integer"] = None,
         additional_metrics: Optional[
@@ -458,13 +458,13 @@ class AsyncPIClient:
 
     async def iter_describe_dimension_keys(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         start_time: "capo_pi.types.iso_timestamp.ISOTimestamp",
         end_time: "capo_pi.types.iso_timestamp.ISOTimestamp",
         metric: "capo_pi.types.request_string.RequestString",
         group_by: "capo_pi.types.dimension_group.DimensionGroup",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         period_in_seconds: Optional["capo_pi.types.integer.Integer"] = None,
         additional_metrics: Optional[
@@ -480,14 +480,14 @@ class AsyncPIClient:
         _token = next_token
         while True:
             _response = await self.describe_dimension_keys(
+                config_overrides=config_overrides,
                 service_type=service_type,
                 identifier=identifier,
                 start_time=start_time,
                 end_time=end_time,
                 metric=metric,
-                group_by=group_by,
-                config_overrides=config_overrides,
                 period_in_seconds=period_in_seconds,
+                group_by=group_by,
                 additional_metrics=additional_metrics,
                 partition_by=partition_by,
                 filter=filter,
@@ -502,11 +502,11 @@ class AsyncPIClient:
 
     async def get_dimension_key_details(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         group: "capo_pi.types.request_string.RequestString",
         group_identifier: "capo_pi.types.request_string.RequestString",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         requested_dimensions: Optional[
             "capo_pi.types.requested_dimension_list.RequestedDimensionList"
@@ -577,10 +577,10 @@ class AsyncPIClient:
 
     async def get_performance_analysis_report(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         analysis_report_id: "capo_pi.types.analysis_report_id.AnalysisReportId",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         text_format: Optional["capo_pi.types.text_format.TextFormat"] = None,
         accept_language: Optional[
@@ -667,9 +667,9 @@ class AsyncPIClient:
 
     async def get_resource_metadata(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
     ) -> "capo_pi.types.get_resource_metadata_response.GetResourceMetadataResponse":
         """<p>Retrieve the metadata for different features. For example, the metadata might indicate that a feature is turned on or off on a specific DB instance. </p>
@@ -730,12 +730,12 @@ class AsyncPIClient:
 
     async def get_resource_metrics(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         metric_queries: "capo_pi.types.metric_query_list.MetricQueryList",
         start_time: "capo_pi.types.iso_timestamp.ISOTimestamp",
         end_time: "capo_pi.types.iso_timestamp.ISOTimestamp",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         period_in_seconds: Optional["capo_pi.types.integer.Integer"] = None,
         max_results: Optional["capo_pi.types.max_results.MaxResults"] = None,
@@ -820,12 +820,12 @@ class AsyncPIClient:
 
     async def iter_get_resource_metrics(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         metric_queries: "capo_pi.types.metric_query_list.MetricQueryList",
         start_time: "capo_pi.types.iso_timestamp.ISOTimestamp",
         end_time: "capo_pi.types.iso_timestamp.ISOTimestamp",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         period_in_seconds: Optional["capo_pi.types.integer.Integer"] = None,
         max_results: Optional["capo_pi.types.max_results.MaxResults"] = None,
@@ -837,12 +837,12 @@ class AsyncPIClient:
         _token = next_token
         while True:
             _response = await self.get_resource_metrics(
+                config_overrides=config_overrides,
                 service_type=service_type,
                 identifier=identifier,
                 metric_queries=metric_queries,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 period_in_seconds=period_in_seconds,
                 max_results=max_results,
                 next_token=_token,
@@ -856,10 +856,10 @@ class AsyncPIClient:
 
     async def list_available_resource_dimensions(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         metrics: "capo_pi.types.dimensions_metric_list.DimensionsMetricList",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         max_results: Optional["capo_pi.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_pi.types.next_token.NextToken"] = None,
@@ -936,10 +936,10 @@ class AsyncPIClient:
 
     async def iter_list_available_resource_dimensions(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         metrics: "capo_pi.types.dimensions_metric_list.DimensionsMetricList",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         max_results: Optional["capo_pi.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_pi.types.next_token.NextToken"] = None,
@@ -950,10 +950,10 @@ class AsyncPIClient:
         _token = next_token
         while True:
             _response = await self.list_available_resource_dimensions(
+                config_overrides=config_overrides,
                 service_type=service_type,
                 identifier=identifier,
                 metrics=metrics,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 authorized_actions=authorized_actions,
@@ -966,10 +966,10 @@ class AsyncPIClient:
 
     async def list_available_resource_metrics(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         metric_types: "capo_pi.types.metric_type_list.MetricTypeList",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         next_token: Optional["capo_pi.types.next_token.NextToken"] = None,
         max_results: Optional["capo_pi.types.max_results.MaxResults"] = None,
@@ -1040,10 +1040,10 @@ class AsyncPIClient:
 
     async def iter_list_available_resource_metrics(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         metric_types: "capo_pi.types.metric_type_list.MetricTypeList",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         next_token: Optional["capo_pi.types.next_token.NextToken"] = None,
         max_results: Optional["capo_pi.types.max_results.MaxResults"] = None,
@@ -1051,10 +1051,10 @@ class AsyncPIClient:
         _token = next_token
         while True:
             _response = await self.list_available_resource_metrics(
+                config_overrides=config_overrides,
                 service_type=service_type,
                 identifier=identifier,
                 metric_types=metric_types,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1066,10 +1066,10 @@ class AsyncPIClient:
 
     async def list_performance_analysis_report_recommendations(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         analysis_report_id: "capo_pi.types.analysis_report_id.AnalysisReportId",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         recommendation_ids: Optional[
             "capo_pi.types.recommendation_id_list.RecommendationIdList"
@@ -1159,10 +1159,10 @@ class AsyncPIClient:
 
     async def iter_list_performance_analysis_report_recommendations(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
         analysis_report_id: "capo_pi.types.analysis_report_id.AnalysisReportId",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         recommendation_ids: Optional[
             "capo_pi.types.recommendation_id_list.RecommendationIdList"
@@ -1173,10 +1173,10 @@ class AsyncPIClient:
         _token = next_token
         while True:
             _response = await self.list_performance_analysis_report_recommendations(
+                config_overrides=config_overrides,
                 service_type=service_type,
                 identifier=identifier,
                 analysis_report_id=analysis_report_id,
-                config_overrides=config_overrides,
                 recommendation_ids=recommendation_ids,
                 max_results=max_results,
                 next_token=_token,
@@ -1191,9 +1191,9 @@ class AsyncPIClient:
 
     async def list_performance_analysis_reports(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         next_token: Optional["capo_pi.types.next_token.NextToken"] = None,
         max_results: Optional["capo_pi.types.max_results.MaxResults"] = None,
@@ -1266,9 +1266,9 @@ class AsyncPIClient:
 
     async def iter_list_performance_analysis_reports(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         identifier: "capo_pi.types.identifier_string.IdentifierString",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
         next_token: Optional["capo_pi.types.next_token.NextToken"] = None,
         max_results: Optional["capo_pi.types.max_results.MaxResults"] = None,
@@ -1277,9 +1277,9 @@ class AsyncPIClient:
         _token = next_token
         while True:
             _response = await self.list_performance_analysis_reports(
+                config_overrides=config_overrides,
                 service_type=service_type,
                 identifier=identifier,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 list_tags=list_tags,
@@ -1292,9 +1292,9 @@ class AsyncPIClient:
 
     async def list_tags_for_resource(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         resource_arn: "capo_pi.types.amazon_resource_name.AmazonResourceName",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
     ) -> "capo_pi.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves all the metadata tags associated with Amazon RDS Performance Insights resource.</p>
@@ -1355,10 +1355,10 @@ class AsyncPIClient:
 
     async def tag_resource(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         resource_arn: "capo_pi.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_pi.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
     ) -> "capo_pi.types.tag_resource_response.TagResourceResponse":
         """<p>Adds metadata tags to the Amazon RDS Performance Insights resource.</p>
@@ -1421,10 +1421,10 @@ class AsyncPIClient:
 
     async def untag_resource(
         self,
+        *,
         service_type: "capo_pi.types.service_type.ServiceType",
         resource_arn: "capo_pi.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_pi.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncPIClientConfig] = None,
     ) -> "capo_pi.types.untag_resource_response.UntagResourceResponse":
         """<p>Deletes the metadata tags from the Amazon RDS Performance Insights resource.</p>

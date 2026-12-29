@@ -206,10 +206,10 @@ class AsyncDocDBElasticClient:
 
     async def apply_pending_maintenance_action(
         self,
+        *,
         resource_arn: "capo_docdb_elastic.types.input_string.InputString",
         apply_action: "capo_docdb_elastic.types.input_string.InputString",
         opt_in_type: "capo_docdb_elastic.types.opt_in_type.OptInType",
-        *,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
         apply_on: Optional["capo_docdb_elastic.types.input_string.InputString"] = None,
     ) -> "capo_docdb_elastic.types.apply_pending_maintenance_action_output.ApplyPendingMaintenanceActionOutput":
@@ -267,9 +267,9 @@ class AsyncDocDBElasticClient:
 
     async def copy_cluster_snapshot(
         self,
+        *,
         snapshot_arn: str,
         target_snapshot_name: str,
-        *,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
         kms_key_id: Optional[str] = None,
         copy_tags: Optional[bool] = None,
@@ -340,13 +340,13 @@ class AsyncDocDBElasticClient:
 
     async def create_cluster(
         self,
+        *,
         cluster_name: str,
         auth_type: "capo_docdb_elastic.types.auth.Auth",
         admin_user_name: str,
         admin_user_password: "capo_docdb_elastic.types.password.Password",
         shard_capacity: int,
         shard_count: int,
-        *,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
         vpc_security_group_ids: Optional[
             "capo_docdb_elastic.types.string_list.StringList"
@@ -455,9 +455,9 @@ class AsyncDocDBElasticClient:
 
     async def create_cluster_snapshot(
         self,
+        *,
         cluster_arn: str,
         snapshot_name: str,
-        *,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
         tags: Optional["capo_docdb_elastic.types.tag_map.TagMap"] = None,
     ) -> "capo_docdb_elastic.types.create_cluster_snapshot_output.CreateClusterSnapshotOutput":
@@ -514,8 +514,8 @@ class AsyncDocDBElasticClient:
 
     async def delete_cluster(
         self,
-        cluster_arn: str,
         *,
+        cluster_arn: str,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
     ) -> "capo_docdb_elastic.types.delete_cluster_output.DeleteClusterOutput":
         """<p>Delete an elastic cluster.</p>
@@ -565,8 +565,8 @@ class AsyncDocDBElasticClient:
 
     async def delete_cluster_snapshot(
         self,
-        snapshot_arn: str,
         *,
+        snapshot_arn: str,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
     ) -> "capo_docdb_elastic.types.delete_cluster_snapshot_output.DeleteClusterSnapshotOutput":
         """<p>Delete an elastic cluster snapshot.</p>
@@ -616,8 +616,8 @@ class AsyncDocDBElasticClient:
 
     async def get_cluster(
         self,
-        cluster_arn: str,
         *,
+        cluster_arn: str,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
     ) -> "capo_docdb_elastic.types.get_cluster_output.GetClusterOutput":
         """<p>Returns information about a specific elastic cluster.</p>
@@ -666,8 +666,8 @@ class AsyncDocDBElasticClient:
 
     async def get_cluster_snapshot(
         self,
-        snapshot_arn: str,
         *,
+        snapshot_arn: str,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
     ) -> (
         "capo_docdb_elastic.types.get_cluster_snapshot_output.GetClusterSnapshotOutput"
@@ -718,8 +718,8 @@ class AsyncDocDBElasticClient:
 
     async def get_pending_maintenance_action(
         self,
-        resource_arn: "capo_docdb_elastic.types.input_string.InputString",
         *,
+        resource_arn: "capo_docdb_elastic.types.input_string.InputString",
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
     ) -> "capo_docdb_elastic.types.get_pending_maintenance_action_output.GetPendingMaintenanceActionOutput":
         """<p>Retrieves all maintenance actions that are pending.</p>
@@ -1018,8 +1018,8 @@ class AsyncDocDBElasticClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_docdb_elastic.types.arn.Arn",
         *,
+        resource_arn: "capo_docdb_elastic.types.arn.Arn",
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
     ) -> "capo_docdb_elastic.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all tags on a elastic cluster resource</p>
@@ -1067,9 +1067,9 @@ class AsyncDocDBElasticClient:
 
     async def restore_cluster_from_snapshot(
         self,
+        *,
         cluster_name: str,
         snapshot_arn: str,
-        *,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
         vpc_security_group_ids: Optional[
             "capo_docdb_elastic.types.string_list.StringList"
@@ -1148,8 +1148,8 @@ class AsyncDocDBElasticClient:
 
     async def start_cluster(
         self,
-        cluster_arn: str,
         *,
+        cluster_arn: str,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
     ) -> "capo_docdb_elastic.types.start_cluster_output.StartClusterOutput":
         """<p>Restarts the stopped elastic cluster that is specified by <code>clusterARN</code>.</p>
@@ -1204,8 +1204,8 @@ class AsyncDocDBElasticClient:
 
     async def stop_cluster(
         self,
-        cluster_arn: str,
         *,
+        cluster_arn: str,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
     ) -> "capo_docdb_elastic.types.stop_cluster_output.StopClusterOutput":
         """<p>Stops the running elastic cluster that is specified by <code>clusterArn</code>. The elastic cluster must be in the <i>available</i> state. </p>
@@ -1260,9 +1260,9 @@ class AsyncDocDBElasticClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_docdb_elastic.types.arn.Arn",
         tags: "capo_docdb_elastic.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
     ) -> "capo_docdb_elastic.types.tag_resource_response.TagResourceResponse":
         """<p>Adds metadata tags to an elastic cluster resource</p>
@@ -1312,9 +1312,9 @@ class AsyncDocDBElasticClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_docdb_elastic.types.arn.Arn",
         tag_keys: "capo_docdb_elastic.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
     ) -> "capo_docdb_elastic.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes metadata tags from an elastic cluster resource</p>
@@ -1364,8 +1364,8 @@ class AsyncDocDBElasticClient:
 
     async def update_cluster(
         self,
-        cluster_arn: str,
         *,
+        cluster_arn: str,
         config_overrides: Optional[AsyncDocDBElasticClientConfig] = None,
         auth_type: Optional["capo_docdb_elastic.types.auth.Auth"] = None,
         shard_capacity: Optional[int] = None,

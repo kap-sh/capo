@@ -285,9 +285,9 @@ class PricingClient:
 
     def get_attribute_values(
         self,
+        *,
         service_code: "capo_pricing.types.string.String",
         attribute_name: "capo_pricing.types.string.String",
-        *,
         config_overrides: Optional[PricingClientConfig] = None,
         next_token: Optional["capo_pricing.types.string.String"] = None,
         max_results: Optional[
@@ -355,9 +355,9 @@ class PricingClient:
 
     def iter_get_attribute_values(
         self,
+        *,
         service_code: "capo_pricing.types.string.String",
         attribute_name: "capo_pricing.types.string.String",
-        *,
         config_overrides: Optional[PricingClientConfig] = None,
         next_token: Optional["capo_pricing.types.string.String"] = None,
         max_results: Optional[
@@ -367,9 +367,9 @@ class PricingClient:
         _token = next_token
         while True:
             _response = self.get_attribute_values(
+                config_overrides=config_overrides,
                 service_code=service_code,
                 attribute_name=attribute_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -383,9 +383,9 @@ class PricingClient:
 
     def get_price_list_file_url(
         self,
+        *,
         price_list_arn: "capo_pricing.types.price_list_arn.PriceListArn",
         file_format: "capo_pricing.types.file_format.FileFormat",
-        *,
         config_overrides: Optional[PricingClientConfig] = None,
     ) -> "capo_pricing.types.get_price_list_file_url_response.GetPriceListFileUrlResponse":
         """<p> <i> <b>This feature is in preview release and is subject to change. Your use of Amazon Web Services Price List API is subject to the Beta Service Participation terms of the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Section 1.10).</b> </i> </p> <p>This returns the URL that you can retrieve your Price List file from. This URL is based on the <code>PriceListArn</code> and <code>FileFormat</code> that you retrieve from the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_ListPriceLists.html">ListPriceLists</a> response. </p>
@@ -436,8 +436,8 @@ class PricingClient:
 
     def get_products(
         self,
-        service_code: "capo_pricing.types.string.String",
         *,
+        service_code: "capo_pricing.types.string.String",
         config_overrides: Optional[PricingClientConfig] = None,
         filters: Optional["capo_pricing.types.filters.Filters"] = None,
         format_version: Optional[
@@ -507,8 +507,8 @@ class PricingClient:
 
     def iter_get_products(
         self,
-        service_code: "capo_pricing.types.string.String",
         *,
+        service_code: "capo_pricing.types.string.String",
         config_overrides: Optional[PricingClientConfig] = None,
         filters: Optional["capo_pricing.types.filters.Filters"] = None,
         format_version: Optional[
@@ -522,8 +522,8 @@ class PricingClient:
         _token = next_token
         while True:
             _response = self.get_products(
-                service_code=service_code,
                 config_overrides=config_overrides,
+                service_code=service_code,
                 filters=filters,
                 format_version=format_version,
                 next_token=_token,
@@ -539,10 +539,10 @@ class PricingClient:
 
     def list_price_lists(
         self,
+        *,
         service_code: "capo_pricing.types.service_code.ServiceCode",
         effective_date: "capo_pricing.types.effective_date.EffectiveDate",
         currency_code: "capo_pricing.types.currency_code.CurrencyCode",
-        *,
         config_overrides: Optional[PricingClientConfig] = None,
         region_code: Optional["capo_pricing.types.region_code.RegionCode"] = None,
         next_token: Optional["capo_pricing.types.string.String"] = None,
@@ -609,10 +609,10 @@ class PricingClient:
 
     def iter_list_price_lists(
         self,
+        *,
         service_code: "capo_pricing.types.service_code.ServiceCode",
         effective_date: "capo_pricing.types.effective_date.EffectiveDate",
         currency_code: "capo_pricing.types.currency_code.CurrencyCode",
-        *,
         config_overrides: Optional[PricingClientConfig] = None,
         region_code: Optional["capo_pricing.types.region_code.RegionCode"] = None,
         next_token: Optional["capo_pricing.types.string.String"] = None,
@@ -621,11 +621,11 @@ class PricingClient:
         _token = next_token
         while True:
             _response = self.list_price_lists(
+                config_overrides=config_overrides,
                 service_code=service_code,
                 effective_date=effective_date,
-                currency_code=currency_code,
-                config_overrides=config_overrides,
                 region_code=region_code,
+                currency_code=currency_code,
                 next_token=_token,
                 max_results=max_results,
             )

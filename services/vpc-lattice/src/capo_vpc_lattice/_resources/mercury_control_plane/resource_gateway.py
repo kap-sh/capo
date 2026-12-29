@@ -55,8 +55,8 @@ class ResourceGateway:
 
     def create(
         self,
-        name: "capo_vpc_lattice.types.resource_gateway_name.ResourceGatewayName",
         *,
+        name: "capo_vpc_lattice.types.resource_gateway_name.ResourceGatewayName",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -149,8 +149,8 @@ class ResourceGateway:
 
     def read(
         self,
-        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         *,
+        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_resource_gateway_response.GetResourceGatewayResponse":
         """<p>Retrieves information about the specified resource gateway.</p>
@@ -198,8 +198,8 @@ class ResourceGateway:
 
     def update(
         self,
-        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         *,
+        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         security_group_ids: Optional[
             "capo_vpc_lattice.types.security_group_list.SecurityGroupList"
@@ -260,8 +260,8 @@ class ResourceGateway:
 
     def delete(
         self,
-        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         *,
+        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_resource_gateway_response.DeleteResourceGatewayResponse":
         """<p>Deletes the specified resource gateway.</p>
@@ -367,8 +367,8 @@ class AsyncResourceGateway:
 
     async def create(
         self,
-        name: "capo_vpc_lattice.types.resource_gateway_name.ResourceGatewayName",
         *,
+        name: "capo_vpc_lattice.types.resource_gateway_name.ResourceGatewayName",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -462,8 +462,8 @@ class AsyncResourceGateway:
 
     async def read(
         self,
-        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         *,
+        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_resource_gateway_response.GetResourceGatewayResponse":
         """<p>Retrieves information about the specified resource gateway.</p>
@@ -512,8 +512,8 @@ class AsyncResourceGateway:
 
     async def update(
         self,
-        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         *,
+        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         security_group_ids: Optional[
             "capo_vpc_lattice.types.security_group_list.SecurityGroupList"
@@ -575,8 +575,8 @@ class AsyncResourceGateway:
 
     async def delete(
         self,
-        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         *,
+        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_resource_gateway_response.DeleteResourceGatewayResponse":
         """<p>Deletes the specified resource gateway.</p>

@@ -175,8 +175,8 @@ class CostandUsageReportServiceClient:
 
     def delete_report_definition(
         self,
-        report_name: "capo_cost_and_usage_report_service.types.report_name.ReportName",
         *,
+        report_name: "capo_cost_and_usage_report_service.types.report_name.ReportName",
         config_overrides: Optional[CostandUsageReportServiceClientConfig] = None,
     ) -> "capo_cost_and_usage_report_service.types.delete_report_definition_response.DeleteReportDefinitionResponse":
         """<p>Deletes the specified report. Any tags associated with the report are also deleted.</p>
@@ -306,8 +306,8 @@ class CostandUsageReportServiceClient:
 
     def list_tags_for_resource(
         self,
-        report_name: "capo_cost_and_usage_report_service.types.report_name.ReportName",
         *,
+        report_name: "capo_cost_and_usage_report_service.types.report_name.ReportName",
         config_overrides: Optional[CostandUsageReportServiceClientConfig] = None,
     ) -> "capo_cost_and_usage_report_service.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags associated with the specified report definition.</p>
@@ -353,9 +353,9 @@ class CostandUsageReportServiceClient:
 
     def modify_report_definition(
         self,
+        *,
         report_name: "capo_cost_and_usage_report_service.types.report_name.ReportName",
         report_definition: "capo_cost_and_usage_report_service.types.report_definition.ReportDefinition",
-        *,
         config_overrides: Optional[CostandUsageReportServiceClientConfig] = None,
     ) -> "capo_cost_and_usage_report_service.types.modify_report_definition_response.ModifyReportDefinitionResponse":
         """<p>Allows you to programmatically update your report preferences.</p>
@@ -398,8 +398,8 @@ class CostandUsageReportServiceClient:
 
     def put_report_definition(
         self,
-        report_definition: "capo_cost_and_usage_report_service.types.report_definition.ReportDefinition",
         *,
+        report_definition: "capo_cost_and_usage_report_service.types.report_definition.ReportDefinition",
         config_overrides: Optional[CostandUsageReportServiceClientConfig] = None,
         tags: Optional[
             "capo_cost_and_usage_report_service.types.tag_list.TagList"
@@ -459,9 +459,9 @@ class CostandUsageReportServiceClient:
 
     def tag_resource(
         self,
+        *,
         report_name: "capo_cost_and_usage_report_service.types.report_name.ReportName",
         tags: "capo_cost_and_usage_report_service.types.tag_list.TagList",
-        *,
         config_overrides: Optional[CostandUsageReportServiceClientConfig] = None,
     ) -> "capo_cost_and_usage_report_service.types.tag_resource_response.TagResourceResponse":
         """<p>Associates a set of tags with a report definition.</p>
@@ -509,9 +509,9 @@ class CostandUsageReportServiceClient:
 
     def untag_resource(
         self,
+        *,
         report_name: "capo_cost_and_usage_report_service.types.report_name.ReportName",
         tag_keys: "capo_cost_and_usage_report_service.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[CostandUsageReportServiceClientConfig] = None,
     ) -> "capo_cost_and_usage_report_service.types.untag_resource_response.UntagResourceResponse":
         """<p>Disassociates a set of tags from a report definition.</p>

@@ -49,9 +49,9 @@ class SourceLocationResource:
 
     def put(
         self,
+        *,
         http_configuration: "capo_mediatailor.types.http_configuration.HttpConfiguration",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         access_configuration: Optional[
             "capo_mediatailor.types.access_configuration.AccessConfiguration"
@@ -122,8 +122,8 @@ class SourceLocationResource:
 
     def read(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.describe_source_location_response.DescribeSourceLocationResponse":
         """<p>Describes a source location. A source location is a container for sources. For more information about source locations, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-source-locations.html">Working with source locations</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -166,9 +166,9 @@ class SourceLocationResource:
 
     def update(
         self,
+        *,
         http_configuration: "capo_mediatailor.types.http_configuration.HttpConfiguration",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         access_configuration: Optional[
             "capo_mediatailor.types.access_configuration.AccessConfiguration"
@@ -233,8 +233,8 @@ class SourceLocationResource:
 
     def delete(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_source_location_response.DeleteSourceLocationResponse":
         """<p>Deletes a source location. A source location is a container for sources. For more information about source locations, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-source-locations.html">Working with source locations</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -330,9 +330,9 @@ class AsyncSourceLocationResource:
 
     async def put(
         self,
+        *,
         http_configuration: "capo_mediatailor.types.http_configuration.HttpConfiguration",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         access_configuration: Optional[
             "capo_mediatailor.types.access_configuration.AccessConfiguration"
@@ -404,8 +404,8 @@ class AsyncSourceLocationResource:
 
     async def read(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.describe_source_location_response.DescribeSourceLocationResponse":
         """<p>Describes a source location. A source location is a container for sources. For more information about source locations, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-source-locations.html">Working with source locations</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -449,9 +449,9 @@ class AsyncSourceLocationResource:
 
     async def update(
         self,
+        *,
         http_configuration: "capo_mediatailor.types.http_configuration.HttpConfiguration",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         access_configuration: Optional[
             "capo_mediatailor.types.access_configuration.AccessConfiguration"
@@ -517,8 +517,8 @@ class AsyncSourceLocationResource:
 
     async def delete(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_source_location_response.DeleteSourceLocationResponse":
         """<p>Deletes a source location. A source location is a container for sources. For more information about source locations, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-source-locations.html">Working with source locations</a> in the <i>MediaTailor User Guide</i>.</p>

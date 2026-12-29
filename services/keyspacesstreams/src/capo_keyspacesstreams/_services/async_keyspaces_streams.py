@@ -168,8 +168,8 @@ class AsyncKeyspacesStreamsClient:
 
     async def get_records(
         self,
-        shard_iterator: "capo_keyspacesstreams.types.shard_iterator.ShardIterator",
         *,
+        shard_iterator: "capo_keyspacesstreams.types.shard_iterator.ShardIterator",
         config_overrides: Optional[AsyncKeyspacesStreamsClientConfig] = None,
         max_results: Optional[int] = None,
     ) -> "capo_keyspacesstreams.types.get_records_output.GetRecordsOutput":
@@ -222,10 +222,10 @@ class AsyncKeyspacesStreamsClient:
 
     async def get_shard_iterator(
         self,
+        *,
         stream_arn: "capo_keyspacesstreams.types.stream_arn.StreamArn",
         shard_id: "capo_keyspacesstreams.types.shard_id.ShardId",
         shard_iterator_type: "capo_keyspacesstreams.types.shard_iterator_type.ShardIteratorType",
-        *,
         config_overrides: Optional[AsyncKeyspacesStreamsClientConfig] = None,
         sequence_number: Optional[
             "capo_keyspacesstreams.types.sequence_number.SequenceNumber"
@@ -284,8 +284,8 @@ class AsyncKeyspacesStreamsClient:
 
     async def get_stream(
         self,
-        stream_arn: "capo_keyspacesstreams.types.stream_arn.StreamArn",
         *,
+        stream_arn: "capo_keyspacesstreams.types.stream_arn.StreamArn",
         config_overrides: Optional[AsyncKeyspacesStreamsClientConfig] = None,
         max_results: Optional[int] = None,
         shard_filter: Optional[
@@ -350,8 +350,8 @@ class AsyncKeyspacesStreamsClient:
 
     async def iter_get_stream(
         self,
-        stream_arn: "capo_keyspacesstreams.types.stream_arn.StreamArn",
         *,
+        stream_arn: "capo_keyspacesstreams.types.stream_arn.StreamArn",
         config_overrides: Optional[AsyncKeyspacesStreamsClientConfig] = None,
         max_results: Optional[int] = None,
         shard_filter: Optional[
@@ -364,8 +364,8 @@ class AsyncKeyspacesStreamsClient:
         _token = next_token
         while True:
             _response = await self.get_stream(
-                stream_arn=stream_arn,
                 config_overrides=config_overrides,
+                stream_arn=stream_arn,
                 max_results=max_results,
                 shard_filter=shard_filter,
                 next_token=_token,

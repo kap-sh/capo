@@ -36,9 +36,9 @@ class InvestigationGroupPolicy:
 
     def put(
         self,
+        *,
         identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         policy: "capo_aiops.types.investigation_group_policy_document.InvestigationGroupPolicyDocument",
-        *,
         config_overrides: Optional[AIOpsClientConfig] = None,
     ) -> "capo_aiops.types.put_investigation_group_policy_response.PutInvestigationGroupPolicyResponse":
         """<p>Creates an IAM resource policy and assigns it to the specified investigation group.</p> <p>If you create your investigation group with <code>CreateInvestigationGroup</code> and you want to enable CloudWatch alarms to create investigations and add events to investigations, you must use this operation to create a policy similar to this example.</p> <p> <code> { "Version": "2008-10-17", "Statement": [ { "Effect": "Allow", "Principal": { "Service": "aiops.alarms.cloudwatch.amazonaws.com" }, "Action": [ "aiops:CreateInvestigation", "aiops:CreateInvestigationEvent" ], "Resource": "*", "Condition": { "StringEquals": { "aws:SourceAccount": "account-id" }, "ArnLike": { "aws:SourceArn": "arn:aws:cloudwatch:region:account-id:alarm:*" } } } ] } </code> </p>
@@ -90,8 +90,8 @@ class InvestigationGroupPolicy:
 
     def read(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AIOpsClientConfig] = None,
     ) -> "capo_aiops.types.get_investigation_group_policy_response.GetInvestigationGroupPolicyResponse":
         r"""<p>Returns the JSON of the IAM resource policy associated with the specified investigation group in a string. For example, <code>{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"aiops.alarms.cloudwatch.amazonaws.com\"},\"Action\":[\"aiops:CreateInvestigation\",\"aiops:CreateInvestigationEvent\"],\"Resource\":\"*\",\"Condition\":{\"StringEquals\":{\"aws:SourceAccount\":\"111122223333\"},\"ArnLike\":{\"aws:SourceArn\":\"arn:aws:cloudwatch:us-east-1:111122223333:alarm:*\"}}}]}</code>.</p>
@@ -141,8 +141,8 @@ class InvestigationGroupPolicy:
 
     def delete(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AIOpsClientConfig] = None,
     ) -> "capo_aiops.types.delete_investigation_group_policy_output.DeleteInvestigationGroupPolicyOutput":
         """<p>Removes the IAM resource policy from being associated with the investigation group that you specify.</p>
@@ -197,9 +197,9 @@ class AsyncInvestigationGroupPolicy:
 
     async def put(
         self,
+        *,
         identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         policy: "capo_aiops.types.investigation_group_policy_document.InvestigationGroupPolicyDocument",
-        *,
         config_overrides: Optional[AsyncAIOpsClientConfig] = None,
     ) -> "capo_aiops.types.put_investigation_group_policy_response.PutInvestigationGroupPolicyResponse":
         """<p>Creates an IAM resource policy and assigns it to the specified investigation group.</p> <p>If you create your investigation group with <code>CreateInvestigationGroup</code> and you want to enable CloudWatch alarms to create investigations and add events to investigations, you must use this operation to create a policy similar to this example.</p> <p> <code> { "Version": "2008-10-17", "Statement": [ { "Effect": "Allow", "Principal": { "Service": "aiops.alarms.cloudwatch.amazonaws.com" }, "Action": [ "aiops:CreateInvestigation", "aiops:CreateInvestigationEvent" ], "Resource": "*", "Condition": { "StringEquals": { "aws:SourceAccount": "account-id" }, "ArnLike": { "aws:SourceArn": "arn:aws:cloudwatch:region:account-id:alarm:*" } } } ] } </code> </p>
@@ -252,8 +252,8 @@ class AsyncInvestigationGroupPolicy:
 
     async def read(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AsyncAIOpsClientConfig] = None,
     ) -> "capo_aiops.types.get_investigation_group_policy_response.GetInvestigationGroupPolicyResponse":
         r"""<p>Returns the JSON of the IAM resource policy associated with the specified investigation group in a string. For example, <code>{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"aiops.alarms.cloudwatch.amazonaws.com\"},\"Action\":[\"aiops:CreateInvestigation\",\"aiops:CreateInvestigationEvent\"],\"Resource\":\"*\",\"Condition\":{\"StringEquals\":{\"aws:SourceAccount\":\"111122223333\"},\"ArnLike\":{\"aws:SourceArn\":\"arn:aws:cloudwatch:us-east-1:111122223333:alarm:*\"}}}]}</code>.</p>
@@ -304,8 +304,8 @@ class AsyncInvestigationGroupPolicy:
 
     async def delete(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AsyncAIOpsClientConfig] = None,
     ) -> "capo_aiops.types.delete_investigation_group_policy_output.DeleteInvestigationGroupPolicyOutput":
         """<p>Removes the IAM resource policy from being associated with the investigation group that you specify.</p>

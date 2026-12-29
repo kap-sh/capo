@@ -200,8 +200,8 @@ class AsyncPipesClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_pipes.types.pipe_arn.PipeArn",
         *,
+        resource_arn: "capo_pipes.types.pipe_arn.PipeArn",
         config_overrides: Optional[AsyncPipesClientConfig] = None,
     ) -> "capo_pipes.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Displays the tags associated with a pipe.</p>
@@ -258,9 +258,9 @@ class AsyncPipesClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_pipes.types.pipe_arn.PipeArn",
         tags: "capo_pipes.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncPipesClientConfig] = None,
     ) -> "capo_pipes.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified pipe. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values.</p> <p>Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters.</p> <p>You can use the <code>TagResource</code> action with a pipe that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the pipe. If you specify a tag key that is already associated with the pipe, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a pipe.</p>
@@ -317,9 +317,9 @@ class AsyncPipesClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_pipes.types.pipe_arn.PipeArn",
         tag_keys: "capo_pipes.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncPipesClientConfig] = None,
     ) -> "capo_pipes.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified pipes.</p>
@@ -368,11 +368,11 @@ class AsyncPipesClient:
 
     async def create_pipe(
         self,
+        *,
         name: "capo_pipes.types.pipe_name.PipeName",
         source: "capo_pipes.types.arn_or_url.ArnOrUrl",
         target: "capo_pipes.types.arn.Arn",
         role_arn: "capo_pipes.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncPipesClientConfig] = None,
         description: Optional[
             "capo_pipes.types.pipe_description.PipeDescription"
@@ -485,8 +485,8 @@ class AsyncPipesClient:
 
     async def describe_pipe(
         self,
-        name: "capo_pipes.types.pipe_name.PipeName",
         *,
+        name: "capo_pipes.types.pipe_name.PipeName",
         config_overrides: Optional[AsyncPipesClientConfig] = None,
     ) -> "capo_pipes.types.describe_pipe_response.DescribePipeResponse":
         """<p>Get the information about an existing pipe. For more information about pipes, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html">Amazon EventBridge Pipes</a> in the Amazon EventBridge User Guide.</p>
@@ -542,9 +542,9 @@ class AsyncPipesClient:
 
     async def update_pipe(
         self,
+        *,
         name: "capo_pipes.types.pipe_name.PipeName",
         role_arn: "capo_pipes.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncPipesClientConfig] = None,
         description: Optional[
             "capo_pipes.types.pipe_description.PipeDescription"
@@ -652,8 +652,8 @@ class AsyncPipesClient:
 
     async def delete_pipe(
         self,
-        name: "capo_pipes.types.pipe_name.PipeName",
         *,
+        name: "capo_pipes.types.pipe_name.PipeName",
         config_overrides: Optional[AsyncPipesClientConfig] = None,
     ) -> "capo_pipes.types.delete_pipe_response.DeletePipeResponse":
         """<p>Delete an existing pipe. For more information about pipes, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html">Amazon EventBridge Pipes</a> in the Amazon EventBridge User Guide.</p>
@@ -825,8 +825,8 @@ class AsyncPipesClient:
 
     async def start_pipe(
         self,
-        name: "capo_pipes.types.pipe_name.PipeName",
         *,
+        name: "capo_pipes.types.pipe_name.PipeName",
         config_overrides: Optional[AsyncPipesClientConfig] = None,
     ) -> "capo_pipes.types.start_pipe_response.StartPipeResponse":
         """<p>Start an existing pipe.</p>
@@ -873,8 +873,8 @@ class AsyncPipesClient:
 
     async def stop_pipe(
         self,
-        name: "capo_pipes.types.pipe_name.PipeName",
         *,
+        name: "capo_pipes.types.pipe_name.PipeName",
         config_overrides: Optional[AsyncPipesClientConfig] = None,
     ) -> "capo_pipes.types.stop_pipe_response.StopPipeResponse":
         """<p>Stop an existing pipe.</p>

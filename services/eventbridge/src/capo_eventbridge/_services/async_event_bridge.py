@@ -323,8 +323,8 @@ class AsyncEventBridgeClient:
 
     async def activate_event_source(
         self,
-        name: "capo_eventbridge.types.event_source_name.EventSourceName",
         *,
+        name: "capo_eventbridge.types.event_source_name.EventSourceName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> None:
         """<p>Activates a partner event source that has been deactivated. Once activated, your matching event bus will start receiving events from the event source.</p>
@@ -371,8 +371,8 @@ class AsyncEventBridgeClient:
 
     async def cancel_replay(
         self,
-        replay_name: "capo_eventbridge.types.replay_name.ReplayName",
         *,
+        replay_name: "capo_eventbridge.types.replay_name.ReplayName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.cancel_replay_response.CancelReplayResponse":
         """<p>Cancels the specified replay.</p>
@@ -420,11 +420,11 @@ class AsyncEventBridgeClient:
 
     async def create_api_destination(
         self,
+        *,
         name: "capo_eventbridge.types.api_destination_name.ApiDestinationName",
         connection_arn: "capo_eventbridge.types.connection_arn.ConnectionArn",
         invocation_endpoint: "capo_eventbridge.types.https_endpoint.HttpsEndpoint",
         http_method: "capo_eventbridge.types.api_destination_http_method.ApiDestinationHttpMethod",
-        *,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         description: Optional[
             "capo_eventbridge.types.api_destination_description.ApiDestinationDescription"
@@ -492,9 +492,9 @@ class AsyncEventBridgeClient:
 
     async def create_archive(
         self,
+        *,
         archive_name: "capo_eventbridge.types.archive_name.ArchiveName",
         event_source_arn: "capo_eventbridge.types.event_bus_arn.EventBusArn",
-        *,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         description: Optional[
             "capo_eventbridge.types.archive_description.ArchiveDescription"
@@ -570,10 +570,10 @@ class AsyncEventBridgeClient:
 
     async def create_connection(
         self,
+        *,
         name: "capo_eventbridge.types.connection_name.ConnectionName",
         authorization_type: "capo_eventbridge.types.connection_authorization_type.ConnectionAuthorizationType",
         auth_parameters: "capo_eventbridge.types.create_connection_auth_request_parameters.CreateConnectionAuthRequestParameters",
-        *,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         description: Optional[
             "capo_eventbridge.types.connection_description.ConnectionDescription"
@@ -657,10 +657,10 @@ class AsyncEventBridgeClient:
 
     async def create_endpoint(
         self,
+        *,
         name: "capo_eventbridge.types.endpoint_name.EndpointName",
         routing_config: "capo_eventbridge.types.routing_config.RoutingConfig",
         event_buses: "capo_eventbridge.types.endpoint_event_bus_list.EndpointEventBusList",
-        *,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         description: Optional[
             "capo_eventbridge.types.endpoint_description.EndpointDescription"
@@ -727,8 +727,8 @@ class AsyncEventBridgeClient:
 
     async def create_event_bus(
         self,
-        name: "capo_eventbridge.types.event_bus_name.EventBusName",
         *,
+        name: "capo_eventbridge.types.event_bus_name.EventBusName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         event_source_name: Optional[
             "capo_eventbridge.types.event_source_name.EventSourceName"
@@ -810,9 +810,9 @@ class AsyncEventBridgeClient:
 
     async def create_partner_event_source(
         self,
+        *,
         name: "capo_eventbridge.types.event_source_name.EventSourceName",
         account: "capo_eventbridge.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.create_partner_event_source_response.CreatePartnerEventSourceResponse":
         """<p>Called by an SaaS partner to create a partner event source. This operation is not used by Amazon Web Services customers.</p> <p>Each partner event source can be used by one Amazon Web Services account to create a matching partner event bus in that Amazon Web Services account. A SaaS partner must create one partner event source for each Amazon Web Services account that wants to receive those event types. </p> <p>A partner event source creates events based on resources within the SaaS partner's service or application.</p> <p>An Amazon Web Services account that creates a partner event bus that matches the partner event source can use that event bus to receive events from the partner, and then process them using Amazon Web Services Events rules and targets.</p> <p>Partner event source names follow this format:</p> <p> <code> <i>partner_name</i>/<i>event_namespace</i>/<i>event_name</i> </code> </p> <ul> <li> <p> <i>partner_name</i> is determined during partner registration, and identifies the partner to Amazon Web Services customers. </p> </li> <li> <p> <i>event_namespace</i> is determined by the partner, and is a way for the partner to categorize their events.</p> </li> <li> <p> <i>event_name</i> is determined by the partner, and should uniquely identify an event-generating resource within the partner system. </p> <p>The <i>event_name</i> must be unique across all Amazon Web Services customers. This is because the event source is a shared resource between the partner and customer accounts, and each partner event source unique in the partner account.</p> </li> </ul> <p>The combination of <i>event_namespace</i> and <i>event_name</i> should help Amazon Web Services customers decide whether to create an event bus to receive these events.</p>
@@ -863,8 +863,8 @@ class AsyncEventBridgeClient:
 
     async def deactivate_event_source(
         self,
-        name: "capo_eventbridge.types.event_source_name.EventSourceName",
         *,
+        name: "capo_eventbridge.types.event_source_name.EventSourceName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> None:
         """<p>You can use this operation to temporarily stop receiving events from the specified partner event source. The matching event bus is not deleted. </p> <p>When you deactivate a partner event source, the source goes into PENDING state. If it remains in PENDING state for more than two weeks, it is deleted.</p> <p>To activate a deactivated partner event source, use <a href="https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_ActivateEventSource.html">ActivateEventSource</a>.</p>
@@ -911,8 +911,8 @@ class AsyncEventBridgeClient:
 
     async def deauthorize_connection(
         self,
-        name: "capo_eventbridge.types.connection_name.ConnectionName",
         *,
+        name: "capo_eventbridge.types.connection_name.ConnectionName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.deauthorize_connection_response.DeauthorizeConnectionResponse":
         """<p>Removes all authorization parameters from the connection. This lets you remove the secret from the connection so you can reuse it without having to create a new connection.</p>
@@ -959,8 +959,8 @@ class AsyncEventBridgeClient:
 
     async def delete_api_destination(
         self,
-        name: "capo_eventbridge.types.api_destination_name.ApiDestinationName",
         *,
+        name: "capo_eventbridge.types.api_destination_name.ApiDestinationName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.delete_api_destination_response.DeleteApiDestinationResponse":
         """<p>Deletes the specified API destination.</p>
@@ -1007,8 +1007,8 @@ class AsyncEventBridgeClient:
 
     async def delete_archive(
         self,
-        archive_name: "capo_eventbridge.types.archive_name.ArchiveName",
         *,
+        archive_name: "capo_eventbridge.types.archive_name.ArchiveName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.delete_archive_response.DeleteArchiveResponse":
         """<p>Deletes the specified archive.</p>
@@ -1055,8 +1055,8 @@ class AsyncEventBridgeClient:
 
     async def delete_connection(
         self,
-        name: "capo_eventbridge.types.connection_name.ConnectionName",
         *,
+        name: "capo_eventbridge.types.connection_name.ConnectionName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.delete_connection_response.DeleteConnectionResponse":
         """<p>Deletes a connection.</p>
@@ -1103,8 +1103,8 @@ class AsyncEventBridgeClient:
 
     async def delete_endpoint(
         self,
-        name: "capo_eventbridge.types.endpoint_name.EndpointName",
         *,
+        name: "capo_eventbridge.types.endpoint_name.EndpointName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.delete_endpoint_response.DeleteEndpointResponse":
         """<p>Delete an existing global endpoint. For more information about global endpoints, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-global-endpoints.html">Making applications Regional-fault tolerant with global endpoints and event replication</a> in the <i> <i>Amazon EventBridge User Guide</i> </i>.</p>
@@ -1151,8 +1151,8 @@ class AsyncEventBridgeClient:
 
     async def delete_event_bus(
         self,
-        name: "capo_eventbridge.types.event_bus_name.EventBusName",
         *,
+        name: "capo_eventbridge.types.event_bus_name.EventBusName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified custom event bus or partner event bus. All rules associated with this event bus need to be deleted. You can't delete your account's default event bus.</p>
@@ -1196,9 +1196,9 @@ class AsyncEventBridgeClient:
 
     async def delete_partner_event_source(
         self,
+        *,
         name: "capo_eventbridge.types.event_source_name.EventSourceName",
         account: "capo_eventbridge.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> None:
         """<p>This operation is used by SaaS partners to delete a partner event source. This operation is not used by Amazon Web Services customers.</p> <p>When you delete an event source, the status of the corresponding partner event bus in the Amazon Web Services customer account becomes DELETED.</p> <p></p>
@@ -1245,8 +1245,8 @@ class AsyncEventBridgeClient:
 
     async def delete_rule(
         self,
-        name: "capo_eventbridge.types.rule_name.RuleName",
         *,
+        name: "capo_eventbridge.types.rule_name.RuleName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         event_bus_name: Optional[
             "capo_eventbridge.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -1302,8 +1302,8 @@ class AsyncEventBridgeClient:
 
     async def describe_api_destination(
         self,
-        name: "capo_eventbridge.types.api_destination_name.ApiDestinationName",
         *,
+        name: "capo_eventbridge.types.api_destination_name.ApiDestinationName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.describe_api_destination_response.DescribeApiDestinationResponse":
         """<p>Retrieves details about an API destination.</p>
@@ -1349,8 +1349,8 @@ class AsyncEventBridgeClient:
 
     async def describe_archive(
         self,
-        archive_name: "capo_eventbridge.types.archive_name.ArchiveName",
         *,
+        archive_name: "capo_eventbridge.types.archive_name.ArchiveName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.describe_archive_response.DescribeArchiveResponse":
         """<p>Retrieves details about an archive.</p>
@@ -1397,8 +1397,8 @@ class AsyncEventBridgeClient:
 
     async def describe_connection(
         self,
-        name: "capo_eventbridge.types.connection_name.ConnectionName",
         *,
+        name: "capo_eventbridge.types.connection_name.ConnectionName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> (
         "capo_eventbridge.types.describe_connection_response.DescribeConnectionResponse"
@@ -1456,8 +1456,8 @@ class AsyncEventBridgeClient:
 
     async def describe_endpoint(
         self,
-        name: "capo_eventbridge.types.endpoint_name.EndpointName",
         *,
+        name: "capo_eventbridge.types.endpoint_name.EndpointName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         home_region: Optional["capo_eventbridge.types.home_region.HomeRegion"] = None,
     ) -> "capo_eventbridge.types.describe_endpoint_response.DescribeEndpointResponse":
@@ -1556,8 +1556,8 @@ class AsyncEventBridgeClient:
 
     async def describe_event_source(
         self,
-        name: "capo_eventbridge.types.event_source_name.EventSourceName",
         *,
+        name: "capo_eventbridge.types.event_source_name.EventSourceName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.describe_event_source_response.DescribeEventSourceResponse":
         """<p>This operation lists details about a partner event source that is shared with your account.</p>
@@ -1604,8 +1604,8 @@ class AsyncEventBridgeClient:
 
     async def describe_partner_event_source(
         self,
-        name: "capo_eventbridge.types.event_source_name.EventSourceName",
         *,
+        name: "capo_eventbridge.types.event_source_name.EventSourceName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.describe_partner_event_source_response.DescribePartnerEventSourceResponse":
         """<p>An SaaS partner can use this operation to list details about a partner event source that they have created. Amazon Web Services customers do not use this operation. Instead, Amazon Web Services customers can use <a href="https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DescribeEventSource.html">DescribeEventSource</a> to see details about a partner event source that is shared with them.</p>
@@ -1652,8 +1652,8 @@ class AsyncEventBridgeClient:
 
     async def describe_replay(
         self,
-        replay_name: "capo_eventbridge.types.replay_name.ReplayName",
         *,
+        replay_name: "capo_eventbridge.types.replay_name.ReplayName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.describe_replay_response.DescribeReplayResponse":
         """<p>Retrieves details about a replay. Use <code>DescribeReplay</code> to determine the progress of a running replay. A replay processes events to replay based on the time in the event, and replays them using 1 minute intervals. If you use <code>StartReplay</code> and specify an <code>EventStartTime</code> and an <code>EventEndTime</code> that covers a 20 minute time range, the events are replayed from the first minute of that 20 minute range first. Then the events from the second minute are replayed. You can use <code>DescribeReplay</code> to determine the progress of a replay. The value returned for <code>EventLastReplayedTime</code> indicates the time within the specified time range associated with the last event replayed.</p>
@@ -1699,8 +1699,8 @@ class AsyncEventBridgeClient:
 
     async def describe_rule(
         self,
-        name: "capo_eventbridge.types.rule_name.RuleName",
         *,
+        name: "capo_eventbridge.types.rule_name.RuleName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         event_bus_name: Optional[
             "capo_eventbridge.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -1752,8 +1752,8 @@ class AsyncEventBridgeClient:
 
     async def disable_rule(
         self,
-        name: "capo_eventbridge.types.rule_name.RuleName",
         *,
+        name: "capo_eventbridge.types.rule_name.RuleName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         event_bus_name: Optional[
             "capo_eventbridge.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -1805,8 +1805,8 @@ class AsyncEventBridgeClient:
 
     async def enable_rule(
         self,
-        name: "capo_eventbridge.types.rule_name.RuleName",
         *,
+        name: "capo_eventbridge.types.rule_name.RuleName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         event_bus_name: Optional[
             "capo_eventbridge.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -2220,8 +2220,8 @@ class AsyncEventBridgeClient:
 
     async def list_partner_event_source_accounts(
         self,
-        event_source_name: "capo_eventbridge.types.event_source_name.EventSourceName",
         *,
+        event_source_name: "capo_eventbridge.types.event_source_name.EventSourceName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         next_token: Optional["capo_eventbridge.types.next_token.NextToken"] = None,
         limit: Optional["capo_eventbridge.types.limit_max100.LimitMax100"] = None,
@@ -2276,8 +2276,8 @@ class AsyncEventBridgeClient:
 
     async def list_partner_event_sources(
         self,
-        name_prefix: "capo_eventbridge.types.partner_event_source_name_prefix.PartnerEventSourceNamePrefix",
         *,
+        name_prefix: "capo_eventbridge.types.partner_event_source_name_prefix.PartnerEventSourceNamePrefix",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         next_token: Optional["capo_eventbridge.types.next_token.NextToken"] = None,
         limit: Optional["capo_eventbridge.types.limit_max100.LimitMax100"] = None,
@@ -2395,8 +2395,8 @@ class AsyncEventBridgeClient:
 
     async def list_rule_names_by_target(
         self,
-        target_arn: "capo_eventbridge.types.target_arn.TargetArn",
         *,
+        target_arn: "capo_eventbridge.types.target_arn.TargetArn",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         event_bus_name: Optional[
             "capo_eventbridge.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -2517,8 +2517,8 @@ class AsyncEventBridgeClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_eventbridge.types.arn.Arn",
         *,
+        resource_arn: "capo_eventbridge.types.arn.Arn",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Displays the tags associated with an EventBridge resource. In EventBridge, rules and event buses can be tagged.</p>
@@ -2564,8 +2564,8 @@ class AsyncEventBridgeClient:
 
     async def list_targets_by_rule(
         self,
-        rule: "capo_eventbridge.types.rule_name.RuleName",
         *,
+        rule: "capo_eventbridge.types.rule_name.RuleName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         event_bus_name: Optional[
             "capo_eventbridge.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -2639,8 +2639,8 @@ class AsyncEventBridgeClient:
 
     async def put_events(
         self,
-        entries: "capo_eventbridge.types.put_events_request_entry_list.PutEventsRequestEntryList",
         *,
+        entries: "capo_eventbridge.types.put_events_request_entry_list.PutEventsRequestEntryList",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         endpoint_id: Optional["capo_eventbridge.types.endpoint_id.EndpointId"] = None,
     ) -> "capo_eventbridge.types.put_events_response.PutEventsResponse":
@@ -2689,8 +2689,8 @@ class AsyncEventBridgeClient:
 
     async def put_partner_events(
         self,
-        entries: "capo_eventbridge.types.put_partner_events_request_entry_list.PutPartnerEventsRequestEntryList",
         *,
+        entries: "capo_eventbridge.types.put_partner_events_request_entry_list.PutPartnerEventsRequestEntryList",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.put_partner_events_response.PutPartnerEventsResponse":
         """<p>This is used by SaaS partners to write events to a customer's partner event bus. Amazon Web Services customers do not use this operation.</p> <p>For information on calculating event batch size, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-putevent-size.html">Calculating EventBridge PutEvents event entry size</a> in the <i>EventBridge User Guide</i>.</p>
@@ -2808,8 +2808,8 @@ class AsyncEventBridgeClient:
 
     async def put_rule(
         self,
-        name: "capo_eventbridge.types.rule_name.RuleName",
         *,
+        name: "capo_eventbridge.types.rule_name.RuleName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         schedule_expression: Optional[
             "capo_eventbridge.types.schedule_expression.ScheduleExpression"
@@ -2893,9 +2893,9 @@ class AsyncEventBridgeClient:
 
     async def put_targets(
         self,
+        *,
         rule: "capo_eventbridge.types.rule_name.RuleName",
         targets: "capo_eventbridge.types.target_list.TargetList",
-        *,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         event_bus_name: Optional[
             "capo_eventbridge.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -3020,9 +3020,9 @@ class AsyncEventBridgeClient:
 
     async def remove_targets(
         self,
+        *,
         rule: "capo_eventbridge.types.rule_name.RuleName",
         ids: "capo_eventbridge.types.target_id_list.TargetIdList",
-        *,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         event_bus_name: Optional[
             "capo_eventbridge.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -3082,12 +3082,12 @@ class AsyncEventBridgeClient:
 
     async def start_replay(
         self,
+        *,
         replay_name: "capo_eventbridge.types.replay_name.ReplayName",
         event_source_arn: "capo_eventbridge.types.archive_arn.ArchiveArn",
         event_start_time: "capo_eventbridge.types.timestamp.Timestamp",
         event_end_time: "capo_eventbridge.types.timestamp.Timestamp",
         destination: "capo_eventbridge.types.replay_destination.ReplayDestination",
-        *,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         description: Optional[
             "capo_eventbridge.types.replay_description.ReplayDescription"
@@ -3150,9 +3150,9 @@ class AsyncEventBridgeClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_eventbridge.types.arn.Arn",
         tags: "capo_eventbridge.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified EventBridge resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. In EventBridge, rules and event buses can be tagged.</p> <p>Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters.</p> <p>You can use the <code>TagResource</code> action with a resource that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a resource.</p>
@@ -3202,9 +3202,9 @@ class AsyncEventBridgeClient:
 
     async def test_event_pattern(
         self,
+        *,
         event_pattern: "capo_eventbridge.types.event_pattern.EventPattern",
         event: "capo_eventbridge.types.string.String",
-        *,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.test_event_pattern_response.TestEventPatternResponse":
         """<p>Tests whether the specified event pattern matches the provided event.</p> <p>Most services in Amazon Web Services treat : or / as the same character in Amazon Resource Names (ARNs). However, EventBridge uses an exact match in event patterns and rules. Be sure to use the correct ARN characters when creating event patterns so that they match the ARN syntax in the event you want to match.</p>
@@ -3252,9 +3252,9 @@ class AsyncEventBridgeClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_eventbridge.types.arn.Arn",
         tag_keys: "capo_eventbridge.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
     ) -> "capo_eventbridge.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified EventBridge resource. In Amazon EventBridge, rules and event buses can be tagged.</p>
@@ -3304,8 +3304,8 @@ class AsyncEventBridgeClient:
 
     async def update_api_destination(
         self,
-        name: "capo_eventbridge.types.api_destination_name.ApiDestinationName",
         *,
+        name: "capo_eventbridge.types.api_destination_name.ApiDestinationName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         description: Optional[
             "capo_eventbridge.types.api_destination_description.ApiDestinationDescription"
@@ -3385,8 +3385,8 @@ class AsyncEventBridgeClient:
 
     async def update_archive(
         self,
-        archive_name: "capo_eventbridge.types.archive_name.ArchiveName",
         *,
+        archive_name: "capo_eventbridge.types.archive_name.ArchiveName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         description: Optional[
             "capo_eventbridge.types.archive_description.ArchiveDescription"
@@ -3459,8 +3459,8 @@ class AsyncEventBridgeClient:
 
     async def update_connection(
         self,
-        name: "capo_eventbridge.types.connection_name.ConnectionName",
         *,
+        name: "capo_eventbridge.types.connection_name.ConnectionName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         description: Optional[
             "capo_eventbridge.types.connection_description.ConnectionDescription"
@@ -3552,8 +3552,8 @@ class AsyncEventBridgeClient:
 
     async def update_endpoint(
         self,
-        name: "capo_eventbridge.types.endpoint_name.EndpointName",
         *,
+        name: "capo_eventbridge.types.endpoint_name.EndpointName",
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         description: Optional[
             "capo_eventbridge.types.endpoint_description.EndpointDescription"

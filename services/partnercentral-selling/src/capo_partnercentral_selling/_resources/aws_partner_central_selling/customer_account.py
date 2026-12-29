@@ -54,9 +54,9 @@ class CustomerAccount:
 
     def create(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         account: "capo_partnercentral_selling.types.customer_account_data.CustomerAccountData",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         partner_account_identifier: Optional[
             "capo_partnercentral_selling.types.partner_account_identifier.PartnerAccountIdentifier"
@@ -136,9 +136,9 @@ class CustomerAccount:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.customer_account_arn_or_identifier.CustomerAccountArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_customer_account_response.GetCustomerAccountResponse":
         """<p>Use <code>GetCustomerAccount</code> to retrieve the details of a customer account, including the customer information that you provided, the enrichment status, and the enrichment information that AWS provides when the status is <code>ENRICHED</code>.</p>
@@ -198,11 +198,11 @@ class CustomerAccount:
 
     def update(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.customer_account_arn_or_identifier.CustomerAccountArnOrIdentifier",
         account: "capo_partnercentral_selling.types.customer_account_data.CustomerAccountData",
         last_modified_date: "capo_partnercentral_selling.types.date_time.DateTime",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         partner_account_identifier: Optional[
             "capo_partnercentral_selling.types.partner_account_identifier.PartnerAccountIdentifier"
@@ -273,9 +273,9 @@ class CustomerAccount:
 
     def delete(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.customer_account_arn_or_identifier.CustomerAccountArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.delete_customer_account_response.DeleteCustomerAccountResponse":
         """<p>Use <code>DeleteCustomerAccount</code> to delete a customer account. This operation is idempotent. Deleting a customer account that was already deleted succeeds.</p>
@@ -324,8 +324,8 @@ class CustomerAccount:
 
     def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         filter: Optional["capo_partnercentral_selling.types.filter.Filter"] = None,
         sort: Optional[
@@ -402,8 +402,8 @@ class CustomerAccount:
 
     def get_customer_account_statistics(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         filter: Optional["capo_partnercentral_selling.types.filter.Filter"] = None,
         aggregations: Optional[
@@ -469,9 +469,9 @@ class AsyncCustomerAccount:
 
     async def create(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         account: "capo_partnercentral_selling.types.customer_account_data.CustomerAccountData",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         partner_account_identifier: Optional[
             "capo_partnercentral_selling.types.partner_account_identifier.PartnerAccountIdentifier"
@@ -552,9 +552,9 @@ class AsyncCustomerAccount:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.customer_account_arn_or_identifier.CustomerAccountArnOrIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_customer_account_response.GetCustomerAccountResponse":
         """<p>Use <code>GetCustomerAccount</code> to retrieve the details of a customer account, including the customer information that you provided, the enrichment status, and the enrichment information that AWS provides when the status is <code>ENRICHED</code>.</p>
@@ -615,11 +615,11 @@ class AsyncCustomerAccount:
 
     async def update(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.customer_account_arn_or_identifier.CustomerAccountArnOrIdentifier",
         account: "capo_partnercentral_selling.types.customer_account_data.CustomerAccountData",
         last_modified_date: "capo_partnercentral_selling.types.date_time.DateTime",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         partner_account_identifier: Optional[
             "capo_partnercentral_selling.types.partner_account_identifier.PartnerAccountIdentifier"
@@ -691,9 +691,9 @@ class AsyncCustomerAccount:
 
     async def delete(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.customer_account_arn_or_identifier.CustomerAccountArnOrIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.delete_customer_account_response.DeleteCustomerAccountResponse":
         """<p>Use <code>DeleteCustomerAccount</code> to delete a customer account. This operation is idempotent. Deleting a customer account that was already deleted succeeds.</p>
@@ -743,8 +743,8 @@ class AsyncCustomerAccount:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         filter: Optional["capo_partnercentral_selling.types.filter.Filter"] = None,
         sort: Optional[
@@ -822,8 +822,8 @@ class AsyncCustomerAccount:
 
     async def get_customer_account_statistics(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         filter: Optional["capo_partnercentral_selling.types.filter.Filter"] = None,
         aggregations: Optional[

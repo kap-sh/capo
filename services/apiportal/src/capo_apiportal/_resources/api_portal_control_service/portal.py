@@ -55,10 +55,10 @@ class Portal:
 
     def create(
         self,
+        *,
         portal_content: "capo_apiportal.types.portal_content.PortalContent",
         endpoint_configuration: "capo_apiportal.types.endpoint_configuration_request.EndpointConfigurationRequest",
         authorization: "capo_apiportal.types.authorization.Authorization",
-        *,
         config_overrides: Optional[APIPortalClientConfig] = None,
         included_product_arns: Optional[
             "capo_apiportal.types.included_product_arns.IncludedProductArns"
@@ -126,8 +126,8 @@ class Portal:
 
     def read(
         self,
-        portal_id: "capo_apiportal.types.portal_id.PortalId",
         *,
+        portal_id: "capo_apiportal.types.portal_id.PortalId",
         config_overrides: Optional[APIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.get_portal_response.GetPortalResponse":
         """Returns the configuration, publish status, and preview status of a portal.
@@ -174,8 +174,8 @@ class Portal:
 
     def update(
         self,
-        portal_id: "capo_apiportal.types.portal_id.PortalId",
         *,
+        portal_id: "capo_apiportal.types.portal_id.PortalId",
         config_overrides: Optional[APIPortalClientConfig] = None,
         portal_content: Optional[
             "capo_apiportal.types.portal_content.PortalContent"
@@ -256,8 +256,8 @@ class Portal:
 
     def delete(
         self,
-        portal_id: "capo_apiportal.types.portal_id.PortalId",
         *,
+        portal_id: "capo_apiportal.types.portal_id.PortalId",
         config_overrides: Optional[APIPortalClientConfig] = None,
     ) -> None:
         """Deletes a portal.
@@ -354,8 +354,8 @@ class Portal:
 
     def create_portal_preview(
         self,
-        portal_id: "capo_apiportal.types.portal_id.PortalId",
         *,
+        portal_id: "capo_apiportal.types.portal_id.PortalId",
         config_overrides: Optional[APIPortalClientConfig] = None,
     ) -> None:
         """Starts building a preview of the portal's current content. Use GetPortal to check the preview status and get the preview URL.
@@ -401,9 +401,9 @@ class Portal:
 
     def update_portal_publish_status(
         self,
+        *,
         portal_id: "capo_apiportal.types.portal_id.PortalId",
         status: "capo_apiportal.types.desired_publish_status.DesiredPublishStatus",
-        *,
         config_overrides: Optional[APIPortalClientConfig] = None,
         description: Optional[
             "capo_apiportal.types.publish_description.PublishDescription"
@@ -461,10 +461,10 @@ class AsyncPortal:
 
     async def create(
         self,
+        *,
         portal_content: "capo_apiportal.types.portal_content.PortalContent",
         endpoint_configuration: "capo_apiportal.types.endpoint_configuration_request.EndpointConfigurationRequest",
         authorization: "capo_apiportal.types.authorization.Authorization",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         included_product_arns: Optional[
             "capo_apiportal.types.included_product_arns.IncludedProductArns"
@@ -533,8 +533,8 @@ class AsyncPortal:
 
     async def read(
         self,
-        portal_id: "capo_apiportal.types.portal_id.PortalId",
         *,
+        portal_id: "capo_apiportal.types.portal_id.PortalId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.get_portal_response.GetPortalResponse":
         """Returns the configuration, publish status, and preview status of a portal.
@@ -582,8 +582,8 @@ class AsyncPortal:
 
     async def update(
         self,
-        portal_id: "capo_apiportal.types.portal_id.PortalId",
         *,
+        portal_id: "capo_apiportal.types.portal_id.PortalId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         portal_content: Optional[
             "capo_apiportal.types.portal_content.PortalContent"
@@ -665,8 +665,8 @@ class AsyncPortal:
 
     async def delete(
         self,
-        portal_id: "capo_apiportal.types.portal_id.PortalId",
         *,
+        portal_id: "capo_apiportal.types.portal_id.PortalId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> None:
         """Deletes a portal.
@@ -765,8 +765,8 @@ class AsyncPortal:
 
     async def create_portal_preview(
         self,
-        portal_id: "capo_apiportal.types.portal_id.PortalId",
         *,
+        portal_id: "capo_apiportal.types.portal_id.PortalId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> None:
         """Starts building a preview of the portal's current content. Use GetPortal to check the preview status and get the preview URL.
@@ -813,9 +813,9 @@ class AsyncPortal:
 
     async def update_portal_publish_status(
         self,
+        *,
         portal_id: "capo_apiportal.types.portal_id.PortalId",
         status: "capo_apiportal.types.desired_publish_status.DesiredPublishStatus",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         description: Optional[
             "capo_apiportal.types.publish_description.PublishDescription"

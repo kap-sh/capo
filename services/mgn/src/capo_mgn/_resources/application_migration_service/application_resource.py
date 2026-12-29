@@ -48,8 +48,8 @@ class ApplicationResource:
 
     def create(
         self,
-        name: "capo_mgn.types.application_name.ApplicationName",
         *,
+        name: "capo_mgn.types.application_name.ApplicationName",
         config_overrides: Optional[mgnClientConfig] = None,
         description: Optional[
             "capo_mgn.types.application_description.ApplicationDescription"
@@ -126,8 +126,8 @@ class ApplicationResource:
 
     def delete(
         self,
-        application_id: "capo_mgn.types.application_id.ApplicationID",
         *,
+        application_id: "capo_mgn.types.application_id.ApplicationID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_application_response.DeleteApplicationResponse":
@@ -244,8 +244,8 @@ class ApplicationResource:
 
     def archive_application(
         self,
-        application_id: "capo_mgn.types.application_id.ApplicationID",
         *,
+        application_id: "capo_mgn.types.application_id.ApplicationID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.application.Application":
@@ -302,9 +302,9 @@ class ApplicationResource:
 
     def associate_source_servers(
         self,
+        *,
         application_id: "capo_mgn.types.application_id.ApplicationID",
         source_server_i_ds: "capo_mgn.types.associate_source_servers_request_source_server_i_ds.AssociateSourceServersRequestSourceServerIDs",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.associate_source_servers_response.AssociateSourceServersResponse":
@@ -357,9 +357,9 @@ class ApplicationResource:
 
     def disassociate_source_servers(
         self,
+        *,
         application_id: "capo_mgn.types.application_id.ApplicationID",
         source_server_i_ds: "capo_mgn.types.disassociate_source_servers_request_source_server_i_ds.DisassociateSourceServersRequestSourceServerIDs",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.disassociate_source_servers_response.DisassociateSourceServersResponse":
@@ -411,8 +411,8 @@ class ApplicationResource:
 
     def unarchive_application(
         self,
-        application_id: "capo_mgn.types.application_id.ApplicationID",
         *,
+        application_id: "capo_mgn.types.application_id.ApplicationID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.application.Application":
@@ -468,8 +468,8 @@ class ApplicationResource:
 
     def update_application(
         self,
-        application_id: "capo_mgn.types.application_id.ApplicationID",
         *,
+        application_id: "capo_mgn.types.application_id.ApplicationID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional["capo_mgn.types.application_name.ApplicationName"] = None,
         description: Optional[
@@ -540,8 +540,8 @@ class AsyncApplicationResource:
 
     async def create(
         self,
-        name: "capo_mgn.types.application_name.ApplicationName",
         *,
+        name: "capo_mgn.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         description: Optional[
             "capo_mgn.types.application_description.ApplicationDescription"
@@ -619,8 +619,8 @@ class AsyncApplicationResource:
 
     async def delete(
         self,
-        application_id: "capo_mgn.types.application_id.ApplicationID",
         *,
+        application_id: "capo_mgn.types.application_id.ApplicationID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_application_response.DeleteApplicationResponse":
@@ -739,8 +739,8 @@ class AsyncApplicationResource:
 
     async def archive_application(
         self,
-        application_id: "capo_mgn.types.application_id.ApplicationID",
         *,
+        application_id: "capo_mgn.types.application_id.ApplicationID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.application.Application":
@@ -798,9 +798,9 @@ class AsyncApplicationResource:
 
     async def associate_source_servers(
         self,
+        *,
         application_id: "capo_mgn.types.application_id.ApplicationID",
         source_server_i_ds: "capo_mgn.types.associate_source_servers_request_source_server_i_ds.AssociateSourceServersRequestSourceServerIDs",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.associate_source_servers_response.AssociateSourceServersResponse":
@@ -854,9 +854,9 @@ class AsyncApplicationResource:
 
     async def disassociate_source_servers(
         self,
+        *,
         application_id: "capo_mgn.types.application_id.ApplicationID",
         source_server_i_ds: "capo_mgn.types.disassociate_source_servers_request_source_server_i_ds.DisassociateSourceServersRequestSourceServerIDs",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.disassociate_source_servers_response.DisassociateSourceServersResponse":
@@ -909,8 +909,8 @@ class AsyncApplicationResource:
 
     async def unarchive_application(
         self,
-        application_id: "capo_mgn.types.application_id.ApplicationID",
         *,
+        application_id: "capo_mgn.types.application_id.ApplicationID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.application.Application":
@@ -967,8 +967,8 @@ class AsyncApplicationResource:
 
     async def update_application(
         self,
-        application_id: "capo_mgn.types.application_id.ApplicationID",
         *,
+        application_id: "capo_mgn.types.application_id.ApplicationID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         name: Optional["capo_mgn.types.application_name.ApplicationName"] = None,
         description: Optional[

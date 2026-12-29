@@ -45,9 +45,9 @@ class RemoteSourceActionResource:
 
     def create(
         self,
+        *,
         name: "capo_mgn.types.remote_source_action_name.RemoteSourceActionName",
         ssm_parameter_name: "capo_mgn.types.ssm_parameter_store_parameter_name.SsmParameterStoreParameterName",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         description: Optional[
             "capo_mgn.types.remote_source_action_description.RemoteSourceActionDescription"
@@ -145,8 +145,8 @@ class RemoteSourceActionResource:
 
     def update(
         self,
-        remote_source_action_id: "capo_mgn.types.remote_source_action_id.RemoteSourceActionID",
         *,
+        remote_source_action_id: "capo_mgn.types.remote_source_action_id.RemoteSourceActionID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional[
             "capo_mgn.types.remote_source_action_name.RemoteSourceActionName"
@@ -237,8 +237,8 @@ class RemoteSourceActionResource:
 
     def delete(
         self,
-        remote_source_action_id: "capo_mgn.types.remote_source_action_id.RemoteSourceActionID",
         *,
+        remote_source_action_id: "capo_mgn.types.remote_source_action_id.RemoteSourceActionID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_remote_source_action_response.DeleteRemoteSourceActionResponse":
@@ -364,9 +364,9 @@ class AsyncRemoteSourceActionResource:
 
     async def create(
         self,
+        *,
         name: "capo_mgn.types.remote_source_action_name.RemoteSourceActionName",
         ssm_parameter_name: "capo_mgn.types.ssm_parameter_store_parameter_name.SsmParameterStoreParameterName",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         description: Optional[
             "capo_mgn.types.remote_source_action_description.RemoteSourceActionDescription"
@@ -465,8 +465,8 @@ class AsyncRemoteSourceActionResource:
 
     async def update(
         self,
-        remote_source_action_id: "capo_mgn.types.remote_source_action_id.RemoteSourceActionID",
         *,
+        remote_source_action_id: "capo_mgn.types.remote_source_action_id.RemoteSourceActionID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         name: Optional[
             "capo_mgn.types.remote_source_action_name.RemoteSourceActionName"
@@ -558,8 +558,8 @@ class AsyncRemoteSourceActionResource:
 
     async def delete(
         self,
-        remote_source_action_id: "capo_mgn.types.remote_source_action_id.RemoteSourceActionID",
         *,
+        remote_source_action_id: "capo_mgn.types.remote_source_action_id.RemoteSourceActionID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_remote_source_action_response.DeleteRemoteSourceActionResponse":

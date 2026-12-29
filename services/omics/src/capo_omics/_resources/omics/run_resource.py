@@ -66,9 +66,9 @@ class RunResource:
 
     def create(
         self,
+        *,
         role_arn: "capo_omics.types.run_role_arn.RunRoleArn",
         output_uri: "capo_omics.types.run_output_uri.RunOutputUri",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         workflow_id: Optional["capo_omics.types.workflow_id.WorkflowId"] = None,
         workflow_type: Optional["capo_omics.types.workflow_type.WorkflowType"] = None,
@@ -238,8 +238,8 @@ class RunResource:
 
     def read(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         config_overrides: Optional[OmicsClientConfig] = None,
         export: Optional["capo_omics.types.run_export_list.RunExportList"] = None,
     ) -> "capo_omics.types.get_run_response.GetRunResponse":
@@ -295,8 +295,8 @@ class RunResource:
 
     def delete(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a run and returns a response with no body if the operation is successful. You can only delete a run that has reached a <code>COMPLETED</code>, <code>FAILED</code>, or <code>CANCELLED</code> stage. A completed run has delivered an output, or was cancelled and resulted in no output. When you delete a run, only the metadata associated with the run is deleted. The run outputs remain in Amazon S3 and logs remain in CloudWatch.</p> <p>To verify that the workflow is deleted:</p> <ul> <li> <p>Use <code>ListRuns</code> to confirm the workflow no longer appears in the list.</p> </li> <li> <p>Use <code>GetRun</code> to verify the workflow cannot be found.</p> </li> </ul>
@@ -409,8 +409,8 @@ class RunResource:
 
     def cancel_run(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Cancels a run using its ID and returns a response with no body if the operation is successful. To confirm that the run has been cancelled, use the <code>ListRuns</code> API operation to check that it is no longer listed.</p>
@@ -460,9 +460,9 @@ class AsyncRunResource:
 
     async def create(
         self,
+        *,
         role_arn: "capo_omics.types.run_role_arn.RunRoleArn",
         output_uri: "capo_omics.types.run_output_uri.RunOutputUri",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         workflow_id: Optional["capo_omics.types.workflow_id.WorkflowId"] = None,
         workflow_type: Optional["capo_omics.types.workflow_type.WorkflowType"] = None,
@@ -637,8 +637,8 @@ class AsyncRunResource:
 
     async def read(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         export: Optional["capo_omics.types.run_export_list.RunExportList"] = None,
     ) -> "capo_omics.types.get_run_response.GetRunResponse":
@@ -697,8 +697,8 @@ class AsyncRunResource:
 
     async def delete(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a run and returns a response with no body if the operation is successful. You can only delete a run that has reached a <code>COMPLETED</code>, <code>FAILED</code>, or <code>CANCELLED</code> stage. A completed run has delivered an output, or was cancelled and resulted in no output. When you delete a run, only the metadata associated with the run is deleted. The run outputs remain in Amazon S3 and logs remain in CloudWatch.</p> <p>To verify that the workflow is deleted:</p> <ul> <li> <p>Use <code>ListRuns</code> to confirm the workflow no longer appears in the list.</p> </li> <li> <p>Use <code>GetRun</code> to verify the workflow cannot be found.</p> </li> </ul>
@@ -819,8 +819,8 @@ class AsyncRunResource:
 
     async def cancel_run(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> None:
         """<p>Cancels a run using its ID and returns a response with no body if the operation is successful. To confirm that the run has been cancelled, use the <code>ListRuns</code> API operation to check that it is no longer listed.</p>

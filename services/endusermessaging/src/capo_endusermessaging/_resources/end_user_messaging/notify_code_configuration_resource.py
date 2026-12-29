@@ -53,8 +53,8 @@ class NotifyCodeConfigurationResource:
 
     def create(
         self,
-        notify_code_configuration_name: "capo_endusermessaging.types.notify_code_configuration_name.NotifyCodeConfigurationName",
         *,
+        notify_code_configuration_name: "capo_endusermessaging.types.notify_code_configuration_name.NotifyCodeConfigurationName",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         code_configuration_parameters: Optional[
             "capo_endusermessaging.types.code_configuration_parameters.CodeConfigurationParameters"
@@ -158,8 +158,8 @@ class NotifyCodeConfigurationResource:
 
     def read(
         self,
-        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         *,
+        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.get_notify_code_configuration_output.GetNotifyCodeConfigurationOutput":
         """<p>Retrieves a notify code configuration.</p>
@@ -224,8 +224,8 @@ class NotifyCodeConfigurationResource:
 
     def update(
         self,
-        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         *,
+        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         notify_code_configuration_name: Optional[
             "capo_endusermessaging.types.notify_code_configuration_name.NotifyCodeConfigurationName"
@@ -324,8 +324,8 @@ class NotifyCodeConfigurationResource:
 
     def delete(
         self,
-        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         *,
+        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.delete_notify_code_configuration_output.DeleteNotifyCodeConfigurationOutput":
         """<p>Deletes a notify code configuration. Verifications that are already in progress are not affected, because they capture the policy at the time that the passcode was sent.</p>
@@ -455,8 +455,8 @@ class AsyncNotifyCodeConfigurationResource:
 
     async def create(
         self,
-        notify_code_configuration_name: "capo_endusermessaging.types.notify_code_configuration_name.NotifyCodeConfigurationName",
         *,
+        notify_code_configuration_name: "capo_endusermessaging.types.notify_code_configuration_name.NotifyCodeConfigurationName",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         code_configuration_parameters: Optional[
             "capo_endusermessaging.types.code_configuration_parameters.CodeConfigurationParameters"
@@ -561,8 +561,8 @@ class AsyncNotifyCodeConfigurationResource:
 
     async def read(
         self,
-        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         *,
+        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.get_notify_code_configuration_output.GetNotifyCodeConfigurationOutput":
         """<p>Retrieves a notify code configuration.</p>
@@ -628,8 +628,8 @@ class AsyncNotifyCodeConfigurationResource:
 
     async def update(
         self,
-        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         *,
+        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         notify_code_configuration_name: Optional[
             "capo_endusermessaging.types.notify_code_configuration_name.NotifyCodeConfigurationName"
@@ -729,8 +729,8 @@ class AsyncNotifyCodeConfigurationResource:
 
     async def delete(
         self,
-        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         *,
+        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.delete_notify_code_configuration_output.DeleteNotifyCodeConfigurationOutput":
         """<p>Deletes a notify code configuration. Verifications that are already in progress are not affected, because they capture the policy at the time that the passcode was sent.</p>

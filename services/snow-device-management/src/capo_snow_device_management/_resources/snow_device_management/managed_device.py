@@ -46,8 +46,8 @@ class ManagedDevice:
 
     def read(
         self,
-        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         *,
+        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
     ) -> (
         "capo_snow_device_management.types.describe_device_output.DescribeDeviceOutput"
@@ -157,9 +157,9 @@ class ManagedDevice:
 
     def describe_device_ec2_instances(
         self,
+        *,
         managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         instance_ids: "capo_snow_device_management.types.instance_ids_list.InstanceIdsList",
-        *,
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
     ) -> "capo_snow_device_management.types.describe_device_ec2_output.DescribeDeviceEc2Output":
         """<p>Checks the current state of the Amazon EC2 instances. The output is similar to <code>describeDevice</code>, but the results are sourced from the device cache in the Amazon Web Services Cloud and include a subset of the available fields. </p>
@@ -209,8 +209,8 @@ class ManagedDevice:
 
     def list_device_resources(
         self,
-        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         *,
+        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
         type: Optional[str] = None,
         max_results: Optional[
@@ -279,8 +279,8 @@ class AsyncManagedDevice:
 
     async def read(
         self,
-        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         *,
+        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         config_overrides: Optional[AsyncSnowDeviceManagementClientConfig] = None,
     ) -> (
         "capo_snow_device_management.types.describe_device_output.DescribeDeviceOutput"
@@ -392,9 +392,9 @@ class AsyncManagedDevice:
 
     async def describe_device_ec2_instances(
         self,
+        *,
         managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         instance_ids: "capo_snow_device_management.types.instance_ids_list.InstanceIdsList",
-        *,
         config_overrides: Optional[AsyncSnowDeviceManagementClientConfig] = None,
     ) -> "capo_snow_device_management.types.describe_device_ec2_output.DescribeDeviceEc2Output":
         """<p>Checks the current state of the Amazon EC2 instances. The output is similar to <code>describeDevice</code>, but the results are sourced from the device cache in the Amazon Web Services Cloud and include a subset of the available fields. </p>
@@ -445,8 +445,8 @@ class AsyncManagedDevice:
 
     async def list_device_resources(
         self,
-        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         *,
+        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         config_overrides: Optional[AsyncSnowDeviceManagementClientConfig] = None,
         type: Optional[str] = None,
         max_results: Optional[

@@ -275,8 +275,8 @@ class AsyncServiceQuotasClient:
 
     async def create_support_case(
         self,
-        request_id: "capo_service_quotas.types.request_id.RequestId",
         *,
+        request_id: "capo_service_quotas.types.request_id.RequestId",
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
     ) -> "capo_service_quotas.types.create_support_case_response.CreateSupportCaseResponse":
         """<p>Creates a Support case for an existing quota increase request. This call only creates a Support case if the request has a <code>Pending</code> status. </p>
@@ -328,10 +328,10 @@ class AsyncServiceQuotasClient:
 
     async def delete_service_quota_increase_request_from_template(
         self,
+        *,
         service_code: "capo_service_quotas.types.service_code.ServiceCode",
         quota_code: "capo_service_quotas.types.quota_code.QuotaCode",
         aws_region: "capo_service_quotas.types.aws_region.AwsRegion",
-        *,
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
     ) -> "capo_service_quotas.types.delete_service_quota_increase_request_from_template_response.DeleteServiceQuotaIncreaseRequestFromTemplateResponse":
         """<p>Deletes the quota increase request for the specified quota from your quota request template.</p>
@@ -521,9 +521,9 @@ class AsyncServiceQuotasClient:
 
     async def get_aws_default_service_quota(
         self,
+        *,
         service_code: "capo_service_quotas.types.service_code.ServiceCode",
         quota_code: "capo_service_quotas.types.quota_code.QuotaCode",
-        *,
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
     ) -> "capo_service_quotas.types.get_aws_default_service_quota_response.GetAWSDefaultServiceQuotaResponse":
         """<p>Retrieves the default value for the specified quota. The default value does not reflect any quota increases.</p>
@@ -574,8 +574,8 @@ class AsyncServiceQuotasClient:
 
     async def get_quota_utilization_report(
         self,
-        report_id: "capo_service_quotas.types.report_id.ReportId",
         *,
+        report_id: "capo_service_quotas.types.report_id.ReportId",
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
         next_token: Optional["capo_service_quotas.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -635,8 +635,8 @@ class AsyncServiceQuotasClient:
 
     async def get_requested_service_quota_change(
         self,
-        request_id: "capo_service_quotas.types.request_id.RequestId",
         *,
+        request_id: "capo_service_quotas.types.request_id.RequestId",
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
     ) -> "capo_service_quotas.types.get_requested_service_quota_change_response.GetRequestedServiceQuotaChangeResponse":
         """<p>Retrieves information about the specified quota increase request.</p>
@@ -685,9 +685,9 @@ class AsyncServiceQuotasClient:
 
     async def get_service_quota(
         self,
+        *,
         service_code: "capo_service_quotas.types.service_code.ServiceCode",
         quota_code: "capo_service_quotas.types.quota_code.QuotaCode",
-        *,
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
         context_id: Optional[
             "capo_service_quotas.types.quota_context_id.QuotaContextId"
@@ -744,10 +744,10 @@ class AsyncServiceQuotasClient:
 
     async def get_service_quota_increase_request_from_template(
         self,
+        *,
         service_code: "capo_service_quotas.types.service_code.ServiceCode",
         quota_code: "capo_service_quotas.types.quota_code.QuotaCode",
         aws_region: "capo_service_quotas.types.aws_region.AwsRegion",
-        *,
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
     ) -> "capo_service_quotas.types.get_service_quota_increase_request_from_template_response.GetServiceQuotaIncreaseRequestFromTemplateResponse":
         """<p>Retrieves information about the specified quota increase request in your quota request template.</p>
@@ -805,8 +805,8 @@ class AsyncServiceQuotasClient:
 
     async def list_aws_default_service_quotas(
         self,
-        service_code: "capo_service_quotas.types.service_code.ServiceCode",
         *,
+        service_code: "capo_service_quotas.types.service_code.ServiceCode",
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
         next_token: Optional["capo_service_quotas.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -866,8 +866,8 @@ class AsyncServiceQuotasClient:
 
     async def iter_list_aws_default_service_quotas(
         self,
-        service_code: "capo_service_quotas.types.service_code.ServiceCode",
         *,
+        service_code: "capo_service_quotas.types.service_code.ServiceCode",
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
         next_token: Optional["capo_service_quotas.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -877,8 +877,8 @@ class AsyncServiceQuotasClient:
         _token = next_token
         while True:
             _response = await self.list_aws_default_service_quotas(
-                service_code=service_code,
                 config_overrides=config_overrides,
+                service_code=service_code,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1003,9 +1003,9 @@ class AsyncServiceQuotasClient:
 
     async def list_requested_service_quota_change_history_by_quota(
         self,
+        *,
         service_code: "capo_service_quotas.types.service_code.ServiceCode",
         quota_code: "capo_service_quotas.types.quota_code.QuotaCode",
-        *,
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
         status: Optional[
             "capo_service_quotas.types.request_status.RequestStatus"
@@ -1080,9 +1080,9 @@ class AsyncServiceQuotasClient:
 
     async def iter_list_requested_service_quota_change_history_by_quota(
         self,
+        *,
         service_code: "capo_service_quotas.types.service_code.ServiceCode",
         quota_code: "capo_service_quotas.types.quota_code.QuotaCode",
-        *,
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
         status: Optional[
             "capo_service_quotas.types.request_status.RequestStatus"
@@ -1098,9 +1098,9 @@ class AsyncServiceQuotasClient:
         _token = next_token
         while True:
             _response = await self.list_requested_service_quota_change_history_by_quota(
+                config_overrides=config_overrides,
                 service_code=service_code,
                 quota_code=quota_code,
-                config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
                 max_results=max_results,
@@ -1218,8 +1218,8 @@ class AsyncServiceQuotasClient:
 
     async def list_service_quotas(
         self,
-        service_code: "capo_service_quotas.types.service_code.ServiceCode",
         *,
+        service_code: "capo_service_quotas.types.service_code.ServiceCode",
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
         next_token: Optional["capo_service_quotas.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1289,8 +1289,8 @@ class AsyncServiceQuotasClient:
 
     async def iter_list_service_quotas(
         self,
-        service_code: "capo_service_quotas.types.service_code.ServiceCode",
         *,
+        service_code: "capo_service_quotas.types.service_code.ServiceCode",
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
         next_token: Optional["capo_service_quotas.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1304,8 +1304,8 @@ class AsyncServiceQuotasClient:
         _token = next_token
         while True:
             _response = await self.list_service_quotas(
-                service_code=service_code,
                 config_overrides=config_overrides,
+                service_code=service_code,
                 next_token=_token,
                 max_results=max_results,
                 quota_code=quota_code,
@@ -1401,8 +1401,8 @@ class AsyncServiceQuotasClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_service_quotas.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_service_quotas.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
     ) -> "capo_service_quotas.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of the tags assigned to the specified applied quota.</p>
@@ -1451,11 +1451,11 @@ class AsyncServiceQuotasClient:
 
     async def put_service_quota_increase_request_into_template(
         self,
+        *,
         quota_code: "capo_service_quotas.types.quota_code.QuotaCode",
         service_code: "capo_service_quotas.types.service_code.ServiceCode",
         aws_region: "capo_service_quotas.types.aws_region.AwsRegion",
         desired_value: "capo_service_quotas.types.quota_value.QuotaValue",
-        *,
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
     ) -> "capo_service_quotas.types.put_service_quota_increase_request_into_template_response.PutServiceQuotaIncreaseRequestIntoTemplateResponse":
         """<p>Adds a quota increase request to your quota request template.</p>
@@ -1516,10 +1516,10 @@ class AsyncServiceQuotasClient:
 
     async def request_service_quota_increase(
         self,
+        *,
         service_code: "capo_service_quotas.types.service_code.ServiceCode",
         quota_code: "capo_service_quotas.types.quota_code.QuotaCode",
         desired_value: "capo_service_quotas.types.quota_value.QuotaValue",
-        *,
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
         context_id: Optional[
             "capo_service_quotas.types.quota_context_id.QuotaContextId"
@@ -1588,9 +1588,9 @@ class AsyncServiceQuotasClient:
 
     async def start_auto_management(
         self,
+        *,
         opt_in_level: "capo_service_quotas.types.opt_in_level.OptInLevel",
         opt_in_type: "capo_service_quotas.types.opt_in_type.OptInType",
-        *,
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
         notification_arn: Optional[
             "capo_service_quotas.types.amazon_resource_name.AmazonResourceName"
@@ -1738,9 +1738,9 @@ class AsyncServiceQuotasClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_service_quotas.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_service_quotas.types.input_tags.InputTags",
-        *,
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
     ) -> "capo_service_quotas.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to the specified applied quota. You can include one or more tags to add to the quota.</p>
@@ -1793,9 +1793,9 @@ class AsyncServiceQuotasClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_service_quotas.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_service_quotas.types.input_tag_keys.InputTagKeys",
-        *,
         config_overrides: Optional[AsyncServiceQuotasClientConfig] = None,
     ) -> "capo_service_quotas.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from the specified applied quota. You can specify one or more tags to remove.</p>

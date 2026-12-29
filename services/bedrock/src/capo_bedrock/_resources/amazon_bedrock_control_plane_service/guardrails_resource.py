@@ -61,9 +61,9 @@ class GuardrailsResource:
     def create(
         self,
         name: "capo_bedrock.types.guardrail_name.GuardrailName",
+        *,
         blocked_input_messaging: "capo_bedrock.types.guardrail_blocked_messaging.GuardrailBlockedMessaging",
         blocked_outputs_messaging: "capo_bedrock.types.guardrail_blocked_messaging.GuardrailBlockedMessaging",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         description: Optional[
             "capo_bedrock.types.guardrail_description.GuardrailDescription"
@@ -259,10 +259,10 @@ class GuardrailsResource:
     def update(
         self,
         guardrail_identifier: "capo_bedrock.types.guardrail_identifier.GuardrailIdentifier",
+        *,
         name: "capo_bedrock.types.guardrail_name.GuardrailName",
         blocked_input_messaging: "capo_bedrock.types.guardrail_blocked_messaging.GuardrailBlockedMessaging",
         blocked_outputs_messaging: "capo_bedrock.types.guardrail_blocked_messaging.GuardrailBlockedMessaging",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         description: Optional[
             "capo_bedrock.types.guardrail_description.GuardrailDescription"
@@ -590,9 +590,9 @@ class AsyncGuardrailsResource:
     async def create(
         self,
         name: "capo_bedrock.types.guardrail_name.GuardrailName",
+        *,
         blocked_input_messaging: "capo_bedrock.types.guardrail_blocked_messaging.GuardrailBlockedMessaging",
         blocked_outputs_messaging: "capo_bedrock.types.guardrail_blocked_messaging.GuardrailBlockedMessaging",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         description: Optional[
             "capo_bedrock.types.guardrail_description.GuardrailDescription"
@@ -790,10 +790,10 @@ class AsyncGuardrailsResource:
     async def update(
         self,
         guardrail_identifier: "capo_bedrock.types.guardrail_identifier.GuardrailIdentifier",
+        *,
         name: "capo_bedrock.types.guardrail_name.GuardrailName",
         blocked_input_messaging: "capo_bedrock.types.guardrail_blocked_messaging.GuardrailBlockedMessaging",
         blocked_outputs_messaging: "capo_bedrock.types.guardrail_blocked_messaging.GuardrailBlockedMessaging",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         description: Optional[
             "capo_bedrock.types.guardrail_description.GuardrailDescription"

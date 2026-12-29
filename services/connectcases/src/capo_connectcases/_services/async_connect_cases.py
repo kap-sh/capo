@@ -323,8 +323,8 @@ class AsyncConnectCasesClient:
 
     async def list_tags_for_resource(
         self,
-        arn: "capo_connectcases.types.arn.Arn",
         *,
+        arn: "capo_connectcases.types.arn.Arn",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists tags for a resource.</p>
@@ -373,9 +373,9 @@ class AsyncConnectCasesClient:
 
     async def tag_resource(
         self,
+        *,
         arn: "capo_connectcases.types.arn.Arn",
         tags: "capo_connectcases.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> None:
         """<p>Adds tags to a resource.</p>
@@ -424,9 +424,9 @@ class AsyncConnectCasesClient:
 
     async def untag_resource(
         self,
+        *,
         arn: "capo_connectcases.types.arn.Arn",
         tag_keys: "capo_connectcases.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> None:
         """<p>Untags a resource.</p>
@@ -475,8 +475,8 @@ class AsyncConnectCasesClient:
 
     async def create_case(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         template_id: Optional["capo_connectcases.types.template_id.TemplateId"] = None,
         fields: Optional[
@@ -575,9 +575,9 @@ class AsyncConnectCasesClient:
 
     async def get_case(
         self,
+        *,
         case_id: "capo_connectcases.types.case_id.CaseId",
         domain_id: "capo_connectcases.types.domain_id.DomainId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         fields: Optional[
             "capo_connectcases.types.field_identifier_list.FieldIdentifierList"
@@ -644,9 +644,9 @@ class AsyncConnectCasesClient:
 
     async def iter_get_case(
         self,
+        *,
         case_id: "capo_connectcases.types.case_id.CaseId",
         domain_id: "capo_connectcases.types.domain_id.DomainId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         fields: Optional[
             "capo_connectcases.types.field_identifier_list.FieldIdentifierList"
@@ -659,9 +659,9 @@ class AsyncConnectCasesClient:
         _token = next_token
         while True:
             _response = await self.get_case(
+                config_overrides=config_overrides,
                 case_id=case_id,
                 domain_id=domain_id,
-                config_overrides=config_overrides,
                 fields=fields,
                 next_token=_token,
                 identifier_type=identifier_type,
@@ -674,9 +674,9 @@ class AsyncConnectCasesClient:
 
     async def update_case(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_id: "capo_connectcases.types.case_id.CaseId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         fields: Optional[
             "capo_connectcases.types.field_value_list.FieldValueList"
@@ -764,9 +764,9 @@ class AsyncConnectCasesClient:
 
     async def delete_case(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_id: "capo_connectcases.types.case_id.CaseId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -824,9 +824,9 @@ class AsyncConnectCasesClient:
 
     async def get_case_audit_events(
         self,
+        *,
         case_id: "capo_connectcases.types.case_id.CaseId",
         domain_id: "capo_connectcases.types.domain_id.DomainId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -897,9 +897,9 @@ class AsyncConnectCasesClient:
 
     async def iter_get_case_audit_events(
         self,
+        *,
         case_id: "capo_connectcases.types.case_id.CaseId",
         domain_id: "capo_connectcases.types.domain_id.DomainId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -907,9 +907,9 @@ class AsyncConnectCasesClient:
         _token = next_token
         while True:
             _response = await self.get_case_audit_events(
+                config_overrides=config_overrides,
                 case_id=case_id,
                 domain_id=domain_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -921,9 +921,9 @@ class AsyncConnectCasesClient:
 
     async def get_merge_cases_status(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_id: "capo_connectcases.types.case_id.CaseId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.get_merge_cases_status_response.GetMergeCasesStatusResponse":
         """<p>Returns the merge status of a case. Use this operation to track a merge that you started with <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>, or to check whether a case is part of a merge before you modify it.</p> <p>The operation returns the following, depending on the case:</p> <ul> <li> <p>For the primary case or the secondary case of a merge that is running, it returns <code>IN_PROGRESS</code>.</p> </li> <li> <p>For a case that was merged into another case as the secondary case, it returns <code>COMPLETED</code>.</p> </li> <li> <p>For any other case, it returns a <code>ResourceNotFoundException</code>. This includes the primary case after its merge finishes.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
@@ -974,10 +974,10 @@ class AsyncConnectCasesClient:
 
     async def start_merge_cases(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_id: "capo_connectcases.types.case_id.CaseId",
         secondary_case_ids: "capo_connectcases.types.case_id_list.CaseIdList",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         fields_configuration: Optional[
             "capo_connectcases.types.fields_configuration_list.FieldsConfigurationList"
@@ -1058,10 +1058,10 @@ class AsyncConnectCasesClient:
 
     async def batch_create_related_item(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         content: "capo_connectcases.types.related_item_input_content.RelatedItemInputContent",
         cases: "capo_connectcases.types.batch_create_related_item_identifier_list.BatchCreateRelatedItemIdentifierList",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         performed_by: Optional["capo_connectcases.types.user_union.UserUnion"] = None,
         client_token: Optional[str] = None,
@@ -1135,10 +1135,10 @@ class AsyncConnectCasesClient:
 
     async def batch_update_case(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         cases: "capo_connectcases.types.batch_update_case_identifier_list.BatchUpdateCaseIdentifierList",
         fields: "capo_connectcases.types.field_value_input_list.FieldValueInputList",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         performed_by: Optional["capo_connectcases.types.user_union.UserUnion"] = None,
         title: Optional["capo_connectcases.types.case_title.CaseTitle"] = None,
@@ -1225,9 +1225,9 @@ class AsyncConnectCasesClient:
 
     async def list_cases_for_contact(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         contact_arn: "capo_connectcases.types.contact_arn.ContactArn",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -1286,9 +1286,9 @@ class AsyncConnectCasesClient:
 
     async def iter_list_cases_for_contact(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         contact_arn: "capo_connectcases.types.contact_arn.ContactArn",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -1296,9 +1296,9 @@ class AsyncConnectCasesClient:
         _token = next_token
         while True:
             _response = await self.list_cases_for_contact(
+                config_overrides=config_overrides,
                 domain_id=domain_id,
                 contact_arn=contact_arn,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1310,8 +1310,8 @@ class AsyncConnectCasesClient:
 
     async def search_cases(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -1386,8 +1386,8 @@ class AsyncConnectCasesClient:
 
     async def iter_search_cases(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -1401,8 +1401,8 @@ class AsyncConnectCasesClient:
         _token = next_token
         while True:
             _response = await self.search_cases(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 max_results=max_results,
                 next_token=_token,
                 search_term=search_term,
@@ -1420,11 +1420,11 @@ class AsyncConnectCasesClient:
 
     async def create_related_item(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_id: "capo_connectcases.types.case_id.CaseId",
         type: "capo_connectcases.types.related_item_type.RelatedItemType",
         content: "capo_connectcases.types.related_item_input_content.RelatedItemInputContent",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         performed_by: Optional["capo_connectcases.types.user_union.UserUnion"] = None,
         identifier_type: Optional[
@@ -1503,11 +1503,11 @@ class AsyncConnectCasesClient:
 
     async def update_related_item(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_id: "capo_connectcases.types.case_id.CaseId",
         related_item_id: "capo_connectcases.types.related_item_id.RelatedItemId",
         content: "capo_connectcases.types.related_item_update_content.RelatedItemUpdateContent",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         performed_by: Optional["capo_connectcases.types.user_union.UserUnion"] = None,
         identifier_type: Optional[
@@ -1601,10 +1601,10 @@ class AsyncConnectCasesClient:
 
     async def delete_related_item(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_id: "capo_connectcases.types.case_id.CaseId",
         related_item_id: "capo_connectcases.types.related_item_id.RelatedItemId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -1666,9 +1666,9 @@ class AsyncConnectCasesClient:
 
     async def search_related_items(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_id: "capo_connectcases.types.case_id.CaseId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -1766,9 +1766,9 @@ class AsyncConnectCasesClient:
 
     async def iter_search_related_items(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_id: "capo_connectcases.types.case_id.CaseId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -1782,9 +1782,9 @@ class AsyncConnectCasesClient:
         _token = next_token
         while True:
             _response = await self.search_related_items(
+                config_overrides=config_overrides,
                 domain_id=domain_id,
                 case_id=case_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 filters=filters,
@@ -1800,10 +1800,10 @@ class AsyncConnectCasesClient:
 
     async def create_case_rule(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         name: "capo_connectcases.types.case_rule_name.CaseRuleName",
         rule: "capo_connectcases.types.case_rule_details.CaseRuleDetails",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         description: Optional[
             "capo_connectcases.types.case_rule_description.CaseRuleDescription"
@@ -1864,9 +1864,9 @@ class AsyncConnectCasesClient:
 
     async def update_case_rule(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_rule_id: "capo_connectcases.types.case_rule_id.CaseRuleId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         name: Optional["capo_connectcases.types.case_rule_name.CaseRuleName"] = None,
         description: Optional[
@@ -1941,9 +1941,9 @@ class AsyncConnectCasesClient:
 
     async def delete_case_rule(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_rule_id: "capo_connectcases.types.case_rule_id.CaseRuleId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -2000,8 +2000,8 @@ class AsyncConnectCasesClient:
 
     async def list_case_rules(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -2058,8 +2058,8 @@ class AsyncConnectCasesClient:
 
     async def iter_list_case_rules(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -2067,8 +2067,8 @@ class AsyncConnectCasesClient:
         _token = next_token
         while True:
             _response = await self.list_case_rules(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2082,9 +2082,9 @@ class AsyncConnectCasesClient:
 
     async def batch_get_case_rule(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_rules: "capo_connectcases.types.case_rule_identifier_list.CaseRuleIdentifierList",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> (
         "capo_connectcases.types.batch_get_case_rule_response.BatchGetCaseRuleResponse"
@@ -2137,8 +2137,8 @@ class AsyncConnectCasesClient:
 
     async def create_domain(
         self,
-        name: "capo_connectcases.types.domain_name.DomainName",
         *,
+        name: "capo_connectcases.types.domain_name.DomainName",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.create_domain_response.CreateDomainResponse":
         """<p>Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Connect Customer instance can be associated with only one Cases domain.</p> <important> <p>This will not associate your connect instance to Cases domain. Instead, use the Connect Customer <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateIntegrationAssociation.html">CreateIntegrationAssociation</a> API. You need specific IAM permissions to successfully associate the Cases domain. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/required-permissions-iam-cases.html#onboard-cases-iam">Onboard to Cases</a>.</p> </important>
@@ -2188,8 +2188,8 @@ class AsyncConnectCasesClient:
 
     async def get_domain(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.get_domain_response.GetDomainResponse":
         """<p>Returns information about a specific domain if it exists. </p>
@@ -2238,8 +2238,8 @@ class AsyncConnectCasesClient:
 
     async def delete_domain(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.delete_domain_response.DeleteDomainResponse":
         """<p>Deletes a Cases domain.</p> <note> <p>After deleting your domain you must disassociate the deleted domain from your Connect Customer instance with another API call before being able to use Cases again with this Connect Customer instance. See <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteIntegrationAssociation.html">DeleteIntegrationAssociation</a>.</p> </note>
@@ -2362,8 +2362,8 @@ class AsyncConnectCasesClient:
 
     async def get_case_event_configuration(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.get_case_event_configuration_response.GetCaseEventConfigurationResponse":
         """<p>Returns the case event publishing configuration.</p>
@@ -2412,9 +2412,9 @@ class AsyncConnectCasesClient:
 
     async def put_case_event_configuration(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         event_bridge: "capo_connectcases.types.event_bridge_configuration.EventBridgeConfiguration",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.put_case_event_configuration_response.PutCaseEventConfigurationResponse":
         """<p>Adds case event publishing configuration. For a complete list of fields you can add to the event message, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-fields.html">Create case fields</a> in the <i>Connect Customer Administrator Guide</i>.</p>
@@ -2466,8 +2466,8 @@ class AsyncConnectCasesClient:
 
     async def search_all_related_items(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -2559,8 +2559,8 @@ class AsyncConnectCasesClient:
 
     async def iter_search_all_related_items(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -2574,8 +2574,8 @@ class AsyncConnectCasesClient:
         _token = next_token
         while True:
             _response = await self.search_all_related_items(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 max_results=max_results,
                 next_token=_token,
                 filters=filters,
@@ -2591,10 +2591,10 @@ class AsyncConnectCasesClient:
 
     async def create_field(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         name: "capo_connectcases.types.field_name.FieldName",
         type: "capo_connectcases.types.field_type.FieldType",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         description: Optional[
             "capo_connectcases.types.field_description.FieldDescription"
@@ -2661,9 +2661,9 @@ class AsyncConnectCasesClient:
 
     async def update_field(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         name: Optional["capo_connectcases.types.field_name.FieldName"] = None,
         description: Optional[
@@ -2737,9 +2737,9 @@ class AsyncConnectCasesClient:
 
     async def delete_field(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -2798,8 +2798,8 @@ class AsyncConnectCasesClient:
 
     async def list_fields(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -2856,8 +2856,8 @@ class AsyncConnectCasesClient:
 
     async def iter_list_fields(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -2867,8 +2867,8 @@ class AsyncConnectCasesClient:
         _token = next_token
         while True:
             _response = await self.list_fields(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2880,10 +2880,10 @@ class AsyncConnectCasesClient:
 
     async def batch_put_field_options(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
         options: "capo_connectcases.types.field_options_list.FieldOptionsList",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.batch_put_field_options_response.BatchPutFieldOptionsResponse":
         """<p>Creates and updates a set of field options for a single select field in a Cases domain.</p>
@@ -2937,9 +2937,9 @@ class AsyncConnectCasesClient:
 
     async def list_field_options(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -3002,9 +3002,9 @@ class AsyncConnectCasesClient:
 
     async def iter_list_field_options(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -3013,9 +3013,9 @@ class AsyncConnectCasesClient:
         _token = next_token
         while True:
             _response = await self.list_field_options(
+                config_overrides=config_overrides,
                 domain_id=domain_id,
                 field_id=field_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 values=values,
@@ -3028,9 +3028,9 @@ class AsyncConnectCasesClient:
 
     async def batch_get_field(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         fields: "capo_connectcases.types.batch_get_field_identifier_list.BatchGetFieldIdentifierList",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.batch_get_field_response.BatchGetFieldResponse":
         """<p>Returns the description for the list of fields in the request parameters. </p>
@@ -3081,10 +3081,10 @@ class AsyncConnectCasesClient:
 
     async def create_layout(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         name: "capo_connectcases.types.layout_name.LayoutName",
         content: "capo_connectcases.types.layout_content.LayoutContent",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.create_layout_response.CreateLayoutResponse":
         """<p>Creates a layout in the Cases domain. Layouts define the following configuration in the top section and More Info tab of the Cases user interface:</p> <ul> <li> <p>Fields to display to the users</p> </li> <li> <p>Field ordering</p> </li> </ul> <note> <p>Title and Status fields cannot be part of layouts since they are not configurable.</p> </note>
@@ -3139,9 +3139,9 @@ class AsyncConnectCasesClient:
 
     async def get_layout(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -3198,9 +3198,9 @@ class AsyncConnectCasesClient:
 
     async def update_layout(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         name: Optional["capo_connectcases.types.layout_name.LayoutName"] = None,
         content: Optional[
@@ -3269,9 +3269,9 @@ class AsyncConnectCasesClient:
 
     async def delete_layout(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         layout_id: "capo_connectcases.types.layout_id.LayoutId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -3329,8 +3329,8 @@ class AsyncConnectCasesClient:
 
     async def list_layouts(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -3387,8 +3387,8 @@ class AsyncConnectCasesClient:
 
     async def iter_list_layouts(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -3396,8 +3396,8 @@ class AsyncConnectCasesClient:
         _token = next_token
         while True:
             _response = await self.list_layouts(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3409,9 +3409,9 @@ class AsyncConnectCasesClient:
 
     async def create_template(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         name: "capo_connectcases.types.template_name.TemplateName",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         description: Optional[
             "capo_connectcases.types.template_description.TemplateDescription"
@@ -3500,9 +3500,9 @@ class AsyncConnectCasesClient:
 
     async def get_template(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         template_id: "capo_connectcases.types.template_id.TemplateId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -3559,9 +3559,9 @@ class AsyncConnectCasesClient:
 
     async def update_template(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         template_id: "capo_connectcases.types.template_id.TemplateId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         name: Optional["capo_connectcases.types.template_name.TemplateName"] = None,
         description: Optional[
@@ -3660,9 +3660,9 @@ class AsyncConnectCasesClient:
 
     async def delete_template(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         template_id: "capo_connectcases.types.template_id.TemplateId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -3720,8 +3720,8 @@ class AsyncConnectCasesClient:
 
     async def list_templates(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -3784,8 +3784,8 @@ class AsyncConnectCasesClient:
 
     async def iter_list_templates(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -3796,8 +3796,8 @@ class AsyncConnectCasesClient:
         _token = next_token
         while True:
             _response = await self.list_templates(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 max_results=max_results,
                 next_token=_token,
                 status=status,

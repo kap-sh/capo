@@ -492,8 +492,8 @@ class IoTWirelessClient:
 
     def associate_aws_account_with_partner_account(
         self,
-        sidewalk: "capo_iot_wireless.types.sidewalk_account_info.SidewalkAccountInfo",
         *,
+        sidewalk: "capo_iot_wireless.types.sidewalk_account_info.SidewalkAccountInfo",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         client_request_token: Optional[
             "capo_iot_wireless.types.client_request_token.ClientRequestToken"
@@ -576,9 +576,9 @@ class IoTWirelessClient:
 
     def associate_multicast_group_with_fuota_task(
         self,
+        *,
         id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         multicast_group_id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.associate_multicast_group_with_fuota_task_response.AssociateMulticastGroupWithFuotaTaskResponse":
         """<p>Associate a multicast group with a FUOTA task.</p>
@@ -625,9 +625,9 @@ class IoTWirelessClient:
 
     def associate_wireless_device_with_fuota_task(
         self,
+        *,
         id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         wireless_device_id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.associate_wireless_device_with_fuota_task_response.AssociateWirelessDeviceWithFuotaTaskResponse":
         """<p>Associate a wireless device with a FUOTA task.</p>
@@ -674,9 +674,9 @@ class IoTWirelessClient:
 
     def associate_wireless_device_with_multicast_group(
         self,
+        *,
         id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         wireless_device_id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.associate_wireless_device_with_multicast_group_response.AssociateWirelessDeviceWithMulticastGroupResponse":
         """<p>Associates a wireless device with a multicast group.</p>
@@ -724,9 +724,9 @@ class IoTWirelessClient:
 
     def associate_wireless_device_with_thing(
         self,
+        *,
         id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         thing_arn: "capo_iot_wireless.types.thing_arn.ThingArn",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.associate_wireless_device_with_thing_response.AssociateWirelessDeviceWithThingResponse":
         """<p>Associates a wireless device with a thing.</p>
@@ -777,9 +777,9 @@ class IoTWirelessClient:
 
     def associate_wireless_gateway_with_certificate(
         self,
+        *,
         id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         iot_certificate_id: "capo_iot_wireless.types.iot_certificate_id.IotCertificateId",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.associate_wireless_gateway_with_certificate_response.AssociateWirelessGatewayWithCertificateResponse":
         """<p>Associates a wireless gateway with a certificate.</p>
@@ -831,9 +831,9 @@ class IoTWirelessClient:
 
     def associate_wireless_gateway_with_thing(
         self,
+        *,
         id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         thing_arn: "capo_iot_wireless.types.thing_arn.ThingArn",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.associate_wireless_gateway_with_thing_response.AssociateWirelessGatewayWithThingResponse":
         """<p>Associates a wireless gateway with a thing.</p>
@@ -884,8 +884,8 @@ class IoTWirelessClient:
 
     def cancel_multicast_group_session(
         self,
-        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         *,
+        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.cancel_multicast_group_session_response.CancelMulticastGroupSessionResponse":
         """<p>Cancels an existing multicast group session.</p>
@@ -931,11 +931,11 @@ class IoTWirelessClient:
 
     def create_destination(
         self,
+        *,
         name: "capo_iot_wireless.types.destination_name.DestinationName",
         expression_type: "capo_iot_wireless.types.expression_type.ExpressionType",
         expression: "capo_iot_wireless.types.expression.Expression",
         role_arn: "capo_iot_wireless.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         description: Optional["capo_iot_wireless.types.description.Description"] = None,
         tags: Optional["capo_iot_wireless.types.tag_list.TagList"] = None,
@@ -1081,9 +1081,9 @@ class IoTWirelessClient:
 
     def create_fuota_task(
         self,
+        *,
         firmware_update_image: "capo_iot_wireless.types.firmware_update_image.FirmwareUpdateImage",
         firmware_update_role: "capo_iot_wireless.types.firmware_update_role.FirmwareUpdateRole",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         name: Optional["capo_iot_wireless.types.fuota_task_name.FuotaTaskName"] = None,
         description: Optional["capo_iot_wireless.types.description.Description"] = None,
@@ -1170,8 +1170,8 @@ class IoTWirelessClient:
 
     def create_multicast_group(
         self,
-        lo_ra_wan: "capo_iot_wireless.types.lo_ra_wan_multicast.LoRaWANMulticast",
         *,
+        lo_ra_wan: "capo_iot_wireless.types.lo_ra_wan_multicast.LoRaWANMulticast",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         name: Optional[
             "capo_iot_wireless.types.multicast_group_name.MulticastGroupName"
@@ -1238,8 +1238,8 @@ class IoTWirelessClient:
 
     def create_network_analyzer_configuration(
         self,
-        name: "capo_iot_wireless.types.network_analyzer_configuration_name.NetworkAnalyzerConfigurationName",
         *,
+        name: "capo_iot_wireless.types.network_analyzer_configuration_name.NetworkAnalyzerConfigurationName",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         trace_content: Optional[
             "capo_iot_wireless.types.trace_content.TraceContent"
@@ -1390,9 +1390,9 @@ class IoTWirelessClient:
 
     def create_wireless_device(
         self,
+        *,
         type: "capo_iot_wireless.types.wireless_device_type.WirelessDeviceType",
         destination_name: "capo_iot_wireless.types.destination_name.DestinationName",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         name: Optional[
             "capo_iot_wireless.types.wireless_device_name.WirelessDeviceName"
@@ -1482,8 +1482,8 @@ class IoTWirelessClient:
 
     def create_wireless_gateway(
         self,
-        lo_ra_wan: "capo_iot_wireless.types.lo_ra_wan_gateway.LoRaWANGateway",
         *,
+        lo_ra_wan: "capo_iot_wireless.types.lo_ra_wan_gateway.LoRaWANGateway",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         name: Optional[
             "capo_iot_wireless.types.wireless_gateway_name.WirelessGatewayName"
@@ -1552,9 +1552,9 @@ class IoTWirelessClient:
 
     def create_wireless_gateway_task(
         self,
+        *,
         id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         wireless_gateway_task_definition_id: "capo_iot_wireless.types.wireless_gateway_task_definition_id.WirelessGatewayTaskDefinitionId",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.create_wireless_gateway_task_response.CreateWirelessGatewayTaskResponse":
         """<p>Creates a task for a wireless gateway.</p>
@@ -1605,8 +1605,8 @@ class IoTWirelessClient:
 
     def create_wireless_gateway_task_definition(
         self,
-        auto_create_tasks: "capo_iot_wireless.types.auto_create_tasks.AutoCreateTasks",
         *,
+        auto_create_tasks: "capo_iot_wireless.types.auto_create_tasks.AutoCreateTasks",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         name: Optional[
             "capo_iot_wireless.types.wireless_gateway_task_name.WirelessGatewayTaskName"
@@ -1678,8 +1678,8 @@ class IoTWirelessClient:
 
     def delete_destination(
         self,
-        name: "capo_iot_wireless.types.destination_name.DestinationName",
         *,
+        name: "capo_iot_wireless.types.destination_name.DestinationName",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> (
         "capo_iot_wireless.types.delete_destination_response.DeleteDestinationResponse"
@@ -1730,8 +1730,8 @@ class IoTWirelessClient:
 
     def delete_device_profile(
         self,
-        id: "capo_iot_wireless.types.device_profile_id.DeviceProfileId",
         *,
+        id: "capo_iot_wireless.types.device_profile_id.DeviceProfileId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.delete_device_profile_response.DeleteDeviceProfileResponse":
         """<p>Deletes a device profile.</p>
@@ -1780,8 +1780,8 @@ class IoTWirelessClient:
 
     def delete_fuota_task(
         self,
-        id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         *,
+        id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.delete_fuota_task_response.DeleteFuotaTaskResponse":
         """<p>Deletes a FUOTA task.</p>
@@ -1826,8 +1826,8 @@ class IoTWirelessClient:
 
     def delete_multicast_group(
         self,
-        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         *,
+        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.delete_multicast_group_response.DeleteMulticastGroupResponse":
         """<p>Deletes a multicast group if it is not in use by a FUOTA task.</p>
@@ -1873,8 +1873,8 @@ class IoTWirelessClient:
 
     def delete_network_analyzer_configuration(
         self,
-        configuration_name: "capo_iot_wireless.types.network_analyzer_configuration_name.NetworkAnalyzerConfigurationName",
         *,
+        configuration_name: "capo_iot_wireless.types.network_analyzer_configuration_name.NetworkAnalyzerConfigurationName",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.delete_network_analyzer_configuration_response.DeleteNetworkAnalyzerConfigurationResponse":
         """<p>Deletes a network analyzer configuration.</p>
@@ -1920,9 +1920,9 @@ class IoTWirelessClient:
 
     def delete_queued_messages(
         self,
+        *,
         id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         message_id: "capo_iot_wireless.types.message_id.MessageId",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         wireless_device_type: Optional[
             "capo_iot_wireless.types.wireless_device_type.WirelessDeviceType"
@@ -1978,8 +1978,8 @@ class IoTWirelessClient:
 
     def delete_service_profile(
         self,
-        id: "capo_iot_wireless.types.service_profile_id.ServiceProfileId",
         *,
+        id: "capo_iot_wireless.types.service_profile_id.ServiceProfileId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.delete_service_profile_response.DeleteServiceProfileResponse":
         """<p>Deletes a service profile.</p>
@@ -2028,8 +2028,8 @@ class IoTWirelessClient:
 
     def delete_wireless_device(
         self,
-        id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         *,
+        id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.delete_wireless_device_response.DeleteWirelessDeviceResponse":
         """<p>Deletes a wireless device.</p>
@@ -2077,8 +2077,8 @@ class IoTWirelessClient:
 
     def delete_wireless_device_import_task(
         self,
-        id: "capo_iot_wireless.types.import_task_id.ImportTaskId",
         *,
+        id: "capo_iot_wireless.types.import_task_id.ImportTaskId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.delete_wireless_device_import_task_response.DeleteWirelessDeviceImportTaskResponse":
         """<p>Delete an import task.</p>
@@ -2127,8 +2127,8 @@ class IoTWirelessClient:
 
     def delete_wireless_gateway(
         self,
-        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         *,
+        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.delete_wireless_gateway_response.DeleteWirelessGatewayResponse":
         """<p>Deletes a wireless gateway.</p> <note> <p>When deleting a wireless gateway, you might run into duplication errors for the following reasons.</p> <ul> <li> <p>If you specify a <code>GatewayEui</code> value that already exists.</p> </li> <li> <p>If you used a <code>ClientRequestToken</code> with the same parameters within the last 10 minutes.</p> </li> </ul> <p>To avoid this error, make sure that you use unique identifiers and parameters for each request within the specified time period.</p> </note>
@@ -2176,8 +2176,8 @@ class IoTWirelessClient:
 
     def delete_wireless_gateway_task(
         self,
-        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         *,
+        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.delete_wireless_gateway_task_response.DeleteWirelessGatewayTaskResponse":
         """<p>Deletes a wireless gateway task.</p>
@@ -2225,8 +2225,8 @@ class IoTWirelessClient:
 
     def delete_wireless_gateway_task_definition(
         self,
-        id: "capo_iot_wireless.types.wireless_gateway_task_definition_id.WirelessGatewayTaskDefinitionId",
         *,
+        id: "capo_iot_wireless.types.wireless_gateway_task_definition_id.WirelessGatewayTaskDefinitionId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.delete_wireless_gateway_task_definition_response.DeleteWirelessGatewayTaskDefinitionResponse":
         """<p>Deletes a wireless gateway task definition. Deleting this task definition does not affect tasks that are currently in progress.</p>
@@ -2274,8 +2274,8 @@ class IoTWirelessClient:
 
     def deregister_wireless_device(
         self,
-        identifier: "capo_iot_wireless.types.identifier.Identifier",
         *,
+        identifier: "capo_iot_wireless.types.identifier.Identifier",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         wireless_device_type: Optional[
             "capo_iot_wireless.types.wireless_device_type.WirelessDeviceType"
@@ -2328,9 +2328,9 @@ class IoTWirelessClient:
 
     def disassociate_aws_account_from_partner_account(
         self,
+        *,
         partner_account_id: "capo_iot_wireless.types.partner_account_id.PartnerAccountId",
         partner_type: "capo_iot_wireless.types.partner_type.PartnerType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.disassociate_aws_account_from_partner_account_response.DisassociateAwsAccountFromPartnerAccountResponse":
         """<p>Disassociates your AWS account from a partner account. If <code>PartnerAccountId</code> and <code>PartnerType</code> are <code>null</code>, disassociates your AWS account from all partner accounts.</p>
@@ -2380,9 +2380,9 @@ class IoTWirelessClient:
 
     def disassociate_multicast_group_from_fuota_task(
         self,
+        *,
         id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         multicast_group_id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.disassociate_multicast_group_from_fuota_task_response.DisassociateMulticastGroupFromFuotaTaskResponse":
         """<p>Disassociates a multicast group from a FUOTA task.</p>
@@ -2429,9 +2429,9 @@ class IoTWirelessClient:
 
     def disassociate_wireless_device_from_fuota_task(
         self,
+        *,
         id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         wireless_device_id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.disassociate_wireless_device_from_fuota_task_response.DisassociateWirelessDeviceFromFuotaTaskResponse":
         """<p>Disassociates a wireless device from a FUOTA task.</p>
@@ -2479,9 +2479,9 @@ class IoTWirelessClient:
 
     def disassociate_wireless_device_from_multicast_group(
         self,
+        *,
         id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         wireless_device_id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.disassociate_wireless_device_from_multicast_group_response.DisassociateWirelessDeviceFromMulticastGroupResponse":
         """<p>Disassociates a wireless device from a multicast group.</p>
@@ -2528,8 +2528,8 @@ class IoTWirelessClient:
 
     def disassociate_wireless_device_from_thing(
         self,
-        id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         *,
+        id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.disassociate_wireless_device_from_thing_response.DisassociateWirelessDeviceFromThingResponse":
         """<p>Disassociates a wireless device from its currently associated thing.</p>
@@ -2578,8 +2578,8 @@ class IoTWirelessClient:
 
     def disassociate_wireless_gateway_from_certificate(
         self,
-        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         *,
+        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.disassociate_wireless_gateway_from_certificate_response.DisassociateWirelessGatewayFromCertificateResponse":
         """<p>Disassociates a wireless gateway from its currently associated certificate.</p>
@@ -2628,8 +2628,8 @@ class IoTWirelessClient:
 
     def disassociate_wireless_gateway_from_thing(
         self,
-        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         *,
+        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.disassociate_wireless_gateway_from_thing_response.DisassociateWirelessGatewayFromThingResponse":
         """<p>Disassociates a wireless gateway from its currently associated thing.</p>
@@ -2678,8 +2678,8 @@ class IoTWirelessClient:
 
     def get_destination(
         self,
-        name: "capo_iot_wireless.types.destination_name.DestinationName",
         *,
+        name: "capo_iot_wireless.types.destination_name.DestinationName",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_destination_response.GetDestinationResponse":
         """<p>Gets information about a destination.</p>
@@ -2727,8 +2727,8 @@ class IoTWirelessClient:
 
     def get_device_profile(
         self,
-        id: "capo_iot_wireless.types.device_profile_id.DeviceProfileId",
         *,
+        id: "capo_iot_wireless.types.device_profile_id.DeviceProfileId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_device_profile_response.GetDeviceProfileResponse":
         """<p>Gets information about a device profile.</p>
@@ -2825,8 +2825,8 @@ class IoTWirelessClient:
 
     def get_fuota_task(
         self,
-        id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         *,
+        id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_fuota_task_response.GetFuotaTaskResponse":
         """<p>Gets information about a FUOTA task.</p>
@@ -3006,8 +3006,8 @@ class IoTWirelessClient:
 
     def get_multicast_group(
         self,
-        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         *,
+        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> (
         "capo_iot_wireless.types.get_multicast_group_response.GetMulticastGroupResponse"
@@ -3054,8 +3054,8 @@ class IoTWirelessClient:
 
     def get_multicast_group_session(
         self,
-        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         *,
+        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_multicast_group_session_response.GetMulticastGroupSessionResponse":
         """<p>Gets information about a multicast group session.</p>
@@ -3100,8 +3100,8 @@ class IoTWirelessClient:
 
     def get_network_analyzer_configuration(
         self,
-        configuration_name: "capo_iot_wireless.types.network_analyzer_configuration_name.NetworkAnalyzerConfigurationName",
         *,
+        configuration_name: "capo_iot_wireless.types.network_analyzer_configuration_name.NetworkAnalyzerConfigurationName",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_network_analyzer_configuration_response.GetNetworkAnalyzerConfigurationResponse":
         """<p>Get network analyzer configuration.</p>
@@ -3146,9 +3146,9 @@ class IoTWirelessClient:
 
     def get_partner_account(
         self,
+        *,
         partner_account_id: "capo_iot_wireless.types.partner_account_id.PartnerAccountId",
         partner_type: "capo_iot_wireless.types.partner_type.PartnerType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> (
         "capo_iot_wireless.types.get_partner_account_response.GetPartnerAccountResponse"
@@ -3211,9 +3211,9 @@ class IoTWirelessClient:
 
     def get_position(
         self,
+        *,
         resource_identifier: "capo_iot_wireless.types.position_resource_identifier.PositionResourceIdentifier",
         resource_type: "capo_iot_wireless.types.position_resource_type.PositionResourceType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_position_response.GetPositionResponse":
         """<p>Get the position information for a given resource.</p> <important> <p>This action is no longer supported. Calls to retrieve the position information should use the <a href="https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_GetResourcePosition.html">GetResourcePosition</a> API operation instead.</p> </important>
@@ -3263,9 +3263,9 @@ class IoTWirelessClient:
 
     def get_position_configuration(
         self,
+        *,
         resource_identifier: "capo_iot_wireless.types.position_resource_identifier.PositionResourceIdentifier",
         resource_type: "capo_iot_wireless.types.position_resource_type.PositionResourceType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_position_configuration_response.GetPositionConfigurationResponse":
         """<p>Get position configuration for a given resource.</p> <important> <p>This action is no longer supported. Calls to retrieve the position configuration should use the <a href="https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_GetResourcePosition.html">GetResourcePosition</a> API operation instead.</p> </important>
@@ -3396,9 +3396,9 @@ class IoTWirelessClient:
 
     def get_resource_event_configuration(
         self,
+        *,
         identifier: "capo_iot_wireless.types.identifier.Identifier",
         identifier_type: "capo_iot_wireless.types.identifier_type.IdentifierType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         partner_type: Optional[
             "capo_iot_wireless.types.event_notification_partner_type.EventNotificationPartnerType"
@@ -3454,9 +3454,9 @@ class IoTWirelessClient:
 
     def get_resource_log_level(
         self,
+        *,
         resource_identifier: "capo_iot_wireless.types.resource_identifier.ResourceIdentifier",
         resource_type: "capo_iot_wireless.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_resource_log_level_response.GetResourceLogLevelResponse":
         """<p>Fetches the log-level override, if any, for a given resource ID and resource type..</p>
@@ -3505,9 +3505,9 @@ class IoTWirelessClient:
 
     def get_resource_position(
         self,
+        *,
         resource_identifier: "capo_iot_wireless.types.position_resource_identifier.PositionResourceIdentifier",
         resource_type: "capo_iot_wireless.types.position_resource_type.PositionResourceType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_resource_position_response.GetResourcePositionResponse":
         """<p>Get the position information for a given wireless device or a wireless gateway resource. The position information uses the <a href="https://gisgeography.com/wgs84-world-geodetic-system/"> World Geodetic System (WGS84)</a>.</p>
@@ -3607,8 +3607,8 @@ class IoTWirelessClient:
 
     def get_service_profile(
         self,
-        id: "capo_iot_wireless.types.service_profile_id.ServiceProfileId",
         *,
+        id: "capo_iot_wireless.types.service_profile_id.ServiceProfileId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> (
         "capo_iot_wireless.types.get_service_profile_response.GetServiceProfileResponse"
@@ -3658,9 +3658,9 @@ class IoTWirelessClient:
 
     def get_wireless_device(
         self,
+        *,
         identifier: "capo_iot_wireless.types.identifier.Identifier",
         identifier_type: "capo_iot_wireless.types.wireless_device_id_type.WirelessDeviceIdType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> (
         "capo_iot_wireless.types.get_wireless_device_response.GetWirelessDeviceResponse"
@@ -3712,8 +3712,8 @@ class IoTWirelessClient:
 
     def get_wireless_device_import_task(
         self,
-        id: "capo_iot_wireless.types.import_task_id.ImportTaskId",
         *,
+        id: "capo_iot_wireless.types.import_task_id.ImportTaskId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_wireless_device_import_task_response.GetWirelessDeviceImportTaskResponse":
         """<p>Get information about an import task and count of device onboarding summary information for the import task.</p>
@@ -3762,8 +3762,8 @@ class IoTWirelessClient:
 
     def get_wireless_device_statistics(
         self,
-        wireless_device_id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         *,
+        wireless_device_id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_wireless_device_statistics_response.GetWirelessDeviceStatisticsResponse":
         """<p>Gets operating information about a wireless device.</p>
@@ -3811,9 +3811,9 @@ class IoTWirelessClient:
 
     def get_wireless_gateway(
         self,
+        *,
         identifier: "capo_iot_wireless.types.identifier.Identifier",
         identifier_type: "capo_iot_wireless.types.wireless_gateway_id_type.WirelessGatewayIdType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_wireless_gateway_response.GetWirelessGatewayResponse":
         """<p>Gets information about a wireless gateway.</p>
@@ -3863,8 +3863,8 @@ class IoTWirelessClient:
 
     def get_wireless_gateway_certificate(
         self,
-        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         *,
+        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_wireless_gateway_certificate_response.GetWirelessGatewayCertificateResponse":
         """<p>Gets the ID of the certificate that is currently associated with a wireless gateway.</p>
@@ -3912,8 +3912,8 @@ class IoTWirelessClient:
 
     def get_wireless_gateway_firmware_information(
         self,
-        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         *,
+        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_wireless_gateway_firmware_information_response.GetWirelessGatewayFirmwareInformationResponse":
         """<p>Gets the firmware version and other information about a wireless gateway.</p>
@@ -3961,8 +3961,8 @@ class IoTWirelessClient:
 
     def get_wireless_gateway_statistics(
         self,
-        wireless_gateway_id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         *,
+        wireless_gateway_id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_wireless_gateway_statistics_response.GetWirelessGatewayStatisticsResponse":
         """<p>Gets operating information about a wireless gateway.</p>
@@ -4010,8 +4010,8 @@ class IoTWirelessClient:
 
     def get_wireless_gateway_task(
         self,
-        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         *,
+        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_wireless_gateway_task_response.GetWirelessGatewayTaskResponse":
         """<p>Gets information about a wireless gateway task.</p>
@@ -4059,8 +4059,8 @@ class IoTWirelessClient:
 
     def get_wireless_gateway_task_definition(
         self,
-        id: "capo_iot_wireless.types.wireless_gateway_task_definition_id.WirelessGatewayTaskDefinitionId",
         *,
+        id: "capo_iot_wireless.types.wireless_gateway_task_definition_id.WirelessGatewayTaskDefinitionId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.get_wireless_gateway_task_definition_response.GetWirelessGatewayTaskDefinitionResponse":
         """<p>Gets information about a wireless gateway task definition.</p>
@@ -4262,8 +4262,8 @@ class IoTWirelessClient:
 
     def list_devices_for_wireless_device_import_task(
         self,
-        id: "capo_iot_wireless.types.import_task_id.ImportTaskId",
         *,
+        id: "capo_iot_wireless.types.import_task_id.ImportTaskId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         max_results: Optional["capo_iot_wireless.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iot_wireless.types.next_token.NextToken"] = None,
@@ -4323,8 +4323,8 @@ class IoTWirelessClient:
 
     def list_event_configurations(
         self,
-        resource_type: "capo_iot_wireless.types.event_notification_resource_type.EventNotificationResourceType",
         *,
+        resource_type: "capo_iot_wireless.types.event_notification_resource_type.EventNotificationResourceType",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         max_results: Optional["capo_iot_wireless.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iot_wireless.types.next_token.NextToken"] = None,
@@ -4520,8 +4520,8 @@ class IoTWirelessClient:
 
     def list_multicast_groups_by_fuota_task(
         self,
-        id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         *,
+        id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         next_token: Optional["capo_iot_wireless.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iot_wireless.types.max_results.MaxResults"] = None,
@@ -4575,8 +4575,8 @@ class IoTWirelessClient:
 
     def iter_list_multicast_groups_by_fuota_task(
         self,
-        id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         *,
+        id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         next_token: Optional["capo_iot_wireless.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iot_wireless.types.max_results.MaxResults"] = None,
@@ -4584,8 +4584,8 @@ class IoTWirelessClient:
         _token = next_token
         while True:
             _response = self.list_multicast_groups_by_fuota_task(
-                id=id,
                 config_overrides=config_overrides,
+                id=id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4813,8 +4813,8 @@ class IoTWirelessClient:
 
     def list_queued_messages(
         self,
-        id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         *,
+        id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         next_token: Optional["capo_iot_wireless.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iot_wireless.types.max_results.MaxResults"] = None,
@@ -4876,8 +4876,8 @@ class IoTWirelessClient:
 
     def iter_list_queued_messages(
         self,
-        id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         *,
+        id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         next_token: Optional["capo_iot_wireless.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iot_wireless.types.max_results.MaxResults"] = None,
@@ -4888,8 +4888,8 @@ class IoTWirelessClient:
         _token = next_token
         while True:
             _response = self.list_queued_messages(
-                id=id,
                 config_overrides=config_overrides,
+                id=id,
                 next_token=_token,
                 max_results=max_results,
                 wireless_device_type=wireless_device_type,
@@ -4974,8 +4974,8 @@ class IoTWirelessClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_iot_wireless.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_iot_wireless.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags (metadata) you have assigned to the resource.</p>
@@ -5336,9 +5336,9 @@ class IoTWirelessClient:
 
     def put_position_configuration(
         self,
+        *,
         resource_identifier: "capo_iot_wireless.types.position_resource_identifier.PositionResourceIdentifier",
         resource_type: "capo_iot_wireless.types.position_resource_type.PositionResourceType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         solvers: Optional[
             "capo_iot_wireless.types.position_solver_configurations.PositionSolverConfigurations"
@@ -5400,10 +5400,10 @@ class IoTWirelessClient:
 
     def put_resource_log_level(
         self,
+        *,
         resource_identifier: "capo_iot_wireless.types.resource_identifier.ResourceIdentifier",
         resource_type: "capo_iot_wireless.types.resource_type.ResourceType",
         log_level: "capo_iot_wireless.types.log_level.LogLevel",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.put_resource_log_level_response.PutResourceLogLevelResponse":
         """<p>Sets the log-level override for a resource ID and resource type. A limit of 200 log level override can be set per account.</p>
@@ -5494,9 +5494,9 @@ class IoTWirelessClient:
 
     def reset_resource_log_level(
         self,
+        *,
         resource_identifier: "capo_iot_wireless.types.resource_identifier.ResourceIdentifier",
         resource_type: "capo_iot_wireless.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.reset_resource_log_level_response.ResetResourceLogLevelResponse":
         """<p>Removes the log-level override, if any, for a specific resource ID and resource type. It can be used for a wireless device, a wireless gateway, or a FUOTA task.</p>
@@ -5545,10 +5545,10 @@ class IoTWirelessClient:
 
     def send_data_to_multicast_group(
         self,
+        *,
         id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         payload_data: "capo_iot_wireless.types.payload_data.PayloadData",
         wireless_metadata: "capo_iot_wireless.types.multicast_wireless_metadata.MulticastWirelessMetadata",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.send_data_to_multicast_group_response.SendDataToMulticastGroupResponse":
         """<p>Sends the specified data to a multicast group.</p>
@@ -5596,10 +5596,10 @@ class IoTWirelessClient:
 
     def send_data_to_wireless_device(
         self,
+        *,
         id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         transmit_mode: "capo_iot_wireless.types.transmit_mode.TransmitMode",
         payload_data: "capo_iot_wireless.types.payload_data.PayloadData",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         wireless_metadata: Optional[
             "capo_iot_wireless.types.wireless_metadata.WirelessMetadata"
@@ -5655,8 +5655,8 @@ class IoTWirelessClient:
 
     def start_bulk_associate_wireless_device_with_multicast_group(
         self,
-        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         *,
+        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         query_string: Optional[
             "capo_iot_wireless.types.query_string.QueryString"
@@ -5710,8 +5710,8 @@ class IoTWirelessClient:
 
     def start_bulk_disassociate_wireless_device_from_multicast_group(
         self,
-        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         *,
+        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         query_string: Optional[
             "capo_iot_wireless.types.query_string.QueryString"
@@ -5765,8 +5765,8 @@ class IoTWirelessClient:
 
     def start_fuota_task(
         self,
-        id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         *,
+        id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         lo_ra_wan: Optional[
             "capo_iot_wireless.types.lo_ra_wan_start_fuota_task.LoRaWANStartFuotaTask"
@@ -5817,9 +5817,9 @@ class IoTWirelessClient:
 
     def start_multicast_group_session(
         self,
+        *,
         id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         lo_ra_wan: "capo_iot_wireless.types.lo_ra_wan_multicast_session.LoRaWANMulticastSession",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.start_multicast_group_session_response.StartMulticastGroupSessionResponse":
         """<p>Starts a multicast group session.</p>
@@ -5866,9 +5866,9 @@ class IoTWirelessClient:
 
     def start_single_wireless_device_import_task(
         self,
+        *,
         destination_name: "capo_iot_wireless.types.destination_name.DestinationName",
         sidewalk: "capo_iot_wireless.types.sidewalk_single_start_import_info.SidewalkSingleStartImportInfo",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         client_request_token: Optional[
             "capo_iot_wireless.types.client_request_token.ClientRequestToken"
@@ -5938,9 +5938,9 @@ class IoTWirelessClient:
 
     def start_wireless_device_import_task(
         self,
+        *,
         destination_name: "capo_iot_wireless.types.destination_name.DestinationName",
         sidewalk: "capo_iot_wireless.types.sidewalk_start_import_info.SidewalkStartImportInfo",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         client_request_token: Optional[
             "capo_iot_wireless.types.client_request_token.ClientRequestToken"
@@ -6006,9 +6006,9 @@ class IoTWirelessClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_iot_wireless.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_iot_wireless.types.tag_list.TagList",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.tag_resource_response.TagResourceResponse":
         """<p>Adds a tag to a resource.</p>
@@ -6059,8 +6059,8 @@ class IoTWirelessClient:
 
     def test_wireless_device(
         self,
-        id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         *,
+        id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.test_wireless_device_response.TestWirelessDeviceResponse":
         """<p>Simulates a provisioned device by sending an uplink data payload of <code>Hello</code>.</p>
@@ -6107,9 +6107,9 @@ class IoTWirelessClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_iot_wireless.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_iot_wireless.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from a resource.</p>
@@ -6159,8 +6159,8 @@ class IoTWirelessClient:
 
     def update_destination(
         self,
-        name: "capo_iot_wireless.types.destination_name.DestinationName",
         *,
+        name: "capo_iot_wireless.types.destination_name.DestinationName",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         expression_type: Optional[
             "capo_iot_wireless.types.expression_type.ExpressionType"
@@ -6303,8 +6303,8 @@ class IoTWirelessClient:
 
     def update_fuota_task(
         self,
-        id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         *,
+        id: "capo_iot_wireless.types.fuota_task_id.FuotaTaskId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         name: Optional["capo_iot_wireless.types.fuota_task_name.FuotaTaskName"] = None,
         description: Optional["capo_iot_wireless.types.description.Description"] = None,
@@ -6507,8 +6507,8 @@ class IoTWirelessClient:
 
     def update_multicast_group(
         self,
-        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         *,
+        id: "capo_iot_wireless.types.multicast_group_id.MulticastGroupId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         name: Optional[
             "capo_iot_wireless.types.multicast_group_name.MulticastGroupName"
@@ -6567,8 +6567,8 @@ class IoTWirelessClient:
 
     def update_network_analyzer_configuration(
         self,
-        configuration_name: "capo_iot_wireless.types.network_analyzer_configuration_name.NetworkAnalyzerConfigurationName",
         *,
+        configuration_name: "capo_iot_wireless.types.network_analyzer_configuration_name.NetworkAnalyzerConfigurationName",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         trace_content: Optional[
             "capo_iot_wireless.types.trace_content.TraceContent"
@@ -6659,10 +6659,10 @@ class IoTWirelessClient:
 
     def update_partner_account(
         self,
+        *,
         sidewalk: "capo_iot_wireless.types.sidewalk_update_account.SidewalkUpdateAccount",
         partner_account_id: "capo_iot_wireless.types.partner_account_id.PartnerAccountId",
         partner_type: "capo_iot_wireless.types.partner_type.PartnerType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.update_partner_account_response.UpdatePartnerAccountResponse":
         """<p>Updates properties of a partner account.</p>
@@ -6725,10 +6725,10 @@ class IoTWirelessClient:
 
     def update_position(
         self,
+        *,
         resource_identifier: "capo_iot_wireless.types.position_resource_identifier.PositionResourceIdentifier",
         resource_type: "capo_iot_wireless.types.position_resource_type.PositionResourceType",
         position: "capo_iot_wireless.types.position_coordinate.PositionCoordinate",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.update_position_response.UpdatePositionResponse":
         """<p>Update the position information of a resource.</p> <important> <p>This action is no longer supported. Calls to update the position information should use the <a href="https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_UpdateResourcePosition.html">UpdateResourcePosition</a> API operation instead.</p> </important>
@@ -6780,9 +6780,9 @@ class IoTWirelessClient:
 
     def update_resource_event_configuration(
         self,
+        *,
         identifier: "capo_iot_wireless.types.identifier.Identifier",
         identifier_type: "capo_iot_wireless.types.identifier_type.IdentifierType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         partner_type: Optional[
             "capo_iot_wireless.types.event_notification_partner_type.EventNotificationPartnerType"
@@ -6869,9 +6869,9 @@ class IoTWirelessClient:
 
     def update_resource_position(
         self,
+        *,
         resource_identifier: "capo_iot_wireless.types.position_resource_identifier.PositionResourceIdentifier",
         resource_type: "capo_iot_wireless.types.position_resource_type.PositionResourceType",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         geo_json_payload: Optional[
             "capo_iot_wireless.types.geo_json_payload.GeoJsonPayload"
@@ -6927,8 +6927,8 @@ class IoTWirelessClient:
 
     def update_wireless_device(
         self,
-        id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         *,
+        id: "capo_iot_wireless.types.wireless_device_id.WirelessDeviceId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         destination_name: Optional[
             "capo_iot_wireless.types.destination_name.DestinationName"
@@ -7010,9 +7010,9 @@ class IoTWirelessClient:
 
     def update_wireless_device_import_task(
         self,
+        *,
         id: "capo_iot_wireless.types.import_task_id.ImportTaskId",
         sidewalk: "capo_iot_wireless.types.sidewalk_update_import_info.SidewalkUpdateImportInfo",
-        *,
         config_overrides: Optional[IoTWirelessClientConfig] = None,
     ) -> "capo_iot_wireless.types.update_wireless_device_import_task_response.UpdateWirelessDeviceImportTaskResponse":
         """<p>Update an import task to add more devices to the task.</p>
@@ -7063,8 +7063,8 @@ class IoTWirelessClient:
 
     def update_wireless_gateway(
         self,
-        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         *,
+        id: "capo_iot_wireless.types.wireless_gateway_id.WirelessGatewayId",
         config_overrides: Optional[IoTWirelessClientConfig] = None,
         name: Optional[
             "capo_iot_wireless.types.wireless_gateway_name.WirelessGatewayName"

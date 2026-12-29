@@ -394,9 +394,9 @@ class SSOAdminClient:
 
     def add_region(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         region_name: "capo_sso_admin.types.region_name.RegionName",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.add_region_response.AddRegionResponse":
         """<p>Adds a Region to an IAM Identity Center instance. This operation initiates an asynchronous workflow to replicate the IAM Identity Center instance to the target Region. The Region status is set to ADDING at first and changes to ACTIVE when the workflow completes.</p> <p>To use this operation, your IAM Identity Center instance and the target Region must meet the requirements described in the <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-iam-identity-center.html#multi-region-prerequisites">IAM Identity Center User Guide</a>. </p> <p>The following actions are related to <code>AddRegion</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_RemoveRegion.html">RemoveRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_DescribeRegion.html">DescribeRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_ListRegions.html">ListRegions</a> </p> </li> </ul>
@@ -447,10 +447,10 @@ class SSOAdminClient:
 
     def attach_customer_managed_policy_reference_to_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
         customer_managed_policy_reference: "capo_sso_admin.types.customer_managed_policy_reference.CustomerManagedPolicyReference",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.attach_customer_managed_policy_reference_to_permission_set_response.AttachCustomerManagedPolicyReferenceToPermissionSetResponse":
         """<p>Attaches the specified customer managed policy to the specified <a>PermissionSet</a>.</p>
@@ -505,10 +505,10 @@ class SSOAdminClient:
 
     def attach_managed_policy_to_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
         managed_policy_arn: "capo_sso_admin.types.managed_policy_arn.ManagedPolicyArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.attach_managed_policy_to_permission_set_response.AttachManagedPolicyToPermissionSetResponse":
         """<p>Attaches an Amazon Web Services managed policy ARN to a permission set.</p> <note> <p>If the permission set is already referenced by one or more account assignments, you will need to call <code> <a>ProvisionPermissionSet</a> </code> after this operation. Calling <code>ProvisionPermissionSet</code> applies the corresponding IAM policy updates to all assigned accounts.</p> </note>
@@ -562,13 +562,13 @@ class SSOAdminClient:
 
     def create_account_assignment(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         target_id: "capo_sso_admin.types.target_id.TargetId",
         target_type: "capo_sso_admin.types.target_type.TargetType",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
         principal_type: "capo_sso_admin.types.principal_type.PrincipalType",
         principal_id: "capo_sso_admin.types.principal_id.PrincipalId",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.create_account_assignment_response.CreateAccountAssignmentResponse":
         """<p>Assigns access to a principal for a specified Amazon Web Services account using a specified permission set.</p> <note> <p>The term <i>principal</i> here refers to a user or group that is defined in IAM Identity Center.</p> </note> <note> <p>As part of a successful <code>CreateAccountAssignment</code> call, the specified permission set will automatically be provisioned to the account in the form of an IAM policy. That policy is attached to the IAM role created in IAM Identity Center. If the permission set is subsequently updated, the corresponding IAM policies attached to roles in your accounts will not be updated automatically. In this case, you must call <code> <a>ProvisionPermissionSet</a> </code> to make these updates.</p> </note> <note> <p> After a successful response, call <code>DescribeAccountAssignmentCreationStatus</code> to describe the status of an assignment creation request. </p> </note>
@@ -628,10 +628,10 @@ class SSOAdminClient:
 
     def create_application(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         application_provider_arn: "capo_sso_admin.types.application_provider_arn.ApplicationProviderArn",
         name: "capo_sso_admin.types.application_name_type.ApplicationNameType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         description: Optional["capo_sso_admin.types.description.Description"] = None,
         portal_options: Optional[
@@ -710,10 +710,10 @@ class SSOAdminClient:
 
     def create_application_assignment(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         principal_id: "capo_sso_admin.types.principal_id.PrincipalId",
         principal_type: "capo_sso_admin.types.principal_type.PrincipalType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.create_application_assignment_response.CreateApplicationAssignmentResponse":
         """<p>Grant application access to a user or group.</p>
@@ -826,9 +826,9 @@ class SSOAdminClient:
 
     def create_instance_access_control_attribute_configuration(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         instance_access_control_attribute_configuration: "capo_sso_admin.types.instance_access_control_attribute_configuration.InstanceAccessControlAttributeConfiguration",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.create_instance_access_control_attribute_configuration_response.CreateInstanceAccessControlAttributeConfigurationResponse":
         """<p>Enables the attributes-based access control (ABAC) feature for the specified IAM Identity Center instance. You can also specify new attributes to add to your ABAC configuration during the enabling process. For more information about ABAC, see <a href="/singlesignon/latest/userguide/abac.html">Attribute-Based Access Control</a> in the <i>IAM Identity Center User Guide</i>.</p> <note> <p>After a successful response, call <code>DescribeInstanceAccessControlAttributeConfiguration</code> to validate that <code>InstanceAccessControlAttributeConfiguration</code> was created.</p> </note>
@@ -880,9 +880,9 @@ class SSOAdminClient:
 
     def create_permission_set(
         self,
+        *,
         name: "capo_sso_admin.types.permission_set_name.PermissionSetName",
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         description: Optional[
             "capo_sso_admin.types.permission_set_description.PermissionSetDescription"
@@ -952,11 +952,11 @@ class SSOAdminClient:
 
     def create_trusted_token_issuer(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         name: "capo_sso_admin.types.trusted_token_issuer_name.TrustedTokenIssuerName",
         trusted_token_issuer_type: "capo_sso_admin.types.trusted_token_issuer_type.TrustedTokenIssuerType",
         trusted_token_issuer_configuration: "capo_sso_admin.types.trusted_token_issuer_configuration.TrustedTokenIssuerConfiguration",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         client_token: Optional["capo_sso_admin.types.client_token.ClientToken"] = None,
         tags: Optional["capo_sso_admin.types.tag_list.TagList"] = None,
@@ -1020,13 +1020,13 @@ class SSOAdminClient:
 
     def delete_account_assignment(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         target_id: "capo_sso_admin.types.target_id.TargetId",
         target_type: "capo_sso_admin.types.target_type.TargetType",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
         principal_type: "capo_sso_admin.types.principal_type.PrincipalType",
         principal_id: "capo_sso_admin.types.principal_id.PrincipalId",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.delete_account_assignment_response.DeleteAccountAssignmentResponse":
         """<p>Deletes a principal's access from a specified Amazon Web Services account using a specified permission set.</p> <note> <p>After a successful response, call <code>DescribeAccountAssignmentDeletionStatus</code> to describe the status of an assignment deletion request.</p> </note>
@@ -1085,8 +1085,8 @@ class SSOAdminClient:
 
     def delete_application(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes the association with the application. The connected service resource still exists.</p>
@@ -1135,10 +1135,10 @@ class SSOAdminClient:
 
     def delete_application_assignment(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         principal_id: "capo_sso_admin.types.principal_id.PrincipalId",
         principal_type: "capo_sso_admin.types.principal_type.PrincipalType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.delete_application_assignment_response.DeleteApplicationAssignmentResponse":
         """<p>Revoke application access to an application by deleting application assignments for a user or group.</p>
@@ -1191,9 +1191,9 @@ class SSOAdminClient:
 
     def delete_inline_policy_from_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.delete_inline_policy_from_permission_set_response.DeleteInlinePolicyFromPermissionSetResponse":
         """<p>Deletes the inline policy from a specified permission set.</p>
@@ -1244,8 +1244,8 @@ class SSOAdminClient:
 
     def delete_instance(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.delete_instance_response.DeleteInstanceResponse":
         """<p>Deletes the instance of IAM Identity Center. Only the account that owns the instance can call this API. Neither the delegated administrator nor member account can delete the organization instance, but those roles can delete their own instance.</p>
@@ -1293,8 +1293,8 @@ class SSOAdminClient:
 
     def delete_instance_access_control_attribute_configuration(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.delete_instance_access_control_attribute_configuration_response.DeleteInstanceAccessControlAttributeConfigurationResponse":
         """<p>Disables the attributes-based access control (ABAC) feature for the specified IAM Identity Center instance and deletes all of the attribute mappings that have been configured. Once deleted, any attributes that are received from an identity source and any custom attributes you have previously configured will not be passed. For more information about ABAC, see <a href="/singlesignon/latest/userguide/abac.html">Attribute-Based Access Control</a> in the <i>IAM Identity Center User Guide</i>.</p>
@@ -1344,9 +1344,9 @@ class SSOAdminClient:
 
     def delete_permissions_boundary_from_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.delete_permissions_boundary_from_permission_set_response.DeletePermissionsBoundaryFromPermissionSetResponse":
         """<p>Deletes the permissions boundary from a specified <a>PermissionSet</a>.</p>
@@ -1398,9 +1398,9 @@ class SSOAdminClient:
 
     def delete_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.delete_permission_set_response.DeletePermissionSetResponse":
         """<p>Deletes the specified permission set.</p>
@@ -1451,8 +1451,8 @@ class SSOAdminClient:
 
     def delete_trusted_token_issuer(
         self,
-        trusted_token_issuer_arn: "capo_sso_admin.types.trusted_token_issuer_arn.TrustedTokenIssuerArn",
         *,
+        trusted_token_issuer_arn: "capo_sso_admin.types.trusted_token_issuer_arn.TrustedTokenIssuerArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.delete_trusted_token_issuer_response.DeleteTrustedTokenIssuerResponse":
         """<p>Deletes a trusted token issuer configuration from an instance of IAM Identity Center.</p> <note> <p>Deleting this trusted token issuer configuration will cause users to lose access to any applications that are configured to use the trusted token issuer.</p> </note>
@@ -1501,9 +1501,9 @@ class SSOAdminClient:
 
     def describe_account_assignment_creation_status(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         account_assignment_creation_request_id: "capo_sso_admin.types.uu_id.UUId",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.describe_account_assignment_creation_status_response.DescribeAccountAssignmentCreationStatusResponse":
         """<p>Describes the status of the assignment creation request.</p>
@@ -1554,9 +1554,9 @@ class SSOAdminClient:
 
     def describe_account_assignment_deletion_status(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         account_assignment_deletion_request_id: "capo_sso_admin.types.uu_id.UUId",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.describe_account_assignment_deletion_status_response.DescribeAccountAssignmentDeletionStatusResponse":
         """<p>Describes the status of the assignment deletion request.</p>
@@ -1607,8 +1607,8 @@ class SSOAdminClient:
 
     def describe_application(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> (
         "capo_sso_admin.types.describe_application_response.DescribeApplicationResponse"
@@ -1658,10 +1658,10 @@ class SSOAdminClient:
 
     def describe_application_assignment(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         principal_id: "capo_sso_admin.types.principal_id.PrincipalId",
         principal_type: "capo_sso_admin.types.principal_type.PrincipalType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.describe_application_assignment_response.DescribeApplicationAssignmentResponse":
         """<p>Retrieves a direct assignment of a user or group to an application. If the user doesn’t have a direct assignment to the application, the user may still have access to the application through a group. Therefore, don’t use this API to test access to an application for a user. Instead use <a>ListApplicationAssignmentsForPrincipal</a>.</p>
@@ -1713,8 +1713,8 @@ class SSOAdminClient:
 
     def describe_application_provider(
         self,
-        application_provider_arn: "capo_sso_admin.types.application_provider_arn.ApplicationProviderArn",
         *,
+        application_provider_arn: "capo_sso_admin.types.application_provider_arn.ApplicationProviderArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.describe_application_provider_response.DescribeApplicationProviderResponse":
         """<p>Retrieves details about a provider that can be used to connect an Amazon Web Services managed application or customer managed application to IAM Identity Center.</p>
@@ -1762,8 +1762,8 @@ class SSOAdminClient:
 
     def describe_instance(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.describe_instance_response.DescribeInstanceResponse":
         """<p>Returns the details of an instance of IAM Identity Center. The status can be one of the following:</p> <ul> <li> <p> <code>CREATE_IN_PROGRESS</code> - The instance is in the process of being created. When the instance is ready for use, DescribeInstance returns the status of <code>ACTIVE</code>. While the instance is in the <code>CREATE_IN_PROGRESS</code> state, you can call only DescribeInstance and DeleteInstance operations.</p> </li> <li> <p> <code>DELETE_IN_PROGRESS</code> - The instance is being deleted. Returns <code>AccessDeniedException</code> after the delete operation completes. </p> </li> <li> <p> <code>ACTIVE</code> - The instance is active.</p> </li> </ul>
@@ -1810,8 +1810,8 @@ class SSOAdminClient:
 
     def describe_instance_access_control_attribute_configuration(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.describe_instance_access_control_attribute_configuration_response.DescribeInstanceAccessControlAttributeConfigurationResponse":
         """<p>Returns the list of IAM Identity Center identity store attributes that have been configured to work with attributes-based access control (ABAC) for the specified IAM Identity Center instance. This will not return attributes configured and sent by an external identity provider. For more information about ABAC, see <a href="/singlesignon/latest/userguide/abac.html">Attribute-Based Access Control</a> in the <i>IAM Identity Center User Guide</i>.</p>
@@ -1860,9 +1860,9 @@ class SSOAdminClient:
 
     def describe_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.describe_permission_set_response.DescribePermissionSetResponse":
         """<p>Gets the details of the permission set.</p>
@@ -1912,9 +1912,9 @@ class SSOAdminClient:
 
     def describe_permission_set_provisioning_status(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         provision_permission_set_request_id: "capo_sso_admin.types.uu_id.UUId",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.describe_permission_set_provisioning_status_response.DescribePermissionSetProvisioningStatusResponse":
         """<p>Describes the status for the given permission set provisioning request.</p>
@@ -1965,9 +1965,9 @@ class SSOAdminClient:
 
     def describe_region(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         region_name: "capo_sso_admin.types.region_name.RegionName",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.describe_region_response.DescribeRegionResponse":
         """<p>Retrieves details about a specific Region enabled in an IAM Identity Center instance. Details include the Region name, current status (ACTIVE, ADDING, or REMOVING), the date when the Region was added, and whether it is the primary Region. The request must be made from one of the enabled Regions of the IAM Identity Center instance.</p> <p>The following actions are related to <code>DescribeRegion</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_AddRegion.html"> AddRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_RemoveRegion.html">RemoveRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_ListRegions.html">ListRegions</a> </p> </li> </ul>
@@ -2017,8 +2017,8 @@ class SSOAdminClient:
 
     def describe_trusted_token_issuer(
         self,
-        trusted_token_issuer_arn: "capo_sso_admin.types.trusted_token_issuer_arn.TrustedTokenIssuerArn",
         *,
+        trusted_token_issuer_arn: "capo_sso_admin.types.trusted_token_issuer_arn.TrustedTokenIssuerArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.describe_trusted_token_issuer_response.DescribeTrustedTokenIssuerResponse":
         """<p>Retrieves details about a trusted token issuer configuration stored in an instance of IAM Identity Center. Details include the name of the trusted token issuer, the issuer URL, and the path of the source attribute and the destination attribute for a trusted token issuer configuration. </p>
@@ -2066,10 +2066,10 @@ class SSOAdminClient:
 
     def detach_customer_managed_policy_reference_from_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
         customer_managed_policy_reference: "capo_sso_admin.types.customer_managed_policy_reference.CustomerManagedPolicyReference",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.detach_customer_managed_policy_reference_from_permission_set_response.DetachCustomerManagedPolicyReferenceFromPermissionSetResponse":
         """<p>Detaches the specified customer managed policy from the specified <a>PermissionSet</a>.</p>
@@ -2123,10 +2123,10 @@ class SSOAdminClient:
 
     def detach_managed_policy_from_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
         managed_policy_arn: "capo_sso_admin.types.managed_policy_arn.ManagedPolicyArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.detach_managed_policy_from_permission_set_response.DetachManagedPolicyFromPermissionSetResponse":
         """<p>Detaches the attached Amazon Web Services managed policy ARN from the specified permission set.</p>
@@ -2179,8 +2179,8 @@ class SSOAdminClient:
 
     def get_application_assignment_configuration(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.get_application_assignment_configuration_response.GetApplicationAssignmentConfigurationResponse":
         """<p>Retrieves the configuration of <a>PutApplicationAssignmentConfiguration</a>.</p>
@@ -2228,8 +2228,8 @@ class SSOAdminClient:
 
     def get_application_session_configuration(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.get_application_session_configuration_response.GetApplicationSessionConfigurationResponse":
         """<p>Retrieves the session configuration for an application in IAM Identity Center.</p> <p>The session configuration determines how users can access an application. This includes whether user background sessions are enabled. User background sessions allow users to start a job on a supported Amazon Web Services managed application without having to remain signed in to an active session while the job runs.</p>
@@ -2277,9 +2277,9 @@ class SSOAdminClient:
 
     def get_inline_policy_for_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.get_inline_policy_for_permission_set_response.GetInlinePolicyForPermissionSetResponse":
         """<p>Obtains the inline policy assigned to the permission set.</p>
@@ -2329,9 +2329,9 @@ class SSOAdminClient:
 
     def get_permissions_boundary_for_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.get_permissions_boundary_for_permission_set_response.GetPermissionsBoundaryForPermissionSetResponse":
         """<p>Obtains the permissions boundary for a specified <a>PermissionSet</a>.</p>
@@ -2381,8 +2381,8 @@ class SSOAdminClient:
 
     def list_account_assignment_creation_status(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -2444,8 +2444,8 @@ class SSOAdminClient:
 
     def iter_list_account_assignment_creation_status(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -2456,8 +2456,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_account_assignment_creation_status(
-                instance_arn=instance_arn,
                 config_overrides=config_overrides,
+                instance_arn=instance_arn,
                 max_results=max_results,
                 next_token=_token,
                 filter=filter,
@@ -2472,8 +2472,8 @@ class SSOAdminClient:
 
     def list_account_assignment_deletion_status(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -2535,8 +2535,8 @@ class SSOAdminClient:
 
     def iter_list_account_assignment_deletion_status(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -2547,8 +2547,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_account_assignment_deletion_status(
-                instance_arn=instance_arn,
                 config_overrides=config_overrides,
+                instance_arn=instance_arn,
                 max_results=max_results,
                 next_token=_token,
                 filter=filter,
@@ -2563,10 +2563,10 @@ class SSOAdminClient:
 
     def list_account_assignments(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         account_id: "capo_sso_admin.types.target_id.TargetId",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -2626,10 +2626,10 @@ class SSOAdminClient:
 
     def iter_list_account_assignments(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         account_id: "capo_sso_admin.types.target_id.TargetId",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -2637,10 +2637,10 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_account_assignments(
+                config_overrides=config_overrides,
                 instance_arn=instance_arn,
                 account_id=account_id,
                 permission_set_arn=permission_set_arn,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2654,10 +2654,10 @@ class SSOAdminClient:
 
     def list_account_assignments_for_principal(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         principal_id: "capo_sso_admin.types.principal_id.PrincipalId",
         principal_type: "capo_sso_admin.types.principal_type.PrincipalType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         filter: Optional[
             "capo_sso_admin.types.list_account_assignments_filter.ListAccountAssignmentsFilter"
@@ -2723,10 +2723,10 @@ class SSOAdminClient:
 
     def iter_list_account_assignments_for_principal(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         principal_id: "capo_sso_admin.types.principal_id.PrincipalId",
         principal_type: "capo_sso_admin.types.principal_type.PrincipalType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         filter: Optional[
             "capo_sso_admin.types.list_account_assignments_filter.ListAccountAssignmentsFilter"
@@ -2737,10 +2737,10 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_account_assignments_for_principal(
+                config_overrides=config_overrides,
                 instance_arn=instance_arn,
                 principal_id=principal_id,
                 principal_type=principal_type,
-                config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,
                 max_results=max_results,
@@ -2755,9 +2755,9 @@ class SSOAdminClient:
 
     def list_accounts_for_provisioned_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         provisioning_status: Optional[
             "capo_sso_admin.types.provisioning_status.ProvisioningStatus"
@@ -2822,9 +2822,9 @@ class SSOAdminClient:
 
     def iter_list_accounts_for_provisioned_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         provisioning_status: Optional[
             "capo_sso_admin.types.provisioning_status.ProvisioningStatus"
@@ -2835,9 +2835,9 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_accounts_for_provisioned_permission_set(
+                config_overrides=config_overrides,
                 instance_arn=instance_arn,
                 permission_set_arn=permission_set_arn,
-                config_overrides=config_overrides,
                 provisioning_status=provisioning_status,
                 max_results=max_results,
                 next_token=_token,
@@ -2852,8 +2852,8 @@ class SSOAdminClient:
 
     def list_application_assignments(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -2909,8 +2909,8 @@ class SSOAdminClient:
 
     def iter_list_application_assignments(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -2918,8 +2918,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_application_assignments(
-                application_arn=application_arn,
                 config_overrides=config_overrides,
+                application_arn=application_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2933,10 +2933,10 @@ class SSOAdminClient:
 
     def list_application_assignments_for_principal(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         principal_id: "capo_sso_admin.types.principal_id.PrincipalId",
         principal_type: "capo_sso_admin.types.principal_type.PrincipalType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         filter: Optional[
             "capo_sso_admin.types.list_application_assignments_filter.ListApplicationAssignmentsFilter"
@@ -3002,10 +3002,10 @@ class SSOAdminClient:
 
     def iter_list_application_assignments_for_principal(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         principal_id: "capo_sso_admin.types.principal_id.PrincipalId",
         principal_type: "capo_sso_admin.types.principal_type.PrincipalType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         filter: Optional[
             "capo_sso_admin.types.list_application_assignments_filter.ListApplicationAssignmentsFilter"
@@ -3016,10 +3016,10 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_application_assignments_for_principal(
+                config_overrides=config_overrides,
                 instance_arn=instance_arn,
                 principal_id=principal_id,
                 principal_type=principal_type,
-                config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,
                 max_results=max_results,
@@ -3108,8 +3108,8 @@ class SSOAdminClient:
 
     def list_applications(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3170,8 +3170,8 @@ class SSOAdminClient:
 
     def iter_list_applications(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3182,8 +3182,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_applications(
-                instance_arn=instance_arn,
                 config_overrides=config_overrides,
+                instance_arn=instance_arn,
                 max_results=max_results,
                 next_token=_token,
                 filter=filter,
@@ -3198,9 +3198,9 @@ class SSOAdminClient:
 
     def list_customer_managed_policy_references_in_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3259,9 +3259,9 @@ class SSOAdminClient:
 
     def iter_list_customer_managed_policy_references_in_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3269,9 +3269,9 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_customer_managed_policy_references_in_permission_set(
+                config_overrides=config_overrides,
                 instance_arn=instance_arn,
                 permission_set_arn=permission_set_arn,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3365,9 +3365,9 @@ class SSOAdminClient:
 
     def list_managed_policies_in_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3425,9 +3425,9 @@ class SSOAdminClient:
 
     def iter_list_managed_policies_in_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3435,9 +3435,9 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_managed_policies_in_permission_set(
+                config_overrides=config_overrides,
                 instance_arn=instance_arn,
                 permission_set_arn=permission_set_arn,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3451,8 +3451,8 @@ class SSOAdminClient:
 
     def list_permission_set_provisioning_status(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3514,8 +3514,8 @@ class SSOAdminClient:
 
     def iter_list_permission_set_provisioning_status(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3526,8 +3526,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_permission_set_provisioning_status(
-                instance_arn=instance_arn,
                 config_overrides=config_overrides,
+                instance_arn=instance_arn,
                 max_results=max_results,
                 next_token=_token,
                 filter=filter,
@@ -3542,8 +3542,8 @@ class SSOAdminClient:
 
     def list_permission_sets(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
@@ -3601,8 +3601,8 @@ class SSOAdminClient:
 
     def iter_list_permission_sets(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
@@ -3610,8 +3610,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_permission_sets(
-                instance_arn=instance_arn,
                 config_overrides=config_overrides,
+                instance_arn=instance_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3625,9 +3625,9 @@ class SSOAdminClient:
 
     def list_permission_sets_provisioned_to_account(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         account_id: "capo_sso_admin.types.account_id.AccountId",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         provisioning_status: Optional[
             "capo_sso_admin.types.provisioning_status.ProvisioningStatus"
@@ -3691,9 +3691,9 @@ class SSOAdminClient:
 
     def iter_list_permission_sets_provisioned_to_account(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         account_id: "capo_sso_admin.types.account_id.AccountId",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         provisioning_status: Optional[
             "capo_sso_admin.types.provisioning_status.ProvisioningStatus"
@@ -3704,9 +3704,9 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_permission_sets_provisioned_to_account(
+                config_overrides=config_overrides,
                 instance_arn=instance_arn,
                 account_id=account_id,
-                config_overrides=config_overrides,
                 provisioning_status=provisioning_status,
                 max_results=max_results,
                 next_token=_token,
@@ -3721,8 +3721,8 @@ class SSOAdminClient:
 
     def list_regions(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3777,8 +3777,8 @@ class SSOAdminClient:
 
     def iter_list_regions(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3786,8 +3786,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_regions(
-                instance_arn=instance_arn,
                 config_overrides=config_overrides,
+                instance_arn=instance_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3801,8 +3801,8 @@ class SSOAdminClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_sso_admin.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_sso_admin.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         instance_arn: Optional["capo_sso_admin.types.instance_arn.InstanceArn"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3858,8 +3858,8 @@ class SSOAdminClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_sso_admin.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_sso_admin.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         instance_arn: Optional["capo_sso_admin.types.instance_arn.InstanceArn"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3867,9 +3867,9 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 instance_arn=instance_arn,
+                resource_arn=resource_arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("tags",))
@@ -3882,8 +3882,8 @@ class SSOAdminClient:
 
     def list_trusted_token_issuers(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3938,8 +3938,8 @@ class SSOAdminClient:
 
     def iter_list_trusted_token_issuers(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -3947,8 +3947,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_trusted_token_issuers(
-                instance_arn=instance_arn,
                 config_overrides=config_overrides,
+                instance_arn=instance_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3962,10 +3962,10 @@ class SSOAdminClient:
 
     def provision_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
         target_type: "capo_sso_admin.types.provision_target_type.ProvisionTargetType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         target_id: Optional["capo_sso_admin.types.target_id.TargetId"] = None,
     ) -> "capo_sso_admin.types.provision_permission_set_response.ProvisionPermissionSetResponse":
@@ -4022,9 +4022,9 @@ class SSOAdminClient:
 
     def put_application_assignment_configuration(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         assignment_required: "capo_sso_admin.types.assignment_required.AssignmentRequired",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.put_application_assignment_configuration_response.PutApplicationAssignmentConfigurationResponse":
         """<p>Configure how users gain access to an application. If <code>AssignmentsRequired</code> is <code>true</code> (default value), users don’t have access to the application unless an assignment is created using the <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_CreateApplicationAssignment.html">CreateApplicationAssignment API</a>. If <code>false</code>, all users have access to the application. If an assignment is created using <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_CreateApplicationAssignment.html">CreateApplicationAssignment</a>., the user retains access if <code>AssignmentsRequired</code> is set to <code>true</code>. </p>
@@ -4075,8 +4075,8 @@ class SSOAdminClient:
 
     def put_application_session_configuration(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         user_background_session_application_status: Optional[
             "capo_sso_admin.types.user_background_session_application_status.UserBackgroundSessionApplicationStatus"
@@ -4133,10 +4133,10 @@ class SSOAdminClient:
 
     def put_inline_policy_to_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
         inline_policy: "capo_sso_admin.types.permission_set_policy_document.PermissionSetPolicyDocument",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.put_inline_policy_to_permission_set_response.PutInlinePolicyToPermissionSetResponse":
         """<p>Attaches an inline policy to a permission set.</p> <note> <p>If the permission set is already referenced by one or more account assignments, you will need to call <code> <a>ProvisionPermissionSet</a> </code> after this action to apply the corresponding IAM policy updates to all assigned accounts.</p> </note>
@@ -4190,10 +4190,10 @@ class SSOAdminClient:
 
     def put_permissions_boundary_to_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
         permissions_boundary: "capo_sso_admin.types.permissions_boundary.PermissionsBoundary",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.put_permissions_boundary_to_permission_set_response.PutPermissionsBoundaryToPermissionSetResponse":
         """<p>Attaches an Amazon Web Services managed or customer managed policy to the specified <a>PermissionSet</a> as a permissions boundary.</p>
@@ -4246,9 +4246,9 @@ class SSOAdminClient:
 
     def remove_region(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         region_name: "capo_sso_admin.types.region_name.RegionName",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.remove_region_response.RemoveRegionResponse":
         """<p>Removes an additional Region from an IAM Identity Center instance. This operation initiates an asynchronous workflow to clean up IAM Identity Center resources in the specified additional Region. The Region status is set to REMOVING and the Region record is deleted when the workflow completes. The request must be made from the primary Region. The target Region cannot be the primary Region, and no other add or remove Region workflows can be in progress.</p> <p>The following actions are related to <code>RemoveRegion</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_AddRegion.html"> AddRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_DescribeRegion.html">DescribeRegion</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_ListRegions.html">ListRegions</a> </p> </li> </ul>
@@ -4299,9 +4299,9 @@ class SSOAdminClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_sso_admin.types.taggable_resource_arn.TaggableResourceArn",
         tags: "capo_sso_admin.types.tag_list.TagList",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         instance_arn: Optional["capo_sso_admin.types.instance_arn.InstanceArn"] = None,
     ) -> "capo_sso_admin.types.tag_resource_response.TagResourceResponse":
@@ -4357,9 +4357,9 @@ class SSOAdminClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_sso_admin.types.taggable_resource_arn.TaggableResourceArn",
         tag_keys: "capo_sso_admin.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         instance_arn: Optional["capo_sso_admin.types.instance_arn.InstanceArn"] = None,
     ) -> "capo_sso_admin.types.untag_resource_response.UntagResourceResponse":
@@ -4414,8 +4414,8 @@ class SSOAdminClient:
 
     def update_application(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         name: Optional[
             "capo_sso_admin.types.application_name_type.ApplicationNameType"
@@ -4486,8 +4486,8 @@ class SSOAdminClient:
 
     def update_instance(
         self,
-        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         *,
+        instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         name: Optional["capo_sso_admin.types.name_type.NameType"] = None,
         encryption_configuration: Optional[
@@ -4556,9 +4556,9 @@ class SSOAdminClient:
 
     def update_instance_access_control_attribute_configuration(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         instance_access_control_attribute_configuration: "capo_sso_admin.types.instance_access_control_attribute_configuration.InstanceAccessControlAttributeConfiguration",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.update_instance_access_control_attribute_configuration_response.UpdateInstanceAccessControlAttributeConfigurationResponse":
         """<p>Updates the IAM Identity Center identity store attributes that you can use with the IAM Identity Center instance for attributes-based access control (ABAC). When using an external identity provider as an identity source, you can pass attributes through the SAML assertion as an alternative to configuring attributes from the IAM Identity Center identity store. If a SAML assertion passes any of these attributes, IAM Identity Center replaces the attribute value with the value from the IAM Identity Center identity store. For more information about ABAC, see <a href="/singlesignon/latest/userguide/abac.html">Attribute-Based Access Control</a> in the <i>IAM Identity Center User Guide</i>.</p>
@@ -4610,9 +4610,9 @@ class SSOAdminClient:
 
     def update_permission_set(
         self,
+        *,
         instance_arn: "capo_sso_admin.types.instance_arn.InstanceArn",
         permission_set_arn: "capo_sso_admin.types.permission_set_arn.PermissionSetArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         description: Optional[
             "capo_sso_admin.types.permission_set_description.PermissionSetDescription"
@@ -4677,8 +4677,8 @@ class SSOAdminClient:
 
     def update_trusted_token_issuer(
         self,
-        trusted_token_issuer_arn: "capo_sso_admin.types.trusted_token_issuer_arn.TrustedTokenIssuerArn",
         *,
+        trusted_token_issuer_arn: "capo_sso_admin.types.trusted_token_issuer_arn.TrustedTokenIssuerArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         name: Optional[
             "capo_sso_admin.types.trusted_token_issuer_name.TrustedTokenIssuerName"
@@ -4741,9 +4741,9 @@ class SSOAdminClient:
 
     def put_application_access_scope(
         self,
+        *,
         scope: "capo_sso_admin.types.scope.Scope",
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
         authorized_targets: Optional[
             "capo_sso_admin.types.scope_targets.ScopeTargets"
@@ -4798,9 +4798,9 @@ class SSOAdminClient:
 
     def get_application_access_scope(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         scope: "capo_sso_admin.types.scope.Scope",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.get_application_access_scope_response.GetApplicationAccessScopeResponse":
         """<p>Retrieves the authorized targets for an IAM Identity Center access scope for an application.</p>
@@ -4850,9 +4850,9 @@ class SSOAdminClient:
 
     def delete_application_access_scope(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         scope: "capo_sso_admin.types.scope.Scope",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> None:
         """<p>Deletes an IAM Identity Center access scope from an application.</p>
@@ -4901,8 +4901,8 @@ class SSOAdminClient:
 
     def list_application_access_scopes(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -4958,8 +4958,8 @@ class SSOAdminClient:
 
     def iter_list_application_access_scopes(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         max_results: Optional["capo_sso_admin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
@@ -4967,8 +4967,8 @@ class SSOAdminClient:
         _token = next_token
         while True:
             _response = self.list_application_access_scopes(
-                application_arn=application_arn,
                 config_overrides=config_overrides,
+                application_arn=application_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4982,10 +4982,10 @@ class SSOAdminClient:
 
     def put_application_authentication_method(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         authentication_method_type: "capo_sso_admin.types.authentication_method_type.AuthenticationMethodType",
         authentication_method: "capo_sso_admin.types.authentication_method.AuthenticationMethod",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> None:
         """<p>Adds or updates an authentication method for an application.</p>
@@ -5036,9 +5036,9 @@ class SSOAdminClient:
 
     def get_application_authentication_method(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         authentication_method_type: "capo_sso_admin.types.authentication_method_type.AuthenticationMethodType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.get_application_authentication_method_response.GetApplicationAuthenticationMethodResponse":
         """<p>Retrieves details about an authentication method used by an application.</p>
@@ -5088,9 +5088,9 @@ class SSOAdminClient:
 
     def delete_application_authentication_method(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         authentication_method_type: "capo_sso_admin.types.authentication_method_type.AuthenticationMethodType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> None:
         """<p>Deletes an authentication method from an application.</p>
@@ -5139,8 +5139,8 @@ class SSOAdminClient:
 
     def list_application_authentication_methods(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
     ) -> "capo_sso_admin.types.list_application_authentication_methods_response.ListApplicationAuthenticationMethodsResponse":
@@ -5192,16 +5192,16 @@ class SSOAdminClient:
 
     def iter_list_application_authentication_methods(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
     ) -> "Iterator[capo_sso_admin.types.authentication_method_item.AuthenticationMethodItem]":
         _token = next_token
         while True:
             _response = self.list_application_authentication_methods(
-                application_arn=application_arn,
                 config_overrides=config_overrides,
+                application_arn=application_arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("authentication_methods",))
@@ -5214,10 +5214,10 @@ class SSOAdminClient:
 
     def put_application_grant(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         grant_type: "capo_sso_admin.types.grant_type.GrantType",
         grant: "capo_sso_admin.types.grant.Grant",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> None:
         """<p>Creates a configuration for an application to use grants. Conceptually grants are authorization to request actions related to tokens. This configuration will be used when parties are requesting and receiving tokens during the trusted identity propagation process. For more information on the IAM Identity Center supported grant workflows, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/customermanagedapps-saml2-oauth2.html">SAML 2.0 and OAuth 2.0</a>.</p> <p>A grant is created between your applications and Identity Center instance which enables an application to use specified mechanisms to obtain tokens. These tokens are used by your applications to gain access to Amazon Web Services resources on behalf of users. The following elements are within these exchanges:</p> <ul> <li> <p> <b>Requester</b> - The application requesting access to Amazon Web Services resources.</p> </li> <li> <p> <b>Subject</b> - Typically the user that is requesting access to Amazon Web Services resources.</p> </li> <li> <p> <b>Grant</b> - Conceptually, a grant is authorization to access Amazon Web Services resources. These grants authorize token generation for authenticating access to the requester and for the request to make requests on behalf of the subjects. There are four types of grants:</p> <ul> <li> <p> <b>AuthorizationCode</b> - Allows an application to request authorization through a series of user-agent redirects.</p> </li> <li> <p> <b>JWT bearer </b> - Authorizes an application to exchange a JSON Web Token that came from an external identity provider. To learn more, see <a href="https://datatracker.ietf.org/doc/html/rfc6749">RFC 6479</a>.</p> </li> <li> <p> <b>Refresh token</b> - Enables application to request new access tokens to replace expiring or expired access tokens.</p> </li> <li> <p> <b>Exchange token</b> - A grant that requests tokens from the authorization server by providing a ‘subject’ token with access scope authorizing trusted identity propagation to this application. To learn more, see <a href="https://datatracker.ietf.org/doc/html/rfc8693">RFC 8693</a>.</p> </li> </ul> </li> <li> <p> <b>Authorization server</b> - IAM Identity Center requests tokens.</p> </li> </ul> <p>User credentials are never shared directly within these exchanges. Instead, applications use grants to request access tokens from IAM Identity Center. For more information, see <a href="https://datatracker.ietf.org/doc/html/rfc6749">RFC 6479</a>.</p> <p class="title"> <b>Use cases</b> </p> <ul> <li> <p>Connecting to custom applications.</p> </li> <li> <p>Configuring an Amazon Web Services service to make calls to another Amazon Web Services services using JWT tokens.</p> </li> </ul>
@@ -5268,9 +5268,9 @@ class SSOAdminClient:
 
     def get_application_grant(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         grant_type: "capo_sso_admin.types.grant_type.GrantType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.get_application_grant_response.GetApplicationGrantResponse":
         """<p>Retrieves details about an application grant.</p>
@@ -5320,9 +5320,9 @@ class SSOAdminClient:
 
     def delete_application_grant(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         grant_type: "capo_sso_admin.types.grant_type.GrantType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> None:
         """<p>Deletes a grant from an application.</p>
@@ -5371,8 +5371,8 @@ class SSOAdminClient:
 
     def list_application_grants(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
     ) -> "capo_sso_admin.types.list_application_grants_response.ListApplicationGrantsResponse":
@@ -5424,16 +5424,16 @@ class SSOAdminClient:
 
     def iter_list_application_grants(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
     ) -> "Iterator[capo_sso_admin.types.grant_item.GrantItem]":
         _token = next_token
         while True:
             _response = self.list_application_grants(
-                application_arn=application_arn,
                 config_overrides=config_overrides,
+                application_arn=application_arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("grants",))

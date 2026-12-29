@@ -39,8 +39,8 @@ class Satellite:
 
     def read(
         self,
-        satellite_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        satellite_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_satellite_response.GetSatelliteResponse":
         """<p>Returns a satellite.</p>
@@ -146,8 +146,8 @@ class AsyncSatellite:
 
     async def read(
         self,
-        satellite_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        satellite_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_satellite_response.GetSatelliteResponse":
         """<p>Returns a satellite.</p>

@@ -161,8 +161,8 @@ class AsyncKinesisVideoMediaClient:
     @asynccontextmanager
     async def get_media(
         self,
-        start_selector: "capo_kinesis_video_media.types.start_selector.StartSelector",
         *,
+        start_selector: "capo_kinesis_video_media.types.start_selector.StartSelector",
         config_overrides: Optional[AsyncKinesisVideoMediaClientConfig] = None,
         stream_name: Optional[
             "capo_kinesis_video_media.types.stream_name.StreamName"

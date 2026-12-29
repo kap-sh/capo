@@ -51,6 +51,7 @@ class ExadbVmClusterResource:
 
     def create(
         self,
+        *,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
         enabled_ecpu_count: int,
         exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
@@ -62,7 +63,6 @@ class ExadbVmClusterResource:
         ssh_public_keys: "capo_odb.types.string_list.StringList",
         total_ecpu_count: int,
         vm_file_system_storage_total_size_in_g_bs: int,
-        *,
         config_overrides: Optional[odbClientConfig] = None,
         cluster_name: Optional["capo_odb.types.cluster_name.ClusterName"] = None,
         data_collection_options: Optional[
@@ -179,8 +179,8 @@ class ExadbVmClusterResource:
 
     def read(
         self,
-        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.get_exadb_vm_cluster_output.GetExadbVmClusterOutput":
         """<p>Returns information about the specified Exascale VM cluster.</p>
@@ -228,8 +228,8 @@ class ExadbVmClusterResource:
 
     def update(
         self,
-        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         data_collection_options: Optional[
             "capo_odb.types.data_collection_options.DataCollectionOptions"
@@ -324,8 +324,8 @@ class ExadbVmClusterResource:
 
     def delete(
         self,
-        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.delete_exadb_vm_cluster_output.DeleteExadbVmClusterOutput":
         """<p>Deletes the specified Exascale VM cluster.</p>
@@ -433,9 +433,9 @@ class ExadbVmClusterResource:
 
     def associate_virtual_machines_to_exadb_vm_cluster(
         self,
+        *,
         exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         desired_node_count: int,
-        *,
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.associate_virtual_machines_to_exadb_vm_cluster_output.AssociateVirtualMachinesToExadbVmClusterOutput":
         """<p>Adds virtual machines to the specified Exascale VM cluster.</p>
@@ -488,9 +488,9 @@ class ExadbVmClusterResource:
 
     def disassociate_virtual_machines_from_exadb_vm_cluster(
         self,
+        *,
         exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         db_node_ids: "capo_odb.types.resource_id_list.ResourceIdList",
-        *,
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.disassociate_virtual_machines_from_exadb_vm_cluster_output.DisassociateVirtualMachinesFromExadbVmClusterOutput":
         """<p>Removes virtual machines from the specified Exascale VM cluster.</p>
@@ -547,6 +547,7 @@ class AsyncExadbVmClusterResource:
 
     async def create(
         self,
+        *,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
         enabled_ecpu_count: int,
         exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
@@ -558,7 +559,6 @@ class AsyncExadbVmClusterResource:
         ssh_public_keys: "capo_odb.types.string_list.StringList",
         total_ecpu_count: int,
         vm_file_system_storage_total_size_in_g_bs: int,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         cluster_name: Optional["capo_odb.types.cluster_name.ClusterName"] = None,
         data_collection_options: Optional[
@@ -676,8 +676,8 @@ class AsyncExadbVmClusterResource:
 
     async def read(
         self,
-        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_exadb_vm_cluster_output.GetExadbVmClusterOutput":
         """<p>Returns information about the specified Exascale VM cluster.</p>
@@ -726,8 +726,8 @@ class AsyncExadbVmClusterResource:
 
     async def update(
         self,
-        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         data_collection_options: Optional[
             "capo_odb.types.data_collection_options.DataCollectionOptions"
@@ -823,8 +823,8 @@ class AsyncExadbVmClusterResource:
 
     async def delete(
         self,
-        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_exadb_vm_cluster_output.DeleteExadbVmClusterOutput":
         """<p>Deletes the specified Exascale VM cluster.</p>
@@ -934,9 +934,9 @@ class AsyncExadbVmClusterResource:
 
     async def associate_virtual_machines_to_exadb_vm_cluster(
         self,
+        *,
         exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         desired_node_count: int,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.associate_virtual_machines_to_exadb_vm_cluster_output.AssociateVirtualMachinesToExadbVmClusterOutput":
         """<p>Adds virtual machines to the specified Exascale VM cluster.</p>
@@ -990,9 +990,9 @@ class AsyncExadbVmClusterResource:
 
     async def disassociate_virtual_machines_from_exadb_vm_cluster(
         self,
+        *,
         exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         db_node_ids: "capo_odb.types.resource_id_list.ResourceIdList",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.disassociate_virtual_machines_from_exadb_vm_cluster_output.DisassociateVirtualMachinesFromExadbVmClusterOutput":
         """<p>Removes virtual machines from the specified Exascale VM cluster.</p>

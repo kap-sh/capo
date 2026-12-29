@@ -47,12 +47,12 @@ class IngestionStream:
 
     def create(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_stream_name: "capo_opensearchserverless.types.ingestion_stream_name.IngestionStreamName",
         index_name: "capo_opensearchserverless.types.ingestion_index_name.IngestionIndexName",
         source: "capo_opensearchserverless.types.ingestion_stream_source.IngestionStreamSource",
         role_arn: "capo_opensearchserverless.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         failure_index_name: Optional[
             "capo_opensearchserverless.types.ingestion_index_name.IngestionIndexName"
@@ -125,9 +125,9 @@ class IngestionStream:
 
     def read(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_stream_id: "capo_opensearchserverless.types.ingestion_stream_id.IngestionStreamId",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_ingestion_stream_response.GetIngestionStreamResponse":
         """<p>Returns information about an ingestion stream, including its configuration, status, and processing state.</p>
@@ -175,9 +175,9 @@ class IngestionStream:
 
     def delete(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_stream_id: "capo_opensearchserverless.types.ingestion_stream_id.IngestionStreamId",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -233,8 +233,8 @@ class IngestionStream:
 
     def list(
         self,
-        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -293,12 +293,12 @@ class AsyncIngestionStream:
 
     async def create(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_stream_name: "capo_opensearchserverless.types.ingestion_stream_name.IngestionStreamName",
         index_name: "capo_opensearchserverless.types.ingestion_index_name.IngestionIndexName",
         source: "capo_opensearchserverless.types.ingestion_stream_source.IngestionStreamSource",
         role_arn: "capo_opensearchserverless.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         failure_index_name: Optional[
             "capo_opensearchserverless.types.ingestion_index_name.IngestionIndexName"
@@ -372,9 +372,9 @@ class AsyncIngestionStream:
 
     async def read(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_stream_id: "capo_opensearchserverless.types.ingestion_stream_id.IngestionStreamId",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_ingestion_stream_response.GetIngestionStreamResponse":
         """<p>Returns information about an ingestion stream, including its configuration, status, and processing state.</p>
@@ -423,9 +423,9 @@ class AsyncIngestionStream:
 
     async def delete(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_stream_id: "capo_opensearchserverless.types.ingestion_stream_id.IngestionStreamId",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -482,8 +482,8 @@ class AsyncIngestionStream:
 
     async def list(
         self,
-        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,

@@ -181,8 +181,8 @@ class PaymentsClient:
 
     def batch_get_financial_record(
         self,
-        keys: "capo_payments.types.financial_record_key_list.FinancialRecordKeyList",
         *,
+        keys: "capo_payments.types.financial_record_key_list.FinancialRecordKeyList",
         config_overrides: Optional[PaymentsClientConfig] = None,
     ) -> "capo_payments.types.batch_get_financial_record_response.BatchGetFinancialRecordResponse":
         """<p>Retrieves up to 100 financial records in one request, including the details that are specific to each record's type. Identify each record by its ID or by its invoice ID. Results can be partial: each key that you request appears once in the response, either as a record in <code>financialRecords</code> or as an error in <code>errors</code>. A key that matches no record on your account is returned in <code>errors</code> and doesn't fail the request. This operation provides strongly consistent reads.</p> <p>To use this operation, you must have Amazon Web Services Identity and Access Management (IAM) permission for both <code>payments:BatchGetFinancialRecord</code> and <code>payments:GetPaymentStatus</code>.</p>
@@ -234,8 +234,8 @@ class PaymentsClient:
 
     def get_account_balance(
         self,
-        balance_type: "capo_payments.types.balance_type.BalanceType",
         *,
+        balance_type: "capo_payments.types.balance_type.BalanceType",
         config_overrides: Optional[PaymentsClientConfig] = None,
         next_token: Optional[
             "capo_payments.types.pagination_token.PaginationToken"
@@ -297,8 +297,8 @@ class PaymentsClient:
 
     def iter_get_account_balance(
         self,
-        balance_type: "capo_payments.types.balance_type.BalanceType",
         *,
+        balance_type: "capo_payments.types.balance_type.BalanceType",
         config_overrides: Optional[PaymentsClientConfig] = None,
         next_token: Optional[
             "capo_payments.types.pagination_token.PaginationToken"
@@ -308,8 +308,8 @@ class PaymentsClient:
         _token = next_token
         while True:
             _response = self.get_account_balance(
-                balance_type=balance_type,
                 config_overrides=config_overrides,
+                balance_type=balance_type,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -383,8 +383,8 @@ class PaymentsClient:
 
     def get_payment_instrument(
         self,
-        identifier: "capo_payments.types.payment_instrument_identifier.PaymentInstrumentIdentifier",
         *,
+        identifier: "capo_payments.types.payment_instrument_identifier.PaymentInstrumentIdentifier",
         config_overrides: Optional[PaymentsClientConfig] = None,
     ) -> "capo_payments.types.get_payment_instrument_response.GetPaymentInstrumentResponse":
         """<p>Retrieves a payment instrument on your account, including the details that are specific to its payment method, such as a card's last four digits. Identify the instrument by its Amazon Resource Name (ARN) or by its ID. <code>ListPaymentInstruments</code> returns both.</p> <p>To use this operation, you must have Amazon Web Services Identity and Access Management (IAM) permission for <code>payments:GetPaymentInstrument</code>. You can scope this permission to the instrument's ARN.</p>
@@ -447,8 +447,8 @@ class PaymentsClient:
 
     def list_financial_records(
         self,
-        types: "capo_payments.types.financial_record_type_list.FinancialRecordTypeList",
         *,
+        types: "capo_payments.types.financial_record_type_list.FinancialRecordTypeList",
         config_overrides: Optional[PaymentsClientConfig] = None,
         settlement_statuses: Optional[
             "capo_payments.types.settlement_status_list.SettlementStatusList"
@@ -534,8 +534,8 @@ class PaymentsClient:
 
     def iter_list_financial_records(
         self,
-        types: "capo_payments.types.financial_record_type_list.FinancialRecordTypeList",
         *,
+        types: "capo_payments.types.financial_record_type_list.FinancialRecordTypeList",
         config_overrides: Optional[PaymentsClientConfig] = None,
         settlement_statuses: Optional[
             "capo_payments.types.settlement_status_list.SettlementStatusList"
@@ -556,8 +556,8 @@ class PaymentsClient:
         _token = next_token
         while True:
             _response = self.list_financial_records(
-                types=types,
                 config_overrides=config_overrides,
+                types=types,
                 settlement_statuses=settlement_statuses,
                 issued_after=issued_after,
                 issued_before=issued_before,

@@ -59,11 +59,11 @@ class Rule:
 
     def create(
         self,
+        *,
         rule_name: "capo_network_security_manager.types.rule_name.RuleName",
         firewall_type: "capo_network_security_manager.types.rule_firewall_type.RuleFirewallType",
         rule_type: "capo_network_security_manager.types.rule_type.RuleType",
         configuration: "capo_network_security_manager.types.json_document.JsonDocument",
-        *,
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -149,8 +149,8 @@ class Rule:
 
     def read(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_rule_output.GetRuleOutput":
         """<p>Retrieves the details of the specified rule.</p>
@@ -208,10 +208,10 @@ class Rule:
 
     def update(
         self,
+        *,
         rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         rule_type: Optional[
             "capo_network_security_manager.types.rule_type.RuleType"
@@ -296,8 +296,8 @@ class Rule:
 
     def delete(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified rule.</p>
@@ -417,8 +417,8 @@ class Rule:
 
     def create_rule_snapshot(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -486,8 +486,8 @@ class Rule:
 
     def list_rule_snapshots(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -558,11 +558,11 @@ class AsyncRule:
 
     async def create(
         self,
+        *,
         rule_name: "capo_network_security_manager.types.rule_name.RuleName",
         firewall_type: "capo_network_security_manager.types.rule_firewall_type.RuleFirewallType",
         rule_type: "capo_network_security_manager.types.rule_type.RuleType",
         configuration: "capo_network_security_manager.types.json_document.JsonDocument",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -649,8 +649,8 @@ class AsyncRule:
 
     async def read(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_rule_output.GetRuleOutput":
         """<p>Retrieves the details of the specified rule.</p>
@@ -709,10 +709,10 @@ class AsyncRule:
 
     async def update(
         self,
+        *,
         rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         rule_type: Optional[
             "capo_network_security_manager.types.rule_type.RuleType"
@@ -798,8 +798,8 @@ class AsyncRule:
 
     async def delete(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified rule.</p>
@@ -921,8 +921,8 @@ class AsyncRule:
 
     async def create_rule_snapshot(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -991,8 +991,8 @@ class AsyncRule:
 
     async def list_rule_snapshots(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"

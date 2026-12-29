@@ -43,9 +43,9 @@ class SearchResultExportJob:
 
     def create(
         self,
+        *,
         search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         export_specification: "capo_backupsearch.types.export_specification.ExportSpecification",
-        *,
         config_overrides: Optional[BackupSearchClientConfig] = None,
         client_token: Optional[str] = None,
         tags: Optional["capo_backupsearch.types.tag_map.TagMap"] = None,
@@ -109,8 +109,8 @@ class SearchResultExportJob:
 
     def read(
         self,
-        export_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        export_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[BackupSearchClientConfig] = None,
     ) -> "capo_backupsearch.types.get_search_result_export_job_output.GetSearchResultExportJobOutput":
         """<p>This operation retrieves the metadata of an export job.</p> <p>An export job is an operation that transmits the results of a search job to a specified S3 bucket in a .csv file.</p> <p>An export job allows you to retain results of a search beyond the search job's scheduled retention of 7 days.</p>
@@ -229,9 +229,9 @@ class AsyncSearchResultExportJob:
 
     async def create(
         self,
+        *,
         search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         export_specification: "capo_backupsearch.types.export_specification.ExportSpecification",
-        *,
         config_overrides: Optional[AsyncBackupSearchClientConfig] = None,
         client_token: Optional[str] = None,
         tags: Optional["capo_backupsearch.types.tag_map.TagMap"] = None,
@@ -296,8 +296,8 @@ class AsyncSearchResultExportJob:
 
     async def read(
         self,
-        export_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        export_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[AsyncBackupSearchClientConfig] = None,
     ) -> "capo_backupsearch.types.get_search_result_export_job_output.GetSearchResultExportJobOutput":
         """<p>This operation retrieves the metadata of an export job.</p> <p>An export job is an operation that transmits the results of a search job to a specified S3 bucket in a .csv file.</p> <p>An export job allows you to retain results of a search beyond the search job's scheduled retention of 7 days.</p>

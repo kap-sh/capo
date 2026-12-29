@@ -110,9 +110,9 @@ class MembershipResource:
 
     def create(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         query_log_status: "capo_cleanrooms.types.membership_query_log_status.MembershipQueryLogStatus",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         job_log_status: Optional[
             "capo_cleanrooms.types.membership_job_log_status.MembershipJobLogStatus"
@@ -198,8 +198,8 @@ class MembershipResource:
 
     def read(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_membership_output.GetMembershipOutput":
         """<p>Retrieves a specified membership for an identifier.</p>
@@ -247,8 +247,8 @@ class MembershipResource:
 
     def update(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         query_log_status: Optional[
             "capo_cleanrooms.types.membership_query_log_status.MembershipQueryLogStatus"
@@ -331,8 +331,8 @@ class MembershipResource:
 
     def delete(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_membership_output.DeleteMembershipOutput":
         """<p>Deletes a specified membership. All resources under a membership must be deleted.</p>
@@ -441,9 +441,9 @@ class MembershipResource:
 
     def disallow_intermediate_table(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_name: "capo_cleanrooms.types.display_name.DisplayName",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         include_descendants: Optional[bool] = None,
     ) -> "capo_cleanrooms.types.disallow_intermediate_table_output.DisallowIntermediateTableOutput":
@@ -498,9 +498,9 @@ class MembershipResource:
 
     def get_analysis_log_export(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_log_export_identifier: "capo_cleanrooms.types.analysis_log_export_identifier.AnalysisLogExportIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_analysis_log_export_output.GetAnalysisLogExportOutput":
         """<p>Returns information about an analysis log export, including its current status and, if the export failed, the reason for the failure.</p> <p>Poll this operation until the <code>status</code> is <code>SUCCESS</code> or <code>FAILED</code>. An export can't be canceled after it starts.</p>
@@ -550,9 +550,9 @@ class MembershipResource:
 
     def get_protected_job(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         protected_job_identifier: "capo_cleanrooms.types.protected_job_identifier.ProtectedJobIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_protected_job_output.GetProtectedJobOutput":
         """<p>Returns job processing metadata.</p>
@@ -612,9 +612,9 @@ class MembershipResource:
 
     def get_protected_query(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         protected_query_identifier: "capo_cleanrooms.types.protected_query_identifier.ProtectedQueryIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_protected_query_output.GetProtectedQueryOutput":
         """<p>Returns query processing metadata.</p>
@@ -674,8 +674,8 @@ class MembershipResource:
 
     def list_analysis_log_exports(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         analysis_identifier: Optional["capo_cleanrooms.types.uuid.UUID"] = None,
         status: Optional[
@@ -743,9 +743,9 @@ class MembershipResource:
 
     def list_privacy_budgets(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -811,8 +811,8 @@ class MembershipResource:
 
     def list_protected_jobs(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         status: Optional[
             "capo_cleanrooms.types.protected_job_status.ProtectedJobStatus"
@@ -876,8 +876,8 @@ class MembershipResource:
 
     def list_protected_queries(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         status: Optional[
             "capo_cleanrooms.types.protected_query_status.ProtectedQueryStatus"
@@ -943,9 +943,9 @@ class MembershipResource:
 
     def preview_privacy_impact(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         parameters: "capo_cleanrooms.types.preview_privacy_impact_parameters_input.PreviewPrivacyImpactParametersInput",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> (
         "capo_cleanrooms.types.preview_privacy_impact_output.PreviewPrivacyImpactOutput"
@@ -997,11 +997,11 @@ class MembershipResource:
 
     def start_analysis_log_export(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_id: "capo_cleanrooms.types.uuid.UUID",
         analysis_type: "capo_cleanrooms.types.log_export_analysis_type.LogExportAnalysisType",
         result_configuration: "capo_cleanrooms.types.analysis_log_export_result_configuration.AnalysisLogExportResultConfiguration",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.start_analysis_log_export_output.StartAnalysisLogExportOutput":
         """<p>Starts an export of the Apache Spark logs for a protected query to an Amazon S3 bucket that you own. Use the exported logs to diagnose a query that failed or that ran more slowly than you expected.</p> <p>Clean Rooms exports a redacted copy of the Spark logs instead of the raw logs. Analyze the exported logs with the tooling of your choice, such as Spark History Server. For details about what the exported logs contain, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html</a>.</p> <p>The export runs asynchronously and returns with a <code>status</code> of <code>IN_PROGRESS</code>. Call <code>GetAnalysisLogExport</code> to poll for the final status.</p> <important> <p>To use this operation, you must have the <code>CAN_EXPORT_QUERY_ANALYSIS_LOG</code> ability for your membership. You must also be the query runner or the query payer. Having the ability alone is not sufficient.</p> <p>The query must have reached a terminal state, and it must have reached the execution stage. A query that failed validation or that was canceled before it started produces no Spark logs.</p> <p>Log export isn't supported for queries that use differential privacy, and isn't supported for PySpark jobs.</p> <p>The destination bucket must be in the same Amazon Web Services Region as the collaboration. Cross-Region export isn't supported.</p> </important> <p>For more information, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html</a>.</p>
@@ -1056,10 +1056,10 @@ class MembershipResource:
 
     def start_protected_job(
         self,
+        *,
         type: "capo_cleanrooms.types.protected_job_type.ProtectedJobType",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         job_parameters: "capo_cleanrooms.types.protected_job_parameters.ProtectedJobParameters",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         result_configuration: Optional[
             "capo_cleanrooms.types.protected_job_result_configuration_input.ProtectedJobResultConfigurationInput"
@@ -1153,10 +1153,10 @@ class MembershipResource:
 
     def start_protected_query(
         self,
+        *,
         type: "capo_cleanrooms.types.protected_query_type.ProtectedQueryType",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         sql_parameters: "capo_cleanrooms.types.protected_query_sql_parameters.ProtectedQuerySQLParameters",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         result_configuration: Optional[
             "capo_cleanrooms.types.protected_query_result_configuration.ProtectedQueryResultConfiguration"
@@ -1250,10 +1250,10 @@ class MembershipResource:
 
     def update_protected_job(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         protected_job_identifier: "capo_cleanrooms.types.protected_job_identifier.ProtectedJobIdentifier",
         target_status: "capo_cleanrooms.types.target_protected_job_status.TargetProtectedJobStatus",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_protected_job_output.UpdateProtectedJobOutput":
         """<p>Updates the processing of a currently running job.</p>
@@ -1316,10 +1316,10 @@ class MembershipResource:
 
     def update_protected_query(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         protected_query_identifier: "capo_cleanrooms.types.protected_query_identifier.ProtectedQueryIdentifier",
         target_status: "capo_cleanrooms.types.target_protected_query_status.TargetProtectedQueryStatus",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> (
         "capo_cleanrooms.types.update_protected_query_output.UpdateProtectedQueryOutput"
@@ -1389,9 +1389,9 @@ class AsyncMembershipResource:
 
     async def create(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         query_log_status: "capo_cleanrooms.types.membership_query_log_status.MembershipQueryLogStatus",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         job_log_status: Optional[
             "capo_cleanrooms.types.membership_job_log_status.MembershipJobLogStatus"
@@ -1478,8 +1478,8 @@ class AsyncMembershipResource:
 
     async def read(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_membership_output.GetMembershipOutput":
         """<p>Retrieves a specified membership for an identifier.</p>
@@ -1528,8 +1528,8 @@ class AsyncMembershipResource:
 
     async def update(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         query_log_status: Optional[
             "capo_cleanrooms.types.membership_query_log_status.MembershipQueryLogStatus"
@@ -1613,8 +1613,8 @@ class AsyncMembershipResource:
 
     async def delete(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_membership_output.DeleteMembershipOutput":
         """<p>Deletes a specified membership. All resources under a membership must be deleted.</p>
@@ -1725,9 +1725,9 @@ class AsyncMembershipResource:
 
     async def disallow_intermediate_table(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_name: "capo_cleanrooms.types.display_name.DisplayName",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         include_descendants: Optional[bool] = None,
     ) -> "capo_cleanrooms.types.disallow_intermediate_table_output.DisallowIntermediateTableOutput":
@@ -1783,9 +1783,9 @@ class AsyncMembershipResource:
 
     async def get_analysis_log_export(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_log_export_identifier: "capo_cleanrooms.types.analysis_log_export_identifier.AnalysisLogExportIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_analysis_log_export_output.GetAnalysisLogExportOutput":
         """<p>Returns information about an analysis log export, including its current status and, if the export failed, the reason for the failure.</p> <p>Poll this operation until the <code>status</code> is <code>SUCCESS</code> or <code>FAILED</code>. An export can't be canceled after it starts.</p>
@@ -1836,9 +1836,9 @@ class AsyncMembershipResource:
 
     async def get_protected_job(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         protected_job_identifier: "capo_cleanrooms.types.protected_job_identifier.ProtectedJobIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_protected_job_output.GetProtectedJobOutput":
         """<p>Returns job processing metadata.</p>
@@ -1899,9 +1899,9 @@ class AsyncMembershipResource:
 
     async def get_protected_query(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         protected_query_identifier: "capo_cleanrooms.types.protected_query_identifier.ProtectedQueryIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_protected_query_output.GetProtectedQueryOutput":
         """<p>Returns query processing metadata.</p>
@@ -1962,8 +1962,8 @@ class AsyncMembershipResource:
 
     async def list_analysis_log_exports(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         analysis_identifier: Optional["capo_cleanrooms.types.uuid.UUID"] = None,
         status: Optional[
@@ -2032,9 +2032,9 @@ class AsyncMembershipResource:
 
     async def list_privacy_budgets(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2101,8 +2101,8 @@ class AsyncMembershipResource:
 
     async def list_protected_jobs(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         status: Optional[
             "capo_cleanrooms.types.protected_job_status.ProtectedJobStatus"
@@ -2167,8 +2167,8 @@ class AsyncMembershipResource:
 
     async def list_protected_queries(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         status: Optional[
             "capo_cleanrooms.types.protected_query_status.ProtectedQueryStatus"
@@ -2235,9 +2235,9 @@ class AsyncMembershipResource:
 
     async def preview_privacy_impact(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         parameters: "capo_cleanrooms.types.preview_privacy_impact_parameters_input.PreviewPrivacyImpactParametersInput",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> (
         "capo_cleanrooms.types.preview_privacy_impact_output.PreviewPrivacyImpactOutput"
@@ -2290,11 +2290,11 @@ class AsyncMembershipResource:
 
     async def start_analysis_log_export(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_id: "capo_cleanrooms.types.uuid.UUID",
         analysis_type: "capo_cleanrooms.types.log_export_analysis_type.LogExportAnalysisType",
         result_configuration: "capo_cleanrooms.types.analysis_log_export_result_configuration.AnalysisLogExportResultConfiguration",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.start_analysis_log_export_output.StartAnalysisLogExportOutput":
         """<p>Starts an export of the Apache Spark logs for a protected query to an Amazon S3 bucket that you own. Use the exported logs to diagnose a query that failed or that ran more slowly than you expected.</p> <p>Clean Rooms exports a redacted copy of the Spark logs instead of the raw logs. Analyze the exported logs with the tooling of your choice, such as Spark History Server. For details about what the exported logs contain, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html</a>.</p> <p>The export runs asynchronously and returns with a <code>status</code> of <code>IN_PROGRESS</code>. Call <code>GetAnalysisLogExport</code> to poll for the final status.</p> <important> <p>To use this operation, you must have the <code>CAN_EXPORT_QUERY_ANALYSIS_LOG</code> ability for your membership. You must also be the query runner or the query payer. Having the ability alone is not sufficient.</p> <p>The query must have reached a terminal state, and it must have reached the execution stage. A query that failed validation or that was canceled before it started produces no Spark logs.</p> <p>Log export isn't supported for queries that use differential privacy, and isn't supported for PySpark jobs.</p> <p>The destination bucket must be in the same Amazon Web Services Region as the collaboration. Cross-Region export isn't supported.</p> </important> <p>For more information, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html</a>.</p>
@@ -2350,10 +2350,10 @@ class AsyncMembershipResource:
 
     async def start_protected_job(
         self,
+        *,
         type: "capo_cleanrooms.types.protected_job_type.ProtectedJobType",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         job_parameters: "capo_cleanrooms.types.protected_job_parameters.ProtectedJobParameters",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         result_configuration: Optional[
             "capo_cleanrooms.types.protected_job_result_configuration_input.ProtectedJobResultConfigurationInput"
@@ -2448,10 +2448,10 @@ class AsyncMembershipResource:
 
     async def start_protected_query(
         self,
+        *,
         type: "capo_cleanrooms.types.protected_query_type.ProtectedQueryType",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         sql_parameters: "capo_cleanrooms.types.protected_query_sql_parameters.ProtectedQuerySQLParameters",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         result_configuration: Optional[
             "capo_cleanrooms.types.protected_query_result_configuration.ProtectedQueryResultConfiguration"
@@ -2546,10 +2546,10 @@ class AsyncMembershipResource:
 
     async def update_protected_job(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         protected_job_identifier: "capo_cleanrooms.types.protected_job_identifier.ProtectedJobIdentifier",
         target_status: "capo_cleanrooms.types.target_protected_job_status.TargetProtectedJobStatus",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_protected_job_output.UpdateProtectedJobOutput":
         """<p>Updates the processing of a currently running job.</p>
@@ -2613,10 +2613,10 @@ class AsyncMembershipResource:
 
     async def update_protected_query(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         protected_query_identifier: "capo_cleanrooms.types.protected_query_identifier.ProtectedQueryIdentifier",
         target_status: "capo_cleanrooms.types.target_protected_query_status.TargetProtectedQueryStatus",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> (
         "capo_cleanrooms.types.update_protected_query_output.UpdateProtectedQueryOutput"

@@ -46,10 +46,10 @@ class AgenticRetrieveStreamResource:
     @contextmanager
     def agentic_retrieve_stream(
         self,
+        *,
         messages: "capo_bedrock_agent_runtime.types.agentic_retrieve_messages.AgenticRetrieveMessages",
         retrievers: "capo_bedrock_agent_runtime.types.agentic_retrievers.AgenticRetrievers",
         agentic_retrieve_configuration: "capo_bedrock_agent_runtime.types.agentic_retrieve_configuration.AgenticRetrieveConfiguration",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         policy_configuration: Optional[
             "capo_bedrock_agent_runtime.types.agentic_retrieve_policy_configuration.AgenticRetrievePolicyConfiguration"
@@ -173,10 +173,10 @@ class AsyncAgenticRetrieveStreamResource:
     @asynccontextmanager
     async def agentic_retrieve_stream(
         self,
+        *,
         messages: "capo_bedrock_agent_runtime.types.agentic_retrieve_messages.AgenticRetrieveMessages",
         retrievers: "capo_bedrock_agent_runtime.types.agentic_retrievers.AgenticRetrievers",
         agentic_retrieve_configuration: "capo_bedrock_agent_runtime.types.agentic_retrieve_configuration.AgenticRetrieveConfiguration",
-        *,
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
         policy_configuration: Optional[
             "capo_bedrock_agent_runtime.types.agentic_retrieve_policy_configuration.AgenticRetrievePolicyConfiguration"

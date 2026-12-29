@@ -60,9 +60,9 @@ class PolicyResource:
     def create(
         self,
         name: "capo_bedrock_agentcore_control.types.policy_name.PolicyName",
+        *,
         definition: "capo_bedrock_agentcore_control.types.policy_definition.PolicyDefinition",
         policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"
@@ -588,9 +588,9 @@ class AsyncPolicyResource:
     async def create(
         self,
         name: "capo_bedrock_agentcore_control.types.policy_name.PolicyName",
+        *,
         definition: "capo_bedrock_agentcore_control.types.policy_definition.PolicyDefinition",
         policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"

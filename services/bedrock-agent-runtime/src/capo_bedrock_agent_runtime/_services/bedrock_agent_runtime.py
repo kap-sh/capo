@@ -381,10 +381,10 @@ class BedrockAgentRuntimeClient:
     @contextmanager
     def agentic_retrieve_stream(
         self,
+        *,
         messages: "capo_bedrock_agent_runtime.types.agentic_retrieve_messages.AgenticRetrieveMessages",
         retrievers: "capo_bedrock_agent_runtime.types.agentic_retrievers.AgenticRetrievers",
         agentic_retrieve_configuration: "capo_bedrock_agent_runtime.types.agentic_retrieve_configuration.AgenticRetrieveConfiguration",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         policy_configuration: Optional[
             "capo_bedrock_agent_runtime.types.agentic_retrieve_policy_configuration.AgenticRetrievePolicyConfiguration"
@@ -504,9 +504,9 @@ class BedrockAgentRuntimeClient:
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
         data_source_id: "capo_bedrock_agent_runtime.types.data_source_id.DataSourceId",
+        *,
         document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         user_context: "capo_bedrock_agent_runtime.types.user_context.UserContext",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.check_ingested_document_acl_response.CheckIngestedDocumentAclResponse":
         """<p>Checks whether a user has access to a specific document by verifying against the ingested access control list (ACL) in a knowledge base. Use this operation to validate that document-level access control is working as expected after ingestion. To use this operation, you must have the <code>bedrock:CheckIngestedDocumentAcl</code> permission.</p>
@@ -572,8 +572,8 @@ class BedrockAgentRuntimeClient:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         *,
+        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.get_execution_flow_snapshot_response.GetExecutionFlowSnapshotResponse":
         """<p>Retrieves the flow definition snapshot used for a flow execution. The snapshot represents the flow metadata and definition as it existed at the time the execution was started. Note that even if the flow is edited after an execution starts, the snapshot connected to the execution remains unchanged.</p> <note> <p>Flow executions is in preview release for Amazon Bedrock and is subject to change.</p> </note>
@@ -627,8 +627,8 @@ class BedrockAgentRuntimeClient:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         *,
+        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.get_flow_execution_response.GetFlowExecutionResponse":
         """<p>Retrieves details about a specific flow execution, including its status, start and end times, and any errors that occurred during execution.</p>
@@ -682,9 +682,9 @@ class BedrockAgentRuntimeClient:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
+        *,
         execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         event_type: "capo_bedrock_agent_runtime.types.flow_execution_event_type.FlowExecutionEventType",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         max_results: Optional[
             "capo_bedrock_agent_runtime.types.max_results.MaxResults"
@@ -762,9 +762,9 @@ class BedrockAgentRuntimeClient:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
+        *,
         execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         event_type: "capo_bedrock_agent_runtime.types.flow_execution_event_type.FlowExecutionEventType",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         max_results: Optional[
             "capo_bedrock_agent_runtime.types.max_results.MaxResults"
@@ -778,11 +778,11 @@ class BedrockAgentRuntimeClient:
             _response = self.list_flow_execution_events(
                 flow_identifier=flow_identifier,
                 flow_alias_identifier=flow_alias_identifier,
-                execution_identifier=execution_identifier,
-                event_type=event_type,
                 config_overrides=config_overrides,
+                execution_identifier=execution_identifier,
                 max_results=max_results,
                 next_token=_token,
+                event_type=event_type,
             )
             _page = _resolve_path(_response, ("flow_execution_events",))
             for _item in _page or []:
@@ -895,8 +895,8 @@ class BedrockAgentRuntimeClient:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        inputs: "capo_bedrock_agent_runtime.types.flow_inputs.FlowInputs",
         *,
+        inputs: "capo_bedrock_agent_runtime.types.flow_inputs.FlowInputs",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         flow_execution_name: Optional[
             "capo_bedrock_agent_runtime.types.flow_execution_name.FlowExecutionName"
@@ -976,8 +976,8 @@ class BedrockAgentRuntimeClient:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         *,
+        execution_identifier: "capo_bedrock_agent_runtime.types.flow_execution_identifier.FlowExecutionIdentifier",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.stop_flow_execution_response.StopFlowExecutionResponse":
         """<p>Stops an Amazon Bedrock flow's execution. This operation prevents further processing of the flow and changes the execution status to <code>Aborted</code>.</p>
@@ -1035,8 +1035,8 @@ class BedrockAgentRuntimeClient:
         self,
         flow_identifier: "capo_bedrock_agent_runtime.types.flow_identifier.FlowIdentifier",
         flow_alias_identifier: "capo_bedrock_agent_runtime.types.flow_alias_identifier.FlowAliasIdentifier",
-        inputs: "capo_bedrock_agent_runtime.types.flow_inputs.FlowInputs",
         *,
+        inputs: "capo_bedrock_agent_runtime.types.flow_inputs.FlowInputs",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         enable_trace: Optional[bool] = None,
         model_performance_configuration: Optional[
@@ -1136,9 +1136,9 @@ class BedrockAgentRuntimeClient:
 
     def generate_query(
         self,
+        *,
         query_generation_input: "capo_bedrock_agent_runtime.types.query_generation_input.QueryGenerationInput",
         transformation_configuration: "capo_bedrock_agent_runtime.types.transformation_configuration.TransformationConfiguration",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> (
         "capo_bedrock_agent_runtime.types.generate_query_response.GenerateQueryResponse"
@@ -1219,8 +1219,8 @@ class BedrockAgentRuntimeClient:
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
         data_source_id: "capo_bedrock_agent_runtime.types.data_source_id.DataSourceId",
-        document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         *,
+        document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         media_id: Optional["capo_bedrock_agent_runtime.types.media_id.MediaId"] = None,
         output_format: Optional[
@@ -1313,8 +1313,8 @@ class BedrockAgentRuntimeClient:
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
         data_source_id: "capo_bedrock_agent_runtime.types.data_source_id.DataSourceId",
-        document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         *,
+        document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.get_ingested_document_acl_response.GetIngestedDocumentAclResponse":
         """<p>Retrieves the ingested access control list (ACL) for a specific document in a knowledge base. Use this operation to inspect the allow and deny lists that were ingested for a document to troubleshoot access control issues. To use this operation, you must have the <code>bedrock:GetIngestedDocumentAcl</code> permission.</p>
@@ -1379,8 +1379,8 @@ class BedrockAgentRuntimeClient:
         self,
         agent_id: "capo_bedrock_agent_runtime.types.agent_id.AgentId",
         agent_alias_id: "capo_bedrock_agent_runtime.types.agent_alias_id.AgentAliasId",
-        session_id: "capo_bedrock_agent_runtime.types.session_id.SessionId",
         *,
+        session_id: "capo_bedrock_agent_runtime.types.session_id.SessionId",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         session_state: Optional[
             "capo_bedrock_agent_runtime.types.session_state.SessionState"
@@ -1516,10 +1516,10 @@ class BedrockAgentRuntimeClient:
     @contextmanager
     def invoke_inline_agent(
         self,
+        *,
         foundation_model: "capo_bedrock_agent_runtime.types.model_identifier.ModelIdentifier",
         instruction: "capo_bedrock_agent_runtime.types.instruction.Instruction",
         session_id: "capo_bedrock_agent_runtime.types.session_id.SessionId",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         customer_encryption_key_arn: Optional[
             "capo_bedrock_agent_runtime.types.kms_key_arn.KmsKeyArn"
@@ -1779,9 +1779,9 @@ class BedrockAgentRuntimeClient:
         self,
         agent_id: "capo_bedrock_agent_runtime.types.agent_id.AgentId",
         agent_alias_id: "capo_bedrock_agent_runtime.types.agent_alias_id.AgentAliasId",
+        *,
         memory_type: "capo_bedrock_agent_runtime.types.memory_type.MemoryType",
         memory_id: "capo_bedrock_agent_runtime.types.memory_id.MemoryId",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         next_token: Optional[
             "capo_bedrock_agent_runtime.types.next_token.NextToken"
@@ -1853,9 +1853,9 @@ class BedrockAgentRuntimeClient:
         self,
         agent_id: "capo_bedrock_agent_runtime.types.agent_id.AgentId",
         agent_alias_id: "capo_bedrock_agent_runtime.types.agent_alias_id.AgentAliasId",
+        *,
         memory_type: "capo_bedrock_agent_runtime.types.memory_type.MemoryType",
         memory_id: "capo_bedrock_agent_runtime.types.memory_id.MemoryId",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         next_token: Optional[
             "capo_bedrock_agent_runtime.types.next_token.NextToken"
@@ -1869,11 +1869,11 @@ class BedrockAgentRuntimeClient:
             _response = self.get_agent_memory(
                 agent_id=agent_id,
                 agent_alias_id=agent_alias_id,
-                memory_type=memory_type,
-                memory_id=memory_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_items=max_items,
+                memory_type=memory_type,
+                memory_id=memory_id,
             )
             _page = _resolve_path(_response, ("memory_contents",))
             for _item in _page or []:
@@ -1886,9 +1886,9 @@ class BedrockAgentRuntimeClient:
     @contextmanager
     def optimize_prompt(
         self,
+        *,
         input: "capo_bedrock_agent_runtime.types.input_prompt.InputPrompt",
         target_model_id: str,
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "Generator[capo_bedrock_agent_runtime.types.optimize_prompt_response.OptimizePromptResponse]":
         """<p>Optimizes a prompt for the task that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html">Optimize a prompt</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
@@ -1965,10 +1965,10 @@ class BedrockAgentRuntimeClient:
 
     def rerank(
         self,
+        *,
         queries: "capo_bedrock_agent_runtime.types.rerank_queries_list.RerankQueriesList",
         sources: "capo_bedrock_agent_runtime.types.rerank_sources_list.RerankSourcesList",
         reranking_configuration: "capo_bedrock_agent_runtime.types.reranking_configuration.RerankingConfiguration",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         next_token: Optional[
             "capo_bedrock_agent_runtime.types.next_token.NextToken"
@@ -2051,10 +2051,10 @@ class BedrockAgentRuntimeClient:
 
     def iter_rerank(
         self,
+        *,
         queries: "capo_bedrock_agent_runtime.types.rerank_queries_list.RerankQueriesList",
         sources: "capo_bedrock_agent_runtime.types.rerank_sources_list.RerankSourcesList",
         reranking_configuration: "capo_bedrock_agent_runtime.types.reranking_configuration.RerankingConfiguration",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         next_token: Optional[
             "capo_bedrock_agent_runtime.types.next_token.NextToken"
@@ -2063,10 +2063,10 @@ class BedrockAgentRuntimeClient:
         _token = next_token
         while True:
             _response = self.rerank(
+                config_overrides=config_overrides,
                 queries=queries,
                 sources=sources,
                 reranking_configuration=reranking_configuration,
-                config_overrides=config_overrides,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("results",))
@@ -2079,8 +2079,8 @@ class BedrockAgentRuntimeClient:
 
     def retrieve_and_generate(
         self,
-        input: "capo_bedrock_agent_runtime.types.retrieve_and_generate_input.RetrieveAndGenerateInput",
         *,
+        input: "capo_bedrock_agent_runtime.types.retrieve_and_generate_input.RetrieveAndGenerateInput",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         session_id: Optional[
             "capo_bedrock_agent_runtime.types.session_id.SessionId"
@@ -2182,8 +2182,8 @@ class BedrockAgentRuntimeClient:
     @contextmanager
     def retrieve_and_generate_stream(
         self,
-        input: "capo_bedrock_agent_runtime.types.retrieve_and_generate_input.RetrieveAndGenerateInput",
         *,
+        input: "capo_bedrock_agent_runtime.types.retrieve_and_generate_input.RetrieveAndGenerateInput",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         session_id: Optional[
             "capo_bedrock_agent_runtime.types.session_id.SessionId"
@@ -2288,8 +2288,8 @@ class BedrockAgentRuntimeClient:
     def retrieve(
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
-        retrieval_query: "capo_bedrock_agent_runtime.types.knowledge_base_query.KnowledgeBaseQuery",
         *,
+        retrieval_query: "capo_bedrock_agent_runtime.types.knowledge_base_query.KnowledgeBaseQuery",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         retrieval_configuration: Optional[
             "capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.KnowledgeBaseRetrievalConfiguration"
@@ -2389,8 +2389,8 @@ class BedrockAgentRuntimeClient:
     def iter_retrieve(
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
-        retrieval_query: "capo_bedrock_agent_runtime.types.knowledge_base_query.KnowledgeBaseQuery",
         *,
+        retrieval_query: "capo_bedrock_agent_runtime.types.knowledge_base_query.KnowledgeBaseQuery",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         retrieval_configuration: Optional[
             "capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.KnowledgeBaseRetrievalConfiguration"
@@ -2409,8 +2409,8 @@ class BedrockAgentRuntimeClient:
         while True:
             _response = self.retrieve(
                 knowledge_base_id=knowledge_base_id,
-                retrieval_query=retrieval_query,
                 config_overrides=config_overrides,
+                retrieval_query=retrieval_query,
                 retrieval_configuration=retrieval_configuration,
                 guardrail_configuration=guardrail_configuration,
                 next_token=_token,
@@ -2933,9 +2933,9 @@ class BedrockAgentRuntimeClient:
         self,
         session_identifier: "capo_bedrock_agent_runtime.types.session_identifier.SessionIdentifier",
         invocation_identifier: "capo_bedrock_agent_runtime.types.invocation_identifier.InvocationIdentifier",
+        *,
         invocation_step_time: "capo_bedrock_agent_runtime.types.date_timestamp.DateTimestamp",
         payload: "capo_bedrock_agent_runtime.types.invocation_step_payload.InvocationStepPayload",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         invocation_step_id: Optional[
             "capo_bedrock_agent_runtime.types.uuid.Uuid"
@@ -3007,10 +3007,10 @@ class BedrockAgentRuntimeClient:
 
     def get_invocation_step(
         self,
-        invocation_identifier: "capo_bedrock_agent_runtime.types.invocation_identifier.InvocationIdentifier",
         invocation_step_id: "capo_bedrock_agent_runtime.types.uuid.Uuid",
-        session_identifier: "capo_bedrock_agent_runtime.types.session_identifier.SessionIdentifier",
         *,
+        invocation_identifier: "capo_bedrock_agent_runtime.types.invocation_identifier.InvocationIdentifier",
+        session_identifier: "capo_bedrock_agent_runtime.types.session_identifier.SessionIdentifier",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.get_invocation_step_response.GetInvocationStepResponse":
         """<p>Retrieves the details of a specific invocation step within an invocation in a session. For more information about sessions, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html">Store and retrieve conversation history and context with Amazon Bedrock sessions</a>.</p>
@@ -3221,8 +3221,8 @@ class BedrockAgentRuntimeClient:
     def tag_resource(
         self,
         resource_arn: "capo_bedrock_agent_runtime.types.taggable_resources_arn.TaggableResourcesArn",
-        tags: "capo_bedrock_agent_runtime.types.tags_map.TagsMap",
         *,
+        tags: "capo_bedrock_agent_runtime.types.tags_map.TagsMap",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.tag_resource_response.TagResourceResponse":
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the Amazon Bedrock User Guide.</p>
@@ -3274,8 +3274,8 @@ class BedrockAgentRuntimeClient:
     def untag_resource(
         self,
         resource_arn: "capo_bedrock_agent_runtime.types.taggable_resources_arn.TaggableResourcesArn",
-        tag_keys: "capo_bedrock_agent_runtime.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_bedrock_agent_runtime.types.tag_key_list.TagKeyList",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> (
         "capo_bedrock_agent_runtime.types.untag_resource_response.UntagResourceResponse"

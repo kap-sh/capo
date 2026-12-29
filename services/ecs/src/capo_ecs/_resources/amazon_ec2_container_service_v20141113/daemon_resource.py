@@ -46,9 +46,9 @@ class DaemonResource:
     def create_daemon(
         self,
         daemon_name: "capo_ecs.types.string.String",
+        *,
         daemon_task_definition_arn: "capo_ecs.types.string.String",
         capacity_provider_arns: "capo_ecs.types.string_list.StringList",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
         cluster_arn: Optional["capo_ecs.types.string.String"] = None,
         deployment_configuration: Optional[
@@ -406,9 +406,9 @@ class DaemonResource:
     def update_daemon(
         self,
         daemon_arn: "capo_ecs.types.string.String",
+        *,
         daemon_task_definition_arn: "capo_ecs.types.string.String",
         capacity_provider_arns: "capo_ecs.types.string_list.StringList",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
         deployment_configuration: Optional[
             "capo_ecs.types.daemon_deployment_configuration.DaemonDeploymentConfiguration"
@@ -500,9 +500,9 @@ class AsyncDaemonResource:
     async def create_daemon(
         self,
         daemon_name: "capo_ecs.types.string.String",
+        *,
         daemon_task_definition_arn: "capo_ecs.types.string.String",
         capacity_provider_arns: "capo_ecs.types.string_list.StringList",
-        *,
         config_overrides: Optional[AsyncECSClientConfig] = None,
         cluster_arn: Optional["capo_ecs.types.string.String"] = None,
         deployment_configuration: Optional[
@@ -865,9 +865,9 @@ class AsyncDaemonResource:
     async def update_daemon(
         self,
         daemon_arn: "capo_ecs.types.string.String",
+        *,
         daemon_task_definition_arn: "capo_ecs.types.string.String",
         capacity_provider_arns: "capo_ecs.types.string_list.StringList",
-        *,
         config_overrides: Optional[AsyncECSClientConfig] = None,
         deployment_configuration: Optional[
             "capo_ecs.types.daemon_deployment_configuration.DaemonDeploymentConfiguration"

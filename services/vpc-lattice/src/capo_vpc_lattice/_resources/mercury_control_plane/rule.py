@@ -54,13 +54,13 @@ class Rule:
 
     def create(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         name: "capo_vpc_lattice.types.rule_name.RuleName",
         match: "capo_vpc_lattice.types.rule_match.RuleMatch",
         priority: "capo_vpc_lattice.types.rule_priority.RulePriority",
         action: "capo_vpc_lattice.types.rule_action.RuleAction",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -131,10 +131,10 @@ class Rule:
 
     def read(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         rule_identifier: "capo_vpc_lattice.types.rule_identifier.RuleIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_rule_response.GetRuleResponse":
         """<p>Retrieves information about the specified listener rules. You can also retrieve information about the default listener rule. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
@@ -186,10 +186,10 @@ class Rule:
 
     def update(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         rule_identifier: "capo_vpc_lattice.types.rule_identifier.RuleIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         match: Optional["capo_vpc_lattice.types.rule_match.RuleMatch"] = None,
         priority: Optional["capo_vpc_lattice.types.rule_priority.RulePriority"] = None,
@@ -255,10 +255,10 @@ class Rule:
 
     def delete(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         rule_identifier: "capo_vpc_lattice.types.rule_identifier.RuleIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_rule_response.DeleteRuleResponse":
         """<p>Deletes a listener rule. Each listener has a default rule for checking connection requests, but you can define additional rules. Each rule consists of a priority, one or more actions, and one or more conditions. You can delete additional listener rules, but you cannot delete the default rule.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
@@ -311,9 +311,9 @@ class Rule:
 
     def list(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -376,13 +376,13 @@ class AsyncRule:
 
     async def create(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         name: "capo_vpc_lattice.types.rule_name.RuleName",
         match: "capo_vpc_lattice.types.rule_match.RuleMatch",
         priority: "capo_vpc_lattice.types.rule_priority.RulePriority",
         action: "capo_vpc_lattice.types.rule_action.RuleAction",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -454,10 +454,10 @@ class AsyncRule:
 
     async def read(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         rule_identifier: "capo_vpc_lattice.types.rule_identifier.RuleIdentifier",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_rule_response.GetRuleResponse":
         """<p>Retrieves information about the specified listener rules. You can also retrieve information about the default listener rule. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
@@ -510,10 +510,10 @@ class AsyncRule:
 
     async def update(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         rule_identifier: "capo_vpc_lattice.types.rule_identifier.RuleIdentifier",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         match: Optional["capo_vpc_lattice.types.rule_match.RuleMatch"] = None,
         priority: Optional["capo_vpc_lattice.types.rule_priority.RulePriority"] = None,
@@ -580,10 +580,10 @@ class AsyncRule:
 
     async def delete(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         rule_identifier: "capo_vpc_lattice.types.rule_identifier.RuleIdentifier",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_rule_response.DeleteRuleResponse":
         """<p>Deletes a listener rule. Each listener has a default rule for checking connection requests, but you can define additional rules. Each rule consists of a priority, one or more actions, and one or more conditions. You can delete additional listener rules, but you cannot delete the default rule.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
@@ -637,9 +637,9 @@ class AsyncRule:
 
     async def list(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,

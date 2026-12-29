@@ -435,10 +435,10 @@ class VPCLatticeClient:
 
     def batch_update_rule(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         rules: "capo_vpc_lattice.types.rule_update_list.RuleUpdateList",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.batch_update_rule_response.BatchUpdateRuleResponse":
         """<p>Updates the listener rules in a batch. You can use this operation to change the priority of listener rules. This can be useful when bulk updating or swapping rule priority.</p> <p> <b>Required permissions:</b> <code>vpc-lattice:UpdateRule</code> </p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/security_iam_service-with-iam.html">How Amazon VPC Lattice works with IAM</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
@@ -491,8 +491,8 @@ class VPCLatticeClient:
 
     def delete_auth_policy(
         self,
-        resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_auth_policy_response.DeleteAuthPolicyResponse":
         """<p>Deletes the specified auth policy. If an auth is set to <code>AWS_IAM</code> and the auth policy is deleted, all requests are denied. If you are trying to remove the auth policy completely, you must set the auth type to <code>NONE</code>. If auth is enabled on the resource, but no auth policy is set, all requests are denied.</p>
@@ -540,8 +540,8 @@ class VPCLatticeClient:
 
     def delete_resource_policy(
         self,
-        resource_arn: "capo_vpc_lattice.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_vpc_lattice.types.resource_arn.ResourceArn",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_resource_policy_response.DeleteResourcePolicyResponse":
         """<p>Deletes the specified resource policy.</p>
@@ -589,8 +589,8 @@ class VPCLatticeClient:
 
     def get_auth_policy(
         self,
-        resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_auth_policy_response.GetAuthPolicyResponse":
         """<p>Retrieves information about the auth policy for the specified service or service network.</p>
@@ -638,8 +638,8 @@ class VPCLatticeClient:
 
     def get_resource_policy(
         self,
-        resource_arn: "capo_vpc_lattice.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_vpc_lattice.types.resource_arn.ResourceArn",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> (
         "capo_vpc_lattice.types.get_resource_policy_response.GetResourcePolicyResponse"
@@ -689,8 +689,8 @@ class VPCLatticeClient:
 
     def list_service_network_vpc_endpoint_associations(
         self,
-        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         *,
+        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -746,8 +746,8 @@ class VPCLatticeClient:
 
     def iter_list_service_network_vpc_endpoint_associations(
         self,
-        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         *,
+        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -755,8 +755,8 @@ class VPCLatticeClient:
         _token = next_token
         while True:
             _response = self.list_service_network_vpc_endpoint_associations(
-                service_network_identifier=service_network_identifier,
                 config_overrides=config_overrides,
+                service_network_identifier=service_network_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -770,8 +770,8 @@ class VPCLatticeClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_vpc_lattice.types.arn.Arn",
         *,
+        resource_arn: "capo_vpc_lattice.types.arn.Arn",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for the specified resource.</p>
@@ -818,9 +818,9 @@ class VPCLatticeClient:
 
     def put_auth_policy(
         self,
+        *,
         resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         policy: "capo_vpc_lattice.types.auth_policy_string.AuthPolicyString",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.put_auth_policy_response.PutAuthPolicyResponse":
         """<p>Creates or updates the auth policy. The policy string in JSON must not contain newlines or blank lines.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/auth-policies.html">Auth policies</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
@@ -870,9 +870,9 @@ class VPCLatticeClient:
 
     def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_vpc_lattice.types.resource_arn.ResourceArn",
         policy: "capo_vpc_lattice.types.policy_string.PolicyString",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> (
         "capo_vpc_lattice.types.put_resource_policy_response.PutResourcePolicyResponse"
@@ -924,9 +924,9 @@ class VPCLatticeClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_vpc_lattice.types.arn.Arn",
         tags: "capo_vpc_lattice.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.tag_resource_response.TagResourceResponse":
         """<p>Adds the specified tags to the specified resource.</p>
@@ -976,9 +976,9 @@ class VPCLatticeClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_vpc_lattice.types.arn.Arn",
         tag_keys: "capo_vpc_lattice.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags from the specified resource.</p>
@@ -1027,9 +1027,9 @@ class VPCLatticeClient:
 
     def create_access_log_subscription(
         self,
+        *,
         resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         destination_arn: "capo_vpc_lattice.types.access_log_destination_arn.AccessLogDestinationArn",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -1097,8 +1097,8 @@ class VPCLatticeClient:
 
     def get_access_log_subscription(
         self,
-        access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         *,
+        access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_access_log_subscription_response.GetAccessLogSubscriptionResponse":
         """<p>Retrieves information about the specified access log subscription.</p>
@@ -1146,9 +1146,9 @@ class VPCLatticeClient:
 
     def update_access_log_subscription(
         self,
+        *,
         access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         destination_arn: "capo_vpc_lattice.types.access_log_destination_arn.AccessLogDestinationArn",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.update_access_log_subscription_response.UpdateAccessLogSubscriptionResponse":
         """<p>Updates the specified access log subscription.</p>
@@ -1199,8 +1199,8 @@ class VPCLatticeClient:
 
     def delete_access_log_subscription(
         self,
-        access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         *,
+        access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_access_log_subscription_response.DeleteAccessLogSubscriptionResponse":
         """<p>Deletes the specified access log subscription.</p>
@@ -1248,8 +1248,8 @@ class VPCLatticeClient:
 
     def list_access_log_subscriptions(
         self,
-        resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -1304,8 +1304,8 @@ class VPCLatticeClient:
 
     def iter_list_access_log_subscriptions(
         self,
-        resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -1313,8 +1313,8 @@ class VPCLatticeClient:
         _token = next_token
         while True:
             _response = self.list_access_log_subscriptions(
-                resource_identifier=resource_identifier,
                 config_overrides=config_overrides,
+                resource_identifier=resource_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1328,8 +1328,8 @@ class VPCLatticeClient:
 
     def start_domain_verification(
         self,
-        domain_name: "capo_vpc_lattice.types.domain_name.DomainName",
         *,
+        domain_name: "capo_vpc_lattice.types.domain_name.DomainName",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -1389,8 +1389,8 @@ class VPCLatticeClient:
 
     def get_domain_verification(
         self,
-        domain_verification_identifier: "capo_vpc_lattice.types.domain_verification_identifier.DomainVerificationIdentifier",
         *,
+        domain_verification_identifier: "capo_vpc_lattice.types.domain_verification_identifier.DomainVerificationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_domain_verification_response.GetDomainVerificationResponse":
         """<p> Retrieves information about a domain verification.ß </p>
@@ -1438,8 +1438,8 @@ class VPCLatticeClient:
 
     def delete_domain_verification(
         self,
-        domain_verification_identifier: "capo_vpc_lattice.types.domain_verification_identifier.DomainVerificationIdentifier",
         *,
+        domain_verification_identifier: "capo_vpc_lattice.types.domain_verification_identifier.DomainVerificationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_domain_verification_response.DeleteDomainVerificationResponse":
         """<p> Deletes the specified domain verification. </p>
@@ -1562,11 +1562,11 @@ class VPCLatticeClient:
 
     def create_listener(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         name: "capo_vpc_lattice.types.listener_name.ListenerName",
         protocol: "capo_vpc_lattice.types.listener_protocol.ListenerProtocol",
         default_action: "capo_vpc_lattice.types.rule_action.RuleAction",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         port: Optional["capo_vpc_lattice.types.port.Port"] = None,
         client_token: Optional[
@@ -1637,9 +1637,9 @@ class VPCLatticeClient:
 
     def get_listener(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_listener_response.GetListenerResponse":
         """<p>Retrieves information about the specified listener for the specified service.</p>
@@ -1689,10 +1689,10 @@ class VPCLatticeClient:
 
     def update_listener(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         default_action: "capo_vpc_lattice.types.rule_action.RuleAction",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.update_listener_response.UpdateListenerResponse":
         """<p>Updates the specified listener for the specified service.</p>
@@ -1746,9 +1746,9 @@ class VPCLatticeClient:
 
     def delete_listener(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_listener_response.DeleteListenerResponse":
         """<p>Deletes the specified listener.</p>
@@ -1799,8 +1799,8 @@ class VPCLatticeClient:
 
     def list_listeners(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -1856,8 +1856,8 @@ class VPCLatticeClient:
 
     def iter_list_listeners(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -1865,8 +1865,8 @@ class VPCLatticeClient:
         _token = next_token
         while True:
             _response = self.list_listeners(
-                service_identifier=service_identifier,
                 config_overrides=config_overrides,
+                service_identifier=service_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1880,9 +1880,9 @@ class VPCLatticeClient:
 
     def create_resource_configuration(
         self,
+        *,
         name: "capo_vpc_lattice.types.resource_configuration_name.ResourceConfigurationName",
         type: "capo_vpc_lattice.types.resource_configuration_type.ResourceConfigurationType",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         port_ranges: Optional[
             "capo_vpc_lattice.types.port_range_list.PortRangeList"
@@ -2001,8 +2001,8 @@ class VPCLatticeClient:
 
     def get_resource_configuration(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_resource_configuration_response.GetResourceConfigurationResponse":
         """<p>Retrieves information about the specified resource configuration.</p>
@@ -2050,8 +2050,8 @@ class VPCLatticeClient:
 
     def update_resource_configuration(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         resource_configuration_definition: Optional[
             "capo_vpc_lattice.types.resource_configuration_definition.ResourceConfigurationDefinition"
@@ -2123,8 +2123,8 @@ class VPCLatticeClient:
 
     def delete_resource_configuration(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_resource_configuration_response.DeleteResourceConfigurationResponse":
         """<p>Deletes the specified resource configuration.</p>
@@ -2279,8 +2279,8 @@ class VPCLatticeClient:
 
     def delete_resource_endpoint_association(
         self,
-        resource_endpoint_association_identifier: "capo_vpc_lattice.types.resource_endpoint_association_identifier.ResourceEndpointAssociationIdentifier",
         *,
+        resource_endpoint_association_identifier: "capo_vpc_lattice.types.resource_endpoint_association_identifier.ResourceEndpointAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_resource_endpoint_association_response.DeleteResourceEndpointAssociationResponse":
         """<p>Disassociates the resource configuration from the resource VPC endpoint.</p>
@@ -2328,8 +2328,8 @@ class VPCLatticeClient:
 
     def list_resource_endpoint_associations(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         resource_endpoint_association_identifier: Optional[
             "capo_vpc_lattice.types.resource_endpoint_association_identifier.ResourceEndpointAssociationIdentifier"
@@ -2404,8 +2404,8 @@ class VPCLatticeClient:
 
     def iter_list_resource_endpoint_associations(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         resource_endpoint_association_identifier: Optional[
             "capo_vpc_lattice.types.resource_endpoint_association_identifier.ResourceEndpointAssociationIdentifier"
@@ -2422,8 +2422,8 @@ class VPCLatticeClient:
         _token = next_token
         while True:
             _response = self.list_resource_endpoint_associations(
-                resource_configuration_identifier=resource_configuration_identifier,
                 config_overrides=config_overrides,
+                resource_configuration_identifier=resource_configuration_identifier,
                 resource_endpoint_association_identifier=resource_endpoint_association_identifier,
                 vpc_endpoint_id=vpc_endpoint_id,
                 vpc_endpoint_owner=vpc_endpoint_owner,
@@ -2440,8 +2440,8 @@ class VPCLatticeClient:
 
     def create_resource_gateway(
         self,
-        name: "capo_vpc_lattice.types.resource_gateway_name.ResourceGatewayName",
         *,
+        name: "capo_vpc_lattice.types.resource_gateway_name.ResourceGatewayName",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -2534,8 +2534,8 @@ class VPCLatticeClient:
 
     def get_resource_gateway(
         self,
-        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         *,
+        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_resource_gateway_response.GetResourceGatewayResponse":
         """<p>Retrieves information about the specified resource gateway.</p>
@@ -2583,8 +2583,8 @@ class VPCLatticeClient:
 
     def update_resource_gateway(
         self,
-        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         *,
+        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         security_group_ids: Optional[
             "capo_vpc_lattice.types.security_group_list.SecurityGroupList"
@@ -2645,8 +2645,8 @@ class VPCLatticeClient:
 
     def delete_resource_gateway(
         self,
-        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         *,
+        resource_gateway_identifier: "capo_vpc_lattice.types.resource_gateway_identifier.ResourceGatewayIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_resource_gateway_response.DeleteResourceGatewayResponse":
         """<p>Deletes the specified resource gateway.</p>
@@ -2769,13 +2769,13 @@ class VPCLatticeClient:
 
     def create_rule(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         name: "capo_vpc_lattice.types.rule_name.RuleName",
         match: "capo_vpc_lattice.types.rule_match.RuleMatch",
         priority: "capo_vpc_lattice.types.rule_priority.RulePriority",
         action: "capo_vpc_lattice.types.rule_action.RuleAction",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -2846,10 +2846,10 @@ class VPCLatticeClient:
 
     def get_rule(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         rule_identifier: "capo_vpc_lattice.types.rule_identifier.RuleIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_rule_response.GetRuleResponse":
         """<p>Retrieves information about the specified listener rules. You can also retrieve information about the default listener rule. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
@@ -2901,10 +2901,10 @@ class VPCLatticeClient:
 
     def update_rule(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         rule_identifier: "capo_vpc_lattice.types.rule_identifier.RuleIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         match: Optional["capo_vpc_lattice.types.rule_match.RuleMatch"] = None,
         priority: Optional["capo_vpc_lattice.types.rule_priority.RulePriority"] = None,
@@ -2970,10 +2970,10 @@ class VPCLatticeClient:
 
     def delete_rule(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
         rule_identifier: "capo_vpc_lattice.types.rule_identifier.RuleIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_rule_response.DeleteRuleResponse":
         """<p>Deletes a listener rule. Each listener has a default rule for checking connection requests, but you can define additional rules. Each rule consists of a priority, one or more actions, and one or more conditions. You can delete additional listener rules, but you cannot delete the default rule.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/listeners.html#listener-rules">Listener rules</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
@@ -3026,9 +3026,9 @@ class VPCLatticeClient:
 
     def list_rules(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -3086,9 +3086,9 @@ class VPCLatticeClient:
 
     def iter_list_rules(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         listener_identifier: "capo_vpc_lattice.types.listener_identifier.ListenerIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -3096,9 +3096,9 @@ class VPCLatticeClient:
         _token = next_token
         while True:
             _response = self.list_rules(
+                config_overrides=config_overrides,
                 service_identifier=service_identifier,
                 listener_identifier=listener_identifier,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3112,8 +3112,8 @@ class VPCLatticeClient:
 
     def create_service(
         self,
-        name: "capo_vpc_lattice.types.service_name.ServiceName",
         *,
+        name: "capo_vpc_lattice.types.service_name.ServiceName",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -3202,8 +3202,8 @@ class VPCLatticeClient:
 
     def get_service(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_service_response.GetServiceResponse":
         """<p>Retrieves information about the specified service.</p>
@@ -3251,8 +3251,8 @@ class VPCLatticeClient:
 
     def update_service(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         certificate_arn: Optional[
             "capo_vpc_lattice.types.certificate_arn.CertificateArn"
@@ -3324,8 +3324,8 @@ class VPCLatticeClient:
 
     def delete_service(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_response.DeleteServiceResponse":
         """<p>Deletes a service. A service can't be deleted if it's associated with a service network. If you delete a service, all resources related to the service, such as the resource policy, auth policy, listeners, listener rules, and access log subscriptions, are also deleted. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/services.html#delete-service">Delete a service</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
@@ -3448,8 +3448,8 @@ class VPCLatticeClient:
 
     def create_service_network(
         self,
-        name: "capo_vpc_lattice.types.service_network_name.ServiceNetworkName",
         *,
+        name: "capo_vpc_lattice.types.service_network_name.ServiceNetworkName",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -3520,8 +3520,8 @@ class VPCLatticeClient:
 
     def get_service_network(
         self,
-        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         *,
+        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> (
         "capo_vpc_lattice.types.get_service_network_response.GetServiceNetworkResponse"
@@ -3571,9 +3571,9 @@ class VPCLatticeClient:
 
     def update_service_network(
         self,
+        *,
         service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         auth_type: "capo_vpc_lattice.types.auth_type.AuthType",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.update_service_network_response.UpdateServiceNetworkResponse":
         """<p>Updates the specified service network.</p>
@@ -3624,8 +3624,8 @@ class VPCLatticeClient:
 
     def delete_service_network(
         self,
-        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         *,
+        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_network_response.DeleteServiceNetworkResponse":
         """<p>Deletes a service network. You can only delete the service network if there are no services, VPCs, resource configurations, or service network endpoints associated with it. Only the owner of a service network endpoint can remove it from the service network, by deleting the endpoint. If you delete a service network, all resources related to the service network, such as the resource policy, auth policy, and access log subscriptions, are also deleted. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-networks.html#delete-service-network">Delete a service network</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
@@ -3750,9 +3750,9 @@ class VPCLatticeClient:
 
     def create_service_network_resource_association(
         self,
+        *,
         resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         service_network_identifier: "capo_vpc_lattice.types.service_network_identifier_without_regex.ServiceNetworkIdentifierWithoutRegex",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -3820,8 +3820,8 @@ class VPCLatticeClient:
 
     def get_service_network_resource_association(
         self,
-        service_network_resource_association_identifier: "capo_vpc_lattice.types.service_network_resource_association_identifier.ServiceNetworkResourceAssociationIdentifier",
         *,
+        service_network_resource_association_identifier: "capo_vpc_lattice.types.service_network_resource_association_identifier.ServiceNetworkResourceAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_service_network_resource_association_response.GetServiceNetworkResourceAssociationResponse":
         """<p>Retrieves information about the specified association between a service network and a resource configuration.</p>
@@ -3869,8 +3869,8 @@ class VPCLatticeClient:
 
     def delete_service_network_resource_association(
         self,
-        service_network_resource_association_identifier: "capo_vpc_lattice.types.service_network_resource_association_identifier.ServiceNetworkResourceAssociationIdentifier",
         *,
+        service_network_resource_association_identifier: "capo_vpc_lattice.types.service_network_resource_association_identifier.ServiceNetworkResourceAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_network_resource_association_response.DeleteServiceNetworkResourceAssociationResponse":
         """<p>Deletes the association between a service network and a resource configuration.</p>
@@ -4022,9 +4022,9 @@ class VPCLatticeClient:
 
     def create_service_network_service_association(
         self,
+        *,
         service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -4087,8 +4087,8 @@ class VPCLatticeClient:
 
     def get_service_network_service_association(
         self,
-        service_network_service_association_identifier: "capo_vpc_lattice.types.service_network_service_association_identifier.ServiceNetworkServiceAssociationIdentifier",
         *,
+        service_network_service_association_identifier: "capo_vpc_lattice.types.service_network_service_association_identifier.ServiceNetworkServiceAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_service_network_service_association_response.GetServiceNetworkServiceAssociationResponse":
         """<p>Retrieves information about the specified association between a service network and a service.</p>
@@ -4136,8 +4136,8 @@ class VPCLatticeClient:
 
     def delete_service_network_service_association(
         self,
-        service_network_service_association_identifier: "capo_vpc_lattice.types.service_network_service_association_identifier.ServiceNetworkServiceAssociationIdentifier",
         *,
+        service_network_service_association_identifier: "capo_vpc_lattice.types.service_network_service_association_identifier.ServiceNetworkServiceAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_network_service_association_response.DeleteServiceNetworkServiceAssociationResponse":
         """<p>Deletes the association between a service and a service network. This operation fails if an association is still in progress.</p>
@@ -4280,9 +4280,9 @@ class VPCLatticeClient:
 
     def create_service_network_vpc_association(
         self,
+        *,
         service_network_identifier: "capo_vpc_lattice.types.service_network_identifier_without_regex.ServiceNetworkIdentifierWithoutRegex",
         vpc_identifier: "capo_vpc_lattice.types.vpc_id.VpcId",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -4359,8 +4359,8 @@ class VPCLatticeClient:
 
     def get_service_network_vpc_association(
         self,
-        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         *,
+        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_service_network_vpc_association_response.GetServiceNetworkVpcAssociationResponse":
         """<p>Retrieves information about the specified association between a service network and a VPC.</p>
@@ -4408,8 +4408,8 @@ class VPCLatticeClient:
 
     def update_service_network_vpc_association(
         self,
-        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         *,
+        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         security_group_ids: Optional[
             "capo_vpc_lattice.types.security_group_list.SecurityGroupList"
@@ -4472,8 +4472,8 @@ class VPCLatticeClient:
 
     def delete_service_network_vpc_association(
         self,
-        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         *,
+        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_network_vpc_association_response.DeleteServiceNetworkVpcAssociationResponse":
         """<p>Disassociates the VPC from the service network. You can't disassociate the VPC if there is a create or update association in progress.</p>
@@ -4612,9 +4612,9 @@ class VPCLatticeClient:
 
     def create_target_group(
         self,
+        *,
         name: "capo_vpc_lattice.types.target_group_name.TargetGroupName",
         type: "capo_vpc_lattice.types.target_group_type.TargetGroupType",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         config: Optional[
             "capo_vpc_lattice.types.target_group_config.TargetGroupConfig"
@@ -4685,8 +4685,8 @@ class VPCLatticeClient:
 
     def get_target_group(
         self,
-        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         *,
+        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_target_group_response.GetTargetGroupResponse":
         """<p>Retrieves information about the specified target group.</p>
@@ -4734,9 +4734,9 @@ class VPCLatticeClient:
 
     def update_target_group(
         self,
+        *,
         target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         health_check: "capo_vpc_lattice.types.health_check_config.HealthCheckConfig",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> (
         "capo_vpc_lattice.types.update_target_group_response.UpdateTargetGroupResponse"
@@ -4790,8 +4790,8 @@ class VPCLatticeClient:
 
     def delete_target_group(
         self,
-        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         *,
+        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> (
         "capo_vpc_lattice.types.delete_target_group_response.DeleteTargetGroupResponse"
@@ -4931,9 +4931,9 @@ class VPCLatticeClient:
 
     def deregister_targets(
         self,
+        *,
         target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         targets: "capo_vpc_lattice.types.target_list.TargetList",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.deregister_targets_response.DeregisterTargetsResponse":
         """<p>Deregisters the specified targets from the specified target group.</p>
@@ -4984,8 +4984,8 @@ class VPCLatticeClient:
 
     def list_targets(
         self,
-        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         *,
+        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -5045,8 +5045,8 @@ class VPCLatticeClient:
 
     def iter_list_targets(
         self,
-        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         *,
+        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -5055,8 +5055,8 @@ class VPCLatticeClient:
         _token = next_token
         while True:
             _response = self.list_targets(
-                target_group_identifier=target_group_identifier,
                 config_overrides=config_overrides,
+                target_group_identifier=target_group_identifier,
                 max_results=max_results,
                 next_token=_token,
                 targets=targets,
@@ -5071,9 +5071,9 @@ class VPCLatticeClient:
 
     def register_targets(
         self,
+        *,
         target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         targets: "capo_vpc_lattice.types.target_list.TargetList",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.register_targets_response.RegisterTargetsResponse":
         """<p>Registers the targets with the target group. If it's a Lambda target, you can only have one target in a target group.</p>

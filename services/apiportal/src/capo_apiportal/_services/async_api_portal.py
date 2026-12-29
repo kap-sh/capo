@@ -306,12 +306,12 @@ class AsyncAPIPortalClient:
 
     async def get_api_inventory_item(
         self,
+        *,
         method: "capo_apiportal.types.http_method.HttpMethod",
         host: "capo_apiportal.types.host.Host",
         port: int,
         path: "capo_apiportal.types.path.Path",
         resource_arn: "capo_apiportal.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.get_api_inventory_item_response.GetApiInventoryItemResponse":
         """Gets full details of a single API inventory item.
@@ -534,8 +534,8 @@ class AsyncAPIPortalClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_apiportal.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_apiportal.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """Lists the tags for an API Portal resource. One of the three basic tagging operations generated for Tagris integration (ListTagsForResource / TagResource / UntagResource).
@@ -583,8 +583,8 @@ class AsyncAPIPortalClient:
 
     async def start_discovery(
         self,
-        id: "capo_apiportal.types.string_with_length_between1_and1600.StringWithLengthBetween1And1600",
         *,
+        id: "capo_apiportal.types.string_with_length_between1_and1600.StringWithLengthBetween1And1600",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> None:
         """Starts the API discovery process.
@@ -631,8 +631,8 @@ class AsyncAPIPortalClient:
 
     async def stop_discovery(
         self,
-        id: "capo_apiportal.types.string_with_length_between1_and1600.StringWithLengthBetween1And1600",
         *,
+        id: "capo_apiportal.types.string_with_length_between1_and1600.StringWithLengthBetween1And1600",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> None:
         """Stops the running API discovery process.
@@ -679,9 +679,9 @@ class AsyncAPIPortalClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_apiportal.types.resource_arn.ResourceArn",
         tags: "capo_apiportal.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.tag_resource_response.TagResourceResponse":
         """Adds or updates tags on an API Portal resource. One of the three basic tagging operations generated for Tagris integration (ListTagsForResource / TagResource / UntagResource).
@@ -730,9 +730,9 @@ class AsyncAPIPortalClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_apiportal.types.resource_arn.ResourceArn",
         tag_keys: "capo_apiportal.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.untag_resource_response.UntagResourceResponse":
         """Removes tags from an API Portal resource. One of the three basic tagging operations generated for Tagris integration (ListTagsForResource / TagResource / UntagResource). tagKeys is a query string parameter: for tag-based access control (TBAC/ABAC) to work correctly, API Gateway requires the keys to be removed to be passed as a query string parameter.
@@ -927,8 +927,8 @@ class AsyncAPIPortalClient:
 
     async def create_managed_api(
         self,
-        api_signature: "capo_apiportal.types.api_signature.ApiSignature",
         *,
+        api_signature: "capo_apiportal.types.api_signature.ApiSignature",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         tags: Optional["capo_apiportal.types.tags.Tags"] = None,
     ) -> "capo_apiportal.types.create_managed_api_response.CreateManagedApiResponse":
@@ -979,8 +979,8 @@ class AsyncAPIPortalClient:
 
     async def get_managed_api(
         self,
-        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         *,
+        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.get_managed_api_response.GetManagedApiResponse":
         """Returns a Managed API, including its security posture findings.
@@ -1028,8 +1028,8 @@ class AsyncAPIPortalClient:
 
     async def delete_managed_api(
         self,
-        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         *,
+        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.delete_managed_api_response.DeleteManagedApiResponse":
         """Deletes a Managed API.
@@ -1158,8 +1158,8 @@ class AsyncAPIPortalClient:
 
     async def list_managed_api_events(
         self,
-        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         *,
+        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         started_after: Optional[datetime.datetime] = None,
         started_before: Optional[datetime.datetime] = None,
@@ -1226,8 +1226,8 @@ class AsyncAPIPortalClient:
 
     async def iter_list_managed_api_events(
         self,
-        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         *,
+        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         started_after: Optional[datetime.datetime] = None,
         started_before: Optional[datetime.datetime] = None,
@@ -1239,8 +1239,8 @@ class AsyncAPIPortalClient:
         _token = next_token
         while True:
             _response = await self.list_managed_api_events(
-                managed_api_id=managed_api_id,
                 config_overrides=config_overrides,
+                managed_api_id=managed_api_id,
                 started_after=started_after,
                 started_before=started_before,
                 max_results=max_results,
@@ -1409,10 +1409,10 @@ class AsyncAPIPortalClient:
 
     async def create_portal(
         self,
+        *,
         portal_content: "capo_apiportal.types.portal_content.PortalContent",
         endpoint_configuration: "capo_apiportal.types.endpoint_configuration_request.EndpointConfigurationRequest",
         authorization: "capo_apiportal.types.authorization.Authorization",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         included_product_arns: Optional[
             "capo_apiportal.types.included_product_arns.IncludedProductArns"
@@ -1481,8 +1481,8 @@ class AsyncAPIPortalClient:
 
     async def get_portal(
         self,
-        portal_id: "capo_apiportal.types.portal_id.PortalId",
         *,
+        portal_id: "capo_apiportal.types.portal_id.PortalId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.get_portal_response.GetPortalResponse":
         """Returns the configuration, publish status, and preview status of a portal.
@@ -1530,8 +1530,8 @@ class AsyncAPIPortalClient:
 
     async def update_portal(
         self,
-        portal_id: "capo_apiportal.types.portal_id.PortalId",
         *,
+        portal_id: "capo_apiportal.types.portal_id.PortalId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         portal_content: Optional[
             "capo_apiportal.types.portal_content.PortalContent"
@@ -1613,8 +1613,8 @@ class AsyncAPIPortalClient:
 
     async def delete_portal(
         self,
-        portal_id: "capo_apiportal.types.portal_id.PortalId",
         *,
+        portal_id: "capo_apiportal.types.portal_id.PortalId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> None:
         """Deletes a portal.
@@ -1735,8 +1735,8 @@ class AsyncAPIPortalClient:
 
     async def create_portal_preview(
         self,
-        portal_id: "capo_apiportal.types.portal_id.PortalId",
         *,
+        portal_id: "capo_apiportal.types.portal_id.PortalId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> None:
         """Starts building a preview of the portal's current content. Use GetPortal to check the preview status and get the preview URL.
@@ -1783,9 +1783,9 @@ class AsyncAPIPortalClient:
 
     async def update_portal_publish_status(
         self,
+        *,
         portal_id: "capo_apiportal.types.portal_id.PortalId",
         status: "capo_apiportal.types.desired_publish_status.DesiredPublishStatus",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         description: Optional[
             "capo_apiportal.types.publish_description.PublishDescription"
@@ -1839,8 +1839,8 @@ class AsyncAPIPortalClient:
 
     async def create_product(
         self,
-        display_name: "capo_apiportal.types.product_name.ProductName",
         *,
+        display_name: "capo_apiportal.types.product_name.ProductName",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         description: Optional[
             "capo_apiportal.types.product_description.ProductDescription"
@@ -1902,8 +1902,8 @@ class AsyncAPIPortalClient:
 
     async def get_product(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         resource_owner_account_id: Optional[
             "capo_apiportal.types.account_id.AccountId"
@@ -1957,8 +1957,8 @@ class AsyncAPIPortalClient:
 
     async def update_product(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         display_name: Optional["capo_apiportal.types.product_name.ProductName"] = None,
         description: Optional[
@@ -2028,8 +2028,8 @@ class AsyncAPIPortalClient:
 
     async def delete_product(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> None:
         """Deletes a product.
@@ -2169,9 +2169,9 @@ class AsyncAPIPortalClient:
 
     async def associate_managed_apis(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         managed_api_ids: "capo_apiportal.types.managed_api_id_list.ManagedApiIdList",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.associate_managed_apis_response.AssociateManagedApisResponse":
         """Associate one or more Managed APIs with a product. Best-effort — IDs that fail are returned in {@link AssociateManagedApisResponse#failedItems}; IDs that succeed are omitted. Associating an already-associated Managed API is a no-op (not reported as failure).
@@ -2220,9 +2220,9 @@ class AsyncAPIPortalClient:
 
     async def disassociate_managed_apis(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         managed_api_ids: "capo_apiportal.types.managed_api_id_list.ManagedApiIdList",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.disassociate_managed_apis_response.DisassociateManagedApisResponse":
         """Disassociate one or more Managed APIs from a product. Best-effort — IDs that fail are returned in {@link DisassociateManagedApisResponse#failedItems}; IDs that succeed are omitted. Disassociating an unmapped Managed API is a no-op (not reported as failure).
@@ -2271,9 +2271,9 @@ class AsyncAPIPortalClient:
 
     async def create_product_api_page(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         display_content: Optional[
             "capo_apiportal.types.api_page_display_content.ApiPageDisplayContent"
@@ -2335,9 +2335,9 @@ class AsyncAPIPortalClient:
 
     async def get_product_api_page(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         product_api_page_id: "capo_apiportal.types.product_api_page_id.ProductApiPageId",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         resource_owner_account_id: Optional[
             "capo_apiportal.types.account_id.AccountId"
@@ -2397,9 +2397,9 @@ class AsyncAPIPortalClient:
 
     async def update_product_api_page(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         product_api_page_id: "capo_apiportal.types.product_api_page_id.ProductApiPageId",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         display_content: Optional[
             "capo_apiportal.types.api_page_display_content.ApiPageDisplayContent"
@@ -2458,9 +2458,9 @@ class AsyncAPIPortalClient:
 
     async def delete_product_api_page(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         product_api_page_id: "capo_apiportal.types.product_api_page_id.ProductApiPageId",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> None:
         """Deletes an API page.
@@ -2508,8 +2508,8 @@ class AsyncAPIPortalClient:
 
     async def list_product_api_pages(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         next_token: Optional["capo_apiportal.types.next_token.NextToken"] = None,
         max_results: Optional["capo_apiportal.types.max_results.MaxResults"] = None,
@@ -2571,8 +2571,8 @@ class AsyncAPIPortalClient:
 
     async def iter_list_product_api_pages(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         next_token: Optional["capo_apiportal.types.next_token.NextToken"] = None,
         max_results: Optional["capo_apiportal.types.max_results.MaxResults"] = None,
@@ -2583,8 +2583,8 @@ class AsyncAPIPortalClient:
         _token = next_token
         while True:
             _response = await self.list_product_api_pages(
-                product_id=product_id,
                 config_overrides=config_overrides,
+                product_id=product_id,
                 next_token=_token,
                 max_results=max_results,
                 resource_owner_account_id=resource_owner_account_id,
@@ -2599,9 +2599,9 @@ class AsyncAPIPortalClient:
 
     async def create_product_page(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         display_content: "capo_apiportal.types.display_content.DisplayContent",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         tags: Optional["capo_apiportal.types.tags.Tags"] = None,
     ) -> "capo_apiportal.types.create_product_page_response.CreateProductPageResponse":
@@ -2654,9 +2654,9 @@ class AsyncAPIPortalClient:
 
     async def get_product_page(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         product_page_id: "capo_apiportal.types.product_page_id.ProductPageId",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         resource_owner_account_id: Optional[
             "capo_apiportal.types.account_id.AccountId"
@@ -2712,9 +2712,9 @@ class AsyncAPIPortalClient:
 
     async def update_product_page(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         product_page_id: "capo_apiportal.types.product_page_id.ProductPageId",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         display_content: Optional[
             "capo_apiportal.types.display_content.DisplayContent"
@@ -2770,9 +2770,9 @@ class AsyncAPIPortalClient:
 
     async def delete_product_page(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         product_page_id: "capo_apiportal.types.product_page_id.ProductPageId",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> None:
         """Deletes a product page.
@@ -2820,8 +2820,8 @@ class AsyncAPIPortalClient:
 
     async def list_product_pages(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         next_token: Optional["capo_apiportal.types.next_token.NextToken"] = None,
         max_results: Optional["capo_apiportal.types.max_results.MaxResults"] = None,
@@ -2883,8 +2883,8 @@ class AsyncAPIPortalClient:
 
     async def iter_list_product_pages(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         next_token: Optional["capo_apiportal.types.next_token.NextToken"] = None,
         max_results: Optional["capo_apiportal.types.max_results.MaxResults"] = None,
@@ -2895,8 +2895,8 @@ class AsyncAPIPortalClient:
         _token = next_token
         while True:
             _response = await self.list_product_pages(
-                product_id=product_id,
                 config_overrides=config_overrides,
+                product_id=product_id,
                 next_token=_token,
                 max_results=max_results,
                 resource_owner_account_id=resource_owner_account_id,
@@ -2911,9 +2911,9 @@ class AsyncAPIPortalClient:
 
     async def put_product_sharing_policy(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         policy_document: "capo_apiportal.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         tags: Optional["capo_apiportal.types.tags.Tags"] = None,
     ) -> None:
@@ -2964,8 +2964,8 @@ class AsyncAPIPortalClient:
 
     async def get_product_sharing_policy(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.get_product_sharing_policy_response.GetProductSharingPolicyResponse":
         """Returns the sharing policy of a product.
@@ -3013,8 +3013,8 @@ class AsyncAPIPortalClient:
 
     async def delete_product_sharing_policy(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> None:
         """Deletes the sharing policy of a product. The product is no longer shared.

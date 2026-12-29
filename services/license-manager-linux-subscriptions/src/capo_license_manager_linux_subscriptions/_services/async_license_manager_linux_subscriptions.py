@@ -200,8 +200,8 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
 
     async def deregister_subscription_provider(
         self,
-        subscription_provider_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         *,
+        subscription_provider_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         config_overrides: Optional[
             AsyncLicenseManagerLinuxSubscriptionsClientConfig
         ] = None,
@@ -251,8 +251,8 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
 
     async def get_registered_subscription_provider(
         self,
-        subscription_provider_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         *,
+        subscription_provider_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         config_overrides: Optional[
             AsyncLicenseManagerLinuxSubscriptionsClientConfig
         ] = None,
@@ -622,8 +622,8 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         *,
+        resource_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         config_overrides: Optional[
             AsyncLicenseManagerLinuxSubscriptionsClientConfig
         ] = None,
@@ -682,9 +682,9 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
 
     async def register_subscription_provider(
         self,
+        *,
         subscription_provider_source: "capo_license_manager_linux_subscriptions.types.subscription_provider_source.SubscriptionProviderSource",
         secret_arn: "capo_license_manager_linux_subscriptions.types.secret_arn.SecretArn",
-        *,
         config_overrides: Optional[
             AsyncLicenseManagerLinuxSubscriptionsClientConfig
         ] = None,
@@ -753,9 +753,9 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         tags: "capo_license_manager_linux_subscriptions.types.tags.Tags",
-        *,
         config_overrides: Optional[
             AsyncLicenseManagerLinuxSubscriptionsClientConfig
         ] = None,
@@ -816,9 +816,9 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         tag_keys: "capo_license_manager_linux_subscriptions.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[
             AsyncLicenseManagerLinuxSubscriptionsClientConfig
         ] = None,
@@ -878,9 +878,9 @@ class AsyncLicenseManagerLinuxSubscriptionsClient:
 
     async def update_service_settings(
         self,
+        *,
         linux_subscriptions_discovery: "capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery.LinuxSubscriptionsDiscovery",
         linux_subscriptions_discovery_settings: "capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings.LinuxSubscriptionsDiscoverySettings",
-        *,
         config_overrides: Optional[
             AsyncLicenseManagerLinuxSubscriptionsClientConfig
         ] = None,

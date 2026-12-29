@@ -251,9 +251,9 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def associate_configuration_items_to_application(
         self,
+        *,
         application_configuration_id: "capo_application_discovery_service.types.application_id.ApplicationId",
         configuration_ids: "capo_application_discovery_service.types.configuration_id_list.ConfigurationIdList",
-        *,
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
     ) -> "capo_application_discovery_service.types.associate_configuration_items_to_application_response.AssociateConfigurationItemsToApplicationResponse":
         """<p>Associates one or more configuration items with an application.</p>
@@ -305,8 +305,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def batch_delete_agents(
         self,
-        delete_agents: "capo_application_discovery_service.types.delete_agents.DeleteAgents",
         *,
+        delete_agents: "capo_application_discovery_service.types.delete_agents.DeleteAgents",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
     ) -> "capo_application_discovery_service.types.batch_delete_agents_response.BatchDeleteAgentsResponse":
         """<p> Deletes one or more agents or collectors as specified by ID. Deleting an agent or collector does not delete the previously discovered data. To delete the data collected, use <code>StartBatchDeleteConfigurationTask</code>. </p>
@@ -354,8 +354,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def batch_delete_import_data(
         self,
-        import_task_ids: "capo_application_discovery_service.types.to_delete_identifier_list.ToDeleteIdentifierList",
         *,
+        import_task_ids: "capo_application_discovery_service.types.to_delete_identifier_list.ToDeleteIdentifierList",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
         delete_history: Optional[
             "capo_application_discovery_service.types.boolean.Boolean"
@@ -410,8 +410,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def create_application(
         self,
-        name: "capo_application_discovery_service.types.application_name.ApplicationName",
         *,
+        name: "capo_application_discovery_service.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
         description: Optional[
             "capo_application_discovery_service.types.application_description.ApplicationDescription"
@@ -472,9 +472,9 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def create_tags(
         self,
+        *,
         configuration_ids: "capo_application_discovery_service.types.configuration_id_list.ConfigurationIdList",
         tags: "capo_application_discovery_service.types.tag_set.TagSet",
-        *,
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
     ) -> "capo_application_discovery_service.types.create_tags_response.CreateTagsResponse":
         """<p>Creates one or more tags for configuration items. Tags are metadata that help you categorize IT assets. This API accepts a list of multiple configuration items.</p> <important> <p>Do not store sensitive information (like personal data) in tags.</p> </important>
@@ -526,8 +526,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def delete_applications(
         self,
-        configuration_ids: "capo_application_discovery_service.types.application_ids_list.ApplicationIdsList",
         *,
+        configuration_ids: "capo_application_discovery_service.types.application_ids_list.ApplicationIdsList",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
     ) -> "capo_application_discovery_service.types.delete_applications_response.DeleteApplicationsResponse":
         """<p>Deletes a list of applications and their associations with configuration items.</p>
@@ -576,8 +576,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def delete_tags(
         self,
-        configuration_ids: "capo_application_discovery_service.types.configuration_id_list.ConfigurationIdList",
         *,
+        configuration_ids: "capo_application_discovery_service.types.configuration_id_list.ConfigurationIdList",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
         tags: Optional[
             "capo_application_discovery_service.types.tag_set.TagSet"
@@ -747,8 +747,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def describe_batch_delete_configuration_task(
         self,
-        task_id: "capo_application_discovery_service.types.uuid.UUID",
         *,
+        task_id: "capo_application_discovery_service.types.uuid.UUID",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
     ) -> "capo_application_discovery_service.types.describe_batch_delete_configuration_task_response.DescribeBatchDeleteConfigurationTaskResponse":
         """<p> Takes a unique deletion task identifier as input and returns metadata about a configuration deletion task.</p>
@@ -796,8 +796,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def describe_configurations(
         self,
-        configuration_ids: "capo_application_discovery_service.types.configuration_id_list.ConfigurationIdList",
         *,
+        configuration_ids: "capo_application_discovery_service.types.configuration_id_list.ConfigurationIdList",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
     ) -> "capo_application_discovery_service.types.describe_configurations_response.DescribeConfigurationsResponse":
         """<p>Retrieves attributes for a list of configuration item IDs.</p> <note> <p>All of the supplied IDs must be for the same asset type from one of the following:</p> <ul> <li> <p>server</p> </li> <li> <p>application</p> </li> <li> <p>process</p> </li> <li> <p>connection</p> </li> </ul> <p>Output fields are specific to the asset type specified. For example, the output for a <i>server</i> configuration item includes a list of attributes about the server, such as host name, operating system, number of network cards, etc.</p> <p>For a complete list of outputs for each asset type, see <a href="https://docs.aws.amazon.com/application-discovery/latest/userguide/discovery-api-queries.html#DescribeConfigurations">Using the DescribeConfigurations Action</a> in the <i>Amazon Web Services Application Discovery Service User Guide</i>.</p> </note>
@@ -1336,9 +1336,9 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def disassociate_configuration_items_from_application(
         self,
+        *,
         application_configuration_id: "capo_application_discovery_service.types.application_id.ApplicationId",
         configuration_ids: "capo_application_discovery_service.types.configuration_id_list.ConfigurationIdList",
-        *,
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
     ) -> "capo_application_discovery_service.types.disassociate_configuration_items_from_application_response.DisassociateConfigurationItemsFromApplicationResponse":
         """<p>Disassociates one or more configuration items from an application.</p>
@@ -1478,8 +1478,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def list_configurations(
         self,
-        configuration_type: "capo_application_discovery_service.types.configuration_item_type.ConfigurationItemType",
         *,
+        configuration_type: "capo_application_discovery_service.types.configuration_item_type.ConfigurationItemType",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
         filters: Optional[
             "capo_application_discovery_service.types.filters.Filters"
@@ -1553,8 +1553,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def iter_list_configurations(
         self,
-        configuration_type: "capo_application_discovery_service.types.configuration_item_type.ConfigurationItemType",
         *,
+        configuration_type: "capo_application_discovery_service.types.configuration_item_type.ConfigurationItemType",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
         filters: Optional[
             "capo_application_discovery_service.types.filters.Filters"
@@ -1572,8 +1572,8 @@ class AsyncApplicationDiscoveryServiceClient:
         _token = next_token
         while True:
             _response = await self.list_configurations(
-                configuration_type=configuration_type,
                 config_overrides=config_overrides,
+                configuration_type=configuration_type,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -1589,8 +1589,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def list_server_neighbors(
         self,
-        configuration_id: "capo_application_discovery_service.types.configuration_id.ConfigurationId",
         *,
+        configuration_id: "capo_application_discovery_service.types.configuration_id.ConfigurationId",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
         port_information_needed: Optional[
             "capo_application_discovery_service.types.boolean.Boolean"
@@ -1663,9 +1663,9 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def start_batch_delete_configuration_task(
         self,
+        *,
         configuration_type: "capo_application_discovery_service.types.deletion_configuration_item_type.DeletionConfigurationItemType",
         configuration_ids: "capo_application_discovery_service.types.configuration_id_list.ConfigurationIdList",
-        *,
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
     ) -> "capo_application_discovery_service.types.start_batch_delete_configuration_task_response.StartBatchDeleteConfigurationTaskResponse":
         """<p> Takes a list of configurationId as input and starts an asynchronous deletion task to remove the configurationItems. Returns a unique deletion task identifier. </p>
@@ -1765,8 +1765,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def start_data_collection_by_agent_ids(
         self,
-        agent_ids: "capo_application_discovery_service.types.agent_ids.AgentIds",
         *,
+        agent_ids: "capo_application_discovery_service.types.agent_ids.AgentIds",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
     ) -> "capo_application_discovery_service.types.start_data_collection_by_agent_ids_response.StartDataCollectionByAgentIdsResponse":
         """<p>Instructs the specified agents to start collecting data.</p>
@@ -1892,9 +1892,9 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def start_import_task(
         self,
+        *,
         name: "capo_application_discovery_service.types.import_task_name.ImportTaskName",
         import_url: "capo_application_discovery_service.types.import_url.ImportURL",
-        *,
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
         client_request_token: Optional[
             "capo_application_discovery_service.types.client_request_token.ClientRequestToken"
@@ -1953,8 +1953,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def stop_continuous_export(
         self,
-        export_id: "capo_application_discovery_service.types.configurations_export_id.ConfigurationsExportId",
         *,
+        export_id: "capo_application_discovery_service.types.configurations_export_id.ConfigurationsExportId",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
     ) -> "capo_application_discovery_service.types.stop_continuous_export_response.StopContinuousExportResponse":
         """<p>Stop the continuous flow of agent's discovered data into Amazon Athena.</p>
@@ -2006,8 +2006,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def stop_data_collection_by_agent_ids(
         self,
-        agent_ids: "capo_application_discovery_service.types.agent_ids.AgentIds",
         *,
+        agent_ids: "capo_application_discovery_service.types.agent_ids.AgentIds",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
     ) -> "capo_application_discovery_service.types.stop_data_collection_by_agent_ids_response.StopDataCollectionByAgentIdsResponse":
         """<p>Instructs the specified agents to stop collecting data.</p>
@@ -2056,8 +2056,8 @@ class AsyncApplicationDiscoveryServiceClient:
 
     async def update_application(
         self,
-        configuration_id: "capo_application_discovery_service.types.application_id.ApplicationId",
         *,
+        configuration_id: "capo_application_discovery_service.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncApplicationDiscoveryServiceClientConfig] = None,
         name: Optional[
             "capo_application_discovery_service.types.application_name.ApplicationName"

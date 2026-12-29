@@ -52,9 +52,9 @@ class Profile:
 
     def create(
         self,
+        *,
         name: "capo_rolesanywhere.types.resource_name.ResourceName",
         role_arns: "capo_rolesanywhere.types.role_arn_list.RoleArnList",
-        *,
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
         require_instance_properties: Optional[bool] = None,
         session_policy: Optional[str] = None,
@@ -152,8 +152,8 @@ class Profile:
 
     def read(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse":
         """<p>Gets a profile.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:GetProfile</code>. </p>
@@ -199,8 +199,8 @@ class Profile:
 
     def update(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
         name: Optional["capo_rolesanywhere.types.resource_name.ResourceName"] = None,
         session_policy: Optional[str] = None,
@@ -285,8 +285,8 @@ class Profile:
 
     def delete(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse":
         """<p>Deletes a profile.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DeleteProfile</code>. </p>
@@ -383,9 +383,9 @@ class Profile:
 
     def delete_attribute_mapping(
         self,
+        *,
         profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         certificate_field: "capo_rolesanywhere.types.certificate_field.CertificateField",
-        *,
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
         specifiers: Optional[
             "capo_rolesanywhere.types.specifier_list.SpecifierList"
@@ -445,8 +445,8 @@ class Profile:
 
     def disable_profile(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse":
         """<p>Disables a profile. When disabled, temporary credential requests with this profile fail.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DisableProfile</code>. </p>
@@ -492,8 +492,8 @@ class Profile:
 
     def enable_profile(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse":
         """<p>Enables temporary credential requests for a profile. </p> <p> <b>Required permissions: </b> <code>rolesanywhere:EnableProfile</code>. </p>
@@ -539,10 +539,10 @@ class Profile:
 
     def put_attribute_mapping(
         self,
+        *,
         profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         certificate_field: "capo_rolesanywhere.types.certificate_field.CertificateField",
         mapping_rules: "capo_rolesanywhere.types.mapping_rules.MappingRules",
-        *,
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.put_attribute_mapping_response.PutAttributeMappingResponse":
         """<p>Put an entry in the attribute mapping rules that will be enforced by a given profile. A mapping specifies a certificate field and one or more specifiers that have contextual meanings.</p>
@@ -603,9 +603,9 @@ class AsyncProfile:
 
     async def create(
         self,
+        *,
         name: "capo_rolesanywhere.types.resource_name.ResourceName",
         role_arns: "capo_rolesanywhere.types.role_arn_list.RoleArnList",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         require_instance_properties: Optional[bool] = None,
         session_policy: Optional[str] = None,
@@ -704,8 +704,8 @@ class AsyncProfile:
 
     async def read(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse":
         """<p>Gets a profile.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:GetProfile</code>. </p>
@@ -752,8 +752,8 @@ class AsyncProfile:
 
     async def update(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         name: Optional["capo_rolesanywhere.types.resource_name.ResourceName"] = None,
         session_policy: Optional[str] = None,
@@ -839,8 +839,8 @@ class AsyncProfile:
 
     async def delete(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse":
         """<p>Deletes a profile.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DeleteProfile</code>. </p>
@@ -939,9 +939,9 @@ class AsyncProfile:
 
     async def delete_attribute_mapping(
         self,
+        *,
         profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         certificate_field: "capo_rolesanywhere.types.certificate_field.CertificateField",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         specifiers: Optional[
             "capo_rolesanywhere.types.specifier_list.SpecifierList"
@@ -1002,8 +1002,8 @@ class AsyncProfile:
 
     async def disable_profile(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse":
         """<p>Disables a profile. When disabled, temporary credential requests with this profile fail.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DisableProfile</code>. </p>
@@ -1050,8 +1050,8 @@ class AsyncProfile:
 
     async def enable_profile(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse":
         """<p>Enables temporary credential requests for a profile. </p> <p> <b>Required permissions: </b> <code>rolesanywhere:EnableProfile</code>. </p>
@@ -1098,10 +1098,10 @@ class AsyncProfile:
 
     async def put_attribute_mapping(
         self,
+        *,
         profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         certificate_field: "capo_rolesanywhere.types.certificate_field.CertificateField",
         mapping_rules: "capo_rolesanywhere.types.mapping_rules.MappingRules",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.put_attribute_mapping_response.PutAttributeMappingResponse":
         """<p>Put an entry in the attribute mapping rules that will be enforced by a given profile. A mapping specifies a certificate field and one or more specifiers that have contextual meanings.</p>

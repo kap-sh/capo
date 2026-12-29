@@ -35,9 +35,9 @@ class GenerateQueryResource:
 
     def generate_query(
         self,
+        *,
         query_generation_input: "capo_bedrock_agent_runtime.types.query_generation_input.QueryGenerationInput",
         transformation_configuration: "capo_bedrock_agent_runtime.types.transformation_configuration.TransformationConfiguration",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> (
         "capo_bedrock_agent_runtime.types.generate_query_response.GenerateQueryResponse"
@@ -121,9 +121,9 @@ class AsyncGenerateQueryResource:
 
     async def generate_query(
         self,
+        *,
         query_generation_input: "capo_bedrock_agent_runtime.types.query_generation_input.QueryGenerationInput",
         transformation_configuration: "capo_bedrock_agent_runtime.types.transformation_configuration.TransformationConfiguration",
-        *,
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
     ) -> (
         "capo_bedrock_agent_runtime.types.generate_query_response.GenerateQueryResponse"

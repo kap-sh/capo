@@ -60,8 +60,8 @@ class PricingPlan:
 
     def create(
         self,
-        name: "capo_billingconductor.types.pricing_plan_name.PricingPlanName",
         *,
+        name: "capo_billingconductor.types.pricing_plan_name.PricingPlanName",
         config_overrides: Optional[billingconductorClientConfig] = None,
         client_token: Optional[
             "capo_billingconductor.types.client_token.ClientToken"
@@ -148,8 +148,8 @@ class PricingPlan:
 
     def update(
         self,
-        arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         *,
+        arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         config_overrides: Optional[billingconductorClientConfig] = None,
         name: Optional[
             "capo_billingconductor.types.pricing_plan_name.PricingPlanName"
@@ -239,8 +239,8 @@ class PricingPlan:
 
     def delete(
         self,
-        arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         *,
+        arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         config_overrides: Optional[billingconductorClientConfig] = None,
     ) -> (
         "capo_billingconductor.types.delete_pricing_plan_output.DeletePricingPlanOutput"
@@ -368,9 +368,9 @@ class PricingPlan:
 
     def associate_pricing_rules(
         self,
+        *,
         arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         pricing_rule_arns: "capo_billingconductor.types.pricing_rule_arns_non_empty_input.PricingRuleArnsNonEmptyInput",
-        *,
         config_overrides: Optional[billingconductorClientConfig] = None,
     ) -> "capo_billingconductor.types.associate_pricing_rules_output.AssociatePricingRulesOutput":
         """<p>Connects an array of <code>PricingRuleArns</code> to a defined <code>PricingPlan</code>. The maximum number <code>PricingRuleArn</code> that can be associated in one call is 30. </p>
@@ -422,9 +422,9 @@ class PricingPlan:
 
     def disassociate_pricing_rules(
         self,
+        *,
         arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         pricing_rule_arns: "capo_billingconductor.types.pricing_rule_arns_non_empty_input.PricingRuleArnsNonEmptyInput",
-        *,
         config_overrides: Optional[billingconductorClientConfig] = None,
     ) -> "capo_billingconductor.types.disassociate_pricing_rules_output.DisassociatePricingRulesOutput":
         """<p> Disassociates a list of pricing rules from a pricing plan. </p>
@@ -475,8 +475,8 @@ class PricingPlan:
 
     def list_pricing_plans_associated_with_pricing_rule(
         self,
-        pricing_rule_arn: "capo_billingconductor.types.pricing_rule_arn.PricingRuleArn",
         *,
+        pricing_rule_arn: "capo_billingconductor.types.pricing_rule_arn.PricingRuleArn",
         config_overrides: Optional[billingconductorClientConfig] = None,
         billing_period: Optional[
             "capo_billingconductor.types.billing_period.BillingPeriod"
@@ -546,8 +546,8 @@ class AsyncPricingPlan:
 
     async def create(
         self,
-        name: "capo_billingconductor.types.pricing_plan_name.PricingPlanName",
         *,
+        name: "capo_billingconductor.types.pricing_plan_name.PricingPlanName",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         client_token: Optional[
             "capo_billingconductor.types.client_token.ClientToken"
@@ -635,8 +635,8 @@ class AsyncPricingPlan:
 
     async def update(
         self,
-        arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         *,
+        arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         name: Optional[
             "capo_billingconductor.types.pricing_plan_name.PricingPlanName"
@@ -727,8 +727,8 @@ class AsyncPricingPlan:
 
     async def delete(
         self,
-        arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         *,
+        arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
     ) -> (
         "capo_billingconductor.types.delete_pricing_plan_output.DeletePricingPlanOutput"
@@ -858,9 +858,9 @@ class AsyncPricingPlan:
 
     async def associate_pricing_rules(
         self,
+        *,
         arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         pricing_rule_arns: "capo_billingconductor.types.pricing_rule_arns_non_empty_input.PricingRuleArnsNonEmptyInput",
-        *,
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
     ) -> "capo_billingconductor.types.associate_pricing_rules_output.AssociatePricingRulesOutput":
         """<p>Connects an array of <code>PricingRuleArns</code> to a defined <code>PricingPlan</code>. The maximum number <code>PricingRuleArn</code> that can be associated in one call is 30. </p>
@@ -913,9 +913,9 @@ class AsyncPricingPlan:
 
     async def disassociate_pricing_rules(
         self,
+        *,
         arn: "capo_billingconductor.types.pricing_plan_arn.PricingPlanArn",
         pricing_rule_arns: "capo_billingconductor.types.pricing_rule_arns_non_empty_input.PricingRuleArnsNonEmptyInput",
-        *,
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
     ) -> "capo_billingconductor.types.disassociate_pricing_rules_output.DisassociatePricingRulesOutput":
         """<p> Disassociates a list of pricing rules from a pricing plan. </p>
@@ -967,8 +967,8 @@ class AsyncPricingPlan:
 
     async def list_pricing_plans_associated_with_pricing_rule(
         self,
-        pricing_rule_arn: "capo_billingconductor.types.pricing_rule_arn.PricingRuleArn",
         *,
+        pricing_rule_arn: "capo_billingconductor.types.pricing_rule_arn.PricingRuleArn",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         billing_period: Optional[
             "capo_billingconductor.types.billing_period.BillingPeriod"

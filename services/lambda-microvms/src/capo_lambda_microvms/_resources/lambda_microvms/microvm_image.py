@@ -75,8 +75,8 @@ class MicrovmImage:
 
     def read(
         self,
-        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         *,
+        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.get_microvm_image_output.GetMicrovmImageOutput":
         """<p>Retrieves the details of a MicroVM image, including its state, versions, and configuration.</p>
@@ -124,8 +124,8 @@ class MicrovmImage:
 
     def delete(
         self,
-        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         *,
+        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.delete_microvm_image_output.DeleteMicrovmImageOutput":
         """<p>Deletes a MicroVM image. This operation is idempotent; deleting an image that has already been deleted succeeds without error.</p>
@@ -232,9 +232,9 @@ class MicrovmImage:
 
     def delete_microvm_image_version(
         self,
+        *,
         image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         image_version: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
-        *,
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.delete_microvm_image_version_output.DeleteMicrovmImageVersionOutput":
         """<p>Deletes a specific version of a MicroVM image. This operation is idempotent; deleting a version that has already been deleted succeeds without error.</p>
@@ -285,10 +285,10 @@ class MicrovmImage:
 
     def get_microvm_image_build(
         self,
+        *,
         image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         image_version: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
         build_id: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
-        *,
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.get_microvm_image_build_output.GetMicrovmImageBuildOutput":
         """<p>Retrieves the details of a specific MicroVM image build, including its state, target architecture, and snapshot information.</p>
@@ -340,9 +340,9 @@ class MicrovmImage:
 
     def get_microvm_image_version(
         self,
+        *,
         image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         image_version: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
-        *,
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.get_microvm_image_version_output.GetMicrovmImageVersionOutput":
         """<p>Retrieves the details of a specific version of a MicroVM image, including its configuration, state, and build information.</p>
@@ -402,8 +402,8 @@ class MicrovmImage:
 
     def list_managed_microvm_image_versions(
         self,
-        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         *,
+        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_lambda_microvms.types.string.String"] = None,
@@ -459,9 +459,9 @@ class MicrovmImage:
 
     def list_microvm_image_builds(
         self,
+        *,
         image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         image_version: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
-        *,
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_lambda_microvms.types.string.String"] = None,
@@ -535,8 +535,8 @@ class MicrovmImage:
 
     def list_microvm_image_versions(
         self,
-        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         *,
+        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_lambda_microvms.types.string.String"] = None,
@@ -602,11 +602,11 @@ class MicrovmImage:
 
     def update_microvm_image(
         self,
+        *,
         base_image_arn: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
         build_role_arn: "capo_lambda_microvms.types.role_arn.RoleArn",
         code_artifact: "capo_lambda_microvms.types.code_artifact.CodeArtifact",
         image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
-        *,
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
         base_image_version: Optional[
             "capo_lambda_microvms.types.version.Version"
@@ -743,10 +743,10 @@ class MicrovmImage:
 
     def update_microvm_image_version(
         self,
+        *,
         image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         image_version: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
         status: "capo_lambda_microvms.types.microvm_image_version_status.MicrovmImageVersionStatus",
-        *,
         config_overrides: Optional[LambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.update_microvm_image_version_response.UpdateMicrovmImageVersionResponse":
         """<p>Updates the status of a specific MicroVM image version.</p>
@@ -814,8 +814,8 @@ class AsyncMicrovmImage:
 
     async def read(
         self,
-        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         *,
+        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.get_microvm_image_output.GetMicrovmImageOutput":
         """<p>Retrieves the details of a MicroVM image, including its state, versions, and configuration.</p>
@@ -864,8 +864,8 @@ class AsyncMicrovmImage:
 
     async def delete(
         self,
-        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         *,
+        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.delete_microvm_image_output.DeleteMicrovmImageOutput":
         """<p>Deletes a MicroVM image. This operation is idempotent; deleting an image that has already been deleted succeeds without error.</p>
@@ -974,9 +974,9 @@ class AsyncMicrovmImage:
 
     async def delete_microvm_image_version(
         self,
+        *,
         image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         image_version: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
-        *,
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.delete_microvm_image_version_output.DeleteMicrovmImageVersionOutput":
         """<p>Deletes a specific version of a MicroVM image. This operation is idempotent; deleting a version that has already been deleted succeeds without error.</p>
@@ -1028,10 +1028,10 @@ class AsyncMicrovmImage:
 
     async def get_microvm_image_build(
         self,
+        *,
         image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         image_version: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
         build_id: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
-        *,
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.get_microvm_image_build_output.GetMicrovmImageBuildOutput":
         """<p>Retrieves the details of a specific MicroVM image build, including its state, target architecture, and snapshot information.</p>
@@ -1084,9 +1084,9 @@ class AsyncMicrovmImage:
 
     async def get_microvm_image_version(
         self,
+        *,
         image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         image_version: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
-        *,
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.get_microvm_image_version_output.GetMicrovmImageVersionOutput":
         """<p>Retrieves the details of a specific version of a MicroVM image, including its configuration, state, and build information.</p>
@@ -1147,8 +1147,8 @@ class AsyncMicrovmImage:
 
     async def list_managed_microvm_image_versions(
         self,
-        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         *,
+        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_lambda_microvms.types.string.String"] = None,
@@ -1205,9 +1205,9 @@ class AsyncMicrovmImage:
 
     async def list_microvm_image_builds(
         self,
+        *,
         image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         image_version: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
-        *,
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_lambda_microvms.types.string.String"] = None,
@@ -1282,8 +1282,8 @@ class AsyncMicrovmImage:
 
     async def list_microvm_image_versions(
         self,
-        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         *,
+        image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_lambda_microvms.types.string.String"] = None,
@@ -1350,11 +1350,11 @@ class AsyncMicrovmImage:
 
     async def update_microvm_image(
         self,
+        *,
         base_image_arn: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
         build_role_arn: "capo_lambda_microvms.types.role_arn.RoleArn",
         code_artifact: "capo_lambda_microvms.types.code_artifact.CodeArtifact",
         image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
-        *,
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
         base_image_version: Optional[
             "capo_lambda_microvms.types.version.Version"
@@ -1492,10 +1492,10 @@ class AsyncMicrovmImage:
 
     async def update_microvm_image_version(
         self,
+        *,
         image_identifier: "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier",
         image_version: "capo_lambda_microvms.types.non_blank_string.NonBlankString",
         status: "capo_lambda_microvms.types.microvm_image_version_status.MicrovmImageVersionStatus",
-        *,
         config_overrides: Optional[AsyncLambdaMicrovmsClientConfig] = None,
     ) -> "capo_lambda_microvms.types.update_microvm_image_version_response.UpdateMicrovmImageVersionResponse":
         """<p>Updates the status of a specific MicroVM image version.</p>

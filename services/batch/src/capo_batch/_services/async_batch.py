@@ -2470,8 +2470,8 @@ class AsyncBatchClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_batch.types.string.String",
         *,
+        resource_arn: "capo_batch.types.string.String",
         config_overrides: Optional[AsyncBatchClientConfig] = None,
     ) -> "capo_batch.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for an Batch resource. Batch resources that support tags are compute environments, jobs, job definitions, job queues, and scheduling policies. ARNs for child jobs of array and multi-node parallel (MNP) jobs aren't supported.</p>
@@ -2897,8 +2897,8 @@ class AsyncBatchClient:
 
     async def tag_resource(
         self,
-        resource_arn: "capo_batch.types.string.String",
         *,
+        resource_arn: "capo_batch.types.string.String",
         config_overrides: Optional[AsyncBatchClientConfig] = None,
         tags: Optional["capo_batch.types.tagris_tags_map.TagrisTagsMap"] = None,
     ) -> "capo_batch.types.tag_resource_response.TagResourceResponse":
@@ -3178,8 +3178,8 @@ class AsyncBatchClient:
 
     async def untag_resource(
         self,
-        resource_arn: "capo_batch.types.string.String",
         *,
+        resource_arn: "capo_batch.types.string.String",
         config_overrides: Optional[AsyncBatchClientConfig] = None,
         tag_keys: Optional["capo_batch.types.tag_keys_list.TagKeysList"] = None,
     ) -> "capo_batch.types.untag_resource_response.UntagResourceResponse":

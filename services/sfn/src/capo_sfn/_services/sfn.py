@@ -275,8 +275,8 @@ class SFNClient:
 
     def create_activity(
         self,
-        name: "capo_sfn.types.name.Name",
         *,
+        name: "capo_sfn.types.name.Name",
         config_overrides: Optional[SFNClientConfig] = None,
         tags: Optional["capo_sfn.types.tag_list.TagList"] = None,
         encryption_configuration: Optional[
@@ -336,10 +336,10 @@ class SFNClient:
 
     def create_state_machine(
         self,
+        *,
         name: "capo_sfn.types.name.Name",
         definition: "capo_sfn.types.definition.Definition",
         role_arn: "capo_sfn.types.arn.Arn",
-        *,
         config_overrides: Optional[SFNClientConfig] = None,
         type: Optional["capo_sfn.types.state_machine_type.StateMachineType"] = None,
         logging_configuration: Optional[
@@ -445,9 +445,9 @@ class SFNClient:
 
     def create_state_machine_alias(
         self,
+        *,
         name: "capo_sfn.types.character_restricted_name.CharacterRestrictedName",
         routing_configuration: "capo_sfn.types.routing_configuration_list.RoutingConfigurationList",
-        *,
         config_overrides: Optional[SFNClientConfig] = None,
         description: Optional[
             "capo_sfn.types.alias_description.AliasDescription"
@@ -517,8 +517,8 @@ class SFNClient:
 
     def delete_activity(
         self,
-        activity_arn: "capo_sfn.types.arn.Arn",
         *,
+        activity_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
     ) -> "capo_sfn.types.delete_activity_output.DeleteActivityOutput":
         """<p>Deletes an activity.</p>
@@ -562,8 +562,8 @@ class SFNClient:
 
     def delete_state_machine(
         self,
-        state_machine_arn: "capo_sfn.types.arn.Arn",
         *,
+        state_machine_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
     ) -> "capo_sfn.types.delete_state_machine_output.DeleteStateMachineOutput":
         """<p>Deletes a state machine. This is an asynchronous operation. It sets the state machine's status to <code>DELETING</code> and begins the deletion process. A state machine is deleted only when all its executions are completed. On the next state transition, the state machine's executions are terminated.</p> <p>A qualified state machine ARN can either refer to a <i>Distributed Map state</i> defined within a state machine, a version ARN, or an alias ARN.</p> <p>The following are some examples of qualified and unqualified state machine ARNs:</p> <ul> <li> <p>The following qualified state machine ARN refers to a <i>Distributed Map state</i> with a label <code>mapStateLabel</code> in a state machine named <code>myStateMachine</code>.</p> <p> <code>arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel</code> </p> <note> <p>If you provide a qualified state machine ARN that refers to a <i>Distributed Map state</i>, the request fails with <code>ValidationException</code>.</p> </note> </li> <li> <p>The following unqualified state machine ARN refers to a state machine named <code>myStateMachine</code>.</p> <p> <code>arn:partition:states:region:account-id:stateMachine:myStateMachine</code> </p> </li> </ul> <p>This API action also deletes all <a href="https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html">versions</a> and <a href="https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html">aliases</a> associated with a state machine.</p> <note> <p>For <code>EXPRESS</code> state machines, the deletion happens eventually (usually in less than a minute). Running executions may emit logs after <code>DeleteStateMachine</code> API is called.</p> </note>
@@ -608,8 +608,8 @@ class SFNClient:
 
     def delete_state_machine_alias(
         self,
-        state_machine_alias_arn: "capo_sfn.types.arn.Arn",
         *,
+        state_machine_alias_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
     ) -> (
         "capo_sfn.types.delete_state_machine_alias_output.DeleteStateMachineAliasOutput"
@@ -658,8 +658,8 @@ class SFNClient:
 
     def delete_state_machine_version(
         self,
-        state_machine_version_arn: "capo_sfn.types.long_arn.LongArn",
         *,
+        state_machine_version_arn: "capo_sfn.types.long_arn.LongArn",
         config_overrides: Optional[SFNClientConfig] = None,
     ) -> "capo_sfn.types.delete_state_machine_version_output.DeleteStateMachineVersionOutput":
         """<p>Deletes a state machine <a href="https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html">version</a>. After you delete a version, you can't call <a>StartExecution</a> using that version's ARN or use the version with a state machine <a href="https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html">alias</a>.</p> <note> <p>Deleting a state machine version won't terminate its in-progress executions.</p> </note> <note> <p>You can't delete a state machine version currently referenced by one or more aliases. Before you delete a version, you must either delete the aliases or update them to point to another state machine version.</p> </note> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>PublishStateMachineVersion</a> </p> </li> <li> <p> <a>ListStateMachineVersions</a> </p> </li> </ul>
@@ -705,8 +705,8 @@ class SFNClient:
 
     def describe_activity(
         self,
-        activity_arn: "capo_sfn.types.arn.Arn",
         *,
+        activity_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
     ) -> "capo_sfn.types.describe_activity_output.DescribeActivityOutput":
         """<p>Describes an activity.</p> <note> <p>This operation is eventually consistent. The results are best effort and may not reflect very recent updates and changes.</p> </note>
@@ -751,8 +751,8 @@ class SFNClient:
 
     def describe_execution(
         self,
-        execution_arn: "capo_sfn.types.arn.Arn",
         *,
+        execution_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         included_data: Optional["capo_sfn.types.included_data.IncludedData"] = None,
     ) -> "capo_sfn.types.describe_execution_output.DescribeExecutionOutput":
@@ -812,8 +812,8 @@ class SFNClient:
 
     def describe_map_run(
         self,
-        map_run_arn: "capo_sfn.types.long_arn.LongArn",
         *,
+        map_run_arn: "capo_sfn.types.long_arn.LongArn",
         config_overrides: Optional[SFNClientConfig] = None,
     ) -> "capo_sfn.types.describe_map_run_output.DescribeMapRunOutput":
         """<p>Provides information about a Map Run's configuration, progress, and results. If you've <a href="https://docs.aws.amazon.com/step-functions/latest/dg/redrive-map-run.html">redriven</a> a Map Run, this API action also returns information about the redrives of that Map Run. For more information, see <a href="https://docs.aws.amazon.com/step-functions/latest/dg/concepts-examine-map-run.html">Examining Map Run</a> in the <i>Step Functions Developer Guide</i>.</p>
@@ -858,8 +858,8 @@ class SFNClient:
 
     def describe_state_machine(
         self,
-        state_machine_arn: "capo_sfn.types.arn.Arn",
         *,
+        state_machine_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         included_data: Optional["capo_sfn.types.included_data.IncludedData"] = None,
     ) -> "capo_sfn.types.describe_state_machine_output.DescribeStateMachineOutput":
@@ -919,8 +919,8 @@ class SFNClient:
 
     def describe_state_machine_alias(
         self,
-        state_machine_alias_arn: "capo_sfn.types.arn.Arn",
         *,
+        state_machine_alias_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
     ) -> "capo_sfn.types.describe_state_machine_alias_output.DescribeStateMachineAliasOutput":
         """<p>Returns details about a state machine <a href="https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html">alias</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>CreateStateMachineAlias</a> </p> </li> <li> <p> <a>ListStateMachineAliases</a> </p> </li> <li> <p> <a>UpdateStateMachineAlias</a> </p> </li> <li> <p> <a>DeleteStateMachineAlias</a> </p> </li> </ul>
@@ -976,8 +976,8 @@ class SFNClient:
 
     def describe_state_machine_for_execution(
         self,
-        execution_arn: "capo_sfn.types.arn.Arn",
         *,
+        execution_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         included_data: Optional["capo_sfn.types.included_data.IncludedData"] = None,
     ) -> "capo_sfn.types.describe_state_machine_for_execution_output.DescribeStateMachineForExecutionOutput":
@@ -1041,8 +1041,8 @@ class SFNClient:
 
     def get_activity_task(
         self,
-        activity_arn: "capo_sfn.types.arn.Arn",
         *,
+        activity_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         worker_name: Optional["capo_sfn.types.name.Name"] = None,
     ) -> "capo_sfn.types.get_activity_task_output.GetActivityTaskOutput":
@@ -1103,8 +1103,8 @@ class SFNClient:
 
     def get_execution_history(
         self,
-        execution_arn: "capo_sfn.types.arn.Arn",
         *,
+        execution_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         max_results: Optional["capo_sfn.types.page_size.PageSize"] = None,
         reverse_order: Optional["capo_sfn.types.reverse_order.ReverseOrder"] = None,
@@ -1179,8 +1179,8 @@ class SFNClient:
 
     def iter_get_execution_history(
         self,
-        execution_arn: "capo_sfn.types.arn.Arn",
         *,
+        execution_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         max_results: Optional["capo_sfn.types.page_size.PageSize"] = None,
         reverse_order: Optional["capo_sfn.types.reverse_order.ReverseOrder"] = None,
@@ -1192,8 +1192,8 @@ class SFNClient:
         _token = next_token
         while True:
             _response = self.get_execution_history(
-                execution_arn=execution_arn,
                 config_overrides=config_overrides,
+                execution_arn=execution_arn,
                 max_results=max_results,
                 reverse_order=reverse_order,
                 next_token=_token,
@@ -1392,8 +1392,8 @@ class SFNClient:
 
     def list_map_runs(
         self,
-        execution_arn: "capo_sfn.types.arn.Arn",
         *,
+        execution_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         max_results: Optional["capo_sfn.types.page_size.PageSize"] = None,
         next_token: Optional["capo_sfn.types.page_token.PageToken"] = None,
@@ -1445,8 +1445,8 @@ class SFNClient:
 
     def iter_list_map_runs(
         self,
-        execution_arn: "capo_sfn.types.arn.Arn",
         *,
+        execution_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         max_results: Optional["capo_sfn.types.page_size.PageSize"] = None,
         next_token: Optional["capo_sfn.types.page_token.PageToken"] = None,
@@ -1454,8 +1454,8 @@ class SFNClient:
         _token = next_token
         while True:
             _response = self.list_map_runs(
-                execution_arn=execution_arn,
                 config_overrides=config_overrides,
+                execution_arn=execution_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1469,8 +1469,8 @@ class SFNClient:
 
     def list_state_machine_aliases(
         self,
-        state_machine_arn: "capo_sfn.types.arn.Arn",
         *,
+        state_machine_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         next_token: Optional["capo_sfn.types.page_token.PageToken"] = None,
         max_results: Optional["capo_sfn.types.page_size.PageSize"] = None,
@@ -1599,8 +1599,8 @@ class SFNClient:
 
     def list_state_machine_versions(
         self,
-        state_machine_arn: "capo_sfn.types.arn.Arn",
         *,
+        state_machine_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         next_token: Optional["capo_sfn.types.page_token.PageToken"] = None,
         max_results: Optional["capo_sfn.types.page_size.PageSize"] = None,
@@ -1654,8 +1654,8 @@ class SFNClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_sfn.types.arn.Arn",
         *,
+        resource_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
     ) -> "capo_sfn.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>List tags for a given resource.</p> <p>Tags may only contain Unicode letters, digits, white space, or these symbols: <code>_ . : / = + - @</code>.</p>
@@ -1700,8 +1700,8 @@ class SFNClient:
 
     def publish_state_machine_version(
         self,
-        state_machine_arn: "capo_sfn.types.arn.Arn",
         *,
+        state_machine_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         revision_id: Optional["capo_sfn.types.revision_id.RevisionId"] = None,
         description: Optional[
@@ -1770,8 +1770,8 @@ class SFNClient:
 
     def redrive_execution(
         self,
-        execution_arn: "capo_sfn.types.arn.Arn",
         *,
+        execution_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         client_token: Optional["capo_sfn.types.client_token.ClientToken"] = None,
     ) -> "capo_sfn.types.redrive_execution_output.RedriveExecutionOutput":
@@ -1824,8 +1824,8 @@ class SFNClient:
 
     def send_task_failure(
         self,
-        task_token: "capo_sfn.types.task_token.TaskToken",
         *,
+        task_token: "capo_sfn.types.task_token.TaskToken",
         config_overrides: Optional[SFNClientConfig] = None,
         error: Optional["capo_sfn.types.sensitive_error.SensitiveError"] = None,
         cause: Optional["capo_sfn.types.sensitive_cause.SensitiveCause"] = None,
@@ -1890,8 +1890,8 @@ class SFNClient:
 
     def send_task_heartbeat(
         self,
-        task_token: "capo_sfn.types.task_token.TaskToken",
         *,
+        task_token: "capo_sfn.types.task_token.TaskToken",
         config_overrides: Optional[SFNClientConfig] = None,
     ) -> "capo_sfn.types.send_task_heartbeat_output.SendTaskHeartbeatOutput":
         """<p>Used by activity workers and Task states using the <a href="https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token">callback</a> pattern, and optionally Task states using the <a href="https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-sync">job run</a> pattern to report to Step Functions that the task represented by the specified <code>taskToken</code> is still making progress. This action resets the <code>Heartbeat</code> clock. The <code>Heartbeat</code> threshold is specified in the state machine's Amazon States Language definition (<code>HeartbeatSeconds</code>). This action does not in itself create an event in the execution history. However, if the task times out, the execution history contains an <code>ActivityTimedOut</code> entry for activities, or a <code>TaskTimedOut</code> entry for tasks using the <a href="https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-sync">job run</a> or <a href="https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token">callback</a> pattern.</p> <note> <p>The <code>Timeout</code> of a task, defined in the state machine's Amazon States Language definition, is its maximum allowed duration, regardless of the number of <a>SendTaskHeartbeat</a> requests received. Use <code>HeartbeatSeconds</code> to configure the timeout interval for heartbeats.</p> </note>
@@ -1945,9 +1945,9 @@ class SFNClient:
 
     def send_task_success(
         self,
+        *,
         task_token: "capo_sfn.types.task_token.TaskToken",
         output: "capo_sfn.types.sensitive_data.SensitiveData",
-        *,
         config_overrides: Optional[SFNClientConfig] = None,
     ) -> "capo_sfn.types.send_task_success_output.SendTaskSuccessOutput":
         """<p>Used by activity workers, Task states using the <a href="https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token">callback</a> pattern, and optionally Task states using the <a href="https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-sync">job run</a> pattern to report that the task identified by the <code>taskToken</code> completed successfully.</p>
@@ -2007,8 +2007,8 @@ class SFNClient:
 
     def start_execution(
         self,
-        state_machine_arn: "capo_sfn.types.arn.Arn",
         *,
+        state_machine_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         name: Optional["capo_sfn.types.name.Name"] = None,
         input: Optional["capo_sfn.types.sensitive_data.SensitiveData"] = None,
@@ -2082,8 +2082,8 @@ class SFNClient:
 
     def start_sync_execution(
         self,
-        state_machine_arn: "capo_sfn.types.arn.Arn",
         *,
+        state_machine_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         name: Optional["capo_sfn.types.name.Name"] = None,
         input: Optional["capo_sfn.types.sensitive_data.SensitiveData"] = None,
@@ -2170,8 +2170,8 @@ class SFNClient:
 
     def stop_execution(
         self,
-        execution_arn: "capo_sfn.types.arn.Arn",
         *,
+        execution_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         error: Optional["capo_sfn.types.sensitive_error.SensitiveError"] = None,
         cause: Optional["capo_sfn.types.sensitive_cause.SensitiveCause"] = None,
@@ -2236,9 +2236,9 @@ class SFNClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_sfn.types.arn.Arn",
         tags: "capo_sfn.types.tag_list.TagList",
-        *,
         config_overrides: Optional[SFNClientConfig] = None,
     ) -> "capo_sfn.types.tag_resource_output.TagResourceOutput":
         """<p>Add a tag to a Step Functions resource.</p> <p>An array of key-value pairs. For more information, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Using Cost Allocation Tags</a> in the <i>Amazon Web Services Billing and Cost Management User Guide</i>, and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html">Controlling Access Using IAM Tags</a>.</p> <p>Tags may only contain Unicode letters, digits, white space, or these symbols: <code>_ . : / = + - @</code>.</p>
@@ -2284,8 +2284,8 @@ class SFNClient:
 
     def test_state(
         self,
-        definition: "capo_sfn.types.definition.Definition",
         *,
+        definition: "capo_sfn.types.definition.Definition",
         config_overrides: Optional[SFNClientConfig] = None,
         role_arn: Optional["capo_sfn.types.arn.Arn"] = None,
         input: Optional["capo_sfn.types.sensitive_data.SensitiveData"] = None,
@@ -2389,9 +2389,9 @@ class SFNClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_sfn.types.arn.Arn",
         tag_keys: "capo_sfn.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[SFNClientConfig] = None,
     ) -> "capo_sfn.types.untag_resource_output.UntagResourceOutput":
         """<p>Remove a tag from a Step Functions resource</p>
@@ -2438,8 +2438,8 @@ class SFNClient:
 
     def update_map_run(
         self,
-        map_run_arn: "capo_sfn.types.long_arn.LongArn",
         *,
+        map_run_arn: "capo_sfn.types.long_arn.LongArn",
         config_overrides: Optional[SFNClientConfig] = None,
         max_concurrency: Optional[
             "capo_sfn.types.max_concurrency.MaxConcurrency"
@@ -2503,8 +2503,8 @@ class SFNClient:
 
     def update_state_machine(
         self,
-        state_machine_arn: "capo_sfn.types.arn.Arn",
         *,
+        state_machine_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         definition: Optional["capo_sfn.types.definition.Definition"] = None,
         role_arn: Optional["capo_sfn.types.arn.Arn"] = None,
@@ -2604,8 +2604,8 @@ class SFNClient:
 
     def update_state_machine_alias(
         self,
-        state_machine_alias_arn: "capo_sfn.types.arn.Arn",
         *,
+        state_machine_alias_arn: "capo_sfn.types.arn.Arn",
         config_overrides: Optional[SFNClientConfig] = None,
         description: Optional[
             "capo_sfn.types.alias_description.AliasDescription"
@@ -2677,8 +2677,8 @@ class SFNClient:
 
     def validate_state_machine_definition(
         self,
-        definition: "capo_sfn.types.definition.Definition",
         *,
+        definition: "capo_sfn.types.definition.Definition",
         config_overrides: Optional[SFNClientConfig] = None,
         type: Optional["capo_sfn.types.state_machine_type.StateMachineType"] = None,
         severity: Optional[

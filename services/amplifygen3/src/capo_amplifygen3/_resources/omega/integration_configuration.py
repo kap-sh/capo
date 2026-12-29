@@ -50,9 +50,9 @@ class IntegrationConfiguration:
 
     def put(
         self,
+        *,
         integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         integration_type_id: "capo_amplifygen3.types.integration_type_id.IntegrationTypeId",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         resource_configuration: Optional[
             "capo_amplifygen3.types.resource_configuration.ResourceConfiguration"
@@ -131,8 +131,8 @@ class IntegrationConfiguration:
 
     def read(
         self,
-        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         *,
+        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_integration_configuration_response.GetIntegrationConfigurationResponse":
         """<p>Retrieves an integration configuration.</p>
@@ -192,8 +192,8 @@ class IntegrationConfiguration:
 
     def update(
         self,
-        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         *,
+        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         integration_type_id: Optional[
             "capo_amplifygen3.types.integration_type_id.IntegrationTypeId"
@@ -279,8 +279,8 @@ class IntegrationConfiguration:
 
     def delete(
         self,
-        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         *,
+        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_integration_configuration_response.DeleteIntegrationConfigurationResponse":
         """<p>Deletes an integration configuration.</p>
@@ -398,9 +398,9 @@ class AsyncIntegrationConfiguration:
 
     async def put(
         self,
+        *,
         integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         integration_type_id: "capo_amplifygen3.types.integration_type_id.IntegrationTypeId",
-        *,
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
         resource_configuration: Optional[
             "capo_amplifygen3.types.resource_configuration.ResourceConfiguration"
@@ -480,8 +480,8 @@ class AsyncIntegrationConfiguration:
 
     async def read(
         self,
-        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         *,
+        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_integration_configuration_response.GetIntegrationConfigurationResponse":
         """<p>Retrieves an integration configuration.</p>
@@ -542,8 +542,8 @@ class AsyncIntegrationConfiguration:
 
     async def update(
         self,
-        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         *,
+        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
         integration_type_id: Optional[
             "capo_amplifygen3.types.integration_type_id.IntegrationTypeId"
@@ -630,8 +630,8 @@ class AsyncIntegrationConfiguration:
 
     async def delete(
         self,
-        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         *,
+        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_integration_configuration_response.DeleteIntegrationConfigurationResponse":
         """<p>Deletes an integration configuration.</p>

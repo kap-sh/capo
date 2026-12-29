@@ -570,8 +570,8 @@ class OmicsClient:
 
     def delete_s3_access_policy(
         self,
-        s3_access_point_arn: "capo_omics.types.s3_access_point_arn.S3AccessPointArn",
         *,
+        s3_access_point_arn: "capo_omics.types.s3_access_point_arn.S3AccessPointArn",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> (
         "capo_omics.types.delete_s3_access_policy_response.DeleteS3AccessPolicyResponse"
@@ -623,8 +623,8 @@ class OmicsClient:
 
     def get_s3_access_policy(
         self,
-        s3_access_point_arn: "capo_omics.types.s3_access_point_arn.S3AccessPointArn",
         *,
+        s3_access_point_arn: "capo_omics.types.s3_access_point_arn.S3AccessPointArn",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_s3_access_policy_response.GetS3AccessPolicyResponse":
         """<p>Retrieves details about an access policy on a given store.</p>
@@ -675,9 +675,9 @@ class OmicsClient:
 
     def put_s3_access_policy(
         self,
+        *,
         s3_access_point_arn: "capo_omics.types.s3_access_point_arn.S3AccessPointArn",
         s3_access_policy: "capo_omics.types.s3_access_policy.S3AccessPolicy",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.put_s3_access_policy_response.PutS3AccessPolicyResponse":
         """<p>Adds an access policy to the specified store.</p>
@@ -729,10 +729,10 @@ class OmicsClient:
 
     def start_annotation_import_job(
         self,
+        *,
         destination_name: "capo_omics.types.store_name.StoreName",
         role_arn: "capo_omics.types.arn.Arn",
         items: "capo_omics.types.annotation_import_item_sources.AnnotationImportItemSources",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         version_name: Optional["capo_omics.types.version_name.VersionName"] = None,
         format_options: Optional[
@@ -807,8 +807,8 @@ class OmicsClient:
 
     def get_annotation_import_job(
         self,
-        job_id: "capo_omics.types.resource_id.ResourceId",
         *,
+        job_id: "capo_omics.types.resource_id.ResourceId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_annotation_import_response.GetAnnotationImportResponse":
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Gets information about an annotation import job.</p>
@@ -856,8 +856,8 @@ class OmicsClient:
 
     def wait_until_annotation_import_job_created(
         self,
-        job_id: "capo_omics.types.resource_id.ResourceId",
         *,
+        job_id: "capo_omics.types.resource_id.ResourceId",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -866,10 +866,10 @@ class OmicsClient:
         """Wait until an annotation import is completed
 
         Args:
-            job_id (str): <p>The job's ID.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            job_id (str): <p>The job's ID.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -878,7 +878,7 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_annotation_import_job(  # noqa: F841
-                    job_id=job_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, job_id=job_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -920,8 +920,8 @@ class OmicsClient:
 
     def cancel_annotation_import_job(
         self,
-        job_id: "capo_omics.types.resource_id.ResourceId",
         *,
+        job_id: "capo_omics.types.resource_id.ResourceId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.cancel_annotation_import_response.CancelAnnotationImportResponse":
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Cancels an annotation import job.</p>
@@ -1062,8 +1062,8 @@ class OmicsClient:
 
     def create_annotation_store(
         self,
-        store_format: "capo_omics.types.store_format.StoreFormat",
         *,
+        store_format: "capo_omics.types.store_format.StoreFormat",
         config_overrides: Optional[OmicsClientConfig] = None,
         reference: Optional["capo_omics.types.reference_item.ReferenceItem"] = None,
         name: Optional["capo_omics.types.store_name.StoreName"] = None,
@@ -1140,7 +1140,7 @@ class OmicsClient:
         return response.output
 
     def get_annotation_store(
-        self, name: str, *, config_overrides: Optional[OmicsClientConfig] = None
+        self, *, name: str, config_overrides: Optional[OmicsClientConfig] = None
     ) -> "capo_omics.types.get_annotation_store_response.GetAnnotationStoreResponse":
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Gets information about an annotation store.</p>
 
@@ -1187,8 +1187,8 @@ class OmicsClient:
 
     def wait_until_annotation_store_created(
         self,
-        name: str,
         *,
+        name: str,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -1197,10 +1197,10 @@ class OmicsClient:
         """Wait until an annotation store is created
 
         Args:
-            name (str): <p>The store's name.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The store's name.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1209,7 +1209,7 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_annotation_store(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -1247,8 +1247,8 @@ class OmicsClient:
 
     def wait_until_annotation_store_deleted(
         self,
-        name: str,
         *,
+        name: str,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -1257,10 +1257,10 @@ class OmicsClient:
         """Wait until an annotation store is deleted.
 
         Args:
-            name (str): <p>The store's name.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The store's name.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1269,7 +1269,7 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_annotation_store(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -1298,8 +1298,8 @@ class OmicsClient:
 
     def update_annotation_store(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional["capo_omics.types.description.Description"] = None,
     ) -> "capo_omics.types.update_annotation_store_response.UpdateAnnotationStoreResponse":
@@ -1351,8 +1351,8 @@ class OmicsClient:
 
     def delete_annotation_store(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[OmicsClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_omics.types.delete_annotation_store_response.DeleteAnnotationStoreResponse":
@@ -1498,9 +1498,9 @@ class OmicsClient:
 
     def create_annotation_store_version(
         self,
+        *,
         name: "capo_omics.types.store_name.StoreName",
         version_name: "capo_omics.types.version_name.VersionName",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional["capo_omics.types.description.Description"] = None,
         version_options: Optional[
@@ -1566,9 +1566,9 @@ class OmicsClient:
 
     def get_annotation_store_version(
         self,
+        *,
         name: str,
         version_name: str,
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_annotation_store_version_response.GetAnnotationStoreVersionResponse":
         """<p> Retrieves the metadata for an annotation store version. </p>
@@ -1618,9 +1618,9 @@ class OmicsClient:
 
     def wait_until_annotation_store_version_created(
         self,
+        *,
         name: str,
         version_name: str,
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -1629,11 +1629,11 @@ class OmicsClient:
         """Wait until an annotation store version is created
 
         Args:
-            name (str): <p> The name given to an annotation store version to distinguish it from others. </p>
-            version_name (str): <p> The name given to an annotation store version to distinguish it from others. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p> The name given to an annotation store version to distinguish it from others. </p>
+            version_name (str): <p> The name given to an annotation store version to distinguish it from others. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1642,9 +1642,9 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_annotation_store_version(  # noqa: F841
+                    config_overrides=config_overrides,
                     name=name,
                     version_name=version_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1684,9 +1684,9 @@ class OmicsClient:
 
     def wait_until_annotation_store_version_deleted(
         self,
+        *,
         name: str,
         version_name: str,
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -1695,11 +1695,11 @@ class OmicsClient:
         """Wait until an annotation store version is deleted.
 
         Args:
-            name (str): <p> The name given to an annotation store version to distinguish it from others. </p>
-            version_name (str): <p> The name given to an annotation store version to distinguish it from others. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p> The name given to an annotation store version to distinguish it from others. </p>
+            version_name (str): <p> The name given to an annotation store version to distinguish it from others. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1708,9 +1708,9 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_annotation_store_version(  # noqa: F841
+                    config_overrides=config_overrides,
                     name=name,
                     version_name=version_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1741,9 +1741,9 @@ class OmicsClient:
 
     def update_annotation_store_version(
         self,
+        *,
         name: str,
         version_name: str,
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional["capo_omics.types.description.Description"] = None,
     ) -> "capo_omics.types.update_annotation_store_version_response.UpdateAnnotationStoreVersionResponse":
@@ -1797,8 +1797,8 @@ class OmicsClient:
 
     def list_annotation_store_versions(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1860,8 +1860,8 @@ class OmicsClient:
 
     def iter_list_annotation_store_versions(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1872,8 +1872,8 @@ class OmicsClient:
         _token = next_token
         while True:
             _response = self.list_annotation_store_versions(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 max_results=max_results,
                 next_token=_token,
                 filter=filter,
@@ -1888,9 +1888,9 @@ class OmicsClient:
 
     def delete_annotation_store_versions(
         self,
+        *,
         name: str,
         versions: "capo_omics.types.version_list.VersionList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_omics.types.delete_annotation_store_versions_response.DeleteAnnotationStoreVersionsResponse":
@@ -1945,9 +1945,9 @@ class OmicsClient:
 
     def create_configuration(
         self,
+        *,
         name: "capo_omics.types.configuration_name.ConfigurationName",
         run_configurations: "capo_omics.types.run_configurations.RunConfigurations",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.configuration_description.ConfigurationDescription"
@@ -2015,8 +2015,8 @@ class OmicsClient:
 
     def get_configuration(
         self,
-        name: "capo_omics.types.configuration_name.ConfigurationName",
         *,
+        name: "capo_omics.types.configuration_name.ConfigurationName",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_configuration_response.GetConfigurationResponse":
         """<p>Retrieve configuration details for specified name.</p>
@@ -2067,8 +2067,8 @@ class OmicsClient:
 
     def delete_configuration(
         self,
-        name: "capo_omics.types.configuration_name.ConfigurationName",
         *,
+        name: "capo_omics.types.configuration_name.ConfigurationName",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Delete an existing configuration.</p>
@@ -2199,8 +2199,8 @@ class OmicsClient:
 
     def create_reference_store(
         self,
-        name: "capo_omics.types.reference_store_name.ReferenceStoreName",
         *,
+        name: "capo_omics.types.reference_store_name.ReferenceStoreName",
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.reference_store_description.ReferenceStoreDescription"
@@ -2269,8 +2269,8 @@ class OmicsClient:
 
     def get_reference_store(
         self,
-        id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         *,
+        id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_reference_store_response.GetReferenceStoreResponse":
         """<p>Gets information about a reference store.</p>
@@ -2319,8 +2319,8 @@ class OmicsClient:
 
     def delete_reference_store(
         self,
-        id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         *,
+        id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> (
         "capo_omics.types.delete_reference_store_response.DeleteReferenceStoreResponse"
@@ -2457,9 +2457,9 @@ class OmicsClient:
 
     def get_reference_import_job(
         self,
+        *,
         id: "capo_omics.types.import_job_id.ImportJobId",
         reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_reference_import_job_response.GetReferenceImportJobResponse":
         """<p>Monitors the status of a reference import job. This operation can be called after calling the <code>StartReferenceImportJob</code> operation.</p>
@@ -2510,9 +2510,9 @@ class OmicsClient:
 
     def wait_until_reference_import_job_completed(
         self,
+        *,
         id: "capo_omics.types.import_job_id.ImportJobId",
         reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -2521,11 +2521,11 @@ class OmicsClient:
         """Wait until a job is completed.
 
         Args:
-            id (str): <p>The job's ID.</p>
-            reference_store_id (str): <p>The job's reference store ID.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The job's ID.</p>
+            reference_store_id (str): <p>The job's reference store ID.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2534,9 +2534,9 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_reference_import_job(  # noqa: F841
+                    config_overrides=config_overrides,
                     id=id,
                     reference_store_id=reference_store_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2596,8 +2596,8 @@ class OmicsClient:
 
     def list_reference_import_jobs(
         self,
-        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         *,
+        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -2660,8 +2660,8 @@ class OmicsClient:
 
     def iter_list_reference_import_jobs(
         self,
-        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         *,
+        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -2672,10 +2672,10 @@ class OmicsClient:
         _token = next_token
         while True:
             _response = self.list_reference_import_jobs(
-                reference_store_id=reference_store_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                reference_store_id=reference_store_id,
                 filter=filter,
             )
             _page = _resolve_path(_response, ("import_jobs",))
@@ -2688,10 +2688,10 @@ class OmicsClient:
 
     def start_reference_import_job(
         self,
+        *,
         reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         role_arn: "capo_omics.types.role_arn.RoleArn",
         sources: "capo_omics.types.start_reference_import_job_source_list.StartReferenceImportJobSourceList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
     ) -> "capo_omics.types.start_reference_import_job_response.StartReferenceImportJobResponse":
@@ -2749,9 +2749,9 @@ class OmicsClient:
 
     def get_reference_metadata(
         self,
+        *,
         id: "capo_omics.types.reference_id.ReferenceId",
         reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> (
         "capo_omics.types.get_reference_metadata_response.GetReferenceMetadataResponse"
@@ -2804,9 +2804,9 @@ class OmicsClient:
 
     def delete_reference(
         self,
+        *,
         id: "capo_omics.types.reference_id.ReferenceId",
         reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.delete_reference_response.DeleteReferenceResponse":
         """<p>Deletes a reference genome and returns a response with no body if the operation is successful. The read set associated with the reference genome must first be deleted before deleting the reference genome. After the reference genome is deleted, you can delete the reference store using the <code>DeleteReferenceStore</code> API operation.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/deleting-reference-and-sequence-stores.html">Deleting HealthOmics reference and sequence stores</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -2858,8 +2858,8 @@ class OmicsClient:
 
     def list_references(
         self,
-        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         *,
+        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -2920,8 +2920,8 @@ class OmicsClient:
 
     def iter_list_references(
         self,
-        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         *,
+        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -2930,8 +2930,8 @@ class OmicsClient:
         _token = next_token
         while True:
             _response = self.list_references(
-                reference_store_id=reference_store_id,
                 config_overrides=config_overrides,
+                reference_store_id=reference_store_id,
                 max_results=max_results,
                 next_token=_token,
                 filter=filter,
@@ -2947,10 +2947,10 @@ class OmicsClient:
     @contextmanager
     def get_reference(
         self,
+        *,
         id: "capo_omics.types.reference_id.ReferenceId",
         reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         part_number: int,
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         range: Optional["capo_omics.types.range.Range"] = None,
         file: Optional["capo_omics.types.reference_file.ReferenceFile"] = None,
@@ -3022,9 +3022,9 @@ class OmicsClient:
 
     def start_run_batch(
         self,
+        *,
         default_run_setting: "capo_omics.types.default_run_setting.DefaultRunSetting",
         batch_run_settings: "capo_omics.types.batch_run_settings.BatchRunSettings",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         batch_name: Optional["capo_omics.types.batch_name.BatchName"] = None,
         request_id: Optional["capo_omics.types.batch_request_id.BatchRequestId"] = None,
@@ -3088,8 +3088,8 @@ class OmicsClient:
 
     def get_batch(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_batch_response.GetBatchResponse":
         """<p>Retrieves details and current status for a specific run batch, including submission progress and run execution counts.</p>
@@ -3134,8 +3134,8 @@ class OmicsClient:
 
     def delete_batch(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a run batch resource and its associated metadata. This operation does not delete the individual workflow runs. To delete the runs, call <code>DeleteRunBatch</code> before calling <code>DeleteBatch</code>.</p> <p> <code>DeleteBatch</code> requires the batch to be in a terminal state: <code>PROCESSED</code>, <code>FAILED</code>, <code>CANCELLED</code>, <code>RUNS_DELETE_FAILED</code>, or <code>RUNS_DELETED</code>. After <code>DeleteBatch</code> completes, the batch metadata is no longer accessible. You cannot call <code>GetBatch</code>, <code>ListRunsInBatch</code>, <code>DeleteRunBatch</code>, or <code>CancelRunBatch</code> on a deleted batch.</p>
@@ -3275,8 +3275,8 @@ class OmicsClient:
 
     def cancel_run_batch(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.cancel_run_batch_response.CancelRunBatchResponse":
         """<p>Cancels all runs within a specified batch. This operation prevents not-yet-submitted runs from starting and submits <code>CancelRun</code> requests for runs that have already started.</p> <p>Cancel is only allowed on batches in <code>PENDING</code>, <code>SUBMITTING</code>, or <code>INPROGRESS</code> state. Cancel operations are non-atomic and may be partially successful. Use <code>GetBatch</code> to review <code>successfulCancelSubmissionCount</code> and <code>failedCancelSubmissionCount</code> in the <code>submissionSummary</code>. Only one cancel or delete operation per batch is allowed at a time.</p>
@@ -3327,8 +3327,8 @@ class OmicsClient:
 
     def delete_run_batch(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.delete_run_batch_response.DeleteRunBatchResponse":
         """<p>Deletes the individual workflow runs within a batch. This operation is separate from <code>DeleteBatch</code>, which removes the batch metadata.</p> <p>Delete is only allowed on batches in <code>PROCESSED</code> or <code>CANCELLED</code> state. Delete operations are non-atomic and may be partially successful. Use <code>GetBatch</code> to review <code>successfulDeleteSubmissionCount</code> and <code>failedDeleteSubmissionCount</code> in the <code>submissionSummary</code>. Only one cancel or delete operation per batch is allowed at a time.</p>
@@ -3379,8 +3379,8 @@ class OmicsClient:
 
     def list_runs_in_batch(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_items: Optional[int] = None,
         starting_token: Optional["capo_omics.types.list_token.ListToken"] = None,
@@ -3453,8 +3453,8 @@ class OmicsClient:
 
     def iter_list_runs_in_batch(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_items: Optional[int] = None,
         starting_token: Optional["capo_omics.types.list_token.ListToken"] = None,
@@ -3467,8 +3467,8 @@ class OmicsClient:
         _token = starting_token
         while True:
             _response = self.list_runs_in_batch(
-                batch_id=batch_id,
                 config_overrides=config_overrides,
+                batch_id=batch_id,
                 max_items=max_items,
                 starting_token=_token,
                 submission_status=submission_status,
@@ -3485,8 +3485,8 @@ class OmicsClient:
 
     def create_run_cache(
         self,
-        cache_s3_location: "capo_omics.types.s3_uri_for_bucket_or_object.S3UriForBucketOrObject",
         *,
+        cache_s3_location: "capo_omics.types.s3_uri_for_bucket_or_object.S3UriForBucketOrObject",
         config_overrides: Optional[OmicsClientConfig] = None,
         cache_behavior: Optional[
             "capo_omics.types.cache_behavior.CacheBehavior"
@@ -3568,8 +3568,8 @@ class OmicsClient:
 
     def get_run_cache(
         self,
-        id: "capo_omics.types.run_cache_id.RunCacheId",
         *,
+        id: "capo_omics.types.run_cache_id.RunCacheId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_run_cache_response.GetRunCacheResponse":
         """<p>Retrieves detailed information about the specified run cache using its ID.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-call-caching.html">Call caching for Amazon Web Services HealthOmics runs</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -3618,8 +3618,8 @@ class OmicsClient:
 
     def update_run_cache(
         self,
-        id: "capo_omics.types.run_cache_id.RunCacheId",
         *,
+        id: "capo_omics.types.run_cache_id.RunCacheId",
         config_overrides: Optional[OmicsClientConfig] = None,
         cache_behavior: Optional[
             "capo_omics.types.cache_behavior.CacheBehavior"
@@ -3684,8 +3684,8 @@ class OmicsClient:
 
     def delete_run_cache(
         self,
-        id: "capo_omics.types.run_cache_id.RunCacheId",
         *,
+        id: "capo_omics.types.run_cache_id.RunCacheId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a run cache and returns a response with no body if the operation is successful. This action removes the cache metadata stored in the service account, but does not delete the data in Amazon S3. You can access the cache data in Amazon S3, for inspection or to troubleshoot issues. You can remove old cache data using standard S3 <code>Delete</code> operations. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflow-cache-delete.html">Deleting a run cache</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -3890,8 +3890,8 @@ class OmicsClient:
 
     def get_run_group(
         self,
-        id: "capo_omics.types.run_group_id.RunGroupId",
         *,
+        id: "capo_omics.types.run_group_id.RunGroupId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_run_group_response.GetRunGroupResponse":
         """<p>Gets information about a run group and returns its metadata.</p>
@@ -3940,8 +3940,8 @@ class OmicsClient:
 
     def update_run_group(
         self,
-        id: "capo_omics.types.run_group_id.RunGroupId",
         *,
+        id: "capo_omics.types.run_group_id.RunGroupId",
         config_overrides: Optional[OmicsClientConfig] = None,
         name: Optional["capo_omics.types.run_group_name.RunGroupName"] = None,
         max_cpus: Optional[int] = None,
@@ -4010,8 +4010,8 @@ class OmicsClient:
 
     def delete_run_group(
         self,
-        id: "capo_omics.types.run_group_id.RunGroupId",
         *,
+        id: "capo_omics.types.run_group_id.RunGroupId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a run group and returns a response with no body if the operation is successful.</p> <p>To verify that the run group is deleted:</p> <ul> <li> <p>Use <code>ListRunGroups</code> to confirm the workflow no longer appears in the list.</p> </li> <li> <p>Use <code>GetRunGroup</code> to verify the workflow cannot be found.</p> </li> </ul>
@@ -4148,9 +4148,9 @@ class OmicsClient:
 
     def start_run(
         self,
+        *,
         role_arn: "capo_omics.types.run_role_arn.RunRoleArn",
         output_uri: "capo_omics.types.run_output_uri.RunOutputUri",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         workflow_id: Optional["capo_omics.types.workflow_id.WorkflowId"] = None,
         workflow_type: Optional["capo_omics.types.workflow_type.WorkflowType"] = None,
@@ -4320,8 +4320,8 @@ class OmicsClient:
 
     def get_run(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         config_overrides: Optional[OmicsClientConfig] = None,
         export: Optional["capo_omics.types.run_export_list.RunExportList"] = None,
     ) -> "capo_omics.types.get_run_response.GetRunResponse":
@@ -4377,8 +4377,8 @@ class OmicsClient:
 
     def wait_until_run_running(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -4388,10 +4388,10 @@ class OmicsClient:
         """Wait until a run is running.
 
         Args:
-            id (str): <p>The run's ID.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The run's ID.</p>
             export (list[str], optional): <p>The run's export format.</p>
         """
         start = time.monotonic()
@@ -4401,7 +4401,7 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_run(  # noqa: F841
-                    id=id, config_overrides=config_overrides, export=export
+                    config_overrides=config_overrides, id=id, export=export
                 )
             except ServiceError as e:
                 op_error = e
@@ -4445,8 +4445,8 @@ class OmicsClient:
 
     def wait_until_run_completed(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -4456,10 +4456,10 @@ class OmicsClient:
         """Wait until a run is completed.
 
         Args:
-            id (str): <p>The run's ID.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The run's ID.</p>
             export (list[str], optional): <p>The run's export format.</p>
         """
         start = time.monotonic()
@@ -4469,7 +4469,7 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_run(  # noqa: F841
-                    id=id, config_overrides=config_overrides, export=export
+                    config_overrides=config_overrides, id=id, export=export
                 )
             except ServiceError as e:
                 op_error = e
@@ -4514,8 +4514,8 @@ class OmicsClient:
 
     def delete_run(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a run and returns a response with no body if the operation is successful. You can only delete a run that has reached a <code>COMPLETED</code>, <code>FAILED</code>, or <code>CANCELLED</code> stage. A completed run has delivered an output, or was cancelled and resulted in no output. When you delete a run, only the metadata associated with the run is deleted. The run outputs remain in Amazon S3 and logs remain in CloudWatch.</p> <p>To verify that the workflow is deleted:</p> <ul> <li> <p>Use <code>ListRuns</code> to confirm the workflow no longer appears in the list.</p> </li> <li> <p>Use <code>GetRun</code> to verify the workflow cannot be found.</p> </li> </ul>
@@ -4658,8 +4658,8 @@ class OmicsClient:
 
     def cancel_run(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Cancels a run using its ID and returns a response with no body if the operation is successful. To confirm that the run has been cancelled, use the <code>ListRuns</code> API operation to check that it is no longer listed.</p>
@@ -4704,9 +4704,9 @@ class OmicsClient:
 
     def get_run_task(
         self,
+        *,
         id: "capo_omics.types.run_id.RunId",
         task_id: "capo_omics.types.task_id.TaskId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_run_task_response.GetRunTaskResponse":
         """<p>Gets detailed information about a run task using its ID.</p>
@@ -4759,9 +4759,9 @@ class OmicsClient:
 
     def wait_until_task_running(
         self,
+        *,
         id: "capo_omics.types.run_id.RunId",
         task_id: "capo_omics.types.task_id.TaskId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -4770,11 +4770,11 @@ class OmicsClient:
         """Wait until a task is running.
 
         Args:
-            id (str): <p>The workflow run ID.</p>
-            task_id (str): <p>The task's ID.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The workflow run ID.</p>
+            task_id (str): <p>The task's ID.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -4783,7 +4783,7 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_run_task(  # noqa: F841
-                    id=id, task_id=task_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, id=id, task_id=task_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -4827,9 +4827,9 @@ class OmicsClient:
 
     def wait_until_task_completed(
         self,
+        *,
         id: "capo_omics.types.run_id.RunId",
         task_id: "capo_omics.types.task_id.TaskId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -4838,11 +4838,11 @@ class OmicsClient:
         """Wait until a task is completed.
 
         Args:
-            id (str): <p>The workflow run ID.</p>
-            task_id (str): <p>The task's ID.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The workflow run ID.</p>
+            task_id (str): <p>The task's ID.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -4851,7 +4851,7 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_run_task(  # noqa: F841
-                    id=id, task_id=task_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, id=id, task_id=task_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -4897,8 +4897,8 @@ class OmicsClient:
 
     def list_run_tasks(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         config_overrides: Optional[OmicsClientConfig] = None,
         status: Optional["capo_omics.types.task_status.TaskStatus"] = None,
         starting_token: Optional[
@@ -4961,8 +4961,8 @@ class OmicsClient:
 
     def iter_list_run_tasks(
         self,
-        id: "capo_omics.types.run_id.RunId",
         *,
+        id: "capo_omics.types.run_id.RunId",
         config_overrides: Optional[OmicsClientConfig] = None,
         status: Optional["capo_omics.types.task_status.TaskStatus"] = None,
         starting_token: Optional[
@@ -4973,8 +4973,8 @@ class OmicsClient:
         _token = starting_token
         while True:
             _response = self.list_run_tasks(
-                id=id,
                 config_overrides=config_overrides,
+                id=id,
                 status=status,
                 starting_token=_token,
                 max_results=max_results,
@@ -4989,8 +4989,8 @@ class OmicsClient:
 
     def create_sequence_store(
         self,
-        name: "capo_omics.types.sequence_store_name.SequenceStoreName",
         *,
+        name: "capo_omics.types.sequence_store_name.SequenceStoreName",
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.sequence_store_description.SequenceStoreDescription"
@@ -5082,8 +5082,8 @@ class OmicsClient:
 
     def get_sequence_store(
         self,
-        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_sequence_store_response.GetSequenceStoreResponse":
         """<p>Retrieves metadata for a sequence store using its ID and returns it in JSON format.</p>
@@ -5132,8 +5132,8 @@ class OmicsClient:
 
     def update_sequence_store(
         self,
-        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         name: Optional["capo_omics.types.sequence_store_name.SequenceStoreName"] = None,
         description: Optional[
@@ -5216,8 +5216,8 @@ class OmicsClient:
 
     def delete_sequence_store(
         self,
-        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.delete_sequence_store_response.DeleteSequenceStoreResponse":
         """<p>Deletes a sequence store and returns a response with no body if the operation is successful. You can only delete a sequence store when it does not contain any read sets.</p> <p>Use the <code>BatchDeleteReadSet</code> API operation to ensure that all read sets in the sequence store are deleted. When a sequence store is deleted, all tags associated with the store are also deleted.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/deleting-reference-and-sequence-stores.html">Deleting HealthOmics reference and sequence stores</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -5352,9 +5352,9 @@ class OmicsClient:
 
     def abort_multipart_read_set_upload(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.abort_multipart_read_set_upload_response.AbortMultipartReadSetUploadResponse":
         """<p>Stops a multipart read set upload into a sequence store and returns a response with no body if the operation is successful. To confirm that a multipart read set upload has been stopped, use the <code>ListMultipartReadSetUploads</code> API operation to view all active multipart read set uploads.</p>
@@ -5407,10 +5407,10 @@ class OmicsClient:
 
     def complete_multipart_read_set_upload(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
         parts: "capo_omics.types.complete_read_set_upload_part_list.CompleteReadSetUploadPartList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.complete_multipart_read_set_upload_response.CompleteMultipartReadSetUploadResponse":
         """<p>Completes a multipart read set upload into a sequence store after you have initiated the upload process with <code>CreateMultipartReadSetUpload</code> and uploaded all read set parts using <code>UploadReadSetPart</code>. You must specify the parts you uploaded using the parts parameter. If the operation is successful, it returns the read set ID(s) of the uploaded read set(s).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/synchronous-uploads.html">Direct upload to a sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -5465,12 +5465,12 @@ class OmicsClient:
 
     def create_multipart_read_set_upload(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         source_file_type: "capo_omics.types.file_type.FileType",
         subject_id: "capo_omics.types.subject_id.SubjectId",
         sample_id: "capo_omics.types.sample_id.SampleId",
         name: "capo_omics.types.read_set_name.ReadSetName",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
         generated_from: Optional[
@@ -5553,9 +5553,9 @@ class OmicsClient:
 
     def get_read_set_activation_job(
         self,
+        *,
         id: "capo_omics.types.activation_job_id.ActivationJobId",
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_read_set_activation_job_response.GetReadSetActivationJobResponse":
         """<p>Returns detailed information about the status of a read set activation job in JSON format.</p>
@@ -5606,9 +5606,9 @@ class OmicsClient:
 
     def wait_until_read_set_activation_job_completed(
         self,
+        *,
         id: "capo_omics.types.activation_job_id.ActivationJobId",
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -5617,11 +5617,11 @@ class OmicsClient:
         """Wait until a job is completed.
 
         Args:
-            id (str): <p>The job's ID.</p>
-            sequence_store_id (str): <p>The job's sequence store ID.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The job's ID.</p>
+            sequence_store_id (str): <p>The job's sequence store ID.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5630,9 +5630,9 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_read_set_activation_job(  # noqa: F841
+                    config_overrides=config_overrides,
                     id=id,
                     sequence_store_id=sequence_store_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5692,9 +5692,9 @@ class OmicsClient:
 
     def get_read_set_export_job(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         id: "capo_omics.types.export_job_id.ExportJobId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> (
         "capo_omics.types.get_read_set_export_job_response.GetReadSetExportJobResponse"
@@ -5747,9 +5747,9 @@ class OmicsClient:
 
     def wait_until_read_set_export_job_completed(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         id: "capo_omics.types.export_job_id.ExportJobId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -5760,11 +5760,11 @@ class OmicsClient:
         """Wait until a job is completed.
 
         Args:
-            sequence_store_id (str): <p>The job's sequence store ID.</p>
-            id (str): <p>The job's ID.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            sequence_store_id (str): <p>The job's sequence store ID.</p>
+            id (str): <p>The job's ID.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5773,9 +5773,9 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_read_set_export_job(  # noqa: F841
+                    config_overrides=config_overrides,
                     sequence_store_id=sequence_store_id,
                     id=id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5833,9 +5833,9 @@ class OmicsClient:
 
     def get_read_set_import_job(
         self,
+        *,
         id: "capo_omics.types.import_job_id.ImportJobId",
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> (
         "capo_omics.types.get_read_set_import_job_response.GetReadSetImportJobResponse"
@@ -5888,9 +5888,9 @@ class OmicsClient:
 
     def wait_until_read_set_import_job_completed(
         self,
+        *,
         id: "capo_omics.types.import_job_id.ImportJobId",
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -5901,11 +5901,11 @@ class OmicsClient:
         """Wait until a job is completed.
 
         Args:
-            id (str): <p>The job's ID.</p>
-            sequence_store_id (str): <p>The job's sequence store ID.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The job's ID.</p>
+            sequence_store_id (str): <p>The job's sequence store ID.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5914,9 +5914,9 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_read_set_import_job(  # noqa: F841
+                    config_overrides=config_overrides,
                     id=id,
                     sequence_store_id=sequence_store_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5974,8 +5974,8 @@ class OmicsClient:
 
     def list_multipart_read_set_uploads(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -6034,8 +6034,8 @@ class OmicsClient:
 
     def iter_list_multipart_read_set_uploads(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -6043,8 +6043,8 @@ class OmicsClient:
         _token = next_token
         while True:
             _response = self.list_multipart_read_set_uploads(
-                sequence_store_id=sequence_store_id,
                 config_overrides=config_overrides,
+                sequence_store_id=sequence_store_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -6058,8 +6058,8 @@ class OmicsClient:
 
     def list_read_set_activation_jobs(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -6122,8 +6122,8 @@ class OmicsClient:
 
     def iter_list_read_set_activation_jobs(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -6134,8 +6134,8 @@ class OmicsClient:
         _token = next_token
         while True:
             _response = self.list_read_set_activation_jobs(
-                sequence_store_id=sequence_store_id,
                 config_overrides=config_overrides,
+                sequence_store_id=sequence_store_id,
                 max_results=max_results,
                 next_token=_token,
                 filter=filter,
@@ -6150,8 +6150,8 @@ class OmicsClient:
 
     def list_read_set_export_jobs(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -6214,8 +6214,8 @@ class OmicsClient:
 
     def iter_list_read_set_export_jobs(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -6226,8 +6226,8 @@ class OmicsClient:
         _token = next_token
         while True:
             _response = self.list_read_set_export_jobs(
-                sequence_store_id=sequence_store_id,
                 config_overrides=config_overrides,
+                sequence_store_id=sequence_store_id,
                 max_results=max_results,
                 next_token=_token,
                 filter=filter,
@@ -6242,8 +6242,8 @@ class OmicsClient:
 
     def list_read_set_import_jobs(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -6306,8 +6306,8 @@ class OmicsClient:
 
     def iter_list_read_set_import_jobs(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -6318,10 +6318,10 @@ class OmicsClient:
         _token = next_token
         while True:
             _response = self.list_read_set_import_jobs(
-                sequence_store_id=sequence_store_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                sequence_store_id=sequence_store_id,
                 filter=filter,
             )
             _page = _resolve_path(_response, ("import_jobs",))
@@ -6334,10 +6334,10 @@ class OmicsClient:
 
     def list_read_set_upload_parts(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
         part_source: "capo_omics.types.read_set_part_source.ReadSetPartSource",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -6406,10 +6406,10 @@ class OmicsClient:
 
     def iter_list_read_set_upload_parts(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
         part_source: "capo_omics.types.read_set_part_source.ReadSetPartSource",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -6420,10 +6420,10 @@ class OmicsClient:
         _token = next_token
         while True:
             _response = self.list_read_set_upload_parts(
+                config_overrides=config_overrides,
                 sequence_store_id=sequence_store_id,
                 upload_id=upload_id,
                 part_source=part_source,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 filter=filter,
@@ -6438,9 +6438,9 @@ class OmicsClient:
 
     def start_read_set_activation_job(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         sources: "capo_omics.types.start_read_set_activation_job_source_list.StartReadSetActivationJobSourceList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
     ) -> "capo_omics.types.start_read_set_activation_job_response.StartReadSetActivationJobResponse":
@@ -6496,11 +6496,11 @@ class OmicsClient:
 
     def start_read_set_export_job(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         destination: "capo_omics.types.s3_destination.S3Destination",
         role_arn: "capo_omics.types.role_arn.RoleArn",
         sources: "capo_omics.types.export_read_set_list.ExportReadSetList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
     ) -> "capo_omics.types.start_read_set_export_job_response.StartReadSetExportJobResponse":
@@ -6560,10 +6560,10 @@ class OmicsClient:
 
     def start_read_set_import_job(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         role_arn: "capo_omics.types.role_arn.RoleArn",
         sources: "capo_omics.types.start_read_set_import_job_source_list.StartReadSetImportJobSourceList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
     ) -> "capo_omics.types.start_read_set_import_job_response.StartReadSetImportJobResponse":
@@ -6621,12 +6621,12 @@ class OmicsClient:
 
     def upload_read_set_part(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
         part_source: "capo_omics.types.read_set_part_source.ReadSetPartSource",
         part_number: int,
         payload: Body[Iterator[bytes]] | Iterator[bytes] | bytes,
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.upload_read_set_part_response.UploadReadSetPartResponse":
         """<p>Uploads a specific part of a read set into a sequence store. When you a upload a read set part with a part number that already exists, the new part replaces the existing one. This operation returns a JSON formatted response containing a string identifier that is used to confirm that parts are being added to the intended upload.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/synchronous-uploads.html">Direct upload to a sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -6696,9 +6696,9 @@ class OmicsClient:
 
     def get_read_set_metadata(
         self,
+        *,
         id: "capo_omics.types.read_set_id.ReadSetId",
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_read_set_metadata_response.GetReadSetMetadataResponse":
         """<p>Retrieves the metadata for a read set from a sequence store in JSON format. This operation does not return tags. To retrieve the list of tags for a read set, use the <code>ListTagsForResource</code> API operation.</p>
@@ -6749,8 +6749,8 @@ class OmicsClient:
 
     def list_read_sets(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -6811,8 +6811,8 @@ class OmicsClient:
 
     def iter_list_read_sets(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -6821,8 +6821,8 @@ class OmicsClient:
         _token = next_token
         while True:
             _response = self.list_read_sets(
-                sequence_store_id=sequence_store_id,
                 config_overrides=config_overrides,
+                sequence_store_id=sequence_store_id,
                 max_results=max_results,
                 next_token=_token,
                 filter=filter,
@@ -6838,10 +6838,10 @@ class OmicsClient:
     @contextmanager
     def get_read_set(
         self,
+        *,
         id: "capo_omics.types.read_set_id.ReadSetId",
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         part_number: int,
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         file: Optional["capo_omics.types.read_set_file.ReadSetFile"] = None,
     ) -> "Generator[capo_omics.types.get_read_set_response.GetReadSetResponse]":
@@ -6910,9 +6910,9 @@ class OmicsClient:
 
     def batch_delete_read_set(
         self,
+        *,
         ids: "capo_omics.types.read_set_id_list.ReadSetIdList",
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.batch_delete_read_set_response.BatchDeleteReadSetResponse":
         """<p>Deletes one or more read sets. If the operation is successful, it returns a response with no body. If there is an error with deleting one of the read sets, the operation returns an error list. If the operation successfully deletes only a subset of files, it will return an error list for the remaining files that fail to be deleted. There is a limit of 100 read sets that can be deleted in each <code>BatchDeleteReadSet</code> API call.</p>
@@ -6963,9 +6963,9 @@ class OmicsClient:
 
     def create_share(
         self,
+        *,
         resource_arn: str,
         principal_subscriber: str,
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         share_name: Optional["capo_omics.types.share_name.ShareName"] = None,
     ) -> "capo_omics.types.create_share_response.CreateShareResponse":
@@ -7020,7 +7020,7 @@ class OmicsClient:
         return response.output
 
     def get_share(
-        self, share_id: str, *, config_overrides: Optional[OmicsClientConfig] = None
+        self, *, share_id: str, config_overrides: Optional[OmicsClientConfig] = None
     ) -> "capo_omics.types.get_share_response.GetShareResponse":
         """<p>Retrieves the metadata for the specified resource share.</p>
 
@@ -7064,7 +7064,7 @@ class OmicsClient:
         return response.output
 
     def accept_share(
-        self, share_id: str, *, config_overrides: Optional[OmicsClientConfig] = None
+        self, *, share_id: str, config_overrides: Optional[OmicsClientConfig] = None
     ) -> "capo_omics.types.accept_share_response.AcceptShareResponse":
         """<p>Accept a resource share request.</p>
 
@@ -7112,7 +7112,7 @@ class OmicsClient:
         return response.output
 
     def delete_share(
-        self, share_id: str, *, config_overrides: Optional[OmicsClientConfig] = None
+        self, *, share_id: str, config_overrides: Optional[OmicsClientConfig] = None
     ) -> "capo_omics.types.delete_share_response.DeleteShareResponse":
         """<p>Deletes a resource share. If you are the resource owner, the subscriber will no longer have access to the shared resource. If you are the subscriber, this operation deletes your access to the share.</p>
 
@@ -7161,8 +7161,8 @@ class OmicsClient:
 
     def list_shares(
         self,
-        resource_owner: "capo_omics.types.resource_owner.ResourceOwner",
         *,
+        resource_owner: "capo_omics.types.resource_owner.ResourceOwner",
         config_overrides: Optional[OmicsClientConfig] = None,
         filter: Optional["capo_omics.types.filter.Filter"] = None,
         next_token: Optional[str] = None,
@@ -7224,8 +7224,8 @@ class OmicsClient:
 
     def iter_list_shares(
         self,
-        resource_owner: "capo_omics.types.resource_owner.ResourceOwner",
         *,
+        resource_owner: "capo_omics.types.resource_owner.ResourceOwner",
         config_overrides: Optional[OmicsClientConfig] = None,
         filter: Optional["capo_omics.types.filter.Filter"] = None,
         next_token: Optional[str] = None,
@@ -7234,8 +7234,8 @@ class OmicsClient:
         _token = next_token
         while True:
             _response = self.list_shares(
-                resource_owner=resource_owner,
                 config_overrides=config_overrides,
+                resource_owner=resource_owner,
                 filter=filter,
                 next_token=_token,
                 max_results=max_results,
@@ -7250,8 +7250,8 @@ class OmicsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_omics.types.tag_arn.TagArn",
         *,
+        resource_arn: "capo_omics.types.tag_arn.TagArn",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves a list of tags for a resource.</p>
@@ -7302,9 +7302,9 @@ class OmicsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_omics.types.tag_arn.TagArn",
         tags: "capo_omics.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.tag_resource_response.TagResourceResponse":
         """<p>Tags a resource.</p>
@@ -7357,9 +7357,9 @@ class OmicsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_omics.types.tag_arn.TagArn",
         tag_keys: "capo_omics.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a resource.</p>
@@ -7412,10 +7412,10 @@ class OmicsClient:
 
     def start_variant_import_job(
         self,
+        *,
         destination_name: "capo_omics.types.store_name.StoreName",
         role_arn: "capo_omics.types.arn.Arn",
         items: "capo_omics.types.variant_import_item_sources.VariantImportItemSources",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         run_left_normalization: Optional[
             "capo_omics.types.run_left_normalization.RunLeftNormalization"
@@ -7480,8 +7480,8 @@ class OmicsClient:
 
     def get_variant_import_job(
         self,
-        job_id: "capo_omics.types.resource_id.ResourceId",
         *,
+        job_id: "capo_omics.types.resource_id.ResourceId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_variant_import_response.GetVariantImportResponse":
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Gets information about a variant import job.</p>
@@ -7529,8 +7529,8 @@ class OmicsClient:
 
     def wait_until_variant_import_job_created(
         self,
-        job_id: "capo_omics.types.resource_id.ResourceId",
         *,
+        job_id: "capo_omics.types.resource_id.ResourceId",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -7539,10 +7539,10 @@ class OmicsClient:
         """Wait until variant import is completed
 
         Args:
-            job_id (str): <p>The job's ID.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            job_id (str): <p>The job's ID.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -7551,7 +7551,7 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_variant_import_job(  # noqa: F841
-                    job_id=job_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, job_id=job_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -7593,8 +7593,8 @@ class OmicsClient:
 
     def cancel_variant_import_job(
         self,
-        job_id: "capo_omics.types.resource_id.ResourceId",
         *,
+        job_id: "capo_omics.types.resource_id.ResourceId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.cancel_variant_import_response.CancelVariantImportResponse":
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Cancels a variant import job.</p>
@@ -7733,8 +7733,8 @@ class OmicsClient:
 
     def create_variant_store(
         self,
-        reference: "capo_omics.types.reference_item.ReferenceItem",
         *,
+        reference: "capo_omics.types.reference_item.ReferenceItem",
         config_overrides: Optional[OmicsClientConfig] = None,
         name: Optional["capo_omics.types.store_name.StoreName"] = None,
         description: Optional["capo_omics.types.description.Description"] = None,
@@ -7799,7 +7799,7 @@ class OmicsClient:
         return response.output
 
     def get_variant_store(
-        self, name: str, *, config_overrides: Optional[OmicsClientConfig] = None
+        self, *, name: str, config_overrides: Optional[OmicsClientConfig] = None
     ) -> "capo_omics.types.get_variant_store_response.GetVariantStoreResponse":
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Gets information about a variant store.</p>
 
@@ -7846,8 +7846,8 @@ class OmicsClient:
 
     def wait_until_variant_store_created(
         self,
-        name: str,
         *,
+        name: str,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -7856,10 +7856,10 @@ class OmicsClient:
         """Wait until a variant store is created
 
         Args:
-            name (str): <p>The store's name.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The store's name.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -7868,7 +7868,7 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_variant_store(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -7906,8 +7906,8 @@ class OmicsClient:
 
     def wait_until_variant_store_deleted(
         self,
-        name: str,
         *,
+        name: str,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 600,
@@ -7916,10 +7916,10 @@ class OmicsClient:
         """Wait until a variant store is deleted.
 
         Args:
-            name (str): <p>The store's name.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The store's name.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -7928,7 +7928,7 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_variant_store(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -7957,8 +7957,8 @@ class OmicsClient:
 
     def update_variant_store(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional["capo_omics.types.description.Description"] = None,
     ) -> "capo_omics.types.update_variant_store_response.UpdateVariantStoreResponse":
@@ -8010,8 +8010,8 @@ class OmicsClient:
 
     def delete_variant_store(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[OmicsClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_omics.types.delete_variant_store_response.DeleteVariantStoreResponse":
@@ -8303,8 +8303,8 @@ class OmicsClient:
 
     def get_workflow(
         self,
-        id: "capo_omics.types.workflow_id.WorkflowId",
         *,
+        id: "capo_omics.types.workflow_id.WorkflowId",
         config_overrides: Optional[OmicsClientConfig] = None,
         type: Optional["capo_omics.types.workflow_type.WorkflowType"] = None,
         export: Optional[
@@ -8369,8 +8369,8 @@ class OmicsClient:
 
     def wait_until_workflow_active(
         self,
-        id: "capo_omics.types.workflow_id.WorkflowId",
         *,
+        id: "capo_omics.types.workflow_id.WorkflowId",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 30,
@@ -8386,10 +8386,10 @@ class OmicsClient:
         """Wait until a workflow is active.
 
         Args:
-            id (str): <p>The workflow's ID.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The workflow's ID.</p>
             type (str, optional): <p>The workflow's type.</p>
             export (list[str], optional): <p>The export format for the workflow.</p>
             workflow_owner_id (str, optional): <p>The ID of the workflow owner.</p>
@@ -8401,8 +8401,8 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_workflow(  # noqa: F841
-                    id=id,
                     config_overrides=config_overrides,
+                    id=id,
                     type=type,
                     export=export,
                     workflow_owner_id=workflow_owner_id,
@@ -8443,8 +8443,8 @@ class OmicsClient:
 
     def update_workflow(
         self,
-        id: "capo_omics.types.workflow_id.WorkflowId",
         *,
+        id: "capo_omics.types.workflow_id.WorkflowId",
         config_overrides: Optional[OmicsClientConfig] = None,
         name: Optional["capo_omics.types.workflow_name.WorkflowName"] = None,
         description: Optional[
@@ -8517,8 +8517,8 @@ class OmicsClient:
 
     def delete_workflow(
         self,
-        id: "capo_omics.types.workflow_id.WorkflowId",
         *,
+        id: "capo_omics.types.workflow_id.WorkflowId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a workflow by specifying its ID. This operation returns a response with no body if the deletion is successful.</p> <p>To verify that the workflow is deleted:</p> <ul> <li> <p>Use <code>ListWorkflows</code> to confirm the workflow no longer appears in the list.</p> </li> <li> <p>Use <code>GetWorkflow</code> to verify the workflow cannot be found.</p> </li> </ul>
@@ -8661,9 +8661,9 @@ class OmicsClient:
 
     def create_workflow_version(
         self,
+        *,
         workflow_id: "capo_omics.types.workflow_id.WorkflowId",
         version_name: "capo_omics.types.workflow_version_name.WorkflowVersionName",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         definition_zip: Optional[bytes] = None,
         definition_uri: Optional[
@@ -8811,9 +8811,9 @@ class OmicsClient:
 
     def get_workflow_version(
         self,
+        *,
         workflow_id: "capo_omics.types.workflow_id.WorkflowId",
         version_name: "capo_omics.types.workflow_version_name.WorkflowVersionName",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         type: Optional["capo_omics.types.workflow_type.WorkflowType"] = None,
         export: Optional[
@@ -8882,9 +8882,9 @@ class OmicsClient:
 
     def wait_until_workflow_version_active(
         self,
+        *,
         workflow_id: "capo_omics.types.workflow_id.WorkflowId",
         version_name: "capo_omics.types.workflow_version_name.WorkflowVersionName",
-        *,
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 30,
@@ -8900,11 +8900,11 @@ class OmicsClient:
         """Wait until a workflow version is active.
 
         Args:
-            workflow_id (str): <p>The workflow's ID. The <code>workflowId</code> is not the UUID.</p>
-            version_name (str): <p>The workflow version name.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            workflow_id (str): <p>The workflow's ID. The <code>workflowId</code> is not the UUID.</p>
+            version_name (str): <p>The workflow version name.</p>
             type (str, optional): <p>The workflow's type. </p>
             export (list[str], optional): <p>The export format for the workflow.</p>
             workflow_owner_id (str, optional): <p>The 12-digit account ID of the workflow owner. The workflow owner ID can be retrieved using the <code>GetShare</code> API operation. If you are the workflow owner, you do not need to include this ID.</p>
@@ -8916,9 +8916,9 @@ class OmicsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_workflow_version(  # noqa: F841
+                    config_overrides=config_overrides,
                     workflow_id=workflow_id,
                     version_name=version_name,
-                    config_overrides=config_overrides,
                     type=type,
                     export=export,
                     workflow_owner_id=workflow_owner_id,
@@ -8959,9 +8959,9 @@ class OmicsClient:
 
     def update_workflow_version(
         self,
+        *,
         workflow_id: "capo_omics.types.workflow_id.WorkflowId",
         version_name: "capo_omics.types.workflow_version_name.WorkflowVersionName",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.workflow_version_description.WorkflowVersionDescription"
@@ -9032,9 +9032,9 @@ class OmicsClient:
 
     def delete_workflow_version(
         self,
+        *,
         workflow_id: "capo_omics.types.workflow_id.WorkflowId",
         version_name: "capo_omics.types.workflow_version_name.WorkflowVersionName",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a workflow version. Deleting a workflow version doesn't affect any ongoing runs that are using the workflow version.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflow-versions.html">Workflow versioning in Amazon Web Services HealthOmics</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -9085,8 +9085,8 @@ class OmicsClient:
 
     def list_workflow_versions(
         self,
-        workflow_id: "capo_omics.types.workflow_id.WorkflowId",
         *,
+        workflow_id: "capo_omics.types.workflow_id.WorkflowId",
         config_overrides: Optional[OmicsClientConfig] = None,
         type: Optional["capo_omics.types.workflow_type.WorkflowType"] = None,
         workflow_owner_id: Optional[
@@ -9159,8 +9159,8 @@ class OmicsClient:
 
     def iter_list_workflow_versions(
         self,
-        workflow_id: "capo_omics.types.workflow_id.WorkflowId",
         *,
+        workflow_id: "capo_omics.types.workflow_id.WorkflowId",
         config_overrides: Optional[OmicsClientConfig] = None,
         type: Optional["capo_omics.types.workflow_type.WorkflowType"] = None,
         workflow_owner_id: Optional[
@@ -9176,8 +9176,8 @@ class OmicsClient:
         _token = starting_token
         while True:
             _response = self.list_workflow_versions(
-                workflow_id=workflow_id,
                 config_overrides=config_overrides,
+                workflow_id=workflow_id,
                 type=type,
                 workflow_owner_id=workflow_owner_id,
                 starting_token=_token,

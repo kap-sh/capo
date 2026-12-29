@@ -194,8 +194,8 @@ class LicenseManagerLinuxSubscriptionsClient:
 
     def deregister_subscription_provider(
         self,
-        subscription_provider_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         *,
+        subscription_provider_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         config_overrides: Optional[LicenseManagerLinuxSubscriptionsClientConfig] = None,
     ) -> "capo_license_manager_linux_subscriptions.types.deregister_subscription_provider_response.DeregisterSubscriptionProviderResponse":
         """<p>Remove a third-party subscription provider from the Bring Your Own License (BYOL) subscriptions registered to your account.</p>
@@ -242,8 +242,8 @@ class LicenseManagerLinuxSubscriptionsClient:
 
     def get_registered_subscription_provider(
         self,
-        subscription_provider_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         *,
+        subscription_provider_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         config_overrides: Optional[LicenseManagerLinuxSubscriptionsClientConfig] = None,
     ) -> "capo_license_manager_linux_subscriptions.types.get_registered_subscription_provider_response.GetRegisteredSubscriptionProviderResponse":
         """<p>Get details for a Bring Your Own License (BYOL) subscription that's registered to your account.</p>
@@ -592,8 +592,8 @@ class LicenseManagerLinuxSubscriptionsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         *,
+        resource_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         config_overrides: Optional[LicenseManagerLinuxSubscriptionsClientConfig] = None,
     ) -> "capo_license_manager_linux_subscriptions.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>List the metadata tags that are assigned to the specified Amazon Web Services resource.</p>
@@ -649,9 +649,9 @@ class LicenseManagerLinuxSubscriptionsClient:
 
     def register_subscription_provider(
         self,
+        *,
         subscription_provider_source: "capo_license_manager_linux_subscriptions.types.subscription_provider_source.SubscriptionProviderSource",
         secret_arn: "capo_license_manager_linux_subscriptions.types.secret_arn.SecretArn",
-        *,
         config_overrides: Optional[LicenseManagerLinuxSubscriptionsClientConfig] = None,
         tags: Optional[
             "capo_license_manager_linux_subscriptions.types.tags.Tags"
@@ -717,9 +717,9 @@ class LicenseManagerLinuxSubscriptionsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         tags: "capo_license_manager_linux_subscriptions.types.tags.Tags",
-        *,
         config_overrides: Optional[LicenseManagerLinuxSubscriptionsClientConfig] = None,
     ) -> "capo_license_manager_linux_subscriptions.types.tag_resource_response.TagResourceResponse":
         """<p>Add metadata tags to the specified Amazon Web Services resource.</p>
@@ -777,9 +777,9 @@ class LicenseManagerLinuxSubscriptionsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_license_manager_linux_subscriptions.types.subscription_provider_arn.SubscriptionProviderArn",
         tag_keys: "capo_license_manager_linux_subscriptions.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[LicenseManagerLinuxSubscriptionsClientConfig] = None,
     ) -> "capo_license_manager_linux_subscriptions.types.untag_resource_response.UntagResourceResponse":
         """<p>Remove one or more metadata tag from the specified Amazon Web Services resource.</p>
@@ -836,9 +836,9 @@ class LicenseManagerLinuxSubscriptionsClient:
 
     def update_service_settings(
         self,
+        *,
         linux_subscriptions_discovery: "capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery.LinuxSubscriptionsDiscovery",
         linux_subscriptions_discovery_settings: "capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings.LinuxSubscriptionsDiscoverySettings",
-        *,
         config_overrides: Optional[LicenseManagerLinuxSubscriptionsClientConfig] = None,
         allow_update: Optional[bool] = None,
     ) -> "capo_license_manager_linux_subscriptions.types.update_service_settings_response.UpdateServiceSettingsResponse":

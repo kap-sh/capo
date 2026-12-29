@@ -55,9 +55,9 @@ class NetworkConnector:
 
     def create(
         self,
+        *,
         name: "capo_lambda_core.types.network_connector_name.NetworkConnectorName",
         configuration: "capo_lambda_core.types.network_connector_configuration.NetworkConnectorConfiguration",
-        *,
         config_overrides: Optional[LambdaCoreClientConfig] = None,
         operator_role: Optional[
             "capo_lambda_core.types.network_connector_role_arn.NetworkConnectorRoleArn"
@@ -126,8 +126,8 @@ class NetworkConnector:
 
     def read(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[LambdaCoreClientConfig] = None,
     ) -> "capo_lambda_core.types.get_network_connector_response.GetNetworkConnectorResponse":
         """<p>Retrieves the current configuration, state, and metadata of a network connector. The <code>Identifier</code> parameter accepts the connector ID, name, or full ARN. Use this operation to poll connector state after creation or update, or to inspect the current VPC configuration and any failure reasons.</p> <p>The response includes the full connector configuration, current state, and — if the connector has been updated — the <code>LastUpdateStatus</code> and <code>LastUpdateStatusReasonCode</code> fields that indicate whether the most recent update succeeded or failed.</p>
@@ -174,8 +174,8 @@ class NetworkConnector:
 
     def update(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[LambdaCoreClientConfig] = None,
         configuration: Optional[
             "capo_lambda_core.types.network_connector_configuration.NetworkConnectorConfiguration"
@@ -243,8 +243,8 @@ class NetworkConnector:
 
     def delete(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[LambdaCoreClientConfig] = None,
     ) -> "capo_lambda_core.types.delete_network_connector_response.DeleteNetworkConnectorResponse":
         """<p>Initiates deletion of a network connector. The connector transitions to <code>DELETING</code> state while elastic network interfaces are cleaned up asynchronously. After deletion completes, subsequent calls to <code>GetNetworkConnector</code> return <code>ResourceNotFoundException</code>.</p> <p>This operation is idempotent — calling delete on a connector that is already deleting or has been deleted succeeds without error. You can delete connectors in <code>ACTIVE</code> or <code>FAILED</code> states. Before deleting a connector, ensure that no Lambda compute resources are using it, as they will lose VPC egress connectivity immediately.</p> <p>Deleting with an unqualified identifier removes the connector and all of its versions. To remove a single historical version, supply its version-qualified ARN; the connector and its remaining versions are unaffected. You can't delete the latest version on its own — delete the connector to remove it.</p>
@@ -353,8 +353,8 @@ class NetworkConnector:
 
     def list_network_connector_versions(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[LambdaCoreClientConfig] = None,
         state: Optional[
             "capo_lambda_core.types.network_connector_state.NetworkConnectorState"
@@ -424,9 +424,9 @@ class AsyncNetworkConnector:
 
     async def create(
         self,
+        *,
         name: "capo_lambda_core.types.network_connector_name.NetworkConnectorName",
         configuration: "capo_lambda_core.types.network_connector_configuration.NetworkConnectorConfiguration",
-        *,
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         operator_role: Optional[
             "capo_lambda_core.types.network_connector_role_arn.NetworkConnectorRoleArn"
@@ -496,8 +496,8 @@ class AsyncNetworkConnector:
 
     async def read(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
     ) -> "capo_lambda_core.types.get_network_connector_response.GetNetworkConnectorResponse":
         """<p>Retrieves the current configuration, state, and metadata of a network connector. The <code>Identifier</code> parameter accepts the connector ID, name, or full ARN. Use this operation to poll connector state after creation or update, or to inspect the current VPC configuration and any failure reasons.</p> <p>The response includes the full connector configuration, current state, and — if the connector has been updated — the <code>LastUpdateStatus</code> and <code>LastUpdateStatusReasonCode</code> fields that indicate whether the most recent update succeeded or failed.</p>
@@ -545,8 +545,8 @@ class AsyncNetworkConnector:
 
     async def update(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         configuration: Optional[
             "capo_lambda_core.types.network_connector_configuration.NetworkConnectorConfiguration"
@@ -615,8 +615,8 @@ class AsyncNetworkConnector:
 
     async def delete(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
     ) -> "capo_lambda_core.types.delete_network_connector_response.DeleteNetworkConnectorResponse":
         """<p>Initiates deletion of a network connector. The connector transitions to <code>DELETING</code> state while elastic network interfaces are cleaned up asynchronously. After deletion completes, subsequent calls to <code>GetNetworkConnector</code> return <code>ResourceNotFoundException</code>.</p> <p>This operation is idempotent — calling delete on a connector that is already deleting or has been deleted succeeds without error. You can delete connectors in <code>ACTIVE</code> or <code>FAILED</code> states. Before deleting a connector, ensure that no Lambda compute resources are using it, as they will lose VPC egress connectivity immediately.</p> <p>Deleting with an unqualified identifier removes the connector and all of its versions. To remove a single historical version, supply its version-qualified ARN; the connector and its remaining versions are unaffected. You can't delete the latest version on its own — delete the connector to remove it.</p>
@@ -727,8 +727,8 @@ class AsyncNetworkConnector:
 
     async def list_network_connector_versions(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         state: Optional[
             "capo_lambda_core.types.network_connector_state.NetworkConnectorState"

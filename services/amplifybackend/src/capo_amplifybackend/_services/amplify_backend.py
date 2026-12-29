@@ -226,9 +226,9 @@ class AmplifyBackendClient:
 
     def clone_backend(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         target_environment_name: Optional[
             "capo_amplifybackend.types.__string.__string"
@@ -351,8 +351,8 @@ class AmplifyBackendClient:
 
     def create_backend_api(
         self,
-        app_id: "capo_amplifybackend.types.__string.__string",
         *,
+        app_id: "capo_amplifybackend.types.__string.__string",
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         backend_environment_name: Optional[
             "capo_amplifybackend.types.__string.__string"
@@ -417,8 +417,8 @@ class AmplifyBackendClient:
 
     def create_backend_auth(
         self,
-        app_id: "capo_amplifybackend.types.__string.__string",
         *,
+        app_id: "capo_amplifybackend.types.__string.__string",
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         backend_environment_name: Optional[
             "capo_amplifybackend.types.__string.__string"
@@ -493,8 +493,8 @@ class AmplifyBackendClient:
 
     def create_backend_config(
         self,
-        app_id: "capo_amplifybackend.types.__string.__string",
         *,
+        app_id: "capo_amplifybackend.types.__string.__string",
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         backend_manager_app_id: Optional[
             "capo_amplifybackend.types.__string.__string"
@@ -547,8 +547,8 @@ class AmplifyBackendClient:
 
     def create_backend_storage(
         self,
-        app_id: "capo_amplifybackend.types.__string.__string",
         *,
+        app_id: "capo_amplifybackend.types.__string.__string",
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         backend_environment_name: Optional[
             "capo_amplifybackend.types.__string.__string"
@@ -611,8 +611,8 @@ class AmplifyBackendClient:
 
     def create_token(
         self,
-        app_id: "capo_amplifybackend.types.__string.__string",
         *,
+        app_id: "capo_amplifybackend.types.__string.__string",
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
     ) -> "capo_amplifybackend.types.create_token_response.CreateTokenResponse":
         """<p>Generates a one-time challenge code to authenticate a user into your Amplify Admin UI.</p>
@@ -659,9 +659,9 @@ class AmplifyBackendClient:
 
     def delete_backend(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
     ) -> "capo_amplifybackend.types.delete_backend_response.DeleteBackendResponse":
         """<p>Removes an existing environment from your Amplify project.</p>
@@ -710,9 +710,9 @@ class AmplifyBackendClient:
 
     def delete_backend_api(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         resource_config: Optional[
             "capo_amplifybackend.types.backend_api_resource_config.BackendAPIResourceConfig"
@@ -773,9 +773,9 @@ class AmplifyBackendClient:
 
     def delete_backend_auth(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         resource_name: Optional["capo_amplifybackend.types.__string.__string"] = None,
     ) -> "capo_amplifybackend.types.delete_backend_auth_response.DeleteBackendAuthResponse":
@@ -828,9 +828,9 @@ class AmplifyBackendClient:
 
     def delete_backend_storage(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         resource_name: Optional["capo_amplifybackend.types.__string.__string"] = None,
         service_name: Optional[
@@ -889,9 +889,9 @@ class AmplifyBackendClient:
 
     def delete_token(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         session_id: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
     ) -> "capo_amplifybackend.types.delete_token_response.DeleteTokenResponse":
         """<p>Deletes the challenge token based on the given appId and sessionId.</p>
@@ -940,9 +940,9 @@ class AmplifyBackendClient:
 
     def generate_backend_api_models(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         resource_name: Optional["capo_amplifybackend.types.__string.__string"] = None,
     ) -> "capo_amplifybackend.types.generate_backend_api_models_response.GenerateBackendAPIModelsResponse":
@@ -995,8 +995,8 @@ class AmplifyBackendClient:
 
     def get_backend(
         self,
-        app_id: "capo_amplifybackend.types.__string.__string",
         *,
+        app_id: "capo_amplifybackend.types.__string.__string",
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         backend_environment_name: Optional[
             "capo_amplifybackend.types.__string.__string"
@@ -1049,9 +1049,9 @@ class AmplifyBackendClient:
 
     def get_backend_api(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         resource_config: Optional[
             "capo_amplifybackend.types.backend_api_resource_config.BackendAPIResourceConfig"
@@ -1110,9 +1110,9 @@ class AmplifyBackendClient:
 
     def get_backend_api_models(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         resource_name: Optional["capo_amplifybackend.types.__string.__string"] = None,
     ) -> "capo_amplifybackend.types.get_backend_api_models_response.GetBackendAPIModelsResponse":
@@ -1165,9 +1165,9 @@ class AmplifyBackendClient:
 
     def get_backend_auth(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         resource_name: Optional["capo_amplifybackend.types.__string.__string"] = None,
     ) -> "capo_amplifybackend.types.get_backend_auth_response.GetBackendAuthResponse":
@@ -1230,10 +1230,10 @@ class AmplifyBackendClient:
 
     def get_backend_job(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
         job_id: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
     ) -> "capo_amplifybackend.types.get_backend_job_response.GetBackendJobResponse":
         """<p>Returns information about a specific job.</p>
@@ -1284,9 +1284,9 @@ class AmplifyBackendClient:
 
     def get_backend_storage(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         resource_name: Optional["capo_amplifybackend.types.__string.__string"] = None,
     ) -> "capo_amplifybackend.types.get_backend_storage_response.GetBackendStorageResponse":
@@ -1339,9 +1339,9 @@ class AmplifyBackendClient:
 
     def get_token(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         session_id: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
     ) -> "capo_amplifybackend.types.get_token_response.GetTokenResponse":
         """<p>Gets the challenge token based on the given appId and sessionId.</p>
@@ -1390,9 +1390,9 @@ class AmplifyBackendClient:
 
     def import_backend_auth(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         identity_pool_id: Optional[
             "capo_amplifybackend.types.__string.__string"
@@ -1461,9 +1461,9 @@ class AmplifyBackendClient:
 
     def import_backend_storage(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         bucket_name: Optional["capo_amplifybackend.types.__string.__string"] = None,
         service_name: Optional[
@@ -1522,9 +1522,9 @@ class AmplifyBackendClient:
 
     def list_backend_jobs(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         job_id: Optional["capo_amplifybackend.types.__string.__string"] = None,
         max_results: Optional[
@@ -1643,8 +1643,8 @@ class AmplifyBackendClient:
 
     def remove_all_backends(
         self,
-        app_id: "capo_amplifybackend.types.__string.__string",
         *,
+        app_id: "capo_amplifybackend.types.__string.__string",
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         clean_amplify_app: Optional[
             "capo_amplifybackend.types.__boolean.__boolean"
@@ -1697,8 +1697,8 @@ class AmplifyBackendClient:
 
     def remove_backend_config(
         self,
-        app_id: "capo_amplifybackend.types.__string.__string",
         *,
+        app_id: "capo_amplifybackend.types.__string.__string",
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
     ) -> "capo_amplifybackend.types.remove_backend_config_response.RemoveBackendConfigResponse":
         """<p>Removes the AWS resources required to access the Amplify Admin UI.</p>
@@ -1745,9 +1745,9 @@ class AmplifyBackendClient:
 
     def update_backend_api(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         resource_config: Optional[
             "capo_amplifybackend.types.backend_api_resource_config.BackendAPIResourceConfig"
@@ -1808,9 +1808,9 @@ class AmplifyBackendClient:
 
     def update_backend_auth(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         resource_config: Optional[
             "capo_amplifybackend.types.update_backend_auth_resource_config.UpdateBackendAuthResourceConfig"
@@ -1881,8 +1881,8 @@ class AmplifyBackendClient:
 
     def update_backend_config(
         self,
-        app_id: "capo_amplifybackend.types.__string.__string",
         *,
+        app_id: "capo_amplifybackend.types.__string.__string",
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         login_auth_config: Optional[
             "capo_amplifybackend.types.login_auth_config_req_obj.LoginAuthConfigReqObj"
@@ -1935,10 +1935,10 @@ class AmplifyBackendClient:
 
     def update_backend_job(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
         job_id: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         operation: Optional["capo_amplifybackend.types.__string.__string"] = None,
         status: Optional["capo_amplifybackend.types.__string.__string"] = None,
@@ -1999,9 +1999,9 @@ class AmplifyBackendClient:
 
     def update_backend_storage(
         self,
+        *,
         app_id: "capo_amplifybackend.types.__string.__string",
         backend_environment_name: "capo_amplifybackend.types.__string.__string",
-        *,
         config_overrides: Optional[AmplifyBackendClientConfig] = None,
         resource_config: Optional[
             "capo_amplifybackend.types.update_backend_storage_resource_config.UpdateBackendStorageResourceConfig"

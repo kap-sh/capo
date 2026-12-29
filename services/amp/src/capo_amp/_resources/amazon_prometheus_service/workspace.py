@@ -106,8 +106,8 @@ class Workspace:
 
     def read(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.describe_workspace_response.DescribeWorkspaceResponse":
         """<p>Returns information about an existing workspace. </p>
@@ -155,8 +155,8 @@ class Workspace:
 
     def update(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         alias: Optional["capo_amp.types.workspace_alias.WorkspaceAlias"] = None,
         client_token: Optional[
@@ -215,8 +215,8 @@ class Workspace:
 
     def delete(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -397,8 +397,8 @@ class AsyncWorkspace:
 
     async def read(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncampClientConfig] = None,
     ) -> "capo_amp.types.describe_workspace_response.DescribeWorkspaceResponse":
         """<p>Returns information about an existing workspace. </p>
@@ -447,8 +447,8 @@ class AsyncWorkspace:
 
     async def update(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncampClientConfig] = None,
         alias: Optional["capo_amp.types.workspace_alias.WorkspaceAlias"] = None,
         client_token: Optional[
@@ -508,8 +508,8 @@ class AsyncWorkspace:
 
     async def delete(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"

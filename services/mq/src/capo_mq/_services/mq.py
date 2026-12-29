@@ -446,8 +446,8 @@ class mqClient:
 
     def create_tags(
         self,
-        resource_arn: "capo_mq.types.__string.__string",
         *,
+        resource_arn: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
         tags: Optional["capo_mq.types.__map_of__string.__mapOf__string"] = None,
     ) -> None:
@@ -494,9 +494,9 @@ class mqClient:
 
     def create_user(
         self,
+        *,
         broker_id: "capo_mq.types.__string.__string",
         username: "capo_mq.types.__string.__string",
-        *,
         config_overrides: Optional[mqClientConfig] = None,
         console_access: Optional["capo_mq.types.__boolean.__boolean"] = None,
         groups: Optional["capo_mq.types.__list_of__string.__listOf__string"] = None,
@@ -558,8 +558,8 @@ class mqClient:
 
     def delete_broker(
         self,
-        broker_id: "capo_mq.types.__string.__string",
         *,
+        broker_id: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
     ) -> "capo_mq.types.delete_broker_response.DeleteBrokerResponse":
         """<p>Deletes a broker. Note: This API is asynchronous.</p>
@@ -604,8 +604,8 @@ class mqClient:
 
     def delete_configuration(
         self,
-        configuration_id: "capo_mq.types.__string.__string",
         *,
+        configuration_id: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
     ) -> "capo_mq.types.delete_configuration_response.DeleteConfigurationResponse":
         """<p>Deletes the specified configuration.</p>
@@ -653,8 +653,8 @@ class mqClient:
 
     def delete_tags(
         self,
-        resource_arn: "capo_mq.types.__string.__string",
         *,
+        resource_arn: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
         tag_keys: Optional["capo_mq.types.__list_of__string.__listOf__string"] = None,
     ) -> None:
@@ -701,9 +701,9 @@ class mqClient:
 
     def delete_user(
         self,
+        *,
         broker_id: "capo_mq.types.__string.__string",
         username: "capo_mq.types.__string.__string",
-        *,
         config_overrides: Optional[mqClientConfig] = None,
     ) -> "capo_mq.types.delete_user_response.DeleteUserResponse":
         """<p>Deletes an ActiveMQ user.</p>
@@ -748,8 +748,8 @@ class mqClient:
 
     def describe_broker(
         self,
-        broker_id: "capo_mq.types.__string.__string",
         *,
+        broker_id: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
     ) -> "capo_mq.types.describe_broker_response.DescribeBrokerResponse":
         """<p>Returns information about the specified broker.</p>
@@ -914,8 +914,8 @@ class mqClient:
 
     def describe_configuration(
         self,
-        configuration_id: "capo_mq.types.__string.__string",
         *,
+        configuration_id: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
     ) -> "capo_mq.types.describe_configuration_response.DescribeConfigurationResponse":
         """<p>Returns information about the specified configuration.</p>
@@ -962,9 +962,9 @@ class mqClient:
 
     def describe_configuration_revision(
         self,
+        *,
         configuration_id: "capo_mq.types.__string.__string",
         configuration_revision: "capo_mq.types.__string.__string",
-        *,
         config_overrides: Optional[mqClientConfig] = None,
     ) -> "capo_mq.types.describe_configuration_revision_response.DescribeConfigurationRevisionResponse":
         """<p>Returns the specified configuration revision for the specified configuration.</p>
@@ -1013,8 +1013,8 @@ class mqClient:
 
     def describe_shared_resources(
         self,
-        broker_id: "capo_mq.types.__string.__string",
         *,
+        broker_id: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
         max_results: Optional["capo_mq.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mq.types.__string.__string"] = None,
@@ -1069,8 +1069,8 @@ class mqClient:
 
     def iter_describe_shared_resources(
         self,
-        broker_id: "capo_mq.types.__string.__string",
         *,
+        broker_id: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
         max_results: Optional["capo_mq.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mq.types.__string.__string"] = None,
@@ -1078,8 +1078,8 @@ class mqClient:
         _token = next_token
         while True:
             _response = self.describe_shared_resources(
-                broker_id=broker_id,
                 config_overrides=config_overrides,
+                broker_id=broker_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1093,9 +1093,9 @@ class mqClient:
 
     def describe_user(
         self,
+        *,
         broker_id: "capo_mq.types.__string.__string",
         username: "capo_mq.types.__string.__string",
-        *,
         config_overrides: Optional[mqClientConfig] = None,
     ) -> "capo_mq.types.describe_user_response.DescribeUserResponse":
         """<p>Returns information about an ActiveMQ user.</p>
@@ -1213,8 +1213,8 @@ class mqClient:
 
     def list_configuration_revisions(
         self,
-        configuration_id: "capo_mq.types.__string.__string",
         *,
+        configuration_id: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
         max_results: Optional["capo_mq.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mq.types.__string.__string"] = None,
@@ -1320,8 +1320,8 @@ class mqClient:
 
     def list_tags(
         self,
-        resource_arn: "capo_mq.types.__string.__string",
         *,
+        resource_arn: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
     ) -> "capo_mq.types.list_tags_response.ListTagsResponse":
         """<p>Lists tags for a resource.</p>
@@ -1364,8 +1364,8 @@ class mqClient:
 
     def list_users(
         self,
-        broker_id: "capo_mq.types.__string.__string",
         *,
+        broker_id: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
         max_results: Optional["capo_mq.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mq.types.__string.__string"] = None,
@@ -1416,8 +1416,8 @@ class mqClient:
 
     def promote(
         self,
-        broker_id: "capo_mq.types.__string.__string",
         *,
+        broker_id: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
         mode: Optional["capo_mq.types.promote_mode.PromoteMode"] = None,
     ) -> "capo_mq.types.promote_response.PromoteResponse":
@@ -1462,8 +1462,8 @@ class mqClient:
 
     def reboot_broker(
         self,
-        broker_id: "capo_mq.types.__string.__string",
         *,
+        broker_id: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
     ) -> "capo_mq.types.reboot_broker_response.RebootBrokerResponse":
         """<p>Reboots a broker. Note: This API is asynchronous.</p>
@@ -1508,8 +1508,8 @@ class mqClient:
 
     def update_broker(
         self,
-        broker_id: "capo_mq.types.__string.__string",
         *,
+        broker_id: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
         authentication_strategy: Optional[
             "capo_mq.types.authentication_strategy.AuthenticationStrategy"
@@ -1619,8 +1619,8 @@ class mqClient:
 
     def update_configuration(
         self,
-        configuration_id: "capo_mq.types.__string.__string",
         *,
+        configuration_id: "capo_mq.types.__string.__string",
         config_overrides: Optional[mqClientConfig] = None,
         data: Optional["capo_mq.types.__string.__string"] = None,
         description: Optional["capo_mq.types.__string.__string"] = None,
@@ -1676,9 +1676,9 @@ class mqClient:
 
     def update_user(
         self,
+        *,
         broker_id: "capo_mq.types.__string.__string",
         username: "capo_mq.types.__string.__string",
-        *,
         config_overrides: Optional[mqClientConfig] = None,
         console_access: Optional["capo_mq.types.__boolean.__boolean"] = None,
         groups: Optional["capo_mq.types.__list_of__string.__listOf__string"] = None,

@@ -466,9 +466,9 @@ class BedrockRuntimeClient:
     def start_async_invoke(
         self,
         model_id: "capo_bedrock_runtime.types.async_invoke_identifier.AsyncInvokeIdentifier",
+        *,
         model_input: "capo_bedrock_runtime.types.model_input_payload.ModelInputPayload",
         output_data_config: "capo_bedrock_runtime.types.async_invoke_output_data_config.AsyncInvokeOutputDataConfig",
-        *,
         config_overrides: Optional[BedrockRuntimeClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock_runtime.types.async_invoke_idempotency_token.AsyncInvokeIdempotencyToken"
@@ -547,10 +547,10 @@ class BedrockRuntimeClient:
     def apply_guardrail(
         self,
         guardrail_identifier: "capo_bedrock_runtime.types.guardrail_identifier.GuardrailIdentifier",
+        *,
         guardrail_version: "capo_bedrock_runtime.types.guardrail_version.GuardrailVersion",
         source: "capo_bedrock_runtime.types.guardrail_content_source.GuardrailContentSource",
         content: "capo_bedrock_runtime.types.guardrail_content_block_list.GuardrailContentBlockList",
-        *,
         config_overrides: Optional[BedrockRuntimeClientConfig] = None,
         output_scope: Optional[
             "capo_bedrock_runtime.types.guardrail_output_scope.GuardrailOutputScope"
@@ -635,9 +635,9 @@ class BedrockRuntimeClient:
 
     def invoke_guardrail_checks(
         self,
+        *,
         messages: "capo_bedrock_runtime.types.guardrail_checks_message_list.GuardrailChecksMessageList",
         checks: "capo_bedrock_runtime.types.guardrail_checks_config.GuardrailChecksConfig",
-        *,
         config_overrides: Optional[BedrockRuntimeClientConfig] = None,
     ) -> "capo_bedrock_runtime.types.invoke_guardrail_checks_response.InvokeGuardrailChecksResponse":
         """<p>Evaluates messages against inline guardrail checks. You specify the check configurations directly in the request, and Amazon Bedrock returns per-check results with severity or confidence scores.</p>
@@ -1128,8 +1128,8 @@ class BedrockRuntimeClient:
     def invoke_model_with_bidirectional_stream(
         self,
         model_id: "capo_bedrock_runtime.types.invoke_model_identifier.InvokeModelIdentifier",
-        body: "Iterator[capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_input._InvokeModelWithBidirectionalStreamInput] | capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_input._InvokeModelWithBidirectionalStreamInput",
         *,
+        body: "Iterator[capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_input._InvokeModelWithBidirectionalStreamInput] | capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_input._InvokeModelWithBidirectionalStreamInput",
         config_overrides: Optional[BedrockRuntimeClientConfig] = None,
     ) -> "Generator[capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_response.InvokeModelWithBidirectionalStreamResponse]":
         """<p>Invoke the specified Amazon Bedrock model to run inference using the bidirectional stream. The response is returned in a stream that remains open for 8 minutes. A single session can contain multiple prompts and responses from the model. The prompts to the model are provided as audio files and the model's responses are spoken back to the user and transcribed.</p> <p>It is possible for users to interrupt the model's response with a new prompt, which will halt the response speech. The model will retain contextual awareness of the conversation while pivoting to respond to the new prompt.</p>
@@ -1346,8 +1346,8 @@ class BedrockRuntimeClient:
     def count_tokens(
         self,
         model_id: "capo_bedrock_runtime.types.foundation_model_version_identifier.FoundationModelVersionIdentifier",
-        input: "capo_bedrock_runtime.types.count_tokens_input.CountTokensInput",
         *,
+        input: "capo_bedrock_runtime.types.count_tokens_input.CountTokensInput",
         config_overrides: Optional[BedrockRuntimeClientConfig] = None,
     ) -> "capo_bedrock_runtime.types.count_tokens_response.CountTokensResponse":
         """<p>Returns the token count for a given inference request. This operation helps you estimate token usage before sending requests to foundation models by returning the token count that would be used if the same input were sent to the model in an inference request.</p> <p>Token counting is model-specific because different models use different tokenization strategies. The token count returned by this operation will match the token count that would be charged if the same input were sent to the model in an <code>InvokeModel</code> or <code>Converse</code> request.</p> <p>You can use this operation to:</p> <ul> <li> <p>Estimate costs before sending inference requests.</p> </li> <li> <p>Optimize prompts to fit within token limits.</p> </li> <li> <p>Plan for token usage in your applications.</p> </li> </ul> <p>This operation accepts the same input formats as <code>InvokeModel</code> and <code>Converse</code>, allowing you to count tokens for both raw text inputs and structured conversation formats.</p> <p>The following operations are related to <code>CountTokens</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/API/API_runtime_InvokeModel.html">InvokeModel</a> - Sends inference requests to foundation models</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/API/API_runtime_Converse.html">Converse</a> - Sends conversation-based inference requests to foundation models</p> </li> </ul>

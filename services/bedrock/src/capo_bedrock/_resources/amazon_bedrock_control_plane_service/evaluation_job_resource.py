@@ -140,11 +140,11 @@ class EvaluationJobResource:
     def create_evaluation_job(
         self,
         job_name: "capo_bedrock.types.evaluation_job_name.EvaluationJobName",
+        *,
         role_arn: "capo_bedrock.types.role_arn.RoleArn",
         evaluation_config: "capo_bedrock.types.evaluation_config.EvaluationConfig",
         inference_config: "capo_bedrock.types.evaluation_inference_config.EvaluationInferenceConfig",
         output_data_config: "capo_bedrock.types.evaluation_output_data_config.EvaluationOutputDataConfig",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         job_description: Optional[
             "capo_bedrock.types.evaluation_job_description.EvaluationJobDescription"
@@ -551,11 +551,11 @@ class AsyncEvaluationJobResource:
     async def create_evaluation_job(
         self,
         job_name: "capo_bedrock.types.evaluation_job_name.EvaluationJobName",
+        *,
         role_arn: "capo_bedrock.types.role_arn.RoleArn",
         evaluation_config: "capo_bedrock.types.evaluation_config.EvaluationConfig",
         inference_config: "capo_bedrock.types.evaluation_inference_config.EvaluationInferenceConfig",
         output_data_config: "capo_bedrock.types.evaluation_output_data_config.EvaluationOutputDataConfig",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         job_description: Optional[
             "capo_bedrock.types.evaluation_job_description.EvaluationJobDescription"

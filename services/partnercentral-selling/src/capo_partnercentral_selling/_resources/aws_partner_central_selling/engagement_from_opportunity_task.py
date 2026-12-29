@@ -45,10 +45,10 @@ class EngagementFromOpportunityTask:
 
     def create(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         aws_submission: "capo_partnercentral_selling.types.aws_submission.AwsSubmission",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -113,8 +113,8 @@ class EngagementFromOpportunityTask:
 
     def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -205,10 +205,10 @@ class AsyncEngagementFromOpportunityTask:
 
     async def create(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         aws_submission: "capo_partnercentral_selling.types.aws_submission.AwsSubmission",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -274,8 +274,8 @@ class AsyncEngagementFromOpportunityTask:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,

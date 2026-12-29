@@ -243,8 +243,8 @@ class AsyncEFSClient:
 
     async def create_access_point(
         self,
-        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         client_token: Optional["capo_efs.types.client_token.ClientToken"] = None,
         tags: Optional["capo_efs.types.tags.Tags"] = None,
@@ -407,8 +407,8 @@ class AsyncEFSClient:
 
     async def create_mount_session(
         self,
-        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         preferred_availability_zone_id: Optional[
             "capo_efs.types.availability_zone_id.AvailabilityZoneId"
@@ -475,9 +475,9 @@ class AsyncEFSClient:
 
     async def create_mount_target(
         self,
+        *,
         file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         subnet_id: "capo_efs.types.subnet_id.SubnetId",
-        *,
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         ip_address: Optional["capo_efs.types.ip_address.IpAddress"] = None,
         ipv6_address: Optional["capo_efs.types.ipv6_address.Ipv6Address"] = None,
@@ -563,9 +563,9 @@ class AsyncEFSClient:
 
     async def create_replication_configuration(
         self,
+        *,
         source_file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         destinations: "capo_efs.types.destinations_to_create.DestinationsToCreate",
-        *,
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> "capo_efs.types.replication_configuration_description.ReplicationConfigurationDescription":
         """<p>Creates a replication conﬁguration to either a new or existing EFS file system. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/efs-replication.html">Amazon EFS replication</a> in the <i>Amazon EFS User Guide</i>. The replication configuration specifies the following:</p> <ul> <li> <p> <b>Source file system</b> – The EFS file system that you want to replicate. </p> </li> <li> <p> <b>Destination file system</b> – The destination file system to which the source file system is replicated. There can only be one destination file system in a replication configuration. </p> <note> <p>A file system can be part of only one replication configuration. </p> </note> <p>The destination parameters for the replication configuration depend on whether you are replicating to a new file system or to an existing file system, and if you are replicating across Amazon Web Services accounts. See <a>DestinationToCreate</a> for more information.</p> </li> </ul> <p>This operation requires permissions for the <code>elasticfilesystem:CreateReplicationConfiguration</code> action. Additionally, other permissions are required depending on how you are replicating file systems. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/efs-replication.html#efs-replication-permissions">Required permissions for replication</a> in the <i>Amazon EFS User Guide</i>.</p>
@@ -622,9 +622,9 @@ class AsyncEFSClient:
 
     async def create_tags(
         self,
+        *,
         file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         tags: "capo_efs.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> None:
         """<note> <p>DEPRECATED - <code>CreateTags</code> is deprecated and not maintained. To create tags for EFS resources, use the API action.</p> </note> <p>Creates or overwrites tags associated with a file system. Each tag is a key-value pair. If a tag key specified in the request already exists on the file system, this operation overwrites its value with the value provided in the request. If you add the <code>Name</code> tag to your file system, Amazon EFS returns it in the response to the <a>DescribeFileSystems</a> operation. </p> <p>This operation requires permission for the <code>elasticfilesystem:CreateTags</code> action.</p>
@@ -677,8 +677,8 @@ class AsyncEFSClient:
 
     async def delete_access_point(
         self,
-        access_point_id: "capo_efs.types.access_point_id.AccessPointId",
         *,
+        access_point_id: "capo_efs.types.access_point_id.AccessPointId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified access point. After deletion is complete, new clients can no longer connect to the access points. Clients connected to the access point at the time of deletion will continue to function until they terminate their connection.</p> <p>This operation requires permissions for the <code>elasticfilesystem:DeleteAccessPoint</code> action.</p>
@@ -723,8 +723,8 @@ class AsyncEFSClient:
 
     async def delete_file_system(
         self,
-        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> None:
         """<p>Deletes a file system, permanently severing access to its contents. Upon return, the file system no longer exists and you can't access any contents of the deleted file system.</p> <p>You need to manually delete mount targets attached to a file system before you can delete an EFS file system. This step is performed for you when you use the Amazon Web Services console to delete a file system.</p> <note> <p>You cannot delete a file system that is part of an EFS replication configuration. You need to delete the replication configuration first.</p> </note> <p> You can't delete a file system that is in use. That is, if the file system has any mount targets, you must first delete them. For more information, see <a>DescribeMountTargets</a> and <a>DeleteMountTarget</a>. </p> <note> <p>The <code>DeleteFileSystem</code> call returns while the file system state is still <code>deleting</code>. You can check the file system deletion status by calling the <a>DescribeFileSystems</a> operation, which returns a list of file systems in your account. If you pass file system ID or creation token for the deleted file system, the <a>DescribeFileSystems</a> returns a <code>404 FileSystemNotFound</code> error.</p> </note> <p>This operation requires permissions for the <code>elasticfilesystem:DeleteFileSystem</code> action.</p>
@@ -776,8 +776,8 @@ class AsyncEFSClient:
 
     async def delete_file_system_policy(
         self,
-        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> None:
         """<p>Deletes the <code>FileSystemPolicy</code> for the specified file system. The default <code>FileSystemPolicy</code> goes into effect once the existing policy is deleted. For more information about the default file system policy, see <a href="https://docs.aws.amazon.com/efs/latest/ug/res-based-policies-efs.html">Using Resource-based Policies with EFS</a>.</p> <p>This operation requires permissions for the <code>elasticfilesystem:DeleteFileSystemPolicy</code> action.</p>
@@ -823,8 +823,8 @@ class AsyncEFSClient:
 
     async def delete_mount_target(
         self,
-        mount_target_id: "capo_efs.types.mount_target_id.MountTargetId",
         *,
+        mount_target_id: "capo_efs.types.mount_target_id.MountTargetId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified mount target.</p> <p>This operation forcibly breaks any mounts of the file system by using the mount target that is being deleted, which might disrupt instances or applications using those mounts. To avoid applications getting cut off abruptly, you might consider unmounting any mounts of the mount target, if feasible. The operation also deletes the associated network interface. Uncommitted writes might be lost, but breaking a mount target using this operation does not corrupt the file system itself. The file system you created remains. You can mount an EC2 instance in your VPC by using another mount target.</p> <p>This operation requires permissions for the following action on the file system:</p> <ul> <li> <p> <code>elasticfilesystem:DeleteMountTarget</code> </p> </li> </ul> <note> <p>The <code>DeleteMountTarget</code> call returns while the mount target state is still <code>deleting</code>. You can check the mount target deletion by calling the <a>DescribeMountTargets</a> operation, which returns a list of mount target descriptions for the given file system. </p> </note> <p>Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon EFS service-linked role</a>, which performs this action on your behalf by default, this operation also requires permissions for the following Amazon EC2 action on the mount target's network interface:</p> <ul> <li> <p> <code>ec2:DeleteNetworkInterface</code> </p> </li> </ul>
@@ -877,8 +877,8 @@ class AsyncEFSClient:
 
     async def delete_replication_configuration(
         self,
-        source_file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
+        source_file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         deletion_mode: Optional["capo_efs.types.deletion_mode.DeletionMode"] = None,
     ) -> None:
@@ -929,9 +929,9 @@ class AsyncEFSClient:
 
     async def delete_tags(
         self,
+        *,
         file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         tag_keys: "capo_efs.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> None:
         """<note> <p>DEPRECATED - <code>DeleteTags</code> is deprecated and not maintained. To remove tags from EFS resources, use the API action.</p> </note> <p>Deletes the specified tags from a file system. If the <code>DeleteTags</code> request includes a tag key that doesn't exist, Amazon EFS ignores it and doesn't cause an error. For more information about tags and related restrictions, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Tag restrictions</a> in the <i>Billing and Cost Management User Guide</i>.</p> <p>This operation requires permissions for the <code>elasticfilesystem:DeleteTags</code> action.</p>
@@ -1127,8 +1127,8 @@ class AsyncEFSClient:
 
     async def describe_backup_policy(
         self,
-        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> "capo_efs.types.backup_policy_description.BackupPolicyDescription":
         """<p>Returns the backup policy for the specified EFS file system.</p>
@@ -1177,8 +1177,8 @@ class AsyncEFSClient:
 
     async def describe_file_system_policy(
         self,
-        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> "capo_efs.types.file_system_policy_description.FileSystemPolicyDescription":
         """<p>Returns the <code>FileSystemPolicy</code> for the specified EFS file system.</p> <p>This operation requires permissions for the <code>elasticfilesystem:DescribeFileSystemPolicy</code> action.</p>
@@ -1312,8 +1312,8 @@ class AsyncEFSClient:
 
     async def describe_lifecycle_configuration(
         self,
-        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> "capo_efs.types.lifecycle_configuration_description.LifecycleConfigurationDescription":
         """<p>Returns the current <code>LifecycleConfiguration</code> object for the specified EFS file system. Lifecycle management uses the <code>LifecycleConfiguration</code> object to identify when to move files between storage classes. For a file system without a <code>LifecycleConfiguration</code> object, the call returns an empty array in the response.</p> <p>This operation requires permissions for the <code>elasticfilesystem:DescribeLifecycleConfiguration</code> operation.</p>
@@ -1476,8 +1476,8 @@ class AsyncEFSClient:
 
     async def describe_mount_target_security_groups(
         self,
-        mount_target_id: "capo_efs.types.mount_target_id.MountTargetId",
         *,
+        mount_target_id: "capo_efs.types.mount_target_id.MountTargetId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> "capo_efs.types.describe_mount_target_security_groups_response.DescribeMountTargetSecurityGroupsResponse":
         """<p>Returns the security groups currently in effect for a mount target. This operation requires that the network interface of the mount target has been created and the lifecycle state of the mount target is not <code>deleted</code>.</p> <p>This operation requires permissions for the following actions:</p> <ul> <li> <p> <code>elasticfilesystem:DescribeMountTargetSecurityGroups</code> action on the mount target's file system. </p> </li> <li> <p> <code>ec2:DescribeNetworkInterfaceAttribute</code> action on the mount target's network interface. </p> </li> </ul>
@@ -1613,8 +1613,8 @@ class AsyncEFSClient:
 
     async def describe_tags(
         self,
-        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         max_items: Optional["capo_efs.types.max_items.MaxItems"] = None,
         marker: Optional["capo_efs.types.marker.Marker"] = None,
@@ -1675,8 +1675,8 @@ class AsyncEFSClient:
 
     async def iter_describe_tags(
         self,
-        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         max_items: Optional["capo_efs.types.max_items.MaxItems"] = None,
         marker: Optional["capo_efs.types.marker.Marker"] = None,
@@ -1684,10 +1684,10 @@ class AsyncEFSClient:
         _token = marker
         while True:
             _response = await self.describe_tags(
-                file_system_id=file_system_id,
                 config_overrides=config_overrides,
                 max_items=max_items,
                 marker=_token,
+                file_system_id=file_system_id,
             )
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
@@ -1699,8 +1699,8 @@ class AsyncEFSClient:
 
     async def list_tags_for_resource(
         self,
-        resource_id: "capo_efs.types.resource_id.ResourceId",
         *,
+        resource_id: "capo_efs.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         max_results: Optional["capo_efs.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_efs.types.token.Token"] = None,
@@ -1756,8 +1756,8 @@ class AsyncEFSClient:
 
     async def iter_list_tags_for_resource(
         self,
-        resource_id: "capo_efs.types.resource_id.ResourceId",
         *,
+        resource_id: "capo_efs.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         max_results: Optional["capo_efs.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_efs.types.token.Token"] = None,
@@ -1765,8 +1765,8 @@ class AsyncEFSClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_id=resource_id,
                 config_overrides=config_overrides,
+                resource_id=resource_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1778,8 +1778,8 @@ class AsyncEFSClient:
 
     async def modify_mount_target_security_groups(
         self,
-        mount_target_id: "capo_efs.types.mount_target_id.MountTargetId",
         *,
+        mount_target_id: "capo_efs.types.mount_target_id.MountTargetId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         security_groups: Optional[
             "capo_efs.types.security_groups.SecurityGroups"
@@ -1840,8 +1840,8 @@ class AsyncEFSClient:
 
     async def put_account_preferences(
         self,
-        resource_id_type: "capo_efs.types.resource_id_type.ResourceIdType",
         *,
+        resource_id_type: "capo_efs.types.resource_id_type.ResourceIdType",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> (
         "capo_efs.types.put_account_preferences_response.PutAccountPreferencesResponse"
@@ -1889,9 +1889,9 @@ class AsyncEFSClient:
 
     async def put_backup_policy(
         self,
+        *,
         file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         backup_policy: "capo_efs.types.backup_policy.BackupPolicy",
-        *,
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> "capo_efs.types.backup_policy_description.BackupPolicyDescription":
         """<p>Updates the file system's backup policy. Use this action to start or stop automatic backups of the file system. </p>
@@ -1942,9 +1942,9 @@ class AsyncEFSClient:
 
     async def put_file_system_policy(
         self,
+        *,
         file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         policy: "capo_efs.types.policy.Policy",
-        *,
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         bypass_policy_lockout_safety_check: Optional[
             "capo_efs.types.bypass_policy_lockout_safety_check.BypassPolicyLockoutSafetyCheck"
@@ -2003,9 +2003,9 @@ class AsyncEFSClient:
 
     async def put_lifecycle_configuration(
         self,
+        *,
         file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         lifecycle_policies: "capo_efs.types.lifecycle_policies.LifecyclePolicies",
-        *,
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> "capo_efs.types.lifecycle_configuration_description.LifecycleConfigurationDescription":
         """<p>Use this action to manage storage for your file system. A <code>LifecycleConfiguration</code> consists of one or more <code>LifecyclePolicy</code> objects that define the following:</p> <ul> <li> <p> <b> <code>TransitionToIA</code> </b> – When to move files in the file system from primary storage (Standard storage class) into the Infrequent Access (IA) storage.</p> </li> <li> <p> <b> <code>TransitionToArchive</code> </b> – When to move files in the file system from their current storage class (either IA or Standard storage) into the Archive storage.</p> <p>File systems cannot transition into Archive storage before transitioning into IA storage. Therefore, TransitionToArchive must either not be set or must be later than TransitionToIA.</p> <note> <p> The Archive storage class is available only for file systems that use the Elastic throughput mode and the General Purpose performance mode. </p> </note> </li> </ul> <ul> <li> <p> <b> <code>TransitionToPrimaryStorageClass</code> </b> – Whether to move files in the file system back to primary storage (Standard storage class) after they are accessed in IA or Archive storage.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"> Managing file system storage</a>.</p> <p>Each Amazon EFS file system supports one lifecycle configuration, which applies to all files in the file system. If a <code>LifecycleConfiguration</code> object already exists for the specified file system, a <code>PutLifecycleConfiguration</code> call modifies the existing configuration. A <code>PutLifecycleConfiguration</code> call with an empty <code>LifecyclePolicies</code> array in the request body deletes any existing <code>LifecycleConfiguration</code>. In the request, specify the following: </p> <ul> <li> <p>The ID for the file system for which you are enabling, disabling, or modifying lifecycle management.</p> </li> <li> <p>A <code>LifecyclePolicies</code> array of <code>LifecyclePolicy</code> objects that define when to move files to IA storage, to Archive storage, and back to primary storage.</p> <note> <p>Amazon EFS requires that each <code>LifecyclePolicy</code> object have only have a single transition, so the <code>LifecyclePolicies</code> array needs to be structured with separate <code>LifecyclePolicy</code> objects. See the example requests in the following section for more information.</p> </note> </li> </ul> <p>This operation requires permissions for the <code>elasticfilesystem:PutLifecycleConfiguration</code> operation.</p> <p>To apply a <code>LifecycleConfiguration</code> object to an encrypted file system, you need the same Key Management Service permissions as when you created the encrypted file system.</p>
@@ -2061,9 +2061,9 @@ class AsyncEFSClient:
 
     async def tag_resource(
         self,
+        *,
         resource_id: "capo_efs.types.resource_id.ResourceId",
         tags: "capo_efs.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> None:
         """<p>Creates a tag for an EFS resource. You can create tags for EFS file systems and access points using this API operation.</p> <p>This operation requires permissions for the <code>elasticfilesystem:TagResource</code> action.</p>
@@ -2111,9 +2111,9 @@ class AsyncEFSClient:
 
     async def untag_resource(
         self,
+        *,
         resource_id: "capo_efs.types.resource_id.ResourceId",
         tag_keys: "capo_efs.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncEFSClientConfig] = None,
     ) -> None:
         """<p>Removes tags from an EFS resource. You can remove tags from EFS file systems and access points using this API operation.</p> <p>This operation requires permissions for the <code>elasticfilesystem:UntagResource</code> action.</p>
@@ -2161,8 +2161,8 @@ class AsyncEFSClient:
 
     async def update_file_system(
         self,
-        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         throughput_mode: Optional[
             "capo_efs.types.throughput_mode.ThroughputMode"
@@ -2225,8 +2225,8 @@ class AsyncEFSClient:
 
     async def update_file_system_protection(
         self,
-        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_efs.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         replication_overwrite_protection: Optional[
             "capo_efs.types.replication_overwrite_protection.ReplicationOverwriteProtection"

@@ -62,9 +62,9 @@ class PlaceIndexResource:
 
     def put(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         data_source: str,
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -145,8 +145,8 @@ class PlaceIndexResource:
 
     def read(
         self,
-        index_name: "capo_location.types.resource_name.ResourceName",
         *,
+        index_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.describe_place_index_response.DescribePlaceIndexResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Places API V2 unless you require Grab data.</p> <ul> <li> <p> <code>DescribePlaceIndex</code> is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Places API version 2 has a simplified interface that can be used without creating or managing place index resources.</p> </li> <li> <p>If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under <code>geo-places</code> or <code>geo_places</code>, not under <code>location</code>.</p> </li> <li> <p>Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.</p> </li> <li> <p>Start your version 2 API journey with the Places V2 <a href="/location/latest/APIReference/API_Operations_Amazon_Location_Service_Places_V2.html">API Reference</a> or the <a href="/location/latest/developerguide/places.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Retrieves the place index resource details.</p>
@@ -204,8 +204,8 @@ class PlaceIndexResource:
 
     def update(
         self,
-        index_name: "capo_location.types.resource_name.ResourceName",
         *,
+        index_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -279,8 +279,8 @@ class PlaceIndexResource:
 
     def delete(
         self,
-        index_name: "capo_location.types.resource_name.ResourceName",
         *,
+        index_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.delete_place_index_response.DeletePlaceIndexResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Places API V2 unless you require Grab data.</p> <ul> <li> <p> <code>DeletePlaceIndex</code> is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Places API version 2 has a simplified interface that can be used without creating or managing place index resources.</p> </li> <li> <p>If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under <code>geo-places</code> or <code>geo_places</code>, not under <code>location</code>.</p> </li> <li> <p>Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.</p> </li> <li> <p>Start your version 2 API journey with the Places V2 <a href="/location/latest/APIReference/API_Operations_Amazon_Location_Service_Places_V2.html">API Reference</a> or the <a href="/location/latest/developerguide/places.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Deletes a place index resource from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently.</p> </note>
@@ -390,9 +390,9 @@ class PlaceIndexResource:
 
     def get_place(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         place_id: "capo_location.types.place_id.PlaceId",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         language: Optional["capo_location.types.language_tag.LanguageTag"] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
@@ -467,9 +467,9 @@ class PlaceIndexResource:
 
     def search_place_index_for_position(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         position: "capo_location.types.position.Position",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         max_results: Optional[
             "capo_location.types.place_index_search_result_limit.PlaceIndexSearchResultLimit"
@@ -556,9 +556,9 @@ class PlaceIndexResource:
 
     def search_place_index_for_suggestions(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         text: "capo_location.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         bias_position: Optional["capo_location.types.position.Position"] = None,
         filter_b_box: Optional["capo_location.types.bounding_box.BoundingBox"] = None,
@@ -663,9 +663,9 @@ class PlaceIndexResource:
 
     def search_place_index_for_text(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         text: "capo_location.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         bias_position: Optional["capo_location.types.position.Position"] = None,
         filter_b_box: Optional["capo_location.types.bounding_box.BoundingBox"] = None,
@@ -777,9 +777,9 @@ class AsyncPlaceIndexResource:
 
     async def put(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         data_source: str,
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -861,8 +861,8 @@ class AsyncPlaceIndexResource:
 
     async def read(
         self,
-        index_name: "capo_location.types.resource_name.ResourceName",
         *,
+        index_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.describe_place_index_response.DescribePlaceIndexResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Places API V2 unless you require Grab data.</p> <ul> <li> <p> <code>DescribePlaceIndex</code> is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Places API version 2 has a simplified interface that can be used without creating or managing place index resources.</p> </li> <li> <p>If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under <code>geo-places</code> or <code>geo_places</code>, not under <code>location</code>.</p> </li> <li> <p>Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.</p> </li> <li> <p>Start your version 2 API journey with the Places V2 <a href="/location/latest/APIReference/API_Operations_Amazon_Location_Service_Places_V2.html">API Reference</a> or the <a href="/location/latest/developerguide/places.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Retrieves the place index resource details.</p>
@@ -921,8 +921,8 @@ class AsyncPlaceIndexResource:
 
     async def update(
         self,
-        index_name: "capo_location.types.resource_name.ResourceName",
         *,
+        index_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -997,8 +997,8 @@ class AsyncPlaceIndexResource:
 
     async def delete(
         self,
-        index_name: "capo_location.types.resource_name.ResourceName",
         *,
+        index_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.delete_place_index_response.DeletePlaceIndexResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Places API V2 unless you require Grab data.</p> <ul> <li> <p> <code>DeletePlaceIndex</code> is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Places API version 2 has a simplified interface that can be used without creating or managing place index resources.</p> </li> <li> <p>If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under <code>geo-places</code> or <code>geo_places</code>, not under <code>location</code>.</p> </li> <li> <p>Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.</p> </li> <li> <p>Start your version 2 API journey with the Places V2 <a href="/location/latest/APIReference/API_Operations_Amazon_Location_Service_Places_V2.html">API Reference</a> or the <a href="/location/latest/developerguide/places.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Deletes a place index resource from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently.</p> </note>
@@ -1110,9 +1110,9 @@ class AsyncPlaceIndexResource:
 
     async def get_place(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         place_id: "capo_location.types.place_id.PlaceId",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         language: Optional["capo_location.types.language_tag.LanguageTag"] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
@@ -1188,9 +1188,9 @@ class AsyncPlaceIndexResource:
 
     async def search_place_index_for_position(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         position: "capo_location.types.position.Position",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         max_results: Optional[
             "capo_location.types.place_index_search_result_limit.PlaceIndexSearchResultLimit"
@@ -1278,9 +1278,9 @@ class AsyncPlaceIndexResource:
 
     async def search_place_index_for_suggestions(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         text: "capo_location.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         bias_position: Optional["capo_location.types.position.Position"] = None,
         filter_b_box: Optional["capo_location.types.bounding_box.BoundingBox"] = None,
@@ -1386,9 +1386,9 @@ class AsyncPlaceIndexResource:
 
     async def search_place_index_for_text(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         text: "capo_location.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         bias_position: Optional["capo_location.types.position.Position"] = None,
         filter_b_box: Optional["capo_location.types.bounding_box.BoundingBox"] = None,

@@ -39,8 +39,8 @@ class InternetEventResource:
 
     def read(
         self,
-        event_id: "capo_internetmonitor.types.internet_event_id.InternetEventId",
         *,
+        event_id: "capo_internetmonitor.types.internet_event_id.InternetEventId",
         config_overrides: Optional[InternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.get_internet_event_output.GetInternetEventOutput":
         """<p>Gets information that Amazon CloudWatch Internet Monitor has generated about an internet event. Internet Monitor displays information about recent global health events, called internet events, on a global outages map that is available to all Amazon Web Services customers. </p> <p>The information returned here includes the impacted location, when the event started and (if the event is over) ended, the type of event (<code>PERFORMANCE</code> or <code>AVAILABILITY</code>), and the status (<code>ACTIVE</code> or <code>RESOLVED</code>).</p>
@@ -162,8 +162,8 @@ class AsyncInternetEventResource:
 
     async def read(
         self,
-        event_id: "capo_internetmonitor.types.internet_event_id.InternetEventId",
         *,
+        event_id: "capo_internetmonitor.types.internet_event_id.InternetEventId",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.get_internet_event_output.GetInternetEventOutput":
         """<p>Gets information that Amazon CloudWatch Internet Monitor has generated about an internet event. Internet Monitor displays information about recent global health events, called internet events, on a global outages map that is available to all Amazon Web Services customers. </p> <p>The information returned here includes the impacted location, when the event started and (if the event is over) ended, the type of event (<code>PERFORMANCE</code> or <code>AVAILABILITY</code>), and the status (<code>ACTIVE</code> or <code>RESOLVED</code>).</p>

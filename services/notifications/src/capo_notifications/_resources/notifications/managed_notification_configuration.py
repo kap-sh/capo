@@ -39,8 +39,8 @@ class ManagedNotificationConfiguration:
 
     def read(
         self,
-        arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
         *,
+        arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.get_managed_notification_configuration_response.GetManagedNotificationConfigurationResponse":
         """<p>Returns a specified <code>ManagedNotificationConfiguration</code>.</p>
@@ -151,8 +151,8 @@ class AsyncManagedNotificationConfiguration:
 
     async def read(
         self,
-        arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
         *,
+        arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.get_managed_notification_configuration_response.GetManagedNotificationConfigurationResponse":
         """<p>Returns a specified <code>ManagedNotificationConfiguration</code>.</p>

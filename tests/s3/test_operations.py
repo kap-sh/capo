@@ -290,12 +290,12 @@ class TestAsyncObjects:  # unasync: generate
 
     async def test_copy_object(self, async_s3: AsyncS3Client, bucket: str):
         await async_s3.put_object(bucket, "a.txt", body=DATA)
-        await async_s3.copy_object(bucket, f"{bucket}/a.txt", "copy.txt")
+        await async_s3.copy_object(bucket, copy_source=f"{bucket}/a.txt", key="copy.txt")
         assert await aread_body(async_s3.get_object(bucket, "copy.txt")) == DATA
 
     async def test_copy_missing_source_raises(self, async_s3: AsyncS3Client, bucket: str):
         with pytest.raises(ServiceError) as info:
-            await async_s3.copy_object(bucket, f"{bucket}/does-not-exist", "copy.txt")
+            await async_s3.copy_object(bucket, copy_source=f"{bucket}/does-not-exist", key="copy.txt")
         assert info.value.code == "NoSuchKey"
 
     @pytest.mark.skipif(sys.platform == "emscripten", reason="fetch transparently decodes Content-Encoding")
@@ -403,12 +403,12 @@ class TestObjects:  # unasync: generated
 
     def test_copy_object(self, s3: S3Client, bucket: str):
         s3.put_object(bucket, "a.txt", body=DATA)
-        s3.copy_object(bucket, f"{bucket}/a.txt", "copy.txt")
+        s3.copy_object(bucket, copy_source=f"{bucket}/a.txt", key="copy.txt")
         assert read_body(s3.get_object(bucket, "copy.txt")) == DATA
 
     def test_copy_missing_source_raises(self, s3: S3Client, bucket: str):
         with pytest.raises(ServiceError) as info:
-            s3.copy_object(bucket, f"{bucket}/does-not-exist", "copy.txt")
+            s3.copy_object(bucket, copy_source=f"{bucket}/does-not-exist", key="copy.txt")
         assert info.value.code == "NoSuchKey"
 
     @pytest.mark.skipif(sys.platform == "emscripten", reason="fetch transparently decodes Content-Encoding")
@@ -570,14 +570,14 @@ class TestAsyncMultipart:  # unasync: generate
     async def test_upload_parts_and_complete(self, async_s3: AsyncS3Client, bucket: str):
         p1, p2 = os.urandom(5 * MiB), b"B" * 1024
         uid = (await async_s3.create_multipart_upload(bucket, "mp.bin"))["upload_id"]
-        e1 = (await async_s3.upload_part(bucket, "mp.bin", 1, uid, body=p1))["e_tag"]
-        e2 = (await async_s3.upload_part(bucket, "mp.bin", 2, uid, body=p2))["e_tag"]
-        listed = (await async_s3.list_parts(bucket, "mp.bin", uid)).get("parts", [])
+        e1 = (await async_s3.upload_part(bucket, "mp.bin", part_number=1, upload_id=uid, body=p1))["e_tag"]
+        e2 = (await async_s3.upload_part(bucket, "mp.bin", part_number=2, upload_id=uid, body=p2))["e_tag"]
+        listed = (await async_s3.list_parts(bucket, "mp.bin", upload_id=uid)).get("parts", [])
         assert [p["part_number"] for p in listed] == [1, 2]
         await async_s3.complete_multipart_upload(
             bucket,
             "mp.bin",
-            uid,
+            upload_id=uid,
             multipart_upload={"parts": [{"part_number": 1, "e_tag": e1}, {"part_number": 2, "e_tag": e2}]},
         )
         assert await aread_body(async_s3.get_object(bucket, "mp.bin")) == p1 + p2
@@ -586,10 +586,10 @@ class TestAsyncMultipart:  # unasync: generate
         # Regression: the paginator used to loop forever on a single page.
         uid = (await async_s3.create_multipart_upload(bucket, "parts.bin"))["upload_id"]
         for n in (1, 2, 3):
-            await async_s3.upload_part(bucket, "parts.bin", n, uid, body=b"p" * 10)
+            await async_s3.upload_part(bucket, "parts.bin", part_number=n, upload_id=uid, body=b"p" * 10)
         for max_parts in (None, 1):
             got = []
-            async for part in async_s3.iter_list_parts(bucket, "parts.bin", uid, max_parts=max_parts):
+            async for part in async_s3.iter_list_parts(bucket, "parts.bin", upload_id=uid, max_parts=max_parts):
                 got.append(part["part_number"])
                 assert len(got) <= 10, "paginator does not terminate"
             assert got == [1, 2, 3]
@@ -597,43 +597,49 @@ class TestAsyncMultipart:  # unasync: generate
     async def test_upload_part_copy_list_and_abort(self, async_s3: AsyncS3Client, bucket: str):
         await async_s3.put_object(bucket, "src.bin", body=b"S" * 1024)
         uid = (await async_s3.create_multipart_upload(bucket, "mp2.bin"))["upload_id"]
-        out = await async_s3.upload_part_copy(bucket, f"{bucket}/src.bin", "mp2.bin", 1, uid)
+        out = await async_s3.upload_part_copy(
+            bucket,
+            copy_source=f"{bucket}/src.bin",
+            key="mp2.bin",
+            part_number=1,
+            upload_id=uid,
+        )
         assert out["copy_part_result"]["e_tag"]
         uploads = (await async_s3.list_multipart_uploads(bucket)).get("uploads", [])
         assert uid in [u["upload_id"] for u in uploads]
-        await async_s3.abort_multipart_upload(bucket, "mp2.bin", uid)
+        await async_s3.abort_multipart_upload(bucket, "mp2.bin", upload_id=uid)
         uploads = (await async_s3.list_multipart_uploads(bucket)).get("uploads", [])
         assert uid not in [u["upload_id"] for u in uploads]
 
     async def test_complete_with_wrong_etag_raises(self, async_s3: AsyncS3Client, bucket: str):
         uid = (await async_s3.create_multipart_upload(bucket, "bad.bin"))["upload_id"]
-        await async_s3.upload_part(bucket, "bad.bin", 1, uid, body=b"z")
+        await async_s3.upload_part(bucket, "bad.bin", part_number=1, upload_id=uid, body=b"z")
         with pytest.raises(ServiceError) as info:
             await async_s3.complete_multipart_upload(
                 bucket,
                 "bad.bin",
-                uid,
+                upload_id=uid,
                 multipart_upload={"parts": [{"part_number": 1, "e_tag": '"00000000000000000000000000000000"'}]},
             )
         assert info.value.code == "InvalidPart"
 
     async def test_abort_unknown_upload_raises(self, async_s3: AsyncS3Client, bucket: str):
         with pytest.raises(NoSuchUpload):
-            await async_s3.abort_multipart_upload(bucket, "x", "bogus")
+            await async_s3.abort_multipart_upload(bucket, "x", upload_id="bogus")
 
 
 class TestMultipart:  # unasync: generated
     def test_upload_parts_and_complete(self, s3: S3Client, bucket: str):
         p1, p2 = os.urandom(5 * MiB), b"B" * 1024
         uid = (s3.create_multipart_upload(bucket, "mp.bin"))["upload_id"]
-        e1 = (s3.upload_part(bucket, "mp.bin", 1, uid, body=p1))["e_tag"]
-        e2 = (s3.upload_part(bucket, "mp.bin", 2, uid, body=p2))["e_tag"]
-        listed = (s3.list_parts(bucket, "mp.bin", uid)).get("parts", [])
+        e1 = (s3.upload_part(bucket, "mp.bin", part_number=1, upload_id=uid, body=p1))["e_tag"]
+        e2 = (s3.upload_part(bucket, "mp.bin", part_number=2, upload_id=uid, body=p2))["e_tag"]
+        listed = (s3.list_parts(bucket, "mp.bin", upload_id=uid)).get("parts", [])
         assert [p["part_number"] for p in listed] == [1, 2]
         s3.complete_multipart_upload(
             bucket,
             "mp.bin",
-            uid,
+            upload_id=uid,
             multipart_upload={"parts": [{"part_number": 1, "e_tag": e1}, {"part_number": 2, "e_tag": e2}]},
         )
         assert read_body(s3.get_object(bucket, "mp.bin")) == p1 + p2
@@ -642,10 +648,10 @@ class TestMultipart:  # unasync: generated
         # Regression: the paginator used to loop forever on a single page.
         uid = (s3.create_multipart_upload(bucket, "parts.bin"))["upload_id"]
         for n in (1, 2, 3):
-            s3.upload_part(bucket, "parts.bin", n, uid, body=b"p" * 10)
+            s3.upload_part(bucket, "parts.bin", part_number=n, upload_id=uid, body=b"p" * 10)
         for max_parts in (None, 1):
             got = []
-            for part in s3.iter_list_parts(bucket, "parts.bin", uid, max_parts=max_parts):
+            for part in s3.iter_list_parts(bucket, "parts.bin", upload_id=uid, max_parts=max_parts):
                 got.append(part["part_number"])
                 assert len(got) <= 10, "paginator does not terminate"
             assert got == [1, 2, 3]
@@ -653,29 +659,35 @@ class TestMultipart:  # unasync: generated
     def test_upload_part_copy_list_and_abort(self, s3: S3Client, bucket: str):
         s3.put_object(bucket, "src.bin", body=b"S" * 1024)
         uid = (s3.create_multipart_upload(bucket, "mp2.bin"))["upload_id"]
-        out = s3.upload_part_copy(bucket, f"{bucket}/src.bin", "mp2.bin", 1, uid)
+        out = s3.upload_part_copy(
+            bucket,
+            copy_source=f"{bucket}/src.bin",
+            key="mp2.bin",
+            part_number=1,
+            upload_id=uid,
+        )
         assert out["copy_part_result"]["e_tag"]
         uploads = (s3.list_multipart_uploads(bucket)).get("uploads", [])
         assert uid in [u["upload_id"] for u in uploads]
-        s3.abort_multipart_upload(bucket, "mp2.bin", uid)
+        s3.abort_multipart_upload(bucket, "mp2.bin", upload_id=uid)
         uploads = (s3.list_multipart_uploads(bucket)).get("uploads", [])
         assert uid not in [u["upload_id"] for u in uploads]
 
     def test_complete_with_wrong_etag_raises(self, s3: S3Client, bucket: str):
         uid = (s3.create_multipart_upload(bucket, "bad.bin"))["upload_id"]
-        s3.upload_part(bucket, "bad.bin", 1, uid, body=b"z")
+        s3.upload_part(bucket, "bad.bin", part_number=1, upload_id=uid, body=b"z")
         with pytest.raises(ServiceError) as info:
             s3.complete_multipart_upload(
                 bucket,
                 "bad.bin",
-                uid,
+                upload_id=uid,
                 multipart_upload={"parts": [{"part_number": 1, "e_tag": '"00000000000000000000000000000000"'}]},
             )
         assert info.value.code == "InvalidPart"
 
     def test_abort_unknown_upload_raises(self, s3: S3Client, bucket: str):
         with pytest.raises(NoSuchUpload):
-            s3.abort_multipart_upload(bucket, "x", "bogus")
+            s3.abort_multipart_upload(bucket, "x", upload_id="bogus")
 
 
 # ---------------------------------------------------------------------------
@@ -707,13 +719,13 @@ class TestAsyncPresigned:  # unasync: generate
     async def test_upload_part(self, async_s3: AsyncS3Client, bucket: str):
         uid = (await async_s3.create_multipart_upload(bucket, "mp3.bin"))["upload_id"]
         async with AsyncClient() as http:
-            url = await async_s3.presigned_upload_part(bucket, "mp3.bin", 1, uid, 300)
+            url = await async_s3.presigned_upload_part(bucket, "mp3.bin", part_number=1, upload_id=uid, expire_in=300)
             response = await http.request("PUT", url, body=b"C" * 1024)
         assert response.status == 200
         etag = response.headers.get("etag")
         assert etag
         await async_s3.complete_multipart_upload(
-            bucket, "mp3.bin", uid, multipart_upload={"parts": [{"part_number": 1, "e_tag": etag}]}
+            bucket, "mp3.bin", upload_id=uid, multipart_upload={"parts": [{"part_number": 1, "e_tag": etag}]}
         )
         assert await aread_body(async_s3.get_object(bucket, "mp3.bin")) == b"C" * 1024
 
@@ -778,13 +790,13 @@ class TestPresigned:  # unasync: generated
     def test_upload_part(self, s3: S3Client, bucket: str):
         uid = (s3.create_multipart_upload(bucket, "mp3.bin"))["upload_id"]
         with Client() as http:
-            url = s3.presigned_upload_part(bucket, "mp3.bin", 1, uid, 300)
+            url = s3.presigned_upload_part(bucket, "mp3.bin", part_number=1, upload_id=uid, expire_in=300)
             response = http.request("PUT", url, body=b"C" * 1024)
         assert response.status == 200
         etag = response.headers.get("etag")
         assert etag
         s3.complete_multipart_upload(
-            bucket, "mp3.bin", uid, multipart_upload={"parts": [{"part_number": 1, "e_tag": etag}]}
+            bucket, "mp3.bin", upload_id=uid, multipart_upload={"parts": [{"part_number": 1, "e_tag": etag}]}
         )
         assert read_body(s3.get_object(bucket, "mp3.bin")) == b"C" * 1024
 
@@ -861,7 +873,7 @@ class TestAsyncErrors:  # unasync: generate
         with pytest.raises(NotFound):
             await async_s3.head_object(bucket, "nope.txt")
         with pytest.raises(NoSuchUpload):
-            await async_s3.abort_multipart_upload(bucket, "x", "bogus")
+            await async_s3.abort_multipart_upload(bucket, "x", upload_id="bogus")
 
 
 class TestErrors:  # unasync: generated
@@ -895,4 +907,4 @@ class TestErrors:  # unasync: generated
         with pytest.raises(NotFound):
             s3.head_object(bucket, "nope.txt")
         with pytest.raises(NoSuchUpload):
-            s3.abort_multipart_upload(bucket, "x", "bogus")
+            s3.abort_multipart_upload(bucket, "x", upload_id="bogus")

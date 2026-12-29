@@ -252,9 +252,9 @@ class ACMPCAClient:
 
     def batch_create_certificate_authority_replica(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         replicas: "capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry_list.BatchCreateCertificateAuthorityReplicaRequestEntryList",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> "capo_acm_pca.types.batch_create_certificate_authority_replica_response.BatchCreateCertificateAuthorityReplicaResponse":
         """<p>Creates replicas of an <code>ACTIVE</code> multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions. Call this operation in the Region of the primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region.</p> <p>If the request is not valid, for example because the primary CA is not <code>ACTIVE</code>, the operation returns an error and creates no replicas.</p> <p>Amazon Web Services Private CA processes each Region independently and lists the results under <code>Successful</code> or <code>Failed</code>. For more information about failure reasons, see <code>FailedReplica</code>.</p> <p>To use this operation, you must have the <code>acm-pca:CreateCertificateAuthorityReplica</code> permission on the primary CA, and the <code>acm-pca:CreateCertificateAuthority</code> permission in each replica Region. If you tag the replicas, you must also have the <code>acm-pca:TagCertificateAuthority</code> permission in each replica Region. Amazon Web Services Private CA checks <code>acm-pca:CreateCertificateAuthorityReplica</code> once for each replica. If any replica is denied, the whole request is denied and Amazon Web Services Private CA creates no replicas.</p> <p>Amazon Web Services Private CA creates replicas asynchronously. To check the status of each replica, use the <code>ListCertificateAuthorityReplicas</code> operation.</p>
@@ -314,9 +314,9 @@ class ACMPCAClient:
 
     def create_certificate_authority(
         self,
+        *,
         certificate_authority_configuration: "capo_acm_pca.types.certificate_authority_configuration.CertificateAuthorityConfiguration",
         certificate_authority_type: "capo_acm_pca.types.certificate_authority_type.CertificateAuthorityType",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
         revocation_configuration: Optional[
             "capo_acm_pca.types.revocation_configuration.RevocationConfiguration"
@@ -410,9 +410,9 @@ class ACMPCAClient:
 
     def create_certificate_authority_association(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         associated_resource_arn: "capo_acm_pca.types.associated_resource_arn.AssociatedResourceArn",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> None:
         """<p>Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated Amazon Web Services service to use the CA to issue certificates for that resource. The association is identified by the private CA and the Amazon Resource Name (ARN) of the associated resource. This operation is idempotent; associating a resource that is already associated with the private CA succeeds.</p>
@@ -471,10 +471,10 @@ class ACMPCAClient:
 
     def create_certificate_authority_audit_report(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         s3_bucket_name: "capo_acm_pca.types.s3_bucket_name.S3BucketName",
         audit_report_response_format: "capo_acm_pca.types.audit_report_response_format.AuditReportResponseFormat",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> "capo_acm_pca.types.create_certificate_authority_audit_report_response.CreateCertificateAuthorityAuditReportResponse":
         """<p>Creates an audit report that lists every time that your CA private key is used to issue a certificate. The <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html">IssueCertificate</a> and <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_RevokeCertificate.html">RevokeCertificate</a> actions use the private key.</p> <p>To save the audit report to your designated Amazon S3 bucket, you must create a bucket policy that grants Amazon Web Services Private CA permission to access and write to it. For an example policy, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/PcaAuditReport.html#s3-access">Prepare an Amazon S3 bucket for audit reports</a>.</p> <p>Amazon Web Services Private CA assets that are stored in Amazon S3 can be protected with encryption. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/PcaAuditReport.html#audit-report-encryption">Encrypting Your Audit Reports</a>.</p> <note> <p>You can generate a maximum of one report every 30 minutes.</p> </note>
@@ -539,9 +539,9 @@ class ACMPCAClient:
 
     def create_certificate_authority_replica(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         replica_region: "capo_acm_pca.types.aws_region.AwsRegion",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
         tags: Optional["capo_acm_pca.types.tag_list.TagList"] = None,
         idempotency_token: Optional[
@@ -616,10 +616,10 @@ class ACMPCAClient:
 
     def create_permission(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         principal: "capo_acm_pca.types.principal.Principal",
         actions: "capo_acm_pca.types.action_list.ActionList",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
         source_account: Optional["capo_acm_pca.types.account_id.AccountId"] = None,
     ) -> None:
@@ -686,8 +686,8 @@ class ACMPCAClient:
 
     def delete_certificate_authority(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
         permanent_deletion_time_in_days: Optional[
             "capo_acm_pca.types.permanent_deletion_time_in_days.PermanentDeletionTimeInDays"
@@ -750,9 +750,9 @@ class ACMPCAClient:
 
     def delete_certificate_authority_association(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         associated_resource_arn: "capo_acm_pca.types.associated_resource_arn.AssociatedResourceArn",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> None:
         """<p>Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA). After the association is removed, the affiliated Amazon Web Services service can no longer use the CA to issue certificates for that resource. This operation is idempotent; removing an association that does not exist succeeds.</p>
@@ -809,9 +809,9 @@ class ACMPCAClient:
 
     def delete_permission(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         principal: "capo_acm_pca.types.principal.Principal",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
         source_account: Optional["capo_acm_pca.types.account_id.AccountId"] = None,
     ) -> None:
@@ -873,8 +873,8 @@ class ACMPCAClient:
 
     def delete_policy(
         self,
-        resource_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        resource_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> None:
         """<p>Deletes the resource-based policy attached to a private CA. Deletion will remove any access that the policy has granted. If there is no policy attached to the private CA, this action will return successful.</p> <p>If you delete a policy that was applied through Amazon Web Services Resource Access Manager (RAM), the CA will be removed from all shares in which it was included. </p> <p>The Certificate Manager Service Linked Role that the policy supports is not affected when you delete the policy. </p> <p>The current policy can be shown with <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetPolicy.html">GetPolicy</a> and updated with <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_PutPolicy.html">PutPolicy</a>.</p> <p class="title"> <b>About Policies</b> </p> <ul> <li> <p>A policy grants access on a private CA to an Amazon Web Services customer account, to Amazon Web Services Organizations, or to an Amazon Web Services Organizations unit. Policies are under the control of a CA administrator. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html">Using a Resource Based Policy with Amazon Web Services Private CA</a>.</p> </li> <li> <p>A policy permits a user of Certificate Manager (ACM) to issue ACM certificates signed by a CA in another account.</p> </li> <li> <p>For ACM to manage automatic renewal of these certificates, the ACM user must configure a Service Linked Role (SLR). The SLR allows the ACM service to assume the identity of the user, subject to confirmation against the Amazon Web Services Private CA policy. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-slr.html">Using a Service Linked Role with ACM</a>.</p> </li> <li> <p>Updates made in Amazon Web Services Resource Manager (RAM) are reflected in policies. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html">Attach a Policy for Cross-Account Access</a>.</p> </li> </ul>
@@ -933,8 +933,8 @@ class ACMPCAClient:
 
     def describe_certificate_authority(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> "capo_acm_pca.types.describe_certificate_authority_response.DescribeCertificateAuthorityResponse":
         """<p>Lists information about your private certificate authority (CA) or one that has been shared with you. You specify the private CA on input by its ARN (Amazon Resource Name). The output contains the status of your CA. This can be any of the following: </p> <ul> <li> <p> <code>CREATING</code> - Amazon Web Services Private CA is creating your private certificate authority.</p> </li> <li> <p> <code>PENDING_CERTIFICATE</code> - The certificate is pending. You must use your Amazon Web Services Private CA-hosted or on-premises root or subordinate CA to sign your private CA CSR and then import it into Amazon Web Services Private CA. </p> </li> <li> <p> <code>ACTIVE</code> - Your private CA is active.</p> </li> <li> <p> <code>DISABLED</code> - Your private CA has been disabled.</p> </li> <li> <p> <code>EXPIRED</code> - Your private CA certificate has expired.</p> </li> <li> <p> <code>FAILED</code> - Your private CA has failed. Your CA can fail because of problems such a network outage or back-end Amazon Web Services failure or other errors. A failed CA can never return to the pending state. You must create a new CA. </p> </li> <li> <p> <code>DELETED</code> - Your private CA is within the restoration period, after which it is permanently deleted. The length of time remaining in the CA's restoration period is also included in this action's output.</p> </li> </ul>
@@ -990,9 +990,9 @@ class ACMPCAClient:
 
     def describe_certificate_authority_audit_report(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         audit_report_id: "capo_acm_pca.types.audit_report_id.AuditReportId",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> "capo_acm_pca.types.describe_certificate_authority_audit_report_response.DescribeCertificateAuthorityAuditReportResponse":
         """<p>Lists information about a specific audit report created by calling the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html">CreateCertificateAuthorityAuditReport</a> action. Audit information is created every time the certificate authority (CA) private key is used. The private key is used when you call the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html">IssueCertificate</a> action or the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_RevokeCertificate.html">RevokeCertificate</a> action. </p>
@@ -1052,9 +1052,9 @@ class ACMPCAClient:
 
     def wait_until_audit_report_created(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         audit_report_id: "capo_acm_pca.types.audit_report_id.AuditReportId",
-        *,
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 180,
@@ -1063,11 +1063,11 @@ class ACMPCAClient:
         """Wait until a Audit Report is created
 
         Args:
-            certificate_authority_arn (str): <p>The Amazon Resource Name (ARN) of the private CA. This must be of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i> </code>. </p>
-            audit_report_id (str): <p>The report ID returned by calling the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html">CreateCertificateAuthorityAuditReport</a> action.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            certificate_authority_arn (str): <p>The Amazon Resource Name (ARN) of the private CA. This must be of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i> </code>. </p>
+            audit_report_id (str): <p>The report ID returned by calling the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html">CreateCertificateAuthorityAuditReport</a> action.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1076,9 +1076,9 @@ class ACMPCAClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_certificate_authority_audit_report(  # noqa: F841
+                    config_overrides=config_overrides,
                     certificate_authority_arn=certificate_authority_arn,
                     audit_report_id=audit_report_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1117,9 +1117,9 @@ class ACMPCAClient:
 
     def get_certificate(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         certificate_arn: "capo_acm_pca.types.arn.Arn",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> "capo_acm_pca.types.get_certificate_response.GetCertificateResponse":
         """<p>Retrieves a certificate from your private CA or one that has been shared with you. The ARN of the certificate is returned when you call the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html">IssueCertificate</a> action. You must specify both the ARN of your private CA and the ARN of the issued certificate when calling the <b>GetCertificate</b> action. You can retrieve the certificate if it is in the <b>ISSUED</b>, <b>EXPIRED</b>, or <b>REVOKED</b> state. You can call the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html">CreateCertificateAuthorityAuditReport</a> action to create a report that contains information about all of the certificates issued and revoked by your private CA. </p>
@@ -1180,9 +1180,9 @@ class ACMPCAClient:
 
     def wait_until_certificate_issued(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         certificate_arn: "capo_acm_pca.types.arn.Arn",
-        *,
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 60,
@@ -1191,11 +1191,11 @@ class ACMPCAClient:
         """Wait until a certificate is issued
 
         Args:
-            certificate_authority_arn (str): <p>The Amazon Resource Name (ARN) that was returned when you called <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html">CreateCertificateAuthority</a>. This must be of the form: </p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i> </code>. </p>
-            certificate_arn (str): <p>The ARN of the issued certificate. The ARN contains the certificate serial number and must be in the following form: </p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i>/certificate/<i>286535153982981100925020015808220737245</i> </code> </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            certificate_authority_arn (str): <p>The Amazon Resource Name (ARN) that was returned when you called <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html">CreateCertificateAuthority</a>. This must be of the form: </p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i> </code>. </p>
+            certificate_arn (str): <p>The ARN of the issued certificate. The ARN contains the certificate serial number and must be in the following form: </p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i>/certificate/<i>286535153982981100925020015808220737245</i> </code> </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1204,9 +1204,9 @@ class ACMPCAClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_certificate(  # noqa: F841
+                    config_overrides=config_overrides,
                     certificate_authority_arn=certificate_authority_arn,
                     certificate_arn=certificate_arn,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1234,8 +1234,8 @@ class ACMPCAClient:
 
     def get_certificate_authority_certificate(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> "capo_acm_pca.types.get_certificate_authority_certificate_response.GetCertificateAuthorityCertificateResponse":
         """<p>Retrieves the certificate and certificate chain for your private certificate authority (CA) or one that has been shared with you. Both the certificate and the chain are base64 PEM-encoded. The chain does not include the CA certificate. Each certificate in the chain signs the one before it. </p>
@@ -1292,8 +1292,8 @@ class ACMPCAClient:
 
     def get_certificate_authority_csr(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> "capo_acm_pca.types.get_certificate_authority_csr_response.GetCertificateAuthorityCsrResponse":
         """<p>Retrieves the certificate signing request (CSR) for your private certificate authority (CA). The CSR is created when you call the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html">CreateCertificateAuthority</a> action. Sign the CSR with your Amazon Web Services Private CA-hosted or on-premises root or subordinate CA. Then import the signed certificate back into Amazon Web Services Private CA by calling the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ImportCertificateAuthorityCertificate.html">ImportCertificateAuthorityCertificate</a> action. The CSR is returned as a base64 PEM-encoded string. </p>
@@ -1352,8 +1352,8 @@ class ACMPCAClient:
 
     def wait_until_certificate_authority_csr_created(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 180,
@@ -1362,10 +1362,10 @@ class ACMPCAClient:
         """Wait until a Certificate Authority CSR is created
 
         Args:
-            certificate_authority_arn (str): <p>The Amazon Resource Name (ARN) that was returned when you called the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html">CreateCertificateAuthority</a> action. This must be of the form: </p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i> </code> </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            certificate_authority_arn (str): <p>The Amazon Resource Name (ARN) that was returned when you called the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html">CreateCertificateAuthority</a> action. This must be of the form: </p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i> </code> </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1374,8 +1374,8 @@ class ACMPCAClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_certificate_authority_csr(  # noqa: F841
-                    certificate_authority_arn=certificate_authority_arn,
                     config_overrides=config_overrides,
+                    certificate_authority_arn=certificate_authority_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1405,8 +1405,8 @@ class ACMPCAClient:
 
     def get_policy(
         self,
-        resource_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        resource_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> "capo_acm_pca.types.get_policy_response.GetPolicyResponse":
         """<p>Retrieves the resource-based policy attached to a private CA. If either the private CA resource or the policy cannot be found, this action returns a <code>ResourceNotFoundException</code>. </p> <p>The policy can be attached or updated with <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_PutPolicy.html">PutPolicy</a> and removed with <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeletePolicy.html">DeletePolicy</a>.</p> <p class="title"> <b>About Policies</b> </p> <ul> <li> <p>A policy grants access on a private CA to an Amazon Web Services customer account, to Amazon Web Services Organizations, or to an Amazon Web Services Organizations unit. Policies are under the control of a CA administrator. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html">Using a Resource Based Policy with Amazon Web Services Private CA</a>.</p> </li> <li> <p>A policy permits a user of Certificate Manager (ACM) to issue ACM certificates signed by a CA in another account.</p> </li> <li> <p>For ACM to manage automatic renewal of these certificates, the ACM user must configure a Service Linked Role (SLR). The SLR allows the ACM service to assume the identity of the user, subject to confirmation against the Amazon Web Services Private CA policy. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-slr.html">Using a Service Linked Role with ACM</a>.</p> </li> <li> <p>Updates made in Amazon Web Services Resource Manager (RAM) are reflected in policies. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html">Attach a Policy for Cross-Account Access</a>.</p> </li> </ul>
@@ -1464,9 +1464,9 @@ class ACMPCAClient:
 
     def import_certificate_authority_certificate(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         certificate: "capo_acm_pca.types.certificate_body_blob.CertificateBodyBlob",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
         certificate_chain: Optional[
             "capo_acm_pca.types.certificate_chain_blob.CertificateChainBlob"
@@ -1535,11 +1535,11 @@ class ACMPCAClient:
 
     def issue_certificate(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         csr: "capo_acm_pca.types.csr_blob.CsrBlob",
         signing_algorithm: "capo_acm_pca.types.signing_algorithm.SigningAlgorithm",
         validity: "capo_acm_pca.types.validity.Validity",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
         api_passthrough: Optional[
             "capo_acm_pca.types.api_passthrough.ApiPassthrough"
@@ -1726,8 +1726,8 @@ class ACMPCAClient:
 
     def list_certificate_authority_associations(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
         max_results: Optional["capo_acm_pca.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_acm_pca.types.next_token.NextToken"] = None,
@@ -1792,8 +1792,8 @@ class ACMPCAClient:
 
     def iter_list_certificate_authority_associations(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
         max_results: Optional["capo_acm_pca.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_acm_pca.types.next_token.NextToken"] = None,
@@ -1801,10 +1801,10 @@ class ACMPCAClient:
         _token = next_token
         while True:
             _response = self.list_certificate_authority_associations(
-                certificate_authority_arn=certificate_authority_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                certificate_authority_arn=certificate_authority_arn,
             )
             _page = _resolve_path(_response, ("associations",))
             for _item in _page or []:
@@ -1816,8 +1816,8 @@ class ACMPCAClient:
 
     def list_certificate_authority_replicas(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
         max_results: Optional["capo_acm_pca.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_acm_pca.types.next_token.NextToken"] = None,
@@ -1883,8 +1883,8 @@ class ACMPCAClient:
 
     def iter_list_certificate_authority_replicas(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
         max_results: Optional["capo_acm_pca.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_acm_pca.types.next_token.NextToken"] = None,
@@ -1892,10 +1892,10 @@ class ACMPCAClient:
         _token = next_token
         while True:
             _response = self.list_certificate_authority_replicas(
-                certificate_authority_arn=certificate_authority_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                certificate_authority_arn=certificate_authority_arn,
             )
             _page = _resolve_path(_response, ("replicas",))
             for _item in _page or []:
@@ -1907,8 +1907,8 @@ class ACMPCAClient:
 
     def list_permissions(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
         max_results: Optional["capo_acm_pca.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_acm_pca.types.next_token.NextToken"] = None,
@@ -1975,8 +1975,8 @@ class ACMPCAClient:
 
     def iter_list_permissions(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
         max_results: Optional["capo_acm_pca.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_acm_pca.types.next_token.NextToken"] = None,
@@ -1984,10 +1984,10 @@ class ACMPCAClient:
         _token = next_token
         while True:
             _response = self.list_permissions(
-                certificate_authority_arn=certificate_authority_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                certificate_authority_arn=certificate_authority_arn,
             )
             _page = _resolve_path(_response, ("permissions",))
             for _item in _page or []:
@@ -1999,8 +1999,8 @@ class ACMPCAClient:
 
     def list_tags(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
         max_results: Optional["capo_acm_pca.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_acm_pca.types.next_token.NextToken"] = None,
@@ -2066,8 +2066,8 @@ class ACMPCAClient:
 
     def iter_list_tags(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
         max_results: Optional["capo_acm_pca.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_acm_pca.types.next_token.NextToken"] = None,
@@ -2075,10 +2075,10 @@ class ACMPCAClient:
         _token = next_token
         while True:
             _response = self.list_tags(
-                certificate_authority_arn=certificate_authority_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                certificate_authority_arn=certificate_authority_arn,
             )
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
@@ -2090,9 +2090,9 @@ class ACMPCAClient:
 
     def put_policy(
         self,
+        *,
         resource_arn: "capo_acm_pca.types.arn.Arn",
         policy: "capo_acm_pca.types.aws_policy.AWSPolicy",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> None:
         """<p>Attaches a resource-based policy to a private CA. </p> <p>A policy can also be applied by sharing a private CA through Amazon Web Services Resource Access Manager (RAM). For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html">Attach a Policy for Cross-Account Access</a>.</p> <p>The policy can be displayed with <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetPolicy.html">GetPolicy</a> and removed with <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeletePolicy.html">DeletePolicy</a>.</p> <p class="title"> <b>About Policies</b> </p> <ul> <li> <p>A policy grants access on a private CA to an Amazon Web Services customer account, to Amazon Web Services Organizations, or to an Amazon Web Services Organizations unit. Policies are under the control of a CA administrator. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html">Using a Resource Based Policy with Amazon Web Services Private CA</a>.</p> </li> <li> <p>A policy permits a user of Certificate Manager (ACM) to issue ACM certificates signed by a CA in another account.</p> </li> <li> <p>For ACM to manage automatic renewal of these certificates, the ACM user must configure a Service Linked Role (SLR). The SLR allows the ACM service to assume the identity of the user, subject to confirmation against the Amazon Web Services Private CA policy. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-slr.html">Using a Service Linked Role with ACM</a>.</p> </li> <li> <p>Updates made in Amazon Web Services Resource Manager (RAM) are reflected in policies. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html">Attach a Policy for Cross-Account Access</a>.</p> </li> </ul>
@@ -2154,8 +2154,8 @@ class ACMPCAClient:
 
     def restore_certificate_authority(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> None:
         """<p>Restores a certificate authority (CA) that is in the <code>DELETED</code> state. You can restore a CA during the period that you defined in the <b>PermanentDeletionTimeInDays</b> parameter of the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthority.html">DeleteCertificateAuthority</a> action. Currently, you can specify 7 to 30 days. If you did not specify a <b>PermanentDeletionTimeInDays</b> value, by default you can restore the CA at any time in a 30 day period. You can check the time remaining in the restoration period of a private CA in the <code>DELETED</code> state by calling the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_DescribeCertificateAuthority.html">DescribeCertificateAuthority</a> or <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html">ListCertificateAuthorities</a> actions. The status of a restored CA is set to its pre-deletion status when the <b>RestoreCertificateAuthority</b> action returns. To change its status to <code>ACTIVE</code>, call the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_UpdateCertificateAuthority.html">UpdateCertificateAuthority</a> action. If the private CA was in the <code>PENDING_CERTIFICATE</code> state at deletion, you must use the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ImportCertificateAuthorityCertificate.html">ImportCertificateAuthorityCertificate</a> action to import a certificate authority into the private CA before it can be activated. You cannot restore a CA after the restoration period has ended.</p>
@@ -2210,10 +2210,10 @@ class ACMPCAClient:
 
     def revoke_certificate(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         certificate_serial: "capo_acm_pca.types.string128.String128",
         revocation_reason: "capo_acm_pca.types.revocation_reason.RevocationReason",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> None:
         """<p>Revokes a certificate that was issued inside Amazon Web Services Private CA. If you enable a certificate revocation list (CRL) when you create or update your private CA, information about the revoked certificates will be included in the CRL. Amazon Web Services Private CA writes the CRL to an S3 bucket that you specify. A CRL is typically updated approximately 30 minutes after a certificate is revoked. If for any reason the CRL update fails, Amazon Web Services Private CA attempts makes further attempts every 15 minutes. With Amazon CloudWatch, you can create alarms for the metrics <code>CRLGenerated</code> and <code>MisconfiguredCRLBucket</code>. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/PcaCloudWatch.html">Supported CloudWatch Metrics</a>.</p> <note> <p>Both Amazon Web Services Private CA and the IAM principal must have permission to write to the S3 bucket that you specify. If the IAM principal making the call does not have permission to write to the bucket, then an exception is thrown. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#s3-policies">Access policies for CRLs in Amazon S3</a>.</p> </note> <p>Amazon Web Services Private CA also writes revocation information to the audit report. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html">CreateCertificateAuthorityAuditReport</a>.</p> <note> <p>You cannot revoke a root CA self-signed certificate.</p> </note>
@@ -2278,9 +2278,9 @@ class ACMPCAClient:
 
     def tag_certificate_authority(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         tags: "capo_acm_pca.types.tag_list.TagList",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to your private CA. Tags are labels that you can use to identify and organize your Amazon Web Services resources. Each tag consists of a key and an optional value. You specify the private CA on input by its Amazon Resource Name (ARN). You specify the tag by using a key-value pair. You can apply a tag to just one private CA if you want to identify a specific characteristic of that CA, or you can apply the same tag to multiple private CAs if you want to filter for a common relationship among those CAs. To remove one or more tags, use the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_UntagCertificateAuthority.html">UntagCertificateAuthority</a> action. Call the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListTags.html">ListTags</a> action to see what tags are associated with your CA. </p> <note> <p>To attach tags to a private CA during the creation procedure, a CA administrator must first associate an inline IAM policy with the <code>CreateCertificateAuthority</code> action and explicitly allow tagging. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/auth-InlinePolicies.html#policy-tag-ca">Attaching tags to a CA at the time of creation</a>.</p> </note>
@@ -2339,9 +2339,9 @@ class ACMPCAClient:
 
     def untag_certificate_authority(
         self,
+        *,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         tags: "capo_acm_pca.types.tag_list.TagList",
-        *,
         config_overrides: Optional[ACMPCAClientConfig] = None,
     ) -> None:
         """<p>Remove one or more tags from your private CA. A tag consists of a key-value pair. If you do not specify the value portion of the tag when calling this action, the tag will be removed regardless of value. If you specify a value, the tag is removed only if it is associated with the specified value. To add tags to a private CA, use the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_TagCertificateAuthority.html">TagCertificateAuthority</a>. Call the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListTags.html">ListTags</a> action to see what tags are associated with your CA. </p>
@@ -2399,8 +2399,8 @@ class ACMPCAClient:
 
     def update_certificate_authority(
         self,
-        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         *,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
         config_overrides: Optional[ACMPCAClientConfig] = None,
         revocation_configuration: Optional[
             "capo_acm_pca.types.revocation_configuration.RevocationConfiguration"

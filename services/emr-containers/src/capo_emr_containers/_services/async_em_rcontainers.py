@@ -244,9 +244,9 @@ class AsyncEMRcontainersClient:
 
     async def cancel_job_run(
         self,
+        *,
         id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.cancel_job_run_response.CancelJobRunResponse":
         """<p>Cancels a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS.</p>
@@ -294,9 +294,9 @@ class AsyncEMRcontainersClient:
 
     async def create_job_template(
         self,
+        *,
         name: "capo_emr_containers.types.resource_name_string.ResourceNameString",
         job_template_data: "capo_emr_containers.types.job_template_data.JobTemplateData",
-        *,
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
         client_token: Optional[
             "capo_emr_containers.types.client_token.ClientToken"
@@ -372,12 +372,12 @@ class AsyncEMRcontainersClient:
 
     async def create_managed_endpoint(
         self,
+        *,
         name: "capo_emr_containers.types.resource_name_string.ResourceNameString",
         virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         type: "capo_emr_containers.types.endpoint_type.EndpointType",
         release_label: "capo_emr_containers.types.release_label.ReleaseLabel",
         execution_role_arn: "capo_emr_containers.types.iam_role_arn.IAMRoleArn",
-        *,
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
         certificate_arn: Optional[
             "capo_emr_containers.types.acm_cert_arn.ACMCertArn"
@@ -471,9 +471,9 @@ class AsyncEMRcontainersClient:
 
     async def create_security_configuration(
         self,
+        *,
         name: "capo_emr_containers.types.resource_name_string.ResourceNameString",
         security_configuration_data: "capo_emr_containers.types.security_configuration_data.SecurityConfigurationData",
-        *,
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
         client_token: Optional[
             "capo_emr_containers.types.client_token.ClientToken"
@@ -538,9 +538,9 @@ class AsyncEMRcontainersClient:
 
     async def create_virtual_cluster(
         self,
+        *,
         name: "capo_emr_containers.types.resource_name_string.ResourceNameString",
         container_provider: "capo_emr_containers.types.container_provider.ContainerProvider",
-        *,
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
         client_token: Optional[
             "capo_emr_containers.types.client_token.ClientToken"
@@ -617,8 +617,8 @@ class AsyncEMRcontainersClient:
 
     async def delete_job_template(
         self,
-        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         *,
+        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.delete_job_template_response.DeleteJobTemplateResponse":
         """<p>Deletes a job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request.</p>
@@ -664,9 +664,9 @@ class AsyncEMRcontainersClient:
 
     async def delete_managed_endpoint(
         self,
+        *,
         id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.delete_managed_endpoint_response.DeleteManagedEndpointResponse":
         """<p>Deletes a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster.</p>
@@ -714,8 +714,8 @@ class AsyncEMRcontainersClient:
 
     async def delete_security_configuration(
         self,
-        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         *,
+        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.delete_security_configuration_response.DeleteSecurityConfigurationResponse":
         """<p>Deletes a security configuration.</p>
@@ -761,8 +761,8 @@ class AsyncEMRcontainersClient:
 
     async def delete_virtual_cluster(
         self,
-        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         *,
+        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.delete_virtual_cluster_response.DeleteVirtualClusterResponse":
         """<p>Deletes a virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.</p>
@@ -808,9 +808,9 @@ class AsyncEMRcontainersClient:
 
     async def describe_job_run(
         self,
+        *,
         id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.describe_job_run_response.DescribeJobRunResponse":
         """<p>Displays detailed information about a job run. A job run is a unit of work, such as a Spark jar, PySpark script, or SparkSQL query, that you submit to Amazon EMR on EKS.</p>
@@ -869,8 +869,8 @@ class AsyncEMRcontainersClient:
 
     async def describe_job_template(
         self,
-        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         *,
+        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.describe_job_template_response.DescribeJobTemplateResponse":
         """<p>Displays detailed information about a specified job template. Job template stores values of StartJobRun API request in a template and can be used to start a job run. Job template allows two use cases: avoid repeating recurring StartJobRun API request values, enforcing certain values in StartJobRun API request.</p>
@@ -927,9 +927,9 @@ class AsyncEMRcontainersClient:
 
     async def describe_managed_endpoint(
         self,
+        *,
         id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.describe_managed_endpoint_response.DescribeManagedEndpointResponse":
         """<p>Displays detailed information about a managed endpoint. A managed endpoint is a gateway that connects Amazon EMR Studio to Amazon EMR on EKS so that Amazon EMR Studio can communicate with your virtual cluster.</p>
@@ -988,8 +988,8 @@ class AsyncEMRcontainersClient:
 
     async def describe_security_configuration(
         self,
-        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         *,
+        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.describe_security_configuration_response.DescribeSecurityConfigurationResponse":
         """<p>Displays detailed information about a specified security configuration. Security configurations in Amazon EMR on EKS are templates for different security setups. You can use security configurations to configure the Lake Formation integration setup. You can also create a security configuration to re-use a security setup each time you create a virtual cluster.</p>
@@ -1036,8 +1036,8 @@ class AsyncEMRcontainersClient:
 
     async def describe_virtual_cluster(
         self,
-        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         *,
+        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.describe_virtual_cluster_response.DescribeVirtualClusterResponse":
         """<p>Displays detailed information about a specified virtual cluster. Virtual cluster is a managed entity on Amazon EMR on EKS. You can create, update, describe, list and delete virtual clusters. They do not consume any additional resource in your system. A single virtual cluster maps to a single Kubernetes namespace. Given this relationship, you can model virtual clusters the same way you model Kubernetes namespaces to meet your requirements.</p>
@@ -1084,11 +1084,11 @@ class AsyncEMRcontainersClient:
 
     async def get_managed_endpoint_session_credentials(
         self,
+        *,
         endpoint_identifier: "capo_emr_containers.types.string2048.String2048",
         virtual_cluster_identifier: "capo_emr_containers.types.string2048.String2048",
         execution_role_arn: "capo_emr_containers.types.iam_role_arn.IAMRoleArn",
         credential_type: "capo_emr_containers.types.credential_type.CredentialType",
-        *,
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
         duration_in_seconds: Optional[
             "capo_emr_containers.types.java_integer.JavaInteger"
@@ -1173,8 +1173,8 @@ class AsyncEMRcontainersClient:
 
     async def list_job_runs(
         self,
-        virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         *,
+        virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
         created_before: Optional["capo_emr_containers.types.date.Date"] = None,
         created_after: Optional["capo_emr_containers.types.date.Date"] = None,
@@ -1260,8 +1260,8 @@ class AsyncEMRcontainersClient:
 
     async def iter_list_job_runs(
         self,
-        virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         *,
+        virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
         created_before: Optional["capo_emr_containers.types.date.Date"] = None,
         created_after: Optional["capo_emr_containers.types.date.Date"] = None,
@@ -1279,8 +1279,8 @@ class AsyncEMRcontainersClient:
         _token = next_token
         while True:
             _response = await self.list_job_runs(
-                virtual_cluster_id=virtual_cluster_id,
                 config_overrides=config_overrides,
+                virtual_cluster_id=virtual_cluster_id,
                 created_before=created_before,
                 created_after=created_after,
                 name=name,
@@ -1401,8 +1401,8 @@ class AsyncEMRcontainersClient:
 
     async def list_managed_endpoints(
         self,
-        virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         *,
+        virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
         created_before: Optional["capo_emr_containers.types.date.Date"] = None,
         created_after: Optional["capo_emr_containers.types.date.Date"] = None,
@@ -1488,8 +1488,8 @@ class AsyncEMRcontainersClient:
 
     async def iter_list_managed_endpoints(
         self,
-        virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         *,
+        virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
         created_before: Optional["capo_emr_containers.types.date.Date"] = None,
         created_after: Optional["capo_emr_containers.types.date.Date"] = None,
@@ -1507,8 +1507,8 @@ class AsyncEMRcontainersClient:
         _token = next_token
         while True:
             _response = await self.list_managed_endpoints(
-                virtual_cluster_id=virtual_cluster_id,
                 config_overrides=config_overrides,
+                virtual_cluster_id=virtual_cluster_id,
                 created_before=created_before,
                 created_after=created_after,
                 types=types,
@@ -1615,8 +1615,8 @@ class AsyncEMRcontainersClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_emr_containers.types.rsi_arn.RsiArn",
         *,
+        resource_arn: "capo_emr_containers.types.rsi_arn.RsiArn",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags assigned to the resources.</p>
@@ -1792,8 +1792,8 @@ class AsyncEMRcontainersClient:
 
     async def start_job_run(
         self,
-        virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         *,
+        virtual_cluster_id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
         name: Optional[
             "capo_emr_containers.types.resource_name_string.ResourceNameString"
@@ -1907,9 +1907,9 @@ class AsyncEMRcontainersClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_emr_containers.types.rsi_arn.RsiArn",
         tags: "capo_emr_containers.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns tags to resources. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value, both of which you define. Tags enable you to categorize your Amazon Web Services resources by attributes such as purpose, owner, or environment. When you have many resources of the same type, you can quickly identify a specific resource based on the tags you've assigned to it. For example, you can define a set of tags for your Amazon EMR on EKS clusters to help you track each cluster's owner and stack level. We recommend that you devise a consistent set of tag keys for each resource type. You can then search and filter the resources based on the tags that you add.</p>
@@ -1958,9 +1958,9 @@ class AsyncEMRcontainersClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_emr_containers.types.rsi_arn.RsiArn",
         tag_keys: "capo_emr_containers.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
     ) -> "capo_emr_containers.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from resources.</p>
@@ -2009,8 +2009,8 @@ class AsyncEMRcontainersClient:
 
     async def update_virtual_cluster(
         self,
-        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         *,
+        id: "capo_emr_containers.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[AsyncEMRcontainersClientConfig] = None,
         scheduler_configuration: Optional[
             "capo_emr_containers.types.scheduler_configuration.SchedulerConfiguration"

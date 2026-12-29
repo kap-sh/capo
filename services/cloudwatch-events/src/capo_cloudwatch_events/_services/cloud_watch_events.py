@@ -296,8 +296,8 @@ class CloudWatchEventsClient:
 
     def activate_event_source(
         self,
-        name: "capo_cloudwatch_events.types.event_source_name.EventSourceName",
         *,
+        name: "capo_cloudwatch_events.types.event_source_name.EventSourceName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> None:
         """<p>Activates a partner event source that has been deactivated. Once activated, your matching event bus will start receiving events from the event source.</p>
@@ -343,8 +343,8 @@ class CloudWatchEventsClient:
 
     def cancel_replay(
         self,
-        replay_name: "capo_cloudwatch_events.types.replay_name.ReplayName",
         *,
+        replay_name: "capo_cloudwatch_events.types.replay_name.ReplayName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.cancel_replay_response.CancelReplayResponse":
         """<p>Cancels the specified replay.</p>
@@ -391,11 +391,11 @@ class CloudWatchEventsClient:
 
     def create_api_destination(
         self,
+        *,
         name: "capo_cloudwatch_events.types.api_destination_name.ApiDestinationName",
         connection_arn: "capo_cloudwatch_events.types.connection_arn.ConnectionArn",
         invocation_endpoint: "capo_cloudwatch_events.types.https_endpoint.HttpsEndpoint",
         http_method: "capo_cloudwatch_events.types.api_destination_http_method.ApiDestinationHttpMethod",
-        *,
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         description: Optional[
             "capo_cloudwatch_events.types.api_destination_description.ApiDestinationDescription"
@@ -462,9 +462,9 @@ class CloudWatchEventsClient:
 
     def create_archive(
         self,
+        *,
         archive_name: "capo_cloudwatch_events.types.archive_name.ArchiveName",
         event_source_arn: "capo_cloudwatch_events.types.arn.Arn",
-        *,
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         description: Optional[
             "capo_cloudwatch_events.types.archive_description.ArchiveDescription"
@@ -533,10 +533,10 @@ class CloudWatchEventsClient:
 
     def create_connection(
         self,
+        *,
         name: "capo_cloudwatch_events.types.connection_name.ConnectionName",
         authorization_type: "capo_cloudwatch_events.types.connection_authorization_type.ConnectionAuthorizationType",
         auth_parameters: "capo_cloudwatch_events.types.create_connection_auth_request_parameters.CreateConnectionAuthRequestParameters",
-        *,
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         description: Optional[
             "capo_cloudwatch_events.types.connection_description.ConnectionDescription"
@@ -604,8 +604,8 @@ class CloudWatchEventsClient:
 
     def create_event_bus(
         self,
-        name: "capo_cloudwatch_events.types.event_bus_name.EventBusName",
         *,
+        name: "capo_cloudwatch_events.types.event_bus_name.EventBusName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         event_source_name: Optional[
             "capo_cloudwatch_events.types.event_source_name.EventSourceName"
@@ -667,9 +667,9 @@ class CloudWatchEventsClient:
 
     def create_partner_event_source(
         self,
+        *,
         name: "capo_cloudwatch_events.types.event_source_name.EventSourceName",
         account: "capo_cloudwatch_events.types.account_id.AccountId",
-        *,
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.create_partner_event_source_response.CreatePartnerEventSourceResponse":
         """<p>Called by an SaaS partner to create a partner event source. This operation is not used by Amazon Web Services customers.</p> <p>Each partner event source can be used by one Amazon Web Services account to create a matching partner event bus in that Amazon Web Services account. A SaaS partner must create one partner event source for each Amazon Web Services account that wants to receive those event types. </p> <p>A partner event source creates events based on resources within the SaaS partner's service or application.</p> <p>An Amazon Web Services account that creates a partner event bus that matches the partner event source can use that event bus to receive events from the partner, and then process them using Amazon Web Services Events rules and targets.</p> <p>Partner event source names follow this format:</p> <p> <code> <i>partner_name</i>/<i>event_namespace</i>/<i>event_name</i> </code> </p> <p> <i>partner_name</i> is determined during partner registration and identifies the partner to Amazon Web Services customers. <i>event_namespace</i> is determined by the partner and is a way for the partner to categorize their events. <i>event_name</i> is determined by the partner, and should uniquely identify an event-generating resource within the partner system. The combination of <i>event_namespace</i> and <i>event_name</i> should help Amazon Web Services customers decide whether to create an event bus to receive these events.</p>
@@ -719,8 +719,8 @@ class CloudWatchEventsClient:
 
     def deactivate_event_source(
         self,
-        name: "capo_cloudwatch_events.types.event_source_name.EventSourceName",
         *,
+        name: "capo_cloudwatch_events.types.event_source_name.EventSourceName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> None:
         """<p>You can use this operation to temporarily stop receiving events from the specified partner event source. The matching event bus is not deleted. </p> <p>When you deactivate a partner event source, the source goes into PENDING state. If it remains in PENDING state for more than two weeks, it is deleted.</p> <p>To activate a deactivated partner event source, use <a href="https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_ActivateEventSource.html">ActivateEventSource</a>.</p>
@@ -766,8 +766,8 @@ class CloudWatchEventsClient:
 
     def deauthorize_connection(
         self,
-        name: "capo_cloudwatch_events.types.connection_name.ConnectionName",
         *,
+        name: "capo_cloudwatch_events.types.connection_name.ConnectionName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.deauthorize_connection_response.DeauthorizeConnectionResponse":
         """<p>Removes all authorization parameters from the connection. This lets you remove the secret from the connection so you can reuse it without having to create a new connection.</p>
@@ -813,8 +813,8 @@ class CloudWatchEventsClient:
 
     def delete_api_destination(
         self,
-        name: "capo_cloudwatch_events.types.api_destination_name.ApiDestinationName",
         *,
+        name: "capo_cloudwatch_events.types.api_destination_name.ApiDestinationName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.delete_api_destination_response.DeleteApiDestinationResponse":
         """<p>Deletes the specified API destination.</p>
@@ -860,8 +860,8 @@ class CloudWatchEventsClient:
 
     def delete_archive(
         self,
-        archive_name: "capo_cloudwatch_events.types.archive_name.ArchiveName",
         *,
+        archive_name: "capo_cloudwatch_events.types.archive_name.ArchiveName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.delete_archive_response.DeleteArchiveResponse":
         """<p>Deletes the specified archive.</p>
@@ -907,8 +907,8 @@ class CloudWatchEventsClient:
 
     def delete_connection(
         self,
-        name: "capo_cloudwatch_events.types.connection_name.ConnectionName",
         *,
+        name: "capo_cloudwatch_events.types.connection_name.ConnectionName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.delete_connection_response.DeleteConnectionResponse":
         """<p>Deletes a connection.</p>
@@ -954,8 +954,8 @@ class CloudWatchEventsClient:
 
     def delete_event_bus(
         self,
-        name: "capo_cloudwatch_events.types.event_bus_name.EventBusName",
         *,
+        name: "capo_cloudwatch_events.types.event_bus_name.EventBusName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified custom event bus or partner event bus. All rules associated with this event bus need to be deleted. You can't delete your account's default event bus.</p>
@@ -998,9 +998,9 @@ class CloudWatchEventsClient:
 
     def delete_partner_event_source(
         self,
+        *,
         name: "capo_cloudwatch_events.types.event_source_name.EventSourceName",
         account: "capo_cloudwatch_events.types.account_id.AccountId",
-        *,
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> None:
         """<p>This operation is used by SaaS partners to delete a partner event source. This operation is not used by Amazon Web Services customers.</p> <p>When you delete an event source, the status of the corresponding partner event bus in the Amazon Web Services customer account becomes DELETED.</p> <p></p>
@@ -1046,8 +1046,8 @@ class CloudWatchEventsClient:
 
     def delete_rule(
         self,
-        name: "capo_cloudwatch_events.types.rule_name.RuleName",
         *,
+        name: "capo_cloudwatch_events.types.rule_name.RuleName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         event_bus_name: Optional[
             "capo_cloudwatch_events.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -1102,8 +1102,8 @@ class CloudWatchEventsClient:
 
     def describe_api_destination(
         self,
-        name: "capo_cloudwatch_events.types.api_destination_name.ApiDestinationName",
         *,
+        name: "capo_cloudwatch_events.types.api_destination_name.ApiDestinationName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.describe_api_destination_response.DescribeApiDestinationResponse":
         """<p>Retrieves details about an API destination.</p>
@@ -1148,8 +1148,8 @@ class CloudWatchEventsClient:
 
     def describe_archive(
         self,
-        archive_name: "capo_cloudwatch_events.types.archive_name.ArchiveName",
         *,
+        archive_name: "capo_cloudwatch_events.types.archive_name.ArchiveName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> (
         "capo_cloudwatch_events.types.describe_archive_response.DescribeArchiveResponse"
@@ -1197,8 +1197,8 @@ class CloudWatchEventsClient:
 
     def describe_connection(
         self,
-        name: "capo_cloudwatch_events.types.connection_name.ConnectionName",
         *,
+        name: "capo_cloudwatch_events.types.connection_name.ConnectionName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.describe_connection_response.DescribeConnectionResponse":
         """<p>Retrieves details about a connection.</p>
@@ -1301,8 +1301,8 @@ class CloudWatchEventsClient:
 
     def describe_event_source(
         self,
-        name: "capo_cloudwatch_events.types.event_source_name.EventSourceName",
         *,
+        name: "capo_cloudwatch_events.types.event_source_name.EventSourceName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.describe_event_source_response.DescribeEventSourceResponse":
         """<p>This operation lists details about a partner event source that is shared with your account.</p>
@@ -1348,8 +1348,8 @@ class CloudWatchEventsClient:
 
     def describe_partner_event_source(
         self,
-        name: "capo_cloudwatch_events.types.event_source_name.EventSourceName",
         *,
+        name: "capo_cloudwatch_events.types.event_source_name.EventSourceName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.describe_partner_event_source_response.DescribePartnerEventSourceResponse":
         """<p>An SaaS partner can use this operation to list details about a partner event source that they have created. Amazon Web Services customers do not use this operation. Instead, Amazon Web Services customers can use <a href="https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DescribeEventSource.html">DescribeEventSource</a> to see details about a partner event source that is shared with them.</p>
@@ -1395,8 +1395,8 @@ class CloudWatchEventsClient:
 
     def describe_replay(
         self,
-        replay_name: "capo_cloudwatch_events.types.replay_name.ReplayName",
         *,
+        replay_name: "capo_cloudwatch_events.types.replay_name.ReplayName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.describe_replay_response.DescribeReplayResponse":
         """<p>Retrieves details about a replay. Use <code>DescribeReplay</code> to determine the progress of a running replay. A replay processes events to replay based on the time in the event, and replays them using 1 minute intervals. If you use <code>StartReplay</code> and specify an <code>EventStartTime</code> and an <code>EventEndTime</code> that covers a 20 minute time range, the events are replayed from the first minute of that 20 minute range first. Then the events from the second minute are replayed. You can use <code>DescribeReplay</code> to determine the progress of a replay. The value returned for <code>EventLastReplayedTime</code> indicates the time within the specified time range associated with the last event replayed.</p>
@@ -1441,8 +1441,8 @@ class CloudWatchEventsClient:
 
     def describe_rule(
         self,
-        name: "capo_cloudwatch_events.types.rule_name.RuleName",
         *,
+        name: "capo_cloudwatch_events.types.rule_name.RuleName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         event_bus_name: Optional[
             "capo_cloudwatch_events.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -1493,8 +1493,8 @@ class CloudWatchEventsClient:
 
     def disable_rule(
         self,
-        name: "capo_cloudwatch_events.types.rule_name.RuleName",
         *,
+        name: "capo_cloudwatch_events.types.rule_name.RuleName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         event_bus_name: Optional[
             "capo_cloudwatch_events.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -1545,8 +1545,8 @@ class CloudWatchEventsClient:
 
     def enable_rule(
         self,
-        name: "capo_cloudwatch_events.types.rule_name.RuleName",
         *,
+        name: "capo_cloudwatch_events.types.rule_name.RuleName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         event_bus_name: Optional[
             "capo_cloudwatch_events.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -1910,8 +1910,8 @@ class CloudWatchEventsClient:
 
     def list_partner_event_source_accounts(
         self,
-        event_source_name: "capo_cloudwatch_events.types.event_source_name.EventSourceName",
         *,
+        event_source_name: "capo_cloudwatch_events.types.event_source_name.EventSourceName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         next_token: Optional[
             "capo_cloudwatch_events.types.next_token.NextToken"
@@ -1967,8 +1967,8 @@ class CloudWatchEventsClient:
 
     def list_partner_event_sources(
         self,
-        name_prefix: "capo_cloudwatch_events.types.partner_event_source_name_prefix.PartnerEventSourceNamePrefix",
         *,
+        name_prefix: "capo_cloudwatch_events.types.partner_event_source_name_prefix.PartnerEventSourceNamePrefix",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         next_token: Optional[
             "capo_cloudwatch_events.types.next_token.NextToken"
@@ -2088,8 +2088,8 @@ class CloudWatchEventsClient:
 
     def list_rule_names_by_target(
         self,
-        target_arn: "capo_cloudwatch_events.types.target_arn.TargetArn",
         *,
+        target_arn: "capo_cloudwatch_events.types.target_arn.TargetArn",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         event_bus_name: Optional[
             "capo_cloudwatch_events.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -2212,8 +2212,8 @@ class CloudWatchEventsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_cloudwatch_events.types.arn.Arn",
         *,
+        resource_arn: "capo_cloudwatch_events.types.arn.Arn",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Displays the tags associated with an EventBridge resource. In EventBridge, rules and event buses can be tagged.</p>
@@ -2258,8 +2258,8 @@ class CloudWatchEventsClient:
 
     def list_targets_by_rule(
         self,
-        rule: "capo_cloudwatch_events.types.rule_name.RuleName",
         *,
+        rule: "capo_cloudwatch_events.types.rule_name.RuleName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         event_bus_name: Optional[
             "capo_cloudwatch_events.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -2320,8 +2320,8 @@ class CloudWatchEventsClient:
 
     def put_events(
         self,
-        entries: "capo_cloudwatch_events.types.put_events_request_entry_list.PutEventsRequestEntryList",
         *,
+        entries: "capo_cloudwatch_events.types.put_events_request_entry_list.PutEventsRequestEntryList",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.put_events_response.PutEventsResponse":
         """<p>Sends custom events to Amazon EventBridge so that they can be matched to rules.</p>
@@ -2365,8 +2365,8 @@ class CloudWatchEventsClient:
 
     def put_partner_events(
         self,
-        entries: "capo_cloudwatch_events.types.put_partner_events_request_entry_list.PutPartnerEventsRequestEntryList",
         *,
+        entries: "capo_cloudwatch_events.types.put_partner_events_request_entry_list.PutPartnerEventsRequestEntryList",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.put_partner_events_response.PutPartnerEventsResponse":
         """<p>This is used by SaaS partners to write events to a customer's partner event bus. Amazon Web Services customers do not use this operation.</p>
@@ -2482,8 +2482,8 @@ class CloudWatchEventsClient:
 
     def put_rule(
         self,
-        name: "capo_cloudwatch_events.types.rule_name.RuleName",
         *,
+        name: "capo_cloudwatch_events.types.rule_name.RuleName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         schedule_expression: Optional[
             "capo_cloudwatch_events.types.schedule_expression.ScheduleExpression"
@@ -2568,9 +2568,9 @@ class CloudWatchEventsClient:
 
     def put_targets(
         self,
+        *,
         rule: "capo_cloudwatch_events.types.rule_name.RuleName",
         targets: "capo_cloudwatch_events.types.target_list.TargetList",
-        *,
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         event_bus_name: Optional[
             "capo_cloudwatch_events.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -2686,9 +2686,9 @@ class CloudWatchEventsClient:
 
     def remove_targets(
         self,
+        *,
         rule: "capo_cloudwatch_events.types.rule_name.RuleName",
         ids: "capo_cloudwatch_events.types.target_id_list.TargetIdList",
-        *,
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         event_bus_name: Optional[
             "capo_cloudwatch_events.types.event_bus_name_or_arn.EventBusNameOrArn"
@@ -2747,12 +2747,12 @@ class CloudWatchEventsClient:
 
     def start_replay(
         self,
+        *,
         replay_name: "capo_cloudwatch_events.types.replay_name.ReplayName",
         event_source_arn: "capo_cloudwatch_events.types.arn.Arn",
         event_start_time: "capo_cloudwatch_events.types.timestamp.Timestamp",
         event_end_time: "capo_cloudwatch_events.types.timestamp.Timestamp",
         destination: "capo_cloudwatch_events.types.replay_destination.ReplayDestination",
-        *,
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         description: Optional[
             "capo_cloudwatch_events.types.replay_description.ReplayDescription"
@@ -2814,9 +2814,9 @@ class CloudWatchEventsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_cloudwatch_events.types.arn.Arn",
         tags: "capo_cloudwatch_events.types.tag_list.TagList",
-        *,
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified EventBridge resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. In EventBridge, rules and event buses can be tagged.</p> <p>Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters.</p> <p>You can use the <code>TagResource</code> action with a resource that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a resource.</p>
@@ -2865,9 +2865,9 @@ class CloudWatchEventsClient:
 
     def test_event_pattern(
         self,
+        *,
         event_pattern: "capo_cloudwatch_events.types.event_pattern.EventPattern",
         event: "capo_cloudwatch_events.types.string.String",
-        *,
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.test_event_pattern_response.TestEventPatternResponse":
         """<p>Tests whether the specified event pattern matches the provided event.</p> <p>Most services in Amazon Web Services treat : or / as the same character in Amazon Resource Names (ARNs). However, EventBridge uses an exact match in event patterns and rules. Be sure to use the correct ARN characters when creating event patterns so that they match the ARN syntax in the event you want to match.</p>
@@ -2914,9 +2914,9 @@ class CloudWatchEventsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_cloudwatch_events.types.arn.Arn",
         tag_keys: "capo_cloudwatch_events.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
     ) -> "capo_cloudwatch_events.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified EventBridge resource. In Amazon EventBridge (CloudWatch Events), rules and event buses can be tagged.</p>
@@ -2965,8 +2965,8 @@ class CloudWatchEventsClient:
 
     def update_api_destination(
         self,
-        name: "capo_cloudwatch_events.types.api_destination_name.ApiDestinationName",
         *,
+        name: "capo_cloudwatch_events.types.api_destination_name.ApiDestinationName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         description: Optional[
             "capo_cloudwatch_events.types.api_destination_description.ApiDestinationDescription"
@@ -3045,8 +3045,8 @@ class CloudWatchEventsClient:
 
     def update_archive(
         self,
-        archive_name: "capo_cloudwatch_events.types.archive_name.ArchiveName",
         *,
+        archive_name: "capo_cloudwatch_events.types.archive_name.ArchiveName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         description: Optional[
             "capo_cloudwatch_events.types.archive_description.ArchiveDescription"
@@ -3112,8 +3112,8 @@ class CloudWatchEventsClient:
 
     def update_connection(
         self,
-        name: "capo_cloudwatch_events.types.connection_name.ConnectionName",
         *,
+        name: "capo_cloudwatch_events.types.connection_name.ConnectionName",
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         description: Optional[
             "capo_cloudwatch_events.types.connection_description.ConnectionDescription"

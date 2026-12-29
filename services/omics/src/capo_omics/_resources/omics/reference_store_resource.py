@@ -56,8 +56,8 @@ class ReferenceStoreResource:
 
     def create(
         self,
-        name: "capo_omics.types.reference_store_name.ReferenceStoreName",
         *,
+        name: "capo_omics.types.reference_store_name.ReferenceStoreName",
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.reference_store_description.ReferenceStoreDescription"
@@ -126,8 +126,8 @@ class ReferenceStoreResource:
 
     def read(
         self,
-        id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         *,
+        id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_reference_store_response.GetReferenceStoreResponse":
         """<p>Gets information about a reference store.</p>
@@ -176,8 +176,8 @@ class ReferenceStoreResource:
 
     def delete(
         self,
-        id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         *,
+        id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> (
         "capo_omics.types.delete_reference_store_response.DeleteReferenceStoreResponse"
@@ -288,9 +288,9 @@ class ReferenceStoreResource:
 
     def get_reference_import_job(
         self,
+        *,
         id: "capo_omics.types.import_job_id.ImportJobId",
         reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_reference_import_job_response.GetReferenceImportJobResponse":
         """<p>Monitors the status of a reference import job. This operation can be called after calling the <code>StartReferenceImportJob</code> operation.</p>
@@ -341,8 +341,8 @@ class ReferenceStoreResource:
 
     def list_reference_import_jobs(
         self,
-        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         *,
+        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -405,10 +405,10 @@ class ReferenceStoreResource:
 
     def start_reference_import_job(
         self,
+        *,
         reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         role_arn: "capo_omics.types.role_arn.RoleArn",
         sources: "capo_omics.types.start_reference_import_job_source_list.StartReferenceImportJobSourceList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
     ) -> "capo_omics.types.start_reference_import_job_response.StartReferenceImportJobResponse":
@@ -471,8 +471,8 @@ class AsyncReferenceStoreResource:
 
     async def create(
         self,
-        name: "capo_omics.types.reference_store_name.ReferenceStoreName",
         *,
+        name: "capo_omics.types.reference_store_name.ReferenceStoreName",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.reference_store_description.ReferenceStoreDescription"
@@ -542,8 +542,8 @@ class AsyncReferenceStoreResource:
 
     async def read(
         self,
-        id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         *,
+        id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.get_reference_store_response.GetReferenceStoreResponse":
         """<p>Gets information about a reference store.</p>
@@ -593,8 +593,8 @@ class AsyncReferenceStoreResource:
 
     async def delete(
         self,
-        id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         *,
+        id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> (
         "capo_omics.types.delete_reference_store_response.DeleteReferenceStoreResponse"
@@ -707,9 +707,9 @@ class AsyncReferenceStoreResource:
 
     async def get_reference_import_job(
         self,
+        *,
         id: "capo_omics.types.import_job_id.ImportJobId",
         reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.get_reference_import_job_response.GetReferenceImportJobResponse":
         """<p>Monitors the status of a reference import job. This operation can be called after calling the <code>StartReferenceImportJob</code> operation.</p>
@@ -761,8 +761,8 @@ class AsyncReferenceStoreResource:
 
     async def list_reference_import_jobs(
         self,
-        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         *,
+        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -826,10 +826,10 @@ class AsyncReferenceStoreResource:
 
     async def start_reference_import_job(
         self,
+        *,
         reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
         role_arn: "capo_omics.types.role_arn.RoleArn",
         sources: "capo_omics.types.start_reference_import_job_source_list.StartReferenceImportJobSourceList",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
     ) -> "capo_omics.types.start_reference_import_job_response.StartReferenceImportJobResponse":

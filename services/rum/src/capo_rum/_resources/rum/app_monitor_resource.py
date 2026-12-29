@@ -82,8 +82,8 @@ class AppMonitorResource:
 
     def read(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[RUMClientConfig] = None,
     ) -> "capo_rum.types.get_app_monitor_response.GetAppMonitorResponse":
         """<p>Retrieves the complete configuration information for one app monitor.</p>
@@ -131,8 +131,8 @@ class AppMonitorResource:
 
     def update(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[RUMClientConfig] = None,
         domain: Optional["capo_rum.types.app_monitor_domain.AppMonitorDomain"] = None,
         domain_list: Optional[
@@ -211,8 +211,8 @@ class AppMonitorResource:
 
     def delete(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[RUMClientConfig] = None,
     ) -> "capo_rum.types.delete_app_monitor_response.DeleteAppMonitorResponse":
         """<p>Deletes an existing app monitor. This immediately stops the collection of data.</p>
@@ -315,10 +315,10 @@ class AppMonitorResource:
 
     def batch_create_rum_metric_definitions(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
         metric_definitions: "capo_rum.types.metric_definitions_request.MetricDefinitionsRequest",
-        *,
         config_overrides: Optional[RUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -378,10 +378,10 @@ class AppMonitorResource:
 
     def batch_delete_rum_metric_definitions(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
         metric_definition_ids: "capo_rum.types.metric_definition_ids.MetricDefinitionIds",
-        *,
         config_overrides: Optional[RUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -440,9 +440,9 @@ class AppMonitorResource:
 
     def batch_get_rum_metric_definitions(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
-        *,
         config_overrides: Optional[RUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -507,8 +507,8 @@ class AppMonitorResource:
 
     def create_app_monitor(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[RUMClientConfig] = None,
         domain: Optional["capo_rum.types.app_monitor_domain.AppMonitorDomain"] = None,
         domain_list: Optional[
@@ -598,8 +598,8 @@ class AppMonitorResource:
 
     def delete_resource_policy(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[RUMClientConfig] = None,
         policy_revision_id: Optional[
             "capo_rum.types.policy_revision_id.PolicyRevisionId"
@@ -656,9 +656,9 @@ class AppMonitorResource:
 
     def delete_rum_metrics_destination(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
-        *,
         config_overrides: Optional[RUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -715,9 +715,9 @@ class AppMonitorResource:
 
     def get_app_monitor_data(
         self,
+        *,
         name: "capo_rum.types.app_monitor_name.AppMonitorName",
         time_range: "capo_rum.types.time_range.TimeRange",
-        *,
         config_overrides: Optional[RUMClientConfig] = None,
         filters: Optional["capo_rum.types.query_filters.QueryFilters"] = None,
         max_results: Optional[
@@ -781,8 +781,8 @@ class AppMonitorResource:
 
     def get_resource_policy(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[RUMClientConfig] = None,
     ) -> "capo_rum.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Use this operation to retrieve information about a resource-based policy that is attached to an app monitor.</p>
@@ -832,8 +832,8 @@ class AppMonitorResource:
 
     def list_rum_metrics_destinations(
         self,
-        app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[RUMClientConfig] = None,
         max_results: Optional[
             "capo_rum.types.max_results_integer.MaxResultsInteger"
@@ -890,9 +890,9 @@ class AppMonitorResource:
 
     def put_resource_policy(
         self,
+        *,
         name: "capo_rum.types.app_monitor_name.AppMonitorName",
         policy_document: str,
-        *,
         config_overrides: Optional[RUMClientConfig] = None,
         policy_revision_id: Optional[
             "capo_rum.types.policy_revision_id.PolicyRevisionId"
@@ -952,9 +952,9 @@ class AppMonitorResource:
 
     def put_rum_metrics_destination(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
-        *,
         config_overrides: Optional[RUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -1015,11 +1015,11 @@ class AppMonitorResource:
 
     def update_rum_metric_definition(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
         metric_definition: "capo_rum.types.metric_definition_request.MetricDefinitionRequest",
         metric_definition_id: "capo_rum.types.metric_definition_id.MetricDefinitionId",
-        *,
         config_overrides: Optional[RUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -1086,8 +1086,8 @@ class AsyncAppMonitorResource:
 
     async def read(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
     ) -> "capo_rum.types.get_app_monitor_response.GetAppMonitorResponse":
         """<p>Retrieves the complete configuration information for one app monitor.</p>
@@ -1136,8 +1136,8 @@ class AsyncAppMonitorResource:
 
     async def update(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         domain: Optional["capo_rum.types.app_monitor_domain.AppMonitorDomain"] = None,
         domain_list: Optional[
@@ -1217,8 +1217,8 @@ class AsyncAppMonitorResource:
 
     async def delete(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
     ) -> "capo_rum.types.delete_app_monitor_response.DeleteAppMonitorResponse":
         """<p>Deletes an existing app monitor. This immediately stops the collection of data.</p>
@@ -1323,10 +1323,10 @@ class AsyncAppMonitorResource:
 
     async def batch_create_rum_metric_definitions(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
         metric_definitions: "capo_rum.types.metric_definitions_request.MetricDefinitionsRequest",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -1387,10 +1387,10 @@ class AsyncAppMonitorResource:
 
     async def batch_delete_rum_metric_definitions(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
         metric_definition_ids: "capo_rum.types.metric_definition_ids.MetricDefinitionIds",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -1450,9 +1450,9 @@ class AsyncAppMonitorResource:
 
     async def batch_get_rum_metric_definitions(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -1518,8 +1518,8 @@ class AsyncAppMonitorResource:
 
     async def create_app_monitor(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         domain: Optional["capo_rum.types.app_monitor_domain.AppMonitorDomain"] = None,
         domain_list: Optional[
@@ -1610,8 +1610,8 @@ class AsyncAppMonitorResource:
 
     async def delete_resource_policy(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         policy_revision_id: Optional[
             "capo_rum.types.policy_revision_id.PolicyRevisionId"
@@ -1669,9 +1669,9 @@ class AsyncAppMonitorResource:
 
     async def delete_rum_metrics_destination(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -1729,9 +1729,9 @@ class AsyncAppMonitorResource:
 
     async def get_app_monitor_data(
         self,
+        *,
         name: "capo_rum.types.app_monitor_name.AppMonitorName",
         time_range: "capo_rum.types.time_range.TimeRange",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         filters: Optional["capo_rum.types.query_filters.QueryFilters"] = None,
         max_results: Optional[
@@ -1796,8 +1796,8 @@ class AsyncAppMonitorResource:
 
     async def get_resource_policy(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
     ) -> "capo_rum.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Use this operation to retrieve information about a resource-based policy that is attached to an app monitor.</p>
@@ -1848,8 +1848,8 @@ class AsyncAppMonitorResource:
 
     async def list_rum_metrics_destinations(
         self,
-        app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         max_results: Optional[
             "capo_rum.types.max_results_integer.MaxResultsInteger"
@@ -1907,9 +1907,9 @@ class AsyncAppMonitorResource:
 
     async def put_resource_policy(
         self,
+        *,
         name: "capo_rum.types.app_monitor_name.AppMonitorName",
         policy_document: str,
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         policy_revision_id: Optional[
             "capo_rum.types.policy_revision_id.PolicyRevisionId"
@@ -1970,9 +1970,9 @@ class AsyncAppMonitorResource:
 
     async def put_rum_metrics_destination(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -2034,11 +2034,11 @@ class AsyncAppMonitorResource:
 
     async def update_rum_metric_definition(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
         metric_definition: "capo_rum.types.metric_definition_request.MetricDefinitionRequest",
         metric_definition_id: "capo_rum.types.metric_definition_id.MetricDefinitionId",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"

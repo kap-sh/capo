@@ -62,12 +62,12 @@ class ResponderGateway:
 
     def create(
         self,
+        *,
         vpc_id: "capo_rtbfabric.types.vpc_id.VpcId",
         subnet_ids: "capo_rtbfabric.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_rtbfabric.types.security_group_id_list.SecurityGroupIdList",
         port: int,
         protocol: "capo_rtbfabric.types.protocol.Protocol",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         domain_name: Optional["capo_rtbfabric.types.domain_name.DomainName"] = None,
         listener_config: Optional[
@@ -186,8 +186,8 @@ class ResponderGateway:
 
     def read(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_responder_gateway_response.GetResponderGatewayResponse":
         """<p>Retrieves information about a responder gateway.</p>
@@ -251,8 +251,8 @@ class ResponderGateway:
 
     def delete(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.delete_responder_gateway_response.DeleteResponderGatewayResponse":
         """<p>Deletes a responder gateway.</p>
@@ -307,9 +307,9 @@ class ResponderGateway:
 
     def associate_certificate(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_rtbfabric.types.associate_certificate_response.AssociateCertificateResponse":
@@ -372,9 +372,9 @@ class ResponderGateway:
 
     def disassociate_certificate(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.disassociate_certificate_response.DisassociateCertificateResponse":
         """<p>Removes a certificate association from a responder gateway.</p>
@@ -432,9 +432,9 @@ class ResponderGateway:
 
     def get_certificate_association(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_certificate_association_response.GetCertificateAssociationResponse":
         """<p>Retrieves the details of a certificate association with a responder gateway.</p>
@@ -490,8 +490,8 @@ class ResponderGateway:
 
     def list_certificate_associations(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -553,10 +553,10 @@ class ResponderGateway:
 
     def update_responder_gateway(
         self,
+        *,
         port: int,
         protocol: "capo_rtbfabric.types.protocol.Protocol",
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         domain_name: Optional["capo_rtbfabric.types.domain_name.DomainName"] = None,
         listener_config: Optional[
@@ -669,12 +669,12 @@ class AsyncResponderGateway:
 
     async def create(
         self,
+        *,
         vpc_id: "capo_rtbfabric.types.vpc_id.VpcId",
         subnet_ids: "capo_rtbfabric.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_rtbfabric.types.security_group_id_list.SecurityGroupIdList",
         port: int,
         protocol: "capo_rtbfabric.types.protocol.Protocol",
-        *,
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
         domain_name: Optional["capo_rtbfabric.types.domain_name.DomainName"] = None,
         listener_config: Optional[
@@ -794,8 +794,8 @@ class AsyncResponderGateway:
 
     async def read(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_responder_gateway_response.GetResponderGatewayResponse":
         """<p>Retrieves information about a responder gateway.</p>
@@ -860,8 +860,8 @@ class AsyncResponderGateway:
 
     async def delete(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.delete_responder_gateway_response.DeleteResponderGatewayResponse":
         """<p>Deletes a responder gateway.</p>
@@ -917,9 +917,9 @@ class AsyncResponderGateway:
 
     async def associate_certificate(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        *,
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_rtbfabric.types.associate_certificate_response.AssociateCertificateResponse":
@@ -983,9 +983,9 @@ class AsyncResponderGateway:
 
     async def disassociate_certificate(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        *,
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.disassociate_certificate_response.DisassociateCertificateResponse":
         """<p>Removes a certificate association from a responder gateway.</p>
@@ -1044,9 +1044,9 @@ class AsyncResponderGateway:
 
     async def get_certificate_association(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        *,
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_certificate_association_response.GetCertificateAssociationResponse":
         """<p>Retrieves the details of a certificate association with a responder gateway.</p>
@@ -1103,8 +1103,8 @@ class AsyncResponderGateway:
 
     async def list_certificate_associations(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1167,10 +1167,10 @@ class AsyncResponderGateway:
 
     async def update_responder_gateway(
         self,
+        *,
         port: int,
         protocol: "capo_rtbfabric.types.protocol.Protocol",
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
-        *,
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
         domain_name: Optional["capo_rtbfabric.types.domain_name.DomainName"] = None,
         listener_config: Optional[

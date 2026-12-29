@@ -108,9 +108,9 @@ class CfnIndex:
 
     def update(
         self,
+        *,
         arn: str,
         type: "capo_resource_explorer_2.types.index_type.IndexType",
-        *,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> (
         "capo_resource_explorer_2.types.update_index_type_output.UpdateIndexTypeOutput"
@@ -164,8 +164,8 @@ class CfnIndex:
 
     def delete(
         self,
-        arn: str,
         *,
+        arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.delete_index_output.DeleteIndexOutput":
         """<p>Deletes the specified index and turns off Amazon Web Services Resource Explorer in the specified Amazon Web Services Region. When you delete an index, Resource Explorer stops discovering and indexing resources in that Region. Resource Explorer also deletes all views in that Region. These actions occur as asynchronous background tasks. You can check to see when the actions are complete by using the <a>GetIndex</a> operation and checking the <code>Status</code> response value.</p> <note> <p>If the index you delete is the aggregator index for the Amazon Web Services account, you must wait 24 hours before you can promote another local index to be the aggregator index for the account. Users can't perform account-wide searches using Resource Explorer until another aggregator index is configured.</p> </note>
@@ -345,9 +345,9 @@ class AsyncCfnIndex:
 
     async def update(
         self,
+        *,
         arn: str,
         type: "capo_resource_explorer_2.types.index_type.IndexType",
-        *,
         config_overrides: Optional[AsyncResourceExplorer2ClientConfig] = None,
     ) -> (
         "capo_resource_explorer_2.types.update_index_type_output.UpdateIndexTypeOutput"
@@ -402,8 +402,8 @@ class AsyncCfnIndex:
 
     async def delete(
         self,
-        arn: str,
         *,
+        arn: str,
         config_overrides: Optional[AsyncResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.delete_index_output.DeleteIndexOutput":
         """<p>Deletes the specified index and turns off Amazon Web Services Resource Explorer in the specified Amazon Web Services Region. When you delete an index, Resource Explorer stops discovering and indexing resources in that Region. Resource Explorer also deletes all views in that Region. These actions occur as asynchronous background tasks. You can check to see when the actions are complete by using the <a>GetIndex</a> operation and checking the <code>Status</code> response value.</p> <note> <p>If the index you delete is the aggregator index for the Amazon Web Services account, you must wait 24 hours before you can promote another local index to be the aggregator index for the account. Users can't perform account-wide searches using Resource Explorer until another aggregator index is configured.</p> </note>

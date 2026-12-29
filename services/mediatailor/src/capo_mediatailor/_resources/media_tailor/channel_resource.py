@@ -61,10 +61,10 @@ class ChannelResource:
 
     def put(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         outputs: "capo_mediatailor.types.request_outputs.RequestOutputs",
         playback_mode: "capo_mediatailor.types.playback_mode.PlaybackMode",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         filler_slate: Optional[
             "capo_mediatailor.types.slate_source.SlateSource"
@@ -137,8 +137,8 @@ class ChannelResource:
 
     def read(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.describe_channel_response.DescribeChannelResponse":
         """<p>Describes a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -181,9 +181,9 @@ class ChannelResource:
 
     def update(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         outputs: "capo_mediatailor.types.request_outputs.RequestOutputs",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         filler_slate: Optional[
             "capo_mediatailor.types.slate_source.SlateSource"
@@ -244,8 +244,8 @@ class ChannelResource:
 
     def delete(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_channel_response.DeleteChannelResponse":
         """<p>Deletes a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -336,9 +336,9 @@ class ChannelResource:
 
     def configure_logs_for_channel(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         log_types: "capo_mediatailor.types.log_types.LogTypes",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.configure_logs_for_channel_response.ConfigureLogsForChannelResponse":
         """<p>Configures Amazon CloudWatch log settings for a channel.</p>
@@ -383,10 +383,10 @@ class ChannelResource:
 
     def create_channel(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         outputs: "capo_mediatailor.types.request_outputs.RequestOutputs",
         playback_mode: "capo_mediatailor.types.playback_mode.PlaybackMode",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         filler_slate: Optional[
             "capo_mediatailor.types.slate_source.SlateSource"
@@ -459,8 +459,8 @@ class ChannelResource:
 
     def get_channel_schedule(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         duration_minutes: Optional["capo_mediatailor.types.__string.__string"] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
@@ -519,8 +519,8 @@ class ChannelResource:
 
     def start_channel(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.start_channel_response.StartChannelResponse":
         """<p>Starts a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -563,8 +563,8 @@ class ChannelResource:
 
     def stop_channel(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.stop_channel_response.StopChannelResponse":
         """<p>Stops a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -612,10 +612,10 @@ class AsyncChannelResource:
 
     async def put(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         outputs: "capo_mediatailor.types.request_outputs.RequestOutputs",
         playback_mode: "capo_mediatailor.types.playback_mode.PlaybackMode",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         filler_slate: Optional[
             "capo_mediatailor.types.slate_source.SlateSource"
@@ -689,8 +689,8 @@ class AsyncChannelResource:
 
     async def read(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.describe_channel_response.DescribeChannelResponse":
         """<p>Describes a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -734,9 +734,9 @@ class AsyncChannelResource:
 
     async def update(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         outputs: "capo_mediatailor.types.request_outputs.RequestOutputs",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         filler_slate: Optional[
             "capo_mediatailor.types.slate_source.SlateSource"
@@ -798,8 +798,8 @@ class AsyncChannelResource:
 
     async def delete(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_channel_response.DeleteChannelResponse":
         """<p>Deletes a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -892,9 +892,9 @@ class AsyncChannelResource:
 
     async def configure_logs_for_channel(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         log_types: "capo_mediatailor.types.log_types.LogTypes",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.configure_logs_for_channel_response.ConfigureLogsForChannelResponse":
         """<p>Configures Amazon CloudWatch log settings for a channel.</p>
@@ -940,10 +940,10 @@ class AsyncChannelResource:
 
     async def create_channel(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         outputs: "capo_mediatailor.types.request_outputs.RequestOutputs",
         playback_mode: "capo_mediatailor.types.playback_mode.PlaybackMode",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         filler_slate: Optional[
             "capo_mediatailor.types.slate_source.SlateSource"
@@ -1017,8 +1017,8 @@ class AsyncChannelResource:
 
     async def get_channel_schedule(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         duration_minutes: Optional["capo_mediatailor.types.__string.__string"] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
@@ -1078,8 +1078,8 @@ class AsyncChannelResource:
 
     async def start_channel(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.start_channel_response.StartChannelResponse":
         """<p>Starts a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -1123,8 +1123,8 @@ class AsyncChannelResource:
 
     async def stop_channel(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.stop_channel_response.StopChannelResponse":
         """<p>Stops a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>

@@ -232,11 +232,11 @@ class PollyClient:
 
     def create_voice(
         self,
+        *,
         name: "capo_polly.types.custom_voice_name.CustomVoiceName",
         language_code: "capo_polly.types.custom_voice_language_code.CustomVoiceLanguageCode",
         terms_accepted: "capo_polly.types.terms_accepted.TermsAccepted",
         voice_creation_data: "capo_polly.types.voice_creation_data.VoiceCreationData",
-        *,
         config_overrides: Optional[PollyClientConfig] = None,
         customer_managed_encryption: Optional[
             "capo_polly.types.customer_managed_encryption.CustomerManagedEncryption"
@@ -324,8 +324,8 @@ class PollyClient:
 
     def delete_lexicon(
         self,
-        name: "capo_polly.types.lexicon_name.LexiconName",
         *,
+        name: "capo_polly.types.lexicon_name.LexiconName",
         config_overrides: Optional[PollyClientConfig] = None,
     ) -> "capo_polly.types.delete_lexicon_output.DeleteLexiconOutput":
         """<p>Deletes the specified pronunciation lexicon stored in an Amazon Web Services Region. A lexicon which has been deleted is not available for speech synthesis, nor is it possible to retrieve it using either the <code>GetLexicon</code> or <code>ListLexicon</code> APIs.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html">Managing Lexicons</a>.</p>
@@ -376,8 +376,8 @@ class PollyClient:
 
     def delete_voice(
         self,
-        voice_id: "capo_polly.types.custom_voice_id.CustomVoiceId",
         *,
+        voice_id: "capo_polly.types.custom_voice_id.CustomVoiceId",
         config_overrides: Optional[PollyClientConfig] = None,
     ) -> "capo_polly.types.delete_voice_output.DeleteVoiceOutput":
         """<p>Deletes a custom voice. <code>DescribeVoices</code> and <code>GetVoice</code> stop returning the voice immediately. You can't restore a deleted voice.</p> <p>You can delete a voice in <code>active</code> or <code>failed</code> status. If the voice is in <code>pending</code> status, the request fails with <code>ConflictException</code>. If no custom voice with the specified ID exists in your account and Region, the request fails with <code>ResourceNotFoundException</code>. You can delete the voice even if you disabled its Amazon Web Services KMS key or scheduled it for deletion.</p> <p>This operation requires permissions to perform the <code>polly:DeleteVoice</code> action.</p>
@@ -501,8 +501,8 @@ class PollyClient:
 
     def get_lexicon(
         self,
-        name: "capo_polly.types.lexicon_name.LexiconName",
         *,
+        name: "capo_polly.types.lexicon_name.LexiconName",
         config_overrides: Optional[PollyClientConfig] = None,
     ) -> "capo_polly.types.get_lexicon_output.GetLexiconOutput":
         """<p>Returns the content of the specified pronunciation lexicon stored in an Amazon Web Services Region. For more information, see <a href="https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html">Managing Lexicons</a>.</p>
@@ -551,8 +551,8 @@ class PollyClient:
 
     def get_speech_synthesis_task(
         self,
-        task_id: "capo_polly.types.task_id.TaskId",
         *,
+        task_id: "capo_polly.types.task_id.TaskId",
         config_overrides: Optional[PollyClientConfig] = None,
     ) -> (
         "capo_polly.types.get_speech_synthesis_task_output.GetSpeechSynthesisTaskOutput"
@@ -600,8 +600,8 @@ class PollyClient:
 
     def get_voice(
         self,
-        voice_id: "capo_polly.types.custom_voice_id.CustomVoiceId",
         *,
+        voice_id: "capo_polly.types.custom_voice_id.CustomVoiceId",
         config_overrides: Optional[PollyClientConfig] = None,
     ) -> "capo_polly.types.get_voice_output.GetVoiceOutput":
         """<p>Returns the status and properties of a custom voice. Use this operation after <code>CreateVoice</code> to check whether the status of the voice is <code>active</code> or <code>failed</code>. Unlike <code>DescribeVoices</code>, <code>GetVoice</code> also returns <code>Arn</code>, <code>VoiceCreationData</code>, <code>CustomerManagedEncryption</code>, and <code>StatusReason</code>. If no custom voice with the specified ID exists in your account and Region, the request fails with <code>ResourceNotFoundException</code>.</p> <p>This operation requires permissions to perform the <code>polly:GetVoice</code> action.</p>
@@ -651,8 +651,8 @@ class PollyClient:
 
     def wait_until_voice_active(
         self,
-        voice_id: "capo_polly.types.custom_voice_id.CustomVoiceId",
         *,
+        voice_id: "capo_polly.types.custom_voice_id.CustomVoiceId",
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 120,
@@ -661,10 +661,10 @@ class PollyClient:
         """Wait until a custom voice is active and can be used for speech synthesis.
 
         Args:
-            voice_id (str): <p>The ID of the custom voice that <code>CreateVoice</code> returned, for example, <code>vc-9a8fa85dd3</code>. You can't specify the ARN of the voice.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            voice_id (str): <p>The ID of the custom voice that <code>CreateVoice</code> returned, for example, <code>vc-9a8fa85dd3</code>. You can't specify the ARN of the voice.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -673,7 +673,7 @@ class PollyClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_voice(  # noqa: F841
-                    voice_id=voice_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, voice_id=voice_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -831,8 +831,8 @@ class PollyClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_polly.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_polly.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[PollyClientConfig] = None,
     ) -> "capo_polly.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists the tags for an Amazon Polly resource.</p>
@@ -886,9 +886,9 @@ class PollyClient:
 
     def put_lexicon(
         self,
+        *,
         name: "capo_polly.types.lexicon_name.LexiconName",
         content: "capo_polly.types.lexicon_content.LexiconContent",
-        *,
         config_overrides: Optional[PollyClientConfig] = None,
         tags: Optional["capo_polly.types.tag_map.TagMap"] = None,
     ) -> "capo_polly.types.put_lexicon_output.PutLexiconOutput":
@@ -959,10 +959,10 @@ class PollyClient:
     @contextmanager
     def start_speech_synthesis_stream(
         self,
+        *,
         engine: "capo_polly.types.engine.Engine",
         output_format: "capo_polly.types.output_format.OutputFormat",
         voice_id: "capo_polly.types.voice_id.VoiceId",
-        *,
         config_overrides: Optional[PollyClientConfig] = None,
         language_code: Optional["capo_polly.types.language_code.LanguageCode"] = None,
         lexicon_names: Optional[
@@ -1065,11 +1065,11 @@ class PollyClient:
 
     def start_speech_synthesis_task(
         self,
+        *,
         output_format: "capo_polly.types.output_format.OutputFormat",
         output_s3_bucket_name: "capo_polly.types.output_s3_bucket_name.OutputS3BucketName",
         text: "capo_polly.types.text.Text",
         voice_id: "capo_polly.types.voice_id.VoiceId",
-        *,
         config_overrides: Optional[PollyClientConfig] = None,
         engine: Optional["capo_polly.types.engine.Engine"] = None,
         language_code: Optional["capo_polly.types.language_code.LanguageCode"] = None,
@@ -1171,10 +1171,10 @@ class PollyClient:
     @contextmanager
     def synthesize_speech(
         self,
+        *,
         output_format: "capo_polly.types.output_format.OutputFormat",
         text: "capo_polly.types.text.Text",
         voice_id: "capo_polly.types.voice_id.VoiceId",
-        *,
         config_overrides: Optional[PollyClientConfig] = None,
         engine: Optional["capo_polly.types.engine.Engine"] = None,
         language_code: Optional["capo_polly.types.language_code.LanguageCode"] = None,
@@ -1276,9 +1276,9 @@ class PollyClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_polly.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_polly.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[PollyClientConfig] = None,
     ) -> "capo_polly.types.tag_resource_output.TagResourceOutput":
         """<p>Adds specified tags to a resource with the specified ARN. Existing tags on a resource are not changed if they are not specified in the request parameters. If you specify a tag key that already exists on the resource, the value in the request replaces the existing value.</p>
@@ -1335,9 +1335,9 @@ class PollyClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_polly.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_polly.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[PollyClientConfig] = None,
     ) -> "capo_polly.types.untag_resource_output.UntagResourceOutput":
         """<p>Deletes specified tags from a resource.</p>
@@ -1393,11 +1393,11 @@ class PollyClient:
 
     def presigned_synthesize_speech(
         self,
+        *,
+        expire_in: int = 3600,
         output_format: "capo_polly.types.output_format.OutputFormat",
         text: "capo_polly.types.text.Text",
         voice_id: "capo_polly.types.voice_id.VoiceId",
-        expire_in: int = 3600,
-        *,
         config_overrides: Optional[PollyClientConfig] = None,
         engine: Optional["capo_polly.types.engine.Engine"] = None,
         language_code: Optional["capo_polly.types.language_code.LanguageCode"] = None,

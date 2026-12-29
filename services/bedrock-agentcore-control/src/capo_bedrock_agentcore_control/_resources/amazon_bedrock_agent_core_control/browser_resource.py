@@ -57,8 +57,8 @@ class BrowserResource:
     def create(
         self,
         name: "capo_bedrock_agentcore_control.types.sandbox_name.SandboxName",
-        network_configuration: "capo_bedrock_agentcore_control.types.browser_network_configuration.BrowserNetworkConfiguration",
         *,
+        network_configuration: "capo_bedrock_agentcore_control.types.browser_network_configuration.BrowserNetworkConfiguration",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"
@@ -367,8 +367,8 @@ class AsyncBrowserResource:
     async def create(
         self,
         name: "capo_bedrock_agentcore_control.types.sandbox_name.SandboxName",
-        network_configuration: "capo_bedrock_agentcore_control.types.browser_network_configuration.BrowserNetworkConfiguration",
         *,
+        network_configuration: "capo_bedrock_agentcore_control.types.browser_network_configuration.BrowserNetworkConfiguration",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"

@@ -159,8 +159,8 @@ class ApiGatewayManagementApiClient:
 
     def delete_connection(
         self,
-        connection_id: "capo_apigatewaymanagementapi.types.__string.__string",
         *,
+        connection_id: "capo_apigatewaymanagementapi.types.__string.__string",
         config_overrides: Optional[ApiGatewayManagementApiClientConfig] = None,
     ) -> None:
         """<p>Delete the connection with the provided id.</p>
@@ -201,8 +201,8 @@ class ApiGatewayManagementApiClient:
 
     def get_connection(
         self,
-        connection_id: "capo_apigatewaymanagementapi.types.__string.__string",
         *,
+        connection_id: "capo_apigatewaymanagementapi.types.__string.__string",
         config_overrides: Optional[ApiGatewayManagementApiClientConfig] = None,
     ) -> "capo_apigatewaymanagementapi.types.get_connection_response.GetConnectionResponse":
         """<p>Get information about the connection with the provided id.</p>
@@ -245,8 +245,8 @@ class ApiGatewayManagementApiClient:
 
     def post_to_connection(
         self,
-        connection_id: "capo_apigatewaymanagementapi.types.__string.__string",
         *,
+        connection_id: "capo_apigatewaymanagementapi.types.__string.__string",
         config_overrides: Optional[ApiGatewayManagementApiClientConfig] = None,
         data: Optional["capo_apigatewaymanagementapi.types.data.Data"] = None,
     ) -> None:

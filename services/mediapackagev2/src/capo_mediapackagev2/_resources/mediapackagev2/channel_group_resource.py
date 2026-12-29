@@ -49,8 +49,8 @@ class ChannelGroupResource:
 
     def put(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[MediaPackageV2ClientConfig] = None,
         client_token: Optional[
             "capo_mediapackagev2.types.idempotency_token.IdempotencyToken"
@@ -122,8 +122,8 @@ class ChannelGroupResource:
 
     def read(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[MediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.get_channel_group_response.GetChannelGroupResponse":
         """<p>Retrieves the specified channel group that's configured in AWS Elemental MediaPackage.</p>
@@ -176,8 +176,8 @@ class ChannelGroupResource:
 
     def update(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[MediaPackageV2ClientConfig] = None,
         e_tag: Optional["capo_mediapackagev2.types.entity_tag.EntityTag"] = None,
         description: Optional[
@@ -241,8 +241,8 @@ class ChannelGroupResource:
 
     def delete(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[MediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.delete_channel_group_response.DeleteChannelGroupResponse":
         """<p>Delete a channel group. You must delete the channel group's channels and origin endpoints before you can delete the channel group. If you delete a channel group, you'll lose access to the egress domain and will have to create a new channel group to replace it.</p>
@@ -359,8 +359,8 @@ class AsyncChannelGroupResource:
 
     async def put(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         client_token: Optional[
             "capo_mediapackagev2.types.idempotency_token.IdempotencyToken"
@@ -433,8 +433,8 @@ class AsyncChannelGroupResource:
 
     async def read(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.get_channel_group_response.GetChannelGroupResponse":
         """<p>Retrieves the specified channel group that's configured in AWS Elemental MediaPackage.</p>
@@ -488,8 +488,8 @@ class AsyncChannelGroupResource:
 
     async def update(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
         e_tag: Optional["capo_mediapackagev2.types.entity_tag.EntityTag"] = None,
         description: Optional[
@@ -554,8 +554,8 @@ class AsyncChannelGroupResource:
 
     async def delete(
         self,
-        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         *,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
     ) -> "capo_mediapackagev2.types.delete_channel_group_response.DeleteChannelGroupResponse":
         """<p>Delete a channel group. You must delete the channel group's channels and origin endpoints before you can delete the channel group. If you delete a channel group, you'll lose access to the egress domain and will have to create a new channel group to replace it.</p>

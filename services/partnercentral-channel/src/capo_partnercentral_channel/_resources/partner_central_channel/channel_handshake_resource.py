@@ -54,10 +54,10 @@ class ChannelHandshakeResource:
 
     def create(
         self,
+        *,
         handshake_type: "capo_partnercentral_channel.types.handshake_type.HandshakeType",
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         associated_resource_identifier: "capo_partnercentral_channel.types.associated_resource_identifier.AssociatedResourceIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         payload: Optional[
             "capo_partnercentral_channel.types.channel_handshake_payload.ChannelHandshakePayload"
@@ -142,10 +142,10 @@ class ChannelHandshakeResource:
 
     def list(
         self,
+        *,
         handshake_type: "capo_partnercentral_channel.types.handshake_type.HandshakeType",
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         participant_type: "capo_partnercentral_channel.types.participant_type.ParticipantType",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         max_results: Optional[int] = None,
         statuses: Optional[
@@ -242,9 +242,9 @@ class ChannelHandshakeResource:
 
     def accept_channel_handshake(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_handshake_identifier.ChannelHandshakeIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.accept_channel_handshake_response.AcceptChannelHandshakeResponse":
         """<p>Accepts a pending channel handshake request from another AWS account.</p>
@@ -299,9 +299,9 @@ class ChannelHandshakeResource:
 
     def cancel_channel_handshake(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_handshake_identifier.ChannelHandshakeIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.cancel_channel_handshake_response.CancelChannelHandshakeResponse":
         """<p>Cancels a pending channel handshake request.</p>
@@ -356,9 +356,9 @@ class ChannelHandshakeResource:
 
     def reject_channel_handshake(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_handshake_identifier.ChannelHandshakeIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.reject_channel_handshake_response.RejectChannelHandshakeResponse":
         """<p>Rejects a pending channel handshake request.</p>
@@ -418,10 +418,10 @@ class AsyncChannelHandshakeResource:
 
     async def create(
         self,
+        *,
         handshake_type: "capo_partnercentral_channel.types.handshake_type.HandshakeType",
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         associated_resource_identifier: "capo_partnercentral_channel.types.associated_resource_identifier.AssociatedResourceIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         payload: Optional[
             "capo_partnercentral_channel.types.channel_handshake_payload.ChannelHandshakePayload"
@@ -507,10 +507,10 @@ class AsyncChannelHandshakeResource:
 
     async def list(
         self,
+        *,
         handshake_type: "capo_partnercentral_channel.types.handshake_type.HandshakeType",
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         participant_type: "capo_partnercentral_channel.types.participant_type.ParticipantType",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         max_results: Optional[int] = None,
         statuses: Optional[
@@ -608,9 +608,9 @@ class AsyncChannelHandshakeResource:
 
     async def accept_channel_handshake(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_handshake_identifier.ChannelHandshakeIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.accept_channel_handshake_response.AcceptChannelHandshakeResponse":
         """<p>Accepts a pending channel handshake request from another AWS account.</p>
@@ -666,9 +666,9 @@ class AsyncChannelHandshakeResource:
 
     async def cancel_channel_handshake(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_handshake_identifier.ChannelHandshakeIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.cancel_channel_handshake_response.CancelChannelHandshakeResponse":
         """<p>Cancels a pending channel handshake request.</p>
@@ -724,9 +724,9 @@ class AsyncChannelHandshakeResource:
 
     async def reject_channel_handshake(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_handshake_identifier.ChannelHandshakeIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.reject_channel_handshake_response.RejectChannelHandshakeResponse":
         """<p>Rejects a pending channel handshake request.</p>

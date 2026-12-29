@@ -42,9 +42,9 @@ class OdbNetworkResource:
 
     def create(
         self,
+        *,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
         client_subnet_cidr: str,
-        *,
         config_overrides: Optional[odbClientConfig] = None,
         availability_zone: Optional[str] = None,
         availability_zone_id: Optional[str] = None,
@@ -168,8 +168,8 @@ class OdbNetworkResource:
 
     def read(
         self,
-        odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.get_odb_network_output.GetOdbNetworkOutput":
         """<p>Returns information about the specified ODB network.</p>
@@ -217,8 +217,8 @@ class OdbNetworkResource:
 
     def update(
         self,
-        odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -335,9 +335,9 @@ class OdbNetworkResource:
 
     def delete(
         self,
+        *,
         odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         delete_associated_resources: bool,
-        *,
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.delete_odb_network_output.DeleteOdbNetworkOutput":
         """<p>Deletes the specified ODB network.</p>
@@ -444,9 +444,9 @@ class AsyncOdbNetworkResource:
 
     async def create(
         self,
+        *,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
         client_subnet_cidr: str,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         availability_zone: Optional[str] = None,
         availability_zone_id: Optional[str] = None,
@@ -571,8 +571,8 @@ class AsyncOdbNetworkResource:
 
     async def read(
         self,
-        odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_odb_network_output.GetOdbNetworkOutput":
         """<p>Returns information about the specified ODB network.</p>
@@ -621,8 +621,8 @@ class AsyncOdbNetworkResource:
 
     async def update(
         self,
-        odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -740,9 +740,9 @@ class AsyncOdbNetworkResource:
 
     async def delete(
         self,
+        *,
         odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         delete_associated_resources: bool,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_odb_network_output.DeleteOdbNetworkOutput":
         """<p>Deletes the specified ODB network.</p>

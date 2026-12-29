@@ -40,9 +40,9 @@ class ExascaleDbStorageVaultResource:
 
     def create(
         self,
+        *,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
         high_capacity_database_storage_total_size_in_g_bs: int,
-        *,
         config_overrides: Optional[odbClientConfig] = None,
         additional_flash_cache_in_percent: Optional[int] = None,
         autoscale_limit_in_g_bs: Optional[int] = None,
@@ -141,8 +141,8 @@ class ExascaleDbStorageVaultResource:
 
     def read(
         self,
-        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.get_exascale_db_storage_vault_output.GetExascaleDbStorageVaultOutput":
         """<p>Returns information about the specified Exascale storage vault.</p>
@@ -190,8 +190,8 @@ class ExascaleDbStorageVaultResource:
 
     def update(
         self,
-        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         additional_flash_cache_in_percent: Optional[int] = None,
         autoscale_limit_in_g_bs: Optional[int] = None,
@@ -270,8 +270,8 @@ class ExascaleDbStorageVaultResource:
 
     def delete(
         self,
-        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.delete_exascale_db_storage_vault_output.DeleteExascaleDbStorageVaultOutput":
         """<p>Deletes the specified Exascale storage vault.</p>
@@ -390,9 +390,9 @@ class AsyncExascaleDbStorageVaultResource:
 
     async def create(
         self,
+        *,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
         high_capacity_database_storage_total_size_in_g_bs: int,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         additional_flash_cache_in_percent: Optional[int] = None,
         autoscale_limit_in_g_bs: Optional[int] = None,
@@ -492,8 +492,8 @@ class AsyncExascaleDbStorageVaultResource:
 
     async def read(
         self,
-        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_exascale_db_storage_vault_output.GetExascaleDbStorageVaultOutput":
         """<p>Returns information about the specified Exascale storage vault.</p>
@@ -542,8 +542,8 @@ class AsyncExascaleDbStorageVaultResource:
 
     async def update(
         self,
-        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         additional_flash_cache_in_percent: Optional[int] = None,
         autoscale_limit_in_g_bs: Optional[int] = None,
@@ -623,8 +623,8 @@ class AsyncExascaleDbStorageVaultResource:
 
     async def delete(
         self,
-        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_exascale_db_storage_vault_output.DeleteExascaleDbStorageVaultOutput":
         """<p>Deletes the specified Exascale storage vault.</p>

@@ -197,8 +197,8 @@ class AsyncMarketplaceReportingClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         *,
+        resource_arn: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         config_overrides: Optional[AsyncMarketplaceReportingClientConfig] = None,
     ) -> "capo_marketplace_reporting.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """Lists the tags on a data subscription owned by the calling account.
@@ -254,9 +254,9 @@ class AsyncMarketplaceReportingClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         tags: "capo_marketplace_reporting.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncMarketplaceReportingClientConfig] = None,
     ) -> "capo_marketplace_reporting.types.tag_resource_output.TagResourceOutput":
         """Adds or overwrites tags on a data subscription owned by the calling account.
@@ -314,9 +314,9 @@ class AsyncMarketplaceReportingClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         tag_keys: "capo_marketplace_reporting.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncMarketplaceReportingClientConfig] = None,
     ) -> "capo_marketplace_reporting.types.untag_resource_output.UntagResourceOutput":
         """Removes the named tag keys from a data subscription owned by the calling account.
@@ -374,9 +374,9 @@ class AsyncMarketplaceReportingClient:
 
     async def get_buyer_dashboard(
         self,
+        *,
         dashboard_identifier: "capo_marketplace_reporting.types.dashboard_identifier.DashboardIdentifier",
         embedding_domains: "capo_marketplace_reporting.types.embedding_domains.EmbeddingDomains",
-        *,
         config_overrides: Optional[AsyncMarketplaceReportingClientConfig] = None,
     ) -> "capo_marketplace_reporting.types.get_buyer_dashboard_output.GetBuyerDashboardOutput":
         """<p>Generates an embedding URL for an Amazon QuickSight dashboard for an anonymous user.</p> <note> <p>This API is available only to Amazon Web Services Organization management accounts or delegated administrators registered for the procurement insights (<code>procurement-insights.marketplace.amazonaws.com</code>) feature.</p> </note> <p>The following rules apply to a generated URL:</p> <ul> <li> <p>It contains a temporary bearer token, valid for 5 minutes after it is generated. Once redeemed within that period, it cannot be re-used again.</p> </li> <li> <p>It has a session lifetime of one hour. The 5-minute validity period runs separately from the session lifetime.</p> </li> </ul>
@@ -436,11 +436,11 @@ class AsyncMarketplaceReportingClient:
 
     async def create_data_subscription(
         self,
+        *,
         dataset_identifier: "capo_marketplace_reporting.types.seller_dataset_identifier.SellerDatasetIdentifier",
         delivery_method: "capo_marketplace_reporting.types.delivery_method.DeliveryMethod",
         s3_arn: "capo_marketplace_reporting.types.s3_bucket_arn.S3BucketArn",
         kms_key_arn: "capo_marketplace_reporting.types.kms_key_arn.KmsKeyArn",
-        *,
         config_overrides: Optional[AsyncMarketplaceReportingClientConfig] = None,
         client_token: Optional[
             "capo_marketplace_reporting.types.client_token.ClientToken"
@@ -520,8 +520,8 @@ class AsyncMarketplaceReportingClient:
 
     async def get_data_subscription(
         self,
-        data_subscription_identifier: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         *,
+        data_subscription_identifier: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         config_overrides: Optional[AsyncMarketplaceReportingClientConfig] = None,
     ) -> "capo_marketplace_reporting.types.get_data_subscription_output.GetDataSubscriptionOutput":
         """Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
@@ -577,8 +577,8 @@ class AsyncMarketplaceReportingClient:
 
     async def delete_data_subscription(
         self,
-        data_subscription_identifier: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         *,
+        data_subscription_identifier: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         config_overrides: Optional[AsyncMarketplaceReportingClientConfig] = None,
     ) -> "capo_marketplace_reporting.types.delete_data_subscription_output.DeleteDataSubscriptionOutput":
         """Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.

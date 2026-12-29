@@ -189,9 +189,9 @@ class rbinClient:
 
     def create_rule(
         self,
+        *,
         retention_period: "capo_rbin.types.retention_period.RetentionPeriod",
         resource_type: "capo_rbin.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[rbinClientConfig] = None,
         description: Optional["capo_rbin.types.description.Description"] = None,
         tags: Optional["capo_rbin.types.tag_list.TagList"] = None,
@@ -263,8 +263,8 @@ class rbinClient:
 
     def delete_rule(
         self,
-        identifier: "capo_rbin.types.rule_identifier.RuleIdentifier",
         *,
+        identifier: "capo_rbin.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[rbinClientConfig] = None,
     ) -> "capo_rbin.types.delete_rule_response.DeleteRuleResponse":
         """<p>Deletes a Recycle Bin retention rule. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/recycle-bin-working-with-rules.html#recycle-bin-delete-rule"> Delete Recycle Bin retention rules</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p>
@@ -311,8 +311,8 @@ class rbinClient:
 
     def get_rule(
         self,
-        identifier: "capo_rbin.types.rule_identifier.RuleIdentifier",
         *,
+        identifier: "capo_rbin.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[rbinClientConfig] = None,
     ) -> "capo_rbin.types.get_rule_response.GetRuleResponse":
         """<p>Gets information about a Recycle Bin retention rule.</p>
@@ -356,8 +356,8 @@ class rbinClient:
 
     def list_rules(
         self,
-        resource_type: "capo_rbin.types.resource_type.ResourceType",
         *,
+        resource_type: "capo_rbin.types.resource_type.ResourceType",
         config_overrides: Optional[rbinClientConfig] = None,
         max_results: Optional["capo_rbin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_rbin.types.next_token.NextToken"] = None,
@@ -422,8 +422,8 @@ class rbinClient:
 
     def iter_list_rules(
         self,
-        resource_type: "capo_rbin.types.resource_type.ResourceType",
         *,
+        resource_type: "capo_rbin.types.resource_type.ResourceType",
         config_overrides: Optional[rbinClientConfig] = None,
         max_results: Optional["capo_rbin.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_rbin.types.next_token.NextToken"] = None,
@@ -436,10 +436,10 @@ class rbinClient:
         _token = next_token
         while True:
             _response = self.list_rules(
-                resource_type=resource_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                resource_type=resource_type,
                 resource_tags=resource_tags,
                 lock_state=lock_state,
                 exclude_resource_tags=exclude_resource_tags,
@@ -454,8 +454,8 @@ class rbinClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_rbin.types.rule_arn.RuleArn",
         *,
+        resource_arn: "capo_rbin.types.rule_arn.RuleArn",
         config_overrides: Optional[rbinClientConfig] = None,
     ) -> "capo_rbin.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags assigned to a retention rule.</p>
@@ -501,9 +501,9 @@ class rbinClient:
 
     def lock_rule(
         self,
+        *,
         identifier: "capo_rbin.types.rule_identifier.RuleIdentifier",
         lock_configuration: "capo_rbin.types.lock_configuration.LockConfiguration",
-        *,
         config_overrides: Optional[rbinClientConfig] = None,
     ) -> "capo_rbin.types.lock_rule_response.LockRuleResponse":
         """<p>Locks a Region-level retention rule. A locked retention rule can't be modified or deleted.</p> <note> <p>You can't lock tag-level retention rules, or Region-level retention rules that have exclusion tags.</p> </note>
@@ -550,9 +550,9 @@ class rbinClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_rbin.types.rule_arn.RuleArn",
         tags: "capo_rbin.types.tag_list.TagList",
-        *,
         config_overrides: Optional[rbinClientConfig] = None,
     ) -> "capo_rbin.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns tags to the specified retention rule.</p>
@@ -601,8 +601,8 @@ class rbinClient:
 
     def unlock_rule(
         self,
-        identifier: "capo_rbin.types.rule_identifier.RuleIdentifier",
         *,
+        identifier: "capo_rbin.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[rbinClientConfig] = None,
     ) -> "capo_rbin.types.unlock_rule_response.UnlockRuleResponse":
         """<p>Unlocks a retention rule. After a retention rule is unlocked, it can be modified or deleted only after the unlock delay period expires.</p>
@@ -649,9 +649,9 @@ class rbinClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_rbin.types.rule_arn.RuleArn",
         tag_keys: "capo_rbin.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[rbinClientConfig] = None,
     ) -> "capo_rbin.types.untag_resource_response.UntagResourceResponse":
         """<p>Unassigns a tag from a retention rule.</p>
@@ -699,8 +699,8 @@ class rbinClient:
 
     def update_rule(
         self,
-        identifier: "capo_rbin.types.rule_identifier.RuleIdentifier",
         *,
+        identifier: "capo_rbin.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[rbinClientConfig] = None,
         retention_period: Optional[
             "capo_rbin.types.retention_period.RetentionPeriod"

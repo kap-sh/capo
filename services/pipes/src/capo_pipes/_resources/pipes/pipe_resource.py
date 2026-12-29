@@ -61,11 +61,11 @@ class PipeResource:
 
     def put(
         self,
+        *,
         name: "capo_pipes.types.pipe_name.PipeName",
         source: "capo_pipes.types.arn_or_url.ArnOrUrl",
         target: "capo_pipes.types.arn.Arn",
         role_arn: "capo_pipes.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[PipesClientConfig] = None,
         description: Optional[
             "capo_pipes.types.pipe_description.PipeDescription"
@@ -177,8 +177,8 @@ class PipeResource:
 
     def read(
         self,
-        name: "capo_pipes.types.pipe_name.PipeName",
         *,
+        name: "capo_pipes.types.pipe_name.PipeName",
         config_overrides: Optional[PipesClientConfig] = None,
     ) -> "capo_pipes.types.describe_pipe_response.DescribePipeResponse":
         """<p>Get the information about an existing pipe. For more information about pipes, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html">Amazon EventBridge Pipes</a> in the Amazon EventBridge User Guide.</p>
@@ -233,9 +233,9 @@ class PipeResource:
 
     def update(
         self,
+        *,
         name: "capo_pipes.types.pipe_name.PipeName",
         role_arn: "capo_pipes.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[PipesClientConfig] = None,
         description: Optional[
             "capo_pipes.types.pipe_description.PipeDescription"
@@ -342,8 +342,8 @@ class PipeResource:
 
     def delete(
         self,
-        name: "capo_pipes.types.pipe_name.PipeName",
         *,
+        name: "capo_pipes.types.pipe_name.PipeName",
         config_overrides: Optional[PipesClientConfig] = None,
     ) -> "capo_pipes.types.delete_pipe_response.DeletePipeResponse":
         """<p>Delete an existing pipe. For more information about pipes, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html">Amazon EventBridge Pipes</a> in the Amazon EventBridge User Guide.</p>
@@ -477,8 +477,8 @@ class PipeResource:
 
     def start_pipe(
         self,
-        name: "capo_pipes.types.pipe_name.PipeName",
         *,
+        name: "capo_pipes.types.pipe_name.PipeName",
         config_overrides: Optional[PipesClientConfig] = None,
     ) -> "capo_pipes.types.start_pipe_response.StartPipeResponse":
         """<p>Start an existing pipe.</p>
@@ -522,8 +522,8 @@ class PipeResource:
 
     def stop_pipe(
         self,
-        name: "capo_pipes.types.pipe_name.PipeName",
         *,
+        name: "capo_pipes.types.pipe_name.PipeName",
         config_overrides: Optional[PipesClientConfig] = None,
     ) -> "capo_pipes.types.stop_pipe_response.StopPipeResponse":
         """<p>Stop an existing pipe.</p>
@@ -570,11 +570,11 @@ class AsyncPipeResource:
 
     async def put(
         self,
+        *,
         name: "capo_pipes.types.pipe_name.PipeName",
         source: "capo_pipes.types.arn_or_url.ArnOrUrl",
         target: "capo_pipes.types.arn.Arn",
         role_arn: "capo_pipes.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncPipesClientConfig] = None,
         description: Optional[
             "capo_pipes.types.pipe_description.PipeDescription"
@@ -687,8 +687,8 @@ class AsyncPipeResource:
 
     async def read(
         self,
-        name: "capo_pipes.types.pipe_name.PipeName",
         *,
+        name: "capo_pipes.types.pipe_name.PipeName",
         config_overrides: Optional[AsyncPipesClientConfig] = None,
     ) -> "capo_pipes.types.describe_pipe_response.DescribePipeResponse":
         """<p>Get the information about an existing pipe. For more information about pipes, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html">Amazon EventBridge Pipes</a> in the Amazon EventBridge User Guide.</p>
@@ -744,9 +744,9 @@ class AsyncPipeResource:
 
     async def update(
         self,
+        *,
         name: "capo_pipes.types.pipe_name.PipeName",
         role_arn: "capo_pipes.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncPipesClientConfig] = None,
         description: Optional[
             "capo_pipes.types.pipe_description.PipeDescription"
@@ -854,8 +854,8 @@ class AsyncPipeResource:
 
     async def delete(
         self,
-        name: "capo_pipes.types.pipe_name.PipeName",
         *,
+        name: "capo_pipes.types.pipe_name.PipeName",
         config_overrides: Optional[AsyncPipesClientConfig] = None,
     ) -> "capo_pipes.types.delete_pipe_response.DeletePipeResponse":
         """<p>Delete an existing pipe. For more information about pipes, see <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html">Amazon EventBridge Pipes</a> in the Amazon EventBridge User Guide.</p>
@@ -993,8 +993,8 @@ class AsyncPipeResource:
 
     async def start_pipe(
         self,
-        name: "capo_pipes.types.pipe_name.PipeName",
         *,
+        name: "capo_pipes.types.pipe_name.PipeName",
         config_overrides: Optional[AsyncPipesClientConfig] = None,
     ) -> "capo_pipes.types.start_pipe_response.StartPipeResponse":
         """<p>Start an existing pipe.</p>
@@ -1041,8 +1041,8 @@ class AsyncPipeResource:
 
     async def stop_pipe(
         self,
-        name: "capo_pipes.types.pipe_name.PipeName",
         *,
+        name: "capo_pipes.types.pipe_name.PipeName",
         config_overrides: Optional[AsyncPipesClientConfig] = None,
     ) -> "capo_pipes.types.stop_pipe_response.StopPipeResponse":
         """<p>Stop an existing pipe.</p>

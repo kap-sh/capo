@@ -127,12 +127,12 @@ class CollaborationResource:
 
     def create(
         self,
+        *,
         members: "capo_cleanrooms.types.member_list.MemberList",
         name: "capo_cleanrooms.types.collaboration_name.CollaborationName",
         creator_member_abilities: "capo_cleanrooms.types.member_abilities.MemberAbilities",
         creator_display_name: "capo_cleanrooms.types.display_name.DisplayName",
         query_log_status: "capo_cleanrooms.types.collaboration_query_log_status.CollaborationQueryLogStatus",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.collaboration_description.CollaborationDescription"
@@ -246,8 +246,8 @@ class CollaborationResource:
 
     def read(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_output.GetCollaborationOutput":
         """<p>Returns metadata about a collaboration.</p>
@@ -294,8 +294,8 @@ class CollaborationResource:
 
     def update(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         name: Optional[
             "capo_cleanrooms.types.collaboration_name.CollaborationName"
@@ -360,8 +360,8 @@ class CollaborationResource:
 
     def delete(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_collaboration_output.DeleteCollaborationOutput":
         """<p>Deletes a collaboration. It can only be called by the collaboration owner.</p>
@@ -468,9 +468,9 @@ class CollaborationResource:
 
     def batch_get_collaboration_analysis_template(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         analysis_template_arns: "capo_cleanrooms.types.analysis_template_arn_list.AnalysisTemplateArnList",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.batch_get_collaboration_analysis_template_output.BatchGetCollaborationAnalysisTemplateOutput":
         """<p>Retrieves multiple analysis templates within a collaboration by their Amazon Resource Names (ARNs).</p>
@@ -532,9 +532,9 @@ class CollaborationResource:
 
     def batch_get_schema(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         names: "capo_cleanrooms.types.table_alias_list.TableAliasList",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.batch_get_schema_output.BatchGetSchemaOutput":
         """<p>Retrieves multiple schemas by their identifiers.</p>
@@ -584,9 +584,9 @@ class CollaborationResource:
 
     def batch_get_schema_analysis_rule(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         schema_analysis_rule_requests: "capo_cleanrooms.types.schema_analysis_rule_request_list.SchemaAnalysisRuleRequestList",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.batch_get_schema_analysis_rule_output.BatchGetSchemaAnalysisRuleOutput":
         """<p>Retrieves multiple analysis rule schemas.</p>
@@ -636,9 +636,9 @@ class CollaborationResource:
 
     def create_collaboration_change_request(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         changes: "capo_cleanrooms.types.change_input_list.ChangeInputList",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.create_collaboration_change_request_output.CreateCollaborationChangeRequestOutput":
         """<p>Creates a new change request to modify an existing collaboration. This enables post-creation modifications to collaborations through a structured API-driven approach.</p>
@@ -690,9 +690,9 @@ class CollaborationResource:
 
     def delete_member(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         account_id: "capo_cleanrooms.types.account_id.AccountId",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_member_output.DeleteMemberOutput":
         """<p>Removes the specified member from a collaboration. The removed member is placed in the Removed status and can't interact with the collaboration. The removed member's data is inaccessible to active members of the collaboration.</p>
@@ -743,9 +743,9 @@ class CollaborationResource:
 
     def get_collaboration_analysis_template(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         analysis_template_arn: "capo_cleanrooms.types.analysis_template_arn.AnalysisTemplateArn",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_analysis_template_output.GetCollaborationAnalysisTemplateOutput":
         """<p>Retrieves an analysis template within a collaboration.</p>
@@ -807,9 +807,9 @@ class CollaborationResource:
 
     def get_collaboration_change_request(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         change_request_identifier: "capo_cleanrooms.types.collaboration_change_request_identifier.CollaborationChangeRequestIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_change_request_output.GetCollaborationChangeRequestOutput":
         """<p>Retrieves detailed information about a specific collaboration change request.</p>
@@ -859,9 +859,9 @@ class CollaborationResource:
 
     def get_collaboration_configured_audience_model_association(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         configured_audience_model_association_identifier: "capo_cleanrooms.types.configured_audience_model_association_identifier.ConfiguredAudienceModelAssociationIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_configured_audience_model_association_output.GetCollaborationConfiguredAudienceModelAssociationOutput":
         """<p>Retrieves a configured audience model association within a collaboration.</p>
@@ -912,9 +912,9 @@ class CollaborationResource:
 
     def get_collaboration_id_namespace_association(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         id_namespace_association_identifier: "capo_cleanrooms.types.id_namespace_association_identifier.IdNamespaceAssociationIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_id_namespace_association_output.GetCollaborationIdNamespaceAssociationOutput":
         """<p>Retrieves an ID namespace association from a specific collaboration.</p>
@@ -964,9 +964,9 @@ class CollaborationResource:
 
     def get_collaboration_privacy_budget_template(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         privacy_budget_template_identifier: "capo_cleanrooms.types.privacy_budget_template_identifier.PrivacyBudgetTemplateIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_privacy_budget_template_output.GetCollaborationPrivacyBudgetTemplateOutput":
         """<p>Returns details about a specified privacy budget template.</p>
@@ -1016,9 +1016,9 @@ class CollaborationResource:
 
     def get_schema(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         name: "capo_cleanrooms.types.table_alias.TableAlias",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_schema_output.GetSchemaOutput":
         """<p>Retrieves the schema for a relation within a collaboration.</p>
@@ -1068,10 +1068,10 @@ class CollaborationResource:
 
     def get_schema_analysis_rule(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         name: "capo_cleanrooms.types.table_alias.TableAlias",
         type: "capo_cleanrooms.types.analysis_rule_type.AnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_schema_analysis_rule_output.GetSchemaAnalysisRuleOutput":
         """<p>Retrieves a schema analysis rule.</p>
@@ -1123,8 +1123,8 @@ class CollaborationResource:
 
     def list_collaboration_analysis_templates(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -1182,8 +1182,8 @@ class CollaborationResource:
 
     def list_collaboration_change_requests(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         status: Optional[
             "capo_cleanrooms.types.change_request_status.ChangeRequestStatus"
@@ -1247,8 +1247,8 @@ class CollaborationResource:
 
     def list_collaboration_configured_audience_model_associations(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -1307,8 +1307,8 @@ class CollaborationResource:
 
     def list_collaboration_id_namespace_associations(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -1367,9 +1367,9 @@ class CollaborationResource:
 
     def list_collaboration_privacy_budgets(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         max_results: Optional["capo_cleanrooms.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -1435,8 +1435,8 @@ class CollaborationResource:
 
     def list_collaboration_privacy_budget_templates(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -1495,8 +1495,8 @@ class CollaborationResource:
 
     def list_members(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -1554,8 +1554,8 @@ class CollaborationResource:
 
     def list_schemas(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         schema_type: Optional["capo_cleanrooms.types.schema_type.SchemaType"] = None,
         next_token: Optional[
@@ -1617,10 +1617,10 @@ class CollaborationResource:
 
     def update_collaboration_change_request(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         change_request_identifier: "capo_cleanrooms.types.collaboration_change_request_identifier.CollaborationChangeRequestIdentifier",
         action: "capo_cleanrooms.types.change_request_action.ChangeRequestAction",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_collaboration_change_request_output.UpdateCollaborationChangeRequestOutput":
         """<p>Updates an existing collaboration change request. This operation allows approval actions for pending change requests in collaborations (APPROVE, DENY, CANCEL, COMMIT).</p> <p>For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.</p>
@@ -1678,12 +1678,12 @@ class AsyncCollaborationResource:
 
     async def create(
         self,
+        *,
         members: "capo_cleanrooms.types.member_list.MemberList",
         name: "capo_cleanrooms.types.collaboration_name.CollaborationName",
         creator_member_abilities: "capo_cleanrooms.types.member_abilities.MemberAbilities",
         creator_display_name: "capo_cleanrooms.types.display_name.DisplayName",
         query_log_status: "capo_cleanrooms.types.collaboration_query_log_status.CollaborationQueryLogStatus",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.collaboration_description.CollaborationDescription"
@@ -1798,8 +1798,8 @@ class AsyncCollaborationResource:
 
     async def read(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_output.GetCollaborationOutput":
         """<p>Returns metadata about a collaboration.</p>
@@ -1847,8 +1847,8 @@ class AsyncCollaborationResource:
 
     async def update(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         name: Optional[
             "capo_cleanrooms.types.collaboration_name.CollaborationName"
@@ -1914,8 +1914,8 @@ class AsyncCollaborationResource:
 
     async def delete(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_collaboration_output.DeleteCollaborationOutput":
         """<p>Deletes a collaboration. It can only be called by the collaboration owner.</p>
@@ -2024,9 +2024,9 @@ class AsyncCollaborationResource:
 
     async def batch_get_collaboration_analysis_template(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         analysis_template_arns: "capo_cleanrooms.types.analysis_template_arn_list.AnalysisTemplateArnList",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.batch_get_collaboration_analysis_template_output.BatchGetCollaborationAnalysisTemplateOutput":
         """<p>Retrieves multiple analysis templates within a collaboration by their Amazon Resource Names (ARNs).</p>
@@ -2089,9 +2089,9 @@ class AsyncCollaborationResource:
 
     async def batch_get_schema(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         names: "capo_cleanrooms.types.table_alias_list.TableAliasList",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.batch_get_schema_output.BatchGetSchemaOutput":
         """<p>Retrieves multiple schemas by their identifiers.</p>
@@ -2142,9 +2142,9 @@ class AsyncCollaborationResource:
 
     async def batch_get_schema_analysis_rule(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         schema_analysis_rule_requests: "capo_cleanrooms.types.schema_analysis_rule_request_list.SchemaAnalysisRuleRequestList",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.batch_get_schema_analysis_rule_output.BatchGetSchemaAnalysisRuleOutput":
         """<p>Retrieves multiple analysis rule schemas.</p>
@@ -2195,9 +2195,9 @@ class AsyncCollaborationResource:
 
     async def create_collaboration_change_request(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         changes: "capo_cleanrooms.types.change_input_list.ChangeInputList",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.create_collaboration_change_request_output.CreateCollaborationChangeRequestOutput":
         """<p>Creates a new change request to modify an existing collaboration. This enables post-creation modifications to collaborations through a structured API-driven approach.</p>
@@ -2250,9 +2250,9 @@ class AsyncCollaborationResource:
 
     async def delete_member(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         account_id: "capo_cleanrooms.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_member_output.DeleteMemberOutput":
         """<p>Removes the specified member from a collaboration. The removed member is placed in the Removed status and can't interact with the collaboration. The removed member's data is inaccessible to active members of the collaboration.</p>
@@ -2304,9 +2304,9 @@ class AsyncCollaborationResource:
 
     async def get_collaboration_analysis_template(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         analysis_template_arn: "capo_cleanrooms.types.analysis_template_arn.AnalysisTemplateArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_analysis_template_output.GetCollaborationAnalysisTemplateOutput":
         """<p>Retrieves an analysis template within a collaboration.</p>
@@ -2369,9 +2369,9 @@ class AsyncCollaborationResource:
 
     async def get_collaboration_change_request(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         change_request_identifier: "capo_cleanrooms.types.collaboration_change_request_identifier.CollaborationChangeRequestIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_change_request_output.GetCollaborationChangeRequestOutput":
         """<p>Retrieves detailed information about a specific collaboration change request.</p>
@@ -2422,9 +2422,9 @@ class AsyncCollaborationResource:
 
     async def get_collaboration_configured_audience_model_association(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         configured_audience_model_association_identifier: "capo_cleanrooms.types.configured_audience_model_association_identifier.ConfiguredAudienceModelAssociationIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_configured_audience_model_association_output.GetCollaborationConfiguredAudienceModelAssociationOutput":
         """<p>Retrieves a configured audience model association within a collaboration.</p>
@@ -2476,9 +2476,9 @@ class AsyncCollaborationResource:
 
     async def get_collaboration_id_namespace_association(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         id_namespace_association_identifier: "capo_cleanrooms.types.id_namespace_association_identifier.IdNamespaceAssociationIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_id_namespace_association_output.GetCollaborationIdNamespaceAssociationOutput":
         """<p>Retrieves an ID namespace association from a specific collaboration.</p>
@@ -2529,9 +2529,9 @@ class AsyncCollaborationResource:
 
     async def get_collaboration_privacy_budget_template(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         privacy_budget_template_identifier: "capo_cleanrooms.types.privacy_budget_template_identifier.PrivacyBudgetTemplateIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_privacy_budget_template_output.GetCollaborationPrivacyBudgetTemplateOutput":
         """<p>Returns details about a specified privacy budget template.</p>
@@ -2582,9 +2582,9 @@ class AsyncCollaborationResource:
 
     async def get_schema(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         name: "capo_cleanrooms.types.table_alias.TableAlias",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_schema_output.GetSchemaOutput":
         """<p>Retrieves the schema for a relation within a collaboration.</p>
@@ -2635,10 +2635,10 @@ class AsyncCollaborationResource:
 
     async def get_schema_analysis_rule(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         name: "capo_cleanrooms.types.table_alias.TableAlias",
         type: "capo_cleanrooms.types.analysis_rule_type.AnalysisRuleType",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_schema_analysis_rule_output.GetSchemaAnalysisRuleOutput":
         """<p>Retrieves a schema analysis rule.</p>
@@ -2691,8 +2691,8 @@ class AsyncCollaborationResource:
 
     async def list_collaboration_analysis_templates(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2751,8 +2751,8 @@ class AsyncCollaborationResource:
 
     async def list_collaboration_change_requests(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         status: Optional[
             "capo_cleanrooms.types.change_request_status.ChangeRequestStatus"
@@ -2817,8 +2817,8 @@ class AsyncCollaborationResource:
 
     async def list_collaboration_configured_audience_model_associations(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2878,8 +2878,8 @@ class AsyncCollaborationResource:
 
     async def list_collaboration_id_namespace_associations(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2939,9 +2939,9 @@ class AsyncCollaborationResource:
 
     async def list_collaboration_privacy_budgets(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         max_results: Optional["capo_cleanrooms.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3008,8 +3008,8 @@ class AsyncCollaborationResource:
 
     async def list_collaboration_privacy_budget_templates(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -3069,8 +3069,8 @@ class AsyncCollaborationResource:
 
     async def list_members(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -3129,8 +3129,8 @@ class AsyncCollaborationResource:
 
     async def list_schemas(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         schema_type: Optional["capo_cleanrooms.types.schema_type.SchemaType"] = None,
         next_token: Optional[
@@ -3193,10 +3193,10 @@ class AsyncCollaborationResource:
 
     async def update_collaboration_change_request(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         change_request_identifier: "capo_cleanrooms.types.collaboration_change_request_identifier.CollaborationChangeRequestIdentifier",
         action: "capo_cleanrooms.types.change_request_action.ChangeRequestAction",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_collaboration_change_request_output.UpdateCollaborationChangeRequestOutput":
         """<p>Updates an existing collaboration change request. This operation allows approval actions for pending change requests in collaborations (APPROVE, DENY, CANCEL, COMMIT).</p> <p>For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.</p>

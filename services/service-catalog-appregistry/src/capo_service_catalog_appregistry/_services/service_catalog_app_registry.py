@@ -223,9 +223,9 @@ class ServiceCatalogAppRegistryClient:
 
     def associate_attribute_group(
         self,
+        *,
         application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         attribute_group: "capo_service_catalog_appregistry.types.attribute_group_specifier.AttributeGroupSpecifier",
-        *,
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
     ) -> "capo_service_catalog_appregistry.types.associate_attribute_group_response.AssociateAttributeGroupResponse":
         """<p>Associates an attribute group with an application to augment the application's metadata with the group's attributes. This feature enables applications to be described with user-defined details that are machine-readable, such as third-party integrations.</p>
@@ -275,10 +275,10 @@ class ServiceCatalogAppRegistryClient:
 
     def associate_resource(
         self,
+        *,
         application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         resource_type: "capo_service_catalog_appregistry.types.resource_type.ResourceType",
         resource: "capo_service_catalog_appregistry.types.resource_specifier.ResourceSpecifier",
-        *,
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
         options: Optional[
             "capo_service_catalog_appregistry.types.options.Options"
@@ -337,8 +337,8 @@ class ServiceCatalogAppRegistryClient:
 
     def create_application(
         self,
-        name: "capo_service_catalog_appregistry.types.name.Name",
         *,
+        name: "capo_service_catalog_appregistry.types.name.Name",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
         description: Optional[
             "capo_service_catalog_appregistry.types.description.Description"
@@ -403,9 +403,9 @@ class ServiceCatalogAppRegistryClient:
 
     def create_attribute_group(
         self,
+        *,
         name: "capo_service_catalog_appregistry.types.name.Name",
         attributes: "capo_service_catalog_appregistry.types.attributes.Attributes",
-        *,
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
         description: Optional[
             "capo_service_catalog_appregistry.types.description.Description"
@@ -471,8 +471,8 @@ class ServiceCatalogAppRegistryClient:
 
     def delete_application(
         self,
-        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         *,
+        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
     ) -> "capo_service_catalog_appregistry.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes an application that is specified either by its application ID, name, or ARN. All associated attribute groups and resources must be disassociated from it before deleting an application.</p>
@@ -518,8 +518,8 @@ class ServiceCatalogAppRegistryClient:
 
     def delete_attribute_group(
         self,
-        attribute_group: "capo_service_catalog_appregistry.types.attribute_group_specifier.AttributeGroupSpecifier",
         *,
+        attribute_group: "capo_service_catalog_appregistry.types.attribute_group_specifier.AttributeGroupSpecifier",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
     ) -> "capo_service_catalog_appregistry.types.delete_attribute_group_response.DeleteAttributeGroupResponse":
         """<p>Deletes an attribute group, specified either by its attribute group ID, name, or ARN.</p>
@@ -565,9 +565,9 @@ class ServiceCatalogAppRegistryClient:
 
     def disassociate_attribute_group(
         self,
+        *,
         application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         attribute_group: "capo_service_catalog_appregistry.types.attribute_group_specifier.AttributeGroupSpecifier",
-        *,
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
     ) -> "capo_service_catalog_appregistry.types.disassociate_attribute_group_response.DisassociateAttributeGroupResponse":
         """<p>Disassociates an attribute group from an application to remove the extra attributes contained in the attribute group from the application's metadata. This operation reverts <code>AssociateAttributeGroup</code>.</p>
@@ -615,10 +615,10 @@ class ServiceCatalogAppRegistryClient:
 
     def disassociate_resource(
         self,
+        *,
         application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         resource_type: "capo_service_catalog_appregistry.types.resource_type.ResourceType",
         resource: "capo_service_catalog_appregistry.types.resource_specifier.ResourceSpecifier",
-        *,
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
     ) -> "capo_service_catalog_appregistry.types.disassociate_resource_response.DisassociateResourceResponse":
         """<p> Disassociates a resource from application. Both the resource and the application can be specified either by ID or name. </p> <p> <b>Minimum permissions</b> </p> <p> You must have the following permissions to remove a resource that's been associated with an application using the <code>APPLY_APPLICATION_TAG</code> option for <a href="https://docs.aws.amazon.com/servicecatalog/latest/dg/API_app-registry_AssociateResource.html">AssociateResource</a>. </p> <ul> <li> <p> <code>tag:GetResources</code> </p> </li> <li> <p> <code>tag:UntagResources</code> </p> </li> </ul> <p> You must also have the following permissions if you don't use the <code>AWSServiceCatalogAppRegistryFullAccess</code> policy. For more information, see <a href="https://docs.aws.amazon.com/servicecatalog/latest/arguide/full.html">AWSServiceCatalogAppRegistryFullAccess</a> in the AppRegistry Administrator Guide. </p> <ul> <li> <p> <code>resource-groups:DisassociateResource</code> </p> </li> <li> <p> <code>cloudformation:UpdateStack</code> </p> </li> <li> <p> <code>cloudformation:DescribeStacks</code> </p> </li> </ul> <note> <p> In addition, you must have the tagging permission defined by the Amazon Web Services service that creates the resource. For more information, see <a href="https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/API_UntTagResources.html">UntagResources</a> in the <i>Resource Groups Tagging API Reference</i>. </p> </note>
@@ -669,8 +669,8 @@ class ServiceCatalogAppRegistryClient:
 
     def get_application(
         self,
-        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         *,
+        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
     ) -> "capo_service_catalog_appregistry.types.get_application_response.GetApplicationResponse":
         """<p> Retrieves metadata information about one of your applications. The application can be specified by its ARN, ID, or name (which is unique within one account in one region at a given point in time). Specify by ARN or ID in automated workflows if you want to make sure that the exact same application is returned or a <code>ResourceNotFoundException</code> is thrown, avoiding the ABA addressing problem. </p>
@@ -717,10 +717,10 @@ class ServiceCatalogAppRegistryClient:
 
     def get_associated_resource(
         self,
+        *,
         application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         resource_type: "capo_service_catalog_appregistry.types.resource_type.ResourceType",
         resource: "capo_service_catalog_appregistry.types.resource_specifier.ResourceSpecifier",
-        *,
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
         next_token: Optional[
             "capo_service_catalog_appregistry.types.next_token.NextToken"
@@ -788,8 +788,8 @@ class ServiceCatalogAppRegistryClient:
 
     def get_attribute_group(
         self,
-        attribute_group: "capo_service_catalog_appregistry.types.attribute_group_specifier.AttributeGroupSpecifier",
         *,
+        attribute_group: "capo_service_catalog_appregistry.types.attribute_group_specifier.AttributeGroupSpecifier",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
     ) -> "capo_service_catalog_appregistry.types.get_attribute_group_response.GetAttributeGroupResponse":
         """<p> Retrieves an attribute group by its ARN, ID, or name. The attribute group can be specified by its ARN, ID, or name. </p>
@@ -954,8 +954,8 @@ class ServiceCatalogAppRegistryClient:
 
     def list_associated_attribute_groups(
         self,
-        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         *,
+        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
         next_token: Optional[
             "capo_service_catalog_appregistry.types.next_token.NextToken"
@@ -1013,8 +1013,8 @@ class ServiceCatalogAppRegistryClient:
 
     def iter_list_associated_attribute_groups(
         self,
-        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         *,
+        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
         next_token: Optional[
             "capo_service_catalog_appregistry.types.next_token.NextToken"
@@ -1026,8 +1026,8 @@ class ServiceCatalogAppRegistryClient:
         _token = next_token
         while True:
             _response = self.list_associated_attribute_groups(
-                application=application,
                 config_overrides=config_overrides,
+                application=application,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1041,8 +1041,8 @@ class ServiceCatalogAppRegistryClient:
 
     def list_associated_resources(
         self,
-        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         *,
+        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
         next_token: Optional[
             "capo_service_catalog_appregistry.types.next_token.NextToken"
@@ -1100,8 +1100,8 @@ class ServiceCatalogAppRegistryClient:
 
     def iter_list_associated_resources(
         self,
-        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         *,
+        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
         next_token: Optional[
             "capo_service_catalog_appregistry.types.next_token.NextToken"
@@ -1113,8 +1113,8 @@ class ServiceCatalogAppRegistryClient:
         _token = next_token
         while True:
             _response = self.list_associated_resources(
-                application=application,
                 config_overrides=config_overrides,
+                application=application,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1208,8 +1208,8 @@ class ServiceCatalogAppRegistryClient:
 
     def list_attribute_groups_for_application(
         self,
-        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         *,
+        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
         next_token: Optional[
             "capo_service_catalog_appregistry.types.next_token.NextToken"
@@ -1267,8 +1267,8 @@ class ServiceCatalogAppRegistryClient:
 
     def iter_list_attribute_groups_for_application(
         self,
-        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         *,
+        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
         next_token: Optional[
             "capo_service_catalog_appregistry.types.next_token.NextToken"
@@ -1280,8 +1280,8 @@ class ServiceCatalogAppRegistryClient:
         _token = next_token
         while True:
             _response = self.list_attribute_groups_for_application(
-                application=application,
                 config_overrides=config_overrides,
+                application=application,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1295,8 +1295,8 @@ class ServiceCatalogAppRegistryClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_service_catalog_appregistry.types.arn.Arn",
         *,
+        resource_arn: "capo_service_catalog_appregistry.types.arn.Arn",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
     ) -> "capo_service_catalog_appregistry.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all of the tags on the resource.</p>
@@ -1342,8 +1342,8 @@ class ServiceCatalogAppRegistryClient:
 
     def put_configuration(
         self,
-        configuration: "capo_service_catalog_appregistry.types.app_registry_configuration.AppRegistryConfiguration",
         *,
+        configuration: "capo_service_catalog_appregistry.types.app_registry_configuration.AppRegistryConfiguration",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
     ) -> None:
         """<p> Associates a <code>TagKey</code> configuration to an account. </p>
@@ -1387,9 +1387,9 @@ class ServiceCatalogAppRegistryClient:
 
     def sync_resource(
         self,
+        *,
         resource_type: "capo_service_catalog_appregistry.types.resource_type.ResourceType",
         resource: "capo_service_catalog_appregistry.types.resource_specifier.ResourceSpecifier",
-        *,
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
     ) -> "capo_service_catalog_appregistry.types.sync_resource_response.SyncResourceResponse":
         """<p>Syncs the resource with current AppRegistry records.</p> <p>Specifically, the resource’s AppRegistry system tags sync with its associated application. We remove the resource's AppRegistry system tags if it does not associate with the application. The caller must have permissions to read and update the resource.</p>
@@ -1439,9 +1439,9 @@ class ServiceCatalogAppRegistryClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_service_catalog_appregistry.types.arn.Arn",
         tags: "capo_service_catalog_appregistry.types.tags.Tags",
-        *,
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
     ) -> "capo_service_catalog_appregistry.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified resource.</p> <p>Each tag consists of a key and an optional value. If a tag with the same key is already associated with the resource, this action updates its value.</p> <p>This operation returns an empty response if the call was successful.</p>
@@ -1489,9 +1489,9 @@ class ServiceCatalogAppRegistryClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_service_catalog_appregistry.types.arn.Arn",
         tag_keys: "capo_service_catalog_appregistry.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
     ) -> "capo_service_catalog_appregistry.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a resource.</p> <p>This operation returns an empty response if the call was successful.</p>
@@ -1539,8 +1539,8 @@ class ServiceCatalogAppRegistryClient:
 
     def update_application(
         self,
-        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         *,
+        application: "capo_service_catalog_appregistry.types.application_specifier.ApplicationSpecifier",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
         name: Optional["capo_service_catalog_appregistry.types.name.Name"] = None,
         description: Optional[
@@ -1598,8 +1598,8 @@ class ServiceCatalogAppRegistryClient:
 
     def update_attribute_group(
         self,
-        attribute_group: "capo_service_catalog_appregistry.types.attribute_group_specifier.AttributeGroupSpecifier",
         *,
+        attribute_group: "capo_service_catalog_appregistry.types.attribute_group_specifier.AttributeGroupSpecifier",
         config_overrides: Optional[ServiceCatalogAppRegistryClientConfig] = None,
         name: Optional["capo_service_catalog_appregistry.types.name.Name"] = None,
         description: Optional[

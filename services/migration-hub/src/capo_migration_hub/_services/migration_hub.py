@@ -223,10 +223,10 @@ class MigrationHubClient:
 
     def associate_created_artifact(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
         created_artifact: "capo_migration_hub.types.created_artifact.CreatedArtifact",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         dry_run: Optional["capo_migration_hub.types.dry_run.DryRun"] = None,
     ) -> "capo_migration_hub.types.associate_created_artifact_result.AssociateCreatedArtifactResult":
@@ -286,10 +286,10 @@ class MigrationHubClient:
 
     def associate_discovered_resource(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
         discovered_resource: "capo_migration_hub.types.discovered_resource.DiscoveredResource",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         dry_run: Optional["capo_migration_hub.types.dry_run.DryRun"] = None,
     ) -> "capo_migration_hub.types.associate_discovered_resource_result.AssociateDiscoveredResourceResult":
@@ -350,10 +350,10 @@ class MigrationHubClient:
 
     def associate_source_resource(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
         source_resource: "capo_migration_hub.types.source_resource.SourceResource",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         dry_run: Optional["capo_migration_hub.types.dry_run.DryRun"] = None,
     ) -> "capo_migration_hub.types.associate_source_resource_result.AssociateSourceResourceResult":
@@ -412,8 +412,8 @@ class MigrationHubClient:
 
     def create_progress_update_stream(
         self,
-        progress_update_stream_name: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         *,
+        progress_update_stream_name: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         config_overrides: Optional[MigrationHubClientConfig] = None,
         dry_run: Optional["capo_migration_hub.types.dry_run.DryRun"] = None,
     ) -> "capo_migration_hub.types.create_progress_update_stream_result.CreateProgressUpdateStreamResult":
@@ -468,8 +468,8 @@ class MigrationHubClient:
 
     def delete_progress_update_stream(
         self,
-        progress_update_stream_name: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         *,
+        progress_update_stream_name: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         config_overrides: Optional[MigrationHubClientConfig] = None,
         dry_run: Optional["capo_migration_hub.types.dry_run.DryRun"] = None,
     ) -> "capo_migration_hub.types.delete_progress_update_stream_result.DeleteProgressUpdateStreamResult":
@@ -525,8 +525,8 @@ class MigrationHubClient:
 
     def describe_application_state(
         self,
-        application_id: "capo_migration_hub.types.application_id.ApplicationId",
         *,
+        application_id: "capo_migration_hub.types.application_id.ApplicationId",
         config_overrides: Optional[MigrationHubClientConfig] = None,
     ) -> "capo_migration_hub.types.describe_application_state_result.DescribeApplicationStateResult":
         """<p>Gets the migration status of an application.</p>
@@ -577,9 +577,9 @@ class MigrationHubClient:
 
     def describe_migration_task(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
     ) -> "capo_migration_hub.types.describe_migration_task_result.DescribeMigrationTaskResult":
         """<p>Retrieves a list of all attributes associated with a specific migration task.</p>
@@ -631,10 +631,10 @@ class MigrationHubClient:
 
     def disassociate_created_artifact(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
         created_artifact_name: "capo_migration_hub.types.created_artifact_name.CreatedArtifactName",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         dry_run: Optional["capo_migration_hub.types.dry_run.DryRun"] = None,
     ) -> "capo_migration_hub.types.disassociate_created_artifact_result.DisassociateCreatedArtifactResult":
@@ -694,10 +694,10 @@ class MigrationHubClient:
 
     def disassociate_discovered_resource(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
         configuration_id: "capo_migration_hub.types.configuration_id.ConfigurationId",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         dry_run: Optional["capo_migration_hub.types.dry_run.DryRun"] = None,
     ) -> "capo_migration_hub.types.disassociate_discovered_resource_result.DisassociateDiscoveredResourceResult":
@@ -757,10 +757,10 @@ class MigrationHubClient:
 
     def disassociate_source_resource(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
         source_resource_name: "capo_migration_hub.types.source_resource_name.SourceResourceName",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         dry_run: Optional["capo_migration_hub.types.dry_run.DryRun"] = None,
     ) -> "capo_migration_hub.types.disassociate_source_resource_result.DisassociateSourceResourceResult":
@@ -819,9 +819,9 @@ class MigrationHubClient:
 
     def import_migration_task(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         dry_run: Optional["capo_migration_hub.types.dry_run.DryRun"] = None,
     ) -> "capo_migration_hub.types.import_migration_task_result.ImportMigrationTaskResult":
@@ -965,9 +965,9 @@ class MigrationHubClient:
 
     def list_created_artifacts(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         next_token: Optional["capo_migration_hub.types.token.Token"] = None,
         max_results: Optional[
@@ -1029,9 +1029,9 @@ class MigrationHubClient:
 
     def iter_list_created_artifacts(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         next_token: Optional["capo_migration_hub.types.token.Token"] = None,
         max_results: Optional[
@@ -1041,9 +1041,9 @@ class MigrationHubClient:
         _token = next_token
         while True:
             _response = self.list_created_artifacts(
+                config_overrides=config_overrides,
                 progress_update_stream=progress_update_stream,
                 migration_task_name=migration_task_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1057,9 +1057,9 @@ class MigrationHubClient:
 
     def list_discovered_resources(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         next_token: Optional["capo_migration_hub.types.token.Token"] = None,
         max_results: Optional[
@@ -1121,9 +1121,9 @@ class MigrationHubClient:
 
     def iter_list_discovered_resources(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         next_token: Optional["capo_migration_hub.types.token.Token"] = None,
         max_results: Optional[
@@ -1133,9 +1133,9 @@ class MigrationHubClient:
         _token = next_token
         while True:
             _response = self.list_discovered_resources(
+                config_overrides=config_overrides,
                 progress_update_stream=progress_update_stream,
                 migration_task_name=migration_task_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1241,9 +1241,9 @@ class MigrationHubClient:
 
     def list_migration_task_updates(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         next_token: Optional["capo_migration_hub.types.token.Token"] = None,
         max_results: Optional["capo_migration_hub.types.max_results.MaxResults"] = None,
@@ -1302,9 +1302,9 @@ class MigrationHubClient:
 
     def iter_list_migration_task_updates(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         next_token: Optional["capo_migration_hub.types.token.Token"] = None,
         max_results: Optional["capo_migration_hub.types.max_results.MaxResults"] = None,
@@ -1312,9 +1312,9 @@ class MigrationHubClient:
         _token = next_token
         while True:
             _response = self.list_migration_task_updates(
+                config_overrides=config_overrides,
                 progress_update_stream=progress_update_stream,
                 migration_task_name=migration_task_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1404,9 +1404,9 @@ class MigrationHubClient:
 
     def list_source_resources(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         next_token: Optional["capo_migration_hub.types.token.Token"] = None,
         max_results: Optional[
@@ -1467,9 +1467,9 @@ class MigrationHubClient:
 
     def iter_list_source_resources(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         next_token: Optional["capo_migration_hub.types.token.Token"] = None,
         max_results: Optional[
@@ -1479,9 +1479,9 @@ class MigrationHubClient:
         _token = next_token
         while True:
             _response = self.list_source_resources(
+                config_overrides=config_overrides,
                 progress_update_stream=progress_update_stream,
                 migration_task_name=migration_task_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1495,9 +1495,9 @@ class MigrationHubClient:
 
     def notify_application_state(
         self,
+        *,
         application_id: "capo_migration_hub.types.application_id.ApplicationId",
         status: "capo_migration_hub.types.application_status.ApplicationStatus",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         update_date_time: Optional[
             "capo_migration_hub.types.update_date_time.UpdateDateTime"
@@ -1562,12 +1562,12 @@ class MigrationHubClient:
 
     def notify_migration_task_state(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
         task: "capo_migration_hub.types.task.Task",
         update_date_time: "capo_migration_hub.types.update_date_time.UpdateDateTime",
         next_update_seconds: "capo_migration_hub.types.next_update_seconds.NextUpdateSeconds",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         dry_run: Optional["capo_migration_hub.types.dry_run.DryRun"] = None,
     ) -> "capo_migration_hub.types.notify_migration_task_state_result.NotifyMigrationTaskStateResult":
@@ -1631,10 +1631,10 @@ class MigrationHubClient:
 
     def put_resource_attributes(
         self,
+        *,
         progress_update_stream: "capo_migration_hub.types.progress_update_stream.ProgressUpdateStream",
         migration_task_name: "capo_migration_hub.types.migration_task_name.MigrationTaskName",
         resource_attribute_list: "capo_migration_hub.types.resource_attribute_list.ResourceAttributeList",
-        *,
         config_overrides: Optional[MigrationHubClientConfig] = None,
         dry_run: Optional["capo_migration_hub.types.dry_run.DryRun"] = None,
     ) -> "capo_migration_hub.types.put_resource_attributes_result.PutResourceAttributesResult":

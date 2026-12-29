@@ -61,9 +61,9 @@ class TargetGroup:
 
     def create(
         self,
+        *,
         name: "capo_vpc_lattice.types.target_group_name.TargetGroupName",
         type: "capo_vpc_lattice.types.target_group_type.TargetGroupType",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         config: Optional[
             "capo_vpc_lattice.types.target_group_config.TargetGroupConfig"
@@ -134,8 +134,8 @@ class TargetGroup:
 
     def read(
         self,
-        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         *,
+        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_target_group_response.GetTargetGroupResponse":
         """<p>Retrieves information about the specified target group.</p>
@@ -183,9 +183,9 @@ class TargetGroup:
 
     def update(
         self,
+        *,
         target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         health_check: "capo_vpc_lattice.types.health_check_config.HealthCheckConfig",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> (
         "capo_vpc_lattice.types.update_target_group_response.UpdateTargetGroupResponse"
@@ -239,8 +239,8 @@ class TargetGroup:
 
     def delete(
         self,
-        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         *,
+        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> (
         "capo_vpc_lattice.types.delete_target_group_response.DeleteTargetGroupResponse"
@@ -352,9 +352,9 @@ class TargetGroup:
 
     def deregister_targets(
         self,
+        *,
         target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         targets: "capo_vpc_lattice.types.target_list.TargetList",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.deregister_targets_response.DeregisterTargetsResponse":
         """<p>Deregisters the specified targets from the specified target group.</p>
@@ -405,8 +405,8 @@ class TargetGroup:
 
     def list_targets(
         self,
-        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         *,
+        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -466,9 +466,9 @@ class TargetGroup:
 
     def register_targets(
         self,
+        *,
         target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         targets: "capo_vpc_lattice.types.target_list.TargetList",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.register_targets_response.RegisterTargetsResponse":
         """<p>Registers the targets with the target group. If it's a Lambda target, you can only have one target in a target group.</p>
@@ -525,9 +525,9 @@ class AsyncTargetGroup:
 
     async def create(
         self,
+        *,
         name: "capo_vpc_lattice.types.target_group_name.TargetGroupName",
         type: "capo_vpc_lattice.types.target_group_type.TargetGroupType",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         config: Optional[
             "capo_vpc_lattice.types.target_group_config.TargetGroupConfig"
@@ -599,8 +599,8 @@ class AsyncTargetGroup:
 
     async def read(
         self,
-        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         *,
+        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_target_group_response.GetTargetGroupResponse":
         """<p>Retrieves information about the specified target group.</p>
@@ -649,9 +649,9 @@ class AsyncTargetGroup:
 
     async def update(
         self,
+        *,
         target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         health_check: "capo_vpc_lattice.types.health_check_config.HealthCheckConfig",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> (
         "capo_vpc_lattice.types.update_target_group_response.UpdateTargetGroupResponse"
@@ -706,8 +706,8 @@ class AsyncTargetGroup:
 
     async def delete(
         self,
-        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         *,
+        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> (
         "capo_vpc_lattice.types.delete_target_group_response.DeleteTargetGroupResponse"
@@ -821,9 +821,9 @@ class AsyncTargetGroup:
 
     async def deregister_targets(
         self,
+        *,
         target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         targets: "capo_vpc_lattice.types.target_list.TargetList",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.deregister_targets_response.DeregisterTargetsResponse":
         """<p>Deregisters the specified targets from the specified target group.</p>
@@ -875,8 +875,8 @@ class AsyncTargetGroup:
 
     async def list_targets(
         self,
-        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         *,
+        target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -937,9 +937,9 @@ class AsyncTargetGroup:
 
     async def register_targets(
         self,
+        *,
         target_group_identifier: "capo_vpc_lattice.types.target_group_identifier.TargetGroupIdentifier",
         targets: "capo_vpc_lattice.types.target_list.TargetList",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.register_targets_response.RegisterTargetsResponse":
         """<p>Registers the targets with the target group. If it's a Lambda target, you can only have one target in a target group.</p>

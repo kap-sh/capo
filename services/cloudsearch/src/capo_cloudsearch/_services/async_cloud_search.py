@@ -218,8 +218,8 @@ class AsyncCloudSearchClient:
 
     async def build_suggesters(
         self,
-        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.build_suggesters_response.BuildSuggestersResponse":
         """<p>Indexes the search suggestions. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html#configuring-suggesters">Configuring Suggesters</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
@@ -264,8 +264,8 @@ class AsyncCloudSearchClient:
 
     async def create_domain(
         self,
-        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.create_domain_response.CreateDomainResponse":
         """<p>Creates a new search domain. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/creating-domains.html" target="_blank">Creating a Search Domain</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
@@ -314,9 +314,9 @@ class AsyncCloudSearchClient:
 
     async def define_analysis_scheme(
         self,
+        *,
         domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         analysis_scheme: "capo_cloudsearch.types.analysis_scheme.AnalysisScheme",
-        *,
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.define_analysis_scheme_response.DefineAnalysisSchemeResponse":
         """<p>Configures an analysis scheme that can be applied to a <code>text</code> or <code>text-array</code> field to define language-specific text processing options. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-analysis-schemes.html" target="_blank">Configuring Analysis Schemes</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
@@ -364,9 +364,9 @@ class AsyncCloudSearchClient:
 
     async def define_expression(
         self,
+        *,
         domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         expression: "capo_cloudsearch.types.expression.Expression",
-        *,
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.define_expression_response.DefineExpressionResponse":
         """<p>Configures an <code><a>Expression</a></code> for the search domain. Used to create new expressions and modify existing ones. If the expression exists, the new configuration replaces the old one. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-expressions.html" target="_blank">Configuring Expressions</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
@@ -414,9 +414,9 @@ class AsyncCloudSearchClient:
 
     async def define_index_field(
         self,
+        *,
         domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         index_field: "capo_cloudsearch.types.index_field.IndexField",
-        *,
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.define_index_field_response.DefineIndexFieldResponse":
         """<p>Configures an <code><a>IndexField</a></code> for the search domain. Used to create new fields and modify existing ones. You must specify the name of the domain you are configuring and an index field configuration. The index field configuration specifies a unique name, the index field type, and the options you want to configure for the field. The options you can specify depend on the <code><a>IndexFieldType</a></code>. If the field exists, the new configuration replaces the old one. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-index-fields.html" target="_blank">Configuring Index Fields</a> in the <i>Amazon CloudSearch Developer Guide</i>. </p>
@@ -467,9 +467,9 @@ class AsyncCloudSearchClient:
 
     async def define_suggester(
         self,
+        *,
         domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         suggester: "capo_cloudsearch.types.suggester.Suggester",
-        *,
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.define_suggester_response.DefineSuggesterResponse":
         """<p>Configures a suggester for a domain. A suggester enables you to display possible matches before users finish typing their queries. When you configure a suggester, you must specify the name of the text field you want to search for possible matches and a unique name for the suggester. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html" target="_blank">Getting Search Suggestions</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
@@ -517,9 +517,9 @@ class AsyncCloudSearchClient:
 
     async def delete_analysis_scheme(
         self,
+        *,
         domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         analysis_scheme_name: "capo_cloudsearch.types.standard_name.StandardName",
-        *,
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.delete_analysis_scheme_response.DeleteAnalysisSchemeResponse":
         """<p>Deletes an analysis scheme. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-analysis-schemes.html" target="_blank">Configuring Analysis Schemes</a> in the <i>Amazon CloudSearch Developer Guide</i>. </p>
@@ -569,8 +569,8 @@ class AsyncCloudSearchClient:
 
     async def delete_domain(
         self,
-        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.delete_domain_response.DeleteDomainResponse":
         """<p>Permanently deletes a search domain and all of its data. Once a domain has been deleted, it cannot be recovered. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/deleting-domains.html" target="_blank">Deleting a Search Domain</a> in the <i>Amazon CloudSearch Developer Guide</i>. </p>
@@ -616,9 +616,9 @@ class AsyncCloudSearchClient:
 
     async def delete_expression(
         self,
+        *,
         domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         expression_name: "capo_cloudsearch.types.standard_name.StandardName",
-        *,
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.delete_expression_response.DeleteExpressionResponse":
         """<p>Removes an <code><a>Expression</a></code> from the search domain. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-expressions.html" target="_blank">Configuring Expressions</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
@@ -668,9 +668,9 @@ class AsyncCloudSearchClient:
 
     async def delete_index_field(
         self,
+        *,
         domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         index_field_name: "capo_cloudsearch.types.dynamic_field_name.DynamicFieldName",
-        *,
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.delete_index_field_response.DeleteIndexFieldResponse":
         """<p>Removes an <code><a>IndexField</a></code> from the search domain. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-index-fields.html" target="_blank">Configuring Index Fields</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
@@ -720,9 +720,9 @@ class AsyncCloudSearchClient:
 
     async def delete_suggester(
         self,
+        *,
         domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         suggester_name: "capo_cloudsearch.types.standard_name.StandardName",
-        *,
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.delete_suggester_response.DeleteSuggesterResponse":
         """<p>Deletes a suggester. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html" target="_blank">Getting Search Suggestions</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
@@ -772,8 +772,8 @@ class AsyncCloudSearchClient:
 
     async def describe_analysis_schemes(
         self,
-        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
         analysis_scheme_names: Optional[
             "capo_cloudsearch.types.standard_name_list.StandardNameList"
@@ -830,8 +830,8 @@ class AsyncCloudSearchClient:
 
     async def describe_availability_options(
         self,
-        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
         deployed: Optional["capo_cloudsearch.types.boolean.Boolean"] = None,
     ) -> "capo_cloudsearch.types.describe_availability_options_response.DescribeAvailabilityOptionsResponse":
@@ -885,8 +885,8 @@ class AsyncCloudSearchClient:
 
     async def describe_domain_endpoint_options(
         self,
-        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
         deployed: Optional["capo_cloudsearch.types.boolean.Boolean"] = None,
     ) -> "capo_cloudsearch.types.describe_domain_endpoint_options_response.DescribeDomainEndpointOptionsResponse":
@@ -988,8 +988,8 @@ class AsyncCloudSearchClient:
 
     async def describe_expressions(
         self,
-        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
         expression_names: Optional[
             "capo_cloudsearch.types.standard_name_list.StandardNameList"
@@ -1046,8 +1046,8 @@ class AsyncCloudSearchClient:
 
     async def describe_index_fields(
         self,
-        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
         field_names: Optional[
             "capo_cloudsearch.types.dynamic_field_name_list.DynamicFieldNameList"
@@ -1104,8 +1104,8 @@ class AsyncCloudSearchClient:
 
     async def describe_scaling_parameters(
         self,
-        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.describe_scaling_parameters_response.DescribeScalingParametersResponse":
         """<p>Gets the scaling parameters configured for a domain. A domain's scaling parameters specify the desired search instance type and replication count. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-scaling-options.html" target="_blank">Configuring Scaling Options</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
@@ -1149,8 +1149,8 @@ class AsyncCloudSearchClient:
 
     async def describe_service_access_policies(
         self,
-        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
         deployed: Optional["capo_cloudsearch.types.boolean.Boolean"] = None,
     ) -> "capo_cloudsearch.types.describe_service_access_policies_response.DescribeServiceAccessPoliciesResponse":
@@ -1201,8 +1201,8 @@ class AsyncCloudSearchClient:
 
     async def describe_suggesters(
         self,
-        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
         suggester_names: Optional[
             "capo_cloudsearch.types.standard_name_list.StandardNameList"
@@ -1261,8 +1261,8 @@ class AsyncCloudSearchClient:
 
     async def index_documents(
         self,
-        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.index_documents_response.IndexDocumentsResponse":
         """<p>Tells the search domain to start indexing its documents using the latest indexing options. This operation must be invoked to activate options whose <a>OptionStatus</a> is <code>RequiresIndexDocuments</code>.</p>
@@ -1344,9 +1344,9 @@ class AsyncCloudSearchClient:
 
     async def update_availability_options(
         self,
+        *,
         domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         multi_az: "capo_cloudsearch.types.boolean.Boolean",
-        *,
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.update_availability_options_response.UpdateAvailabilityOptionsResponse":
         """<p>Configures the availability options for a domain. Enabling the Multi-AZ option expands an Amazon CloudSearch domain to an additional Availability Zone in the same Region to increase fault tolerance in the event of a service disruption. Changes to the Multi-AZ option can take about half an hour to become active. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-availability-options.html" target="_blank">Configuring Availability Options</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
@@ -1398,9 +1398,9 @@ class AsyncCloudSearchClient:
 
     async def update_domain_endpoint_options(
         self,
+        *,
         domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         domain_endpoint_options: "capo_cloudsearch.types.domain_endpoint_options.DomainEndpointOptions",
-        *,
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.update_domain_endpoint_options_response.UpdateDomainEndpointOptionsResponse":
         """<p>Updates the domain's endpoint options, specifically whether all requests to the domain must arrive over HTTPS. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-domain-endpoint-options.html" target="_blank">Configuring Domain Endpoint Options</a> in the <i>Amazon CloudSearch Developer Guide</i>.</p>
@@ -1453,9 +1453,9 @@ class AsyncCloudSearchClient:
 
     async def update_scaling_parameters(
         self,
+        *,
         domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         scaling_parameters: "capo_cloudsearch.types.scaling_parameters.ScalingParameters",
-        *,
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.update_scaling_parameters_response.UpdateScalingParametersResponse":
         """<p>Configures scaling parameters for a domain. A domain's scaling parameters specify the desired search instance type and replication count. Amazon CloudSearch will still automatically scale your domain based on the volume of data and traffic, but not below the desired instance type and replication count. If the Multi-AZ option is enabled, these values control the resources used per Availability Zone. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-scaling-options.html" target="_blank">Configuring Scaling Options</a> in the <i>Amazon CloudSearch Developer Guide</i>. </p>
@@ -1503,9 +1503,9 @@ class AsyncCloudSearchClient:
 
     async def update_service_access_policies(
         self,
+        *,
         domain_name: "capo_cloudsearch.types.domain_name.DomainName",
         access_policies: "capo_cloudsearch.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncCloudSearchClientConfig] = None,
     ) -> "capo_cloudsearch.types.update_service_access_policies_response.UpdateServiceAccessPoliciesResponse":
         """<p>Configures the access rules that control access to the domain's document and search endpoints. For more information, see <a href="http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html" target="_blank"> Configuring Access for an Amazon CloudSearch Domain</a>.</p>

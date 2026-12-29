@@ -54,8 +54,8 @@ class TrustStoreResource:
 
     def create(
         self,
-        certificate_list: "capo_workspaces_web.types.certificate_list.CertificateList",
         *,
+        certificate_list: "capo_workspaces_web.types.certificate_list.CertificateList",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         tags: Optional["capo_workspaces_web.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -129,8 +129,8 @@ class TrustStoreResource:
 
     def read(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_trust_store_response.GetTrustStoreResponse":
         """<p>Gets the trust store.</p>
@@ -178,8 +178,8 @@ class TrustStoreResource:
 
     def update(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         certificates_to_add: Optional[
             "capo_workspaces_web.types.certificate_list.CertificateList"
@@ -249,8 +249,8 @@ class TrustStoreResource:
 
     def delete(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> (
         "capo_workspaces_web.types.delete_trust_store_response.DeleteTrustStoreResponse"
@@ -356,9 +356,9 @@ class TrustStoreResource:
 
     def get_trust_store_certificate(
         self,
+        *,
         trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         thumbprint: "capo_workspaces_web.types.certificate_thumbprint.CertificateThumbprint",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_trust_store_certificate_response.GetTrustStoreCertificateResponse":
         """<p>Gets the trust store certificate.</p>
@@ -408,8 +408,8 @@ class TrustStoreResource:
 
     def list_trust_store_certificates(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         next_token: Optional[
             "capo_workspaces_web.types.pagination_token.PaginationToken"
@@ -474,8 +474,8 @@ class AsyncTrustStoreResource:
 
     async def create(
         self,
-        certificate_list: "capo_workspaces_web.types.certificate_list.CertificateList",
         *,
+        certificate_list: "capo_workspaces_web.types.certificate_list.CertificateList",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         tags: Optional["capo_workspaces_web.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -550,8 +550,8 @@ class AsyncTrustStoreResource:
 
     async def read(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_trust_store_response.GetTrustStoreResponse":
         """<p>Gets the trust store.</p>
@@ -600,8 +600,8 @@ class AsyncTrustStoreResource:
 
     async def update(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         certificates_to_add: Optional[
             "capo_workspaces_web.types.certificate_list.CertificateList"
@@ -672,8 +672,8 @@ class AsyncTrustStoreResource:
 
     async def delete(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> (
         "capo_workspaces_web.types.delete_trust_store_response.DeleteTrustStoreResponse"
@@ -781,9 +781,9 @@ class AsyncTrustStoreResource:
 
     async def get_trust_store_certificate(
         self,
+        *,
         trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         thumbprint: "capo_workspaces_web.types.certificate_thumbprint.CertificateThumbprint",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_trust_store_certificate_response.GetTrustStoreCertificateResponse":
         """<p>Gets the trust store certificate.</p>
@@ -834,8 +834,8 @@ class AsyncTrustStoreResource:
 
     async def list_trust_store_certificates(
         self,
-        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        trust_store_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         next_token: Optional[
             "capo_workspaces_web.types.pagination_token.PaginationToken"

@@ -1087,8 +1087,8 @@ class BedrockAgentCoreControlClient:
     def put_resource_policy(
         self,
         resource_arn: "capo_bedrock_agentcore_control.types.bedrock_agentcore_resource_arn.BedrockAgentcoreResourceArn",
-        policy: "capo_bedrock_agentcore_control.types.resource_policy_body.ResourcePolicyBody",
         *,
+        policy: "capo_bedrock_agentcore_control.types.resource_policy_body.ResourcePolicyBody",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.put_resource_policy_response.PutResourcePolicyResponse":
         """<p>Creates or updates a resource-based policy for a resource with the specified resourceArn.</p> <note> <p>This feature is currently available only for AgentCore Runtime and Gateway.</p> </note>
@@ -1189,8 +1189,8 @@ class BedrockAgentCoreControlClient:
 
     def set_token_vault_cmk(
         self,
-        kms_configuration: "capo_bedrock_agentcore_control.types.kms_configuration.KmsConfiguration",
         *,
+        kms_configuration: "capo_bedrock_agentcore_control.types.kms_configuration.KmsConfiguration",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         token_vault_id: Optional[
             "capo_bedrock_agentcore_control.types.token_vault_id_type.TokenVaultIdType"
@@ -1248,8 +1248,8 @@ class BedrockAgentCoreControlClient:
     def tag_resource(
         self,
         resource_arn: "capo_bedrock_agentcore_control.types.taggable_resources_arn.TaggableResourcesArn",
-        tags: "capo_bedrock_agentcore_control.types.tags_map.TagsMap",
         *,
+        tags: "capo_bedrock_agentcore_control.types.tags_map.TagsMap",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> (
         "capo_bedrock_agentcore_control.types.tag_resource_response.TagResourceResponse"
@@ -1303,8 +1303,8 @@ class BedrockAgentCoreControlClient:
     def untag_resource(
         self,
         resource_arn: "capo_bedrock_agentcore_control.types.taggable_resources_arn.TaggableResourcesArn",
-        tag_keys: "capo_bedrock_agentcore_control.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_bedrock_agentcore_control.types.tag_key_list.TagKeyList",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags from the specified resource.</p> <note> <p>This feature is currently available only for AgentCore Runtime, Browser, Browser Profile, Code Interpreter tool, and Gateway.</p> </note>
@@ -2006,9 +2006,9 @@ class BedrockAgentCoreControlClient:
     def create_agent_runtime(
         self,
         agent_runtime_name: "capo_bedrock_agentcore_control.types.agent_runtime_name.AgentRuntimeName",
+        *,
         agent_runtime_artifact: "capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact",
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         network_configuration: Optional[
             "capo_bedrock_agentcore_control.types.network_configuration.NetworkConfiguration"
@@ -2238,9 +2238,9 @@ class BedrockAgentCoreControlClient:
     def update_agent_runtime(
         self,
         agent_runtime_id: "capo_bedrock_agentcore_control.types.agent_runtime_id.AgentRuntimeId",
+        *,
         agent_runtime_artifact: "capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact",
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         network_configuration: Optional[
             "capo_bedrock_agentcore_control.types.network_configuration.NetworkConfiguration"
@@ -3310,8 +3310,8 @@ class BedrockAgentCoreControlClient:
     def create_browser(
         self,
         name: "capo_bedrock_agentcore_control.types.sandbox_name.SandboxName",
-        network_configuration: "capo_bedrock_agentcore_control.types.browser_network_configuration.BrowserNetworkConfiguration",
         *,
+        network_configuration: "capo_bedrock_agentcore_control.types.browser_network_configuration.BrowserNetworkConfiguration",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"
@@ -3647,9 +3647,9 @@ class BedrockAgentCoreControlClient:
     def create_capacity_provider(
         self,
         name: "capo_bedrock_agentcore_control.types.capacity_provider_name.CapacityProviderName",
+        *,
         permissions_configuration: "capo_bedrock_agentcore_control.types.permissions_configuration.PermissionsConfiguration",
         compute_configuration: "capo_bedrock_agentcore_control.types.compute_configuration.ComputeConfiguration",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"
@@ -4094,8 +4094,8 @@ class BedrockAgentCoreControlClient:
     def create_code_interpreter(
         self,
         name: "capo_bedrock_agentcore_control.types.sandbox_name.SandboxName",
-        network_configuration: "capo_bedrock_agentcore_control.types.code_interpreter_network_configuration.CodeInterpreterNetworkConfiguration",
         *,
+        network_configuration: "capo_bedrock_agentcore_control.types.code_interpreter_network_configuration.CodeInterpreterNetworkConfiguration",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"
@@ -4411,8 +4411,8 @@ class BedrockAgentCoreControlClient:
     def create_configuration_bundle(
         self,
         bundle_name: "capo_bedrock_agentcore_control.types.configuration_bundle_name.ConfigurationBundleName",
-        components: "capo_bedrock_agentcore_control.types.component_configuration_map.ComponentConfigurationMap",
         *,
+        components: "capo_bedrock_agentcore_control.types.component_configuration_map.ComponentConfigurationMap",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -4578,9 +4578,9 @@ class BedrockAgentCoreControlClient:
     def update_configuration_bundle(
         self,
         bundle_id: "capo_bedrock_agentcore_control.types.configuration_bundle_id.ConfigurationBundleId",
+        *,
         parent_version_ids: "capo_bedrock_agentcore_control.types.configuration_bundle_version_list.ConfigurationBundleVersionList",
         commit_message: str,
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -4975,11 +4975,11 @@ class BedrockAgentCoreControlClient:
 
     def create_consent_portal(
         self,
+        name: "capo_bedrock_agentcore_control.types.consent_portal_name_type.ConsentPortalNameType",
+        *,
         execution_role_arn: "capo_bedrock_agentcore_control.types.execution_role_arn_type.ExecutionRoleArnType",
         idp_config: "capo_bedrock_agentcore_control.types.consent_portal_idp_config.ConsentPortalIdpConfig",
-        name: "capo_bedrock_agentcore_control.types.consent_portal_name_type.ConsentPortalNameType",
         sources: "capo_bedrock_agentcore_control.types.consent_portal_sources.ConsentPortalSources",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.consent_portal_description_type.ConsentPortalDescriptionType"
@@ -5654,8 +5654,8 @@ class BedrockAgentCoreControlClient:
     def add_dataset_examples(
         self,
         dataset_id: "capo_bedrock_agentcore_control.types.dataset_id.DatasetId",
-        source: "capo_bedrock_agentcore_control.types.data_source_type.DataSourceType",
         *,
+        source: "capo_bedrock_agentcore_control.types.data_source_type.DataSourceType",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -5783,8 +5783,8 @@ class BedrockAgentCoreControlClient:
     def delete_dataset_examples(
         self,
         dataset_id: "capo_bedrock_agentcore_control.types.dataset_id.DatasetId",
-        example_ids: "capo_bedrock_agentcore_control.types.example_id_list.ExampleIdList",
         *,
+        example_ids: "capo_bedrock_agentcore_control.types.example_id_list.ExampleIdList",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -6046,8 +6046,8 @@ class BedrockAgentCoreControlClient:
     def update_dataset_examples(
         self,
         dataset_id: "capo_bedrock_agentcore_control.types.dataset_id.DatasetId",
-        examples: "capo_bedrock_agentcore_control.types.dataset_example_list.DatasetExampleList",
         *,
+        examples: "capo_bedrock_agentcore_control.types.dataset_example_list.DatasetExampleList",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -6117,9 +6117,9 @@ class BedrockAgentCoreControlClient:
     def create_evaluator(
         self,
         evaluator_name: "capo_bedrock_agentcore_control.types.custom_evaluator_name.CustomEvaluatorName",
+        *,
         evaluator_config: "capo_bedrock_agentcore_control.types.evaluator_config.EvaluatorConfig",
         level: "capo_bedrock_agentcore_control.types.evaluator_level.EvaluatorLevel",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -6497,8 +6497,8 @@ class BedrockAgentCoreControlClient:
     def batch_put_gateway_rate_limits(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
-        rate_limits: "capo_bedrock_agentcore_control.types.batch_put_limit_entries.BatchPutLimitEntries",
         *,
+        rate_limits: "capo_bedrock_agentcore_control.types.batch_put_limit_entries.BatchPutLimitEntries",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -6558,9 +6558,9 @@ class BedrockAgentCoreControlClient:
     def create_gateway_rate_limit(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
+        *,
         dimension_keys: "capo_bedrock_agentcore_control.types.dimension_keys.DimensionKeys",
         entries: "capo_bedrock_agentcore_control.types.limit_entries.LimitEntries",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -6829,8 +6829,8 @@ class BedrockAgentCoreControlClient:
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
         rate_limit_id: "capo_bedrock_agentcore_control.types.gateway_rate_limit_id.GatewayRateLimitId",
-        entries: "capo_bedrock_agentcore_control.types.limit_entries.LimitEntries",
         *,
+        entries: "capo_bedrock_agentcore_control.types.limit_entries.LimitEntries",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.gateway_rate_limit_description.GatewayRateLimitDescription"
@@ -6890,9 +6890,9 @@ class BedrockAgentCoreControlClient:
     def create_gateway(
         self,
         name: "capo_bedrock_agentcore_control.types.gateway_name.GatewayName",
+        *,
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         authorizer_type: "capo_bedrock_agentcore_control.types.authorizer_type.AuthorizerType",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.gateway_description.GatewayDescription"
@@ -7243,10 +7243,10 @@ class BedrockAgentCoreControlClient:
     def update_gateway(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
+        *,
         name: "capo_bedrock_agentcore_control.types.gateway_name.GatewayName",
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         authorizer_type: "capo_bedrock_agentcore_control.types.authorizer_type.AuthorizerType",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.gateway_description.GatewayDescription"
@@ -7397,9 +7397,9 @@ class BedrockAgentCoreControlClient:
     def create_gateway_rule(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
+        *,
         priority: "capo_bedrock_agentcore_control.types.gateway_rule_priority.GatewayRulePriority",
         actions: "capo_bedrock_agentcore_control.types.actions.Actions",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -7810,8 +7810,8 @@ class BedrockAgentCoreControlClient:
     def create_gateway_target(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
-        target_configuration: "capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration",
         *,
+        target_configuration: "capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         name: Optional[
             "capo_bedrock_agentcore_control.types.target_name.TargetName"
@@ -8146,8 +8146,8 @@ class BedrockAgentCoreControlClient:
     def synchronize_gateway_targets(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
-        target_id_list: "capo_bedrock_agentcore_control.types.target_id_list.TargetIdList",
         *,
+        target_id_list: "capo_bedrock_agentcore_control.types.target_id_list.TargetIdList",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.synchronize_gateway_targets_response.SynchronizeGatewayTargetsResponse":
         """<p>Synchronizes the gateway targets by fetching the latest tool definitions from the target endpoints.</p> <p>You cannot synchronize a target that is in a pending authorization state (<code>CREATE_PENDING_AUTH</code>, <code>UPDATE_PENDING_AUTH</code>, or <code>SYNCHRONIZE_PENDING_AUTH</code>). Wait for the authorization to complete or fail before synchronizing.</p> <p>You cannot synchronize a target that has a static tool schema (<code>mcpToolSchema</code>) configured. Remove the static schema through an <code>UpdateGatewayTarget</code> call to enable dynamic tool synchronization.</p>
@@ -8211,8 +8211,8 @@ class BedrockAgentCoreControlClient:
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
         target_id: "capo_bedrock_agentcore_control.types.target_id.TargetId",
-        target_configuration: "capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration",
         *,
+        target_configuration: "capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         name: Optional[
             "capo_bedrock_agentcore_control.types.target_name.TargetName"
@@ -8678,8 +8678,8 @@ class BedrockAgentCoreControlClient:
     def create_harness(
         self,
         harness_name: "capo_bedrock_agentcore_control.types.harness_name.HarnessName",
-        execution_role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         *,
+        execution_role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -9327,8 +9327,8 @@ class BedrockAgentCoreControlClient:
     def create_memory(
         self,
         name: "capo_bedrock_agentcore_control.types.name.Name",
-        event_expiry_duration: int,
         *,
+        event_expiry_duration: int,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.non_empty_string.NonEmptyString"
@@ -9833,9 +9833,9 @@ class BedrockAgentCoreControlClient:
     def create_oauth2_credential_provider(
         self,
         name: "capo_bedrock_agentcore_control.types.credential_provider_name.CredentialProviderName",
+        *,
         credential_provider_vendor: "capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType",
         oauth2_provider_config_input: "capo_bedrock_agentcore_control.types.oauth2_provider_config_input.Oauth2ProviderConfigInput",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         tags: Optional["capo_bedrock_agentcore_control.types.tags_map.TagsMap"] = None,
     ) -> "capo_bedrock_agentcore_control.types.create_oauth2_credential_provider_response.CreateOauth2CredentialProviderResponse":
@@ -9984,9 +9984,9 @@ class BedrockAgentCoreControlClient:
     def update_oauth2_credential_provider(
         self,
         name: "capo_bedrock_agentcore_control.types.credential_provider_name.CredentialProviderName",
+        *,
         credential_provider_vendor: "capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType",
         oauth2_provider_config_input: "capo_bedrock_agentcore_control.types.oauth2_provider_config_input.Oauth2ProviderConfigInput",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_oauth2_credential_provider_response.UpdateOauth2CredentialProviderResponse":
         """<p>Updates an existing OAuth2 credential provider.</p>
@@ -10194,11 +10194,11 @@ class BedrockAgentCoreControlClient:
     def create_online_evaluation_config(
         self,
         online_evaluation_config_name: "capo_bedrock_agentcore_control.types.evaluation_config_name.EvaluationConfigName",
+        *,
         rule: "capo_bedrock_agentcore_control.types.rule.Rule",
         data_source_config: "capo_bedrock_agentcore_control.types.data_source_config.DataSourceConfig",
         evaluation_execution_role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         enable_on_create: bool,
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -10624,9 +10624,9 @@ class BedrockAgentCoreControlClient:
     def create_payment_credential_provider(
         self,
         name: "capo_bedrock_agentcore_control.types.credential_provider_name.CredentialProviderName",
+        *,
         credential_provider_vendor: "capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType",
         provider_configuration_input: "capo_bedrock_agentcore_control.types.payment_provider_configuration_input.PaymentProviderConfigurationInput",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         tags: Optional["capo_bedrock_agentcore_control.types.tags_map.TagsMap"] = None,
     ) -> "capo_bedrock_agentcore_control.types.create_payment_credential_provider_response.CreatePaymentCredentialProviderResponse":
@@ -10752,9 +10752,9 @@ class BedrockAgentCoreControlClient:
     def update_payment_credential_provider(
         self,
         name: "capo_bedrock_agentcore_control.types.credential_provider_name.CredentialProviderName",
+        *,
         credential_provider_vendor: "capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType",
         provider_configuration_input: "capo_bedrock_agentcore_control.types.payment_provider_configuration_input.PaymentProviderConfigurationInput",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_payment_credential_provider_response.UpdatePaymentCredentialProviderResponse":
         """<p>Updates an existing payment credential provider with new authentication credentials.</p>
@@ -10950,9 +10950,9 @@ class BedrockAgentCoreControlClient:
     def create_payment_manager(
         self,
         name: "capo_bedrock_agentcore_control.types.payment_manager_name.PaymentManagerName",
+        *,
         authorizer_type: "capo_bedrock_agentcore_control.types.payments_authorizer_type.PaymentsAuthorizerType",
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.payments_description.PaymentsDescription"
@@ -11311,8 +11311,8 @@ class BedrockAgentCoreControlClient:
         self,
         payment_manager_id: "capo_bedrock_agentcore_control.types.payment_manager_id.PaymentManagerId",
         name: "capo_bedrock_agentcore_control.types.payment_connector_name.PaymentConnectorName",
-        type: "capo_bedrock_agentcore_control.types.payment_connector_type.PaymentConnectorType",
         *,
+        type: "capo_bedrock_agentcore_control.types.payment_connector_type.PaymentConnectorType",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.payments_description.PaymentsDescription"
@@ -11677,8 +11677,8 @@ class BedrockAgentCoreControlClient:
         self,
         payment_manager_id: "capo_bedrock_agentcore_control.types.payment_manager_id.PaymentManagerId",
         payment_connector_id: "capo_bedrock_agentcore_control.types.payment_connector_id.PaymentConnectorId",
-        credentials_to_rotate: "capo_bedrock_agentcore_control.types.credential_rotation_config.CredentialRotationConfig",
         *,
+        credentials_to_rotate: "capo_bedrock_agentcore_control.types.credential_rotation_config.CredentialRotationConfig",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -12394,10 +12394,10 @@ class BedrockAgentCoreControlClient:
     def start_policy_generation(
         self,
         policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
+        *,
         resource: "capo_bedrock_agentcore_control.types.resource.Resource",
         content: "capo_bedrock_agentcore_control.types.content.Content",
         name: "capo_bedrock_agentcore_control.types.policy_generation_name.PolicyGenerationName",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -12461,8 +12461,8 @@ class BedrockAgentCoreControlClient:
     def get_policy_generation(
         self,
         policy_generation_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         *,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.get_policy_generation_response.GetPolicyGenerationResponse":
         """<p>Retrieves information about a policy generation request within the AgentCore Policy system. Policy generation converts natural language descriptions into Dogwood policy statements using AI-powered translation, enabling non-technical users to create policies.</p>
@@ -12513,8 +12513,8 @@ class BedrockAgentCoreControlClient:
     def wait_until_policy_generation_completed(
         self,
         policy_generation_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         *,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -12524,10 +12524,10 @@ class BedrockAgentCoreControlClient:
 
         Args:
             policy_generation_id (str): <p>The unique identifier of the policy generation request to be retrieved. This must be a valid generation ID from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_StartPolicyGeneration.html">StartPolicyGeneration</a> call.</p>
-            policy_engine_id (str): <p>The identifier of the policy engine associated with the policy generation request. This provides the context for the generation operation and schema validation.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            policy_engine_id (str): <p>The identifier of the policy engine associated with the policy generation request. This provides the context for the generation operation and schema validation.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -12537,8 +12537,8 @@ class BedrockAgentCoreControlClient:
             try:
                 op_output = self.get_policy_generation(  # noqa: F841
                     policy_generation_id=policy_generation_id,
-                    policy_engine_id=policy_engine_id,
                     config_overrides=config_overrides,
+                    policy_engine_id=policy_engine_id,
                 )
             except ServiceError as e:
                 op_error = e
@@ -12669,8 +12669,8 @@ class BedrockAgentCoreControlClient:
     def get_policy_generation_summary(
         self,
         policy_generation_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         *,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.get_policy_generation_summary_response.GetPolicyGenerationSummaryResponse":
         """<p>Retrieves a metadata-only summary of a specific policy generation request without decrypting customer content. This lightweight read operation returns resource identifiers, status, timestamps, and findings, but does not include status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.</p>
@@ -12721,8 +12721,8 @@ class BedrockAgentCoreControlClient:
     def list_policy_generation_assets(
         self,
         policy_generation_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         *,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         next_token: Optional[
             "capo_bedrock_agentcore_control.types.next_token.NextToken"
@@ -12785,8 +12785,8 @@ class BedrockAgentCoreControlClient:
     def iter_list_policy_generation_assets(
         self,
         policy_generation_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         *,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         next_token: Optional[
             "capo_bedrock_agentcore_control.types.next_token.NextToken"
@@ -12799,8 +12799,8 @@ class BedrockAgentCoreControlClient:
         while True:
             _response = self.list_policy_generation_assets(
                 policy_generation_id=policy_generation_id,
-                policy_engine_id=policy_engine_id,
                 config_overrides=config_overrides,
+                policy_engine_id=policy_engine_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -12904,9 +12904,9 @@ class BedrockAgentCoreControlClient:
     def create_policy(
         self,
         name: "capo_bedrock_agentcore_control.types.policy_name.PolicyName",
+        *,
         definition: "capo_bedrock_agentcore_control.types.policy_definition.PolicyDefinition",
         policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"
@@ -13620,8 +13620,8 @@ class BedrockAgentCoreControlClient:
         self,
         registry_id: "capo_bedrock_agentcore_control.types.registry_identifier.RegistryIdentifier",
         name: "capo_bedrock_agentcore_control.types.registry_record_name.RegistryRecordName",
-        descriptor_type: "capo_bedrock_agentcore_control.types.descriptor_type.DescriptorType",
         *,
+        descriptor_type: "capo_bedrock_agentcore_control.types.descriptor_type.DescriptorType",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"
@@ -14145,9 +14145,9 @@ class BedrockAgentCoreControlClient:
         self,
         registry_id: "capo_bedrock_agentcore_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_bedrock_agentcore_control.types.record_identifier.RecordIdentifier",
+        *,
         status: "capo_bedrock_agentcore_control.types.registry_record_status.RegistryRecordStatus",
         status_reason: str,
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_registry_record_status_response.UpdateRegistryRecordStatusResponse":
         """<p>Updates the status of a registry record. Use this operation to approve, reject, or deprecate a registry record.</p>

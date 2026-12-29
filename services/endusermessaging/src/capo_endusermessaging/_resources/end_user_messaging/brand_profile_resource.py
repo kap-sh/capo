@@ -80,8 +80,8 @@ class BrandProfileResource:
 
     def create(
         self,
-        brand_profile_name: "capo_endusermessaging.types.brand_profile_name.BrandProfileName",
         *,
+        brand_profile_name: "capo_endusermessaging.types.brand_profile_name.BrandProfileName",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         client_token: Optional[
             "capo_endusermessaging.types.client_token.ClientToken"
@@ -162,8 +162,8 @@ class BrandProfileResource:
 
     def read(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.get_brand_profile_output.GetBrandProfileOutput":
         """<p>Retrieves the metadata for a brand profile, including its name, status, deletion protection setting, and timestamps. To retrieve the attributes of the profile, use the ListBrandProfileAttributes operation.</p>
@@ -216,8 +216,8 @@ class BrandProfileResource:
 
     def update(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         brand_profile_name: Optional[
             "capo_endusermessaging.types.brand_profile_name.BrandProfileName"
@@ -281,8 +281,8 @@ class BrandProfileResource:
 
     def delete(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.delete_brand_profile_output.DeleteBrandProfileOutput":
         """<p>Deletes a brand profile. This operation also deletes the attributes of the profile and any associated media. The request fails if deletion protection is enabled for the profile.</p>
@@ -397,9 +397,9 @@ class BrandProfileResource:
 
     def create_brand_profile_attributes(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         attributes: "capo_endusermessaging.types.brand_profile_attribute_input_list.BrandProfileAttributeInputList",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         client_token: Optional[
             "capo_endusermessaging.types.client_token.ClientToken"
@@ -486,9 +486,9 @@ class BrandProfileResource:
 
     def create_registrations_from_brand_profile(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         registration_types: "capo_endusermessaging.types.registration_type_list.RegistrationTypeList",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         smart_match: Optional[bool] = None,
         client_token: Optional[
@@ -567,9 +567,9 @@ class BrandProfileResource:
 
     def delete_brand_profile_attribute(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         attribute_name: "capo_endusermessaging.types.brand_profile_attribute_name.BrandProfileAttributeName",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.delete_brand_profile_attribute_output.DeleteBrandProfileAttributeOutput":
         """<p>Deletes a brand profile attribute. If the attribute stores media, this operation also deletes the associated media.</p>
@@ -648,9 +648,9 @@ class BrandProfileResource:
 
     def get_brand_profile_attribute(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         attribute_name: "capo_endusermessaging.types.brand_profile_attribute_name.BrandProfileAttributeName",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.get_brand_profile_attribute_output.GetBrandProfileAttributeOutput":
         """<p>Retrieves a single brand profile attribute.</p>
@@ -728,8 +728,8 @@ class BrandProfileResource:
 
     def list_brand_profile_attributes(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         next_token: Optional["capo_endusermessaging.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -804,8 +804,8 @@ class BrandProfileResource:
 
     def list_registrations_from_brand_profile(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         max_results: Optional[
             "capo_endusermessaging.types.max_results.MaxResults"
@@ -868,9 +868,9 @@ class BrandProfileResource:
 
     def update_brand_profile_attribute(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         attribute_name: "capo_endusermessaging.types.brand_profile_attribute_name.BrandProfileAttributeName",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         attribute_value: Optional[
             "capo_endusermessaging.types.brand_profile_attribute_value.BrandProfileAttributeValue"
@@ -971,9 +971,9 @@ class BrandProfileResource:
 
     def update_brand_profile_from_registration(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         registration_id: "capo_endusermessaging.types.registration_id_or_arn.RegistrationIdOrArn",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         smart_match: Optional[bool] = None,
         on_attribute_conflict: Optional[
@@ -1058,9 +1058,9 @@ class BrandProfileResource:
 
     def update_registrations_from_brand_profile(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         registration_ids: "capo_endusermessaging.types.registration_id_list.RegistrationIdList",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         smart_match: Optional[bool] = None,
         on_attribute_conflict: Optional[
@@ -1145,9 +1145,9 @@ class BrandProfileResource:
 
     def create_brand_profile_from_registration(
         self,
+        *,
         registration_id: "capo_endusermessaging.types.registration_id_or_arn.RegistrationIdOrArn",
         brand_profile_name: "capo_endusermessaging.types.brand_profile_name.BrandProfileName",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         smart_match: Optional[bool] = None,
         tags: Optional["capo_endusermessaging.types.tag_list.TagList"] = None,
@@ -1236,8 +1236,8 @@ class AsyncBrandProfileResource:
 
     async def create(
         self,
-        brand_profile_name: "capo_endusermessaging.types.brand_profile_name.BrandProfileName",
         *,
+        brand_profile_name: "capo_endusermessaging.types.brand_profile_name.BrandProfileName",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         client_token: Optional[
             "capo_endusermessaging.types.client_token.ClientToken"
@@ -1319,8 +1319,8 @@ class AsyncBrandProfileResource:
 
     async def read(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.get_brand_profile_output.GetBrandProfileOutput":
         """<p>Retrieves the metadata for a brand profile, including its name, status, deletion protection setting, and timestamps. To retrieve the attributes of the profile, use the ListBrandProfileAttributes operation.</p>
@@ -1374,8 +1374,8 @@ class AsyncBrandProfileResource:
 
     async def update(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         brand_profile_name: Optional[
             "capo_endusermessaging.types.brand_profile_name.BrandProfileName"
@@ -1440,8 +1440,8 @@ class AsyncBrandProfileResource:
 
     async def delete(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.delete_brand_profile_output.DeleteBrandProfileOutput":
         """<p>Deletes a brand profile. This operation also deletes the attributes of the profile and any associated media. The request fails if deletion protection is enabled for the profile.</p>
@@ -1558,9 +1558,9 @@ class AsyncBrandProfileResource:
 
     async def create_brand_profile_attributes(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         attributes: "capo_endusermessaging.types.brand_profile_attribute_input_list.BrandProfileAttributeInputList",
-        *,
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         client_token: Optional[
             "capo_endusermessaging.types.client_token.ClientToken"
@@ -1648,9 +1648,9 @@ class AsyncBrandProfileResource:
 
     async def create_registrations_from_brand_profile(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         registration_types: "capo_endusermessaging.types.registration_type_list.RegistrationTypeList",
-        *,
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         smart_match: Optional[bool] = None,
         client_token: Optional[
@@ -1730,9 +1730,9 @@ class AsyncBrandProfileResource:
 
     async def delete_brand_profile_attribute(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         attribute_name: "capo_endusermessaging.types.brand_profile_attribute_name.BrandProfileAttributeName",
-        *,
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.delete_brand_profile_attribute_output.DeleteBrandProfileAttributeOutput":
         """<p>Deletes a brand profile attribute. If the attribute stores media, this operation also deletes the associated media.</p>
@@ -1812,9 +1812,9 @@ class AsyncBrandProfileResource:
 
     async def get_brand_profile_attribute(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         attribute_name: "capo_endusermessaging.types.brand_profile_attribute_name.BrandProfileAttributeName",
-        *,
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.get_brand_profile_attribute_output.GetBrandProfileAttributeOutput":
         """<p>Retrieves a single brand profile attribute.</p>
@@ -1893,8 +1893,8 @@ class AsyncBrandProfileResource:
 
     async def list_brand_profile_attributes(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         next_token: Optional["capo_endusermessaging.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1970,8 +1970,8 @@ class AsyncBrandProfileResource:
 
     async def list_registrations_from_brand_profile(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         max_results: Optional[
             "capo_endusermessaging.types.max_results.MaxResults"
@@ -2035,9 +2035,9 @@ class AsyncBrandProfileResource:
 
     async def update_brand_profile_attribute(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         attribute_name: "capo_endusermessaging.types.brand_profile_attribute_name.BrandProfileAttributeName",
-        *,
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         attribute_value: Optional[
             "capo_endusermessaging.types.brand_profile_attribute_value.BrandProfileAttributeValue"
@@ -2139,9 +2139,9 @@ class AsyncBrandProfileResource:
 
     async def update_brand_profile_from_registration(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         registration_id: "capo_endusermessaging.types.registration_id_or_arn.RegistrationIdOrArn",
-        *,
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         smart_match: Optional[bool] = None,
         on_attribute_conflict: Optional[
@@ -2227,9 +2227,9 @@ class AsyncBrandProfileResource:
 
     async def update_registrations_from_brand_profile(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         registration_ids: "capo_endusermessaging.types.registration_id_list.RegistrationIdList",
-        *,
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         smart_match: Optional[bool] = None,
         on_attribute_conflict: Optional[
@@ -2315,9 +2315,9 @@ class AsyncBrandProfileResource:
 
     async def create_brand_profile_from_registration(
         self,
+        *,
         registration_id: "capo_endusermessaging.types.registration_id_or_arn.RegistrationIdOrArn",
         brand_profile_name: "capo_endusermessaging.types.brand_profile_name.BrandProfileName",
-        *,
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         smart_match: Optional[bool] = None,
         tags: Optional["capo_endusermessaging.types.tag_list.TagList"] = None,

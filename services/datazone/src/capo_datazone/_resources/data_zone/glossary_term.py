@@ -45,10 +45,10 @@ class GlossaryTerm:
 
     def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         glossary_identifier: "capo_datazone.types.glossary_term_id.GlossaryTermId",
         name: "capo_datazone.types.glossary_term_name.GlossaryTermName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.glossary_term_status.GlossaryTermStatus"
@@ -155,9 +155,9 @@ class GlossaryTerm:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.glossary_term_id.GlossaryTermId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_glossary_term_output.GetGlossaryTermOutput":
         """<p>Gets a business glossary term in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Glossary term with identifier must exist in the domain. </p> </li> <li> <p>User must have permission on the glossary term.</p> </li> <li> <p>Domain must be accessible and active.</p> </li> </ul>
@@ -216,9 +216,9 @@ class GlossaryTerm:
 
     def update(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.glossary_term_id.GlossaryTermId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         glossary_identifier: Optional[
             "capo_datazone.types.glossary_term_id.GlossaryTermId"
@@ -329,9 +329,9 @@ class GlossaryTerm:
 
     def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.glossary_term_id.GlossaryTermId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_glossary_term_output.DeleteGlossaryTermOutput":
         """<p>Deletes a business glossary term in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Glossary term must exist and be active. </p> </li> <li> <p>The term must not be linked to other assets or child terms.</p> </li> <li> <p>Caller must have delete permissions in the domain/glossary.</p> </li> <li> <p>Ensure all associations (such as to assets or parent terms) are removed before deletion.</p> </li> </ul>
@@ -388,10 +388,10 @@ class AsyncGlossaryTerm:
 
     async def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         glossary_identifier: "capo_datazone.types.glossary_term_id.GlossaryTermId",
         name: "capo_datazone.types.glossary_term_name.GlossaryTermName",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.glossary_term_status.GlossaryTermStatus"
@@ -499,9 +499,9 @@ class AsyncGlossaryTerm:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.glossary_term_id.GlossaryTermId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_glossary_term_output.GetGlossaryTermOutput":
         """<p>Gets a business glossary term in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Glossary term with identifier must exist in the domain. </p> </li> <li> <p>User must have permission on the glossary term.</p> </li> <li> <p>Domain must be accessible and active.</p> </li> </ul>
@@ -561,9 +561,9 @@ class AsyncGlossaryTerm:
 
     async def update(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.glossary_term_id.GlossaryTermId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         glossary_identifier: Optional[
             "capo_datazone.types.glossary_term_id.GlossaryTermId"
@@ -675,9 +675,9 @@ class AsyncGlossaryTerm:
 
     async def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.glossary_term_id.GlossaryTermId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_glossary_term_output.DeleteGlossaryTermOutput":
         """<p>Deletes a business glossary term in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Glossary term must exist and be active. </p> </li> <li> <p>The term must not be linked to other assets or child terms.</p> </li> <li> <p>Caller must have delete permissions in the domain/glossary.</p> </li> <li> <p>Ensure all associations (such as to assets or parent terms) are removed before deletion.</p> </li> </ul>

@@ -471,8 +471,8 @@ class AsyncQConnectClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_qconnect.types.arn.Arn",
         *,
+        resource_arn: "capo_qconnect.types.arn.Arn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for the specified resource.</p>
@@ -517,9 +517,9 @@ class AsyncQConnectClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_qconnect.types.arn.Arn",
         tags: "capo_qconnect.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.tag_resource_response.TagResourceResponse":
         """<p>Adds the specified tags to the specified resource.</p>
@@ -567,9 +567,9 @@ class AsyncQConnectClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_qconnect.types.arn.Arn",
         tag_keys: "capo_qconnect.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags from the specified resource.</p>
@@ -616,9 +616,9 @@ class AsyncQConnectClient:
 
     async def create_assistant(
         self,
+        *,
         name: "capo_qconnect.types.name.Name",
         type: "capo_qconnect.types.assistant_type.AssistantType",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
         description: Optional["capo_qconnect.types.description.Description"] = None,
@@ -690,8 +690,8 @@ class AsyncQConnectClient:
 
     async def get_assistant(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_assistant_response.GetAssistantResponse":
         """<p>Retrieves information about an assistant.</p>
@@ -739,8 +739,8 @@ class AsyncQConnectClient:
 
     async def delete_assistant(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_assistant_response.DeleteAssistantResponse":
         """<p>Deletes an assistant.</p>
@@ -862,9 +862,9 @@ class AsyncQConnectClient:
 
     async def get_recommendations(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
         wait_time_seconds: Optional[
@@ -943,8 +943,8 @@ class AsyncQConnectClient:
 
     async def list_models(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         ai_prompt_type: Optional[
             "capo_qconnect.types.ai_prompt_type.AIPromptType"
@@ -1014,8 +1014,8 @@ class AsyncQConnectClient:
 
     async def iter_list_models(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         ai_prompt_type: Optional[
             "capo_qconnect.types.ai_prompt_type.AIPromptType"
@@ -1029,8 +1029,8 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_models(
-                assistant_id=assistant_id,
                 config_overrides=config_overrides,
+                assistant_id=assistant_id,
                 ai_prompt_type=ai_prompt_type,
                 model_lifecycle=model_lifecycle,
                 next_token=_token,
@@ -1046,10 +1046,10 @@ class AsyncQConnectClient:
 
     async def notify_recommendations_received(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         recommendation_ids: "capo_qconnect.types.recommendation_id_list.RecommendationIdList",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.notify_recommendations_received_response.NotifyRecommendationsReceivedResponse":
         """<p>Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with <a href="https://docs.aws.amazon.com/amazon-q-connect/latest/APIReference/API_GetRecommendations.html">GetRecommendations</a> and a <code>waitTimeSeconds</code> input for long-polling behavior and avoiding duplicate recommendations.</p>
@@ -1100,11 +1100,11 @@ class AsyncQConnectClient:
 
     async def put_feedback(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         target_id: "capo_qconnect.types.uuid.Uuid",
         target_type: "capo_qconnect.types.target_type.TargetType",
         content_feedback: "capo_qconnect.types.content_feedback_data.ContentFeedbackData",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.put_feedback_response.PutFeedbackResponse":
         """<p>Provides feedback against the specified assistant for the specified target. This API only supports generative targets.</p>
@@ -1157,8 +1157,8 @@ class AsyncQConnectClient:
 
     async def query_assistant(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         query_text: Optional["capo_qconnect.types.query_text.QueryText"] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
@@ -1261,8 +1261,8 @@ class AsyncQConnectClient:
 
     async def iter_query_assistant(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         query_text: Optional["capo_qconnect.types.query_text.QueryText"] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
@@ -1281,8 +1281,8 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.query_assistant(
-                assistant_id=assistant_id,
                 config_overrides=config_overrides,
+                assistant_id=assistant_id,
                 query_text=query_text,
                 next_token=_token,
                 max_results=max_results,
@@ -1301,9 +1301,9 @@ class AsyncQConnectClient:
 
     async def register_assistant_replica_key(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         replica_kms_key: "capo_qconnect.types.replica_kms_key.ReplicaKmsKey",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
     ) -> "capo_qconnect.types.register_assistant_replica_key_response.RegisterAssistantReplicaKeyResponse":
@@ -1360,9 +1360,9 @@ class AsyncQConnectClient:
 
     async def remove_assistant_ai_agent(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_type: "capo_qconnect.types.ai_agent_type.AIAgentType",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         orchestrator_use_case: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -1419,10 +1419,10 @@ class AsyncQConnectClient:
 
     async def retrieve(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         retrieval_configuration: "capo_qconnect.types.retrieval_configuration.RetrievalConfiguration",
         retrieval_query: "capo_qconnect.types.non_empty_sensitive_string.NonEmptySensitiveString",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.retrieve_response.RetrieveResponse":
         """<p>Retrieves content from knowledge sources based on a query.</p>
@@ -1495,9 +1495,9 @@ class AsyncQConnectClient:
 
     async def search_sessions(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -1555,9 +1555,9 @@ class AsyncQConnectClient:
 
     async def iter_search_sessions(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -1565,11 +1565,11 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.search_sessions(
-                assistant_id=assistant_id,
-                search_expression=search_expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                assistant_id=assistant_id,
+                search_expression=search_expression,
             )
             _page = _resolve_path(_response, ("session_summaries",))
             for _item in _page or []:
@@ -1581,10 +1581,10 @@ class AsyncQConnectClient:
 
     async def update_assistant_ai_agent(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_type: "capo_qconnect.types.ai_agent_type.AIAgentType",
         configuration: "capo_qconnect.types.ai_agent_configuration_data.AIAgentConfigurationData",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         orchestrator_use_case: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -1643,12 +1643,12 @@ class AsyncQConnectClient:
 
     async def create_ai_agent(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         name: "capo_qconnect.types.name.Name",
         type: "capo_qconnect.types.ai_agent_type.AIAgentType",
         configuration: "capo_qconnect.types.ai_agent_configuration.AIAgentConfiguration",
         visibility_status: "capo_qconnect.types.visibility_status.VisibilityStatus",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
         tags: Optional["capo_qconnect.types.tags.Tags"] = None,
@@ -1739,9 +1739,9 @@ class AsyncQConnectClient:
 
     async def get_ai_agent(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_ai_agent_response.GetAIAgentResponse":
         """<p>Gets an Amazon Q in Connect AI Agent.</p>
@@ -1800,10 +1800,10 @@ class AsyncQConnectClient:
 
     async def update_ai_agent(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
         visibility_status: "capo_qconnect.types.visibility_status.VisibilityStatus",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
         configuration: Optional[
@@ -1891,9 +1891,9 @@ class AsyncQConnectClient:
 
     async def delete_ai_agent(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_ai_agent_response.DeleteAIAgentResponse":
         """<p>Deletes an Amazon Q in Connect AI Agent.</p>
@@ -1944,8 +1944,8 @@ class AsyncQConnectClient:
 
     async def list_ai_agents(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -2014,8 +2014,8 @@ class AsyncQConnectClient:
 
     async def iter_list_ai_agents(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -2024,8 +2024,8 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_ai_agents(
-                assistant_id=assistant_id,
                 config_overrides=config_overrides,
+                assistant_id=assistant_id,
                 next_token=_token,
                 max_results=max_results,
                 origin=origin,
@@ -2040,9 +2040,9 @@ class AsyncQConnectClient:
 
     async def create_ai_agent_version(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         modified_time: Optional[datetime.datetime] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
@@ -2116,10 +2116,10 @@ class AsyncQConnectClient:
 
     async def delete_ai_agent_version(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
         version_number: "capo_qconnect.types.version.Version",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_ai_agent_version_response.DeleteAIAgentVersionResponse":
         """<p>Deletes an Amazon Q in Connect AI Agent Version.</p>
@@ -2173,9 +2173,9 @@ class AsyncQConnectClient:
 
     async def list_ai_agent_versions(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -2248,9 +2248,9 @@ class AsyncQConnectClient:
 
     async def iter_list_ai_agent_versions(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_agent_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -2259,9 +2259,9 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_ai_agent_versions(
+                config_overrides=config_overrides,
                 assistant_id=assistant_id,
                 ai_agent_id=ai_agent_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 origin=origin,
@@ -2276,12 +2276,12 @@ class AsyncQConnectClient:
 
     async def create_ai_guardrail(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         name: "capo_qconnect.types.name.Name",
         blocked_input_messaging: "capo_qconnect.types.ai_guardrail_blocked_messaging.AIGuardrailBlockedMessaging",
         blocked_outputs_messaging: "capo_qconnect.types.ai_guardrail_blocked_messaging.AIGuardrailBlockedMessaging",
         visibility_status: "capo_qconnect.types.visibility_status.VisibilityStatus",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
         description: Optional[
@@ -2412,9 +2412,9 @@ class AsyncQConnectClient:
 
     async def get_ai_guardrail(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_guardrail_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_ai_guardrail_response.GetAIGuardrailResponse":
         """<p>Gets the Amazon Q in Connect AI Guardrail.</p>
@@ -2475,12 +2475,12 @@ class AsyncQConnectClient:
 
     async def update_ai_guardrail(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_guardrail_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
         visibility_status: "capo_qconnect.types.visibility_status.VisibilityStatus",
         blocked_input_messaging: "capo_qconnect.types.ai_guardrail_blocked_messaging.AIGuardrailBlockedMessaging",
         blocked_outputs_messaging: "capo_qconnect.types.ai_guardrail_blocked_messaging.AIGuardrailBlockedMessaging",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
         description: Optional[
@@ -2606,9 +2606,9 @@ class AsyncQConnectClient:
 
     async def delete_ai_guardrail(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_guardrail_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_ai_guardrail_response.DeleteAIGuardrailResponse":
         """<p>Deletes an Amazon Q in Connect AI Guardrail.</p>
@@ -2660,8 +2660,8 @@ class AsyncQConnectClient:
 
     async def list_ai_guardrails(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -2728,8 +2728,8 @@ class AsyncQConnectClient:
 
     async def iter_list_ai_guardrails(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -2737,8 +2737,8 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_ai_guardrails(
-                assistant_id=assistant_id,
                 config_overrides=config_overrides,
+                assistant_id=assistant_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2752,9 +2752,9 @@ class AsyncQConnectClient:
 
     async def create_ai_guardrail_version(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_guardrail_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         modified_time: Optional[datetime.datetime] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
@@ -2826,10 +2826,10 @@ class AsyncQConnectClient:
 
     async def delete_ai_guardrail_version(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_guardrail_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
         version_number: "capo_qconnect.types.version.Version",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_ai_guardrail_version_response.DeleteAIGuardrailVersionResponse":
         """<p>Delete and Amazon Q in Connect AI Guardrail version.</p>
@@ -2883,9 +2883,9 @@ class AsyncQConnectClient:
 
     async def list_ai_guardrail_versions(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_guardrail_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -2954,9 +2954,9 @@ class AsyncQConnectClient:
 
     async def iter_list_ai_guardrail_versions(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_guardrail_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -2964,9 +2964,9 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_ai_guardrail_versions(
+                config_overrides=config_overrides,
                 assistant_id=assistant_id,
                 ai_guardrail_id=ai_guardrail_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2980,6 +2980,7 @@ class AsyncQConnectClient:
 
     async def create_ai_prompt(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         name: "capo_qconnect.types.name.Name",
         type: "capo_qconnect.types.ai_prompt_type.AIPromptType",
@@ -2988,7 +2989,6 @@ class AsyncQConnectClient:
         template_type: "capo_qconnect.types.ai_prompt_template_type.AIPromptTemplateType",
         model_id: "capo_qconnect.types.ai_prompt_model_identifier.AIPromptModelIdentifier",
         api_format: "capo_qconnect.types.ai_prompt_api_format.AIPromptAPIFormat",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
         tags: Optional["capo_qconnect.types.tags.Tags"] = None,
@@ -3093,9 +3093,9 @@ class AsyncQConnectClient:
 
     async def get_ai_prompt(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_prompt_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_ai_prompt_response.GetAIPromptResponse":
         """<p>Gets and Amazon Q in Connect AI Prompt.</p>
@@ -3154,10 +3154,10 @@ class AsyncQConnectClient:
 
     async def update_ai_prompt(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_prompt_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
         visibility_status: "capo_qconnect.types.visibility_status.VisibilityStatus",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
         template_configuration: Optional[
@@ -3259,9 +3259,9 @@ class AsyncQConnectClient:
 
     async def delete_ai_prompt(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_prompt_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_ai_prompt_response.DeleteAIPromptResponse":
         """<p>Deletes an Amazon Q in Connect AI Prompt.</p>
@@ -3312,8 +3312,8 @@ class AsyncQConnectClient:
 
     async def list_ai_prompts(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -3374,8 +3374,8 @@ class AsyncQConnectClient:
 
     async def iter_list_ai_prompts(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -3384,8 +3384,8 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_ai_prompts(
-                assistant_id=assistant_id,
                 config_overrides=config_overrides,
+                assistant_id=assistant_id,
                 next_token=_token,
                 max_results=max_results,
                 origin=origin,
@@ -3400,9 +3400,9 @@ class AsyncQConnectClient:
 
     async def create_ai_prompt_version(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_prompt_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         modified_time: Optional[datetime.datetime] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
@@ -3476,10 +3476,10 @@ class AsyncQConnectClient:
 
     async def delete_ai_prompt_version(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_prompt_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
         version_number: "capo_qconnect.types.version.Version",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_ai_prompt_version_response.DeleteAIPromptVersionResponse":
         """<p>Delete and Amazon Q in Connect AI Prompt version.</p>
@@ -3533,9 +3533,9 @@ class AsyncQConnectClient:
 
     async def list_ai_prompt_versions(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_prompt_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -3598,9 +3598,9 @@ class AsyncQConnectClient:
 
     async def iter_list_ai_prompt_versions(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         ai_prompt_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -3609,9 +3609,9 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_ai_prompt_versions(
+                config_overrides=config_overrides,
                 assistant_id=assistant_id,
                 ai_prompt_id=ai_prompt_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 origin=origin,
@@ -3626,10 +3626,10 @@ class AsyncQConnectClient:
 
     async def create_assistant_association(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         association_type: "capo_qconnect.types.association_type.AssociationType",
         association: "capo_qconnect.types.assistant_association_input_data.AssistantAssociationInputData",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
         tags: Optional["capo_qconnect.types.tags.Tags"] = None,
@@ -3691,9 +3691,9 @@ class AsyncQConnectClient:
 
     async def get_assistant_association(
         self,
+        *,
         assistant_association_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_assistant_association_response.GetAssistantAssociationResponse":
         """<p>Retrieves information about an assistant association.</p>
@@ -3743,9 +3743,9 @@ class AsyncQConnectClient:
 
     async def delete_assistant_association(
         self,
+        *,
         assistant_association_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_assistant_association_response.DeleteAssistantAssociationResponse":
         """<p>Deletes an assistant association.</p>
@@ -3795,8 +3795,8 @@ class AsyncQConnectClient:
 
     async def list_assistant_associations(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -3851,8 +3851,8 @@ class AsyncQConnectClient:
 
     async def iter_list_assistant_associations(
         self,
-        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -3860,10 +3860,10 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_assistant_associations(
-                assistant_id=assistant_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                assistant_id=assistant_id,
             )
             _page = _resolve_path(_response, ("assistant_association_summaries",))
             for _item in _page or []:
@@ -3875,9 +3875,9 @@ class AsyncQConnectClient:
 
     async def create_session(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         name: "capo_qconnect.types.name.Name",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
         description: Optional["capo_qconnect.types.description.Description"] = None,
@@ -3968,9 +3968,9 @@ class AsyncQConnectClient:
 
     async def get_session(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_session_response.GetSessionResponse":
         """<p>Retrieves information for a specified session.</p>
@@ -4020,9 +4020,9 @@ class AsyncQConnectClient:
 
     async def update_session(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         description: Optional["capo_qconnect.types.description.Description"] = None,
         tag_filter: Optional["capo_qconnect.types.tag_filter.TagFilter"] = None,
@@ -4098,10 +4098,10 @@ class AsyncQConnectClient:
 
     async def get_next_message(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         next_message_token: "capo_qconnect.types.next_token.NextToken",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_next_message_response.GetNextMessageResponse":
         """<p>Retrieves next message on an Amazon Q in Connect session.</p>
@@ -4163,9 +4163,9 @@ class AsyncQConnectClient:
 
     async def list_messages(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -4236,9 +4236,9 @@ class AsyncQConnectClient:
 
     async def iter_list_messages(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -4249,9 +4249,9 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_messages(
+                config_overrides=config_overrides,
                 assistant_id=assistant_id,
                 session_id=session_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 filter=filter,
@@ -4266,9 +4266,9 @@ class AsyncQConnectClient:
 
     async def list_spans(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -4333,9 +4333,9 @@ class AsyncQConnectClient:
 
     async def iter_list_spans(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -4343,9 +4343,9 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_spans(
+                config_overrides=config_overrides,
                 assistant_id=assistant_id,
                 session_id=session_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4359,11 +4359,11 @@ class AsyncQConnectClient:
 
     async def send_message(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         type: "capo_qconnect.types.message_type.MessageType",
         message: "capo_qconnect.types.message_input.MessageInput",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         ai_agent_id: Optional[
             "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier"
@@ -4470,10 +4470,10 @@ class AsyncQConnectClient:
 
     async def update_session_data(
         self,
+        *,
         assistant_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         data: "capo_qconnect.types.runtime_session_data_list.RuntimeSessionDataList",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         namespace: Optional[
             "capo_qconnect.types.session_data_namespace.SessionDataNamespace"
@@ -4554,9 +4554,9 @@ class AsyncQConnectClient:
 
     async def create_knowledge_base(
         self,
+        *,
         name: "capo_qconnect.types.name.Name",
         knowledge_base_type: "capo_qconnect.types.knowledge_base_type.KnowledgeBaseType",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -4673,8 +4673,8 @@ class AsyncQConnectClient:
 
     async def get_knowledge_base(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_knowledge_base_response.GetKnowledgeBaseResponse":
         """<p>Retrieves information about the knowledge base.</p>
@@ -4732,8 +4732,8 @@ class AsyncQConnectClient:
 
     async def delete_knowledge_base(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> (
         "capo_qconnect.types.delete_knowledge_base_response.DeleteKnowledgeBaseResponse"
@@ -4873,9 +4873,9 @@ class AsyncQConnectClient:
 
     async def delete_import_job(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         import_job_id: "capo_qconnect.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_import_job_response.DeleteImportJobResponse":
         """<p>Deletes the quick response import job.</p>
@@ -4926,9 +4926,9 @@ class AsyncQConnectClient:
 
     async def get_import_job(
         self,
+        *,
         import_job_id: "capo_qconnect.types.uuid.Uuid",
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_import_job_response.GetImportJobResponse":
         """<p>Retrieves the started import job.</p>
@@ -4985,8 +4985,8 @@ class AsyncQConnectClient:
 
     async def list_import_jobs(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -5042,8 +5042,8 @@ class AsyncQConnectClient:
 
     async def iter_list_import_jobs(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -5053,10 +5053,10 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_import_jobs(
-                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                knowledge_base_id=knowledge_base_id,
             )
             _page = _resolve_path(_response, ("import_job_summaries",))
             for _item in _page or []:
@@ -5068,9 +5068,9 @@ class AsyncQConnectClient:
 
     async def register_knowledge_base_replica_key(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         replica_kms_key: "capo_qconnect.types.replica_kms_key.ReplicaKmsKey",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
     ) -> "capo_qconnect.types.register_knowledge_base_replica_key_response.RegisterKnowledgeBaseReplicaKeyResponse":
@@ -5139,8 +5139,8 @@ class AsyncQConnectClient:
 
     async def remove_knowledge_base_template_uri(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.remove_knowledge_base_template_uri_response.RemoveKnowledgeBaseTemplateUriResponse":
         """<p>Removes a URI template from a knowledge base.</p>
@@ -5187,9 +5187,9 @@ class AsyncQConnectClient:
 
     async def search_content(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -5247,9 +5247,9 @@ class AsyncQConnectClient:
 
     async def iter_search_content(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -5257,11 +5257,11 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.search_content(
-                knowledge_base_id=knowledge_base_id,
-                search_expression=search_expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                knowledge_base_id=knowledge_base_id,
+                search_expression=search_expression,
             )
             _page = _resolve_path(_response, ("content_summaries",))
             for _item in _page or []:
@@ -5273,9 +5273,9 @@ class AsyncQConnectClient:
 
     async def search_message_templates(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.message_template_search_expression.MessageTemplateSearchExpression",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -5346,9 +5346,9 @@ class AsyncQConnectClient:
 
     async def iter_search_message_templates(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.message_template_search_expression.MessageTemplateSearchExpression",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -5356,9 +5356,9 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.search_message_templates(
+                config_overrides=config_overrides,
                 knowledge_base_id=knowledge_base_id,
                 search_expression=search_expression,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5372,9 +5372,9 @@ class AsyncQConnectClient:
 
     async def search_quick_responses(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.quick_response_search_expression.QuickResponseSearchExpression",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -5464,9 +5464,9 @@ class AsyncQConnectClient:
 
     async def iter_search_quick_responses(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.quick_response_search_expression.QuickResponseSearchExpression",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -5479,9 +5479,9 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.search_quick_responses(
+                config_overrides=config_overrides,
                 knowledge_base_id=knowledge_base_id,
                 search_expression=search_expression,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 attributes=attributes,
@@ -5496,9 +5496,9 @@ class AsyncQConnectClient:
 
     async def start_content_upload(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         content_type: "capo_qconnect.types.content_type.ContentType",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         presigned_url_time_to_live: Optional[
             "capo_qconnect.types.time_to_live.TimeToLive"
@@ -5564,10 +5564,10 @@ class AsyncQConnectClient:
 
     async def start_import_job(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         import_job_type: "capo_qconnect.types.import_job_type.ImportJobType",
         upload_id: "capo_qconnect.types.upload_id.UploadId",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -5650,9 +5650,9 @@ class AsyncQConnectClient:
 
     async def update_knowledge_base_template_uri(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         template_uri: "capo_qconnect.types.uri.Uri",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.update_knowledge_base_template_uri_response.UpdateKnowledgeBaseTemplateUriResponse":
         """<p>Updates the template URI of a knowledge base. This is only supported for knowledge bases of type EXTERNAL. Include a single variable in <code>${variable}</code> format; this interpolated by Amazon Q in Connect using ingested content. For example, if you ingest a Salesforce article, it has an <code>Id</code> value, and you can set the template URI to <code>https://myInstanceName.lightning.force.com/lightning/r/Knowledge__kav/*${Id}*/view</code>. </p>
@@ -5713,10 +5713,10 @@ class AsyncQConnectClient:
 
     async def create_content(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         name: "capo_qconnect.types.name.Name",
         upload_id: "capo_qconnect.types.upload_id.UploadId",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         title: Optional["capo_qconnect.types.content_title.ContentTitle"] = None,
         override_link_out_uri: Optional["capo_qconnect.types.uri.Uri"] = None,
@@ -5803,9 +5803,9 @@ class AsyncQConnectClient:
 
     async def get_content(
         self,
+        *,
         content_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_content_response.GetContentResponse":
         """<p>Retrieves content, including a pre-signed URL to download the content.</p>
@@ -5863,9 +5863,9 @@ class AsyncQConnectClient:
 
     async def update_content(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         content_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         revision_id: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -5952,9 +5952,9 @@ class AsyncQConnectClient:
 
     async def delete_content(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         content_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_content_response.DeleteContentResponse":
         """<p>Deletes the content.</p>
@@ -6005,8 +6005,8 @@ class AsyncQConnectClient:
 
     async def list_contents(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -6061,8 +6061,8 @@ class AsyncQConnectClient:
 
     async def iter_list_contents(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -6070,10 +6070,10 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_contents(
-                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                knowledge_base_id=knowledge_base_id,
             )
             _page = _resolve_path(_response, ("content_summaries",))
             for _item in _page or []:
@@ -6085,9 +6085,9 @@ class AsyncQConnectClient:
 
     async def get_content_summary(
         self,
+        *,
         content_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_content_summary_response.GetContentSummaryResponse":
         """<p>Retrieves summary information about the content.</p>
@@ -6137,11 +6137,11 @@ class AsyncQConnectClient:
 
     async def create_content_association(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         content_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         association_type: "capo_qconnect.types.content_association_type.ContentAssociationType",
         association: "capo_qconnect.types.content_association_contents.ContentAssociationContents",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
         tags: Optional["capo_qconnect.types.tags.Tags"] = None,
@@ -6207,10 +6207,10 @@ class AsyncQConnectClient:
 
     async def get_content_association(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         content_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         content_association_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_content_association_response.GetContentAssociationResponse":
         """<p>Returns the content association.</p> <p>For more information about content associations--what they are and when they are used--see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/integrate-q-with-guides.html">Integrate Amazon Q in Connect with step-by-step guides</a> in the <i>Connect Customer Administrator Guide</i>.</p>
@@ -6262,10 +6262,10 @@ class AsyncQConnectClient:
 
     async def delete_content_association(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         content_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         content_association_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_content_association_response.DeleteContentAssociationResponse":
         """<p>Deletes the content association. </p> <p>For more information about content associations--what they are and when they are used--see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/integrate-q-with-guides.html">Integrate Amazon Q in Connect with step-by-step guides</a> in the <i>Connect Customer Administrator Guide</i>. </p>
@@ -6317,9 +6317,9 @@ class AsyncQConnectClient:
 
     async def list_content_associations(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         content_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -6377,9 +6377,9 @@ class AsyncQConnectClient:
 
     async def iter_list_content_associations(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         content_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -6387,11 +6387,11 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_content_associations(
-                knowledge_base_id=knowledge_base_id,
-                content_id=content_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                knowledge_base_id=knowledge_base_id,
+                content_id=content_id,
             )
             _page = _resolve_path(_response, ("content_association_summaries",))
             for _item in _page or []:
@@ -6403,9 +6403,9 @@ class AsyncQConnectClient:
 
     async def create_message_template(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         channel_subtype: "capo_qconnect.types.channel_subtype.ChannelSubtype",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         name: Optional["capo_qconnect.types.name.Name"] = None,
         content: Optional[
@@ -6526,9 +6526,9 @@ class AsyncQConnectClient:
 
     async def get_message_template(
         self,
+        *,
         message_template_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_message_template_response.GetMessageTemplateResponse":
         """<p>Retrieves the Amazon Q in Connect message template. The message template identifier can contain an optional qualifier, for example, <code>&lt;message-template-id&gt;:&lt;qualifier&gt;</code>, which is either an actual version number or an Amazon Q Connect managed qualifier <code>$ACTIVE_VERSION</code> | <code>$LATEST</code>. If it is not supplied, then <code>$LATEST</code> is assumed implicitly.</p>
@@ -6589,9 +6589,9 @@ class AsyncQConnectClient:
 
     async def update_message_template(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         message_template_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         content: Optional[
             "capo_qconnect.types.message_template_content_provider.MessageTemplateContentProvider"
@@ -6689,9 +6689,9 @@ class AsyncQConnectClient:
 
     async def delete_message_template(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         message_template_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_message_template_response.DeleteMessageTemplateResponse":
         """<p>Deletes an Amazon Q in Connect message template entirely or a specific version of the message template if version is supplied in the request. You can provide the message template identifier as <code>&lt;message-template-id&gt;:&lt;versionNumber&gt;</code> to delete a specific version of the message template. If it is not supplied, the message template and all available versions will be deleted.</p>
@@ -6742,8 +6742,8 @@ class AsyncQConnectClient:
 
     async def list_message_templates(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -6809,8 +6809,8 @@ class AsyncQConnectClient:
 
     async def iter_list_message_templates(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -6818,10 +6818,10 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_message_templates(
-                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                knowledge_base_id=knowledge_base_id,
             )
             _page = _resolve_path(_response, ("message_template_summaries",))
             for _item in _page or []:
@@ -6833,10 +6833,10 @@ class AsyncQConnectClient:
 
     async def activate_message_template(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         message_template_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
         version_number: "capo_qconnect.types.version.Version",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.activate_message_template_response.ActivateMessageTemplateResponse":
         """<p>Activates a specific version of the Amazon Q in Connect message template. After the version is activated, the previous active version will be deactivated automatically. You can use the <code>$ACTIVE_VERSION</code> qualifier later to reference the version that is in active status.</p>
@@ -6889,12 +6889,12 @@ class AsyncQConnectClient:
 
     async def create_message_template_attachment(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         message_template_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
         content_disposition: "capo_qconnect.types.content_disposition.ContentDisposition",
         name: "capo_qconnect.types.attachment_file_name.AttachmentFileName",
         body: "capo_qconnect.types.non_empty_unlimited_string.NonEmptyUnlimitedString",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
     ) -> "capo_qconnect.types.create_message_template_attachment_response.CreateMessageTemplateAttachmentResponse":
@@ -6980,9 +6980,9 @@ class AsyncQConnectClient:
 
     async def create_message_template_version(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         message_template_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         message_template_content_sha256: Optional[
             "capo_qconnect.types.message_template_content_sha256.MessageTemplateContentSha256"
@@ -7052,10 +7052,10 @@ class AsyncQConnectClient:
 
     async def deactivate_message_template(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         message_template_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
         version_number: "capo_qconnect.types.version.Version",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.deactivate_message_template_response.DeactivateMessageTemplateResponse":
         """<p>Deactivates a specific version of the Amazon Q in Connect message template . After the version is deactivated, you can no longer use the <code>$ACTIVE_VERSION</code> qualifier to reference the version in active status.</p>
@@ -7108,10 +7108,10 @@ class AsyncQConnectClient:
 
     async def delete_message_template_attachment(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         message_template_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
         attachment_id: "capo_qconnect.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_message_template_attachment_response.DeleteMessageTemplateAttachmentResponse":
         """<p>Deletes the attachment file from the Amazon Q in Connect message template that is referenced by <code>$LATEST</code> qualifier. Attachments on available message template versions will remain unchanged.</p>
@@ -7164,9 +7164,9 @@ class AsyncQConnectClient:
 
     async def list_message_template_versions(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         message_template_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -7236,9 +7236,9 @@ class AsyncQConnectClient:
 
     async def iter_list_message_template_versions(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         message_template_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -7246,9 +7246,9 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_message_template_versions(
+                config_overrides=config_overrides,
                 knowledge_base_id=knowledge_base_id,
                 message_template_id=message_template_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -7262,10 +7262,10 @@ class AsyncQConnectClient:
 
     async def render_message_template(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         message_template_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
         attributes: "capo_qconnect.types.message_template_attributes.MessageTemplateAttributes",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.render_message_template_response.RenderMessageTemplateResponse":
         """<p>Renders the Amazon Q in Connect message template based on the attribute values provided and generates the message content. For any variable present in the message template, if the attribute value is neither provided in the attribute request parameter nor the default attribute of the message template, the rendered message content will keep the variable placeholder as it is and return the attribute keys that are missing.</p>
@@ -7342,9 +7342,9 @@ class AsyncQConnectClient:
 
     async def update_message_template_metadata(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         message_template_id: "capo_qconnect.types.uuid_or_arn_or_either_with_qualifier.UuidOrArnOrEitherWithQualifier",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         name: Optional["capo_qconnect.types.name.Name"] = None,
         description: Optional["capo_qconnect.types.description.Description"] = None,
@@ -7431,10 +7431,10 @@ class AsyncQConnectClient:
 
     async def create_quick_response(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         name: "capo_qconnect.types.quick_response_name.QuickResponseName",
         content: "capo_qconnect.types.quick_response_data_provider.QuickResponseDataProvider",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         content_type: Optional[
             "capo_qconnect.types.quick_response_type.QuickResponseType"
@@ -7558,9 +7558,9 @@ class AsyncQConnectClient:
 
     async def get_quick_response(
         self,
+        *,
         quick_response_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_quick_response_response.GetQuickResponseResponse":
         """<p>Retrieves the quick response.</p>
@@ -7620,9 +7620,9 @@ class AsyncQConnectClient:
 
     async def update_quick_response(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         quick_response_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         name: Optional[
             "capo_qconnect.types.quick_response_name.QuickResponseName"
@@ -7757,9 +7757,9 @@ class AsyncQConnectClient:
 
     async def delete_quick_response(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         quick_response_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> (
         "capo_qconnect.types.delete_quick_response_response.DeleteQuickResponseResponse"
@@ -7811,8 +7811,8 @@ class AsyncQConnectClient:
 
     async def list_quick_responses(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -7879,8 +7879,8 @@ class AsyncQConnectClient:
 
     async def iter_list_quick_responses(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -7892,10 +7892,10 @@ class AsyncQConnectClient:
         _token = next_token
         while True:
             _response = await self.list_quick_responses(
-                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                knowledge_base_id=knowledge_base_id,
             )
             _page = _resolve_path(_response, ("quick_response_summaries",))
             for _item in _page or []:

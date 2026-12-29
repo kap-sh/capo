@@ -37,8 +37,8 @@ class RecoveryPlanResource:
 
     def create(
         self,
-        name: "capo_drs.types.recovery_plan_name.RecoveryPlanName",
         *,
+        name: "capo_drs.types.recovery_plan_name.RecoveryPlanName",
         config_overrides: Optional[drsClientConfig] = None,
         description: Optional[
             "capo_drs.types.recovery_plan_description.RecoveryPlanDescription"
@@ -122,9 +122,9 @@ class RecoveryPlanResource:
 
     def start_recovery_plan_execution(
         self,
+        *,
         recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         mode: "capo_drs.types.recovery_plan_execution_mode.RecoveryPlanExecutionMode",
-        *,
         config_overrides: Optional[drsClientConfig] = None,
         client_token: Optional[
             "capo_drs.types.client_idempotency_token.ClientIdempotencyToken"
@@ -226,8 +226,8 @@ class AsyncRecoveryPlanResource:
 
     async def create(
         self,
-        name: "capo_drs.types.recovery_plan_name.RecoveryPlanName",
         *,
+        name: "capo_drs.types.recovery_plan_name.RecoveryPlanName",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         description: Optional[
             "capo_drs.types.recovery_plan_description.RecoveryPlanDescription"
@@ -312,9 +312,9 @@ class AsyncRecoveryPlanResource:
 
     async def start_recovery_plan_execution(
         self,
+        *,
         recovery_plan_arn: "capo_drs.types.strict_drsarn.StrictDRSARN",
         mode: "capo_drs.types.recovery_plan_execution_mode.RecoveryPlanExecutionMode",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         client_token: Optional[
             "capo_drs.types.client_idempotency_token.ClientIdempotencyToken"

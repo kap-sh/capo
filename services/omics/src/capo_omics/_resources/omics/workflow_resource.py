@@ -209,8 +209,8 @@ class WorkflowResource:
 
     def read(
         self,
-        id: "capo_omics.types.workflow_id.WorkflowId",
         *,
+        id: "capo_omics.types.workflow_id.WorkflowId",
         config_overrides: Optional[OmicsClientConfig] = None,
         type: Optional["capo_omics.types.workflow_type.WorkflowType"] = None,
         export: Optional[
@@ -275,8 +275,8 @@ class WorkflowResource:
 
     def update(
         self,
-        id: "capo_omics.types.workflow_id.WorkflowId",
         *,
+        id: "capo_omics.types.workflow_id.WorkflowId",
         config_overrides: Optional[OmicsClientConfig] = None,
         name: Optional["capo_omics.types.workflow_name.WorkflowName"] = None,
         description: Optional[
@@ -349,8 +349,8 @@ class WorkflowResource:
 
     def delete(
         self,
-        id: "capo_omics.types.workflow_id.WorkflowId",
         *,
+        id: "capo_omics.types.workflow_id.WorkflowId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a workflow by specifying its ID. This operation returns a response with no body if the deletion is successful.</p> <p>To verify that the workflow is deleted:</p> <ul> <li> <p>Use <code>ListWorkflows</code> to confirm the workflow no longer appears in the list.</p> </li> <li> <p>Use <code>GetWorkflow</code> to verify the workflow cannot be found.</p> </li> </ul>
@@ -619,8 +619,8 @@ class AsyncWorkflowResource:
 
     async def read(
         self,
-        id: "capo_omics.types.workflow_id.WorkflowId",
         *,
+        id: "capo_omics.types.workflow_id.WorkflowId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         type: Optional["capo_omics.types.workflow_type.WorkflowType"] = None,
         export: Optional[
@@ -686,8 +686,8 @@ class AsyncWorkflowResource:
 
     async def update(
         self,
-        id: "capo_omics.types.workflow_id.WorkflowId",
         *,
+        id: "capo_omics.types.workflow_id.WorkflowId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         name: Optional["capo_omics.types.workflow_name.WorkflowName"] = None,
         description: Optional[
@@ -761,8 +761,8 @@ class AsyncWorkflowResource:
 
     async def delete(
         self,
-        id: "capo_omics.types.workflow_id.WorkflowId",
         *,
+        id: "capo_omics.types.workflow_id.WorkflowId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a workflow by specifying its ID. This operation returns a response with no body if the deletion is successful.</p> <p>To verify that the workflow is deleted:</p> <ul> <li> <p>Use <code>ListWorkflows</code> to confirm the workflow no longer appears in the list.</p> </li> <li> <p>Use <code>GetWorkflow</code> to verify the workflow cannot be found.</p> </li> </ul>

@@ -49,10 +49,10 @@ class FormResource:
 
     def create(
         self,
+        *,
         app_id: str,
         environment_name: str,
         form_to_create: "capo_amplifyuibuilder.types.create_form_data.CreateFormData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.create_form_response.CreateFormResponse":
@@ -108,10 +108,10 @@ class FormResource:
 
     def read(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_form_response.GetFormResponse":
         """<p>Returns an existing form for an Amplify app.</p>
@@ -161,11 +161,11 @@ class FormResource:
 
     def update(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
         updated_form: "capo_amplifyuibuilder.types.update_form_data.UpdateFormData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.update_form_response.UpdateFormResponse":
@@ -222,10 +222,10 @@ class FormResource:
 
     def delete(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> None:
         """<p>Deletes a form from an Amplify app.</p>
@@ -273,9 +273,9 @@ class FormResource:
 
     def list(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -332,9 +332,9 @@ class FormResource:
 
     def export_forms(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.export_forms_response.ExportFormsResponse":
@@ -390,10 +390,10 @@ class AsyncFormResource:
 
     async def create(
         self,
+        *,
         app_id: str,
         environment_name: str,
         form_to_create: "capo_amplifyuibuilder.types.create_form_data.CreateFormData",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.create_form_response.CreateFormResponse":
@@ -450,10 +450,10 @@ class AsyncFormResource:
 
     async def read(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_form_response.GetFormResponse":
         """<p>Returns an existing form for an Amplify app.</p>
@@ -504,11 +504,11 @@ class AsyncFormResource:
 
     async def update(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
         updated_form: "capo_amplifyuibuilder.types.update_form_data.UpdateFormData",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.update_form_response.UpdateFormResponse":
@@ -566,10 +566,10 @@ class AsyncFormResource:
 
     async def delete(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
     ) -> None:
         """<p>Deletes a form from an Amplify app.</p>
@@ -618,9 +618,9 @@ class AsyncFormResource:
 
     async def list(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -678,9 +678,9 @@ class AsyncFormResource:
 
     async def export_forms(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.export_forms_response.ExportFormsResponse":

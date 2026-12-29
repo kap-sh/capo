@@ -41,8 +41,8 @@ class RetrieveResource:
     def retrieve(
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
-        retrieval_query: "capo_bedrock_agent_runtime.types.knowledge_base_query.KnowledgeBaseQuery",
         *,
+        retrieval_query: "capo_bedrock_agent_runtime.types.knowledge_base_query.KnowledgeBaseQuery",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         retrieval_configuration: Optional[
             "capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.KnowledgeBaseRetrievalConfiguration"
@@ -147,8 +147,8 @@ class AsyncRetrieveResource:
     async def retrieve(
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
-        retrieval_query: "capo_bedrock_agent_runtime.types.knowledge_base_query.KnowledgeBaseQuery",
         *,
+        retrieval_query: "capo_bedrock_agent_runtime.types.knowledge_base_query.KnowledgeBaseQuery",
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
         retrieval_configuration: Optional[
             "capo_bedrock_agent_runtime.types.knowledge_base_retrieval_configuration.KnowledgeBaseRetrievalConfiguration"

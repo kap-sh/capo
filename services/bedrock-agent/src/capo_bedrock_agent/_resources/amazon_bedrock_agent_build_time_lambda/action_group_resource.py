@@ -59,8 +59,8 @@ class ActionGroupResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        action_group_name: "capo_bedrock_agent.types.name.Name",
         *,
+        action_group_name: "capo_bedrock_agent.types.name.Name",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -188,8 +188,8 @@ class ActionGroupResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        action_group_id: "capo_bedrock_agent.types.id.Id",
         *,
+        action_group_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         skip_resource_in_use_check: Optional[bool] = None,
     ) -> "capo_bedrock_agent.types.delete_agent_action_group_response.DeleteAgentActionGroupResponse":
@@ -248,8 +248,8 @@ class ActionGroupResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.version.Version",
-        action_group_id: "capo_bedrock_agent.types.id.Id",
         *,
+        action_group_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_agent_action_group_response.GetAgentActionGroupResponse":
         """<p>Gets information about an action group for an agent.</p>
@@ -373,9 +373,9 @@ class ActionGroupResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
+        *,
         action_group_id: "capo_bedrock_agent.types.id.Id",
         action_group_name: "capo_bedrock_agent.types.name.Name",
-        *,
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -503,8 +503,8 @@ class AsyncActionGroupResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        action_group_name: "capo_bedrock_agent.types.name.Name",
         *,
+        action_group_name: "capo_bedrock_agent.types.name.Name",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -633,8 +633,8 @@ class AsyncActionGroupResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        action_group_id: "capo_bedrock_agent.types.id.Id",
         *,
+        action_group_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         skip_resource_in_use_check: Optional[bool] = None,
     ) -> "capo_bedrock_agent.types.delete_agent_action_group_response.DeleteAgentActionGroupResponse":
@@ -694,8 +694,8 @@ class AsyncActionGroupResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.version.Version",
-        action_group_id: "capo_bedrock_agent.types.id.Id",
         *,
+        action_group_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_agent_action_group_response.GetAgentActionGroupResponse":
         """<p>Gets information about an action group for an agent.</p>
@@ -821,9 +821,9 @@ class AsyncActionGroupResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
+        *,
         action_group_id: "capo_bedrock_agent.types.id.Id",
         action_group_name: "capo_bedrock_agent.types.name.Name",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"

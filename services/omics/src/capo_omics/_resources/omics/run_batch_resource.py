@@ -54,9 +54,9 @@ class RunBatchResource:
 
     def create(
         self,
+        *,
         default_run_setting: "capo_omics.types.default_run_setting.DefaultRunSetting",
         batch_run_settings: "capo_omics.types.batch_run_settings.BatchRunSettings",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         batch_name: Optional["capo_omics.types.batch_name.BatchName"] = None,
         request_id: Optional["capo_omics.types.batch_request_id.BatchRequestId"] = None,
@@ -120,8 +120,8 @@ class RunBatchResource:
 
     def read(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_batch_response.GetBatchResponse":
         """<p>Retrieves details and current status for a specific run batch, including submission progress and run execution counts.</p>
@@ -166,8 +166,8 @@ class RunBatchResource:
 
     def delete(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a run batch resource and its associated metadata. This operation does not delete the individual workflow runs. To delete the runs, call <code>DeleteRunBatch</code> before calling <code>DeleteBatch</code>.</p> <p> <code>DeleteBatch</code> requires the batch to be in a terminal state: <code>PROCESSED</code>, <code>FAILED</code>, <code>CANCELLED</code>, <code>RUNS_DELETE_FAILED</code>, or <code>RUNS_DELETED</code>. After <code>DeleteBatch</code> completes, the batch metadata is no longer accessible. You cannot call <code>GetBatch</code>, <code>ListRunsInBatch</code>, <code>DeleteRunBatch</code>, or <code>CancelRunBatch</code> on a deleted batch.</p>
@@ -279,8 +279,8 @@ class RunBatchResource:
 
     def cancel_run_batch(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.cancel_run_batch_response.CancelRunBatchResponse":
         """<p>Cancels all runs within a specified batch. This operation prevents not-yet-submitted runs from starting and submits <code>CancelRun</code> requests for runs that have already started.</p> <p>Cancel is only allowed on batches in <code>PENDING</code>, <code>SUBMITTING</code>, or <code>INPROGRESS</code> state. Cancel operations are non-atomic and may be partially successful. Use <code>GetBatch</code> to review <code>successfulCancelSubmissionCount</code> and <code>failedCancelSubmissionCount</code> in the <code>submissionSummary</code>. Only one cancel or delete operation per batch is allowed at a time.</p>
@@ -331,8 +331,8 @@ class RunBatchResource:
 
     def delete_run_batch(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.delete_run_batch_response.DeleteRunBatchResponse":
         """<p>Deletes the individual workflow runs within a batch. This operation is separate from <code>DeleteBatch</code>, which removes the batch metadata.</p> <p>Delete is only allowed on batches in <code>PROCESSED</code> or <code>CANCELLED</code> state. Delete operations are non-atomic and may be partially successful. Use <code>GetBatch</code> to review <code>successfulDeleteSubmissionCount</code> and <code>failedDeleteSubmissionCount</code> in the <code>submissionSummary</code>. Only one cancel or delete operation per batch is allowed at a time.</p>
@@ -383,8 +383,8 @@ class RunBatchResource:
 
     def list_runs_in_batch(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_items: Optional[int] = None,
         starting_token: Optional["capo_omics.types.list_token.ListToken"] = None,
@@ -462,9 +462,9 @@ class AsyncRunBatchResource:
 
     async def create(
         self,
+        *,
         default_run_setting: "capo_omics.types.default_run_setting.DefaultRunSetting",
         batch_run_settings: "capo_omics.types.batch_run_settings.BatchRunSettings",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         batch_name: Optional["capo_omics.types.batch_name.BatchName"] = None,
         request_id: Optional["capo_omics.types.batch_request_id.BatchRequestId"] = None,
@@ -529,8 +529,8 @@ class AsyncRunBatchResource:
 
     async def read(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.get_batch_response.GetBatchResponse":
         """<p>Retrieves details and current status for a specific run batch, including submission progress and run execution counts.</p>
@@ -580,8 +580,8 @@ class AsyncRunBatchResource:
 
     async def delete(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a run batch resource and its associated metadata. This operation does not delete the individual workflow runs. To delete the runs, call <code>DeleteRunBatch</code> before calling <code>DeleteBatch</code>.</p> <p> <code>DeleteBatch</code> requires the batch to be in a terminal state: <code>PROCESSED</code>, <code>FAILED</code>, <code>CANCELLED</code>, <code>RUNS_DELETE_FAILED</code>, or <code>RUNS_DELETED</code>. After <code>DeleteBatch</code> completes, the batch metadata is no longer accessible. You cannot call <code>GetBatch</code>, <code>ListRunsInBatch</code>, <code>DeleteRunBatch</code>, or <code>CancelRunBatch</code> on a deleted batch.</p>
@@ -697,8 +697,8 @@ class AsyncRunBatchResource:
 
     async def cancel_run_batch(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.cancel_run_batch_response.CancelRunBatchResponse":
         """<p>Cancels all runs within a specified batch. This operation prevents not-yet-submitted runs from starting and submits <code>CancelRun</code> requests for runs that have already started.</p> <p>Cancel is only allowed on batches in <code>PENDING</code>, <code>SUBMITTING</code>, or <code>INPROGRESS</code> state. Cancel operations are non-atomic and may be partially successful. Use <code>GetBatch</code> to review <code>successfulCancelSubmissionCount</code> and <code>failedCancelSubmissionCount</code> in the <code>submissionSummary</code>. Only one cancel or delete operation per batch is allowed at a time.</p>
@@ -750,8 +750,8 @@ class AsyncRunBatchResource:
 
     async def delete_run_batch(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.delete_run_batch_response.DeleteRunBatchResponse":
         """<p>Deletes the individual workflow runs within a batch. This operation is separate from <code>DeleteBatch</code>, which removes the batch metadata.</p> <p>Delete is only allowed on batches in <code>PROCESSED</code> or <code>CANCELLED</code> state. Delete operations are non-atomic and may be partially successful. Use <code>GetBatch</code> to review <code>successfulDeleteSubmissionCount</code> and <code>failedDeleteSubmissionCount</code> in the <code>submissionSummary</code>. Only one cancel or delete operation per batch is allowed at a time.</p>
@@ -803,8 +803,8 @@ class AsyncRunBatchResource:
 
     async def list_runs_in_batch(
         self,
-        batch_id: "capo_omics.types.batch_id.BatchId",
         *,
+        batch_id: "capo_omics.types.batch_id.BatchId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         max_items: Optional[int] = None,
         starting_token: Optional["capo_omics.types.list_token.ListToken"] = None,

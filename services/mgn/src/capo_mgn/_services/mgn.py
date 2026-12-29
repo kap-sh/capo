@@ -759,8 +759,8 @@ class mgnClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_mgn.types.arn.ARN",
         *,
+        resource_arn: "capo_mgn.types.arn.ARN",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>List all tags for your Application Migration Service resources.</p>
@@ -818,9 +818,9 @@ class mgnClient:
 
     def start_import_file_enrichment(
         self,
+        *,
         s3_bucket_source: "capo_mgn.types.enrichment_source_s3_configuration.EnrichmentSourceS3Configuration",
         s3_bucket_target: "capo_mgn.types.enrichment_target_s3_configuration.EnrichmentTargetS3Configuration",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         client_token: Optional[
             "capo_mgn.types.client_idempotency_token.ClientIdempotencyToken"
@@ -888,9 +888,9 @@ class mgnClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_mgn.types.arn.ARN",
         tags: "capo_mgn.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> None:
         """<p>Adds or overwrites only the specified tags for the specified Application Migration Service resource or resources. When you specify an existing tag key, the value is overwritten with the new value. Each resource can have a maximum of 50 tags. Each tag consists of a key and optional value.</p>
@@ -946,9 +946,9 @@ class mgnClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_mgn.types.arn.ARN",
         tag_keys: "capo_mgn.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified set of tags from the specified set of Application Migration Service resources.</p>
@@ -1004,8 +1004,8 @@ class mgnClient:
 
     def create_application(
         self,
-        name: "capo_mgn.types.application_name.ApplicationName",
         *,
+        name: "capo_mgn.types.application_name.ApplicationName",
         config_overrides: Optional[mgnClientConfig] = None,
         description: Optional[
             "capo_mgn.types.application_description.ApplicationDescription"
@@ -1082,8 +1082,8 @@ class mgnClient:
 
     def delete_application(
         self,
-        application_id: "capo_mgn.types.application_id.ApplicationID",
         *,
+        application_id: "capo_mgn.types.application_id.ApplicationID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_application_response.DeleteApplicationResponse":
@@ -1228,8 +1228,8 @@ class mgnClient:
 
     def archive_application(
         self,
-        application_id: "capo_mgn.types.application_id.ApplicationID",
         *,
+        application_id: "capo_mgn.types.application_id.ApplicationID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.application.Application":
@@ -1286,9 +1286,9 @@ class mgnClient:
 
     def associate_source_servers(
         self,
+        *,
         application_id: "capo_mgn.types.application_id.ApplicationID",
         source_server_i_ds: "capo_mgn.types.associate_source_servers_request_source_server_i_ds.AssociateSourceServersRequestSourceServerIDs",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.associate_source_servers_response.AssociateSourceServersResponse":
@@ -1341,9 +1341,9 @@ class mgnClient:
 
     def disassociate_source_servers(
         self,
+        *,
         application_id: "capo_mgn.types.application_id.ApplicationID",
         source_server_i_ds: "capo_mgn.types.disassociate_source_servers_request_source_server_i_ds.DisassociateSourceServersRequestSourceServerIDs",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.disassociate_source_servers_response.DisassociateSourceServersResponse":
@@ -1395,8 +1395,8 @@ class mgnClient:
 
     def unarchive_application(
         self,
-        application_id: "capo_mgn.types.application_id.ApplicationID",
         *,
+        application_id: "capo_mgn.types.application_id.ApplicationID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.application.Application":
@@ -1452,8 +1452,8 @@ class mgnClient:
 
     def update_application(
         self,
-        application_id: "capo_mgn.types.application_id.ApplicationID",
         *,
+        application_id: "capo_mgn.types.application_id.ApplicationID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional["capo_mgn.types.application_name.ApplicationName"] = None,
         description: Optional[
@@ -1519,9 +1519,9 @@ class mgnClient:
 
     def create_connector(
         self,
+        *,
         name: "capo_mgn.types.connector_name.ConnectorName",
         ssm_instance_id: "capo_mgn.types.ssm_instance_id.SsmInstanceID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
         ssm_command_config: Optional[
@@ -1595,8 +1595,8 @@ class mgnClient:
 
     def update_connector(
         self,
-        connector_id: "capo_mgn.types.connector_id.ConnectorID",
         *,
+        connector_id: "capo_mgn.types.connector_id.ConnectorID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional["capo_mgn.types.connector_name.ConnectorName"] = None,
         ssm_command_config: Optional[
@@ -1658,8 +1658,8 @@ class mgnClient:
 
     def delete_connector(
         self,
-        connector_id: "capo_mgn.types.connector_id.ConnectorID",
         *,
+        connector_id: "capo_mgn.types.connector_id.ConnectorID",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> None:
         """<p>Delete Connector.</p>
@@ -1793,9 +1793,9 @@ class mgnClient:
 
     def start_export(
         self,
+        *,
         s3_bucket: "capo_mgn.types.s3_bucket_name.S3BucketName",
         s3_key: "capo_mgn.types.s3_key.S3Key",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         s3_bucket_owner: Optional["capo_mgn.types.account_id.AccountID"] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
@@ -1956,8 +1956,8 @@ class mgnClient:
 
     def list_export_errors(
         self,
-        export_id: "capo_mgn.types.export_id.ExportID",
         *,
+        export_id: "capo_mgn.types.export_id.ExportID",
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -2010,8 +2010,8 @@ class mgnClient:
 
     def iter_list_export_errors(
         self,
-        export_id: "capo_mgn.types.export_id.ExportID",
         *,
+        export_id: "capo_mgn.types.export_id.ExportID",
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -2019,8 +2019,8 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_export_errors(
-                export_id=export_id,
                 config_overrides=config_overrides,
+                export_id=export_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2034,8 +2034,8 @@ class mgnClient:
 
     def start_import(
         self,
-        s3_bucket_source: "capo_mgn.types.s3_bucket_source.S3BucketSource",
         *,
+        s3_bucket_source: "capo_mgn.types.s3_bucket_source.S3BucketSource",
         config_overrides: Optional[mgnClientConfig] = None,
         client_token: Optional[
             "capo_mgn.types.client_idempotency_token.ClientIdempotencyToken"
@@ -2201,8 +2201,8 @@ class mgnClient:
 
     def list_import_errors(
         self,
-        import_id: "capo_mgn.types.import_id.ImportID",
         *,
+        import_id: "capo_mgn.types.import_id.ImportID",
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -2255,8 +2255,8 @@ class mgnClient:
 
     def iter_list_import_errors(
         self,
-        import_id: "capo_mgn.types.import_id.ImportID",
         *,
+        import_id: "capo_mgn.types.import_id.ImportID",
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -2264,8 +2264,8 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_import_errors(
-                import_id=import_id,
                 config_overrides=config_overrides,
+                import_id=import_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2279,8 +2279,8 @@ class mgnClient:
 
     def delete_job(
         self,
-        job_id: "capo_mgn.types.job_id.JobID",
         *,
+        job_id: "capo_mgn.types.job_id.JobID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_job_response.DeleteJobResponse":
@@ -2422,8 +2422,8 @@ class mgnClient:
 
     def describe_job_log_items(
         self,
-        job_id: "capo_mgn.types.job_id.JobID",
         *,
+        job_id: "capo_mgn.types.job_id.JobID",
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -2480,8 +2480,8 @@ class mgnClient:
 
     def iter_describe_job_log_items(
         self,
-        job_id: "capo_mgn.types.job_id.JobID",
         *,
+        job_id: "capo_mgn.types.job_id.JobID",
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -2490,8 +2490,8 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.describe_job_log_items(
-                job_id=job_id,
                 config_overrides=config_overrides,
+                job_id=job_id,
                 max_results=max_results,
                 next_token=_token,
                 account_id=account_id,
@@ -2653,8 +2653,8 @@ class mgnClient:
 
     def update_launch_configuration_template(
         self,
-        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[mgnClientConfig] = None,
         post_launch_actions: Optional[
             "capo_mgn.types.post_launch_actions.PostLaunchActions"
@@ -2788,8 +2788,8 @@ class mgnClient:
 
     def delete_launch_configuration_template(
         self,
-        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.delete_launch_configuration_template_response.DeleteLaunchConfigurationTemplateResponse":
         """<p>Deletes a single Launch Configuration Template by ID.</p>
@@ -2932,8 +2932,8 @@ class mgnClient:
 
     def list_template_actions(
         self,
-        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.template_actions_request_filters.TemplateActionsRequestFilters"
@@ -2992,8 +2992,8 @@ class mgnClient:
 
     def iter_list_template_actions(
         self,
-        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.template_actions_request_filters.TemplateActionsRequestFilters"
@@ -3004,8 +3004,8 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_template_actions(
-                launch_configuration_template_id=launch_configuration_template_id,
                 config_overrides=config_overrides,
+                launch_configuration_template_id=launch_configuration_template_id,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -3020,12 +3020,12 @@ class mgnClient:
 
     def put_template_action(
         self,
+        *,
         launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         action_name: "capo_mgn.types.bounded_string.BoundedString",
         document_identifier: "capo_mgn.types.bounded_string.BoundedString",
         order: "capo_mgn.types.order_type.OrderType",
         action_id: "capo_mgn.types.action_id.ActionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         document_version: Optional[
             "capo_mgn.types.document_version.DocumentVersion"
@@ -3128,9 +3128,9 @@ class mgnClient:
 
     def remove_template_action(
         self,
+        *,
         launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         action_id: "capo_mgn.types.action_id.ActionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.remove_template_action_response.RemoveTemplateActionResponse":
         """<p>Remove template post migration custom action.</p>
@@ -3178,10 +3178,10 @@ class mgnClient:
 
     def create_network_migration_definition(
         self,
+        *,
         name: "capo_mgn.types.network_migration_definition_name.NetworkMigrationDefinitionName",
         target_s3_configuration: "capo_mgn.types.target_s3_configuration.TargetS3Configuration",
         target_network: "capo_mgn.types.target_network.TargetNetwork",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         client_token: Optional[
             "capo_mgn.types.client_idempotency_token.ClientIdempotencyToken"
@@ -3307,8 +3307,8 @@ class mgnClient:
 
     def update_network_migration_definition(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional[
             "capo_mgn.types.network_migration_definition_name.NetworkMigrationDefinitionName"
@@ -3438,8 +3438,8 @@ class mgnClient:
 
     def delete_network_migration_definition(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.delete_network_migration_definition_response.DeleteNetworkMigrationDefinitionResponse":
         """<p>Deletes a network migration definition. This operation removes the migration definition and all associated metadata.</p>
@@ -3588,8 +3588,8 @@ class mgnClient:
 
     def get_network_migration_definition(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.network_migration_definition.NetworkMigrationDefinition":
         """<p>Retrieves the details of a network migration definition including source and target configurations.</p>
@@ -3649,11 +3649,11 @@ class mgnClient:
 
     def get_network_migration_mapper_segment_construct(
         self,
+        *,
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         segment_id: "capo_mgn.types.segment_id.SegmentID",
         construct_id: "capo_mgn.types.construct_id.ConstructID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.get_network_migration_mapper_segment_construct_response.GetNetworkMigrationMapperSegmentConstructResponse":
         """<p>Retrieves detailed information about a specific construct within a mapper segment, including its properties and configuration data.</p>
@@ -3711,9 +3711,9 @@ class mgnClient:
 
     def list_network_migration_analyses(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_analyses_filters.ListNetworkMigrationAnalysesFilters"
@@ -3781,9 +3781,9 @@ class mgnClient:
 
     def iter_list_network_migration_analyses(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_analyses_filters.ListNetworkMigrationAnalysesFilters"
@@ -3794,9 +3794,9 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_network_migration_analyses(
+                config_overrides=config_overrides,
                 network_migration_execution_id=network_migration_execution_id,
                 network_migration_definition_id=network_migration_definition_id,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -3811,9 +3811,9 @@ class mgnClient:
 
     def list_network_migration_analysis_results(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_analysis_results_filters.ListNetworkMigrationAnalysisResultsFilters"
@@ -3881,9 +3881,9 @@ class mgnClient:
 
     def iter_list_network_migration_analysis_results(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_analysis_results_filters.ListNetworkMigrationAnalysisResultsFilters"
@@ -3894,9 +3894,9 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_network_migration_analysis_results(
+                config_overrides=config_overrides,
                 network_migration_execution_id=network_migration_execution_id,
                 network_migration_definition_id=network_migration_definition_id,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -3911,9 +3911,9 @@ class mgnClient:
 
     def list_network_migration_code_generations(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_code_generations_filters.ListNetworkMigrationCodeGenerationsFilters"
@@ -3981,9 +3981,9 @@ class mgnClient:
 
     def iter_list_network_migration_code_generations(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_code_generations_filters.ListNetworkMigrationCodeGenerationsFilters"
@@ -3994,9 +3994,9 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_network_migration_code_generations(
+                config_overrides=config_overrides,
                 network_migration_execution_id=network_migration_execution_id,
                 network_migration_definition_id=network_migration_definition_id,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -4011,9 +4011,9 @@ class mgnClient:
 
     def list_network_migration_code_generation_segments(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_code_generation_segments_filters.ListNetworkMigrationCodeGenerationSegmentsFilters"
@@ -4082,9 +4082,9 @@ class mgnClient:
 
     def iter_list_network_migration_code_generation_segments(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_code_generation_segments_filters.ListNetworkMigrationCodeGenerationSegmentsFilters"
@@ -4095,9 +4095,9 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_network_migration_code_generation_segments(
+                config_overrides=config_overrides,
                 network_migration_execution_id=network_migration_execution_id,
                 network_migration_definition_id=network_migration_definition_id,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -4112,9 +4112,9 @@ class mgnClient:
 
     def list_network_migration_deployed_stacks(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -4176,9 +4176,9 @@ class mgnClient:
 
     def iter_list_network_migration_deployed_stacks(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -4186,9 +4186,9 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_network_migration_deployed_stacks(
+                config_overrides=config_overrides,
                 network_migration_execution_id=network_migration_execution_id,
                 network_migration_definition_id=network_migration_definition_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4202,9 +4202,9 @@ class mgnClient:
 
     def list_network_migration_deployments(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_deployer_job_filters.ListNetworkMigrationDeployerJobFilters"
@@ -4272,9 +4272,9 @@ class mgnClient:
 
     def iter_list_network_migration_deployments(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_deployer_job_filters.ListNetworkMigrationDeployerJobFilters"
@@ -4285,9 +4285,9 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_network_migration_deployments(
+                config_overrides=config_overrides,
                 network_migration_execution_id=network_migration_execution_id,
                 network_migration_definition_id=network_migration_definition_id,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -4302,8 +4302,8 @@ class mgnClient:
 
     def list_network_migration_executions(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_execution_request_filters.ListNetworkMigrationExecutionRequestFilters"
@@ -4379,8 +4379,8 @@ class mgnClient:
 
     def iter_list_network_migration_executions(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_execution_request_filters.ListNetworkMigrationExecutionRequestFilters"
@@ -4393,8 +4393,8 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_network_migration_executions(
-                network_migration_definition_id=network_migration_definition_id,
                 config_overrides=config_overrides,
+                network_migration_definition_id=network_migration_definition_id,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -4409,8 +4409,8 @@ class mgnClient:
 
     def list_network_migration_insights(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[mgnClientConfig] = None,
         network_migration_execution_id: Optional[
             "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID"
@@ -4496,8 +4496,8 @@ class mgnClient:
 
     def iter_list_network_migration_insights(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[mgnClientConfig] = None,
         network_migration_execution_id: Optional[
             "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID"
@@ -4516,8 +4516,8 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_network_migration_insights(
-                network_migration_definition_id=network_migration_definition_id,
                 config_overrides=config_overrides,
+                network_migration_definition_id=network_migration_definition_id,
                 network_migration_execution_id=network_migration_execution_id,
                 producer_id=producer_id,
                 segment_id=segment_id,
@@ -4536,10 +4536,10 @@ class mgnClient:
 
     def list_network_migration_mapper_segment_constructs(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         segment_id: "capo_mgn.types.segment_id.SegmentID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mapper_segment_constructs_filters.ListNetworkMigrationMapperSegmentConstructsFilters"
@@ -4621,10 +4621,10 @@ class mgnClient:
 
     def iter_list_network_migration_mapper_segment_constructs(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         segment_id: "capo_mgn.types.segment_id.SegmentID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mapper_segment_constructs_filters.ListNetworkMigrationMapperSegmentConstructsFilters"
@@ -4637,10 +4637,10 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_network_migration_mapper_segment_constructs(
+                config_overrides=config_overrides,
                 network_migration_execution_id=network_migration_execution_id,
                 network_migration_definition_id=network_migration_definition_id,
                 segment_id=segment_id,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -4657,9 +4657,9 @@ class mgnClient:
 
     def list_network_migration_mapper_segments(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mapper_segments_filters.ListNetworkMigrationMapperSegmentsFilters"
@@ -4739,9 +4739,9 @@ class mgnClient:
 
     def iter_list_network_migration_mapper_segments(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mapper_segments_filters.ListNetworkMigrationMapperSegmentsFilters"
@@ -4752,9 +4752,9 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_network_migration_mapper_segments(
+                config_overrides=config_overrides,
                 network_migration_execution_id=network_migration_execution_id,
                 network_migration_definition_id=network_migration_definition_id,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -4769,9 +4769,9 @@ class mgnClient:
 
     def list_network_migration_mappings(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mappings_filters.ListNetworkMigrationMappingsFilters"
@@ -4839,9 +4839,9 @@ class mgnClient:
 
     def iter_list_network_migration_mappings(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mappings_filters.ListNetworkMigrationMappingsFilters"
@@ -4852,9 +4852,9 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_network_migration_mappings(
+                config_overrides=config_overrides,
                 network_migration_execution_id=network_migration_execution_id,
                 network_migration_definition_id=network_migration_definition_id,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -4869,9 +4869,9 @@ class mgnClient:
 
     def list_network_migration_mapping_updates(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mapping_updates_filters.ListNetworkMigrationMappingUpdatesFilters"
@@ -4939,9 +4939,9 @@ class mgnClient:
 
     def iter_list_network_migration_mapping_updates(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mapping_updates_filters.ListNetworkMigrationMappingUpdatesFilters"
@@ -4952,9 +4952,9 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_network_migration_mapping_updates(
+                config_overrides=config_overrides,
                 network_migration_execution_id=network_migration_execution_id,
                 network_migration_definition_id=network_migration_definition_id,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -4969,9 +4969,9 @@ class mgnClient:
 
     def start_network_migration_analysis(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.start_network_migration_analysis_response.StartNetworkMigrationAnalysisResponse":
         """<p>Starts a network migration analysis job to evaluate connectivity and compatibility of the migration mappings.</p>
@@ -5027,9 +5027,9 @@ class mgnClient:
 
     def start_network_migration_code_generation(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         code_generation_output_format_types: Optional[
             "capo_mgn.types.code_generation_output_format_types.CodeGenerationOutputFormatTypes"
@@ -5093,9 +5093,9 @@ class mgnClient:
 
     def start_network_migration_deployment(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.start_network_migration_deployer_job_response.StartNetworkMigrationDeployerJobResponse":
         """<p>Starts a deployment job to create the target network infrastructure based on the generated code templates.</p>
@@ -5151,9 +5151,9 @@ class mgnClient:
 
     def start_network_migration_mapping(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         security_group_mapping_strategy: Optional[
             "capo_mgn.types.security_group_mapping_strategy.SecurityGroupMappingStrategy"
@@ -5215,9 +5215,9 @@ class mgnClient:
 
     def start_network_migration_mapping_update(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         constructs: Optional[
             "capo_mgn.types.start_network_migration_mapping_update_constructs.StartNetworkMigrationMappingUpdateConstructs"
@@ -5297,10 +5297,10 @@ class mgnClient:
 
     def update_network_migration_mapper_segment(
         self,
+        *,
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         segment_id: "capo_mgn.types.segment_id.SegmentID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         scope_tags: Optional["capo_mgn.types.scope_tags_map.ScopeTagsMap"] = None,
     ) -> (
@@ -5384,10 +5384,10 @@ class mgnClient:
 
     def start_remote_source_action_job(
         self,
+        *,
         remote_source_action_arns: "capo_mgn.types.remote_source_action_arns.RemoteSourceActionArns",
         connector_arn: "capo_mgn.types.connector_arn.ConnectorArn",
         source_server_arns: "capo_mgn.types.source_server_arns.SourceServerArns",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         client_token: Optional[
             "capo_mgn.types.client_idempotency_token.ClientIdempotencyToken"
@@ -5583,8 +5583,8 @@ class mgnClient:
 
     def list_remote_source_action_invocations(
         self,
-        remote_source_action_job_id: "capo_mgn.types.remote_source_action_job_id.RemoteSourceActionJobID",
         *,
+        remote_source_action_job_id: "capo_mgn.types.remote_source_action_job_id.RemoteSourceActionJobID",
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_remote_source_action_invocations_request_filters.ListRemoteSourceActionInvocationsRequestFilters"
@@ -5648,8 +5648,8 @@ class mgnClient:
 
     def iter_list_remote_source_action_invocations(
         self,
-        remote_source_action_job_id: "capo_mgn.types.remote_source_action_job_id.RemoteSourceActionJobID",
         *,
+        remote_source_action_job_id: "capo_mgn.types.remote_source_action_job_id.RemoteSourceActionJobID",
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_remote_source_action_invocations_request_filters.ListRemoteSourceActionInvocationsRequestFilters"
@@ -5661,8 +5661,8 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_remote_source_action_invocations(
-                remote_source_action_job_id=remote_source_action_job_id,
                 config_overrides=config_overrides,
+                remote_source_action_job_id=remote_source_action_job_id,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -5678,9 +5678,9 @@ class mgnClient:
 
     def create_remote_source_action(
         self,
+        *,
         name: "capo_mgn.types.remote_source_action_name.RemoteSourceActionName",
         ssm_parameter_name: "capo_mgn.types.ssm_parameter_store_parameter_name.SsmParameterStoreParameterName",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         description: Optional[
             "capo_mgn.types.remote_source_action_description.RemoteSourceActionDescription"
@@ -5778,8 +5778,8 @@ class mgnClient:
 
     def update_remote_source_action(
         self,
-        remote_source_action_id: "capo_mgn.types.remote_source_action_id.RemoteSourceActionID",
         *,
+        remote_source_action_id: "capo_mgn.types.remote_source_action_id.RemoteSourceActionID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional[
             "capo_mgn.types.remote_source_action_name.RemoteSourceActionName"
@@ -5870,8 +5870,8 @@ class mgnClient:
 
     def delete_remote_source_action(
         self,
-        remote_source_action_id: "capo_mgn.types.remote_source_action_id.RemoteSourceActionID",
         *,
+        remote_source_action_id: "capo_mgn.types.remote_source_action_id.RemoteSourceActionID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_remote_source_action_response.DeleteRemoteSourceActionResponse":
@@ -6020,6 +6020,7 @@ class mgnClient:
 
     def create_replication_configuration_template(
         self,
+        *,
         staging_area_subnet_id: "capo_mgn.types.subnet_id.SubnetID",
         associate_default_security_group: bool,
         replication_servers_security_groups_i_ds: "capo_mgn.types.replication_servers_security_groups_i_ds.ReplicationServersSecurityGroupsIDs",
@@ -6031,7 +6032,6 @@ class mgnClient:
         data_plane_routing: "capo_mgn.types.replication_configuration_data_plane_routing.ReplicationConfigurationDataPlaneRouting",
         create_public_ip: bool,
         staging_area_tags: "capo_mgn.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         ebs_encryption_key_arn: Optional["capo_mgn.types.arn.ARN"] = None,
         use_fips_endpoint: Optional[bool] = None,
@@ -6154,8 +6154,8 @@ class mgnClient:
 
     def update_replication_configuration_template(
         self,
-        replication_configuration_template_id: "capo_mgn.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         *,
+        replication_configuration_template_id: "capo_mgn.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         config_overrides: Optional[mgnClientConfig] = None,
         arn: Optional["capo_mgn.types.arn.ARN"] = None,
         staging_area_subnet_id: Optional["capo_mgn.types.subnet_id.SubnetID"] = None,
@@ -6323,8 +6323,8 @@ class mgnClient:
 
     def delete_replication_configuration_template(
         self,
-        replication_configuration_template_id: "capo_mgn.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         *,
+        replication_configuration_template_id: "capo_mgn.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.delete_replication_configuration_template_response.DeleteReplicationConfigurationTemplateResponse":
         """<p>Deletes a single Replication Configuration Template by ID</p>
@@ -6468,8 +6468,8 @@ class mgnClient:
 
     def update_source_server(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
         connector_action: Optional[
@@ -6549,8 +6549,8 @@ class mgnClient:
 
     def delete_source_server(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_source_server_response.DeleteSourceServerResponse":
@@ -6700,9 +6700,9 @@ class mgnClient:
 
     def change_server_life_cycle_state(
         self,
+        *,
         source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         life_cycle: "capo_mgn.types.change_server_life_cycle_state_source_server_lifecycle.ChangeServerLifeCycleStateSourceServerLifecycle",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -6763,8 +6763,8 @@ class mgnClient:
 
     def disconnect_from_service(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -6820,8 +6820,8 @@ class mgnClient:
 
     def finalize_cutover(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -6878,8 +6878,8 @@ class mgnClient:
 
     def get_launch_configuration(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.launch_configuration.LaunchConfiguration":
@@ -6928,8 +6928,8 @@ class mgnClient:
 
     def get_launch_configuration_defaults(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.get_launch_configuration_defaults_response.GetLaunchConfigurationDefaultsResponse":
@@ -6979,8 +6979,8 @@ class mgnClient:
 
     def get_replication_configuration(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.replication_configuration.ReplicationConfiguration":
@@ -7039,8 +7039,8 @@ class mgnClient:
 
     def list_remote_source_action_invocation_results(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -7099,8 +7099,8 @@ class mgnClient:
 
     def iter_list_remote_source_action_invocation_results(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -7109,8 +7109,8 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_remote_source_action_invocation_results(
-                source_server_id=source_server_id,
                 config_overrides=config_overrides,
+                source_server_id=source_server_id,
                 max_results=max_results,
                 next_token=_token,
                 account_id=account_id,
@@ -7125,8 +7125,8 @@ class mgnClient:
 
     def list_source_server_actions(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.source_server_actions_request_filters.SourceServerActionsRequestFilters"
@@ -7189,8 +7189,8 @@ class mgnClient:
 
     def iter_list_source_server_actions(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.source_server_actions_request_filters.SourceServerActionsRequestFilters"
@@ -7202,8 +7202,8 @@ class mgnClient:
         _token = next_token
         while True:
             _response = self.list_source_server_actions(
-                source_server_id=source_server_id,
                 config_overrides=config_overrides,
+                source_server_id=source_server_id,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -7219,8 +7219,8 @@ class mgnClient:
 
     def mark_as_archived(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -7276,8 +7276,8 @@ class mgnClient:
 
     def pause_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -7335,12 +7335,12 @@ class mgnClient:
 
     def put_source_server_action(
         self,
+        *,
         source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         action_name: "capo_mgn.types.action_name.ActionName",
         document_identifier: "capo_mgn.types.bounded_string.BoundedString",
         order: "capo_mgn.types.order_type.OrderType",
         action_id: "capo_mgn.types.action_id.ActionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         document_version: Optional[
             "capo_mgn.types.document_version.DocumentVersion"
@@ -7441,9 +7441,9 @@ class mgnClient:
 
     def remove_source_server_action(
         self,
+        *,
         source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         action_id: "capo_mgn.types.action_id.ActionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.remove_source_server_action_response.RemoveSourceServerActionResponse":
@@ -7495,8 +7495,8 @@ class mgnClient:
 
     def resume_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -7554,8 +7554,8 @@ class mgnClient:
 
     def retry_data_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -7611,8 +7611,8 @@ class mgnClient:
 
     def start_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -7670,8 +7670,8 @@ class mgnClient:
 
     def stop_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -7729,8 +7729,8 @@ class mgnClient:
 
     def update_launch_configuration(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional["capo_mgn.types.small_bounded_string.SmallBoundedString"] = None,
         launch_disposition: Optional[
@@ -7832,8 +7832,8 @@ class mgnClient:
 
     def update_launch_configuration_defaults(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
         small_volume_max_size: Optional[
@@ -7901,8 +7901,8 @@ class mgnClient:
 
     def update_replication_configuration(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional["capo_mgn.types.small_bounded_string.SmallBoundedString"] = None,
         staging_area_subnet_id: Optional["capo_mgn.types.subnet_id.SubnetID"] = None,
@@ -8079,9 +8079,9 @@ class mgnClient:
 
     def update_source_server_replication_type(
         self,
+        *,
         source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         replication_type: "capo_mgn.types.replication_type.ReplicationType",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -8142,8 +8142,8 @@ class mgnClient:
 
     def start_cutover(
         self,
-        source_server_i_ds: "capo_mgn.types.start_cutover_request_source_server_i_ds.StartCutoverRequestSourceServerIDs",
         *,
+        source_server_i_ds: "capo_mgn.types.start_cutover_request_source_server_i_ds.StartCutoverRequestSourceServerIDs",
         config_overrides: Optional[mgnClientConfig] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
@@ -8214,8 +8214,8 @@ class mgnClient:
 
     def start_test(
         self,
-        source_server_i_ds: "capo_mgn.types.start_test_request_source_server_i_ds.StartTestRequestSourceServerIDs",
         *,
+        source_server_i_ds: "capo_mgn.types.start_test_request_source_server_i_ds.StartTestRequestSourceServerIDs",
         config_overrides: Optional[mgnClientConfig] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
@@ -8284,8 +8284,8 @@ class mgnClient:
 
     def terminate_target_instances(
         self,
-        source_server_i_ds: "capo_mgn.types.terminate_target_instances_request_source_server_i_ds.TerminateTargetInstancesRequestSourceServerIDs",
         *,
+        source_server_i_ds: "capo_mgn.types.terminate_target_instances_request_source_server_i_ds.TerminateTargetInstancesRequestSourceServerIDs",
         config_overrides: Optional[mgnClientConfig] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
@@ -8362,8 +8362,8 @@ class mgnClient:
 
     def delete_vcenter_client(
         self,
-        vcenter_client_id: "capo_mgn.types.vcenter_client_id.VcenterClientID",
         *,
+        vcenter_client_id: "capo_mgn.types.vcenter_client_id.VcenterClientID",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> None:
         """<p>Deletes a given vCenter client by ID.</p>
@@ -8490,8 +8490,8 @@ class mgnClient:
 
     def create_wave(
         self,
-        name: "capo_mgn.types.wave_name.WaveName",
         *,
+        name: "capo_mgn.types.wave_name.WaveName",
         config_overrides: Optional[mgnClientConfig] = None,
         description: Optional["capo_mgn.types.wave_description.WaveDescription"] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
@@ -8560,8 +8560,8 @@ class mgnClient:
 
     def delete_wave(
         self,
-        wave_id: "capo_mgn.types.wave_id.WaveID",
         *,
+        wave_id: "capo_mgn.types.wave_id.WaveID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_wave_response.DeleteWaveResponse":
@@ -8704,8 +8704,8 @@ class mgnClient:
 
     def archive_wave(
         self,
-        wave_id: "capo_mgn.types.wave_id.WaveID",
         *,
+        wave_id: "capo_mgn.types.wave_id.WaveID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.wave.Wave":
@@ -8760,9 +8760,9 @@ class mgnClient:
 
     def associate_applications(
         self,
+        *,
         wave_id: "capo_mgn.types.wave_id.WaveID",
         application_i_ds: "capo_mgn.types.application_i_ds.ApplicationIDs",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.associate_applications_response.AssociateApplicationsResponse":
@@ -8815,9 +8815,9 @@ class mgnClient:
 
     def disassociate_applications(
         self,
+        *,
         wave_id: "capo_mgn.types.wave_id.WaveID",
         application_i_ds: "capo_mgn.types.application_i_ds.ApplicationIDs",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.disassociate_applications_response.DisassociateApplicationsResponse":
@@ -8869,8 +8869,8 @@ class mgnClient:
 
     def unarchive_wave(
         self,
-        wave_id: "capo_mgn.types.wave_id.WaveID",
         *,
+        wave_id: "capo_mgn.types.wave_id.WaveID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.wave.Wave":
@@ -8924,8 +8924,8 @@ class mgnClient:
 
     def update_wave(
         self,
-        wave_id: "capo_mgn.types.wave_id.WaveID",
         *,
+        wave_id: "capo_mgn.types.wave_id.WaveID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional["capo_mgn.types.wave_name.WaveName"] = None,
         description: Optional["capo_mgn.types.wave_description.WaveDescription"] = None,

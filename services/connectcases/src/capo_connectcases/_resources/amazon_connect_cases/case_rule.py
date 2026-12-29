@@ -51,10 +51,10 @@ class CaseRule:
 
     def create(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         name: "capo_connectcases.types.case_rule_name.CaseRuleName",
         rule: "capo_connectcases.types.case_rule_details.CaseRuleDetails",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         description: Optional[
             "capo_connectcases.types.case_rule_description.CaseRuleDescription"
@@ -114,9 +114,9 @@ class CaseRule:
 
     def update(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_rule_id: "capo_connectcases.types.case_rule_id.CaseRuleId",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         name: Optional["capo_connectcases.types.case_rule_name.CaseRuleName"] = None,
         description: Optional[
@@ -190,9 +190,9 @@ class CaseRule:
 
     def delete(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_rule_id: "capo_connectcases.types.case_rule_id.CaseRuleId",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -248,8 +248,8 @@ class CaseRule:
 
     def list(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -305,9 +305,9 @@ class CaseRule:
 
     def batch_get_case_rule(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_rules: "capo_connectcases.types.case_rule_identifier_list.CaseRuleIdentifierList",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
     ) -> (
         "capo_connectcases.types.batch_get_case_rule_response.BatchGetCaseRuleResponse"
@@ -364,10 +364,10 @@ class AsyncCaseRule:
 
     async def create(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         name: "capo_connectcases.types.case_rule_name.CaseRuleName",
         rule: "capo_connectcases.types.case_rule_details.CaseRuleDetails",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         description: Optional[
             "capo_connectcases.types.case_rule_description.CaseRuleDescription"
@@ -428,9 +428,9 @@ class AsyncCaseRule:
 
     async def update(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_rule_id: "capo_connectcases.types.case_rule_id.CaseRuleId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         name: Optional["capo_connectcases.types.case_rule_name.CaseRuleName"] = None,
         description: Optional[
@@ -505,9 +505,9 @@ class AsyncCaseRule:
 
     async def delete(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_rule_id: "capo_connectcases.types.case_rule_id.CaseRuleId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -564,8 +564,8 @@ class AsyncCaseRule:
 
     async def list(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -622,9 +622,9 @@ class AsyncCaseRule:
 
     async def batch_get_case_rule(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         case_rules: "capo_connectcases.types.case_rule_identifier_list.CaseRuleIdentifierList",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> (
         "capo_connectcases.types.batch_get_case_rule_response.BatchGetCaseRuleResponse"

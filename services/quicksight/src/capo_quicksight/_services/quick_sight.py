@@ -1130,10 +1130,10 @@ class QuickSightClient:
 
     def batch_create_topic_reviewed_answer(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
         answers: "capo_quicksight.types.create_topic_reviewed_answers.CreateTopicReviewedAnswers",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.batch_create_topic_reviewed_answer_response.BatchCreateTopicReviewedAnswerResponse":
         """<p>Creates new reviewed answers for a Q Topic.</p>
@@ -1197,9 +1197,9 @@ class QuickSightClient:
 
     def batch_delete_knowledge_base(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_ids: "capo_quicksight.types.batch_delete_knowledge_base_request_knowledge_base_ids_list.BatchDeleteKnowledgeBaseRequestKnowledgeBaseIdsList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.batch_delete_knowledge_base_response.BatchDeleteKnowledgeBaseResponse":
         """<p>Deletes one or more knowledge bases.</p>
@@ -1251,10 +1251,10 @@ class QuickSightClient:
 
     def batch_delete_policy_assignment_by_policy(
         self,
+        *,
         account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         policy_arn: "capo_quicksight.types.policy_arn.PolicyArn",
         principal_arns: "capo_quicksight.types.batch_delete_policy_assignment_by_policy_request_principal_arns_list.BatchDeletePolicyAssignmentByPolicyRequestPrincipalArnsList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.batch_delete_policy_assignment_by_policy_response.BatchDeletePolicyAssignmentByPolicyResponse":
         """<p>Removes a governance policy from multiple Amazon Quick Sight principals in a single request. A principal that doesn't have the policy is reported as a success.</p> <p>Each entry succeeds or fails independently. Check the <code>Errors</code> list in the response for entries that failed.</p>
@@ -1306,9 +1306,9 @@ class QuickSightClient:
 
     def batch_delete_topic_reviewed_answer(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         answer_ids: Optional["capo_quicksight.types.answer_ids.AnswerIds"] = None,
     ) -> "capo_quicksight.types.batch_delete_topic_reviewed_answer_response.BatchDeleteTopicReviewedAnswerResponse":
@@ -1363,8 +1363,8 @@ class QuickSightClient:
 
     def batch_describe_user_limits(
         self,
-        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         users: Optional[
             "capo_quicksight.types.batch_describe_user_limits_request_users_list.BatchDescribeUserLimitsRequestUsersList"
@@ -1423,10 +1423,10 @@ class QuickSightClient:
 
     def batch_put_policy_assignment_by_policy(
         self,
+        *,
         account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         policy_arn: "capo_quicksight.types.policy_arn.PolicyArn",
         assignments: "capo_quicksight.types.batch_put_policy_assignment_by_policy_request_assignments_list.BatchPutPolicyAssignmentByPolicyRequestAssignmentsList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.batch_put_policy_assignment_by_policy_response.BatchPutPolicyAssignmentByPolicyResponse":
         """<p>Assigns a governance policy to multiple Amazon Quick Sight principals in a single request. If a principal already has a policy of the same type, this operation replaces it.</p> <p>Each entry succeeds or fails independently. Check the <code>Errors</code> list in the response for entries that failed.</p>
@@ -1478,10 +1478,10 @@ class QuickSightClient:
 
     def cancel_ingestion(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.string.String",
         ingestion_id: "capo_quicksight.types.ingestion_id.IngestionId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.cancel_ingestion_response.CancelIngestionResponse":
         """<p>Cancels an ongoing ingestion of data into SPICE.</p>
@@ -1534,6 +1534,7 @@ class QuickSightClient:
 
     def create_access_control_application(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         application_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         name: "capo_quicksight.types.resource_name.ResourceName",
@@ -1541,7 +1542,6 @@ class QuickSightClient:
         authentication_type: "capo_quicksight.types.access_control_application_authentication_type.AccessControlApplicationAuthenticationType",
         idp_authorizing_configuration: "capo_quicksight.types.idp_authorizing_config_input.IdpAuthorizingConfigInput",
         quick_authentication_configuration: "capo_quicksight.types.quick_authentication_config_input.QuickAuthenticationConfigInput",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.access_control_application_description.AccessControlApplicationDescription"
@@ -1613,10 +1613,10 @@ class QuickSightClient:
 
     def create_access_control_application_secret(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         application_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         client_secret_configuration: "capo_quicksight.types.client_secret_configuration.ClientSecretConfiguration",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.access_control_application_description.AccessControlApplicationDescription"
@@ -1676,9 +1676,9 @@ class QuickSightClient:
 
     def create_account_customization(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         account_customization: "capo_quicksight.types.account_customization.AccountCustomization",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
         tags: Optional["capo_quicksight.types.tag_list.TagList"] = None,
@@ -1739,11 +1739,11 @@ class QuickSightClient:
 
     def create_account_subscription(
         self,
+        *,
         authentication_method: "capo_quicksight.types.authentication_method_option.AuthenticationMethodOption",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         account_name: "capo_quicksight.types.account_name.AccountName",
         notification_email: "capo_quicksight.types.string.String",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         edition: Optional["capo_quicksight.types.edition.Edition"] = None,
         active_directory_name: Optional["capo_quicksight.types.string.String"] = None,
@@ -1871,12 +1871,12 @@ class QuickSightClient:
 
     def create_action_connector(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         action_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         name: "capo_quicksight.types.action_connector_name.ActionConnectorName",
         type: "capo_quicksight.types.action_connector_type.ActionConnectorType",
         authentication_config: "capo_quicksight.types.auth_config.AuthConfig",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.action_connector_description.ActionConnectorDescription"
@@ -1965,10 +1965,10 @@ class QuickSightClient:
 
     def create_agent(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         agent_id: "capo_quicksight.types.agent_id.AgentId",
         name: "capo_quicksight.types.agent_name.AgentName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         spaces: Optional[
             "capo_quicksight.types.create_agent_request_spaces_list.CreateAgentRequestSpacesList"
@@ -2077,10 +2077,10 @@ class QuickSightClient:
 
     def create_analysis(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         analysis_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         name: "capo_quicksight.types.analysis_name.AnalysisName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         parameters: Optional["capo_quicksight.types.parameters.Parameters"] = None,
         permissions: Optional[
@@ -2187,13 +2187,13 @@ class QuickSightClient:
 
     def create_approval_policy(
         self,
+        *,
         policy_id: "capo_quicksight.types.policy_id.PolicyId",
         name: "capo_quicksight.types.policy_name.PolicyName",
         actions: "capo_quicksight.types.governed_action_list.GovernedActionList",
         asset_types: "capo_quicksight.types.asset_type_list.AssetTypeList",
         applicable_to: "capo_quicksight.types.applicable_to.ApplicableTo",
         approval_groups: "capo_quicksight.types.approval_group_list.ApprovalGroupList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.policy_description.PolicyDescription"
@@ -2259,9 +2259,9 @@ class QuickSightClient:
 
     def create_brand(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         brand_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         brand_definition: Optional[
             "capo_quicksight.types.brand_definition.BrandDefinition"
@@ -2322,9 +2322,9 @@ class QuickSightClient:
 
     def create_custom_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         custom_permissions_name: "capo_quicksight.types.custom_permissions_name.CustomPermissionsName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         capabilities: Optional[
             "capo_quicksight.types.capabilities.Capabilities"
@@ -2393,10 +2393,10 @@ class QuickSightClient:
 
     def create_dashboard(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         name: "capo_quicksight.types.dashboard_name.DashboardName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         parameters: Optional["capo_quicksight.types.parameters.Parameters"] = None,
         permissions: Optional[
@@ -2527,12 +2527,12 @@ class QuickSightClient:
 
     def create_data_set(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
         name: "capo_quicksight.types.resource_name.ResourceName",
         physical_table_map: "capo_quicksight.types.physical_table_map.PhysicalTableMap",
         import_mode: "capo_quicksight.types.data_set_import_mode.DataSetImportMode",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         logical_table_map: Optional[
             "capo_quicksight.types.logical_table_map.LogicalTableMap"
@@ -2698,11 +2698,11 @@ class QuickSightClient:
 
     def create_data_source(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_source_id: "capo_quicksight.types.resource_id.ResourceId",
         name: "capo_quicksight.types.resource_name.ResourceName",
         type: "capo_quicksight.types.data_source_type.DataSourceType",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         data_source_parameters: Optional[
             "capo_quicksight.types.data_source_parameters.DataSourceParameters"
@@ -2810,6 +2810,7 @@ class QuickSightClient:
 
     def create_dlp_setting(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dlp_setting_id: "capo_quicksight.types.dlp_setting_id.DlpSettingId",
         name: "capo_quicksight.types.dlp_setting_name.DlpSettingName",
@@ -2817,7 +2818,6 @@ class QuickSightClient:
         provider_config: "capo_quicksight.types.provider_config.ProviderConfig",
         provider_outage_action: "capo_quicksight.types.dlp_action.DlpAction",
         enabled: "capo_quicksight.types.boolean.Boolean",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         tags: Optional["capo_quicksight.types.tag_list.TagList"] = None,
     ) -> "capo_quicksight.types.create_dlp_setting_response.CreateDlpSettingResponse":
@@ -2883,10 +2883,10 @@ class QuickSightClient:
 
     def create_flow(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.account_id.AccountId",
         name: "capo_quicksight.types.title_input.TitleInput",
         flow_definition: "capo_quicksight.types.sensitive_document.SensitiveDocument",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.flow_description_input.FlowDescriptionInput"
@@ -2967,9 +2967,9 @@ class QuickSightClient:
 
     def create_folder(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         name: Optional["capo_quicksight.types.folder_name.FolderName"] = None,
         folder_type: Optional["capo_quicksight.types.folder_type.FolderType"] = None,
@@ -3051,11 +3051,11 @@ class QuickSightClient:
 
     def create_folder_membership(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
         member_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
         member_type: "capo_quicksight.types.member_type.MemberType",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.create_folder_membership_response.CreateFolderMembershipResponse":
         """<p>Adds an asset, such as a dashboard, analysis, or dataset into a folder.</p>
@@ -3112,10 +3112,10 @@ class QuickSightClient:
 
     def create_group(
         self,
+        *,
         group_name: "capo_quicksight.types.group_name.GroupName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.group_description.GroupDescription"
@@ -3177,11 +3177,11 @@ class QuickSightClient:
 
     def create_group_membership(
         self,
+        *,
         member_name: "capo_quicksight.types.group_member_name.GroupMemberName",
         group_name: "capo_quicksight.types.group_name.GroupName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.create_group_membership_response.CreateGroupMembershipResponse":
         """<p>Adds an Amazon Quick Sight user to an Amazon Quick Sight group. </p>
@@ -3237,11 +3237,11 @@ class QuickSightClient:
 
     def create_iam_policy_assignment(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         assignment_name: "capo_quicksight.types.iam_policy_assignment_name.IAMPolicyAssignmentName",
         assignment_status: "capo_quicksight.types.assignment_status.AssignmentStatus",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         policy_arn: Optional["capo_quicksight.types.arn.Arn"] = None,
         identities: Optional["capo_quicksight.types.identity_map.IdentityMap"] = None,
@@ -3305,11 +3305,11 @@ class QuickSightClient:
 
     def create_inbound_connector(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         name: "capo_quicksight.types.resource_name.ResourceName",
         inbound_connector_configuration: "capo_quicksight.types.inbound_connector_config.InboundConnectorConfig",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.inbound_connector_description.InboundConnectorDescription"
@@ -3375,10 +3375,10 @@ class QuickSightClient:
 
     def create_ingestion(
         self,
+        *,
         data_set_id: "capo_quicksight.types.string.String",
         ingestion_id: "capo_quicksight.types.ingestion_id.IngestionId",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         ingestion_type: Optional[
             "capo_quicksight.types.ingestion_type.IngestionType"
@@ -3438,12 +3438,12 @@ class QuickSightClient:
 
     def create_knowledge_base(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
         name: "capo_quicksight.types.knowledge_base_name.KnowledgeBaseName",
         data_source_arn: "capo_quicksight.types.data_source_arn.DataSourceArn",
         knowledge_base_configuration: "capo_quicksight.types.knowledge_base_configuration.KnowledgeBaseConfiguration",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.knowledge_base_description.KnowledgeBaseDescription"
@@ -3543,11 +3543,11 @@ class QuickSightClient:
 
     def create_knowledge_base_refresh_schedule(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
         schedule_id: "capo_quicksight.types.schedule_id.ScheduleId",
         schedule_frequency: "capo_quicksight.types.knowledge_base_refresh_frequency.KnowledgeBaseRefreshFrequency",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         start_time: Optional[datetime.datetime] = None,
         state: Optional["capo_quicksight.types.schedule_state.ScheduleState"] = None,
@@ -3613,11 +3613,11 @@ class QuickSightClient:
 
     def create_limits_profile(
         self,
+        *,
         account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         profile_name: "capo_quicksight.types.profile_name.ProfileName",
         resource_limits: "capo_quicksight.types.create_limits_profile_request_resource_limits_map.CreateLimitsProfileRequestResourceLimitsMap",
         client_token: "capo_quicksight.types.create_limits_profile_request_client_token_string.CreateLimitsProfileRequestClientTokenString",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.profile_description.ProfileDescription"
@@ -3678,10 +3678,10 @@ class QuickSightClient:
 
     def create_namespace(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
         identity_store: "capo_quicksight.types.identity_store.IdentityStore",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         tags: Optional["capo_quicksight.types.tag_list.TagList"] = None,
     ) -> "capo_quicksight.types.create_namespace_response.CreateNamespaceResponse":
@@ -3742,6 +3742,7 @@ class QuickSightClient:
 
     def create_o_auth_client_application(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         o_auth_client_application_id: "capo_quicksight.types.o_auth_client_application_id.OAuthClientApplicationId",
         name: "capo_quicksight.types.resource_name.ResourceName",
@@ -3749,7 +3750,6 @@ class QuickSightClient:
         client_id: "capo_quicksight.types.o_auth_client_id.OAuthClientId",
         client_secret: "capo_quicksight.types.o_auth_client_secret.OAuthClientSecret",
         o_auth_token_endpoint_url: "capo_quicksight.types.o_auth_token_endpoint_url.OAuthTokenEndpointUrl",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         o_auth_authorization_endpoint_url: Optional[
             "capo_quicksight.types.o_auth_authorization_endpoint_url.OAuthAuthorizationEndpointUrl"
@@ -3855,10 +3855,10 @@ class QuickSightClient:
 
     def create_refresh_schedule(
         self,
+        *,
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         schedule: "capo_quicksight.types.refresh_schedule.RefreshSchedule",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.create_refresh_schedule_response.CreateRefreshScheduleResponse":
         """<p>Creates a refresh schedule for a dataset. You can create up to 5 different schedules for a single dataset.</p>
@@ -3913,11 +3913,11 @@ class QuickSightClient:
 
     def create_role_membership(
         self,
+        *,
         member_name: "capo_quicksight.types.group_name.GroupName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
         role: "capo_quicksight.types.role.Role",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.create_role_membership_response.CreateRoleMembershipResponse":
         """<p>Use <code>CreateRoleMembership</code> to add an existing Quick Sight group to an existing role.</p>
@@ -3973,10 +3973,10 @@ class QuickSightClient:
 
     def create_space(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         space_id: "capo_quicksight.types.public_space_id.PublicSpaceId",
         name: "capo_quicksight.types.space_name.SpaceName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.space_description.SpaceDescription"
@@ -4044,9 +4044,9 @@ class QuickSightClient:
 
     def create_template(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         name: Optional["capo_quicksight.types.template_name.TemplateName"] = None,
         permissions: Optional[
@@ -4148,11 +4148,11 @@ class QuickSightClient:
 
     def create_template_alias(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         alias_name: "capo_quicksight.types.alias_name.AliasName",
         template_version_number: "capo_quicksight.types.version_number.VersionNumber",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.create_template_alias_response.CreateTemplateAliasResponse":
         """<p>Creates a template alias for a template.</p>
@@ -4208,12 +4208,12 @@ class QuickSightClient:
 
     def create_theme(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         name: "capo_quicksight.types.theme_name.ThemeName",
         base_theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         configuration: "capo_quicksight.types.theme_configuration.ThemeConfiguration",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         version_description: Optional[
             "capo_quicksight.types.version_description.VersionDescription"
@@ -4288,11 +4288,11 @@ class QuickSightClient:
 
     def create_theme_alias(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         alias_name: "capo_quicksight.types.alias_name.AliasName",
         theme_version_number: "capo_quicksight.types.version_number.VersionNumber",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.create_theme_alias_response.CreateThemeAliasResponse":
         """<p>Creates a theme alias for a theme.</p>
@@ -4349,10 +4349,10 @@ class QuickSightClient:
 
     def create_topic(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
         topic: "capo_quicksight.types.topic_details.TopicDetails",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         tags: Optional["capo_quicksight.types.tag_list.TagList"] = None,
         folder_arns: Optional[
@@ -4431,11 +4431,11 @@ class QuickSightClient:
 
     def create_topic_refresh_schedule(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
         dataset_arn: "capo_quicksight.types.arn.Arn",
         refresh_schedule: "capo_quicksight.types.topic_refresh_schedule.TopicRefreshSchedule",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         dataset_name: Optional["capo_quicksight.types.string.String"] = None,
     ) -> "capo_quicksight.types.create_topic_refresh_schedule_response.CreateTopicRefreshScheduleResponse":
@@ -4496,10 +4496,10 @@ class QuickSightClient:
 
     def create_topic_v2(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
         topic: "capo_quicksight.types.topic_v2_details.TopicV2Details",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         tags: Optional["capo_quicksight.types.tag_list.TagList"] = None,
         folder_arns: Optional[
@@ -4579,13 +4579,13 @@ class QuickSightClient:
 
     def create_vpc_connection(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         vpc_connection_id: "capo_quicksight.types.vpc_connection_resource_id_restricted.VPCConnectionResourceIdRestricted",
         name: "capo_quicksight.types.resource_name.ResourceName",
         subnet_ids: "capo_quicksight.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_quicksight.types.security_group_id_list.SecurityGroupIdList",
         role_arn: "capo_quicksight.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         dns_resolvers: Optional[
             "capo_quicksight.types.dns_resolver_list.DnsResolverList"
@@ -4656,8 +4656,8 @@ class QuickSightClient:
 
     def delete_access_control_application(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         application_id: Optional[
             "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId"
@@ -4716,10 +4716,10 @@ class QuickSightClient:
 
     def delete_access_control_application_secret(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         application_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         client_secret_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_access_control_application_secret_response.DeleteAccessControlApplicationSecretResponse":
         """<p>Deletes a client secret from an access control application.</p>
@@ -4772,8 +4772,8 @@ class QuickSightClient:
 
     def delete_account_customization(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
     ) -> "capo_quicksight.types.delete_account_customization_response.DeleteAccountCustomizationResponse":
@@ -4829,8 +4829,8 @@ class QuickSightClient:
 
     def delete_account_custom_permission(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_account_custom_permission_response.DeleteAccountCustomPermissionResponse":
         """<p>Unapplies a custom permissions profile from an account.</p>
@@ -4878,8 +4878,8 @@ class QuickSightClient:
 
     def delete_account_subscription(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_account_subscription_response.DeleteAccountSubscriptionResponse":
         """<important> <p>Deleting your Quick Sight account subscription has permanent, irreversible consequences across all Amazon Web Services regions:</p> <ul> <li> <p>Global deletion – Running this operation from any single region will delete your Quick Sight account and all data in every Amazon Web Services region where you have Quick Sight resources.</p> </li> <li> <p>Complete data loss – All dashboards, analyses, datasets, data sources, and custom visuals will be permanently deleted across all regions.</p> </li> <li> <p>Embedded content failure – All embedded dashboards and visuals in your applications will immediately stop working and display errors to end users.</p> </li> <li> <p>Shared resources removed – All shared dashboards, folders, and resources will become inaccessible to other users and external recipients.</p> </li> <li> <p>User access terminated – All Quick Sight users in your account will lose access immediately, including authors, readers, and administrators.</p> </li> <li> <p> <b>No recovery possible</b> – Once deleted, your Quick Sight account and all associated data cannot be restored.</p> </li> </ul> <p>Consider exporting critical dashboards and data before proceeding with account deletion.</p> </important> <p>Use the <code>DeleteAccountSubscription</code> operation to delete an Quick Sight account. This operation will result in an error message if you have configured your account termination protection settings to <code>True</code>. To change this setting and delete your account, call the <code>UpdateAccountSettings</code> API and set the value of the <code>TerminationProtectionEnabled</code> parameter to <code>False</code>, then make another call to the <code>DeleteAccountSubscription</code> API.</p>
@@ -4929,9 +4929,9 @@ class QuickSightClient:
 
     def delete_action_connector(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         action_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_action_connector_response.DeleteActionConnectorResponse":
         """<p>Hard deletes an action connector, making it unrecoverable. This operation removes the connector and all its associated configurations. Any resources currently using this action connector will no longer be able to perform actions through it.</p>
@@ -4981,9 +4981,9 @@ class QuickSightClient:
 
     def delete_agent(
         self,
+        *,
         agent_id: str,
         aws_account_id: str,
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_agent_response.DeleteAgentResponse":
         """<p>Deletes an agent.</p>
@@ -5034,9 +5034,9 @@ class QuickSightClient:
 
     def delete_analysis(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         analysis_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         recovery_window_in_days: Optional[
             "capo_quicksight.types.recovery_window_in_days.RecoveryWindowInDays"
@@ -5099,9 +5099,9 @@ class QuickSightClient:
 
     def delete_app(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         app_id: "capo_quicksight.types.app_id.AppId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_app_response.DeleteAppResponse":
         """<p>Deletes an app.</p>
@@ -5151,8 +5151,8 @@ class QuickSightClient:
 
     def delete_approval_policy(
         self,
-        policy_id: "capo_quicksight.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_quicksight.types.policy_id.PolicyId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_approval_policy_response.DeleteApprovalPolicyResponse":
         """<p>Deletes an approval policy in Quick Sight.</p>
@@ -5200,9 +5200,9 @@ class QuickSightClient:
 
     def delete_brand(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         brand_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_brand_response.DeleteBrandResponse":
         """<important> <p>This API permanently deletes the specified Quick Sight brand. When you delete a brand:</p> <ul> <li> <p>The brand and all its associated branding elements are permanently removed</p> </li> <li> <p>Any applications or dashboards using this brand will revert to default styling</p> </li> <li> <p>This action cannot be undone through the API</p> </li> </ul> <p> <b>Before proceeding:</b> Verify that the brand is no longer needed and consider the impact on any applications currently using this brand.</p> </important> <p>Deletes an Quick Sight brand.</p>
@@ -5253,8 +5253,8 @@ class QuickSightClient:
 
     def delete_brand_assignment(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_brand_assignment_response.DeleteBrandAssignmentResponse":
         """<p>Deletes a brand assignment.</p>
@@ -5303,9 +5303,9 @@ class QuickSightClient:
 
     def delete_custom_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         custom_permissions_name: "capo_quicksight.types.custom_permissions_name.CustomPermissionsName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_custom_permissions_response.DeleteCustomPermissionsResponse":
         """<p>Deletes a custom permissions profile.</p>
@@ -5359,9 +5359,9 @@ class QuickSightClient:
 
     def delete_dashboard(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         version_number: Optional[
             "capo_quicksight.types.version_number.VersionNumber"
@@ -5418,9 +5418,9 @@ class QuickSightClient:
 
     def delete_data_set(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_data_set_response.DeleteDataSetResponse":
         """<p>Deletes a dataset.</p>
@@ -5470,9 +5470,9 @@ class QuickSightClient:
 
     def delete_data_set_refresh_properties(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_data_set_refresh_properties_response.DeleteDataSetRefreshPropertiesResponse":
         """<p>Deletes the dataset refresh properties of the dataset.</p>
@@ -5524,9 +5524,9 @@ class QuickSightClient:
 
     def delete_data_source(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_source_id: "capo_quicksight.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_data_source_response.DeleteDataSourceResponse":
         """<p>Deletes the data source permanently. This operation breaks all the datasets that reference the deleted data source.</p>
@@ -5576,8 +5576,8 @@ class QuickSightClient:
 
     def delete_default_q_business_application(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
     ) -> "capo_quicksight.types.delete_default_q_business_application_response.DeleteDefaultQBusinessApplicationResponse":
@@ -5629,9 +5629,9 @@ class QuickSightClient:
 
     def delete_dlp_setting(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dlp_setting_id: "capo_quicksight.types.dlp_setting_id.DlpSettingId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_dlp_setting_response.DeleteDlpSettingResponse":
         """<p>Deletes a DLP setting configuration from an Amazon Web Services account.</p>
@@ -5681,9 +5681,9 @@ class QuickSightClient:
 
     def delete_flow(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.account_id.AccountId",
         flow_id: "capo_quicksight.types.flow_id.FlowId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_flow_response.DeleteFlowResponse":
         """<p>Permanently deletes a flow from the specified Amazon Web Services account. This operation cannot be undone.</p>
@@ -5734,9 +5734,9 @@ class QuickSightClient:
 
     def delete_folder(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_folder_response.DeleteFolderResponse":
         """<p>Deletes an empty folder.</p>
@@ -5789,11 +5789,11 @@ class QuickSightClient:
 
     def delete_folder_membership(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
         member_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
         member_type: "capo_quicksight.types.member_type.MemberType",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_folder_membership_response.DeleteFolderMembershipResponse":
         """<p>Removes an asset, such as a dashboard, analysis, or dataset, from a folder.</p>
@@ -5848,10 +5848,10 @@ class QuickSightClient:
 
     def delete_group(
         self,
+        *,
         group_name: "capo_quicksight.types.group_name.GroupName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_group_response.DeleteGroupResponse":
         """<p>Removes a user group from Amazon Quick Sight. </p>
@@ -5905,11 +5905,11 @@ class QuickSightClient:
 
     def delete_group_membership(
         self,
+        *,
         member_name: "capo_quicksight.types.group_member_name.GroupMemberName",
         group_name: "capo_quicksight.types.group_name.GroupName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_group_membership_response.DeleteGroupMembershipResponse":
         """<p>Removes a user from a group so that the user is no longer a member of the group.</p>
@@ -5965,10 +5965,10 @@ class QuickSightClient:
 
     def delete_iam_policy_assignment(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         assignment_name: "capo_quicksight.types.iam_policy_assignment_name.IAMPolicyAssignmentName",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_iam_policy_assignment_response.DeleteIAMPolicyAssignmentResponse":
         """<p>Deletes an existing IAM policy assignment.</p>
@@ -6022,9 +6022,9 @@ class QuickSightClient:
 
     def delete_identity_propagation_config(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         service: "capo_quicksight.types.service_type.ServiceType",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_identity_propagation_config_response.DeleteIdentityPropagationConfigResponse":
         """<p>Deletes all access scopes and authorized targets that are associated with a service from the Quick Sight IAM Identity Center application.</p> <p>This operation is only supported for Quick Sight accounts that use IAM Identity Center.</p>
@@ -6074,9 +6074,9 @@ class QuickSightClient:
 
     def delete_inbound_connector(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_inbound_connector_response.DeleteInboundConnectorResponse":
         """<p>Deletes an inbound connector. You must disable the connector before you can delete it. When you delete a connector, Quick Sight doesn't delete the access control applications that are associated with it.</p>
@@ -6127,9 +6127,9 @@ class QuickSightClient:
 
     def delete_knowledge_base(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_knowledge_base_response.DeleteKnowledgeBaseResponse":
         """<p>Deletes a knowledge base.</p>
@@ -6183,10 +6183,10 @@ class QuickSightClient:
 
     def delete_knowledge_base_refresh_schedule(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
         schedule_id: "capo_quicksight.types.schedule_id.ScheduleId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_knowledge_base_refresh_schedule_response.DeleteKnowledgeBaseRefreshScheduleResponse":
         """<p>Deletes the refresh schedule for an Amazon Quick Sight knowledge base. Delete the schedule when you no longer want the knowledge base to refresh automatically.</p>
@@ -6240,9 +6240,9 @@ class QuickSightClient:
 
     def delete_limits_profile(
         self,
+        *,
         profile_id: "capo_quicksight.types.profile_id.ProfileId",
         account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_limits_profile_response.DeleteLimitsProfileResponse":
         """<p>Deletes a limits profile.</p>
@@ -6293,9 +6293,9 @@ class QuickSightClient:
 
     def delete_namespace(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_namespace_response.DeleteNamespaceResponse":
         """<p>Deletes a namespace and the users and groups that are associated with the namespace. This is an asynchronous process. Assets including dashboards, analyses, datasets and data sources are not deleted. To delete these assets, you use the API operations for the relevant asset. </p>
@@ -6347,9 +6347,9 @@ class QuickSightClient:
 
     def delete_o_auth_client_application(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         o_auth_client_application_id: "capo_quicksight.types.o_auth_client_application_id.OAuthClientApplicationId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_o_auth_client_application_response.DeleteOAuthClientApplicationResponse":
         """<p>Deletes an OAuthClientApplication.</p>
@@ -6400,10 +6400,10 @@ class QuickSightClient:
 
     def delete_policy_assignment(
         self,
+        *,
         account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         policy_arn: "capo_quicksight.types.policy_arn.PolicyArn",
         principal_arn: "capo_quicksight.types.principal_arn.PrincipalArn",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         revision: Optional["capo_quicksight.types.revision.Revision"] = None,
     ) -> "capo_quicksight.types.delete_policy_assignment_response.DeletePolicyAssignmentResponse":
@@ -6460,10 +6460,10 @@ class QuickSightClient:
 
     def delete_refresh_schedule(
         self,
+        *,
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         schedule_id: "capo_quicksight.types.string.String",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_refresh_schedule_response.DeleteRefreshScheduleResponse":
         """<p>Deletes a refresh schedule from a dataset.</p>
@@ -6516,10 +6516,10 @@ class QuickSightClient:
 
     def delete_role_custom_permission(
         self,
+        *,
         role: "capo_quicksight.types.role.Role",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_role_custom_permission_response.DeleteRoleCustomPermissionResponse":
         """<p>Removes custom permissions from the role.</p>
@@ -6573,11 +6573,11 @@ class QuickSightClient:
 
     def delete_role_membership(
         self,
+        *,
         member_name: "capo_quicksight.types.group_name.GroupName",
         role: "capo_quicksight.types.role.Role",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_role_membership_response.DeleteRoleMembershipResponse":
         """<p>Removes a group from a role.</p>
@@ -6633,9 +6633,9 @@ class QuickSightClient:
 
     def delete_space(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         space_id: "capo_quicksight.types.public_space_id.PublicSpaceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_space_response.DeleteSpaceResponse":
         """<p>Deletes an Amazon QuickSight space.</p>
@@ -6685,9 +6685,9 @@ class QuickSightClient:
 
     def delete_template(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         version_number: Optional[
             "capo_quicksight.types.version_number.VersionNumber"
@@ -6745,10 +6745,10 @@ class QuickSightClient:
 
     def delete_template_alias(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         alias_name: "capo_quicksight.types.alias_name.AliasName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_template_alias_response.DeleteTemplateAliasResponse":
         """<p>Deletes the item that the specified template alias points to. If you provide a specific alias, you delete the version of the template that the alias points to.</p>
@@ -6800,9 +6800,9 @@ class QuickSightClient:
 
     def delete_theme(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         version_number: Optional[
             "capo_quicksight.types.version_number.VersionNumber"
@@ -6860,10 +6860,10 @@ class QuickSightClient:
 
     def delete_theme_alias(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         alias_name: "capo_quicksight.types.alias_name.AliasName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_theme_alias_response.DeleteThemeAliasResponse":
         """<p>Deletes the version of the theme that the specified theme alias points to. If you provide a specific alias, you delete the version of the theme that the alias points to.</p>
@@ -6916,9 +6916,9 @@ class QuickSightClient:
 
     def delete_topic(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_topic_response.DeleteTopicResponse":
         """<p>Deletes a topic.</p>
@@ -6969,10 +6969,10 @@ class QuickSightClient:
 
     def delete_topic_refresh_schedule(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
         dataset_id: "capo_quicksight.types.string.String",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_topic_refresh_schedule_response.DeleteTopicRefreshScheduleResponse":
         """<p>Deletes a topic refresh schedule.</p>
@@ -7027,9 +7027,9 @@ class QuickSightClient:
 
     def delete_topic_v2(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_topic_v2_response.DeleteTopicV2Response":
         """<p>Deletes a Q topic.</p>
@@ -7080,10 +7080,10 @@ class QuickSightClient:
 
     def delete_user(
         self,
+        *,
         user_name: "capo_quicksight.types.user_name.UserName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_user_response.DeleteUserResponse":
         """<p>Deletes the Amazon Quick Sight user that is associated with the identity of the IAM user or role that's making the call. The IAM user isn't deleted as a result of this call. </p>
@@ -7137,10 +7137,10 @@ class QuickSightClient:
 
     def delete_user_by_principal_id(
         self,
+        *,
         principal_id: "capo_quicksight.types.string.String",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_user_by_principal_id_response.DeleteUserByPrincipalIdResponse":
         """<p>Deletes a user identified by its principal ID. </p>
@@ -7194,10 +7194,10 @@ class QuickSightClient:
 
     def delete_user_custom_permission(
         self,
+        *,
         user_name: "capo_quicksight.types.user_name.UserName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_user_custom_permission_response.DeleteUserCustomPermissionResponse":
         """<p>Deletes a custom permissions profile from a user.</p>
@@ -7252,9 +7252,9 @@ class QuickSightClient:
 
     def delete_vpc_connection(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         vpc_connection_id: "capo_quicksight.types.vpc_connection_resource_id_unrestricted.VPCConnectionResourceIdUnrestricted",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.delete_vpc_connection_response.DeleteVPCConnectionResponse":
         """<p>Deletes a VPC connection.</p>
@@ -7306,9 +7306,9 @@ class QuickSightClient:
 
     def describe_access_control_application(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         application_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_access_control_application_response.DescribeAccessControlApplicationResponse":
         """<p>Describes an access control application. The response includes client secret metadata, but never client secret values.</p>
@@ -7358,8 +7358,8 @@ class QuickSightClient:
 
     def describe_account_customization(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
         resolved: Optional["capo_quicksight.types.boolean.Boolean"] = None,
@@ -7416,8 +7416,8 @@ class QuickSightClient:
 
     def describe_account_custom_permission(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_account_custom_permission_response.DescribeAccountCustomPermissionResponse":
         """<p>Describes the custom permissions profile that is applied to an account.</p>
@@ -7465,8 +7465,8 @@ class QuickSightClient:
 
     def describe_account_settings(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_account_settings_response.DescribeAccountSettingsResponse":
         """<p>Describes the settings that were used when your Quick Sight subscription was first created in this Amazon Web Services account.</p>
@@ -7515,8 +7515,8 @@ class QuickSightClient:
 
     def describe_account_subscription(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_account_subscription_response.DescribeAccountSubscriptionResponse":
         """<p>Use the DescribeAccountSubscription operation to receive a description of an Quick Sight account's subscription. A successful API call returns an <code>AccountInfo</code> object that includes an account's name, subscription status, authentication type, edition, and notification email address.</p>
@@ -7565,9 +7565,9 @@ class QuickSightClient:
 
     def describe_action_connector(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         action_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_action_connector_response.DescribeActionConnectorResponse":
         """<p>Retrieves detailed information about an action connector, including its configuration, authentication settings, enabled actions, and current status.</p>
@@ -7627,9 +7627,9 @@ class QuickSightClient:
 
     def describe_action_connector_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         action_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_action_connector_permissions_response.DescribeActionConnectorPermissionsResponse":
         """<p>Retrieves the permissions configuration for an action connector, showing which users, groups, and namespaces have access and what operations they can perform.</p>
@@ -7679,9 +7679,9 @@ class QuickSightClient:
 
     def describe_agent(
         self,
+        *,
         agent_id: "capo_quicksight.types.agent_id.AgentId",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_agent_response.DescribeAgentResponse":
         """<p>Describes an agent.</p>
@@ -7742,9 +7742,9 @@ class QuickSightClient:
 
     def describe_agent_permissions(
         self,
+        *,
         agent_id: "capo_quicksight.types.agent_id.AgentId",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_agent_permissions_response.DescribeAgentPermissionsResponse":
         """<p>Describes the resource permissions for an agent.</p>
@@ -7795,9 +7795,9 @@ class QuickSightClient:
 
     def describe_analysis(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         analysis_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_analysis_response.DescribeAnalysisResponse":
         """<p>Provides a summary of the metadata for an analysis.</p>
@@ -7858,9 +7858,9 @@ class QuickSightClient:
 
     def describe_analysis_definition(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         analysis_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_analysis_definition_response.DescribeAnalysisDefinitionResponse":
         """<p>Provides a detailed description of the definition of an analysis.</p> <note> <p>If you do not need to know details about the content of an Analysis, for instance if you are trying to check the status of a recently created or updated Analysis, use the <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_DescribeAnalysis.html"> <code>DescribeAnalysis</code> </a> instead. </p> </note>
@@ -7925,9 +7925,9 @@ class QuickSightClient:
 
     def describe_analysis_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         analysis_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_analysis_permissions_response.DescribeAnalysisPermissionsResponse":
         """<p>Provides the read and write permissions for an analysis.</p>
@@ -7977,9 +7977,9 @@ class QuickSightClient:
 
     def describe_app(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         app_id: "capo_quicksight.types.app_id.AppId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_app_response.DescribeAppResponse":
         """<p>Describes an app.</p>
@@ -8029,9 +8029,9 @@ class QuickSightClient:
 
     def describe_app_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         app_id: "capo_quicksight.types.app_id.AppId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_app_permissions_response.DescribeAppPermissionsResponse":
         """<p>Describes the resource permissions for an app.</p>
@@ -8081,8 +8081,8 @@ class QuickSightClient:
 
     def describe_approval_policy(
         self,
-        policy_id: "capo_quicksight.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_quicksight.types.policy_id.PolicyId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_approval_policy_response.DescribeApprovalPolicyResponse":
         """<p>Describes an approval policy in Quick Sight.</p>
@@ -8130,9 +8130,9 @@ class QuickSightClient:
 
     def describe_asset_bundle_export_job(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         asset_bundle_export_job_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_asset_bundle_export_job_response.DescribeAssetBundleExportJobResponse":
         """<p>Describes an existing export job.</p> <p>Poll job descriptions after a job starts to know the status of the job. When a job succeeds, a URL is provided to download the exported assets' data from. Download URLs are valid for five minutes after they are generated. You can call the <code>DescribeAssetBundleExportJob</code> API for a new download URL as needed.</p> <p>Job descriptions are available for 14 days after the job starts.</p>
@@ -8192,9 +8192,9 @@ class QuickSightClient:
 
     def describe_asset_bundle_import_job(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         asset_bundle_import_job_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_asset_bundle_import_job_response.DescribeAssetBundleImportJobResponse":
         """<p>Describes an existing import job.</p> <p>Poll job descriptions after starting a job to know when it has succeeded or failed. Job descriptions are available for 14 days after job starts.</p>
@@ -8254,11 +8254,11 @@ class QuickSightClient:
 
     def describe_automation_job(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         automation_group_id: "capo_quicksight.types.automate_id.AutomateId",
         automation_id: "capo_quicksight.types.automate_id.AutomateId",
         job_id: "capo_quicksight.types.automate_id.AutomateId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         include_input_payload: Optional["capo_quicksight.types.boolean.Boolean"] = None,
         include_output_payload: Optional[
@@ -8334,9 +8334,9 @@ class QuickSightClient:
 
     def describe_brand(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         brand_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         version_id: Optional[
             "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId"
@@ -8393,8 +8393,8 @@ class QuickSightClient:
 
     def describe_brand_assignment(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_brand_assignment_response.DescribeBrandAssignmentResponse":
         """<p>Describes a brand assignment.</p>
@@ -8443,9 +8443,9 @@ class QuickSightClient:
 
     def describe_brand_published_version(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         brand_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_brand_published_version_response.DescribeBrandPublishedVersionResponse":
         """<p>Describes the published version of the brand.</p>
@@ -8496,9 +8496,9 @@ class QuickSightClient:
 
     def describe_custom_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         custom_permissions_name: "capo_quicksight.types.custom_permissions_name.CustomPermissionsName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_custom_permissions_response.DescribeCustomPermissionsResponse":
         """<p>Describes a custom permissions profile.</p>
@@ -8550,9 +8550,9 @@ class QuickSightClient:
 
     def describe_dashboard(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         version_number: Optional[
             "capo_quicksight.types.version_number.VersionNumber"
@@ -8623,9 +8623,9 @@ class QuickSightClient:
 
     def describe_dashboard_definition(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         version_number: Optional[
             "capo_quicksight.types.version_number.VersionNumber"
@@ -8700,9 +8700,9 @@ class QuickSightClient:
 
     def describe_dashboard_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_dashboard_permissions_response.DescribeDashboardPermissionsResponse":
         """<p>Describes read and write permissions for a dashboard.</p>
@@ -8752,10 +8752,10 @@ class QuickSightClient:
 
     def describe_dashboard_snapshot_job(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         snapshot_job_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_dashboard_snapshot_job_response.DescribeDashboardSnapshotJobResponse":
         """<p>Describes an existing snapshot job.</p> <p>Poll job descriptions after a job starts to know the status of the job. For information on available status codes, see <code>JobStatus</code>.</p> <p> <b>Registered user support</b> </p> <p>This API can be called as before to get status of a job started by the same Quick Sight user.</p> <p> <b>Possible error scenarios</b> </p> <p>Request will fail with an Access Denied error in the following scenarios:</p> <ul> <li> <p>The credentials have expired.</p> </li> <li> <p>Job has been started by a different user.</p> </li> <li> <p>Impersonated Quick Sight user doesn't have access to the specified dashboard in the job.</p> </li> </ul>
@@ -8819,10 +8819,10 @@ class QuickSightClient:
 
     def describe_dashboard_snapshot_job_result(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         snapshot_job_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_dashboard_snapshot_job_result_response.DescribeDashboardSnapshotJobResultResponse":
         """<p>Describes the result of an existing snapshot job that has finished running.</p> <p>A finished snapshot job will return a <code>COMPLETED</code> or <code>FAILED</code> status when you poll the job with a <code>DescribeDashboardSnapshotJob</code> API call.</p> <p>If the job has not finished running, this operation returns a message that says <code>Dashboard Snapshot Job with id <SnapshotjobId> has not reached a terminal state.</code>.</p> <p> <b>Registered user support</b> </p> <p>This API can be called as before to get the result of a job started by the same Quick Sight user. The result for the user will be returned in <code>RegisteredUsers</code> response attribute. The attribute will contain a list with at most one object in it.</p> <p> <b>Possible error scenarios</b> </p> <p>The request fails with an Access Denied error in the following scenarios:</p> <ul> <li> <p>The credentials have expired.</p> </li> <li> <p>The job was started by a different user.</p> </li> <li> <p>The registered user doesn't have access to the specified dashboard.</p> </li> </ul> <p>The request succeeds but the job fails in the following scenarios:</p> <ul> <li> <p> <code>DASHBOARD_ACCESS_DENIED</code> - The registered user lost access to the dashboard.</p> </li> <li> <p> <code>CAPABILITY_RESTRICTED</code> - The registered user is restricted from exporting data in <b>all</b> selected formats.</p> </li> </ul> <p>The request succeeds but the response contains an error code in the following scenarios:</p> <ul> <li> <p> <code>CAPABILITY_RESTRICTED</code> - The registered user is restricted from exporting data in <b>some</b> selected formats.</p> </li> <li> <p> <code>RLS_CHANGED</code> - Row-level security settings have changed. Re-run the job with current settings.</p> </li> <li> <p> <code>CLS_CHANGED</code> - Column-level security settings have changed. Re-run the job with current settings.</p> </li> <li> <p> <code>DATASET_DELETED</code> - The dataset has been deleted. Verify the dataset exists before re-running the job.</p> </li> </ul>
@@ -8888,8 +8888,8 @@ class QuickSightClient:
 
     def describe_dashboards_qa_configuration(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_dashboards_qa_configuration_response.DescribeDashboardsQAConfigurationResponse":
         """<p>Describes an existing dashboard QA configuration.</p>
@@ -8938,9 +8938,9 @@ class QuickSightClient:
 
     def describe_data_set(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_data_set_response.DescribeDataSetResponse":
         """<p>Describes a dataset.</p>
@@ -9000,9 +9000,9 @@ class QuickSightClient:
 
     def describe_data_set_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_data_set_permissions_response.DescribeDataSetPermissionsResponse":
         """<p>Describes the permissions on a dataset.</p> <p>The permissions resource is <code>arn:aws:quicksight:region:aws-account-id:dataset/data-set-id</code>.</p>
@@ -9052,9 +9052,9 @@ class QuickSightClient:
 
     def describe_data_set_refresh_properties(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_data_set_refresh_properties_response.DescribeDataSetRefreshPropertiesResponse":
         """<p>Describes the refresh properties of a dataset.</p>
@@ -9106,9 +9106,9 @@ class QuickSightClient:
 
     def describe_data_source(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_source_id: "capo_quicksight.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> (
         "capo_quicksight.types.describe_data_source_response.DescribeDataSourceResponse"
@@ -9160,9 +9160,9 @@ class QuickSightClient:
 
     def describe_data_source_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_source_id: "capo_quicksight.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_data_source_permissions_response.DescribeDataSourcePermissionsResponse":
         """<p>Describes the resource permissions for a data source.</p>
@@ -9212,8 +9212,8 @@ class QuickSightClient:
 
     def describe_default_q_business_application(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
     ) -> "capo_quicksight.types.describe_default_q_business_application_response.DescribeDefaultQBusinessApplicationResponse":
@@ -9265,9 +9265,9 @@ class QuickSightClient:
 
     def describe_dlp_setting(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dlp_setting_id: "capo_quicksight.types.dlp_setting_id.DlpSettingId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> (
         "capo_quicksight.types.describe_dlp_setting_response.DescribeDlpSettingResponse"
@@ -9319,10 +9319,10 @@ class QuickSightClient:
 
     def describe_flow(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.account_id.AccountId",
         flow_id: "capo_quicksight.types.flow_id.FlowId",
         publish_state: "capo_quicksight.types.flow_publish_state.FlowPublishState",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_flow_response.DescribeFlowResponse":
         """<p>Returns the full details of a flow for the latest version of the requested publish state.</p>
@@ -9382,9 +9382,9 @@ class QuickSightClient:
 
     def describe_folder(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_folder_response.DescribeFolderResponse":
         """<p>Describes a folder.</p>
@@ -9435,9 +9435,9 @@ class QuickSightClient:
 
     def describe_folder_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -9501,9 +9501,9 @@ class QuickSightClient:
 
     def iter_describe_folder_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -9512,9 +9512,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.describe_folder_permissions(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 folder_id=folder_id,
-                config_overrides=config_overrides,
                 namespace=namespace,
                 max_results=max_results,
                 next_token=_token,
@@ -9529,9 +9529,9 @@ class QuickSightClient:
 
     def describe_folder_resolved_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -9595,9 +9595,9 @@ class QuickSightClient:
 
     def iter_describe_folder_resolved_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -9606,9 +9606,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.describe_folder_resolved_permissions(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 folder_id=folder_id,
-                config_overrides=config_overrides,
                 namespace=namespace,
                 max_results=max_results,
                 next_token=_token,
@@ -9623,10 +9623,10 @@ class QuickSightClient:
 
     def describe_group(
         self,
+        *,
         group_name: "capo_quicksight.types.group_name.GroupName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_group_response.DescribeGroupResponse":
         """<p>Returns an Amazon Quick Sight group's description and Amazon Resource Name (ARN). </p>
@@ -9680,11 +9680,11 @@ class QuickSightClient:
 
     def describe_group_membership(
         self,
+        *,
         member_name: "capo_quicksight.types.group_member_name.GroupMemberName",
         group_name: "capo_quicksight.types.group_name.GroupName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_group_membership_response.DescribeGroupMembershipResponse":
         """<p>Use the <code>DescribeGroupMembership</code> operation to determine if a user is a member of the specified group. If the user exists and is a member of the specified group, an associated <code>GroupMember</code> object is returned.</p>
@@ -9740,10 +9740,10 @@ class QuickSightClient:
 
     def describe_iam_policy_assignment(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         assignment_name: "capo_quicksight.types.iam_policy_assignment_name.IAMPolicyAssignmentName",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_iam_policy_assignment_response.DescribeIAMPolicyAssignmentResponse":
         """<p>Describes an existing IAM policy assignment, as specified by the assignment name.</p>
@@ -9796,9 +9796,9 @@ class QuickSightClient:
 
     def describe_inbound_connector(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_inbound_connector_response.DescribeInboundConnectorResponse":
         """<p>Describes an inbound connector.</p>
@@ -9848,10 +9848,10 @@ class QuickSightClient:
 
     def describe_ingestion(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.string.String",
         ingestion_id: "capo_quicksight.types.ingestion_id.IngestionId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_ingestion_response.DescribeIngestionResponse":
         """<p>Describes a SPICE ingestion.</p>
@@ -9904,8 +9904,8 @@ class QuickSightClient:
 
     def describe_ip_restriction(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_ip_restriction_response.DescribeIpRestrictionResponse":
         """<p>Provides a summary and status of IP rules.</p>
@@ -9953,8 +9953,8 @@ class QuickSightClient:
 
     def describe_key_registration(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         default_key_only: Optional["capo_quicksight.types.boolean.Boolean"] = None,
     ) -> "capo_quicksight.types.describe_key_registration_response.DescribeKeyRegistrationResponse":
@@ -10005,9 +10005,9 @@ class QuickSightClient:
 
     def describe_knowledge_base(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_knowledge_base_response.DescribeKnowledgeBaseResponse":
         """<p>Describes a knowledge base.</p>
@@ -10072,9 +10072,9 @@ class QuickSightClient:
 
     def describe_knowledge_base_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_knowledge_base_permissions_response.DescribeKnowledgeBasePermissionsResponse":
         """<p>Describes the resource permissions for a knowledge base.</p>
@@ -10127,10 +10127,10 @@ class QuickSightClient:
 
     def describe_knowledge_base_refresh_schedule(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
         schedule_id: "capo_quicksight.types.schedule_id.ScheduleId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_knowledge_base_refresh_schedule_response.DescribeKnowledgeBaseRefreshScheduleResponse":
         """<p>Describes the refresh schedule for an Amazon Quick Sight knowledge base, including the schedule's frequency, start time, and state.</p>
@@ -10185,9 +10185,9 @@ class QuickSightClient:
 
     def describe_limits_profile(
         self,
+        *,
         profile_id: "capo_quicksight.types.profile_id.ProfileId",
         account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_limits_profile_response.DescribeLimitsProfileResponse":
         """<p>Describes the properties of an existing limits profile.</p>
@@ -10237,9 +10237,9 @@ class QuickSightClient:
 
     def describe_namespace(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_namespace_response.DescribeNamespaceResponse":
         """<p>Describes the current namespace.</p>
@@ -10290,9 +10290,9 @@ class QuickSightClient:
 
     def describe_o_auth_client_application(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         o_auth_client_application_id: "capo_quicksight.types.o_auth_client_application_id.OAuthClientApplicationId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_o_auth_client_application_response.DescribeOAuthClientApplicationResponse":
         """<p>Describes an OAuthClientApplication.</p>
@@ -10354,8 +10354,8 @@ class QuickSightClient:
 
     def describe_q_personalization_configuration(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_q_personalization_configuration_response.DescribeQPersonalizationConfigurationResponse":
         """<p>Describes a personalization configuration.</p>
@@ -10404,8 +10404,8 @@ class QuickSightClient:
 
     def describe_quick_sight_q_search_configuration(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_quick_sight_q_search_configuration_response.DescribeQuickSightQSearchConfigurationResponse":
         """<p>Describes the state of a Quick Sight Q Search configuration.</p>
@@ -10454,10 +10454,10 @@ class QuickSightClient:
 
     def describe_refresh_schedule(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
         schedule_id: "capo_quicksight.types.string.String",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_refresh_schedule_response.DescribeRefreshScheduleResponse":
         """<p>Provides a summary of a refresh schedule.</p>
@@ -10510,8 +10510,8 @@ class QuickSightClient:
 
     def describe_resource_permissions(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_resource_permissions_response.DescribeResourcePermissionsResponse":
         """<p>Describes the service role configuration for your Amazon Quick Sight account.</p> <p>Call this operation in the Amazon Web Services Region where your Amazon Quick Sight account is registered (the home Region).</p>
@@ -10559,10 +10559,10 @@ class QuickSightClient:
 
     def describe_role_custom_permission(
         self,
+        *,
         role: "capo_quicksight.types.role.Role",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_role_custom_permission_response.DescribeRoleCustomPermissionResponse":
         """<p>Describes all custom permissions that are mapped to a role.</p>
@@ -10616,9 +10616,9 @@ class QuickSightClient:
 
     def describe_self_upgrade_configuration(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_self_upgrade_configuration_response.DescribeSelfUpgradeConfigurationResponse":
         """<p>Describes the self-upgrade configuration for a Quick account.</p>
@@ -10671,9 +10671,9 @@ class QuickSightClient:
 
     def describe_space(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         space_id: "capo_quicksight.types.public_space_id.PublicSpaceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_contributors: Optional[
             "capo_quicksight.types.max_contributors.MaxContributors"
@@ -10739,9 +10739,9 @@ class QuickSightClient:
 
     def describe_space_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         space_id: "capo_quicksight.types.public_space_id.PublicSpaceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_space_permissions_response.DescribeSpacePermissionsResponse":
         """<p>Describes the permissions for an Amazon QuickSight space.</p>
@@ -10791,9 +10791,9 @@ class QuickSightClient:
 
     def describe_template(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         version_number: Optional[
             "capo_quicksight.types.version_number.VersionNumber"
@@ -10866,10 +10866,10 @@ class QuickSightClient:
 
     def describe_template_alias(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         alias_name: "capo_quicksight.types.alias_name.AliasName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_template_alias_response.DescribeTemplateAliasResponse":
         """<p>Describes the template alias for a template.</p>
@@ -10920,9 +10920,9 @@ class QuickSightClient:
 
     def describe_template_definition(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         version_number: Optional[
             "capo_quicksight.types.version_number.VersionNumber"
@@ -10997,9 +10997,9 @@ class QuickSightClient:
 
     def describe_template_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_template_permissions_response.DescribeTemplatePermissionsResponse":
         """<p>Describes read and write permissions on a template.</p>
@@ -11050,9 +11050,9 @@ class QuickSightClient:
 
     def describe_theme(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_and_account_id.AwsAndAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         version_number: Optional[
             "capo_quicksight.types.version_number.VersionNumber"
@@ -11114,10 +11114,10 @@ class QuickSightClient:
 
     def describe_theme_alias(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         alias_name: "capo_quicksight.types.alias_name.AliasName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> (
         "capo_quicksight.types.describe_theme_alias_response.DescribeThemeAliasResponse"
@@ -11172,9 +11172,9 @@ class QuickSightClient:
 
     def describe_theme_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_theme_permissions_response.DescribeThemePermissionsResponse":
         """<p>Describes the read and write permissions for a theme.</p>
@@ -11225,9 +11225,9 @@ class QuickSightClient:
 
     def describe_topic(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_topic_response.DescribeTopicResponse":
         """<p>Describes a topic.</p>
@@ -11287,9 +11287,9 @@ class QuickSightClient:
 
     def describe_topic_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_topic_permissions_response.DescribeTopicPermissionsResponse":
         """<p>Describes the permissions of a topic.</p>
@@ -11339,9 +11339,9 @@ class QuickSightClient:
 
     def describe_topic_permissions_v2(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_topic_permissions_v2_response.DescribeTopicPermissionsV2Response":
         """<p>Describes the permissions of a topic.</p>
@@ -11391,10 +11391,10 @@ class QuickSightClient:
 
     def describe_topic_refresh(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
         refresh_id: "capo_quicksight.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_topic_refresh_response.DescribeTopicRefreshResponse":
         """<p>Describes the status of a topic refresh.</p>
@@ -11446,10 +11446,10 @@ class QuickSightClient:
 
     def describe_topic_refresh_schedule(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
         dataset_id: "capo_quicksight.types.string.String",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_topic_refresh_schedule_response.DescribeTopicRefreshScheduleResponse":
         """<p>Deletes a topic refresh schedule.</p>
@@ -11504,9 +11504,9 @@ class QuickSightClient:
 
     def describe_topic_v2(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_topic_v2_response.DescribeTopicV2Response":
         """<p>Describes a Q topic.</p>
@@ -11566,10 +11566,10 @@ class QuickSightClient:
 
     def describe_user(
         self,
+        *,
         user_name: "capo_quicksight.types.user_name.UserName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_user_response.DescribeUserResponse":
         """<p>Returns information about a user, given the user name. </p>
@@ -11623,9 +11623,9 @@ class QuickSightClient:
 
     def describe_vpc_connection(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         vpc_connection_id: "capo_quicksight.types.vpc_connection_resource_id_unrestricted.VPCConnectionResourceIdUnrestricted",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.describe_vpc_connection_response.DescribeVPCConnectionResponse":
         """<p>Describes a VPC connection.</p>
@@ -11676,11 +11676,11 @@ class QuickSightClient:
 
     def generate_embed_url_for_anonymous_user(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
         authorized_resource_arns: "capo_quicksight.types.arn_list.ArnList",
         experience_configuration: "capo_quicksight.types.anonymous_user_embedding_experience_configuration.AnonymousUserEmbeddingExperienceConfiguration",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         session_lifetime_in_minutes: Optional[
             "capo_quicksight.types.session_lifetime_in_minutes.SessionLifetimeInMinutes"
@@ -11778,10 +11778,10 @@ class QuickSightClient:
 
     def generate_embed_url_for_registered_user(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         user_arn: "capo_quicksight.types.arn.Arn",
         experience_configuration: "capo_quicksight.types.registered_user_embedding_experience_configuration.RegisteredUserEmbeddingExperienceConfiguration",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         session_lifetime_in_minutes: Optional[
             "capo_quicksight.types.session_lifetime_in_minutes.SessionLifetimeInMinutes"
@@ -11861,9 +11861,9 @@ class QuickSightClient:
 
     def generate_embed_url_for_registered_user_with_identity(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         experience_configuration: "capo_quicksight.types.registered_user_embedding_experience_configuration.RegisteredUserEmbeddingExperienceConfiguration",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         session_lifetime_in_minutes: Optional[
             "capo_quicksight.types.session_lifetime_in_minutes.SessionLifetimeInMinutes"
@@ -11941,10 +11941,10 @@ class QuickSightClient:
 
     def get_dashboard_embed_url(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         identity_type: "capo_quicksight.types.embedding_identity_type.EmbeddingIdentityType",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         session_lifetime_in_minutes: Optional[
             "capo_quicksight.types.session_lifetime_in_minutes.SessionLifetimeInMinutes"
@@ -12049,9 +12049,9 @@ class QuickSightClient:
 
     def get_flow_metadata(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.account_id.AccountId",
         flow_id: "capo_quicksight.types.flow_id.FlowId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.get_flow_metadata_output.GetFlowMetadataOutput":
         """<p>Retrieves the metadata of a flow, not including its definition specifying the steps.</p>
@@ -12100,9 +12100,9 @@ class QuickSightClient:
 
     def get_flow_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.account_id.AccountId",
         flow_id: "capo_quicksight.types.flow_id.FlowId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.get_flow_permissions_output.GetFlowPermissionsOutput":
         """<p>Get permissions for a flow.</p>
@@ -12151,9 +12151,9 @@ class QuickSightClient:
 
     def get_identity_context(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         user_identifier: "capo_quicksight.types.user_identifier.UserIdentifier",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
         session_expires_at: Optional[datetime.datetime] = None,
@@ -12228,10 +12228,10 @@ class QuickSightClient:
 
     def get_policy_assignment(
         self,
+        *,
         account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         policy_type: "capo_quicksight.types.policy_type.PolicyType",
         principal_arn: "capo_quicksight.types.principal_arn.PrincipalArn",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.get_policy_assignment_response.GetPolicyAssignmentResponse":
         """<p>Describes the policy of the specified type that an Amazon Quick Sight principal has. If the principal has no policy of that type, the response contains no policy details.</p>
@@ -12283,8 +12283,8 @@ class QuickSightClient:
 
     def get_session_embed_url(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         entry_point: Optional["capo_quicksight.types.entry_point.EntryPoint"] = None,
         session_lifetime_in_minutes: Optional[
@@ -12362,8 +12362,8 @@ class QuickSightClient:
 
     def list_access_control_applications(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
         max_results: Optional[
@@ -12425,8 +12425,8 @@ class QuickSightClient:
 
     def iter_list_access_control_applications(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
         max_results: Optional[
@@ -12437,8 +12437,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_access_control_applications(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 namespace=namespace,
                 max_results=max_results,
                 next_token=_token,
@@ -12453,8 +12453,8 @@ class QuickSightClient:
 
     def list_action_connectors(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
         next_token: Optional[str] = None,
@@ -12522,8 +12522,8 @@ class QuickSightClient:
 
     def iter_list_action_connectors(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
         next_token: Optional[str] = None,
@@ -12531,8 +12531,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_action_connectors(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -12546,8 +12546,8 @@ class QuickSightClient:
 
     def list_agents(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional[
             "capo_quicksight.types.list_agents_request_max_results_integer.ListAgentsRequestMaxResultsInteger"
@@ -12607,8 +12607,8 @@ class QuickSightClient:
 
     def list_analyses(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -12663,8 +12663,8 @@ class QuickSightClient:
 
     def iter_list_analyses(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -12672,8 +12672,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_analyses(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -12766,8 +12766,8 @@ class QuickSightClient:
 
     def list_apps(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
@@ -12822,8 +12822,8 @@ class QuickSightClient:
 
     def iter_list_apps(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
@@ -12831,8 +12831,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_apps(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -12846,8 +12846,8 @@ class QuickSightClient:
 
     def list_asset_bundle_export_jobs(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -12903,8 +12903,8 @@ class QuickSightClient:
 
     def iter_list_asset_bundle_export_jobs(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -12912,8 +12912,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_asset_bundle_export_jobs(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -12927,8 +12927,8 @@ class QuickSightClient:
 
     def list_asset_bundle_import_jobs(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -12984,8 +12984,8 @@ class QuickSightClient:
 
     def iter_list_asset_bundle_import_jobs(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -12993,8 +12993,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_asset_bundle_import_jobs(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13008,8 +13008,8 @@ class QuickSightClient:
 
     def list_brands(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
@@ -13064,8 +13064,8 @@ class QuickSightClient:
 
     def iter_list_brands(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
@@ -13073,8 +13073,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_brands(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -13088,8 +13088,8 @@ class QuickSightClient:
 
     def list_custom_permissions(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
@@ -13147,8 +13147,8 @@ class QuickSightClient:
 
     def iter_list_custom_permissions(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
@@ -13156,8 +13156,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_custom_permissions(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -13171,8 +13171,8 @@ class QuickSightClient:
 
     def list_dashboards(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13227,8 +13227,8 @@ class QuickSightClient:
 
     def iter_list_dashboards(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13236,8 +13236,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_dashboards(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13251,9 +13251,9 @@ class QuickSightClient:
 
     def list_dashboard_versions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13312,9 +13312,9 @@ class QuickSightClient:
 
     def iter_list_dashboard_versions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13322,9 +13322,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_dashboard_versions(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 dashboard_id=dashboard_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13338,8 +13338,8 @@ class QuickSightClient:
 
     def list_data_sets(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13395,8 +13395,8 @@ class QuickSightClient:
 
     def iter_list_data_sets(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13404,8 +13404,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_data_sets(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13419,8 +13419,8 @@ class QuickSightClient:
 
     def list_data_sources(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13476,8 +13476,8 @@ class QuickSightClient:
 
     def iter_list_data_sources(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13485,8 +13485,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_data_sources(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13500,8 +13500,8 @@ class QuickSightClient:
 
     def list_dlp_settings(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional[
             "capo_quicksight.types.pagination_token.PaginationToken"
@@ -13558,8 +13558,8 @@ class QuickSightClient:
 
     def iter_list_dlp_settings(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional[
             "capo_quicksight.types.pagination_token.PaginationToken"
@@ -13569,8 +13569,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_dlp_settings(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13584,8 +13584,8 @@ class QuickSightClient:
 
     def list_flows(
         self,
-        aws_account_id: "capo_quicksight.types.account_id.AccountId",
         *,
+        aws_account_id: "capo_quicksight.types.account_id.AccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -13642,8 +13642,8 @@ class QuickSightClient:
 
     def iter_list_flows(
         self,
-        aws_account_id: "capo_quicksight.types.account_id.AccountId",
         *,
+        aws_account_id: "capo_quicksight.types.account_id.AccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -13653,8 +13653,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_flows(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13668,9 +13668,9 @@ class QuickSightClient:
 
     def list_folder_members(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13730,9 +13730,9 @@ class QuickSightClient:
 
     def iter_list_folder_members(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13740,9 +13740,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_folder_members(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 folder_id=folder_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13756,8 +13756,8 @@ class QuickSightClient:
 
     def list_folders(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13815,8 +13815,8 @@ class QuickSightClient:
 
     def iter_list_folders(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13824,8 +13824,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_folders(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13839,9 +13839,9 @@ class QuickSightClient:
 
     def list_folders_for_resource(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         resource_arn: "capo_quicksight.types.arn.Arn",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13901,9 +13901,9 @@ class QuickSightClient:
 
     def iter_list_folders_for_resource(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         resource_arn: "capo_quicksight.types.arn.Arn",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13911,9 +13911,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_folders_for_resource(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 resource_arn=resource_arn,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13927,10 +13927,10 @@ class QuickSightClient:
 
     def list_group_memberships(
         self,
+        *,
         group_name: "capo_quicksight.types.group_name.GroupName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -13993,10 +13993,10 @@ class QuickSightClient:
 
     def iter_list_group_memberships(
         self,
+        *,
         group_name: "capo_quicksight.types.group_name.GroupName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -14004,12 +14004,12 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_group_memberships(
-                group_name=group_name,
-                aws_account_id=aws_account_id,
-                namespace=namespace,
                 config_overrides=config_overrides,
+                group_name=group_name,
                 next_token=_token,
                 max_results=max_results,
+                aws_account_id=aws_account_id,
+                namespace=namespace,
             )
             _page = _resolve_path(_response, ("group_member_list",))
             for _item in _page or []:
@@ -14021,9 +14021,9 @@ class QuickSightClient:
 
     def list_groups(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -14084,9 +14084,9 @@ class QuickSightClient:
 
     def iter_list_groups(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -14094,11 +14094,11 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_groups(
-                aws_account_id=aws_account_id,
-                namespace=namespace,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
+                namespace=namespace,
             )
             _page = _resolve_path(_response, ("group_list",))
             for _item in _page or []:
@@ -14110,9 +14110,9 @@ class QuickSightClient:
 
     def list_iam_policy_assignments(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         assignment_status: Optional[
             "capo_quicksight.types.assignment_status.AssignmentStatus"
@@ -14177,9 +14177,9 @@ class QuickSightClient:
 
     def iter_list_iam_policy_assignments(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         assignment_status: Optional[
             "capo_quicksight.types.assignment_status.AssignmentStatus"
@@ -14190,10 +14190,10 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_iam_policy_assignments(
-                aws_account_id=aws_account_id,
-                namespace=namespace,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 assignment_status=assignment_status,
+                namespace=namespace,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -14207,10 +14207,10 @@ class QuickSightClient:
 
     def list_iam_policy_assignments_for_user(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         user_name: "capo_quicksight.types.user_name.UserName",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -14272,10 +14272,10 @@ class QuickSightClient:
 
     def iter_list_iam_policy_assignments_for_user(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         user_name: "capo_quicksight.types.user_name.UserName",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -14283,12 +14283,12 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_iam_policy_assignments_for_user(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 user_name=user_name,
-                namespace=namespace,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                namespace=namespace,
             )
             _page = _resolve_path(_response, ("active_assignments",))
             for _item in _page or []:
@@ -14300,8 +14300,8 @@ class QuickSightClient:
 
     def list_identity_propagation_configs(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional[
             "capo_quicksight.types.list_identity_propagation_max_results.ListIdentityPropagationMaxResults"
@@ -14359,9 +14359,9 @@ class QuickSightClient:
 
     def list_inbound_connector_application_associations(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional[
             "capo_quicksight.types.list_inbound_connector_application_associations_request_max_results_integer.ListInboundConnectorApplicationAssociationsRequestMaxResultsInteger"
@@ -14422,9 +14422,9 @@ class QuickSightClient:
 
     def iter_list_inbound_connector_application_associations(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional[
             "capo_quicksight.types.list_inbound_connector_application_associations_request_max_results_integer.ListInboundConnectorApplicationAssociationsRequestMaxResultsInteger"
@@ -14434,9 +14434,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_inbound_connector_application_associations(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 inbound_connector_id=inbound_connector_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -14450,8 +14450,8 @@ class QuickSightClient:
 
     def list_inbound_connectors(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional[
             "capo_quicksight.types.list_inbound_connectors_request_max_results_integer.ListInboundConnectorsRequestMaxResultsInteger"
@@ -14515,8 +14515,8 @@ class QuickSightClient:
 
     def iter_list_inbound_connectors(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional[
             "capo_quicksight.types.list_inbound_connectors_request_max_results_integer.ListInboundConnectorsRequestMaxResultsInteger"
@@ -14529,8 +14529,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_inbound_connectors(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 max_results=max_results,
                 next_token=_token,
                 type=type,
@@ -14545,9 +14545,9 @@ class QuickSightClient:
 
     def list_ingestions(
         self,
+        *,
         data_set_id: "capo_quicksight.types.string.String",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional[
@@ -14609,9 +14609,9 @@ class QuickSightClient:
 
     def iter_list_ingestions(
         self,
+        *,
         data_set_id: "capo_quicksight.types.string.String",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional[
@@ -14621,10 +14621,10 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_ingestions(
-                data_set_id=data_set_id,
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                data_set_id=data_set_id,
                 next_token=_token,
+                aws_account_id=aws_account_id,
                 max_results=max_results,
             )
             _page = _resolve_path(_response, ("ingestions",))
@@ -14637,9 +14637,9 @@ class QuickSightClient:
 
     def list_knowledge_base_refresh_schedules(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -14700,9 +14700,9 @@ class QuickSightClient:
 
     def iter_list_knowledge_base_refresh_schedules(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -14710,9 +14710,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_knowledge_base_refresh_schedules(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 knowledge_base_id=knowledge_base_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -14726,8 +14726,8 @@ class QuickSightClient:
 
     def list_knowledge_bases(
         self,
-        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
@@ -14796,8 +14796,8 @@ class QuickSightClient:
 
     def iter_list_knowledge_bases(
         self,
-        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
@@ -14805,8 +14805,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_knowledge_bases(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -14820,8 +14820,8 @@ class QuickSightClient:
 
     def list_limits_profiles(
         self,
-        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         resource_type: Optional[
             "capo_quicksight.types.resource_type.ResourceType"
@@ -14886,8 +14886,8 @@ class QuickSightClient:
 
     def iter_list_limits_profiles(
         self,
-        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         resource_type: Optional[
             "capo_quicksight.types.resource_type.ResourceType"
@@ -14900,8 +14900,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_limits_profiles(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 resource_type=resource_type,
                 max_results=max_results,
                 next_token=_token,
@@ -14916,8 +14916,8 @@ class QuickSightClient:
 
     def list_namespaces(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -14976,8 +14976,8 @@ class QuickSightClient:
 
     def iter_list_namespaces(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -14985,8 +14985,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_namespaces(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -15000,8 +15000,8 @@ class QuickSightClient:
 
     def list_o_auth_client_applications(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15058,8 +15058,8 @@ class QuickSightClient:
 
     def iter_list_o_auth_client_applications(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15067,8 +15067,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_o_auth_client_applications(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -15082,9 +15082,9 @@ class QuickSightClient:
 
     def list_principals_for_policy(
         self,
+        *,
         account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         policy_arn: "capo_quicksight.types.policy_arn.PolicyArn",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         principal_type: Optional[
             "capo_quicksight.types.principal_type.PrincipalType"
@@ -15152,9 +15152,9 @@ class QuickSightClient:
 
     def iter_list_principals_for_policy(
         self,
+        *,
         account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         policy_arn: "capo_quicksight.types.policy_arn.PolicyArn",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         principal_type: Optional[
             "capo_quicksight.types.principal_type.PrincipalType"
@@ -15169,9 +15169,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_principals_for_policy(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 policy_arn=policy_arn,
-                config_overrides=config_overrides,
                 principal_type=principal_type,
                 max_results=max_results,
                 next_token=_token,
@@ -15186,9 +15186,9 @@ class QuickSightClient:
 
     def list_refresh_schedules(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.list_refresh_schedules_response.ListRefreshSchedulesResponse":
         """<p>Lists the refresh schedules of a dataset. Each dataset can have up to 5 schedules. </p>
@@ -15239,10 +15239,10 @@ class QuickSightClient:
 
     def list_role_memberships(
         self,
+        *,
         role: "capo_quicksight.types.role.Role",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15306,10 +15306,10 @@ class QuickSightClient:
 
     def iter_list_role_memberships(
         self,
+        *,
         role: "capo_quicksight.types.role.Role",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15317,12 +15317,12 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_role_memberships(
-                role=role,
-                aws_account_id=aws_account_id,
-                namespace=namespace,
                 config_overrides=config_overrides,
+                role=role,
                 next_token=_token,
                 max_results=max_results,
+                aws_account_id=aws_account_id,
+                namespace=namespace,
             )
             _page = _resolve_path(_response, ("members_list",))
             for _item in _page or []:
@@ -15334,9 +15334,9 @@ class QuickSightClient:
 
     def list_self_upgrades(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15398,9 +15398,9 @@ class QuickSightClient:
 
     def list_space_resources(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         space_id: "capo_quicksight.types.public_space_id.PublicSpaceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> (
         "capo_quicksight.types.list_space_resources_response.ListSpaceResourcesResponse"
@@ -15452,8 +15452,8 @@ class QuickSightClient:
 
     def list_spaces(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -15519,8 +15519,8 @@ class QuickSightClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_quicksight.types.arn.Arn",
         *,
+        resource_arn: "capo_quicksight.types.arn.Arn",
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags assigned to a resource.</p>
@@ -15568,9 +15568,9 @@ class QuickSightClient:
 
     def list_template_aliases(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15628,9 +15628,9 @@ class QuickSightClient:
 
     def iter_list_template_aliases(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15638,9 +15638,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_template_aliases(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 template_id=template_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -15654,8 +15654,8 @@ class QuickSightClient:
 
     def list_templates(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15712,8 +15712,8 @@ class QuickSightClient:
 
     def iter_list_templates(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15721,8 +15721,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_templates(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -15736,9 +15736,9 @@ class QuickSightClient:
 
     def list_template_versions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15797,9 +15797,9 @@ class QuickSightClient:
 
     def iter_list_template_versions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15807,9 +15807,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_template_versions(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 template_id=template_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -15823,9 +15823,9 @@ class QuickSightClient:
 
     def list_theme_aliases(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15885,8 +15885,8 @@ class QuickSightClient:
 
     def list_themes(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15948,8 +15948,8 @@ class QuickSightClient:
 
     def iter_list_themes(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -15958,8 +15958,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_themes(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
                 type=type,
@@ -15974,9 +15974,9 @@ class QuickSightClient:
 
     def list_theme_versions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -16036,9 +16036,9 @@ class QuickSightClient:
 
     def iter_list_theme_versions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -16046,9 +16046,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_theme_versions(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 theme_id=theme_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -16062,9 +16062,9 @@ class QuickSightClient:
 
     def list_topic_refresh_schedules(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.list_topic_refresh_schedules_response.ListTopicRefreshSchedulesResponse":
         """<p>Lists all of the refresh schedules for a topic.</p>
@@ -16117,9 +16117,9 @@ class QuickSightClient:
 
     def list_topic_reviewed_answers(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.list_topic_reviewed_answers_response.ListTopicReviewedAnswersResponse":
         """<p>Lists all reviewed answers for a Q Topic.</p>
@@ -16179,8 +16179,8 @@ class QuickSightClient:
 
     def list_topics(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -16236,8 +16236,8 @@ class QuickSightClient:
 
     def iter_list_topics(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -16245,8 +16245,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_topics(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -16258,8 +16258,8 @@ class QuickSightClient:
 
     def list_topics_v2(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -16315,8 +16315,8 @@ class QuickSightClient:
 
     def iter_list_topics_v2(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -16324,8 +16324,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_topics_v2(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -16339,10 +16339,10 @@ class QuickSightClient:
 
     def list_user_groups(
         self,
+        *,
         user_name: "capo_quicksight.types.user_name.UserName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -16404,10 +16404,10 @@ class QuickSightClient:
 
     def iter_list_user_groups(
         self,
+        *,
         user_name: "capo_quicksight.types.user_name.UserName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -16415,10 +16415,10 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_user_groups(
+                config_overrides=config_overrides,
                 user_name=user_name,
                 aws_account_id=aws_account_id,
                 namespace=namespace,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -16432,9 +16432,9 @@ class QuickSightClient:
 
     def list_users(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -16495,9 +16495,9 @@ class QuickSightClient:
 
     def iter_list_users(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -16505,11 +16505,11 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_users(
-                aws_account_id=aws_account_id,
-                namespace=namespace,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
+                namespace=namespace,
             )
             _page = _resolve_path(_response, ("user_list",))
             for _item in _page or []:
@@ -16521,8 +16521,8 @@ class QuickSightClient:
 
     def list_users_index_capacity(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
         filters: Optional[
@@ -16603,8 +16603,8 @@ class QuickSightClient:
 
     def list_vpc_connections(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -16663,8 +16663,8 @@ class QuickSightClient:
 
     def iter_list_vpc_connections(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -16672,8 +16672,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.list_vpc_connections(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -16685,9 +16685,9 @@ class QuickSightClient:
 
     def predict_qa_results(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         query_text: "capo_quicksight.types.qa_query_text.QAQueryText",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         include_quick_sight_q_index: Optional[
             "capo_quicksight.types.include_quick_sight_q_index.IncludeQuickSightQIndex"
@@ -16777,10 +16777,10 @@ class QuickSightClient:
 
     def put_data_set_refresh_properties(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
         data_set_refresh_properties: "capo_quicksight.types.data_set_refresh_properties.DataSetRefreshProperties",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.put_data_set_refresh_properties_response.PutDataSetRefreshPropertiesResponse":
         """<p>Creates or updates the dataset refresh properties for the dataset.</p>
@@ -16835,10 +16835,10 @@ class QuickSightClient:
 
     def put_policy_assignment(
         self,
+        *,
         account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         policy_arn: "capo_quicksight.types.policy_arn.PolicyArn",
         principal_arn: "capo_quicksight.types.principal_arn.PrincipalArn",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         existing_policy_arn: Optional[
             "capo_quicksight.types.policy_arn.PolicyArn"
@@ -16901,12 +16901,12 @@ class QuickSightClient:
 
     def register_user(
         self,
+        *,
         identity_type: "capo_quicksight.types.identity_type.IdentityType",
         email: "capo_quicksight.types.string.String",
         user_role: "capo_quicksight.types.user_role.UserRole",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         iam_arn: Optional["capo_quicksight.types.string.String"] = None,
         session_name: Optional[
@@ -17008,9 +17008,9 @@ class QuickSightClient:
 
     def restore_analysis(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         analysis_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         restore_to_folders: Optional["capo_quicksight.types.boolean.Boolean"] = None,
     ) -> "capo_quicksight.types.restore_analysis_response.RestoreAnalysisResponse":
@@ -17067,9 +17067,9 @@ class QuickSightClient:
 
     def search_action_connectors(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.action_connector_search_filter_list.ActionConnectorSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional[
             "capo_quicksight.types.search_action_connectors_request_max_results_integer.SearchActionConnectorsRequestMaxResultsInteger"
@@ -17138,9 +17138,9 @@ class QuickSightClient:
 
     def iter_search_action_connectors(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.action_connector_search_filter_list.ActionConnectorSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional[
             "capo_quicksight.types.search_action_connectors_request_max_results_integer.SearchActionConnectorsRequestMaxResultsInteger"
@@ -17150,11 +17150,11 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.search_action_connectors(
-                aws_account_id=aws_account_id,
-                filters=filters,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 max_results=max_results,
                 next_token=_token,
+                filters=filters,
             )
             _page = _resolve_path(_response, ("action_connector_summaries",))
             for _item in _page or []:
@@ -17166,9 +17166,9 @@ class QuickSightClient:
 
     def search_agents(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.agent_search_filter_list.AgentSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional[
             "capo_quicksight.types.agents_max_results.AgentsMaxResults"
@@ -17229,9 +17229,9 @@ class QuickSightClient:
 
     def search_analyses(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.analysis_search_filter_list.AnalysisSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -17290,9 +17290,9 @@ class QuickSightClient:
 
     def iter_search_analyses(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.analysis_search_filter_list.AnalysisSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -17300,9 +17300,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.search_analyses(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 filters=filters,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -17316,9 +17316,9 @@ class QuickSightClient:
 
     def search_apps(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.search_apps_filter_list.SearchAppsFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
@@ -17375,9 +17375,9 @@ class QuickSightClient:
 
     def iter_search_apps(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.search_apps_filter_list.SearchAppsFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
@@ -17385,9 +17385,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.search_apps(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 filters=filters,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -17401,9 +17401,9 @@ class QuickSightClient:
 
     def search_dashboards(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.dashboard_search_filter_list.DashboardSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -17462,9 +17462,9 @@ class QuickSightClient:
 
     def iter_search_dashboards(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.dashboard_search_filter_list.DashboardSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -17472,9 +17472,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.search_dashboards(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 filters=filters,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -17488,9 +17488,9 @@ class QuickSightClient:
 
     def search_data_sets(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.data_set_search_filter_list.DataSetSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -17549,9 +17549,9 @@ class QuickSightClient:
 
     def iter_search_data_sets(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.data_set_search_filter_list.DataSetSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -17559,9 +17559,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.search_data_sets(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 filters=filters,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -17575,9 +17575,9 @@ class QuickSightClient:
 
     def search_data_sources(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.data_source_search_filter_list.DataSourceSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -17636,9 +17636,9 @@ class QuickSightClient:
 
     def iter_search_data_sources(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.data_source_search_filter_list.DataSourceSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -17646,9 +17646,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.search_data_sources(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 filters=filters,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -17662,9 +17662,9 @@ class QuickSightClient:
 
     def search_flows(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.account_id.AccountId",
         filters: "capo_quicksight.types.search_flows_filter_list.SearchFlowsFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -17723,9 +17723,9 @@ class QuickSightClient:
 
     def iter_search_flows(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.account_id.AccountId",
         filters: "capo_quicksight.types.search_flows_filter_list.SearchFlowsFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -17735,9 +17735,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.search_flows(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 filters=filters,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -17751,9 +17751,9 @@ class QuickSightClient:
 
     def search_folders(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.folder_search_filter_list.FolderSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -17814,9 +17814,9 @@ class QuickSightClient:
 
     def iter_search_folders(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.folder_search_filter_list.FolderSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -17824,9 +17824,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.search_folders(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 filters=filters,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -17840,10 +17840,10 @@ class QuickSightClient:
 
     def search_groups(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
         filters: "capo_quicksight.types.group_search_filter_list.GroupSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -17906,10 +17906,10 @@ class QuickSightClient:
 
     def iter_search_groups(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
         filters: "capo_quicksight.types.group_search_filter_list.GroupSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -17917,12 +17917,12 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.search_groups(
-                aws_account_id=aws_account_id,
-                namespace=namespace,
-                filters=filters,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
+                namespace=namespace,
+                filters=filters,
             )
             _page = _resolve_path(_response, ("group_list",))
             for _item in _page or []:
@@ -17934,8 +17934,8 @@ class QuickSightClient:
 
     def search_knowledge_bases(
         self,
-        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -18017,8 +18017,8 @@ class QuickSightClient:
 
     def iter_search_knowledge_bases(
         self,
-        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -18032,8 +18032,8 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.search_knowledge_bases(
-                aws_account_id=aws_account_id,
                 config_overrides=config_overrides,
+                aws_account_id=aws_account_id,
                 next_token=_token,
                 max_results=max_results,
                 filters=filters,
@@ -18049,9 +18049,9 @@ class QuickSightClient:
 
     def search_spaces(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.space_quicksight_search_filters.SpaceQuicksightSearchFilters",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -18119,9 +18119,9 @@ class QuickSightClient:
 
     def search_topics(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.topic_search_filter_list.TopicSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -18189,9 +18189,9 @@ class QuickSightClient:
 
     def iter_search_topics(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.topic_search_filter_list.TopicSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -18199,9 +18199,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.search_topics(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 filters=filters,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -18215,9 +18215,9 @@ class QuickSightClient:
 
     def search_topics_v2(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.topic_search_filter_list.TopicSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -18286,9 +18286,9 @@ class QuickSightClient:
 
     def iter_search_topics_v2(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         filters: "capo_quicksight.types.topic_search_filter_list.TopicSearchFilterList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         next_token: Optional["capo_quicksight.types.string.String"] = None,
         max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
@@ -18296,9 +18296,9 @@ class QuickSightClient:
         _token = next_token
         while True:
             _response = self.search_topics_v2(
+                config_overrides=config_overrides,
                 aws_account_id=aws_account_id,
                 filters=filters,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -18312,11 +18312,11 @@ class QuickSightClient:
 
     def start_asset_bundle_export_job(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         asset_bundle_export_job_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         resource_arns: "capo_quicksight.types.asset_bundle_resource_arns.AssetBundleResourceArns",
         export_format: "capo_quicksight.types.asset_bundle_export_format.AssetBundleExportFormat",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         include_all_dependencies: Optional[
             "capo_quicksight.types.boolean.Boolean"
@@ -18412,10 +18412,10 @@ class QuickSightClient:
 
     def start_asset_bundle_import_job(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         asset_bundle_import_job_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         asset_bundle_import_source: "capo_quicksight.types.asset_bundle_import_source.AssetBundleImportSource",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         override_parameters: Optional[
             "capo_quicksight.types.asset_bundle_import_job_override_parameters.AssetBundleImportJobOverrideParameters"
@@ -18509,10 +18509,10 @@ class QuickSightClient:
 
     def start_automation_job(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         automation_group_id: "capo_quicksight.types.automate_id.AutomateId",
         automation_id: "capo_quicksight.types.automate_id.AutomateId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         input_payload: Optional[
             "capo_quicksight.types.sensitive_io_payload.SensitiveIOPayload"
@@ -18583,11 +18583,11 @@ class QuickSightClient:
 
     def start_dashboard_snapshot_job(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         snapshot_job_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         snapshot_configuration: "capo_quicksight.types.snapshot_configuration.SnapshotConfiguration",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         user_configuration: Optional[
             "capo_quicksight.types.snapshot_user_configuration.SnapshotUserConfiguration"
@@ -18661,10 +18661,10 @@ class QuickSightClient:
 
     def start_dashboard_snapshot_job_schedule(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         schedule_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.start_dashboard_snapshot_job_schedule_response.StartDashboardSnapshotJobScheduleResponse":
         """<p>Starts an asynchronous job that runs an existing dashboard schedule and sends the dashboard snapshot through email. </p> <p>Only one job can run simultaneously in a given schedule. Repeated requests are skipped with a <code>202</code> HTTP status code.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/sending-reports.html">Scheduling and sending Amazon Quick Sight reports by email</a> and <a href="https://docs.aws.amazon.com/quicksight/latest/user/email-reports-from-dashboard.html">Configuring email report settings for a Amazon Quick Sight dashboard</a> in the <i>Amazon Quick Sight User Guide</i>.</p>
@@ -18718,9 +18718,9 @@ class QuickSightClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_quicksight.types.arn.Arn",
         tags: "capo_quicksight.types.tag_list.TagList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified Amazon Quick Sight resource. </p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only resources with certain tag values. You can use the <code>TagResource</code> operation with a resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a resource. Amazon Quick Sight supports tagging on data set, data source, dashboard, template, topic, and user. </p> <p>Tagging for Amazon Quick Sight works in a similar way to tagging for other Amazon Web Services services, except for the following:</p> <ul> <li> <p>Tags are used to track costs for users in Amazon Quick Sight. You can't tag other resources that Amazon Quick Sight costs are based on, such as storage capacoty (SPICE), session usage, alert consumption, or reporting units.</p> </li> <li> <p>Amazon Quick Sight doesn't currently support the tag editor for Resource Groups.</p> </li> </ul>
@@ -18771,9 +18771,9 @@ class QuickSightClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_quicksight.types.arn.Arn",
         tag_keys: "capo_quicksight.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag or tags from a resource.</p>
@@ -18823,9 +18823,9 @@ class QuickSightClient:
 
     def update_access_control_application(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         application_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         name: Optional["capo_quicksight.types.resource_name.ResourceName"] = None,
         description: Optional[
@@ -18906,10 +18906,10 @@ class QuickSightClient:
 
     def update_access_control_application_secret(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         application_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         client_secret_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         update_regional_secret_manager_arns: Optional[
             "capo_quicksight.types.regional_secret_manager_arn_map.RegionalSecretManagerArnMap"
@@ -18978,9 +18978,9 @@ class QuickSightClient:
 
     def update_account_customization(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         account_customization: "capo_quicksight.types.account_customization.AccountCustomization",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
     ) -> "capo_quicksight.types.update_account_customization_response.UpdateAccountCustomizationResponse":
@@ -19036,9 +19036,9 @@ class QuickSightClient:
 
     def update_account_custom_permission(
         self,
+        *,
         custom_permissions_name: "capo_quicksight.types.custom_permissions_name.CustomPermissionsName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_account_custom_permission_response.UpdateAccountCustomPermissionResponse":
         """<p>Applies a custom permissions profile to an account.</p>
@@ -19088,9 +19088,9 @@ class QuickSightClient:
 
     def update_account_settings(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         default_namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         notification_email: Optional["capo_quicksight.types.string.String"] = None,
         termination_protection_enabled: Optional[
@@ -19151,11 +19151,11 @@ class QuickSightClient:
 
     def update_action_connector(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         action_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         name: "capo_quicksight.types.action_connector_name.ActionConnectorName",
         authentication_config: "capo_quicksight.types.auth_config.AuthConfig",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.action_connector_description.ActionConnectorDescription"
@@ -19232,9 +19232,9 @@ class QuickSightClient:
 
     def update_action_connector_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         action_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.resource_permission_list.ResourcePermissionList"
@@ -19299,10 +19299,10 @@ class QuickSightClient:
 
     def update_agent(
         self,
+        *,
         agent_id: "capo_quicksight.types.agent_id.AgentId",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         name: "capo_quicksight.types.agent_name.AgentName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.agent_description.AgentDescription"
@@ -19417,9 +19417,9 @@ class QuickSightClient:
 
     def update_agent_permissions(
         self,
+        *,
         agent_id: "capo_quicksight.types.agent_id.AgentId",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.update_agent_permissions_request_grant_permissions_list.UpdateAgentPermissionsRequestGrantPermissionsList"
@@ -19485,10 +19485,10 @@ class QuickSightClient:
 
     def update_analysis(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         analysis_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         name: "capo_quicksight.types.analysis_name.AnalysisName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         parameters: Optional["capo_quicksight.types.parameters.Parameters"] = None,
         source_entity: Optional[
@@ -19578,9 +19578,9 @@ class QuickSightClient:
 
     def update_analysis_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         analysis_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.update_resource_permission_list.UpdateResourcePermissionList"
@@ -19644,9 +19644,9 @@ class QuickSightClient:
 
     def update_application_with_token_exchange_grant(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_application_with_token_exchange_grant_response.UpdateApplicationWithTokenExchangeGrantResponse":
         """<p>Updates an Quick application with a token exchange grant. This operation only supports Quick applications that are registered with IAM Identity Center.</p>
@@ -19699,9 +19699,9 @@ class QuickSightClient:
 
     def update_app_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         app_id: "capo_quicksight.types.app_id.AppId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.resource_permission_list.ResourcePermissionList"
@@ -19770,8 +19770,8 @@ class QuickSightClient:
 
     def update_approval_policy(
         self,
-        policy_id: "capo_quicksight.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_quicksight.types.policy_id.PolicyId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         name: Optional["capo_quicksight.types.policy_name.PolicyName"] = None,
         description: Optional[
@@ -19854,9 +19854,9 @@ class QuickSightClient:
 
     def update_brand(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         brand_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         brand_definition: Optional[
             "capo_quicksight.types.brand_definition.BrandDefinition"
@@ -19913,9 +19913,9 @@ class QuickSightClient:
 
     def update_brand_assignment(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         brand_arn: "capo_quicksight.types.arn.Arn",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_brand_assignment_response.UpdateBrandAssignmentResponse":
         """<p>Updates a brand assignment.</p>
@@ -19966,10 +19966,10 @@ class QuickSightClient:
 
     def update_brand_published_version(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         brand_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         version_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_brand_published_version_response.UpdateBrandPublishedVersionResponse":
         """<p>Updates the published version of a brand.</p>
@@ -20022,9 +20022,9 @@ class QuickSightClient:
 
     def update_custom_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         custom_permissions_name: "capo_quicksight.types.custom_permissions_name.CustomPermissionsName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         capabilities: Optional[
             "capo_quicksight.types.capabilities.Capabilities"
@@ -20087,10 +20087,10 @@ class QuickSightClient:
 
     def update_dashboard(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         name: "capo_quicksight.types.dashboard_name.DashboardName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         source_entity: Optional[
             "capo_quicksight.types.dashboard_source_entity.DashboardSourceEntity"
@@ -20192,10 +20192,10 @@ class QuickSightClient:
 
     def update_dashboard_links(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         link_entities: "capo_quicksight.types.link_entity_arn_list.LinkEntityArnList",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_dashboard_links_response.UpdateDashboardLinksResponse":
         """<p>Updates the linked analyses on a dashboard.</p>
@@ -20249,9 +20249,9 @@ class QuickSightClient:
 
     def update_dashboard_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.update_resource_permission_list.UpdateResourcePermissionList"
@@ -20327,10 +20327,10 @@ class QuickSightClient:
 
     def update_dashboard_published_version(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboard_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         version_number: "capo_quicksight.types.version_number.VersionNumber",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_dashboard_published_version_response.UpdateDashboardPublishedVersionResponse":
         """<p>Updates the published version of a dashboard.</p>
@@ -20383,9 +20383,9 @@ class QuickSightClient:
 
     def update_dashboards_qa_configuration(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dashboards_qa_status: "capo_quicksight.types.dashboards_qa_status.DashboardsQAStatus",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_dashboards_qa_configuration_response.UpdateDashboardsQAConfigurationResponse":
         """<p>Updates a Dashboard QA configuration.</p>
@@ -20436,12 +20436,12 @@ class QuickSightClient:
 
     def update_data_set(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
         name: "capo_quicksight.types.resource_name.ResourceName",
         physical_table_map: "capo_quicksight.types.physical_table_map.PhysicalTableMap",
         import_mode: "capo_quicksight.types.data_set_import_mode.DataSetImportMode",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         logical_table_map: Optional[
             "capo_quicksight.types.logical_table_map.LogicalTableMap"
@@ -20586,9 +20586,9 @@ class QuickSightClient:
 
     def update_data_set_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.resource_permission_list.ResourcePermissionList"
@@ -20651,10 +20651,10 @@ class QuickSightClient:
 
     def update_data_source(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_source_id: "capo_quicksight.types.resource_id.ResourceId",
         name: "capo_quicksight.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         data_source_parameters: Optional[
             "capo_quicksight.types.data_source_parameters.DataSourceParameters"
@@ -20742,9 +20742,9 @@ class QuickSightClient:
 
     def update_data_source_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         data_source_id: "capo_quicksight.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.resource_permission_list.ResourcePermissionList"
@@ -20807,9 +20807,9 @@ class QuickSightClient:
 
     def update_default_q_business_application(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         application_id: "capo_quicksight.types.limited_string.LimitedString",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
     ) -> "capo_quicksight.types.update_default_q_business_application_response.UpdateDefaultQBusinessApplicationResponse":
@@ -20864,9 +20864,9 @@ class QuickSightClient:
 
     def update_dlp_setting(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         dlp_setting_id: "capo_quicksight.types.dlp_setting_id.DlpSettingId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         name: Optional["capo_quicksight.types.dlp_setting_name.DlpSettingName"] = None,
         provider_type: Optional[
@@ -20943,9 +20943,9 @@ class QuickSightClient:
 
     def update_flow(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.account_id.AccountId",
         flow_id: "capo_quicksight.types.flow_id.FlowId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         name: Optional["capo_quicksight.types.title_input.TitleInput"] = None,
         description: Optional[
@@ -21027,9 +21027,9 @@ class QuickSightClient:
 
     def update_flow_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.account_id.AccountId",
         flow_id: "capo_quicksight.types.flow_id.FlowId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.update_flow_permissions_input_grant_permissions_list.UpdateFlowPermissionsInputGrantPermissionsList"
@@ -21090,10 +21090,10 @@ class QuickSightClient:
 
     def update_folder(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
         name: "capo_quicksight.types.folder_name.FolderName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_folder_response.UpdateFolderResponse":
         """<p>Updates the name of a folder.</p>
@@ -21148,9 +21148,9 @@ class QuickSightClient:
 
     def update_folder_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         folder_id: "capo_quicksight.types.restrictive_resource_id.RestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.resource_permission_list.ResourcePermissionList"
@@ -21214,10 +21214,10 @@ class QuickSightClient:
 
     def update_group(
         self,
+        *,
         group_name: "capo_quicksight.types.group_name.GroupName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         description: Optional[
             "capo_quicksight.types.group_description.GroupDescription"
@@ -21277,10 +21277,10 @@ class QuickSightClient:
 
     def update_iam_policy_assignment(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         assignment_name: "capo_quicksight.types.iam_policy_assignment_name.IAMPolicyAssignmentName",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         assignment_status: Optional[
             "capo_quicksight.types.assignment_status.AssignmentStatus"
@@ -21348,9 +21348,9 @@ class QuickSightClient:
 
     def update_identity_propagation_config(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         service: "capo_quicksight.types.service_type.ServiceType",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         authorized_targets: Optional[
             "capo_quicksight.types.authorized_targets_list.AuthorizedTargetsList"
@@ -21406,9 +21406,9 @@ class QuickSightClient:
 
     def update_inbound_connector(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         name: Optional["capo_quicksight.types.resource_name.ResourceName"] = None,
         description: Optional[
@@ -21481,9 +21481,9 @@ class QuickSightClient:
 
     def update_inbound_connector_application_associations(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         associate_access_control_applications: Optional[
             "capo_quicksight.types.inbound_connector_association_arn_list.InboundConnectorAssociationArnList"
@@ -21552,8 +21552,8 @@ class QuickSightClient:
 
     def update_ip_restriction(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         ip_restriction_rule_map: Optional[
             "capo_quicksight.types.ip_restriction_rule_map.IpRestrictionRuleMap"
@@ -21628,9 +21628,9 @@ class QuickSightClient:
 
     def update_key_registration(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         key_registration: "capo_quicksight.types.key_registration.KeyRegistration",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_key_registration_response.UpdateKeyRegistrationResponse":
         """<p>Updates a customer managed key in a Quick Sight account.</p>
@@ -21679,9 +21679,9 @@ class QuickSightClient:
 
     def update_knowledge_base(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         name: Optional[
             "capo_quicksight.types.knowledge_base_name.KnowledgeBaseName"
@@ -21781,9 +21781,9 @@ class QuickSightClient:
 
     def update_knowledge_base_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.resource_permission_list.ResourcePermissionList"
@@ -21849,10 +21849,10 @@ class QuickSightClient:
 
     def update_knowledge_base_refresh_schedule(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
         knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
         schedule_id: "capo_quicksight.types.schedule_id.ScheduleId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         schedule_frequency: Optional[
             "capo_quicksight.types.knowledge_base_refresh_frequency.KnowledgeBaseRefreshFrequency"
@@ -21921,9 +21921,9 @@ class QuickSightClient:
 
     def update_limits_profile(
         self,
+        *,
         profile_id: "capo_quicksight.types.profile_id.ProfileId",
         account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         profile_name: Optional["capo_quicksight.types.profile_name.ProfileName"] = None,
         description: Optional[
@@ -21990,10 +21990,10 @@ class QuickSightClient:
 
     def update_o_auth_client_application(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         o_auth_client_application_id: "capo_quicksight.types.o_auth_client_application_id.OAuthClientApplicationId",
         name: "capo_quicksight.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         client_id: Optional[
             "capo_quicksight.types.o_auth_client_id.OAuthClientId"
@@ -22104,8 +22104,8 @@ class QuickSightClient:
 
     def update_public_sharing_settings(
         self,
-        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         *,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[QuickSightClientConfig] = None,
         public_sharing_enabled: Optional[
             "capo_quicksight.types.boolean.Boolean"
@@ -22160,9 +22160,9 @@ class QuickSightClient:
 
     def update_q_personalization_configuration(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         personalization_mode: "capo_quicksight.types.personalization_mode.PersonalizationMode",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_q_personalization_configuration_response.UpdateQPersonalizationConfigurationResponse":
         """<p>Updates a personalization configuration.</p>
@@ -22214,9 +22214,9 @@ class QuickSightClient:
 
     def update_quick_sight_q_search_configuration(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         q_search_status: "capo_quicksight.types.q_search_status.QSearchStatus",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_quick_sight_q_search_configuration_response.UpdateQuickSightQSearchConfigurationResponse":
         """<p>Updates the state of a Quick Sight Q Search configuration.</p>
@@ -22267,10 +22267,10 @@ class QuickSightClient:
 
     def update_refresh_schedule(
         self,
+        *,
         data_set_id: "capo_quicksight.types.resource_id.ResourceId",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         schedule: "capo_quicksight.types.refresh_schedule.RefreshSchedule",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_refresh_schedule_response.UpdateRefreshScheduleResponse":
         """<p>Updates a refresh schedule for a dataset.</p>
@@ -22324,10 +22324,10 @@ class QuickSightClient:
 
     def update_resource_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         role_type: "capo_quicksight.types.service_role_type.ServiceRoleType",
         customer_managed_role_arn: "capo_quicksight.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_resource_permissions_response.UpdateResourcePermissionsResponse":
         """<p>Updates the service role configuration that Amazon Quick Sight uses to access resources in your Amazon Web Services account. To use this operation, you must have the <code>quicksight:UpdateResourcePermissions</code> and <code>iam:PassRole</code> permissions.</p> <p>Call this operation in the Amazon Web Services Region where your Amazon Quick Sight account is registered (the home Region). You can switch from a role managed by Amazon Quick Sight to a customer-managed role, or replace one customer-managed role with another. You can't use this operation to switch back to a role managed by Amazon Quick Sight.</p>
@@ -22379,11 +22379,11 @@ class QuickSightClient:
 
     def update_role_custom_permission(
         self,
+        *,
         custom_permissions_name: "capo_quicksight.types.role_name.RoleName",
         role: "capo_quicksight.types.role.Role",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_role_custom_permission_response.UpdateRoleCustomPermissionResponse":
         """<p>Updates the custom permissions that are associated with a role.</p>
@@ -22439,11 +22439,11 @@ class QuickSightClient:
 
     def update_self_upgrade(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
         upgrade_request_id: "capo_quicksight.types.string.String",
         action: "capo_quicksight.types.self_upgrade_admin_action.SelfUpgradeAdminAction",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_self_upgrade_response.UpdateSelfUpgradeResponse":
         """<p>Updates a self-upgrade request for a Quick user by approving, denying, or verifying the request.</p>
@@ -22501,10 +22501,10 @@ class QuickSightClient:
 
     def update_self_upgrade_configuration(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
         self_upgrade_status: "capo_quicksight.types.self_upgrade_status.SelfUpgradeStatus",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_self_upgrade_configuration_response.UpdateSelfUpgradeConfigurationResponse":
         """<p>Updates the self-upgrade configuration for a Quick account.</p>
@@ -22559,9 +22559,9 @@ class QuickSightClient:
 
     def update_space(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         space_id: "capo_quicksight.types.public_space_id.PublicSpaceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         name: Optional["capo_quicksight.types.space_name.SpaceName"] = None,
         description: Optional[
@@ -22630,9 +22630,9 @@ class QuickSightClient:
 
     def update_space_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         space_id: "capo_quicksight.types.public_space_id.PublicSpaceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.resource_permission_list.ResourcePermissionList"
@@ -22697,9 +22697,9 @@ class QuickSightClient:
 
     def update_space_resources(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         space_id: "capo_quicksight.types.public_space_id.PublicSpaceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         add_resources: Optional[
             "capo_quicksight.types.space_resource_operations.SpaceResourceOperations"
@@ -22764,9 +22764,9 @@ class QuickSightClient:
 
     def update_spice_capacity_configuration(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         purchase_mode: "capo_quicksight.types.purchase_mode.PurchaseMode",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_spice_capacity_configuration_response.UpdateSPICECapacityConfigurationResponse":
         """<p>Updates the SPICE capacity configuration for a Quick Sight account.</p>
@@ -22816,9 +22816,9 @@ class QuickSightClient:
 
     def update_template(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         source_entity: Optional[
             "capo_quicksight.types.template_source_entity.TemplateSourceEntity"
@@ -22909,11 +22909,11 @@ class QuickSightClient:
 
     def update_template_alias(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         alias_name: "capo_quicksight.types.alias_name.AliasName",
         template_version_number: "capo_quicksight.types.version_number.VersionNumber",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_template_alias_response.UpdateTemplateAliasResponse":
         """<p>Updates the template alias of a template.</p>
@@ -22967,9 +22967,9 @@ class QuickSightClient:
 
     def update_template_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         template_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.update_resource_permission_list.UpdateResourcePermissionList"
@@ -23033,10 +23033,10 @@ class QuickSightClient:
 
     def update_theme(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         base_theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         name: Optional["capo_quicksight.types.theme_name.ThemeName"] = None,
         version_description: Optional[
@@ -23107,11 +23107,11 @@ class QuickSightClient:
 
     def update_theme_alias(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
         alias_name: "capo_quicksight.types.alias_name.AliasName",
         theme_version_number: "capo_quicksight.types.version_number.VersionNumber",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_theme_alias_response.UpdateThemeAliasResponse":
         """<p>Updates an alias of a theme.</p>
@@ -23167,9 +23167,9 @@ class QuickSightClient:
 
     def update_theme_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         theme_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.update_resource_permission_list.UpdateResourcePermissionList"
@@ -23233,10 +23233,10 @@ class QuickSightClient:
 
     def update_topic(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
         topic: "capo_quicksight.types.topic_details.TopicDetails",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         custom_instructions: Optional[
             "capo_quicksight.types.custom_instructions.CustomInstructions"
@@ -23305,9 +23305,9 @@ class QuickSightClient:
 
     def update_topic_permissions(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.update_resource_permission_list.UpdateResourcePermissionList"
@@ -23372,9 +23372,9 @@ class QuickSightClient:
 
     def update_topic_permissions_v2(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         grant_permissions: Optional[
             "capo_quicksight.types.update_resource_permission_list.UpdateResourcePermissionList"
@@ -23439,11 +23439,11 @@ class QuickSightClient:
 
     def update_topic_refresh_schedule(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
         dataset_id: "capo_quicksight.types.string.String",
         refresh_schedule: "capo_quicksight.types.topic_refresh_schedule.TopicRefreshSchedule",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_topic_refresh_schedule_response.UpdateTopicRefreshScheduleResponse":
         """<p>Updates a topic refresh schedule.</p>
@@ -23500,10 +23500,10 @@ class QuickSightClient:
 
     def update_topic_v2(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         topic_id: "capo_quicksight.types.topic_id.TopicId",
         topic: "capo_quicksight.types.topic_v2_details.TopicV2Details",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         custom_instructions: Optional[
             "capo_quicksight.types.custom_instructions.CustomInstructions"
@@ -23579,12 +23579,12 @@ class QuickSightClient:
 
     def update_user(
         self,
+        *,
         user_name: "capo_quicksight.types.user_name.UserName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
         email: "capo_quicksight.types.string.String",
         role: "capo_quicksight.types.user_role.UserRole",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         custom_permissions_name: Optional[
             "capo_quicksight.types.role_name.RoleName"
@@ -23672,11 +23672,11 @@ class QuickSightClient:
 
     def update_user_custom_permission(
         self,
+        *,
         user_name: "capo_quicksight.types.user_name.UserName",
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         namespace: "capo_quicksight.types.namespace.Namespace",
         custom_permissions_name: "capo_quicksight.types.custom_permissions_name.CustomPermissionsName",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
     ) -> "capo_quicksight.types.update_user_custom_permission_response.UpdateUserCustomPermissionResponse":
         """<p>Updates a custom permissions profile for a user.</p>
@@ -23733,13 +23733,13 @@ class QuickSightClient:
 
     def update_vpc_connection(
         self,
+        *,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
         vpc_connection_id: "capo_quicksight.types.vpc_connection_resource_id_unrestricted.VPCConnectionResourceIdUnrestricted",
         name: "capo_quicksight.types.resource_name.ResourceName",
         subnet_ids: "capo_quicksight.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_quicksight.types.security_group_id_list.SecurityGroupIdList",
         role_arn: "capo_quicksight.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[QuickSightClientConfig] = None,
         dns_resolvers: Optional[
             "capo_quicksight.types.dns_resolver_list.DnsResolverList"

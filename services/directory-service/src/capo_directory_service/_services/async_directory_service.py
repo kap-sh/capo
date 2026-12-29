@@ -425,8 +425,8 @@ class AsyncDirectoryServiceClient:
 
     async def accept_shared_directory(
         self,
-        shared_directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        shared_directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.accept_shared_directory_result.AcceptSharedDirectoryResult":
         """<p>Accepts a directory sharing request that was sent from the directory owner account.</p>
@@ -497,9 +497,9 @@ class AsyncDirectoryServiceClient:
 
     async def add_ip_routes(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         ip_routes: "capo_directory_service.types.ip_routes.IpRoutes",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         update_security_group_for_directory_controllers: Optional[
             "capo_directory_service.types.update_security_group_for_directory_controllers.UpdateSecurityGroupForDirectoryControllers"
@@ -578,10 +578,10 @@ class AsyncDirectoryServiceClient:
 
     async def add_region(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         region_name: "capo_directory_service.types.region_name.RegionName",
         vpc_settings: "capo_directory_service.types.directory_vpc_settings.DirectoryVpcSettings",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.add_region_result.AddRegionResult":
         """<p>Adds two domain controllers in the specified Region for the specified directory.</p>
@@ -650,9 +650,9 @@ class AsyncDirectoryServiceClient:
 
     async def add_tags_to_resource(
         self,
+        *,
         resource_id: "capo_directory_service.types.resource_id.ResourceId",
         tags: "capo_directory_service.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.add_tags_to_resource_result.AddTagsToResourceResult":
         """<p>Adds or overwrites one or more tags for the specified directory. Each directory can have a maximum of 50 tags. Each tag consists of a key and optional value. Tag keys must be unique to each resource.</p>
@@ -721,9 +721,9 @@ class AsyncDirectoryServiceClient:
 
     async def cancel_schema_extension(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         schema_extension_id: "capo_directory_service.types.schema_extension_id.SchemaExtensionId",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.cancel_schema_extension_result.CancelSchemaExtensionResult":
         """<p>Cancels an in-progress schema extension to a Microsoft AD directory. Once a schema extension has started replicating to all domain controllers, the task can no longer be canceled. A schema extension can be canceled during any of the following states; <code>Initializing</code>, <code>CreatingSnapshot</code>, and <code>UpdatingSchema</code>.</p>
@@ -790,11 +790,11 @@ class AsyncDirectoryServiceClient:
 
     async def connect_directory(
         self,
+        *,
         name: "capo_directory_service.types.directory_name.DirectoryName",
         password: "capo_directory_service.types.connect_password.ConnectPassword",
         size: "capo_directory_service.types.directory_size.DirectorySize",
         connect_settings: "capo_directory_service.types.directory_connect_settings.DirectoryConnectSettings",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         short_name: Optional[
             "capo_directory_service.types.directory_short_name.DirectoryShortName"
@@ -900,9 +900,9 @@ class AsyncDirectoryServiceClient:
 
     async def create_alias(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         alias: "capo_directory_service.types.alias_name.AliasName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.create_alias_result.CreateAliasResult":
         """<p>Creates an alias for a directory and assigns the alias to the directory. The alias is used to construct the access URL for the directory, such as <code>http://<alias>.awsapps.com</code>.</p> <important> <p>After an alias has been created, it cannot be deleted or reused, so this operation should only be used when absolutely necessary.</p> </important>
@@ -971,10 +971,10 @@ class AsyncDirectoryServiceClient:
 
     async def create_computer(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         computer_name: "capo_directory_service.types.computer_name.ComputerName",
         password: "capo_directory_service.types.computer_password.ComputerPassword",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         organizational_unit_distinguished_name: Optional[
             "capo_directory_service.types.organizational_unit_dn.OrganizationalUnitDN"
@@ -1074,9 +1074,9 @@ class AsyncDirectoryServiceClient:
 
     async def create_conditional_forwarder(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         remote_domain_name: "capo_directory_service.types.remote_domain_name.RemoteDomainName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         dns_ip_addrs: Optional[
             "capo_directory_service.types.dns_ip_addrs.DnsIpAddrs"
@@ -1159,10 +1159,10 @@ class AsyncDirectoryServiceClient:
 
     async def create_directory(
         self,
+        *,
         name: "capo_directory_service.types.directory_name.DirectoryName",
         password: "capo_directory_service.types.password.Password",
         size: "capo_directory_service.types.directory_size.DirectorySize",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         short_name: Optional[
             "capo_directory_service.types.directory_short_name.DirectoryShortName"
@@ -1272,9 +1272,9 @@ class AsyncDirectoryServiceClient:
 
     async def create_hybrid_ad(
         self,
+        *,
         secret_arn: "capo_directory_service.types.secret_arn.SecretArn",
         assessment_id: "capo_directory_service.types.assessment_id.AssessmentId",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         tags: Optional["capo_directory_service.types.tags.Tags"] = None,
     ) -> "capo_directory_service.types.create_hybrid_ad_result.CreateHybridADResult":
@@ -1343,9 +1343,9 @@ class AsyncDirectoryServiceClient:
 
     async def create_log_subscription(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         log_group_name: "capo_directory_service.types.log_group_name.LogGroupName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.create_log_subscription_result.CreateLogSubscriptionResult":
         """<p>Creates a subscription to forward real-time Directory Service domain controller security logs to the specified Amazon CloudWatch log group in your Amazon Web Services account.</p>
@@ -1409,10 +1409,10 @@ class AsyncDirectoryServiceClient:
 
     async def create_microsoft_ad(
         self,
+        *,
         name: "capo_directory_service.types.directory_name.DirectoryName",
         password: "capo_directory_service.types.password.Password",
         vpc_settings: "capo_directory_service.types.directory_vpc_settings.DirectoryVpcSettings",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         short_name: Optional[
             "capo_directory_service.types.directory_short_name.DirectoryShortName"
@@ -1521,8 +1521,8 @@ class AsyncDirectoryServiceClient:
 
     async def create_snapshot(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         name: Optional[
             "capo_directory_service.types.snapshot_name.SnapshotName"
@@ -1595,11 +1595,11 @@ class AsyncDirectoryServiceClient:
 
     async def create_trust(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         remote_domain_name: "capo_directory_service.types.remote_domain_name.RemoteDomainName",
         trust_password: "capo_directory_service.types.trust_password.TrustPassword",
         trust_direction: "capo_directory_service.types.trust_direction.TrustDirection",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         trust_type: Optional[
             "capo_directory_service.types.trust_type.TrustType"
@@ -1709,8 +1709,8 @@ class AsyncDirectoryServiceClient:
 
     async def delete_ad_assessment(
         self,
-        assessment_id: "capo_directory_service.types.assessment_id.AssessmentId",
         *,
+        assessment_id: "capo_directory_service.types.assessment_id.AssessmentId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.delete_ad_assessment_result.DeleteADAssessmentResult":
         """<p>Deletes a directory assessment and all associated data. This operation permanently removes the assessment results, validation reports, and configuration information.</p> <p>You cannot delete system-initiated assessments. You can delete customer-created assessments even if they are in progress.</p>
@@ -1771,9 +1771,9 @@ class AsyncDirectoryServiceClient:
 
     async def delete_conditional_forwarder(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         remote_domain_name: "capo_directory_service.types.remote_domain_name.RemoteDomainName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.delete_conditional_forwarder_result.DeleteConditionalForwarderResult":
         """<p>Deletes a conditional forwarder that has been set up for your Amazon Web Services directory.</p>
@@ -1843,8 +1843,8 @@ class AsyncDirectoryServiceClient:
 
     async def delete_directory(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.delete_directory_result.DeleteDirectoryResult":
         """<p>Deletes an Directory Service directory.</p> <p>Before you call <code>DeleteDirectory</code>, ensure that all of the required permissions have been explicitly granted through a policy. For details about what permissions are required to run the <code>DeleteDirectory</code> operation, see <a href="http://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_ResourcePermissions.html">Directory Service API Permissions: Actions, Resources, and Conditions Reference</a>.</p>
@@ -1909,8 +1909,8 @@ class AsyncDirectoryServiceClient:
 
     async def delete_log_subscription(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.delete_log_subscription_result.DeleteLogSubscriptionResult":
         """<p>Deletes the specified log subscription.</p>
@@ -1970,8 +1970,8 @@ class AsyncDirectoryServiceClient:
 
     async def delete_snapshot(
         self,
-        snapshot_id: "capo_directory_service.types.snapshot_id.SnapshotId",
         *,
+        snapshot_id: "capo_directory_service.types.snapshot_id.SnapshotId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.delete_snapshot_result.DeleteSnapshotResult":
         """<p>Deletes a directory snapshot.</p>
@@ -2037,8 +2037,8 @@ class AsyncDirectoryServiceClient:
 
     async def delete_trust(
         self,
-        trust_id: "capo_directory_service.types.trust_id.TrustId",
         *,
+        trust_id: "capo_directory_service.types.trust_id.TrustId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         delete_associated_conditional_forwarder: Optional[
             "capo_directory_service.types.delete_associated_conditional_forwarder.DeleteAssociatedConditionalForwarder"
@@ -2113,9 +2113,9 @@ class AsyncDirectoryServiceClient:
 
     async def deregister_certificate(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         certificate_id: "capo_directory_service.types.certificate_id.CertificateId",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.deregister_certificate_result.DeregisterCertificateResult":
         """<p>Deletes from the system the certificate that was registered for secure LDAP or client certificate authentication.</p>
@@ -2181,9 +2181,9 @@ class AsyncDirectoryServiceClient:
 
     async def deregister_event_topic(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         topic_name: "capo_directory_service.types.topic_name.TopicName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.deregister_event_topic_result.DeregisterEventTopicResult":
         """<p>Removes the specified directory as a publisher to the specified Amazon SNS topic.</p>
@@ -2251,8 +2251,8 @@ class AsyncDirectoryServiceClient:
 
     async def describe_ad_assessment(
         self,
-        assessment_id: "capo_directory_service.types.assessment_id.AssessmentId",
         *,
+        assessment_id: "capo_directory_service.types.assessment_id.AssessmentId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.describe_ad_assessment_result.DescribeADAssessmentResult":
         """<p>Retrieves detailed information about a directory assessment, including its current status, validation results, and configuration details. Use this operation to monitor assessment progress and review results.</p>
@@ -2313,8 +2313,8 @@ class AsyncDirectoryServiceClient:
 
     async def describe_ca_enrollment_policy(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.describe_ca_enrollment_policy_result.DescribeCAEnrollmentPolicyResult":
         """<p>Retrieves detailed information about the certificate authority (CA) enrollment policy for the specified directory. This policy determines how client certificates are automatically enrolled and managed through Amazon Web Services Private Certificate Authority. </p>
@@ -2374,9 +2374,9 @@ class AsyncDirectoryServiceClient:
 
     async def describe_certificate(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         certificate_id: "capo_directory_service.types.certificate_id.CertificateId",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.describe_certificate_result.DescribeCertificateResult":
         """<p>Displays information about the certificate registered for secure LDAP or client certificate authentication.</p>
@@ -2440,8 +2440,8 @@ class AsyncDirectoryServiceClient:
 
     async def describe_client_authentication_settings(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         type: Optional[
             "capo_directory_service.types.client_authentication_type.ClientAuthenticationType"
@@ -2519,8 +2519,8 @@ class AsyncDirectoryServiceClient:
 
     async def iter_describe_client_authentication_settings(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         type: Optional[
             "capo_directory_service.types.client_authentication_type.ClientAuthenticationType"
@@ -2533,8 +2533,8 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_client_authentication_settings(
-                directory_id=directory_id,
                 config_overrides=config_overrides,
+                directory_id=directory_id,
                 type=type,
                 next_token=_token,
                 limit=limit,
@@ -2549,8 +2549,8 @@ class AsyncDirectoryServiceClient:
 
     async def describe_conditional_forwarders(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         remote_domain_names: Optional[
             "capo_directory_service.types.remote_domain_names.RemoteDomainNames"
@@ -2742,8 +2742,8 @@ class AsyncDirectoryServiceClient:
 
     async def describe_directory_data_access(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.describe_directory_data_access_result.DescribeDirectoryDataAccessResult":
         """<p>Obtains status of directory data access enablement through the Directory Service Data API for the specified directory.</p>
@@ -2804,8 +2804,8 @@ class AsyncDirectoryServiceClient:
 
     async def describe_domain_controllers(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         domain_controller_ids: Optional[
             "capo_directory_service.types.domain_controller_ids.DomainControllerIds"
@@ -2883,8 +2883,8 @@ class AsyncDirectoryServiceClient:
 
     async def iter_describe_domain_controllers(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         domain_controller_ids: Optional[
             "capo_directory_service.types.domain_controller_ids.DomainControllerIds"
@@ -2897,8 +2897,8 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_domain_controllers(
-                directory_id=directory_id,
                 config_overrides=config_overrides,
+                directory_id=directory_id,
                 domain_controller_ids=domain_controller_ids,
                 next_token=_token,
                 limit=limit,
@@ -2986,8 +2986,8 @@ class AsyncDirectoryServiceClient:
 
     async def describe_hybrid_ad_update(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         update_type: Optional[
             "capo_directory_service.types.hybrid_update_type.HybridUpdateType"
@@ -3061,8 +3061,8 @@ class AsyncDirectoryServiceClient:
 
     async def wait_until_hybrid_ad_updated(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         max_wait_time: float,
         min_delay: float = 120,
         max_delay: float = 120,
@@ -3077,10 +3077,10 @@ class AsyncDirectoryServiceClient:
         """Wait for hybrid_ad_updated.
 
         Args:
-            directory_id (str): <p>The identifier of the hybrid directory for which to retrieve update information.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            directory_id (str): <p>The identifier of the hybrid directory for which to retrieve update information.</p>
             update_type (capo_directory_service.types.hybrid_update_type.HybridUpdateType, optional): <p>The type of update activities to retrieve. Valid values include <code>SelfManagedInstances</code> and <code>HybridAdministratorAccount</code>.</p>
             next_token (str, optional): <p>The pagination token from a previous request to <a>DescribeHybridADUpdate</a>. Pass null if this is the first request.</p>
         """
@@ -3091,8 +3091,8 @@ class AsyncDirectoryServiceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_hybrid_ad_update(  # noqa: F841
-                    directory_id=directory_id,
                     config_overrides=config_overrides,
+                    directory_id=directory_id,
                     update_type=update_type,
                     next_token=next_token,
                 )
@@ -3132,8 +3132,8 @@ class AsyncDirectoryServiceClient:
 
     async def describe_ldaps_settings(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         type: Optional["capo_directory_service.types.ldaps_type.LDAPSType"] = None,
         next_token: Optional[
@@ -3209,8 +3209,8 @@ class AsyncDirectoryServiceClient:
 
     async def iter_describe_ldaps_settings(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         type: Optional["capo_directory_service.types.ldaps_type.LDAPSType"] = None,
         next_token: Optional[
@@ -3221,8 +3221,8 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_ldaps_settings(
-                directory_id=directory_id,
                 config_overrides=config_overrides,
+                directory_id=directory_id,
                 type=type,
                 next_token=_token,
                 limit=limit,
@@ -3237,8 +3237,8 @@ class AsyncDirectoryServiceClient:
 
     async def describe_regions(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         region_name: Optional[
             "capo_directory_service.types.region_name.RegionName"
@@ -3313,8 +3313,8 @@ class AsyncDirectoryServiceClient:
 
     async def iter_describe_regions(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         region_name: Optional[
             "capo_directory_service.types.region_name.RegionName"
@@ -3326,8 +3326,8 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_regions(
-                directory_id=directory_id,
                 config_overrides=config_overrides,
+                directory_id=directory_id,
                 region_name=region_name,
                 next_token=_token,
             )
@@ -3341,8 +3341,8 @@ class AsyncDirectoryServiceClient:
 
     async def describe_settings(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         status: Optional[
             "capo_directory_service.types.directory_configuration_status.DirectoryConfigurationStatus"
@@ -3416,8 +3416,8 @@ class AsyncDirectoryServiceClient:
 
     async def describe_shared_directories(
         self,
-        owner_directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        owner_directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         shared_directory_ids: Optional[
             "capo_directory_service.types.directory_ids.DirectoryIds"
@@ -3505,8 +3505,8 @@ class AsyncDirectoryServiceClient:
 
     async def iter_describe_shared_directories(
         self,
-        owner_directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        owner_directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         shared_directory_ids: Optional[
             "capo_directory_service.types.directory_ids.DirectoryIds"
@@ -3519,8 +3519,8 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_shared_directories(
-                owner_directory_id=owner_directory_id,
                 config_overrides=config_overrides,
+                owner_directory_id=owner_directory_id,
                 shared_directory_ids=shared_directory_ids,
                 next_token=_token,
                 limit=limit,
@@ -3770,9 +3770,9 @@ class AsyncDirectoryServiceClient:
 
     async def describe_update_directory(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         update_type: "capo_directory_service.types.update_type.UpdateType",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         region_name: Optional[
             "capo_directory_service.types.region_name.RegionName"
@@ -3848,9 +3848,9 @@ class AsyncDirectoryServiceClient:
 
     async def iter_describe_update_directory(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         update_type: "capo_directory_service.types.update_type.UpdateType",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         region_name: Optional[
             "capo_directory_service.types.region_name.RegionName"
@@ -3864,9 +3864,9 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.describe_update_directory(
+                config_overrides=config_overrides,
                 directory_id=directory_id,
                 update_type=update_type,
-                config_overrides=config_overrides,
                 region_name=region_name,
                 next_token=_token,
             )
@@ -3880,8 +3880,8 @@ class AsyncDirectoryServiceClient:
 
     async def disable_ca_enrollment_policy(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.disable_ca_enrollment_policy_result.DisableCAEnrollmentPolicyResult":
         """<p>Disables the certificate authority (CA) enrollment policy for the specified directory. This stops automatic certificate enrollment and management for domain-joined clients, but does not affect existing certificates.</p> <important> <p>Disabling the CA enrollment policy prevents new certificates from being automatically enrolled, but existing certificates remain valid and functional until they expire.</p> </important>
@@ -3945,9 +3945,9 @@ class AsyncDirectoryServiceClient:
 
     async def disable_client_authentication(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         type: "capo_directory_service.types.client_authentication_type.ClientAuthenticationType",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.disable_client_authentication_result.DisableClientAuthenticationResult":
         """<p>Disables alternative client authentication methods for the specified directory. </p>
@@ -4011,8 +4011,8 @@ class AsyncDirectoryServiceClient:
 
     async def disable_directory_data_access(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.disable_directory_data_access_result.DisableDirectoryDataAccessResult":
         """<p>Deactivates access to directory data via the Directory Service Data API for the specified directory. For more information, see <a href="https://docs.aws.amazon.com/directoryservicedata/latest/DirectoryServiceDataAPIReference/Welcome.html">Directory Service Data API Reference</a>.</p>
@@ -4075,9 +4075,9 @@ class AsyncDirectoryServiceClient:
 
     async def disable_ldaps(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         type: "capo_directory_service.types.ldaps_type.LDAPSType",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.disable_ldaps_result.DisableLDAPSResult":
         """<p>Deactivates LDAP secure calls for the specified directory.</p>
@@ -4142,8 +4142,8 @@ class AsyncDirectoryServiceClient:
 
     async def disable_radius(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.disable_radius_result.DisableRadiusResult":
         """<p>Disables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service (RADIUS) server for an AD Connector or Microsoft AD directory.</p>
@@ -4208,8 +4208,8 @@ class AsyncDirectoryServiceClient:
 
     async def disable_sso(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         user_name: Optional["capo_directory_service.types.user_name.UserName"] = None,
         password: Optional[
@@ -4295,9 +4295,9 @@ class AsyncDirectoryServiceClient:
 
     async def enable_ca_enrollment_policy(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         pca_connector_arn: "capo_directory_service.types.pca_connector_arn.PcaConnectorArn",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.enable_ca_enrollment_policy_result.EnableCAEnrollmentPolicyResult":
         """<p>Enables certificate authority (CA) enrollment policy for the specified directory. This allows domain-joined clients to automatically request and receive certificates from the specified Amazon Web Services Private Certificate Authority.</p> <note> <p>Before enabling CA enrollment, ensure that the PCA connector is properly configured and accessible from the directory. The connector must be in an active state and have the necessary permissions.</p> </note>
@@ -4364,9 +4364,9 @@ class AsyncDirectoryServiceClient:
 
     async def enable_client_authentication(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         type: "capo_directory_service.types.client_authentication_type.ClientAuthenticationType",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.enable_client_authentication_result.EnableClientAuthenticationResult":
         """<p>Enables alternative client authentication methods for the specified directory.</p>
@@ -4431,8 +4431,8 @@ class AsyncDirectoryServiceClient:
 
     async def enable_directory_data_access(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.enable_directory_data_access_result.EnableDirectoryDataAccessResult":
         """<p>Enables access to directory data via the Directory Service Data API for the specified directory. For more information, see <a href="https://docs.aws.amazon.com/directoryservicedata/latest/DirectoryServiceDataAPIReference/Welcome.html">Directory Service Data API Reference</a>.</p>
@@ -4495,9 +4495,9 @@ class AsyncDirectoryServiceClient:
 
     async def enable_ldaps(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         type: "capo_directory_service.types.ldaps_type.LDAPSType",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.enable_ldaps_result.EnableLDAPSResult":
         """<p>Activates the switch for the specific directory to always use LDAP secure calls.</p>
@@ -4563,9 +4563,9 @@ class AsyncDirectoryServiceClient:
 
     async def enable_radius(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         radius_settings: "capo_directory_service.types.radius_settings.RadiusSettings",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.enable_radius_result.EnableRadiusResult":
         """<p>Enables multi-factor authentication (MFA) with the Remote Authentication Dial In User Service (RADIUS) server for an AD Connector or Microsoft AD directory.</p>
@@ -4644,8 +4644,8 @@ class AsyncDirectoryServiceClient:
 
     async def enable_sso(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         user_name: Optional["capo_directory_service.types.user_name.UserName"] = None,
         password: Optional[
@@ -4789,8 +4789,8 @@ class AsyncDirectoryServiceClient:
 
     async def get_snapshot_limits(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.get_snapshot_limits_result.GetSnapshotLimitsResult":
         """<p>Obtains the manual snapshot limits for a directory.</p>
@@ -4961,8 +4961,8 @@ class AsyncDirectoryServiceClient:
 
     async def list_certificates(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         next_token: Optional[
             "capo_directory_service.types.next_token.NextToken"
@@ -5034,8 +5034,8 @@ class AsyncDirectoryServiceClient:
 
     async def iter_list_certificates(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         next_token: Optional[
             "capo_directory_service.types.next_token.NextToken"
@@ -5045,8 +5045,8 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.list_certificates(
-                directory_id=directory_id,
                 config_overrides=config_overrides,
+                directory_id=directory_id,
                 next_token=_token,
                 limit=limit,
             )
@@ -5060,8 +5060,8 @@ class AsyncDirectoryServiceClient:
 
     async def list_ip_routes(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         next_token: Optional[
             "capo_directory_service.types.next_token.NextToken"
@@ -5138,8 +5138,8 @@ class AsyncDirectoryServiceClient:
 
     async def iter_list_ip_routes(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         next_token: Optional[
             "capo_directory_service.types.next_token.NextToken"
@@ -5149,8 +5149,8 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.list_ip_routes(
-                directory_id=directory_id,
                 config_overrides=config_overrides,
+                directory_id=directory_id,
                 next_token=_token,
                 limit=limit,
             )
@@ -5265,8 +5265,8 @@ class AsyncDirectoryServiceClient:
 
     async def list_schema_extensions(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         next_token: Optional[
             "capo_directory_service.types.next_token.NextToken"
@@ -5342,8 +5342,8 @@ class AsyncDirectoryServiceClient:
 
     async def iter_list_schema_extensions(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         next_token: Optional[
             "capo_directory_service.types.next_token.NextToken"
@@ -5353,8 +5353,8 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.list_schema_extensions(
-                directory_id=directory_id,
                 config_overrides=config_overrides,
+                directory_id=directory_id,
                 next_token=_token,
                 limit=limit,
             )
@@ -5368,8 +5368,8 @@ class AsyncDirectoryServiceClient:
 
     async def list_tags_for_resource(
         self,
-        resource_id: "capo_directory_service.types.resource_id.ResourceId",
         *,
+        resource_id: "capo_directory_service.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         next_token: Optional[
             "capo_directory_service.types.next_token.NextToken"
@@ -5446,8 +5446,8 @@ class AsyncDirectoryServiceClient:
 
     async def iter_list_tags_for_resource(
         self,
-        resource_id: "capo_directory_service.types.resource_id.ResourceId",
         *,
+        resource_id: "capo_directory_service.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         next_token: Optional[
             "capo_directory_service.types.next_token.NextToken"
@@ -5457,8 +5457,8 @@ class AsyncDirectoryServiceClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_id=resource_id,
                 config_overrides=config_overrides,
+                resource_id=resource_id,
                 next_token=_token,
                 limit=limit,
             )
@@ -5472,9 +5472,9 @@ class AsyncDirectoryServiceClient:
 
     async def register_certificate(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         certificate_data: "capo_directory_service.types.certificate_data.CertificateData",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         type: Optional[
             "capo_directory_service.types.certificate_type.CertificateType"
@@ -5553,9 +5553,9 @@ class AsyncDirectoryServiceClient:
 
     async def register_event_topic(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         topic_name: "capo_directory_service.types.topic_name.TopicName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.register_event_topic_result.RegisterEventTopicResult":
         """<p>Associates a directory with an Amazon SNS topic. This establishes the directory as a publisher to the specified Amazon SNS topic. You can then receive email or text (SMS) messages when the status of your directory changes. You get notified if your directory goes from an Active status to an Impaired or Inoperable status. You also receive a notification when the directory returns to an Active status.</p>
@@ -5623,8 +5623,8 @@ class AsyncDirectoryServiceClient:
 
     async def reject_shared_directory(
         self,
-        shared_directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        shared_directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.reject_shared_directory_result.RejectSharedDirectoryResult":
         """<p>Rejects a directory sharing request that was sent from the directory owner account.</p>
@@ -5685,8 +5685,8 @@ class AsyncDirectoryServiceClient:
 
     async def remove_ip_routes(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         cidr_ips: Optional["capo_directory_service.types.cidr_ips.CidrIps"] = None,
         cidr_ipv6s: Optional[
@@ -5763,8 +5763,8 @@ class AsyncDirectoryServiceClient:
 
     async def remove_region(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.remove_region_result.RemoveRegionResult":
         """<p>Stops all replication and removes the domain controllers from the specified Region. You cannot remove the primary Region with this operation. Instead, use the <code>DeleteDirectory</code> API.</p>
@@ -5826,9 +5826,9 @@ class AsyncDirectoryServiceClient:
 
     async def remove_tags_from_resource(
         self,
+        *,
         resource_id: "capo_directory_service.types.resource_id.ResourceId",
         tag_keys: "capo_directory_service.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.remove_tags_from_resource_result.RemoveTagsFromResourceResult":
         """<p>Removes tags from a directory.</p>
@@ -5896,10 +5896,10 @@ class AsyncDirectoryServiceClient:
 
     async def reset_user_password(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         user_name: "capo_directory_service.types.customer_user_name.CustomerUserName",
         new_password: "capo_directory_service.types.user_password.UserPassword",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.reset_user_password_result.ResetUserPasswordResult":
         """<p>Resets the password for any user in your Managed Microsoft AD or Simple AD directory. Disabled users will become enabled and can be authenticated following the API call.</p> <p>You can reset the password for any user in your directory with the following exceptions:</p> <ul> <li> <p>For Simple AD, you cannot reset the password for any user that is a member of either the <b>Domain Admins</b> or <b>Enterprise Admins</b> group except for the administrator user.</p> </li> <li> <p>For Managed Microsoft AD, you can only reset the password for a user that is in an OU based off of the NetBIOS name that you typed when you created your directory. For example, you cannot reset the password for a user in the <b>Amazon Web Services Reserved</b> OU. For more information about the OU structure for an Managed Microsoft AD directory, see <a href="https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_getting_started_what_gets_created.html">What Gets Created</a> in the <i>Directory Service Administration Guide</i>.</p> </li> </ul>
@@ -5976,8 +5976,8 @@ class AsyncDirectoryServiceClient:
 
     async def restore_from_snapshot(
         self,
-        snapshot_id: "capo_directory_service.types.snapshot_id.SnapshotId",
         *,
+        snapshot_id: "capo_directory_service.types.snapshot_id.SnapshotId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.restore_from_snapshot_result.RestoreFromSnapshotResult":
         """<p>Restores a directory using an existing directory snapshot.</p> <p>When you restore a directory from a snapshot, any changes made to the directory after the snapshot date are overwritten.</p> <p>This action returns as soon as the restore operation is initiated. You can monitor the progress of the restore operation by calling the <a>DescribeDirectories</a> operation with the directory identifier. When the <b>DirectoryDescription.Stage</b> value changes to <code>Active</code>, the restore operation is complete.</p>
@@ -6043,10 +6043,10 @@ class AsyncDirectoryServiceClient:
 
     async def share_directory(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         share_target: "capo_directory_service.types.share_target.ShareTarget",
         share_method: "capo_directory_service.types.share_method.ShareMethod",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         share_notes: Optional["capo_directory_service.types.notes.Notes"] = None,
     ) -> "capo_directory_service.types.share_directory_result.ShareDirectoryResult":
@@ -6203,11 +6203,11 @@ class AsyncDirectoryServiceClient:
 
     async def start_schema_extension(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         create_snapshot_before_schema_extension: "capo_directory_service.types.create_snapshot_before_schema_extension.CreateSnapshotBeforeSchemaExtension",
         ldif_content: "capo_directory_service.types.ldif_content.LdifContent",
         description: "capo_directory_service.types.description.Description",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.start_schema_extension_result.StartSchemaExtensionResult":
         r"""<p>Applies a schema extension to a Microsoft AD directory.</p>
@@ -6281,9 +6281,9 @@ class AsyncDirectoryServiceClient:
 
     async def unshare_directory(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         unshare_target: "capo_directory_service.types.unshare_target.UnshareTarget",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.unshare_directory_result.UnshareDirectoryResult":
         """<p>Stops the directory sharing between the directory owner and consumer accounts. </p>
@@ -6346,9 +6346,9 @@ class AsyncDirectoryServiceClient:
 
     async def update_conditional_forwarder(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         remote_domain_name: "capo_directory_service.types.remote_domain_name.RemoteDomainName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         dns_ip_addrs: Optional[
             "capo_directory_service.types.dns_ip_addrs.DnsIpAddrs"
@@ -6430,9 +6430,9 @@ class AsyncDirectoryServiceClient:
 
     async def update_directory_setup(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         update_type: "capo_directory_service.types.update_type.UpdateType",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         os_update_settings: Optional[
             "capo_directory_service.types.os_update_settings.OSUpdateSettings"
@@ -6523,8 +6523,8 @@ class AsyncDirectoryServiceClient:
 
     async def update_hybrid_ad(
         self,
-        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         hybrid_administrator_account_update: Optional[
             "capo_directory_service.types.hybrid_administrator_account_update.HybridAdministratorAccountUpdate"
@@ -6600,9 +6600,9 @@ class AsyncDirectoryServiceClient:
 
     async def update_number_of_domain_controllers(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         desired_number: "capo_directory_service.types.desired_number_of_domain_controllers.DesiredNumberOfDomainControllers",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.update_number_of_domain_controllers_result.UpdateNumberOfDomainControllersResult":
         """<p>Adds or removes domain controllers to or from the directory. Based on the difference between current value and new value (provided through this API call), domain controllers will be added or removed. It may take up to 45 minutes for any new domain controllers to become fully active once the requested number of domain controllers is updated. During this time, you cannot make another update request.</p>
@@ -6667,9 +6667,9 @@ class AsyncDirectoryServiceClient:
 
     async def update_radius(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         radius_settings: "capo_directory_service.types.radius_settings.RadiusSettings",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.update_radius_result.UpdateRadiusResult":
         """<p>Updates the Remote Authentication Dial In User Service (RADIUS) server information for an AD Connector or Microsoft AD directory.</p>
@@ -6747,9 +6747,9 @@ class AsyncDirectoryServiceClient:
 
     async def update_settings(
         self,
+        *,
         directory_id: "capo_directory_service.types.directory_id.DirectoryId",
         settings: "capo_directory_service.types.settings.Settings",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.update_settings_result.UpdateSettingsResult":
         """<p>Updates the configurable settings for the specified directory.</p>
@@ -6815,8 +6815,8 @@ class AsyncDirectoryServiceClient:
 
     async def update_trust(
         self,
-        trust_id: "capo_directory_service.types.trust_id.TrustId",
         *,
+        trust_id: "capo_directory_service.types.trust_id.TrustId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
         selective_auth: Optional[
             "capo_directory_service.types.selective_auth.SelectiveAuth"
@@ -6882,8 +6882,8 @@ class AsyncDirectoryServiceClient:
 
     async def verify_trust(
         self,
-        trust_id: "capo_directory_service.types.trust_id.TrustId",
         *,
+        trust_id: "capo_directory_service.types.trust_id.TrustId",
         config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
     ) -> "capo_directory_service.types.verify_trust_result.VerifyTrustResult":
         """<p>Directory Service for Microsoft Active Directory allows you to configure and verify trust relationships.</p> <p>This action verifies a trust relationship between your Managed Microsoft AD directory and an external domain.</p>

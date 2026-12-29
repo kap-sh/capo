@@ -295,8 +295,8 @@ class AsyncMWAAServerlessClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_mwaa_serverless.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_mwaa_serverless.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
     ) -> "capo_mwaa_serverless.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all tags that are associated with a specified Amazon Managed Workflows for Apache Airflow Serverless resource.</p>
@@ -346,9 +346,9 @@ class AsyncMWAAServerlessClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_mwaa_serverless.types.taggable_resource_arn.TaggableResourceArn",
         tags: "capo_mwaa_serverless.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
     ) -> "capo_mwaa_serverless.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to an Amazon Managed Workflows for Apache Airflow Serverless resource. Tags are key-value pairs that help you organize and categorize your resources.</p>
@@ -400,9 +400,9 @@ class AsyncMWAAServerlessClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_mwaa_serverless.types.taggable_resource_arn.TaggableResourceArn",
         tag_keys: "capo_mwaa_serverless.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
     ) -> "capo_mwaa_serverless.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from an Amazon Managed Workflows for Apache Airflow Serverless resource. This operation removes the specified tags from the resource.</p>
@@ -454,10 +454,10 @@ class AsyncMWAAServerlessClient:
 
     async def get_task_instance(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         task_instance_id: "capo_mwaa_serverless.types.id_string.IdString",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
     ) -> (
         "capo_mwaa_serverless.types.get_task_instance_response.GetTaskInstanceResponse"
@@ -513,9 +513,9 @@ class AsyncMWAAServerlessClient:
 
     async def list_task_instances(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -574,9 +574,9 @@ class AsyncMWAAServerlessClient:
 
     async def iter_list_task_instances(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -584,9 +584,9 @@ class AsyncMWAAServerlessClient:
         _token = next_token
         while True:
             _response = await self.list_task_instances(
+                config_overrides=config_overrides,
                 workflow_arn=workflow_arn,
                 run_id=run_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -600,10 +600,10 @@ class AsyncMWAAServerlessClient:
 
     async def create_workflow(
         self,
+        *,
         name: "capo_mwaa_serverless.types.name_string.NameString",
         definition_s3_location: "capo_mwaa_serverless.types.definition_s3_location.DefinitionS3Location",
         role_arn: "capo_mwaa_serverless.types.role_arn.RoleARN",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         client_token: Optional[
             "capo_mwaa_serverless.types.idempotency_token_string.IdempotencyTokenString"
@@ -731,8 +731,8 @@ class AsyncMWAAServerlessClient:
 
     async def get_workflow(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         workflow_version: Optional[
             "capo_mwaa_serverless.types.workflow_version.WorkflowVersion"
@@ -798,10 +798,10 @@ class AsyncMWAAServerlessClient:
 
     async def update_workflow(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         definition_s3_location: "capo_mwaa_serverless.types.definition_s3_location.DefinitionS3Location",
         role_arn: "capo_mwaa_serverless.types.role_arn.RoleARN",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         code: Optional["capo_mwaa_serverless.types.code.Code"] = None,
         description: Optional[
@@ -913,8 +913,8 @@ class AsyncMWAAServerlessClient:
 
     async def delete_workflow(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         workflow_version: Optional[
             "capo_mwaa_serverless.types.workflow_version.WorkflowVersion"
@@ -1046,8 +1046,8 @@ class AsyncMWAAServerlessClient:
 
     async def start_workflow_run(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         client_token: Optional[
             "capo_mwaa_serverless.types.idempotency_token_string.IdempotencyTokenString"
@@ -1130,9 +1130,9 @@ class AsyncMWAAServerlessClient:
 
     async def get_workflow_run(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
     ) -> "capo_mwaa_serverless.types.get_workflow_run_response.GetWorkflowRunResponse":
         """<p>Retrieves detailed information about a specific workflow run, including its status, execution details, and task instances.</p>
@@ -1196,9 +1196,9 @@ class AsyncMWAAServerlessClient:
 
     async def stop_workflow_run(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
     ) -> (
         "capo_mwaa_serverless.types.stop_workflow_run_response.StopWorkflowRunResponse"
@@ -1252,8 +1252,8 @@ class AsyncMWAAServerlessClient:
 
     async def list_workflow_runs(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1316,8 +1316,8 @@ class AsyncMWAAServerlessClient:
 
     async def iter_list_workflow_runs(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1328,10 +1328,10 @@ class AsyncMWAAServerlessClient:
         _token = next_token
         while True:
             _response = await self.list_workflow_runs(
-                workflow_arn=workflow_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                workflow_arn=workflow_arn,
                 workflow_version=workflow_version,
             )
             _page = _resolve_path(_response, ("workflow_runs",))
@@ -1344,8 +1344,8 @@ class AsyncMWAAServerlessClient:
 
     async def list_workflow_versions(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1402,8 +1402,8 @@ class AsyncMWAAServerlessClient:
 
     async def iter_list_workflow_versions(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1411,10 +1411,10 @@ class AsyncMWAAServerlessClient:
         _token = next_token
         while True:
             _response = await self.list_workflow_versions(
-                workflow_arn=workflow_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                workflow_arn=workflow_arn,
             )
             _page = _resolve_path(_response, ("workflow_versions",))
             for _item in _page or []:

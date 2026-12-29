@@ -38,8 +38,8 @@ class EngagementGroup:
 
     def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         readiness_level: Optional[
             "capo_partnercentral_selling.types.readiness_level.ReadinessLevel"
@@ -127,8 +127,8 @@ class AsyncEngagementGroup:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         readiness_level: Optional[
             "capo_partnercentral_selling.types.readiness_level.ReadinessLevel"

@@ -293,8 +293,8 @@ class AsyncElementalInferenceClient:
 
     async def get_fixture(
         self,
-        fixture_id: "capo_elementalinference.types.fixture_id.FixtureId",
         *,
+        fixture_id: "capo_elementalinference.types.fixture_id.FixtureId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_fixture_response.GetFixtureResponse":
         """<p>Retrieves information about the specified fixture (a sports event, such as a specific basketball game). You obtain a fixtureId from SearchFixtures, or from the clipping output of a feed. </p>
@@ -345,8 +345,8 @@ class AsyncElementalInferenceClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_elementalinference.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_elementalinference.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>List all tags that are on an Elemental Inference resource in the current region.</p>
@@ -395,9 +395,9 @@ class AsyncElementalInferenceClient:
 
     async def search_fixtures(
         self,
+        *,
         sport: "capo_elementalinference.types.data_source_sport.DataSourceSport",
         start_date: "capo_elementalinference.types.fixture_date.FixtureDate",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         end_date: Optional[
             "capo_elementalinference.types.fixture_date.FixtureDate"
@@ -471,9 +471,9 @@ class AsyncElementalInferenceClient:
 
     async def iter_search_fixtures(
         self,
+        *,
         sport: "capo_elementalinference.types.data_source_sport.DataSourceSport",
         start_date: "capo_elementalinference.types.fixture_date.FixtureDate",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         end_date: Optional[
             "capo_elementalinference.types.fixture_date.FixtureDate"
@@ -487,9 +487,9 @@ class AsyncElementalInferenceClient:
         _token = next_token
         while True:
             _response = await self.search_fixtures(
+                config_overrides=config_overrides,
                 sport=sport,
                 start_date=start_date,
-                config_overrides=config_overrides,
                 end_date=end_date,
                 filters=filters,
                 max_results=max_results,
@@ -505,9 +505,9 @@ class AsyncElementalInferenceClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_elementalinference.types.resource_arn.ResourceArn",
         tags: "capo_elementalinference.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> None:
         """<p>Associates the specified tags to the resource identified by the specified resourceArn in the current region. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are also deleted. </p>
@@ -557,9 +557,9 @@ class AsyncElementalInferenceClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_elementalinference.types.resource_arn.ResourceArn",
         tag_keys: "capo_elementalinference.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> None:
         """<p>Deletes specified tags from the specified resource in the current region.</p>
@@ -609,9 +609,9 @@ class AsyncElementalInferenceClient:
 
     async def create_dictionary(
         self,
+        *,
         name: "capo_elementalinference.types.resource_name.ResourceName",
         language: "capo_elementalinference.types.dictionary_language.DictionaryLanguage",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         entries: Optional[
             "capo_elementalinference.types.dictionary_entries_payload.DictionaryEntriesPayload"
@@ -673,8 +673,8 @@ class AsyncElementalInferenceClient:
 
     async def get_dictionary(
         self,
-        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         *,
+        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_dictionary_response.GetDictionaryResponse":
         """<p>Retrieves information about the specified dictionary.</p>
@@ -723,8 +723,8 @@ class AsyncElementalInferenceClient:
 
     async def update_dictionary(
         self,
-        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         *,
+        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         name: Optional[
             "capo_elementalinference.types.resource_name.ResourceName"
@@ -792,8 +792,8 @@ class AsyncElementalInferenceClient:
 
     async def delete_dictionary(
         self,
-        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         *,
+        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_dictionary_response.DeleteDictionaryResponse":
         """<p>Deletes the specified dictionary. You cannot delete a dictionary that is referenced by a feed. You must first remove the dictionary reference from the feed's subtitling configuration. </p>
@@ -918,8 +918,8 @@ class AsyncElementalInferenceClient:
 
     async def export_dictionary_entries(
         self,
-        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         *,
+        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.export_dictionary_entries_response.ExportDictionaryEntriesResponse":
         """<p>Exports the entries from the specified dictionary.</p>
@@ -968,9 +968,9 @@ class AsyncElementalInferenceClient:
 
     async def create_feed(
         self,
+        *,
         name: "capo_elementalinference.types.resource_name.ResourceName",
         outputs: "capo_elementalinference.types.create_output_list.CreateOutputList",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         access_role_arn: Optional[
             "capo_elementalinference.types.iam_role_arn.IamRoleArn"
@@ -1032,8 +1032,8 @@ class AsyncElementalInferenceClient:
 
     async def get_feed(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_feed_response.GetFeedResponse":
         """<p>Retrieves information about the specified feed.</p>
@@ -1081,8 +1081,8 @@ class AsyncElementalInferenceClient:
 
     async def wait_until_feed_deleted(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -1093,10 +1093,10 @@ class AsyncElementalInferenceClient:
         """Wait until a Feed is deleted
 
         Args:
-            id (str): <p>The ID of the feed to query.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The ID of the feed to query.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1105,7 +1105,7 @@ class AsyncElementalInferenceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_feed(  # noqa: F841
-                    id=id, config_overrides=config_overrides
+                    config_overrides=config_overrides, id=id
                 )
             except ServiceError as e:
                 op_error = e
@@ -1140,10 +1140,10 @@ class AsyncElementalInferenceClient:
 
     async def update_feed(
         self,
+        *,
         name: "capo_elementalinference.types.resource_name.ResourceName",
         id: "capo_elementalinference.types.feed_id.FeedId",
         outputs: "capo_elementalinference.types.update_output_list.UpdateOutputList",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         access_role_arn: Optional[
             "capo_elementalinference.types.iam_role_arn.IamRoleArn"
@@ -1204,8 +1204,8 @@ class AsyncElementalInferenceClient:
 
     async def delete_feed(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_feed_response.DeleteFeedResponse":
         """<p>Deletes the specified feed. You can delete the feed at any time. Elemental Inference doesn't block you from deleting a feed when the calling application is calling PutMedia or GetMetadata on that feed, although both these calls will start to fail. For more information about managing inactive feeds, see the Elemental Inference User Guide. </p>
@@ -1331,9 +1331,9 @@ class AsyncElementalInferenceClient:
 
     async def associate_feed(
         self,
+        *,
         id: "capo_elementalinference.types.feed_id.FeedId",
         outputs: "capo_elementalinference.types.create_output_list.CreateOutputList",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         associated_resource_name: Optional[
             "capo_elementalinference.types.associated_resource_name.AssociatedResourceName"
@@ -1397,11 +1397,11 @@ class AsyncElementalInferenceClient:
 
     async def create_schedule_action(
         self,
+        *,
         id: "capo_elementalinference.types.feed_id.FeedId",
         action_name: "capo_elementalinference.types.resource_name.ResourceName",
         start_configuration: "capo_elementalinference.types.schedule_action_start_configuration.ScheduleActionStartConfiguration",
         operations: "capo_elementalinference.types.schedule_action_operations.ScheduleActionOperations",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.create_schedule_action_response.CreateScheduleActionResponse":
         """<p>Creates a schedule action on a feed. A schedule action applies configuration changes to the feed at a time that you specify, in the same way as an UpdateFeed request. </p> <p>Elemental Inference validates the targets of the action when you create it.</p>
@@ -1458,8 +1458,8 @@ class AsyncElementalInferenceClient:
 
     async def delete_feed_policy(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> None:
         """<p>Deletes the resource-based policy attached to the specified feed. After you delete the policy, the operation revokes the cross-account access that the policy granted. </p>
@@ -1507,9 +1507,9 @@ class AsyncElementalInferenceClient:
 
     async def delete_schedule_action(
         self,
+        *,
         id: "capo_elementalinference.types.feed_id.FeedId",
         action_name: "capo_elementalinference.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_schedule_action_response.DeleteScheduleActionResponse":
         """<p>Deletes a schedule action from a feed. A deleted action never runs.</p> <p>You can delete only an action whose status is PENDING. Deleting an action doesn't reverse changes that the action already made to the feed. When you delete or archive a feed, Elemental Inference deletes all the schedule actions on that feed. </p>
@@ -1561,8 +1561,8 @@ class AsyncElementalInferenceClient:
 
     async def disassociate_feed(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         associated_resource_name: Optional[
             "capo_elementalinference.types.associated_resource_name.AssociatedResourceName"
@@ -1623,8 +1623,8 @@ class AsyncElementalInferenceClient:
 
     async def get_feed_policy(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_feed_policy_response.GetFeedPolicyResponse":
         """<p>Retrieves the resource-based policy attached to the specified feed.</p>
@@ -1673,8 +1673,8 @@ class AsyncElementalInferenceClient:
 
     async def list_schedule_actions(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1731,8 +1731,8 @@ class AsyncElementalInferenceClient:
 
     async def iter_list_schedule_actions(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1740,8 +1740,8 @@ class AsyncElementalInferenceClient:
         _token = next_token
         while True:
             _response = await self.list_schedule_actions(
-                id=id,
                 config_overrides=config_overrides,
+                id=id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1755,9 +1755,9 @@ class AsyncElementalInferenceClient:
 
     async def put_feed_policy(
         self,
+        *,
         id: "capo_elementalinference.types.feed_id.FeedId",
         policy: "capo_elementalinference.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.put_feed_policy_response.PutFeedPolicyResponse":
         """<p>Attaches or replaces a resource-based policy on the specified feed. A resource-based policy grants cross-account access to the feed. </p>
@@ -1809,10 +1809,10 @@ class AsyncElementalInferenceClient:
 
     async def create_function(
         self,
+        *,
         name: "capo_elementalinference.types.resource_name.ResourceName",
         target: "capo_elementalinference.types.function_target.FunctionTarget",
         request_expression: "capo_elementalinference.types.jsonata_expression.JsonataExpression",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         response_expression: Optional[
             "capo_elementalinference.types.jsonata_expression.JsonataExpression"
@@ -1917,8 +1917,8 @@ class AsyncElementalInferenceClient:
 
     async def get_function(
         self,
-        id: "capo_elementalinference.types.function_id.FunctionId",
         *,
+        id: "capo_elementalinference.types.function_id.FunctionId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_function_response.GetFunctionResponse":
         """<p>Retrieves the details of a function, including its expressions, the media context that Elemental Inference derived from the request expression, and the feeds that currently reference it. </p>
@@ -1977,8 +1977,8 @@ class AsyncElementalInferenceClient:
 
     async def update_function(
         self,
-        id: "capo_elementalinference.types.function_id.FunctionId",
         *,
+        id: "capo_elementalinference.types.function_id.FunctionId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         name: Optional[
             "capo_elementalinference.types.resource_name.ResourceName"
@@ -2093,8 +2093,8 @@ class AsyncElementalInferenceClient:
 
     async def delete_function(
         self,
-        id: "capo_elementalinference.types.function_id.FunctionId",
         *,
+        id: "capo_elementalinference.types.function_id.FunctionId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> (
         "capo_elementalinference.types.delete_function_response.DeleteFunctionResponse"
@@ -2235,8 +2235,8 @@ class AsyncElementalInferenceClient:
 
     async def create_question_set(
         self,
-        name: "capo_elementalinference.types.resource_name.ResourceName",
         *,
+        name: "capo_elementalinference.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         yes_no: Optional[
             "capo_elementalinference.types.yes_no_question_list.YesNoQuestionList"
@@ -2308,8 +2308,8 @@ class AsyncElementalInferenceClient:
 
     async def get_question_set(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         question_set_version: Optional[
             "capo_elementalinference.types.question_set_version.QuestionSetVersion"
@@ -2366,8 +2366,8 @@ class AsyncElementalInferenceClient:
 
     async def update_question_set(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         yes_no: Optional[
             "capo_elementalinference.types.yes_no_question_list.YesNoQuestionList"
@@ -2441,8 +2441,8 @@ class AsyncElementalInferenceClient:
 
     async def delete_question_set(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_question_set_response.DeleteQuestionSetResponse":
         """<p>Deletes the specified question set, including its DRAFT version and all its published versions. You can't delete a question set while any feed references any of its versions, including an archived feed. You must first remove the question set from the customQuestions configuration of each feed output that references it, or delete those feeds. </p>
@@ -2567,8 +2567,8 @@ class AsyncElementalInferenceClient:
 
     async def create_question_set_version(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         sha256: Optional[
             "capo_elementalinference.types.question_set_sha256.QuestionSetSha256"
@@ -2631,9 +2631,9 @@ class AsyncElementalInferenceClient:
 
     async def delete_question_set_version(
         self,
+        *,
         id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         question_set_version: "capo_elementalinference.types.published_question_set_version.PublishedQuestionSetVersion",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_question_set_version_response.DeleteQuestionSetVersionResponse":
         """<p>Deletes a published version of the specified question set. You can't delete a version while a feed references it, including an archived feed. You can't restore a deleted version, and Elemental Inference doesn't reuse its number. </p> <p>You can't delete the DRAFT version on its own. To delete DRAFT, delete the question set by using DeleteQuestionSet. </p> <p>Deleting a version doesn't change the latestVersion of the question set, even if you delete the highest version. </p>
@@ -2685,8 +2685,8 @@ class AsyncElementalInferenceClient:
 
     async def list_question_set_versions(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2743,8 +2743,8 @@ class AsyncElementalInferenceClient:
 
     async def iter_list_question_set_versions(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2752,8 +2752,8 @@ class AsyncElementalInferenceClient:
         _token = next_token
         while True:
             _response = await self.list_question_set_versions(
-                id=id,
                 config_overrides=config_overrides,
+                id=id,
                 max_results=max_results,
                 next_token=_token,
             )

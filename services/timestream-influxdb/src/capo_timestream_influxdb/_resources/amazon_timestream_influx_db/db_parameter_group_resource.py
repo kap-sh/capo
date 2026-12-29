@@ -42,8 +42,8 @@ class DbParameterGroupResource:
 
     def create(
         self,
-        name: "capo_timestream_influxdb.types.db_parameter_group_name.DbParameterGroupName",
         *,
+        name: "capo_timestream_influxdb.types.db_parameter_group_name.DbParameterGroupName",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
         description: Optional[str] = None,
         parameters: Optional[
@@ -109,8 +109,8 @@ class DbParameterGroupResource:
 
     def read(
         self,
-        identifier: "capo_timestream_influxdb.types.db_parameter_group_identifier.DbParameterGroupIdentifier",
         *,
+        identifier: "capo_timestream_influxdb.types.db_parameter_group_identifier.DbParameterGroupIdentifier",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
     ) -> "capo_timestream_influxdb.types.get_db_parameter_group_output.GetDbParameterGroupOutput":
         """<p>Returns a Timestream for InfluxDB DB parameter group.</p>
@@ -220,8 +220,8 @@ class AsyncDbParameterGroupResource:
 
     async def create(
         self,
-        name: "capo_timestream_influxdb.types.db_parameter_group_name.DbParameterGroupName",
         *,
+        name: "capo_timestream_influxdb.types.db_parameter_group_name.DbParameterGroupName",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
         description: Optional[str] = None,
         parameters: Optional[
@@ -288,8 +288,8 @@ class AsyncDbParameterGroupResource:
 
     async def read(
         self,
-        identifier: "capo_timestream_influxdb.types.db_parameter_group_identifier.DbParameterGroupIdentifier",
         *,
+        identifier: "capo_timestream_influxdb.types.db_parameter_group_identifier.DbParameterGroupIdentifier",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
     ) -> "capo_timestream_influxdb.types.get_db_parameter_group_output.GetDbParameterGroupOutput":
         """<p>Returns a Timestream for InfluxDB DB parameter group.</p>

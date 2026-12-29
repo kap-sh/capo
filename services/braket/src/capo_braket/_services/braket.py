@@ -231,8 +231,8 @@ class BraketClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[BraketClientConfig] = None,
     ) -> (
         "capo_braket.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -280,9 +280,9 @@ class BraketClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_braket.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[BraketClientConfig] = None,
     ) -> "capo_braket.types.tag_resource_response.TagResourceResponse":
         """<p>Add a tag to the specified resource.</p>
@@ -330,9 +330,9 @@ class BraketClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_braket.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[BraketClientConfig] = None,
     ) -> "capo_braket.types.untag_resource_response.UntagResourceResponse":
         """<p>Remove tags from a resource.</p>
@@ -380,8 +380,8 @@ class BraketClient:
 
     def get_device(
         self,
-        device_arn: "capo_braket.types.device_arn.DeviceArn",
         *,
+        device_arn: "capo_braket.types.device_arn.DeviceArn",
         config_overrides: Optional[BraketClientConfig] = None,
     ) -> "capo_braket.types.get_device_response.GetDeviceResponse":
         """<p>Retrieves the devices available in Amazon Braket.</p> <note> <p>For backwards compatibility with older versions of BraketSchemas, OpenQASM information is omitted from GetDevice API calls. To get this information the user-agent needs to present a recent version of the BraketSchemas (1.8.0 or later). The Braket SDK automatically reports this for you. If you do not see OpenQASM results in the GetDevice response when using a Braket SDK, you may need to set AWS_EXECUTION_ENV environment variable to configure user-agent. See the code examples provided below for how to do this for the AWS CLI, Boto3, and the Go, Java, and JavaScript/TypeScript SDKs.</p> </note>
@@ -429,8 +429,8 @@ class BraketClient:
 
     def search_devices(
         self,
-        filters: "capo_braket.types.search_devices_filter_list.SearchDevicesFilterList",
         *,
+        filters: "capo_braket.types.search_devices_filter_list.SearchDevicesFilterList",
         config_overrides: Optional[BraketClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -485,8 +485,8 @@ class BraketClient:
 
     def iter_search_devices(
         self,
-        filters: "capo_braket.types.search_devices_filter_list.SearchDevicesFilterList",
         *,
+        filters: "capo_braket.types.search_devices_filter_list.SearchDevicesFilterList",
         config_overrides: Optional[BraketClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -494,10 +494,10 @@ class BraketClient:
         _token = next_token
         while True:
             _response = self.search_devices(
-                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                filters=filters,
             )
             _page = _resolve_path(_response, ("devices",))
             for _item in _page or []:
@@ -509,13 +509,13 @@ class BraketClient:
 
     def create_job(
         self,
+        *,
         algorithm_specification: "capo_braket.types.algorithm_specification.AlgorithmSpecification",
         output_data_config: "capo_braket.types.job_output_data_config.JobOutputDataConfig",
         job_name: str,
         role_arn: "capo_braket.types.role_arn.RoleArn",
         instance_config: "capo_braket.types.instance_config.InstanceConfig",
         device_config: "capo_braket.types.device_config.DeviceConfig",
-        *,
         config_overrides: Optional[BraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
         input_data_config: Optional[
@@ -613,8 +613,8 @@ class BraketClient:
 
     def get_job(
         self,
-        job_arn: "capo_braket.types.job_arn.JobArn",
         *,
+        job_arn: "capo_braket.types.job_arn.JobArn",
         config_overrides: Optional[BraketClientConfig] = None,
         additional_attribute_names: Optional[
             "capo_braket.types.hybrid_job_additional_attribute_names_list.HybridJobAdditionalAttributeNamesList"
@@ -662,8 +662,8 @@ class BraketClient:
 
     def cancel_job(
         self,
-        job_arn: "capo_braket.types.job_arn.JobArn",
         *,
+        job_arn: "capo_braket.types.job_arn.JobArn",
         config_overrides: Optional[BraketClientConfig] = None,
     ) -> "capo_braket.types.cancel_job_response.CancelJobResponse":
         """<p>Cancels an Amazon Braket hybrid job.</p>
@@ -712,8 +712,8 @@ class BraketClient:
 
     def search_jobs(
         self,
-        filters: "capo_braket.types.search_jobs_filter_list.SearchJobsFilterList",
         *,
+        filters: "capo_braket.types.search_jobs_filter_list.SearchJobsFilterList",
         config_overrides: Optional[BraketClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -768,8 +768,8 @@ class BraketClient:
 
     def iter_search_jobs(
         self,
-        filters: "capo_braket.types.search_jobs_filter_list.SearchJobsFilterList",
         *,
+        filters: "capo_braket.types.search_jobs_filter_list.SearchJobsFilterList",
         config_overrides: Optional[BraketClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -777,10 +777,10 @@ class BraketClient:
         _token = next_token
         while True:
             _response = self.search_jobs(
-                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                filters=filters,
             )
             _page = _resolve_path(_response, ("jobs",))
             for _item in _page or []:
@@ -792,12 +792,12 @@ class BraketClient:
 
     def create_quantum_task(
         self,
+        *,
         device_arn: "capo_braket.types.device_arn.DeviceArn",
         shots: int,
         output_s3_bucket: str,
         output_s3_key_prefix: str,
         action: "capo_braket.types.json_value.JsonValue",
-        *,
         config_overrides: Optional[BraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
         device_parameters: Optional["capo_braket.types.json_value.JsonValue"] = None,
@@ -882,8 +882,8 @@ class BraketClient:
 
     def get_quantum_task(
         self,
-        quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
         *,
+        quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
         config_overrides: Optional[BraketClientConfig] = None,
         additional_attribute_names: Optional[
             "capo_braket.types.quantum_task_additional_attribute_names_list.QuantumTaskAdditionalAttributeNamesList"
@@ -937,8 +937,8 @@ class BraketClient:
 
     def cancel_quantum_task(
         self,
-        quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
         *,
+        quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
         config_overrides: Optional[BraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
     ) -> "capo_braket.types.cancel_quantum_task_response.CancelQuantumTaskResponse":
@@ -992,8 +992,8 @@ class BraketClient:
 
     def search_quantum_tasks(
         self,
-        filters: "capo_braket.types.search_quantum_tasks_filter_list.SearchQuantumTasksFilterList",
         *,
+        filters: "capo_braket.types.search_quantum_tasks_filter_list.SearchQuantumTasksFilterList",
         config_overrides: Optional[BraketClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1048,8 +1048,8 @@ class BraketClient:
 
     def iter_search_quantum_tasks(
         self,
-        filters: "capo_braket.types.search_quantum_tasks_filter_list.SearchQuantumTasksFilterList",
         *,
+        filters: "capo_braket.types.search_quantum_tasks_filter_list.SearchQuantumTasksFilterList",
         config_overrides: Optional[BraketClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1057,10 +1057,10 @@ class BraketClient:
         _token = next_token
         while True:
             _response = self.search_quantum_tasks(
-                filters=filters,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                filters=filters,
             )
             _page = _resolve_path(_response, ("quantum_tasks",))
             for _item in _page or []:
@@ -1072,9 +1072,9 @@ class BraketClient:
 
     def create_spending_limit(
         self,
+        *,
         device_arn: "capo_braket.types.device_arn.DeviceArn",
         spending_limit: str,
-        *,
         config_overrides: Optional[BraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
         time_period: Optional["capo_braket.types.time_period.TimePeriod"] = None,
@@ -1137,8 +1137,8 @@ class BraketClient:
 
     def update_spending_limit(
         self,
-        spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
         *,
+        spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
         config_overrides: Optional[BraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
         spending_limit: Optional[str] = None,
@@ -1199,8 +1199,8 @@ class BraketClient:
 
     def delete_spending_limit(
         self,
-        spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
         *,
+        spending_limit_arn: "capo_braket.types.spending_limit_arn.SpendingLimitArn",
         config_overrides: Optional[BraketClientConfig] = None,
     ) -> "capo_braket.types.delete_spending_limit_response.DeleteSpendingLimitResponse":
         """<p>Deletes an existing spending limit. This operation permanently removes the spending limit and cannot be undone. After deletion, the associated device becomes unrestricted for spending.</p>

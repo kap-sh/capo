@@ -32,9 +32,9 @@ class ServiceInstanceOutputResource:
 
     def list(
         self,
+        *,
         service_instance_name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -113,9 +113,9 @@ class AsyncServiceInstanceOutputResource:
 
     async def list(
         self,
+        *,
         service_instance_name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"

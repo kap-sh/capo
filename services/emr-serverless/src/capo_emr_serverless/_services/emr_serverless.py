@@ -262,8 +262,8 @@ class EMRServerlessClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_emr_serverless.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_emr_serverless.types.resource_arn.ResourceArn",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags assigned to the resources.</p>
@@ -309,9 +309,9 @@ class EMRServerlessClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_emr_serverless.types.resource_arn.ResourceArn",
         tags: "capo_emr_serverless.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns tags to resources. A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and an optional value, both of which you define. Tags enable you to categorize your Amazon Web Services resources by attributes such as purpose, owner, or environment. When you have many resources of the same type, you can quickly identify a specific resource based on the tags you've assigned to it. </p>
@@ -359,9 +359,9 @@ class EMRServerlessClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_emr_serverless.types.resource_arn.ResourceArn",
         tag_keys: "capo_emr_serverless.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from resources.</p>
@@ -409,9 +409,9 @@ class EMRServerlessClient:
 
     def create_application(
         self,
+        *,
         release_label: "capo_emr_serverless.types.release_label.ReleaseLabel",
         type: "capo_emr_serverless.types.engine_type.EngineType",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         name: Optional[
             "capo_emr_serverless.types.application_name.ApplicationName"
@@ -581,8 +581,8 @@ class EMRServerlessClient:
 
     def get_application(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.get_application_response.GetApplicationResponse":
         """<p>Displays detailed information about a specified application.</p>
@@ -638,8 +638,8 @@ class EMRServerlessClient:
 
     def update_application(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         client_token: Optional[
             "capo_emr_serverless.types.client_token.ClientToken"
@@ -816,8 +816,8 @@ class EMRServerlessClient:
 
     def delete_application(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes an application. An application has to be in a stopped or created state in order to be deleted.</p>
@@ -947,10 +947,10 @@ class EMRServerlessClient:
 
     def get_resource_dashboard(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         resource_id: "capo_emr_serverless.types.resource_id.ResourceId",
         resource_type: "capo_emr_serverless.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         access_system_profile_logs: Optional[bool] = None,
     ) -> "capo_emr_serverless.types.get_resource_dashboard_response.GetResourceDashboardResponse":
@@ -1004,8 +1004,8 @@ class EMRServerlessClient:
 
     def start_application(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> (
         "capo_emr_serverless.types.start_application_response.StartApplicationResponse"
@@ -1054,8 +1054,8 @@ class EMRServerlessClient:
 
     def stop_application(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.stop_application_response.StopApplicationResponse":
         """<p>Stops a specified application and releases initial capacity if configured. All scheduled and running jobs must be completed or cancelled before stopping an application.</p>
@@ -1101,9 +1101,9 @@ class EMRServerlessClient:
 
     def start_job_run(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         execution_role_arn: "capo_emr_serverless.types.iam_role_arn.IAMRoleArn",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         client_token: Optional[
             "capo_emr_serverless.types.client_token.ClientToken"
@@ -1215,9 +1215,9 @@ class EMRServerlessClient:
 
     def get_job_run(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         attempt: Optional[
             "capo_emr_serverless.types.attempt_number.AttemptNumber"
@@ -1281,9 +1281,9 @@ class EMRServerlessClient:
 
     def cancel_job_run(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         shutdown_grace_period_in_seconds: Optional[
             "capo_emr_serverless.types.shutdown_grace_period_in_seconds.ShutdownGracePeriodInSeconds"
@@ -1339,8 +1339,8 @@ class EMRServerlessClient:
 
     def list_job_runs(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         next_token: Optional["capo_emr_serverless.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -1411,8 +1411,8 @@ class EMRServerlessClient:
 
     def iter_list_job_runs(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         next_token: Optional["capo_emr_serverless.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -1426,8 +1426,8 @@ class EMRServerlessClient:
         _token = next_token
         while True:
             _response = self.list_job_runs(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 next_token=_token,
                 max_results=max_results,
                 created_at_after=created_at_after,
@@ -1445,9 +1445,9 @@ class EMRServerlessClient:
 
     def get_dashboard_for_job_run(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         attempt: Optional[
             "capo_emr_serverless.types.attempt_number.AttemptNumber"
@@ -1505,9 +1505,9 @@ class EMRServerlessClient:
 
     def list_job_run_attempts(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         next_token: Optional["capo_emr_serverless.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -1563,9 +1563,9 @@ class EMRServerlessClient:
 
     def iter_list_job_run_attempts(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         next_token: Optional["capo_emr_serverless.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -1573,9 +1573,9 @@ class EMRServerlessClient:
         _token = next_token
         while True:
             _response = self.list_job_run_attempts(
+                config_overrides=config_overrides,
                 application_id=application_id,
                 job_run_id=job_run_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1589,9 +1589,9 @@ class EMRServerlessClient:
 
     def start_session(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         execution_role_arn: "capo_emr_serverless.types.iam_role_arn.IAMRoleArn",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         client_token: Optional[
             "capo_emr_serverless.types.client_token.ClientToken"
@@ -1678,9 +1678,9 @@ class EMRServerlessClient:
 
     def get_session(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         session_id: "capo_emr_serverless.types.session_id.SessionId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.get_session_response.GetSessionResponse":
         """<p>Displays detailed information about a session.</p>
@@ -1738,9 +1738,9 @@ class EMRServerlessClient:
 
     def terminate_session(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         session_id: "capo_emr_serverless.types.session_id.SessionId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> (
         "capo_emr_serverless.types.terminate_session_response.TerminateSessionResponse"
@@ -1790,8 +1790,8 @@ class EMRServerlessClient:
 
     def list_sessions(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         next_token: Optional["capo_emr_serverless.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -1859,8 +1859,8 @@ class EMRServerlessClient:
 
     def iter_list_sessions(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         next_token: Optional["capo_emr_serverless.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -1873,8 +1873,8 @@ class EMRServerlessClient:
         _token = next_token
         while True:
             _response = self.list_sessions(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 next_token=_token,
                 max_results=max_results,
                 states=states,
@@ -1891,9 +1891,9 @@ class EMRServerlessClient:
 
     def get_session_endpoint(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         session_id: "capo_emr_serverless.types.session_id.SessionId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.get_session_endpoint_response.GetSessionEndpointResponse":
         """<p>Returns the session endpoint URL and a time-limited authentication token for the specified session. Use the endpoint and token to connect a client to the session. Call this operation again when the authentication token expires to obtain a new token.</p>

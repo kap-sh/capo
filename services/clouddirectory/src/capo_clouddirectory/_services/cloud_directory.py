@@ -324,10 +324,10 @@ class CloudDirectoryClient:
 
     def add_facet_to_object(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         schema_facet: "capo_clouddirectory.types.schema_facet.SchemaFacet",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         object_attribute_list: Optional[
             "capo_clouddirectory.types.attribute_key_and_value_list.AttributeKeyAndValueList"
@@ -394,9 +394,9 @@ class CloudDirectoryClient:
 
     def apply_schema(
         self,
+        *,
         published_schema_arn: "capo_clouddirectory.types.arn.Arn",
         directory_arn: "capo_clouddirectory.types.arn.Arn",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.apply_schema_response.ApplySchemaResponse":
         """<p>Copies the input published schema, at the specified version, into the <a>Directory</a> with the same name and version as that of the published schema.</p>
@@ -455,11 +455,11 @@ class CloudDirectoryClient:
 
     def attach_object(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         parent_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
         child_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
         link_name: "capo_clouddirectory.types.link_name.LinkName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.attach_object_response.AttachObjectResponse":
         """<p>Attaches an existing object to another object. An object can be accessed in two ways:</p> <ol> <li> <p>Using the path</p> </li> <li> <p>Using <code>ObjectIdentifier</code> </p> </li> </ol>
@@ -524,10 +524,10 @@ class CloudDirectoryClient:
 
     def attach_policy(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         policy_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.attach_policy_response.AttachPolicyResponse":
         """<p>Attaches a policy object to a regular object. An object can have a limited number of attached policies.</p>
@@ -588,10 +588,10 @@ class CloudDirectoryClient:
 
     def attach_to_index(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         index_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
         target_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.attach_to_index_response.AttachToIndexResponse":
         """<p>Attaches the specified object to the specified index.</p>
@@ -655,12 +655,12 @@ class CloudDirectoryClient:
 
     def attach_typed_link(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         source_object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
         target_object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
         typed_link_facet: "capo_clouddirectory.types.typed_link_schema_and_facet_name.TypedLinkSchemaAndFacetName",
         attributes: "capo_clouddirectory.types.attribute_name_and_value_list.AttributeNameAndValueList",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.attach_typed_link_response.AttachTypedLinkResponse":
         """<p>Attaches a typed link to a specified source and target object. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
@@ -726,9 +726,9 @@ class CloudDirectoryClient:
 
     def batch_read(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         operations: "capo_clouddirectory.types.batch_read_operation_list.BatchReadOperationList",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         consistency_level: Optional[
             "capo_clouddirectory.types.consistency_level.ConsistencyLevel"
@@ -791,9 +791,9 @@ class CloudDirectoryClient:
 
     def batch_write(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         operations: "capo_clouddirectory.types.batch_write_operation_list.BatchWriteOperationList",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.batch_write_response.BatchWriteResponse":
         """<p>Performs all the write operations in a batch. Either all the operations succeed or none.</p>
@@ -851,9 +851,9 @@ class CloudDirectoryClient:
 
     def create_directory(
         self,
+        *,
         name: "capo_clouddirectory.types.directory_name.DirectoryName",
         schema_arn: "capo_clouddirectory.types.arn.Arn",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.create_directory_response.CreateDirectoryResponse":
         """<p>Creates a <a>Directory</a> by copying the published schema into the directory. A directory cannot be created without a schema.</p> <p>You can also quickly create a directory using a managed schema, called the <code>QuickStartSchema</code>. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/schemas_managed.html">Managed Schema</a> in the <i>Amazon Cloud Directory Developer Guide</i>.</p>
@@ -911,9 +911,9 @@ class CloudDirectoryClient:
 
     def create_facet(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         name: "capo_clouddirectory.types.facet_name.FacetName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         attributes: Optional[
             "capo_clouddirectory.types.facet_attribute_list.FacetAttributeList"
@@ -991,10 +991,10 @@ class CloudDirectoryClient:
 
     def create_index(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         ordered_indexed_attribute_list: "capo_clouddirectory.types.attribute_key_list.AttributeKeyList",
         is_unique: "capo_clouddirectory.types.bool.Bool",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         parent_reference: Optional[
             "capo_clouddirectory.types.object_reference.ObjectReference"
@@ -1067,9 +1067,9 @@ class CloudDirectoryClient:
 
     def create_object(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         schema_facets: "capo_clouddirectory.types.schema_facet_list.SchemaFacetList",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         object_attribute_list: Optional[
             "capo_clouddirectory.types.attribute_key_and_value_list.AttributeKeyAndValueList"
@@ -1146,8 +1146,8 @@ class CloudDirectoryClient:
 
     def create_schema(
         self,
-        name: "capo_clouddirectory.types.schema_name.SchemaName",
         *,
+        name: "capo_clouddirectory.types.schema_name.SchemaName",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.create_schema_response.CreateSchemaResponse":
         """<p>Creates a new schema in a development state. A schema can exist in three phases:</p> <ul> <li> <p> <i>Development:</i> This is a mutable phase of the schema. All new schemas are in the development phase. Once the schema is finalized, it can be published.</p> </li> <li> <p> <i>Published:</i> Published schemas are immutable and have a version associated with them.</p> </li> <li> <p> <i>Applied:</i> Applied schemas are mutable in a way that allows you to add new schema facets. You can also add new, nonrequired attributes to existing schema facets. You can apply only published schemas to directories. </p> </li> </ul>
@@ -1202,9 +1202,9 @@ class CloudDirectoryClient:
 
     def create_typed_link_facet(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         facet: "capo_clouddirectory.types.typed_link_facet.TypedLinkFacet",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.create_typed_link_facet_response.CreateTypedLinkFacetResponse":
         """<p>Creates a <a>TypedLinkFacet</a>. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
@@ -1264,8 +1264,8 @@ class CloudDirectoryClient:
 
     def delete_directory(
         self,
-        directory_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        directory_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.delete_directory_response.DeleteDirectoryResponse":
         """<p>Deletes a directory. Only disabled directories can be deleted. A deleted directory cannot be undone. Exercise extreme caution when deleting directories.</p>
@@ -1322,9 +1322,9 @@ class CloudDirectoryClient:
 
     def delete_facet(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         name: "capo_clouddirectory.types.facet_name.FacetName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.delete_facet_response.DeleteFacetResponse":
         """<p>Deletes a given <a>Facet</a>. All attributes and <a>Rule</a>s that are associated with the facet will be deleted. Only development schema facets are allowed deletion.</p>
@@ -1383,9 +1383,9 @@ class CloudDirectoryClient:
 
     def delete_object(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.delete_object_response.DeleteObjectResponse":
         """<p>Deletes an object and its associated attributes. Only objects with no children and no parents can be deleted. The maximum number of attributes that can be deleted during an object deletion is 30. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/limits.html">Amazon Cloud Directory Limits</a>.</p>
@@ -1444,8 +1444,8 @@ class CloudDirectoryClient:
 
     def delete_schema(
         self,
-        schema_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        schema_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.delete_schema_response.DeleteSchemaResponse":
         """<p>Deletes a given schema. Schemas in a development and published state can only be deleted. </p>
@@ -1501,9 +1501,9 @@ class CloudDirectoryClient:
 
     def delete_typed_link_facet(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         name: "capo_clouddirectory.types.typed_link_name.TypedLinkName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.delete_typed_link_facet_response.DeleteTypedLinkFacetResponse":
         """<p>Deletes a <a>TypedLinkFacet</a>. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
@@ -1561,10 +1561,10 @@ class CloudDirectoryClient:
 
     def detach_from_index(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         index_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
         target_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.detach_from_index_response.DetachFromIndexResponse":
         """<p>Detaches the specified object from the specified index.</p>
@@ -1626,10 +1626,10 @@ class CloudDirectoryClient:
 
     def detach_object(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         parent_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
         link_name: "capo_clouddirectory.types.link_name.LinkName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.detach_object_response.DetachObjectResponse":
         """<p>Detaches a given object from the parent object. The object that is to be detached from the parent is specified by the link name.</p>
@@ -1690,10 +1690,10 @@ class CloudDirectoryClient:
 
     def detach_policy(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         policy_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.detach_policy_response.DetachPolicyResponse":
         """<p>Detaches a policy from an object.</p>
@@ -1754,9 +1754,9 @@ class CloudDirectoryClient:
 
     def detach_typed_link(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         typed_link_specifier: "capo_clouddirectory.types.typed_link_specifier.TypedLinkSpecifier",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> None:
         """<p>Detaches a typed link from a specified source and target object. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
@@ -1813,8 +1813,8 @@ class CloudDirectoryClient:
 
     def disable_directory(
         self,
-        directory_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        directory_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> (
         "capo_clouddirectory.types.disable_directory_response.DisableDirectoryResponse"
@@ -1872,8 +1872,8 @@ class CloudDirectoryClient:
 
     def enable_directory(
         self,
-        directory_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        directory_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.enable_directory_response.EnableDirectoryResponse":
         """<p>Enables the specified directory. Only disabled directories can be enabled. Once enabled, the directory can then be read and written to.</p>
@@ -1929,8 +1929,8 @@ class CloudDirectoryClient:
 
     def get_applied_schema_version(
         self,
-        schema_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        schema_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.get_applied_schema_version_response.GetAppliedSchemaVersionResponse":
         """<p>Returns current applied schema version ARN, including the minor version in use.</p>
@@ -1980,8 +1980,8 @@ class CloudDirectoryClient:
 
     def get_directory(
         self,
-        directory_arn: "capo_clouddirectory.types.directory_arn.DirectoryArn",
         *,
+        directory_arn: "capo_clouddirectory.types.directory_arn.DirectoryArn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.get_directory_response.GetDirectoryResponse":
         """<p>Retrieves metadata about a directory.</p>
@@ -2035,9 +2035,9 @@ class CloudDirectoryClient:
 
     def get_facet(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         name: "capo_clouddirectory.types.facet_name.FacetName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.get_facet_response.GetFacetResponse":
         """<p>Gets details of the <a>Facet</a>, such as facet name, attributes, <a>Rule</a>s, or <code>ObjectType</code>. You can call this on all kinds of schema facets -- published, development, or applied.</p>
@@ -2095,10 +2095,10 @@ class CloudDirectoryClient:
 
     def get_link_attributes(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         typed_link_specifier: "capo_clouddirectory.types.typed_link_specifier.TypedLinkSpecifier",
         attribute_names: "capo_clouddirectory.types.attribute_name_list.AttributeNameList",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         consistency_level: Optional[
             "capo_clouddirectory.types.consistency_level.ConsistencyLevel"
@@ -2160,11 +2160,11 @@ class CloudDirectoryClient:
 
     def get_object_attributes(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
         schema_facet: "capo_clouddirectory.types.schema_facet.SchemaFacet",
         attribute_names: "capo_clouddirectory.types.attribute_name_list.AttributeNameList",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         consistency_level: Optional[
             "capo_clouddirectory.types.consistency_level.ConsistencyLevel"
@@ -2228,9 +2228,9 @@ class CloudDirectoryClient:
 
     def get_object_information(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         consistency_level: Optional[
             "capo_clouddirectory.types.consistency_level.ConsistencyLevel"
@@ -2294,8 +2294,8 @@ class CloudDirectoryClient:
 
     def get_schema_as_json(
         self,
-        schema_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        schema_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> (
         "capo_clouddirectory.types.get_schema_as_json_response.GetSchemaAsJsonResponse"
@@ -2352,9 +2352,9 @@ class CloudDirectoryClient:
 
     def get_typed_link_facet_information(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         name: "capo_clouddirectory.types.typed_link_name.TypedLinkName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.get_typed_link_facet_information_response.GetTypedLinkFacetInformationResponse":
         """<p>Returns the identity attribute order for a specific <a>TypedLinkFacet</a>. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
@@ -2413,8 +2413,8 @@ class CloudDirectoryClient:
 
     def list_applied_schema_arns(
         self,
-        directory_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        directory_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         schema_arn: Optional["capo_clouddirectory.types.arn.Arn"] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
@@ -2484,8 +2484,8 @@ class CloudDirectoryClient:
 
     def iter_list_applied_schema_arns(
         self,
-        directory_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        directory_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         schema_arn: Optional["capo_clouddirectory.types.arn.Arn"] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
@@ -2496,8 +2496,8 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_applied_schema_arns(
-                directory_arn=directory_arn,
                 config_overrides=config_overrides,
+                directory_arn=directory_arn,
                 schema_arn=schema_arn,
                 next_token=_token,
                 max_results=max_results,
@@ -2510,9 +2510,9 @@ class CloudDirectoryClient:
 
     def list_attached_indices(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         target_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2586,9 +2586,9 @@ class CloudDirectoryClient:
 
     def iter_list_attached_indices(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         target_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2601,9 +2601,9 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_attached_indices(
+                config_overrides=config_overrides,
                 directory_arn=directory_arn,
                 target_reference=target_reference,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 consistency_level=consistency_level,
@@ -2795,9 +2795,9 @@ class CloudDirectoryClient:
 
     def list_facet_attributes(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         name: "capo_clouddirectory.types.facet_name.FacetName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2866,9 +2866,9 @@ class CloudDirectoryClient:
 
     def iter_list_facet_attributes(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         name: "capo_clouddirectory.types.facet_name.FacetName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2878,9 +2878,9 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_facet_attributes(
+                config_overrides=config_overrides,
                 schema_arn=schema_arn,
                 name=name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2892,8 +2892,8 @@ class CloudDirectoryClient:
 
     def list_facet_names(
         self,
-        schema_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        schema_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2959,8 +2959,8 @@ class CloudDirectoryClient:
 
     def iter_list_facet_names(
         self,
-        schema_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        schema_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2970,8 +2970,8 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_facet_names(
-                schema_arn=schema_arn,
                 config_overrides=config_overrides,
+                schema_arn=schema_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2983,9 +2983,9 @@ class CloudDirectoryClient:
 
     def list_incoming_typed_links(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         filter_attribute_ranges: Optional[
             "capo_clouddirectory.types.typed_link_attribute_range_list.TypedLinkAttributeRangeList"
@@ -3073,9 +3073,9 @@ class CloudDirectoryClient:
 
     def list_index(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         index_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         ranges_on_indexed_values: Optional[
             "capo_clouddirectory.types.object_attribute_range_list.ObjectAttributeRangeList"
@@ -3158,9 +3158,9 @@ class CloudDirectoryClient:
 
     def iter_list_index(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         index_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         ranges_on_indexed_values: Optional[
             "capo_clouddirectory.types.object_attribute_range_list.ObjectAttributeRangeList"
@@ -3176,10 +3176,10 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_index(
-                directory_arn=directory_arn,
-                index_reference=index_reference,
                 config_overrides=config_overrides,
+                directory_arn=directory_arn,
                 ranges_on_indexed_values=ranges_on_indexed_values,
+                index_reference=index_reference,
                 max_results=max_results,
                 next_token=_token,
                 consistency_level=consistency_level,
@@ -3276,9 +3276,9 @@ class CloudDirectoryClient:
 
     def list_object_attributes(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3360,9 +3360,9 @@ class CloudDirectoryClient:
 
     def iter_list_object_attributes(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3378,9 +3378,9 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_object_attributes(
+                config_overrides=config_overrides,
                 directory_arn=directory_arn,
                 object_reference=object_reference,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 consistency_level=consistency_level,
@@ -3394,9 +3394,9 @@ class CloudDirectoryClient:
 
     def list_object_children(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3472,9 +3472,9 @@ class CloudDirectoryClient:
 
     def iter_list_object_children(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3487,9 +3487,9 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_object_children(
+                config_overrides=config_overrides,
                 directory_arn=directory_arn,
                 object_reference=object_reference,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 consistency_level=consistency_level,
@@ -3502,9 +3502,9 @@ class CloudDirectoryClient:
 
     def list_object_parent_paths(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3568,9 +3568,9 @@ class CloudDirectoryClient:
 
     def iter_list_object_parent_paths(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3580,9 +3580,9 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_object_parent_paths(
+                config_overrides=config_overrides,
                 directory_arn=directory_arn,
                 object_reference=object_reference,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3594,9 +3594,9 @@ class CloudDirectoryClient:
 
     def list_object_parents(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3675,9 +3675,9 @@ class CloudDirectoryClient:
 
     def iter_list_object_parents(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3693,9 +3693,9 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_object_parents(
+                config_overrides=config_overrides,
                 directory_arn=directory_arn,
                 object_reference=object_reference,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 consistency_level=consistency_level,
@@ -3709,9 +3709,9 @@ class CloudDirectoryClient:
 
     def list_object_policies(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3781,9 +3781,9 @@ class CloudDirectoryClient:
 
     def iter_list_object_policies(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3796,9 +3796,9 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_object_policies(
+                config_overrides=config_overrides,
                 directory_arn=directory_arn,
                 object_reference=object_reference,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 consistency_level=consistency_level,
@@ -3811,9 +3811,9 @@ class CloudDirectoryClient:
 
     def list_outgoing_typed_links(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         filter_attribute_ranges: Optional[
             "capo_clouddirectory.types.typed_link_attribute_range_list.TypedLinkAttributeRangeList"
@@ -3896,9 +3896,9 @@ class CloudDirectoryClient:
 
     def list_policy_attachments(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         policy_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3969,9 +3969,9 @@ class CloudDirectoryClient:
 
     def iter_list_policy_attachments(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         policy_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3984,9 +3984,9 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_policy_attachments(
+                config_overrides=config_overrides,
                 directory_arn=directory_arn,
                 policy_reference=policy_reference,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 consistency_level=consistency_level,
@@ -4085,8 +4085,8 @@ class CloudDirectoryClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        resource_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4147,8 +4147,8 @@ class CloudDirectoryClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        resource_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4158,8 +4158,8 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4171,9 +4171,9 @@ class CloudDirectoryClient:
 
     def list_typed_link_facet_attributes(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         name: "capo_clouddirectory.types.typed_link_name.TypedLinkName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4237,9 +4237,9 @@ class CloudDirectoryClient:
 
     def iter_list_typed_link_facet_attributes(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         name: "capo_clouddirectory.types.typed_link_name.TypedLinkName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4249,9 +4249,9 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_typed_link_facet_attributes(
+                config_overrides=config_overrides,
                 schema_arn=schema_arn,
                 name=name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4263,8 +4263,8 @@ class CloudDirectoryClient:
 
     def list_typed_link_facet_names(
         self,
-        schema_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        schema_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4325,8 +4325,8 @@ class CloudDirectoryClient:
 
     def iter_list_typed_link_facet_names(
         self,
-        schema_arn: "capo_clouddirectory.types.arn.Arn",
         *,
+        schema_arn: "capo_clouddirectory.types.arn.Arn",
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4336,8 +4336,8 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.list_typed_link_facet_names(
-                schema_arn=schema_arn,
                 config_overrides=config_overrides,
+                schema_arn=schema_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4349,9 +4349,9 @@ class CloudDirectoryClient:
 
     def lookup_policy(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4415,9 +4415,9 @@ class CloudDirectoryClient:
 
     def iter_lookup_policy(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         next_token: Optional["capo_clouddirectory.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4427,9 +4427,9 @@ class CloudDirectoryClient:
         _token = next_token
         while True:
             _response = self.lookup_policy(
+                config_overrides=config_overrides,
                 directory_arn=directory_arn,
                 object_reference=object_reference,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4441,9 +4441,9 @@ class CloudDirectoryClient:
 
     def publish_schema(
         self,
+        *,
         development_schema_arn: "capo_clouddirectory.types.arn.Arn",
         version: "capo_clouddirectory.types.version.Version",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         minor_version: Optional["capo_clouddirectory.types.version.Version"] = None,
         name: Optional["capo_clouddirectory.types.schema_name.SchemaName"] = None,
@@ -4504,9 +4504,9 @@ class CloudDirectoryClient:
 
     def put_schema_from_json(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         document: "capo_clouddirectory.types.schema_json_document.SchemaJsonDocument",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.put_schema_from_json_response.PutSchemaFromJsonResponse":
         """<p>Allows a schema to be updated using JSON upload. Only available for development schemas. See <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/schemas_jsonformat.html#schemas_json">JSON Schema Format</a> for more information.</p>
@@ -4559,10 +4559,10 @@ class CloudDirectoryClient:
 
     def remove_facet_from_object(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         schema_facet: "capo_clouddirectory.types.schema_facet.SchemaFacet",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.remove_facet_from_object_response.RemoveFacetFromObjectResponse":
         """<p>Removes the specified facet from the specified object.</p>
@@ -4618,9 +4618,9 @@ class CloudDirectoryClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_clouddirectory.types.arn.Arn",
         tags: "capo_clouddirectory.types.tag_list.TagList",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.tag_resource_response.TagResourceResponse":
         """<p>An API operation for adding tags to a resource.</p>
@@ -4673,9 +4673,9 @@ class CloudDirectoryClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_clouddirectory.types.arn.Arn",
         tag_keys: "capo_clouddirectory.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.untag_resource_response.UntagResourceResponse":
         """<p>An API operation for removing tags from a resource.</p>
@@ -4728,9 +4728,9 @@ class CloudDirectoryClient:
 
     def update_facet(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         name: "capo_clouddirectory.types.facet_name.FacetName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         attribute_updates: Optional[
             "capo_clouddirectory.types.facet_attribute_update_list.FacetAttributeUpdateList"
@@ -4798,10 +4798,10 @@ class CloudDirectoryClient:
 
     def update_link_attributes(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         typed_link_specifier: "capo_clouddirectory.types.typed_link_specifier.TypedLinkSpecifier",
         attribute_updates: "capo_clouddirectory.types.link_attribute_update_list.LinkAttributeUpdateList",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.update_link_attributes_response.UpdateLinkAttributesResponse":
         """<p>Updates a given typed link’s attributes. Attributes to be updated must not contribute to the typed link’s identity, as defined by its <code>IdentityAttributeOrder</code>.</p>
@@ -4857,10 +4857,10 @@ class CloudDirectoryClient:
 
     def update_object_attributes(
         self,
+        *,
         directory_arn: "capo_clouddirectory.types.arn.Arn",
         object_reference: "capo_clouddirectory.types.object_reference.ObjectReference",
         attribute_updates: "capo_clouddirectory.types.object_attribute_update_list.ObjectAttributeUpdateList",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.update_object_attributes_response.UpdateObjectAttributesResponse":
         """<p>Updates a given object's attributes.</p>
@@ -4917,9 +4917,9 @@ class CloudDirectoryClient:
 
     def update_schema(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         name: "capo_clouddirectory.types.schema_name.SchemaName",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.update_schema_response.UpdateSchemaResponse":
         """<p>Updates the schema name with a new name. Only development schema names can be updated.</p>
@@ -4971,11 +4971,11 @@ class CloudDirectoryClient:
 
     def update_typed_link_facet(
         self,
+        *,
         schema_arn: "capo_clouddirectory.types.arn.Arn",
         name: "capo_clouddirectory.types.typed_link_name.TypedLinkName",
         attribute_updates: "capo_clouddirectory.types.typed_link_facet_attribute_update_list.TypedLinkFacetAttributeUpdateList",
         identity_attribute_order: "capo_clouddirectory.types.attribute_name_list.AttributeNameList",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
     ) -> "capo_clouddirectory.types.update_typed_link_facet_response.UpdateTypedLinkFacetResponse":
         """<p>Updates a <a>TypedLinkFacet</a>. For more information, see <a href="https://docs.aws.amazon.com/clouddirectory/latest/developerguide/directory_objects_links.html#directory_objects_links_typedlink">Typed Links</a>.</p>
@@ -5035,9 +5035,9 @@ class CloudDirectoryClient:
 
     def upgrade_applied_schema(
         self,
+        *,
         published_schema_arn: "capo_clouddirectory.types.arn.Arn",
         directory_arn: "capo_clouddirectory.types.arn.Arn",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         dry_run: Optional["capo_clouddirectory.types.bool.Bool"] = None,
     ) -> "capo_clouddirectory.types.upgrade_applied_schema_response.UpgradeAppliedSchemaResponse":
@@ -5095,10 +5095,10 @@ class CloudDirectoryClient:
 
     def upgrade_published_schema(
         self,
+        *,
         development_schema_arn: "capo_clouddirectory.types.arn.Arn",
         published_schema_arn: "capo_clouddirectory.types.arn.Arn",
         minor_version: "capo_clouddirectory.types.version.Version",
-        *,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         dry_run: Optional["capo_clouddirectory.types.bool.Bool"] = None,
     ) -> "capo_clouddirectory.types.upgrade_published_schema_response.UpgradePublishedSchemaResponse":

@@ -534,8 +534,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def delete_cell(
         self,
-        cell_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        cell_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
     ) -> None:
         """<p>Delete a cell. When successful, the response code is 204, with no response body.</p>
@@ -582,8 +582,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def delete_cross_account_authorization(
         self,
-        cross_account_authorization: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        cross_account_authorization: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
     ) -> "capo_route53_recovery_readiness.types.delete_cross_account_authorization_response.DeleteCrossAccountAuthorizationResponse":
         """<p>Deletes cross account readiness authorization.</p>
@@ -631,8 +631,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def delete_readiness_check(
         self,
-        readiness_check_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        readiness_check_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
     ) -> None:
         """<p>Deletes a readiness check.</p>
@@ -679,8 +679,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def delete_recovery_group(
         self,
-        recovery_group_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        recovery_group_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
     ) -> None:
         """<p>Deletes a recovery group.</p>
@@ -727,8 +727,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def delete_resource_set(
         self,
-        resource_set_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        resource_set_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
     ) -> None:
         """<p>Deletes a resource set.</p>
@@ -775,8 +775,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def get_architecture_recommendations(
         self,
-        recovery_group_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        recovery_group_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_readiness.types.max_results.MaxResults"
@@ -837,8 +837,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def get_cell(
         self,
-        cell_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        cell_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
     ) -> "capo_route53_recovery_readiness.types.get_cell_response.GetCellResponse":
         """<p>Gets information about a cell including cell name, cell Amazon Resource Name (ARN), ARNs of nested cells for this cell, and a list of those cell ARNs with their associated recovery group ARNs.</p>
@@ -887,8 +887,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def get_cell_readiness_summary(
         self,
-        cell_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        cell_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_readiness.types.max_results.MaxResults"
@@ -949,8 +949,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def iter_get_cell_readiness_summary(
         self,
-        cell_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        cell_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_readiness.types.max_results.MaxResults"
@@ -962,8 +962,8 @@ class AsyncRoute53RecoveryReadinessClient:
         _token = next_token
         while True:
             _response = await self.get_cell_readiness_summary(
-                cell_name=cell_name,
                 config_overrides=config_overrides,
+                cell_name=cell_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -977,8 +977,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def get_readiness_check(
         self,
-        readiness_check_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        readiness_check_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
     ) -> "capo_route53_recovery_readiness.types.get_readiness_check_response.GetReadinessCheckResponse":
         """<p>Gets details about a readiness check.</p>
@@ -1027,9 +1027,9 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def get_readiness_check_resource_status(
         self,
+        *,
         readiness_check_name: "capo_route53_recovery_readiness.types.__string.__string",
         resource_identifier: "capo_route53_recovery_readiness.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_readiness.types.max_results.MaxResults"
@@ -1092,9 +1092,9 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def iter_get_readiness_check_resource_status(
         self,
+        *,
         readiness_check_name: "capo_route53_recovery_readiness.types.__string.__string",
         resource_identifier: "capo_route53_recovery_readiness.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_readiness.types.max_results.MaxResults"
@@ -1106,11 +1106,11 @@ class AsyncRoute53RecoveryReadinessClient:
         _token = next_token
         while True:
             _response = await self.get_readiness_check_resource_status(
-                readiness_check_name=readiness_check_name,
-                resource_identifier=resource_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                readiness_check_name=readiness_check_name,
+                resource_identifier=resource_identifier,
             )
             _page = _resolve_path(_response, ("rules",))
             for _item in _page or []:
@@ -1122,8 +1122,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def get_readiness_check_status(
         self,
-        readiness_check_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        readiness_check_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_readiness.types.max_results.MaxResults"
@@ -1184,8 +1184,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def iter_get_readiness_check_status(
         self,
-        readiness_check_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        readiness_check_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_readiness.types.max_results.MaxResults"
@@ -1197,10 +1197,10 @@ class AsyncRoute53RecoveryReadinessClient:
         _token = next_token
         while True:
             _response = await self.get_readiness_check_status(
-                readiness_check_name=readiness_check_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                readiness_check_name=readiness_check_name,
             )
             _page = _resolve_path(_response, ("resources",))
             for _item in _page or []:
@@ -1212,8 +1212,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def get_recovery_group(
         self,
-        recovery_group_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        recovery_group_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
     ) -> "capo_route53_recovery_readiness.types.get_recovery_group_response.GetRecoveryGroupResponse":
         """<p>Gets details about a recovery group, including a list of the cells that are included in it.</p>
@@ -1262,8 +1262,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def get_recovery_group_readiness_summary(
         self,
-        recovery_group_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        recovery_group_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_readiness.types.max_results.MaxResults"
@@ -1324,8 +1324,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def iter_get_recovery_group_readiness_summary(
         self,
-        recovery_group_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        recovery_group_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_readiness.types.max_results.MaxResults"
@@ -1337,10 +1337,10 @@ class AsyncRoute53RecoveryReadinessClient:
         _token = next_token
         while True:
             _response = await self.get_recovery_group_readiness_summary(
-                recovery_group_name=recovery_group_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                recovery_group_name=recovery_group_name,
             )
             _page = _resolve_path(_response, ("readiness_checks",))
             for _item in _page or []:
@@ -1352,8 +1352,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def get_resource_set(
         self,
-        resource_set_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        resource_set_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
     ) -> "capo_route53_recovery_readiness.types.get_resource_set_response.GetResourceSetResponse":
         """<p>Displays the details about a resource set, including a list of the resources in the set.</p>
@@ -1910,8 +1910,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def list_tags_for_resources(
         self,
-        resource_arn: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        resource_arn: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
     ) -> "capo_route53_recovery_readiness.types.list_tags_for_resources_response.ListTagsForResourcesResponse":
         """<p>Lists the tags for a resource.</p>
@@ -1958,8 +1958,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def tag_resource(
         self,
-        resource_arn: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        resource_arn: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         tags: Optional["capo_route53_recovery_readiness.types.tags.Tags"] = None,
     ) -> "capo_route53_recovery_readiness.types.tag_resource_response.TagResourceResponse":
@@ -2010,8 +2010,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def untag_resource(
         self,
-        resource_arn: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        resource_arn: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         tag_keys: Optional[
             "capo_route53_recovery_readiness.types.__list_of__string.__listOf__string"
@@ -2062,8 +2062,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def update_cell(
         self,
-        cell_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        cell_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         cells: Optional[
             "capo_route53_recovery_readiness.types.__list_of__string.__listOf__string"
@@ -2120,8 +2120,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def update_readiness_check(
         self,
-        readiness_check_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        readiness_check_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         resource_set_name: Optional[
             "capo_route53_recovery_readiness.types.__string.__string"
@@ -2176,8 +2176,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def update_recovery_group(
         self,
-        recovery_group_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        recovery_group_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         cells: Optional[
             "capo_route53_recovery_readiness.types.__list_of__string.__listOf__string"
@@ -2232,8 +2232,8 @@ class AsyncRoute53RecoveryReadinessClient:
 
     async def update_resource_set(
         self,
-        resource_set_name: "capo_route53_recovery_readiness.types.__string.__string",
         *,
+        resource_set_name: "capo_route53_recovery_readiness.types.__string.__string",
         config_overrides: Optional[AsyncRoute53RecoveryReadinessClientConfig] = None,
         resource_set_type: Optional[
             "capo_route53_recovery_readiness.types.__string_pattern_awsa_za_z09_a_za_z09.__stringPatternAWSAZaZ09AZaZ09"

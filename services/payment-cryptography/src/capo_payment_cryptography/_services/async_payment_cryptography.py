@@ -256,9 +256,9 @@ class AsyncPaymentCryptographyClient:
 
     async def associate_mpa_team(
         self,
+        *,
         action: "capo_payment_cryptography.types.mpa_operation.MpaOperation",
         mpa_team_arn: "capo_payment_cryptography.types.mpa_team_arn.MpaTeamArn",
-        *,
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         requester_comment: Optional[
             "capo_payment_cryptography.types.mpa_requester_comment.MpaRequesterComment"
@@ -328,8 +328,8 @@ class AsyncPaymentCryptographyClient:
 
     async def delete_resource_policy(
         self,
-        resource_arn: "capo_payment_cryptography.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_payment_cryptography.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.delete_resource_policy_output.DeleteResourcePolicyOutput":
         """<p>Removes the resource-based policy attached to an Amazon Web Services Payment Cryptography key.</p> <p> <b>Cross-account use:</b> This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_PutResourcePolicy.html">PutResourcePolicy</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetResourcePolicy.html">GetResourcePolicy</a> </p> </li> </ul>
@@ -380,8 +380,8 @@ class AsyncPaymentCryptographyClient:
 
     async def disable_default_key_replication_regions(
         self,
-        replication_regions: "capo_payment_cryptography.types.regions.Regions",
         *,
+        replication_regions: "capo_payment_cryptography.types.regions.Regions",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.disable_default_key_replication_regions_output.DisableDefaultKeyReplicationRegionsOutput":
         """<p>Disables <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html">Multi-Region key replication</a> settings for the specified Amazon Web Services Regions in your Amazon Web Services account, preventing new keys from being automatically replicated to those regions.</p> <p>After disabling Multi-Region key replication for specific regions, new keys created in your account will not be automatically replicated to those regions. You can still manually add replication to those regions for individual keys using the <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_AddKeyReplicationRegions.html">AddKeyReplicationRegions</a> operation.</p> <p>This operation does not affect existing keys or their current replication configuration.</p> <p> <b>Cross-account use:</b> This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_EnableDefaultKeyReplicationRegions.html">EnableDefaultKeyReplicationRegions</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html">GetDefaultKeyReplicationRegions</a> </p> </li> </ul>
@@ -432,8 +432,8 @@ class AsyncPaymentCryptographyClient:
 
     async def disassociate_mpa_team(
         self,
-        action: "capo_payment_cryptography.types.mpa_operation.MpaOperation",
         *,
+        action: "capo_payment_cryptography.types.mpa_operation.MpaOperation",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         requester_comment: Optional[
             "capo_payment_cryptography.types.mpa_requester_comment.MpaRequesterComment"
@@ -501,8 +501,8 @@ class AsyncPaymentCryptographyClient:
 
     async def enable_default_key_replication_regions(
         self,
-        replication_regions: "capo_payment_cryptography.types.regions.Regions",
         *,
+        replication_regions: "capo_payment_cryptography.types.regions.Regions",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.enable_default_key_replication_regions_output.EnableDefaultKeyReplicationRegionsOutput":
         """<p>Enables <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html">Multi-Region key replication</a> settings for your Amazon Web Services account, causing new keys to be automatically replicated to the specified Amazon Web Services Regions when created.</p> <p>When Multi-Region key replication are enabled, any new keys created in your account will automatically be replicated to these regions unless you explicitly override this behavior during key creation. This simplifies key management for applications that operate across multiple regions.</p> <p>Existing keys are not affected by this operation - only keys created after enabling default replication will be automatically replicated.</p> <p> <b>Cross-account use:</b> This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisableDefaultKeyReplicationRegions.html">DisableDefaultKeyReplicationRegions</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html">GetDefaultKeyReplicationRegions</a> </p> </li> </ul>
@@ -553,9 +553,9 @@ class AsyncPaymentCryptographyClient:
 
     async def export_key(
         self,
+        *,
         key_material: "capo_payment_cryptography.types.export_key_material.ExportKeyMaterial",
         export_key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
-        *,
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         export_attributes: Optional[
             "capo_payment_cryptography.types.export_attributes.ExportAttributes"
@@ -635,10 +635,10 @@ class AsyncPaymentCryptographyClient:
 
     async def get_certificate_signing_request(
         self,
+        *,
         key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         signing_algorithm: "capo_payment_cryptography.types.signing_algorithm_type.SigningAlgorithmType",
         certificate_subject: "capo_payment_cryptography.types.certificate_subject_type.CertificateSubjectType",
-        *,
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.get_certificate_signing_request_output.GetCertificateSigningRequestOutput":
         """<p>Creates a certificate signing request (CSR) from a key pair.</p>
@@ -748,8 +748,8 @@ class AsyncPaymentCryptographyClient:
 
     async def get_mpa_team_association(
         self,
-        action: "capo_payment_cryptography.types.mpa_operation.MpaOperation",
         *,
+        action: "capo_payment_cryptography.types.mpa_operation.MpaOperation",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.get_mpa_team_association_output.GetMpaTeamAssociationOutput":
         """<p>Returns the Multi-Party Approval (MPA) team association for a protected operation.</p> <p> <b>Cross-account use:</b> This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_AssociateMpaTeam.html">AssociateMpaTeam</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisassociateMpaTeam.html">DisassociateMpaTeam</a> </p> </li> </ul>
@@ -801,9 +801,9 @@ class AsyncPaymentCryptographyClient:
 
     async def get_parameters_for_export(
         self,
+        *,
         key_material_type: "capo_payment_cryptography.types.key_material_type.KeyMaterialType",
         signing_key_algorithm: "capo_payment_cryptography.types.key_algorithm.KeyAlgorithm",
-        *,
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         reuse_last_generated_token: Optional[bool] = None,
     ) -> "capo_payment_cryptography.types.get_parameters_for_export_output.GetParametersForExportOutput":
@@ -861,9 +861,9 @@ class AsyncPaymentCryptographyClient:
 
     async def get_parameters_for_import(
         self,
+        *,
         key_material_type: "capo_payment_cryptography.types.key_material_type.KeyMaterialType",
         wrapping_key_algorithm: "capo_payment_cryptography.types.key_algorithm.KeyAlgorithm",
-        *,
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         reuse_last_generated_token: Optional[bool] = None,
     ) -> "capo_payment_cryptography.types.get_parameters_for_import_output.GetParametersForImportOutput":
@@ -921,8 +921,8 @@ class AsyncPaymentCryptographyClient:
 
     async def get_public_key_certificate(
         self,
-        key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         *,
+        key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.get_public_key_certificate_output.GetPublicKeyCertificateOutput":
         """<p>Gets the public key certificate of the asymmetric key pair that exists within Amazon Web Services Payment Cryptography.</p> <p>Unlike the private key of an asymmetric key, which never leaves Amazon Web Services Payment Cryptography unencrypted, callers with <code>GetPublicKeyCertificate</code> permission can download the public key certificate of the asymmetric key. You can share the public key certificate to allow others to encrypt messages and verify signatures outside of Amazon Web Services Payment Cryptography</p> <p> <b>Cross-account use:</b> This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p>
@@ -972,8 +972,8 @@ class AsyncPaymentCryptographyClient:
 
     async def get_resource_policy(
         self,
-        resource_arn: "capo_payment_cryptography.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_payment_cryptography.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.get_resource_policy_output.GetResourcePolicyOutput":
         """<p>Returns the resource-based policy attached to an Amazon Web Services Payment Cryptography key.</p> <p> <b>Cross-account use:</b> This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_PutResourcePolicy.html">PutResourcePolicy</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteResourcePolicy.html">DeleteResourcePolicy</a> </p> </li> </ul>
@@ -1023,8 +1023,8 @@ class AsyncPaymentCryptographyClient:
 
     async def import_key(
         self,
-        key_material: "capo_payment_cryptography.types.import_key_material.ImportKeyMaterial",
         *,
+        key_material: "capo_payment_cryptography.types.import_key_material.ImportKeyMaterial",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         key_check_value_algorithm: Optional[
             "capo_payment_cryptography.types.key_check_value_algorithm.KeyCheckValueAlgorithm"
@@ -1110,8 +1110,8 @@ class AsyncPaymentCryptographyClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_payment_cryptography.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_payment_cryptography.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         next_token: Optional[
             "capo_payment_cryptography.types.next_token.NextToken"
@@ -1173,8 +1173,8 @@ class AsyncPaymentCryptographyClient:
 
     async def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_payment_cryptography.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_payment_cryptography.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         next_token: Optional[
             "capo_payment_cryptography.types.next_token.NextToken"
@@ -1186,8 +1186,8 @@ class AsyncPaymentCryptographyClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1201,9 +1201,9 @@ class AsyncPaymentCryptographyClient:
 
     async def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_payment_cryptography.types.resource_arn.ResourceArn",
         policy: "capo_payment_cryptography.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.put_resource_policy_output.PutResourcePolicyOutput":
         """<p>Attaches or replaces a resource-based policy on an Amazon Web Services Payment Cryptography key. A resource-based policy can grant cross-account access to your key.</p> <p>If the policy would grant public access, the request fails with a <code>PublicPolicyException</code>.</p> <p>To remove a resource-based policy from a key, use <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteResourcePolicy.html">DeleteResourcePolicy</a>.</p> <p> <b>Cross-account use:</b> This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetResourcePolicy.html">GetResourcePolicy</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteResourcePolicy.html">DeleteResourcePolicy</a> </p> </li> </ul>
@@ -1258,9 +1258,9 @@ class AsyncPaymentCryptographyClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_payment_cryptography.types.resource_arn.ResourceArn",
         tags: "capo_payment_cryptography.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.tag_resource_output.TagResourceOutput":
         """<p>Adds or edits tags on an Amazon Web Services Payment Cryptography key.</p> <note> <p>Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or deny permission to the key.</p> </note> <p>Each tag consists of a tag key and a tag value, both of which are case-sensitive strings. The tag value can be an empty (null) string. To add a tag, specify a new tag key and a tag value. To edit a tag, specify an existing tag key and a new tag value. You can also add tags to an Amazon Web Services Payment Cryptography key when you create it with <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html">CreateKey</a>.</p> <p> <b>Cross-account use:</b> This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListTagsForResource.html">ListTagsForResource</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UntagResource.html">UntagResource</a> </p> </li> </ul>
@@ -1314,9 +1314,9 @@ class AsyncPaymentCryptographyClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_payment_cryptography.types.resource_arn.ResourceArn",
         tag_keys: "capo_payment_cryptography.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.untag_resource_output.UntagResourceOutput":
         """<p>Deletes a tag from an Amazon Web Services Payment Cryptography key.</p> <note> <p>Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or deny permission to the key.</p> </note> <p> <b>Cross-account use:</b> This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListTagsForResource.html">ListTagsForResource</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html">TagResource</a> </p> </li> </ul>
@@ -1369,8 +1369,8 @@ class AsyncPaymentCryptographyClient:
 
     async def create_alias(
         self,
-        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         *,
+        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         key_arn: Optional["capo_payment_cryptography.types.key_arn.KeyArn"] = None,
     ) -> "capo_payment_cryptography.types.create_alias_output.CreateAliasOutput":
@@ -1426,8 +1426,8 @@ class AsyncPaymentCryptographyClient:
 
     async def get_alias(
         self,
-        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         *,
+        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.get_alias_output.GetAliasOutput":
         """<p>Gets the Amazon Web Services Payment Cryptography key associated with the alias.</p> <p> <b>Cross-account use:</b> This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html">CreateAlias</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html">DeleteAlias</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html">ListAliases</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html">UpdateAlias</a> </p> </li> </ul>
@@ -1477,8 +1477,8 @@ class AsyncPaymentCryptographyClient:
 
     async def update_alias(
         self,
-        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         *,
+        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         key_arn: Optional["capo_payment_cryptography.types.key_arn.KeyArn"] = None,
     ) -> "capo_payment_cryptography.types.update_alias_output.UpdateAliasOutput":
@@ -1533,8 +1533,8 @@ class AsyncPaymentCryptographyClient:
 
     async def delete_alias(
         self,
-        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         *,
+        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.delete_alias_output.DeleteAliasOutput":
         """<p>Deletes the alias, but doesn't affect the underlying key.</p> <p>Each key can have multiple aliases. To get the aliases of all keys, use the <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html">UpdateAlias</a> operation. To change the alias of a key, first use <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html">DeleteAlias</a> to delete the current alias and then use <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html">CreateAlias</a> to create a new alias. To associate an existing alias with a different key, call <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html">UpdateAlias</a>.</p> <p> <b>Cross-account use:</b> This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html">CreateAlias</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html">GetAlias</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html">ListAliases</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html">UpdateAlias</a> </p> </li> </ul>
@@ -1676,9 +1676,9 @@ class AsyncPaymentCryptographyClient:
 
     async def create_key(
         self,
+        *,
         key_attributes: "capo_payment_cryptography.types.key_attributes.KeyAttributes",
         exportable: bool,
-        *,
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         key_check_value_algorithm: Optional[
             "capo_payment_cryptography.types.key_check_value_algorithm.KeyCheckValueAlgorithm"
@@ -1757,8 +1757,8 @@ class AsyncPaymentCryptographyClient:
 
     async def get_key(
         self,
-        key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         *,
+        key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.get_key_output.GetKeyOutput":
         """<p>Gets the key metadata for an Amazon Web Services Payment Cryptography key, including the immutable and mutable attributes specified when the key was created. Returns key metadata including attributes, state, and timestamps, but does not return the actual cryptographic key material.</p> <p> <b>Cross-account use:</b> This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html">CreateKey</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html">DeleteKey</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html">ListKeys</a> </p> </li> </ul>
@@ -1808,8 +1808,8 @@ class AsyncPaymentCryptographyClient:
 
     async def delete_key(
         self,
-        key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         *,
+        key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         delete_key_in_days: Optional[int] = None,
     ) -> "capo_payment_cryptography.types.delete_key_output.DeleteKeyOutput":
@@ -1959,9 +1959,9 @@ class AsyncPaymentCryptographyClient:
 
     async def add_key_replication_regions(
         self,
+        *,
         key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         replication_regions: "capo_payment_cryptography.types.regions.Regions",
-        *,
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.add_key_replication_regions_output.AddKeyReplicationRegionsOutput":
         """<p>Adds replication Amazon Web Services Regions to an existing Amazon Web Services Payment Cryptography key, enabling the key to be used for cryptographic operations in additional Amazon Web Services Regions.</p> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html">Multi-Region key replication</a> allow you to use the same key material across multiple Amazon Web Services Regions, providing lower latency for applications distributed across regions. When you add Replication Regions, Amazon Web Services Payment Cryptography securely replicates the key material to the specified Amazon Web Services Regions.</p> <p>The key must be in an active state to add Replication Regions. You can add multiple regions in a single operation, and the key will be available for use in those regions once replication is complete.</p> <p> <b>Cross-account use:</b> This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_RemoveKeyReplicationRegions.html">RemoveKeyReplicationRegions</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_EnableDefaultKeyReplicationRegions.html">EnableDefaultKeyReplicationRegions</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html">GetDefaultKeyReplicationRegions</a> </p> </li> </ul>
@@ -2014,9 +2014,9 @@ class AsyncPaymentCryptographyClient:
 
     async def remove_key_replication_regions(
         self,
+        *,
         key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         replication_regions: "capo_payment_cryptography.types.regions.Regions",
-        *,
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.remove_key_replication_regions_output.RemoveKeyReplicationRegionsOutput":
         """<p>Removes Replication Regions from an existing Amazon Web Services Payment Cryptography key, disabling the key's availability for cryptographic operations in the specified Amazon Web Services Regions.</p> <p>When you remove Replication Regions, the key material is securely deleted from those regions and can no longer be used for cryptographic operations there. This operation is irreversible for the specified Amazon Web Services Regions. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html">Multi-Region key replication</a>.</p> <important> <p>Ensure that no active cryptographic operations or applications depend on the key in the regions you're removing before performing this operation.</p> </important> <p> <b>Cross-account use:</b> This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_AddKeyReplicationRegions.html">AddKeyReplicationRegions</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisableDefaultKeyReplicationRegions.html">DisableDefaultKeyReplicationRegions</a> </p> </li> </ul>
@@ -2069,8 +2069,8 @@ class AsyncPaymentCryptographyClient:
 
     async def restore_key(
         self,
-        key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         *,
+        key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.restore_key_output.RestoreKeyOutput":
         """<p>Cancels a scheduled key deletion during the waiting period. Use this operation to restore a <code>Key</code> that is scheduled for deletion.</p> <p>During the waiting period, the <code>KeyState</code> is <code>DELETE_PENDING</code> and <code>deletePendingTimestamp</code> contains the date and time after which the <code>Key</code> will be deleted. After <code>Key</code> is restored, the <code>KeyState</code> is <code>CREATE_COMPLETE</code>, and the value for <code>deletePendingTimestamp</code> is removed.</p> <p> <b>Cross-account use:</b> This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html">DeleteKey</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html">StartKeyUsage</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html">StopKeyUsage</a> </p> </li> </ul>
@@ -2122,8 +2122,8 @@ class AsyncPaymentCryptographyClient:
 
     async def start_key_usage(
         self,
-        key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         *,
+        key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.start_key_usage_output.StartKeyUsageOutput":
         """<p>Enables an Amazon Web Services Payment Cryptography key, which makes it active for cryptographic operations within Amazon Web Services Payment Cryptography</p> <p> <b>Cross-account use:</b> This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html">StopKeyUsage</a> </p> </li> </ul>
@@ -2175,8 +2175,8 @@ class AsyncPaymentCryptographyClient:
 
     async def stop_key_usage(
         self,
-        key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         *,
+        key_identifier: "capo_payment_cryptography.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.stop_key_usage_output.StopKeyUsageOutput":
         """<p>Disables an Amazon Web Services Payment Cryptography key, which makes it inactive within Amazon Web Services Payment Cryptography.</p> <p>You can use this operation instead of <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html">DeleteKey</a> to deactivate a key. You can enable the key in the future by calling <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html">StartKeyUsage</a>.</p> <p> <b>Cross-account use:</b> This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html">DeleteKey</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html">StartKeyUsage</a> </p> </li> </ul>

@@ -431,9 +431,9 @@ class AgentResource:
     def update_agent(
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
+        *,
         agent_name: "capo_bedrock_agent.types.name.Name",
         agent_resource_role_arn: "capo_bedrock_agent.types.agent_role_arn.AgentRoleArn",
-        *,
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         instruction: Optional[
             "capo_bedrock_agent.types.instruction.Instruction"
@@ -952,9 +952,9 @@ class AsyncAgentResource:
     async def update_agent(
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
+        *,
         agent_name: "capo_bedrock_agent.types.name.Name",
         agent_resource_role_arn: "capo_bedrock_agent.types.agent_role_arn.AgentRoleArn",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         instruction: Optional[
             "capo_bedrock_agent.types.instruction.Instruction"

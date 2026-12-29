@@ -422,9 +422,9 @@ class AmplifyGen3Client:
 
     def delete_git_connection(
         self,
+        *,
         provider: "capo_amplifygen3.types.git_provider.GitProvider",
         owner: "capo_amplifygen3.types.git_owner_name.GitOwnerName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> None:
         """<p>Deletes a Git connection, so that the service can no longer access repositories through it. This operation doesn't remove the app installation or authorization from your Git provider account. To remove them, use your Git provider's settings. If the connection doesn't exist, the operation succeeds and does nothing.</p>
@@ -471,8 +471,8 @@ class AmplifyGen3Client:
 
     def delete_identity_provider_config(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_identity_provider_config_response.DeleteIdentityProviderConfigResponse":
         """<p>Deletes the identity provider configuration for a Gen 3 app.</p>
@@ -521,9 +521,9 @@ class AmplifyGen3Client:
 
     def disable_access_control(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.disable_access_control_response.DisableAccessControlResponse":
         """<p>Disables access control for an environment of a Gen 3 app.</p>
@@ -574,9 +574,9 @@ class AmplifyGen3Client:
 
     def enable_access_control(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         scope: Optional[
             "capo_amplifygen3.types.access_control_scope.AccessControlScope"
@@ -646,9 +646,9 @@ class AmplifyGen3Client:
 
     def get_access_control(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_access_control_response.GetAccessControlResponse":
         """<p>Retrieves the access control configuration for an environment of a Gen 3 app.</p>
@@ -698,9 +698,9 @@ class AmplifyGen3Client:
 
     def get_api_key(
         self,
+        *,
         branch_arn: "capo_amplifygen3.types.branch_arn.BranchArn",
         api_key_id: "capo_amplifygen3.types.api_key_id.ApiKeyId",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_api_key_response.GetApiKeyResponse":
         """<p>Returns an API key for a branch, including the key value. The key value is a credential. Store it securely and don't log it.</p>
@@ -758,12 +758,12 @@ class AmplifyGen3Client:
 
     def get_file(
         self,
+        *,
         provider: "capo_amplifygen3.types.git_provider.GitProvider",
         owner: "capo_amplifygen3.types.git_owner_name.GitOwnerName",
         repository_path: "capo_amplifygen3.types.git_repository_path.GitRepositoryPath",
         file_path: "capo_amplifygen3.types.git_file_path.GitFilePath",
         branch: "capo_amplifygen3.types.git_branch_name.GitBranchName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         repository_name: Optional[
             "capo_amplifygen3.types.git_repository_name.GitRepositoryName"
@@ -825,12 +825,12 @@ class AmplifyGen3Client:
 
     def get_folder(
         self,
+        *,
         provider: "capo_amplifygen3.types.git_provider.GitProvider",
         owner: "capo_amplifygen3.types.git_owner_name.GitOwnerName",
         repository_path: "capo_amplifygen3.types.git_repository_path.GitRepositoryPath",
         folder_path: "capo_amplifygen3.types.git_file_path.GitFilePath",
         branch: "capo_amplifygen3.types.git_branch_name.GitBranchName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         repository_name: Optional[
             "capo_amplifygen3.types.git_repository_name.GitRepositoryName"
@@ -892,8 +892,8 @@ class AmplifyGen3Client:
 
     def get_identity_provider_config(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_identity_provider_config_response.GetIdentityProviderConfigResponse":
         """<p>Retrieves the identity provider configuration for a Gen 3 app.</p>
@@ -941,8 +941,8 @@ class AmplifyGen3Client:
 
     def get_restore_window(
         self,
-        branch_arn: "capo_amplifygen3.types.branch_arn.BranchArn",
         *,
+        branch_arn: "capo_amplifygen3.types.branch_arn.BranchArn",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_restore_window_response.GetRestoreWindowResponse":
         """<p>Returns the point-in-time restore window for the production branch. The window is the range of times that you can specify in a RestoreBranch request. The latest restorable time advances continuously. If no restore window is available yet, for example because the production branch has no completed deployment, the response omits both times.</p>
@@ -990,8 +990,8 @@ class AmplifyGen3Client:
 
     def list_access_controls(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -1047,8 +1047,8 @@ class AmplifyGen3Client:
 
     def iter_list_access_controls(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -1056,8 +1056,8 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_access_controls(
-                app_name=app_name,
                 config_overrides=config_overrides,
+                app_name=app_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1071,8 +1071,8 @@ class AmplifyGen3Client:
 
     def list_api_keys(
         self,
-        branch_arn: "capo_amplifygen3.types.branch_arn.BranchArn",
         *,
+        branch_arn: "capo_amplifygen3.types.branch_arn.BranchArn",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         status: Optional["capo_amplifygen3.types.api_key_status.ApiKeyStatus"] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
@@ -1132,8 +1132,8 @@ class AmplifyGen3Client:
 
     def iter_list_api_keys(
         self,
-        branch_arn: "capo_amplifygen3.types.branch_arn.BranchArn",
         *,
+        branch_arn: "capo_amplifygen3.types.branch_arn.BranchArn",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         status: Optional["capo_amplifygen3.types.api_key_status.ApiKeyStatus"] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
@@ -1142,8 +1142,8 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_api_keys(
-                branch_arn=branch_arn,
                 config_overrides=config_overrides,
+                branch_arn=branch_arn,
                 status=status,
                 max_results=max_results,
                 next_token=_token,
@@ -1232,10 +1232,10 @@ class AmplifyGen3Client:
 
     def list_git_branches(
         self,
+        *,
         provider: "capo_amplifygen3.types.git_provider.GitProvider",
         owner: "capo_amplifygen3.types.git_owner_name.GitOwnerName",
         repository_path: "capo_amplifygen3.types.git_repository_path.GitRepositoryPath",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         repository_name: Optional[
             "capo_amplifygen3.types.git_repository_name.GitRepositoryName"
@@ -1301,10 +1301,10 @@ class AmplifyGen3Client:
 
     def iter_list_git_branches(
         self,
+        *,
         provider: "capo_amplifygen3.types.git_provider.GitProvider",
         owner: "capo_amplifygen3.types.git_owner_name.GitOwnerName",
         repository_path: "capo_amplifygen3.types.git_repository_path.GitRepositoryPath",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         repository_name: Optional[
             "capo_amplifygen3.types.git_repository_name.GitRepositoryName"
@@ -1315,11 +1315,11 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_git_branches(
+                config_overrides=config_overrides,
                 provider=provider,
                 owner=owner,
-                repository_path=repository_path,
-                config_overrides=config_overrides,
                 repository_name=repository_name,
+                repository_path=repository_path,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1481,8 +1481,8 @@ class AmplifyGen3Client:
 
     def list_plan_violations(
         self,
-        target_plan: "capo_amplifygen3.types.plan_tier.PlanTier",
         *,
+        target_plan: "capo_amplifygen3.types.plan_tier.PlanTier",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -1537,8 +1537,8 @@ class AmplifyGen3Client:
 
     def iter_list_plan_violations(
         self,
-        target_plan: "capo_amplifygen3.types.plan_tier.PlanTier",
         *,
+        target_plan: "capo_amplifygen3.types.plan_tier.PlanTier",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -1546,8 +1546,8 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_plan_violations(
-                target_plan=target_plan,
                 config_overrides=config_overrides,
+                target_plan=target_plan,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1561,9 +1561,9 @@ class AmplifyGen3Client:
 
     def list_repositories(
         self,
+        *,
         provider: "capo_amplifygen3.types.git_provider.GitProvider",
         owner: "capo_amplifygen3.types.git_owner_name.GitOwnerName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -1621,9 +1621,9 @@ class AmplifyGen3Client:
 
     def iter_list_repositories(
         self,
+        *,
         provider: "capo_amplifygen3.types.git_provider.GitProvider",
         owner: "capo_amplifygen3.types.git_owner_name.GitOwnerName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -1631,9 +1631,9 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_repositories(
+                config_overrides=config_overrides,
                 provider=provider,
                 owner=owner,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1647,8 +1647,8 @@ class AmplifyGen3Client:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_amplifygen3.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_amplifygen3.types.resource_arn.ResourceArn",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns the tags for an Amplify resource.</p>
@@ -1696,10 +1696,10 @@ class AmplifyGen3Client:
 
     def put_identity_provider_config(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         identity_provider_name: "capo_amplifygen3.types.identity_provider_name.IdentityProviderName",
         identity_provider_config: "capo_amplifygen3.types.identity_provider_config_request.IdentityProviderConfigRequest",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         client_token: Optional[
             "capo_amplifygen3.types.client_token.ClientToken"
@@ -1768,11 +1768,11 @@ class AmplifyGen3Client:
 
     def reset_cache(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         deployment_id: "capo_amplifygen3.types.deployment_id.DeploymentId",
         cache_tags: "capo_amplifygen3.types.cache_tag_list.CacheTagList",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.reset_cache_output.ResetCacheOutput":
         """<p>Removes cached content for a deployment of an environment by cache tag.</p>
@@ -1826,9 +1826,9 @@ class AmplifyGen3Client:
 
     def restore_branch(
         self,
+        *,
         branch_arn: "capo_amplifygen3.types.branch_arn.BranchArn",
         restore_to_time: datetime.datetime,
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.restore_branch_response.RestoreBranchResponse":
         """<p>Restores the data of the production branch to a point in time in a new branch of the Production environment. The production branch isn't changed, and no deployment uses the new branch. The name of the new branch is production- followed by the restore time in seconds since the epoch. The restore runs asynchronously. To connect to the new branch, call GetBranch with the returned branch ARN until it returns a DatabaseConnection. When you no longer need the branch, delete it with DeleteBranch. A request to restore to the same time as an earlier request returns the branch that the earlier request created.</p>
@@ -1880,9 +1880,9 @@ class AmplifyGen3Client:
 
     def revoke_api_key(
         self,
+        *,
         branch_arn: "capo_amplifygen3.types.branch_arn.BranchArn",
         api_key_id: "capo_amplifygen3.types.api_key_id.ApiKeyId",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.revoke_api_key_response.RevokeApiKeyResponse":
         """<p>Revokes an API key for a branch. A revoked key has a status of INACTIVE and is rejected. You can't reactivate a revoked key, and Amplify doesn't create a replacement key. Revoking a key that is already revoked succeeds and leaves the key INACTIVE.</p>
@@ -1932,9 +1932,9 @@ class AmplifyGen3Client:
 
     def rotate_identity_provider_secret(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         client_secret: "capo_amplifygen3.types.oidc_client_secret.OidcClientSecret",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.rotate_identity_provider_secret_response.RotateIdentityProviderSecretResponse":
         """<p>Rotates the client secret for the identity provider configuration of a Gen 3 app.</p>
@@ -1996,9 +1996,9 @@ class AmplifyGen3Client:
 
     def start_authorization_flow(
         self,
+        *,
         provider: "capo_amplifygen3.types.git_provider.GitProvider",
         redirect_url: str,
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.start_authorization_flow_response.StartAuthorizationFlowResponse":
         """<p>Starts connecting a GitHub or GitLab account to your AWS account. The returned URL opens the Git provider page where you sign in and grant access. The AWS Management Console uses this operation when you connect a Git provider account.</p>
@@ -2047,11 +2047,11 @@ class AmplifyGen3Client:
 
     def start_cache_revalidation(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         deployment_id: "capo_amplifygen3.types.deployment_id.DeploymentId",
         cache_tags: "capo_amplifygen3.types.cache_tag_list.CacheTagList",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         expiration_period_seconds: Optional[
             "capo_amplifygen3.types.expiration_period_seconds.ExpirationPeriodSeconds"
@@ -2111,9 +2111,9 @@ class AmplifyGen3Client:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_amplifygen3.types.resource_arn.ResourceArn",
         tags: "capo_amplifygen3.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to an Amplify resource.</p>
@@ -2163,9 +2163,9 @@ class AmplifyGen3Client:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_amplifygen3.types.resource_arn.ResourceArn",
         tag_keys: "capo_amplifygen3.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from an Amplify resource.</p>
@@ -2215,9 +2215,9 @@ class AmplifyGen3Client:
 
     def update_access_control(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         scope: Optional[
             "capo_amplifygen3.types.access_control_scope.AccessControlScope"
@@ -2286,8 +2286,8 @@ class AmplifyGen3Client:
 
     def get_app(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_app_response.GetAppResponse":
         """<p>Retrieves a Gen 3 app.</p>
@@ -2332,8 +2332,8 @@ class AmplifyGen3Client:
 
     def update_app(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         source_config: Optional[
             "capo_amplifygen3.types.app_update_source_config_request.AppUpdateSourceConfigRequest"
@@ -2401,8 +2401,8 @@ class AmplifyGen3Client:
 
     def delete_app(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_app_response.DeleteAppResponse":
         """<p>Deletes a Gen 3 app.</p>
@@ -2524,10 +2524,10 @@ class AmplifyGen3Client:
 
     def accept_fork_pull_request_deployment(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         commit_sha: "capo_amplifygen3.types.commit_sha.CommitSha",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         pull_request_number: Optional[
             "capo_amplifygen3.types.pull_request_number.PullRequestNumber"
@@ -2585,9 +2585,9 @@ class AmplifyGen3Client:
 
     def create_app(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         default_environments_configuration: "capo_amplifygen3.types.default_environments_configuration.DefaultEnvironmentsConfiguration",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         source_config: Optional[
             "capo_amplifygen3.types.app_source_config_request.AppSourceConfigRequest"
@@ -2660,8 +2660,8 @@ class AmplifyGen3Client:
 
     def delete_backend_from_app(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_backend_from_app_response.DeleteBackendFromAppResponse":
         """<p>Removes the backend from an app. The app remains as a frontend-only app. The request returns after the backend is detached from the app, and the backend and its branches are deleted asynchronously. This permanently deletes the backend's data. If the app has no backend, the request succeeds.</p>
@@ -2710,8 +2710,8 @@ class AmplifyGen3Client:
 
     def list_deployments_for_app(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -2767,8 +2767,8 @@ class AmplifyGen3Client:
 
     def iter_list_deployments_for_app(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -2776,8 +2776,8 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_deployments_for_app(
-                app_name=app_name,
                 config_overrides=config_overrides,
+                app_name=app_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2791,8 +2791,8 @@ class AmplifyGen3Client:
 
     def resume_backend(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.resume_backend_response.ResumeBackendResponse":
         """<p>Resumes the paused backend of an app by restoring its database from a snapshot. The resume runs asynchronously. Call GetApp until the backend status is READY. You can resume only a backend that is PAUSED or PAUSING. For any other status, the request fails with a ConflictException. The operation isn't idempotent: repeating the request after the backend is RESUMING or READY fails with a ConflictException. A backend that was paused because a database reached its storage limit can't be resumed until the plan covers the size of the database or the database is deleted. A backend that used its plan's monthly allowance can't be resumed until the plan is upgraded or the allowance resets at the start of the next month (UTC). In both cases, the request fails with a ConflictException. If the account already has the maximum number of backends and the resume needs a new backend, the request fails with a ServiceQuotaExceededException.</p>
@@ -2842,9 +2842,9 @@ class AmplifyGen3Client:
 
     def get_domain_association(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         domain_name: "capo_amplifygen3.types.custom_domain_name.CustomDomainName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_domain_association_response.GetDomainAssociationResponse":
         """<p>Retrieves a domain association for a Gen 3 app.</p>
@@ -2894,9 +2894,9 @@ class AmplifyGen3Client:
 
     def update_domain_association(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         domain_name: "capo_amplifygen3.types.custom_domain_name.CustomDomainName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         routing: Optional["capo_amplifygen3.types.routing.Routing"] = None,
     ) -> "capo_amplifygen3.types.update_domain_association_response.UpdateDomainAssociationResponse":
@@ -2951,9 +2951,9 @@ class AmplifyGen3Client:
 
     def delete_domain_association(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         domain_name: "capo_amplifygen3.types.custom_domain_name.CustomDomainName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_domain_association_response.DeleteDomainAssociationResponse":
         """<p>Deletes a domain association for a Gen 3 app.</p>
@@ -3004,8 +3004,8 @@ class AmplifyGen3Client:
 
     def list_domain_associations_for_app(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -3061,8 +3061,8 @@ class AmplifyGen3Client:
 
     def iter_list_domain_associations_for_app(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -3070,8 +3070,8 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_domain_associations_for_app(
-                app_name=app_name,
                 config_overrides=config_overrides,
+                app_name=app_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3085,11 +3085,11 @@ class AmplifyGen3Client:
 
     def create_domain_association(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         domain_name: "capo_amplifygen3.types.custom_domain_name.CustomDomainName",
         routing: "capo_amplifygen3.types.routing.Routing",
         dns_management_type: "capo_amplifygen3.types.dns_management_type.DnsManagementType",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         tags: Optional["capo_amplifygen3.types.tag_map.TagMap"] = None,
     ) -> "capo_amplifygen3.types.create_domain_association_response.CreateDomainAssociationResponse":
@@ -3149,9 +3149,9 @@ class AmplifyGen3Client:
 
     def get_domain_connect_url(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         domain_name: "capo_amplifygen3.types.custom_domain_name.CustomDomainName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         callback_url: Optional[
             "capo_amplifygen3.types.domain_connect_callback_url.DomainConnectCallbackUrl"
@@ -3207,9 +3207,9 @@ class AmplifyGen3Client:
 
     def get_environment(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_environment_response.GetEnvironmentResponse":
         """<p>Retrieves an environment for a Gen 3 app.</p>
@@ -3259,9 +3259,9 @@ class AmplifyGen3Client:
 
     def update_environment(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         environment_role_arn: Optional[
             "capo_amplifygen3.types.environment_role_arn.EnvironmentRoleArn"
@@ -3363,9 +3363,9 @@ class AmplifyGen3Client:
 
     def delete_environment(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_environment_response.DeleteEnvironmentResponse":
         """<p>Deletes an environment for a Gen 3 app.</p>
@@ -3416,8 +3416,8 @@ class AmplifyGen3Client:
 
     def list_environments(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
@@ -3473,8 +3473,8 @@ class AmplifyGen3Client:
 
     def iter_list_environments(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
@@ -3482,8 +3482,8 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_environments(
-                app_name=app_name,
                 config_overrides=config_overrides,
+                app_name=app_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3497,10 +3497,10 @@ class AmplifyGen3Client:
 
     def create_environment(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         environment_role_arn: "capo_amplifygen3.types.environment_role_arn.EnvironmentRoleArn",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         environment_role_permission_mode: Optional[
             "capo_amplifygen3.types.environment_role_permission_mode.EnvironmentRolePermissionMode"
@@ -3596,10 +3596,10 @@ class AmplifyGen3Client:
 
     def delete_environment_variables(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         keys: "capo_amplifygen3.types.environment_variable_key_list.EnvironmentVariableKeyList",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_environment_variables_response.DeleteEnvironmentVariablesResponse":
         """<p>Deletes environment variables for an environment of a Gen 3 app.</p>
@@ -3652,9 +3652,9 @@ class AmplifyGen3Client:
 
     def list_deployments_for_environment(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -3712,9 +3712,9 @@ class AmplifyGen3Client:
 
     def iter_list_deployments_for_environment(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -3722,9 +3722,9 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_deployments_for_environment(
+                config_overrides=config_overrides,
                 app_name=app_name,
                 environment_name=environment_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3738,9 +3738,9 @@ class AmplifyGen3Client:
 
     def list_environment_variables(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -3808,9 +3808,9 @@ class AmplifyGen3Client:
 
     def iter_list_environment_variables(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -3818,9 +3818,9 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_environment_variables(
+                config_overrides=config_overrides,
                 app_name=app_name,
                 environment_name=environment_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3834,10 +3834,10 @@ class AmplifyGen3Client:
 
     def put_environment_variables(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         environment_variables: "capo_amplifygen3.types.environment_variable_input_list.EnvironmentVariableInputList",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.put_environment_variables_response.PutEnvironmentVariablesResponse":
         """<p>Updates environment variables for an environment of a Gen 3 app.</p>
@@ -3900,10 +3900,10 @@ class AmplifyGen3Client:
 
     def get_alias(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         alias_name: "capo_amplifygen3.types.alias_name.AliasName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_alias_response.GetAliasResponse":
         """<p>Retrieves an alias for an environment of a Gen 3 app.</p>
@@ -3955,11 +3955,11 @@ class AmplifyGen3Client:
 
     def update_alias_routing(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         alias_name: "capo_amplifygen3.types.alias_name.AliasName",
         routing_config: "capo_amplifygen3.types.routing_config.RoutingConfig",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         gradual_rollout_config: Optional[
             "capo_amplifygen3.types.gradual_rollout_config.GradualRolloutConfig"
@@ -4020,10 +4020,10 @@ class AmplifyGen3Client:
 
     def delete_alias(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         alias_name: "capo_amplifygen3.types.alias_name.AliasName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_alias_response.DeleteAliasResponse":
         """<p>Deletes an alias for an environment of a Gen 3 app.</p>
@@ -4076,9 +4076,9 @@ class AmplifyGen3Client:
 
     def list_aliases(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
@@ -4136,9 +4136,9 @@ class AmplifyGen3Client:
 
     def iter_list_aliases(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
@@ -4146,9 +4146,9 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_aliases(
+                config_overrides=config_overrides,
                 app_name=app_name,
                 environment_name=environment_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4162,10 +4162,10 @@ class AmplifyGen3Client:
 
     def cancel_gradual_rollout(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         alias_name: "capo_amplifygen3.types.alias_name.AliasName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.cancel_gradual_rollout_response.CancelGradualRolloutResponse":
         """<p>Cancels an in-progress gradual rollout for an alias of an environment and returns traffic to the previous deployment.</p>
@@ -4218,10 +4218,10 @@ class AmplifyGen3Client:
 
     def get_branch(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         branch_name: "capo_amplifygen3.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_branch_response.GetBranchResponse":
         """<p>Returns information about a branch of an environment.</p>
@@ -4273,10 +4273,10 @@ class AmplifyGen3Client:
 
     def delete_branch(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         branch_name: "capo_amplifygen3.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_branch_response.DeleteBranchResponse":
         """<p>Deletes a branch of an environment and its data. The deletion happens asynchronously. You can't delete the production branch. You can delete other branches even while deployments use them.</p>
@@ -4329,9 +4329,9 @@ class AmplifyGen3Client:
 
     def list_branches(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
@@ -4389,9 +4389,9 @@ class AmplifyGen3Client:
 
     def iter_list_branches(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
@@ -4399,9 +4399,9 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.list_branches(
+                config_overrides=config_overrides,
                 app_name=app_name,
                 environment_name=environment_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4415,9 +4415,9 @@ class AmplifyGen3Client:
 
     def create_deployment(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         source_config: Optional[
             "capo_amplifygen3.types.deployment_source_config_request.DeploymentSourceConfigRequest"
@@ -4493,10 +4493,10 @@ class AmplifyGen3Client:
 
     def get_deployment(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         deployment_id: "capo_amplifygen3.types.deployment_id.DeploymentId",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_deployment_response.GetDeploymentResponse":
         """<p>Retrieves a deployment for an environment of a Gen 3 app.</p>
@@ -4558,10 +4558,10 @@ class AmplifyGen3Client:
 
     def delete_deployment(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         deployment_id: "capo_amplifygen3.types.deployment_id.DeploymentId",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_deployment_response.DeleteDeploymentResponse":
         """<p>Deletes a deployment for an environment of a Gen 3 app.</p>
@@ -4614,9 +4614,9 @@ class AmplifyGen3Client:
 
     def create_integration_configuration(
         self,
+        *,
         integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         integration_type_id: "capo_amplifygen3.types.integration_type_id.IntegrationTypeId",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         resource_configuration: Optional[
             "capo_amplifygen3.types.resource_configuration.ResourceConfiguration"
@@ -4695,8 +4695,8 @@ class AmplifyGen3Client:
 
     def get_integration_configuration(
         self,
-        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         *,
+        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_integration_configuration_response.GetIntegrationConfigurationResponse":
         """<p>Retrieves an integration configuration.</p>
@@ -4756,8 +4756,8 @@ class AmplifyGen3Client:
 
     def update_integration_configuration(
         self,
-        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         *,
+        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         integration_type_id: Optional[
             "capo_amplifygen3.types.integration_type_id.IntegrationTypeId"
@@ -4843,8 +4843,8 @@ class AmplifyGen3Client:
 
     def delete_integration_configuration(
         self,
-        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         *,
+        integration_name: "capo_amplifygen3.types.integration_name.IntegrationName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_integration_configuration_response.DeleteIntegrationConfigurationResponse":
         """<p>Deletes an integration configuration.</p>
@@ -4979,9 +4979,9 @@ class AmplifyGen3Client:
 
     def create_integration_connection(
         self,
+        *,
         integration_arn: "capo_amplifygen3.types.integration_arn.IntegrationArn",
         environment_arn: "capo_amplifygen3.types.environment_arn.EnvironmentArn",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.create_integration_connection_response.CreateIntegrationConnectionResponse":
         """<p>Creates a connection between an integration configuration and an environment.</p>
@@ -5032,8 +5032,8 @@ class AmplifyGen3Client:
 
     def get_integration_connection(
         self,
-        connection_id: "capo_amplifygen3.types.connection_id.ConnectionId",
         *,
+        connection_id: "capo_amplifygen3.types.connection_id.ConnectionId",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_integration_connection_response.GetIntegrationConnectionResponse":
         """<p>Retrieves an integration connection.</p>
@@ -5081,8 +5081,8 @@ class AmplifyGen3Client:
 
     def delete_integration_connection(
         self,
-        connection_id: "capo_amplifygen3.types.connection_id.ConnectionId",
         *,
+        connection_id: "capo_amplifygen3.types.connection_id.ConnectionId",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_integration_connection_response.DeleteIntegrationConnectionResponse":
         """<p>Deletes an integration connection.</p>
@@ -5224,8 +5224,8 @@ class AmplifyGen3Client:
 
     def get_network_connector(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_network_connector_response.GetNetworkConnectorResponse":
         """<p>Retrieves a network connector.</p>
@@ -5273,8 +5273,8 @@ class AmplifyGen3Client:
 
     def update_network_connector(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         subnet_ids: Optional[
             "capo_amplifygen3.types.subnet_id_list.SubnetIdList"
@@ -5341,8 +5341,8 @@ class AmplifyGen3Client:
 
     def delete_network_connector(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_network_connector_response.DeleteNetworkConnectorResponse":
         """<p>Deletes a network connector.</p>
@@ -5475,11 +5475,11 @@ class AmplifyGen3Client:
 
     def create_network_connector(
         self,
+        *,
         network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         subnet_ids: "capo_amplifygen3.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_amplifygen3.types.security_group_id_list.SecurityGroupIdList",
         network_connector_role_arn: "capo_amplifygen3.types.network_connector_role_arn.NetworkConnectorRoleArn",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         tags: Optional["capo_amplifygen3.types.tag_map.TagMap"] = None,
     ) -> "capo_amplifygen3.types.create_network_connector_response.CreateNetworkConnectorResponse":
@@ -5538,8 +5538,8 @@ class AmplifyGen3Client:
 
     def get_environments_for_network_connector(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -5595,8 +5595,8 @@ class AmplifyGen3Client:
 
     def iter_get_environments_for_network_connector(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -5604,8 +5604,8 @@ class AmplifyGen3Client:
         _token = next_token
         while True:
             _response = self.get_environments_for_network_connector(
-                network_connector_name=network_connector_name,
                 config_overrides=config_overrides,
+                network_connector_name=network_connector_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5619,8 +5619,8 @@ class AmplifyGen3Client:
 
     def create_source_upload(
         self,
-        zip_upload: "capo_amplifygen3.types.zip_upload_request.ZipUploadRequest",
         *,
+        zip_upload: "capo_amplifygen3.types.zip_upload_request.ZipUploadRequest",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.create_source_upload_response.CreateSourceUploadResponse":
         """<p>Creates a source upload and returns a presigned URL for uploading application source artifacts from .zip files.</p>
@@ -5679,8 +5679,8 @@ class AmplifyGen3Client:
 
     def get_source_upload(
         self,
-        source_upload_id: "capo_amplifygen3.types.source_upload_id.SourceUploadId",
         *,
+        source_upload_id: "capo_amplifygen3.types.source_upload_id.SourceUploadId",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_source_upload_response.GetSourceUploadResponse":
         """<p>Retrieves a source upload.</p>
@@ -5738,8 +5738,8 @@ class AmplifyGen3Client:
 
     def delete_source_upload(
         self,
-        source_upload_id: "capo_amplifygen3.types.source_upload_id.SourceUploadId",
         *,
+        source_upload_id: "capo_amplifygen3.types.source_upload_id.SourceUploadId",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> None:
         """<p>Deletes a source upload.</p>

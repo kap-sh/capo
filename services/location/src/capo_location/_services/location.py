@@ -376,9 +376,9 @@ class LocationClient:
 
     def create_key(
         self,
+        *,
         key_name: "capo_location.types.resource_name.ResourceName",
         restrictions: "capo_location.types.api_key_restrictions.ApiKeyRestrictions",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         description: Optional[
             "capo_location.types.resource_description.ResourceDescription"
@@ -464,8 +464,8 @@ class LocationClient:
 
     def describe_key(
         self,
-        key_name: "capo_location.types.resource_name.ResourceName",
         *,
+        key_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.describe_key_response.DescribeKeyResponse":
         """<p>Retrieves the API key resource details.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/using-apikeys.html">Use API keys to authenticate</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
@@ -521,8 +521,8 @@ class LocationClient:
 
     def update_key(
         self,
-        key_name: "capo_location.types.resource_name.ResourceName",
         *,
+        key_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         description: Optional[
             "capo_location.types.resource_description.ResourceDescription"
@@ -611,8 +611,8 @@ class LocationClient:
 
     def delete_key(
         self,
-        key_name: "capo_location.types.resource_name.ResourceName",
         *,
+        key_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         force_delete: Optional[bool] = None,
     ) -> "capo_location.types.delete_key_response.DeleteKeyResponse":
@@ -751,8 +751,8 @@ class LocationClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_location.types.arn.Arn",
         *,
+        resource_arn: "capo_location.types.arn.Arn",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags that are applied to the specified Amazon Location resource.</p>
@@ -800,9 +800,9 @@ class LocationClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_location.types.arn.Arn",
         tags: "capo_location.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified Amazon Location Service resource.</p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only resources with certain tag values.</p> <p>You can use the <code>TagResource</code> operation with an Amazon Location Service resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the tags already associated with the resource. If you specify a tag key that's already associated with the resource, the new tag value that you specify replaces the previous value for that tag. </p> <p>You can associate up to 50 tags with a resource.</p>
@@ -852,9 +852,9 @@ class LocationClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_location.types.arn.Arn",
         tag_keys: "capo_location.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified Amazon Location resource.</p>
@@ -904,8 +904,8 @@ class LocationClient:
 
     def create_geofence_collection(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         pricing_plan_data_source: Optional[str] = None,
@@ -986,8 +986,8 @@ class LocationClient:
 
     def describe_geofence_collection(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.describe_geofence_collection_response.DescribeGeofenceCollectionResponse":
         """<p>Retrieves the geofence collection details.</p>
@@ -1047,8 +1047,8 @@ class LocationClient:
 
     def update_geofence_collection(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         pricing_plan_data_source: Optional[str] = None,
@@ -1120,8 +1120,8 @@ class LocationClient:
 
     def delete_geofence_collection(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.delete_geofence_collection_response.DeleteGeofenceCollectionResponse":
         """<p>Deletes a geofence collection from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently. If the geofence collection is the target of a tracker resource, the devices will no longer be monitored.</p> </note>
@@ -1255,9 +1255,9 @@ class LocationClient:
 
     def batch_delete_geofence(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         geofence_ids: "capo_location.types.id_list.IdList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> (
         "capo_location.types.batch_delete_geofence_response.BatchDeleteGeofenceResponse"
@@ -1309,9 +1309,9 @@ class LocationClient:
 
     def batch_evaluate_geofences(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         device_position_updates: "capo_location.types.device_position_update_list.DevicePositionUpdateList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.batch_evaluate_geofences_response.BatchEvaluateGeofencesResponse":
         """<p>Evaluates device positions against the geofence geometries from a given geofence collection.</p> <p>This operation always returns an empty response because geofences are asynchronously evaluated. The evaluation determines if the device has entered or exited a geofenced area, and then publishes one of the following events to Amazon EventBridge:</p> <ul> <li> <p> <code>ENTER</code> if Amazon Location determines that the tracked device has entered a geofenced area.</p> </li> <li> <p> <code>EXIT</code> if Amazon Location determines that the tracked device has exited a geofenced area.</p> </li> </ul> <note> <p>The last geofence that a device was observed within is tracked for 30 days after the most recent device position update.</p> </note> <note> <p>Geofence evaluation uses the given device position. It does not account for the optional <code>Accuracy</code> of a <code>DevicePositionUpdate</code>.</p> </note> <note> <p>The <code>DeviceID</code> is used as a string to represent the device. You do not need to have a <code>Tracker</code> associated with the <code>DeviceID</code>.</p> </note>
@@ -1388,9 +1388,9 @@ class LocationClient:
 
     def batch_put_geofence(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         entries: "capo_location.types.batch_put_geofence_request_entry_list.BatchPutGeofenceRequestEntryList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.batch_put_geofence_response.BatchPutGeofenceResponse":
         """<p>A batch request for storing geofence geometries into a given geofence collection, or updates the geometry of an existing geofence if a geofence ID is included in the request.</p>
@@ -1463,9 +1463,9 @@ class LocationClient:
 
     def forecast_geofence_events(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         device_state: "capo_location.types.forecast_geofence_events_device_state.ForecastGeofenceEventsDeviceState",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         time_horizon_minutes: Optional[float] = None,
         distance_unit: Optional[
@@ -1564,9 +1564,9 @@ class LocationClient:
 
     def iter_forecast_geofence_events(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         device_state: "capo_location.types.forecast_geofence_events_device_state.ForecastGeofenceEventsDeviceState",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         time_horizon_minutes: Optional[float] = None,
         distance_unit: Optional[
@@ -1579,9 +1579,9 @@ class LocationClient:
         _token = next_token
         while True:
             _response = self.forecast_geofence_events(
+                config_overrides=config_overrides,
                 collection_name=collection_name,
                 device_state=device_state,
-                config_overrides=config_overrides,
                 time_horizon_minutes=time_horizon_minutes,
                 distance_unit=distance_unit,
                 speed_unit=speed_unit,
@@ -1598,9 +1598,9 @@ class LocationClient:
 
     def get_geofence(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         geofence_id: "capo_location.types.id.Id",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.get_geofence_response.GetGeofenceResponse":
         """<p>Retrieves the geofence details from a geofence collection.</p> <note> <p>The returned geometry will always match the geometry format used when the geofence was created.</p> </note>
@@ -1658,8 +1658,8 @@ class LocationClient:
 
     def list_geofences(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         next_token: Optional["capo_location.types.large_token.LargeToken"] = None,
         max_results: Optional[int] = None,
@@ -1723,8 +1723,8 @@ class LocationClient:
 
     def iter_list_geofences(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         next_token: Optional["capo_location.types.large_token.LargeToken"] = None,
         max_results: Optional[int] = None,
@@ -1732,8 +1732,8 @@ class LocationClient:
         _token = next_token
         while True:
             _response = self.list_geofences(
-                collection_name=collection_name,
                 config_overrides=config_overrides,
+                collection_name=collection_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1747,10 +1747,10 @@ class LocationClient:
 
     def put_geofence(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         geofence_id: "capo_location.types.id.Id",
         geometry: "capo_location.types.geofence_geometry.GeofenceGeometry",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         geofence_properties: Optional[
             "capo_location.types.property_map.PropertyMap"
@@ -1826,11 +1826,11 @@ class LocationClient:
 
     def start_job(
         self,
+        *,
         action: "capo_location.types.job_action.JobAction",
         execution_role_arn: "capo_location.types.iam_role_arn.IamRoleArn",
         input_options: "capo_location.types.job_input_options.JobInputOptions",
         output_options: "capo_location.types.job_output_options.JobOutputOptions",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         client_token: Optional["capo_location.types.client_token.ClientToken"] = None,
         action_options: Optional[
@@ -1909,8 +1909,8 @@ class LocationClient:
 
     def get_job(
         self,
-        job_id: "capo_location.types.job_id.JobId",
         *,
+        job_id: "capo_location.types.job_id.JobId",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.get_job_response.GetJobResponse":
         """<p> <code>GetJob</code> retrieves detailed information about a specific job, including its current status, configuration, and error information if the job failed.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
@@ -1961,8 +1961,8 @@ class LocationClient:
 
     def wait_until_job_completed(
         self,
-        job_id: "capo_location.types.job_id.JobId",
         *,
+        job_id: "capo_location.types.job_id.JobId",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 120,
@@ -1971,10 +1971,10 @@ class LocationClient:
         """Wait for job_completed.
 
         Args:
-            job_id (str): <p>The unique identifier of the job to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            job_id (str): <p>The unique identifier of the job to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1985,7 +1985,7 @@ class LocationClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_job(  # noqa: F841
-                    job_id=job_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, job_id=job_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -2108,8 +2108,8 @@ class LocationClient:
 
     def cancel_job(
         self,
-        job_id: "capo_location.types.job_id.JobId",
         *,
+        job_id: "capo_location.types.job_id.JobId",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.cancel_job_response.CancelJobResponse":
         """<p> <code>CancelJob</code> cancels a job that is currently running or pending. If the job is already in a terminal state (<code>Completed</code>, <code>Failed</code>, or <code>Cancelled</code>), the operation returns successfully with the current status.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
@@ -2156,9 +2156,9 @@ class LocationClient:
 
     def create_map(
         self,
+        *,
         map_name: "capo_location.types.resource_name.ResourceName",
         configuration: "capo_location.types.map_configuration.MapConfiguration",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -2240,8 +2240,8 @@ class LocationClient:
 
     def describe_map(
         self,
-        map_name: "capo_location.types.resource_name.ResourceName",
         *,
+        map_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.describe_map_response.DescribeMapResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend upgrading to the Maps API V2 unless you require <code>Grab</code> data.</p> <ul> <li> <p> <code>DescribeMap</code> is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Maps API version 2 has a simplified interface that can be used without creating or managing map resources.</p> </li> <li> <p>If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under <code>geo-maps</code> or <code>geo_maps</code>, not under <code>location</code>.</p> </li> <li> <p>Since <code>Grab</code> is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using <code>Grab</code>.</p> </li> <li> <p>Start your version 2 API journey with the <a href="https://docs.aws.amazon.com/location/latest/APIReference/API_Operations_Amazon_Location_Service_Maps_V2.html">Maps V2 API Reference</a> or the <a href="https://docs.aws.amazon.com/location/latest/developerguide/maps.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Retrieves the map resource details.</p>
@@ -2297,8 +2297,8 @@ class LocationClient:
 
     def update_map(
         self,
-        map_name: "capo_location.types.resource_name.ResourceName",
         *,
+        map_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -2379,8 +2379,8 @@ class LocationClient:
 
     def delete_map(
         self,
-        map_name: "capo_location.types.resource_name.ResourceName",
         *,
+        map_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.delete_map_response.DeleteMapResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend upgrading to the Maps API V2 unless you require <code>Grab</code> data.</p> <ul> <li> <p> <code>DeleteMap</code> is part of a previous Amazon Location Service Maps API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Maps API version 2 has a simplified interface that can be used without creating or managing map resources.</p> </li> <li> <p>If you are using an AWS SDK or the AWS CLI, note that the Maps API version 2 is found under <code>geo-maps</code> or <code>geo_maps</code>, not under <code>location</code>.</p> </li> <li> <p>Since <code>Grab</code> is not yet fully supported in Maps API version 2, we recommend you continue using API version 1 when using <code>Grab</code>.</p> </li> <li> <p>Start your version 2 API journey with the <a href="https://docs.aws.amazon.com/location/latest/APIReference/API_Operations_Amazon_Location_Service_Maps_V2.html">Maps V2 API Reference</a> or the <a href="https://docs.aws.amazon.com/location/latest/developerguide/maps.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Deletes a map resource from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently. If the map is being used in an application, the map may not render.</p> </note>
@@ -2509,10 +2509,10 @@ class LocationClient:
 
     def get_map_glyphs(
         self,
+        *,
         map_name: "capo_location.types.resource_name.ResourceName",
         font_stack: str,
         font_unicode_range: str,
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
     ) -> "capo_location.types.get_map_glyphs_response.GetMapGlyphsResponse":
@@ -2576,9 +2576,9 @@ class LocationClient:
 
     def get_map_sprites(
         self,
+        *,
         map_name: "capo_location.types.resource_name.ResourceName",
         file_name: str,
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
     ) -> "capo_location.types.get_map_sprites_response.GetMapSpritesResponse":
@@ -2640,8 +2640,8 @@ class LocationClient:
 
     def get_map_style_descriptor(
         self,
-        map_name: "capo_location.types.resource_name.ResourceName",
         *,
+        map_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
     ) -> "capo_location.types.get_map_style_descriptor_response.GetMapStyleDescriptorResponse":
@@ -2705,11 +2705,11 @@ class LocationClient:
 
     def get_map_tile(
         self,
+        *,
         map_name: "capo_location.types.resource_name.ResourceName",
         z: "capo_location.types.sensitive_string.SensitiveString",
         x: "capo_location.types.sensitive_string.SensitiveString",
         y: "capo_location.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
     ) -> "capo_location.types.get_map_tile_response.GetMapTileResponse":
@@ -2774,9 +2774,9 @@ class LocationClient:
 
     def create_place_index(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         data_source: str,
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -2857,8 +2857,8 @@ class LocationClient:
 
     def describe_place_index(
         self,
-        index_name: "capo_location.types.resource_name.ResourceName",
         *,
+        index_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.describe_place_index_response.DescribePlaceIndexResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Places API V2 unless you require Grab data.</p> <ul> <li> <p> <code>DescribePlaceIndex</code> is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Places API version 2 has a simplified interface that can be used without creating or managing place index resources.</p> </li> <li> <p>If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under <code>geo-places</code> or <code>geo_places</code>, not under <code>location</code>.</p> </li> <li> <p>Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.</p> </li> <li> <p>Start your version 2 API journey with the Places V2 <a href="/location/latest/APIReference/API_Operations_Amazon_Location_Service_Places_V2.html">API Reference</a> or the <a href="/location/latest/developerguide/places.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Retrieves the place index resource details.</p>
@@ -2916,8 +2916,8 @@ class LocationClient:
 
     def update_place_index(
         self,
-        index_name: "capo_location.types.resource_name.ResourceName",
         *,
+        index_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -2991,8 +2991,8 @@ class LocationClient:
 
     def delete_place_index(
         self,
-        index_name: "capo_location.types.resource_name.ResourceName",
         *,
+        index_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.delete_place_index_response.DeletePlaceIndexResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Places API V2 unless you require Grab data.</p> <ul> <li> <p> <code>DeletePlaceIndex</code> is part of a previous Amazon Location Service Places API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Places API version 2 has a simplified interface that can be used without creating or managing place index resources.</p> </li> <li> <p>If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Places API version 2 is found under <code>geo-places</code> or <code>geo_places</code>, not under <code>location</code>.</p> </li> <li> <p>Since Grab is not yet fully supported in Places API version 2, we recommend you continue using API version 1 when using Grab.</p> </li> <li> <p>Start your version 2 API journey with the Places V2 <a href="/location/latest/APIReference/API_Operations_Amazon_Location_Service_Places_V2.html">API Reference</a> or the <a href="/location/latest/developerguide/places.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Deletes a place index resource from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently.</p> </note>
@@ -3124,9 +3124,9 @@ class LocationClient:
 
     def get_place(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         place_id: "capo_location.types.place_id.PlaceId",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         language: Optional["capo_location.types.language_tag.LanguageTag"] = None,
         key: Optional["capo_location.types.api_key.ApiKey"] = None,
@@ -3201,9 +3201,9 @@ class LocationClient:
 
     def search_place_index_for_position(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         position: "capo_location.types.position.Position",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         max_results: Optional[
             "capo_location.types.place_index_search_result_limit.PlaceIndexSearchResultLimit"
@@ -3290,9 +3290,9 @@ class LocationClient:
 
     def search_place_index_for_suggestions(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         text: "capo_location.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         bias_position: Optional["capo_location.types.position.Position"] = None,
         filter_b_box: Optional["capo_location.types.bounding_box.BoundingBox"] = None,
@@ -3397,9 +3397,9 @@ class LocationClient:
 
     def search_place_index_for_text(
         self,
+        *,
         index_name: "capo_location.types.resource_name.ResourceName",
         text: "capo_location.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         bias_position: Optional["capo_location.types.position.Position"] = None,
         filter_b_box: Optional["capo_location.types.bounding_box.BoundingBox"] = None,
@@ -3506,9 +3506,9 @@ class LocationClient:
 
     def create_route_calculator(
         self,
+        *,
         calculator_name: "capo_location.types.resource_name.ResourceName",
         data_source: str,
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -3585,8 +3585,8 @@ class LocationClient:
 
     def describe_route_calculator(
         self,
-        calculator_name: "capo_location.types.resource_name.ResourceName",
         *,
+        calculator_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.describe_route_calculator_response.DescribeRouteCalculatorResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Routes API V2 unless you require Grab data.</p> <ul> <li> <p> <code>DescribeRouteCalculator</code> is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Routes API version 2 has a simplified interface that can be used without creating or managing route calculator resources.</p> </li> <li> <p>If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under <code>geo-routes</code> or <code>geo_routes</code>, not under <code>location</code>.</p> </li> <li> <p>Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.</p> </li> <li> <p>Start your version 2 API journey with the Routes V2 <a href="/location/latest/APIReference/API_Operations_Amazon_Location_Service_Routes_V2.html">API Reference</a> or the <a href="/location/latest/developerguide/routes.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Retrieves the route calculator resource details.</p>
@@ -3646,8 +3646,8 @@ class LocationClient:
 
     def update_route_calculator(
         self,
-        calculator_name: "capo_location.types.resource_name.ResourceName",
         *,
+        calculator_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -3717,8 +3717,8 @@ class LocationClient:
 
     def delete_route_calculator(
         self,
-        calculator_name: "capo_location.types.resource_name.ResourceName",
         *,
+        calculator_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.delete_route_calculator_response.DeleteRouteCalculatorResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Routes API V2 unless you require Grab data.</p> <ul> <li> <p> <code>DeleteRouteCalculator</code> is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Routes API version 2 has a simplified interface that can be used without creating or managing route calculator resources.</p> </li> <li> <p>If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under <code>geo-routes</code> or <code>geo_routes</code>, not under <code>location</code>.</p> </li> <li> <p>Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.</p> </li> <li> <p>Start your version 2 API journey with the Routes V2 <a href="/location/latest/APIReference/API_Operations_Amazon_Location_Service_Routes_V2.html">API Reference</a> or the <a href="/location/latest/developerguide/routes.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Deletes a route calculator resource from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently.</p> </note>
@@ -3850,10 +3850,10 @@ class LocationClient:
 
     def calculate_route(
         self,
+        *,
         calculator_name: "capo_location.types.resource_name.ResourceName",
         departure_position: "capo_location.types.position.Position",
         destination_position: "capo_location.types.position.Position",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         waypoint_positions: Optional[
             "capo_location.types.waypoint_position_list.WaypointPositionList"
@@ -3982,10 +3982,10 @@ class LocationClient:
 
     def calculate_route_matrix(
         self,
+        *,
         calculator_name: "capo_location.types.resource_name.ResourceName",
         departure_positions: "capo_location.types.position_list.PositionList",
         destination_positions: "capo_location.types.position_list.PositionList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         travel_mode: Optional["capo_location.types.travel_mode.TravelMode"] = None,
         departure_time: Optional["capo_location.types.timestamp.Timestamp"] = None,
@@ -4096,8 +4096,8 @@ class LocationClient:
 
     def create_tracker(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         kms_key_id: Optional["capo_location.types.kms_key_id.KmsKeyId"] = None,
@@ -4192,8 +4192,8 @@ class LocationClient:
 
     def describe_tracker(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.describe_tracker_response.DescribeTrackerResponse":
         """<p>Retrieves the tracker resource details.</p>
@@ -4251,8 +4251,8 @@ class LocationClient:
 
     def update_tracker(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         pricing_plan_data_source: Optional[str] = None,
@@ -4338,8 +4338,8 @@ class LocationClient:
 
     def delete_tracker(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.delete_tracker_response.DeleteTrackerResponse":
         """<p>Deletes a tracker resource from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently. If the tracker resource is in use, you may encounter an error. Make sure that the target resource isn't a dependency for your applications.</p> </note>
@@ -4469,9 +4469,9 @@ class LocationClient:
 
     def associate_tracker_consumer(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         consumer_arn: "capo_location.types.arn.Arn",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.associate_tracker_consumer_response.AssociateTrackerConsumerResponse":
         """<p>Creates an association between a geofence collection and a tracker resource. This allows the tracker resource to communicate location data to the linked geofence collection. </p> <p>You can associate up to five geofence collections to each tracker resource.</p> <note> <p>Currently not supported — Cross-account configurations, such as creating associations between a tracker resource in one account and a geofence collection in another account.</p> </note>
@@ -4523,9 +4523,9 @@ class LocationClient:
 
     def batch_delete_device_position_history(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_ids: "capo_location.types.device_ids_list.DeviceIdsList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.batch_delete_device_position_history_response.BatchDeleteDevicePositionHistoryResponse":
         """<p>Deletes the position history of one or more devices from a tracker resource.</p>
@@ -4575,9 +4575,9 @@ class LocationClient:
 
     def batch_get_device_position(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_ids: "capo_location.types.id_list.IdList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.batch_get_device_position_response.BatchGetDevicePositionResponse":
         """<p>Lists the latest device positions for requested devices.</p>
@@ -4639,9 +4639,9 @@ class LocationClient:
 
     def batch_update_device_position(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         updates: "capo_location.types.device_position_update_list.DevicePositionUpdateList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.batch_update_device_position_response.BatchUpdateDevicePositionResponse":
         """<p>Uploads position update data for one or more devices to a tracker resource (up to 10 devices per batch). Amazon Location uses the data when it reports the last known device position and position history. Amazon Location retains location data for 30 days.</p> <note> <p>Position updates are handled based on the <code>PositionFiltering</code> property of the tracker. When <code>PositionFiltering</code> is set to <code>TimeBased</code>, updates are evaluated against linked geofence collections, and location data is stored at a maximum of one position per 30 second interval. If your update frequency is more often than every 30 seconds, only one update per 30 seconds is stored for each unique device ID.</p> <p>When <code>PositionFiltering</code> is set to <code>DistanceBased</code> filtering, location data is stored and evaluated against linked geofence collections only if the device has moved more than 30 m (98.4 ft).</p> <p>When <code>PositionFiltering</code> is set to <code>AccuracyBased</code> filtering, location data is stored and evaluated against linked geofence collections only if the device has moved more than the measured accuracy. For example, if two consecutive updates from a device have a horizontal accuracy of 5 m and 10 m, the second update is neither stored or evaluated if the device has moved less than 15 m. If <code>PositionFiltering</code> is set to <code>AccuracyBased</code> filtering, Amazon Location uses the default value <code>{ "Horizontal": 0}</code> when accuracy is not provided on a <code>DevicePositionUpdate</code>.</p> </note>
@@ -4714,9 +4714,9 @@ class LocationClient:
 
     def disassociate_tracker_consumer(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         consumer_arn: "capo_location.types.arn.Arn",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.disassociate_tracker_consumer_response.DisassociateTrackerConsumerResponse":
         """<p>Removes the association between a tracker resource and a geofence collection.</p> <note> <p>Once you unlink a tracker resource from a geofence collection, the tracker positions will no longer be automatically evaluated against geofences.</p> </note>
@@ -4766,9 +4766,9 @@ class LocationClient:
 
     def get_device_position(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_id: "capo_location.types.id.Id",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.get_device_position_response.GetDevicePositionResponse":
         """<p>Retrieves a device's most recent position according to its sample time.</p> <note> <p>Device positions are deleted after 30 days.</p> </note>
@@ -4828,9 +4828,9 @@ class LocationClient:
 
     def get_device_position_history(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_id: "capo_location.types.id.Id",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         next_token: Optional["capo_location.types.token.Token"] = None,
         start_time_inclusive: Optional[
@@ -4921,9 +4921,9 @@ class LocationClient:
 
     def iter_get_device_position_history(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_id: "capo_location.types.id.Id",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         next_token: Optional["capo_location.types.token.Token"] = None,
         start_time_inclusive: Optional[
@@ -4935,9 +4935,9 @@ class LocationClient:
         _token = next_token
         while True:
             _response = self.get_device_position_history(
+                config_overrides=config_overrides,
                 tracker_name=tracker_name,
                 device_id=device_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 start_time_inclusive=start_time_inclusive,
                 end_time_exclusive=end_time_exclusive,
@@ -4953,8 +4953,8 @@ class LocationClient:
 
     def list_device_positions(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_location.types.token.Token"] = None,
@@ -5040,8 +5040,8 @@ class LocationClient:
 
     def iter_list_device_positions(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_location.types.token.Token"] = None,
@@ -5052,8 +5052,8 @@ class LocationClient:
         _token = next_token
         while True:
             _response = self.list_device_positions(
-                tracker_name=tracker_name,
                 config_overrides=config_overrides,
+                tracker_name=tracker_name,
                 max_results=max_results,
                 next_token=_token,
                 filter_geometry=filter_geometry,
@@ -5068,8 +5068,8 @@ class LocationClient:
 
     def list_tracker_consumers(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_location.types.token.Token"] = None,
@@ -5125,8 +5125,8 @@ class LocationClient:
 
     def iter_list_tracker_consumers(
         self,
-        tracker_name: "capo_location.types.resource_name.ResourceName",
         *,
+        tracker_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_location.types.token.Token"] = None,
@@ -5134,8 +5134,8 @@ class LocationClient:
         _token = next_token
         while True:
             _response = self.list_tracker_consumers(
-                tracker_name=tracker_name,
                 config_overrides=config_overrides,
+                tracker_name=tracker_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5149,9 +5149,9 @@ class LocationClient:
 
     def verify_device_position(
         self,
+        *,
         tracker_name: "capo_location.types.resource_name.ResourceName",
         device_state: "capo_location.types.device_state.DeviceState",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         distance_unit: Optional[
             "capo_location.types.distance_unit.DistanceUnit"

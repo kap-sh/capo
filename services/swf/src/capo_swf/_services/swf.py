@@ -251,8 +251,8 @@ class SWFClient:
 
     def count_closed_workflow_executions(
         self,
-        domain: "capo_swf.types.domain_name.DomainName",
         *,
+        domain: "capo_swf.types.domain_name.DomainName",
         config_overrides: Optional[SWFClientConfig] = None,
         start_time_filter: Optional[
             "capo_swf.types.execution_time_filter.ExecutionTimeFilter"
@@ -331,9 +331,9 @@ class SWFClient:
 
     def count_open_workflow_executions(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         start_time_filter: "capo_swf.types.execution_time_filter.ExecutionTimeFilter",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         type_filter: Optional[
             "capo_swf.types.workflow_type_filter.WorkflowTypeFilter"
@@ -396,9 +396,9 @@ class SWFClient:
 
     def count_pending_activity_tasks(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         task_list: "capo_swf.types.task_list.TaskList",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> "capo_swf.types.pending_task_count.PendingTaskCount":
         """<p>Returns the estimated number of activity tasks in the specified task list. The count returned is an approximation and isn't guaranteed to be exact. If you specify a task list that no activity task was ever scheduled in then <code>0</code> is returned.</p> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>Constrain the <code>taskList.name</code> parameter by using a <code>Condition</code> element with the <code>swf:taskList.name</code> key to allow the action to access only certain task lists.</p> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -443,9 +443,9 @@ class SWFClient:
 
     def count_pending_decision_tasks(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         task_list: "capo_swf.types.task_list.TaskList",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> "capo_swf.types.pending_task_count.PendingTaskCount":
         """<p>Returns the estimated number of decision tasks in the specified task list. The count returned is an approximation and isn't guaranteed to be exact. If you specify a task list that no decision task was ever scheduled in then <code>0</code> is returned.</p> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>Constrain the <code>taskList.name</code> parameter by using a <code>Condition</code> element with the <code>swf:taskList.name</code> key to allow the action to access only certain task lists.</p> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -490,9 +490,9 @@ class SWFClient:
 
     def delete_activity_type(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         activity_type: "capo_swf.types.activity_type.ActivityType",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified <i>activity type</i>.</p> <p>Note: Prior to deletion, activity types must first be <b>deprecated</b>. </p> <p> After an activity type has been deleted, you cannot schedule new activities of that type. Activities that started before the type was deleted will continue to run. </p> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>Constrain the following parameters by using a <code>Condition</code> element with the appropriate keys.</p> <ul> <li> <p> <code>activityType.name</code>: String constraint. The key is <code>swf:activityType.name</code>.</p> </li> <li> <p> <code>activityType.version</code>: String constraint. The key is <code>swf:activityType.version</code>.</p> </li> </ul> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -538,9 +538,9 @@ class SWFClient:
 
     def delete_workflow_type(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         workflow_type: "capo_swf.types.workflow_type.WorkflowType",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified <i>workflow type</i>.</p> <p>Note: Prior to deletion, workflow types must first be <b>deprecated</b>.</p> <p> After a workflow type has been deleted, you cannot create new executions of that type. Executions that started before the type was deleted will continue to run. </p> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>Constrain the following parameters by using a <code>Condition</code> element with the appropriate keys.</p> <ul> <li> <p> <code>workflowType.name</code>: String constraint. The key is <code>swf:workflowType.name</code>.</p> </li> <li> <p> <code>workflowType.version</code>: String constraint. The key is <code>swf:workflowType.version</code>.</p> </li> </ul> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -586,9 +586,9 @@ class SWFClient:
 
     def deprecate_activity_type(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         activity_type: "capo_swf.types.activity_type.ActivityType",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> None:
         """<p>Deprecates the specified <i>activity type</i>. After an activity type has been deprecated, you cannot create new tasks of that activity type. Tasks of this type that were scheduled before the type was deprecated continue to run.</p> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>Constrain the following parameters by using a <code>Condition</code> element with the appropriate keys.</p> <ul> <li> <p> <code>activityType.name</code>: String constraint. The key is <code>swf:activityType.name</code>.</p> </li> <li> <p> <code>activityType.version</code>: String constraint. The key is <code>swf:activityType.version</code>.</p> </li> </ul> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -634,8 +634,8 @@ class SWFClient:
 
     def deprecate_domain(
         self,
-        name: "capo_swf.types.domain_name.DomainName",
         *,
+        name: "capo_swf.types.domain_name.DomainName",
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> None:
         """<p>Deprecates the specified domain. After a domain has been deprecated it cannot be used to create new workflow executions or register new types. However, you can still use visibility actions on this domain. Deprecating a domain also deprecates all activity and workflow types registered in the domain. Executions that were started before the domain was deprecated continues to run.</p> <note> <p>This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.</p> </note> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>You cannot use an IAM policy to constrain this action's parameters.</p> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -679,9 +679,9 @@ class SWFClient:
 
     def deprecate_workflow_type(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         workflow_type: "capo_swf.types.workflow_type.WorkflowType",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> None:
         """<p>Deprecates the specified <i>workflow type</i>. After a workflow type has been deprecated, you cannot create new executions of that type. Executions that were started before the type was deprecated continues to run. A deprecated workflow type may still be used when calling visibility actions.</p> <note> <p>This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.</p> </note> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>Constrain the following parameters by using a <code>Condition</code> element with the appropriate keys.</p> <ul> <li> <p> <code>workflowType.name</code>: String constraint. The key is <code>swf:workflowType.name</code>.</p> </li> <li> <p> <code>workflowType.version</code>: String constraint. The key is <code>swf:workflowType.version</code>.</p> </li> </ul> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -727,9 +727,9 @@ class SWFClient:
 
     def describe_activity_type(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         activity_type: "capo_swf.types.activity_type.ActivityType",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> "capo_swf.types.activity_type_detail.ActivityTypeDetail":
         """<p>Returns information about the specified activity type. This includes configuration settings provided when the type was registered and other general information about the type.</p> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>Constrain the following parameters by using a <code>Condition</code> element with the appropriate keys.</p> <ul> <li> <p> <code>activityType.name</code>: String constraint. The key is <code>swf:activityType.name</code>.</p> </li> <li> <p> <code>activityType.version</code>: String constraint. The key is <code>swf:activityType.version</code>.</p> </li> </ul> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -776,8 +776,8 @@ class SWFClient:
 
     def describe_domain(
         self,
-        name: "capo_swf.types.domain_name.DomainName",
         *,
+        name: "capo_swf.types.domain_name.DomainName",
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> "capo_swf.types.domain_detail.DomainDetail":
         """<p>Returns information about the specified domain, including description and status.</p> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>You cannot use an IAM policy to constrain this action's parameters.</p> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -820,9 +820,9 @@ class SWFClient:
 
     def describe_workflow_execution(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         execution: "capo_swf.types.workflow_execution.WorkflowExecution",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> "capo_swf.types.workflow_execution_detail.WorkflowExecutionDetail":
         """<p>Returns information about the specified workflow execution including its type and some statistics.</p> <note> <p>This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.</p> </note> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>You cannot use an IAM policy to constrain this action's parameters.</p> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -869,9 +869,9 @@ class SWFClient:
 
     def describe_workflow_type(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         workflow_type: "capo_swf.types.workflow_type.WorkflowType",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> "capo_swf.types.workflow_type_detail.WorkflowTypeDetail":
         """<p>Returns information about the specified <i>workflow type</i>. This includes configuration settings specified when the type was registered and other information such as creation date, current status, etc.</p> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>Constrain the following parameters by using a <code>Condition</code> element with the appropriate keys.</p> <ul> <li> <p> <code>workflowType.name</code>: String constraint. The key is <code>swf:workflowType.name</code>.</p> </li> <li> <p> <code>workflowType.version</code>: String constraint. The key is <code>swf:workflowType.version</code>.</p> </li> </ul> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -918,9 +918,9 @@ class SWFClient:
 
     def get_workflow_execution_history(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         execution: "capo_swf.types.workflow_execution.WorkflowExecution",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         next_page_token: Optional["capo_swf.types.page_token.PageToken"] = None,
         maximum_page_size: Optional["capo_swf.types.page_size.PageSize"] = None,
@@ -977,9 +977,9 @@ class SWFClient:
 
     def iter_get_workflow_execution_history(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         execution: "capo_swf.types.workflow_execution.WorkflowExecution",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         next_page_token: Optional["capo_swf.types.page_token.PageToken"] = None,
         maximum_page_size: Optional["capo_swf.types.page_size.PageSize"] = None,
@@ -988,9 +988,9 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.get_workflow_execution_history(
+                config_overrides=config_overrides,
                 domain=domain,
                 execution=execution,
-                config_overrides=config_overrides,
                 next_page_token=_token,
                 maximum_page_size=maximum_page_size,
                 reverse_order=reverse_order,
@@ -1005,9 +1005,9 @@ class SWFClient:
 
     def list_activity_types(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         registration_status: "capo_swf.types.registration_status.RegistrationStatus",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         name: Optional["capo_swf.types.name.Name"] = None,
         next_page_token: Optional["capo_swf.types.page_token.PageToken"] = None,
@@ -1068,9 +1068,9 @@ class SWFClient:
 
     def iter_list_activity_types(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         registration_status: "capo_swf.types.registration_status.RegistrationStatus",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         name: Optional["capo_swf.types.name.Name"] = None,
         next_page_token: Optional["capo_swf.types.page_token.PageToken"] = None,
@@ -1080,10 +1080,10 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.list_activity_types(
-                domain=domain,
-                registration_status=registration_status,
                 config_overrides=config_overrides,
+                domain=domain,
                 name=name,
+                registration_status=registration_status,
                 next_page_token=_token,
                 maximum_page_size=maximum_page_size,
                 reverse_order=reverse_order,
@@ -1098,8 +1098,8 @@ class SWFClient:
 
     def list_closed_workflow_executions(
         self,
-        domain: "capo_swf.types.domain_name.DomainName",
         *,
+        domain: "capo_swf.types.domain_name.DomainName",
         config_overrides: Optional[SWFClientConfig] = None,
         start_time_filter: Optional[
             "capo_swf.types.execution_time_filter.ExecutionTimeFilter"
@@ -1190,8 +1190,8 @@ class SWFClient:
 
     def iter_list_closed_workflow_executions(
         self,
-        domain: "capo_swf.types.domain_name.DomainName",
         *,
+        domain: "capo_swf.types.domain_name.DomainName",
         config_overrides: Optional[SWFClientConfig] = None,
         start_time_filter: Optional[
             "capo_swf.types.execution_time_filter.ExecutionTimeFilter"
@@ -1216,8 +1216,8 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.list_closed_workflow_executions(
-                domain=domain,
                 config_overrides=config_overrides,
+                domain=domain,
                 start_time_filter=start_time_filter,
                 close_time_filter=close_time_filter,
                 execution_filter=execution_filter,
@@ -1238,8 +1238,8 @@ class SWFClient:
 
     def list_domains(
         self,
-        registration_status: "capo_swf.types.registration_status.RegistrationStatus",
         *,
+        registration_status: "capo_swf.types.registration_status.RegistrationStatus",
         config_overrides: Optional[SWFClientConfig] = None,
         next_page_token: Optional["capo_swf.types.page_token.PageToken"] = None,
         maximum_page_size: Optional["capo_swf.types.page_size.PageSize"] = None,
@@ -1293,8 +1293,8 @@ class SWFClient:
 
     def iter_list_domains(
         self,
-        registration_status: "capo_swf.types.registration_status.RegistrationStatus",
         *,
+        registration_status: "capo_swf.types.registration_status.RegistrationStatus",
         config_overrides: Optional[SWFClientConfig] = None,
         next_page_token: Optional["capo_swf.types.page_token.PageToken"] = None,
         maximum_page_size: Optional["capo_swf.types.page_size.PageSize"] = None,
@@ -1303,9 +1303,9 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.list_domains(
-                registration_status=registration_status,
                 config_overrides=config_overrides,
                 next_page_token=_token,
+                registration_status=registration_status,
                 maximum_page_size=maximum_page_size,
                 reverse_order=reverse_order,
             )
@@ -1319,9 +1319,9 @@ class SWFClient:
 
     def list_open_workflow_executions(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         start_time_filter: "capo_swf.types.execution_time_filter.ExecutionTimeFilter",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         type_filter: Optional[
             "capo_swf.types.workflow_type_filter.WorkflowTypeFilter"
@@ -1396,9 +1396,9 @@ class SWFClient:
 
     def iter_list_open_workflow_executions(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         start_time_filter: "capo_swf.types.execution_time_filter.ExecutionTimeFilter",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         type_filter: Optional[
             "capo_swf.types.workflow_type_filter.WorkflowTypeFilter"
@@ -1414,9 +1414,9 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.list_open_workflow_executions(
+                config_overrides=config_overrides,
                 domain=domain,
                 start_time_filter=start_time_filter,
-                config_overrides=config_overrides,
                 type_filter=type_filter,
                 tag_filter=tag_filter,
                 next_page_token=_token,
@@ -1434,8 +1434,8 @@ class SWFClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_swf.types.arn.Arn",
         *,
+        resource_arn: "capo_swf.types.arn.Arn",
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> "capo_swf.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>List tags for a given domain.</p>
@@ -1481,9 +1481,9 @@ class SWFClient:
 
     def list_workflow_types(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         registration_status: "capo_swf.types.registration_status.RegistrationStatus",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         name: Optional["capo_swf.types.name.Name"] = None,
         next_page_token: Optional["capo_swf.types.page_token.PageToken"] = None,
@@ -1544,9 +1544,9 @@ class SWFClient:
 
     def iter_list_workflow_types(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         registration_status: "capo_swf.types.registration_status.RegistrationStatus",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         name: Optional["capo_swf.types.name.Name"] = None,
         next_page_token: Optional["capo_swf.types.page_token.PageToken"] = None,
@@ -1556,10 +1556,10 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.list_workflow_types(
-                domain=domain,
-                registration_status=registration_status,
                 config_overrides=config_overrides,
+                domain=domain,
                 name=name,
+                registration_status=registration_status,
                 next_page_token=_token,
                 maximum_page_size=maximum_page_size,
                 reverse_order=reverse_order,
@@ -1574,9 +1574,9 @@ class SWFClient:
 
     def poll_for_activity_task(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         task_list: "capo_swf.types.task_list.TaskList",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         identity: Optional["capo_swf.types.identity.Identity"] = None,
     ) -> "capo_swf.types.activity_task.ActivityTask":
@@ -1626,9 +1626,9 @@ class SWFClient:
 
     def poll_for_decision_task(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         task_list: "capo_swf.types.task_list.TaskList",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         identity: Optional["capo_swf.types.identity.Identity"] = None,
         next_page_token: Optional["capo_swf.types.page_token.PageToken"] = None,
@@ -1696,9 +1696,9 @@ class SWFClient:
 
     def iter_poll_for_decision_task(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         task_list: "capo_swf.types.task_list.TaskList",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         identity: Optional["capo_swf.types.identity.Identity"] = None,
         next_page_token: Optional["capo_swf.types.page_token.PageToken"] = None,
@@ -1711,9 +1711,9 @@ class SWFClient:
         _token = next_page_token
         while True:
             _response = self.poll_for_decision_task(
+                config_overrides=config_overrides,
                 domain=domain,
                 task_list=task_list,
-                config_overrides=config_overrides,
                 identity=identity,
                 next_page_token=_token,
                 maximum_page_size=maximum_page_size,
@@ -1730,8 +1730,8 @@ class SWFClient:
 
     def record_activity_task_heartbeat(
         self,
-        task_token: "capo_swf.types.task_token.TaskToken",
         *,
+        task_token: "capo_swf.types.task_token.TaskToken",
         config_overrides: Optional[SWFClientConfig] = None,
         details: Optional["capo_swf.types.limited_data.LimitedData"] = None,
     ) -> "capo_swf.types.activity_task_status.ActivityTaskStatus":
@@ -1780,10 +1780,10 @@ class SWFClient:
 
     def register_activity_type(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         name: "capo_swf.types.name.Name",
         version: "capo_swf.types.version.Version",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         description: Optional["capo_swf.types.description.Description"] = None,
         default_task_start_to_close_timeout: Optional[
@@ -1876,9 +1876,9 @@ class SWFClient:
 
     def register_domain(
         self,
+        *,
         name: "capo_swf.types.domain_name.DomainName",
         workflow_execution_retention_period_in_days: "capo_swf.types.duration_in_days.DurationInDays",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         description: Optional["capo_swf.types.description.Description"] = None,
         tags: Optional["capo_swf.types.resource_tag_list.ResourceTagList"] = None,
@@ -1933,10 +1933,10 @@ class SWFClient:
 
     def register_workflow_type(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         name: "capo_swf.types.name.Name",
         version: "capo_swf.types.version.Version",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         description: Optional["capo_swf.types.description.Description"] = None,
         default_task_start_to_close_timeout: Optional[
@@ -2025,9 +2025,9 @@ class SWFClient:
 
     def request_cancel_workflow_execution(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         workflow_id: "capo_swf.types.workflow_id.WorkflowId",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         run_id: Optional[
             "capo_swf.types.workflow_run_id_optional.WorkflowRunIdOptional"
@@ -2078,8 +2078,8 @@ class SWFClient:
 
     def respond_activity_task_canceled(
         self,
-        task_token: "capo_swf.types.task_token.TaskToken",
         *,
+        task_token: "capo_swf.types.task_token.TaskToken",
         config_overrides: Optional[SWFClientConfig] = None,
         details: Optional["capo_swf.types.data.Data"] = None,
     ) -> None:
@@ -2126,8 +2126,8 @@ class SWFClient:
 
     def respond_activity_task_completed(
         self,
-        task_token: "capo_swf.types.task_token.TaskToken",
         *,
+        task_token: "capo_swf.types.task_token.TaskToken",
         config_overrides: Optional[SWFClientConfig] = None,
         result: Optional["capo_swf.types.data.Data"] = None,
     ) -> None:
@@ -2174,8 +2174,8 @@ class SWFClient:
 
     def respond_activity_task_failed(
         self,
-        task_token: "capo_swf.types.task_token.TaskToken",
         *,
+        task_token: "capo_swf.types.task_token.TaskToken",
         config_overrides: Optional[SWFClientConfig] = None,
         reason: Optional["capo_swf.types.failure_reason.FailureReason"] = None,
         details: Optional["capo_swf.types.data.Data"] = None,
@@ -2226,8 +2226,8 @@ class SWFClient:
 
     def respond_decision_task_completed(
         self,
-        task_token: "capo_swf.types.task_token.TaskToken",
         *,
+        task_token: "capo_swf.types.task_token.TaskToken",
         config_overrides: Optional[SWFClientConfig] = None,
         decisions: Optional["capo_swf.types.decision_list.DecisionList"] = None,
         execution_context: Optional["capo_swf.types.data.Data"] = None,
@@ -2290,10 +2290,10 @@ class SWFClient:
 
     def signal_workflow_execution(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         workflow_id: "capo_swf.types.workflow_id.WorkflowId",
         signal_name: "capo_swf.types.signal_name.SignalName",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         run_id: Optional[
             "capo_swf.types.workflow_run_id_optional.WorkflowRunIdOptional"
@@ -2350,10 +2350,10 @@ class SWFClient:
 
     def start_workflow_execution(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         workflow_id: "capo_swf.types.workflow_id.WorkflowId",
         workflow_type: "capo_swf.types.workflow_type.WorkflowType",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         task_list: Optional["capo_swf.types.task_list.TaskList"] = None,
         task_priority: Optional["capo_swf.types.task_priority.TaskPriority"] = None,
@@ -2442,9 +2442,9 @@ class SWFClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_swf.types.arn.Arn",
         tags: "capo_swf.types.resource_tag_list.ResourceTagList",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> None:
         """<p>Add a tag to a Amazon SWF domain.</p> <note> <p>Amazon SWF supports a maximum of 50 tags per resource.</p> </note>
@@ -2491,9 +2491,9 @@ class SWFClient:
 
     def terminate_workflow_execution(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         workflow_id: "capo_swf.types.workflow_id.WorkflowId",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
         run_id: Optional[
             "capo_swf.types.workflow_run_id_optional.WorkflowRunIdOptional"
@@ -2556,9 +2556,9 @@ class SWFClient:
 
     def undeprecate_activity_type(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         activity_type: "capo_swf.types.activity_type.ActivityType",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> None:
         """<p>Undeprecates a previously deprecated <i>activity type</i>. After an activity type has been undeprecated, you can create new tasks of that activity type.</p> <note> <p>This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.</p> </note> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>Constrain the following parameters by using a <code>Condition</code> element with the appropriate keys.</p> <ul> <li> <p> <code>activityType.name</code>: String constraint. The key is <code>swf:activityType.name</code>.</p> </li> <li> <p> <code>activityType.version</code>: String constraint. The key is <code>swf:activityType.version</code>.</p> </li> </ul> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -2604,8 +2604,8 @@ class SWFClient:
 
     def undeprecate_domain(
         self,
-        name: "capo_swf.types.domain_name.DomainName",
         *,
+        name: "capo_swf.types.domain_name.DomainName",
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> None:
         """<p>Undeprecates a previously deprecated domain. After a domain has been undeprecated it can be used to create new workflow executions or register new types.</p> <note> <p>This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.</p> </note> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>You cannot use an IAM policy to constrain this action's parameters.</p> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -2649,9 +2649,9 @@ class SWFClient:
 
     def undeprecate_workflow_type(
         self,
+        *,
         domain: "capo_swf.types.domain_name.DomainName",
         workflow_type: "capo_swf.types.workflow_type.WorkflowType",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> None:
         """<p>Undeprecates a previously deprecated <i>workflow type</i>. After a workflow type has been undeprecated, you can create new executions of that type. </p> <note> <p>This operation is eventually consistent. The results are best effort and may not exactly reflect recent updates and changes.</p> </note> <p> <b>Access Control</b> </p> <p>You can use IAM policies to control this action's access to Amazon SWF resources as follows:</p> <ul> <li> <p>Use a <code>Resource</code> element with the domain name to limit the action to only specified domains.</p> </li> <li> <p>Use an <code>Action</code> element to allow or deny permission to call this action.</p> </li> <li> <p>Constrain the following parameters by using a <code>Condition</code> element with the appropriate keys.</p> <ul> <li> <p> <code>workflowType.name</code>: String constraint. The key is <code>swf:workflowType.name</code>.</p> </li> <li> <p> <code>workflowType.version</code>: String constraint. The key is <code>swf:workflowType.version</code>.</p> </li> </ul> </li> </ul> <p>If the caller doesn't have sufficient permissions to invoke the action, or the parameter values fall outside the specified constraints, the action fails. The associated event attribute's <code>cause</code> parameter is set to <code>OPERATION_NOT_PERMITTED</code>. For details and example IAM policies, see <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-iam.html">Using IAM to Manage Access to Amazon SWF Workflows</a> in the <i>Amazon SWF Developer Guide</i>.</p>
@@ -2697,9 +2697,9 @@ class SWFClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_swf.types.arn.Arn",
         tag_keys: "capo_swf.types.resource_tag_key_list.ResourceTagKeyList",
-        *,
         config_overrides: Optional[SWFClientConfig] = None,
     ) -> None:
         """<p>Remove a tag from a Amazon SWF domain.</p>

@@ -58,10 +58,10 @@ class InlineAgentResource:
     @contextmanager
     def invoke_inline_agent(
         self,
+        *,
         foundation_model: "capo_bedrock_agent_runtime.types.model_identifier.ModelIdentifier",
         instruction: "capo_bedrock_agent_runtime.types.instruction.Instruction",
         session_id: "capo_bedrock_agent_runtime.types.session_id.SessionId",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         customer_encryption_key_arn: Optional[
             "capo_bedrock_agent_runtime.types.kms_key_arn.KmsKeyArn"
@@ -257,10 +257,10 @@ class AsyncInlineAgentResource:
     @asynccontextmanager
     async def invoke_inline_agent(
         self,
+        *,
         foundation_model: "capo_bedrock_agent_runtime.types.model_identifier.ModelIdentifier",
         instruction: "capo_bedrock_agent_runtime.types.instruction.Instruction",
         session_id: "capo_bedrock_agent_runtime.types.session_id.SessionId",
-        *,
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
         customer_encryption_key_arn: Optional[
             "capo_bedrock_agent_runtime.types.kms_key_arn.KmsKeyArn"

@@ -220,8 +220,8 @@ class MarketplaceCatalogClient:
 
     def batch_describe_entities(
         self,
-        entity_request_list: "capo_marketplace_catalog.types.entity_request_list.EntityRequestList",
         *,
+        entity_request_list: "capo_marketplace_catalog.types.entity_request_list.EntityRequestList",
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
     ) -> "capo_marketplace_catalog.types.batch_describe_entities_response.BatchDescribeEntitiesResponse":
         """<p>Returns metadata and content for multiple entities. This is the Batch version of the <code>DescribeEntity</code> API and uses the same IAM permission action as <code>DescribeEntity</code> API.</p>
@@ -268,9 +268,9 @@ class MarketplaceCatalogClient:
 
     def cancel_change_set(
         self,
+        *,
         catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         change_set_id: "capo_marketplace_catalog.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
     ) -> "capo_marketplace_catalog.types.cancel_change_set_response.CancelChangeSetResponse":
         """<p>Used to cancel an open change request. Must be sent before the status of the request changes to <code>APPLYING</code>, the final stage of completing your change request. You can describe a change during the 60-day request history retention period for API calls.</p>
@@ -321,8 +321,8 @@ class MarketplaceCatalogClient:
 
     def delete_resource_policy(
         self,
-        resource_arn: "capo_marketplace_catalog.types.resource_arn.ResourceARN",
         *,
+        resource_arn: "capo_marketplace_catalog.types.resource_arn.ResourceARN",
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
     ) -> "capo_marketplace_catalog.types.delete_resource_policy_response.DeleteResourcePolicyResponse":
         """<p>Deletes a resource-based policy on an entity that is identified by its resource ARN.</p>
@@ -370,9 +370,9 @@ class MarketplaceCatalogClient:
 
     def describe_assessment(
         self,
+        *,
         catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         assessment_identifier: "capo_marketplace_catalog.types.assessment_identifier.AssessmentIdentifier",
-        *,
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
         max_results: Optional[
             "capo_marketplace_catalog.types.describe_assessment_max_result_integer.DescribeAssessmentMaxResultInteger"
@@ -434,9 +434,9 @@ class MarketplaceCatalogClient:
 
     def iter_describe_assessment(
         self,
+        *,
         catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         assessment_identifier: "capo_marketplace_catalog.types.assessment_identifier.AssessmentIdentifier",
-        *,
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
         max_results: Optional[
             "capo_marketplace_catalog.types.describe_assessment_max_result_integer.DescribeAssessmentMaxResultInteger"
@@ -450,9 +450,9 @@ class MarketplaceCatalogClient:
         _token = next_token
         while True:
             _response = self.describe_assessment(
+                config_overrides=config_overrides,
                 catalog=catalog,
                 assessment_identifier=assessment_identifier,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -466,9 +466,9 @@ class MarketplaceCatalogClient:
 
     def describe_change_set(
         self,
+        *,
         catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         change_set_id: "capo_marketplace_catalog.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
     ) -> "capo_marketplace_catalog.types.describe_change_set_response.DescribeChangeSetResponse":
         """<p>Provides information about a given change set.</p>
@@ -518,9 +518,9 @@ class MarketplaceCatalogClient:
 
     def describe_entity(
         self,
+        *,
         catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         entity_id: "capo_marketplace_catalog.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
     ) -> (
         "capo_marketplace_catalog.types.describe_entity_response.DescribeEntityResponse"
@@ -573,8 +573,8 @@ class MarketplaceCatalogClient:
 
     def get_resource_policy(
         self,
-        resource_arn: "capo_marketplace_catalog.types.resource_arn.ResourceARN",
         *,
+        resource_arn: "capo_marketplace_catalog.types.resource_arn.ResourceARN",
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
     ) -> "capo_marketplace_catalog.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Gets a resource-based policy of an entity that is identified by its resource ARN.</p>
@@ -622,8 +622,8 @@ class MarketplaceCatalogClient:
 
     def list_assessments(
         self,
-        catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         *,
+        catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
         framework_id: Optional[
             "capo_marketplace_catalog.types.framework_id.FrameworkId"
@@ -700,8 +700,8 @@ class MarketplaceCatalogClient:
 
     def iter_list_assessments(
         self,
-        catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         *,
+        catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
         framework_id: Optional[
             "capo_marketplace_catalog.types.framework_id.FrameworkId"
@@ -724,8 +724,8 @@ class MarketplaceCatalogClient:
         _token = next_token
         while True:
             _response = self.list_assessments(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 framework_id=framework_id,
                 assessment_target_filter=assessment_target_filter,
                 framework_filters=framework_filters,
@@ -742,8 +742,8 @@ class MarketplaceCatalogClient:
 
     def list_change_sets(
         self,
-        catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         *,
+        catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
         filter_list: Optional[
             "capo_marketplace_catalog.types.filter_list.FilterList"
@@ -812,8 +812,8 @@ class MarketplaceCatalogClient:
 
     def iter_list_change_sets(
         self,
-        catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         *,
+        catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
         filter_list: Optional[
             "capo_marketplace_catalog.types.filter_list.FilterList"
@@ -829,8 +829,8 @@ class MarketplaceCatalogClient:
         _token = next_token
         while True:
             _response = self.list_change_sets(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 filter_list=filter_list,
                 sort=sort,
                 max_results=max_results,
@@ -846,9 +846,9 @@ class MarketplaceCatalogClient:
 
     def list_entities(
         self,
+        *,
         catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         entity_type: "capo_marketplace_catalog.types.entity_type.EntityType",
-        *,
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
         filter_list: Optional[
             "capo_marketplace_catalog.types.filter_list.FilterList"
@@ -938,9 +938,9 @@ class MarketplaceCatalogClient:
 
     def iter_list_entities(
         self,
+        *,
         catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         entity_type: "capo_marketplace_catalog.types.entity_type.EntityType",
-        *,
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
         filter_list: Optional[
             "capo_marketplace_catalog.types.filter_list.FilterList"
@@ -965,9 +965,9 @@ class MarketplaceCatalogClient:
         _token = next_token
         while True:
             _response = self.list_entities(
+                config_overrides=config_overrides,
                 catalog=catalog,
                 entity_type=entity_type,
-                config_overrides=config_overrides,
                 filter_list=filter_list,
                 sort=sort,
                 next_token=_token,
@@ -986,8 +986,8 @@ class MarketplaceCatalogClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_marketplace_catalog.types.resource_arn.ResourceARN",
         *,
+        resource_arn: "capo_marketplace_catalog.types.resource_arn.ResourceARN",
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
     ) -> "capo_marketplace_catalog.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all tags that have been added to a resource (either an <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#catalog-api-entities">entity</a> or <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#working-with-change-sets">change set</a>).</p>
@@ -1035,9 +1035,9 @@ class MarketplaceCatalogClient:
 
     def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_marketplace_catalog.types.resource_arn.ResourceARN",
         policy: "capo_marketplace_catalog.types.resource_policy_json.ResourcePolicyJson",
-        *,
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
     ) -> "capo_marketplace_catalog.types.put_resource_policy_response.PutResourcePolicyResponse":
         """<p>Attaches a resource-based policy to an entity. Examples of an entity include: <code>AmiProduct</code> and <code>ContainerProduct</code>.</p>
@@ -1087,10 +1087,10 @@ class MarketplaceCatalogClient:
 
     def start_assessment(
         self,
+        *,
         catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         framework_id: "capo_marketplace_catalog.types.framework_id.FrameworkId",
         entity_id: "capo_marketplace_catalog.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
         client_token: Optional[
             "capo_marketplace_catalog.types.client_request_token.ClientRequestToken"
@@ -1161,9 +1161,9 @@ class MarketplaceCatalogClient:
 
     def start_change_set(
         self,
+        *,
         catalog: "capo_marketplace_catalog.types.catalog.Catalog",
         change_set: "capo_marketplace_catalog.types.requested_change_list.RequestedChangeList",
-        *,
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
         change_set_name: Optional[
             "capo_marketplace_catalog.types.change_set_name.ChangeSetName"
@@ -1238,9 +1238,9 @@ class MarketplaceCatalogClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_marketplace_catalog.types.resource_arn.ResourceARN",
         tags: "capo_marketplace_catalog.types.tag_list.TagList",
-        *,
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
     ) -> "capo_marketplace_catalog.types.tag_resource_response.TagResourceResponse":
         """<p>Tags a resource (either an <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#catalog-api-entities">entity</a> or <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#working-with-change-sets">change set</a>).</p>
@@ -1290,9 +1290,9 @@ class MarketplaceCatalogClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_marketplace_catalog.types.resource_arn.ResourceARN",
         tag_keys: "capo_marketplace_catalog.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
     ) -> "capo_marketplace_catalog.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag or list of tags from a resource (either an <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#catalog-api-entities">entity</a> or <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html#working-with-change-sets">change set</a>).</p>

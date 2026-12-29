@@ -112,10 +112,10 @@ class Application:
 
     def create(
         self,
+        *,
         name: "capo_m2.types.entity_name.EntityName",
         engine_type: "capo_m2.types.engine_type.EngineType",
         definition: "capo_m2.types.definition.Definition",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
         description: Optional[
             "capo_m2.types.entity_description.EntityDescription"
@@ -191,8 +191,8 @@ class Application:
 
     def read(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
     ) -> "capo_m2.types.get_application_response.GetApplicationResponse":
         """<p>Describes the details of a specific application.</p>
@@ -240,9 +240,9 @@ class Application:
 
     def update(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         current_application_version: "capo_m2.types.version.Version",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
         description: Optional[
             "capo_m2.types.entity_description.EntityDescription"
@@ -303,8 +303,8 @@ class Application:
 
     def delete(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
     ) -> "capo_m2.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes a specific application. You cannot delete a running application.</p>
@@ -412,9 +412,9 @@ class Application:
 
     def cancel_batch_job_execution(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         execution_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
         auth_secrets_manager_arn: Optional[
             "capo_m2.types.auth_secrets_manager_arn.AuthSecretsManagerArn"
@@ -471,9 +471,9 @@ class Application:
 
     def create_data_set_export_task(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         export_config: "capo_m2.types.data_set_export_config.DataSetExportConfig",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
         client_token: Optional["capo_m2.types.client_token.ClientToken"] = None,
         kms_key_id: Optional["capo_m2.types.kms_key_id.KMSKeyId"] = None,
@@ -534,9 +534,9 @@ class Application:
 
     def create_data_set_import_task(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         import_config: "capo_m2.types.data_set_import_config.DataSetImportConfig",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
         client_token: Optional["capo_m2.types.client_token.ClientToken"] = None,
     ) -> "capo_m2.types.create_data_set_import_task_response.CreateDataSetImportTaskResponse":
@@ -593,10 +593,10 @@ class Application:
 
     def create_deployment(
         self,
+        *,
         environment_id: "capo_m2.types.identifier.Identifier",
         application_id: "capo_m2.types.identifier.Identifier",
         application_version: "capo_m2.types.version.Version",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
         client_token: Optional["capo_m2.types.client_token.ClientToken"] = None,
     ) -> "capo_m2.types.create_deployment_response.CreateDeploymentResponse":
@@ -655,9 +655,9 @@ class Application:
 
     def delete_application_from_environment(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         environment_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
     ) -> "capo_m2.types.delete_application_from_environment_response.DeleteApplicationFromEnvironmentResponse":
         """<p>Deletes a specific application from the specific runtime environment where it was previously deployed. You cannot delete a runtime environment using DeleteEnvironment if any application has ever been deployed to it. This API removes the association of the application with the runtime environment so you can delete the environment smoothly.</p>
@@ -708,9 +708,9 @@ class Application:
 
     def get_application_version(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         application_version: "capo_m2.types.version.Version",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
     ) -> "capo_m2.types.get_application_version_response.GetApplicationVersionResponse":
         """<p>Returns details about a specific version of a specific application.</p>
@@ -760,9 +760,9 @@ class Application:
 
     def get_batch_job_execution(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         execution_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
     ) -> "capo_m2.types.get_batch_job_execution_response.GetBatchJobExecutionResponse":
         """<p>Gets the details of a specific batch job execution for a specific application.</p>
@@ -812,9 +812,9 @@ class Application:
 
     def get_data_set_details(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         data_set_name: "capo_m2.types.string200.String200",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
     ) -> "capo_m2.types.get_data_set_details_response.GetDataSetDetailsResponse":
         """<p>Gets the details of a specific data set.</p>
@@ -867,9 +867,9 @@ class Application:
 
     def get_data_set_export_task(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         task_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
     ) -> "capo_m2.types.get_data_set_export_task_response.GetDataSetExportTaskResponse":
         """<p>Gets the status of a data set import task initiated with the <a>CreateDataSetExportTask</a> operation.</p>
@@ -919,9 +919,9 @@ class Application:
 
     def get_data_set_import_task(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         task_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
     ) -> "capo_m2.types.get_data_set_import_task_response.GetDataSetImportTaskResponse":
         """<p>Gets the status of a data set import task initiated with the <a>CreateDataSetImportTask</a> operation.</p>
@@ -971,9 +971,9 @@ class Application:
 
     def get_deployment(
         self,
+        *,
         deployment_id: "capo_m2.types.identifier.Identifier",
         application_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
     ) -> "capo_m2.types.get_deployment_response.GetDeploymentResponse":
         """<p>Gets details of a specific deployment with a given deployment identifier.</p>
@@ -1023,8 +1023,8 @@ class Application:
 
     def list_application_versions(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1080,8 +1080,8 @@ class Application:
 
     def list_batch_job_definitions(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1141,8 +1141,8 @@ class Application:
 
     def list_batch_job_executions(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1220,9 +1220,9 @@ class Application:
 
     def list_batch_job_restart_points(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         execution_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
         auth_secrets_manager_arn: Optional[
             "capo_m2.types.auth_secrets_manager_arn.AuthSecretsManagerArn"
@@ -1279,8 +1279,8 @@ class Application:
 
     def list_data_set_export_history(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1336,8 +1336,8 @@ class Application:
 
     def list_data_set_import_history(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1393,8 +1393,8 @@ class Application:
 
     def list_data_sets(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1461,8 +1461,8 @@ class Application:
 
     def list_deployments(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1518,8 +1518,8 @@ class Application:
 
     def start_application(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
     ) -> "capo_m2.types.start_application_response.StartApplicationResponse":
         """<p>Starts an application that is currently stopped.</p>
@@ -1568,9 +1568,9 @@ class Application:
 
     def start_batch_job(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         batch_job_identifier: "capo_m2.types.batch_job_identifier.BatchJobIdentifier",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
         job_params: Optional[
             "capo_m2.types.batch_job_parameters_map.BatchJobParametersMap"
@@ -1633,8 +1633,8 @@ class Application:
 
     def stop_application(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
         force_stop: Optional["capo_m2.types.boolean.Boolean"] = None,
     ) -> "capo_m2.types.stop_application_response.StopApplicationResponse":
@@ -1692,10 +1692,10 @@ class AsyncApplication:
 
     async def create(
         self,
+        *,
         name: "capo_m2.types.entity_name.EntityName",
         engine_type: "capo_m2.types.engine_type.EngineType",
         definition: "capo_m2.types.definition.Definition",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         description: Optional[
             "capo_m2.types.entity_description.EntityDescription"
@@ -1772,8 +1772,8 @@ class AsyncApplication:
 
     async def read(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_application_response.GetApplicationResponse":
         """<p>Describes the details of a specific application.</p>
@@ -1822,9 +1822,9 @@ class AsyncApplication:
 
     async def update(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         current_application_version: "capo_m2.types.version.Version",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         description: Optional[
             "capo_m2.types.entity_description.EntityDescription"
@@ -1886,8 +1886,8 @@ class AsyncApplication:
 
     async def delete(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes a specific application. You cannot delete a running application.</p>
@@ -1997,9 +1997,9 @@ class AsyncApplication:
 
     async def cancel_batch_job_execution(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         execution_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         auth_secrets_manager_arn: Optional[
             "capo_m2.types.auth_secrets_manager_arn.AuthSecretsManagerArn"
@@ -2057,9 +2057,9 @@ class AsyncApplication:
 
     async def create_data_set_export_task(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         export_config: "capo_m2.types.data_set_export_config.DataSetExportConfig",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         client_token: Optional["capo_m2.types.client_token.ClientToken"] = None,
         kms_key_id: Optional["capo_m2.types.kms_key_id.KMSKeyId"] = None,
@@ -2121,9 +2121,9 @@ class AsyncApplication:
 
     async def create_data_set_import_task(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         import_config: "capo_m2.types.data_set_import_config.DataSetImportConfig",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         client_token: Optional["capo_m2.types.client_token.ClientToken"] = None,
     ) -> "capo_m2.types.create_data_set_import_task_response.CreateDataSetImportTaskResponse":
@@ -2181,10 +2181,10 @@ class AsyncApplication:
 
     async def create_deployment(
         self,
+        *,
         environment_id: "capo_m2.types.identifier.Identifier",
         application_id: "capo_m2.types.identifier.Identifier",
         application_version: "capo_m2.types.version.Version",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         client_token: Optional["capo_m2.types.client_token.ClientToken"] = None,
     ) -> "capo_m2.types.create_deployment_response.CreateDeploymentResponse":
@@ -2244,9 +2244,9 @@ class AsyncApplication:
 
     async def delete_application_from_environment(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         environment_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.delete_application_from_environment_response.DeleteApplicationFromEnvironmentResponse":
         """<p>Deletes a specific application from the specific runtime environment where it was previously deployed. You cannot delete a runtime environment using DeleteEnvironment if any application has ever been deployed to it. This API removes the association of the application with the runtime environment so you can delete the environment smoothly.</p>
@@ -2298,9 +2298,9 @@ class AsyncApplication:
 
     async def get_application_version(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         application_version: "capo_m2.types.version.Version",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_application_version_response.GetApplicationVersionResponse":
         """<p>Returns details about a specific version of a specific application.</p>
@@ -2351,9 +2351,9 @@ class AsyncApplication:
 
     async def get_batch_job_execution(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         execution_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_batch_job_execution_response.GetBatchJobExecutionResponse":
         """<p>Gets the details of a specific batch job execution for a specific application.</p>
@@ -2404,9 +2404,9 @@ class AsyncApplication:
 
     async def get_data_set_details(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         data_set_name: "capo_m2.types.string200.String200",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_data_set_details_response.GetDataSetDetailsResponse":
         """<p>Gets the details of a specific data set.</p>
@@ -2460,9 +2460,9 @@ class AsyncApplication:
 
     async def get_data_set_export_task(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         task_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_data_set_export_task_response.GetDataSetExportTaskResponse":
         """<p>Gets the status of a data set import task initiated with the <a>CreateDataSetExportTask</a> operation.</p>
@@ -2513,9 +2513,9 @@ class AsyncApplication:
 
     async def get_data_set_import_task(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         task_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_data_set_import_task_response.GetDataSetImportTaskResponse":
         """<p>Gets the status of a data set import task initiated with the <a>CreateDataSetImportTask</a> operation.</p>
@@ -2566,9 +2566,9 @@ class AsyncApplication:
 
     async def get_deployment(
         self,
+        *,
         deployment_id: "capo_m2.types.identifier.Identifier",
         application_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_deployment_response.GetDeploymentResponse":
         """<p>Gets details of a specific deployment with a given deployment identifier.</p>
@@ -2619,8 +2619,8 @@ class AsyncApplication:
 
     async def list_application_versions(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -2677,8 +2677,8 @@ class AsyncApplication:
 
     async def list_batch_job_definitions(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -2739,8 +2739,8 @@ class AsyncApplication:
 
     async def list_batch_job_executions(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -2819,9 +2819,9 @@ class AsyncApplication:
 
     async def list_batch_job_restart_points(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         execution_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         auth_secrets_manager_arn: Optional[
             "capo_m2.types.auth_secrets_manager_arn.AuthSecretsManagerArn"
@@ -2879,8 +2879,8 @@ class AsyncApplication:
 
     async def list_data_set_export_history(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -2937,8 +2937,8 @@ class AsyncApplication:
 
     async def list_data_set_import_history(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -2995,8 +2995,8 @@ class AsyncApplication:
 
     async def list_data_sets(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -3064,8 +3064,8 @@ class AsyncApplication:
 
     async def list_deployments(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -3122,8 +3122,8 @@ class AsyncApplication:
 
     async def start_application(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.start_application_response.StartApplicationResponse":
         """<p>Starts an application that is currently stopped.</p>
@@ -3173,9 +3173,9 @@ class AsyncApplication:
 
     async def start_batch_job(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         batch_job_identifier: "capo_m2.types.batch_job_identifier.BatchJobIdentifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         job_params: Optional[
             "capo_m2.types.batch_job_parameters_map.BatchJobParametersMap"
@@ -3239,8 +3239,8 @@ class AsyncApplication:
 
     async def stop_application(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         force_stop: Optional["capo_m2.types.boolean.Boolean"] = None,
     ) -> "capo_m2.types.stop_application_response.StopApplicationResponse":

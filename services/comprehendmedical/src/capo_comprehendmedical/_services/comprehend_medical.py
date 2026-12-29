@@ -226,8 +226,8 @@ class ComprehendMedicalClient:
 
     def describe_entities_detection_v2_job(
         self,
-        job_id: "capo_comprehendmedical.types.job_id.JobId",
         *,
+        job_id: "capo_comprehendmedical.types.job_id.JobId",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.describe_entities_detection_v2_job_response.DescribeEntitiesDetectionV2JobResponse":
         """<p>Gets the properties associated with a medical entities detection job. Use this operation to get the status of a detection job.</p>
@@ -285,8 +285,8 @@ class ComprehendMedicalClient:
 
     def describe_icd10_cm_inference_job(
         self,
-        job_id: "capo_comprehendmedical.types.job_id.JobId",
         *,
+        job_id: "capo_comprehendmedical.types.job_id.JobId",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.describe_icd10_cm_inference_job_response.DescribeICD10CMInferenceJobResponse":
         """<p>Gets the properties associated with an InferICD10CM job. Use this operation to get the status of an inference job.</p>
@@ -344,8 +344,8 @@ class ComprehendMedicalClient:
 
     def describe_phi_detection_job(
         self,
-        job_id: "capo_comprehendmedical.types.job_id.JobId",
         *,
+        job_id: "capo_comprehendmedical.types.job_id.JobId",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.describe_phi_detection_job_response.DescribePHIDetectionJobResponse":
         """<p>Gets the properties associated with a protected health information (PHI) detection job. Use this operation to get the status of a detection job.</p>
@@ -403,8 +403,8 @@ class ComprehendMedicalClient:
 
     def describe_rx_norm_inference_job(
         self,
-        job_id: "capo_comprehendmedical.types.job_id.JobId",
         *,
+        job_id: "capo_comprehendmedical.types.job_id.JobId",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.describe_rx_norm_inference_job_response.DescribeRxNormInferenceJobResponse":
         """<p>Gets the properties associated with an InferRxNorm job. Use this operation to get the status of an inference job.</p>
@@ -462,8 +462,8 @@ class ComprehendMedicalClient:
 
     def describe_snomedct_inference_job(
         self,
-        job_id: "capo_comprehendmedical.types.job_id.JobId",
         *,
+        job_id: "capo_comprehendmedical.types.job_id.JobId",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.describe_snomedct_inference_job_response.DescribeSNOMEDCTInferenceJobResponse":
         """<p> Gets the properties associated with an InferSNOMEDCT job. Use this operation to get the status of an inference job. </p>
@@ -521,8 +521,8 @@ class ComprehendMedicalClient:
 
     def detect_entities(
         self,
-        text: "capo_comprehendmedical.types.bounded_length_string.BoundedLengthString",
         *,
+        text: "capo_comprehendmedical.types.bounded_length_string.BoundedLengthString",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.detect_entities_response.DetectEntitiesResponse":
         """<p>The <code>DetectEntities</code> operation is deprecated. You should use the <a>DetectEntitiesV2</a> operation instead.</p> <p>Inspects the clinical text for a variety of medical entities and returns specific information about them such as entity category, location, and confidence score on that information.</p>
@@ -582,8 +582,8 @@ class ComprehendMedicalClient:
 
     def detect_entities_v2(
         self,
-        text: "capo_comprehendmedical.types.bounded_length_string.BoundedLengthString",
         *,
+        text: "capo_comprehendmedical.types.bounded_length_string.BoundedLengthString",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.detect_entities_v2_response.DetectEntitiesV2Response":
         """<p>Inspects the clinical text for a variety of medical entities and returns specific information about them such as entity category, location, and confidence score on that information. Amazon Comprehend Medical only detects medical entities in English language texts.</p> <p>The <code>DetectEntitiesV2</code> operation replaces the <a>DetectEntities</a> operation. This new action uses a different model for determining the entities in your medical text and changes the way that some entities are returned in the output. You should use the <code>DetectEntitiesV2</code> operation in all new applications.</p> <p>The <code>DetectEntitiesV2</code> operation returns the <code>Acuity</code> and <code>Direction</code> entities as attributes instead of types. </p>
@@ -643,8 +643,8 @@ class ComprehendMedicalClient:
 
     def detect_phi(
         self,
-        text: "capo_comprehendmedical.types.bounded_length_string.BoundedLengthString",
         *,
+        text: "capo_comprehendmedical.types.bounded_length_string.BoundedLengthString",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.detect_phi_response.DetectPHIResponse":
         """<p>Inspects the clinical text for protected health information (PHI) entities and returns the entity category, location, and confidence score for each entity. Amazon Comprehend Medical only detects entities in English language texts.</p>
@@ -704,8 +704,8 @@ class ComprehendMedicalClient:
 
     def infer_icd10_cm(
         self,
-        text: "capo_comprehendmedical.types.ontology_linking_bounded_length_string.OntologyLinkingBoundedLengthString",
         *,
+        text: "capo_comprehendmedical.types.ontology_linking_bounded_length_string.OntologyLinkingBoundedLengthString",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.infer_icd10_cm_response.InferICD10CMResponse":
         """<p>InferICD10CM detects medical conditions as entities listed in a patient record and links those entities to normalized concept identifiers in the ICD-10-CM knowledge base from the Centers for Disease Control. Amazon Comprehend Medical only detects medical entities in English language texts. </p>
@@ -765,8 +765,8 @@ class ComprehendMedicalClient:
 
     def infer_rx_norm(
         self,
-        text: "capo_comprehendmedical.types.ontology_linking_bounded_length_string.OntologyLinkingBoundedLengthString",
         *,
+        text: "capo_comprehendmedical.types.ontology_linking_bounded_length_string.OntologyLinkingBoundedLengthString",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.infer_rx_norm_response.InferRxNormResponse":
         """<p>InferRxNorm detects medications as entities listed in a patient record and links to the normalized concept identifiers in the RxNorm database from the National Library of Medicine. Amazon Comprehend Medical only detects medical entities in English language texts. </p>
@@ -826,8 +826,8 @@ class ComprehendMedicalClient:
 
     def infer_snomedct(
         self,
-        text: "capo_comprehendmedical.types.ontology_linking_bounded_length_string.OntologyLinkingBoundedLengthString",
         *,
+        text: "capo_comprehendmedical.types.ontology_linking_bounded_length_string.OntologyLinkingBoundedLengthString",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.infer_snomedct_response.InferSNOMEDCTResponse":
         """<p> InferSNOMEDCT detects possible medical concepts as entities and links them to codes from the Systematized Nomenclature of Medicine, Clinical Terms (SNOMED-CT) ontology</p>
@@ -1241,11 +1241,11 @@ class ComprehendMedicalClient:
 
     def start_entities_detection_v2_job(
         self,
+        *,
         input_data_config: "capo_comprehendmedical.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehendmedical.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehendmedical.types.iam_role_arn.IamRoleArn",
         language_code: "capo_comprehendmedical.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
         job_name: Optional["capo_comprehendmedical.types.job_name.JobName"] = None,
         client_request_token: Optional[
@@ -1324,11 +1324,11 @@ class ComprehendMedicalClient:
 
     def start_icd10_cm_inference_job(
         self,
+        *,
         input_data_config: "capo_comprehendmedical.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehendmedical.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehendmedical.types.iam_role_arn.IamRoleArn",
         language_code: "capo_comprehendmedical.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
         job_name: Optional["capo_comprehendmedical.types.job_name.JobName"] = None,
         client_request_token: Optional[
@@ -1407,11 +1407,11 @@ class ComprehendMedicalClient:
 
     def start_phi_detection_job(
         self,
+        *,
         input_data_config: "capo_comprehendmedical.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehendmedical.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehendmedical.types.iam_role_arn.IamRoleArn",
         language_code: "capo_comprehendmedical.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
         job_name: Optional["capo_comprehendmedical.types.job_name.JobName"] = None,
         client_request_token: Optional[
@@ -1490,11 +1490,11 @@ class ComprehendMedicalClient:
 
     def start_rx_norm_inference_job(
         self,
+        *,
         input_data_config: "capo_comprehendmedical.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehendmedical.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehendmedical.types.iam_role_arn.IamRoleArn",
         language_code: "capo_comprehendmedical.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
         job_name: Optional["capo_comprehendmedical.types.job_name.JobName"] = None,
         client_request_token: Optional[
@@ -1573,11 +1573,11 @@ class ComprehendMedicalClient:
 
     def start_snomedct_inference_job(
         self,
+        *,
         input_data_config: "capo_comprehendmedical.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehendmedical.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehendmedical.types.iam_role_arn.IamRoleArn",
         language_code: "capo_comprehendmedical.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
         job_name: Optional["capo_comprehendmedical.types.job_name.JobName"] = None,
         client_request_token: Optional[
@@ -1654,8 +1654,8 @@ class ComprehendMedicalClient:
 
     def stop_entities_detection_v2_job(
         self,
-        job_id: "capo_comprehendmedical.types.job_id.JobId",
         *,
+        job_id: "capo_comprehendmedical.types.job_id.JobId",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.stop_entities_detection_v2_job_response.StopEntitiesDetectionV2JobResponse":
         """<p>Stops a medical entities detection job in progress.</p>
@@ -1712,8 +1712,8 @@ class ComprehendMedicalClient:
 
     def stop_icd10_cm_inference_job(
         self,
-        job_id: "capo_comprehendmedical.types.job_id.JobId",
         *,
+        job_id: "capo_comprehendmedical.types.job_id.JobId",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.stop_icd10_cm_inference_job_response.StopICD10CMInferenceJobResponse":
         """<p>Stops an InferICD10CM inference job in progress.</p>
@@ -1770,8 +1770,8 @@ class ComprehendMedicalClient:
 
     def stop_phi_detection_job(
         self,
-        job_id: "capo_comprehendmedical.types.job_id.JobId",
         *,
+        job_id: "capo_comprehendmedical.types.job_id.JobId",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.stop_phi_detection_job_response.StopPHIDetectionJobResponse":
         """<p>Stops a protected health information (PHI) detection job in progress.</p>
@@ -1828,8 +1828,8 @@ class ComprehendMedicalClient:
 
     def stop_rx_norm_inference_job(
         self,
-        job_id: "capo_comprehendmedical.types.job_id.JobId",
         *,
+        job_id: "capo_comprehendmedical.types.job_id.JobId",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.stop_rx_norm_inference_job_response.StopRxNormInferenceJobResponse":
         """<p>Stops an InferRxNorm inference job in progress.</p>
@@ -1886,8 +1886,8 @@ class ComprehendMedicalClient:
 
     def stop_snomedct_inference_job(
         self,
-        job_id: "capo_comprehendmedical.types.job_id.JobId",
         *,
+        job_id: "capo_comprehendmedical.types.job_id.JobId",
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
     ) -> "capo_comprehendmedical.types.stop_snomedct_inference_job_response.StopSNOMEDCTInferenceJobResponse":
         """<p> Stops an InferSNOMEDCT inference job in progress. </p>

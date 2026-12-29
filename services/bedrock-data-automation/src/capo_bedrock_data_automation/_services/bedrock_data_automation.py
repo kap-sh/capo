@@ -285,9 +285,9 @@ class BedrockDataAutomationClient:
     def copy_blueprint_stage(
         self,
         blueprint_arn: "capo_bedrock_data_automation.types.blueprint_arn.BlueprintArn",
+        *,
         source_stage: "capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage",
         target_stage: "capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage",
-        *,
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_data_automation.types.client_token.ClientToken"
@@ -413,9 +413,9 @@ class BedrockDataAutomationClient:
     def get_data_automation_library_entity(
         self,
         library_arn: "capo_bedrock_data_automation.types.data_automation_library_arn.DataAutomationLibraryArn",
+        *,
         entity_type: "capo_bedrock_data_automation.types.entity_type.EntityType",
         entity_id: "capo_bedrock_data_automation.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
     ) -> "capo_bedrock_data_automation.types.get_data_automation_library_entity_response.GetDataAutomationLibraryEntityResponse":
         """Gets an existing entity based on entity type from the library
@@ -480,8 +480,8 @@ class BedrockDataAutomationClient:
     def list_data_automation_library_entities(
         self,
         library_arn: "capo_bedrock_data_automation.types.data_automation_library_arn.DataAutomationLibraryArn",
-        entity_type: "capo_bedrock_data_automation.types.entity_type.EntityType",
         *,
+        entity_type: "capo_bedrock_data_automation.types.entity_type.EntityType",
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         max_results: Optional[
             "capo_bedrock_data_automation.types.max_results.MaxResults"
@@ -555,8 +555,8 @@ class BedrockDataAutomationClient:
     def iter_list_data_automation_library_entities(
         self,
         library_arn: "capo_bedrock_data_automation.types.data_automation_library_arn.DataAutomationLibraryArn",
-        entity_type: "capo_bedrock_data_automation.types.entity_type.EntityType",
         *,
+        entity_type: "capo_bedrock_data_automation.types.entity_type.EntityType",
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         max_results: Optional[
             "capo_bedrock_data_automation.types.max_results.MaxResults"
@@ -569,8 +569,8 @@ class BedrockDataAutomationClient:
         while True:
             _response = self.list_data_automation_library_entities(
                 library_arn=library_arn,
-                entity_type=entity_type,
                 config_overrides=config_overrides,
+                entity_type=entity_type,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -631,8 +631,8 @@ class BedrockDataAutomationClient:
     def tag_resource(
         self,
         resource_arn: "capo_bedrock_data_automation.types.taggable_resource_arn.TaggableResourceArn",
-        tags: "capo_bedrock_data_automation.types.tag_list.TagList",
         *,
+        tags: "capo_bedrock_data_automation.types.tag_list.TagList",
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
     ) -> "capo_bedrock_data_automation.types.tag_resource_response.TagResourceResponse":
         """Tag an Amazon Bedrock Data Automation resource
@@ -680,8 +680,8 @@ class BedrockDataAutomationClient:
     def untag_resource(
         self,
         resource_arn: "capo_bedrock_data_automation.types.taggable_resource_arn.TaggableResourceArn",
-        tag_keys: "capo_bedrock_data_automation.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_bedrock_data_automation.types.tag_key_list.TagKeyList",
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
     ) -> "capo_bedrock_data_automation.types.untag_resource_response.UntagResourceResponse":
         """Untag an Amazon Bedrock Data Automation resource
@@ -727,11 +727,11 @@ class BedrockDataAutomationClient:
 
     def invoke_blueprint_optimization_async(
         self,
+        *,
         blueprint: "capo_bedrock_data_automation.types.blueprint_optimization_object.BlueprintOptimizationObject",
         samples: "capo_bedrock_data_automation.types.blueprint_optimization_samples.BlueprintOptimizationSamples",
         output_configuration: "capo_bedrock_data_automation.types.blueprint_optimization_output_configuration.BlueprintOptimizationOutputConfiguration",
         data_automation_profile_arn: "capo_bedrock_data_automation.types.data_automation_profile_arn.DataAutomationProfileArn",
-        *,
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         encryption_configuration: Optional[
             "capo_bedrock_data_automation.types.encryption_configuration.EncryptionConfiguration"
@@ -846,9 +846,9 @@ class BedrockDataAutomationClient:
     def create_blueprint(
         self,
         blueprint_name: "capo_bedrock_data_automation.types.blueprint_name.BlueprintName",
+        *,
         type: "capo_bedrock_data_automation.types.type.Type",
         schema: "capo_bedrock_data_automation.types.blueprint_schema.BlueprintSchema",
-        *,
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         blueprint_stage: Optional[
             "capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage"
@@ -1012,8 +1012,8 @@ class BedrockDataAutomationClient:
     def update_blueprint(
         self,
         blueprint_arn: "capo_bedrock_data_automation.types.blueprint_arn.BlueprintArn",
-        schema: "capo_bedrock_data_automation.types.blueprint_schema.BlueprintSchema",
         *,
+        schema: "capo_bedrock_data_automation.types.blueprint_schema.BlueprintSchema",
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         blueprint_stage: Optional[
             "capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage"
@@ -1277,11 +1277,11 @@ class BedrockDataAutomationClient:
     def invoke_data_automation_library_ingestion_job(
         self,
         library_arn: "capo_bedrock_data_automation.types.data_automation_library_arn.DataAutomationLibraryArn",
+        *,
         input_configuration: "capo_bedrock_data_automation.types.input_configuration.InputConfiguration",
         entity_type: "capo_bedrock_data_automation.types.entity_type.EntityType",
         operation_type: "capo_bedrock_data_automation.types.library_ingestion_job_operation_type.LibraryIngestionJobOperationType",
         output_configuration: "capo_bedrock_data_automation.types.output_configuration.OutputConfiguration",
-        *,
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_data_automation.types.client_token.ClientToken"
@@ -1864,8 +1864,8 @@ class BedrockDataAutomationClient:
     def create_data_automation_project(
         self,
         project_name: "capo_bedrock_data_automation.types.data_automation_project_name.DataAutomationProjectName",
-        standard_output_configuration: "capo_bedrock_data_automation.types.standard_output_configuration.StandardOutputConfiguration",
         *,
+        standard_output_configuration: "capo_bedrock_data_automation.types.standard_output_configuration.StandardOutputConfiguration",
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         project_description: Optional[
             "capo_bedrock_data_automation.types.data_automation_project_description.DataAutomationProjectDescription"
@@ -2034,8 +2034,8 @@ class BedrockDataAutomationClient:
     def update_data_automation_project(
         self,
         project_arn: "capo_bedrock_data_automation.types.data_automation_project_arn.DataAutomationProjectArn",
-        standard_output_configuration: "capo_bedrock_data_automation.types.standard_output_configuration.StandardOutputConfiguration",
         *,
+        standard_output_configuration: "capo_bedrock_data_automation.types.standard_output_configuration.StandardOutputConfiguration",
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         project_stage: Optional[
             "capo_bedrock_data_automation.types.data_automation_project_stage.DataAutomationProjectStage"

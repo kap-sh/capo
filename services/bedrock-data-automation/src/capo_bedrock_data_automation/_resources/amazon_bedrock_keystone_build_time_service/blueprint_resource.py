@@ -58,9 +58,9 @@ class BlueprintResource:
     def create(
         self,
         blueprint_name: "capo_bedrock_data_automation.types.blueprint_name.BlueprintName",
+        *,
         type: "capo_bedrock_data_automation.types.type.Type",
         schema: "capo_bedrock_data_automation.types.blueprint_schema.BlueprintSchema",
-        *,
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         blueprint_stage: Optional[
             "capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage"
@@ -224,8 +224,8 @@ class BlueprintResource:
     def update(
         self,
         blueprint_arn: "capo_bedrock_data_automation.types.blueprint_arn.BlueprintArn",
-        schema: "capo_bedrock_data_automation.types.blueprint_schema.BlueprintSchema",
         *,
+        schema: "capo_bedrock_data_automation.types.blueprint_schema.BlueprintSchema",
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         blueprint_stage: Optional[
             "capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage"
@@ -452,9 +452,9 @@ class AsyncBlueprintResource:
     async def create(
         self,
         blueprint_name: "capo_bedrock_data_automation.types.blueprint_name.BlueprintName",
+        *,
         type: "capo_bedrock_data_automation.types.type.Type",
         schema: "capo_bedrock_data_automation.types.blueprint_schema.BlueprintSchema",
-        *,
         config_overrides: Optional[AsyncBedrockDataAutomationClientConfig] = None,
         blueprint_stage: Optional[
             "capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage"
@@ -620,8 +620,8 @@ class AsyncBlueprintResource:
     async def update(
         self,
         blueprint_arn: "capo_bedrock_data_automation.types.blueprint_arn.BlueprintArn",
-        schema: "capo_bedrock_data_automation.types.blueprint_schema.BlueprintSchema",
         *,
+        schema: "capo_bedrock_data_automation.types.blueprint_schema.BlueprintSchema",
         config_overrides: Optional[AsyncBedrockDataAutomationClientConfig] = None,
         blueprint_stage: Optional[
             "capo_bedrock_data_automation.types.blueprint_stage.BlueprintStage"

@@ -231,9 +231,9 @@ class PromptResource:
 
     def update(
         self,
-        name: "capo_bedrock_agent.types.prompt_name.PromptName",
         prompt_identifier: "capo_bedrock_agent.types.prompt_identifier.PromptIdentifier",
         *,
+        name: "capo_bedrock_agent.types.prompt_name.PromptName",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.prompt_description.PromptDescription"
@@ -703,9 +703,9 @@ class AsyncPromptResource:
 
     async def update(
         self,
-        name: "capo_bedrock_agent.types.prompt_name.PromptName",
         prompt_identifier: "capo_bedrock_agent.types.prompt_identifier.PromptIdentifier",
         *,
+        name: "capo_bedrock_agent.types.prompt_name.PromptName",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.prompt_description.PromptDescription"

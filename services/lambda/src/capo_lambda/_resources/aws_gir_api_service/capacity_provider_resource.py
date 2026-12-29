@@ -54,10 +54,10 @@ class CapacityProviderResource:
 
     def put(
         self,
+        *,
         capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         vpc_config: "capo_lambda.types.capacity_provider_vpc_config.CapacityProviderVpcConfig",
         permissions_config: "capo_lambda.types.capacity_provider_permissions_config.CapacityProviderPermissionsConfig",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         instance_requirements: Optional[
             "capo_lambda.types.instance_requirements.InstanceRequirements"
@@ -145,8 +145,8 @@ class CapacityProviderResource:
 
     def read(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_capacity_provider_response.GetCapacityProviderResponse":
         """<p>Retrieves information about a specific capacity provider, including its configuration, state, and associated resources.</p>
@@ -193,8 +193,8 @@ class CapacityProviderResource:
 
     def update(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[LambdaClientConfig] = None,
         capacity_provider_scaling_config: Optional[
             "capo_lambda.types.capacity_provider_scaling_config.CapacityProviderScalingConfig"
@@ -261,8 +261,8 @@ class CapacityProviderResource:
 
     def delete(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.delete_capacity_provider_response.DeleteCapacityProviderResponse":
         """<p>Deletes a capacity provider. You cannot delete a capacity provider that is currently being used by Lambda functions.</p>
@@ -369,8 +369,8 @@ class CapacityProviderResource:
 
     def list_function_versions_by_capacity_provider(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional[
@@ -432,10 +432,10 @@ class AsyncCapacityProviderResource:
 
     async def put(
         self,
+        *,
         capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         vpc_config: "capo_lambda.types.capacity_provider_vpc_config.CapacityProviderVpcConfig",
         permissions_config: "capo_lambda.types.capacity_provider_permissions_config.CapacityProviderPermissionsConfig",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         instance_requirements: Optional[
             "capo_lambda.types.instance_requirements.InstanceRequirements"
@@ -524,8 +524,8 @@ class AsyncCapacityProviderResource:
 
     async def read(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_capacity_provider_response.GetCapacityProviderResponse":
         """<p>Retrieves information about a specific capacity provider, including its configuration, state, and associated resources.</p>
@@ -573,8 +573,8 @@ class AsyncCapacityProviderResource:
 
     async def update(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         capacity_provider_scaling_config: Optional[
             "capo_lambda.types.capacity_provider_scaling_config.CapacityProviderScalingConfig"
@@ -642,8 +642,8 @@ class AsyncCapacityProviderResource:
 
     async def delete(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.delete_capacity_provider_response.DeleteCapacityProviderResponse":
         """<p>Deletes a capacity provider. You cannot delete a capacity provider that is currently being used by Lambda functions.</p>
@@ -752,8 +752,8 @@ class AsyncCapacityProviderResource:
 
     async def list_function_versions_by_capacity_provider(
         self,
-        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         *,
+        capacity_provider_name: "capo_lambda.types.capacity_provider_name.CapacityProviderName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional[

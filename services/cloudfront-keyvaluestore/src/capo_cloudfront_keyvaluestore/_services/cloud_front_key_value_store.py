@@ -167,10 +167,10 @@ class CloudFrontKeyValueStoreClient:
 
     def delete_key(
         self,
+        *,
         kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN",
         key: "capo_cloudfront_keyvaluestore.types.key.Key",
         if_match: "capo_cloudfront_keyvaluestore.types.etag.Etag",
-        *,
         config_overrides: Optional[CloudFrontKeyValueStoreClientConfig] = None,
     ) -> "capo_cloudfront_keyvaluestore.types.delete_key_response.DeleteKeyResponse":
         """<p>Deletes the key-value pair specified by the key.</p>
@@ -228,8 +228,8 @@ class CloudFrontKeyValueStoreClient:
 
     def describe_key_value_store(
         self,
-        kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN",
         *,
+        kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN",
         config_overrides: Optional[CloudFrontKeyValueStoreClientConfig] = None,
     ) -> "capo_cloudfront_keyvaluestore.types.describe_key_value_store_response.DescribeKeyValueStoreResponse":
         """<p>Returns metadata information about the key value store.</p>
@@ -284,9 +284,9 @@ class CloudFrontKeyValueStoreClient:
 
     def get_key(
         self,
+        *,
         kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN",
         key: "capo_cloudfront_keyvaluestore.types.key.Key",
-        *,
         config_overrides: Optional[CloudFrontKeyValueStoreClientConfig] = None,
     ) -> "capo_cloudfront_keyvaluestore.types.get_key_response.GetKeyResponse":
         """<p>Returns a key-value pair.</p>
@@ -351,8 +351,8 @@ class CloudFrontKeyValueStoreClient:
 
     def list_keys(
         self,
-        kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN",
         *,
+        kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN",
         config_overrides: Optional[CloudFrontKeyValueStoreClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -427,8 +427,8 @@ class CloudFrontKeyValueStoreClient:
 
     def iter_list_keys(
         self,
-        kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN",
         *,
+        kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN",
         config_overrides: Optional[CloudFrontKeyValueStoreClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -436,8 +436,8 @@ class CloudFrontKeyValueStoreClient:
         _token = next_token
         while True:
             _response = self.list_keys(
-                kvs_arn=kvs_arn,
                 config_overrides=config_overrides,
+                kvs_arn=kvs_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -451,11 +451,11 @@ class CloudFrontKeyValueStoreClient:
 
     def put_key(
         self,
+        *,
         key: "capo_cloudfront_keyvaluestore.types.key.Key",
         value: "capo_cloudfront_keyvaluestore.types.value.Value",
         kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN",
         if_match: "capo_cloudfront_keyvaluestore.types.etag.Etag",
-        *,
         config_overrides: Optional[CloudFrontKeyValueStoreClientConfig] = None,
     ) -> "capo_cloudfront_keyvaluestore.types.put_key_response.PutKeyResponse":
         """<p>Creates a new key-value pair or replaces the value of an existing key.</p>
@@ -524,9 +524,9 @@ class CloudFrontKeyValueStoreClient:
 
     def update_keys(
         self,
+        *,
         kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN",
         if_match: "capo_cloudfront_keyvaluestore.types.etag.Etag",
-        *,
         config_overrides: Optional[CloudFrontKeyValueStoreClientConfig] = None,
         puts: Optional[
             "capo_cloudfront_keyvaluestore.types.put_key_requests_list.PutKeyRequestsList"

@@ -164,10 +164,10 @@ class SageMakerGatewayRuntimeClient:
 
     def invoke_global_inference_gateway(
         self,
+        *,
         gateway_id: "capo_sagemaker_gateway_runtime.types.gateway_id.GatewayId",
         content_type: "capo_sagemaker_gateway_runtime.types.request_content_type.RequestContentType",
         body: "capo_sagemaker_gateway_runtime.types.request_payload_blob.RequestPayloadBlob",
-        *,
         config_overrides: Optional[SageMakerGatewayRuntimeClientConfig] = None,
         accept: Optional[str] = None,
         customer_identity_token: Optional[
@@ -256,10 +256,10 @@ class SageMakerGatewayRuntimeClient:
     @contextmanager
     def invoke_global_inference_gateway_with_response_stream(
         self,
+        *,
         gateway_id: "capo_sagemaker_gateway_runtime.types.gateway_id.GatewayId",
         content_type: "capo_sagemaker_gateway_runtime.types.request_content_type.RequestContentType",
         body: "capo_sagemaker_gateway_runtime.types.request_payload_blob.RequestPayloadBlob",
-        *,
         config_overrides: Optional[SageMakerGatewayRuntimeClientConfig] = None,
         accept: Optional[str] = None,
         customer_identity_token: Optional[

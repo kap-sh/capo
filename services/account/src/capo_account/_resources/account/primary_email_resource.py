@@ -40,9 +40,9 @@ class PrimaryEmailResource:
 
     def accept_primary_email_update(
         self,
+        *,
         primary_email: "capo_account.types.primary_email_address.PrimaryEmailAddress",
         otp: "capo_account.types.otp.Otp",
-        *,
         config_overrides: Optional[AccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
         requester_comment: Optional[
@@ -223,8 +223,8 @@ class PrimaryEmailResource:
 
     def start_primary_email_update(
         self,
-        primary_email: "capo_account.types.primary_email_address.PrimaryEmailAddress",
         *,
+        primary_email: "capo_account.types.primary_email_address.PrimaryEmailAddress",
         config_overrides: Optional[AccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> "capo_account.types.start_primary_email_update_response.StartPrimaryEmailUpdateResponse":
@@ -294,9 +294,9 @@ class AsyncPrimaryEmailResource:
 
     async def accept_primary_email_update(
         self,
+        *,
         primary_email: "capo_account.types.primary_email_address.PrimaryEmailAddress",
         otp: "capo_account.types.otp.Otp",
-        *,
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
         requester_comment: Optional[
@@ -480,8 +480,8 @@ class AsyncPrimaryEmailResource:
 
     async def start_primary_email_update(
         self,
-        primary_email: "capo_account.types.primary_email_address.PrimaryEmailAddress",
         *,
+        primary_email: "capo_account.types.primary_email_address.PrimaryEmailAddress",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> "capo_account.types.start_primary_email_update_response.StartPrimaryEmailUpdateResponse":

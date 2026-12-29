@@ -72,8 +72,8 @@ class SourceServerResource:
 
     def delete(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.delete_source_server_response.DeleteSourceServerResponse":
         """<p>Deletes a single Source Server by ID. The Source Server must be disconnected first.</p>
@@ -193,8 +193,8 @@ class SourceServerResource:
 
     def describe_recovery_snapshots(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[drsClientConfig] = None,
         filters: Optional[
             "capo_drs.types.describe_recovery_snapshots_request_filters.DescribeRecoverySnapshotsRequestFilters"
@@ -264,8 +264,8 @@ class SourceServerResource:
 
     def disconnect_source_server(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.source_server.SourceServer":
         """<p>Disconnects a specific Source Server from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Source Server will be terminated / deleted within 90 minutes. You cannot disconnect a Source Server if it has a Recovery Instance. If the agent on the Source Server has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.</p>
@@ -319,8 +319,8 @@ class SourceServerResource:
 
     def get_launch_configuration(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.launch_configuration.LaunchConfiguration":
         """<p>Gets a LaunchConfiguration, filtered by Source Server IDs.</p>
@@ -367,8 +367,8 @@ class SourceServerResource:
 
     def get_replication_configuration(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.replication_configuration.ReplicationConfiguration":
         """<p>Gets a ReplicationConfiguration, filtered by Source Server ID.</p>
@@ -426,8 +426,8 @@ class SourceServerResource:
 
     def retry_data_replication(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.source_server.SourceServer":
         """<p>WARNING: RetryDataReplication is deprecated. Causes the data replication initiation sequence to begin immediately upon next Handshake for the specified Source Server ID, regardless of when the previous initiation started. This command will work only if the Source Server is stalled or is in a DISCONNECTED or STOPPED state. </p>
@@ -481,8 +481,8 @@ class SourceServerResource:
 
     def start_replication(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.start_replication_response.StartReplicationResponse":
         """<p>Starts replication for a stopped Source Server. This action would make the Source Server protected again and restart billing for it.</p>
@@ -538,8 +538,8 @@ class SourceServerResource:
 
     def stop_replication(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.stop_replication_response.StopReplicationResponse":
         """<p>Stops replication for a Source Server. This action would make the Source Server unprotected, delete its existing snapshots and stop billing for it.</p>
@@ -595,8 +595,8 @@ class SourceServerResource:
 
     def update_launch_configuration(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[drsClientConfig] = None,
         name: Optional["capo_drs.types.small_bounded_string.SmallBoundedString"] = None,
         launch_disposition: Optional[
@@ -689,8 +689,8 @@ class SourceServerResource:
 
     def update_replication_configuration(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[drsClientConfig] = None,
         name: Optional["capo_drs.types.small_bounded_string.SmallBoundedString"] = None,
         staging_area_subnet_id: Optional["capo_drs.types.subnet_id.SubnetID"] = None,
@@ -853,8 +853,8 @@ class SourceServerResource:
 
     def start_recovery(
         self,
-        source_servers: "capo_drs.types.start_recovery_request_source_servers.StartRecoveryRequestSourceServers",
         *,
+        source_servers: "capo_drs.types.start_recovery_request_source_servers.StartRecoveryRequestSourceServers",
         config_overrides: Optional[drsClientConfig] = None,
         is_drill: Optional[bool] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,
@@ -934,8 +934,8 @@ class AsyncSourceServerResource:
 
     async def delete(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_source_server_response.DeleteSourceServerResponse":
         """<p>Deletes a single Source Server by ID. The Source Server must be disconnected first.</p>
@@ -1057,8 +1057,8 @@ class AsyncSourceServerResource:
 
     async def describe_recovery_snapshots(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         filters: Optional[
             "capo_drs.types.describe_recovery_snapshots_request_filters.DescribeRecoverySnapshotsRequestFilters"
@@ -1129,8 +1129,8 @@ class AsyncSourceServerResource:
 
     async def disconnect_source_server(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.source_server.SourceServer":
         """<p>Disconnects a specific Source Server from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Source Server will be terminated / deleted within 90 minutes. You cannot disconnect a Source Server if it has a Recovery Instance. If the agent on the Source Server has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the SourceServer will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.</p>
@@ -1185,8 +1185,8 @@ class AsyncSourceServerResource:
 
     async def get_launch_configuration(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.launch_configuration.LaunchConfiguration":
         """<p>Gets a LaunchConfiguration, filtered by Source Server IDs.</p>
@@ -1234,8 +1234,8 @@ class AsyncSourceServerResource:
 
     async def get_replication_configuration(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.replication_configuration.ReplicationConfiguration":
         """<p>Gets a ReplicationConfiguration, filtered by Source Server ID.</p>
@@ -1294,8 +1294,8 @@ class AsyncSourceServerResource:
 
     async def retry_data_replication(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.source_server.SourceServer":
         """<p>WARNING: RetryDataReplication is deprecated. Causes the data replication initiation sequence to begin immediately upon next Handshake for the specified Source Server ID, regardless of when the previous initiation started. This command will work only if the Source Server is stalled or is in a DISCONNECTED or STOPPED state. </p>
@@ -1350,8 +1350,8 @@ class AsyncSourceServerResource:
 
     async def start_replication(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.start_replication_response.StartReplicationResponse":
         """<p>Starts replication for a stopped Source Server. This action would make the Source Server protected again and restart billing for it.</p>
@@ -1408,8 +1408,8 @@ class AsyncSourceServerResource:
 
     async def stop_replication(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.stop_replication_response.StopReplicationResponse":
         """<p>Stops replication for a Source Server. This action would make the Source Server unprotected, delete its existing snapshots and stop billing for it.</p>
@@ -1466,8 +1466,8 @@ class AsyncSourceServerResource:
 
     async def update_launch_configuration(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         name: Optional["capo_drs.types.small_bounded_string.SmallBoundedString"] = None,
         launch_disposition: Optional[
@@ -1561,8 +1561,8 @@ class AsyncSourceServerResource:
 
     async def update_replication_configuration(
         self,
-        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_drs.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         name: Optional["capo_drs.types.small_bounded_string.SmallBoundedString"] = None,
         staging_area_subnet_id: Optional["capo_drs.types.subnet_id.SubnetID"] = None,
@@ -1726,8 +1726,8 @@ class AsyncSourceServerResource:
 
     async def start_recovery(
         self,
-        source_servers: "capo_drs.types.start_recovery_request_source_servers.StartRecoveryRequestSourceServers",
         *,
+        source_servers: "capo_drs.types.start_recovery_request_source_servers.StartRecoveryRequestSourceServers",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         is_drill: Optional[bool] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,

@@ -301,8 +301,8 @@ class ivsClient:
 
     def batch_get_channel(
         self,
-        arns: "capo_ivs.types.channel_arn_list.ChannelArnList",
         *,
+        arns: "capo_ivs.types.channel_arn_list.ChannelArnList",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.batch_get_channel_response.BatchGetChannelResponse":
         """<p>Performs <a>GetChannel</a> on multiple ARNs simultaneously.</p>
@@ -356,8 +356,8 @@ class ivsClient:
 
     def batch_get_stream_key(
         self,
-        arns: "capo_ivs.types.stream_key_arn_list.StreamKeyArnList",
         *,
+        arns: "capo_ivs.types.stream_key_arn_list.StreamKeyArnList",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.batch_get_stream_key_response.BatchGetStreamKeyResponse":
         """<p>Performs <a>GetStreamKey</a> on multiple ARNs simultaneously.</p>
@@ -411,8 +411,8 @@ class ivsClient:
 
     def batch_start_viewer_session_revocation(
         self,
-        viewer_sessions: "capo_ivs.types.batch_start_viewer_session_revocation_viewer_session_list.BatchStartViewerSessionRevocationViewerSessionList",
         *,
+        viewer_sessions: "capo_ivs.types.batch_start_viewer_session_revocation_viewer_session_list.BatchStartViewerSessionRevocationViewerSessionList",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.batch_start_viewer_session_revocation_response.BatchStartViewerSessionRevocationResponse":
         """<p>Performs <a>StartViewerSessionRevocation</a> on multiple channel ARN and viewer ID pairs simultaneously.</p>
@@ -459,8 +459,8 @@ class ivsClient:
 
     def create_ad_configuration(
         self,
-        media_tailor_playback_configurations: "capo_ivs.types.media_tailor_playback_configurations_list.MediaTailorPlaybackConfigurationsList",
         *,
+        media_tailor_playback_configurations: "capo_ivs.types.media_tailor_playback_configurations_list.MediaTailorPlaybackConfigurationsList",
         config_overrides: Optional[ivsClientConfig] = None,
         name: Optional[
             "capo_ivs.types.ad_configuration_name.AdConfigurationName"
@@ -799,8 +799,8 @@ class ivsClient:
 
     def create_recording_configuration(
         self,
-        destination_configuration: "capo_ivs.types.destination_configuration.DestinationConfiguration",
         *,
+        destination_configuration: "capo_ivs.types.destination_configuration.DestinationConfiguration",
         config_overrides: Optional[ivsClientConfig] = None,
         name: Optional[
             "capo_ivs.types.recording_configuration_name.RecordingConfigurationName"
@@ -879,8 +879,8 @@ class ivsClient:
 
     def create_stream_key(
         self,
-        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         *,
+        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         config_overrides: Optional[ivsClientConfig] = None,
         tags: Optional["capo_ivs.types.tags.Tags"] = None,
     ) -> "capo_ivs.types.create_stream_key_response.CreateStreamKeyResponse":
@@ -940,8 +940,8 @@ class ivsClient:
 
     def delete_ad_configuration(
         self,
-        arn: "capo_ivs.types.ad_configuration_arn.AdConfigurationArn",
         *,
+        arn: "capo_ivs.types.ad_configuration_arn.AdConfigurationArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified ad configuration.</p>
@@ -987,8 +987,8 @@ class ivsClient:
 
     def delete_channel(
         self,
-        arn: "capo_ivs.types.channel_arn.ChannelArn",
         *,
+        arn: "capo_ivs.types.channel_arn.ChannelArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified channel and its associated stream keys.</p> <p>If you try to delete a live channel, you will get an error (409 ConflictException). To delete a channel that is live, call <a>StopStream</a>, wait for the Amazon EventBridge "Stream End" event (to verify that the stream's state is no longer Live), then call DeleteChannel. (See <a href="https://docs.aws.amazon.com/ivs/latest/userguide/eventbridge.html"> Using EventBridge with Amazon IVS</a>.) </p>
@@ -1034,8 +1034,8 @@ class ivsClient:
 
     def delete_failover_slate_configuration(
         self,
-        arn: "capo_ivs.types.failover_slate_configuration_arn.FailoverSlateConfigurationArn",
         *,
+        arn: "capo_ivs.types.failover_slate_configuration_arn.FailoverSlateConfigurationArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified failover slate configuration.</p>
@@ -1081,8 +1081,8 @@ class ivsClient:
 
     def delete_playback_key_pair(
         self,
-        arn: "capo_ivs.types.playback_key_pair_arn.PlaybackKeyPairArn",
         *,
+        arn: "capo_ivs.types.playback_key_pair_arn.PlaybackKeyPairArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> (
         "capo_ivs.types.delete_playback_key_pair_response.DeletePlaybackKeyPairResponse"
@@ -1131,8 +1131,8 @@ class ivsClient:
 
     def delete_playback_restriction_policy(
         self,
-        arn: "capo_ivs.types.playback_restriction_policy_arn.PlaybackRestrictionPolicyArn",
         *,
+        arn: "capo_ivs.types.playback_restriction_policy_arn.PlaybackRestrictionPolicyArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified playback restriction policy.</p>
@@ -1178,8 +1178,8 @@ class ivsClient:
 
     def delete_recording_configuration(
         self,
-        arn: "capo_ivs.types.recording_configuration_arn.RecordingConfigurationArn",
         *,
+        arn: "capo_ivs.types.recording_configuration_arn.RecordingConfigurationArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> None:
         """<p>Deletes the recording configuration for the specified ARN.</p> <p>If you try to delete a recording configuration that is associated with a channel, you will get an error (409 ConflictException). To avoid this, for all channels that reference the recording configuration, first use <a>UpdateChannel</a> to set the <code>recordingConfigurationArn</code> field to an empty string, then use DeleteRecordingConfiguration.</p>
@@ -1225,8 +1225,8 @@ class ivsClient:
 
     def delete_stream_key(
         self,
-        arn: "capo_ivs.types.stream_key_arn.StreamKeyArn",
         *,
+        arn: "capo_ivs.types.stream_key_arn.StreamKeyArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> None:
         """<p>Deletes the stream key for the specified ARN, so it can no longer be used to stream.</p>
@@ -1271,8 +1271,8 @@ class ivsClient:
 
     def get_ad_configuration(
         self,
-        arn: "capo_ivs.types.ad_configuration_arn.AdConfigurationArn",
         *,
+        arn: "capo_ivs.types.ad_configuration_arn.AdConfigurationArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.get_ad_configuration_response.GetAdConfigurationResponse":
         """<p>Gets the ad configuration represented by the specified ARN.</p>
@@ -1319,8 +1319,8 @@ class ivsClient:
 
     def get_channel(
         self,
-        arn: "capo_ivs.types.channel_arn.ChannelArn",
         *,
+        arn: "capo_ivs.types.channel_arn.ChannelArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.get_channel_response.GetChannelResponse":
         """<p>Gets the channel configuration for the specified channel ARN. See also <a>BatchGetChannel</a>.</p>
@@ -1372,8 +1372,8 @@ class ivsClient:
 
     def get_failover_slate_configuration(
         self,
-        arn: "capo_ivs.types.failover_slate_configuration_arn.FailoverSlateConfigurationArn",
         *,
+        arn: "capo_ivs.types.failover_slate_configuration_arn.FailoverSlateConfigurationArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.get_failover_slate_configuration_response.GetFailoverSlateConfigurationResponse":
         """<p>Gets the failover slate configuration for the specified ARN.</p>
@@ -1420,8 +1420,8 @@ class ivsClient:
 
     def get_playback_key_pair(
         self,
-        arn: "capo_ivs.types.playback_key_pair_arn.PlaybackKeyPairArn",
         *,
+        arn: "capo_ivs.types.playback_key_pair_arn.PlaybackKeyPairArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.get_playback_key_pair_response.GetPlaybackKeyPairResponse":
         """<p>Gets a specified playback authorization key pair and returns the <code>arn</code> and <code>fingerprint</code>. The <code>privateKey</code> held by the caller can be used to generate viewer authorization tokens, to grant viewers access to private channels. For more information, see <a href="https://docs.aws.amazon.com/ivs/latest/userguide/private-channels.html">Setting Up Private Channels</a> in the <i>Amazon IVS User Guide</i>.</p>
@@ -1467,8 +1467,8 @@ class ivsClient:
 
     def get_playback_restriction_policy(
         self,
-        arn: "capo_ivs.types.playback_restriction_policy_arn.PlaybackRestrictionPolicyArn",
         *,
+        arn: "capo_ivs.types.playback_restriction_policy_arn.PlaybackRestrictionPolicyArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.get_playback_restriction_policy_response.GetPlaybackRestrictionPolicyResponse":
         """<p>Gets the specified playback restriction policy.</p>
@@ -1515,8 +1515,8 @@ class ivsClient:
 
     def get_recording_configuration(
         self,
-        arn: "capo_ivs.types.recording_configuration_arn.RecordingConfigurationArn",
         *,
+        arn: "capo_ivs.types.recording_configuration_arn.RecordingConfigurationArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.get_recording_configuration_response.GetRecordingConfigurationResponse":
         """<p>Gets the recording configuration for the specified ARN.</p>
@@ -1563,8 +1563,8 @@ class ivsClient:
 
     def get_stream(
         self,
-        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         *,
+        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.get_stream_response.GetStreamResponse":
         """<p>Gets information about the active (live) stream on a specified channel.</p>
@@ -1609,8 +1609,8 @@ class ivsClient:
 
     def get_stream_key(
         self,
-        arn: "capo_ivs.types.stream_key_arn.StreamKeyArn",
         *,
+        arn: "capo_ivs.types.stream_key_arn.StreamKeyArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.get_stream_key_response.GetStreamKeyResponse":
         """<p>Gets stream-key information for a specified ARN.</p>
@@ -1662,8 +1662,8 @@ class ivsClient:
 
     def get_stream_session(
         self,
-        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         *,
+        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         config_overrides: Optional[ivsClientConfig] = None,
         stream_id: Optional["capo_ivs.types.stream_id.StreamId"] = None,
     ) -> "capo_ivs.types.get_stream_session_response.GetStreamSessionResponse":
@@ -1721,8 +1721,8 @@ class ivsClient:
 
     def import_playback_key_pair(
         self,
-        public_key_material: "capo_ivs.types.playback_public_key_material.PlaybackPublicKeyMaterial",
         *,
+        public_key_material: "capo_ivs.types.playback_public_key_material.PlaybackPublicKeyMaterial",
         config_overrides: Optional[ivsClientConfig] = None,
         name: Optional[
             "capo_ivs.types.playback_key_pair_name.PlaybackKeyPairName"
@@ -1782,9 +1782,9 @@ class ivsClient:
 
     def insert_ad_break(
         self,
+        *,
         channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         duration_seconds: "capo_ivs.types.ad_duration_seconds.AdDurationSeconds",
-        *,
         config_overrides: Optional[ivsClientConfig] = None,
         ad_break_id: Optional["capo_ivs.types.ad_break_id.AdBreakId"] = None,
         target_start_at: Optional["capo_ivs.types.time.Time"] = None,
@@ -2350,8 +2350,8 @@ class ivsClient:
 
     def list_stream_keys(
         self,
-        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         *,
+        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         config_overrides: Optional[ivsClientConfig] = None,
         next_token: Optional["capo_ivs.types.pagination_token.PaginationToken"] = None,
         max_results: Optional[
@@ -2407,8 +2407,8 @@ class ivsClient:
 
     def iter_list_stream_keys(
         self,
-        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         *,
+        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         config_overrides: Optional[ivsClientConfig] = None,
         next_token: Optional["capo_ivs.types.pagination_token.PaginationToken"] = None,
         max_results: Optional[
@@ -2418,8 +2418,8 @@ class ivsClient:
         _token = next_token
         while True:
             _response = self.list_stream_keys(
-                channel_arn=channel_arn,
                 config_overrides=config_overrides,
+                channel_arn=channel_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2511,8 +2511,8 @@ class ivsClient:
 
     def list_stream_sessions(
         self,
-        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         *,
+        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         config_overrides: Optional[ivsClientConfig] = None,
         next_token: Optional["capo_ivs.types.pagination_token.PaginationToken"] = None,
         max_results: Optional[
@@ -2568,8 +2568,8 @@ class ivsClient:
 
     def iter_list_stream_sessions(
         self,
-        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         *,
+        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         config_overrides: Optional[ivsClientConfig] = None,
         next_token: Optional["capo_ivs.types.pagination_token.PaginationToken"] = None,
         max_results: Optional[
@@ -2579,8 +2579,8 @@ class ivsClient:
         _token = next_token
         while True:
             _response = self.list_stream_sessions(
-                channel_arn=channel_arn,
                 config_overrides=config_overrides,
+                channel_arn=channel_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2592,8 +2592,8 @@ class ivsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_ivs.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_ivs.types.resource_arn.ResourceArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Gets information about Amazon Web Services tags for the specified ARN.</p>
@@ -2639,9 +2639,9 @@ class ivsClient:
 
     def put_metadata(
         self,
+        *,
         channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         metadata: "capo_ivs.types.stream_metadata.StreamMetadata",
-        *,
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> None:
         """<p>Inserts metadata into the active stream of the specified channel. At most 5 requests per second per channel are allowed, each with a maximum 1 KB payload. (If 5 TPS is not sufficient for your needs, we recommend batching your data into a single PutMetadata call.) At most 155 requests per second per account are allowed. Also see <a href="https://docs.aws.amazon.com/ivs/latest/userguide/metadata.html">Embedding Metadata within a Video Stream</a> in the <i>Amazon IVS User Guide</i>.</p>
@@ -2697,9 +2697,9 @@ class ivsClient:
 
     def start_viewer_session_revocation(
         self,
+        *,
         channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         viewer_id: "capo_ivs.types.viewer_id.ViewerId",
-        *,
         config_overrides: Optional[ivsClientConfig] = None,
         viewer_session_versions_less_than_or_equal_to: Optional[
             "capo_ivs.types.viewer_session_version.ViewerSessionVersion"
@@ -2758,8 +2758,8 @@ class ivsClient:
 
     def stop_stream(
         self,
-        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         *,
+        channel_arn: "capo_ivs.types.channel_arn.ChannelArn",
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.stop_stream_response.StopStreamResponse":
         """<p>Disconnects the incoming RTMPS stream for the specified channel. Can be used in conjunction with <a>DeleteStreamKey</a> to prevent further streaming to a channel.</p> <note> <p>Many streaming client-software libraries automatically reconnect a dropped RTMPS session, so to stop the stream permanently, you may want to first revoke the <code>streamKey</code> attached to the channel.</p> </note>
@@ -2807,9 +2807,9 @@ class ivsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_ivs.types.resource_arn.ResourceArn",
         tags: "capo_ivs.types.tags.Tags",
-        *,
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or updates tags for the Amazon Web Services resource with the specified ARN.</p>
@@ -2857,9 +2857,9 @@ class ivsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_ivs.types.resource_arn.ResourceArn",
         tag_keys: "capo_ivs.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ivsClientConfig] = None,
     ) -> "capo_ivs.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from the resource with the specified ARN.</p>
@@ -2907,8 +2907,8 @@ class ivsClient:
 
     def update_ad_configuration(
         self,
-        arn: "capo_ivs.types.ad_configuration_arn.AdConfigurationArn",
         *,
+        arn: "capo_ivs.types.ad_configuration_arn.AdConfigurationArn",
         config_overrides: Optional[ivsClientConfig] = None,
         name: Optional[
             "capo_ivs.types.ad_configuration_name.AdConfigurationName"
@@ -2981,8 +2981,8 @@ class ivsClient:
 
     def update_channel(
         self,
-        arn: "capo_ivs.types.channel_arn.ChannelArn",
         *,
+        arn: "capo_ivs.types.channel_arn.ChannelArn",
         config_overrides: Optional[ivsClientConfig] = None,
         name: Optional["capo_ivs.types.channel_name.ChannelName"] = None,
         latency_mode: Optional[
@@ -3103,8 +3103,8 @@ class ivsClient:
 
     def update_failover_slate_configuration(
         self,
-        arn: "capo_ivs.types.failover_slate_configuration_arn.FailoverSlateConfigurationArn",
         *,
+        arn: "capo_ivs.types.failover_slate_configuration_arn.FailoverSlateConfigurationArn",
         config_overrides: Optional[ivsClientConfig] = None,
         name: Optional[
             "capo_ivs.types.failover_slate_configuration_name.FailoverSlateConfigurationName"
@@ -3178,8 +3178,8 @@ class ivsClient:
 
     def update_playback_restriction_policy(
         self,
-        arn: "capo_ivs.types.playback_restriction_policy_arn.PlaybackRestrictionPolicyArn",
         *,
+        arn: "capo_ivs.types.playback_restriction_policy_arn.PlaybackRestrictionPolicyArn",
         config_overrides: Optional[ivsClientConfig] = None,
         allowed_countries: Optional[
             "capo_ivs.types.playback_restriction_policy_allowed_country_list.PlaybackRestrictionPolicyAllowedCountryList"

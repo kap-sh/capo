@@ -42,8 +42,8 @@ class AutonomousDatabaseBackupResource:
 
     def create(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -114,8 +114,8 @@ class AutonomousDatabaseBackupResource:
 
     def read(
         self,
-        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.get_autonomous_database_backup_output.GetAutonomousDatabaseBackupOutput":
         """<p>Gets information about a specific Autonomous Database backup.</p>
@@ -163,8 +163,8 @@ class AutonomousDatabaseBackupResource:
 
     def update(
         self,
-        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
         retention_period_in_days: Optional[int] = None,
     ) -> "capo_odb.types.update_autonomous_database_backup_output.UpdateAutonomousDatabaseBackupOutput":
@@ -217,8 +217,8 @@ class AutonomousDatabaseBackupResource:
 
     def delete(
         self,
-        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.delete_autonomous_database_backup_output.DeleteAutonomousDatabaseBackupOutput":
         """<p>Deletes the specified Autonomous Database backup.</p>
@@ -267,8 +267,8 @@ class AutonomousDatabaseBackupResource:
 
     def list(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -341,8 +341,8 @@ class AsyncAutonomousDatabaseBackupResource:
 
     async def create(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -414,8 +414,8 @@ class AsyncAutonomousDatabaseBackupResource:
 
     async def read(
         self,
-        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_autonomous_database_backup_output.GetAutonomousDatabaseBackupOutput":
         """<p>Gets information about a specific Autonomous Database backup.</p>
@@ -464,8 +464,8 @@ class AsyncAutonomousDatabaseBackupResource:
 
     async def update(
         self,
-        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         retention_period_in_days: Optional[int] = None,
     ) -> "capo_odb.types.update_autonomous_database_backup_output.UpdateAutonomousDatabaseBackupOutput":
@@ -519,8 +519,8 @@ class AsyncAutonomousDatabaseBackupResource:
 
     async def delete(
         self,
-        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_autonomous_database_backup_output.DeleteAutonomousDatabaseBackupOutput":
         """<p>Deletes the specified Autonomous Database backup.</p>
@@ -570,8 +570,8 @@ class AsyncAutonomousDatabaseBackupResource:
 
     async def list(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,

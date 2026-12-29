@@ -64,9 +64,9 @@ class GatewayResource:
     def create_gateway(
         self,
         name: "capo_bedrock_agentcore_control.types.gateway_name.GatewayName",
+        *,
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         authorizer_type: "capo_bedrock_agentcore_control.types.authorizer_type.AuthorizerType",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.gateway_description.GatewayDescription"
@@ -389,10 +389,10 @@ class GatewayResource:
     def update_gateway(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
+        *,
         name: "capo_bedrock_agentcore_control.types.gateway_name.GatewayName",
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         authorizer_type: "capo_bedrock_agentcore_control.types.authorizer_type.AuthorizerType",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.gateway_description.GatewayDescription"
@@ -548,9 +548,9 @@ class AsyncGatewayResource:
     async def create_gateway(
         self,
         name: "capo_bedrock_agentcore_control.types.gateway_name.GatewayName",
+        *,
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         authorizer_type: "capo_bedrock_agentcore_control.types.authorizer_type.AuthorizerType",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.gateway_description.GatewayDescription"
@@ -877,10 +877,10 @@ class AsyncGatewayResource:
     async def update_gateway(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
+        *,
         name: "capo_bedrock_agentcore_control.types.gateway_name.GatewayName",
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         authorizer_type: "capo_bedrock_agentcore_control.types.authorizer_type.AuthorizerType",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.gateway_description.GatewayDescription"

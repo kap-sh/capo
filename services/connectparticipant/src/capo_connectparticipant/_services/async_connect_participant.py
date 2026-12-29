@@ -201,9 +201,9 @@ class AsyncConnectParticipantClient:
 
     async def cancel_participant_authentication(
         self,
+        *,
         session_id: "capo_connectparticipant.types.session_id.SessionId",
         connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
-        *,
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
     ) -> "capo_connectparticipant.types.cancel_participant_authentication_response.CancelParticipantAuthenticationResponse":
         """<p>Cancels the authentication session. The opted out branch of the Authenticate Customer flow block will be taken.</p> <note> <p>The current supported channel is chat. This API is not supported for Apple Messages for Business, WhatsApp, or SMS chats.</p> </note> <note> <p> <code>ConnectionToken</code> is used for invoking this API instead of <code>ParticipantToken</code>.</p> </note> <p>The Amazon Connect Participant Service APIs do not use <a href="https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html">Signature Version 4 authentication</a>.</p>
@@ -253,9 +253,9 @@ class AsyncConnectParticipantClient:
 
     async def complete_attachment_upload(
         self,
+        *,
         attachment_ids: "capo_connectparticipant.types.attachment_id_list.AttachmentIdList",
         connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
-        *,
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
         client_token: Optional[
             "capo_connectparticipant.types.non_empty_client_token.NonEmptyClientToken"
@@ -314,8 +314,8 @@ class AsyncConnectParticipantClient:
 
     async def create_participant_connection(
         self,
-        participant_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
         *,
+        participant_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
         type: Optional[
             "capo_connectparticipant.types.connection_type_list.ConnectionTypeList"
@@ -385,9 +385,9 @@ class AsyncConnectParticipantClient:
 
     async def describe_view(
         self,
+        *,
         view_token: "capo_connectparticipant.types.view_token.ViewToken",
         connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
-        *,
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
     ) -> "capo_connectparticipant.types.describe_view_response.DescribeViewResponse":
         """<p>Retrieves the view for the specified view token.</p> <p>For security recommendations, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/security-best-practices.html#bp-security-chat">Connect Customer Chat security best practices</a>. </p>
@@ -450,8 +450,8 @@ class AsyncConnectParticipantClient:
 
     async def disconnect_participant(
         self,
-        connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
         *,
+        connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
         client_token: Optional[
             "capo_connectparticipant.types.client_token.ClientToken"
@@ -506,9 +506,9 @@ class AsyncConnectParticipantClient:
 
     async def get_attachment(
         self,
+        *,
         attachment_id: "capo_connectparticipant.types.artifact_id.ArtifactId",
         connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
-        *,
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
         url_expiry_in_seconds: Optional[
             "capo_connectparticipant.types.url_expiry_in_seconds.URLExpiryInSeconds"
@@ -570,10 +570,10 @@ class AsyncConnectParticipantClient:
 
     async def get_authentication_url(
         self,
+        *,
         session_id: "capo_connectparticipant.types.session_id.SessionId",
         redirect_uri: "capo_connectparticipant.types.redirect_uri.RedirectURI",
         connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
-        *,
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
     ) -> "capo_connectparticipant.types.get_authentication_url_response.GetAuthenticationUrlResponse":
         """<p>Retrieves the AuthenticationUrl for the current authentication session for the AuthenticateCustomer flow block. </p> <p>For security recommendations, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/security-best-practices.html#bp-security-chat">Connect Customer Chat security best practices</a>.</p> <note> <ul> <li> <p>This API can only be called within one minute of receiving the authenticationInitiated event.</p> </li> <li> <p>The current supported channel is chat. This API is not supported for Apple Messages for Business, WhatsApp, or SMS chats.</p> </li> </ul> </note> <note> <p> <code>ConnectionToken</code> is used for invoking this API instead of <code>ParticipantToken</code>.</p> </note> <p>The Amazon Connect Participant Service APIs do not use <a href="https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html">Signature Version 4 authentication</a>.</p>
@@ -625,8 +625,8 @@ class AsyncConnectParticipantClient:
 
     async def get_transcript(
         self,
-        connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
         *,
+        connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
         contact_id: Optional[
             "capo_connectparticipant.types.contact_id.ContactId"
@@ -708,8 +708,8 @@ class AsyncConnectParticipantClient:
 
     async def iter_get_transcript(
         self,
-        connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
         *,
+        connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
         contact_id: Optional[
             "capo_connectparticipant.types.contact_id.ContactId"
@@ -731,7 +731,6 @@ class AsyncConnectParticipantClient:
         _token = next_token
         while True:
             _response = await self.get_transcript(
-                connection_token=connection_token,
                 config_overrides=config_overrides,
                 contact_id=contact_id,
                 max_results=max_results,
@@ -739,6 +738,7 @@ class AsyncConnectParticipantClient:
                 scan_direction=scan_direction,
                 sort_order=sort_order,
                 start_position=start_position,
+                connection_token=connection_token,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -748,9 +748,9 @@ class AsyncConnectParticipantClient:
 
     async def send_event(
         self,
+        *,
         content_type: "capo_connectparticipant.types.chat_content_type.ChatContentType",
         connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
-        *,
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
         content: Optional[
             "capo_connectparticipant.types.chat_content.ChatContent"
@@ -814,10 +814,10 @@ class AsyncConnectParticipantClient:
 
     async def send_message(
         self,
+        *,
         content_type: "capo_connectparticipant.types.chat_content_type.ChatContentType",
         content: "capo_connectparticipant.types.chat_content.ChatContent",
         connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
-        *,
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
         client_token: Optional[
             "capo_connectparticipant.types.client_token.ClientToken"
@@ -876,11 +876,11 @@ class AsyncConnectParticipantClient:
 
     async def start_attachment_upload(
         self,
+        *,
         content_type: "capo_connectparticipant.types.content_type.ContentType",
         attachment_size_in_bytes: "capo_connectparticipant.types.attachment_size_in_bytes.AttachmentSizeInBytes",
         attachment_name: "capo_connectparticipant.types.attachment_name.AttachmentName",
         connection_token: "capo_connectparticipant.types.participant_token.ParticipantToken",
-        *,
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
         client_token: Optional[
             "capo_connectparticipant.types.non_empty_client_token.NonEmptyClientToken"

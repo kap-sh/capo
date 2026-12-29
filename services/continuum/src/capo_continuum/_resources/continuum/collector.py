@@ -132,8 +132,8 @@ class Collector:
 
     def read(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_collector_output.GetCollectorOutput":
         """<p>Retrieves the current state of the Collector for the caller's account.</p>
@@ -181,8 +181,8 @@ class Collector:
 
     def update(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[ContinuumClientConfig] = None,
         name: Optional["capo_continuum.types.collector_name.CollectorName"] = None,
         kubernetes_cluster_role: Optional[
@@ -249,8 +249,8 @@ class Collector:
 
     def delete(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
         """<p>Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION, then the service removes its schedule, AWS Config service-linked recorder, versioned S3 bucket, KMS key, and persisted record.</p>
@@ -337,9 +337,9 @@ class Collector:
 
     def get_collector_data_access_authorization(
         self,
+        *,
         account_id: "capo_continuum.types.aws_account_id.AwsAccountId",
         collector_id: "capo_continuum.types.collector_id.CollectorId",
-        *,
         config_overrides: Optional[ContinuumClientConfig] = None,
         environment_arn: Optional[
             "capo_continuum.types.environment_arn.EnvironmentArn"
@@ -394,8 +394,8 @@ class Collector:
 
     def list_associated_environments(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[ContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -532,8 +532,8 @@ class AsyncCollector:
 
     async def read(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_collector_output.GetCollectorOutput":
         """<p>Retrieves the current state of the Collector for the caller's account.</p>
@@ -582,8 +582,8 @@ class AsyncCollector:
 
     async def update(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         name: Optional["capo_continuum.types.collector_name.CollectorName"] = None,
         kubernetes_cluster_role: Optional[
@@ -651,8 +651,8 @@ class AsyncCollector:
 
     async def delete(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
         """<p>Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION, then the service removes its schedule, AWS Config service-linked recorder, versioned S3 bucket, KMS key, and persisted record.</p>
@@ -741,9 +741,9 @@ class AsyncCollector:
 
     async def get_collector_data_access_authorization(
         self,
+        *,
         account_id: "capo_continuum.types.aws_account_id.AwsAccountId",
         collector_id: "capo_continuum.types.collector_id.CollectorId",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         environment_arn: Optional[
             "capo_continuum.types.environment_arn.EnvironmentArn"
@@ -799,8 +799,8 @@ class AsyncCollector:
 
     async def list_associated_environments(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,

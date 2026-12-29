@@ -159,10 +159,10 @@ class SageMakerInferenceRouterRuntimeClient:
 
     def invoke_inference_router(
         self,
+        *,
         inference_router_name: str,
         routing_target_name: str,
         body: "capo_sagemaker_inference_router_runtime.types.inference_router_body_blob.InferenceRouterBodyBlob",
-        *,
         config_overrides: Optional[SageMakerInferenceRouterRuntimeClientConfig] = None,
         content_type: Optional[str] = None,
         accept: Optional[str] = None,
@@ -269,10 +269,10 @@ class SageMakerInferenceRouterRuntimeClient:
 
     def invoke_inference_router_async(
         self,
+        *,
         inference_router_name: str,
         routing_target_name: str,
         input_location: str,
-        *,
         config_overrides: Optional[SageMakerInferenceRouterRuntimeClientConfig] = None,
         content_type: Optional[str] = None,
         accept: Optional[str] = None,

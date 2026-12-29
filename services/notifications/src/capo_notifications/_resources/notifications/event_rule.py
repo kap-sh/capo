@@ -49,11 +49,11 @@ class EventRule:
 
     def create(
         self,
+        *,
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         source: "capo_notifications.types.source.Source",
         event_type: "capo_notifications.types.event_type.EventType",
         regions: "capo_notifications.types.regions.Regions",
-        *,
         config_overrides: Optional[NotificationsClientConfig] = None,
         event_pattern: Optional[
             "capo_notifications.types.event_rule_event_pattern.EventRuleEventPattern"
@@ -115,8 +115,8 @@ class EventRule:
 
     def put(
         self,
-        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         *,
+        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
         event_pattern: Optional[
             "capo_notifications.types.event_rule_event_pattern.EventRuleEventPattern"
@@ -175,8 +175,8 @@ class EventRule:
 
     def read(
         self,
-        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         *,
+        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.get_event_rule_response.GetEventRuleResponse":
         """<p>Returns a specified <code>EventRule</code>.</p>
@@ -224,8 +224,8 @@ class EventRule:
 
     def delete(
         self,
-        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         *,
+        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.delete_event_rule_response.DeleteEventRuleResponse":
         """<p>Deletes an <code>EventRule</code>.</p>
@@ -274,8 +274,8 @@ class EventRule:
 
     def list(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -336,11 +336,11 @@ class AsyncEventRule:
 
     async def create(
         self,
+        *,
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         source: "capo_notifications.types.source.Source",
         event_type: "capo_notifications.types.event_type.EventType",
         regions: "capo_notifications.types.regions.Regions",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         event_pattern: Optional[
             "capo_notifications.types.event_rule_event_pattern.EventRuleEventPattern"
@@ -403,8 +403,8 @@ class AsyncEventRule:
 
     async def put(
         self,
-        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         *,
+        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         event_pattern: Optional[
             "capo_notifications.types.event_rule_event_pattern.EventRuleEventPattern"
@@ -464,8 +464,8 @@ class AsyncEventRule:
 
     async def read(
         self,
-        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         *,
+        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.get_event_rule_response.GetEventRuleResponse":
         """<p>Returns a specified <code>EventRule</code>.</p>
@@ -514,8 +514,8 @@ class AsyncEventRule:
 
     async def delete(
         self,
-        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         *,
+        arn: "capo_notifications.types.event_rule_arn.EventRuleArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.delete_event_rule_response.DeleteEventRuleResponse":
         """<p>Deletes an <code>EventRule</code>.</p>
@@ -565,8 +565,8 @@ class AsyncEventRule:
 
     async def list(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,

@@ -47,12 +47,12 @@ class ScheduledActionResource:
 
     def create_scheduled_action(
         self,
+        *,
         scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         target_action: "capo_redshift_serverless.types.target_action.TargetAction",
         schedule: "capo_redshift_serverless.types.schedule.Schedule",
         role_arn: "capo_redshift_serverless.types.iam_role_arn.IamRoleArn",
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
-        *,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         enabled: Optional[bool] = None,
         scheduled_action_description: Optional[str] = None,
@@ -122,8 +122,8 @@ class ScheduledActionResource:
 
     def delete_scheduled_action(
         self,
-        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         *,
+        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_scheduled_action_response.DeleteScheduledActionResponse":
         """<p>Deletes a scheduled action.</p>
@@ -169,8 +169,8 @@ class ScheduledActionResource:
 
     def get_scheduled_action(
         self,
-        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         *,
+        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_scheduled_action_response.GetScheduledActionResponse":
         """<p>Returns information about a scheduled action.</p>
@@ -276,8 +276,8 @@ class ScheduledActionResource:
 
     def update_scheduled_action(
         self,
-        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         *,
+        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         target_action: Optional[
             "capo_redshift_serverless.types.target_action.TargetAction"
@@ -360,12 +360,12 @@ class AsyncScheduledActionResource:
 
     async def create_scheduled_action(
         self,
+        *,
         scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         target_action: "capo_redshift_serverless.types.target_action.TargetAction",
         schedule: "capo_redshift_serverless.types.schedule.Schedule",
         role_arn: "capo_redshift_serverless.types.iam_role_arn.IamRoleArn",
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         enabled: Optional[bool] = None,
         scheduled_action_description: Optional[str] = None,
@@ -436,8 +436,8 @@ class AsyncScheduledActionResource:
 
     async def delete_scheduled_action(
         self,
-        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         *,
+        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_scheduled_action_response.DeleteScheduledActionResponse":
         """<p>Deletes a scheduled action.</p>
@@ -484,8 +484,8 @@ class AsyncScheduledActionResource:
 
     async def get_scheduled_action(
         self,
-        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         *,
+        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_scheduled_action_response.GetScheduledActionResponse":
         """<p>Returns information about a scheduled action.</p>
@@ -593,8 +593,8 @@ class AsyncScheduledActionResource:
 
     async def update_scheduled_action(
         self,
-        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         *,
+        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         target_action: Optional[
             "capo_redshift_serverless.types.target_action.TargetAction"

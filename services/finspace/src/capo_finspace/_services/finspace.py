@@ -316,8 +316,8 @@ class finspaceClient:
 
     def create_environment(
         self,
-        name: "capo_finspace.types.environment_name.EnvironmentName",
         *,
+        name: "capo_finspace.types.environment_name.EnvironmentName",
         config_overrides: Optional[finspaceClientConfig] = None,
         description: Optional["capo_finspace.types.description.Description"] = None,
         kms_key_id: Optional["capo_finspace.types.kms_key_id.KmsKeyId"] = None,
@@ -412,10 +412,10 @@ class finspaceClient:
 
     def create_kx_changeset(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
         change_requests: "capo_finspace.types.change_requests.ChangeRequests",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional[
             "capo_finspace.types.client_token_string.ClientTokenString"
@@ -476,13 +476,13 @@ class finspaceClient:
 
     def create_kx_cluster(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         cluster_name: "capo_finspace.types.kx_cluster_name.KxClusterName",
         cluster_type: "capo_finspace.types.kx_cluster_type.KxClusterType",
         release_label: "capo_finspace.types.release_label.ReleaseLabel",
         vpc_configuration: "capo_finspace.types.vpc_configuration.VpcConfiguration",
         az_mode: "capo_finspace.types.kx_az_mode.KxAzMode",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional["capo_finspace.types.client_token.ClientToken"] = None,
         tickerplant_log_configuration: Optional[
@@ -629,9 +629,9 @@ class finspaceClient:
 
     def create_kx_database(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         description: Optional["capo_finspace.types.description.Description"] = None,
         tags: Optional["capo_finspace.types.tag_map.TagMap"] = None,
@@ -699,11 +699,11 @@ class finspaceClient:
 
     def create_kx_dataview(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
         dataview_name: "capo_finspace.types.kx_dataview_name.KxDataviewName",
         az_mode: "capo_finspace.types.kx_az_mode.KxAzMode",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         availability_zone_id: Optional[
             "capo_finspace.types.availability_zone_id.AvailabilityZoneId"
@@ -799,9 +799,9 @@ class finspaceClient:
 
     def create_kx_environment(
         self,
+        *,
         name: "capo_finspace.types.kx_environment_name.KxEnvironmentName",
         kms_key_id: "capo_finspace.types.kms_key_arn.KmsKeyARN",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         description: Optional["capo_finspace.types.description.Description"] = None,
         tags: Optional["capo_finspace.types.tag_map.TagMap"] = None,
@@ -868,11 +868,11 @@ class finspaceClient:
 
     def create_kx_scaling_group(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         scaling_group_name: "capo_finspace.types.kx_scaling_group_name.KxScalingGroupName",
         host_type: "capo_finspace.types.kx_host_type.KxHostType",
         availability_zone_id: "capo_finspace.types.availability_zone_id.AvailabilityZoneId",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional["capo_finspace.types.client_token.ClientToken"] = None,
         tags: Optional["capo_finspace.types.tag_map.TagMap"] = None,
@@ -937,10 +937,10 @@ class finspaceClient:
 
     def create_kx_user(
         self,
+        *,
         environment_id: "capo_finspace.types.id_type.IdType",
         user_name: "capo_finspace.types.kx_user_name_string.KxUserNameString",
         iam_role: "capo_finspace.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         tags: Optional["capo_finspace.types.tag_map.TagMap"] = None,
         client_token: Optional["capo_finspace.types.client_token.ClientToken"] = None,
@@ -1004,12 +1004,12 @@ class finspaceClient:
 
     def create_kx_volume(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         volume_type: "capo_finspace.types.kx_volume_type.KxVolumeType",
         volume_name: "capo_finspace.types.kx_volume_name.KxVolumeName",
         az_mode: "capo_finspace.types.kx_az_mode.KxAzMode",
         availability_zone_ids: "capo_finspace.types.availability_zone_ids.AvailabilityZoneIds",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional["capo_finspace.types.client_token.ClientToken"] = None,
         description: Optional["capo_finspace.types.description.Description"] = None,
@@ -1087,8 +1087,8 @@ class finspaceClient:
 
     def delete_environment(
         self,
-        environment_id: "capo_finspace.types.id_type.IdType",
         *,
+        environment_id: "capo_finspace.types.id_type.IdType",
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.delete_environment_response.DeleteEnvironmentResponse":
         """<p>Delete an FinSpace environment.</p>
@@ -1136,9 +1136,9 @@ class finspaceClient:
 
     def delete_kx_cluster(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         cluster_name: "capo_finspace.types.kx_cluster_name.KxClusterName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional[
             "capo_finspace.types.client_token_string.ClientTokenString"
@@ -1197,10 +1197,10 @@ class finspaceClient:
 
     def delete_kx_cluster_node(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         cluster_name: "capo_finspace.types.kx_cluster_name.KxClusterName",
         node_id: "capo_finspace.types.kx_cluster_node_id_string.KxClusterNodeIdString",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.delete_kx_cluster_node_response.DeleteKxClusterNodeResponse":
         """<p>Deletes the specified nodes from a cluster. </p>
@@ -1252,9 +1252,9 @@ class finspaceClient:
 
     def delete_kx_database(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional[
             "capo_finspace.types.client_token_string.ClientTokenString"
@@ -1312,10 +1312,10 @@ class finspaceClient:
 
     def delete_kx_dataview(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
         dataview_name: "capo_finspace.types.kx_dataview_name.KxDataviewName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional[
             "capo_finspace.types.client_token_string.ClientTokenString"
@@ -1375,8 +1375,8 @@ class finspaceClient:
 
     def delete_kx_environment(
         self,
-        environment_id: "capo_finspace.types.id_type.IdType",
         *,
+        environment_id: "capo_finspace.types.id_type.IdType",
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional["capo_finspace.types.client_token.ClientToken"] = None,
     ) -> (
@@ -1432,9 +1432,9 @@ class finspaceClient:
 
     def delete_kx_scaling_group(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         scaling_group_name: "capo_finspace.types.kx_scaling_group_name.KxScalingGroupName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional[
             "capo_finspace.types.client_token_string.ClientTokenString"
@@ -1493,9 +1493,9 @@ class finspaceClient:
 
     def delete_kx_user(
         self,
+        *,
         user_name: "capo_finspace.types.kx_user_name_string.KxUserNameString",
         environment_id: "capo_finspace.types.id_type.IdType",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional["capo_finspace.types.client_token.ClientToken"] = None,
     ) -> "capo_finspace.types.delete_kx_user_response.DeleteKxUserResponse":
@@ -1551,9 +1551,9 @@ class finspaceClient:
 
     def delete_kx_volume(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         volume_name: "capo_finspace.types.kx_volume_name.KxVolumeName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional[
             "capo_finspace.types.client_token_string.ClientTokenString"
@@ -1612,8 +1612,8 @@ class finspaceClient:
 
     def get_environment(
         self,
-        environment_id: "capo_finspace.types.id_type.IdType",
         *,
+        environment_id: "capo_finspace.types.id_type.IdType",
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.get_environment_response.GetEnvironmentResponse":
         """<p>Returns the FinSpace environment object.</p>
@@ -1660,10 +1660,10 @@ class finspaceClient:
 
     def get_kx_changeset(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
         changeset_id: "capo_finspace.types.changeset_id.ChangesetId",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.get_kx_changeset_response.GetKxChangesetResponse":
         """<p>Returns information about a kdb changeset.</p>
@@ -1715,9 +1715,9 @@ class finspaceClient:
 
     def get_kx_cluster(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         cluster_name: "capo_finspace.types.kx_cluster_name.KxClusterName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.get_kx_cluster_response.GetKxClusterResponse":
         """<p>Retrieves information about a kdb cluster.</p>
@@ -1769,10 +1769,10 @@ class finspaceClient:
 
     def get_kx_connection_string(
         self,
+        *,
         user_arn: "capo_finspace.types.kx_user_arn.KxUserArn",
         environment_id: "capo_finspace.types.id_type.IdType",
         cluster_name: "capo_finspace.types.kx_cluster_name.KxClusterName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.get_kx_connection_string_response.GetKxConnectionStringResponse":
         """<p>Retrieves a connection string for a user to connect to a kdb cluster. You must call this API using the same role that you have defined while creating a user. </p>
@@ -1836,9 +1836,9 @@ class finspaceClient:
 
     def get_kx_database(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.get_kx_database_response.GetKxDatabaseResponse":
         """<p>Returns database information for the specified environment ID.</p>
@@ -1888,10 +1888,10 @@ class finspaceClient:
 
     def get_kx_dataview(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
         dataview_name: "capo_finspace.types.kx_dataview_name.KxDataviewName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.get_kx_dataview_response.GetKxDataviewResponse":
         """<p> Retrieves details of the dataview. </p>
@@ -1943,8 +1943,8 @@ class finspaceClient:
 
     def get_kx_environment(
         self,
-        environment_id: "capo_finspace.types.id_type.IdType",
         *,
+        environment_id: "capo_finspace.types.id_type.IdType",
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.get_kx_environment_response.GetKxEnvironmentResponse":
         """<p>Retrieves all the information for the specified kdb environment.</p>
@@ -1992,9 +1992,9 @@ class finspaceClient:
 
     def get_kx_scaling_group(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         scaling_group_name: "capo_finspace.types.kx_scaling_group_name.KxScalingGroupName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.get_kx_scaling_group_response.GetKxScalingGroupResponse":
         """<p> Retrieves details of a scaling group.</p>
@@ -2046,9 +2046,9 @@ class finspaceClient:
 
     def get_kx_user(
         self,
+        *,
         user_name: "capo_finspace.types.kx_user_name_string.KxUserNameString",
         environment_id: "capo_finspace.types.id_type.IdType",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.get_kx_user_response.GetKxUserResponse":
         """<p>Retrieves information about the specified kdb user.</p>
@@ -2098,9 +2098,9 @@ class finspaceClient:
 
     def get_kx_volume(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         volume_name: "capo_finspace.types.kx_volume_name.KxVolumeName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.get_kx_volume_response.GetKxVolumeResponse":
         """<p> Retrieves the information about the volume. </p>
@@ -2205,9 +2205,9 @@ class finspaceClient:
 
     def list_kx_changesets(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         next_token: Optional[
             "capo_finspace.types.pagination_token.PaginationToken"
@@ -2267,9 +2267,9 @@ class finspaceClient:
 
     def iter_list_kx_changesets(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         next_token: Optional[
             "capo_finspace.types.pagination_token.PaginationToken"
@@ -2279,9 +2279,9 @@ class finspaceClient:
         _token = next_token
         while True:
             _response = self.list_kx_changesets(
+                config_overrides=config_overrides,
                 environment_id=environment_id,
                 database_name=database_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2293,9 +2293,9 @@ class finspaceClient:
 
     def list_kx_cluster_nodes(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         cluster_name: "capo_finspace.types.kx_cluster_name.KxClusterName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         next_token: Optional[
             "capo_finspace.types.pagination_token.PaginationToken"
@@ -2358,9 +2358,9 @@ class finspaceClient:
 
     def iter_list_kx_cluster_nodes(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         cluster_name: "capo_finspace.types.kx_cluster_name.KxClusterName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         next_token: Optional[
             "capo_finspace.types.pagination_token.PaginationToken"
@@ -2370,9 +2370,9 @@ class finspaceClient:
         _token = next_token
         while True:
             _response = self.list_kx_cluster_nodes(
+                config_overrides=config_overrides,
                 environment_id=environment_id,
                 cluster_name=cluster_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2384,8 +2384,8 @@ class finspaceClient:
 
     def list_kx_clusters(
         self,
-        environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         *,
+        environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         config_overrides: Optional[finspaceClientConfig] = None,
         cluster_type: Optional[
             "capo_finspace.types.kx_cluster_type.KxClusterType"
@@ -2451,8 +2451,8 @@ class finspaceClient:
 
     def list_kx_databases(
         self,
-        environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         config_overrides: Optional[finspaceClientConfig] = None,
         next_token: Optional[
             "capo_finspace.types.pagination_token.PaginationToken"
@@ -2510,8 +2510,8 @@ class finspaceClient:
 
     def iter_list_kx_databases(
         self,
-        environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         config_overrides: Optional[finspaceClientConfig] = None,
         next_token: Optional[
             "capo_finspace.types.pagination_token.PaginationToken"
@@ -2521,8 +2521,8 @@ class finspaceClient:
         _token = next_token
         while True:
             _response = self.list_kx_databases(
-                environment_id=environment_id,
                 config_overrides=config_overrides,
+                environment_id=environment_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2534,9 +2534,9 @@ class finspaceClient:
 
     def list_kx_dataviews(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         next_token: Optional[
             "capo_finspace.types.pagination_token.PaginationToken"
@@ -2596,9 +2596,9 @@ class finspaceClient:
 
     def iter_list_kx_dataviews(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         next_token: Optional[
             "capo_finspace.types.pagination_token.PaginationToken"
@@ -2608,9 +2608,9 @@ class finspaceClient:
         _token = next_token
         while True:
             _response = self.list_kx_dataviews(
+                config_overrides=config_overrides,
                 environment_id=environment_id,
                 database_name=database_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2699,8 +2699,8 @@ class finspaceClient:
 
     def list_kx_scaling_groups(
         self,
-        environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         *,
+        environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         config_overrides: Optional[finspaceClientConfig] = None,
         max_results: Optional["capo_finspace.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2760,8 +2760,8 @@ class finspaceClient:
 
     def iter_list_kx_scaling_groups(
         self,
-        environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         *,
+        environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         config_overrides: Optional[finspaceClientConfig] = None,
         max_results: Optional["capo_finspace.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2771,8 +2771,8 @@ class finspaceClient:
         _token = next_token
         while True:
             _response = self.list_kx_scaling_groups(
-                environment_id=environment_id,
                 config_overrides=config_overrides,
+                environment_id=environment_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2784,8 +2784,8 @@ class finspaceClient:
 
     def list_kx_users(
         self,
-        environment_id: "capo_finspace.types.id_type.IdType",
         *,
+        environment_id: "capo_finspace.types.id_type.IdType",
         config_overrides: Optional[finspaceClientConfig] = None,
         next_token: Optional[
             "capo_finspace.types.pagination_token.PaginationToken"
@@ -2843,8 +2843,8 @@ class finspaceClient:
 
     def list_kx_volumes(
         self,
-        environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         *,
+        environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         config_overrides: Optional[finspaceClientConfig] = None,
         max_results: Optional["capo_finspace.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2908,8 +2908,8 @@ class finspaceClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_finspace.types.fin_space_taggable_arn.FinSpaceTaggableArn",
         *,
+        resource_arn: "capo_finspace.types.fin_space_taggable_arn.FinSpaceTaggableArn",
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>A list of all tags for a resource.</p>
@@ -2955,9 +2955,9 @@ class finspaceClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_finspace.types.fin_space_taggable_arn.FinSpaceTaggableArn",
         tags: "capo_finspace.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.tag_resource_response.TagResourceResponse":
         """<p>Adds metadata tags to a FinSpace resource.</p>
@@ -3005,9 +3005,9 @@ class finspaceClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_finspace.types.fin_space_taggable_arn.FinSpaceTaggableArn",
         tag_keys: "capo_finspace.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
     ) -> "capo_finspace.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes metadata tags from a FinSpace resource.</p>
@@ -3055,8 +3055,8 @@ class finspaceClient:
 
     def update_environment(
         self,
-        environment_id: "capo_finspace.types.id_type.IdType",
         *,
+        environment_id: "capo_finspace.types.id_type.IdType",
         config_overrides: Optional[finspaceClientConfig] = None,
         name: Optional["capo_finspace.types.environment_name.EnvironmentName"] = None,
         description: Optional["capo_finspace.types.description.Description"] = None,
@@ -3123,10 +3123,10 @@ class finspaceClient:
 
     def update_kx_cluster_code_configuration(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         cluster_name: "capo_finspace.types.kx_cluster_name.KxClusterName",
         code: "capo_finspace.types.code_configuration.CodeConfiguration",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional[
             "capo_finspace.types.client_token_string.ClientTokenString"
@@ -3204,10 +3204,10 @@ class finspaceClient:
 
     def update_kx_cluster_databases(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         cluster_name: "capo_finspace.types.kx_cluster_name.KxClusterName",
         databases: "capo_finspace.types.kx_database_configurations.KxDatabaseConfigurations",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional[
             "capo_finspace.types.client_token_string.ClientTokenString"
@@ -3274,9 +3274,9 @@ class finspaceClient:
 
     def update_kx_database(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         description: Optional["capo_finspace.types.description.Description"] = None,
         client_token: Optional[
@@ -3338,10 +3338,10 @@ class finspaceClient:
 
     def update_kx_dataview(
         self,
+        *,
         environment_id: "capo_finspace.types.environment_id.EnvironmentId",
         database_name: "capo_finspace.types.database_name.DatabaseName",
         dataview_name: "capo_finspace.types.kx_dataview_name.KxDataviewName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         description: Optional["capo_finspace.types.description.Description"] = None,
         changeset_id: Optional["capo_finspace.types.changeset_id.ChangesetId"] = None,
@@ -3416,8 +3416,8 @@ class finspaceClient:
 
     def update_kx_environment(
         self,
-        environment_id: "capo_finspace.types.id_type.IdType",
         *,
+        environment_id: "capo_finspace.types.id_type.IdType",
         config_overrides: Optional[finspaceClientConfig] = None,
         name: Optional[
             "capo_finspace.types.kx_environment_name.KxEnvironmentName"
@@ -3483,8 +3483,8 @@ class finspaceClient:
 
     def update_kx_environment_network(
         self,
-        environment_id: "capo_finspace.types.id_type.IdType",
         *,
+        environment_id: "capo_finspace.types.id_type.IdType",
         config_overrides: Optional[finspaceClientConfig] = None,
         transit_gateway_configuration: Optional[
             "capo_finspace.types.transit_gateway_configuration.TransitGatewayConfiguration"
@@ -3550,10 +3550,10 @@ class finspaceClient:
 
     def update_kx_user(
         self,
+        *,
         environment_id: "capo_finspace.types.id_type.IdType",
         user_name: "capo_finspace.types.kx_user_name_string.KxUserNameString",
         iam_role: "capo_finspace.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         client_token: Optional["capo_finspace.types.client_token.ClientToken"] = None,
     ) -> "capo_finspace.types.update_kx_user_response.UpdateKxUserResponse":
@@ -3612,9 +3612,9 @@ class finspaceClient:
 
     def update_kx_volume(
         self,
+        *,
         environment_id: "capo_finspace.types.kx_environment_id.KxEnvironmentId",
         volume_name: "capo_finspace.types.kx_volume_name.KxVolumeName",
-        *,
         config_overrides: Optional[finspaceClientConfig] = None,
         description: Optional["capo_finspace.types.description.Description"] = None,
         client_token: Optional[

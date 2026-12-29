@@ -45,8 +45,8 @@ class EnvironmentTemplateResource:
 
     def put(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         display_name: Optional["capo_proton.types.display_name.DisplayName"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -140,8 +140,8 @@ class EnvironmentTemplateResource:
 
     def read(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> (
         "capo_proton.types.get_environment_template_output.GetEnvironmentTemplateOutput"
@@ -201,8 +201,8 @@ class EnvironmentTemplateResource:
 
     def update(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         display_name: Optional["capo_proton.types.display_name.DisplayName"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -284,8 +284,8 @@ class EnvironmentTemplateResource:
 
     def delete(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_environment_template_output.DeleteEnvironmentTemplateOutput":
         """<p>If no other major or minor versions of an environment template exist, delete the environment template.</p>
@@ -415,8 +415,8 @@ class AsyncEnvironmentTemplateResource:
 
     async def put(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         display_name: Optional["capo_proton.types.display_name.DisplayName"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -511,8 +511,8 @@ class AsyncEnvironmentTemplateResource:
 
     async def read(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> (
         "capo_proton.types.get_environment_template_output.GetEnvironmentTemplateOutput"
@@ -573,8 +573,8 @@ class AsyncEnvironmentTemplateResource:
 
     async def update(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         display_name: Optional["capo_proton.types.display_name.DisplayName"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -657,8 +657,8 @@ class AsyncEnvironmentTemplateResource:
 
     async def delete(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_environment_template_output.DeleteEnvironmentTemplateOutput":
         """<p>If no other major or minor versions of an environment template exist, delete the environment template.</p>

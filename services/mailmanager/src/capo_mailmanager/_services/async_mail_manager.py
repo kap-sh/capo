@@ -381,10 +381,10 @@ class AsyncMailManagerClient:
 
     async def create_address_list_import_job(
         self,
+        *,
         address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         name: "capo_mailmanager.types.job_name.JobName",
         import_data_format: "capo_mailmanager.types.import_data_format.ImportDataFormat",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -467,9 +467,9 @@ class AsyncMailManagerClient:
 
     async def deregister_member_from_address_list(
         self,
+        *,
         address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         address: "capo_mailmanager.types.address.Address",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.deregister_member_from_address_list_response.DeregisterMemberFromAddressListResponse":
         """<p>Removes a member from an address list.</p>
@@ -544,8 +544,8 @@ class AsyncMailManagerClient:
 
     async def get_address_list_import_job(
         self,
-        job_id: "capo_mailmanager.types.job_id.JobId",
         *,
+        job_id: "capo_mailmanager.types.job_id.JobId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_address_list_import_job_response.GetAddressListImportJobResponse":
         """<p>Fetch attributes of an import job.</p>
@@ -615,8 +615,8 @@ class AsyncMailManagerClient:
 
     async def get_archive_export(
         self,
-        export_id: "capo_mailmanager.types.export_id.ExportId",
         *,
+        export_id: "capo_mailmanager.types.export_id.ExportId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_archive_export_response.GetArchiveExportResponse":
         """<p>Retrieves the details and current status of a specific email archive export job.</p>
@@ -675,8 +675,8 @@ class AsyncMailManagerClient:
 
     async def get_archive_message(
         self,
-        archived_message_id: "capo_mailmanager.types.archived_message_id.ArchivedMessageId",
         *,
+        archived_message_id: "capo_mailmanager.types.archived_message_id.ArchivedMessageId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> (
         "capo_mailmanager.types.get_archive_message_response.GetArchiveMessageResponse"
@@ -747,8 +747,8 @@ class AsyncMailManagerClient:
 
     async def get_archive_message_content(
         self,
-        archived_message_id: "capo_mailmanager.types.archived_message_id.ArchivedMessageId",
         *,
+        archived_message_id: "capo_mailmanager.types.archived_message_id.ArchivedMessageId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_archive_message_content_response.GetArchiveMessageContentResponse":
         """<p>Returns the textual content of a specific email message stored in the archive. Attachments are not included. </p>
@@ -807,8 +807,8 @@ class AsyncMailManagerClient:
 
     async def get_archive_search(
         self,
-        search_id: "capo_mailmanager.types.search_id.SearchId",
         *,
+        search_id: "capo_mailmanager.types.search_id.SearchId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_archive_search_response.GetArchiveSearchResponse":
         """<p>Retrieves the details and current status of a specific email archive search job.</p>
@@ -867,8 +867,8 @@ class AsyncMailManagerClient:
 
     async def get_archive_search_results(
         self,
-        search_id: "capo_mailmanager.types.search_id.SearchId",
         *,
+        search_id: "capo_mailmanager.types.search_id.SearchId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_archive_search_results_response.GetArchiveSearchResultsResponse":
         """<p>Returns the results of a completed email archive search job.</p>
@@ -938,9 +938,9 @@ class AsyncMailManagerClient:
 
     async def get_member_of_address_list(
         self,
+        *,
         address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         address: "capo_mailmanager.types.address.Address",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_member_of_address_list_response.GetMemberOfAddressListResponse":
         """<p>Fetch attributes of a member in an address list.</p>
@@ -1025,8 +1025,8 @@ class AsyncMailManagerClient:
 
     async def list_address_list_import_jobs(
         self,
-        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         *,
+        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         next_token: Optional[
             "capo_mailmanager.types.pagination_token.PaginationToken"
@@ -1106,8 +1106,8 @@ class AsyncMailManagerClient:
 
     async def iter_list_address_list_import_jobs(
         self,
-        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         *,
+        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         next_token: Optional[
             "capo_mailmanager.types.pagination_token.PaginationToken"
@@ -1117,8 +1117,8 @@ class AsyncMailManagerClient:
         _token = next_token
         while True:
             _response = await self.list_address_list_import_jobs(
-                address_list_id=address_list_id,
                 config_overrides=config_overrides,
+                address_list_id=address_list_id,
                 next_token=_token,
                 page_size=page_size,
             )
@@ -1132,8 +1132,8 @@ class AsyncMailManagerClient:
 
     async def list_archive_exports(
         self,
-        archive_id: "capo_mailmanager.types.archive_id.ArchiveId",
         *,
+        archive_id: "capo_mailmanager.types.archive_id.ArchiveId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         next_token: Optional[
             "capo_mailmanager.types.pagination_token.PaginationToken"
@@ -1203,8 +1203,8 @@ class AsyncMailManagerClient:
 
     async def iter_list_archive_exports(
         self,
-        archive_id: "capo_mailmanager.types.archive_id.ArchiveId",
         *,
+        archive_id: "capo_mailmanager.types.archive_id.ArchiveId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         next_token: Optional[
             "capo_mailmanager.types.pagination_token.PaginationToken"
@@ -1214,8 +1214,8 @@ class AsyncMailManagerClient:
         _token = next_token
         while True:
             _response = await self.list_archive_exports(
-                archive_id=archive_id,
                 config_overrides=config_overrides,
+                archive_id=archive_id,
                 next_token=_token,
                 page_size=page_size,
             )
@@ -1229,8 +1229,8 @@ class AsyncMailManagerClient:
 
     async def list_archive_searches(
         self,
-        archive_id: "capo_mailmanager.types.archive_id.ArchiveId",
         *,
+        archive_id: "capo_mailmanager.types.archive_id.ArchiveId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         next_token: Optional[
             "capo_mailmanager.types.pagination_token.PaginationToken"
@@ -1300,8 +1300,8 @@ class AsyncMailManagerClient:
 
     async def iter_list_archive_searches(
         self,
-        archive_id: "capo_mailmanager.types.archive_id.ArchiveId",
         *,
+        archive_id: "capo_mailmanager.types.archive_id.ArchiveId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         next_token: Optional[
             "capo_mailmanager.types.pagination_token.PaginationToken"
@@ -1311,8 +1311,8 @@ class AsyncMailManagerClient:
         _token = next_token
         while True:
             _response = await self.list_archive_searches(
-                archive_id=archive_id,
                 config_overrides=config_overrides,
+                archive_id=archive_id,
                 next_token=_token,
                 page_size=page_size,
             )
@@ -1326,8 +1326,8 @@ class AsyncMailManagerClient:
 
     async def list_members_of_address_list(
         self,
-        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         *,
+        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         filter: Optional["capo_mailmanager.types.address_filter.AddressFilter"] = None,
         next_token: Optional[
@@ -1426,8 +1426,8 @@ class AsyncMailManagerClient:
 
     async def iter_list_members_of_address_list(
         self,
-        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         *,
+        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         filter: Optional["capo_mailmanager.types.address_filter.AddressFilter"] = None,
         next_token: Optional[
@@ -1440,8 +1440,8 @@ class AsyncMailManagerClient:
         _token = next_token
         while True:
             _response = await self.list_members_of_address_list(
-                address_list_id=address_list_id,
                 config_overrides=config_overrides,
+                address_list_id=address_list_id,
                 filter=filter,
                 next_token=_token,
                 page_size=page_size,
@@ -1456,8 +1456,8 @@ class AsyncMailManagerClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_mailmanager.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_mailmanager.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p> Retrieves the list of tags (keys and values) assigned to the resource. </p>
@@ -1515,9 +1515,9 @@ class AsyncMailManagerClient:
 
     async def register_member_to_address_list(
         self,
+        *,
         address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         address: "capo_mailmanager.types.address.Address",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.register_member_to_address_list_response.RegisterMemberToAddressListResponse":
         """<p>Adds a member to an address list.</p>
@@ -1591,8 +1591,8 @@ class AsyncMailManagerClient:
 
     async def start_address_list_import_job(
         self,
-        job_id: "capo_mailmanager.types.job_id.JobId",
         *,
+        job_id: "capo_mailmanager.types.job_id.JobId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.start_address_list_import_job_response.StartAddressListImportJobResponse":
         """<p>Starts an import job for an address list.</p>
@@ -1654,11 +1654,11 @@ class AsyncMailManagerClient:
 
     async def start_archive_export(
         self,
+        *,
         archive_id: "capo_mailmanager.types.archive_id.ArchiveId",
         from_timestamp: datetime.datetime,
         to_timestamp: datetime.datetime,
         export_destination_configuration: "capo_mailmanager.types.export_destination_configuration.ExportDestinationConfiguration",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         filters: Optional[
             "capo_mailmanager.types.archive_filters.ArchiveFilters"
@@ -1741,11 +1741,11 @@ class AsyncMailManagerClient:
 
     async def start_archive_search(
         self,
+        *,
         archive_id: "capo_mailmanager.types.archive_id.ArchiveId",
         from_timestamp: datetime.datetime,
         to_timestamp: datetime.datetime,
         max_results: "capo_mailmanager.types.search_max_results.SearchMaxResults",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         filters: Optional[
             "capo_mailmanager.types.archive_filters.ArchiveFilters"
@@ -1819,8 +1819,8 @@ class AsyncMailManagerClient:
 
     async def stop_address_list_import_job(
         self,
-        job_id: "capo_mailmanager.types.job_id.JobId",
         *,
+        job_id: "capo_mailmanager.types.job_id.JobId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.stop_address_list_import_job_response.StopAddressListImportJobResponse":
         """<p>Stops an ongoing import job for an address list.</p>
@@ -1881,8 +1881,8 @@ class AsyncMailManagerClient:
 
     async def stop_archive_export(
         self,
-        export_id: "capo_mailmanager.types.export_id.ExportId",
         *,
+        export_id: "capo_mailmanager.types.export_id.ExportId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> (
         "capo_mailmanager.types.stop_archive_export_response.StopArchiveExportResponse"
@@ -1943,8 +1943,8 @@ class AsyncMailManagerClient:
 
     async def stop_archive_search(
         self,
-        search_id: "capo_mailmanager.types.search_id.SearchId",
         *,
+        search_id: "capo_mailmanager.types.search_id.SearchId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> (
         "capo_mailmanager.types.stop_archive_search_response.StopArchiveSearchResponse"
@@ -2005,9 +2005,9 @@ class AsyncMailManagerClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_mailmanager.types.taggable_resource_arn.TaggableResourceArn",
         tags: "capo_mailmanager.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.tag_resource_response.TagResourceResponse":
         """<p> Adds one or more tags (keys and values) to a specified resource. </p>
@@ -2069,9 +2069,9 @@ class AsyncMailManagerClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_mailmanager.types.taggable_resource_arn.TaggableResourceArn",
         tag_keys: "capo_mailmanager.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.untag_resource_response.UntagResourceResponse":
         """<p> Remove one or more tags (keys and values) from a specified resource. </p>
@@ -2132,8 +2132,8 @@ class AsyncMailManagerClient:
 
     async def create_addon_instance(
         self,
-        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         *,
+        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -2204,8 +2204,8 @@ class AsyncMailManagerClient:
 
     async def get_addon_instance(
         self,
-        addon_instance_id: "capo_mailmanager.types.addon_instance_id.AddonInstanceId",
         *,
+        addon_instance_id: "capo_mailmanager.types.addon_instance_id.AddonInstanceId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_addon_instance_response.GetAddonInstanceResponse":
         """<p>Gets detailed information about an Add On instance.</p>
@@ -2263,8 +2263,8 @@ class AsyncMailManagerClient:
 
     async def delete_addon_instance(
         self,
-        addon_instance_id: "capo_mailmanager.types.addon_instance_id.AddonInstanceId",
         *,
+        addon_instance_id: "capo_mailmanager.types.addon_instance_id.AddonInstanceId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_addon_instance_response.DeleteAddonInstanceResponse":
         """<p>Deletes an Add On instance.</p>
@@ -2410,8 +2410,8 @@ class AsyncMailManagerClient:
 
     async def create_addon_subscription(
         self,
-        addon_name: "capo_mailmanager.types.addon_name.AddonName",
         *,
+        addon_name: "capo_mailmanager.types.addon_name.AddonName",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -2482,8 +2482,8 @@ class AsyncMailManagerClient:
 
     async def get_addon_subscription(
         self,
-        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         *,
+        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_addon_subscription_response.GetAddonSubscriptionResponse":
         """<p>Gets detailed information about an Add On subscription.</p>
@@ -2541,8 +2541,8 @@ class AsyncMailManagerClient:
 
     async def delete_addon_subscription(
         self,
-        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         *,
+        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_addon_subscription_response.DeleteAddonSubscriptionResponse":
         """<p>Deletes an Add On subscription.</p>
@@ -2688,8 +2688,8 @@ class AsyncMailManagerClient:
 
     async def create_address_list(
         self,
-        address_list_name: "capo_mailmanager.types.address_list_name.AddressListName",
         *,
+        address_list_name: "capo_mailmanager.types.address_list_name.AddressListName",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -2763,8 +2763,8 @@ class AsyncMailManagerClient:
 
     async def get_address_list(
         self,
-        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         *,
+        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_address_list_response.GetAddressListResponse":
         """<p>Fetch attributes of an address list.</p>
@@ -2824,8 +2824,8 @@ class AsyncMailManagerClient:
 
     async def delete_address_list(
         self,
-        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         *,
+        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> (
         "capo_mailmanager.types.delete_address_list_response.DeleteAddressListResponse"
@@ -2977,8 +2977,8 @@ class AsyncMailManagerClient:
 
     async def create_archive(
         self,
-        archive_name: "capo_mailmanager.types.archive_name_string.ArchiveNameString",
         *,
+        archive_name: "capo_mailmanager.types.archive_name_string.ArchiveNameString",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -3060,8 +3060,8 @@ class AsyncMailManagerClient:
 
     async def get_archive(
         self,
-        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         *,
+        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_archive_response.GetArchiveResponse":
         """<p>Retrieves the full details and current state of a specified email archive.</p>
@@ -3121,8 +3121,8 @@ class AsyncMailManagerClient:
 
     async def update_archive(
         self,
-        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         *,
+        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         archive_name: Optional[
             "capo_mailmanager.types.archive_name_string.ArchiveNameString"
@@ -3196,8 +3196,8 @@ class AsyncMailManagerClient:
 
     async def delete_archive(
         self,
-        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         *,
+        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_archive_response.DeleteArchiveResponse":
         """<p>Initiates deletion of an email archive. This changes the archive state to pending deletion. In this state, no new emails can be added, and existing archived emails become inaccessible (search, export, download). The archive and all of its contents will be permanently deleted 30 days after entering the pending deletion state, regardless of the configured retention period. </p>
@@ -3347,11 +3347,11 @@ class AsyncMailManagerClient:
 
     async def create_ingress_point(
         self,
+        *,
         ingress_point_name: "capo_mailmanager.types.ingress_point_name.IngressPointName",
         type: "capo_mailmanager.types.ingress_point_type.IngressPointType",
         rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -3464,8 +3464,8 @@ class AsyncMailManagerClient:
 
     async def get_ingress_point(
         self,
-        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         *,
+        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         include_trust_store_contents: Optional[
             "capo_mailmanager.types.trust_store_response_option.TrustStoreResponseOption"
@@ -3547,8 +3547,8 @@ class AsyncMailManagerClient:
 
     async def update_ingress_point(
         self,
-        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         *,
+        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         ingress_point_name: Optional[
             "capo_mailmanager.types.ingress_point_name.IngressPointName"
@@ -3663,8 +3663,8 @@ class AsyncMailManagerClient:
 
     async def delete_ingress_point(
         self,
-        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         *,
+        ingress_point_id: "capo_mailmanager.types.ingress_point_id.IngressPointId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_ingress_point_response.DeleteIngressPointResponse":
         """<p>Delete an ingress endpoint resource.</p>
@@ -3829,11 +3829,11 @@ class AsyncMailManagerClient:
 
     async def create_relay(
         self,
+        *,
         relay_name: "capo_mailmanager.types.relay_name.RelayName",
         server_name: "capo_mailmanager.types.relay_server_name.RelayServerName",
         server_port: "capo_mailmanager.types.relay_server_port.RelayServerPort",
         authentication: "capo_mailmanager.types.relay_authentication.RelayAuthentication",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -3909,8 +3909,8 @@ class AsyncMailManagerClient:
 
     async def get_relay(
         self,
-        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         *,
+        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_relay_response.GetRelayResponse":
         """<p>Fetch the relay resource and it's attributes.</p>
@@ -3968,8 +3968,8 @@ class AsyncMailManagerClient:
 
     async def update_relay(
         self,
-        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         *,
+        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         relay_name: Optional["capo_mailmanager.types.relay_name.RelayName"] = None,
         server_name: Optional[
@@ -4050,8 +4050,8 @@ class AsyncMailManagerClient:
 
     async def delete_relay(
         self,
-        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         *,
+        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_relay_response.DeleteRelayResponse":
         """<p>Deletes an existing relay resource.</p>
@@ -4198,9 +4198,9 @@ class AsyncMailManagerClient:
 
     async def create_rule_set(
         self,
+        *,
         rule_set_name: "capo_mailmanager.types.rule_set_name.RuleSetName",
         rules: "capo_mailmanager.types.rules.Rules",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -4282,8 +4282,8 @@ class AsyncMailManagerClient:
 
     async def get_rule_set(
         self,
-        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         *,
+        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_rule_set_response.GetRuleSetResponse":
         """<p>Fetch attributes of a rule set.</p>
@@ -4349,8 +4349,8 @@ class AsyncMailManagerClient:
 
     async def update_rule_set(
         self,
-        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         *,
+        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         rule_set_name: Optional[
             "capo_mailmanager.types.rule_set_name.RuleSetName"
@@ -4429,8 +4429,8 @@ class AsyncMailManagerClient:
 
     async def delete_rule_set(
         self,
-        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         *,
+        rule_set_id: "capo_mailmanager.types.rule_set_id.RuleSetId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_rule_set_response.DeleteRuleSetResponse":
         """<p>Delete a rule set.</p>
@@ -4582,10 +4582,10 @@ class AsyncMailManagerClient:
 
     async def create_traffic_policy(
         self,
+        *,
         traffic_policy_name: "capo_mailmanager.types.traffic_policy_name.TrafficPolicyName",
         policy_statements: "capo_mailmanager.types.policy_statement_list.PolicyStatementList",
         default_action: "capo_mailmanager.types.accept_action.AcceptAction",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -4670,8 +4670,8 @@ class AsyncMailManagerClient:
 
     async def get_traffic_policy(
         self,
-        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         *,
+        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_traffic_policy_response.GetTrafficPolicyResponse":
         """<p>Fetch attributes of a traffic policy resource.</p>
@@ -4734,8 +4734,8 @@ class AsyncMailManagerClient:
 
     async def update_traffic_policy(
         self,
-        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         *,
+        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         traffic_policy_name: Optional[
             "capo_mailmanager.types.traffic_policy_name.TrafficPolicyName"
@@ -4829,8 +4829,8 @@ class AsyncMailManagerClient:
 
     async def delete_traffic_policy(
         self,
-        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         *,
+        traffic_policy_id: "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_traffic_policy_response.DeleteTrafficPolicyResponse":
         """<p>Delete a traffic policy resource.</p>

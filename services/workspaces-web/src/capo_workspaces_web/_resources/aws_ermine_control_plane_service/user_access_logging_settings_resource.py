@@ -48,8 +48,8 @@ class UserAccessLoggingSettingsResource:
 
     def create(
         self,
-        kinesis_stream_arn: "capo_workspaces_web.types.kinesis_stream_arn.KinesisStreamArn",
         *,
+        kinesis_stream_arn: "capo_workspaces_web.types.kinesis_stream_arn.KinesisStreamArn",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         tags: Optional["capo_workspaces_web.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -121,8 +121,8 @@ class UserAccessLoggingSettingsResource:
 
     def read(
         self,
-        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_user_access_logging_settings_response.GetUserAccessLoggingSettingsResponse":
         """<p>Gets user access logging settings.</p>
@@ -170,8 +170,8 @@ class UserAccessLoggingSettingsResource:
 
     def update(
         self,
-        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         kinesis_stream_arn: Optional[
             "capo_workspaces_web.types.kinesis_stream_arn.KinesisStreamArn"
@@ -232,8 +232,8 @@ class UserAccessLoggingSettingsResource:
 
     def delete(
         self,
-        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_user_access_logging_settings_response.DeleteUserAccessLoggingSettingsResponse":
         """<p>Deletes user access logging settings.</p>
@@ -342,8 +342,8 @@ class AsyncUserAccessLoggingSettingsResource:
 
     async def create(
         self,
-        kinesis_stream_arn: "capo_workspaces_web.types.kinesis_stream_arn.KinesisStreamArn",
         *,
+        kinesis_stream_arn: "capo_workspaces_web.types.kinesis_stream_arn.KinesisStreamArn",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         tags: Optional["capo_workspaces_web.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -416,8 +416,8 @@ class AsyncUserAccessLoggingSettingsResource:
 
     async def read(
         self,
-        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_user_access_logging_settings_response.GetUserAccessLoggingSettingsResponse":
         """<p>Gets user access logging settings.</p>
@@ -466,8 +466,8 @@ class AsyncUserAccessLoggingSettingsResource:
 
     async def update(
         self,
-        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         kinesis_stream_arn: Optional[
             "capo_workspaces_web.types.kinesis_stream_arn.KinesisStreamArn"
@@ -529,8 +529,8 @@ class AsyncUserAccessLoggingSettingsResource:
 
     async def delete(
         self,
-        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_access_logging_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_user_access_logging_settings_response.DeleteUserAccessLoggingSettingsResponse":
         """<p>Deletes user access logging settings.</p>

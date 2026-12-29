@@ -52,8 +52,8 @@ class IpAccessSettingsResource:
 
     def create(
         self,
-        ip_rules: "capo_workspaces_web.types.ip_rule_list.IpRuleList",
         *,
+        ip_rules: "capo_workspaces_web.types.ip_rule_list.IpRuleList",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         display_name: Optional[
             "capo_workspaces_web.types.display_name.DisplayName"
@@ -147,8 +147,8 @@ class IpAccessSettingsResource:
 
     def read(
         self,
-        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_ip_access_settings_response.GetIpAccessSettingsResponse":
         """<p>Gets the IP access settings.</p>
@@ -206,8 +206,8 @@ class IpAccessSettingsResource:
 
     def update(
         self,
-        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         display_name: Optional[
             "capo_workspaces_web.types.display_name.DisplayName"
@@ -301,8 +301,8 @@ class IpAccessSettingsResource:
 
     def delete(
         self,
-        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_ip_access_settings_response.DeleteIpAccessSettingsResponse":
         """<p>Deletes IP access settings.</p>
@@ -421,8 +421,8 @@ class AsyncIpAccessSettingsResource:
 
     async def create(
         self,
-        ip_rules: "capo_workspaces_web.types.ip_rule_list.IpRuleList",
         *,
+        ip_rules: "capo_workspaces_web.types.ip_rule_list.IpRuleList",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         display_name: Optional[
             "capo_workspaces_web.types.display_name.DisplayName"
@@ -517,8 +517,8 @@ class AsyncIpAccessSettingsResource:
 
     async def read(
         self,
-        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_ip_access_settings_response.GetIpAccessSettingsResponse":
         """<p>Gets the IP access settings.</p>
@@ -577,8 +577,8 @@ class AsyncIpAccessSettingsResource:
 
     async def update(
         self,
-        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         display_name: Optional[
             "capo_workspaces_web.types.display_name.DisplayName"
@@ -673,8 +673,8 @@ class AsyncIpAccessSettingsResource:
 
     async def delete(
         self,
-        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        ip_access_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_ip_access_settings_response.DeleteIpAccessSettingsResponse":
         """<p>Deletes IP access settings.</p>

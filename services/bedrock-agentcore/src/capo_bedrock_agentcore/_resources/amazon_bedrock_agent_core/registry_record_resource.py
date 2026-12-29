@@ -36,8 +36,8 @@ class RegistryRecordResource:
     def search_registry_records(
         self,
         search_query: str,
-        registry_ids: "capo_bedrock_agentcore.types.registry_id_list.RegistryIdList",
         *,
+        registry_ids: "capo_bedrock_agentcore.types.registry_id_list.RegistryIdList",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         max_results: Optional[int] = None,
         filters: Optional[
@@ -114,8 +114,8 @@ class AsyncRegistryRecordResource:
     async def search_registry_records(
         self,
         search_query: str,
-        registry_ids: "capo_bedrock_agentcore.types.registry_id_list.RegistryIdList",
         *,
+        registry_ids: "capo_bedrock_agentcore.types.registry_id_list.RegistryIdList",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         max_results: Optional[int] = None,
         filters: Optional[

@@ -38,9 +38,9 @@ class BrowserProfileResource:
     def save_browser_session_profile(
         self,
         profile_identifier: "capo_bedrock_agentcore.types.browser_profile_id.BrowserProfileId",
+        *,
         browser_identifier: str,
         session_id: "capo_bedrock_agentcore.types.browser_session_id.BrowserSessionId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         trace_id: Optional[str] = None,
         trace_parent: Optional[str] = None,
@@ -114,9 +114,9 @@ class AsyncBrowserProfileResource:
     async def save_browser_session_profile(
         self,
         profile_identifier: "capo_bedrock_agentcore.types.browser_profile_id.BrowserProfileId",
+        *,
         browser_identifier: str,
         session_id: "capo_bedrock_agentcore.types.browser_session_id.BrowserSessionId",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         trace_id: Optional[str] = None,
         trace_parent: Optional[str] = None,

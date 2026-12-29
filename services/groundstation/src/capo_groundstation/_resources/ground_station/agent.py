@@ -43,9 +43,9 @@ class Agent:
 
     def create(
         self,
+        *,
         discovery_data: "capo_groundstation.types.discovery_data.DiscoveryData",
         agent_details: "capo_groundstation.types.agent_details.AgentDetails",
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
         tags: Optional["capo_groundstation.types.tags_map.TagsMap"] = None,
     ) -> "capo_groundstation.types.register_agent_response.RegisterAgentResponse":
@@ -97,8 +97,8 @@ class Agent:
 
     def read(
         self,
-        agent_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        agent_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_agent_configuration_response.GetAgentConfigurationResponse":
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Gets the latest configuration information for a registered agent.</p>
@@ -144,11 +144,11 @@ class Agent:
 
     def update(
         self,
+        *,
         agent_id: "capo_groundstation.types.uuid.Uuid",
         task_id: "capo_groundstation.types.uuid.Uuid",
         aggregate_status: "capo_groundstation.types.aggregate_status.AggregateStatus",
         component_statuses: "capo_groundstation.types.component_status_list.ComponentStatusList",
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.update_agent_status_response.UpdateAgentStatusResponse":
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Update the status of the agent.</p>
@@ -205,9 +205,9 @@ class AsyncAgent:
 
     async def create(
         self,
+        *,
         discovery_data: "capo_groundstation.types.discovery_data.DiscoveryData",
         agent_details: "capo_groundstation.types.agent_details.AgentDetails",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         tags: Optional["capo_groundstation.types.tags_map.TagsMap"] = None,
     ) -> "capo_groundstation.types.register_agent_response.RegisterAgentResponse":
@@ -260,8 +260,8 @@ class AsyncAgent:
 
     async def read(
         self,
-        agent_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        agent_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_agent_configuration_response.GetAgentConfigurationResponse":
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Gets the latest configuration information for a registered agent.</p>
@@ -308,11 +308,11 @@ class AsyncAgent:
 
     async def update(
         self,
+        *,
         agent_id: "capo_groundstation.types.uuid.Uuid",
         task_id: "capo_groundstation.types.uuid.Uuid",
         aggregate_status: "capo_groundstation.types.aggregate_status.AggregateStatus",
         component_statuses: "capo_groundstation.types.component_status_list.ComponentStatusList",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.update_agent_status_response.UpdateAgentStatusResponse":
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Update the status of the agent.</p>

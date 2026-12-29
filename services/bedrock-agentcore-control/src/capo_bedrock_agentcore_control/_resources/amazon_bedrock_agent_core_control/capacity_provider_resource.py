@@ -57,9 +57,9 @@ class CapacityProviderResource:
     def create(
         self,
         name: "capo_bedrock_agentcore_control.types.capacity_provider_name.CapacityProviderName",
+        *,
         permissions_configuration: "capo_bedrock_agentcore_control.types.permissions_configuration.PermissionsConfiguration",
         compute_configuration: "capo_bedrock_agentcore_control.types.compute_configuration.ComputeConfiguration",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"
@@ -455,9 +455,9 @@ class AsyncCapacityProviderResource:
     async def create(
         self,
         name: "capo_bedrock_agentcore_control.types.capacity_provider_name.CapacityProviderName",
+        *,
         permissions_configuration: "capo_bedrock_agentcore_control.types.permissions_configuration.PermissionsConfiguration",
         compute_configuration: "capo_bedrock_agentcore_control.types.compute_configuration.ComputeConfiguration",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"

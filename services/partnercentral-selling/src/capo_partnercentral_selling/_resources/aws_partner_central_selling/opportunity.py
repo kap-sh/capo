@@ -79,8 +79,8 @@ class Opportunity:
 
     def create(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         primary_needs_from_aws: Optional[
             "capo_partnercentral_selling.types.primary_needs_from_aws.PrimaryNeedsFromAws"
@@ -212,9 +212,9 @@ class Opportunity:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_opportunity_response.GetOpportunityResponse":
         """<p>Fetches the <code>Opportunity</code> record from Partner Central by a given <code>Identifier</code>.</p> <p>Use the <code>ListOpportunities</code> action or the event notification (from Amazon EventBridge) to obtain this identifier.</p>
@@ -274,10 +274,10 @@ class Opportunity:
 
     def update(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         last_modified_date: "capo_partnercentral_selling.types.date_time.DateTime",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         primary_needs_from_aws: Optional[
             "capo_partnercentral_selling.types.primary_needs_from_aws.PrimaryNeedsFromAws"
@@ -390,8 +390,8 @@ class Opportunity:
 
     def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -507,10 +507,10 @@ class Opportunity:
 
     def assign_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         assignee: "capo_partnercentral_selling.types.assignee_contact.AssigneeContact",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Enables you to reassign an existing <code>Opportunity</code> to another user within your Partner Central account. The specified user receives the opportunity, and it appears on their Partner Central dashboard, allowing them to take necessary actions or proceed with the opportunity.</p> <p>This is useful for distributing opportunities to the appropriate team members or departments within your organization, ensuring that each opportunity is handled by the right person. By default, the opportunity owner is the one who creates it. Currently, there's no API to enumerate the list of available users.</p>
@@ -570,11 +570,11 @@ class Opportunity:
 
     def associate_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         opportunity_identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         related_entity_type: "capo_partnercentral_selling.types.related_entity_type.RelatedEntityType",
         related_entity_identifier: str,
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Enables you to create a formal association between an <code>Opportunity</code> and various related entities, enriching the context and details of the opportunity for better collaboration and decision making. You can associate an opportunity with the following entity types:</p> <ul> <li> <p>Partner Solution: A software product or consulting practice created and delivered by Partners. Partner Solutions help customers address business challenges using Amazon Web Services services.</p> </li> <li> <p>Amazon Web Services Products: Amazon Web Services offers many products and services that provide scalable, reliable, and cost-effective infrastructure solutions. For the latest list of Amazon Web Services products, see <a href="https://github.com/aws-samples/partner-crm-integration-samples/blob/main/resources/aws_products.json">Amazon Web Services products</a>.</p> </li> <li> <p>Amazon Web Services Marketplace private offer: Allows Amazon Web Services Marketplace sellers to extend custom pricing and terms to individual Amazon Web Services customers. Sellers can negotiate custom prices, payment schedules, and end user license terms through private offers, enabling Amazon Web Services customers to acquire software solutions tailored to their specific needs. For more information, see <a href="https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html">Private offers in Amazon Web Services Marketplace</a>.</p> </li> </ul> <p>To obtain identifiers for these entities, use the following methods:</p> <ul> <li> <p>Solution: Use the <code>ListSolutions</code> operation.</p> </li> <li> <p>AWS Products: For the latest list of Amazon Web Services products, see <a href="https://github.com/aws-samples/partner-crm-integration-samples/blob/main/resources/aws_products.json">Amazon Web Services products</a>.</p> </li> <li> <p>Amazon Web Services Marketplace private offer: Use the <a href="https://docs.aws.amazon.com/marketplace/latest/APIReference/catalog-apis.html">Using the Amazon Web Services Marketplace Catalog API</a> to list entities. Specifically, use the <code>ListEntities</code> operation to retrieve a list of private offers. The request returns the details of available private offers. For more information, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListEntities.html">ListEntities</a>.</p> </li> </ul>
@@ -626,11 +626,11 @@ class Opportunity:
 
     def disassociate_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         opportunity_identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         related_entity_type: "capo_partnercentral_selling.types.related_entity_type.RelatedEntityType",
         related_entity_identifier: str,
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Allows you to remove an existing association between an <code>Opportunity</code> and related entities, such as a Partner Solution, Amazon Web Services product, or an Amazon Web Services Marketplace offer. This operation is the counterpart to <code>AssociateOpportunity</code>, and it provides flexibility to manage associations as business needs change.</p> <p>Use this operation to update the associations of an <code>Opportunity</code> due to changes in the related entities, or if an association was made in error. Ensuring accurate associations helps maintain clarity and accuracy to track and manage business opportunities. When you replace an entity, first attach the new entity and then disassociate the one to be removed, especially if it's the last remaining entity that's required.</p>
@@ -682,9 +682,9 @@ class Opportunity:
 
     def get_aws_opportunity_summary(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         related_opportunity_identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_aws_opportunity_summary_response.GetAwsOpportunitySummaryResponse":
         """<p>Retrieves a summary of an AWS Opportunity. This summary includes high-level details about the opportunity sourced from AWS, such as lifecycle information, customer details, and involvement type. It is useful for tracking updates on the AWS opportunity corresponding to an opportunity in the partner's account.</p>
@@ -744,10 +744,10 @@ class Opportunity:
 
     def submit_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         involvement_type: "capo_partnercentral_selling.types.sales_involvement_type.SalesInvolvementType",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         visibility: Optional[
             "capo_partnercentral_selling.types.visibility.Visibility"
@@ -803,8 +803,8 @@ class Opportunity:
 
     def search_opportunities(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -908,8 +908,8 @@ class AsyncOpportunity:
 
     async def create(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         primary_needs_from_aws: Optional[
             "capo_partnercentral_selling.types.primary_needs_from_aws.PrimaryNeedsFromAws"
@@ -1042,9 +1042,9 @@ class AsyncOpportunity:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_opportunity_response.GetOpportunityResponse":
         """<p>Fetches the <code>Opportunity</code> record from Partner Central by a given <code>Identifier</code>.</p> <p>Use the <code>ListOpportunities</code> action or the event notification (from Amazon EventBridge) to obtain this identifier.</p>
@@ -1105,10 +1105,10 @@ class AsyncOpportunity:
 
     async def update(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         last_modified_date: "capo_partnercentral_selling.types.date_time.DateTime",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         primary_needs_from_aws: Optional[
             "capo_partnercentral_selling.types.primary_needs_from_aws.PrimaryNeedsFromAws"
@@ -1222,8 +1222,8 @@ class AsyncOpportunity:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -1340,10 +1340,10 @@ class AsyncOpportunity:
 
     async def assign_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         assignee: "capo_partnercentral_selling.types.assignee_contact.AssigneeContact",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Enables you to reassign an existing <code>Opportunity</code> to another user within your Partner Central account. The specified user receives the opportunity, and it appears on their Partner Central dashboard, allowing them to take necessary actions or proceed with the opportunity.</p> <p>This is useful for distributing opportunities to the appropriate team members or departments within your organization, ensuring that each opportunity is handled by the right person. By default, the opportunity owner is the one who creates it. Currently, there's no API to enumerate the list of available users.</p>
@@ -1404,11 +1404,11 @@ class AsyncOpportunity:
 
     async def associate_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         opportunity_identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         related_entity_type: "capo_partnercentral_selling.types.related_entity_type.RelatedEntityType",
         related_entity_identifier: str,
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Enables you to create a formal association between an <code>Opportunity</code> and various related entities, enriching the context and details of the opportunity for better collaboration and decision making. You can associate an opportunity with the following entity types:</p> <ul> <li> <p>Partner Solution: A software product or consulting practice created and delivered by Partners. Partner Solutions help customers address business challenges using Amazon Web Services services.</p> </li> <li> <p>Amazon Web Services Products: Amazon Web Services offers many products and services that provide scalable, reliable, and cost-effective infrastructure solutions. For the latest list of Amazon Web Services products, see <a href="https://github.com/aws-samples/partner-crm-integration-samples/blob/main/resources/aws_products.json">Amazon Web Services products</a>.</p> </li> <li> <p>Amazon Web Services Marketplace private offer: Allows Amazon Web Services Marketplace sellers to extend custom pricing and terms to individual Amazon Web Services customers. Sellers can negotiate custom prices, payment schedules, and end user license terms through private offers, enabling Amazon Web Services customers to acquire software solutions tailored to their specific needs. For more information, see <a href="https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html">Private offers in Amazon Web Services Marketplace</a>.</p> </li> </ul> <p>To obtain identifiers for these entities, use the following methods:</p> <ul> <li> <p>Solution: Use the <code>ListSolutions</code> operation.</p> </li> <li> <p>AWS Products: For the latest list of Amazon Web Services products, see <a href="https://github.com/aws-samples/partner-crm-integration-samples/blob/main/resources/aws_products.json">Amazon Web Services products</a>.</p> </li> <li> <p>Amazon Web Services Marketplace private offer: Use the <a href="https://docs.aws.amazon.com/marketplace/latest/APIReference/catalog-apis.html">Using the Amazon Web Services Marketplace Catalog API</a> to list entities. Specifically, use the <code>ListEntities</code> operation to retrieve a list of private offers. The request returns the details of available private offers. For more information, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListEntities.html">ListEntities</a>.</p> </li> </ul>
@@ -1461,11 +1461,11 @@ class AsyncOpportunity:
 
     async def disassociate_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         opportunity_identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         related_entity_type: "capo_partnercentral_selling.types.related_entity_type.RelatedEntityType",
         related_entity_identifier: str,
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Allows you to remove an existing association between an <code>Opportunity</code> and related entities, such as a Partner Solution, Amazon Web Services product, or an Amazon Web Services Marketplace offer. This operation is the counterpart to <code>AssociateOpportunity</code>, and it provides flexibility to manage associations as business needs change.</p> <p>Use this operation to update the associations of an <code>Opportunity</code> due to changes in the related entities, or if an association was made in error. Ensuring accurate associations helps maintain clarity and accuracy to track and manage business opportunities. When you replace an entity, first attach the new entity and then disassociate the one to be removed, especially if it's the last remaining entity that's required.</p>
@@ -1518,9 +1518,9 @@ class AsyncOpportunity:
 
     async def get_aws_opportunity_summary(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         related_opportunity_identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_aws_opportunity_summary_response.GetAwsOpportunitySummaryResponse":
         """<p>Retrieves a summary of an AWS Opportunity. This summary includes high-level details about the opportunity sourced from AWS, such as lifecycle information, customer details, and involvement type. It is useful for tracking updates on the AWS opportunity corresponding to an opportunity in the partner's account.</p>
@@ -1581,10 +1581,10 @@ class AsyncOpportunity:
 
     async def submit_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         involvement_type: "capo_partnercentral_selling.types.sales_involvement_type.SalesInvolvementType",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         visibility: Optional[
             "capo_partnercentral_selling.types.visibility.Visibility"
@@ -1641,8 +1641,8 @@ class AsyncOpportunity:
 
     async def search_opportunities(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"

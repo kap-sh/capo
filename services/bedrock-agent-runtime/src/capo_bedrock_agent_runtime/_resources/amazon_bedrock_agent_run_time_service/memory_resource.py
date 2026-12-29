@@ -113,9 +113,9 @@ class MemoryResource:
         self,
         agent_id: "capo_bedrock_agent_runtime.types.agent_id.AgentId",
         agent_alias_id: "capo_bedrock_agent_runtime.types.agent_alias_id.AgentAliasId",
+        *,
         memory_type: "capo_bedrock_agent_runtime.types.memory_type.MemoryType",
         memory_id: "capo_bedrock_agent_runtime.types.memory_id.MemoryId",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         next_token: Optional[
             "capo_bedrock_agent_runtime.types.next_token.NextToken"
@@ -261,9 +261,9 @@ class AsyncMemoryResource:
         self,
         agent_id: "capo_bedrock_agent_runtime.types.agent_id.AgentId",
         agent_alias_id: "capo_bedrock_agent_runtime.types.agent_alias_id.AgentAliasId",
+        *,
         memory_type: "capo_bedrock_agent_runtime.types.memory_type.MemoryType",
         memory_id: "capo_bedrock_agent_runtime.types.memory_id.MemoryId",
-        *,
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
         next_token: Optional[
             "capo_bedrock_agent_runtime.types.next_token.NextToken"

@@ -211,8 +211,8 @@ class AsyncMWAAClient:
 
     async def create_cli_token(
         self,
-        name: "capo_mwaa.types.environment_name.EnvironmentName",
         *,
+        name: "capo_mwaa.types.environment_name.EnvironmentName",
         config_overrides: Optional[AsyncMWAAClientConfig] = None,
     ) -> "capo_mwaa.types.create_cli_token_response.CreateCliTokenResponse":
         """<p>Creates a CLI token for the Airflow CLI. To learn more, see <a href="https://docs.aws.amazon.com/mwaa/latest/userguide/call-mwaa-apis-cli.html">Creating an Apache Airflow CLI token</a>.</p>
@@ -265,12 +265,12 @@ class AsyncMWAAClient:
 
     async def create_environment(
         self,
+        *,
         name: "capo_mwaa.types.environment_name.EnvironmentName",
         execution_role_arn: "capo_mwaa.types.iam_role_arn.IamRoleArn",
         source_bucket_arn: "capo_mwaa.types.s3_bucket_arn.S3BucketArn",
         dag_s3_path: "capo_mwaa.types.relative_path.RelativePath",
         network_configuration: "capo_mwaa.types.network_configuration.NetworkConfiguration",
-        *,
         config_overrides: Optional[AsyncMWAAClientConfig] = None,
         plugins_s3_path: Optional["capo_mwaa.types.relative_path.RelativePath"] = None,
         plugins_s3_object_version: Optional[
@@ -449,8 +449,8 @@ class AsyncMWAAClient:
 
     async def create_web_login_token(
         self,
-        name: "capo_mwaa.types.environment_name.EnvironmentName",
         *,
+        name: "capo_mwaa.types.environment_name.EnvironmentName",
         config_overrides: Optional[AsyncMWAAClientConfig] = None,
     ) -> "capo_mwaa.types.create_web_login_token_response.CreateWebLoginTokenResponse":
         """<p>Creates a web login token for the Airflow Web UI. To learn more, see <a href="https://docs.aws.amazon.com/mwaa/latest/userguide/call-mwaa-apis-web.html">Creating an Apache Airflow web login token</a>.</p>
@@ -508,8 +508,8 @@ class AsyncMWAAClient:
 
     async def delete_environment(
         self,
-        name: "capo_mwaa.types.environment_name.EnvironmentName",
         *,
+        name: "capo_mwaa.types.environment_name.EnvironmentName",
         config_overrides: Optional[AsyncMWAAClientConfig] = None,
     ) -> "capo_mwaa.types.delete_environment_output.DeleteEnvironmentOutput":
         """<p>Deletes an Amazon Managed Workflows for Apache Airflow (Amazon MWAA) environment.</p>
@@ -557,8 +557,8 @@ class AsyncMWAAClient:
 
     async def get_environment(
         self,
-        name: "capo_mwaa.types.environment_name.EnvironmentName",
         *,
+        name: "capo_mwaa.types.environment_name.EnvironmentName",
         config_overrides: Optional[AsyncMWAAClientConfig] = None,
     ) -> "capo_mwaa.types.get_environment_output.GetEnvironmentOutput":
         """<p>Describes an Amazon Managed Workflows for Apache Airflow (MWAA) environment.</p>
@@ -613,10 +613,10 @@ class AsyncMWAAClient:
 
     async def invoke_rest_api(
         self,
+        *,
         name: "capo_mwaa.types.environment_name.EnvironmentName",
         path: "capo_mwaa.types.rest_api_path.RestApiPath",
         method: "capo_mwaa.types.rest_api_method.RestApiMethod",
-        *,
         config_overrides: Optional[AsyncMWAAClientConfig] = None,
         query_parameters: Optional[object] = None,
         body: Optional[
@@ -777,8 +777,8 @@ class AsyncMWAAClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_mwaa.types.environment_arn.EnvironmentArn",
         *,
+        resource_arn: "capo_mwaa.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncMWAAClientConfig] = None,
     ) -> "capo_mwaa.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists the key-value tag pairs associated to the Amazon Managed Workflows for Apache Airflow (MWAA) environment. For example, <code>"Environment": "Staging"</code>. </p>
@@ -825,9 +825,9 @@ class AsyncMWAAClient:
 
     async def publish_metrics(
         self,
+        *,
         environment_name: "capo_mwaa.types.environment_name.EnvironmentName",
         metric_data: "capo_mwaa.types.metric_data.MetricData",
-        *,
         config_overrides: Optional[AsyncMWAAClientConfig] = None,
     ) -> "capo_mwaa.types.publish_metrics_output.PublishMetricsOutput":
         """<p> <b>Internal only</b>. Publishes environment health metrics to Amazon CloudWatch.</p>
@@ -875,9 +875,9 @@ class AsyncMWAAClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_mwaa.types.environment_arn.EnvironmentArn",
         tags: "capo_mwaa.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncMWAAClientConfig] = None,
     ) -> "capo_mwaa.types.tag_resource_output.TagResourceOutput":
         """<p>Associates key-value tag pairs to your Amazon Managed Workflows for Apache Airflow (MWAA) environment. </p>
@@ -926,9 +926,9 @@ class AsyncMWAAClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_mwaa.types.environment_arn.EnvironmentArn",
         tag_keys: "capo_mwaa.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncMWAAClientConfig] = None,
     ) -> "capo_mwaa.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes key-value tag pairs associated to your Amazon Managed Workflows for Apache Airflow (MWAA) environment. For example, <code>"Environment": "Staging"</code>.</p>
@@ -977,8 +977,8 @@ class AsyncMWAAClient:
 
     async def update_environment(
         self,
-        name: "capo_mwaa.types.environment_name.EnvironmentName",
         *,
+        name: "capo_mwaa.types.environment_name.EnvironmentName",
         config_overrides: Optional[AsyncMWAAClientConfig] = None,
         execution_role_arn: Optional["capo_mwaa.types.iam_role_arn.IamRoleArn"] = None,
         airflow_configuration_options: Optional[

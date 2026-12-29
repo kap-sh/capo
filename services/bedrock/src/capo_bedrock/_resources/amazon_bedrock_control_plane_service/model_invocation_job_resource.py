@@ -56,11 +56,11 @@ class ModelInvocationJobResource:
     def create_model_invocation_job(
         self,
         job_name: "capo_bedrock.types.model_invocation_job_name.ModelInvocationJobName",
+        *,
         role_arn: "capo_bedrock.types.role_arn.RoleArn",
         model_id: "capo_bedrock.types.model_id.ModelId",
         input_data_config: "capo_bedrock.types.model_invocation_job_input_data_config.ModelInvocationJobInputDataConfig",
         output_data_config: "capo_bedrock.types.model_invocation_job_output_data_config.ModelInvocationJobOutputDataConfig",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.model_invocation_idempotency_token.ModelInvocationIdempotencyToken"
@@ -356,11 +356,11 @@ class AsyncModelInvocationJobResource:
     async def create_model_invocation_job(
         self,
         job_name: "capo_bedrock.types.model_invocation_job_name.ModelInvocationJobName",
+        *,
         role_arn: "capo_bedrock.types.role_arn.RoleArn",
         model_id: "capo_bedrock.types.model_id.ModelId",
         input_data_config: "capo_bedrock.types.model_invocation_job_input_data_config.ModelInvocationJobInputDataConfig",
         output_data_config: "capo_bedrock.types.model_invocation_job_output_data_config.ModelInvocationJobOutputDataConfig",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.model_invocation_idempotency_token.ModelInvocationIdempotencyToken"

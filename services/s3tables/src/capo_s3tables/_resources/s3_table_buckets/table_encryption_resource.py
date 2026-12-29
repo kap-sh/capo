@@ -33,10 +33,10 @@ class TableEncryptionResource:
 
     def get_table_encryption(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
-        *,
         config_overrides: Optional[S3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_encryption_response.GetTableEncryptionResponse":
         """<p>Gets the encryption configuration for a table.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableEncryption</code> permission to use this operation.</p> </dd> </dl>
@@ -94,10 +94,10 @@ class AsyncTableEncryptionResource:
 
     async def get_table_encryption(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         namespace: "capo_s3tables.types.namespace_name.NamespaceName",
         name: "capo_s3tables.types.table_name.TableName",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_encryption_response.GetTableEncryptionResponse":
         """<p>Gets the encryption configuration for a table.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableEncryption</code> permission to use this operation.</p> </dd> </dl>

@@ -313,8 +313,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def delete_admin_account(
         self,
-        account_id: "capo_network_security_manager.types.account_id.AccountId",
         *,
+        account_id: "capo_network_security_manager.types.account_id.AccountId",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Removes the specified AWS Network Security Manager administrator account.</p>
@@ -366,10 +366,10 @@ class AsyncNetworkSecurityManagerClient:
 
     async def generate_rule_configuration(
         self,
+        *,
         prompt: "capo_network_security_manager.types.sensitive_string.SensitiveString",
         rule_firewall_type: "capo_network_security_manager.types.rule_firewall_type.RuleFirewallType",
         rule_type: "capo_network_security_manager.types.rule_type.RuleType",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         waf_config_data_type: Optional[
             "capo_network_security_manager.types.waf_config_data_type.WAFConfigDataType"
@@ -454,8 +454,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def get_admin_account(
         self,
-        account_id: "capo_network_security_manager.types.account_id.AccountId",
         *,
+        account_id: "capo_network_security_manager.types.account_id.AccountId",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_admin_account_response.GetAdminAccountResponse":
         """<p>Retrieves the details of the specified AWS Network Security Manager administrator account.</p>
@@ -719,8 +719,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def list_entity_coverages(
         self,
-        entity_arn: "capo_network_security_manager.types.arn.Arn",
         *,
+        entity_arn: "capo_network_security_manager.types.arn.Arn",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         resource_owner_account_id: Optional[
             "capo_network_security_manager.types.account_id.AccountId"
@@ -786,8 +786,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def iter_list_entity_coverages(
         self,
-        entity_arn: "capo_network_security_manager.types.arn.Arn",
         *,
+        entity_arn: "capo_network_security_manager.types.arn.Arn",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         resource_owner_account_id: Optional[
             "capo_network_security_manager.types.account_id.AccountId"
@@ -802,8 +802,8 @@ class AsyncNetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = await self.list_entity_coverages(
-                entity_arn=entity_arn,
                 config_overrides=config_overrides,
+                entity_arn=entity_arn,
                 resource_owner_account_id=resource_owner_account_id,
                 max_results=max_results,
                 next_token=_token,
@@ -818,8 +818,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def list_protected_resource_coverages(
         self,
-        resource_arn: "capo_network_security_manager.types.arn.Arn",
         *,
+        resource_arn: "capo_network_security_manager.types.arn.Arn",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         entity_type: Optional[
             "capo_network_security_manager.types.service_resource_type.ServiceResourceType"
@@ -885,8 +885,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def iter_list_protected_resource_coverages(
         self,
-        resource_arn: "capo_network_security_manager.types.arn.Arn",
         *,
+        resource_arn: "capo_network_security_manager.types.arn.Arn",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         entity_type: Optional[
             "capo_network_security_manager.types.service_resource_type.ServiceResourceType"
@@ -901,8 +901,8 @@ class AsyncNetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = await self.list_protected_resource_coverages(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 entity_type=entity_type,
                 max_results=max_results,
                 next_token=_token,
@@ -917,8 +917,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def list_resource_associations(
         self,
-        resource_identifier: "capo_network_security_manager.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_network_security_manager.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -984,8 +984,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def iter_list_resource_associations(
         self,
-        resource_identifier: "capo_network_security_manager.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_network_security_manager.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -997,8 +997,8 @@ class AsyncNetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = await self.list_resource_associations(
-                resource_identifier=resource_identifier,
                 config_overrides=config_overrides,
+                resource_identifier=resource_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1012,8 +1012,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_network_security_manager.types.arn.Arn",
         *,
+        resource_arn: "capo_network_security_manager.types.arn.Arn",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists the tags associated with the specified resource.</p>
@@ -1068,9 +1068,9 @@ class AsyncNetworkSecurityManagerClient:
 
     async def put_admin_account(
         self,
+        *,
         account_id: "capo_network_security_manager.types.account_id.AccountId",
         priority: "capo_network_security_manager.types.admin_priority.AdminPriority",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         admin_scope: Optional[
             "capo_network_security_manager.types.admin_scope_input.AdminScopeInput"
@@ -1145,9 +1145,9 @@ class AsyncNetworkSecurityManagerClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_network_security_manager.types.arn.Arn",
         tags: "capo_network_security_manager.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.tag_resource_output.TagResourceOutput":
         """<p>Adds or overwrites the specified tags on the given resource.</p>
@@ -1205,9 +1205,9 @@ class AsyncNetworkSecurityManagerClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_network_security_manager.types.arn.Arn",
         tag_keys: "capo_network_security_manager.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> (
         "capo_network_security_manager.types.untag_resource_output.UntagResourceOutput"
@@ -1267,11 +1267,11 @@ class AsyncNetworkSecurityManagerClient:
 
     async def create_deployment(
         self,
+        *,
         deployment_name: "capo_network_security_manager.types.deployment_name.DeploymentName",
         deployment_configuration: "capo_network_security_manager.types.deployment_configuration.DeploymentConfiguration",
         associated_policy_list: "capo_network_security_manager.types.policy_reference_list.PolicyReferenceList",
         associated_scope_list: "capo_network_security_manager.types.scope_reference_list.ScopeReferenceList",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -1358,8 +1358,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def get_deployment(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> (
         "capo_network_security_manager.types.get_deployment_output.GetDeploymentOutput"
@@ -1416,10 +1416,10 @@ class AsyncNetworkSecurityManagerClient:
 
     async def update_deployment(
         self,
+        *,
         deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         deployment_description: Optional[
             "capo_network_security_manager.types.description.Description"
@@ -1511,8 +1511,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def delete_deployment(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified deployment.</p>
@@ -1664,8 +1664,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def create_deployment_snapshot(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -1734,8 +1734,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def list_deployment_snapshots(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -1802,8 +1802,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def iter_list_deployment_snapshots(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -1815,8 +1815,8 @@ class AsyncNetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = await self.list_deployment_snapshots(
-                deployment_identifier=deployment_identifier,
                 config_overrides=config_overrides,
+                deployment_identifier=deployment_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1830,8 +1830,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def list_resource_synchronization_statuses(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         synchronization_status: Optional[
             "capo_network_security_manager.types.synchronization_status.SynchronizationStatus"
@@ -1904,8 +1904,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def iter_list_resource_synchronization_statuses(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         synchronization_status: Optional[
             "capo_network_security_manager.types.synchronization_status.SynchronizationStatus"
@@ -1920,8 +1920,8 @@ class AsyncNetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = await self.list_resource_synchronization_statuses(
-                deployment_identifier=deployment_identifier,
                 config_overrides=config_overrides,
+                deployment_identifier=deployment_identifier,
                 synchronization_status=synchronization_status,
                 max_results=max_results,
                 next_token=_token,
@@ -1936,11 +1936,11 @@ class AsyncNetworkSecurityManagerClient:
 
     async def create_policy(
         self,
+        *,
         policy_name: "capo_network_security_manager.types.policy_name.PolicyName",
         priority: "capo_network_security_manager.types.priority.Priority",
         firewall_type: "capo_network_security_manager.types.policy_firewall_type.PolicyFirewallType",
         policy_configuration: "capo_network_security_manager.types.policy_configuration.PolicyConfiguration",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -2035,8 +2035,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def get_policy(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_policy_output.GetPolicyOutput":
         """<p>Retrieves the details of the specified policy.</p>
@@ -2091,10 +2091,10 @@ class AsyncNetworkSecurityManagerClient:
 
     async def update_policy(
         self,
+        *,
         policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         policy_description: Optional[
             "capo_network_security_manager.types.description.Description"
@@ -2188,8 +2188,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def delete_policy(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified policy.</p>
@@ -2341,8 +2341,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def create_policy_snapshot(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -2411,8 +2411,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def list_policy_snapshots(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -2479,8 +2479,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def iter_list_policy_snapshots(
         self,
-        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         *,
+        policy_identifier: "capo_network_security_manager.types.policy_identifier.PolicyIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -2492,8 +2492,8 @@ class AsyncNetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = await self.list_policy_snapshots(
-                policy_identifier=policy_identifier,
                 config_overrides=config_overrides,
+                policy_identifier=policy_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2507,11 +2507,11 @@ class AsyncNetworkSecurityManagerClient:
 
     async def create_rule(
         self,
+        *,
         rule_name: "capo_network_security_manager.types.rule_name.RuleName",
         firewall_type: "capo_network_security_manager.types.rule_firewall_type.RuleFirewallType",
         rule_type: "capo_network_security_manager.types.rule_type.RuleType",
         configuration: "capo_network_security_manager.types.json_document.JsonDocument",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -2598,8 +2598,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def get_rule(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_rule_output.GetRuleOutput":
         """<p>Retrieves the details of the specified rule.</p>
@@ -2658,10 +2658,10 @@ class AsyncNetworkSecurityManagerClient:
 
     async def update_rule(
         self,
+        *,
         rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         rule_type: Optional[
             "capo_network_security_manager.types.rule_type.RuleType"
@@ -2747,8 +2747,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def delete_rule(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified rule.</p>
@@ -2900,8 +2900,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def create_rule_snapshot(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -2970,8 +2970,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def list_rule_snapshots(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -3038,8 +3038,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def iter_list_rule_snapshots(
         self,
-        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_network_security_manager.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -3051,8 +3051,8 @@ class AsyncNetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = await self.list_rule_snapshots(
-                rule_identifier=rule_identifier,
                 config_overrides=config_overrides,
+                rule_identifier=rule_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3066,9 +3066,9 @@ class AsyncNetworkSecurityManagerClient:
 
     async def create_scope(
         self,
+        *,
         scope_name: "capo_network_security_manager.types.scope_name.ScopeName",
         scope_configuration: "capo_network_security_manager.types.scope_configuration.ScopeConfiguration",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -3157,8 +3157,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def get_scope(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_scope_output.GetScopeOutput":
         """<p>Retrieves the details of the specified scope.</p>
@@ -3213,10 +3213,10 @@ class AsyncNetworkSecurityManagerClient:
 
     async def update_scope(
         self,
+        *,
         scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         scope_description: Optional[
             "capo_network_security_manager.types.description.Description"
@@ -3296,8 +3296,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def delete_scope(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified scope.</p>
@@ -3451,8 +3451,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def create_scope_snapshot(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -3521,8 +3521,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def list_scope_snapshots(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -3589,8 +3589,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def iter_list_scope_snapshots(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -3604,8 +3604,8 @@ class AsyncNetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = await self.list_scope_snapshots(
-                scope_identifier=scope_identifier,
                 config_overrides=config_overrides,
+                scope_identifier=scope_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3619,10 +3619,10 @@ class AsyncNetworkSecurityManagerClient:
 
     async def create_template(
         self,
+        *,
         template_name: "capo_network_security_manager.types.template_name.TemplateName",
         associated_rule_list: "capo_network_security_manager.types.rule_reference_list.RuleReferenceList",
         firewall_type: "capo_network_security_manager.types.template_firewall_type.TemplateFirewallType",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -3707,8 +3707,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def get_template(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_template_output.GetTemplateOutput":
         """<p>Retrieves the details of the specified template.</p>
@@ -3763,10 +3763,10 @@ class AsyncNetworkSecurityManagerClient:
 
     async def update_template(
         self,
+        *,
         template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         template_description: Optional[
             "capo_network_security_manager.types.description.Description"
@@ -3846,8 +3846,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def delete_template(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified template.</p>
@@ -4011,8 +4011,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def create_template_snapshot(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -4081,8 +4081,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def list_template_snapshots(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -4149,8 +4149,8 @@ class AsyncNetworkSecurityManagerClient:
 
     async def iter_list_template_snapshots(
         self,
-        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         *,
+        template_identifier: "capo_network_security_manager.types.template_identifier.TemplateIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -4162,8 +4162,8 @@ class AsyncNetworkSecurityManagerClient:
         _token = next_token
         while True:
             _response = await self.list_template_snapshots(
-                template_identifier=template_identifier,
                 config_overrides=config_overrides,
+                template_identifier=template_identifier,
                 max_results=max_results,
                 next_token=_token,
             )

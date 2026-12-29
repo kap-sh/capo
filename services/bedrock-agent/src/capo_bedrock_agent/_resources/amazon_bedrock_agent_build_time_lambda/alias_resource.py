@@ -299,8 +299,8 @@ class AliasResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_alias_id: "capo_bedrock_agent.types.agent_alias_id.AgentAliasId",
-        agent_alias_name: "capo_bedrock_agent.types.name.Name",
         *,
+        agent_alias_name: "capo_bedrock_agent.types.name.Name",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -629,8 +629,8 @@ class AsyncAliasResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_alias_id: "capo_bedrock_agent.types.agent_alias_id.AgentAliasId",
-        agent_alias_name: "capo_bedrock_agent.types.name.Name",
         *,
+        agent_alias_name: "capo_bedrock_agent.types.name.Name",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"

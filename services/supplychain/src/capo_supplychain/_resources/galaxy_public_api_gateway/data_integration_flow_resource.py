@@ -50,12 +50,12 @@ class DataIntegrationFlowResource:
 
     def put(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
         sources: "capo_supplychain.types.data_integration_flow_source_list.DataIntegrationFlowSourceList",
         transformation: "capo_supplychain.types.data_integration_flow_transformation.DataIntegrationFlowTransformation",
         target: "capo_supplychain.types.data_integration_flow_target.DataIntegrationFlowTarget",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         tags: Optional["capo_supplychain.types.tag_map.TagMap"] = None,
     ) -> "capo_supplychain.types.create_data_integration_flow_response.CreateDataIntegrationFlowResponse":
@@ -135,9 +135,9 @@ class DataIntegrationFlowResource:
 
     def read(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_data_integration_flow_response.GetDataIntegrationFlowResponse":
         """<p>Enables you to programmatically view a specific data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.</p>
@@ -204,9 +204,9 @@ class DataIntegrationFlowResource:
 
     def update(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         sources: Optional[
             "capo_supplychain.types.data_integration_flow_source_list.DataIntegrationFlowSourceList"
@@ -307,9 +307,9 @@ class DataIntegrationFlowResource:
 
     def delete(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.delete_data_integration_flow_response.DeleteDataIntegrationFlowResponse":
         """<p>Enable you to programmatically delete an existing data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.</p>
@@ -366,8 +366,8 @@ class DataIntegrationFlowResource:
 
     def list(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
         next_token: Optional[
             "capo_supplychain.types.data_integration_flow_next_token.DataIntegrationFlowNextToken"
@@ -449,12 +449,12 @@ class AsyncDataIntegrationFlowResource:
 
     async def put(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
         sources: "capo_supplychain.types.data_integration_flow_source_list.DataIntegrationFlowSourceList",
         transformation: "capo_supplychain.types.data_integration_flow_transformation.DataIntegrationFlowTransformation",
         target: "capo_supplychain.types.data_integration_flow_target.DataIntegrationFlowTarget",
-        *,
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
         tags: Optional["capo_supplychain.types.tag_map.TagMap"] = None,
     ) -> "capo_supplychain.types.create_data_integration_flow_response.CreateDataIntegrationFlowResponse":
@@ -535,9 +535,9 @@ class AsyncDataIntegrationFlowResource:
 
     async def read(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
-        *,
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_data_integration_flow_response.GetDataIntegrationFlowResponse":
         """<p>Enables you to programmatically view a specific data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.</p>
@@ -605,9 +605,9 @@ class AsyncDataIntegrationFlowResource:
 
     async def update(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
-        *,
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
         sources: Optional[
             "capo_supplychain.types.data_integration_flow_source_list.DataIntegrationFlowSourceList"
@@ -709,9 +709,9 @@ class AsyncDataIntegrationFlowResource:
 
     async def delete(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
-        *,
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.delete_data_integration_flow_response.DeleteDataIntegrationFlowResponse":
         """<p>Enable you to programmatically delete an existing data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.</p>
@@ -769,8 +769,8 @@ class AsyncDataIntegrationFlowResource:
 
     async def list(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
         next_token: Optional[
             "capo_supplychain.types.data_integration_flow_next_token.DataIntegrationFlowNextToken"

@@ -77,10 +77,10 @@ class Experiment:
 
     def create(
         self,
+        *,
         target: "capo_cloudwatchomni.types.experiment_target.ExperimentTarget",
         experiment_type: "capo_cloudwatchomni.types.experiment_type.ExperimentType",
         experiment_config: "capo_cloudwatchomni.types.experiment_config.ExperimentConfig",
-        *,
         config_overrides: Optional[CloudWatchOmniClientConfig] = None,
         client_token: Optional[
             "capo_cloudwatchomni.types.client_token.ClientToken"
@@ -185,8 +185,8 @@ class Experiment:
 
     def read(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[CloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_experiment_output.GetExperimentOutput":
         """Retrieves the details of an experiment by ID. The response includes the experiment's target, type, configuration, run count, latest run, and baseline run. To read the experiment's tags, call ListTagsForResource with its ARN. Use ListExperiments to enumerate experiments.
@@ -250,8 +250,8 @@ class Experiment:
 
     def update(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[CloudWatchOmniClientConfig] = None,
         name: Optional[
             "capo_cloudwatchomni.types.experiment_name.ExperimentName"
@@ -353,8 +353,8 @@ class Experiment:
 
     def delete(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[CloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_experiment_output.DeleteExperimentOutput":
         """Deletes an experiment and its runs. The runs' stored results and cases are also deleted; records in the caller's log group are kept. Fails with a ConflictException while a run is RUNNING or STOPPING; stop the runs first. Deleting an experiment that does not exist or was already deleted succeeds. A large experiment can take more than one call: while the delete is still in progress, the call fails with a ConflictException (DELETE_IN_PROGRESS), and repeating the call continues it.
@@ -494,9 +494,9 @@ class Experiment:
 
     def complete_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
-        *,
         config_overrides: Optional[CloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.complete_experiment_run_output.CompleteExperimentRunOutput":
         """Completes a run that is reported from the caller's code. Call this after reporting the run's cases with PutExperimentRunResults. The run's status becomes COMPLETED, and the service computes its summary and, when it has a rule, its verdict. Cases that were never reported count as not run. The run record is written to the run's log stream in the experiment's results log group. After the run ends, PutExperimentRunResults calls for it fail with a ConflictException (RUN_TERMINAL).
@@ -563,9 +563,9 @@ class Experiment:
 
     def delete_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
-        *,
         config_overrides: Optional[CloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_experiment_run_output.DeleteExperimentRunOutput":
         """Deletes a run that has ended. Also deletes the run's stored results and cases, and the live control run of a target run. Records in the experiment's results log group, in the log stream {experimentId}/{runId}, are kept, so a deleted run's ID cannot be reused: PutExperimentRunResults fails with a ConflictException (RUN_ID_DELETED). Deleting a run that does not exist or was already deleted succeeds, but the experiment must exist. Fails with a ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING; stop or complete it first. Also fails with RUN_REFERENCED for a live control run while its target run exists, and for the control of a RUNNING or STOPPING run. A run with many cases can need more than one call: DELETE_IN_PROGRESS means the delete is still in progress, and repeating the call continues it.
@@ -622,9 +622,9 @@ class Experiment:
 
     def get_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
-        *,
         config_overrides: Optional[CloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_experiment_run_output.GetExperimentRunOutput":
         """Retrieves the details of a run. The response includes the run's status, progress, case summary, evaluator metrics and, when it has a rule, its verdict and the checks behind it. For a hosted run, it also includes the batch evaluation's progress.
@@ -690,8 +690,8 @@ class Experiment:
 
     def list_experiment_runs(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[CloudWatchOmniClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
@@ -767,10 +767,10 @@ class Experiment:
 
     def put_experiment_run_results(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
         results: "capo_cloudwatchomni.types.experiment_case_result_list.ExperimentCaseResultList",
-        *,
         config_overrides: Optional[CloudWatchOmniClientConfig] = None,
         client_token: Optional[
             "capo_cloudwatchomni.types.client_token.ClientToken"
@@ -853,11 +853,11 @@ class Experiment:
 
     def start_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         evaluators: "capo_cloudwatchomni.types.experiment_evaluator_list.ExperimentEvaluatorList",
         target: "capo_cloudwatchomni.types.target_config.TargetConfig",
         dataset: "capo_cloudwatchomni.types.experiment_run_dataset.ExperimentRunDataset",
-        *,
         config_overrides: Optional[CloudWatchOmniClientConfig] = None,
         client_token: Optional[
             "capo_cloudwatchomni.types.client_token.ClientToken"
@@ -979,9 +979,9 @@ class Experiment:
 
     def stop_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
-        *,
         config_overrides: Optional[CloudWatchOmniClientConfig] = None,
         detail: Optional["capo_cloudwatchomni.types.detail_text.DetailText"] = None,
     ) -> "capo_cloudwatchomni.types.stop_experiment_run_output.StopExperimentRunOutput":
@@ -1072,10 +1072,10 @@ class AsyncExperiment:
 
     async def create(
         self,
+        *,
         target: "capo_cloudwatchomni.types.experiment_target.ExperimentTarget",
         experiment_type: "capo_cloudwatchomni.types.experiment_type.ExperimentType",
         experiment_config: "capo_cloudwatchomni.types.experiment_config.ExperimentConfig",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         client_token: Optional[
             "capo_cloudwatchomni.types.client_token.ClientToken"
@@ -1181,8 +1181,8 @@ class AsyncExperiment:
 
     async def read(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_experiment_output.GetExperimentOutput":
         """Retrieves the details of an experiment by ID. The response includes the experiment's target, type, configuration, run count, latest run, and baseline run. To read the experiment's tags, call ListTagsForResource with its ARN. Use ListExperiments to enumerate experiments.
@@ -1247,8 +1247,8 @@ class AsyncExperiment:
 
     async def update(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         name: Optional[
             "capo_cloudwatchomni.types.experiment_name.ExperimentName"
@@ -1351,8 +1351,8 @@ class AsyncExperiment:
 
     async def delete(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_experiment_output.DeleteExperimentOutput":
         """Deletes an experiment and its runs. The runs' stored results and cases are also deleted; records in the caller's log group are kept. Fails with a ConflictException while a run is RUNNING or STOPPING; stop the runs first. Deleting an experiment that does not exist or was already deleted succeeds. A large experiment can take more than one call: while the delete is still in progress, the call fails with a ConflictException (DELETE_IN_PROGRESS), and repeating the call continues it.
@@ -1494,9 +1494,9 @@ class AsyncExperiment:
 
     async def complete_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.complete_experiment_run_output.CompleteExperimentRunOutput":
         """Completes a run that is reported from the caller's code. Call this after reporting the run's cases with PutExperimentRunResults. The run's status becomes COMPLETED, and the service computes its summary and, when it has a rule, its verdict. Cases that were never reported count as not run. The run record is written to the run's log stream in the experiment's results log group. After the run ends, PutExperimentRunResults calls for it fail with a ConflictException (RUN_TERMINAL).
@@ -1564,9 +1564,9 @@ class AsyncExperiment:
 
     async def delete_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_experiment_run_output.DeleteExperimentRunOutput":
         """Deletes a run that has ended. Also deletes the run's stored results and cases, and the live control run of a target run. Records in the experiment's results log group, in the log stream {experimentId}/{runId}, are kept, so a deleted run's ID cannot be reused: PutExperimentRunResults fails with a ConflictException (RUN_ID_DELETED). Deleting a run that does not exist or was already deleted succeeds, but the experiment must exist. Fails with a ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING; stop or complete it first. Also fails with RUN_REFERENCED for a live control run while its target run exists, and for the control of a RUNNING or STOPPING run. A run with many cases can need more than one call: DELETE_IN_PROGRESS means the delete is still in progress, and repeating the call continues it.
@@ -1624,9 +1624,9 @@ class AsyncExperiment:
 
     async def get_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_experiment_run_output.GetExperimentRunOutput":
         """Retrieves the details of a run. The response includes the run's status, progress, case summary, evaluator metrics and, when it has a rule, its verdict and the checks behind it. For a hosted run, it also includes the batch evaluation's progress.
@@ -1693,8 +1693,8 @@ class AsyncExperiment:
 
     async def list_experiment_runs(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
@@ -1771,10 +1771,10 @@ class AsyncExperiment:
 
     async def put_experiment_run_results(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
         results: "capo_cloudwatchomni.types.experiment_case_result_list.ExperimentCaseResultList",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         client_token: Optional[
             "capo_cloudwatchomni.types.client_token.ClientToken"
@@ -1858,11 +1858,11 @@ class AsyncExperiment:
 
     async def start_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         evaluators: "capo_cloudwatchomni.types.experiment_evaluator_list.ExperimentEvaluatorList",
         target: "capo_cloudwatchomni.types.target_config.TargetConfig",
         dataset: "capo_cloudwatchomni.types.experiment_run_dataset.ExperimentRunDataset",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         client_token: Optional[
             "capo_cloudwatchomni.types.client_token.ClientToken"
@@ -1985,9 +1985,9 @@ class AsyncExperiment:
 
     async def stop_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         detail: Optional["capo_cloudwatchomni.types.detail_text.DetailText"] = None,
     ) -> "capo_cloudwatchomni.types.stop_experiment_run_output.StopExperimentRunOutput":

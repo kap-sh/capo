@@ -49,10 +49,10 @@ class ThemeResource:
 
     def create(
         self,
+        *,
         app_id: str,
         environment_name: str,
         theme_to_create: "capo_amplifyuibuilder.types.create_theme_data.CreateThemeData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.create_theme_response.CreateThemeResponse":
@@ -108,10 +108,10 @@ class ThemeResource:
 
     def read(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_theme_response.GetThemeResponse":
         """<p>Returns an existing theme for an Amplify app.</p>
@@ -161,11 +161,11 @@ class ThemeResource:
 
     def update(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
         updated_theme: "capo_amplifyuibuilder.types.update_theme_data.UpdateThemeData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.update_theme_response.UpdateThemeResponse":
@@ -222,10 +222,10 @@ class ThemeResource:
 
     def delete(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> None:
         """<p>Deletes a theme from an Amplify app.</p>
@@ -273,9 +273,9 @@ class ThemeResource:
 
     def list(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -332,9 +332,9 @@ class ThemeResource:
 
     def export_themes(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.export_themes_response.ExportThemesResponse":
@@ -390,10 +390,10 @@ class AsyncThemeResource:
 
     async def create(
         self,
+        *,
         app_id: str,
         environment_name: str,
         theme_to_create: "capo_amplifyuibuilder.types.create_theme_data.CreateThemeData",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.create_theme_response.CreateThemeResponse":
@@ -450,10 +450,10 @@ class AsyncThemeResource:
 
     async def read(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_theme_response.GetThemeResponse":
         """<p>Returns an existing theme for an Amplify app.</p>
@@ -504,11 +504,11 @@ class AsyncThemeResource:
 
     async def update(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
         updated_theme: "capo_amplifyuibuilder.types.update_theme_data.UpdateThemeData",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.update_theme_response.UpdateThemeResponse":
@@ -566,10 +566,10 @@ class AsyncThemeResource:
 
     async def delete(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
     ) -> None:
         """<p>Deletes a theme from an Amplify app.</p>
@@ -618,9 +618,9 @@ class AsyncThemeResource:
 
     async def list(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -678,9 +678,9 @@ class AsyncThemeResource:
 
     async def export_themes(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.export_themes_response.ExportThemesResponse":

@@ -48,10 +48,10 @@ class Scraper:
 
     def create(
         self,
+        *,
         scrape_configuration: "capo_amp.types.scrape_configuration.ScrapeConfiguration",
         source: "capo_amp.types.source.Source",
         destination: "capo_amp.types.destination.Destination",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         alias: Optional["capo_amp.types.scraper_alias.ScraperAlias"] = None,
         role_configuration: Optional[
@@ -138,8 +138,8 @@ class Scraper:
 
     def read(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.describe_scraper_response.DescribeScraperResponse":
         """<p>The <code>DescribeScraper</code> operation displays information about an existing scraper.</p>
@@ -192,8 +192,8 @@ class Scraper:
 
     def update(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         config_overrides: Optional[ampClientConfig] = None,
         alias: Optional["capo_amp.types.scraper_alias.ScraperAlias"] = None,
         scrape_configuration: Optional[
@@ -279,8 +279,8 @@ class Scraper:
 
     def delete(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -410,10 +410,10 @@ class AsyncScraper:
 
     async def create(
         self,
+        *,
         scrape_configuration: "capo_amp.types.scrape_configuration.ScrapeConfiguration",
         source: "capo_amp.types.source.Source",
         destination: "capo_amp.types.destination.Destination",
-        *,
         config_overrides: Optional[AsyncampClientConfig] = None,
         alias: Optional["capo_amp.types.scraper_alias.ScraperAlias"] = None,
         role_configuration: Optional[
@@ -501,8 +501,8 @@ class AsyncScraper:
 
     async def read(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         config_overrides: Optional[AsyncampClientConfig] = None,
     ) -> "capo_amp.types.describe_scraper_response.DescribeScraperResponse":
         """<p>The <code>DescribeScraper</code> operation displays information about an existing scraper.</p>
@@ -556,8 +556,8 @@ class AsyncScraper:
 
     async def update(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         config_overrides: Optional[AsyncampClientConfig] = None,
         alias: Optional["capo_amp.types.scraper_alias.ScraperAlias"] = None,
         scrape_configuration: Optional[
@@ -644,8 +644,8 @@ class AsyncScraper:
 
     async def delete(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         config_overrides: Optional[AsyncampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"

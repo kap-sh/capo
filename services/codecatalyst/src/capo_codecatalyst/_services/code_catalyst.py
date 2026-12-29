@@ -342,8 +342,8 @@ class CodeCatalystClient:
 
     def create_access_token(
         self,
-        name: "capo_codecatalyst.types.access_token_name.AccessTokenName",
         *,
+        name: "capo_codecatalyst.types.access_token_name.AccessTokenName",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         expires_time: Optional["capo_codecatalyst.types.timestamp.Timestamp"] = None,
     ) -> (
@@ -410,8 +410,8 @@ class CodeCatalystClient:
 
     def delete_access_token(
         self,
-        id: "capo_codecatalyst.types.access_token_id.AccessTokenId",
         *,
+        id: "capo_codecatalyst.types.access_token_id.AccessTokenId",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> (
         "capo_codecatalyst.types.delete_access_token_response.DeleteAccessTokenResponse"
@@ -538,8 +538,8 @@ class CodeCatalystClient:
 
     def get_space(
         self,
-        name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.get_space_response.GetSpaceResponse":
         """<p>Returns information about an space.</p>
@@ -588,8 +588,8 @@ class CodeCatalystClient:
 
     def update_space(
         self,
-        name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         description: Optional[
             "capo_codecatalyst.types.space_description.SpaceDescription"
@@ -644,8 +644,8 @@ class CodeCatalystClient:
 
     def delete_space(
         self,
-        name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.delete_space_response.DeleteSpaceResponse":
         """<p>Deletes a space.</p> <important> <p>Deleting a space cannot be undone. Additionally, since space names must be unique across Amazon CodeCatalyst, you cannot reuse names of deleted spaces.</p> </important>
@@ -764,8 +764,8 @@ class CodeCatalystClient:
 
     def list_dev_environments(
         self,
-        space_name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        space_name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         project_name: Optional["capo_codecatalyst.types.name_string.NameString"] = None,
         filters: Optional["capo_codecatalyst.types.filters.Filters"] = None,
@@ -830,8 +830,8 @@ class CodeCatalystClient:
 
     def iter_list_dev_environments(
         self,
-        space_name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        space_name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         project_name: Optional["capo_codecatalyst.types.name_string.NameString"] = None,
         filters: Optional["capo_codecatalyst.types.filters.Filters"] = None,
@@ -841,8 +841,8 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_dev_environments(
-                space_name=space_name,
                 config_overrides=config_overrides,
+                space_name=space_name,
                 project_name=project_name,
                 filters=filters,
                 next_token=_token,
@@ -858,10 +858,10 @@ class CodeCatalystClient:
 
     def list_event_logs(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         start_time: "capo_codecatalyst.types.timestamp.Timestamp",
         end_time: "capo_codecatalyst.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         event_name: Optional[str] = None,
         next_token: Optional[str] = None,
@@ -926,10 +926,10 @@ class CodeCatalystClient:
 
     def iter_list_event_logs(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         start_time: "capo_codecatalyst.types.timestamp.Timestamp",
         end_time: "capo_codecatalyst.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         event_name: Optional[str] = None,
         next_token: Optional[str] = None,
@@ -938,10 +938,10 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_event_logs(
+                config_overrides=config_overrides,
                 space_name=space_name,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 event_name=event_name,
                 next_token=_token,
                 max_results=max_results,
@@ -956,9 +956,9 @@ class CodeCatalystClient:
 
     def create_project(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         display_name: "capo_codecatalyst.types.project_display_name.ProjectDisplayName",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         description: Optional[
             "capo_codecatalyst.types.project_description.ProjectDescription"
@@ -1015,9 +1015,9 @@ class CodeCatalystClient:
 
     def get_project(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         name: "capo_codecatalyst.types.name_string.NameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.get_project_response.GetProjectResponse":
         """<p>Returns information about a project.</p>
@@ -1068,9 +1068,9 @@ class CodeCatalystClient:
 
     def update_project(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         name: "capo_codecatalyst.types.name_string.NameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         description: Optional[
             "capo_codecatalyst.types.project_description.ProjectDescription"
@@ -1127,9 +1127,9 @@ class CodeCatalystClient:
 
     def delete_project(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         name: "capo_codecatalyst.types.name_string.NameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.delete_project_response.DeleteProjectResponse":
         """<p>Deletes a project in a space.</p>
@@ -1180,8 +1180,8 @@ class CodeCatalystClient:
 
     def list_projects(
         self,
-        space_name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        space_name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1244,8 +1244,8 @@ class CodeCatalystClient:
 
     def iter_list_projects(
         self,
-        space_name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        space_name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1256,8 +1256,8 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_projects(
-                space_name=space_name,
                 config_overrides=config_overrides,
+                space_name=space_name,
                 next_token=_token,
                 max_results=max_results,
                 filters=filters,
@@ -1272,11 +1272,11 @@ class CodeCatalystClient:
 
     def create_dev_environment(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         instance_type: "capo_codecatalyst.types.instance_type.InstanceType",
         persistent_storage: "capo_codecatalyst.types.persistent_storage_configuration.PersistentStorageConfiguration",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         repositories: Optional[
             "capo_codecatalyst.types.repositories_input.RepositoriesInput"
@@ -1365,10 +1365,10 @@ class CodeCatalystClient:
 
     def get_dev_environment(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         id: "capo_codecatalyst.types.uuid.Uuid",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> (
         "capo_codecatalyst.types.get_dev_environment_response.GetDevEnvironmentResponse"
@@ -1423,10 +1423,10 @@ class CodeCatalystClient:
 
     def update_dev_environment(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         id: "capo_codecatalyst.types.uuid.Uuid",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         alias: Optional[str] = None,
         ides: Optional[
@@ -1507,10 +1507,10 @@ class CodeCatalystClient:
 
     def delete_dev_environment(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         id: "capo_codecatalyst.types.uuid.Uuid",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.delete_dev_environment_response.DeleteDevEnvironmentResponse":
         """<p>Deletes a Dev Environment. </p>
@@ -1563,10 +1563,10 @@ class CodeCatalystClient:
 
     def list_dev_environment_sessions(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         dev_environment_id: "capo_codecatalyst.types.uuid.Uuid",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1627,10 +1627,10 @@ class CodeCatalystClient:
 
     def iter_list_dev_environment_sessions(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         dev_environment_id: "capo_codecatalyst.types.uuid.Uuid",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1638,10 +1638,10 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_dev_environment_sessions(
+                config_overrides=config_overrides,
                 space_name=space_name,
                 project_name=project_name,
                 dev_environment_id=dev_environment_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1655,10 +1655,10 @@ class CodeCatalystClient:
 
     def start_dev_environment(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         id: "capo_codecatalyst.types.uuid.Uuid",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         ides: Optional[
             "capo_codecatalyst.types.ide_configuration_list.IdeConfigurationList"
@@ -1729,11 +1729,11 @@ class CodeCatalystClient:
 
     def start_dev_environment_session(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         id: "capo_codecatalyst.types.uuid.Uuid",
         session_configuration: "capo_codecatalyst.types.dev_environment_session_configuration.DevEnvironmentSessionConfiguration",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.start_dev_environment_session_response.StartDevEnvironmentSessionResponse":
         """<p>Starts a session for a specified Dev Environment.</p>
@@ -1799,10 +1799,10 @@ class CodeCatalystClient:
 
     def stop_dev_environment(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         id: "capo_codecatalyst.types.uuid.Uuid",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.stop_dev_environment_response.StopDevEnvironmentResponse":
         """<p>Pauses a specified Dev Environment and places it in a non-running state. Stopped Dev Environments do not consume compute minutes.</p>
@@ -1855,11 +1855,11 @@ class CodeCatalystClient:
 
     def stop_dev_environment_session(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         id: "capo_codecatalyst.types.uuid.Uuid",
         session_id: str,
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.stop_dev_environment_session_response.StopDevEnvironmentSessionResponse":
         """<p>Stops a session for a specified Dev Environment.</p>
@@ -1914,10 +1914,10 @@ class CodeCatalystClient:
 
     def create_source_repository(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         name: "capo_codecatalyst.types.source_repository_name_string.SourceRepositoryNameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         description: Optional[
             "capo_codecatalyst.types.source_repository_description_string.SourceRepositoryDescriptionString"
@@ -1976,10 +1976,10 @@ class CodeCatalystClient:
 
     def get_source_repository(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         name: "capo_codecatalyst.types.source_repository_name_string.SourceRepositoryNameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.get_source_repository_response.GetSourceRepositoryResponse":
         """<p>Returns information about a source repository.</p>
@@ -2032,10 +2032,10 @@ class CodeCatalystClient:
 
     def delete_source_repository(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         name: "capo_codecatalyst.types.source_repository_name_string.SourceRepositoryNameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.delete_source_repository_response.DeleteSourceRepositoryResponse":
         """<p>Deletes a source repository in Amazon CodeCatalyst. You cannot use this API to delete a linked repository. It can only be used to delete a Amazon CodeCatalyst source repository.</p>
@@ -2088,9 +2088,9 @@ class CodeCatalystClient:
 
     def list_source_repositories(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2149,9 +2149,9 @@ class CodeCatalystClient:
 
     def iter_list_source_repositories(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2159,9 +2159,9 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_source_repositories(
+                config_overrides=config_overrides,
                 space_name=space_name,
                 project_name=project_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2175,10 +2175,10 @@ class CodeCatalystClient:
 
     def get_source_repository_clone_urls(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         source_repository_name: "capo_codecatalyst.types.source_repository_name_string.SourceRepositoryNameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.get_source_repository_clone_urls_response.GetSourceRepositoryCloneUrlsResponse":
         """<p>Returns information about the URLs that can be used with a Git client to clone a source repository.</p>
@@ -2231,11 +2231,11 @@ class CodeCatalystClient:
 
     def create_source_repository_branch(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         source_repository_name: "capo_codecatalyst.types.source_repository_name_string.SourceRepositoryNameString",
         name: "capo_codecatalyst.types.source_repository_branch_string.SourceRepositoryBranchString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         head_commit_id: Optional[str] = None,
     ) -> "capo_codecatalyst.types.create_source_repository_branch_response.CreateSourceRepositoryBranchResponse":
@@ -2294,10 +2294,10 @@ class CodeCatalystClient:
 
     def list_source_repository_branches(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         source_repository_name: "capo_codecatalyst.types.source_repository_name_string.SourceRepositoryNameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2358,10 +2358,10 @@ class CodeCatalystClient:
 
     def iter_list_source_repository_branches(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         source_repository_name: "capo_codecatalyst.types.source_repository_name_string.SourceRepositoryNameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2369,10 +2369,10 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_source_repository_branches(
+                config_overrides=config_overrides,
                 space_name=space_name,
                 project_name=project_name,
                 source_repository_name=source_repository_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2386,10 +2386,10 @@ class CodeCatalystClient:
 
     def get_workflow(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         id: "capo_codecatalyst.types.uuid.Uuid",
         project_name: "capo_codecatalyst.types.name_string.NameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.get_workflow_response.GetWorkflowResponse":
         """<p>Returns information about a workflow.</p>
@@ -2442,9 +2442,9 @@ class CodeCatalystClient:
 
     def list_workflows(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2509,9 +2509,9 @@ class CodeCatalystClient:
 
     def iter_list_workflows(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2522,9 +2522,9 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_workflows(
+                config_overrides=config_overrides,
                 space_name=space_name,
                 project_name=project_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 sort_by=sort_by,
@@ -2539,10 +2539,10 @@ class CodeCatalystClient:
 
     def start_workflow_run(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
         workflow_id: "capo_codecatalyst.types.uuid.Uuid",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_codecatalyst.types.start_workflow_run_response.StartWorkflowRunResponse":
@@ -2600,10 +2600,10 @@ class CodeCatalystClient:
 
     def get_workflow_run(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         id: "capo_codecatalyst.types.uuid.Uuid",
         project_name: "capo_codecatalyst.types.name_string.NameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.get_workflow_run_response.GetWorkflowRunResponse":
         """<p>Returns information about a specified run of a workflow.</p>
@@ -2656,9 +2656,9 @@ class CodeCatalystClient:
 
     def list_workflow_runs(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         workflow_id: Optional["capo_codecatalyst.types.uuid.Uuid"] = None,
         next_token: Optional[str] = None,
@@ -2727,9 +2727,9 @@ class CodeCatalystClient:
 
     def iter_list_workflow_runs(
         self,
+        *,
         space_name: "capo_codecatalyst.types.name_string.NameString",
         project_name: "capo_codecatalyst.types.name_string.NameString",
-        *,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         workflow_id: Optional["capo_codecatalyst.types.uuid.Uuid"] = None,
         next_token: Optional[str] = None,
@@ -2741,10 +2741,10 @@ class CodeCatalystClient:
         _token = next_token
         while True:
             _response = self.list_workflow_runs(
-                space_name=space_name,
-                project_name=project_name,
                 config_overrides=config_overrides,
+                space_name=space_name,
                 workflow_id=workflow_id,
+                project_name=project_name,
                 next_token=_token,
                 max_results=max_results,
                 sort_by=sort_by,
@@ -2759,8 +2759,8 @@ class CodeCatalystClient:
 
     def get_subscription(
         self,
-        space_name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        space_name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.get_subscription_response.GetSubscriptionResponse":
         """<p>Returns information about the Amazon Web Services account used for billing purposes and the billing plan for the space.</p>

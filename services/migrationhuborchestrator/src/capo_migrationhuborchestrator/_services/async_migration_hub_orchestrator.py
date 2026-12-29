@@ -286,8 +286,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_migrationhuborchestrator.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_migrationhuborchestrator.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>List the tags added to a resource.</p>
@@ -333,9 +333,9 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_migrationhuborchestrator.types.resource_arn.ResourceArn",
         tags: "capo_migrationhuborchestrator.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> (
         "capo_migrationhuborchestrator.types.tag_resource_response.TagResourceResponse"
@@ -385,9 +385,9 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_migrationhuborchestrator.types.resource_arn.ResourceArn",
         tag_keys: "capo_migrationhuborchestrator.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.untag_resource_response.UntagResourceResponse":
         """<p>Deletes the tags for a resource.</p>
@@ -435,10 +435,10 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def create_workflow(
         self,
+        *,
         name: str,
         template_id: str,
         input_parameters: "capo_migrationhuborchestrator.types.step_input_parameters.StepInputParameters",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         description: Optional[str] = None,
         application_configuration_id: Optional[str] = None,
@@ -533,8 +533,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def get_workflow(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_migration_workflow_response.GetMigrationWorkflowResponse":
         """<p>Get migration workflow.</p>
@@ -593,8 +593,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def update_workflow(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         name: Optional[str] = None,
         description: Optional[str] = None,
@@ -686,8 +686,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def delete_workflow(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.delete_migration_workflow_response.DeleteMigrationWorkflowResponse":
         """<p>Delete a migration workflow. You must pause a running workflow in Migration Hub Orchestrator console to delete it.</p>
@@ -858,8 +858,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def start_workflow(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.start_migration_workflow_response.StartMigrationWorkflowResponse":
         """<p>Start a migration workflow.</p>
@@ -908,8 +908,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def stop_workflow(
         self,
-        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.stop_migration_workflow_response.StopMigrationWorkflowResponse":
         """<p>Stop an ongoing migration workflow.</p>
@@ -958,9 +958,9 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def create_template(
         self,
+        *,
         template_name: str,
         template_source: "capo_migrationhuborchestrator.types.template_source.TemplateSource",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         template_description: Optional[str] = None,
         client_token: Optional[
@@ -1026,8 +1026,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def get_template(
         self,
-        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_migration_workflow_template_response.GetMigrationWorkflowTemplateResponse":
         """<p>Get the template you want to use for creating a migration workflow.</p>
@@ -1075,8 +1075,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def update_template(
         self,
-        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         template_name: Optional[str] = None,
         template_description: Optional[str] = None,
@@ -1140,8 +1140,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def delete_template(
         self,
-        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.delete_template_response.DeleteTemplateResponse":
         """<p>Deletes a migration workflow template.</p>
@@ -1366,10 +1366,10 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def get_template_step(
         self,
+        *,
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
         template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_template_step_response.GetTemplateStepResponse":
         """<p>Get a specific step in a template.</p>
@@ -1422,9 +1422,9 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def list_template_steps(
         self,
+        *,
         template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         max_results: Optional[
             "capo_migrationhuborchestrator.types.max_results.MaxResults"
@@ -1487,9 +1487,9 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def iter_list_template_steps(
         self,
+        *,
         template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         max_results: Optional[
             "capo_migrationhuborchestrator.types.max_results.MaxResults"
@@ -1501,11 +1501,11 @@ class AsyncMigrationHubOrchestratorClient:
         _token = next_token
         while True:
             _response = await self.list_template_steps(
-                template_id=template_id,
-                step_group_id=step_group_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                template_id=template_id,
+                step_group_id=step_group_id,
             )
             _page = _resolve_path(_response, ("template_step_summary_list",))
             for _item in _page or []:
@@ -1517,9 +1517,9 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def get_template_step_group(
         self,
+        *,
         template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_template_step_group_response.GetTemplateStepGroupResponse":
         """<p>Get a step group in a template.</p>
@@ -1570,8 +1570,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def list_template_step_groups(
         self,
-        template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         max_results: Optional[
             "capo_migrationhuborchestrator.types.max_results.MaxResults"
@@ -1631,8 +1631,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def iter_list_template_step_groups(
         self,
-        template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         max_results: Optional[
             "capo_migrationhuborchestrator.types.max_results.MaxResults"
@@ -1644,10 +1644,10 @@ class AsyncMigrationHubOrchestratorClient:
         _token = next_token
         while True:
             _response = await self.list_template_step_groups(
-                template_id=template_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                template_id=template_id,
             )
             _page = _resolve_path(_response, ("template_step_group_summary",))
             for _item in _page or []:
@@ -1659,11 +1659,11 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def create_workflow_step(
         self,
+        *,
         name: "capo_migrationhuborchestrator.types.migration_workflow_name.MigrationWorkflowName",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_action_type: "capo_migrationhuborchestrator.types.step_action_type.StepActionType",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         description: Optional[
             "capo_migrationhuborchestrator.types.migration_workflow_description.MigrationWorkflowDescription"
@@ -1755,10 +1755,10 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def get_workflow_step(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_workflow_step_response.GetWorkflowStepResponse":
         """<p>Get a step in the migration workflow.</p>
@@ -1810,10 +1810,10 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def update_workflow_step(
         self,
+        *,
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         name: Optional["capo_migrationhuborchestrator.types.step_name.StepName"] = None,
         description: Optional[
@@ -1919,10 +1919,10 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def delete_workflow_step(
         self,
+        *,
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.delete_workflow_step_response.DeleteWorkflowStepResponse":
         """<p>Delete a step in a migration workflow. Pause the workflow to delete a running step.</p>
@@ -1975,9 +1975,9 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def list_workflow_steps(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         next_token: Optional[
             "capo_migrationhuborchestrator.types.next_token.NextToken"
@@ -2039,9 +2039,9 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def iter_list_workflow_steps(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         next_token: Optional[
             "capo_migrationhuborchestrator.types.next_token.NextToken"
@@ -2053,11 +2053,11 @@ class AsyncMigrationHubOrchestratorClient:
         _token = next_token
         while True:
             _response = await self.list_workflow_steps(
-                workflow_id=workflow_id,
-                step_group_id=step_group_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                workflow_id=workflow_id,
+                step_group_id=step_group_id,
             )
             _page = _resolve_path(_response, ("workflow_steps_summary",))
             for _item in _page or []:
@@ -2069,10 +2069,10 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def retry_workflow_step(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.retry_workflow_step_response.RetryWorkflowStepResponse":
         """<p>Retry a failed step in a migration workflow.</p>
@@ -2124,9 +2124,9 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def create_workflow_step_group(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         name: "capo_migrationhuborchestrator.types.step_group_name.StepGroupName",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         description: Optional[
             "capo_migrationhuborchestrator.types.step_group_description.StepGroupDescription"
@@ -2194,9 +2194,9 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def get_workflow_step_group(
         self,
+        *,
         id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_workflow_step_group_response.GetWorkflowStepGroupResponse":
         """<p>Get the step group of a migration workflow.</p>
@@ -2247,9 +2247,9 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def update_workflow_step_group(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         name: Optional[
             "capo_migrationhuborchestrator.types.step_group_name.StepGroupName"
@@ -2324,9 +2324,9 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def delete_workflow_step_group(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.delete_workflow_step_group_response.DeleteWorkflowStepGroupResponse":
         """<p>Delete a step group in a migration workflow.</p>
@@ -2377,8 +2377,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def list_workflow_step_groups(
         self,
-        workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         next_token: Optional[
             "capo_migrationhuborchestrator.types.next_token.NextToken"
@@ -2439,8 +2439,8 @@ class AsyncMigrationHubOrchestratorClient:
 
     async def iter_list_workflow_step_groups(
         self,
-        workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         next_token: Optional[
             "capo_migrationhuborchestrator.types.next_token.NextToken"
@@ -2452,10 +2452,10 @@ class AsyncMigrationHubOrchestratorClient:
         _token = next_token
         while True:
             _response = await self.list_workflow_step_groups(
-                workflow_id=workflow_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                workflow_id=workflow_id,
             )
             _page = _resolve_path(_response, ("workflow_step_groups_summary",))
             for _item in _page or []:

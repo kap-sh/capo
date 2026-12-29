@@ -233,8 +233,8 @@ class AsyncSageMakerGeospatialClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_sagemaker_geospatial.types.arn.Arn",
         *,
+        resource_arn: "capo_sagemaker_geospatial.types.arn.Arn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags attached to the resource.</p>
@@ -283,9 +283,9 @@ class AsyncSageMakerGeospatialClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_sagemaker_geospatial.types.arn.Arn",
         tags: "capo_sagemaker_geospatial.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.tag_resource_response.TagResourceResponse":
         """<p>The resource you want to tag.</p>
@@ -336,9 +336,9 @@ class AsyncSageMakerGeospatialClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_sagemaker_geospatial.types.arn.Arn",
         tag_keys: "capo_sagemaker_geospatial.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> (
         "capo_sagemaker_geospatial.types.untag_resource_response.UntagResourceResponse"
@@ -391,11 +391,11 @@ class AsyncSageMakerGeospatialClient:
 
     async def start_earth_observation_job(
         self,
+        *,
         name: str,
         input_config: "capo_sagemaker_geospatial.types.input_config_input.InputConfigInput",
         job_config: "capo_sagemaker_geospatial.types.job_config_input.JobConfigInput",
         execution_role_arn: "capo_sagemaker_geospatial.types.execution_role_arn.ExecutionRoleArn",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         client_token: Optional[str] = None,
         kms_key_id: Optional["capo_sagemaker_geospatial.types.kms_key.KmsKey"] = None,
@@ -488,8 +488,8 @@ class AsyncSageMakerGeospatialClient:
 
     async def get_earth_observation_job(
         self,
-        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.get_earth_observation_job_output.GetEarthObservationJobOutput":
         """<p>Get the details for a previously initiated Earth Observation job.</p>
@@ -548,8 +548,8 @@ class AsyncSageMakerGeospatialClient:
 
     async def delete_earth_observation_job(
         self,
-        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.delete_earth_observation_job_output.DeleteEarthObservationJobOutput":
         """<p>Use this operation to delete an Earth Observation job.</p>
@@ -728,10 +728,10 @@ class AsyncSageMakerGeospatialClient:
 
     async def export_earth_observation_job(
         self,
+        *,
         arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         execution_role_arn: "capo_sagemaker_geospatial.types.execution_role_arn.ExecutionRoleArn",
         output_config: "capo_sagemaker_geospatial.types.output_config_input.OutputConfigInput",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         client_token: Optional[str] = None,
         export_source_images: Optional[bool] = None,
@@ -796,13 +796,13 @@ class AsyncSageMakerGeospatialClient:
     @asynccontextmanager
     async def get_tile(
         self,
+        *,
         x: int,
         y: int,
         z: int,
         image_assets: "capo_sagemaker_geospatial.types.string_list_input.StringListInput",
         target: "capo_sagemaker_geospatial.types.target_options.TargetOptions",
         arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         image_mask: Optional[bool] = None,
         output_format: Optional[str] = None,
@@ -902,8 +902,8 @@ class AsyncSageMakerGeospatialClient:
 
     async def stop_earth_observation_job(
         self,
-        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.stop_earth_observation_job_output.StopEarthObservationJobOutput":
         """<p>Use this operation to stop an existing earth observation job.</p>
@@ -953,8 +953,8 @@ class AsyncSageMakerGeospatialClient:
 
     async def get_raster_data_collection(
         self,
-        arn: "capo_sagemaker_geospatial.types.data_collection_arn.DataCollectionArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.data_collection_arn.DataCollectionArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.get_raster_data_collection_output.GetRasterDataCollectionOutput":
         """<p>Use this operation to get details of a specific raster data collection.</p>
@@ -1106,9 +1106,9 @@ class AsyncSageMakerGeospatialClient:
 
     async def search_raster_data_collection(
         self,
+        *,
         arn: "capo_sagemaker_geospatial.types.data_collection_arn.DataCollectionArn",
         raster_data_collection_query: "capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input.RasterDataCollectionQueryWithBandFilterInput",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         next_token: Optional[
             "capo_sagemaker_geospatial.types.next_token.NextToken"
@@ -1188,9 +1188,9 @@ class AsyncSageMakerGeospatialClient:
 
     async def iter_search_raster_data_collection(
         self,
+        *,
         arn: "capo_sagemaker_geospatial.types.data_collection_arn.DataCollectionArn",
         raster_data_collection_query: "capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input.RasterDataCollectionQueryWithBandFilterInput",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         next_token: Optional[
             "capo_sagemaker_geospatial.types.next_token.NextToken"
@@ -1199,9 +1199,9 @@ class AsyncSageMakerGeospatialClient:
         _token = next_token
         while True:
             _response = await self.search_raster_data_collection(
+                config_overrides=config_overrides,
                 arn=arn,
                 raster_data_collection_query=raster_data_collection_query,
-                config_overrides=config_overrides,
                 next_token=_token,
             )
             yield _response
@@ -1212,11 +1212,11 @@ class AsyncSageMakerGeospatialClient:
 
     async def start_vector_enrichment_job(
         self,
+        *,
         name: str,
         input_config: "capo_sagemaker_geospatial.types.vector_enrichment_job_input_config.VectorEnrichmentJobInputConfig",
         job_config: "capo_sagemaker_geospatial.types.vector_enrichment_job_config.VectorEnrichmentJobConfig",
         execution_role_arn: "capo_sagemaker_geospatial.types.execution_role_arn.ExecutionRoleArn",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         client_token: Optional[str] = None,
         kms_key_id: Optional["capo_sagemaker_geospatial.types.kms_key.KmsKey"] = None,
@@ -1286,8 +1286,8 @@ class AsyncSageMakerGeospatialClient:
 
     async def get_vector_enrichment_job(
         self,
-        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.get_vector_enrichment_job_output.GetVectorEnrichmentJobOutput":
         """<p>Retrieves details of a Vector Enrichment Job for a given job Amazon Resource Name (ARN).</p>
@@ -1336,8 +1336,8 @@ class AsyncSageMakerGeospatialClient:
 
     async def delete_vector_enrichment_job(
         self,
-        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.delete_vector_enrichment_job_output.DeleteVectorEnrichmentJobOutput":
         """<p>Use this operation to delete a Vector Enrichment job.</p>
@@ -1512,10 +1512,10 @@ class AsyncSageMakerGeospatialClient:
 
     async def export_vector_enrichment_job(
         self,
+        *,
         arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         execution_role_arn: "capo_sagemaker_geospatial.types.execution_role_arn.ExecutionRoleArn",
         output_config: "capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config.ExportVectorEnrichmentJobOutputConfig",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_sagemaker_geospatial.types.export_vector_enrichment_job_output.ExportVectorEnrichmentJobOutput":
@@ -1575,8 +1575,8 @@ class AsyncSageMakerGeospatialClient:
 
     async def stop_vector_enrichment_job(
         self,
-        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.stop_vector_enrichment_job_output.StopVectorEnrichmentJobOutput":
         """<p>Stops the Vector Enrichment job for a given job ARN.</p>

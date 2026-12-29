@@ -219,8 +219,8 @@ class CodeGuruReviewerClient:
 
     def associate_repository(
         self,
-        repository: "capo_codeguru_reviewer.types.repository.Repository",
         *,
+        repository: "capo_codeguru_reviewer.types.repository.Repository",
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
         client_request_token: Optional[
             "capo_codeguru_reviewer.types.client_request_token.ClientRequestToken"
@@ -285,10 +285,10 @@ class CodeGuruReviewerClient:
 
     def create_code_review(
         self,
+        *,
         name: "capo_codeguru_reviewer.types.code_review_name.CodeReviewName",
         repository_association_arn: "capo_codeguru_reviewer.types.association_arn.AssociationArn",
         type: "capo_codeguru_reviewer.types.code_review_type.CodeReviewType",
-        *,
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
         client_request_token: Optional[
             "capo_codeguru_reviewer.types.client_request_token.ClientRequestToken"
@@ -348,8 +348,8 @@ class CodeGuruReviewerClient:
 
     def describe_code_review(
         self,
-        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         *,
+        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
     ) -> "capo_codeguru_reviewer.types.describe_code_review_response.DescribeCodeReviewResponse":
         """<p>Returns the metadata associated with the code review along with its status.</p>
@@ -397,8 +397,8 @@ class CodeGuruReviewerClient:
 
     def wait_until_code_review_completed(
         self,
-        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         *,
+        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -407,10 +407,10 @@ class CodeGuruReviewerClient:
         """Wait until a code review is complete.
 
         Args:
-            code_review_arn (str): <p>The Amazon Resource Name (ARN) of the <a href="https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_CodeReview.html">CodeReview</a> object. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            code_review_arn (str): <p>The Amazon Resource Name (ARN) of the <a href="https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_CodeReview.html">CodeReview</a> object. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -419,7 +419,7 @@ class CodeGuruReviewerClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_code_review(  # noqa: F841
-                    code_review_arn=code_review_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, code_review_arn=code_review_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -459,9 +459,9 @@ class CodeGuruReviewerClient:
 
     def describe_recommendation_feedback(
         self,
+        *,
         code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         recommendation_id: "capo_codeguru_reviewer.types.recommendation_id.RecommendationId",
-        *,
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
         user_id: Optional["capo_codeguru_reviewer.types.user_id.UserId"] = None,
     ) -> "capo_codeguru_reviewer.types.describe_recommendation_feedback_response.DescribeRecommendationFeedbackResponse":
@@ -515,8 +515,8 @@ class CodeGuruReviewerClient:
 
     def describe_repository_association(
         self,
-        association_arn: "capo_codeguru_reviewer.types.association_arn.AssociationArn",
         *,
+        association_arn: "capo_codeguru_reviewer.types.association_arn.AssociationArn",
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
     ) -> "capo_codeguru_reviewer.types.describe_repository_association_response.DescribeRepositoryAssociationResponse":
         """<p>Returns a <a href="https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_RepositoryAssociation.html">RepositoryAssociation</a> object that contains information about the requested repository association.</p>
@@ -564,8 +564,8 @@ class CodeGuruReviewerClient:
 
     def wait_until_repository_association_succeeded(
         self,
-        association_arn: "capo_codeguru_reviewer.types.association_arn.AssociationArn",
         *,
+        association_arn: "capo_codeguru_reviewer.types.association_arn.AssociationArn",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -574,10 +574,10 @@ class CodeGuruReviewerClient:
         """Wait until a repository association is complete.
 
         Args:
-            association_arn (str): <p>The Amazon Resource Name (ARN) of the <a href="https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_RepositoryAssociation.html">RepositoryAssociation</a> object. You can retrieve this ARN by calling <a href="https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_ListRepositoryAssociations.html">ListRepositoryAssociations</a>.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            association_arn (str): <p>The Amazon Resource Name (ARN) of the <a href="https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_RepositoryAssociation.html">RepositoryAssociation</a> object. You can retrieve this ARN by calling <a href="https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_ListRepositoryAssociations.html">ListRepositoryAssociations</a>.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -586,7 +586,7 @@ class CodeGuruReviewerClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_repository_association(  # noqa: F841
-                    association_arn=association_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, association_arn=association_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -628,8 +628,8 @@ class CodeGuruReviewerClient:
 
     def disassociate_repository(
         self,
-        association_arn: "capo_codeguru_reviewer.types.association_arn.AssociationArn",
         *,
+        association_arn: "capo_codeguru_reviewer.types.association_arn.AssociationArn",
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
     ) -> "capo_codeguru_reviewer.types.disassociate_repository_response.DisassociateRepositoryResponse":
         """<p>Removes the association between Amazon CodeGuru Reviewer and a repository.</p>
@@ -678,8 +678,8 @@ class CodeGuruReviewerClient:
 
     def list_code_reviews(
         self,
-        type: "capo_codeguru_reviewer.types.type.Type",
         *,
+        type: "capo_codeguru_reviewer.types.type.Type",
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
         provider_types: Optional[
             "capo_codeguru_reviewer.types.provider_types.ProviderTypes"
@@ -754,8 +754,8 @@ class CodeGuruReviewerClient:
 
     def iter_list_code_reviews(
         self,
-        type: "capo_codeguru_reviewer.types.type.Type",
         *,
+        type: "capo_codeguru_reviewer.types.type.Type",
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
         provider_types: Optional[
             "capo_codeguru_reviewer.types.provider_types.ProviderTypes"
@@ -774,11 +774,11 @@ class CodeGuruReviewerClient:
         _token = next_token
         while True:
             _response = self.list_code_reviews(
-                type=type,
                 config_overrides=config_overrides,
                 provider_types=provider_types,
                 states=states,
                 repository_names=repository_names,
+                type=type,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -790,8 +790,8 @@ class CodeGuruReviewerClient:
 
     def list_recommendation_feedback(
         self,
-        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         *,
+        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
         next_token: Optional[
             "capo_codeguru_reviewer.types.next_token.NextToken"
@@ -861,8 +861,8 @@ class CodeGuruReviewerClient:
 
     def iter_list_recommendation_feedback(
         self,
-        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         *,
+        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
         next_token: Optional[
             "capo_codeguru_reviewer.types.next_token.NextToken"
@@ -878,10 +878,10 @@ class CodeGuruReviewerClient:
         _token = next_token
         while True:
             _response = self.list_recommendation_feedback(
-                code_review_arn=code_review_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                code_review_arn=code_review_arn,
                 user_ids=user_ids,
                 recommendation_ids=recommendation_ids,
             )
@@ -893,8 +893,8 @@ class CodeGuruReviewerClient:
 
     def list_recommendations(
         self,
-        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         *,
+        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
         next_token: Optional[
             "capo_codeguru_reviewer.types.next_token.NextToken"
@@ -954,8 +954,8 @@ class CodeGuruReviewerClient:
 
     def iter_list_recommendations(
         self,
-        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         *,
+        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
         next_token: Optional[
             "capo_codeguru_reviewer.types.next_token.NextToken"
@@ -967,10 +967,10 @@ class CodeGuruReviewerClient:
         _token = next_token
         while True:
             _response = self.list_recommendations(
-                code_review_arn=code_review_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                code_review_arn=code_review_arn,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -1093,8 +1093,8 @@ class CodeGuruReviewerClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_codeguru_reviewer.types.association_arn.AssociationArn",
         *,
+        resource_arn: "capo_codeguru_reviewer.types.association_arn.AssociationArn",
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
     ) -> "capo_codeguru_reviewer.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns the list of tags associated with an associated repository resource.</p>
@@ -1140,10 +1140,10 @@ class CodeGuruReviewerClient:
 
     def put_recommendation_feedback(
         self,
+        *,
         code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
         recommendation_id: "capo_codeguru_reviewer.types.recommendation_id.RecommendationId",
         reactions: "capo_codeguru_reviewer.types.reactions.Reactions",
-        *,
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
     ) -> "capo_codeguru_reviewer.types.put_recommendation_feedback_response.PutRecommendationFeedbackResponse":
         """<p>Stores customer feedback for a CodeGuru Reviewer recommendation. When this API is called again with different reactions the previous feedback is overwritten.</p>
@@ -1195,9 +1195,9 @@ class CodeGuruReviewerClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_codeguru_reviewer.types.association_arn.AssociationArn",
         tags: "capo_codeguru_reviewer.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
     ) -> "capo_codeguru_reviewer.types.tag_resource_response.TagResourceResponse":
         """<p>Adds one or more tags to an associated repository.</p>
@@ -1245,9 +1245,9 @@ class CodeGuruReviewerClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_codeguru_reviewer.types.association_arn.AssociationArn",
         tag_keys: "capo_codeguru_reviewer.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[CodeGuruReviewerClientConfig] = None,
     ) -> "capo_codeguru_reviewer.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag from an associated repository.</p>

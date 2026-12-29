@@ -58,8 +58,8 @@ class Environment:
 
     def create(
         self,
-        name: "capo_continuum.types.environment_name.EnvironmentName",
         *,
+        name: "capo_continuum.types.environment_name.EnvironmentName",
         config_overrides: Optional[ContinuumClientConfig] = None,
         configuration: Optional[
             "capo_continuum.types.create_environment_configuration.CreateEnvironmentConfiguration"
@@ -119,8 +119,8 @@ class Environment:
 
     def read(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_environment_output.GetEnvironmentOutput":
         """<p>Retrieves the current state and configuration of an environment.</p>
@@ -168,8 +168,8 @@ class Environment:
 
     def update(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[ContinuumClientConfig] = None,
         name: Optional["capo_continuum.types.environment_name.EnvironmentName"] = None,
         configuration: Optional[
@@ -228,8 +228,8 @@ class Environment:
 
     def delete(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
         """<p>Deletes an environment and its associated resources.</p>
@@ -328,10 +328,10 @@ class Environment:
 
     def associate_collector(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         collector_arn: "capo_continuum.types.association_collector_arn.AssociationCollectorArn",
         collector_data_access_role_arn: "capo_continuum.types.environment_source_role_arn.EnvironmentSourceRoleArn",
-        *,
         config_overrides: Optional[ContinuumClientConfig] = None,
         client_token: Optional[
             "capo_continuum.types.association_client_token.AssociationClientToken"
@@ -391,9 +391,9 @@ class Environment:
 
     def disassociate_collector(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         collector_arn: "capo_continuum.types.association_collector_arn.AssociationCollectorArn",
-        *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
         """<p>Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.</p>
@@ -441,8 +441,8 @@ class Environment:
 
     def list_associated_collectors(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[ContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -503,8 +503,8 @@ class AsyncEnvironment:
 
     async def create(
         self,
-        name: "capo_continuum.types.environment_name.EnvironmentName",
         *,
+        name: "capo_continuum.types.environment_name.EnvironmentName",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         configuration: Optional[
             "capo_continuum.types.create_environment_configuration.CreateEnvironmentConfiguration"
@@ -565,8 +565,8 @@ class AsyncEnvironment:
 
     async def read(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_environment_output.GetEnvironmentOutput":
         """<p>Retrieves the current state and configuration of an environment.</p>
@@ -615,8 +615,8 @@ class AsyncEnvironment:
 
     async def update(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         name: Optional["capo_continuum.types.environment_name.EnvironmentName"] = None,
         configuration: Optional[
@@ -676,8 +676,8 @@ class AsyncEnvironment:
 
     async def delete(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
         """<p>Deletes an environment and its associated resources.</p>
@@ -778,10 +778,10 @@ class AsyncEnvironment:
 
     async def associate_collector(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         collector_arn: "capo_continuum.types.association_collector_arn.AssociationCollectorArn",
         collector_data_access_role_arn: "capo_continuum.types.environment_source_role_arn.EnvironmentSourceRoleArn",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         client_token: Optional[
             "capo_continuum.types.association_client_token.AssociationClientToken"
@@ -842,9 +842,9 @@ class AsyncEnvironment:
 
     async def disassociate_collector(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         collector_arn: "capo_continuum.types.association_collector_arn.AssociationCollectorArn",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
         """<p>Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.</p>
@@ -893,8 +893,8 @@ class AsyncEnvironment:
 
     async def list_associated_collectors(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,

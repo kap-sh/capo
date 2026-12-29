@@ -50,10 +50,10 @@ class NetworkSettingsResource:
 
     def create(
         self,
+        *,
         vpc_id: "capo_workspaces_web.types.vpc_id.VpcId",
         subnet_ids: "capo_workspaces_web.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_workspaces_web.types.security_group_id_list.SecurityGroupIdList",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         tags: Optional["capo_workspaces_web.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -127,8 +127,8 @@ class NetworkSettingsResource:
 
     def read(
         self,
-        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_network_settings_response.GetNetworkSettingsResponse":
         """<p>Gets the network settings.</p>
@@ -176,8 +176,8 @@ class NetworkSettingsResource:
 
     def update(
         self,
-        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         vpc_id: Optional["capo_workspaces_web.types.vpc_id.VpcId"] = None,
         subnet_ids: Optional[
@@ -248,8 +248,8 @@ class NetworkSettingsResource:
 
     def delete(
         self,
-        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_network_settings_response.DeleteNetworkSettingsResponse":
         """<p>Deletes network settings.</p>
@@ -358,10 +358,10 @@ class AsyncNetworkSettingsResource:
 
     async def create(
         self,
+        *,
         vpc_id: "capo_workspaces_web.types.vpc_id.VpcId",
         subnet_ids: "capo_workspaces_web.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_workspaces_web.types.security_group_id_list.SecurityGroupIdList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         tags: Optional["capo_workspaces_web.types.tag_list.TagList"] = None,
         client_token: Optional[
@@ -436,8 +436,8 @@ class AsyncNetworkSettingsResource:
 
     async def read(
         self,
-        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_network_settings_response.GetNetworkSettingsResponse":
         """<p>Gets the network settings.</p>
@@ -486,8 +486,8 @@ class AsyncNetworkSettingsResource:
 
     async def update(
         self,
-        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         vpc_id: Optional["capo_workspaces_web.types.vpc_id.VpcId"] = None,
         subnet_ids: Optional[
@@ -559,8 +559,8 @@ class AsyncNetworkSettingsResource:
 
     async def delete(
         self,
-        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        network_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_network_settings_response.DeleteNetworkSettingsResponse":
         """<p>Deletes network settings.</p>

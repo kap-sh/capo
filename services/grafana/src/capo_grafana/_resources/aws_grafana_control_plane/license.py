@@ -35,9 +35,9 @@ class License:
 
     def associate_license(
         self,
+        *,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         license_type: "capo_grafana.types.license_type.LicenseType",
-        *,
         config_overrides: Optional[grafanaClientConfig] = None,
         grafana_token: Optional["capo_grafana.types.grafana_token.GrafanaToken"] = None,
     ) -> "capo_grafana.types.associate_license_response.AssociateLicenseResponse":
@@ -101,9 +101,9 @@ class License:
 
     def disassociate_license(
         self,
+        *,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         license_type: "capo_grafana.types.license_type.LicenseType",
-        *,
         config_overrides: Optional[grafanaClientConfig] = None,
     ) -> "capo_grafana.types.disassociate_license_response.DisassociateLicenseResponse":
         """<p>Removes the Grafana Enterprise license from a workspace.</p>
@@ -168,9 +168,9 @@ class AsyncLicense:
 
     async def associate_license(
         self,
+        *,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         license_type: "capo_grafana.types.license_type.LicenseType",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         grafana_token: Optional["capo_grafana.types.grafana_token.GrafanaToken"] = None,
     ) -> "capo_grafana.types.associate_license_response.AssociateLicenseResponse":
@@ -235,9 +235,9 @@ class AsyncLicense:
 
     async def disassociate_license(
         self,
+        *,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         license_type: "capo_grafana.types.license_type.LicenseType",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.disassociate_license_response.DisassociateLicenseResponse":
         """<p>Removes the Grafana Enterprise license from a workspace.</p>

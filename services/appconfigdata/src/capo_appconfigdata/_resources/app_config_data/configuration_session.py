@@ -35,10 +35,10 @@ class ConfigurationSession:
 
     def create(
         self,
+        *,
         application_identifier: "capo_appconfigdata.types.identifier.Identifier",
         environment_identifier: "capo_appconfigdata.types.identifier.Identifier",
         configuration_profile_identifier: "capo_appconfigdata.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppConfigDataClientConfig] = None,
         required_minimum_poll_interval_in_seconds: Optional[
             "capo_appconfigdata.types.optional_poll_seconds.OptionalPollSeconds"
@@ -102,10 +102,10 @@ class AsyncConfigurationSession:
 
     async def create(
         self,
+        *,
         application_identifier: "capo_appconfigdata.types.identifier.Identifier",
         environment_identifier: "capo_appconfigdata.types.identifier.Identifier",
         configuration_profile_identifier: "capo_appconfigdata.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AsyncAppConfigDataClientConfig] = None,
         required_minimum_poll_interval_in_seconds: Optional[
             "capo_appconfigdata.types.optional_poll_seconds.OptionalPollSeconds"

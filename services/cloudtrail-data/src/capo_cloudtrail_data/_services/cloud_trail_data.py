@@ -158,9 +158,9 @@ class CloudTrailDataClient:
 
     def put_audit_events(
         self,
+        *,
         audit_events: "capo_cloudtrail_data.types.audit_events.AuditEvents",
         channel_arn: "capo_cloudtrail_data.types.channel_arn.ChannelArn",
-        *,
         config_overrides: Optional[CloudTrailDataClientConfig] = None,
         external_id: Optional[
             "capo_cloudtrail_data.types.external_id.ExternalId"

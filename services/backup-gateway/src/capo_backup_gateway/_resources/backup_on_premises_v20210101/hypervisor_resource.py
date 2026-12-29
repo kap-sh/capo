@@ -52,9 +52,9 @@ class HypervisorResource:
 
     def create(
         self,
+        *,
         name: "capo_backup_gateway.types.name.Name",
         host: "capo_backup_gateway.types.host.Host",
-        *,
         config_overrides: Optional[BackupGatewayClientConfig] = None,
         username: Optional["capo_backup_gateway.types.username.Username"] = None,
         password: Optional["capo_backup_gateway.types.password.Password"] = None,
@@ -143,8 +143,8 @@ class HypervisorResource:
 
     def read(
         self,
-        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         *,
+        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         config_overrides: Optional[BackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.get_hypervisor_output.GetHypervisorOutput":
         """<p>This action requests information about the specified hypervisor to which the gateway will connect. A hypervisor is hardware, software, or firmware that creates and manages virtual machines, and allocates resources to them.</p>
@@ -202,8 +202,8 @@ class HypervisorResource:
 
     def update(
         self,
-        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         *,
+        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         config_overrides: Optional[BackupGatewayClientConfig] = None,
         host: Optional["capo_backup_gateway.types.host.Host"] = None,
         username: Optional["capo_backup_gateway.types.username.Username"] = None,
@@ -295,8 +295,8 @@ class HypervisorResource:
 
     def delete(
         self,
-        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         *,
+        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         config_overrides: Optional[BackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.delete_hypervisor_output.DeleteHypervisorOutput":
         """<p>Deletes a hypervisor.</p>
@@ -420,8 +420,8 @@ class HypervisorResource:
 
     def start_virtual_machines_metadata_sync(
         self,
-        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         *,
+        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         config_overrides: Optional[BackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.start_virtual_machines_metadata_sync_output.StartVirtualMachinesMetadataSyncOutput":
         """<p>This action sends a request to sync metadata across the specified virtual machines.</p>
@@ -485,9 +485,9 @@ class AsyncHypervisorResource:
 
     async def create(
         self,
+        *,
         name: "capo_backup_gateway.types.name.Name",
         host: "capo_backup_gateway.types.host.Host",
-        *,
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
         username: Optional["capo_backup_gateway.types.username.Username"] = None,
         password: Optional["capo_backup_gateway.types.password.Password"] = None,
@@ -578,8 +578,8 @@ class AsyncHypervisorResource:
 
     async def read(
         self,
-        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         *,
+        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.get_hypervisor_output.GetHypervisorOutput":
         """<p>This action requests information about the specified hypervisor to which the gateway will connect. A hypervisor is hardware, software, or firmware that creates and manages virtual machines, and allocates resources to them.</p>
@@ -639,8 +639,8 @@ class AsyncHypervisorResource:
 
     async def update(
         self,
-        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         *,
+        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
         host: Optional["capo_backup_gateway.types.host.Host"] = None,
         username: Optional["capo_backup_gateway.types.username.Username"] = None,
@@ -734,8 +734,8 @@ class AsyncHypervisorResource:
 
     async def delete(
         self,
-        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         *,
+        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.delete_hypervisor_output.DeleteHypervisorOutput":
         """<p>Deletes a hypervisor.</p>
@@ -863,8 +863,8 @@ class AsyncHypervisorResource:
 
     async def start_virtual_machines_metadata_sync(
         self,
-        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         *,
+        hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.start_virtual_machines_metadata_sync_output.StartVirtualMachinesMetadataSyncOutput":
         """<p>This action sends a request to sync metadata across the specified virtual machines.</p>

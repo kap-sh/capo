@@ -406,9 +406,9 @@ class AsyncS3ControlClient:
 
     async def associate_access_grants_identity_center(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         identity_center_arn: "capo_s3_control.types.identity_center_arn.IdentityCenterArn",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p>Associate your S3 Access Grants instance with an Amazon Web Services IAM Identity Center instance. IAM Identity Center instances, including new ones, use the legacy experience until you turn on the <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html">simplified experience for trusted identity propagation</a>. You need this association only if your instance uses the legacy experience. If your instance uses the simplified experience, or if your users sign in through IAM federation, you don't need an association.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3:AssociateAccessGrantsIdentityCenter</code> permission to use this operation. </p> </dd> <dt>Additional Permissions</dt> <dd> <p>You must also have the following permissions: <code>sso:CreateApplication</code>, <code>sso:PutApplicationGrant</code>, and <code>sso:PutApplicationAuthenticationMethod</code>. </p> </dd> </dl>
@@ -452,11 +452,11 @@ class AsyncS3ControlClient:
 
     async def create_access_grant(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         access_grants_location_id: "capo_s3_control.types.access_grants_location_id.AccessGrantsLocationId",
         grantee: "capo_s3_control.types.grantee.Grantee",
         permission: "capo_s3_control.types.permission.Permission",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         access_grants_location_configuration: Optional[
             "capo_s3_control.types.access_grants_location_configuration.AccessGrantsLocationConfiguration"
@@ -530,8 +530,8 @@ class AsyncS3ControlClient:
 
     async def create_access_grants_instance(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         identity_center_arn: Optional[
             "capo_s3_control.types.identity_center_arn.IdentityCenterArn"
@@ -585,10 +585,10 @@ class AsyncS3ControlClient:
 
     async def create_access_grants_location(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         location_scope: "capo_s3_control.types.s3_prefix.S3Prefix",
         iam_role_arn: "capo_s3_control.types.iam_role_arn.IAMRoleArn",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         tags: Optional["capo_s3_control.types.tag_list.TagList"] = None,
     ) -> "capo_s3_control.types.create_access_grants_location_result.CreateAccessGrantsLocationResult":
@@ -640,10 +640,10 @@ class AsyncS3ControlClient:
 
     async def create_access_point(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.access_point_name.AccessPointName",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         vpc_configuration: Optional[
             "capo_s3_control.types.vpc_configuration.VpcConfiguration"
@@ -719,10 +719,10 @@ class AsyncS3ControlClient:
 
     async def create_access_point_for_object_lambda(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.object_lambda_access_point_name.ObjectLambdaAccessPointName",
         configuration: "capo_s3_control.types.object_lambda_configuration.ObjectLambdaConfiguration",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.create_access_point_for_object_lambda_result.CreateAccessPointForObjectLambdaResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Creates an Object Lambda Access Point. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/transforming-objects.html">Transforming objects with Object Lambda Access Points</a> in the <i>Amazon S3 User Guide</i>.</p> <p>The following actions are related to <code>CreateAccessPointForObjectLambda</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointForObjectLambda.html">DeleteAccessPointForObjectLambda</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointForObjectLambda.html">GetAccessPointForObjectLambda</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPointsForObjectLambda.html">ListAccessPointsForObjectLambda</a> </p> </li> </ul>
@@ -770,8 +770,8 @@ class AsyncS3ControlClient:
 
     async def create_bucket(
         self,
-        bucket: "capo_s3_control.types.bucket_name.BucketName",
         *,
+        bucket: "capo_s3_control.types.bucket_name.BucketName",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         acl: Optional["capo_s3_control.types.bucket_canned_acl.BucketCannedACL"] = None,
         create_bucket_configuration: Optional[
@@ -865,12 +865,12 @@ class AsyncS3ControlClient:
 
     async def create_job(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         operation: "capo_s3_control.types.job_operation.JobOperation",
         report: "capo_s3_control.types.job_report.JobReport",
         priority: "capo_s3_control.types.job_priority.JobPriority",
         role_arn: "capo_s3_control.types.iam_role_arn.IAMRoleArn",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         confirmation_required: Optional[
             "capo_s3_control.types.confirmation_required.ConfirmationRequired"
@@ -959,9 +959,9 @@ class AsyncS3ControlClient:
 
     async def create_multi_region_access_point(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         details: "capo_s3_control.types.create_multi_region_access_point_input.CreateMultiRegionAccessPointInput",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         client_token: Optional[
             "capo_s3_control.types.multi_region_access_point_client_token.MultiRegionAccessPointClientToken"
@@ -1014,9 +1014,9 @@ class AsyncS3ControlClient:
 
     async def create_storage_lens_group(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         storage_lens_group: "capo_s3_control.types.storage_lens_group.StorageLensGroup",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         tags: Optional["capo_s3_control.types.tag_list.TagList"] = None,
     ) -> None:
@@ -1064,9 +1064,9 @@ class AsyncS3ControlClient:
 
     async def delete_access_grant(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         access_grant_id: "capo_s3_control.types.access_grant_id.AccessGrantId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p>Deletes the access grant from the S3 Access Grants instance. You cannot undo an access grant deletion and the grantee will no longer have access to the S3 data.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3:DeleteAccessGrant</code> permission to use this operation. </p> </dd> </dl>
@@ -1110,8 +1110,8 @@ class AsyncS3ControlClient:
 
     async def delete_access_grants_instance(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p>Deletes your S3 Access Grants instance. You must first delete the access grants and locations before S3 Access Grants can delete the instance. See <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessGrant.html">DeleteAccessGrant</a> and <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessGrantsLocation.html">DeleteAccessGrantsLocation</a>. If you have associated an IAM Identity Center instance with your S3 Access Grants instance, you must first dissassociate the Identity Center instance from the S3 Access Grants instance before you can delete the S3 Access Grants instance. See <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_AssociateAccessGrantsIdentityCenter.html">AssociateAccessGrantsIdentityCenter</a> and <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DissociateAccessGrantsIdentityCenter.html">DissociateAccessGrantsIdentityCenter</a>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3:DeleteAccessGrantsInstance</code> permission to use this operation. </p> </dd> </dl>
@@ -1153,8 +1153,8 @@ class AsyncS3ControlClient:
 
     async def delete_access_grants_instance_resource_policy(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p>Deletes the resource policy of the S3 Access Grants instance. The resource policy is used to manage cross-account access to your S3 Access Grants instance. By deleting the resource policy, you delete any cross-account permissions to your S3 Access Grants instance. </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3:DeleteAccessGrantsInstanceResourcePolicy</code> permission to use this operation. </p> </dd> </dl>
@@ -1197,9 +1197,9 @@ class AsyncS3ControlClient:
 
     async def delete_access_grants_location(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         access_grants_location_id: "capo_s3_control.types.access_grants_location_id.AccessGrantsLocationId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p>Deregisters a location from your S3 Access Grants instance. You can only delete a location registration from an S3 Access Grants instance if there are no grants associated with this location. See <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessGrant.html">Delete a grant</a> for information on how to delete grants. You need to have at least one registered location in your S3 Access Grants instance in order to create access grants. </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3:DeleteAccessGrantsLocation</code> permission to use this operation. </p> </dd> </dl>
@@ -1243,9 +1243,9 @@ class AsyncS3ControlClient:
 
     async def delete_access_point(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.access_point_name.AccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified access point.</p> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html#API_control_DeleteAccessPoint_Examples">Examples</a> section.</p> <p>The following actions are related to <code>DeleteAccessPoint</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html">CreateAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPoint.html">GetAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPoints.html">ListAccessPoints</a> </p> </li> </ul>
@@ -1289,9 +1289,9 @@ class AsyncS3ControlClient:
 
     async def delete_access_point_for_object_lambda(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.object_lambda_access_point_name.ObjectLambdaAccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Deletes the specified Object Lambda Access Point.</p> <p>The following actions are related to <code>DeleteAccessPointForObjectLambda</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPointForObjectLambda.html">CreateAccessPointForObjectLambda</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointForObjectLambda.html">GetAccessPointForObjectLambda</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPointsForObjectLambda.html">ListAccessPointsForObjectLambda</a> </p> </li> </ul>
@@ -1335,9 +1335,9 @@ class AsyncS3ControlClient:
 
     async def delete_access_point_policy(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.access_point_name.AccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p>Deletes the access point policy for the specified access point.</p> <p></p> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicy.html#API_control_DeleteAccessPointPolicy_Examples">Examples</a> section.</p> <p>The following actions are related to <code>DeleteAccessPointPolicy</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html">PutAccessPointPolicy</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicy.html">GetAccessPointPolicy</a> </p> </li> </ul>
@@ -1381,9 +1381,9 @@ class AsyncS3ControlClient:
 
     async def delete_access_point_policy_for_object_lambda(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.object_lambda_access_point_name.ObjectLambdaAccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Removes the resource policy for an Object Lambda Access Point.</p> <p>The following actions are related to <code>DeleteAccessPointPolicyForObjectLambda</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicyForObjectLambda.html">GetAccessPointPolicyForObjectLambda</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicyForObjectLambda.html">PutAccessPointPolicyForObjectLambda</a> </p> </li> </ul>
@@ -1427,9 +1427,9 @@ class AsyncS3ControlClient:
 
     async def delete_access_point_scope(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.access_point_name.AccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p> Deletes an existing access point scope for a directory bucket.</p> <note> <p>When you delete the scope of an access point, all prefixes and permissions are deleted.</p> </note> <p>To use this operation, you must have the permission to perform the <code>s3express:DeleteAccessPointScope</code> action.</p> <p>For information about REST API errors, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#RESTErrorResponses">REST error responses</a>.</p>
@@ -1473,9 +1473,9 @@ class AsyncS3ControlClient:
 
     async def delete_bucket(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This action deletes an Amazon S3 on Outposts bucket. To delete an S3 bucket, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html">DeleteBucket</a> in the <i>Amazon S3 API Reference</i>. </p> </note> <p>Deletes the Amazon S3 on Outposts bucket. All objects (including all object versions and delete markers) in the bucket must be deleted before the bucket itself can be deleted. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html">Using Amazon S3 on Outposts</a> in <i>Amazon S3 User Guide</i>.</p> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucket.html#API_control_DeleteBucket_Examples">Examples</a> section.</p> <p class="title"> <b>Related Resources</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateBucket.html">CreateBucket</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucket.html">GetBucket</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html">DeleteObject</a> </p> </li> </ul>
@@ -1519,9 +1519,9 @@ class AsyncS3ControlClient:
 
     async def delete_bucket_lifecycle_configuration(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This action deletes an Amazon S3 on Outposts bucket's lifecycle configuration. To delete an S3 bucket's lifecycle configuration, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketLifecycle.html">DeleteBucketLifecycle</a> in the <i>Amazon S3 API Reference</i>. </p> </note> <p>Deletes the lifecycle configuration from the specified Outposts bucket. Amazon S3 on Outposts removes all the lifecycle configuration rules in the lifecycle subresource associated with the bucket. Your objects never expire, and Amazon S3 on Outposts no longer automatically deletes any objects on the basis of rules contained in the deleted lifecycle configuration. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html">Using Amazon S3 on Outposts</a> in <i>Amazon S3 User Guide</i>.</p> <p>To use this operation, you must have permission to perform the <code>s3-outposts:PutLifecycleConfiguration</code> action. By default, the bucket owner has this permission and the Outposts bucket owner can grant this permission to others.</p> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketLifecycleConfiguration.html#API_control_DeleteBucketLifecycleConfiguration_Examples">Examples</a> section.</p> <p>For more information about object expiration, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/intro-lifecycle-rules.html#intro-lifecycle-rules-actions">Elements to Describe Lifecycle Actions</a>.</p> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html">PutBucketLifecycleConfiguration</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketLifecycleConfiguration.html">GetBucketLifecycleConfiguration</a> </p> </li> </ul>
@@ -1565,9 +1565,9 @@ class AsyncS3ControlClient:
 
     async def delete_bucket_policy(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This action deletes an Amazon S3 on Outposts bucket policy. To delete an S3 bucket policy, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html">DeleteBucketPolicy</a> in the <i>Amazon S3 API Reference</i>. </p> </note> <p>This implementation of the DELETE action uses the policy subresource to delete the policy of a specified Amazon S3 on Outposts bucket. If you are using an identity other than the root user of the Amazon Web Services account that owns the bucket, the calling identity must have the <code>s3-outposts:DeleteBucketPolicy</code> permissions on the specified Outposts bucket and belong to the bucket owner's account to use this action. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html">Using Amazon S3 on Outposts</a> in <i>Amazon S3 User Guide</i>.</p> <p>If you don't have <code>DeleteBucketPolicy</code> permissions, Amazon S3 returns a <code>403 Access Denied</code> error. If you have the correct permissions, but you're not using an identity that belongs to the bucket owner's account, Amazon S3 returns a <code>405 Method Not Allowed</code> error. </p> <important> <p>As a security precaution, the root user of the Amazon Web Services account that owns a bucket can always use this action, even if the policy explicitly denies the root user the ability to perform this action.</p> </important> <p>For more information about bucket policies, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html">Using Bucket Policies and User Policies</a>. </p> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketPolicy.html#API_control_DeleteBucketPolicy_Examples">Examples</a> section.</p> <p>The following actions are related to <code>DeleteBucketPolicy</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketPolicy.html">GetBucketPolicy</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketPolicy.html">PutBucketPolicy</a> </p> </li> </ul>
@@ -1611,9 +1611,9 @@ class AsyncS3ControlClient:
 
     async def delete_bucket_replication(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This operation deletes an Amazon S3 on Outposts bucket's replication configuration. To delete an S3 bucket's replication configuration, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketReplication.html">DeleteBucketReplication</a> in the <i>Amazon S3 API Reference</i>. </p> </note> <p>Deletes the replication configuration from the specified S3 on Outposts bucket.</p> <p>To use this operation, you must have permissions to perform the <code>s3-outposts:PutReplicationConfiguration</code> action. The Outposts bucket owner has this permission by default and can grant it to others. For more information about permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3OutpostsIAM.html">Setting up IAM with S3 on Outposts</a> and <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3OutpostsBucketPolicy.html">Managing access to S3 on Outposts buckets</a> in the <i>Amazon S3 User Guide</i>.</p> <note> <p>It can take a while to propagate <code>PUT</code> or <code>DELETE</code> requests for a replication configuration to all S3 on Outposts systems. Therefore, the replication configuration that's returned by a <code>GET</code> request soon after a <code>PUT</code> or <code>DELETE</code> request might return a more recent result than what's on the Outpost. If an Outpost is offline, the delay in updating the replication configuration on that Outpost can be significant.</p> </note> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketReplication.html#API_control_DeleteBucketReplication_Examples">Examples</a> section.</p> <p>For information about S3 replication on Outposts configuration, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3OutpostsReplication.html">Replicating objects for S3 on Outposts</a> in the <i>Amazon S3 User Guide</i>.</p> <p>The following operations are related to <code>DeleteBucketReplication</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketReplication.html">PutBucketReplication</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketReplication.html">GetBucketReplication</a> </p> </li> </ul>
@@ -1657,9 +1657,9 @@ class AsyncS3ControlClient:
 
     async def delete_bucket_tagging(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This action deletes an Amazon S3 on Outposts bucket's tags. To delete an S3 bucket tags, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html">DeleteBucketTagging</a> in the <i>Amazon S3 API Reference</i>. </p> </note> <p>Deletes the tags from the Outposts bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html">Using Amazon S3 on Outposts</a> in <i>Amazon S3 User Guide</i>.</p> <p>To use this action, you must have permission to perform the <code>PutBucketTagging</code> action. By default, the bucket owner has this permission and can grant this permission to others. </p> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketTagging.html#API_control_DeleteBucketTagging_Examples">Examples</a> section.</p> <p>The following actions are related to <code>DeleteBucketTagging</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketTagging.html">GetBucketTagging</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketTagging.html">PutBucketTagging</a> </p> </li> </ul>
@@ -1703,9 +1703,9 @@ class AsyncS3ControlClient:
 
     async def delete_job_tagging(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         job_id: "capo_s3_control.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.delete_job_tagging_result.DeleteJobTaggingResult":
         """<p>Removes the entire tag set from the specified S3 Batch Operations job.</p> <dl> <dt>Permissions</dt> <dd> <p>To use the <code>DeleteJobTagging</code> operation, you must have permission to perform the <code>s3:DeleteJobTagging</code> action. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/batch-ops-managing-jobs.html#batch-ops-job-tags">Controlling access and labeling jobs using tags</a> in the <i>Amazon S3 User Guide</i>.</p> </dd> </dl> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html">CreateJob</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetJobTagging.html">GetJobTagging</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutJobTagging.html">PutJobTagging</a> </p> </li> </ul>
@@ -1754,9 +1754,9 @@ class AsyncS3ControlClient:
 
     async def delete_multi_region_access_point(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         details: "capo_s3_control.types.delete_multi_region_access_point_input.DeleteMultiRegionAccessPointInput",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         client_token: Optional[
             "capo_s3_control.types.multi_region_access_point_client_token.MultiRegionAccessPointClientToken"
@@ -1809,8 +1809,8 @@ class AsyncS3ControlClient:
 
     async def delete_public_access_block(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Removes the <code>PublicAccessBlock</code> configuration for an Amazon Web Services account. This operation might be restricted when the account is managed by organization-level Block Public Access policies. You’ll get an Access Denied (403) error when the account is managed by organization-level Block Public Access policies. Organization-level policies override account-level settings, preventing direct account-level modifications. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html"> Using Amazon S3 block public access</a>.</p> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetPublicAccessBlock.html">GetPublicAccessBlock</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutPublicAccessBlock.html">PutPublicAccessBlock</a> </p> </li> </ul>
@@ -1852,9 +1852,9 @@ class AsyncS3ControlClient:
 
     async def delete_storage_lens_configuration(
         self,
+        *,
         config_id: "capo_s3_control.types.config_id.ConfigId",
         account_id: "capo_s3_control.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Deletes the Amazon S3 Storage Lens configuration. For more information about S3 Storage Lens, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens.html">Assessing your storage activity and usage with Amazon S3 Storage Lens </a> in the <i>Amazon S3 User Guide</i>.</p> <note> <p>To use this action, you must have permission to perform the <code>s3:DeleteStorageLensConfiguration</code> action. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html">Setting permissions to use Amazon S3 Storage Lens</a> in the <i>Amazon S3 User Guide</i>.</p> </note>
@@ -1898,9 +1898,9 @@ class AsyncS3ControlClient:
 
     async def delete_storage_lens_configuration_tagging(
         self,
+        *,
         config_id: "capo_s3_control.types.config_id.ConfigId",
         account_id: "capo_s3_control.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.delete_storage_lens_configuration_tagging_result.DeleteStorageLensConfigurationTaggingResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Deletes the Amazon S3 Storage Lens configuration tags. For more information about S3 Storage Lens, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens.html">Assessing your storage activity and usage with Amazon S3 Storage Lens </a> in the <i>Amazon S3 User Guide</i>.</p> <note> <p>To use this action, you must have permission to perform the <code>s3:DeleteStorageLensConfigurationTagging</code> action. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html">Setting permissions to use Amazon S3 Storage Lens</a> in the <i>Amazon S3 User Guide</i>.</p> </note>
@@ -1946,9 +1946,9 @@ class AsyncS3ControlClient:
 
     async def delete_storage_lens_group(
         self,
+        *,
         name: "capo_s3_control.types.storage_lens_group_name.StorageLensGroupName",
         account_id: "capo_s3_control.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p> Deletes an existing S3 Storage Lens group.</p> <p>To use this operation, you must have the permission to perform the <code>s3:DeleteStorageLensGroup</code> action. For more information about the required Storage Lens Groups permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_iam_permissions.html#storage_lens_groups_permissions">Setting account permissions to use S3 Storage Lens groups</a>.</p> <p>For information about Storage Lens groups errors, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#S3LensErrorCodeList">List of Amazon S3 Storage Lens error codes</a>.</p>
@@ -1992,9 +1992,9 @@ class AsyncS3ControlClient:
 
     async def describe_job(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         job_id: "capo_s3_control.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.describe_job_result.DescribeJobResult":
         """<p>Retrieves the configuration parameters and status for a Batch Operations job. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html">S3 Batch Operations</a> in the <i>Amazon S3 User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>To use the <code>DescribeJob</code> operation, you must have permission to perform the <code>s3:DescribeJob</code> action.</p> </dd> </dl> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html">CreateJob</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListJobs.html">ListJobs</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobPriority.html">UpdateJobPriority</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html">UpdateJobStatus</a> </p> </li> </ul>
@@ -2044,9 +2044,9 @@ class AsyncS3ControlClient:
 
     async def describe_multi_region_access_point_operation(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         request_token_arn: "capo_s3_control.types.async_request_token_arn.AsyncRequestTokenARN",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.describe_multi_region_access_point_operation_result.DescribeMultiRegionAccessPointOperationResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Retrieves the status of an asynchronous request to manage a Multi-Region Access Point. For more information about managing Multi-Region Access Points and how asynchronous requests work, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/MrapOperations.html">Using Multi-Region Access Points</a> in the <i>Amazon S3 User Guide</i>.</p> <p>The following actions are related to <code>GetMultiRegionAccessPoint</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html">CreateMultiRegionAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteMultiRegionAccessPoint.html">DeleteMultiRegionAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPoint.html">GetMultiRegionAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListMultiRegionAccessPoints.html">ListMultiRegionAccessPoints</a> </p> </li> </ul>
@@ -2093,8 +2093,8 @@ class AsyncS3ControlClient:
 
     async def dissociate_access_grants_identity_center(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p>Dissociates the Amazon Web Services IAM Identity Center instance from the S3 Access Grants instance. </p> <p>If your IAM Identity Center instance uses the simplified experience for trusted identity propagation, you can dissociate it. Your grants that use IAM Identity Center user and group IDs keep working. Grants with an application ARN stop giving access. To keep access for those users, create grants without an application ARN. Before you dissociate, confirm that your users can still access their data.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3:DissociateAccessGrantsIdentityCenter</code> permission to use this operation. </p> </dd> <dt>Additional Permissions</dt> <dd> <p>You must have the <code>sso:DeleteApplication</code> permission to use this operation. </p> </dd> </dl>
@@ -2136,9 +2136,9 @@ class AsyncS3ControlClient:
 
     async def get_access_grant(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         access_grant_id: "capo_s3_control.types.access_grant_id.AccessGrantId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_access_grant_result.GetAccessGrantResult":
         """<p>Get the details of an access grant from your S3 Access Grants instance.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3:GetAccessGrant</code> permission to use this operation. </p> </dd> </dl>
@@ -2184,8 +2184,8 @@ class AsyncS3ControlClient:
 
     async def get_access_grants_instance(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_access_grants_instance_result.GetAccessGrantsInstanceResult":
         """<p>Retrieves the S3 Access Grants instance for a Region in your account. </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3:GetAccessGrantsInstance</code> permission to use this operation. </p> </dd> </dl> <note> <p> <code>GetAccessGrantsInstance</code> is not supported for cross-account access. You can only call the API from the account that owns the S3 Access Grants instance.</p> </note>
@@ -2229,9 +2229,9 @@ class AsyncS3ControlClient:
 
     async def get_access_grants_instance_for_prefix(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         s3_prefix: "capo_s3_control.types.s3_prefix.S3Prefix",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_access_grants_instance_for_prefix_result.GetAccessGrantsInstanceForPrefixResult":
         """<p>Retrieve the S3 Access Grants instance that contains a particular prefix. </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3:GetAccessGrantsInstanceForPrefix</code> permission for the caller account to use this operation. </p> </dd> <dt>Additional Permissions</dt> <dd> <p>The prefix owner account must grant you the following permissions to their S3 Access Grants instance: <code>s3:GetAccessGrantsInstanceForPrefix</code>. </p> </dd> </dl>
@@ -2277,8 +2277,8 @@ class AsyncS3ControlClient:
 
     async def get_access_grants_instance_resource_policy(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_access_grants_instance_resource_policy_result.GetAccessGrantsInstanceResourcePolicyResult":
         """<p>Returns the resource policy of the S3 Access Grants instance. </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3:GetAccessGrantsInstanceResourcePolicy</code> permission to use this operation. </p> </dd> </dl>
@@ -2322,9 +2322,9 @@ class AsyncS3ControlClient:
 
     async def get_access_grants_location(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         access_grants_location_id: "capo_s3_control.types.access_grants_location_id.AccessGrantsLocationId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_access_grants_location_result.GetAccessGrantsLocationResult":
         """<p>Retrieves the details of a particular location registered in your S3 Access Grants instance. </p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3:GetAccessGrantsLocation</code> permission to use this operation. </p> </dd> </dl>
@@ -2370,9 +2370,9 @@ class AsyncS3ControlClient:
 
     async def get_access_point(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.access_point_name.AccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_access_point_result.GetAccessPointResult":
         """<p>Returns configuration information about the specified access point.</p> <p></p> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPoint.html#API_control_GetAccessPoint_Examples">Examples</a> section.</p> <p>The following actions are related to <code>GetAccessPoint</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html">CreateAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html">DeleteAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPoints.html">ListAccessPoints</a> </p> </li> </ul>
@@ -2418,9 +2418,9 @@ class AsyncS3ControlClient:
 
     async def get_access_point_configuration_for_object_lambda(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.object_lambda_access_point_name.ObjectLambdaAccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_access_point_configuration_for_object_lambda_result.GetAccessPointConfigurationForObjectLambdaResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Returns configuration for an Object Lambda Access Point.</p> <p>The following actions are related to <code>GetAccessPointConfigurationForObjectLambda</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointConfigurationForObjectLambda.html">PutAccessPointConfigurationForObjectLambda</a> </p> </li> </ul>
@@ -2467,9 +2467,9 @@ class AsyncS3ControlClient:
 
     async def get_access_point_for_object_lambda(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.object_lambda_access_point_name.ObjectLambdaAccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_access_point_for_object_lambda_result.GetAccessPointForObjectLambdaResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Returns configuration information about the specified Object Lambda Access Point</p> <p>The following actions are related to <code>GetAccessPointForObjectLambda</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPointForObjectLambda.html">CreateAccessPointForObjectLambda</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointForObjectLambda.html">DeleteAccessPointForObjectLambda</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListAccessPointsForObjectLambda.html">ListAccessPointsForObjectLambda</a> </p> </li> </ul>
@@ -2515,9 +2515,9 @@ class AsyncS3ControlClient:
 
     async def get_access_point_policy(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.access_point_name.AccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_access_point_policy_result.GetAccessPointPolicyResult":
         """<p>Returns the access point policy associated with the specified access point.</p> <p>The following actions are related to <code>GetAccessPointPolicy</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html">PutAccessPointPolicy</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicy.html">DeleteAccessPointPolicy</a> </p> </li> </ul>
@@ -2563,9 +2563,9 @@ class AsyncS3ControlClient:
 
     async def get_access_point_policy_for_object_lambda(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.object_lambda_access_point_name.ObjectLambdaAccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_access_point_policy_for_object_lambda_result.GetAccessPointPolicyForObjectLambdaResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Returns the resource policy for an Object Lambda Access Point.</p> <p>The following actions are related to <code>GetAccessPointPolicyForObjectLambda</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicyForObjectLambda.html">DeleteAccessPointPolicyForObjectLambda</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicyForObjectLambda.html">PutAccessPointPolicyForObjectLambda</a> </p> </li> </ul>
@@ -2611,9 +2611,9 @@ class AsyncS3ControlClient:
 
     async def get_access_point_policy_status(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.access_point_name.AccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_access_point_policy_status_result.GetAccessPointPolicyStatusResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Indicates whether the specified access point currently has a policy that allows public access. For more information about public access through access points, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html">Managing Data Access with Amazon S3 access points</a> in the <i>Amazon S3 User Guide</i>.</p>
@@ -2659,9 +2659,9 @@ class AsyncS3ControlClient:
 
     async def get_access_point_policy_status_for_object_lambda(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.object_lambda_access_point_name.ObjectLambdaAccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_access_point_policy_status_for_object_lambda_result.GetAccessPointPolicyStatusForObjectLambdaResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Returns the status of the resource policy associated with an Object Lambda Access Point.</p>
@@ -2708,9 +2708,9 @@ class AsyncS3ControlClient:
 
     async def get_access_point_scope(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.access_point_name.AccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> (
         "capo_s3_control.types.get_access_point_scope_result.GetAccessPointScopeResult"
@@ -2758,9 +2758,9 @@ class AsyncS3ControlClient:
 
     async def get_bucket(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_bucket_result.GetBucketResult":
         """<p>Gets an Amazon S3 on Outposts bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html"> Using Amazon S3 on Outposts</a> in the <i>Amazon S3 User Guide</i>.</p> <p>If you are using an identity other than the root user of the Amazon Web Services account that owns the Outposts bucket, the calling identity must have the <code>s3-outposts:GetBucket</code> permissions on the specified Outposts bucket and belong to the Outposts bucket owner's account in order to use this action. Only users from Outposts bucket owner account with the right permissions can perform actions on an Outposts bucket. </p> <p>If you don't have <code>s3-outposts:GetBucket</code> permissions or you're not using an identity that belongs to the bucket owner's account, Amazon S3 returns a <code>403 Access Denied</code> error.</p> <p>The following actions are related to <code>GetBucket</code> for Amazon S3 on Outposts:</p> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucket.html#API_control_GetBucket_Examples">Examples</a> section.</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html">PutObject</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateBucket.html">CreateBucket</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucket.html">DeleteBucket</a> </p> </li> </ul>
@@ -2806,9 +2806,9 @@ class AsyncS3ControlClient:
 
     async def get_bucket_lifecycle_configuration(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_bucket_lifecycle_configuration_result.GetBucketLifecycleConfigurationResult":
         """<note> <p>This action gets an Amazon S3 on Outposts bucket's lifecycle configuration. To get an S3 bucket's lifecycle configuration, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html">GetBucketLifecycleConfiguration</a> in the <i>Amazon S3 API Reference</i>. </p> </note> <p>Returns the lifecycle configuration information set on the Outposts bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html">Using Amazon S3 on Outposts</a> and for information about lifecycle configuration, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html"> Object Lifecycle Management</a> in <i>Amazon S3 User Guide</i>.</p> <p>To use this action, you must have permission to perform the <code>s3-outposts:GetLifecycleConfiguration</code> action. The Outposts bucket owner has this permission, by default. The bucket owner can grant this permission to others. For more information about permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources">Permissions Related to Bucket Subresource Operations</a> and <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html">Managing Access Permissions to Your Amazon S3 Resources</a>.</p> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketLifecycleConfiguration.html#API_control_GetBucketLifecycleConfiguration_Examples">Examples</a> section.</p> <p> <code>GetBucketLifecycleConfiguration</code> has the following special error:</p> <ul> <li> <p>Error code: <code>NoSuchLifecycleConfiguration</code> </p> <ul> <li> <p>Description: The lifecycle configuration does not exist.</p> </li> <li> <p>HTTP Status Code: 404 Not Found</p> </li> <li> <p>SOAP Fault Code Prefix: Client</p> </li> </ul> </li> </ul> <p>The following actions are related to <code>GetBucketLifecycleConfiguration</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html">PutBucketLifecycleConfiguration</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketLifecycleConfiguration.html">DeleteBucketLifecycleConfiguration</a> </p> </li> </ul>
@@ -2854,9 +2854,9 @@ class AsyncS3ControlClient:
 
     async def get_bucket_policy(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_bucket_policy_result.GetBucketPolicyResult":
         """<note> <p>This action gets a bucket policy for an Amazon S3 on Outposts bucket. To get a policy for an S3 bucket, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicy.html">GetBucketPolicy</a> in the <i>Amazon S3 API Reference</i>. </p> </note> <p>Returns the policy of a specified Outposts bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html">Using Amazon S3 on Outposts</a> in the <i>Amazon S3 User Guide</i>.</p> <p>If you are using an identity other than the root user of the Amazon Web Services account that owns the bucket, the calling identity must have the <code>GetBucketPolicy</code> permissions on the specified bucket and belong to the bucket owner's account in order to use this action.</p> <p>Only users from Outposts bucket owner account with the right permissions can perform actions on an Outposts bucket. If you don't have <code>s3-outposts:GetBucketPolicy</code> permissions or you're not using an identity that belongs to the bucket owner's account, Amazon S3 returns a <code>403 Access Denied</code> error.</p> <important> <p>As a security precaution, the root user of the Amazon Web Services account that owns a bucket can always use this action, even if the policy explicitly denies the root user the ability to perform this action.</p> </important> <p>For more information about bucket policies, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html">Using Bucket Policies and User Policies</a>.</p> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketPolicy.html#API_control_GetBucketPolicy_Examples">Examples</a> section.</p> <p>The following actions are related to <code>GetBucketPolicy</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html">GetObject</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketPolicy.html">PutBucketPolicy</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketPolicy.html">DeleteBucketPolicy</a> </p> </li> </ul>
@@ -2902,9 +2902,9 @@ class AsyncS3ControlClient:
 
     async def get_bucket_replication(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> (
         "capo_s3_control.types.get_bucket_replication_result.GetBucketReplicationResult"
@@ -2952,9 +2952,9 @@ class AsyncS3ControlClient:
 
     async def get_bucket_tagging(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_bucket_tagging_result.GetBucketTaggingResult":
         """<note> <p>This action gets an Amazon S3 on Outposts bucket's tags. To get an S3 bucket tags, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketTagging.html">GetBucketTagging</a> in the <i>Amazon S3 API Reference</i>. </p> </note> <p>Returns the tag set associated with the Outposts bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html">Using Amazon S3 on Outposts</a> in the <i>Amazon S3 User Guide</i>.</p> <p>To use this action, you must have permission to perform the <code>GetBucketTagging</code> action. By default, the bucket owner has this permission and can grant this permission to others.</p> <p> <code>GetBucketTagging</code> has the following special error:</p> <ul> <li> <p>Error code: <code>NoSuchTagSetError</code> </p> <ul> <li> <p>Description: There is no tag set associated with the bucket.</p> </li> </ul> </li> </ul> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketTagging.html#API_control_GetBucketTagging_Examples">Examples</a> section.</p> <p>The following actions are related to <code>GetBucketTagging</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketTagging.html">PutBucketTagging</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketTagging.html">DeleteBucketTagging</a> </p> </li> </ul>
@@ -3000,9 +3000,9 @@ class AsyncS3ControlClient:
 
     async def get_bucket_versioning(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_bucket_versioning_result.GetBucketVersioningResult":
         """<note> <p>This operation returns the versioning state for S3 on Outposts buckets only. To return the versioning state for an S3 bucket, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketVersioning.html">GetBucketVersioning</a> in the <i>Amazon S3 API Reference</i>. </p> </note> <p>Returns the versioning state for an S3 on Outposts bucket. With S3 Versioning, you can save multiple distinct copies of your objects and recover from unintended user actions and application failures.</p> <p>If you've never set versioning on your bucket, it has no versioning state. In that case, the <code>GetBucketVersioning</code> request does not return a versioning state value.</p> <p>For more information about versioning, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html">Versioning</a> in the <i>Amazon S3 User Guide</i>.</p> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketVersioning.html#API_control_GetBucketVersioning_Examples">Examples</a> section.</p> <p>The following operations are related to <code>GetBucketVersioning</code> for S3 on Outposts.</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketVersioning.html">PutBucketVersioning</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html">PutBucketLifecycleConfiguration</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketLifecycleConfiguration.html">GetBucketLifecycleConfiguration</a> </p> </li> </ul>
@@ -3048,10 +3048,10 @@ class AsyncS3ControlClient:
 
     async def get_data_access(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         target: "capo_s3_control.types.s3_prefix.S3Prefix",
         permission: "capo_s3_control.types.permission.Permission",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         duration_seconds: Optional[
             "capo_s3_control.types.duration_seconds.DurationSeconds"
@@ -3135,9 +3135,9 @@ class AsyncS3ControlClient:
 
     async def get_job_tagging(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         job_id: "capo_s3_control.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_job_tagging_result.GetJobTaggingResult":
         """<p>Returns the tags on an S3 Batch Operations job. </p> <dl> <dt>Permissions</dt> <dd> <p>To use the <code>GetJobTagging</code> operation, you must have permission to perform the <code>s3:GetJobTagging</code> action. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/batch-ops-managing-jobs.html#batch-ops-job-tags">Controlling access and labeling jobs using tags</a> in the <i>Amazon S3 User Guide</i>.</p> </dd> </dl> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html">CreateJob</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutJobTagging.html">PutJobTagging</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteJobTagging.html">DeleteJobTagging</a> </p> </li> </ul>
@@ -3186,9 +3186,9 @@ class AsyncS3ControlClient:
 
     async def get_multi_region_access_point(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.multi_region_access_point_name.MultiRegionAccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_multi_region_access_point_result.GetMultiRegionAccessPointResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Returns configuration information about the specified Multi-Region Access Point.</p> <p>This action will always be routed to the US West (Oregon) Region. For more information about the restrictions around working with Multi-Region Access Points, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html">Multi-Region Access Point restrictions and limitations</a> in the <i>Amazon S3 User Guide</i>.</p> <p>The following actions are related to <code>GetMultiRegionAccessPoint</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html">CreateMultiRegionAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteMultiRegionAccessPoint.html">DeleteMultiRegionAccessPoint</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeMultiRegionAccessPointOperation.html">DescribeMultiRegionAccessPointOperation</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListMultiRegionAccessPoints.html">ListMultiRegionAccessPoints</a> </p> </li> </ul>
@@ -3234,9 +3234,9 @@ class AsyncS3ControlClient:
 
     async def get_multi_region_access_point_policy(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.multi_region_access_point_name.MultiRegionAccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_multi_region_access_point_policy_result.GetMultiRegionAccessPointPolicyResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Returns the access control policy of the specified Multi-Region Access Point.</p> <p>This action will always be routed to the US West (Oregon) Region. For more information about the restrictions around working with Multi-Region Access Points, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html">Multi-Region Access Point restrictions and limitations</a> in the <i>Amazon S3 User Guide</i>.</p> <p>The following actions are related to <code>GetMultiRegionAccessPointPolicy</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPointPolicyStatus.html">GetMultiRegionAccessPointPolicyStatus</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutMultiRegionAccessPointPolicy.html">PutMultiRegionAccessPointPolicy</a> </p> </li> </ul>
@@ -3282,9 +3282,9 @@ class AsyncS3ControlClient:
 
     async def get_multi_region_access_point_policy_status(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.multi_region_access_point_name.MultiRegionAccessPointName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_multi_region_access_point_policy_status_result.GetMultiRegionAccessPointPolicyStatusResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Indicates whether the specified Multi-Region Access Point has an access control policy that allows public access.</p> <p>This action will always be routed to the US West (Oregon) Region. For more information about the restrictions around working with Multi-Region Access Points, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html">Multi-Region Access Point restrictions and limitations</a> in the <i>Amazon S3 User Guide</i>.</p> <p>The following actions are related to <code>GetMultiRegionAccessPointPolicyStatus</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetMultiRegionAccessPointPolicy.html">GetMultiRegionAccessPointPolicy</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutMultiRegionAccessPointPolicy.html">PutMultiRegionAccessPointPolicy</a> </p> </li> </ul>
@@ -3330,9 +3330,9 @@ class AsyncS3ControlClient:
 
     async def get_multi_region_access_point_routes(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         mrap: "capo_s3_control.types.multi_region_access_point_id.MultiRegionAccessPointId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_multi_region_access_point_routes_result.GetMultiRegionAccessPointRoutesResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Returns the routing configuration for a Multi-Region Access Point, indicating which Regions are active or passive.</p> <p>To obtain routing control changes and failover requests, use the Amazon S3 failover control infrastructure endpoints in these five Amazon Web Services Regions:</p> <ul> <li> <p> <code>us-east-1</code> </p> </li> <li> <p> <code>us-west-2</code> </p> </li> <li> <p> <code>ap-southeast-2</code> </p> </li> <li> <p> <code>ap-northeast-1</code> </p> </li> <li> <p> <code>eu-west-1</code> </p> </li> </ul>
@@ -3378,8 +3378,8 @@ class AsyncS3ControlClient:
 
     async def get_public_access_block(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_public_access_block_output.GetPublicAccessBlockOutput":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Retrieves the <code>PublicAccessBlock</code> configuration for an Amazon Web Services account. This operation returns the effective account-level configuration, which may inherit from organization-level policies. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html"> Using Amazon S3 block public access</a>.</p> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeletePublicAccessBlock.html">DeletePublicAccessBlock</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutPublicAccessBlock.html">PutPublicAccessBlock</a> </p> </li> </ul>
@@ -3424,9 +3424,9 @@ class AsyncS3ControlClient:
 
     async def get_storage_lens_configuration(
         self,
+        *,
         config_id: "capo_s3_control.types.config_id.ConfigId",
         account_id: "capo_s3_control.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_storage_lens_configuration_result.GetStorageLensConfigurationResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Gets the Amazon S3 Storage Lens configuration. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens.html">Assessing your storage activity and usage with Amazon S3 Storage Lens </a> in the <i>Amazon S3 User Guide</i>. For a complete list of S3 Storage Lens metrics, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_metrics_glossary.html">S3 Storage Lens metrics glossary</a> in the <i>Amazon S3 User Guide</i>.</p> <note> <p>To use this action, you must have permission to perform the <code>s3:GetStorageLensConfiguration</code> action. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html">Setting permissions to use Amazon S3 Storage Lens</a> in the <i>Amazon S3 User Guide</i>.</p> </note>
@@ -3472,9 +3472,9 @@ class AsyncS3ControlClient:
 
     async def get_storage_lens_configuration_tagging(
         self,
+        *,
         config_id: "capo_s3_control.types.config_id.ConfigId",
         account_id: "capo_s3_control.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.get_storage_lens_configuration_tagging_result.GetStorageLensConfigurationTaggingResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Gets the tags of Amazon S3 Storage Lens configuration. For more information about S3 Storage Lens, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens.html">Assessing your storage activity and usage with Amazon S3 Storage Lens </a> in the <i>Amazon S3 User Guide</i>.</p> <note> <p>To use this action, you must have permission to perform the <code>s3:GetStorageLensConfigurationTagging</code> action. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html">Setting permissions to use Amazon S3 Storage Lens</a> in the <i>Amazon S3 User Guide</i>.</p> </note>
@@ -3520,9 +3520,9 @@ class AsyncS3ControlClient:
 
     async def get_storage_lens_group(
         self,
+        *,
         name: "capo_s3_control.types.storage_lens_group_name.StorageLensGroupName",
         account_id: "capo_s3_control.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> (
         "capo_s3_control.types.get_storage_lens_group_result.GetStorageLensGroupResult"
@@ -3570,8 +3570,8 @@ class AsyncS3ControlClient:
 
     async def list_access_grants(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.continuation_token.ContinuationToken"
@@ -3649,8 +3649,8 @@ class AsyncS3ControlClient:
 
     async def iter_list_access_grants(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.continuation_token.ContinuationToken"
@@ -3669,8 +3669,8 @@ class AsyncS3ControlClient:
         _token = next_token
         while True:
             _response = await self.list_access_grants(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 next_token=_token,
                 max_results=max_results,
                 grantee_type=grantee_type,
@@ -3687,8 +3687,8 @@ class AsyncS3ControlClient:
 
     async def list_access_grants_instances(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.continuation_token.ContinuationToken"
@@ -3742,8 +3742,8 @@ class AsyncS3ControlClient:
 
     async def iter_list_access_grants_instances(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.continuation_token.ContinuationToken"
@@ -3753,8 +3753,8 @@ class AsyncS3ControlClient:
         _token = next_token
         while True:
             _response = await self.list_access_grants_instances(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3766,8 +3766,8 @@ class AsyncS3ControlClient:
 
     async def list_access_grants_locations(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.continuation_token.ContinuationToken"
@@ -3825,8 +3825,8 @@ class AsyncS3ControlClient:
 
     async def iter_list_access_grants_locations(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.continuation_token.ContinuationToken"
@@ -3837,8 +3837,8 @@ class AsyncS3ControlClient:
         _token = next_token
         while True:
             _response = await self.list_access_grants_locations(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 next_token=_token,
                 max_results=max_results,
                 location_scope=location_scope,
@@ -3851,8 +3851,8 @@ class AsyncS3ControlClient:
 
     async def list_access_points(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         bucket: Optional["capo_s3_control.types.bucket_name.BucketName"] = None,
         next_token: Optional[
@@ -3922,8 +3922,8 @@ class AsyncS3ControlClient:
 
     async def iter_list_access_points(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         bucket: Optional["capo_s3_control.types.bucket_name.BucketName"] = None,
         next_token: Optional[
@@ -3940,8 +3940,8 @@ class AsyncS3ControlClient:
         _token = next_token
         while True:
             _response = await self.list_access_points(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 bucket=bucket,
                 next_token=_token,
                 max_results=max_results,
@@ -3956,8 +3956,8 @@ class AsyncS3ControlClient:
 
     async def list_access_points_for_directory_buckets(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         directory_bucket: Optional[
             "capo_s3_control.types.bucket_name.BucketName"
@@ -4017,8 +4017,8 @@ class AsyncS3ControlClient:
 
     async def iter_list_access_points_for_directory_buckets(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         directory_bucket: Optional[
             "capo_s3_control.types.bucket_name.BucketName"
@@ -4031,8 +4031,8 @@ class AsyncS3ControlClient:
         _token = next_token
         while True:
             _response = await self.list_access_points_for_directory_buckets(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 directory_bucket=directory_bucket,
                 next_token=_token,
                 max_results=max_results,
@@ -4047,8 +4047,8 @@ class AsyncS3ControlClient:
 
     async def list_access_points_for_object_lambda(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.non_empty_max_length1024_string.NonEmptyMaxLength1024String"
@@ -4102,8 +4102,8 @@ class AsyncS3ControlClient:
 
     async def iter_list_access_points_for_object_lambda(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.non_empty_max_length1024_string.NonEmptyMaxLength1024String"
@@ -4113,8 +4113,8 @@ class AsyncS3ControlClient:
         _token = next_token
         while True:
             _response = await self.list_access_points_for_object_lambda(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4128,8 +4128,8 @@ class AsyncS3ControlClient:
 
     async def list_caller_access_grants(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         grant_scope: Optional["capo_s3_control.types.s3_prefix.S3Prefix"] = None,
         next_token: Optional[
@@ -4199,8 +4199,8 @@ class AsyncS3ControlClient:
 
     async def iter_list_caller_access_grants(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         grant_scope: Optional["capo_s3_control.types.s3_prefix.S3Prefix"] = None,
         next_token: Optional[
@@ -4217,8 +4217,8 @@ class AsyncS3ControlClient:
         _token = next_token
         while True:
             _response = await self.list_caller_access_grants(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 grant_scope=grant_scope,
                 next_token=_token,
                 max_results=max_results,
@@ -4235,8 +4235,8 @@ class AsyncS3ControlClient:
 
     async def list_jobs(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         job_statuses: Optional[
             "capo_s3_control.types.job_status_list.JobStatusList"
@@ -4299,8 +4299,8 @@ class AsyncS3ControlClient:
 
     async def iter_list_jobs(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         job_statuses: Optional[
             "capo_s3_control.types.job_status_list.JobStatusList"
@@ -4313,8 +4313,8 @@ class AsyncS3ControlClient:
         _token = next_token
         while True:
             _response = await self.list_jobs(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 job_statuses=job_statuses,
                 next_token=_token,
                 max_results=max_results,
@@ -4327,8 +4327,8 @@ class AsyncS3ControlClient:
 
     async def list_multi_region_access_points(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.non_empty_max_length1024_string.NonEmptyMaxLength1024String"
@@ -4382,8 +4382,8 @@ class AsyncS3ControlClient:
 
     async def iter_list_multi_region_access_points(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.non_empty_max_length1024_string.NonEmptyMaxLength1024String"
@@ -4393,8 +4393,8 @@ class AsyncS3ControlClient:
         _token = next_token
         while True:
             _response = await self.list_multi_region_access_points(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4406,8 +4406,8 @@ class AsyncS3ControlClient:
 
     async def list_regional_buckets(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.non_empty_max_length1024_string.NonEmptyMaxLength1024String"
@@ -4467,8 +4467,8 @@ class AsyncS3ControlClient:
 
     async def iter_list_regional_buckets(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.non_empty_max_length1024_string.NonEmptyMaxLength1024String"
@@ -4481,8 +4481,8 @@ class AsyncS3ControlClient:
         _token = next_token
         while True:
             _response = await self.list_regional_buckets(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 next_token=_token,
                 max_results=max_results,
                 outpost_id=outpost_id,
@@ -4495,8 +4495,8 @@ class AsyncS3ControlClient:
 
     async def list_storage_lens_configurations(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.continuation_token.ContinuationToken"
@@ -4546,8 +4546,8 @@ class AsyncS3ControlClient:
 
     async def iter_list_storage_lens_configurations(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.continuation_token.ContinuationToken"
@@ -4556,8 +4556,8 @@ class AsyncS3ControlClient:
         _token = next_token
         while True:
             _response = await self.list_storage_lens_configurations(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 next_token=_token,
             )
             yield _response
@@ -4568,8 +4568,8 @@ class AsyncS3ControlClient:
 
     async def list_storage_lens_groups(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.continuation_token.ContinuationToken"
@@ -4619,8 +4619,8 @@ class AsyncS3ControlClient:
 
     async def iter_list_storage_lens_groups(
         self,
-        account_id: "capo_s3_control.types.account_id.AccountId",
         *,
+        account_id: "capo_s3_control.types.account_id.AccountId",
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         next_token: Optional[
             "capo_s3_control.types.continuation_token.ContinuationToken"
@@ -4629,8 +4629,8 @@ class AsyncS3ControlClient:
         _token = next_token
         while True:
             _response = await self.list_storage_lens_groups(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 next_token=_token,
             )
             yield _response
@@ -4641,9 +4641,9 @@ class AsyncS3ControlClient:
 
     async def list_tags_for_resource(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         resource_arn: "capo_s3_control.types.s3_resource_arn.S3ResourceArn",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> (
         "capo_s3_control.types.list_tags_for_resource_result.ListTagsForResourceResult"
@@ -4691,9 +4691,9 @@ class AsyncS3ControlClient:
 
     async def put_access_grants_instance_resource_policy(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         policy: "capo_s3_control.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         organization: Optional[
             "capo_s3_control.types.organization.Organization"
@@ -4745,10 +4745,10 @@ class AsyncS3ControlClient:
 
     async def put_access_point_configuration_for_object_lambda(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.object_lambda_access_point_name.ObjectLambdaAccessPointName",
         configuration: "capo_s3_control.types.object_lambda_configuration.ObjectLambdaConfiguration",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Replaces configuration for an Object Lambda Access Point.</p> <p>The following actions are related to <code>PutAccessPointConfigurationForObjectLambda</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointConfigurationForObjectLambda.html">GetAccessPointConfigurationForObjectLambda</a> </p> </li> </ul>
@@ -4795,10 +4795,10 @@ class AsyncS3ControlClient:
 
     async def put_access_point_policy(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.access_point_name.AccessPointName",
         policy: "capo_s3_control.types.policy.Policy",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p>Associates an access policy with the specified access point. Each access point can have only one policy, so a request made to this API replaces any existing policy associated with the specified access point.</p> <p></p> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html#API_control_PutAccessPointPolicy_Examples">Examples</a> section.</p> <p>The following actions are related to <code>PutAccessPointPolicy</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicy.html">GetAccessPointPolicy</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicy.html">DeleteAccessPointPolicy</a> </p> </li> </ul>
@@ -4844,10 +4844,10 @@ class AsyncS3ControlClient:
 
     async def put_access_point_policy_for_object_lambda(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.object_lambda_access_point_name.ObjectLambdaAccessPointName",
         policy: "capo_s3_control.types.object_lambda_policy.ObjectLambdaPolicy",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Creates or replaces resource policy for an Object Lambda Access Point. For an example policy, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/olap-create.html#olap-create-cli">Creating Object Lambda Access Points</a> in the <i>Amazon S3 User Guide</i>.</p> <p>The following actions are related to <code>PutAccessPointPolicyForObjectLambda</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicyForObjectLambda.html">DeleteAccessPointPolicyForObjectLambda</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetAccessPointPolicyForObjectLambda.html">GetAccessPointPolicyForObjectLambda</a> </p> </li> </ul>
@@ -4893,10 +4893,10 @@ class AsyncS3ControlClient:
 
     async def put_access_point_scope(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         name: "capo_s3_control.types.access_point_name.AccessPointName",
         scope: "capo_s3_control.types.scope.Scope",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p>Creates or replaces the access point scope for a directory bucket. You can use the access point scope to restrict access to specific prefixes, API operations, or a combination of both.</p> <note> <p>You can specify any amount of prefixes, but the total length of characters of all prefixes must be less than 256 bytes in size.</p> </note> <p>To use this operation, you must have the permission to perform the <code>s3express:PutAccessPointScope</code> action.</p> <p>For information about REST API errors, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#RESTErrorResponses">REST error responses</a>.</p>
@@ -4942,9 +4942,9 @@ class AsyncS3ControlClient:
 
     async def put_bucket_lifecycle_configuration(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         lifecycle_configuration: Optional[
             "capo_s3_control.types.lifecycle_configuration.LifecycleConfiguration"
@@ -4994,10 +4994,10 @@ class AsyncS3ControlClient:
 
     async def put_bucket_policy(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
         policy: "capo_s3_control.types.policy.Policy",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         confirm_remove_self_bucket_access: Optional[
             "capo_s3_control.types.confirm_remove_self_bucket_access.ConfirmRemoveSelfBucketAccess"
@@ -5051,10 +5051,10 @@ class AsyncS3ControlClient:
 
     async def put_bucket_replication(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
         replication_configuration: "capo_s3_control.types.replication_configuration.ReplicationConfiguration",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This action creates an Amazon S3 on Outposts bucket's replication configuration. To create an S3 bucket's replication configuration, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html">PutBucketReplication</a> in the <i>Amazon S3 API Reference</i>. </p> </note> <p>Creates a replication configuration or replaces an existing one. For information about S3 replication on Outposts configuration, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3OutpostsReplication.html">Replicating objects for S3 on Outposts</a> in the <i>Amazon S3 User Guide</i>.</p> <note> <p>It can take a while to propagate <code>PUT</code> or <code>DELETE</code> requests for a replication configuration to all S3 on Outposts systems. Therefore, the replication configuration that's returned by a <code>GET</code> request soon after a <code>PUT</code> or <code>DELETE</code> request might return a more recent result than what's on the Outpost. If an Outpost is offline, the delay in updating the replication configuration on that Outpost can be significant.</p> </note> <p>Specify the replication configuration in the request body. In the replication configuration, you provide the following information:</p> <ul> <li> <p>The name of the destination bucket or buckets where you want S3 on Outposts to replicate objects</p> </li> <li> <p>The Identity and Access Management (IAM) role that S3 on Outposts can assume to replicate objects on your behalf</p> </li> <li> <p>Other relevant information, such as replication rules</p> </li> </ul> <p>A replication configuration must include at least one rule and can contain a maximum of 100. Each rule identifies a subset of objects to replicate by filtering the objects in the source Outposts bucket. To choose additional subsets of objects to replicate, add a rule for each subset.</p> <p>To specify a subset of the objects in the source Outposts bucket to apply a replication rule to, add the <code>Filter</code> element as a child of the <code>Rule</code> element. You can filter objects based on an object key prefix, one or more object tags, or both. When you add the <code>Filter</code> element in the configuration, you must also add the following elements: <code>DeleteMarkerReplication</code>, <code>Status</code>, and <code>Priority</code>.</p> <p>Using <code>PutBucketReplication</code> on Outposts requires that both the source and destination buckets must have versioning enabled. For information about enabling versioning on a bucket, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3OutpostsManagingVersioning.html">Managing S3 Versioning for your S3 on Outposts bucket</a>.</p> <p>For information about S3 on Outposts replication failure reasons, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/outposts-replication-eventbridge.html#outposts-replication-failure-codes">Replication failure reasons</a> in the <i>Amazon S3 User Guide</i>.</p> <p> <b>Handling Replication of Encrypted Objects</b> </p> <p>Outposts buckets are encrypted at all times. All the objects in the source Outposts bucket are encrypted and can be replicated. Also, all the replicas in the destination Outposts bucket are encrypted with the same encryption key as the objects in the source Outposts bucket.</p> <p> <b>Permissions</b> </p> <p>To create a <code>PutBucketReplication</code> request, you must have <code>s3-outposts:PutReplicationConfiguration</code> permissions for the bucket. The Outposts bucket owner has this permission by default and can grant it to others. For more information about permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3OutpostsIAM.html">Setting up IAM with S3 on Outposts</a> and <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3OutpostsBucketPolicy.html">Managing access to S3 on Outposts buckets</a>. </p> <note> <p>To perform this operation, the user or role must also have the <code>iam:CreateRole</code> and <code>iam:PassRole</code> permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html">Granting a user permissions to pass a role to an Amazon Web Services service</a>.</p> </note> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketReplication.html#API_control_PutBucketReplication_Examples">Examples</a> section.</p> <p>The following operations are related to <code>PutBucketReplication</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketReplication.html">GetBucketReplication</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketReplication.html">DeleteBucketReplication</a> </p> </li> </ul>
@@ -5100,10 +5100,10 @@ class AsyncS3ControlClient:
 
     async def put_bucket_tagging(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
         tagging: "capo_s3_control.types.tagging.Tagging",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This action puts tags on an Amazon S3 on Outposts bucket. To put tags on an S3 bucket, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html">PutBucketTagging</a> in the <i>Amazon S3 API Reference</i>. </p> </note> <p>Sets the tags for an S3 on Outposts bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html">Using Amazon S3 on Outposts</a> in the <i>Amazon S3 User Guide</i>.</p> <p>Use tags to organize your Amazon Web Services bill to reflect your own cost structure. To do this, sign up to get your Amazon Web Services account bill with tag key values included. Then, to see the cost of combined resources, organize your billing information according to resources with the same tag key values. For example, you can tag several resources with a specific application name, and then organize your billing information to see the total cost of that application across several services. For more information, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Cost allocation and tagging</a>.</p> <note> <p>Within a bucket, if you add a tag that has the same key as an existing tag, the new value overwrites the old value. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/CostAllocTagging.html"> Using cost allocation in Amazon S3 bucket tags</a>.</p> </note> <p>To use this action, you must have permissions to perform the <code>s3-outposts:PutBucketTagging</code> action. The Outposts bucket owner has this permission by default and can grant this permission to others. For more information about permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources"> Permissions Related to Bucket Subresource Operations</a> and <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html">Managing access permissions to your Amazon S3 resources</a>.</p> <p> <code>PutBucketTagging</code> has the following special errors:</p> <ul> <li> <p>Error code: <code>InvalidTagError</code> </p> <ul> <li> <p>Description: The tag provided was not a valid tag. This error can occur if the tag did not pass input validation. For information about tag restrictions, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/allocation-tag-restrictions.html"> User-Defined Tag Restrictions</a> and <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/aws-tag-restrictions.html"> Amazon Web Services-Generated Cost Allocation Tag Restrictions</a>.</p> </li> </ul> </li> <li> <p>Error code: <code>MalformedXMLError</code> </p> <ul> <li> <p>Description: The XML provided does not match the schema.</p> </li> </ul> </li> <li> <p>Error code: <code>OperationAbortedError </code> </p> <ul> <li> <p>Description: A conflicting conditional action is currently in progress against this resource. Try again.</p> </li> </ul> </li> <li> <p>Error code: <code>InternalError</code> </p> <ul> <li> <p>Description: The service was unable to apply the provided tag to the bucket.</p> </li> </ul> </li> </ul> <p>All Amazon S3 on Outposts REST API requests for this action require an additional parameter of <code>x-amz-outpost-id</code> to be passed with the request. In addition, you must use an S3 on Outposts endpoint hostname prefix instead of <code>s3-control</code>. For an example of the request syntax for Amazon S3 on Outposts that uses the S3 on Outposts endpoint hostname prefix and the <code>x-amz-outpost-id</code> derived by using the access point ARN, see the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketTagging.html#API_control_PutBucketTagging_Examples">Examples</a> section.</p> <p>The following actions are related to <code>PutBucketTagging</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetBucketTagging.html">GetBucketTagging</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteBucketTagging.html">DeleteBucketTagging</a> </p> </li> </ul>
@@ -5149,10 +5149,10 @@ class AsyncS3ControlClient:
 
     async def put_bucket_versioning(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         bucket: "capo_s3_control.types.bucket_name.BucketName",
         versioning_configuration: "capo_s3_control.types.versioning_configuration.VersioningConfiguration",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         mfa: Optional["capo_s3_control.types.mfa.MFA"] = None,
     ) -> None:
@@ -5202,10 +5202,10 @@ class AsyncS3ControlClient:
 
     async def put_job_tagging(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         job_id: "capo_s3_control.types.job_id.JobId",
         tags: "capo_s3_control.types.s3_tag_set.S3TagSet",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.put_job_tagging_result.PutJobTaggingResult":
         """<p>Sets the supplied tag-set on an S3 Batch Operations job.</p> <p>A tag is a key-value pair. You can associate S3 Batch Operations tags with any job by sending a PUT request against the tagging subresource that is associated with the job. To modify the existing tag set, you can either replace the existing tag set entirely, or make changes within the existing tag set by retrieving the existing tag set using <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetJobTagging.html">GetJobTagging</a>, modify that tag set, and use this operation to replace the tag set with the one you modified. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/batch-ops-managing-jobs.html#batch-ops-job-tags">Controlling access and labeling jobs using tags</a> in the <i>Amazon S3 User Guide</i>. </p> <note> <ul> <li> <p>If you send this request with an empty tag set, Amazon S3 deletes the existing tag set on the Batch Operations job. If you use this method, you are charged for a Tier 1 Request (PUT). For more information, see <a href="http://aws.amazon.com/s3/pricing/">Amazon S3 pricing</a>.</p> </li> <li> <p>For deleting existing tags for your Batch Operations job, a <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteJobTagging.html">DeleteJobTagging</a> request is preferred because it achieves the same result without incurring charges.</p> </li> <li> <p>A few things to consider about using tags:</p> <ul> <li> <p>Amazon S3 limits the maximum number of tags to 50 tags per job.</p> </li> <li> <p>You can associate up to 50 tags with a job as long as they have unique tag keys.</p> </li> <li> <p>A tag key can be up to 128 Unicode characters in length, and tag values can be up to 256 Unicode characters in length.</p> </li> <li> <p>The key and values are case sensitive.</p> </li> <li> <p>For tagging-related restrictions related to characters and encodings, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/allocation-tag-restrictions.html">User-Defined Tag Restrictions</a> in the <i>Billing and Cost Management User Guide</i>.</p> </li> </ul> </li> </ul> </note> <dl> <dt>Permissions</dt> <dd> <p>To use the <code>PutJobTagging</code> operation, you must have permission to perform the <code>s3:PutJobTagging</code> action.</p> </dd> </dl> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html">CreateJob</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetJobTagging.html">GetJobTagging</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteJobTagging.html">DeleteJobTagging</a> </p> </li> </ul>
@@ -5257,9 +5257,9 @@ class AsyncS3ControlClient:
 
     async def put_multi_region_access_point_policy(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         details: "capo_s3_control.types.put_multi_region_access_point_policy_input.PutMultiRegionAccessPointPolicyInput",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         client_token: Optional[
             "capo_s3_control.types.multi_region_access_point_client_token.MultiRegionAccessPointClientToken"
@@ -5312,9 +5312,9 @@ class AsyncS3ControlClient:
 
     async def put_public_access_block(
         self,
+        *,
         public_access_block_configuration: "capo_s3_control.types.public_access_block_configuration.PublicAccessBlockConfiguration",
         account_id: "capo_s3_control.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Creates or modifies the <code>PublicAccessBlock</code> configuration for an Amazon Web Services account. This operation may be restricted when the account is managed by organization-level Block Public Access policies. You might get an Access Denied (403) error when the account is managed by organization-level Block Public Access policies. Organization-level policies override account-level settings, preventing direct account-level modifications. For this operation, users must have the <code>s3:PutAccountPublicAccessBlock</code> permission. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html"> Using Amazon S3 block public access</a>.</p> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_GetPublicAccessBlock.html">GetPublicAccessBlock</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeletePublicAccessBlock.html">DeletePublicAccessBlock</a> </p> </li> </ul>
@@ -5358,10 +5358,10 @@ class AsyncS3ControlClient:
 
     async def put_storage_lens_configuration(
         self,
+        *,
         config_id: "capo_s3_control.types.config_id.ConfigId",
         account_id: "capo_s3_control.types.account_id.AccountId",
         storage_lens_configuration: "capo_s3_control.types.storage_lens_configuration.StorageLensConfiguration",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         tags: Optional[
             "capo_s3_control.types.storage_lens_tags.StorageLensTags"
@@ -5413,10 +5413,10 @@ class AsyncS3ControlClient:
 
     async def put_storage_lens_configuration_tagging(
         self,
+        *,
         config_id: "capo_s3_control.types.config_id.ConfigId",
         account_id: "capo_s3_control.types.account_id.AccountId",
         tags: "capo_s3_control.types.storage_lens_tags.StorageLensTags",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.put_storage_lens_configuration_tagging_result.PutStorageLensConfigurationTaggingResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Put or replace tags on an existing Amazon S3 Storage Lens configuration. For more information about S3 Storage Lens, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens.html">Assessing your storage activity and usage with Amazon S3 Storage Lens </a> in the <i>Amazon S3 User Guide</i>.</p> <note> <p>To use this action, you must have permission to perform the <code>s3:PutStorageLensConfigurationTagging</code> action. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage_lens_iam_permissions.html">Setting permissions to use Amazon S3 Storage Lens</a> in the <i>Amazon S3 User Guide</i>.</p> </note>
@@ -5464,10 +5464,10 @@ class AsyncS3ControlClient:
 
     async def submit_multi_region_access_point_routes(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         mrap: "capo_s3_control.types.multi_region_access_point_id.MultiRegionAccessPointId",
         route_updates: "capo_s3_control.types.route_list.RouteList",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.submit_multi_region_access_point_routes_result.SubmitMultiRegionAccessPointRoutesResult":
         """<note> <p>This operation is not supported by directory buckets.</p> </note> <p>Submits an updated route configuration for a Multi-Region Access Point. This API operation updates the routing status for the specified Regions from active to passive, or from passive to active. A value of <code>0</code> indicates a passive status, which means that traffic won't be routed to the specified Region. A value of <code>100</code> indicates an active status, which means that traffic will be routed to the specified Region. At least one Region must be active at all times.</p> <p>When the routing configuration is changed, any in-progress operations (uploads, copies, deletes, and so on) to formerly active Regions will continue to run to their final completion state (success or failure). The routing configurations of any Regions that aren’t specified remain unchanged.</p> <note> <p>Updated routing configurations might not be immediately applied. It can take up to 2 minutes for your changes to take effect.</p> </note> <p>To submit routing control changes and failover requests, use the Amazon S3 failover control infrastructure endpoints in these five Amazon Web Services Regions:</p> <ul> <li> <p> <code>us-east-1</code> </p> </li> <li> <p> <code>us-west-2</code> </p> </li> <li> <p> <code>ap-southeast-2</code> </p> </li> <li> <p> <code>ap-northeast-1</code> </p> </li> <li> <p> <code>eu-west-1</code> </p> </li> </ul>
@@ -5515,10 +5515,10 @@ class AsyncS3ControlClient:
 
     async def tag_resource(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         resource_arn: "capo_s3_control.types.s3_resource_arn.S3ResourceArn",
         tags: "capo_s3_control.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.tag_resource_result.TagResourceResult":
         """<p> Creates a new user-defined tag or updates an existing tag. Each tag is a label consisting of a key and value that is applied to your resource. Tags can help you organize, track costs for, and control access to your resources. You can add up to 50 Amazon Web Services resource tags for each S3 resource. </p> <note> <p>This operation is only supported for the following Amazon S3 resource:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.html">General purpose buckets</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tagging.html">Access Points for directory buckets</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.html">Access Points for general purpose buckets</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-tagging.html">Directory buckets</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html">S3 Storage Lens groups</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-tagging.html">S3 Access Grants instances, registered locations, or grants</a>.</p> </li> </ul> </note> <dl> <dt>Permissions</dt> <dd> <p>For general purpose buckets, access points for general purpose buckets, Storage Lens groups, and S3 Access Grants, you must have the <code>s3:TagResource</code> permission to use this operation. </p> </dd> <dt>Directory bucket permissions</dt> <dd> <p>For directory buckets, you must have the <code>s3express:TagResource</code> permission to use this operation. For more information about directory buckets policies and permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-permissions.html">Identity and Access Management (IAM) for S3 Express One Zone</a> in the <i>Amazon S3 User Guide</i>.</p> </dd> <dt>HTTP Host header syntax</dt> <dd> <p> <b>Directory buckets </b> - The HTTP Host header syntax is <code>s3express-control.<i>region</i>.amazonaws.com</code>.</p> </dd> </dl> <p>For information about S3 Tagging errors, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#S3TaggingErrorCodeList">List of Amazon S3 Tagging error codes</a>.</p>
@@ -5566,10 +5566,10 @@ class AsyncS3ControlClient:
 
     async def untag_resource(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         resource_arn: "capo_s3_control.types.s3_resource_arn.S3ResourceArn",
         tag_keys: "capo_s3_control.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.untag_resource_result.UntagResourceResult":
         """<p>This operation removes the specified user-defined tags from an S3 resource. You can pass one or more tag keys. </p> <note> <p>This operation is only supported for the following Amazon S3 resources:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.html">General purpose buckets</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-db-tagging.html">Access Points for directory buckets</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-tagging.html">Access Points for general purpose buckets</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-tagging.html">Directory buckets</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-lens-groups.html">S3 Storage Lens groups</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-tagging.html">S3 Access Grants instances, registered locations, and grants</a>.</p> </li> </ul> </note> <dl> <dt>Permissions</dt> <dd> <p>For general purpose buckets, access points for general purpose buckets, Storage Lens groups, and S3 Access Grants, you must have the <code>s3:UntagResource</code> permission to use this operation. </p> </dd> <dt>Directory bucket permissions</dt> <dd> <p>For directory buckets, you must have the <code>s3express:UntagResource</code> permission to use this operation. For more information about directory buckets policies and permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-permissions.html">Identity and Access Management (IAM) for S3 Express One Zone</a> in the <i>Amazon S3 User Guide</i>.</p> </dd> <dt>HTTP Host header syntax</dt> <dd> <p> <b>Directory buckets </b> - The HTTP Host header syntax is <code>s3express-control.<i>region</i>.amazonaws.com</code>.</p> </dd> </dl> <p>For information about S3 Tagging errors, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#S3TaggingErrorCodeList">List of Amazon S3 Tagging error codes</a>.</p>
@@ -5617,10 +5617,10 @@ class AsyncS3ControlClient:
 
     async def update_access_grants_location(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         access_grants_location_id: "capo_s3_control.types.access_grants_location_id.AccessGrantsLocationId",
         iam_role_arn: "capo_s3_control.types.iam_role_arn.IAMRoleArn",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.update_access_grants_location_result.UpdateAccessGrantsLocationResult":
         """<p>Updates the IAM role of a registered location in your S3 Access Grants instance.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3:UpdateAccessGrantsLocation</code> permission to use this operation. </p> </dd> <dt>Additional Permissions</dt> <dd> <p>You must also have the following permission: <code>iam:PassRole</code> </p> </dd> </dl>
@@ -5668,10 +5668,10 @@ class AsyncS3ControlClient:
 
     async def update_job_priority(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         job_id: "capo_s3_control.types.job_id.JobId",
         priority: "capo_s3_control.types.job_priority.JobPriority",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> "capo_s3_control.types.update_job_priority_result.UpdateJobPriorityResult":
         """<p>Updates an existing S3 Batch Operations job's priority. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/batch-ops.html">S3 Batch Operations</a> in the <i>Amazon S3 User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>To use the <code>UpdateJobPriority</code> operation, you must have permission to perform the <code>s3:UpdateJobPriority</code> action.</p> </dd> </dl> <p>Related actions include:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateJob.html">CreateJob</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListJobs.html">ListJobs</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DescribeJob.html">DescribeJob</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html">UpdateJobStatus</a> </p> </li> </ul>
@@ -5723,10 +5723,10 @@ class AsyncS3ControlClient:
 
     async def update_job_status(
         self,
+        *,
         account_id: "capo_s3_control.types.account_id.AccountId",
         job_id: "capo_s3_control.types.job_id.JobId",
         requested_job_status: "capo_s3_control.types.requested_job_status.RequestedJobStatus",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
         status_update_reason: Optional[
             "capo_s3_control.types.job_status_update_reason.JobStatusUpdateReason"
@@ -5785,10 +5785,10 @@ class AsyncS3ControlClient:
 
     async def update_storage_lens_group(
         self,
+        *,
         name: "capo_s3_control.types.storage_lens_group_name.StorageLensGroupName",
         account_id: "capo_s3_control.types.account_id.AccountId",
         storage_lens_group: "capo_s3_control.types.storage_lens_group.StorageLensGroup",
-        *,
         config_overrides: Optional[AsyncS3ControlClientConfig] = None,
     ) -> None:
         """<p> Updates the existing Storage Lens group.</p> <p>To use this operation, you must have the permission to perform the <code>s3:UpdateStorageLensGroup</code> action. For more information about the required Storage Lens Groups permissions, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens_iam_permissions.html#storage_lens_groups_permissions">Setting account permissions to use S3 Storage Lens groups</a>.</p> <p>For information about Storage Lens groups errors, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#S3LensErrorCodeList">List of Amazon S3 Storage Lens error codes</a>.</p>

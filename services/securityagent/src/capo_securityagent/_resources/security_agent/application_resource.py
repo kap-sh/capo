@@ -110,8 +110,8 @@ class ApplicationResource:
 
     def read(
         self,
-        application_id: "capo_securityagent.types.application_id.ApplicationId",
         *,
+        application_id: "capo_securityagent.types.application_id.ApplicationId",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.get_application_response.GetApplicationResponse":
         """<p>Retrieves information about an application.</p>
@@ -154,8 +154,8 @@ class ApplicationResource:
 
     def update(
         self,
-        application_id: "capo_securityagent.types.application_id.ApplicationId",
         *,
+        application_id: "capo_securityagent.types.application_id.ApplicationId",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
         role_arn: Optional["capo_securityagent.types.role_arn.RoleArn"] = None,
         default_kms_key_id: Optional[
@@ -210,8 +210,8 @@ class ApplicationResource:
 
     def delete(
         self,
-        application_id: "capo_securityagent.types.application_id.ApplicationId",
         *,
+        application_id: "capo_securityagent.types.application_id.ApplicationId",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> None:
         """<p>Deletes an application and its associated configuration, including IAM Identity Center settings.</p>
@@ -368,8 +368,8 @@ class AsyncApplicationResource:
 
     async def read(
         self,
-        application_id: "capo_securityagent.types.application_id.ApplicationId",
         *,
+        application_id: "capo_securityagent.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.get_application_response.GetApplicationResponse":
         """<p>Retrieves information about an application.</p>
@@ -413,8 +413,8 @@ class AsyncApplicationResource:
 
     async def update(
         self,
-        application_id: "capo_securityagent.types.application_id.ApplicationId",
         *,
+        application_id: "capo_securityagent.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         role_arn: Optional["capo_securityagent.types.role_arn.RoleArn"] = None,
         default_kms_key_id: Optional[
@@ -470,8 +470,8 @@ class AsyncApplicationResource:
 
     async def delete(
         self,
-        application_id: "capo_securityagent.types.application_id.ApplicationId",
         *,
+        application_id: "capo_securityagent.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> None:
         """<p>Deletes an application and its associated configuration, including IAM Identity Center settings.</p>

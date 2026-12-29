@@ -217,10 +217,10 @@ class AsyncKinesisAnalyticsClient:
 
     async def add_application_cloud_watch_logging_option(
         self,
+        *,
         application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics.types.application_version_id.ApplicationVersionId",
         cloud_watch_logging_option: "capo_kinesis_analytics.types.cloud_watch_logging_option.CloudWatchLoggingOption",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.add_application_cloud_watch_logging_option_response.AddApplicationCloudWatchLoggingOptionResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p>Adds a CloudWatch log stream to monitor application configuration errors. For more information about using CloudWatch log streams with Amazon Kinesis Analytics applications, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/cloudwatch-logs.html">Working with Amazon CloudWatch Logs</a>.</p>
@@ -273,10 +273,10 @@ class AsyncKinesisAnalyticsClient:
 
     async def add_application_input(
         self,
+        *,
         application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics.types.application_version_id.ApplicationVersionId",
         input: "capo_kinesis_analytics.types.input.Input",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.add_application_input_response.AddApplicationInputResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p> Adds a streaming source to your Amazon Kinesis application. For conceptual information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/how-it-works-input.html">Configuring Application Input</a>. </p> <p>You can add a streaming source either when you create an application or you can use this operation to add a streaming source after you create an application. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/API_CreateApplication.html">CreateApplication</a>.</p> <p>Any configuration update, including adding a streaming source using this operation, results in a new version of the application. You can use the <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/API_DescribeApplication.html">DescribeApplication</a> operation to find the current application version. </p> <p>This operation requires permissions to perform the <code>kinesisanalytics:AddApplicationInput</code> action.</p>
@@ -330,11 +330,11 @@ class AsyncKinesisAnalyticsClient:
 
     async def add_application_input_processing_configuration(
         self,
+        *,
         application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics.types.application_version_id.ApplicationVersionId",
         input_id: "capo_kinesis_analytics.types.id.Id",
         input_processing_configuration: "capo_kinesis_analytics.types.input_processing_configuration.InputProcessingConfiguration",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.add_application_input_processing_configuration_response.AddApplicationInputProcessingConfigurationResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p>Adds an <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/API_InputProcessingConfiguration.html">InputProcessingConfiguration</a> to an application. An input processor preprocesses records on the input stream before the application's SQL code executes. Currently, the only input processor available is <a href="https://docs.aws.amazon.com/lambda/">AWS Lambda</a>.</p>
@@ -390,10 +390,10 @@ class AsyncKinesisAnalyticsClient:
 
     async def add_application_output(
         self,
+        *,
         application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics.types.application_version_id.ApplicationVersionId",
         output: "capo_kinesis_analytics.types.output.Output",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.add_application_output_response.AddApplicationOutputResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p>Adds an external destination to your Amazon Kinesis Analytics application.</p> <p>If you want Amazon Kinesis Analytics to deliver data from an in-application stream within your application to an external destination (such as an Amazon Kinesis stream, an Amazon Kinesis Firehose delivery stream, or an AWS Lambda function), you add the relevant configuration to your application using this operation. You can configure one or more outputs for your application. Each output configuration maps an in-application stream and an external destination.</p> <p> You can use one of the output configurations to deliver data from your in-application error stream to an external destination so that you can analyze the errors. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/how-it-works-output.html">Understanding Application Output (Destination)</a>. </p> <p> Any configuration update, including adding a streaming source using this operation, results in a new version of the application. You can use the <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/API_DescribeApplication.html">DescribeApplication</a> operation to find the current application version.</p> <p>For the limits on the number of application inputs and outputs you can configure, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/limits.html">Limits</a>.</p> <p>This operation requires permissions to perform the <code>kinesisanalytics:AddApplicationOutput</code> action.</p>
@@ -446,10 +446,10 @@ class AsyncKinesisAnalyticsClient:
 
     async def add_application_reference_data_source(
         self,
+        *,
         application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics.types.application_version_id.ApplicationVersionId",
         reference_data_source: "capo_kinesis_analytics.types.reference_data_source.ReferenceDataSource",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.add_application_reference_data_source_response.AddApplicationReferenceDataSourceResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p>Adds a reference data source to an existing application.</p> <p>Amazon Kinesis Analytics reads reference data (that is, an Amazon S3 object) and creates an in-application table within your application. In the request, you provide the source (S3 bucket name and object key name), name of the in-application table to create, and the necessary mapping information that describes how data in Amazon S3 object maps to columns in the resulting in-application table.</p> <p> For conceptual information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/how-it-works-input.html">Configuring Application Input</a>. For the limits on data sources you can add to your application, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/limits.html">Limits</a>. </p> <p> This operation requires permissions to perform the <code>kinesisanalytics:AddApplicationOutput</code> action. </p>
@@ -502,8 +502,8 @@ class AsyncKinesisAnalyticsClient:
 
     async def create_application(
         self,
-        application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
         application_description: Optional[
             "capo_kinesis_analytics.types.application_description.ApplicationDescription"
@@ -583,9 +583,9 @@ class AsyncKinesisAnalyticsClient:
 
     async def delete_application(
         self,
+        *,
         application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         create_timestamp: "capo_kinesis_analytics.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.delete_application_response.DeleteApplicationResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p>Deletes the specified application. Amazon Kinesis Analytics halts application execution and deletes the application, including any application artifacts (such as in-application streams, reference table, and application code).</p> <p>This operation requires permissions to perform the <code>kinesisanalytics:DeleteApplication</code> action.</p>
@@ -635,10 +635,10 @@ class AsyncKinesisAnalyticsClient:
 
     async def delete_application_cloud_watch_logging_option(
         self,
+        *,
         application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics.types.application_version_id.ApplicationVersionId",
         cloud_watch_logging_option_id: "capo_kinesis_analytics.types.id.Id",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.delete_application_cloud_watch_logging_option_response.DeleteApplicationCloudWatchLoggingOptionResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p>Deletes a CloudWatch log stream from an application. For more information about using CloudWatch log streams with Amazon Kinesis Analytics applications, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/cloudwatch-logs.html">Working with Amazon CloudWatch Logs</a>.</p>
@@ -692,10 +692,10 @@ class AsyncKinesisAnalyticsClient:
 
     async def delete_application_input_processing_configuration(
         self,
+        *,
         application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics.types.application_version_id.ApplicationVersionId",
         input_id: "capo_kinesis_analytics.types.id.Id",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.delete_application_input_processing_configuration_response.DeleteApplicationInputProcessingConfigurationResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p>Deletes an <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/API_InputProcessingConfiguration.html">InputProcessingConfiguration</a> from an input.</p>
@@ -749,10 +749,10 @@ class AsyncKinesisAnalyticsClient:
 
     async def delete_application_output(
         self,
+        *,
         application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics.types.application_version_id.ApplicationVersionId",
         output_id: "capo_kinesis_analytics.types.id.Id",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.delete_application_output_response.DeleteApplicationOutputResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p>Deletes output destination configuration from your application configuration. Amazon Kinesis Analytics will no longer write data from the corresponding in-application stream to the external output destination.</p> <p>This operation requires permissions to perform the <code>kinesisanalytics:DeleteApplicationOutput</code> action.</p>
@@ -805,10 +805,10 @@ class AsyncKinesisAnalyticsClient:
 
     async def delete_application_reference_data_source(
         self,
+        *,
         application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics.types.application_version_id.ApplicationVersionId",
         reference_id: "capo_kinesis_analytics.types.id.Id",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.delete_application_reference_data_source_response.DeleteApplicationReferenceDataSourceResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p>Deletes a reference data source configuration from the specified application configuration.</p> <p>If the application is running, Amazon Kinesis Analytics immediately removes the in-application table that you created using the <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/API_AddApplicationReferenceDataSource.html">AddApplicationReferenceDataSource</a> operation. </p> <p>This operation requires permissions to perform the <code>kinesisanalytics.DeleteApplicationReferenceDataSource</code> action.</p>
@@ -861,8 +861,8 @@ class AsyncKinesisAnalyticsClient:
 
     async def describe_application(
         self,
-        application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.describe_application_response.DescribeApplicationResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p>Returns information about a specific Amazon Kinesis Analytics application.</p> <p>If you want to retrieve a list of all applications in your account, use the <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/API_ListApplications.html">ListApplications</a> operation.</p> <p>This operation requires permissions to perform the <code>kinesisanalytics:DescribeApplication</code> action. You can use <code>DescribeApplication</code> to get the current application versionId, which you need to call other operations such as <code>Update</code>. </p>
@@ -1038,8 +1038,8 @@ class AsyncKinesisAnalyticsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_kinesis_analytics.types.kinesis_analytics_arn.KinesisAnalyticsARN",
         *,
+        resource_arn: "capo_kinesis_analytics.types.kinesis_analytics_arn.KinesisAnalyticsARN",
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves the list of key-value tags assigned to the application. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/how-tagging.html">Using Tagging</a>.</p>
@@ -1086,9 +1086,9 @@ class AsyncKinesisAnalyticsClient:
 
     async def start_application(
         self,
+        *,
         application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         input_configurations: "capo_kinesis_analytics.types.input_configurations.InputConfigurations",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.start_application_response.StartApplicationResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p>Starts the specified Amazon Kinesis Analytics application. After creating an application, you must exclusively call this operation to start your application.</p> <p>After the application starts, it begins consuming the input data, processes it, and writes the output to the configured destination.</p> <p> The application status must be <code>READY</code> for you to start an application. You can get the application status in the console or using the <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/API_DescribeApplication.html">DescribeApplication</a> operation.</p> <p>After you start the application, you can stop the application from processing the input by calling the <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/API_StopApplication.html">StopApplication</a> operation.</p> <p>This operation requires permissions to perform the <code>kinesisanalytics:StartApplication</code> action.</p>
@@ -1139,8 +1139,8 @@ class AsyncKinesisAnalyticsClient:
 
     async def stop_application(
         self,
-        application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         *,
+        application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> (
         "capo_kinesis_analytics.types.stop_application_response.StopApplicationResponse"
@@ -1189,9 +1189,9 @@ class AsyncKinesisAnalyticsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_kinesis_analytics.types.kinesis_analytics_arn.KinesisAnalyticsARN",
         tags: "capo_kinesis_analytics.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.tag_resource_response.TagResourceResponse":
         """<p>Adds one or more key-value tags to a Kinesis Analytics application. Note that the maximum number of application tags includes system tags. The maximum number of user-defined application tags is 50. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/how-tagging.html">Using Tagging</a>.</p>
@@ -1242,9 +1242,9 @@ class AsyncKinesisAnalyticsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_kinesis_analytics.types.kinesis_analytics_arn.KinesisAnalyticsARN",
         tag_keys: "capo_kinesis_analytics.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from a Kinesis Analytics application. For more information, see <a href="https://docs.aws.amazon.com/kinesisanalytics/latest/dev/how-tagging.html">Using Tagging</a>.</p>
@@ -1295,10 +1295,10 @@ class AsyncKinesisAnalyticsClient:
 
     async def update_application(
         self,
+        *,
         application_name: "capo_kinesis_analytics.types.application_name.ApplicationName",
         current_application_version_id: "capo_kinesis_analytics.types.application_version_id.ApplicationVersionId",
         application_update: "capo_kinesis_analytics.types.application_update.ApplicationUpdate",
-        *,
         config_overrides: Optional[AsyncKinesisAnalyticsClientConfig] = None,
     ) -> "capo_kinesis_analytics.types.update_application_response.UpdateApplicationResponse":
         """<note> <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p> </note> <p>Updates an existing Amazon Kinesis Analytics application. Using this API, you can update application code, input configuration, and output configuration. </p> <p>Note that Amazon Kinesis Analytics updates the <code>CurrentApplicationVersionId</code> each time you update your application. </p> <p>This operation requires permission for the <code>kinesisanalytics:UpdateApplication</code> action.</p>

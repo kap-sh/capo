@@ -274,12 +274,12 @@ class EntityResolutionClient:
 
     def add_policy_statement(
         self,
+        *,
         arn: "capo_entityresolution.types.venice_global_arn.VeniceGlobalArn",
         statement_id: "capo_entityresolution.types.statement_id.StatementId",
         effect: "capo_entityresolution.types.statement_effect.StatementEffect",
         action: "capo_entityresolution.types.statement_action_list.StatementActionList",
         principal: "capo_entityresolution.types.statement_principal_list.StatementPrincipalList",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         condition: Optional[
             "capo_entityresolution.types.statement_condition.StatementCondition"
@@ -342,9 +342,9 @@ class EntityResolutionClient:
 
     def batch_delete_unique_id(
         self,
+        *,
         workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         unique_ids: "capo_entityresolution.types.unique_id_list.UniqueIdList",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         input_source: Optional[str] = None,
     ) -> "capo_entityresolution.types.batch_delete_unique_id_output.BatchDeleteUniqueIdOutput":
@@ -396,10 +396,10 @@ class EntityResolutionClient:
 
     def create_id_mapping_workflow(
         self,
+        *,
         workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         input_source_config: "capo_entityresolution.types.id_mapping_workflow_input_source_config.IdMappingWorkflowInputSourceConfig",
         id_mapping_techniques: "capo_entityresolution.types.id_mapping_techniques.IdMappingTechniques",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         description: Optional[
             "capo_entityresolution.types.description.Description"
@@ -480,9 +480,9 @@ class EntityResolutionClient:
 
     def create_id_namespace(
         self,
+        *,
         id_namespace_name: "capo_entityresolution.types.entity_name.EntityName",
         type: "capo_entityresolution.types.id_namespace_type.IdNamespaceType",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         description: Optional[
             "capo_entityresolution.types.description.Description"
@@ -561,12 +561,12 @@ class EntityResolutionClient:
 
     def create_matching_workflow(
         self,
+        *,
         workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         input_source_config: "capo_entityresolution.types.input_source_config.InputSourceConfig",
         output_source_config: "capo_entityresolution.types.output_source_config.OutputSourceConfig",
         resolution_techniques: "capo_entityresolution.types.resolution_techniques.ResolutionTechniques",
         role_arn: str,
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         description: Optional[
             "capo_entityresolution.types.description.Description"
@@ -639,9 +639,9 @@ class EntityResolutionClient:
 
     def create_schema_mapping(
         self,
+        *,
         schema_name: "capo_entityresolution.types.entity_name.EntityName",
         mapped_input_fields: "capo_entityresolution.types.schema_input_attributes.SchemaInputAttributes",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         description: Optional[
             "capo_entityresolution.types.description.Description"
@@ -702,8 +702,8 @@ class EntityResolutionClient:
 
     def delete_id_mapping_workflow(
         self,
-        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         *,
+        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.delete_id_mapping_workflow_output.DeleteIdMappingWorkflowOutput":
         """<p>Deletes the <code>IdMappingWorkflow</code> with a given name. This operation returns a <code>ResourceNotFoundException</code> if a workflow with the given name does not exist.</p>
@@ -752,8 +752,8 @@ class EntityResolutionClient:
 
     def delete_id_namespace(
         self,
-        id_namespace_name: "capo_entityresolution.types.entity_name.EntityName",
         *,
+        id_namespace_name: "capo_entityresolution.types.entity_name.EntityName",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> (
         "capo_entityresolution.types.delete_id_namespace_output.DeleteIdNamespaceOutput"
@@ -803,8 +803,8 @@ class EntityResolutionClient:
 
     def delete_matching_workflow(
         self,
-        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         *,
+        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.delete_matching_workflow_output.DeleteMatchingWorkflowOutput":
         """<p>Deletes the <code>MatchingWorkflow</code> with a given name. This operation returns a <code>ResourceNotFoundException</code> if a workflow with the given name does not exist.</p>
@@ -853,9 +853,9 @@ class EntityResolutionClient:
 
     def delete_policy_statement(
         self,
+        *,
         arn: "capo_entityresolution.types.venice_global_arn.VeniceGlobalArn",
         statement_id: "capo_entityresolution.types.statement_id.StatementId",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.delete_policy_statement_output.DeletePolicyStatementOutput":
         """<p>Deletes the policy statement.</p>
@@ -906,8 +906,8 @@ class EntityResolutionClient:
 
     def delete_schema_mapping(
         self,
-        schema_name: "capo_entityresolution.types.entity_name.EntityName",
         *,
+        schema_name: "capo_entityresolution.types.entity_name.EntityName",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.delete_schema_mapping_output.DeleteSchemaMappingOutput":
         """<p>Deletes the <code>SchemaMapping</code> with a given name. This operation returns a <code>ResourceNotFoundException</code> if a schema with the given name does not exist. This operation will fail if there is a <code>MatchingWorkflow</code> object that references the <code>SchemaMapping</code> in the workflow's <code>InputSourceConfig</code>.</p>
@@ -956,9 +956,9 @@ class EntityResolutionClient:
 
     def generate_match_id(
         self,
+        *,
         workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         records: "capo_entityresolution.types.record_list.RecordList",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         processing_type: Optional[
             "capo_entityresolution.types.processing_type.ProcessingType"
@@ -1024,9 +1024,9 @@ class EntityResolutionClient:
 
     def get_id_mapping_job(
         self,
+        *,
         workflow_name: "capo_entityresolution.types.entity_name_or_id_mapping_workflow_arn.EntityNameOrIdMappingWorkflowArn",
         job_id: "capo_entityresolution.types.job_id.JobId",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.get_id_mapping_job_output.GetIdMappingJobOutput":
         """<p>Returns the status, metrics, and errors (if there are any) that are associated with a job.</p>
@@ -1076,8 +1076,8 @@ class EntityResolutionClient:
 
     def get_id_mapping_workflow(
         self,
-        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         *,
+        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.get_id_mapping_workflow_output.GetIdMappingWorkflowOutput":
         """<p>Returns the <code>IdMappingWorkflow</code> with a given name, if it exists.</p>
@@ -1125,8 +1125,8 @@ class EntityResolutionClient:
 
     def get_id_namespace(
         self,
-        id_namespace_name: "capo_entityresolution.types.entity_name_or_id_namespace_arn.EntityNameOrIdNamespaceArn",
         *,
+        id_namespace_name: "capo_entityresolution.types.entity_name_or_id_namespace_arn.EntityNameOrIdNamespaceArn",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.get_id_namespace_output.GetIdNamespaceOutput":
         """<p>Returns the <code>IdNamespace</code> with a given name, if it exists.</p>
@@ -1174,9 +1174,9 @@ class EntityResolutionClient:
 
     def get_match_id(
         self,
+        *,
         workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         record: "capo_entityresolution.types.record_attribute_map.RecordAttributeMap",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         apply_normalization: Optional[bool] = None,
     ) -> "capo_entityresolution.types.get_match_id_output.GetMatchIdOutput":
@@ -1239,9 +1239,9 @@ class EntityResolutionClient:
 
     def get_matching_job(
         self,
+        *,
         workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         job_id: "capo_entityresolution.types.job_id.JobId",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.get_matching_job_output.GetMatchingJobOutput":
         """<p>Returns the status, metrics, and errors (if there are any) that are associated with a job.</p>
@@ -1291,8 +1291,8 @@ class EntityResolutionClient:
 
     def get_matching_workflow(
         self,
-        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         *,
+        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.get_matching_workflow_output.GetMatchingWorkflowOutput":
         """<p>Returns the <code>MatchingWorkflow</code> with a given name, if it exists.</p>
@@ -1340,8 +1340,8 @@ class EntityResolutionClient:
 
     def get_policy(
         self,
-        arn: "capo_entityresolution.types.venice_global_arn.VeniceGlobalArn",
         *,
+        arn: "capo_entityresolution.types.venice_global_arn.VeniceGlobalArn",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.get_policy_output.GetPolicyOutput":
         """<p>Returns the resource-based policy.</p>
@@ -1389,9 +1389,9 @@ class EntityResolutionClient:
 
     def get_provider_service(
         self,
+        *,
         provider_name: "capo_entityresolution.types.entity_name.EntityName",
         provider_service_name: "capo_entityresolution.types.provider_service_arn.ProviderServiceArn",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.get_provider_service_output.GetProviderServiceOutput":
         """<p>Returns the <code>ProviderService</code> of a given name.</p>
@@ -1441,8 +1441,8 @@ class EntityResolutionClient:
 
     def get_schema_mapping(
         self,
-        schema_name: "capo_entityresolution.types.entity_name.EntityName",
         *,
+        schema_name: "capo_entityresolution.types.entity_name.EntityName",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.get_schema_mapping_output.GetSchemaMappingOutput":
         """<p>Returns the SchemaMapping of a given name.</p>
@@ -1490,8 +1490,8 @@ class EntityResolutionClient:
 
     def list_id_mapping_jobs(
         self,
-        workflow_name: "capo_entityresolution.types.entity_name_or_id_mapping_workflow_arn.EntityNameOrIdMappingWorkflowArn",
         *,
+        workflow_name: "capo_entityresolution.types.entity_name_or_id_mapping_workflow_arn.EntityNameOrIdMappingWorkflowArn",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         next_token: Optional["capo_entityresolution.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -1547,8 +1547,8 @@ class EntityResolutionClient:
 
     def iter_list_id_mapping_jobs(
         self,
-        workflow_name: "capo_entityresolution.types.entity_name_or_id_mapping_workflow_arn.EntityNameOrIdMappingWorkflowArn",
         *,
+        workflow_name: "capo_entityresolution.types.entity_name_or_id_mapping_workflow_arn.EntityNameOrIdMappingWorkflowArn",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         next_token: Optional["capo_entityresolution.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -1556,8 +1556,8 @@ class EntityResolutionClient:
         _token = next_token
         while True:
             _response = self.list_id_mapping_jobs(
-                workflow_name=workflow_name,
                 config_overrides=config_overrides,
+                workflow_name=workflow_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1721,8 +1721,8 @@ class EntityResolutionClient:
 
     def list_matching_jobs(
         self,
-        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         *,
+        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         next_token: Optional["capo_entityresolution.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -1778,8 +1778,8 @@ class EntityResolutionClient:
 
     def iter_list_matching_jobs(
         self,
-        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         *,
+        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         next_token: Optional["capo_entityresolution.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -1787,8 +1787,8 @@ class EntityResolutionClient:
         _token = next_token
         while True:
             _response = self.list_matching_jobs(
-                workflow_name=workflow_name,
                 config_overrides=config_overrides,
+                workflow_name=workflow_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2034,8 +2034,8 @@ class EntityResolutionClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_entityresolution.types.venice_global_arn.VeniceGlobalArn",
         *,
+        resource_arn: "capo_entityresolution.types.venice_global_arn.VeniceGlobalArn",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Displays the tags associated with an Entity Resolution resource. In Entity Resolution, <code>SchemaMapping</code>, and <code>MatchingWorkflow</code> can be tagged.</p>
@@ -2081,9 +2081,9 @@ class EntityResolutionClient:
 
     def put_policy(
         self,
+        *,
         arn: "capo_entityresolution.types.venice_global_arn.VeniceGlobalArn",
         policy: "capo_entityresolution.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         token: Optional["capo_entityresolution.types.policy_token.PolicyToken"] = None,
     ) -> "capo_entityresolution.types.put_policy_output.PutPolicyOutput":
@@ -2138,8 +2138,8 @@ class EntityResolutionClient:
 
     def start_id_mapping_job(
         self,
-        workflow_name: "capo_entityresolution.types.entity_name_or_id_mapping_workflow_arn.EntityNameOrIdMappingWorkflowArn",
         *,
+        workflow_name: "capo_entityresolution.types.entity_name_or_id_mapping_workflow_arn.EntityNameOrIdMappingWorkflowArn",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         output_source_config: Optional[
             "capo_entityresolution.types.id_mapping_job_output_source_config.IdMappingJobOutputSourceConfig"
@@ -2199,8 +2199,8 @@ class EntityResolutionClient:
 
     def start_matching_job(
         self,
-        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         *,
+        workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.start_matching_job_output.StartMatchingJobOutput":
         """<p>Starts the <code>MatchingJob</code> of a workflow. The workflow must have previously been created using the <code>CreateMatchingWorkflow</code> endpoint.</p>
@@ -2250,9 +2250,9 @@ class EntityResolutionClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_entityresolution.types.venice_global_arn.VeniceGlobalArn",
         tags: "capo_entityresolution.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.tag_resource_output.TagResourceOutput":
         """<p>Assigns one or more tags (key-value pairs) to the specified Entity Resolution resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. In Entity Resolution, <code>SchemaMapping</code> and <code>MatchingWorkflow</code> can be tagged. Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters. You can use the <code>TagResource</code> action with a resource that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p>
@@ -2300,9 +2300,9 @@ class EntityResolutionClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_entityresolution.types.venice_global_arn.VeniceGlobalArn",
         tag_keys: "capo_entityresolution.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
     ) -> "capo_entityresolution.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes one or more tags from the specified Entity Resolution resource. In Entity Resolution, <code>SchemaMapping</code>, and <code>MatchingWorkflow</code> can be tagged.</p>
@@ -2349,10 +2349,10 @@ class EntityResolutionClient:
 
     def update_id_mapping_workflow(
         self,
+        *,
         workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         input_source_config: "capo_entityresolution.types.id_mapping_workflow_input_source_config.IdMappingWorkflowInputSourceConfig",
         id_mapping_techniques: "capo_entityresolution.types.id_mapping_techniques.IdMappingTechniques",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         description: Optional[
             "capo_entityresolution.types.description.Description"
@@ -2428,8 +2428,8 @@ class EntityResolutionClient:
 
     def update_id_namespace(
         self,
-        id_namespace_name: "capo_entityresolution.types.entity_name.EntityName",
         *,
+        id_namespace_name: "capo_entityresolution.types.entity_name.EntityName",
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         description: Optional[
             "capo_entityresolution.types.description.Description"
@@ -2501,12 +2501,12 @@ class EntityResolutionClient:
 
     def update_matching_workflow(
         self,
+        *,
         workflow_name: "capo_entityresolution.types.entity_name.EntityName",
         input_source_config: "capo_entityresolution.types.input_source_config.InputSourceConfig",
         output_source_config: "capo_entityresolution.types.output_source_config.OutputSourceConfig",
         resolution_techniques: "capo_entityresolution.types.resolution_techniques.ResolutionTechniques",
         role_arn: str,
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         description: Optional[
             "capo_entityresolution.types.description.Description"
@@ -2574,9 +2574,9 @@ class EntityResolutionClient:
 
     def update_schema_mapping(
         self,
+        *,
         schema_name: "capo_entityresolution.types.entity_name.EntityName",
         mapped_input_fields: "capo_entityresolution.types.schema_input_attributes.SchemaInputAttributes",
-        *,
         config_overrides: Optional[EntityResolutionClientConfig] = None,
         description: Optional[
             "capo_entityresolution.types.description.Description"

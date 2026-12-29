@@ -50,8 +50,8 @@ class ModelCopyResource:
     def create_model_copy_job(
         self,
         source_model_arn: "capo_bedrock.types.model_arn.ModelArn",
-        target_model_name: "capo_bedrock.types.custom_model_name.CustomModelName",
         *,
+        target_model_name: "capo_bedrock.types.custom_model_name.CustomModelName",
         config_overrides: Optional[BedrockClientConfig] = None,
         model_kms_key_id: Optional["capo_bedrock.types.kms_key_id.KmsKeyId"] = None,
         target_model_tags: Optional["capo_bedrock.types.tag_list.TagList"] = None,
@@ -265,8 +265,8 @@ class AsyncModelCopyResource:
     async def create_model_copy_job(
         self,
         source_model_arn: "capo_bedrock.types.model_arn.ModelArn",
-        target_model_name: "capo_bedrock.types.custom_model_name.CustomModelName",
         *,
+        target_model_name: "capo_bedrock.types.custom_model_name.CustomModelName",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         model_kms_key_id: Optional["capo_bedrock.types.kms_key_id.KmsKeyId"] = None,
         target_model_tags: Optional["capo_bedrock.types.tag_list.TagList"] = None,

@@ -42,8 +42,8 @@ class ResourceEndpointAssociation:
 
     def delete(
         self,
-        resource_endpoint_association_identifier: "capo_vpc_lattice.types.resource_endpoint_association_identifier.ResourceEndpointAssociationIdentifier",
         *,
+        resource_endpoint_association_identifier: "capo_vpc_lattice.types.resource_endpoint_association_identifier.ResourceEndpointAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_resource_endpoint_association_response.DeleteResourceEndpointAssociationResponse":
         """<p>Disassociates the resource configuration from the resource VPC endpoint.</p>
@@ -91,8 +91,8 @@ class ResourceEndpointAssociation:
 
     def list(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         resource_endpoint_association_identifier: Optional[
             "capo_vpc_lattice.types.resource_endpoint_association_identifier.ResourceEndpointAssociationIdentifier"
@@ -172,8 +172,8 @@ class AsyncResourceEndpointAssociation:
 
     async def delete(
         self,
-        resource_endpoint_association_identifier: "capo_vpc_lattice.types.resource_endpoint_association_identifier.ResourceEndpointAssociationIdentifier",
         *,
+        resource_endpoint_association_identifier: "capo_vpc_lattice.types.resource_endpoint_association_identifier.ResourceEndpointAssociationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_resource_endpoint_association_response.DeleteResourceEndpointAssociationResponse":
         """<p>Disassociates the resource configuration from the resource VPC endpoint.</p>
@@ -222,8 +222,8 @@ class AsyncResourceEndpointAssociation:
 
     async def list(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         resource_endpoint_association_identifier: Optional[
             "capo_vpc_lattice.types.resource_endpoint_association_identifier.ResourceEndpointAssociationIdentifier"

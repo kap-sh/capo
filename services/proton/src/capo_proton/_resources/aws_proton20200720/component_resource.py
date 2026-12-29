@@ -49,10 +49,10 @@ class ComponentResource:
 
     def put(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         template_file: "capo_proton.types.template_file_contents.TemplateFileContents",
         manifest: "capo_proton.types.template_manifest_contents.TemplateManifestContents",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         service_name: Optional["capo_proton.types.resource_name.ResourceName"] = None,
@@ -158,8 +158,8 @@ class ComponentResource:
 
     def read(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_component_output.GetComponentOutput":
         """<p>Get detailed data for a component.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
@@ -213,9 +213,9 @@ class ComponentResource:
 
     def update(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         deployment_type: "capo_proton.types.component_deployment_update_type.ComponentDeploymentUpdateType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         service_name: Optional[
@@ -317,8 +317,8 @@ class ComponentResource:
 
     def delete(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_component_output.DeleteComponentOutput":
         """<p>Delete an Proton component resource.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
@@ -458,10 +458,10 @@ class AsyncComponentResource:
 
     async def put(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         template_file: "capo_proton.types.template_file_contents.TemplateFileContents",
         manifest: "capo_proton.types.template_manifest_contents.TemplateManifestContents",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         service_name: Optional["capo_proton.types.resource_name.ResourceName"] = None,
@@ -568,8 +568,8 @@ class AsyncComponentResource:
 
     async def read(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.get_component_output.GetComponentOutput":
         """<p>Get detailed data for a component.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
@@ -624,9 +624,9 @@ class AsyncComponentResource:
 
     async def update(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         deployment_type: "capo_proton.types.component_deployment_update_type.ComponentDeploymentUpdateType",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         service_name: Optional[
@@ -729,8 +729,8 @@ class AsyncComponentResource:
 
     async def delete(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_component_output.DeleteComponentOutput":
         """<p>Delete an Proton component resource.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>

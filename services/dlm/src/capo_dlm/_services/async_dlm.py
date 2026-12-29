@@ -316,8 +316,8 @@ class AsyncDLMClient:
 
     async def delete_lifecycle_policy(
         self,
-        policy_id: "capo_dlm.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_dlm.types.policy_id.PolicyId",
         config_overrides: Optional[AsyncDLMClientConfig] = None,
     ) -> (
         "capo_dlm.types.delete_lifecycle_policy_response.DeleteLifecyclePolicyResponse"
@@ -451,8 +451,8 @@ class AsyncDLMClient:
 
     async def get_lifecycle_policy(
         self,
-        policy_id: "capo_dlm.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_dlm.types.policy_id.PolicyId",
         config_overrides: Optional[AsyncDLMClientConfig] = None,
     ) -> "capo_dlm.types.get_lifecycle_policy_response.GetLifecyclePolicyResponse":
         """<p>Gets detailed information about the specified lifecycle policy.</p>
@@ -499,8 +499,8 @@ class AsyncDLMClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_dlm.types.policy_arn.PolicyArn",
         *,
+        resource_arn: "capo_dlm.types.policy_arn.PolicyArn",
         config_overrides: Optional[AsyncDLMClientConfig] = None,
     ) -> "capo_dlm.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for the specified resource.</p>
@@ -548,8 +548,8 @@ class AsyncDLMClient:
 
     async def tag_resource(
         self,
-        resource_arn: "capo_dlm.types.policy_arn.PolicyArn",
         *,
+        resource_arn: "capo_dlm.types.policy_arn.PolicyArn",
         config_overrides: Optional[AsyncDLMClientConfig] = None,
         tags: Optional["capo_dlm.types.tag_map.TagMap"] = None,
     ) -> "capo_dlm.types.tag_resource_response.TagResourceResponse":
@@ -601,8 +601,8 @@ class AsyncDLMClient:
 
     async def untag_resource(
         self,
-        resource_arn: "capo_dlm.types.policy_arn.PolicyArn",
         *,
+        resource_arn: "capo_dlm.types.policy_arn.PolicyArn",
         config_overrides: Optional[AsyncDLMClientConfig] = None,
         tag_keys: Optional["capo_dlm.types.tag_key_list.TagKeyList"] = None,
     ) -> "capo_dlm.types.untag_resource_response.UntagResourceResponse":
@@ -654,8 +654,8 @@ class AsyncDLMClient:
 
     async def update_lifecycle_policy(
         self,
-        policy_id: "capo_dlm.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_dlm.types.policy_id.PolicyId",
         config_overrides: Optional[AsyncDLMClientConfig] = None,
         execution_role_arn: Optional[
             "capo_dlm.types.execution_role_arn.ExecutionRoleArn"

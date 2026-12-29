@@ -386,9 +386,9 @@ class EKSClient:
 
     def activate_certificate_authority(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         certificate_authority_id: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
     ) -> "capo_eks.types.activate_certificate_authority_response.ActivateCertificateAuthorityResponse":
@@ -442,11 +442,11 @@ class EKSClient:
 
     def associate_access_policy(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         principal_arn: "capo_eks.types.string.String",
         policy_arn: "capo_eks.types.string.String",
         access_scope: "capo_eks.types.access_scope.AccessScope",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> (
         "capo_eks.types.associate_access_policy_response.AssociateAccessPolicyResponse"
@@ -501,9 +501,9 @@ class EKSClient:
 
     def associate_encryption_config(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         encryption_config: "capo_eks.types.encryption_config_list.EncryptionConfigList",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
     ) -> "capo_eks.types.associate_encryption_config_response.AssociateEncryptionConfigResponse":
@@ -560,9 +560,9 @@ class EKSClient:
 
     def associate_identity_provider_config(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         oidc: "capo_eks.types.oidc_identity_provider_config_request.OidcIdentityProviderConfigRequest",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         tags: Optional["capo_eks.types.tag_map.TagMap"] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
@@ -623,9 +623,9 @@ class EKSClient:
 
     def cancel_update(
         self,
+        *,
         name: "capo_eks.types.string.String",
         update_id: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
     ) -> "capo_eks.types.cancel_update_response.CancelUpdateResponse":
@@ -683,9 +683,9 @@ class EKSClient:
 
     def create_access_entry(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         principal_arn: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         kubernetes_groups: Optional["capo_eks.types.string_list.StringList"] = None,
         tags: Optional["capo_eks.types.tag_map.TagMap"] = None,
@@ -757,9 +757,9 @@ class EKSClient:
 
     def create_addon(
         self,
+        *,
         cluster_name: "capo_eks.types.cluster_name.ClusterName",
         addon_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         addon_version: Optional["capo_eks.types.string.String"] = None,
         service_account_role_arn: Optional["capo_eks.types.role_arn.RoleArn"] = None,
@@ -849,12 +849,12 @@ class EKSClient:
 
     def create_capability(
         self,
+        *,
         capability_name: "capo_eks.types.string.String",
         cluster_name: "capo_eks.types.string.String",
         type: "capo_eks.types.capability_type.CapabilityType",
         role_arn: "capo_eks.types.string.String",
         delete_propagation_policy: "capo_eks.types.capability_delete_propagation_policy.CapabilityDeletePropagationPolicy",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
         configuration: Optional[
@@ -926,8 +926,8 @@ class EKSClient:
 
     def create_certificate_authority(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
     ) -> "capo_eks.types.create_certificate_authority_response.CreateCertificateAuthorityResponse":
@@ -981,10 +981,10 @@ class EKSClient:
 
     def create_cluster(
         self,
+        *,
         name: "capo_eks.types.cluster_name.ClusterName",
         role_arn: "capo_eks.types.string.String",
         resources_vpc_config: "capo_eks.types.vpc_config_request.VpcConfigRequest",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         version: Optional["capo_eks.types.string.String"] = None,
         kubernetes_network_config: Optional[
@@ -1151,9 +1151,9 @@ class EKSClient:
 
     def create_eks_anywhere_subscription(
         self,
+        *,
         name: "capo_eks.types.eks_anywhere_subscription_name.EksAnywhereSubscriptionName",
         term: "capo_eks.types.eks_anywhere_subscription_term.EksAnywhereSubscriptionTerm",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         license_quantity: Optional["capo_eks.types.integer.Integer"] = None,
         license_type: Optional[
@@ -1226,10 +1226,10 @@ class EKSClient:
 
     def create_fargate_profile(
         self,
+        *,
         fargate_profile_name: "capo_eks.types.string.String",
         cluster_name: "capo_eks.types.string.String",
         pod_execution_role_arn: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         subnets: Optional["capo_eks.types.string_list.StringList"] = None,
         selectors: Optional[
@@ -1301,11 +1301,11 @@ class EKSClient:
 
     def create_nodegroup(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         nodegroup_name: "capo_eks.types.string.String",
         subnets: "capo_eks.types.string_list.StringList",
         node_role: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         scaling_config: Optional[
             "capo_eks.types.nodegroup_scaling_config.NodegroupScalingConfig"
@@ -1438,11 +1438,11 @@ class EKSClient:
 
     def create_pod_identity_association(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         namespace: "capo_eks.types.string.String",
         service_account: "capo_eks.types.string.String",
         role_arn: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
         tags: Optional["capo_eks.types.tag_map.TagMap"] = None,
@@ -1526,9 +1526,9 @@ class EKSClient:
 
     def delete_access_entry(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         principal_arn: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.delete_access_entry_response.DeleteAccessEntryResponse":
         """<p>Deletes an access entry.</p> <p>Deleting an access entry of a type other than <code>Standard</code> can cause your cluster to function improperly. If you delete an access entry in error, you can recreate it.</p>
@@ -1576,9 +1576,9 @@ class EKSClient:
 
     def delete_addon(
         self,
+        *,
         cluster_name: "capo_eks.types.cluster_name.ClusterName",
         addon_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         preserve: Optional["capo_eks.types.boolean.Boolean"] = None,
     ) -> "capo_eks.types.delete_addon_response.DeleteAddonResponse":
@@ -1632,9 +1632,9 @@ class EKSClient:
 
     def delete_capability(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         capability_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.delete_capability_response.DeleteCapabilityResponse":
         """<p>Deletes a managed capability from your Amazon EKS cluster. When you delete a capability, Amazon EKS removes the capability infrastructure but retains all resources that were managed by the capability.</p> <p>Before deleting a capability, you should delete all Kubernetes resources that were created by the capability. After the capability is deleted, these resources become difficult to manage because the controller that managed them is no longer available. To delete resources before removing the capability, use <code>kubectl delete</code> or remove them through your GitOps workflow.</p>
@@ -1684,9 +1684,9 @@ class EKSClient:
 
     def delete_certificate_authority(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         certificate_authority_id: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
     ) -> "capo_eks.types.delete_certificate_authority_response.DeleteCertificateAuthorityResponse":
@@ -1741,8 +1741,8 @@ class EKSClient:
 
     def delete_cluster(
         self,
-        name: "capo_eks.types.string.String",
         *,
+        name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.delete_cluster_response.DeleteClusterResponse":
         """<p>Deletes an Amazon EKS cluster control plane.</p> <p>If you have active services and ingress resources in your cluster that are associated with a load balancer, you must delete those services before deleting the cluster so that the load balancers are deleted properly. Otherwise, you can have orphaned resources in your VPC that prevent you from being able to delete the VPC. For more information, see <a href="https://docs.aws.amazon.com/eks/latest/userguide/delete-cluster.html">Deleting a cluster</a> in the <i>Amazon EKS User Guide</i>.</p> <p>If you have managed node groups or Fargate profiles attached to the cluster, you must delete them first. For more information, see <code>DeleteNodgroup</code> and <code>DeleteFargateProfile</code>.</p>
@@ -1797,8 +1797,8 @@ class EKSClient:
 
     def delete_eks_anywhere_subscription(
         self,
-        id: "capo_eks.types.string.String",
         *,
+        id: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.delete_eks_anywhere_subscription_response.DeleteEksAnywhereSubscriptionResponse":
         """<p>Deletes an expired or inactive subscription. Deleting inactive subscriptions removes them from the Amazon Web Services Management Console view and from list/describe API responses. Subscriptions can only be cancelled within 7 days of creation and are cancelled by creating a ticket in the Amazon Web Services Support Center. </p>
@@ -1845,9 +1845,9 @@ class EKSClient:
 
     def delete_fargate_profile(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         fargate_profile_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.delete_fargate_profile_response.DeleteFargateProfileResponse":
         """<p>Deletes an Fargate profile.</p> <p>When you delete a Fargate profile, any <code>Pod</code> running on Fargate that was created with the profile is deleted. If the <code>Pod</code> matches another Fargate profile, then it is scheduled on Fargate with that profile. If it no longer matches any Fargate profiles, then it's not scheduled on Fargate and may remain in a pending state.</p> <p>Only one Fargate profile in a cluster can be in the <code>DELETING</code> status at a time. You must wait for a Fargate profile to finish deleting before you can delete any other profiles in that cluster.</p>
@@ -1896,9 +1896,9 @@ class EKSClient:
 
     def delete_nodegroup(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         nodegroup_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.delete_nodegroup_response.DeleteNodegroupResponse":
         """<p>Deletes a managed node group.</p>
@@ -1949,9 +1949,9 @@ class EKSClient:
 
     def delete_pod_identity_association(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         association_id: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.delete_pod_identity_association_response.DeletePodIdentityAssociationResponse":
         """<p>Deletes a EKS Pod Identity association.</p> <p>The temporary Amazon Web Services credentials from the previous IAM role session might still be valid until the session expiry. If you need to immediately revoke the temporary session credentials, then go to the role in the IAM console.</p>
@@ -2000,8 +2000,8 @@ class EKSClient:
 
     def deregister_cluster(
         self,
-        name: "capo_eks.types.string.String",
         *,
+        name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.deregister_cluster_response.DeregisterClusterResponse":
         """<p>Deregisters a connected cluster to remove it from the Amazon EKS control plane.</p> <p>A connected cluster is a Kubernetes cluster that you've connected to your control plane using the <a href="https://docs.aws.amazon.com/eks/latest/userguide/eks-connector.html">Amazon EKS Connector</a>.</p>
@@ -2050,9 +2050,9 @@ class EKSClient:
 
     def describe_access_entry(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         principal_arn: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_access_entry_response.DescribeAccessEntryResponse":
         """<p>Describes an access entry.</p>
@@ -2100,9 +2100,9 @@ class EKSClient:
 
     def describe_addon(
         self,
+        *,
         cluster_name: "capo_eks.types.cluster_name.ClusterName",
         addon_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_addon_response.DescribeAddonResponse":
         """<p>Describes an Amazon EKS add-on.</p>
@@ -2152,9 +2152,9 @@ class EKSClient:
 
     def wait_until_addon_active(
         self,
+        *,
         cluster_name: "capo_eks.types.cluster_name.ClusterName",
         addon_name: "capo_eks.types.string.String",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -2163,11 +2163,11 @@ class EKSClient:
         """Wait for addon_active.
 
         Args:
-            cluster_name (str): <p>The name of your cluster.</p>
-            addon_name (str): <p>The name of the add-on. The name must match one of the names returned by <a href="https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html"> <code>ListAddons</code> </a>.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_name (str): <p>The name of your cluster.</p>
+            addon_name (str): <p>The name of the add-on. The name must match one of the names returned by <a href="https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html"> <code>ListAddons</code> </a>.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2176,9 +2176,9 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_addon(  # noqa: F841
+                    config_overrides=config_overrides,
                     cluster_name=cluster_name,
                     addon_name=addon_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2217,9 +2217,9 @@ class EKSClient:
 
     def wait_until_addon_deleted(
         self,
+        *,
         cluster_name: "capo_eks.types.cluster_name.ClusterName",
         addon_name: "capo_eks.types.string.String",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -2228,11 +2228,11 @@ class EKSClient:
         """Wait for addon_deleted.
 
         Args:
-            cluster_name (str): <p>The name of your cluster.</p>
-            addon_name (str): <p>The name of the add-on. The name must match one of the names returned by <a href="https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html"> <code>ListAddons</code> </a>.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_name (str): <p>The name of your cluster.</p>
+            addon_name (str): <p>The name of the add-on. The name must match one of the names returned by <a href="https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html"> <code>ListAddons</code> </a>.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2241,9 +2241,9 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_addon(  # noqa: F841
+                    config_overrides=config_overrides,
                     cluster_name=cluster_name,
                     addon_name=addon_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2273,9 +2273,9 @@ class EKSClient:
 
     def describe_addon_configuration(
         self,
+        *,
         addon_name: "capo_eks.types.string.String",
         addon_version: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_addon_configuration_response.DescribeAddonConfigurationResponse":
         """<p>Returns configuration options.</p>
@@ -2432,9 +2432,9 @@ class EKSClient:
 
     def describe_capability(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         capability_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_capability_response.DescribeCapabilityResponse":
         """<p>Returns detailed information about a specific managed capability in your Amazon EKS cluster, including its current status, configuration, health information, and any issues that may be affecting its operation.</p>
@@ -2483,9 +2483,9 @@ class EKSClient:
 
     def describe_certificate_authority(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         certificate_authority_id: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_certificate_authority_response.DescribeCertificateAuthorityResponse":
         """<p>Returns detailed information about a certificate authority (CA) in your cluster, including its validity period, signing and distribution status, provenance, scheduled auto-activation events, and public certificate data.</p>
@@ -2533,8 +2533,8 @@ class EKSClient:
 
     def describe_cluster(
         self,
-        name: "capo_eks.types.string.String",
         *,
+        name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_cluster_response.DescribeClusterResponse":
         """<p>Describes an Amazon EKS cluster.</p> <p>The API server endpoint and certificate authority data returned by this operation are required for <code>kubelet</code> and <code>kubectl</code> to communicate with your Kubernetes API server. For more information, see <a href="https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html">Creating or updating a <code>kubeconfig</code> file for an Amazon EKS cluster</a>.</p> <note> <p>The API server endpoint and certificate authority data aren't available until the cluster reaches the <code>ACTIVE</code> state.</p> </note>
@@ -2587,8 +2587,8 @@ class EKSClient:
 
     def wait_until_cluster_active(
         self,
-        name: "capo_eks.types.string.String",
         *,
+        name: "capo_eks.types.string.String",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -2597,10 +2597,10 @@ class EKSClient:
         """Wait for cluster_active.
 
         Args:
-            name (str): <p>The name of your cluster.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of your cluster.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2609,7 +2609,7 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_cluster(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -2646,8 +2646,8 @@ class EKSClient:
 
     def wait_until_cluster_deleted(
         self,
-        name: "capo_eks.types.string.String",
         *,
+        name: "capo_eks.types.string.String",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -2656,10 +2656,10 @@ class EKSClient:
         """Wait for cluster_deleted.
 
         Args:
-            name (str): <p>The name of your cluster.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of your cluster.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2668,7 +2668,7 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_cluster(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -2829,8 +2829,8 @@ class EKSClient:
 
     def describe_eks_anywhere_subscription(
         self,
-        id: "capo_eks.types.string.String",
         *,
+        id: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_eks_anywhere_subscription_response.DescribeEksAnywhereSubscriptionResponse":
         """<p>Returns descriptive information about a subscription.</p>
@@ -2877,9 +2877,9 @@ class EKSClient:
 
     def describe_fargate_profile(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         fargate_profile_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_fargate_profile_response.DescribeFargateProfileResponse":
         """<p>Describes an Fargate profile.</p>
@@ -2928,9 +2928,9 @@ class EKSClient:
 
     def wait_until_fargate_profile_active(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         fargate_profile_name: "capo_eks.types.string.String",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -2939,11 +2939,11 @@ class EKSClient:
         """Wait for fargate_profile_active.
 
         Args:
-            cluster_name (str): <p>The name of your cluster.</p>
-            fargate_profile_name (str): <p>The name of the Fargate profile to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_name (str): <p>The name of your cluster.</p>
+            fargate_profile_name (str): <p>The name of the Fargate profile to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2952,9 +2952,9 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_fargate_profile(  # noqa: F841
+                    config_overrides=config_overrides,
                     cluster_name=cluster_name,
                     fargate_profile_name=fargate_profile_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2988,9 +2988,9 @@ class EKSClient:
 
     def wait_until_fargate_profile_deleted(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         fargate_profile_name: "capo_eks.types.string.String",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -2999,11 +2999,11 @@ class EKSClient:
         """Wait for fargate_profile_deleted.
 
         Args:
-            cluster_name (str): <p>The name of your cluster.</p>
-            fargate_profile_name (str): <p>The name of the Fargate profile to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_name (str): <p>The name of your cluster.</p>
+            fargate_profile_name (str): <p>The name of the Fargate profile to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3012,9 +3012,9 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_fargate_profile(  # noqa: F841
+                    config_overrides=config_overrides,
                     cluster_name=cluster_name,
                     fargate_profile_name=fargate_profile_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3044,9 +3044,9 @@ class EKSClient:
 
     def describe_identity_provider_config(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         identity_provider_config: "capo_eks.types.identity_provider_config.IdentityProviderConfig",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_identity_provider_config_response.DescribeIdentityProviderConfigResponse":
         """<p>Describes an identity provider configuration.</p>
@@ -3096,9 +3096,9 @@ class EKSClient:
 
     def describe_insight(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         id: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_insight_response.DescribeInsightResponse":
         """<p>Returns details about an insight that you specify using its ID.</p>
@@ -3147,8 +3147,8 @@ class EKSClient:
 
     def describe_insights_refresh(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_insights_refresh_response.DescribeInsightsRefreshResponse":
         """<p>Returns the status of the latest on-demand cluster insights refresh operation.</p>
@@ -3195,9 +3195,9 @@ class EKSClient:
 
     def describe_nodegroup(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         nodegroup_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_nodegroup_response.DescribeNodegroupResponse":
         """<p>Describes a managed node group.</p>
@@ -3247,9 +3247,9 @@ class EKSClient:
 
     def wait_until_nodegroup_active(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         nodegroup_name: "capo_eks.types.string.String",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -3258,11 +3258,11 @@ class EKSClient:
         """Wait for nodegroup_active.
 
         Args:
-            cluster_name (str): <p>The name of your cluster.</p>
-            nodegroup_name (str): <p>The name of the node group to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_name (str): <p>The name of your cluster.</p>
+            nodegroup_name (str): <p>The name of the node group to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3271,9 +3271,9 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_nodegroup(  # noqa: F841
+                    config_overrides=config_overrides,
                     cluster_name=cluster_name,
                     nodegroup_name=nodegroup_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3305,9 +3305,9 @@ class EKSClient:
 
     def wait_until_nodegroup_deleted(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         nodegroup_name: "capo_eks.types.string.String",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -3316,11 +3316,11 @@ class EKSClient:
         """Wait for nodegroup_deleted.
 
         Args:
-            cluster_name (str): <p>The name of your cluster.</p>
-            nodegroup_name (str): <p>The name of the node group to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_name (str): <p>The name of your cluster.</p>
+            nodegroup_name (str): <p>The name of the node group to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3329,9 +3329,9 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_nodegroup(  # noqa: F841
+                    config_overrides=config_overrides,
                     cluster_name=cluster_name,
                     nodegroup_name=nodegroup_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3361,9 +3361,9 @@ class EKSClient:
 
     def describe_pod_identity_association(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         association_id: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.describe_pod_identity_association_response.DescribePodIdentityAssociationResponse":
         """<p>Returns descriptive information about an EKS Pod Identity association.</p> <p>This action requires the ID of the association. You can get the ID from the response to the <code>CreatePodIdentityAssocation</code> for newly created associations. Or, you can list the IDs for associations with <code>ListPodIdentityAssociations</code> and filter the list by namespace or service account.</p>
@@ -3412,9 +3412,9 @@ class EKSClient:
 
     def describe_update(
         self,
+        *,
         name: "capo_eks.types.string.String",
         update_id: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         nodegroup_name: Optional["capo_eks.types.string.String"] = None,
         addon_name: Optional["capo_eks.types.string.String"] = None,
@@ -3475,9 +3475,9 @@ class EKSClient:
 
     def wait_until_certificate_authority_update_complete(
         self,
+        *,
         name: "capo_eks.types.string.String",
         update_id: "capo_eks.types.string.String",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -3489,11 +3489,11 @@ class EKSClient:
         """Wait for certificate_authority_update_complete.
 
         Args:
-            name (str): <p>The name of the Amazon EKS cluster associated with the update.</p>
-            update_id (str): <p>The ID of the update to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the Amazon EKS cluster associated with the update.</p>
+            update_id (str): <p>The ID of the update to describe.</p>
             nodegroup_name (str, optional): <p>The name of the Amazon EKS node group associated with the update. This parameter is required if the update is a node group update.</p>
             addon_name (str, optional): <p>The name of the add-on. The name must match one of the names returned by <a href="https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html"> <code>ListAddons</code> </a>. This parameter is required if the update is an add-on update.</p>
             capability_name (str, optional): <p>The name of the capability for which you want to describe updates.</p>
@@ -3505,9 +3505,9 @@ class EKSClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_update(  # noqa: F841
+                    config_overrides=config_overrides,
                     name=name,
                     update_id=update_id,
-                    config_overrides=config_overrides,
                     nodegroup_name=nodegroup_name,
                     addon_name=addon_name,
                     capability_name=capability_name,
@@ -3551,10 +3551,10 @@ class EKSClient:
 
     def disassociate_access_policy(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         principal_arn: "capo_eks.types.string.String",
         policy_arn: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.disassociate_access_policy_response.DisassociateAccessPolicyResponse":
         """<p>Disassociates an access policy from an access entry.</p>
@@ -3604,9 +3604,9 @@ class EKSClient:
 
     def disassociate_identity_provider_config(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         identity_provider_config: "capo_eks.types.identity_provider_config.IdentityProviderConfig",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
     ) -> "capo_eks.types.disassociate_identity_provider_config_response.DisassociateIdentityProviderConfigResponse":
@@ -3663,8 +3663,8 @@ class EKSClient:
 
     def list_access_entries(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         associated_policy_arn: Optional["capo_eks.types.string.String"] = None,
         max_results: Optional[
@@ -3725,8 +3725,8 @@ class EKSClient:
 
     def iter_list_access_entries(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         associated_policy_arn: Optional["capo_eks.types.string.String"] = None,
         max_results: Optional[
@@ -3737,8 +3737,8 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_access_entries(
-                cluster_name=cluster_name,
                 config_overrides=config_overrides,
+                cluster_name=cluster_name,
                 associated_policy_arn=associated_policy_arn,
                 max_results=max_results,
                 next_token=_token,
@@ -3828,8 +3828,8 @@ class EKSClient:
 
     def list_addons(
         self,
-        cluster_name: "capo_eks.types.cluster_name.ClusterName",
         *,
+        cluster_name: "capo_eks.types.cluster_name.ClusterName",
         config_overrides: Optional[EKSClientConfig] = None,
         max_results: Optional[
             "capo_eks.types.list_addons_request_max_results.ListAddonsRequestMaxResults"
@@ -3887,8 +3887,8 @@ class EKSClient:
 
     def iter_list_addons(
         self,
-        cluster_name: "capo_eks.types.cluster_name.ClusterName",
         *,
+        cluster_name: "capo_eks.types.cluster_name.ClusterName",
         config_overrides: Optional[EKSClientConfig] = None,
         max_results: Optional[
             "capo_eks.types.list_addons_request_max_results.ListAddonsRequestMaxResults"
@@ -3898,8 +3898,8 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_addons(
-                cluster_name=cluster_name,
                 config_overrides=config_overrides,
+                cluster_name=cluster_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3913,9 +3913,9 @@ class EKSClient:
 
     def list_associated_access_policies(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         principal_arn: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         max_results: Optional[
             "capo_eks.types.list_associated_access_policies_request_max_results.ListAssociatedAccessPoliciesRequestMaxResults"
@@ -3973,9 +3973,9 @@ class EKSClient:
 
     def iter_list_associated_access_policies(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         principal_arn: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         max_results: Optional[
             "capo_eks.types.list_associated_access_policies_request_max_results.ListAssociatedAccessPoliciesRequestMaxResults"
@@ -3985,9 +3985,9 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_associated_access_policies(
+                config_overrides=config_overrides,
                 cluster_name=cluster_name,
                 principal_arn=principal_arn,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4001,8 +4001,8 @@ class EKSClient:
 
     def list_capabilities(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         next_token: Optional["capo_eks.types.string.String"] = None,
         max_results: Optional[
@@ -4057,8 +4057,8 @@ class EKSClient:
 
     def iter_list_capabilities(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         next_token: Optional["capo_eks.types.string.String"] = None,
         max_results: Optional[
@@ -4068,8 +4068,8 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_capabilities(
-                cluster_name=cluster_name,
                 config_overrides=config_overrides,
+                cluster_name=cluster_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4083,8 +4083,8 @@ class EKSClient:
 
     def list_certificate_authorities(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         max_results: Optional[
             "capo_eks.types.certificate_authority_max_results.CertificateAuthorityMaxResults"
@@ -4141,8 +4141,8 @@ class EKSClient:
 
     def iter_list_certificate_authorities(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         max_results: Optional[
             "capo_eks.types.certificate_authority_max_results.CertificateAuthorityMaxResults"
@@ -4152,8 +4152,8 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_certificate_authorities(
-                cluster_name=cluster_name,
                 config_overrides=config_overrides,
+                cluster_name=cluster_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4349,8 +4349,8 @@ class EKSClient:
 
     def list_fargate_profiles(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         max_results: Optional[
             "capo_eks.types.fargate_profiles_request_max_results.FargateProfilesRequestMaxResults"
@@ -4407,8 +4407,8 @@ class EKSClient:
 
     def iter_list_fargate_profiles(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         max_results: Optional[
             "capo_eks.types.fargate_profiles_request_max_results.FargateProfilesRequestMaxResults"
@@ -4418,8 +4418,8 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_fargate_profiles(
-                cluster_name=cluster_name,
                 config_overrides=config_overrides,
+                cluster_name=cluster_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4433,8 +4433,8 @@ class EKSClient:
 
     def list_identity_provider_configs(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         max_results: Optional[
             "capo_eks.types.list_identity_provider_configs_request_max_results.ListIdentityProviderConfigsRequestMaxResults"
@@ -4492,8 +4492,8 @@ class EKSClient:
 
     def iter_list_identity_provider_configs(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         max_results: Optional[
             "capo_eks.types.list_identity_provider_configs_request_max_results.ListIdentityProviderConfigsRequestMaxResults"
@@ -4503,8 +4503,8 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_identity_provider_configs(
-                cluster_name=cluster_name,
                 config_overrides=config_overrides,
+                cluster_name=cluster_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4518,8 +4518,8 @@ class EKSClient:
 
     def list_insights(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         filter: Optional["capo_eks.types.insights_filter.InsightsFilter"] = None,
         max_results: Optional[
@@ -4580,8 +4580,8 @@ class EKSClient:
 
     def iter_list_insights(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         filter: Optional["capo_eks.types.insights_filter.InsightsFilter"] = None,
         max_results: Optional[
@@ -4592,8 +4592,8 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_insights(
-                cluster_name=cluster_name,
                 config_overrides=config_overrides,
+                cluster_name=cluster_name,
                 filter=filter,
                 max_results=max_results,
                 next_token=_token,
@@ -4608,8 +4608,8 @@ class EKSClient:
 
     def list_nodegroups(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         max_results: Optional[
             "capo_eks.types.list_nodegroups_request_max_results.ListNodegroupsRequestMaxResults"
@@ -4667,8 +4667,8 @@ class EKSClient:
 
     def iter_list_nodegroups(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         max_results: Optional[
             "capo_eks.types.list_nodegroups_request_max_results.ListNodegroupsRequestMaxResults"
@@ -4678,8 +4678,8 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_nodegroups(
-                cluster_name=cluster_name,
                 config_overrides=config_overrides,
+                cluster_name=cluster_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4693,8 +4693,8 @@ class EKSClient:
 
     def list_pod_identity_associations(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         namespace: Optional["capo_eks.types.string.String"] = None,
         service_account: Optional["capo_eks.types.string.String"] = None,
@@ -4759,8 +4759,8 @@ class EKSClient:
 
     def iter_list_pod_identity_associations(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         namespace: Optional["capo_eks.types.string.String"] = None,
         service_account: Optional["capo_eks.types.string.String"] = None,
@@ -4772,8 +4772,8 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_pod_identity_associations(
-                cluster_name=cluster_name,
                 config_overrides=config_overrides,
+                cluster_name=cluster_name,
                 namespace=namespace,
                 service_account=service_account,
                 max_results=max_results,
@@ -4789,8 +4789,8 @@ class EKSClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_eks.types.string.String",
         *,
+        resource_arn: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>List the tags for an Amazon EKS resource.</p>
@@ -4841,8 +4841,8 @@ class EKSClient:
 
     def list_updates(
         self,
-        name: "capo_eks.types.string.String",
         *,
+        name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         nodegroup_name: Optional["capo_eks.types.string.String"] = None,
         addon_name: Optional["capo_eks.types.string.String"] = None,
@@ -4909,8 +4909,8 @@ class EKSClient:
 
     def iter_list_updates(
         self,
-        name: "capo_eks.types.string.String",
         *,
+        name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         nodegroup_name: Optional["capo_eks.types.string.String"] = None,
         addon_name: Optional["capo_eks.types.string.String"] = None,
@@ -4923,8 +4923,8 @@ class EKSClient:
         _token = next_token
         while True:
             _response = self.list_updates(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 nodegroup_name=nodegroup_name,
                 addon_name=addon_name,
                 capability_name=capability_name,
@@ -4941,9 +4941,9 @@ class EKSClient:
 
     def register_cluster(
         self,
+        *,
         name: "capo_eks.types.cluster_name.ClusterName",
         connector_config: "capo_eks.types.connector_config_request.ConnectorConfigRequest",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
         tags: Optional["capo_eks.types.tag_map.TagMap"] = None,
@@ -5005,8 +5005,8 @@ class EKSClient:
 
     def start_insights_refresh(
         self,
-        cluster_name: "capo_eks.types.string.String",
         *,
+        cluster_name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.start_insights_refresh_response.StartInsightsRefreshResponse":
         """<p>Initiates an on-demand refresh operation for cluster insights, getting the latest analysis outside of the standard refresh schedule.</p>
@@ -5053,9 +5053,9 @@ class EKSClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_eks.types.string.String",
         tags: "capo_eks.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.tag_resource_response.TagResourceResponse":
         """<p>Associates the specified tags to an Amazon EKS resource with the specified <code>resourceArn</code>. If existing tags on a resource are not specified in the request parameters, they aren't changed. When a resource is deleted, the tags associated with that resource are also deleted. Tags that you create for Amazon EKS resources don't propagate to any other resources associated with the cluster. For example, if you tag a cluster with this operation, that tag doesn't automatically propagate to the subnets and nodes associated with the cluster.</p>
@@ -5102,9 +5102,9 @@ class EKSClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_eks.types.string.String",
         tag_keys: "capo_eks.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
     ) -> "capo_eks.types.untag_resource_response.UntagResourceResponse":
         """<p>Deletes specified tags from an Amazon EKS resource.</p>
@@ -5151,9 +5151,9 @@ class EKSClient:
 
     def update_access_entry(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         principal_arn: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         kubernetes_groups: Optional["capo_eks.types.string_list.StringList"] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
@@ -5215,9 +5215,9 @@ class EKSClient:
 
     def update_addon(
         self,
+        *,
         cluster_name: "capo_eks.types.cluster_name.ClusterName",
         addon_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         addon_version: Optional["capo_eks.types.string.String"] = None,
         service_account_role_arn: Optional["capo_eks.types.role_arn.RoleArn"] = None,
@@ -5297,9 +5297,9 @@ class EKSClient:
 
     def update_capability(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         capability_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         role_arn: Optional["capo_eks.types.string.String"] = None,
         configuration: Optional[
@@ -5370,8 +5370,8 @@ class EKSClient:
 
     def update_cluster_config(
         self,
-        name: "capo_eks.types.string.String",
         *,
+        name: "capo_eks.types.string.String",
         config_overrides: Optional[EKSClientConfig] = None,
         resources_vpc_config: Optional[
             "capo_eks.types.vpc_config_request.VpcConfigRequest"
@@ -5506,9 +5506,9 @@ class EKSClient:
 
     def update_cluster_version(
         self,
+        *,
         name: "capo_eks.types.string.String",
         version: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
         force: Optional["capo_eks.types.boolean.Boolean"] = None,
@@ -5576,9 +5576,9 @@ class EKSClient:
 
     def update_eks_anywhere_subscription(
         self,
+        *,
         id: "capo_eks.types.string.String",
         auto_renew: "capo_eks.types.boolean.Boolean",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,
     ) -> "capo_eks.types.update_eks_anywhere_subscription_response.UpdateEksAnywhereSubscriptionResponse":
@@ -5633,9 +5633,9 @@ class EKSClient:
 
     def update_nodegroup_config(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         nodegroup_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         labels: Optional[
             "capo_eks.types.update_labels_payload.UpdateLabelsPayload"
@@ -5729,9 +5729,9 @@ class EKSClient:
 
     def update_nodegroup_version(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         nodegroup_name: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         version: Optional["capo_eks.types.string.String"] = None,
         release_version: Optional["capo_eks.types.string.String"] = None,
@@ -5805,9 +5805,9 @@ class EKSClient:
 
     def update_pod_identity_association(
         self,
+        *,
         cluster_name: "capo_eks.types.string.String",
         association_id: "capo_eks.types.string.String",
-        *,
         config_overrides: Optional[EKSClientConfig] = None,
         role_arn: Optional["capo_eks.types.string.String"] = None,
         client_request_token: Optional["capo_eks.types.string.String"] = None,

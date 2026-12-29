@@ -313,9 +313,9 @@ class ObservabilityAdminClient:
 
     def create_centralization_rule_for_organization(
         self,
+        *,
         rule_name: "capo_observabilityadmin.types.rule_name.RuleName",
         rule: "capo_observabilityadmin.types.centralization_rule.CentralizationRule",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         tags: Optional[
             "capo_observabilityadmin.types.tag_map_input.TagMapInput"
@@ -373,10 +373,10 @@ class ObservabilityAdminClient:
 
     def create_connector(
         self,
+        *,
         connector_configuration: "capo_observabilityadmin.types.connector_configuration.ConnectorConfiguration",
         role_arn: "capo_observabilityadmin.types.role_arn.RoleArn",
         name: "capo_observabilityadmin.types.connector_name.ConnectorName",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         tags: Optional[
             "capo_observabilityadmin.types.tag_map_input.TagMapInput"
@@ -453,8 +453,8 @@ class ObservabilityAdminClient:
 
     def create_dataset_integration(
         self,
-        role_arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         *,
+        role_arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         tags: Optional[
             "capo_observabilityadmin.types.tag_map_input.TagMapInput"
@@ -508,9 +508,9 @@ class ObservabilityAdminClient:
 
     def create_s3_table_integration(
         self,
+        *,
         encryption: "capo_observabilityadmin.types.encryption.Encryption",
         role_arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         tags: Optional[
             "capo_observabilityadmin.types.tag_map_input.TagMapInput"
@@ -567,9 +567,9 @@ class ObservabilityAdminClient:
 
     def create_telemetry_rule(
         self,
+        *,
         rule_name: "capo_observabilityadmin.types.rule_name.RuleName",
         rule: "capo_observabilityadmin.types.telemetry_rule.TelemetryRule",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         tags: Optional[
             "capo_observabilityadmin.types.tag_map_input.TagMapInput"
@@ -626,9 +626,9 @@ class ObservabilityAdminClient:
 
     def create_telemetry_rule_for_organization(
         self,
+        *,
         rule_name: "capo_observabilityadmin.types.rule_name.RuleName",
         rule: "capo_observabilityadmin.types.telemetry_rule.TelemetryRule",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         tags: Optional[
             "capo_observabilityadmin.types.tag_map_input.TagMapInput"
@@ -685,8 +685,8 @@ class ObservabilityAdminClient:
 
     def delete_centralization_rule_for_organization(
         self,
-        rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> None:
         """<p>Deletes an organization-wide centralization rule. This operation can only be called by the organization's management account or a delegated administrator account.</p>
@@ -733,8 +733,8 @@ class ObservabilityAdminClient:
 
     def delete_connector(
         self,
-        connector_identifier: "capo_observabilityadmin.types.connector_identifier.ConnectorIdentifier",
         *,
+        connector_identifier: "capo_observabilityadmin.types.connector_identifier.ConnectorIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.delete_connector_output.DeleteConnectorOutput":
         """<p>Deletes a connector and its telemetry manifest.</p>
@@ -783,8 +783,8 @@ class ObservabilityAdminClient:
 
     def delete_dataset_integration(
         self,
-        arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         *,
+        arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> None:
         """<p>Deletes a dataset integration for the caller's account in the current region. This operation is idempotent; if you submit the same delete more than once, each call succeeds.</p>
@@ -830,8 +830,8 @@ class ObservabilityAdminClient:
 
     def delete_s3_table_integration(
         self,
-        arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         *,
+        arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> None:
         """<p>Deletes an S3 Table integration and its associated data. This operation removes the connection between CloudWatch Observability Admin and S3 Tables.</p>
@@ -878,8 +878,8 @@ class ObservabilityAdminClient:
 
     def delete_telemetry_rule(
         self,
-        rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> None:
         """<p> Deletes a telemetry rule from your account. Any telemetry configurations previously created by the rule will remain but no new resources will be configured by this rule. </p>
@@ -925,8 +925,8 @@ class ObservabilityAdminClient:
 
     def delete_telemetry_rule_for_organization(
         self,
-        rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> None:
         """<p> Deletes an organization-wide telemetry rule. This operation can only be called by the organization's management account or a delegated administrator account. </p>
@@ -972,8 +972,8 @@ class ObservabilityAdminClient:
 
     def get_centralization_rule_for_organization(
         self,
-        rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.get_centralization_rule_for_organization_output.GetCentralizationRuleForOrganizationOutput":
         """<p>Retrieves the details of a specific organization centralization rule. This operation can only be called by the organization's management account or a delegated administrator account.</p>
@@ -1021,8 +1021,8 @@ class ObservabilityAdminClient:
 
     def get_connector(
         self,
-        connector_identifier: "capo_observabilityadmin.types.connector_identifier.ConnectorIdentifier",
         *,
+        connector_identifier: "capo_observabilityadmin.types.connector_identifier.ConnectorIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.get_connector_output.GetConnectorOutput":
         """<p>Retrieves the details of a connector.</p>
@@ -1070,8 +1070,8 @@ class ObservabilityAdminClient:
 
     def get_connector_telemetry_manifest(
         self,
-        connector_identifier: "capo_observabilityadmin.types.connector_identifier.ConnectorIdentifier",
         *,
+        connector_identifier: "capo_observabilityadmin.types.connector_identifier.ConnectorIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.get_connector_telemetry_manifest_output.GetConnectorTelemetryManifestOutput":
         """<p>Retrieves the telemetry manifest of a connector and its current version. If the connector has no telemetry manifest, this operation returns a <code>ResourceNotFoundException</code>.</p>
@@ -1119,8 +1119,8 @@ class ObservabilityAdminClient:
 
     def get_connector_telemetry_setup(
         self,
-        connector_identifier: "capo_observabilityadmin.types.connector_identifier.ConnectorIdentifier",
         *,
+        connector_identifier: "capo_observabilityadmin.types.connector_identifier.ConnectorIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         format: Optional[
             "capo_observabilityadmin.types.setup_format.SetupFormat"
@@ -1174,8 +1174,8 @@ class ObservabilityAdminClient:
 
     def get_dataset_integration(
         self,
-        arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         *,
+        arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.get_dataset_integration_output.GetDatasetIntegrationOutput":
         """<p>Returns the dataset integration for the caller's account in the current region.</p>
@@ -1223,8 +1223,8 @@ class ObservabilityAdminClient:
 
     def get_s3_table_integration(
         self,
-        arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         *,
+        arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.get_s3_table_integration_output.GetS3TableIntegrationOutput":
         """<p>Retrieves information about a specific S3 Table integration, including its configuration, status, and metadata.</p>
@@ -1389,8 +1389,8 @@ class ObservabilityAdminClient:
 
     def get_telemetry_rule(
         self,
-        rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> (
         "capo_observabilityadmin.types.get_telemetry_rule_output.GetTelemetryRuleOutput"
@@ -1440,8 +1440,8 @@ class ObservabilityAdminClient:
 
     def get_telemetry_rule_for_organization(
         self,
-        rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         *,
+        rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.get_telemetry_rule_for_organization_output.GetTelemetryRuleForOrganizationOutput":
         """<p> Retrieves the details of a specific organization telemetry rule. This operation can only be called by the organization's management account or a delegated administrator account. </p>
@@ -1489,8 +1489,8 @@ class ObservabilityAdminClient:
 
     def get_third_party_telemetry_enrichment(
         self,
-        telemetry_enrichment_identifier: "capo_observabilityadmin.types.third_party_telemetry_enrichment_identifier.ThirdPartyTelemetryEnrichmentIdentifier",
         *,
+        telemetry_enrichment_identifier: "capo_observabilityadmin.types.third_party_telemetry_enrichment_identifier.ThirdPartyTelemetryEnrichmentIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.get_third_party_telemetry_enrichment_output.GetThirdPartyTelemetryEnrichmentOutput":
         """<p>Returns the details of a third-party telemetry enrichment, including its status and source configuration.</p>
@@ -1821,9 +1821,9 @@ class ObservabilityAdminClient:
 
     def list_resources_by_connector(
         self,
+        *,
         connector_identifier: "capo_observabilityadmin.types.connector_identifier.ConnectorIdentifier",
         selector: "capo_observabilityadmin.types.connector_query.ConnectorQuery",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         max_results: Optional[
             "capo_observabilityadmin.types.list_resources_by_connector_max_results.ListResourcesByConnectorMaxResults"
@@ -2246,8 +2246,8 @@ class ObservabilityAdminClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p> Lists all tags attached to the specified resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources. </p>
@@ -2593,9 +2593,9 @@ class ObservabilityAdminClient:
 
     def put_connector_telemetry_manifest(
         self,
+        *,
         connector_identifier: "capo_observabilityadmin.types.connector_identifier.ConnectorIdentifier",
         manifest: "capo_observabilityadmin.types.telemetry_manifest.TelemetryManifest",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         expected_version: Optional[int] = None,
         client_token: Optional[
@@ -2812,9 +2812,9 @@ class ObservabilityAdminClient:
 
     def start_third_party_telemetry_enrichment(
         self,
+        *,
         name: "capo_observabilityadmin.types.third_party_telemetry_enrichment_name.ThirdPartyTelemetryEnrichmentName",
         telemetry_source_configuration: "capo_observabilityadmin.types.telemetry_source_configuration_input.TelemetrySourceConfigurationInput",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         tags: Optional[
             "capo_observabilityadmin.types.tag_map_input.TagMapInput"
@@ -2980,8 +2980,8 @@ class ObservabilityAdminClient:
 
     def stop_third_party_telemetry_enrichment(
         self,
-        telemetry_enrichment_identifier: "capo_observabilityadmin.types.third_party_telemetry_enrichment_identifier.ThirdPartyTelemetryEnrichmentIdentifier",
         *,
+        telemetry_enrichment_identifier: "capo_observabilityadmin.types.third_party_telemetry_enrichment_identifier.ThirdPartyTelemetryEnrichmentIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.stop_third_party_telemetry_enrichment_output.StopThirdPartyTelemetryEnrichmentOutput":
         """<p>Stops a third-party telemetry enrichment. CloudWatch stops adding resource metadata from the third-party telemetry source to your telemetry.</p> <p>To use this operation, you must have the <code>config:DeleteServiceLinkedConfigurationRecorder</code> permission.</p>
@@ -3030,9 +3030,9 @@ class ObservabilityAdminClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         tags: "capo_observabilityadmin.types.tag_map_input.TagMapInput",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> None:
         """<p> Adds or updates tags for a resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources. </p>
@@ -3081,9 +3081,9 @@ class ObservabilityAdminClient:
 
     def test_telemetry_pipeline(
         self,
+        *,
         records: "capo_observabilityadmin.types.records.Records",
         configuration: "capo_observabilityadmin.types.telemetry_pipeline_configuration.TelemetryPipelineConfiguration",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         signal_type: Optional[
             "capo_observabilityadmin.types.signal_type.SignalType"
@@ -3138,9 +3138,9 @@ class ObservabilityAdminClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         tag_keys: "capo_observabilityadmin.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> None:
         """<p> Removes tags from a resource. Supports telemetry rule resources, telemetry pipeline resources, and third-party telemetry enrichment resources. </p>
@@ -3188,9 +3188,9 @@ class ObservabilityAdminClient:
 
     def update_centralization_rule_for_organization(
         self,
+        *,
         rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         rule: "capo_observabilityadmin.types.centralization_rule.CentralizationRule",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.update_centralization_rule_for_organization_output.UpdateCentralizationRuleForOrganizationOutput":
         """<p>Updates an existing centralization rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account.</p>
@@ -3242,9 +3242,9 @@ class ObservabilityAdminClient:
 
     def update_dataset_integration(
         self,
+        *,
         arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
         role_arn: "capo_observabilityadmin.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.update_dataset_integration_output.UpdateDatasetIntegrationOutput":
         """<p>Updates a dataset integration for the caller's account in the current region. This operation is idempotent; if you submit the same update more than once, each call succeeds.</p>
@@ -3294,9 +3294,9 @@ class ObservabilityAdminClient:
 
     def update_telemetry_rule(
         self,
+        *,
         rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         rule: "capo_observabilityadmin.types.telemetry_rule.TelemetryRule",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.update_telemetry_rule_output.UpdateTelemetryRuleOutput":
         """<p> Updates an existing telemetry rule in your account. If multiple users attempt to modify the same telemetry rule simultaneously, a ConflictException is returned to provide specific error information for concurrent modification scenarios. </p>
@@ -3348,9 +3348,9 @@ class ObservabilityAdminClient:
 
     def update_telemetry_rule_for_organization(
         self,
+        *,
         rule_identifier: "capo_observabilityadmin.types.rule_identifier.RuleIdentifier",
         rule: "capo_observabilityadmin.types.telemetry_rule.TelemetryRule",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.update_telemetry_rule_for_organization_output.UpdateTelemetryRuleForOrganizationOutput":
         """<p> Updates an existing telemetry rule that applies across an Amazon Web Services Organization. This operation can only be called by the organization's management account or a delegated administrator account. </p>
@@ -3401,8 +3401,8 @@ class ObservabilityAdminClient:
 
     def validate_telemetry_pipeline_configuration(
         self,
-        configuration: "capo_observabilityadmin.types.telemetry_pipeline_configuration.TelemetryPipelineConfiguration",
         *,
+        configuration: "capo_observabilityadmin.types.telemetry_pipeline_configuration.TelemetryPipelineConfiguration",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.validate_telemetry_pipeline_configuration_output.ValidateTelemetryPipelineConfigurationOutput":
         """<p>Validates a pipeline configuration without creating the pipeline. This operation checks the configuration for syntax errors and compatibility issues.</p>
@@ -3449,9 +3449,9 @@ class ObservabilityAdminClient:
 
     def create_telemetry_pipeline(
         self,
+        *,
         name: "capo_observabilityadmin.types.telemetry_pipeline_name.TelemetryPipelineName",
         configuration: "capo_observabilityadmin.types.telemetry_pipeline_configuration.TelemetryPipelineConfiguration",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
         tags: Optional[
             "capo_observabilityadmin.types.tag_map_input.TagMapInput"
@@ -3508,8 +3508,8 @@ class ObservabilityAdminClient:
 
     def get_telemetry_pipeline(
         self,
-        pipeline_identifier: "capo_observabilityadmin.types.telemetry_pipeline_identifier.TelemetryPipelineIdentifier",
         *,
+        pipeline_identifier: "capo_observabilityadmin.types.telemetry_pipeline_identifier.TelemetryPipelineIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.get_telemetry_pipeline_output.GetTelemetryPipelineOutput":
         """<p>Retrieves information about a specific telemetry pipeline, including its configuration, status, and metadata.</p>
@@ -3557,9 +3557,9 @@ class ObservabilityAdminClient:
 
     def update_telemetry_pipeline(
         self,
+        *,
         pipeline_identifier: "capo_observabilityadmin.types.telemetry_pipeline_identifier.TelemetryPipelineIdentifier",
         configuration: "capo_observabilityadmin.types.telemetry_pipeline_configuration.TelemetryPipelineConfiguration",
-        *,
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.update_telemetry_pipeline_output.UpdateTelemetryPipelineOutput":
         """<p>Updates the configuration of an existing telemetry pipeline.</p> <note> <p>The following attributes cannot be updated after pipeline creation:</p> <ul> <li> <p> <b>Pipeline name</b> - The pipeline name is immutable</p> </li> <li> <p> <b>Pipeline ARN</b> - The ARN is automatically generated and cannot be changed</p> </li> <li> <p> <b>Source type</b> - Once a pipeline is created with a specific source type (such as S3, CloudWatch Logs, GitHub, or third-party sources), it cannot be changed to a different source type</p> </li> </ul> <p>Processors can be added, removed, or modified. However, some processors are not supported for third-party pipelines and cannot be added through updates.</p> </note> <p> <b>Source-Specific Update Rules</b> </p> <dl> <dt>CloudWatch Logs Sources (Vended and Custom)</dt> <dd> <p> <b>Updatable:</b> <code>sts_role_arn</code> </p> <p> <b>Fixed:</b> <code>data_source_name</code>, <code>data_source_type</code>, sink (must remain <code>@original</code>)</p> </dd> <dt>S3 Sources (Crowdstrike, Zscaler, SentinelOne, Custom)</dt> <dd> <p> <b>Updatable:</b> All SQS configuration parameters, <code>sts_role_arn</code>, codec settings, compression type, bucket ownership settings, sink log group</p> <p> <b>Fixed:</b> <code>notification_type</code>, <code>aws.region</code> </p> </dd> <dt>GitHub Audit Logs</dt> <dd> <p> <b>Updatable:</b> All Amazon Web Services Secrets Manager attributes, <code>scope</code> (can switch between ORGANIZATION/ENTERPRISE), <code>organization</code> or <code>enterprise</code> name, <code>range</code>, authentication credentials (PAT or GitHub App)</p> </dd> <dt>Microsoft Sources (Entra ID, Office365, Windows)</dt> <dd> <p> <b>Updatable:</b> All Amazon Web Services Secrets Manager attributes, <code>tenant_id</code>, <code>workspace_id</code> (Windows only), OAuth2 credentials (<code>client_id</code>, <code>client_secret</code>)</p> </dd> <dt>Okta Sources (SSO, Auth0)</dt> <dd> <p> <b>Updatable:</b> All Amazon Web Services Secrets Manager attributes, <code>domain</code>, <code>range</code>, OAuth2 credentials (<code>client_id</code>, <code>client_secret</code>)</p> </dd> <dt>Palo Alto Networks</dt> <dd> <p> <b>Updatable:</b> All Amazon Web Services Secrets Manager attributes, <code>hostname</code>, basic authentication credentials (<code>username</code>, <code>password</code>)</p> </dd> <dt>ServiceNow CMDB</dt> <dd> <p> <b>Updatable:</b> All Amazon Web Services Secrets Manager attributes, <code>instance_url</code>, <code>range</code>, OAuth2 credentials (<code>client_id</code>, <code>client_secret</code>)</p> </dd> <dt>Wiz CNAPP</dt> <dd> <p> <b>Updatable:</b> All Amazon Web Services Secrets Manager attributes, <code>region</code>, <code>range</code>, OAuth2 credentials (<code>client_id</code>, <code>client_secret</code>)</p> </dd> </dl>
@@ -3609,8 +3609,8 @@ class ObservabilityAdminClient:
 
     def delete_telemetry_pipeline(
         self,
-        pipeline_identifier: "capo_observabilityadmin.types.telemetry_pipeline_identifier.TelemetryPipelineIdentifier",
         *,
+        pipeline_identifier: "capo_observabilityadmin.types.telemetry_pipeline_identifier.TelemetryPipelineIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.delete_telemetry_pipeline_output.DeleteTelemetryPipelineOutput":
         """<p>Deletes a telemetry pipeline and its associated resources. This operation stops data processing and removes the pipeline configuration.</p>
@@ -3741,8 +3741,8 @@ class ObservabilityAdminClient:
 
     def start_telemetry_pipeline_refresh(
         self,
-        pipeline_identifier: "capo_observabilityadmin.types.telemetry_pipeline_identifier.TelemetryPipelineIdentifier",
         *,
+        pipeline_identifier: "capo_observabilityadmin.types.telemetry_pipeline_identifier.TelemetryPipelineIdentifier",
         config_overrides: Optional[ObservabilityAdminClientConfig] = None,
     ) -> "capo_observabilityadmin.types.start_telemetry_pipeline_refresh_output.StartTelemetryPipelineRefreshOutput":
         """<p>Starts a refresh of an external-cloud telemetry pipeline. The refresh re-reads the connector's telemetry manifest and re-discovers the sources in scope.</p> <p>The pipeline must be in the <code>ACTIVE</code> or <code>UPDATE_FAILED</code> state, with no refresh already running. You can use <code>GetTelemetryPipeline</code> to track the refresh.</p>

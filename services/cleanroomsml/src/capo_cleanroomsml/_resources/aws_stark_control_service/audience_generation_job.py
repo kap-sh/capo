@@ -48,10 +48,10 @@ class AudienceGenerationJob:
 
     def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         seed_audience: "capo_cleanroomsml.types.audience_generation_job_data_source.AudienceGenerationJobDataSource",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         include_seed_in_output: Optional[bool] = None,
         collaboration_id: Optional["capo_cleanroomsml.types.uuid.UUID"] = None,
@@ -132,8 +132,8 @@ class AudienceGenerationJob:
 
     def read(
         self,
-        audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         *,
+        audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_audience_generation_job_response.GetAudienceGenerationJobResponse":
         """<p>Returns information about an audience generation job.</p>
@@ -190,8 +190,8 @@ class AudienceGenerationJob:
 
     def delete(
         self,
-        audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         *,
+        audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified audience generation job, and removes all data associated with the job.</p>
@@ -303,10 +303,10 @@ class AsyncAudienceGenerationJob:
 
     async def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         seed_audience: "capo_cleanroomsml.types.audience_generation_job_data_source.AudienceGenerationJobDataSource",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         include_seed_in_output: Optional[bool] = None,
         collaboration_id: Optional["capo_cleanroomsml.types.uuid.UUID"] = None,
@@ -388,8 +388,8 @@ class AsyncAudienceGenerationJob:
 
     async def read(
         self,
-        audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         *,
+        audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_audience_generation_job_response.GetAudienceGenerationJobResponse":
         """<p>Returns information about an audience generation job.</p>
@@ -447,8 +447,8 @@ class AsyncAudienceGenerationJob:
 
     async def delete(
         self,
-        audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         *,
+        audience_generation_job_arn: "capo_cleanroomsml.types.audience_generation_job_arn.AudienceGenerationJobArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified audience generation job, and removes all data associated with the job.</p>

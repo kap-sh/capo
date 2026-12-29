@@ -45,8 +45,8 @@ class DataflowEndpointGroup:
 
     def create(
         self,
-        endpoint_details: "capo_groundstation.types.endpoint_details_list.EndpointDetailsList",
         *,
+        endpoint_details: "capo_groundstation.types.endpoint_details_list.EndpointDetailsList",
         config_overrides: Optional[GroundStationClientConfig] = None,
         tags: Optional["capo_groundstation.types.tags_map.TagsMap"] = None,
         contact_pre_pass_duration_seconds: Optional[
@@ -112,8 +112,8 @@ class DataflowEndpointGroup:
 
     def read(
         self,
-        dataflow_endpoint_group_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        dataflow_endpoint_group_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_dataflow_endpoint_group_response.GetDataflowEndpointGroupResponse":
         """<p>Returns the dataflow endpoint group.</p>
@@ -159,8 +159,8 @@ class DataflowEndpointGroup:
 
     def delete(
         self,
-        dataflow_endpoint_group_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        dataflow_endpoint_group_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.dataflow_endpoint_group_id_response.DataflowEndpointGroupIdResponse":
         """<p>Deletes a dataflow endpoint group.</p>
@@ -266,8 +266,8 @@ class AsyncDataflowEndpointGroup:
 
     async def create(
         self,
-        endpoint_details: "capo_groundstation.types.endpoint_details_list.EndpointDetailsList",
         *,
+        endpoint_details: "capo_groundstation.types.endpoint_details_list.EndpointDetailsList",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         tags: Optional["capo_groundstation.types.tags_map.TagsMap"] = None,
         contact_pre_pass_duration_seconds: Optional[
@@ -334,8 +334,8 @@ class AsyncDataflowEndpointGroup:
 
     async def read(
         self,
-        dataflow_endpoint_group_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        dataflow_endpoint_group_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_dataflow_endpoint_group_response.GetDataflowEndpointGroupResponse":
         """<p>Returns the dataflow endpoint group.</p>
@@ -382,8 +382,8 @@ class AsyncDataflowEndpointGroup:
 
     async def delete(
         self,
-        dataflow_endpoint_group_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        dataflow_endpoint_group_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.dataflow_endpoint_group_id_response.DataflowEndpointGroupIdResponse":
         """<p>Deletes a dataflow endpoint group.</p>

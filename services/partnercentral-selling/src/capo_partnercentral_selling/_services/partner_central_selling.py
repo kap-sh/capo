@@ -453,11 +453,11 @@ class PartnerCentralSellingClient:
 
     def create_engagement_context(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_arn_or_identifier.EngagementArnOrIdentifier",
         type: "capo_partnercentral_selling.types.engagement_context_type.EngagementContextType",
         payload: "capo_partnercentral_selling.types.engagement_context_payload.EngagementContextPayload",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -530,8 +530,8 @@ class PartnerCentralSellingClient:
 
     def get_selling_system_settings(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_selling_system_settings_response.GetSellingSystemSettingsResponse":
         """<p>Retrieves the currently set system settings, which include the IAM Role used for resource snapshot jobs.</p>
@@ -579,8 +579,8 @@ class PartnerCentralSellingClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_partnercentral_selling.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_partnercentral_selling.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags for a resource.</p>
@@ -628,8 +628,8 @@ class PartnerCentralSellingClient:
 
     def put_selling_system_settings(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         resource_snapshot_job_role_identifier: Optional[
             "capo_partnercentral_selling.types.resource_snapshot_job_role_identifier.ResourceSnapshotJobRoleIdentifier"
@@ -685,9 +685,9 @@ class PartnerCentralSellingClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_selling.types.taggable_resource_arn.TaggableResourceArn",
         tags: "capo_partnercentral_selling.types.tag_list.TagList",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified resource.</p>
@@ -738,9 +738,9 @@ class PartnerCentralSellingClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_selling.types.taggable_resource_arn.TaggableResourceArn",
         tag_keys: "capo_partnercentral_selling.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag or tags from a resource.</p>
@@ -791,13 +791,13 @@ class PartnerCentralSellingClient:
 
     def update_engagement_context(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_arn_or_identifier.EngagementArnOrIdentifier",
         context_identifier: "capo_partnercentral_selling.types.engagement_context_identifier.EngagementContextIdentifier",
         engagement_last_modified_at: "capo_partnercentral_selling.types.date_time.DateTime",
         type: "capo_partnercentral_selling.types.engagement_context_type.EngagementContextType",
         payload: "capo_partnercentral_selling.types.update_engagement_context_payload.UpdateEngagementContextPayload",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.update_engagement_context_response.UpdateEngagementContextResponse":
         """<p>Updates the context information for an existing engagement with new or modified data.</p>
@@ -867,9 +867,9 @@ class PartnerCentralSellingClient:
 
     def create_customer_account(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         account: "capo_partnercentral_selling.types.customer_account_data.CustomerAccountData",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         partner_account_identifier: Optional[
             "capo_partnercentral_selling.types.partner_account_identifier.PartnerAccountIdentifier"
@@ -949,9 +949,9 @@ class PartnerCentralSellingClient:
 
     def get_customer_account(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.customer_account_arn_or_identifier.CustomerAccountArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_customer_account_response.GetCustomerAccountResponse":
         """<p>Use <code>GetCustomerAccount</code> to retrieve the details of a customer account, including the customer information that you provided, the enrichment status, and the enrichment information that AWS provides when the status is <code>ENRICHED</code>.</p>
@@ -1011,11 +1011,11 @@ class PartnerCentralSellingClient:
 
     def update_customer_account(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.customer_account_arn_or_identifier.CustomerAccountArnOrIdentifier",
         account: "capo_partnercentral_selling.types.customer_account_data.CustomerAccountData",
         last_modified_date: "capo_partnercentral_selling.types.date_time.DateTime",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         partner_account_identifier: Optional[
             "capo_partnercentral_selling.types.partner_account_identifier.PartnerAccountIdentifier"
@@ -1086,9 +1086,9 @@ class PartnerCentralSellingClient:
 
     def delete_customer_account(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.customer_account_arn_or_identifier.CustomerAccountArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.delete_customer_account_response.DeleteCustomerAccountResponse":
         """<p>Use <code>DeleteCustomerAccount</code> to delete a customer account. This operation is idempotent. Deleting a customer account that was already deleted succeeds.</p>
@@ -1137,8 +1137,8 @@ class PartnerCentralSellingClient:
 
     def search_customer_accounts(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         filter: Optional["capo_partnercentral_selling.types.filter.Filter"] = None,
         sort: Optional[
@@ -1215,8 +1215,8 @@ class PartnerCentralSellingClient:
 
     def iter_search_customer_accounts(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         filter: Optional["capo_partnercentral_selling.types.filter.Filter"] = None,
         sort: Optional[
@@ -1230,8 +1230,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.search_customer_accounts(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 filter=filter,
                 sort=sort,
                 max_results=max_results,
@@ -1247,8 +1247,8 @@ class PartnerCentralSellingClient:
 
     def get_customer_account_statistics(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         filter: Optional["capo_partnercentral_selling.types.filter.Filter"] = None,
         aggregations: Optional[
@@ -1309,9 +1309,9 @@ class PartnerCentralSellingClient:
 
     def start_customer_account_bulk_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -1379,9 +1379,9 @@ class PartnerCentralSellingClient:
 
     def get_customer_account_bulk_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_customer_account_bulk_job_response.GetCustomerAccountBulkJobResponse":
         """<p>Use <code>GetCustomerAccountBulkJob</code> to retrieve the status and record counts of a bulk job.</p>
@@ -1431,8 +1431,8 @@ class PartnerCentralSellingClient:
 
     def list_customer_account_bulk_jobs(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         filter: Optional[
             "capo_partnercentral_selling.types.customer_account_bulk_job_filter.CustomerAccountBulkJobFilter"
@@ -1497,8 +1497,8 @@ class PartnerCentralSellingClient:
 
     def iter_list_customer_account_bulk_jobs(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         filter: Optional[
             "capo_partnercentral_selling.types.customer_account_bulk_job_filter.CustomerAccountBulkJobFilter"
@@ -1513,8 +1513,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_customer_account_bulk_jobs(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 filter=filter,
                 max_results=max_results,
                 next_token=_token,
@@ -1529,9 +1529,9 @@ class PartnerCentralSellingClient:
 
     def get_customer_account_bulk_job_report_url(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         report_type: Optional[
             "capo_partnercentral_selling.types.bulk_report_type.BulkReportType"
@@ -1600,9 +1600,9 @@ class PartnerCentralSellingClient:
 
     def list_customer_account_bulk_job_results(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         status: Optional[
             "capo_partnercentral_selling.types.bulk_record_status.BulkRecordStatus"
@@ -1670,9 +1670,9 @@ class PartnerCentralSellingClient:
 
     def iter_list_customer_account_bulk_job_results(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         status: Optional[
             "capo_partnercentral_selling.types.bulk_record_status.BulkRecordStatus"
@@ -1687,9 +1687,9 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_customer_account_bulk_job_results(
+                config_overrides=config_overrides,
                 catalog=catalog,
                 identifier=identifier,
-                config_overrides=config_overrides,
                 status=status,
                 max_results=max_results,
                 next_token=_token,
@@ -1704,8 +1704,8 @@ class PartnerCentralSellingClient:
 
     def create_engagement(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -1790,9 +1790,9 @@ class PartnerCentralSellingClient:
 
     def get_engagement(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_arn_or_identifier.EngagementArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_engagement_response.GetEngagementResponse":
         """<p>Use this action to retrieve the engagement record for a given <code>EngagementIdentifier</code>.</p>
@@ -1852,8 +1852,8 @@ class PartnerCentralSellingClient:
 
     def list_engagements(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         created_by: Optional[
             "capo_partnercentral_selling.types.aws_account_list.AwsAccountList"
@@ -1970,8 +1970,8 @@ class PartnerCentralSellingClient:
 
     def iter_list_engagements(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         created_by: Optional[
             "capo_partnercentral_selling.types.aws_account_list.AwsAccountList"
@@ -1999,8 +1999,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagements(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 created_by=created_by,
                 exclude_created_by=exclude_created_by,
                 context_types=context_types,
@@ -2020,9 +2020,9 @@ class PartnerCentralSellingClient:
 
     def list_engagement_members(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_arn_or_identifier.EngagementArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.member_page_size.MemberPageSize"
@@ -2092,9 +2092,9 @@ class PartnerCentralSellingClient:
 
     def iter_list_engagement_members(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_arn_or_identifier.EngagementArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.member_page_size.MemberPageSize"
@@ -2106,9 +2106,9 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagement_members(
+                config_overrides=config_overrides,
                 catalog=catalog,
                 identifier=identifier,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2122,8 +2122,8 @@ class PartnerCentralSellingClient:
 
     def search_engagements(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         keyword: Optional[
             "capo_partnercentral_selling.types.engagement_search_keyword.EngagementSearchKeyword"
@@ -2233,8 +2233,8 @@ class PartnerCentralSellingClient:
 
     def iter_search_engagements(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         keyword: Optional[
             "capo_partnercentral_selling.types.engagement_search_keyword.EngagementSearchKeyword"
@@ -2256,8 +2256,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.search_engagements(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 keyword=keyword,
                 filter=filter,
                 group_id=group_id,
@@ -2275,9 +2275,9 @@ class PartnerCentralSellingClient:
 
     def start_engagement_by_accepting_invitation_task(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -2341,8 +2341,8 @@ class PartnerCentralSellingClient:
 
     def list_engagement_by_accepting_invitation_tasks(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2431,8 +2431,8 @@ class PartnerCentralSellingClient:
 
     def iter_list_engagement_by_accepting_invitation_tasks(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2455,11 +2455,11 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagement_by_accepting_invitation_tasks(
-                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 sort=sort,
+                catalog=catalog,
                 task_status=task_status,
                 opportunity_identifier=opportunity_identifier,
                 engagement_invitation_identifier=engagement_invitation_identifier,
@@ -2475,10 +2475,10 @@ class PartnerCentralSellingClient:
 
     def start_engagement_from_opportunity_task(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         aws_submission: "capo_partnercentral_selling.types.aws_submission.AwsSubmission",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -2543,8 +2543,8 @@ class PartnerCentralSellingClient:
 
     def list_engagement_from_opportunity_tasks(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2630,8 +2630,8 @@ class PartnerCentralSellingClient:
 
     def iter_list_engagement_from_opportunity_tasks(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2654,11 +2654,11 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagement_from_opportunity_tasks(
-                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 sort=sort,
+                catalog=catalog,
                 task_status=task_status,
                 task_identifier=task_identifier,
                 opportunity_identifier=opportunity_identifier,
@@ -2674,8 +2674,8 @@ class PartnerCentralSellingClient:
 
     def list_engagement_groups(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         readiness_level: Optional[
             "capo_partnercentral_selling.types.readiness_level.ReadinessLevel"
@@ -2758,8 +2758,8 @@ class PartnerCentralSellingClient:
 
     def iter_list_engagement_groups(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         readiness_level: Optional[
             "capo_partnercentral_selling.types.readiness_level.ReadinessLevel"
@@ -2780,8 +2780,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagement_groups(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 readiness_level=readiness_level,
                 sort=sort,
                 engagement_group_identifiers=engagement_group_identifiers,
@@ -2798,10 +2798,10 @@ class PartnerCentralSellingClient:
 
     def create_engagement_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         invitation: "capo_partnercentral_selling.types.invitation.Invitation",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -2872,9 +2872,9 @@ class PartnerCentralSellingClient:
 
     def get_engagement_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_engagement_invitation_response.GetEngagementInvitationResponse":
         """<p>Retrieves the details of an engagement invitation shared by AWS with a partner. The information includes aspects such as customer, project details, and lifecycle information. To connect an engagement invitation with an opportunity, match the invitation’s <code>Payload.Project.Title</code> with opportunity <code>Project.Title</code>.</p>
@@ -2934,9 +2934,9 @@ class PartnerCentralSellingClient:
 
     def list_engagement_invitations(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         participant_type: "capo_partnercentral_selling.types.participant_type.ParticipantType",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -3049,9 +3049,9 @@ class PartnerCentralSellingClient:
 
     def iter_list_engagement_invitations(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         participant_type: "capo_partnercentral_selling.types.participant_type.ParticipantType",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -3076,13 +3076,13 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagement_invitations(
-                catalog=catalog,
-                participant_type=participant_type,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
                 sort=sort,
                 payload_type=payload_type,
+                participant_type=participant_type,
                 status=status,
                 engagement_identifier=engagement_identifier,
                 sender_aws_account_id=sender_aws_account_id,
@@ -3097,9 +3097,9 @@ class PartnerCentralSellingClient:
 
     def accept_engagement_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Use the <code>AcceptEngagementInvitation</code> action to accept an engagement invitation shared by AWS. Accepting the invitation indicates your willingness to participate in the engagement, granting you access to all engagement-related data.</p>
@@ -3148,9 +3148,9 @@ class PartnerCentralSellingClient:
 
     def reject_engagement_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_invitation_arn_or_identifier.EngagementInvitationArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         rejection_reason: Optional[
             "capo_partnercentral_selling.types.rejection_reason_string.RejectionReasonString"
@@ -3205,8 +3205,8 @@ class PartnerCentralSellingClient:
 
     def create_opportunity(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         primary_needs_from_aws: Optional[
             "capo_partnercentral_selling.types.primary_needs_from_aws.PrimaryNeedsFromAws"
@@ -3338,9 +3338,9 @@ class PartnerCentralSellingClient:
 
     def get_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_opportunity_response.GetOpportunityResponse":
         """<p>Fetches the <code>Opportunity</code> record from Partner Central by a given <code>Identifier</code>.</p> <p>Use the <code>ListOpportunities</code> action or the event notification (from Amazon EventBridge) to obtain this identifier.</p>
@@ -3400,10 +3400,10 @@ class PartnerCentralSellingClient:
 
     def update_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         last_modified_date: "capo_partnercentral_selling.types.date_time.DateTime",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         primary_needs_from_aws: Optional[
             "capo_partnercentral_selling.types.primary_needs_from_aws.PrimaryNeedsFromAws"
@@ -3516,8 +3516,8 @@ class PartnerCentralSellingClient:
 
     def list_opportunities(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -3633,8 +3633,8 @@ class PartnerCentralSellingClient:
 
     def iter_list_opportunities(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -3668,8 +3668,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_opportunities(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
                 sort=sort,
@@ -3691,10 +3691,10 @@ class PartnerCentralSellingClient:
 
     def assign_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         assignee: "capo_partnercentral_selling.types.assignee_contact.AssigneeContact",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Enables you to reassign an existing <code>Opportunity</code> to another user within your Partner Central account. The specified user receives the opportunity, and it appears on their Partner Central dashboard, allowing them to take necessary actions or proceed with the opportunity.</p> <p>This is useful for distributing opportunities to the appropriate team members or departments within your organization, ensuring that each opportunity is handled by the right person. By default, the opportunity owner is the one who creates it. Currently, there's no API to enumerate the list of available users.</p>
@@ -3754,11 +3754,11 @@ class PartnerCentralSellingClient:
 
     def associate_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         opportunity_identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         related_entity_type: "capo_partnercentral_selling.types.related_entity_type.RelatedEntityType",
         related_entity_identifier: str,
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Enables you to create a formal association between an <code>Opportunity</code> and various related entities, enriching the context and details of the opportunity for better collaboration and decision making. You can associate an opportunity with the following entity types:</p> <ul> <li> <p>Partner Solution: A software product or consulting practice created and delivered by Partners. Partner Solutions help customers address business challenges using Amazon Web Services services.</p> </li> <li> <p>Amazon Web Services Products: Amazon Web Services offers many products and services that provide scalable, reliable, and cost-effective infrastructure solutions. For the latest list of Amazon Web Services products, see <a href="https://github.com/aws-samples/partner-crm-integration-samples/blob/main/resources/aws_products.json">Amazon Web Services products</a>.</p> </li> <li> <p>Amazon Web Services Marketplace private offer: Allows Amazon Web Services Marketplace sellers to extend custom pricing and terms to individual Amazon Web Services customers. Sellers can negotiate custom prices, payment schedules, and end user license terms through private offers, enabling Amazon Web Services customers to acquire software solutions tailored to their specific needs. For more information, see <a href="https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html">Private offers in Amazon Web Services Marketplace</a>.</p> </li> </ul> <p>To obtain identifiers for these entities, use the following methods:</p> <ul> <li> <p>Solution: Use the <code>ListSolutions</code> operation.</p> </li> <li> <p>AWS Products: For the latest list of Amazon Web Services products, see <a href="https://github.com/aws-samples/partner-crm-integration-samples/blob/main/resources/aws_products.json">Amazon Web Services products</a>.</p> </li> <li> <p>Amazon Web Services Marketplace private offer: Use the <a href="https://docs.aws.amazon.com/marketplace/latest/APIReference/catalog-apis.html">Using the Amazon Web Services Marketplace Catalog API</a> to list entities. Specifically, use the <code>ListEntities</code> operation to retrieve a list of private offers. The request returns the details of available private offers. For more information, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListEntities.html">ListEntities</a>.</p> </li> </ul>
@@ -3810,11 +3810,11 @@ class PartnerCentralSellingClient:
 
     def disassociate_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         opportunity_identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         related_entity_type: "capo_partnercentral_selling.types.related_entity_type.RelatedEntityType",
         related_entity_identifier: str,
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Allows you to remove an existing association between an <code>Opportunity</code> and related entities, such as a Partner Solution, Amazon Web Services product, or an Amazon Web Services Marketplace offer. This operation is the counterpart to <code>AssociateOpportunity</code>, and it provides flexibility to manage associations as business needs change.</p> <p>Use this operation to update the associations of an <code>Opportunity</code> due to changes in the related entities, or if an association was made in error. Ensuring accurate associations helps maintain clarity and accuracy to track and manage business opportunities. When you replace an entity, first attach the new entity and then disassociate the one to be removed, especially if it's the last remaining entity that's required.</p>
@@ -3866,9 +3866,9 @@ class PartnerCentralSellingClient:
 
     def get_aws_opportunity_summary(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         related_opportunity_identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_aws_opportunity_summary_response.GetAwsOpportunitySummaryResponse":
         """<p>Retrieves a summary of an AWS Opportunity. This summary includes high-level details about the opportunity sourced from AWS, such as lifecycle information, customer details, and involvement type. It is useful for tracking updates on the AWS opportunity corresponding to an opportunity in the partner's account.</p>
@@ -3928,10 +3928,10 @@ class PartnerCentralSellingClient:
 
     def submit_opportunity(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier",
         involvement_type: "capo_partnercentral_selling.types.sales_involvement_type.SalesInvolvementType",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         visibility: Optional[
             "capo_partnercentral_selling.types.visibility.Visibility"
@@ -3987,8 +3987,8 @@ class PartnerCentralSellingClient:
 
     def search_opportunities(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -4087,8 +4087,8 @@ class PartnerCentralSellingClient:
 
     def iter_search_opportunities(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -4107,8 +4107,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.search_opportunities(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
                 keyword=keyword,
@@ -4125,8 +4125,8 @@ class PartnerCentralSellingClient:
 
     def list_opportunity_bulk_jobs(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -4196,8 +4196,8 @@ class PartnerCentralSellingClient:
 
     def iter_list_opportunity_bulk_jobs(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -4213,8 +4213,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_opportunity_bulk_jobs(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
                 job_id=job_id,
@@ -4230,10 +4230,10 @@ class PartnerCentralSellingClient:
 
     def get_opportunity_bulk_job_report_url(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         job_id: "capo_partnercentral_selling.types.bulk_job_id.BulkJobId",
         report_format: "capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         report_type: Optional[
             "capo_partnercentral_selling.types.bulk_report_type.BulkReportType"
@@ -4304,9 +4304,9 @@ class PartnerCentralSellingClient:
 
     def list_opportunity_bulk_job_results(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         job_id: "capo_partnercentral_selling.types.bulk_job_id.BulkJobId",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -4372,9 +4372,9 @@ class PartnerCentralSellingClient:
 
     def iter_list_opportunity_bulk_job_results(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         job_id: "capo_partnercentral_selling.types.bulk_job_id.BulkJobId",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -4387,11 +4387,11 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_opportunity_bulk_job_results(
-                catalog=catalog,
-                job_id=job_id,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
+                job_id=job_id,
                 status=status,
             )
             _page = _resolve_path(_response, ("results",))
@@ -4404,10 +4404,10 @@ class PartnerCentralSellingClient:
 
     def start_opportunity_bulk_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
         file_format: "capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -4477,10 +4477,10 @@ class PartnerCentralSellingClient:
 
     def start_opportunity_from_engagement_task(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_arn_or_identifier.EngagementArnOrIdentifier",
         context_identifier: "capo_partnercentral_selling.types.context_identifier.ContextIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -4545,8 +4545,8 @@ class PartnerCentralSellingClient:
 
     def list_opportunity_from_engagement_tasks(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -4638,8 +4638,8 @@ class PartnerCentralSellingClient:
 
     def iter_list_opportunity_from_engagement_tasks(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -4665,11 +4665,11 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_opportunity_from_engagement_tasks(
-                catalog=catalog,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 sort=sort,
+                catalog=catalog,
                 task_status=task_status,
                 task_identifier=task_identifier,
                 opportunity_identifier=opportunity_identifier,
@@ -4686,10 +4686,10 @@ class PartnerCentralSellingClient:
 
     def start_prospecting_from_engagement_task(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifiers: "capo_partnercentral_selling.types.engagement_identifier_list.EngagementIdentifierList",
         task_name: "capo_partnercentral_selling.types.task_name.TaskName",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -4749,9 +4749,9 @@ class PartnerCentralSellingClient:
 
     def get_prospecting_from_engagement_task(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         task_identifier: "capo_partnercentral_selling.types.prospecting_task_identifier.ProspectingTaskIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_prospecting_from_engagement_task_response.GetProspectingFromEngagementTaskResponse":
         """<p>Retrieves the details and current status of a prospecting task previously started with <code>StartProspectingFromEngagementTask</code> to enable polling for completion and access to per-engagement processing results.</p>
@@ -4801,8 +4801,8 @@ class PartnerCentralSellingClient:
 
     def list_prospecting_from_engagement_tasks(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -4889,8 +4889,8 @@ class PartnerCentralSellingClient:
 
     def iter_list_prospecting_from_engagement_tasks(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -4915,8 +4915,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_prospecting_from_engagement_tasks(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
                 task_identifier=task_identifier,
@@ -4935,12 +4935,12 @@ class PartnerCentralSellingClient:
 
     def create_resource_snapshot(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -5005,12 +5005,12 @@ class PartnerCentralSellingClient:
 
     def get_resource_snapshot(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         revision: Optional[
             "capo_partnercentral_selling.types.resource_snapshot_revision.ResourceSnapshotRevision"
@@ -5082,8 +5082,8 @@ class PartnerCentralSellingClient:
 
     def list_engagement_resource_associations(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -5188,8 +5188,8 @@ class PartnerCentralSellingClient:
 
     def iter_list_engagement_resource_associations(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -5211,8 +5211,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_engagement_resource_associations(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
                 engagement_identifier=engagement_identifier,
@@ -5232,9 +5232,9 @@ class PartnerCentralSellingClient:
 
     def list_resource_snapshots(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -5343,9 +5343,9 @@ class PartnerCentralSellingClient:
 
     def iter_list_resource_snapshots(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -5367,11 +5367,11 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_resource_snapshots(
-                catalog=catalog,
-                engagement_identifier=engagement_identifier,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
+                engagement_identifier=engagement_identifier,
                 resource_type=resource_type,
                 resource_identifier=resource_identifier,
                 resource_snapshot_template_identifier=resource_snapshot_template_identifier,
@@ -5387,12 +5387,12 @@ class PartnerCentralSellingClient:
 
     def create_resource_snapshot_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -5461,9 +5461,9 @@ class PartnerCentralSellingClient:
 
     def get_resource_snapshot_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_resource_snapshot_job_response.GetResourceSnapshotJobResponse":
         """<p>Use this action to retrieves information about a specific resource snapshot job.</p>
@@ -5513,9 +5513,9 @@ class PartnerCentralSellingClient:
 
     def delete_resource_snapshot_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted.</p>
@@ -5564,8 +5564,8 @@ class PartnerCentralSellingClient:
 
     def list_resource_snapshot_jobs(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -5641,8 +5641,8 @@ class PartnerCentralSellingClient:
 
     def iter_list_resource_snapshot_jobs(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -5661,8 +5661,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_resource_snapshot_jobs(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
                 engagement_identifier=engagement_identifier,
@@ -5679,9 +5679,9 @@ class PartnerCentralSellingClient:
 
     def start_resource_snapshot_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Starts a resource snapshot job that has been previously created.</p>
@@ -5729,9 +5729,9 @@ class PartnerCentralSellingClient:
 
     def stop_resource_snapshot_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Stops a resource snapshot job. The job must be started prior to being stopped.</p>
@@ -5779,8 +5779,8 @@ class PartnerCentralSellingClient:
 
     def list_solutions(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -5868,8 +5868,8 @@ class PartnerCentralSellingClient:
 
     def iter_list_solutions(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -5894,8 +5894,8 @@ class PartnerCentralSellingClient:
         _token = next_token
         while True:
             _response = self.list_solutions(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
                 sort=sort,

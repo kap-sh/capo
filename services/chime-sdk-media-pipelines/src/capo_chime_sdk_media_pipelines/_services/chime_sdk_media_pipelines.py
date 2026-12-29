@@ -243,11 +243,11 @@ class ChimeSDKMediaPipelinesClient:
 
     def create_media_capture_pipeline(
         self,
+        *,
         source_type: "capo_chime_sdk_media_pipelines.types.media_pipeline_source_type.MediaPipelineSourceType",
         source_arn: "capo_chime_sdk_media_pipelines.types.arn.Arn",
         sink_type: "capo_chime_sdk_media_pipelines.types.media_pipeline_sink_type.MediaPipelineSinkType",
         sink_arn: "capo_chime_sdk_media_pipelines.types.arn.Arn",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
         client_request_token: Optional[
             "capo_chime_sdk_media_pipelines.types.client_request_token.ClientRequestToken"
@@ -355,9 +355,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def create_media_concatenation_pipeline(
         self,
+        *,
         sources: "capo_chime_sdk_media_pipelines.types.concatenation_source_list.ConcatenationSourceList",
         sinks: "capo_chime_sdk_media_pipelines.types.concatenation_sink_list.ConcatenationSinkList",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
         client_request_token: Optional[
             "capo_chime_sdk_media_pipelines.types.client_request_token.ClientRequestToken"
@@ -443,8 +443,8 @@ class ChimeSDKMediaPipelinesClient:
 
     def create_media_insights_pipeline(
         self,
-        media_insights_pipeline_configuration_arn: "capo_chime_sdk_media_pipelines.types.arn.Arn",
         *,
+        media_insights_pipeline_configuration_arn: "capo_chime_sdk_media_pipelines.types.arn.Arn",
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
         kinesis_video_stream_source_runtime_configuration: Optional[
             "capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_runtime_configuration.KinesisVideoStreamSourceRuntimeConfiguration"
@@ -559,10 +559,10 @@ class ChimeSDKMediaPipelinesClient:
 
     def create_media_insights_pipeline_configuration(
         self,
+        *,
         media_insights_pipeline_configuration_name: "capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_name_string.MediaInsightsPipelineConfigurationNameString",
         resource_access_role_arn: "capo_chime_sdk_media_pipelines.types.arn.Arn",
         elements: "capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements.MediaInsightsPipelineConfigurationElements",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
         real_time_alert_configuration: Optional[
             "capo_chime_sdk_media_pipelines.types.real_time_alert_configuration.RealTimeAlertConfiguration"
@@ -657,9 +657,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def create_media_live_connector_pipeline(
         self,
+        *,
         sources: "capo_chime_sdk_media_pipelines.types.live_connector_source_list.LiveConnectorSourceList",
         sinks: "capo_chime_sdk_media_pipelines.types.live_connector_sink_list.LiveConnectorSinkList",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
         client_request_token: Optional[
             "capo_chime_sdk_media_pipelines.types.client_request_token.ClientRequestToken"
@@ -745,9 +745,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def create_media_pipeline_kinesis_video_stream_pool(
         self,
+        *,
         stream_configuration: "capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration.KinesisVideoStreamConfiguration",
         pool_name: "capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_name.KinesisVideoStreamPoolName",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
         client_request_token: Optional[
             "capo_chime_sdk_media_pipelines.types.client_request_token.ClientRequestToken"
@@ -834,9 +834,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def create_media_stream_pipeline(
         self,
+        *,
         sources: "capo_chime_sdk_media_pipelines.types.media_stream_source_list.MediaStreamSourceList",
         sinks: "capo_chime_sdk_media_pipelines.types.media_stream_sink_list.MediaStreamSinkList",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
         client_request_token: Optional[
             "capo_chime_sdk_media_pipelines.types.client_request_token.ClientRequestToken"
@@ -923,8 +923,8 @@ class ChimeSDKMediaPipelinesClient:
 
     def delete_media_capture_pipeline(
         self,
-        media_pipeline_id: "capo_chime_sdk_media_pipelines.types.guid_string.GuidString",
         *,
+        media_pipeline_id: "capo_chime_sdk_media_pipelines.types.guid_string.GuidString",
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> None:
         """<p>Deletes the media pipeline.</p>
@@ -972,8 +972,8 @@ class ChimeSDKMediaPipelinesClient:
 
     def delete_media_insights_pipeline_configuration(
         self,
-        identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         *,
+        identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified configuration settings.</p>
@@ -1023,8 +1023,8 @@ class ChimeSDKMediaPipelinesClient:
 
     def delete_media_pipeline(
         self,
-        media_pipeline_id: "capo_chime_sdk_media_pipelines.types.guid_string.GuidString",
         *,
+        media_pipeline_id: "capo_chime_sdk_media_pipelines.types.guid_string.GuidString",
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> None:
         """<p>Deletes the media pipeline.</p>
@@ -1073,8 +1073,8 @@ class ChimeSDKMediaPipelinesClient:
 
     def delete_media_pipeline_kinesis_video_stream_pool(
         self,
-        identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         *,
+        identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> None:
         """<p>Deletes an Amazon Kinesis Video Stream pool.</p>
@@ -1124,8 +1124,8 @@ class ChimeSDKMediaPipelinesClient:
 
     def get_media_capture_pipeline(
         self,
-        media_pipeline_id: "capo_chime_sdk_media_pipelines.types.guid_string.GuidString",
         *,
+        media_pipeline_id: "capo_chime_sdk_media_pipelines.types.guid_string.GuidString",
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> "capo_chime_sdk_media_pipelines.types.get_media_capture_pipeline_response.GetMediaCapturePipelineResponse":
         """<p>Gets an existing media pipeline.</p>
@@ -1185,8 +1185,8 @@ class ChimeSDKMediaPipelinesClient:
 
     def get_media_insights_pipeline_configuration(
         self,
-        identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         *,
+        identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> "capo_chime_sdk_media_pipelines.types.get_media_insights_pipeline_configuration_response.GetMediaInsightsPipelineConfigurationResponse":
         """<p>Gets the configuration settings for a media insights pipeline.</p>
@@ -1248,8 +1248,8 @@ class ChimeSDKMediaPipelinesClient:
 
     def get_media_pipeline(
         self,
-        media_pipeline_id: "capo_chime_sdk_media_pipelines.types.guid_string.GuidString",
         *,
+        media_pipeline_id: "capo_chime_sdk_media_pipelines.types.guid_string.GuidString",
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> "capo_chime_sdk_media_pipelines.types.get_media_pipeline_response.GetMediaPipelineResponse":
         """<p>Gets an existing media pipeline.</p>
@@ -1309,8 +1309,8 @@ class ChimeSDKMediaPipelinesClient:
 
     def get_media_pipeline_kinesis_video_stream_pool(
         self,
-        identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         *,
+        identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> "capo_chime_sdk_media_pipelines.types.get_media_pipeline_kinesis_video_stream_pool_response.GetMediaPipelineKinesisVideoStreamPoolResponse":
         """<p>Gets an Kinesis video stream pool.</p>
@@ -1372,9 +1372,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def get_speaker_search_task(
         self,
+        *,
         identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         speaker_search_task_id: "capo_chime_sdk_media_pipelines.types.guid_string.GuidString",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> "capo_chime_sdk_media_pipelines.types.get_speaker_search_task_response.GetSpeakerSearchTaskResponse":
         """<p>Retrieves the details of the specified speaker search task.</p>
@@ -1426,9 +1426,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def get_voice_tone_analysis_task(
         self,
+        *,
         identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         voice_tone_analysis_task_id: "capo_chime_sdk_media_pipelines.types.guid_string.GuidString",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> "capo_chime_sdk_media_pipelines.types.get_voice_tone_analysis_task_response.GetVoiceToneAnalysisTaskResponse":
         """<p>Retrieves the details of a voice tone analysis task.</p>
@@ -1836,8 +1836,8 @@ class ChimeSDKMediaPipelinesClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_chime_sdk_media_pipelines.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_chime_sdk_media_pipelines.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> "capo_chime_sdk_media_pipelines.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags available for a media pipeline.</p>
@@ -1887,9 +1887,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def start_speaker_search_task(
         self,
+        *,
         identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         voice_profile_domain_arn: "capo_chime_sdk_media_pipelines.types.arn.Arn",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
         kinesis_video_stream_source_task_configuration: Optional[
             "capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration.KinesisVideoStreamSourceTaskConfiguration"
@@ -1967,9 +1967,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def start_voice_tone_analysis_task(
         self,
+        *,
         identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         language_code: "capo_chime_sdk_media_pipelines.types.voice_analytics_language_code.VoiceAnalyticsLanguageCode",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
         kinesis_video_stream_source_task_configuration: Optional[
             "capo_chime_sdk_media_pipelines.types.kinesis_video_stream_source_task_configuration.KinesisVideoStreamSourceTaskConfiguration"
@@ -2047,9 +2047,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def stop_speaker_search_task(
         self,
+        *,
         identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         speaker_search_task_id: "capo_chime_sdk_media_pipelines.types.guid_string.GuidString",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> None:
         """<p>Stops a speaker search task.</p>
@@ -2100,9 +2100,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def stop_voice_tone_analysis_task(
         self,
+        *,
         identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         voice_tone_analysis_task_id: "capo_chime_sdk_media_pipelines.types.guid_string.GuidString",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> None:
         """<p>Stops a voice tone analysis task.</p>
@@ -2153,9 +2153,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_chime_sdk_media_pipelines.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_chime_sdk_media_pipelines.types.tag_list.TagList",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> (
         "capo_chime_sdk_media_pipelines.types.tag_resource_response.TagResourceResponse"
@@ -2209,9 +2209,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_chime_sdk_media_pipelines.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_chime_sdk_media_pipelines.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> "capo_chime_sdk_media_pipelines.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes any tags from a media pipeline.</p>
@@ -2263,10 +2263,10 @@ class ChimeSDKMediaPipelinesClient:
 
     def update_media_insights_pipeline_configuration(
         self,
+        *,
         identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         resource_access_role_arn: "capo_chime_sdk_media_pipelines.types.arn.Arn",
         elements: "capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_elements.MediaInsightsPipelineConfigurationElements",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
         real_time_alert_configuration: Optional[
             "capo_chime_sdk_media_pipelines.types.real_time_alert_configuration.RealTimeAlertConfiguration"
@@ -2350,9 +2350,9 @@ class ChimeSDKMediaPipelinesClient:
 
     def update_media_insights_pipeline_status(
         self,
+        *,
         identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         update_status: "capo_chime_sdk_media_pipelines.types.media_pipeline_status_update.MediaPipelineStatusUpdate",
-        *,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
     ) -> None:
         """<p>Updates the status of a media insights pipeline.</p>
@@ -2403,8 +2403,8 @@ class ChimeSDKMediaPipelinesClient:
 
     def update_media_pipeline_kinesis_video_stream_pool(
         self,
-        identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         *,
+        identifier: "capo_chime_sdk_media_pipelines.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
         stream_configuration: Optional[
             "capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration_update.KinesisVideoStreamConfigurationUpdate"

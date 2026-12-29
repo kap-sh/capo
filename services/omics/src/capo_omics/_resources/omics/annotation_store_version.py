@@ -46,9 +46,9 @@ class AnnotationStoreVersion:
 
     def create(
         self,
+        *,
         name: "capo_omics.types.store_name.StoreName",
         version_name: "capo_omics.types.version_name.VersionName",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional["capo_omics.types.description.Description"] = None,
         version_options: Optional[
@@ -114,9 +114,9 @@ class AnnotationStoreVersion:
 
     def read(
         self,
+        *,
         name: str,
         version_name: str,
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_annotation_store_version_response.GetAnnotationStoreVersionResponse":
         """<p> Retrieves the metadata for an annotation store version. </p>
@@ -166,9 +166,9 @@ class AnnotationStoreVersion:
 
     def update(
         self,
+        *,
         name: str,
         version_name: str,
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional["capo_omics.types.description.Description"] = None,
     ) -> "capo_omics.types.update_annotation_store_version_response.UpdateAnnotationStoreVersionResponse":
@@ -222,8 +222,8 @@ class AnnotationStoreVersion:
 
     def list(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -285,9 +285,9 @@ class AnnotationStoreVersion:
 
     def delete_annotation_store_versions(
         self,
+        *,
         name: str,
         versions: "capo_omics.types.version_list.VersionList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_omics.types.delete_annotation_store_versions_response.DeleteAnnotationStoreVersionsResponse":
@@ -347,9 +347,9 @@ class AsyncAnnotationStoreVersion:
 
     async def create(
         self,
+        *,
         name: "capo_omics.types.store_name.StoreName",
         version_name: "capo_omics.types.version_name.VersionName",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         description: Optional["capo_omics.types.description.Description"] = None,
         version_options: Optional[
@@ -416,9 +416,9 @@ class AsyncAnnotationStoreVersion:
 
     async def read(
         self,
+        *,
         name: str,
         version_name: str,
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.get_annotation_store_version_response.GetAnnotationStoreVersionResponse":
         """<p> Retrieves the metadata for an annotation store version. </p>
@@ -469,9 +469,9 @@ class AsyncAnnotationStoreVersion:
 
     async def update(
         self,
+        *,
         name: str,
         version_name: str,
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         description: Optional["capo_omics.types.description.Description"] = None,
     ) -> "capo_omics.types.update_annotation_store_version_response.UpdateAnnotationStoreVersionResponse":
@@ -526,8 +526,8 @@ class AsyncAnnotationStoreVersion:
 
     async def list(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -590,9 +590,9 @@ class AsyncAnnotationStoreVersion:
 
     async def delete_annotation_store_versions(
         self,
+        *,
         name: str,
         versions: "capo_omics.types.version_list.VersionList",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_omics.types.delete_annotation_store_versions_response.DeleteAnnotationStoreVersionsResponse":

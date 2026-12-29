@@ -59,8 +59,8 @@ class PlaybackConfigurationResource:
 
     def put(
         self,
-        name: "capo_mediatailor.types.__string.__string",
         *,
+        name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         ad_decision_server_url: Optional[
             "capo_mediatailor.types.__string.__string"
@@ -231,8 +231,8 @@ class PlaybackConfigurationResource:
 
     def read(
         self,
-        name: "capo_mediatailor.types.__string.__string",
         *,
+        name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.get_playback_configuration_response.GetPlaybackConfigurationResponse":
         """<p>Retrieves a playback configuration. For information about MediaTailor configurations, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/configurations.html">Working with configurations in AWS Elemental MediaTailor</a>.</p>
@@ -275,8 +275,8 @@ class PlaybackConfigurationResource:
 
     def delete(
         self,
-        name: "capo_mediatailor.types.__string.__string",
         *,
+        name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_playback_configuration_response.DeletePlaybackConfigurationResponse":
         """<p>Deletes a playback configuration. For information about MediaTailor configurations, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/configurations.html">Working with configurations in AWS Elemental MediaTailor</a>.</p>
@@ -372,8 +372,8 @@ class AsyncPlaybackConfigurationResource:
 
     async def put(
         self,
-        name: "capo_mediatailor.types.__string.__string",
         *,
+        name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         ad_decision_server_url: Optional[
             "capo_mediatailor.types.__string.__string"
@@ -545,8 +545,8 @@ class AsyncPlaybackConfigurationResource:
 
     async def read(
         self,
-        name: "capo_mediatailor.types.__string.__string",
         *,
+        name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.get_playback_configuration_response.GetPlaybackConfigurationResponse":
         """<p>Retrieves a playback configuration. For information about MediaTailor configurations, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/configurations.html">Working with configurations in AWS Elemental MediaTailor</a>.</p>
@@ -590,8 +590,8 @@ class AsyncPlaybackConfigurationResource:
 
     async def delete(
         self,
-        name: "capo_mediatailor.types.__string.__string",
         *,
+        name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_playback_configuration_response.DeletePlaybackConfigurationResponse":
         """<p>Deletes a playback configuration. For information about MediaTailor configurations, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/configurations.html">Working with configurations in AWS Elemental MediaTailor</a>.</p>

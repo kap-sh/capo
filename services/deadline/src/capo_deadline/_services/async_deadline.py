@@ -563,8 +563,8 @@ class AsyncdeadlineClient:
 
     async def batch_get_job(
         self,
-        identifiers: "capo_deadline.types.batch_get_job_identifiers.BatchGetJobIdentifiers",
         *,
+        identifiers: "capo_deadline.types.batch_get_job_identifiers.BatchGetJobIdentifiers",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.batch_get_job_response.BatchGetJobResponse":
         """Retrieves multiple jobs in a single request. This is a batch version of the <code>GetJob</code> API. The result of getting each job is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
@@ -625,8 +625,8 @@ class AsyncdeadlineClient:
 
     async def batch_get_session(
         self,
-        identifiers: "capo_deadline.types.batch_get_session_identifiers.BatchGetSessionIdentifiers",
         *,
+        identifiers: "capo_deadline.types.batch_get_session_identifiers.BatchGetSessionIdentifiers",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.batch_get_session_response.BatchGetSessionResponse":
         """Retrieves multiple sessions in a single request. This is a batch version of the <code>GetSession</code> API. The result of getting each session is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
@@ -679,8 +679,8 @@ class AsyncdeadlineClient:
 
     async def batch_get_session_action(
         self,
-        identifiers: "capo_deadline.types.batch_get_session_action_identifiers.BatchGetSessionActionIdentifiers",
         *,
+        identifiers: "capo_deadline.types.batch_get_session_action_identifiers.BatchGetSessionActionIdentifiers",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.batch_get_session_action_response.BatchGetSessionActionResponse":
         """Retrieves multiple session actions in a single request. This is a batch version of the <code>GetSessionAction</code> API. The result of getting each session action is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
@@ -745,8 +745,8 @@ class AsyncdeadlineClient:
 
     async def batch_get_step(
         self,
-        identifiers: "capo_deadline.types.batch_get_step_identifiers.BatchGetStepIdentifiers",
         *,
+        identifiers: "capo_deadline.types.batch_get_step_identifiers.BatchGetStepIdentifiers",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.batch_get_step_response.BatchGetStepResponse":
         """Retrieves multiple steps in a single request. This is a batch version of the <code>GetStep</code> API. The result of getting each step is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
@@ -807,8 +807,8 @@ class AsyncdeadlineClient:
 
     async def batch_get_task(
         self,
-        identifiers: "capo_deadline.types.batch_get_task_identifiers.BatchGetTaskIdentifiers",
         *,
+        identifiers: "capo_deadline.types.batch_get_task_identifiers.BatchGetTaskIdentifiers",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.batch_get_task_response.BatchGetTaskResponse":
         """Retrieves multiple tasks in a single request. This is a batch version of the <code>GetTask</code> API. The result of getting each task is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
@@ -869,8 +869,8 @@ class AsyncdeadlineClient:
 
     async def batch_get_worker(
         self,
-        identifiers: "capo_deadline.types.batch_get_worker_identifiers.BatchGetWorkerIdentifiers",
         *,
+        identifiers: "capo_deadline.types.batch_get_worker_identifiers.BatchGetWorkerIdentifiers",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.batch_get_worker_response.BatchGetWorkerResponse":
         """Retrieves multiple workers in a single request. This is a batch version of the <code>GetWorker</code> API. The result of getting each worker is reported individually in the response. Because the batch request can result in a combination of successful and unsuccessful actions, you should check for batch errors even when the call returns an HTTP status code of 200.
@@ -923,8 +923,8 @@ class AsyncdeadlineClient:
 
     async def batch_update_job(
         self,
-        jobs: "capo_deadline.types.batch_update_job_items.BatchUpdateJobItems",
         *,
+        jobs: "capo_deadline.types.batch_update_job_items.BatchUpdateJobItems",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
     ) -> "capo_deadline.types.batch_update_job_response.BatchUpdateJobResponse":
@@ -990,8 +990,8 @@ class AsyncdeadlineClient:
 
     async def batch_update_task(
         self,
-        tasks: "capo_deadline.types.batch_update_task_items.BatchUpdateTaskItems",
         *,
+        tasks: "capo_deadline.types.batch_update_task_items.BatchUpdateTaskItems",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
     ) -> "capo_deadline.types.batch_update_task_response.BatchUpdateTaskResponse":
@@ -1049,10 +1049,10 @@ class AsyncdeadlineClient:
 
     async def create_queue_fleet_association(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.create_queue_fleet_association_response.CreateQueueFleetAssociationResponse":
         """Creates an association between a queue and a fleet.
@@ -1105,10 +1105,10 @@ class AsyncdeadlineClient:
 
     async def create_queue_limit_association(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         limit_id: "capo_deadline.types.limit_id.LimitId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.create_queue_limit_association_response.CreateQueueLimitAssociationResponse":
         """Associates a limit with a particular queue. After the limit is associated, all workers for jobs that specify the limit associated with the queue are subject to the limit. You can't associate two limits with the same <code>amountRequirementName</code> to the same queue.
@@ -1161,10 +1161,10 @@ class AsyncdeadlineClient:
 
     async def delete_queue_fleet_association(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_queue_fleet_association_response.DeleteQueueFleetAssociationResponse":
         """Deletes a queue-fleet association.
@@ -1218,10 +1218,10 @@ class AsyncdeadlineClient:
 
     async def delete_queue_limit_association(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         limit_id: "capo_deadline.types.limit_id.LimitId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_queue_limit_association_response.DeleteQueueLimitAssociationResponse":
         """Removes the association between a queue and a limit. You must use the <code>UpdateQueueLimitAssociation</code> operation to set the status to <code>STOP_LIMIT_USAGE_AND_COMPLETE_TASKS</code> or <code>STOP_LIMIT_USAGE_AND_CANCEL_TASKS</code>. The status does not change immediately. Use the <code>GetQueueLimitAssociation</code> operation to see if the status changed to <code>STOPPED</code> before deleting the association.
@@ -1275,10 +1275,10 @@ class AsyncdeadlineClient:
 
     async def get_queue_fleet_association(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_queue_fleet_association_response.GetQueueFleetAssociationResponse":
         """Gets a queue-fleet association.
@@ -1331,10 +1331,10 @@ class AsyncdeadlineClient:
 
     async def wait_until_queue_fleet_association_stopped(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 600,
@@ -1343,12 +1343,12 @@ class AsyncdeadlineClient:
         """Wait until a QueueFleetAssociation is stopped. Use this after setting the status to STOP_SCHEDULING_AND_COMPLETE_TASKS or STOP_SCHEDULING_AND_CANCEL_TASKS to wait for a QueueFleetAssociation to reach STOPPED
 
         Args:
-            farm_id (str): The farm ID of the farm that contains the queue-fleet association.
-            queue_id (str): The queue ID for the queue-fleet association.
-            fleet_id (str): The fleet ID for the queue-fleet association.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            farm_id (str): The farm ID of the farm that contains the queue-fleet association.
+            queue_id (str): The queue ID for the queue-fleet association.
+            fleet_id (str): The fleet ID for the queue-fleet association.
         """
         start = time.monotonic()
         attempt = 0
@@ -1357,10 +1357,10 @@ class AsyncdeadlineClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_queue_fleet_association(  # noqa: F841
+                    config_overrides=config_overrides,
                     farm_id=farm_id,
                     queue_id=queue_id,
                     fleet_id=fleet_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1385,10 +1385,10 @@ class AsyncdeadlineClient:
 
     async def get_queue_limit_association(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         limit_id: "capo_deadline.types.limit_id.LimitId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_queue_limit_association_response.GetQueueLimitAssociationResponse":
         """Gets information about a specific association between a queue and a limit.
@@ -1441,10 +1441,10 @@ class AsyncdeadlineClient:
 
     async def wait_until_queue_limit_association_stopped(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         limit_id: "capo_deadline.types.limit_id.LimitId",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 600,
@@ -1453,12 +1453,12 @@ class AsyncdeadlineClient:
         """Wait until a QueueLimitAssociation is stopped. Use this after setting the status to STOP_LIMIT_USAGE_AND_COMPLETE_TASKS or STOP_LIMIT_USAGE_AND_CANCEL_TASKS to wait for a QueueLimitAssociation to reach STOPPED
 
         Args:
-            farm_id (str): The unique identifier of the farm that contains the associated queue and limit.
-            queue_id (str): The unique identifier of the queue associated with the limit.
-            limit_id (str): The unique identifier of the limit associated with the queue.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            farm_id (str): The unique identifier of the farm that contains the associated queue and limit.
+            queue_id (str): The unique identifier of the queue associated with the limit.
+            limit_id (str): The unique identifier of the limit associated with the queue.
         """
         start = time.monotonic()
         attempt = 0
@@ -1467,10 +1467,10 @@ class AsyncdeadlineClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_queue_limit_association(  # noqa: F841
+                    config_overrides=config_overrides,
                     farm_id=farm_id,
                     queue_id=queue_id,
                     limit_id=limit_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1495,9 +1495,9 @@ class AsyncdeadlineClient:
 
     async def get_sessions_statistics_aggregation(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         aggregation_id: "capo_deadline.types.aggregation_id.AggregationId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -1556,9 +1556,9 @@ class AsyncdeadlineClient:
 
     async def iter_get_sessions_statistics_aggregation(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         aggregation_id: "capo_deadline.types.aggregation_id.AggregationId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -1566,11 +1566,11 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.get_sessions_statistics_aggregation(
-                farm_id=farm_id,
-                aggregation_id=aggregation_id,
                 config_overrides=config_overrides,
+                farm_id=farm_id,
                 next_token=_token,
                 max_results=max_results,
+                aggregation_id=aggregation_id,
             )
             _page = _resolve_path(_response, ("statistics",))
             for _item in _page or []:
@@ -1655,8 +1655,8 @@ class AsyncdeadlineClient:
 
     async def list_memberships(
         self,
-        principal_id: "capo_deadline.types.identity_center_principal_id.IdentityCenterPrincipalId",
         *,
+        principal_id: "capo_deadline.types.identity_center_principal_id.IdentityCenterPrincipalId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -1737,8 +1737,8 @@ class AsyncdeadlineClient:
 
     async def iter_list_memberships(
         self,
-        principal_id: "capo_deadline.types.identity_center_principal_id.IdentityCenterPrincipalId",
         *,
+        principal_id: "capo_deadline.types.identity_center_principal_id.IdentityCenterPrincipalId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -1753,10 +1753,10 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_memberships(
-                principal_id=principal_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                principal_id=principal_id,
                 identity_store_id=identity_store_id,
                 identity_center_region=identity_center_region,
                 resource_types=resource_types,
@@ -1771,8 +1771,8 @@ class AsyncdeadlineClient:
 
     async def list_queue_fleet_associations(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -1836,8 +1836,8 @@ class AsyncdeadlineClient:
 
     async def iter_list_queue_fleet_associations(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -1847,8 +1847,8 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_queue_fleet_associations(
-                farm_id=farm_id,
                 config_overrides=config_overrides,
+                farm_id=farm_id,
                 next_token=_token,
                 max_results=max_results,
                 queue_id=queue_id,
@@ -1864,8 +1864,8 @@ class AsyncdeadlineClient:
 
     async def list_queue_limit_associations(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -1929,8 +1929,8 @@ class AsyncdeadlineClient:
 
     async def iter_list_queue_limit_associations(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -1940,8 +1940,8 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_queue_limit_associations(
-                farm_id=farm_id,
                 config_overrides=config_overrides,
+                farm_id=farm_id,
                 next_token=_token,
                 max_results=max_results,
                 queue_id=queue_id,
@@ -1957,8 +1957,8 @@ class AsyncdeadlineClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_deadline.types.string.String",
         *,
+        resource_arn: "capo_deadline.types.string.String",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """Lists tags for a resource.
@@ -2007,10 +2007,10 @@ class AsyncdeadlineClient:
 
     async def search_jobs(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         item_offset: "capo_deadline.types.integer.Integer",
         queue_ids: "capo_deadline.types.queue_ids.QueueIds",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         filter_expressions: Optional[
             "capo_deadline.types.search_grouped_filter_expressions.SearchGroupedFilterExpressions"
@@ -2087,10 +2087,10 @@ class AsyncdeadlineClient:
 
     async def search_steps(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         item_offset: "capo_deadline.types.integer.Integer",
         queue_ids: "capo_deadline.types.queue_ids.QueueIds",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         filter_expressions: Optional[
             "capo_deadline.types.search_grouped_filter_expressions.SearchGroupedFilterExpressions"
@@ -2163,10 +2163,10 @@ class AsyncdeadlineClient:
 
     async def search_tasks(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         item_offset: "capo_deadline.types.integer.Integer",
         queue_ids: "capo_deadline.types.queue_ids.QueueIds",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         filter_expressions: Optional[
             "capo_deadline.types.search_grouped_filter_expressions.SearchGroupedFilterExpressions"
@@ -2247,10 +2247,10 @@ class AsyncdeadlineClient:
 
     async def search_workers(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         item_offset: "capo_deadline.types.integer.Integer",
         fleet_ids: "capo_deadline.types.fleet_ids.FleetIds",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         filter_expressions: Optional[
             "capo_deadline.types.search_grouped_filter_expressions.SearchGroupedFilterExpressions"
@@ -2319,13 +2319,13 @@ class AsyncdeadlineClient:
 
     async def start_sessions_statistics_aggregation(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         resource_ids: "capo_deadline.types.sessions_statistics_resources.SessionsStatisticsResources",
         start_time: "capo_deadline.types.timestamp.Timestamp",
         end_time: "capo_deadline.types.timestamp.Timestamp",
         group_by: "capo_deadline.types.usage_group_by.UsageGroupBy",
         statistics: "capo_deadline.types.usage_statistics.UsageStatistics",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         timezone: Optional["capo_deadline.types.timezone.Timezone"] = None,
         period: Optional["capo_deadline.types.period.Period"] = None,
@@ -2392,8 +2392,8 @@ class AsyncdeadlineClient:
 
     async def tag_resource(
         self,
-        resource_arn: "capo_deadline.types.string.String",
         *,
+        resource_arn: "capo_deadline.types.string.String",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         tags: Optional["capo_deadline.types.tags.Tags"] = None,
     ) -> "capo_deadline.types.tag_resource_response.TagResourceResponse":
@@ -2447,9 +2447,9 @@ class AsyncdeadlineClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_deadline.types.string.String",
         tag_keys: "capo_deadline.types.string_list.StringList",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.untag_resource_response.UntagResourceResponse":
         """Removes a tag from a resource using the resource's ARN and tag to remove.
@@ -2501,11 +2501,11 @@ class AsyncdeadlineClient:
 
     async def update_queue_fleet_association(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         status: "capo_deadline.types.update_queue_fleet_association_status.UpdateQueueFleetAssociationStatus",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.update_queue_fleet_association_response.UpdateQueueFleetAssociationResponse":
         """Updates a queue-fleet association.
@@ -2560,11 +2560,11 @@ class AsyncdeadlineClient:
 
     async def update_queue_limit_association(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         limit_id: "capo_deadline.types.limit_id.LimitId",
         status: "capo_deadline.types.update_queue_limit_association_status.UpdateQueueLimitAssociationStatus",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.update_queue_limit_association_response.UpdateQueueLimitAssociationResponse":
         """<p>Updates the status of the queue. If you set the status to one of the <code>STOP_LIMIT_USAGE*</code> values, there will be a delay before the status transitions to the <code>STOPPED</code> state. </p>
@@ -2619,8 +2619,8 @@ class AsyncdeadlineClient:
 
     async def create_farm(
         self,
-        display_name: "capo_deadline.types.resource_name.ResourceName",
         *,
+        display_name: "capo_deadline.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         description: Optional["capo_deadline.types.description.Description"] = None,
@@ -2700,8 +2700,8 @@ class AsyncdeadlineClient:
 
     async def get_farm(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_farm_response.GetFarmResponse":
         """Get a farm.
@@ -2757,8 +2757,8 @@ class AsyncdeadlineClient:
 
     async def update_farm(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         display_name: Optional["capo_deadline.types.resource_name.ResourceName"] = None,
         description: Optional["capo_deadline.types.description.Description"] = None,
@@ -2828,8 +2828,8 @@ class AsyncdeadlineClient:
 
     async def delete_farm(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_farm_response.DeleteFarmResponse":
         """Deletes a farm.
@@ -2963,12 +2963,12 @@ class AsyncdeadlineClient:
 
     async def associate_member_to_farm(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         principal_type: "capo_deadline.types.deadline_principal_type.DeadlinePrincipalType",
         identity_store_id: "capo_deadline.types.identity_store_id.IdentityStoreId",
         membership_level: "capo_deadline.types.membership_level.MembershipLevel",
         principal_id: "capo_deadline.types.identity_center_principal_id.IdentityCenterPrincipalId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         identity_center_region: Optional["capo_deadline.types.region.Region"] = None,
     ) -> "capo_deadline.types.associate_member_to_farm_response.AssociateMemberToFarmResponse":
@@ -3030,11 +3030,11 @@ class AsyncdeadlineClient:
 
     async def create_limit(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         display_name: "capo_deadline.types.resource_name.ResourceName",
         amount_requirement_name: "capo_deadline.types.amount_requirement_name.AmountRequirementName",
         max_count: "capo_deadline.types.max_count.MaxCount",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         description: Optional["capo_deadline.types.description.Description"] = None,
@@ -3107,10 +3107,10 @@ class AsyncdeadlineClient:
 
     async def create_storage_profile(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         display_name: "capo_deadline.types.resource_name.ResourceName",
         os_family: "capo_deadline.types.storage_profile_operating_system_family.StorageProfileOperatingSystemFamily",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         file_system_locations: Optional[
@@ -3185,9 +3185,9 @@ class AsyncdeadlineClient:
 
     async def delete_limit(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         limit_id: "capo_deadline.types.limit_id.LimitId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_limit_response.DeleteLimitResponse":
         """<p>Removes a limit from the specified farm. Before you delete a limit you must use the <code>DeleteQueueLimitAssociation</code> operation to remove the association with any queues. </p>
@@ -3237,9 +3237,9 @@ class AsyncdeadlineClient:
 
     async def delete_storage_profile(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         storage_profile_id: "capo_deadline.types.storage_profile_id.StorageProfileId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_storage_profile_response.DeleteStorageProfileResponse":
         """Deletes a storage profile.
@@ -3289,9 +3289,9 @@ class AsyncdeadlineClient:
 
     async def disassociate_member_from_farm(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         principal_id: "capo_deadline.types.identity_center_principal_id.IdentityCenterPrincipalId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.disassociate_member_from_farm_response.DisassociateMemberFromFarmResponse":
         """Disassociates a member from a farm.
@@ -3342,9 +3342,9 @@ class AsyncdeadlineClient:
 
     async def get_limit(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         limit_id: "capo_deadline.types.limit_id.LimitId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_limit_response.GetLimitResponse":
         """Gets information about a specific limit.
@@ -3402,9 +3402,9 @@ class AsyncdeadlineClient:
 
     async def get_storage_profile(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         storage_profile_id: "capo_deadline.types.storage_profile_id.StorageProfileId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_storage_profile_response.GetStorageProfileResponse":
         """Gets a storage profile.
@@ -3465,8 +3465,8 @@ class AsyncdeadlineClient:
 
     async def list_farm_members(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -3523,8 +3523,8 @@ class AsyncdeadlineClient:
 
     async def iter_list_farm_members(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -3532,8 +3532,8 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_farm_members(
-                farm_id=farm_id,
                 config_overrides=config_overrides,
+                farm_id=farm_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3547,8 +3547,8 @@ class AsyncdeadlineClient:
 
     async def list_limits(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -3605,8 +3605,8 @@ class AsyncdeadlineClient:
 
     async def iter_list_limits(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -3614,8 +3614,8 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_limits(
-                farm_id=farm_id,
                 config_overrides=config_overrides,
+                farm_id=farm_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3629,8 +3629,8 @@ class AsyncdeadlineClient:
 
     async def list_storage_profiles(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -3689,8 +3689,8 @@ class AsyncdeadlineClient:
 
     async def iter_list_storage_profiles(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -3698,8 +3698,8 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_storage_profiles(
-                farm_id=farm_id,
                 config_overrides=config_overrides,
+                farm_id=farm_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3713,9 +3713,9 @@ class AsyncdeadlineClient:
 
     async def update_limit(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         limit_id: "capo_deadline.types.limit_id.LimitId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         display_name: Optional["capo_deadline.types.resource_name.ResourceName"] = None,
         description: Optional["capo_deadline.types.description.Description"] = None,
@@ -3786,9 +3786,9 @@ class AsyncdeadlineClient:
 
     async def update_storage_profile(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         storage_profile_id: "capo_deadline.types.storage_profile_id.StorageProfileId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         display_name: Optional["capo_deadline.types.resource_name.ResourceName"] = None,
@@ -3876,13 +3876,13 @@ class AsyncdeadlineClient:
 
     async def create_budget(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         display_name: "capo_deadline.types.resource_name.ResourceName",
         usage_tracking_resource: "capo_deadline.types.usage_tracking_resource.UsageTrackingResource",
         approximate_dollar_limit: "capo_deadline.types.consumed_usage_limit.ConsumedUsageLimit",
         actions: "capo_deadline.types.budget_actions_to_add.BudgetActionsToAdd",
         schedule: "capo_deadline.types.budget_schedule.BudgetSchedule",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         description: Optional["capo_deadline.types.description.Description"] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
@@ -3963,9 +3963,9 @@ class AsyncdeadlineClient:
 
     async def get_budget(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         budget_id: "capo_deadline.types.budget_id.BudgetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_budget_response.GetBudgetResponse":
         """Get a budget.
@@ -4024,9 +4024,9 @@ class AsyncdeadlineClient:
 
     async def update_budget(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         budget_id: "capo_deadline.types.budget_id.BudgetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         display_name: Optional["capo_deadline.types.resource_name.ResourceName"] = None,
@@ -4124,9 +4124,9 @@ class AsyncdeadlineClient:
 
     async def delete_budget(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         budget_id: "capo_deadline.types.budget_id.BudgetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_budget_response.DeleteBudgetResponse":
         """Deletes a budget.
@@ -4177,8 +4177,8 @@ class AsyncdeadlineClient:
 
     async def list_budgets(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -4247,8 +4247,8 @@ class AsyncdeadlineClient:
 
     async def iter_list_budgets(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -4257,8 +4257,8 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_budgets(
-                farm_id=farm_id,
                 config_overrides=config_overrides,
+                farm_id=farm_id,
                 next_token=_token,
                 max_results=max_results,
                 status=status,
@@ -4273,12 +4273,12 @@ class AsyncdeadlineClient:
 
     async def create_fleet(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         display_name: "capo_deadline.types.resource_name.ResourceName",
         role_arn: "capo_deadline.types.iam_role_arn.IamRoleArn",
         max_worker_count: "capo_deadline.types.min_zero_max_integer.MinZeroMaxInteger",
         configuration: "capo_deadline.types.fleet_configuration.FleetConfiguration",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         description: Optional["capo_deadline.types.description.Description"] = None,
@@ -4369,9 +4369,9 @@ class AsyncdeadlineClient:
 
     async def get_fleet(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_fleet_response.GetFleetResponse":
         """Get a fleet.
@@ -4429,9 +4429,9 @@ class AsyncdeadlineClient:
 
     async def wait_until_fleet_active(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 900,
@@ -4440,11 +4440,11 @@ class AsyncdeadlineClient:
         """Wait until a Fleet is activated. Use this after invoking CreateFleet or UpdateFleet.
 
         Args:
-            farm_id (str): The farm ID of the farm in the fleet.
-            fleet_id (str): The fleet ID of the fleet to get.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            farm_id (str): The farm ID of the farm in the fleet.
+            fleet_id (str): The fleet ID of the fleet to get.
         """
         start = time.monotonic()
         attempt = 0
@@ -4453,9 +4453,9 @@ class AsyncdeadlineClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_fleet(  # noqa: F841
+                    config_overrides=config_overrides,
                     farm_id=farm_id,
                     fleet_id=fleet_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -4492,9 +4492,9 @@ class AsyncdeadlineClient:
 
     async def update_fleet(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         display_name: Optional["capo_deadline.types.resource_name.ResourceName"] = None,
@@ -4595,9 +4595,9 @@ class AsyncdeadlineClient:
 
     async def delete_fleet(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
     ) -> "capo_deadline.types.delete_fleet_response.DeleteFleetResponse":
@@ -4654,8 +4654,8 @@ class AsyncdeadlineClient:
 
     async def list_fleets(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -4726,8 +4726,8 @@ class AsyncdeadlineClient:
 
     async def iter_list_fleets(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -4740,8 +4740,8 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_fleets(
-                farm_id=farm_id,
                 config_overrides=config_overrides,
+                farm_id=farm_id,
                 next_token=_token,
                 max_results=max_results,
                 principal_id=principal_id,
@@ -4758,13 +4758,13 @@ class AsyncdeadlineClient:
 
     async def associate_member_to_fleet(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         principal_type: "capo_deadline.types.deadline_principal_type.DeadlinePrincipalType",
         identity_store_id: "capo_deadline.types.identity_store_id.IdentityStoreId",
         membership_level: "capo_deadline.types.membership_level.MembershipLevel",
         principal_id: "capo_deadline.types.identity_center_principal_id.IdentityCenterPrincipalId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         identity_center_region: Optional["capo_deadline.types.region.Region"] = None,
     ) -> "capo_deadline.types.associate_member_to_fleet_response.AssociateMemberToFleetResponse":
@@ -4828,9 +4828,9 @@ class AsyncdeadlineClient:
 
     async def assume_fleet_role_for_read(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.assume_fleet_role_for_read_response.AssumeFleetRoleForReadResponse":
         """Get Amazon Web Services credentials from the fleet role. The IAM permissions of the credentials are scoped down to have read-only access.
@@ -4881,10 +4881,10 @@ class AsyncdeadlineClient:
 
     async def disassociate_member_from_fleet(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         principal_id: "capo_deadline.types.identity_center_principal_id.IdentityCenterPrincipalId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.disassociate_member_from_fleet_response.DisassociateMemberFromFleetResponse":
         """Disassociates a member from a fleet.
@@ -4938,9 +4938,9 @@ class AsyncdeadlineClient:
 
     async def list_fleet_members(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -4999,9 +4999,9 @@ class AsyncdeadlineClient:
 
     async def iter_list_fleet_members(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -5009,9 +5009,9 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_fleet_members(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 fleet_id=fleet_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5025,10 +5025,10 @@ class AsyncdeadlineClient:
 
     async def get_volume(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         volume_id: "capo_deadline.types.volume_id.VolumeId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_volume_response.GetVolumeResponse":
         """Gets a persistent volume.
@@ -5086,10 +5086,10 @@ class AsyncdeadlineClient:
 
     async def delete_volume(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         volume_id: "capo_deadline.types.volume_id.VolumeId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_volume_response.DeleteVolumeResponse":
         """Deletes a persistent volume.
@@ -5148,9 +5148,9 @@ class AsyncdeadlineClient:
 
     async def list_volumes(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -5214,9 +5214,9 @@ class AsyncdeadlineClient:
 
     async def iter_list_volumes(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -5224,9 +5224,9 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_volumes(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 fleet_id=fleet_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5240,9 +5240,9 @@ class AsyncdeadlineClient:
 
     async def create_worker(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         host_properties: Optional[
             "capo_deadline.types.host_properties_request.HostPropertiesRequest"
@@ -5309,10 +5309,10 @@ class AsyncdeadlineClient:
 
     async def get_worker(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         worker_id: "capo_deadline.types.worker_id.WorkerId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_worker_response.GetWorkerResponse":
         """Gets a worker.
@@ -5365,10 +5365,10 @@ class AsyncdeadlineClient:
 
     async def update_worker(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         worker_id: "capo_deadline.types.worker_id.WorkerId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         status: Optional[
             "capo_deadline.types.updated_worker_status.UpdatedWorkerStatus"
@@ -5448,10 +5448,10 @@ class AsyncdeadlineClient:
 
     async def delete_worker(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         worker_id: "capo_deadline.types.worker_id.WorkerId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_worker_response.DeleteWorkerResponse":
         """Deletes a worker.
@@ -5505,9 +5505,9 @@ class AsyncdeadlineClient:
 
     async def list_workers(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -5566,9 +5566,9 @@ class AsyncdeadlineClient:
 
     async def iter_list_workers(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -5576,9 +5576,9 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_workers(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 fleet_id=fleet_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5592,10 +5592,10 @@ class AsyncdeadlineClient:
 
     async def assume_fleet_role_for_worker(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         worker_id: "capo_deadline.types.worker_id.WorkerId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.assume_fleet_role_for_worker_response.AssumeFleetRoleForWorkerResponse":
         """Get credentials from the fleet role for a worker.
@@ -5649,11 +5649,11 @@ class AsyncdeadlineClient:
 
     async def assume_queue_role_for_worker(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         worker_id: "capo_deadline.types.worker_id.WorkerId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.assume_queue_role_for_worker_response.AssumeQueueRoleForWorkerResponse":
         """Allows a worker to assume a queue role.
@@ -5709,11 +5709,11 @@ class AsyncdeadlineClient:
 
     async def batch_get_job_entity(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         worker_id: "capo_deadline.types.worker_id.WorkerId",
         identifiers: "capo_deadline.types.job_entity_identifiers.JobEntityIdentifiers",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.batch_get_job_entity_response.BatchGetJobEntityResponse":
         """Get batched job details for a worker.
@@ -5778,10 +5778,10 @@ class AsyncdeadlineClient:
 
     async def list_sessions_for_worker(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         worker_id: "capo_deadline.types.worker_id.WorkerId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -5842,10 +5842,10 @@ class AsyncdeadlineClient:
 
     async def iter_list_sessions_for_worker(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         worker_id: "capo_deadline.types.worker_id.WorkerId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -5855,10 +5855,10 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_sessions_for_worker(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 fleet_id=fleet_id,
                 worker_id=worker_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5872,10 +5872,10 @@ class AsyncdeadlineClient:
 
     async def update_worker_schedule(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         fleet_id: "capo_deadline.types.fleet_id.FleetId",
         worker_id: "capo_deadline.types.worker_id.WorkerId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         updated_session_actions: Optional[
             "capo_deadline.types.updated_session_actions.UpdatedSessionActions"
@@ -5958,9 +5958,9 @@ class AsyncdeadlineClient:
 
     async def create_queue(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         display_name: "capo_deadline.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         description: Optional["capo_deadline.types.description.Description"] = None,
@@ -6075,9 +6075,9 @@ class AsyncdeadlineClient:
 
     async def get_queue(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_queue_response.GetQueueResponse":
         """Gets a queue.
@@ -6135,9 +6135,9 @@ class AsyncdeadlineClient:
 
     async def wait_until_queue_scheduling_blocked(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 300,
@@ -6146,11 +6146,11 @@ class AsyncdeadlineClient:
         """Wait for queue_scheduling_blocked.
 
         Args:
-            farm_id (str): The farm ID of the farm in the queue.
-            queue_id (str): The queue ID for the queue to retrieve.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            farm_id (str): The farm ID of the farm in the queue.
+            queue_id (str): The queue ID for the queue to retrieve.
         """
         start = time.monotonic()
         attempt = 0
@@ -6159,9 +6159,9 @@ class AsyncdeadlineClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_queue(  # noqa: F841
+                    config_overrides=config_overrides,
                     farm_id=farm_id,
                     queue_id=queue_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -6186,9 +6186,9 @@ class AsyncdeadlineClient:
 
     async def wait_until_queue_scheduling(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 700,
@@ -6197,11 +6197,11 @@ class AsyncdeadlineClient:
         """Wait for queue_scheduling.
 
         Args:
-            farm_id (str): The farm ID of the farm in the queue.
-            queue_id (str): The queue ID for the queue to retrieve.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            farm_id (str): The farm ID of the farm in the queue.
+            queue_id (str): The queue ID for the queue to retrieve.
         """
         start = time.monotonic()
         attempt = 0
@@ -6210,9 +6210,9 @@ class AsyncdeadlineClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_queue(  # noqa: F841
+                    config_overrides=config_overrides,
                     farm_id=farm_id,
                     queue_id=queue_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -6235,9 +6235,9 @@ class AsyncdeadlineClient:
 
     async def update_queue(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         display_name: Optional["capo_deadline.types.resource_name.ResourceName"] = None,
@@ -6369,9 +6369,9 @@ class AsyncdeadlineClient:
 
     async def delete_queue(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_queue_response.DeleteQueueResponse":
         """<p>Deletes a queue.</p> <important> <p>You can't recover the jobs in a queue if you delete the queue. Deleting the queue also deletes the jobs in that queue.</p> </important>
@@ -6423,8 +6423,8 @@ class AsyncdeadlineClient:
 
     async def list_queues(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -6491,8 +6491,8 @@ class AsyncdeadlineClient:
 
     async def iter_list_queues(
         self,
-        farm_id: "capo_deadline.types.farm_id.FarmId",
         *,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -6504,8 +6504,8 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_queues(
-                farm_id=farm_id,
                 config_overrides=config_overrides,
+                farm_id=farm_id,
                 next_token=_token,
                 max_results=max_results,
                 principal_id=principal_id,
@@ -6521,13 +6521,13 @@ class AsyncdeadlineClient:
 
     async def associate_member_to_queue(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         principal_type: "capo_deadline.types.deadline_principal_type.DeadlinePrincipalType",
         identity_store_id: "capo_deadline.types.identity_store_id.IdentityStoreId",
         membership_level: "capo_deadline.types.membership_level.MembershipLevel",
         principal_id: "capo_deadline.types.identity_center_principal_id.IdentityCenterPrincipalId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         identity_center_region: Optional["capo_deadline.types.region.Region"] = None,
     ) -> "capo_deadline.types.associate_member_to_queue_response.AssociateMemberToQueueResponse":
@@ -6591,9 +6591,9 @@ class AsyncdeadlineClient:
 
     async def assume_queue_role_for_read(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.assume_queue_role_for_read_response.AssumeQueueRoleForReadResponse":
         """Gets Amazon Web Services credentials from the queue role. The IAM permissions of the credentials are scoped down to have read-only access.
@@ -6644,9 +6644,9 @@ class AsyncdeadlineClient:
 
     async def assume_queue_role_for_user(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.assume_queue_role_for_user_response.AssumeQueueRoleForUserResponse":
         """Allows a user to assume a role for a queue.
@@ -6697,12 +6697,12 @@ class AsyncdeadlineClient:
 
     async def create_queue_environment(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         priority: "capo_deadline.types.priority.Priority",
         template_type: "capo_deadline.types.environment_template_type.EnvironmentTemplateType",
         template: "capo_deadline.types.environment_template.EnvironmentTemplate",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
     ) -> "capo_deadline.types.create_queue_environment_response.CreateQueueEnvironmentResponse":
@@ -6777,10 +6777,10 @@ class AsyncdeadlineClient:
 
     async def delete_queue_environment(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         queue_environment_id: "capo_deadline.types.queue_environment_id.QueueEnvironmentId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_queue_environment_response.DeleteQueueEnvironmentResponse":
         """Deletes a queue environment.
@@ -6832,10 +6832,10 @@ class AsyncdeadlineClient:
 
     async def disassociate_member_from_queue(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         principal_id: "capo_deadline.types.identity_center_principal_id.IdentityCenterPrincipalId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.disassociate_member_from_queue_response.DisassociateMemberFromQueueResponse":
         """Disassociates a member from a queue.
@@ -6889,10 +6889,10 @@ class AsyncdeadlineClient:
 
     async def get_queue_environment(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         queue_environment_id: "capo_deadline.types.queue_environment_id.QueueEnvironmentId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> (
         "capo_deadline.types.get_queue_environment_response.GetQueueEnvironmentResponse"
@@ -6957,10 +6957,10 @@ class AsyncdeadlineClient:
 
     async def get_storage_profile_for_queue(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         storage_profile_id: "capo_deadline.types.storage_profile_id.StorageProfileId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_storage_profile_for_queue_response.GetStorageProfileForQueueResponse":
         """Gets a storage profile for a queue.
@@ -7023,9 +7023,9 @@ class AsyncdeadlineClient:
 
     async def list_queue_environments(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -7084,9 +7084,9 @@ class AsyncdeadlineClient:
 
     async def iter_list_queue_environments(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -7094,9 +7094,9 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_queue_environments(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 queue_id=queue_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -7110,9 +7110,9 @@ class AsyncdeadlineClient:
 
     async def list_queue_members(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -7171,9 +7171,9 @@ class AsyncdeadlineClient:
 
     async def iter_list_queue_members(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -7181,9 +7181,9 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_queue_members(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 queue_id=queue_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -7197,9 +7197,9 @@ class AsyncdeadlineClient:
 
     async def list_storage_profiles_for_queue(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -7258,9 +7258,9 @@ class AsyncdeadlineClient:
 
     async def iter_list_storage_profiles_for_queue(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -7268,9 +7268,9 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_storage_profiles_for_queue(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 queue_id=queue_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -7284,10 +7284,10 @@ class AsyncdeadlineClient:
 
     async def update_queue_environment(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         queue_environment_id: "capo_deadline.types.queue_environment_id.QueueEnvironmentId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         priority: Optional["capo_deadline.types.priority.Priority"] = None,
@@ -7373,10 +7373,10 @@ class AsyncdeadlineClient:
 
     async def create_job(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         priority: "capo_deadline.types.job_priority.JobPriority",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         template: Optional["capo_deadline.types.job_template.JobTemplate"] = None,
@@ -7508,10 +7508,10 @@ class AsyncdeadlineClient:
 
     async def get_job(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_job_response.GetJobResponse":
         """Gets a Deadline Cloud job.
@@ -7571,10 +7571,10 @@ class AsyncdeadlineClient:
 
     async def wait_until_job_create_complete(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 120,
@@ -7583,12 +7583,12 @@ class AsyncdeadlineClient:
         """Wait until a job is created. Use this after invoking CreateJob.
 
         Args:
-            farm_id (str): The farm ID of the farm in the job.
-            queue_id (str): The queue ID associated with the job.
-            job_id (str): The job ID.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            farm_id (str): The farm ID of the farm in the job.
+            queue_id (str): The queue ID associated with the job.
+            job_id (str): The job ID.
         """
         start = time.monotonic()
         attempt = 0
@@ -7599,10 +7599,10 @@ class AsyncdeadlineClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_job(  # noqa: F841
+                    config_overrides=config_overrides,
                     farm_id=farm_id,
                     queue_id=queue_id,
                     job_id=job_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -7663,10 +7663,10 @@ class AsyncdeadlineClient:
 
     async def wait_until_job_complete(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 3600,
@@ -7675,12 +7675,12 @@ class AsyncdeadlineClient:
         """Wait until a job reaches any terminal status. Waits up to 1 hour by default.
 
         Args:
-            farm_id (str): The farm ID of the farm in the job.
-            queue_id (str): The queue ID associated with the job.
-            job_id (str): The job ID.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            farm_id (str): The farm ID of the farm in the job.
+            queue_id (str): The queue ID associated with the job.
+            job_id (str): The job ID.
         """
         start = time.monotonic()
         attempt = 0
@@ -7691,10 +7691,10 @@ class AsyncdeadlineClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_job(  # noqa: F841
+                    config_overrides=config_overrides,
                     farm_id=farm_id,
                     queue_id=queue_id,
                     job_id=job_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -7747,10 +7747,10 @@ class AsyncdeadlineClient:
 
     async def wait_until_job_succeeded(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 3600,
@@ -7759,12 +7759,12 @@ class AsyncdeadlineClient:
         """Wait until a job has succeeded. Fails if the job reaches a non-successful terminal status. Waits up to 1 hour by default.
 
         Args:
-            farm_id (str): The farm ID of the farm in the job.
-            queue_id (str): The queue ID associated with the job.
-            job_id (str): The job ID.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            farm_id (str): The farm ID of the farm in the job.
+            queue_id (str): The queue ID associated with the job.
+            job_id (str): The job ID.
         """
         start = time.monotonic()
         attempt = 0
@@ -7775,10 +7775,10 @@ class AsyncdeadlineClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_job(  # noqa: F841
+                    config_overrides=config_overrides,
                     farm_id=farm_id,
                     queue_id=queue_id,
                     job_id=job_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -7846,10 +7846,10 @@ class AsyncdeadlineClient:
 
     async def update_job(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         target_task_run_status: Optional[
@@ -7959,9 +7959,9 @@ class AsyncdeadlineClient:
 
     async def list_jobs(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -8026,9 +8026,9 @@ class AsyncdeadlineClient:
 
     async def iter_list_jobs(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -8039,9 +8039,9 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_jobs(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 queue_id=queue_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 principal_id=principal_id,
@@ -8056,6 +8056,7 @@ class AsyncdeadlineClient:
 
     async def associate_member_to_job(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
@@ -8063,7 +8064,6 @@ class AsyncdeadlineClient:
         identity_store_id: "capo_deadline.types.identity_store_id.IdentityStoreId",
         membership_level: "capo_deadline.types.membership_level.MembershipLevel",
         principal_id: "capo_deadline.types.identity_center_principal_id.IdentityCenterPrincipalId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         identity_center_region: Optional["capo_deadline.types.region.Region"] = None,
     ) -> "capo_deadline.types.associate_member_to_job_response.AssociateMemberToJobResponse":
@@ -8129,11 +8129,11 @@ class AsyncdeadlineClient:
 
     async def copy_job_template(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         target_s3_location: "capo_deadline.types.s3_location.S3Location",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.copy_job_template_response.CopyJobTemplateResponse":
         """Copies a job template to an Amazon S3 bucket.
@@ -8188,11 +8188,11 @@ class AsyncdeadlineClient:
 
     async def disassociate_member_from_job(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         principal_id: "capo_deadline.types.identity_center_principal_id.IdentityCenterPrincipalId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.disassociate_member_from_job_response.DisassociateMemberFromJobResponse":
         """Disassociates a member from a job.
@@ -8247,11 +8247,11 @@ class AsyncdeadlineClient:
 
     async def get_session(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         session_id: "capo_deadline.types.session_id.SessionId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_session_response.GetSessionResponse":
         """Gets a session.
@@ -8306,11 +8306,11 @@ class AsyncdeadlineClient:
 
     async def get_session_action(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         session_action_id: "capo_deadline.types.session_action_id.SessionActionId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_session_action_response.GetSessionActionResponse":
         """Gets a session action for the job.
@@ -8375,11 +8375,11 @@ class AsyncdeadlineClient:
 
     async def get_step(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         step_id: "capo_deadline.types.step_id.StepId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_step_response.GetStepResponse":
         """Gets a step.
@@ -8441,12 +8441,12 @@ class AsyncdeadlineClient:
 
     async def get_task(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         step_id: "capo_deadline.types.step_id.StepId",
         task_id: "capo_deadline.types.task_id.TaskId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_task_response.GetTaskResponse":
         """Gets a task.
@@ -8510,10 +8510,10 @@ class AsyncdeadlineClient:
 
     async def list_job_members(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -8574,10 +8574,10 @@ class AsyncdeadlineClient:
 
     async def iter_list_job_members(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -8585,10 +8585,10 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_job_members(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 queue_id=queue_id,
                 job_id=job_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8602,10 +8602,10 @@ class AsyncdeadlineClient:
 
     async def list_job_parameter_definitions(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -8666,10 +8666,10 @@ class AsyncdeadlineClient:
 
     async def iter_list_job_parameter_definitions(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -8677,10 +8677,10 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_job_parameter_definitions(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 queue_id=queue_id,
                 job_id=job_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8694,10 +8694,10 @@ class AsyncdeadlineClient:
 
     async def list_session_actions(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -8776,10 +8776,10 @@ class AsyncdeadlineClient:
 
     async def iter_list_session_actions(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -8791,10 +8791,10 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_session_actions(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 queue_id=queue_id,
                 job_id=job_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 session_id=session_id,
@@ -8810,10 +8810,10 @@ class AsyncdeadlineClient:
 
     async def list_sessions(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -8874,10 +8874,10 @@ class AsyncdeadlineClient:
 
     async def iter_list_sessions(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -8885,10 +8885,10 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_sessions(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 queue_id=queue_id,
                 job_id=job_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8902,11 +8902,11 @@ class AsyncdeadlineClient:
 
     async def list_step_consumers(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         step_id: "capo_deadline.types.step_id.StepId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.integer.Integer"] = None,
@@ -8969,11 +8969,11 @@ class AsyncdeadlineClient:
 
     async def iter_list_step_consumers(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         step_id: "capo_deadline.types.step_id.StepId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.integer.Integer"] = None,
@@ -8981,11 +8981,11 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_step_consumers(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 queue_id=queue_id,
                 job_id=job_id,
                 step_id=step_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8999,11 +8999,11 @@ class AsyncdeadlineClient:
 
     async def list_step_dependencies(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         step_id: "capo_deadline.types.step_id.StepId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.integer.Integer"] = None,
@@ -9066,11 +9066,11 @@ class AsyncdeadlineClient:
 
     async def iter_list_step_dependencies(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         step_id: "capo_deadline.types.step_id.StepId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.integer.Integer"] = None,
@@ -9078,11 +9078,11 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_step_dependencies(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 queue_id=queue_id,
                 job_id=job_id,
                 step_id=step_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -9096,10 +9096,10 @@ class AsyncdeadlineClient:
 
     async def list_steps(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -9160,10 +9160,10 @@ class AsyncdeadlineClient:
 
     async def iter_list_steps(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -9171,10 +9171,10 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_steps(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 queue_id=queue_id,
                 job_id=job_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -9188,11 +9188,11 @@ class AsyncdeadlineClient:
 
     async def list_tasks(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         step_id: "capo_deadline.types.step_id.StepId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -9263,11 +9263,11 @@ class AsyncdeadlineClient:
 
     async def iter_list_tasks(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         step_id: "capo_deadline.types.step_id.StepId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -9275,11 +9275,11 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_tasks(
+                config_overrides=config_overrides,
                 farm_id=farm_id,
                 queue_id=queue_id,
                 job_id=job_id,
                 step_id=step_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -9293,12 +9293,12 @@ class AsyncdeadlineClient:
 
     async def update_session(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         session_id: "capo_deadline.types.session_id.SessionId",
         target_lifecycle_status: "capo_deadline.types.session_lifecycle_target_status.SessionLifecycleTargetStatus",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
     ) -> "capo_deadline.types.update_session_response.UpdateSessionResponse":
@@ -9361,12 +9361,12 @@ class AsyncdeadlineClient:
 
     async def update_step(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         step_id: "capo_deadline.types.step_id.StepId",
         target_task_run_status: "capo_deadline.types.step_target_task_run_status.StepTargetTaskRunStatus",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
     ) -> "capo_deadline.types.update_step_response.UpdateStepResponse":
@@ -9429,13 +9429,13 @@ class AsyncdeadlineClient:
 
     async def update_task(
         self,
+        *,
         farm_id: "capo_deadline.types.farm_id.FarmId",
         queue_id: "capo_deadline.types.queue_id.QueueId",
         job_id: "capo_deadline.types.job_id.JobId",
         step_id: "capo_deadline.types.step_id.StepId",
         task_id: "capo_deadline.types.task_id.TaskId",
         target_run_status: "capo_deadline.types.task_target_run_status.TaskTargetRunStatus",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
     ) -> "capo_deadline.types.update_task_response.UpdateTaskResponse":
@@ -9500,10 +9500,10 @@ class AsyncdeadlineClient:
 
     async def create_license_endpoint(
         self,
+        *,
         vpc_id: "capo_deadline.types.vpc_id.VpcId",
         subnet_ids: "capo_deadline.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_deadline.types.security_group_id_list.SecurityGroupIdList",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         tags: Optional["capo_deadline.types.tags.Tags"] = None,
@@ -9566,8 +9566,8 @@ class AsyncdeadlineClient:
 
     async def get_license_endpoint(
         self,
-        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         *,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_license_endpoint_response.GetLicenseEndpointResponse":
         """Gets a licence endpoint.
@@ -9616,8 +9616,8 @@ class AsyncdeadlineClient:
 
     async def wait_until_license_endpoint_valid(
         self,
-        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         *,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 1140,
@@ -9626,10 +9626,10 @@ class AsyncdeadlineClient:
         """Wait until a LicenseEndpoint is Ready. Use this after invoking CreateLicenseEndpoint.
 
         Args:
-            license_endpoint_id (str): The license endpoint ID.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            license_endpoint_id (str): The license endpoint ID.
         """
         start = time.monotonic()
         attempt = 0
@@ -9638,8 +9638,8 @@ class AsyncdeadlineClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_license_endpoint(  # noqa: F841
-                    license_endpoint_id=license_endpoint_id,
                     config_overrides=config_overrides,
+                    license_endpoint_id=license_endpoint_id,
                 )
             except ServiceError as e:
                 op_error = e
@@ -9669,8 +9669,8 @@ class AsyncdeadlineClient:
 
     async def wait_until_license_endpoint_deleted(
         self,
-        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         *,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 2340,
@@ -9679,10 +9679,10 @@ class AsyncdeadlineClient:
         """Wait until a LicenseEndpoint is Deleted. Use this after invoking DeleteLicenseEndpoint.
 
         Args:
-            license_endpoint_id (str): The license endpoint ID.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            license_endpoint_id (str): The license endpoint ID.
         """
         start = time.monotonic()
         attempt = 0
@@ -9691,8 +9691,8 @@ class AsyncdeadlineClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_license_endpoint(  # noqa: F841
-                    license_endpoint_id=license_endpoint_id,
                     config_overrides=config_overrides,
+                    license_endpoint_id=license_endpoint_id,
                 )
             except ServiceError as e:
                 op_error = e
@@ -9720,8 +9720,8 @@ class AsyncdeadlineClient:
 
     async def delete_license_endpoint(
         self,
-        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         *,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_license_endpoint_response.DeleteLicenseEndpointResponse":
         """Deletes a license endpoint.
@@ -9847,9 +9847,9 @@ class AsyncdeadlineClient:
 
     async def delete_metered_product(
         self,
+        *,
         license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         product_id: "capo_deadline.types.metered_product_id.MeteredProductId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_metered_product_response.DeleteMeteredProductResponse":
         """Deletes a metered product.
@@ -9900,8 +9900,8 @@ class AsyncdeadlineClient:
 
     async def list_metered_products(
         self,
-        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         *,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -9960,8 +9960,8 @@ class AsyncdeadlineClient:
 
     async def iter_list_metered_products(
         self,
-        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         *,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -9969,8 +9969,8 @@ class AsyncdeadlineClient:
         _token = next_token
         while True:
             _response = await self.list_metered_products(
-                license_endpoint_id=license_endpoint_id,
                 config_overrides=config_overrides,
+                license_endpoint_id=license_endpoint_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -9984,9 +9984,9 @@ class AsyncdeadlineClient:
 
     async def put_metered_product(
         self,
+        *,
         license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         product_id: "capo_deadline.types.metered_product_id.MeteredProductId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.put_metered_product_response.PutMeteredProductResponse":
         """Adds a metered product.
@@ -10037,11 +10037,11 @@ class AsyncdeadlineClient:
 
     async def create_monitor(
         self,
+        *,
         display_name: "capo_deadline.types.resource_name.ResourceName",
         identity_center_instance_arn: "capo_deadline.types.identity_center_instance_arn.IdentityCenterInstanceArn",
         subdomain: "capo_deadline.types.subdomain.Subdomain",
         role_arn: "capo_deadline.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         identity_center_region: Optional["capo_deadline.types.region.Region"] = None,
@@ -10109,8 +10109,8 @@ class AsyncdeadlineClient:
 
     async def get_monitor(
         self,
-        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         *,
+        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_monitor_response.GetMonitorResponse":
         """Gets information about the specified monitor.
@@ -10159,8 +10159,8 @@ class AsyncdeadlineClient:
 
     async def update_monitor(
         self,
-        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         *,
+        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         subdomain: Optional["capo_deadline.types.subdomain.Subdomain"] = None,
         display_name: Optional["capo_deadline.types.resource_name.ResourceName"] = None,
@@ -10221,8 +10221,8 @@ class AsyncdeadlineClient:
 
     async def delete_monitor(
         self,
-        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         *,
+        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_monitor_response.DeleteMonitorResponse":
         """Removes a Deadline Cloud monitor. After you delete a monitor, you can create a new one and attach farms to the monitor.
@@ -10346,8 +10346,8 @@ class AsyncdeadlineClient:
 
     async def get_monitor_settings(
         self,
-        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         *,
+        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_monitor_settings_response.GetMonitorSettingsResponse":
         """Gets the settings for a Deadline Cloud monitor.
@@ -10401,9 +10401,9 @@ class AsyncdeadlineClient:
 
     async def update_monitor_settings(
         self,
+        *,
         monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         settings: "capo_deadline.types.settings_map.SettingsMap",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.update_monitor_settings_response.UpdateMonitorSettingsResponse":
         """Updates the settings for a Deadline Cloud monitor. Keys present in the request are upserted; keys absent are left unchanged. Send an empty string value to delete a key.

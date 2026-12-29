@@ -196,11 +196,11 @@ class AsyncMarketplaceDeploymentClient:
 
     async def get_deployment_configuration_job(
         self,
+        *,
         catalog: "capo_marketplace_deployment.types.catalog.Catalog",
         product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         delivery_option_type: "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
         job_id: "capo_marketplace_deployment.types.deployment_configuration_job_id.DeploymentConfigurationJobId",
-        *,
         config_overrides: Optional[AsyncMarketplaceDeploymentClientConfig] = None,
     ) -> "capo_marketplace_deployment.types.get_deployment_configuration_job_response.GetDeploymentConfigurationJobResponse":
         """<p>Returns the details of a deployment configuration job. Only the seller that started the job can call this operation.</p> <p>If the job doesn't belong to the product and delivery option in the request path, the operation returns a <code>ResourceNotFoundException</code>.</p>
@@ -277,10 +277,10 @@ class AsyncMarketplaceDeploymentClient:
 
     async def list_deployment_configuration_jobs(
         self,
+        *,
         catalog: "capo_marketplace_deployment.types.catalog.Catalog",
         product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         delivery_option_type: "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
-        *,
         config_overrides: Optional[AsyncMarketplaceDeploymentClientConfig] = None,
         max_results: Optional[
             "capo_marketplace_deployment.types.deployment_configuration_max_results.DeploymentConfigurationMaxResults"
@@ -358,10 +358,10 @@ class AsyncMarketplaceDeploymentClient:
 
     async def iter_list_deployment_configuration_jobs(
         self,
+        *,
         catalog: "capo_marketplace_deployment.types.catalog.Catalog",
         product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         delivery_option_type: "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
-        *,
         config_overrides: Optional[AsyncMarketplaceDeploymentClientConfig] = None,
         max_results: Optional[
             "capo_marketplace_deployment.types.deployment_configuration_max_results.DeploymentConfigurationMaxResults"
@@ -373,10 +373,10 @@ class AsyncMarketplaceDeploymentClient:
         _token = next_token
         while True:
             _response = await self.list_deployment_configuration_jobs(
+                config_overrides=config_overrides,
                 catalog=catalog,
                 product_id=product_id,
                 delivery_option_type=delivery_option_type,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -390,8 +390,8 @@ class AsyncMarketplaceDeploymentClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[AsyncMarketplaceDeploymentClientConfig] = None,
     ) -> "capo_marketplace_deployment.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all tags that have been added to a resource.</p>
@@ -446,11 +446,11 @@ class AsyncMarketplaceDeploymentClient:
 
     async def start_deployment_configuration_job(
         self,
+        *,
         catalog: "capo_marketplace_deployment.types.catalog.Catalog",
         product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         delivery_option_type: "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
         configuration: "capo_marketplace_deployment.types.deployment_configuration_detail.DeploymentConfigurationDetail",
-        *,
         config_overrides: Optional[AsyncMarketplaceDeploymentClientConfig] = None,
         tags: Optional["capo_marketplace_deployment.types.tags_map.TagsMap"] = None,
         client_token: Optional[
@@ -531,8 +531,8 @@ class AsyncMarketplaceDeploymentClient:
 
     async def tag_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[AsyncMarketplaceDeploymentClientConfig] = None,
         tags: Optional["capo_marketplace_deployment.types.tags.Tags"] = None,
     ) -> "capo_marketplace_deployment.types.tag_resource_response.TagResourceResponse":
@@ -592,9 +592,9 @@ class AsyncMarketplaceDeploymentClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_marketplace_deployment.types.string_list.StringList",
-        *,
         config_overrides: Optional[AsyncMarketplaceDeploymentClientConfig] = None,
     ) -> "capo_marketplace_deployment.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag or list of tags from a resource.</p>
@@ -652,10 +652,10 @@ class AsyncMarketplaceDeploymentClient:
 
     async def get_deployment_configuration(
         self,
+        *,
         catalog: "capo_marketplace_deployment.types.catalog.Catalog",
         product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         delivery_option_type: "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
-        *,
         config_overrides: Optional[AsyncMarketplaceDeploymentClientConfig] = None,
     ) -> "capo_marketplace_deployment.types.get_deployment_configuration_response.GetDeploymentConfigurationResponse":
         """<p>Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can call this operation.</p> <p>If the product and delivery option have no active deployment configuration, the operation returns a <code>ResourceNotFoundException</code>.</p>
@@ -722,11 +722,11 @@ class AsyncMarketplaceDeploymentClient:
 
     async def put_deployment_parameter(
         self,
+        *,
         catalog: "capo_marketplace_deployment.types.catalog.Catalog",
         product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         agreement_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         deployment_parameter: "capo_marketplace_deployment.types.deployment_parameter_input.DeploymentParameterInput",
-        *,
         config_overrides: Optional[AsyncMarketplaceDeploymentClientConfig] = None,
         tags: Optional["capo_marketplace_deployment.types.tags_map.TagsMap"] = None,
         expiration_date: Optional[datetime.datetime] = None,

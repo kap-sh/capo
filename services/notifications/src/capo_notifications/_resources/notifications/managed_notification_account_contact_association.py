@@ -37,9 +37,9 @@ class ManagedNotificationAccountContactAssociation:
 
     def put(
         self,
+        *,
         contact_identifier: "capo_notifications.types.account_contact_type.AccountContactType",
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
-        *,
         config_overrides: Optional[NotificationsClientConfig] = None,
         is_sensitive_events_subscribed: Optional[bool] = None,
     ) -> "capo_notifications.types.associate_managed_notification_account_contact_response.AssociateManagedNotificationAccountContactResponse":
@@ -96,9 +96,9 @@ class ManagedNotificationAccountContactAssociation:
 
     def delete(
         self,
+        *,
         contact_identifier: "capo_notifications.types.account_contact_type.AccountContactType",
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
-        *,
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.disassociate_managed_notification_account_contact_response.DisassociateManagedNotificationAccountContactResponse":
         """<p>Disassociates an Account Contact with a particular <code>ManagedNotificationConfiguration</code>.</p>
@@ -155,9 +155,9 @@ class AsyncManagedNotificationAccountContactAssociation:
 
     async def put(
         self,
+        *,
         contact_identifier: "capo_notifications.types.account_contact_type.AccountContactType",
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         is_sensitive_events_subscribed: Optional[bool] = None,
     ) -> "capo_notifications.types.associate_managed_notification_account_contact_response.AssociateManagedNotificationAccountContactResponse":
@@ -215,9 +215,9 @@ class AsyncManagedNotificationAccountContactAssociation:
 
     async def delete(
         self,
+        *,
         contact_identifier: "capo_notifications.types.account_contact_type.AccountContactType",
         managed_notification_configuration_arn: "capo_notifications.types.managed_notification_configuration_os_arn.ManagedNotificationConfigurationOsArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.disassociate_managed_notification_account_contact_response.DisassociateManagedNotificationAccountContactResponse":
         """<p>Disassociates an Account Contact with a particular <code>ManagedNotificationConfiguration</code>.</p>

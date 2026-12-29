@@ -450,9 +450,9 @@ class Asyncresiliencehubv2Client:
 
     async def create_assertion(
         self,
+        *,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         text: "capo_resiliencehubv2.types.assertion_text.AssertionText",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         client_token: Optional[
             "capo_resiliencehubv2.types.client_token.ClientToken"
@@ -509,9 +509,9 @@ class Asyncresiliencehubv2Client:
 
     async def create_input_source(
         self,
+        *,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         resource_configuration: "capo_resiliencehubv2.types.resource_configuration.ResourceConfiguration",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         client_token: Optional[
             "capo_resiliencehubv2.types.client_token.ClientToken"
@@ -577,8 +577,8 @@ class Asyncresiliencehubv2Client:
 
     async def create_policy(
         self,
-        name: "capo_resiliencehubv2.types.entity_name.EntityName",
         *,
+        name: "capo_resiliencehubv2.types.entity_name.EntityName",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         description: Optional[
             "capo_resiliencehubv2.types.long_description.LongDescription"
@@ -693,9 +693,9 @@ class Asyncresiliencehubv2Client:
 
     async def create_report(
         self,
+        *,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         report_type: "capo_resiliencehubv2.types.report_type.ReportType",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         test_run_id: Optional[
             "capo_resiliencehubv2.types.test_run_id.TestRunId"
@@ -758,10 +758,10 @@ class Asyncresiliencehubv2Client:
 
     async def create_service(
         self,
+        *,
         name: "capo_resiliencehubv2.types.entity_name.EntityName",
         regions: "capo_resiliencehubv2.types.region_list.RegionList",
         permission_model: "capo_resiliencehubv2.types.permission_model.PermissionModel",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         description: Optional[
             "capo_resiliencehubv2.types.long_description.LongDescription"
@@ -879,10 +879,10 @@ class Asyncresiliencehubv2Client:
 
     async def create_service_function(
         self,
+        *,
         name: "capo_resiliencehubv2.types.entity_label.EntityLabel",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         criticality: "capo_resiliencehubv2.types.service_function_criticality.ServiceFunctionCriticality",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         description: Optional[
             "capo_resiliencehubv2.types.entity_description.EntityDescription"
@@ -945,10 +945,10 @@ class Asyncresiliencehubv2Client:
 
     async def create_service_function_resources(
         self,
+        *,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         service_function_id: "capo_resiliencehubv2.types.entity_id.EntityId",
         resources: "capo_resiliencehubv2.types.resource_list.ResourceList",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.create_service_function_resources_response.CreateServiceFunctionResourcesResponse":
         """<p>Associates resources with a service function.</p>
@@ -1000,8 +1000,8 @@ class Asyncresiliencehubv2Client:
 
     async def create_system(
         self,
-        name: "capo_resiliencehubv2.types.entity_name.EntityName",
         *,
+        name: "capo_resiliencehubv2.types.entity_name.EntityName",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         description: Optional[
             "capo_resiliencehubv2.types.entity_description.EntityDescription"
@@ -1092,9 +1092,9 @@ class Asyncresiliencehubv2Client:
 
     async def create_test(
         self,
+        *,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         logging_configuration: Optional[
             "capo_resiliencehubv2.types.logging_configuration.LoggingConfiguration"
@@ -1175,12 +1175,12 @@ class Asyncresiliencehubv2Client:
 
     async def create_test_template(
         self,
+        *,
         name: "capo_resiliencehubv2.types.entity_name.EntityName",
         description: "capo_resiliencehubv2.types.entity_description.EntityDescription",
         test_boundary: "capo_resiliencehubv2.types.test_template_test_boundary.TestTemplateTestBoundary",
         evaluation_criteria: "capo_resiliencehubv2.types.test_template_evaluation_criteria.TestTemplateEvaluationCriteria",
         actions: "capo_resiliencehubv2.types.test_template_action_inputs_list.TestTemplateActionInputsList",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         tags: Optional["capo_resiliencehubv2.types.tag_map.TagMap"] = None,
         sharing_enabled: Optional[bool] = None,
@@ -1276,8 +1276,8 @@ class Asyncresiliencehubv2Client:
 
     async def create_test_template_version(
         self,
-        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         *,
+        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         evaluation_criteria: Optional[
             "capo_resiliencehubv2.types.test_template_evaluation_criteria.TestTemplateEvaluationCriteria"
@@ -1362,9 +1362,9 @@ class Asyncresiliencehubv2Client:
 
     async def create_user_journey(
         self,
+        *,
         system_arn: "capo_resiliencehubv2.types.arn.Arn",
         name: "capo_resiliencehubv2.types.entity_label.EntityLabel",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         description: Optional[
             "capo_resiliencehubv2.types.entity_description.EntityDescription"
@@ -1426,9 +1426,9 @@ class Asyncresiliencehubv2Client:
 
     async def delete_assertion(
         self,
+        *,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         assertion_id: "capo_resiliencehubv2.types.uuid.Uuid",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.delete_assertion_response.DeleteAssertionResponse":
         """<p>Deletes a resilience assertion from a service.</p>
@@ -1477,9 +1477,9 @@ class Asyncresiliencehubv2Client:
 
     async def delete_input_source(
         self,
+        *,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         input_source_id: "capo_resiliencehubv2.types.input_source_id.InputSourceId",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.delete_input_source_response.DeleteInputSourceResponse":
         """<p>Deletes an input source.</p>
@@ -1528,8 +1528,8 @@ class Asyncresiliencehubv2Client:
 
     async def delete_policy(
         self,
-        policy_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        policy_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.delete_policy_response.DeletePolicyResponse":
         """<p>Deletes a resilience policy.</p>
@@ -1575,8 +1575,8 @@ class Asyncresiliencehubv2Client:
 
     async def delete_service(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.delete_service_response.DeleteServiceResponse":
         """<p>Deletes a service.</p>
@@ -1622,9 +1622,9 @@ class Asyncresiliencehubv2Client:
 
     async def delete_service_function(
         self,
+        *,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         service_function_id: "capo_resiliencehubv2.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.delete_service_function_response.DeleteServiceFunctionResponse":
         """<p>Deletes a service function.</p>
@@ -1674,10 +1674,10 @@ class Asyncresiliencehubv2Client:
 
     async def delete_service_function_resources(
         self,
+        *,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         service_function_id: "capo_resiliencehubv2.types.entity_id.EntityId",
         resources: "capo_resiliencehubv2.types.resource_list.ResourceList",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.delete_service_function_resources_response.DeleteServiceFunctionResourcesResponse":
         """<p>Removes resources from a service function.</p>
@@ -1729,8 +1729,8 @@ class Asyncresiliencehubv2Client:
 
     async def delete_system(
         self,
-        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.delete_system_response.DeleteSystemResponse":
         """<p>Deletes a system.</p>
@@ -1776,9 +1776,9 @@ class Asyncresiliencehubv2Client:
 
     async def delete_test(
         self,
+        *,
         test_id: "capo_resiliencehubv2.types.test_id.TestId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.delete_test_response.DeleteTestResponse":
         """<p>Deletes a test.</p>
@@ -1829,10 +1829,10 @@ class Asyncresiliencehubv2Client:
 
     async def delete_test_sources(
         self,
+        *,
         test_id: "capo_resiliencehubv2.types.test_id.TestId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         test_sources: "capo_resiliencehubv2.types.test_source_input_list.TestSourceInputList",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.delete_test_sources_response.DeleteTestSourcesResponse":
         """<p>Removes monitoring sources from a test. The operation is transactional and idempotent — removing a source that is not attached is a no-op.</p>
@@ -1885,8 +1885,8 @@ class Asyncresiliencehubv2Client:
 
     async def delete_test_template(
         self,
-        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         *,
+        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.delete_test_template_response.DeleteTestTemplateResponse":
         """<p>Deletes a custom test template and all of its versions. You can't delete recommended test templates.</p>
@@ -1936,9 +1936,9 @@ class Asyncresiliencehubv2Client:
 
     async def delete_user_journey(
         self,
+        *,
         system_arn: "capo_resiliencehubv2.types.arn.Arn",
         user_journey_id: "capo_resiliencehubv2.types.user_journey_id.UserJourneyId",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.delete_user_journey_response.DeleteUserJourneyResponse":
         """<p>Deletes a user journey.</p>
@@ -1988,8 +1988,8 @@ class Asyncresiliencehubv2Client:
 
     async def get_dependency_insights(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.get_dependency_insights_response.GetDependencyInsightsResponse":
         """<p>Retrieves the dependency insights generated for a service. The response reports the current generation status; insights are populated once generation has completed. If generation failed, the response includes an error code, whose possible values are listed under the response's errorCode field, and a message describing the cause. To use this operation, you must have the <code>resiliencehub:GetDependencyInsights</code> permission on the service.</p>
@@ -2035,9 +2035,9 @@ class Asyncresiliencehubv2Client:
 
     async def get_failure_mode_finding(
         self,
+        *,
         finding_id: "capo_resiliencehubv2.types.uuid.Uuid",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.get_failure_mode_finding_response.GetFailureModeFindingResponse":
         """<p>Retrieves a finding by findingId.</p>
@@ -2086,8 +2086,8 @@ class Asyncresiliencehubv2Client:
 
     async def get_policy(
         self,
-        policy_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        policy_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.get_policy_response.GetPolicyResponse":
         """<p>Retrieves a resilience policy by ARN.</p>
@@ -2142,8 +2142,8 @@ class Asyncresiliencehubv2Client:
 
     async def get_resilience_score(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         signals: Optional[
             "capo_resiliencehubv2.types.scoring_signals.ScoringSignals"
@@ -2244,8 +2244,8 @@ class Asyncresiliencehubv2Client:
 
     async def get_service(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.get_service_response.GetServiceResponse":
         """<p>Retrieves a service by ARN.</p>
@@ -2300,8 +2300,8 @@ class Asyncresiliencehubv2Client:
 
     async def wait_until_service_assessment_completed(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -2321,7 +2321,7 @@ class Asyncresiliencehubv2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_service(  # noqa: F841
-                    service_arn=service_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, service_arn=service_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -2355,8 +2355,8 @@ class Asyncresiliencehubv2Client:
 
     async def wait_until_service_resource_discovery_completed(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -2376,7 +2376,7 @@ class Asyncresiliencehubv2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_service(  # noqa: F841
-                    service_arn=service_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, service_arn=service_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -2418,8 +2418,8 @@ class Asyncresiliencehubv2Client:
 
     async def get_system(
         self,
-        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.get_system_response.GetSystemResponse":
         """<p>Retrieves a system by ARN.</p>
@@ -2474,9 +2474,9 @@ class Asyncresiliencehubv2Client:
 
     async def get_test(
         self,
+        *,
         test_id: "capo_resiliencehubv2.types.test_id.TestId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.get_test_response.GetTestResponse":
         """<p>Retrieves a test by ID.</p>
@@ -2526,9 +2526,9 @@ class Asyncresiliencehubv2Client:
 
     async def get_test_run(
         self,
+        *,
         test_run_id: "capo_resiliencehubv2.types.test_run_id.TestRunId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.get_test_run_response.GetTestRunResponse":
         """<p>Retrieves a test run by ID, including its status, results, and the configuration snapshotted when the run started.</p>
@@ -2578,8 +2578,8 @@ class Asyncresiliencehubv2Client:
 
     async def get_test_template(
         self,
-        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         *,
+        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         test_template_version: Optional[
             "capo_resiliencehubv2.types.test_template_version_id.TestTemplateVersionId"
@@ -2648,9 +2648,9 @@ class Asyncresiliencehubv2Client:
 
     async def get_user_journey(
         self,
+        *,
         system_arn: "capo_resiliencehubv2.types.arn.Arn",
         user_journey_id: "capo_resiliencehubv2.types.user_journey_id.UserJourneyId",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.get_user_journey_response.GetUserJourneyResponse":
         """<p>Retrieves a user journey.</p>
@@ -2699,8 +2699,8 @@ class Asyncresiliencehubv2Client:
 
     async def import_app(
         self,
-        v1_app_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        v1_app_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         policy_arn: Optional["capo_resiliencehubv2.types.arn.Arn"] = None,
         kms_key_id: Optional["capo_resiliencehubv2.types.kms_key_id.KmsKeyId"] = None,
@@ -2795,8 +2795,8 @@ class Asyncresiliencehubv2Client:
 
     async def import_policy(
         self,
-        v1_policy_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        v1_policy_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         kms_key_id: Optional["capo_resiliencehubv2.types.kms_key_id.KmsKeyId"] = None,
         availability_slo: Optional[
@@ -2900,8 +2900,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_assertions(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         source: Optional[
             "capo_resiliencehubv2.types.assertion_source.AssertionSource"
@@ -2962,8 +2962,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_assertions(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         source: Optional[
             "capo_resiliencehubv2.types.assertion_source.AssertionSource"
@@ -2976,8 +2976,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_assertions(
-                service_arn=service_arn,
                 config_overrides=config_overrides,
+                service_arn=service_arn,
                 source=source,
                 max_results=max_results,
                 next_token=_token,
@@ -3100,8 +3100,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_failure_mode_assessments(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         assessment_statuses: Optional[
             "capo_resiliencehubv2.types.assessment_status_list.AssessmentStatusList"
@@ -3180,8 +3180,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_failure_mode_assessments(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         assessment_statuses: Optional[
             "capo_resiliencehubv2.types.assessment_status_list.AssessmentStatusList"
@@ -3202,8 +3202,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_failure_mode_assessments(
-                service_arn=service_arn,
                 config_overrides=config_overrides,
+                service_arn=service_arn,
                 assessment_statuses=assessment_statuses,
                 started_after=started_after,
                 ended_before=ended_before,
@@ -3222,8 +3222,8 @@ class Asyncresiliencehubv2Client:
 
     async def wait_until_failure_mode_assessment_success(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -3261,8 +3261,8 @@ class Asyncresiliencehubv2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.list_failure_mode_assessments(  # noqa: F841
-                    service_arn=service_arn,
                     config_overrides=config_overrides,
+                    service_arn=service_arn,
                     assessment_statuses=assessment_statuses,
                     started_after=started_after,
                     ended_before=ended_before,
@@ -3311,8 +3311,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_failure_mode_findings(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         severity: Optional[
             "capo_resiliencehubv2.types.finding_severity.FindingSeverity"
@@ -3385,8 +3385,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_failure_mode_findings(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         severity: Optional[
             "capo_resiliencehubv2.types.finding_severity.FindingSeverity"
@@ -3405,8 +3405,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_failure_mode_findings(
-                service_arn=service_arn,
                 config_overrides=config_overrides,
+                service_arn=service_arn,
                 severity=severity,
                 failure_category=failure_category,
                 status=status,
@@ -3423,8 +3423,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_input_sources(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         type: Optional[
             "capo_resiliencehubv2.types.input_source_type.InputSourceType"
@@ -3497,8 +3497,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_input_sources(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         type: Optional[
             "capo_resiliencehubv2.types.input_source_type.InputSourceType"
@@ -3511,8 +3511,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_input_sources(
-                service_arn=service_arn,
                 config_overrides=config_overrides,
+                service_arn=service_arn,
                 type=type,
                 max_results=max_results,
                 next_token=_token,
@@ -3609,8 +3609,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_policy_events(
         self,
-        policy_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        policy_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         event_types: Optional[
             "capo_resiliencehubv2.types.policy_event_type_list.PolicyEventTypeList"
@@ -3679,8 +3679,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_policy_events(
         self,
-        policy_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        policy_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         event_types: Optional[
             "capo_resiliencehubv2.types.policy_event_type_list.PolicyEventTypeList"
@@ -3695,8 +3695,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_policy_events(
-                policy_arn=policy_arn,
                 config_overrides=config_overrides,
+                policy_arn=policy_arn,
                 event_types=event_types,
                 start_time=start_time,
                 end_time=end_time,
@@ -3896,9 +3896,9 @@ class Asyncresiliencehubv2Client:
 
     async def list_resolved_test_run_target_resources(
         self,
+        *,
         test_run_id: "capo_resiliencehubv2.types.test_run_id.TestRunId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -3956,9 +3956,9 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_resolved_test_run_target_resources(
         self,
+        *,
         test_run_id: "capo_resiliencehubv2.types.test_run_id.TestRunId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -3968,9 +3968,9 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_resolved_test_run_target_resources(
+                config_overrides=config_overrides,
                 test_run_id=test_run_id,
                 service_arn=service_arn,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3984,8 +3984,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_resources(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         service_function_id: Optional[
             "capo_resiliencehubv2.types.entity_id.EntityId"
@@ -4060,8 +4060,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_resources(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         service_function_id: Optional[
             "capo_resiliencehubv2.types.entity_id.EntityId"
@@ -4079,8 +4079,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_resources(
-                service_arn=service_arn,
                 config_overrides=config_overrides,
+                service_arn=service_arn,
                 service_function_id=service_function_id,
                 aws_region=aws_region,
                 resource_types=resource_types,
@@ -4098,8 +4098,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_service_events(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         event_types: Optional[
             "capo_resiliencehubv2.types.service_event_type_list.ServiceEventTypeList"
@@ -4168,8 +4168,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_service_events(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         event_types: Optional[
             "capo_resiliencehubv2.types.service_event_type_list.ServiceEventTypeList"
@@ -4184,8 +4184,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_service_events(
-                service_arn=service_arn,
                 config_overrides=config_overrides,
+                service_arn=service_arn,
                 event_types=event_types,
                 start_time=start_time,
                 end_time=end_time,
@@ -4202,8 +4202,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_service_functions(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -4256,8 +4256,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_service_functions(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -4267,8 +4267,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_service_functions(
-                service_arn=service_arn,
                 config_overrides=config_overrides,
+                service_arn=service_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4400,8 +4400,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_service_score_events(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         start_time: Optional[datetime.datetime] = None,
         end_time: Optional[datetime.datetime] = None,
@@ -4467,8 +4467,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_service_score_events(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         start_time: Optional[datetime.datetime] = None,
         end_time: Optional[datetime.datetime] = None,
@@ -4480,8 +4480,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_service_score_events(
-                service_arn=service_arn,
                 config_overrides=config_overrides,
+                service_arn=service_arn,
                 start_time=start_time,
                 end_time=end_time,
                 max_results=max_results,
@@ -4497,8 +4497,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_service_topology_edges(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -4550,8 +4550,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_service_topology_edges(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -4561,8 +4561,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_service_topology_edges(
-                service_arn=service_arn,
                 config_overrides=config_overrides,
+                service_arn=service_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4576,8 +4576,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_system_events(
         self,
-        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         event_types: Optional[
             "capo_resiliencehubv2.types.system_event_type_list.SystemEventTypeList"
@@ -4646,8 +4646,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_system_events(
         self,
-        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         event_types: Optional[
             "capo_resiliencehubv2.types.system_event_type_list.SystemEventTypeList"
@@ -4662,8 +4662,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_system_events(
-                system_arn=system_arn,
                 config_overrides=config_overrides,
+                system_arn=system_arn,
                 event_types=event_types,
                 start_time=start_time,
                 end_time=end_time,
@@ -4762,8 +4762,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        resource_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for a resource.</p>
@@ -4819,9 +4819,9 @@ class Asyncresiliencehubv2Client:
 
     async def list_test_run_dependencies(
         self,
+        *,
         test_run_id: "capo_resiliencehubv2.types.test_run_id.TestRunId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -4879,9 +4879,9 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_test_run_dependencies(
         self,
+        *,
         test_run_id: "capo_resiliencehubv2.types.test_run_id.TestRunId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -4891,9 +4891,9 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_test_run_dependencies(
+                config_overrides=config_overrides,
                 test_run_id=test_run_id,
                 service_arn=service_arn,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4907,9 +4907,9 @@ class Asyncresiliencehubv2Client:
 
     async def list_test_run_events(
         self,
+        *,
         test_run_id: "capo_resiliencehubv2.types.test_run_id.TestRunId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         started_at: Optional[datetime.datetime] = None,
         ended_at: Optional[datetime.datetime] = None,
@@ -4975,9 +4975,9 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_test_run_events(
         self,
+        *,
         test_run_id: "capo_resiliencehubv2.types.test_run_id.TestRunId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         started_at: Optional[datetime.datetime] = None,
         ended_at: Optional[datetime.datetime] = None,
@@ -4989,9 +4989,9 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_test_run_events(
+                config_overrides=config_overrides,
                 test_run_id=test_run_id,
                 service_arn=service_arn,
-                config_overrides=config_overrides,
                 started_at=started_at,
                 ended_at=ended_at,
                 max_results=max_results,
@@ -5007,8 +5007,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_test_runs(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         test_id: Optional["capo_resiliencehubv2.types.test_id.TestId"] = None,
         max_results: Optional[
@@ -5068,8 +5068,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_test_runs(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         test_id: Optional["capo_resiliencehubv2.types.test_id.TestId"] = None,
         max_results: Optional[
@@ -5080,8 +5080,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_test_runs(
-                service_arn=service_arn,
                 config_overrides=config_overrides,
+                service_arn=service_arn,
                 test_id=test_id,
                 max_results=max_results,
                 next_token=_token,
@@ -5096,10 +5096,10 @@ class Asyncresiliencehubv2Client:
 
     async def list_test_run_source_events(
         self,
+        *,
         test_run_id: "capo_resiliencehubv2.types.test_run_id.TestRunId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         source_arn: "capo_resiliencehubv2.types.test_run_source_arn.TestRunSourceArn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -5159,10 +5159,10 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_test_run_source_events(
         self,
+        *,
         test_run_id: "capo_resiliencehubv2.types.test_run_id.TestRunId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         source_arn: "capo_resiliencehubv2.types.test_run_source_arn.TestRunSourceArn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -5172,10 +5172,10 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_test_run_source_events(
+                config_overrides=config_overrides,
                 test_run_id=test_run_id,
                 service_arn=service_arn,
                 source_arn=source_arn,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5189,9 +5189,9 @@ class Asyncresiliencehubv2Client:
 
     async def list_test_run_sources(
         self,
+        *,
         test_run_id: "capo_resiliencehubv2.types.test_run_id.TestRunId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         type: Optional[
             "capo_resiliencehubv2.types.test_run_source_type.TestRunSourceType"
@@ -5255,9 +5255,9 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_test_run_sources(
         self,
+        *,
         test_run_id: "capo_resiliencehubv2.types.test_run_id.TestRunId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         type: Optional[
             "capo_resiliencehubv2.types.test_run_source_type.TestRunSourceType"
@@ -5270,9 +5270,9 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_test_run_sources(
+                config_overrides=config_overrides,
                 test_run_id=test_run_id,
                 service_arn=service_arn,
-                config_overrides=config_overrides,
                 type=type,
                 max_results=max_results,
                 next_token=_token,
@@ -5287,8 +5287,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_tests(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -5344,8 +5344,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_tests(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -5355,8 +5355,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_tests(
-                service_arn=service_arn,
                 config_overrides=config_overrides,
+                service_arn=service_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5370,9 +5370,9 @@ class Asyncresiliencehubv2Client:
 
     async def list_test_sources(
         self,
+        *,
         test_id: "capo_resiliencehubv2.types.test_id.TestId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         type: Optional[
             "capo_resiliencehubv2.types.test_source_type.TestSourceType"
@@ -5438,9 +5438,9 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_test_sources(
         self,
+        *,
         test_id: "capo_resiliencehubv2.types.test_id.TestId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         type: Optional[
             "capo_resiliencehubv2.types.test_source_type.TestSourceType"
@@ -5453,9 +5453,9 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_test_sources(
+                config_overrides=config_overrides,
                 test_id=test_id,
                 service_arn=service_arn,
-                config_overrides=config_overrides,
                 type=type,
                 max_results=max_results,
                 next_token=_token,
@@ -5557,8 +5557,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_test_template_versions(
         self,
-        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         *,
+        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -5617,8 +5617,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_test_template_versions(
         self,
-        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         *,
+        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -5628,8 +5628,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_test_template_versions(
-                test_template_arn=test_template_arn,
                 config_overrides=config_overrides,
+                test_template_arn=test_template_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5643,8 +5643,8 @@ class Asyncresiliencehubv2Client:
 
     async def list_user_journeys(
         self,
-        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -5697,8 +5697,8 @@ class Asyncresiliencehubv2Client:
 
     async def iter_list_user_journeys(
         self,
-        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         max_results: Optional[
             "capo_resiliencehubv2.types.max_results.MaxResults"
@@ -5708,8 +5708,8 @@ class Asyncresiliencehubv2Client:
         _token = next_token
         while True:
             _response = await self.list_user_journeys(
-                system_arn=system_arn,
                 config_overrides=config_overrides,
+                system_arn=system_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5723,9 +5723,9 @@ class Asyncresiliencehubv2Client:
 
     async def put_scoring_configuration(
         self,
+        *,
         status: "capo_resiliencehubv2.types.enablement_status.EnablementStatus",
         scope: "capo_resiliencehubv2.types.scoring_configuration_scope.ScoringConfigurationScope",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         signals: Optional[
             "capo_resiliencehubv2.types.scoring_signals.ScoringSignals"
@@ -5786,10 +5786,10 @@ class Asyncresiliencehubv2Client:
 
     async def put_test_sources(
         self,
+        *,
         test_id: "capo_resiliencehubv2.types.test_id.TestId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         test_sources: "capo_resiliencehubv2.types.test_source_input_list.TestSourceInputList",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.put_test_sources_response.PutTestSourcesResponse":
         """<p>Adds or updates the monitoring sources on a test. The operation is transactional — either every source is written or the call fails and nothing is written.</p>
@@ -5843,8 +5843,8 @@ class Asyncresiliencehubv2Client:
 
     async def start_dependency_insights(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         client_token: Optional[
             "capo_resiliencehubv2.types.client_token.ClientToken"
@@ -5897,8 +5897,8 @@ class Asyncresiliencehubv2Client:
 
     async def start_failure_mode_assessment(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         client_token: Optional[
             "capo_resiliencehubv2.types.client_token.ClientToken"
@@ -5951,9 +5951,9 @@ class Asyncresiliencehubv2Client:
 
     async def start_test_run(
         self,
+        *,
         test_id: "capo_resiliencehubv2.types.test_id.TestId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.start_test_run_response.StartTestRunResponse":
         """<p>Starts a run of a test. Each run scopes to the current resources in the service and produces a pass or fail outcome.</p>
@@ -6004,9 +6004,9 @@ class Asyncresiliencehubv2Client:
 
     async def stop_test_run(
         self,
+        *,
         test_run_id: "capo_resiliencehubv2.types.test_run_id.TestRunId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.stop_test_run_response.StopTestRunResponse":
         """<p>Stops an in-progress test run.</p>
@@ -6057,9 +6057,9 @@ class Asyncresiliencehubv2Client:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_resiliencehubv2.types.arn.Arn",
         tags: "capo_resiliencehubv2.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to a resource.</p>
@@ -6116,9 +6116,9 @@ class Asyncresiliencehubv2Client:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_resiliencehubv2.types.arn.Arn",
         tag_keys: "capo_resiliencehubv2.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
     ) -> "capo_resiliencehubv2.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a resource.</p>
@@ -6178,9 +6178,9 @@ class Asyncresiliencehubv2Client:
 
     async def update_assertion(
         self,
+        *,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         assertion_id: "capo_resiliencehubv2.types.uuid.Uuid",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         text: Optional[
             "capo_resiliencehubv2.types.assertion_text.AssertionText"
@@ -6236,9 +6236,9 @@ class Asyncresiliencehubv2Client:
 
     async def update_dependency(
         self,
+        *,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         dependency_id: "capo_resiliencehubv2.types.uuid.Uuid",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         criticality: Optional[
             "capo_resiliencehubv2.types.dependency_criticality.DependencyCriticality"
@@ -6300,10 +6300,10 @@ class Asyncresiliencehubv2Client:
 
     async def update_failure_mode_finding(
         self,
+        *,
         finding_id: "capo_resiliencehubv2.types.uuid.Uuid",
         status: "capo_resiliencehubv2.types.finding_status.FindingStatus",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         comment: Optional[str] = None,
     ) -> "capo_resiliencehubv2.types.update_failure_mode_finding_response.UpdateFailureModeFindingResponse":
@@ -6359,8 +6359,8 @@ class Asyncresiliencehubv2Client:
 
     async def update_policy(
         self,
-        policy_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        policy_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         description: Optional[
             "capo_resiliencehubv2.types.long_description.LongDescription"
@@ -6451,8 +6451,8 @@ class Asyncresiliencehubv2Client:
 
     async def update_service(
         self,
-        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         description: Optional[
             "capo_resiliencehubv2.types.long_description.LongDescription"
@@ -6551,9 +6551,9 @@ class Asyncresiliencehubv2Client:
 
     async def update_service_function(
         self,
+        *,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
         service_function_id: "capo_resiliencehubv2.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         name: Optional["capo_resiliencehubv2.types.entity_label.EntityLabel"] = None,
         description: Optional[
@@ -6617,8 +6617,8 @@ class Asyncresiliencehubv2Client:
 
     async def update_system(
         self,
-        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         *,
+        system_arn: "capo_resiliencehubv2.types.arn.Arn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         description: Optional[
             "capo_resiliencehubv2.types.entity_description.EntityDescription"
@@ -6685,9 +6685,9 @@ class Asyncresiliencehubv2Client:
 
     async def update_test(
         self,
+        *,
         test_id: "capo_resiliencehubv2.types.test_id.TestId",
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         logging_configuration: Optional[
             "capo_resiliencehubv2.types.logging_configuration.LoggingConfiguration"
@@ -6768,8 +6768,8 @@ class Asyncresiliencehubv2Client:
 
     async def update_test_template(
         self,
-        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         *,
+        test_template_arn: "capo_resiliencehubv2.types.service_owned_arn.ServiceOwnedArn",
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         description: Optional[
             "capo_resiliencehubv2.types.entity_description.EntityDescription"
@@ -6839,9 +6839,9 @@ class Asyncresiliencehubv2Client:
 
     async def update_user_journey(
         self,
+        *,
         system_arn: "capo_resiliencehubv2.types.arn.Arn",
         user_journey_id: "capo_resiliencehubv2.types.user_journey_id.UserJourneyId",
-        *,
         config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
         name: Optional["capo_resiliencehubv2.types.entity_label.EntityLabel"] = None,
         description: Optional[

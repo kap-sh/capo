@@ -51,10 +51,10 @@ class CoreNetworkEndpoint:
 
     def create(
         self,
+        *,
         core_network_arn: "capo_route53globalresolver.types.resource_arn.ResourceArn",
         global_resolver_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         ip_addresses: "capo_route53globalresolver.types.core_network_endpoint_dns_ip_input_items.CoreNetworkEndpointDnsIpInputItems",
-        *,
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         client_token: Optional[
             "capo_route53globalresolver.types.client_token.ClientToken"
@@ -125,8 +125,8 @@ class CoreNetworkEndpoint:
 
     def read(
         self,
-        core_network_endpoint_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        core_network_endpoint_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.get_core_network_endpoint_output.GetCoreNetworkEndpointOutput":
         """<p>Retrieves information about a core network endpoint.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -174,8 +174,8 @@ class CoreNetworkEndpoint:
 
     def update(
         self,
-        core_network_endpoint_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        core_network_endpoint_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         name: Optional[
             "capo_route53globalresolver.types.resource_name.ResourceName"
@@ -237,8 +237,8 @@ class CoreNetworkEndpoint:
 
     def delete(
         self,
-        core_network_endpoint_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        core_network_endpoint_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.delete_core_network_endpoint_output.DeleteCoreNetworkEndpointOutput":
         """<p>Deletes a core network endpoint. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -348,10 +348,10 @@ class AsyncCoreNetworkEndpoint:
 
     async def create(
         self,
+        *,
         core_network_arn: "capo_route53globalresolver.types.resource_arn.ResourceArn",
         global_resolver_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         ip_addresses: "capo_route53globalresolver.types.core_network_endpoint_dns_ip_input_items.CoreNetworkEndpointDnsIpInputItems",
-        *,
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         client_token: Optional[
             "capo_route53globalresolver.types.client_token.ClientToken"
@@ -423,8 +423,8 @@ class AsyncCoreNetworkEndpoint:
 
     async def read(
         self,
-        core_network_endpoint_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        core_network_endpoint_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.get_core_network_endpoint_output.GetCoreNetworkEndpointOutput":
         """<p>Retrieves information about a core network endpoint.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -473,8 +473,8 @@ class AsyncCoreNetworkEndpoint:
 
     async def update(
         self,
-        core_network_endpoint_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        core_network_endpoint_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         name: Optional[
             "capo_route53globalresolver.types.resource_name.ResourceName"
@@ -537,8 +537,8 @@ class AsyncCoreNetworkEndpoint:
 
     async def delete(
         self,
-        core_network_endpoint_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        core_network_endpoint_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.delete_core_network_endpoint_output.DeleteCoreNetworkEndpointOutput":
         """<p>Deletes a core network endpoint. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>

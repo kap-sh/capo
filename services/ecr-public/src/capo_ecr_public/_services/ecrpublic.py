@@ -290,11 +290,11 @@ class ECRPUBLICClient:
 
     def associate_repositories(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         repository_type: "capo_ecr_public.types.repository_type.RepositoryType",
         associated_repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         associated_repository_type: "capo_ecr_public.types.repository_type.RepositoryType",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr_public.types.associate_repositories_response.AssociateRepositoriesResponse":
@@ -359,9 +359,9 @@ class ECRPUBLICClient:
 
     def batch_check_layer_availability(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         layer_digests: "capo_ecr_public.types.batched_operation_layer_digest_list.BatchedOperationLayerDigestList",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional[
             "capo_ecr_public.types.registry_id_or_alias.RegistryIdOrAlias"
@@ -423,9 +423,9 @@ class ECRPUBLICClient:
 
     def batch_delete_image(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         image_ids: "capo_ecr_public.types.image_identifier_list.ImageIdentifierList",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional[
             "capo_ecr_public.types.registry_id_or_alias.RegistryIdOrAlias"
@@ -487,10 +487,10 @@ class ECRPUBLICClient:
 
     def complete_layer_upload(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         upload_id: "capo_ecr_public.types.upload_id.UploadId",
         layer_digests: "capo_ecr_public.types.layer_digest_list.LayerDigestList",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional[
             "capo_ecr_public.types.registry_id_or_alias.RegistryIdOrAlias"
@@ -559,9 +559,9 @@ class ECRPUBLICClient:
 
     def create_premium_repository(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         marketplace_products: "capo_ecr_public.types.marketplace_product_id_list.MarketplaceProductIdList",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         catalog_data: Optional[
             "capo_ecr_public.types.repository_catalog_data_input.RepositoryCatalogDataInput"
@@ -630,8 +630,8 @@ class ECRPUBLICClient:
 
     def create_repository(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         catalog_data: Optional[
             "capo_ecr_public.types.repository_catalog_data_input.RepositoryCatalogDataInput"
@@ -691,8 +691,8 @@ class ECRPUBLICClient:
 
     def delete_premium_repository(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr_public.types.delete_premium_repository_response.DeletePremiumRepositoryResponse":
@@ -751,8 +751,8 @@ class ECRPUBLICClient:
 
     def delete_premium_repository_policy(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr_public.types.delete_premium_repository_policy_response.DeletePremiumRepositoryPolicyResponse":
@@ -811,8 +811,8 @@ class ECRPUBLICClient:
 
     def delete_repository(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
         force: Optional["capo_ecr_public.types.force_flag.ForceFlag"] = None,
@@ -868,8 +868,8 @@ class ECRPUBLICClient:
 
     def delete_repository_policy(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr_public.types.delete_repository_policy_response.DeleteRepositoryPolicyResponse":
@@ -921,9 +921,9 @@ class ECRPUBLICClient:
 
     def describe_entitled_images(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         registry_alias: "capo_ecr_public.types.registry_alias_name.RegistryAliasName",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         image_ids: Optional[
             "capo_ecr_public.types.image_identifier_list.ImageIdentifierList"
@@ -994,9 +994,9 @@ class ECRPUBLICClient:
 
     def iter_describe_entitled_images(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         registry_alias: "capo_ecr_public.types.registry_alias_name.RegistryAliasName",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         image_ids: Optional[
             "capo_ecr_public.types.image_identifier_list.ImageIdentifierList"
@@ -1007,9 +1007,9 @@ class ECRPUBLICClient:
         _token = next_token
         while True:
             _response = self.describe_entitled_images(
+                config_overrides=config_overrides,
                 repository_name=repository_name,
                 registry_alias=registry_alias,
-                config_overrides=config_overrides,
                 image_ids=image_ids,
                 next_token=_token,
                 max_results=max_results,
@@ -1024,9 +1024,9 @@ class ECRPUBLICClient:
 
     def describe_entitled_image_tags(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         registry_alias: "capo_ecr_public.types.registry_alias_name.RegistryAliasName",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         next_token: Optional["capo_ecr_public.types.next_token.NextToken"] = None,
         max_results: Optional["capo_ecr_public.types.max_results.MaxResults"] = None,
@@ -1090,9 +1090,9 @@ class ECRPUBLICClient:
 
     def iter_describe_entitled_image_tags(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         registry_alias: "capo_ecr_public.types.registry_alias_name.RegistryAliasName",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         next_token: Optional["capo_ecr_public.types.next_token.NextToken"] = None,
         max_results: Optional["capo_ecr_public.types.max_results.MaxResults"] = None,
@@ -1100,9 +1100,9 @@ class ECRPUBLICClient:
         _token = next_token
         while True:
             _response = self.describe_entitled_image_tags(
+                config_overrides=config_overrides,
                 repository_name=repository_name,
                 registry_alias=registry_alias,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1196,8 +1196,8 @@ class ECRPUBLICClient:
 
     def describe_images(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
         repository_type: Optional[
@@ -1269,8 +1269,8 @@ class ECRPUBLICClient:
 
     def iter_describe_images(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
         repository_type: Optional[
@@ -1285,9 +1285,9 @@ class ECRPUBLICClient:
         _token = next_token
         while True:
             _response = self.describe_images(
-                repository_name=repository_name,
                 config_overrides=config_overrides,
                 registry_id=registry_id,
+                repository_name=repository_name,
                 repository_type=repository_type,
                 image_ids=image_ids,
                 next_token=_token,
@@ -1303,9 +1303,9 @@ class ECRPUBLICClient:
 
     def describe_image_scan_findings(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         image_id: "capo_ecr_public.types.image_identifier.ImageIdentifier",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
         repository_type: Optional[
@@ -1382,9 +1382,9 @@ class ECRPUBLICClient:
 
     def iter_describe_image_scan_findings(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         image_id: "capo_ecr_public.types.image_identifier.ImageIdentifier",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
         repository_type: Optional[
@@ -1398,11 +1398,11 @@ class ECRPUBLICClient:
         _token = next_token
         while True:
             _response = self.describe_image_scan_findings(
-                repository_name=repository_name,
-                image_id=image_id,
                 config_overrides=config_overrides,
                 registry_id=registry_id,
+                repository_name=repository_name,
                 repository_type=repository_type,
+                image_id=image_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1416,9 +1416,9 @@ class ECRPUBLICClient:
 
     def wait_until_image_scan_complete(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         image_id: "capo_ecr_public.types.image_identifier.ImageIdentifier",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -1435,13 +1435,13 @@ class ECRPUBLICClient:
         """Wait until an image scan is complete and findings can be accessed
 
         Args:
-            repository_name (str): <p>The repository that contains the image to describe scan findings for.</p>
-            image_id (capo_ecr_public.types.image_identifier.ImageIdentifier): <p>The image ID of the image to describe scan findings for.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
             registry_id (str, optional): <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_name (str): <p>The repository that contains the image to describe scan findings for.</p>
             repository_type (capo_ecr_public.types.repository_type.RepositoryType, optional): <p>The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify <code>PREMIUM</code>. If you don't specify a type, Amazon ECR uses <code>FREE</code>, and the request fails with <code>ValidationException</code>.</p>
+            image_id (capo_ecr_public.types.image_identifier.ImageIdentifier): <p>The image ID of the image to describe scan findings for.</p>
             next_token (str, optional): <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeImageScanFindings</code> request where you used <code>maxResults</code> and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
             max_results (int, optional): <p>The maximum number of results that <code>DescribeImageScanFindings</code> returns in paginated output. When you use this parameter, <code>DescribeImageScanFindings</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>DescribeImageScanFindings</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 100. If you don't use this parameter, <code>DescribeImageScanFindings</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
         """
@@ -1452,11 +1452,11 @@ class ECRPUBLICClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_image_scan_findings(  # noqa: F841
-                    repository_name=repository_name,
-                    image_id=image_id,
                     config_overrides=config_overrides,
                     registry_id=registry_id,
+                    repository_name=repository_name,
                     repository_type=repository_type,
+                    image_id=image_id,
                     next_token=next_token,
                     max_results=max_results,
                 )
@@ -1527,8 +1527,8 @@ class ECRPUBLICClient:
 
     def describe_image_tags(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
         repository_type: Optional[
@@ -1593,8 +1593,8 @@ class ECRPUBLICClient:
 
     def iter_describe_image_tags(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
         repository_type: Optional[
@@ -1606,9 +1606,9 @@ class ECRPUBLICClient:
         _token = next_token
         while True:
             _response = self.describe_image_tags(
-                repository_name=repository_name,
                 config_overrides=config_overrides,
                 registry_id=registry_id,
+                repository_name=repository_name,
                 repository_type=repository_type,
                 next_token=_token,
                 max_results=max_results,
@@ -1885,11 +1885,11 @@ class ECRPUBLICClient:
 
     def disassociate_repositories(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         repository_type: "capo_ecr_public.types.repository_type.RepositoryType",
         associated_repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         associated_repository_type: "capo_ecr_public.types.repository_type.RepositoryType",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr_public.types.disassociate_repositories_response.DisassociateRepositoriesResponse":
@@ -1993,8 +1993,8 @@ class ECRPUBLICClient:
 
     def get_download_url_for_publisher_report(
         self,
-        report_id: "capo_ecr_public.types.publisher_report_id.PublisherReportId",
         *,
+        report_id: "capo_ecr_public.types.publisher_report_id.PublisherReportId",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
     ) -> "capo_ecr_public.types.get_download_url_for_publisher_report_response.GetDownloadUrlForPublisherReportResponse":
         """<p>Returns a URL that you can use to download a publisher report as a compressed CSV file. You can download only reports for your own account. Use <code>ListPublisherReports</code> to get the report IDs.</p>
@@ -2048,8 +2048,8 @@ class ECRPUBLICClient:
 
     def get_premium_repository_catalog_data(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr_public.types.get_premium_repository_catalog_data_response.GetPremiumRepositoryCatalogDataResponse":
@@ -2108,8 +2108,8 @@ class ECRPUBLICClient:
 
     def get_premium_repository_policy(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr_public.types.get_premium_repository_policy_response.GetPremiumRepositoryPolicyResponse":
@@ -2206,8 +2206,8 @@ class ECRPUBLICClient:
 
     def get_repository_catalog_data(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr_public.types.get_repository_catalog_data_response.GetRepositoryCatalogDataResponse":
@@ -2259,8 +2259,8 @@ class ECRPUBLICClient:
 
     def get_repository_policy(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr_public.types.get_repository_policy_response.GetRepositoryPolicyResponse":
@@ -2312,8 +2312,8 @@ class ECRPUBLICClient:
 
     def initiate_layer_upload(
         self,
-        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         *,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional[
             "capo_ecr_public.types.registry_id_or_alias.RegistryIdOrAlias"
@@ -2473,8 +2473,8 @@ class ECRPUBLICClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_ecr_public.types.arn.Arn",
         *,
+        resource_arn: "capo_ecr_public.types.arn.Arn",
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
     ) -> "capo_ecr_public.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>List the tags for an Amazon ECR Public resource.</p>
@@ -2521,9 +2521,9 @@ class ECRPUBLICClient:
 
     def put_image(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         image_manifest: "capo_ecr_public.types.image_manifest.ImageManifest",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional[
             "capo_ecr_public.types.registry_id_or_alias.RegistryIdOrAlias"
@@ -2607,9 +2607,9 @@ class ECRPUBLICClient:
 
     def put_premium_repository_catalog_data(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         catalog_data: "capo_ecr_public.types.repository_catalog_data_input.RepositoryCatalogDataInput",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr_public.types.put_premium_repository_catalog_data_response.PutPremiumRepositoryCatalogDataResponse":
@@ -2669,9 +2669,9 @@ class ECRPUBLICClient:
 
     def put_premium_repository_products(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         marketplace_products: "capo_ecr_public.types.marketplace_product_id_list.MarketplaceProductIdList",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr_public.types.put_premium_repository_products_response.PutPremiumRepositoryProductsResponse":
@@ -2792,9 +2792,9 @@ class ECRPUBLICClient:
 
     def put_repository_catalog_data(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         catalog_data: "capo_ecr_public.types.repository_catalog_data_input.RepositoryCatalogDataInput",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> "capo_ecr_public.types.put_repository_catalog_data_response.PutRepositoryCatalogDataResponse":
@@ -2847,11 +2847,11 @@ class ECRPUBLICClient:
 
     def set_image_status(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         repository_type: "capo_ecr_public.types.repository_type.RepositoryType",
         image_id: "capo_ecr_public.types.image_identifier.ImageIdentifier",
         status: "capo_ecr_public.types.image_status.ImageStatus",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
         deprecation_period_days: Optional[
@@ -2923,9 +2923,9 @@ class ECRPUBLICClient:
 
     def set_premium_repository_policy(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         policy_text: "capo_ecr_public.types.repository_policy_text.RepositoryPolicyText",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
         force: Optional["capo_ecr_public.types.force_flag.ForceFlag"] = None,
@@ -2989,9 +2989,9 @@ class ECRPUBLICClient:
 
     def set_repository_policy(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         policy_text: "capo_ecr_public.types.repository_policy_text.RepositoryPolicyText",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
         force: Optional["capo_ecr_public.types.force_flag.ForceFlag"] = None,
@@ -3048,10 +3048,10 @@ class ECRPUBLICClient:
 
     def set_repository_state(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         repository_type: "capo_ecr_public.types.repository_type.RepositoryType",
         state: "capo_ecr_public.types.repository_state.RepositoryState",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
     ) -> (
@@ -3115,9 +3115,9 @@ class ECRPUBLICClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_ecr_public.types.arn.Arn",
         tags: "capo_ecr_public.types.tag_list.TagList",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
     ) -> "capo_ecr_public.types.tag_resource_response.TagResourceResponse":
         """<p>Associates the specified tags to a resource with the specified <code>resourceArn</code>. If existing tags on a resource aren't specified in the request parameters, they aren't changed. When a resource is deleted, the tags associated with that resource are also deleted.</p>
@@ -3168,9 +3168,9 @@ class ECRPUBLICClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_ecr_public.types.arn.Arn",
         tag_keys: "capo_ecr_public.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
     ) -> "capo_ecr_public.types.untag_resource_response.UntagResourceResponse":
         """<p>Deletes specified tags from a resource.</p>
@@ -3221,12 +3221,12 @@ class ECRPUBLICClient:
 
     def upload_layer_part(
         self,
+        *,
         repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
         upload_id: "capo_ecr_public.types.upload_id.UploadId",
         part_first_byte: "capo_ecr_public.types.part_size.PartSize",
         part_last_byte: "capo_ecr_public.types.part_size.PartSize",
         layer_part_blob: "capo_ecr_public.types.layer_part_blob.LayerPartBlob",
-        *,
         config_overrides: Optional[ECRPUBLICClientConfig] = None,
         registry_id: Optional[
             "capo_ecr_public.types.registry_id_or_alias.RegistryIdOrAlias"

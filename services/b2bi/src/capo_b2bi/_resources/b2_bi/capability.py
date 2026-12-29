@@ -42,10 +42,10 @@ class Capability:
 
     def create(
         self,
+        *,
         name: "capo_b2bi.types.capability_name.CapabilityName",
         type: "capo_b2bi.types.capability_type.CapabilityType",
         configuration: "capo_b2bi.types.capability_configuration.CapabilityConfiguration",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
         instructions_documents: Optional[
             "capo_b2bi.types.instructions_documents.InstructionsDocuments"
@@ -119,8 +119,8 @@ class Capability:
 
     def read(
         self,
-        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         *,
+        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_capability_response.GetCapabilityResponse":
         """<p>Retrieves the details for the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
@@ -173,8 +173,8 @@ class Capability:
 
     def update(
         self,
-        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         *,
+        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         config_overrides: Optional[b2biClientConfig] = None,
         name: Optional["capo_b2bi.types.capability_name.CapabilityName"] = None,
         configuration: Optional[
@@ -245,8 +245,8 @@ class Capability:
 
     def delete(
         self,
-        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         *,
+        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
@@ -360,10 +360,10 @@ class AsyncCapability:
 
     async def create(
         self,
+        *,
         name: "capo_b2bi.types.capability_name.CapabilityName",
         type: "capo_b2bi.types.capability_type.CapabilityType",
         configuration: "capo_b2bi.types.capability_configuration.CapabilityConfiguration",
-        *,
         config_overrides: Optional[Asyncb2biClientConfig] = None,
         instructions_documents: Optional[
             "capo_b2bi.types.instructions_documents.InstructionsDocuments"
@@ -438,8 +438,8 @@ class AsyncCapability:
 
     async def read(
         self,
-        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         *,
+        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_capability_response.GetCapabilityResponse":
         """<p>Retrieves the details for the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
@@ -493,8 +493,8 @@ class AsyncCapability:
 
     async def update(
         self,
-        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         *,
+        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
         name: Optional["capo_b2bi.types.capability_name.CapabilityName"] = None,
         configuration: Optional[
@@ -566,8 +566,8 @@ class AsyncCapability:
 
     async def delete(
         self,
-        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         *,
+        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>

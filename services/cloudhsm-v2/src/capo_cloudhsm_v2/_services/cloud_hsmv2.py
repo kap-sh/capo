@@ -223,9 +223,9 @@ class CloudHSMV2Client:
 
     def copy_backup_to_region(
         self,
+        *,
         destination_region: "capo_cloudhsm_v2.types.region.Region",
         backup_id: "capo_cloudhsm_v2.types.backup_id.BackupId",
-        *,
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
         tag_list: Optional["capo_cloudhsm_v2.types.tag_list.TagList"] = None,
     ) -> "capo_cloudhsm_v2.types.copy_backup_to_region_response.CopyBackupToRegionResponse":
@@ -291,9 +291,9 @@ class CloudHSMV2Client:
 
     def create_cluster(
         self,
+        *,
         hsm_type: "capo_cloudhsm_v2.types.hsm_type.HsmType",
         subnet_ids: "capo_cloudhsm_v2.types.subnet_ids.SubnetIds",
-        *,
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
         backup_retention_policy: Optional[
             "capo_cloudhsm_v2.types.backup_retention_policy.BackupRetentionPolicy"
@@ -381,9 +381,9 @@ class CloudHSMV2Client:
 
     def create_hsm(
         self,
+        *,
         cluster_id: "capo_cloudhsm_v2.types.cluster_id.ClusterId",
         availability_zone: "capo_cloudhsm_v2.types.external_az.ExternalAz",
-        *,
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
         ip_address: Optional["capo_cloudhsm_v2.types.ip_address.IpAddress"] = None,
     ) -> "capo_cloudhsm_v2.types.create_hsm_response.CreateHsmResponse":
@@ -448,8 +448,8 @@ class CloudHSMV2Client:
 
     def delete_backup(
         self,
-        backup_id: "capo_cloudhsm_v2.types.backup_id.BackupId",
         *,
+        backup_id: "capo_cloudhsm_v2.types.backup_id.BackupId",
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
     ) -> "capo_cloudhsm_v2.types.delete_backup_response.DeleteBackupResponse":
         """<p>Deletes a specified CloudHSM backup. A backup can be restored up to 7 days after the DeleteBackup request is made. For more information on restoring a backup, see <a>RestoreBackup</a>.</p> <p> <b>Cross-account use:</b> No. You cannot perform this operation on an CloudHSM backup in a different Amazon Web Services account.</p>
@@ -508,8 +508,8 @@ class CloudHSMV2Client:
 
     def delete_cluster(
         self,
-        cluster_id: "capo_cloudhsm_v2.types.cluster_id.ClusterId",
         *,
+        cluster_id: "capo_cloudhsm_v2.types.cluster_id.ClusterId",
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
     ) -> "capo_cloudhsm_v2.types.delete_cluster_response.DeleteClusterResponse":
         """<p>Deletes the specified CloudHSM cluster. Before you can delete a cluster, you must delete all HSMs in the cluster. To see if the cluster contains any HSMs, use <a>DescribeClusters</a>. To delete an HSM, use <a>DeleteHsm</a>.</p> <p> <b>Cross-account use:</b> No. You cannot perform this operation on an CloudHSM cluster in a different Amazon Web Services account.</p>
@@ -569,8 +569,8 @@ class CloudHSMV2Client:
 
     def delete_hsm(
         self,
-        cluster_id: "capo_cloudhsm_v2.types.cluster_id.ClusterId",
         *,
+        cluster_id: "capo_cloudhsm_v2.types.cluster_id.ClusterId",
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
         hsm_id: Optional["capo_cloudhsm_v2.types.hsm_id.HsmId"] = None,
         eni_id: Optional["capo_cloudhsm_v2.types.eni_id.EniId"] = None,
@@ -968,10 +968,10 @@ class CloudHSMV2Client:
 
     def initialize_cluster(
         self,
+        *,
         cluster_id: "capo_cloudhsm_v2.types.cluster_id.ClusterId",
         signed_cert: "capo_cloudhsm_v2.types.cert.Cert",
         trust_anchor: "capo_cloudhsm_v2.types.cert.Cert",
-        *,
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
     ) -> "capo_cloudhsm_v2.types.initialize_cluster_response.InitializeClusterResponse":
         """<p>Claims an CloudHSM cluster by submitting the cluster certificate issued by your issuing certificate authority (CA) and the CA's root certificate. Before you can claim a cluster, you must sign the cluster's certificate signing request (CSR) with your issuing CA. To get the cluster's CSR, use <a>DescribeClusters</a>.</p> <p> <b>Cross-account use:</b> No. You cannot perform this operation on an CloudHSM cluster in a different Amazon Web Services account.</p>
@@ -1034,8 +1034,8 @@ class CloudHSMV2Client:
 
     def list_tags(
         self,
-        resource_id: "capo_cloudhsm_v2.types.resource_id.ResourceId",
         *,
+        resource_id: "capo_cloudhsm_v2.types.resource_id.ResourceId",
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
         next_token: Optional["capo_cloudhsm_v2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cloudhsm_v2.types.max_size.MaxSize"] = None,
@@ -1103,8 +1103,8 @@ class CloudHSMV2Client:
 
     def iter_list_tags(
         self,
-        resource_id: "capo_cloudhsm_v2.types.resource_id.ResourceId",
         *,
+        resource_id: "capo_cloudhsm_v2.types.resource_id.ResourceId",
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
         next_token: Optional["capo_cloudhsm_v2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cloudhsm_v2.types.max_size.MaxSize"] = None,
@@ -1112,8 +1112,8 @@ class CloudHSMV2Client:
         _token = next_token
         while True:
             _response = self.list_tags(
-                resource_id=resource_id,
                 config_overrides=config_overrides,
+                resource_id=resource_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1125,9 +1125,9 @@ class CloudHSMV2Client:
 
     def modify_backup_attributes(
         self,
+        *,
         backup_id: "capo_cloudhsm_v2.types.backup_id.BackupId",
         never_expires: "capo_cloudhsm_v2.types.boolean.Boolean",
-        *,
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
     ) -> "capo_cloudhsm_v2.types.modify_backup_attributes_response.ModifyBackupAttributesResponse":
         """<p>Modifies attributes for CloudHSM backup.</p> <p> <b>Cross-account use:</b> No. You cannot perform this operation on an CloudHSM backup in a different Amazon Web Services account.</p>
@@ -1188,8 +1188,8 @@ class CloudHSMV2Client:
 
     def modify_cluster(
         self,
-        cluster_id: "capo_cloudhsm_v2.types.cluster_id.ClusterId",
         *,
+        cluster_id: "capo_cloudhsm_v2.types.cluster_id.ClusterId",
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
         hsm_type: Optional["capo_cloudhsm_v2.types.hsm_type.HsmType"] = None,
         backup_retention_policy: Optional[
@@ -1328,8 +1328,8 @@ class CloudHSMV2Client:
 
     def restore_backup(
         self,
-        backup_id: "capo_cloudhsm_v2.types.backup_id.BackupId",
         *,
+        backup_id: "capo_cloudhsm_v2.types.backup_id.BackupId",
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
     ) -> "capo_cloudhsm_v2.types.restore_backup_response.RestoreBackupResponse":
         """<p>Restores a specified CloudHSM backup that is in the <code>PENDING_DELETION</code> state. For more information on deleting a backup, see <a>DeleteBackup</a>.</p> <p> <b>Cross-account use:</b> No. You cannot perform this operation on an CloudHSM backup in a different Amazon Web Services account.</p>
@@ -1388,9 +1388,9 @@ class CloudHSMV2Client:
 
     def tag_resource(
         self,
+        *,
         resource_id: "capo_cloudhsm_v2.types.resource_id.ResourceId",
         tag_list: "capo_cloudhsm_v2.types.tag_list.TagList",
-        *,
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
     ) -> "capo_cloudhsm_v2.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or overwrites one or more tags for the specified CloudHSM cluster.</p> <p> <b>Cross-account use:</b> No. You cannot perform this operation on an CloudHSM resource in a different Amazon Web Services account.</p>
@@ -1453,9 +1453,9 @@ class CloudHSMV2Client:
 
     def untag_resource(
         self,
+        *,
         resource_id: "capo_cloudhsm_v2.types.resource_id.ResourceId",
         tag_key_list: "capo_cloudhsm_v2.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[CloudHSMV2ClientConfig] = None,
     ) -> "capo_cloudhsm_v2.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tag or tags from the specified CloudHSM cluster.</p> <p> <b>Cross-account use:</b> No. You cannot perform this operation on an CloudHSM resource in a different Amazon Web Services account.</p>

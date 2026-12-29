@@ -307,10 +307,10 @@ class AsynccodeartifactClient:
 
     async def associate_external_connection(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         external_connection: "capo_codeartifact.types.external_connection_name.ExternalConnectionName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
     ) -> "capo_codeartifact.types.associate_external_connection_result.AssociateExternalConnectionResult":
@@ -369,12 +369,12 @@ class AsynccodeartifactClient:
 
     async def copy_package_versions(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         source_repository: "capo_codeartifact.types.repository_name.RepositoryName",
         destination_repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -469,8 +469,8 @@ class AsynccodeartifactClient:
 
     async def create_domain(
         self,
-        domain: "capo_codeartifact.types.domain_name.DomainName",
         *,
+        domain: "capo_codeartifact.types.domain_name.DomainName",
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         encryption_key: Optional["capo_codeartifact.types.arn.Arn"] = None,
         tags: Optional["capo_codeartifact.types.tag_list.TagList"] = None,
@@ -529,9 +529,9 @@ class AsynccodeartifactClient:
 
     async def create_package_group(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         package_group: "capo_codeartifact.types.package_group_pattern.PackageGroupPattern",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         contact_info: Optional[
@@ -602,9 +602,9 @@ class AsynccodeartifactClient:
 
     async def create_repository(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         description: Optional["capo_codeartifact.types.description.Description"] = None,
@@ -675,8 +675,8 @@ class AsynccodeartifactClient:
 
     async def delete_domain(
         self,
-        domain: "capo_codeartifact.types.domain_name.DomainName",
         *,
+        domain: "capo_codeartifact.types.domain_name.DomainName",
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
     ) -> "capo_codeartifact.types.delete_domain_result.DeleteDomainResult":
@@ -729,8 +729,8 @@ class AsynccodeartifactClient:
 
     async def delete_domain_permissions_policy(
         self,
-        domain: "capo_codeartifact.types.domain_name.DomainName",
         *,
+        domain: "capo_codeartifact.types.domain_name.DomainName",
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         policy_revision: Optional[
@@ -790,11 +790,11 @@ class AsynccodeartifactClient:
 
     async def delete_package(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -860,9 +860,9 @@ class AsynccodeartifactClient:
 
     async def delete_package_group(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         package_group: "capo_codeartifact.types.string.String",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
     ) -> "capo_codeartifact.types.delete_package_group_result.DeletePackageGroupResult":
@@ -919,12 +919,12 @@ class AsynccodeartifactClient:
 
     async def delete_package_versions(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
         versions: "capo_codeartifact.types.package_version_list.PackageVersionList",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -998,9 +998,9 @@ class AsynccodeartifactClient:
 
     async def delete_repository(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
     ) -> "capo_codeartifact.types.delete_repository_result.DeleteRepositoryResult":
@@ -1056,9 +1056,9 @@ class AsynccodeartifactClient:
 
     async def delete_repository_permissions_policy(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         policy_revision: Optional[
@@ -1120,8 +1120,8 @@ class AsynccodeartifactClient:
 
     async def describe_domain(
         self,
-        domain: "capo_codeartifact.types.domain_name.DomainName",
         *,
+        domain: "capo_codeartifact.types.domain_name.DomainName",
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
     ) -> "capo_codeartifact.types.describe_domain_result.DescribeDomainResult":
@@ -1174,11 +1174,11 @@ class AsynccodeartifactClient:
 
     async def describe_package(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -1243,9 +1243,9 @@ class AsynccodeartifactClient:
 
     async def describe_package_group(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         package_group: "capo_codeartifact.types.package_group_pattern.PackageGroupPattern",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
     ) -> "capo_codeartifact.types.describe_package_group_result.DescribePackageGroupResult":
@@ -1300,12 +1300,12 @@ class AsynccodeartifactClient:
 
     async def describe_package_version(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
         package_version: "capo_codeartifact.types.package_version.PackageVersion",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -1373,9 +1373,9 @@ class AsynccodeartifactClient:
 
     async def describe_repository(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
     ) -> "capo_codeartifact.types.describe_repository_result.DescribeRepositoryResult":
@@ -1430,10 +1430,10 @@ class AsynccodeartifactClient:
 
     async def disassociate_external_connection(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         external_connection: "capo_codeartifact.types.external_connection_name.ExternalConnectionName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
     ) -> "capo_codeartifact.types.disassociate_external_connection_result.DisassociateExternalConnectionResult":
@@ -1492,12 +1492,12 @@ class AsynccodeartifactClient:
 
     async def dispose_package_versions(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
         versions: "capo_codeartifact.types.package_version_list.PackageVersionList",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -1577,10 +1577,10 @@ class AsynccodeartifactClient:
 
     async def get_associated_package_group(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -1642,8 +1642,8 @@ class AsynccodeartifactClient:
 
     async def get_authorization_token(
         self,
-        domain: "capo_codeartifact.types.domain_name.DomainName",
         *,
+        domain: "capo_codeartifact.types.domain_name.DomainName",
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         duration_seconds: Optional[
@@ -1702,8 +1702,8 @@ class AsynccodeartifactClient:
 
     async def get_domain_permissions_policy(
         self,
-        domain: "capo_codeartifact.types.domain_name.DomainName",
         *,
+        domain: "capo_codeartifact.types.domain_name.DomainName",
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
     ) -> "capo_codeartifact.types.get_domain_permissions_policy_result.GetDomainPermissionsPolicyResult":
@@ -1757,13 +1757,13 @@ class AsynccodeartifactClient:
     @asynccontextmanager
     async def get_package_version_asset(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
         package_version: "capo_codeartifact.types.package_version.PackageVersion",
         asset: "capo_codeartifact.types.asset_name.AssetName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -1851,12 +1851,12 @@ class AsynccodeartifactClient:
 
     async def get_package_version_readme(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
         package_version: "capo_codeartifact.types.package_version.PackageVersion",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -1923,10 +1923,10 @@ class AsynccodeartifactClient:
 
     async def get_repository_endpoint(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         endpoint_type: Optional[
@@ -1989,9 +1989,9 @@ class AsynccodeartifactClient:
 
     async def get_repository_permissions_policy(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
     ) -> "capo_codeartifact.types.get_repository_permissions_policy_result.GetRepositoryPermissionsPolicyResult":
@@ -2046,10 +2046,10 @@ class AsynccodeartifactClient:
 
     async def list_allowed_repositories_for_group(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         package_group: "capo_codeartifact.types.package_group_pattern.PackageGroupPattern",
         origin_restriction_type: "capo_codeartifact.types.package_group_origin_restriction_type.PackageGroupOriginRestrictionType",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         max_results: Optional[
@@ -2119,10 +2119,10 @@ class AsynccodeartifactClient:
 
     async def iter_list_allowed_repositories_for_group(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         package_group: "capo_codeartifact.types.package_group_pattern.PackageGroupPattern",
         origin_restriction_type: "capo_codeartifact.types.package_group_origin_restriction_type.PackageGroupOriginRestrictionType",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         max_results: Optional[
@@ -2135,11 +2135,11 @@ class AsynccodeartifactClient:
         _token = next_token
         while True:
             _response = await self.list_allowed_repositories_for_group(
+                config_overrides=config_overrides,
                 domain=domain,
+                domain_owner=domain_owner,
                 package_group=package_group,
                 origin_restriction_type=origin_restriction_type,
-                config_overrides=config_overrides,
-                domain_owner=domain_owner,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2153,9 +2153,9 @@ class AsynccodeartifactClient:
 
     async def list_associated_packages(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         package_group: "capo_codeartifact.types.package_group_pattern.PackageGroupPattern",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         max_results: Optional[
@@ -2227,9 +2227,9 @@ class AsynccodeartifactClient:
 
     async def iter_list_associated_packages(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         package_group: "capo_codeartifact.types.package_group_pattern.PackageGroupPattern",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         max_results: Optional[
@@ -2245,10 +2245,10 @@ class AsynccodeartifactClient:
         _token = next_token
         while True:
             _response = await self.list_associated_packages(
-                domain=domain,
-                package_group=package_group,
                 config_overrides=config_overrides,
+                domain=domain,
                 domain_owner=domain_owner,
+                package_group=package_group,
                 max_results=max_results,
                 next_token=_token,
                 preview=preview,
@@ -2346,8 +2346,8 @@ class AsynccodeartifactClient:
 
     async def list_package_groups(
         self,
-        domain: "capo_codeartifact.types.domain_name.DomainName",
         *,
+        domain: "capo_codeartifact.types.domain_name.DomainName",
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         max_results: Optional[
@@ -2418,8 +2418,8 @@ class AsynccodeartifactClient:
 
     async def iter_list_package_groups(
         self,
-        domain: "capo_codeartifact.types.domain_name.DomainName",
         *,
+        domain: "capo_codeartifact.types.domain_name.DomainName",
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         max_results: Optional[
@@ -2435,8 +2435,8 @@ class AsynccodeartifactClient:
         _token = next_token
         while True:
             _response = await self.list_package_groups(
-                domain=domain,
                 config_overrides=config_overrides,
+                domain=domain,
                 domain_owner=domain_owner,
                 max_results=max_results,
                 next_token=_token,
@@ -2452,9 +2452,9 @@ class AsynccodeartifactClient:
 
     async def list_packages(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         format: Optional["capo_codeartifact.types.package_format.PackageFormat"] = None,
@@ -2547,9 +2547,9 @@ class AsynccodeartifactClient:
 
     async def iter_list_packages(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         format: Optional["capo_codeartifact.types.package_format.PackageFormat"] = None,
@@ -2573,10 +2573,10 @@ class AsynccodeartifactClient:
         _token = next_token
         while True:
             _response = await self.list_packages(
-                domain=domain,
-                repository=repository,
                 config_overrides=config_overrides,
+                domain=domain,
                 domain_owner=domain_owner,
+                repository=repository,
                 format=format,
                 namespace=namespace,
                 package_prefix=package_prefix,
@@ -2595,12 +2595,12 @@ class AsynccodeartifactClient:
 
     async def list_package_version_assets(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
         package_version: "capo_codeartifact.types.package_version.PackageVersion",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -2679,12 +2679,12 @@ class AsynccodeartifactClient:
 
     async def iter_list_package_version_assets(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
         package_version: "capo_codeartifact.types.package_version.PackageVersion",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -2700,14 +2700,14 @@ class AsynccodeartifactClient:
         _token = next_token
         while True:
             _response = await self.list_package_version_assets(
+                config_overrides=config_overrides,
                 domain=domain,
+                domain_owner=domain_owner,
                 repository=repository,
                 format=format,
+                namespace=namespace,
                 package=package,
                 package_version=package_version,
-                config_overrides=config_overrides,
-                domain_owner=domain_owner,
-                namespace=namespace,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2721,12 +2721,12 @@ class AsynccodeartifactClient:
 
     async def list_package_version_dependencies(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
         package_version: "capo_codeartifact.types.package_version.PackageVersion",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -2799,11 +2799,11 @@ class AsynccodeartifactClient:
 
     async def list_package_versions(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -2900,11 +2900,11 @@ class AsynccodeartifactClient:
 
     async def iter_list_package_versions(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -2929,13 +2929,13 @@ class AsynccodeartifactClient:
         _token = next_token
         while True:
             _response = await self.list_package_versions(
+                config_overrides=config_overrides,
                 domain=domain,
+                domain_owner=domain_owner,
                 repository=repository,
                 format=format,
-                package=package,
-                config_overrides=config_overrides,
-                domain_owner=domain_owner,
                 namespace=namespace,
+                package=package,
                 status=status,
                 sort_by=sort_by,
                 max_results=max_results,
@@ -3045,8 +3045,8 @@ class AsynccodeartifactClient:
 
     async def list_repositories_in_domain(
         self,
-        domain: "capo_codeartifact.types.domain_name.DomainName",
         *,
+        domain: "capo_codeartifact.types.domain_name.DomainName",
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         administrator_account: Optional[
@@ -3123,8 +3123,8 @@ class AsynccodeartifactClient:
 
     async def iter_list_repositories_in_domain(
         self,
-        domain: "capo_codeartifact.types.domain_name.DomainName",
         *,
+        domain: "capo_codeartifact.types.domain_name.DomainName",
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         administrator_account: Optional[
@@ -3143,8 +3143,8 @@ class AsynccodeartifactClient:
         _token = next_token
         while True:
             _response = await self.list_repositories_in_domain(
-                domain=domain,
                 config_overrides=config_overrides,
+                domain=domain,
                 domain_owner=domain_owner,
                 administrator_account=administrator_account,
                 repository_prefix=repository_prefix,
@@ -3161,9 +3161,9 @@ class AsynccodeartifactClient:
 
     async def list_sub_package_groups(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         package_group: "capo_codeartifact.types.package_group_pattern.PackageGroupPattern",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         max_results: Optional[
@@ -3230,9 +3230,9 @@ class AsynccodeartifactClient:
 
     async def iter_list_sub_package_groups(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         package_group: "capo_codeartifact.types.package_group_pattern.PackageGroupPattern",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         max_results: Optional[
@@ -3245,10 +3245,10 @@ class AsynccodeartifactClient:
         _token = next_token
         while True:
             _response = await self.list_sub_package_groups(
-                domain=domain,
-                package_group=package_group,
                 config_overrides=config_overrides,
+                domain=domain,
                 domain_owner=domain_owner,
+                package_group=package_group,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3262,8 +3262,8 @@ class AsynccodeartifactClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_codeartifact.types.arn.Arn",
         *,
+        resource_arn: "capo_codeartifact.types.arn.Arn",
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
     ) -> "capo_codeartifact.types.list_tags_for_resource_result.ListTagsForResourceResult":
         """<p>Gets information about Amazon Web Services tags for a specified Amazon Resource Name (ARN) in CodeArtifact.</p>
@@ -3311,6 +3311,7 @@ class AsynccodeartifactClient:
 
     async def publish_package_version(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
@@ -3319,7 +3320,6 @@ class AsynccodeartifactClient:
         asset_content: Body[AsyncIterator[bytes]] | AsyncIterator[bytes] | bytes,
         asset_name: "capo_codeartifact.types.asset_name.AssetName",
         asset_sha256: "capo_codeartifact.types.sha256.SHA256",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -3411,9 +3411,9 @@ class AsynccodeartifactClient:
 
     async def put_domain_permissions_policy(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         policy_document: "capo_codeartifact.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         policy_revision: Optional[
@@ -3476,12 +3476,12 @@ class AsynccodeartifactClient:
 
     async def put_package_origin_configuration(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
         restrictions: "capo_codeartifact.types.package_origin_restrictions.PackageOriginRestrictions",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -3548,10 +3548,10 @@ class AsynccodeartifactClient:
 
     async def put_repository_permissions_policy(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         policy_document: "capo_codeartifact.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         policy_revision: Optional[
@@ -3616,9 +3616,9 @@ class AsynccodeartifactClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_codeartifact.types.arn.Arn",
         tags: "capo_codeartifact.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
     ) -> "capo_codeartifact.types.tag_resource_result.TagResourceResult":
         """<p>Adds or updates tags for a resource in CodeArtifact.</p>
@@ -3669,9 +3669,9 @@ class AsynccodeartifactClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_codeartifact.types.arn.Arn",
         tag_keys: "capo_codeartifact.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
     ) -> "capo_codeartifact.types.untag_resource_result.UntagResourceResult":
         """<p>Removes tags from a resource in CodeArtifact.</p>
@@ -3721,9 +3721,9 @@ class AsynccodeartifactClient:
 
     async def update_package_group(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         package_group: "capo_codeartifact.types.package_group_pattern.PackageGroupPattern",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         contact_info: Optional[
@@ -3789,9 +3789,9 @@ class AsynccodeartifactClient:
 
     async def update_package_group_origin_configuration(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         package_group: "capo_codeartifact.types.package_group_pattern.PackageGroupPattern",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         restrictions: Optional[
@@ -3865,13 +3865,13 @@ class AsynccodeartifactClient:
 
     async def update_package_versions_status(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
         format: "capo_codeartifact.types.package_format.PackageFormat",
         package: "capo_codeartifact.types.package_name.PackageName",
         versions: "capo_codeartifact.types.package_version_list.PackageVersionList",
         target_status: "capo_codeartifact.types.package_version_status.PackageVersionStatus",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         namespace: Optional[
@@ -3953,9 +3953,9 @@ class AsynccodeartifactClient:
 
     async def update_repository(
         self,
+        *,
         domain: "capo_codeartifact.types.domain_name.DomainName",
         repository: "capo_codeartifact.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsynccodeartifactClientConfig] = None,
         domain_owner: Optional["capo_codeartifact.types.account_id.AccountId"] = None,
         description: Optional["capo_codeartifact.types.description.Description"] = None,

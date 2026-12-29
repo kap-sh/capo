@@ -59,8 +59,8 @@ class QuestionSetResource:
 
     def create(
         self,
-        name: "capo_elementalinference.types.resource_name.ResourceName",
         *,
+        name: "capo_elementalinference.types.resource_name.ResourceName",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         yes_no: Optional[
             "capo_elementalinference.types.yes_no_question_list.YesNoQuestionList"
@@ -131,8 +131,8 @@ class QuestionSetResource:
 
     def read(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         question_set_version: Optional[
             "capo_elementalinference.types.question_set_version.QuestionSetVersion"
@@ -188,8 +188,8 @@ class QuestionSetResource:
 
     def update(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         yes_no: Optional[
             "capo_elementalinference.types.yes_no_question_list.YesNoQuestionList"
@@ -262,8 +262,8 @@ class QuestionSetResource:
 
     def delete(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_question_set_response.DeleteQuestionSetResponse":
         """<p>Deletes the specified question set, including its DRAFT version and all its published versions. You can't delete a question set while any feed references any of its versions, including an archived feed. You must first remove the question set from the customQuestions configuration of each feed output that references it, or delete those feeds. </p>
@@ -364,8 +364,8 @@ class QuestionSetResource:
 
     def create_question_set_version(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         sha256: Optional[
             "capo_elementalinference.types.question_set_sha256.QuestionSetSha256"
@@ -427,9 +427,9 @@ class QuestionSetResource:
 
     def delete_question_set_version(
         self,
+        *,
         id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         question_set_version: "capo_elementalinference.types.published_question_set_version.PublishedQuestionSetVersion",
-        *,
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_question_set_version_response.DeleteQuestionSetVersionResponse":
         """<p>Deletes a published version of the specified question set. You can't delete a version while a feed references it, including an archived feed. You can't restore a deleted version, and Elemental Inference doesn't reuse its number. </p> <p>You can't delete the DRAFT version on its own. To delete DRAFT, delete the question set by using DeleteQuestionSet. </p> <p>Deleting a version doesn't change the latestVersion of the question set, even if you delete the highest version. </p>
@@ -480,8 +480,8 @@ class QuestionSetResource:
 
     def list_question_set_versions(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -542,8 +542,8 @@ class AsyncQuestionSetResource:
 
     async def create(
         self,
-        name: "capo_elementalinference.types.resource_name.ResourceName",
         *,
+        name: "capo_elementalinference.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         yes_no: Optional[
             "capo_elementalinference.types.yes_no_question_list.YesNoQuestionList"
@@ -615,8 +615,8 @@ class AsyncQuestionSetResource:
 
     async def read(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         question_set_version: Optional[
             "capo_elementalinference.types.question_set_version.QuestionSetVersion"
@@ -673,8 +673,8 @@ class AsyncQuestionSetResource:
 
     async def update(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         yes_no: Optional[
             "capo_elementalinference.types.yes_no_question_list.YesNoQuestionList"
@@ -748,8 +748,8 @@ class AsyncQuestionSetResource:
 
     async def delete(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_question_set_response.DeleteQuestionSetResponse":
         """<p>Deletes the specified question set, including its DRAFT version and all its published versions. You can't delete a question set while any feed references any of its versions, including an archived feed. You must first remove the question set from the customQuestions configuration of each feed output that references it, or delete those feeds. </p>
@@ -852,8 +852,8 @@ class AsyncQuestionSetResource:
 
     async def create_question_set_version(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         sha256: Optional[
             "capo_elementalinference.types.question_set_sha256.QuestionSetSha256"
@@ -916,9 +916,9 @@ class AsyncQuestionSetResource:
 
     async def delete_question_set_version(
         self,
+        *,
         id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         question_set_version: "capo_elementalinference.types.published_question_set_version.PublishedQuestionSetVersion",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_question_set_version_response.DeleteQuestionSetVersionResponse":
         """<p>Deletes a published version of the specified question set. You can't delete a version while a feed references it, including an archived feed. You can't restore a deleted version, and Elemental Inference doesn't reuse its number. </p> <p>You can't delete the DRAFT version on its own. To delete DRAFT, delete the question set by using DeleteQuestionSet. </p> <p>Deleting a version doesn't change the latestVersion of the question set, even if you delete the highest version. </p>
@@ -970,8 +970,8 @@ class AsyncQuestionSetResource:
 
     async def list_question_set_versions(
         self,
-        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         *,
+        id: "capo_elementalinference.types.question_set_id.QuestionSetId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,

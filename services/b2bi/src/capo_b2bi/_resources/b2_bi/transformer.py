@@ -48,8 +48,8 @@ class Transformer:
 
     def create(
         self,
-        name: "capo_b2bi.types.transformer_name.TransformerName",
         *,
+        name: "capo_b2bi.types.transformer_name.TransformerName",
         config_overrides: Optional[b2biClientConfig] = None,
         client_token: Optional[str] = None,
         tags: Optional["capo_b2bi.types.tag_list.TagList"] = None,
@@ -153,8 +153,8 @@ class Transformer:
 
     def read(
         self,
-        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         *,
+        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_transformer_response.GetTransformerResponse":
         """<p>Retrieves the details for the transformer specified by the transformer ID. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
@@ -207,8 +207,8 @@ class Transformer:
 
     def update(
         self,
-        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         *,
+        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         config_overrides: Optional[b2biClientConfig] = None,
         name: Optional["capo_b2bi.types.transformer_name.TransformerName"] = None,
         status: Optional["capo_b2bi.types.transformer_status.TransformerStatus"] = None,
@@ -311,8 +311,8 @@ class Transformer:
 
     def delete(
         self,
-        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         *,
+        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
@@ -426,8 +426,8 @@ class AsyncTransformer:
 
     async def create(
         self,
-        name: "capo_b2bi.types.transformer_name.TransformerName",
         *,
+        name: "capo_b2bi.types.transformer_name.TransformerName",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
         client_token: Optional[str] = None,
         tags: Optional["capo_b2bi.types.tag_list.TagList"] = None,
@@ -532,8 +532,8 @@ class AsyncTransformer:
 
     async def read(
         self,
-        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         *,
+        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_transformer_response.GetTransformerResponse":
         """<p>Retrieves the details for the transformer specified by the transformer ID. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
@@ -587,8 +587,8 @@ class AsyncTransformer:
 
     async def update(
         self,
-        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         *,
+        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
         name: Optional["capo_b2bi.types.transformer_name.TransformerName"] = None,
         status: Optional["capo_b2bi.types.transformer_status.TransformerStatus"] = None,
@@ -692,8 +692,8 @@ class AsyncTransformer:
 
     async def delete(
         self,
-        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         *,
+        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>

@@ -52,12 +52,12 @@ class MLInputChannel:
 
     def create(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         configured_model_algorithm_associations: "capo_cleanroomsml.types.configured_model_algorithm_association_arn_list.ConfiguredModelAlgorithmAssociationArnList",
         input_channel: "capo_cleanroomsml.types.input_channel.InputChannel",
         name: "capo_cleanroomsml.types.name_string.NameString",
         retention_in_days: int,
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -144,9 +144,9 @@ class MLInputChannel:
 
     def read(
         self,
+        *,
         ml_input_channel_arn: "capo_cleanroomsml.types.ml_input_channel_arn.MLInputChannelArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_ml_input_channel_response.GetMLInputChannelResponse":
         """<p>Returns information about an ML input channel.</p>
@@ -207,9 +207,9 @@ class MLInputChannel:
 
     def delete(
         self,
+        *,
         ml_input_channel_arn: "capo_cleanroomsml.types.ml_input_channel_arn.MLInputChannelArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Provides the information necessary to delete an ML input channel.</p>
@@ -257,8 +257,8 @@ class MLInputChannel:
 
     def list(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -312,9 +312,9 @@ class MLInputChannel:
 
     def get_collaboration_ml_input_channel(
         self,
+        *,
         ml_input_channel_arn: "capo_cleanroomsml.types.ml_input_channel_arn.MLInputChannelArn",
         collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_collaboration_ml_input_channel_response.GetCollaborationMLInputChannelResponse":
         """<p>Returns information about a specific ML input channel in a collaboration.</p>
@@ -368,12 +368,12 @@ class AsyncMLInputChannel:
 
     async def create(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         configured_model_algorithm_associations: "capo_cleanroomsml.types.configured_model_algorithm_association_arn_list.ConfiguredModelAlgorithmAssociationArnList",
         input_channel: "capo_cleanroomsml.types.input_channel.InputChannel",
         name: "capo_cleanroomsml.types.name_string.NameString",
         retention_in_days: int,
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -461,9 +461,9 @@ class AsyncMLInputChannel:
 
     async def read(
         self,
+        *,
         ml_input_channel_arn: "capo_cleanroomsml.types.ml_input_channel_arn.MLInputChannelArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_ml_input_channel_response.GetMLInputChannelResponse":
         """<p>Returns information about an ML input channel.</p>
@@ -525,9 +525,9 @@ class AsyncMLInputChannel:
 
     async def delete(
         self,
+        *,
         ml_input_channel_arn: "capo_cleanroomsml.types.ml_input_channel_arn.MLInputChannelArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Provides the information necessary to delete an ML input channel.</p>
@@ -576,8 +576,8 @@ class AsyncMLInputChannel:
 
     async def list(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -632,9 +632,9 @@ class AsyncMLInputChannel:
 
     async def get_collaboration_ml_input_channel(
         self,
+        *,
         ml_input_channel_arn: "capo_cleanroomsml.types.ml_input_channel_arn.MLInputChannelArn",
         collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_collaboration_ml_input_channel_response.GetCollaborationMLInputChannelResponse":
         """<p>Returns information about a specific ML input channel in a collaboration.</p>

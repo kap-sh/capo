@@ -174,8 +174,8 @@ class AsyncSageMakerA2IRuntimeClient:
 
     async def delete_human_loop(
         self,
-        human_loop_name: "capo_sagemaker_a2i_runtime.types.human_loop_name.HumanLoopName",
         *,
+        human_loop_name: "capo_sagemaker_a2i_runtime.types.human_loop_name.HumanLoopName",
         config_overrides: Optional[AsyncSageMakerA2IRuntimeClientConfig] = None,
     ) -> "capo_sagemaker_a2i_runtime.types.delete_human_loop_response.DeleteHumanLoopResponse":
         """<p>Deletes the specified human loop for a flow definition.</p> <p>If the human loop was deleted, this operation will return a <code>ResourceNotFoundException</code>. </p>
@@ -223,8 +223,8 @@ class AsyncSageMakerA2IRuntimeClient:
 
     async def describe_human_loop(
         self,
-        human_loop_name: "capo_sagemaker_a2i_runtime.types.human_loop_name.HumanLoopName",
         *,
+        human_loop_name: "capo_sagemaker_a2i_runtime.types.human_loop_name.HumanLoopName",
         config_overrides: Optional[AsyncSageMakerA2IRuntimeClientConfig] = None,
     ) -> "capo_sagemaker_a2i_runtime.types.describe_human_loop_response.DescribeHumanLoopResponse":
         """<p>Returns information about the specified human loop. If the human loop was deleted, this operation will return a <code>ResourceNotFoundException</code> error. </p>

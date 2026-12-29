@@ -72,9 +72,9 @@ class KnowledgeBaseResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
+        *,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         description: "capo_bedrock_agent.types.description.Description",
-        *,
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         knowledge_base_state: Optional[
             "capo_bedrock_agent.types.knowledge_base_state.KnowledgeBaseState"
@@ -137,9 +137,9 @@ class KnowledgeBaseResource:
     def create_knowledge_base(
         self,
         name: "capo_bedrock_agent.types.name.Name",
+        *,
         role_arn: "capo_bedrock_agent.types.knowledge_base_role_arn.KnowledgeBaseRoleArn",
         knowledge_base_configuration: "capo_bedrock_agent.types.knowledge_base_configuration.KnowledgeBaseConfiguration",
-        *,
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -304,8 +304,8 @@ class KnowledgeBaseResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         *,
+        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.disassociate_agent_knowledge_base_response.DisassociateAgentKnowledgeBaseResponse":
         """<p>Disassociates a knowledge base from an agent.</p>
@@ -360,8 +360,8 @@ class KnowledgeBaseResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.version.Version",
-        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         *,
+        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_agent_knowledge_base_response.GetAgentKnowledgeBaseResponse":
         """<p>Gets information about a knowledge base associated with an agent.</p>
@@ -590,8 +590,8 @@ class KnowledgeBaseResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         *,
+        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -657,10 +657,10 @@ class KnowledgeBaseResource:
     def update_knowledge_base(
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
+        *,
         name: "capo_bedrock_agent.types.name.Name",
         role_arn: "capo_bedrock_agent.types.knowledge_base_role_arn.KnowledgeBaseRoleArn",
         knowledge_base_configuration: "capo_bedrock_agent.types.knowledge_base_configuration.KnowledgeBaseConfiguration",
-        *,
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -777,9 +777,9 @@ class AsyncKnowledgeBaseResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
+        *,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         description: "capo_bedrock_agent.types.description.Description",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         knowledge_base_state: Optional[
             "capo_bedrock_agent.types.knowledge_base_state.KnowledgeBaseState"
@@ -843,9 +843,9 @@ class AsyncKnowledgeBaseResource:
     async def create_knowledge_base(
         self,
         name: "capo_bedrock_agent.types.name.Name",
+        *,
         role_arn: "capo_bedrock_agent.types.knowledge_base_role_arn.KnowledgeBaseRoleArn",
         knowledge_base_configuration: "capo_bedrock_agent.types.knowledge_base_configuration.KnowledgeBaseConfiguration",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -1012,8 +1012,8 @@ class AsyncKnowledgeBaseResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         *,
+        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.disassociate_agent_knowledge_base_response.DisassociateAgentKnowledgeBaseResponse":
         """<p>Disassociates a knowledge base from an agent.</p>
@@ -1069,8 +1069,8 @@ class AsyncKnowledgeBaseResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.version.Version",
-        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         *,
+        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_agent_knowledge_base_response.GetAgentKnowledgeBaseResponse":
         """<p>Gets information about a knowledge base associated with an agent.</p>
@@ -1303,8 +1303,8 @@ class AsyncKnowledgeBaseResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         *,
+        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -1371,10 +1371,10 @@ class AsyncKnowledgeBaseResource:
     async def update_knowledge_base(
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
+        *,
         name: "capo_bedrock_agent.types.name.Name",
         role_arn: "capo_bedrock_agent.types.knowledge_base_role_arn.KnowledgeBaseRoleArn",
         knowledge_base_configuration: "capo_bedrock_agent.types.knowledge_base_configuration.KnowledgeBaseConfiguration",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"

@@ -35,8 +35,8 @@ class Authentication:
 
     def read(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[grafanaClientConfig] = None,
     ) -> "capo_grafana.types.describe_workspace_authentication_response.DescribeWorkspaceAuthenticationResponse":
         """<p>Displays information about the authentication methods used in one Amazon Managed Grafana workspace.</p>
@@ -97,9 +97,9 @@ class Authentication:
 
     def update(
         self,
+        *,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         authentication_providers: "capo_grafana.types.authentication_providers.AuthenticationProviders",
-        *,
         config_overrides: Optional[grafanaClientConfig] = None,
         saml_configuration: Optional[
             "capo_grafana.types.saml_configuration.SamlConfiguration"
@@ -184,8 +184,8 @@ class AsyncAuthentication:
 
     async def read(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.describe_workspace_authentication_response.DescribeWorkspaceAuthenticationResponse":
         """<p>Displays information about the authentication methods used in one Amazon Managed Grafana workspace.</p>
@@ -247,9 +247,9 @@ class AsyncAuthentication:
 
     async def update(
         self,
+        *,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         authentication_providers: "capo_grafana.types.authentication_providers.AuthenticationProviders",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         saml_configuration: Optional[
             "capo_grafana.types.saml_configuration.SamlConfiguration"

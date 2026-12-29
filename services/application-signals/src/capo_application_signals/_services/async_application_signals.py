@@ -266,8 +266,8 @@ class AsyncApplicationSignalsClient:
 
     async def batch_delete_instrumentation_configurations(
         self,
-        deletion_target: "capo_application_signals.types.batch_delete_deletion_target.BatchDeleteDeletionTarget",
         *,
+        deletion_target: "capo_application_signals.types.batch_delete_deletion_target.BatchDeleteDeletionTarget",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.batch_delete_instrumentation_configurations_response.BatchDeleteInstrumentationConfigurationsResponse":
         """Deletes multiple instrumentation configurations in a single request. Supports two mutually exclusive selection methods: - By scope: Delete all configurations matching a Service + Environment + InstrumentationType - By ARN list: Delete specific configurations by providing a list of resource ARNs
@@ -314,9 +314,9 @@ class AsyncApplicationSignalsClient:
 
     async def batch_get_service_level_objective_budget_report(
         self,
+        *,
         timestamp: datetime.datetime,
         slo_ids: "capo_application_signals.types.service_level_objective_ids.ServiceLevelObjectiveIds",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.batch_get_service_level_objective_budget_report_output.BatchGetServiceLevelObjectiveBudgetReportOutput":
         """<p>Use this operation to retrieve one or more <i>service level objective (SLO) budget reports</i>.</p> <p>An <i>error budget</i> is the amount of time or requests in an unhealthy state that your service can accumulate during an interval before your overall SLO budget health is breached and the SLO is considered to be unmet. For example, an SLO with a threshold of 99.95% and a monthly interval translates to an error budget of 21.9 minutes of downtime in a 30-day month.</p> <p>Budget reports include a health indicator, the attainment value, and remaining budget.</p> <p>For more information about SLO error budgets, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-ServiceLevelObjectives.html#CloudWatch-ServiceLevelObjectives-concepts"> SLO concepts</a>.</p>
@@ -365,8 +365,8 @@ class AsyncApplicationSignalsClient:
 
     async def batch_update_exclusion_windows(
         self,
-        slo_ids: "capo_application_signals.types.service_level_objective_ids.ServiceLevelObjectiveIds",
         *,
+        slo_ids: "capo_application_signals.types.service_level_objective_ids.ServiceLevelObjectiveIds",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         add_exclusion_windows: Optional[
             "capo_application_signals.types.exclusion_windows.ExclusionWindows"
@@ -425,13 +425,13 @@ class AsyncApplicationSignalsClient:
 
     async def create_instrumentation_configuration(
         self,
+        *,
         instrumentation_type: "capo_application_signals.types.instrumentation_type.InstrumentationType",
         service: str,
         environment: str,
         signal_type: "capo_application_signals.types.dynamic_instrumentation_signal_type.DynamicInstrumentationSignalType",
         location: "capo_application_signals.types.location.Location",
         capture_configuration: "capo_application_signals.types.capture_configuration.CaptureConfiguration",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         description: Optional[str] = None,
         expires_at: Optional[datetime.datetime] = None,
@@ -546,12 +546,12 @@ class AsyncApplicationSignalsClient:
 
     async def delete_instrumentation_configuration(
         self,
+        *,
         instrumentation_type: "capo_application_signals.types.instrumentation_type.InstrumentationType",
         service: str,
         environment: str,
         signal_type: "capo_application_signals.types.dynamic_instrumentation_signal_type.DynamicInstrumentationSignalType",
         location_identifier: "capo_application_signals.types.location_identifier.LocationIdentifier",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.delete_instrumentation_configuration_response.DeleteInstrumentationConfigurationResponse":
         """<p>Deletes the specified instrumentation configuration. SDKs remove the instrumentation during their next sync after the configuration is deleted or expires.</p>
@@ -606,12 +606,12 @@ class AsyncApplicationSignalsClient:
 
     async def get_instrumentation_configuration(
         self,
+        *,
         instrumentation_type: "capo_application_signals.types.instrumentation_type.InstrumentationType",
         service: str,
         environment: str,
         signal_type: "capo_application_signals.types.dynamic_instrumentation_signal_type.DynamicInstrumentationSignalType",
         location_identifier: "capo_application_signals.types.location_identifier.LocationIdentifier",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.get_instrumentation_configuration_response.GetInstrumentationConfigurationResponse":
         """<p>Returns the details of a single instrumentation configuration identified by service, environment, signal type, and location. Use this to audit or display configuration details.</p>
@@ -666,12 +666,12 @@ class AsyncApplicationSignalsClient:
 
     async def get_instrumentation_configuration_status(
         self,
+        *,
         instrumentation_type: "capo_application_signals.types.instrumentation_type.InstrumentationType",
         service: str,
         environment: str,
         signal_type: "capo_application_signals.types.dynamic_instrumentation_signal_type.DynamicInstrumentationSignalType",
         location_identifier: "capo_application_signals.types.location_identifier.LocationIdentifier",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         status: Optional[
             "capo_application_signals.types.instrumentation_configuration_status.InstrumentationConfigurationStatus"
@@ -750,12 +750,12 @@ class AsyncApplicationSignalsClient:
 
     async def iter_get_instrumentation_configuration_status(
         self,
+        *,
         instrumentation_type: "capo_application_signals.types.instrumentation_type.InstrumentationType",
         service: str,
         environment: str,
         signal_type: "capo_application_signals.types.dynamic_instrumentation_signal_type.DynamicInstrumentationSignalType",
         location_identifier: "capo_application_signals.types.location_identifier.LocationIdentifier",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         status: Optional[
             "capo_application_signals.types.instrumentation_configuration_status.InstrumentationConfigurationStatus"
@@ -770,12 +770,12 @@ class AsyncApplicationSignalsClient:
         _token = next_token
         while True:
             _response = await self.get_instrumentation_configuration_status(
+                config_overrides=config_overrides,
                 instrumentation_type=instrumentation_type,
                 service=service,
                 environment=environment,
                 signal_type=signal_type,
                 location_identifier=location_identifier,
-                config_overrides=config_overrides,
                 status=status,
                 start_time=start_time,
                 end_time=end_time,
@@ -792,10 +792,10 @@ class AsyncApplicationSignalsClient:
 
     async def get_service(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         key_attributes: "capo_application_signals.types.attributes.Attributes",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.get_service_output.GetServiceOutput":
         """<p>Returns information about a service discovered by Application Signals.</p>
@@ -845,10 +845,10 @@ class AsyncApplicationSignalsClient:
 
     async def list_audit_findings(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         audit_targets: "capo_application_signals.types.audit_targets.AuditTargets",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         auditors: Optional["capo_application_signals.types.auditors.Auditors"] = None,
         detail_level: Optional[
@@ -920,10 +920,10 @@ class AsyncApplicationSignalsClient:
 
     async def list_entity_events(
         self,
+        *,
         entity: "capo_application_signals.types.attributes.Attributes",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_entity_events_max_results.ListEntityEventsMaxResults"
@@ -985,10 +985,10 @@ class AsyncApplicationSignalsClient:
 
     async def iter_list_entity_events(
         self,
+        *,
         entity: "capo_application_signals.types.attributes.Attributes",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_entity_events_max_results.ListEntityEventsMaxResults"
@@ -1000,10 +1000,10 @@ class AsyncApplicationSignalsClient:
         _token = next_token
         while True:
             _response = await self.list_entity_events(
+                config_overrides=config_overrides,
                 entity=entity,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1077,10 +1077,10 @@ class AsyncApplicationSignalsClient:
 
     async def list_instrumentation_configurations(
         self,
+        *,
         service: str,
         environment: str,
         instrumentation_type: "capo_application_signals.types.instrumentation_type.InstrumentationType",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         synced_at: Optional[datetime.datetime] = None,
         max_results: Optional[int] = None,
@@ -1145,10 +1145,10 @@ class AsyncApplicationSignalsClient:
 
     async def iter_list_instrumentation_configurations(
         self,
+        *,
         service: str,
         environment: str,
         instrumentation_type: "capo_application_signals.types.instrumentation_type.InstrumentationType",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         synced_at: Optional[datetime.datetime] = None,
         max_results: Optional[int] = None,
@@ -1159,10 +1159,10 @@ class AsyncApplicationSignalsClient:
         _token = next_token
         while True:
             _response = await self.list_instrumentation_configurations(
+                config_overrides=config_overrides,
                 service=service,
                 environment=environment,
                 instrumentation_type=instrumentation_type,
-                config_overrides=config_overrides,
                 synced_at=synced_at,
                 max_results=max_results,
                 next_token=_token,
@@ -1177,10 +1177,10 @@ class AsyncApplicationSignalsClient:
 
     async def list_service_dependencies(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         key_attributes: "capo_application_signals.types.attributes.Attributes",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_service_dependencies_max_results.ListServiceDependenciesMaxResults"
@@ -1242,10 +1242,10 @@ class AsyncApplicationSignalsClient:
 
     async def iter_list_service_dependencies(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         key_attributes: "capo_application_signals.types.attributes.Attributes",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_service_dependencies_max_results.ListServiceDependenciesMaxResults"
@@ -1257,10 +1257,10 @@ class AsyncApplicationSignalsClient:
         _token = next_token
         while True:
             _response = await self.list_service_dependencies(
+                config_overrides=config_overrides,
                 start_time=start_time,
                 end_time=end_time,
                 key_attributes=key_attributes,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1274,10 +1274,10 @@ class AsyncApplicationSignalsClient:
 
     async def list_service_dependents(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         key_attributes: "capo_application_signals.types.attributes.Attributes",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_service_dependents_max_results.ListServiceDependentsMaxResults"
@@ -1339,10 +1339,10 @@ class AsyncApplicationSignalsClient:
 
     async def iter_list_service_dependents(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         key_attributes: "capo_application_signals.types.attributes.Attributes",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_service_dependents_max_results.ListServiceDependentsMaxResults"
@@ -1354,10 +1354,10 @@ class AsyncApplicationSignalsClient:
         _token = next_token
         while True:
             _response = await self.list_service_dependents(
+                config_overrides=config_overrides,
                 start_time=start_time,
                 end_time=end_time,
                 key_attributes=key_attributes,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1371,8 +1371,8 @@ class AsyncApplicationSignalsClient:
 
     async def list_service_level_objective_exclusion_windows(
         self,
-        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         *,
+        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_service_level_objective_exclusion_windows_max_results.ListServiceLevelObjectiveExclusionWindowsMaxResults"
@@ -1432,8 +1432,8 @@ class AsyncApplicationSignalsClient:
 
     async def iter_list_service_level_objective_exclusion_windows(
         self,
-        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         *,
+        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_service_level_objective_exclusion_windows_max_results.ListServiceLevelObjectiveExclusionWindowsMaxResults"
@@ -1447,8 +1447,8 @@ class AsyncApplicationSignalsClient:
         _token = next_token
         while True:
             _response = await self.list_service_level_objective_exclusion_windows(
-                id=id,
                 config_overrides=config_overrides,
+                id=id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1462,10 +1462,10 @@ class AsyncApplicationSignalsClient:
 
     async def list_service_operations(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         key_attributes: "capo_application_signals.types.attributes.Attributes",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_service_operation_max_results.ListServiceOperationMaxResults"
@@ -1527,10 +1527,10 @@ class AsyncApplicationSignalsClient:
 
     async def iter_list_service_operations(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         key_attributes: "capo_application_signals.types.attributes.Attributes",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_service_operation_max_results.ListServiceOperationMaxResults"
@@ -1542,10 +1542,10 @@ class AsyncApplicationSignalsClient:
         _token = next_token
         while True:
             _response = await self.list_service_operations(
+                config_overrides=config_overrides,
                 start_time=start_time,
                 end_time=end_time,
                 key_attributes=key_attributes,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1559,9 +1559,9 @@ class AsyncApplicationSignalsClient:
 
     async def list_services(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_services_max_results.ListServicesMaxResults"
@@ -1631,9 +1631,9 @@ class AsyncApplicationSignalsClient:
 
     async def iter_list_services(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_services_max_results.ListServicesMaxResults"
@@ -1649,9 +1649,9 @@ class AsyncApplicationSignalsClient:
         _token = next_token
         while True:
             _response = await self.list_services(
+                config_overrides=config_overrides,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 include_linked_accounts=include_linked_accounts,
@@ -1667,9 +1667,9 @@ class AsyncApplicationSignalsClient:
 
     async def list_service_states(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_service_states_max_results.ListServiceStatesMaxResults"
@@ -1745,9 +1745,9 @@ class AsyncApplicationSignalsClient:
 
     async def iter_list_service_states(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         max_results: Optional[
             "capo_application_signals.types.list_service_states_max_results.ListServiceStatesMaxResults"
@@ -1766,9 +1766,9 @@ class AsyncApplicationSignalsClient:
         _token = next_token
         while True:
             _response = await self.list_service_states(
+                config_overrides=config_overrides,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 include_linked_accounts=include_linked_accounts,
@@ -1785,8 +1785,8 @@ class AsyncApplicationSignalsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_application_signals.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_application_signals.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Displays the tags associated with a CloudWatch resource. Tags can be assigned to service level objectives.</p>
@@ -1832,8 +1832,8 @@ class AsyncApplicationSignalsClient:
 
     async def put_grouping_configuration(
         self,
-        grouping_attribute_definitions: "capo_application_signals.types.grouping_attribute_definitions.GroupingAttributeDefinitions",
         *,
+        grouping_attribute_definitions: "capo_application_signals.types.grouping_attribute_definitions.GroupingAttributeDefinitions",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.put_grouping_configuration_output.PutGroupingConfigurationOutput":
         """<p>Creates or updates the grouping configuration for this account. This operation allows you to define custom grouping attributes that determine how services are logically grouped based on telemetry attributes, Amazon Web Services tags, or predefined mappings. These grouping attributes can then be used to organize and filter services in the Application Signals console and APIs.</p>
@@ -1880,10 +1880,10 @@ class AsyncApplicationSignalsClient:
 
     async def report_instrumentation_configuration_status(
         self,
+        *,
         service: str,
         environment: str,
         configurations: "capo_application_signals.types.instrumentation_configuration_status_list.InstrumentationConfigurationStatusList",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.report_instrumentation_configuration_status_response.ReportInstrumentationConfigurationStatusResponse":
         """<p>Reports the status of one or more instrumentation configurations from SDK instances. Use this to record when configurations become ready, hit errors, become active, or are disabled by limits.</p> <p>Report <code>READY</code>, <code>ERROR</code>, and <code>DISABLED</code> when the status changes. Report <code>ACTIVE</code> periodically (for example, every minute) while instrumentation is running.</p>
@@ -1974,9 +1974,9 @@ class AsyncApplicationSignalsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_application_signals.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_application_signals.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified CloudWatch resource, such as a service level objective.</p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values.</p> <p>Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters.</p> <p>You can use the <code>TagResource</code> action with an alarm that already has tags. If you specify a new tag key for the alarm, this tag is appended to the list of tags associated with the alarm. If you specify a tag key that is already associated with the alarm, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a CloudWatch resource.</p>
@@ -2025,9 +2025,9 @@ class AsyncApplicationSignalsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_application_signals.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_application_signals.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified resource.</p>
@@ -2075,8 +2075,8 @@ class AsyncApplicationSignalsClient:
 
     async def create_service_level_objective(
         self,
-        name: "capo_application_signals.types.service_level_objective_name.ServiceLevelObjectiveName",
         *,
+        name: "capo_application_signals.types.service_level_objective_name.ServiceLevelObjectiveName",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         description: Optional[
             "capo_application_signals.types.service_level_objective_description.ServiceLevelObjectiveDescription"
@@ -2165,8 +2165,8 @@ class AsyncApplicationSignalsClient:
 
     async def get_service_level_objective(
         self,
-        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         *,
+        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.get_service_level_objective_output.GetServiceLevelObjectiveOutput":
         """<p>Returns information about one SLO created in the account. </p>
@@ -2213,8 +2213,8 @@ class AsyncApplicationSignalsClient:
 
     async def update_service_level_objective(
         self,
-        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         *,
+        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
         description: Optional[
             "capo_application_signals.types.service_level_objective_description.ServiceLevelObjectiveDescription"
@@ -2293,8 +2293,8 @@ class AsyncApplicationSignalsClient:
 
     async def delete_service_level_objective(
         self,
-        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         *,
+        id: "capo_application_signals.types.service_level_objective_id.ServiceLevelObjectiveId",
         config_overrides: Optional[AsyncApplicationSignalsClientConfig] = None,
     ) -> "capo_application_signals.types.delete_service_level_objective_output.DeleteServiceLevelObjectiveOutput":
         """<p>Deletes the specified service level objective.</p>

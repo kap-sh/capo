@@ -500,8 +500,8 @@ class ECSClient:
     def continue_service_deployment(
         self,
         service_deployment_arn: "capo_ecs.types.string.String",
-        hook_id: "capo_ecs.types.string.String",
         *,
+        hook_id: "capo_ecs.types.string.String",
         config_overrides: Optional[ECSClientConfig] = None,
         action: Optional[
             "capo_ecs.types.deployment_lifecycle_hook_action.DeploymentLifecycleHookAction"
@@ -1283,8 +1283,8 @@ class ECSClient:
     def tag_resource(
         self,
         resource_arn: "capo_ecs.types.string.String",
-        tags: "capo_ecs.types.tags.Tags",
         *,
+        tags: "capo_ecs.types.tags.Tags",
         config_overrides: Optional[ECSClientConfig] = None,
     ) -> "capo_ecs.types.tag_resource_response.TagResourceResponse":
         """<p>Associates the specified tags to a resource with the specified <code>resourceArn</code>. If existing tags on a resource aren't specified in the request parameters, they aren't changed. When a resource is deleted, the tags that are associated with that resource are deleted as well.</p>
@@ -1343,8 +1343,8 @@ class ECSClient:
     def untag_resource(
         self,
         resource_arn: "capo_ecs.types.string.String",
-        tag_keys: "capo_ecs.types.tag_keys.TagKeys",
         *,
+        tag_keys: "capo_ecs.types.tag_keys.TagKeys",
         config_overrides: Optional[ECSClientConfig] = None,
     ) -> "capo_ecs.types.untag_resource_response.UntagResourceResponse":
         """<p>Deletes specified tags from a resource.</p>
@@ -1827,9 +1827,9 @@ class ECSClient:
     def put_cluster_capacity_providers(
         self,
         cluster: "capo_ecs.types.string.String",
+        *,
         capacity_providers: "capo_ecs.types.string_list.StringList",
         default_capacity_provider_strategy: "capo_ecs.types.capacity_provider_strategy.CapacityProviderStrategy",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
     ) -> "capo_ecs.types.put_cluster_capacity_providers_response.PutClusterCapacityProvidersResponse":
         """<p>Modifies the available capacity providers and the default capacity provider strategy for a cluster.</p> <p>You must specify both the available capacity providers and a default capacity provider strategy for the cluster. If the specified cluster has existing capacity providers associated with it, you must specify all existing capacity providers in addition to any new ones you want to add. Any existing capacity providers that are associated with a cluster that are omitted from a <a href="https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html">PutClusterCapacityProviders</a> API call will be disassociated with the cluster. You can only disassociate an existing capacity provider from a cluster if it's not being used by any existing tasks.</p> <p>When creating a service or running a task on a cluster, if no capacity provider or launch type is specified, then the cluster's default capacity provider strategy is used. We recommend that you define a default capacity provider strategy for your cluster. However, you must specify an empty array (<code>[]</code>) to bypass defining a default strategy.</p> <p>Amazon ECS Managed Instances doesn't support this, because when you create a capacity provider with Amazon ECS Managed Instances, it becomes available only within the specified cluster.</p>
@@ -1898,8 +1898,8 @@ class ECSClient:
     def update_cluster_settings(
         self,
         cluster: "capo_ecs.types.string.String",
-        settings: "capo_ecs.types.cluster_settings.ClusterSettings",
         *,
+        settings: "capo_ecs.types.cluster_settings.ClusterSettings",
         config_overrides: Optional[ECSClientConfig] = None,
     ) -> (
         "capo_ecs.types.update_cluster_settings_response.UpdateClusterSettingsResponse"
@@ -2167,9 +2167,9 @@ class ECSClient:
     def execute_command(
         self,
         command: "capo_ecs.types.string.String",
+        *,
         interactive: "capo_ecs.types.boolean.Boolean",
         task: "capo_ecs.types.string.String",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
         container: Optional["capo_ecs.types.string.String"] = None,
@@ -2244,8 +2244,8 @@ class ECSClient:
 
     def list_attributes(
         self,
-        target_type: "capo_ecs.types.target_type.TargetType",
         *,
+        target_type: "capo_ecs.types.target_type.TargetType",
         config_overrides: Optional[ECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
         attribute_name: Optional["capo_ecs.types.string.String"] = None,
@@ -2319,8 +2319,8 @@ class ECSClient:
 
     def iter_list_attributes(
         self,
-        target_type: "capo_ecs.types.target_type.TargetType",
         *,
+        target_type: "capo_ecs.types.target_type.TargetType",
         config_overrides: Optional[ECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
         attribute_name: Optional["capo_ecs.types.string.String"] = None,
@@ -2331,9 +2331,9 @@ class ECSClient:
         _token = next_token
         while True:
             _response = self.list_attributes(
-                target_type=target_type,
                 config_overrides=config_overrides,
                 cluster=cluster,
+                target_type=target_type,
                 attribute_name=attribute_name,
                 attribute_value=attribute_value,
                 next_token=_token,
@@ -2532,8 +2532,8 @@ class ECSClient:
 
     def submit_attachment_state_changes(
         self,
-        attachments: "capo_ecs.types.attachment_state_changes.AttachmentStateChanges",
         *,
+        attachments: "capo_ecs.types.attachment_state_changes.AttachmentStateChanges",
         config_overrides: Optional[ECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
     ) -> "capo_ecs.types.submit_attachment_state_changes_response.SubmitAttachmentStateChangesResponse":
@@ -2757,8 +2757,8 @@ class ECSClient:
 
     def delete_attributes(
         self,
-        attributes: "capo_ecs.types.attributes.Attributes",
         *,
+        attributes: "capo_ecs.types.attributes.Attributes",
         config_overrides: Optional[ECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
     ) -> "capo_ecs.types.delete_attributes_response.DeleteAttributesResponse":
@@ -3014,8 +3014,8 @@ class ECSClient:
 
     def put_attributes(
         self,
-        attributes: "capo_ecs.types.attributes.Attributes",
         *,
+        attributes: "capo_ecs.types.attributes.Attributes",
         config_overrides: Optional[ECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
     ) -> "capo_ecs.types.put_attributes_response.PutAttributesResponse":
@@ -3225,8 +3225,8 @@ class ECSClient:
     def update_container_instances_state(
         self,
         container_instances: "capo_ecs.types.string_list.StringList",
-        status: "capo_ecs.types.container_instance_status.ContainerInstanceStatus",
         *,
+        status: "capo_ecs.types.container_instance_status.ContainerInstanceStatus",
         config_overrides: Optional[ECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
     ) -> "capo_ecs.types.update_container_instances_state_response.UpdateContainerInstancesStateResponse":
@@ -3484,9 +3484,9 @@ class ECSClient:
     def create_daemon(
         self,
         daemon_name: "capo_ecs.types.string.String",
+        *,
         daemon_task_definition_arn: "capo_ecs.types.string.String",
         capacity_provider_arns: "capo_ecs.types.string_list.StringList",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
         cluster_arn: Optional["capo_ecs.types.string.String"] = None,
         deployment_configuration: Optional[
@@ -3898,9 +3898,9 @@ class ECSClient:
     def update_daemon(
         self,
         daemon_arn: "capo_ecs.types.string.String",
+        *,
         daemon_task_definition_arn: "capo_ecs.types.string.String",
         capacity_provider_arns: "capo_ecs.types.string_list.StringList",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
         deployment_configuration: Optional[
             "capo_ecs.types.daemon_deployment_configuration.DaemonDeploymentConfiguration"
@@ -4361,8 +4361,8 @@ class ECSClient:
     def register_daemon_task_definition(
         self,
         family: "capo_ecs.types.string.String",
-        container_definitions: "capo_ecs.types.daemon_container_definition_list.DaemonContainerDefinitionList",
         *,
+        container_definitions: "capo_ecs.types.daemon_container_definition_list.DaemonContainerDefinitionList",
         config_overrides: Optional[ECSClientConfig] = None,
         task_role_arn: Optional["capo_ecs.types.string.String"] = None,
         execution_role_arn: Optional["capo_ecs.types.string.String"] = None,
@@ -4525,9 +4525,9 @@ class ECSClient:
     def create_gateway(
         self,
         name: "capo_ecs.types.string.String",
+        *,
         infrastructure_role_arn: "capo_ecs.types.string.String",
         configuration: "capo_ecs.types.gateway_configuration.GatewayConfiguration",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
         client_token: Optional["capo_ecs.types.string.String"] = None,
         deletion_protection: Optional[
@@ -5352,8 +5352,8 @@ class ECSClient:
         self,
         cluster: "capo_ecs.types.string.String",
         service: "capo_ecs.types.string.String",
-        primary_task_set: "capo_ecs.types.string.String",
         *,
+        primary_task_set: "capo_ecs.types.string.String",
         config_overrides: Optional[ECSClientConfig] = None,
     ) -> "capo_ecs.types.update_service_primary_task_set_response.UpdateServicePrimaryTaskSetResponse":
         """<p>Modifies which task set in a service is the primary task set. Any parameters that are updated on the primary task set in a service will transition to the service. This is used when a service uses the <code>EXTERNAL</code> deployment controller type. For more information, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html">Amazon ECS Deployment Types</a> in the <i>Amazon Elastic Container Service Developer Guide</i>.</p>
@@ -5415,8 +5415,8 @@ class ECSClient:
 
     def create_express_gateway_service(
         self,
-        infrastructure_role_arn: "capo_ecs.types.string.String",
         *,
+        infrastructure_role_arn: "capo_ecs.types.string.String",
         config_overrides: Optional[ECSClientConfig] = None,
         execution_role_arn: Optional["capo_ecs.types.string.String"] = None,
         service_name: Optional["capo_ecs.types.string.String"] = None,
@@ -6994,8 +6994,8 @@ class ECSClient:
     def register_task_definition(
         self,
         family: "capo_ecs.types.string.String",
-        container_definitions: "capo_ecs.types.container_definitions.ContainerDefinitions",
         *,
+        container_definitions: "capo_ecs.types.container_definitions.ContainerDefinitions",
         config_overrides: Optional[ECSClientConfig] = None,
         task_role_arn: Optional["capo_ecs.types.string.String"] = None,
         execution_role_arn: Optional["capo_ecs.types.string.String"] = None,
@@ -7574,9 +7574,9 @@ class ECSClient:
 
     def start_task(
         self,
-        container_instances: "capo_ecs.types.string_list.StringList",
         task_definition: "capo_ecs.types.string.String",
         *,
+        container_instances: "capo_ecs.types.string_list.StringList",
         config_overrides: Optional[ECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
         enable_ecs_managed_tags: Optional["capo_ecs.types.boolean.Boolean"] = None,
@@ -7764,9 +7764,9 @@ class ECSClient:
     def update_task_protection(
         self,
         cluster: "capo_ecs.types.string.String",
+        *,
         tasks: "capo_ecs.types.string_list.StringList",
         protection_enabled: "capo_ecs.types.boolean.Boolean",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
         expires_in_minutes: Optional[
             "capo_ecs.types.boxed_integer.BoxedInteger"
@@ -7842,9 +7842,9 @@ class ECSClient:
         self,
         cluster: "capo_ecs.types.string.String",
         service: "capo_ecs.types.string.String",
+        *,
         task_set: "capo_ecs.types.string.String",
         scale: "capo_ecs.types.scale.Scale",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
     ) -> "capo_ecs.types.update_task_set_response.UpdateTaskSetResponse":
         """<p>Modifies a task set. This is used when a service uses the <code>EXTERNAL</code> deployment controller type. For more information, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html">Amazon ECS Deployment Types</a> in the <i>Amazon Elastic Container Service Developer Guide</i>.</p>
@@ -7911,8 +7911,8 @@ class ECSClient:
         self,
         cluster: "capo_ecs.types.string.String",
         service: "capo_ecs.types.string.String",
-        task_set: "capo_ecs.types.string.String",
         *,
+        task_set: "capo_ecs.types.string.String",
         config_overrides: Optional[ECSClientConfig] = None,
         force: Optional["capo_ecs.types.boxed_boolean.BoxedBoolean"] = None,
     ) -> "capo_ecs.types.delete_task_set_response.DeleteTaskSetResponse":
@@ -7980,9 +7980,9 @@ class ECSClient:
     def create_task_set(
         self,
         service: "capo_ecs.types.string.String",
+        *,
         cluster: "capo_ecs.types.string.String",
         task_definition: "capo_ecs.types.string.String",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
         external_id: Optional["capo_ecs.types.string.String"] = None,
         network_configuration: Optional[

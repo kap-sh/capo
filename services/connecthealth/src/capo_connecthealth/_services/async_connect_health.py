@@ -233,9 +233,9 @@ class AsyncConnectHealthClient:
 
     async def activate_subscription(
         self,
+        *,
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         subscription_id: "capo_connecthealth.types.subscription_id.SubscriptionId",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> "capo_connecthealth.types.activate_subscription_output.ActivateSubscriptionOutput":
         """<p>Activates a Subscription to enable billing for a user.</p>
@@ -285,10 +285,10 @@ class AsyncConnectHealthClient:
 
     async def create_dataset(
         self,
+        *,
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         name: "capo_connecthealth.types.bounded_safe_string.BoundedSafeString",
         config: "capo_connecthealth.types.dataset_config.DatasetConfig",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_connecthealth.types.create_dataset_output.CreateDatasetOutput":
@@ -348,8 +348,8 @@ class AsyncConnectHealthClient:
 
     async def create_domain(
         self,
-        name: "capo_connecthealth.types.domain_name.DomainName",
         *,
+        name: "capo_connecthealth.types.domain_name.DomainName",
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
         kms_key_arn: Optional["capo_connecthealth.types.kms_key_arn.KmsKeyArn"] = None,
         web_app_setup_configuration: Optional[
@@ -408,8 +408,8 @@ class AsyncConnectHealthClient:
 
     async def create_subscription(
         self,
-        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> "capo_connecthealth.types.create_subscription_output.CreateSubscriptionOutput":
         """<p>Creates a new Subscription within a Domain for billing and user management.</p>
@@ -458,9 +458,9 @@ class AsyncConnectHealthClient:
 
     async def deactivate_subscription(
         self,
+        *,
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         subscription_id: "capo_connecthealth.types.subscription_id.SubscriptionId",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> "capo_connecthealth.types.deactivate_subscription_output.DeactivateSubscriptionOutput":
         """<p>Deactivates a Subscription to stop billing for a user.</p>
@@ -510,9 +510,9 @@ class AsyncConnectHealthClient:
 
     async def delete_dataset(
         self,
+        *,
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         dataset_id: "capo_connecthealth.types.dataset_id.DatasetId",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> "capo_connecthealth.types.delete_dataset_output.DeleteDatasetOutput":
         """<p>Starts deleting a Dataset and the resources that Amazon Connect Health built for it. You can delete a dataset whose status is ACTIVE, CREATE_FAILED, or DELETE_FAILED. The dataset moves to DELETING, and then to DELETED. If the delete fails, the dataset moves to DELETE_FAILED, and you can call DeleteDataset again.</p> <p>Medical coding jobs that already use the dataset finish. Amazon Connect Health rejects new requests that specify the dataset.</p> <p>Datasets are in preview release and are subject to change.</p>
@@ -564,8 +564,8 @@ class AsyncConnectHealthClient:
 
     async def delete_domain(
         self,
-        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> "capo_connecthealth.types.delete_domain_output.DeleteDomainOutput":
         """<p>Deletes a Domain and all associated resources.</p>
@@ -610,9 +610,9 @@ class AsyncConnectHealthClient:
 
     async def get_dataset(
         self,
+        *,
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         dataset_id: "capo_connecthealth.types.dataset_id.DatasetId",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> "capo_connecthealth.types.get_dataset_output.GetDatasetOutput":
         """<p>Retrieves information about a Dataset, including its status and, after it is built, its results. A dataset whose status is DELETED returns ResourceNotFoundException.</p> <p>Datasets are in preview release and are subject to change.</p>
@@ -663,8 +663,8 @@ class AsyncConnectHealthClient:
 
     async def get_domain(
         self,
-        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> "capo_connecthealth.types.get_domain_output.GetDomainOutput":
         """<p>Retrieves information about a Domain.</p>
@@ -709,9 +709,9 @@ class AsyncConnectHealthClient:
 
     async def get_medical_coding_job(
         self,
+        *,
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         job_id: "capo_connecthealth.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> "capo_connecthealth.types.get_medical_coding_job_response.GetMedicalCodingJobResponse":
         """<p>Retrieves information about a medical coding job, including its status and, when it succeeds, the location of its results.</p> <p>Medical coding jobs are in preview release and are subject to change.</p>
@@ -772,10 +772,10 @@ class AsyncConnectHealthClient:
 
     async def get_medical_scribe_listening_session(
         self,
+        *,
         session_id: "capo_connecthealth.types.scribe_session_id.ScribeSessionId",
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         subscription_id: "capo_connecthealth.types.subscription_id.SubscriptionId",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> "capo_connecthealth.types.get_medical_scribe_listening_session_output.GetMedicalScribeListeningSessionOutput":
         """<p>Retrieves details about an existing Medical Scribe listening session</p>
@@ -828,9 +828,9 @@ class AsyncConnectHealthClient:
 
     async def get_patient_insights_job(
         self,
+        *,
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         job_id: "capo_connecthealth.types.job_id.JobId",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> "capo_connecthealth.types.get_patient_insights_job_response.GetPatientInsightsJobResponse":
         """<p>Get details of a started patient insights job.</p>
@@ -891,9 +891,9 @@ class AsyncConnectHealthClient:
 
     async def get_subscription(
         self,
+        *,
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         subscription_id: "capo_connecthealth.types.subscription_id.SubscriptionId",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> "capo_connecthealth.types.get_subscription_output.GetSubscriptionOutput":
         """<p>Retrieves information about a Subscription.</p>
@@ -943,8 +943,8 @@ class AsyncConnectHealthClient:
 
     async def list_datasets(
         self,
-        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
         type: Optional["capo_connecthealth.types.dataset_type.DatasetType"] = None,
         next_token: Optional[str] = None,
@@ -1005,8 +1005,8 @@ class AsyncConnectHealthClient:
 
     async def iter_list_datasets(
         self,
-        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
         type: Optional["capo_connecthealth.types.dataset_type.DatasetType"] = None,
         next_token: Optional[str] = None,
@@ -1015,8 +1015,8 @@ class AsyncConnectHealthClient:
         _token = next_token
         while True:
             _response = await self.list_datasets(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 type=type,
                 next_token=_token,
                 max_results=max_results,
@@ -1108,8 +1108,8 @@ class AsyncConnectHealthClient:
 
     async def list_subscriptions(
         self,
-        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1165,8 +1165,8 @@ class AsyncConnectHealthClient:
 
     async def iter_list_subscriptions(
         self,
-        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connecthealth.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1174,8 +1174,8 @@ class AsyncConnectHealthClient:
         _token = next_token
         while True:
             _response = await self.list_subscriptions(
-                domain_id=domain_id,
                 config_overrides=config_overrides,
+                domain_id=domain_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1189,8 +1189,8 @@ class AsyncConnectHealthClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> "capo_connecthealth.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists the tags associated with the specified resource</p>
@@ -1234,10 +1234,10 @@ class AsyncConnectHealthClient:
 
     async def start_medical_coding_job(
         self,
+        *,
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         text: "capo_connecthealth.types.sensitive_non_empty_string.SensitiveNonEmptyString",
         output_data_config: "capo_connecthealth.types.medical_coding_output_data_config.MedicalCodingOutputDataConfig",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
         patient_context: Optional[
             "capo_connecthealth.types.medical_codes_patient_context.MedicalCodesPatientContext"
@@ -1325,13 +1325,13 @@ class AsyncConnectHealthClient:
     @asynccontextmanager
     async def start_medical_scribe_listening_session(
         self,
+        *,
         session_id: "capo_connecthealth.types.scribe_session_id.ScribeSessionId",
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         subscription_id: "capo_connecthealth.types.subscription_id.SubscriptionId",
         language_code: "capo_connecthealth.types.medical_scribe_language_code.MedicalScribeLanguageCode",
         media_sample_rate_hertz: "capo_connecthealth.types.medical_scribe_media_sample_rate_hertz.MedicalScribeMediaSampleRateHertz",
         media_encoding: "capo_connecthealth.types.medical_scribe_media_encoding.MedicalScribeMediaEncoding",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
         input_stream: Optional[
             "AsyncIterator[capo_connecthealth.types.medical_scribe_input_stream._MedicalScribeInputStream] | capo_connecthealth.types.medical_scribe_input_stream._MedicalScribeInputStream"
@@ -1423,6 +1423,7 @@ class AsyncConnectHealthClient:
 
     async def start_patient_insights_job(
         self,
+        *,
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         patient_context: "capo_connecthealth.types.patient_insights_patient_context.PatientInsightsPatientContext",
         insights_context: "capo_connecthealth.types.insights_context.InsightsContext",
@@ -1430,7 +1431,6 @@ class AsyncConnectHealthClient:
         user_context: "capo_connecthealth.types.user_context.UserContext",
         input_data_config: "capo_connecthealth.types.input_data_config.InputDataConfig",
         output_data_config: "capo_connecthealth.types.output_data_config.OutputDataConfig",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
         client_token: Optional[
             "capo_connecthealth.types.non_empty_string.NonEmptyString"
@@ -1509,11 +1509,11 @@ class AsyncConnectHealthClient:
 
     async def submit_feedback(
         self,
+        *,
         domain_id: "capo_connecthealth.types.domain_id.DomainId",
         artifact_source_id: "capo_connecthealth.types.artifact_source_id.ArtifactSourceId",
         artifact_type: "capo_connecthealth.types.feedback_artifact_type.FeedbackArtifactType",
         signed_artifact_s3_uri: "capo_connecthealth.types.s3_uri.S3Uri",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
         subscription_id: Optional[
             "capo_connecthealth.types.subscription_id.SubscriptionId"
@@ -1603,9 +1603,9 @@ class AsyncConnectHealthClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_connecthealth.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> None:
         """<p>Associates the specified tags with the specified resource</p>
@@ -1649,9 +1649,9 @@ class AsyncConnectHealthClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_connecthealth.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tags from the specified resource</p>

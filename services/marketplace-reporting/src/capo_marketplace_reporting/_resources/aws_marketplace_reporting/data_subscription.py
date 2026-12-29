@@ -48,11 +48,11 @@ class DataSubscription:
 
     def create(
         self,
+        *,
         dataset_identifier: "capo_marketplace_reporting.types.seller_dataset_identifier.SellerDatasetIdentifier",
         delivery_method: "capo_marketplace_reporting.types.delivery_method.DeliveryMethod",
         s3_arn: "capo_marketplace_reporting.types.s3_bucket_arn.S3BucketArn",
         kms_key_arn: "capo_marketplace_reporting.types.kms_key_arn.KmsKeyArn",
-        *,
         config_overrides: Optional[MarketplaceReportingClientConfig] = None,
         client_token: Optional[
             "capo_marketplace_reporting.types.client_token.ClientToken"
@@ -131,8 +131,8 @@ class DataSubscription:
 
     def read(
         self,
-        data_subscription_identifier: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         *,
+        data_subscription_identifier: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         config_overrides: Optional[MarketplaceReportingClientConfig] = None,
     ) -> "capo_marketplace_reporting.types.get_data_subscription_output.GetDataSubscriptionOutput":
         """Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
@@ -187,8 +187,8 @@ class DataSubscription:
 
     def delete(
         self,
-        data_subscription_identifier: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         *,
+        data_subscription_identifier: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         config_overrides: Optional[MarketplaceReportingClientConfig] = None,
     ) -> "capo_marketplace_reporting.types.delete_data_subscription_output.DeleteDataSubscriptionOutput":
         """Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.
@@ -309,11 +309,11 @@ class AsyncDataSubscription:
 
     async def create(
         self,
+        *,
         dataset_identifier: "capo_marketplace_reporting.types.seller_dataset_identifier.SellerDatasetIdentifier",
         delivery_method: "capo_marketplace_reporting.types.delivery_method.DeliveryMethod",
         s3_arn: "capo_marketplace_reporting.types.s3_bucket_arn.S3BucketArn",
         kms_key_arn: "capo_marketplace_reporting.types.kms_key_arn.KmsKeyArn",
-        *,
         config_overrides: Optional[AsyncMarketplaceReportingClientConfig] = None,
         client_token: Optional[
             "capo_marketplace_reporting.types.client_token.ClientToken"
@@ -393,8 +393,8 @@ class AsyncDataSubscription:
 
     async def read(
         self,
-        data_subscription_identifier: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         *,
+        data_subscription_identifier: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         config_overrides: Optional[AsyncMarketplaceReportingClientConfig] = None,
     ) -> "capo_marketplace_reporting.types.get_data_subscription_output.GetDataSubscriptionOutput":
         """Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
@@ -450,8 +450,8 @@ class AsyncDataSubscription:
 
     async def delete(
         self,
-        data_subscription_identifier: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         *,
+        data_subscription_identifier: "capo_marketplace_reporting.types.data_subscription_identifier.DataSubscriptionIdentifier",
         config_overrides: Optional[AsyncMarketplaceReportingClientConfig] = None,
     ) -> "capo_marketplace_reporting.types.delete_data_subscription_output.DeleteDataSubscriptionOutput":
         """Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.

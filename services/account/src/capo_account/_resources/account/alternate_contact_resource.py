@@ -38,12 +38,12 @@ class AlternateContactResource:
 
     def put(
         self,
+        *,
         name: "capo_account.types.name.Name",
         title: "capo_account.types.title.Title",
         email_address: "capo_account.types.email_address.EmailAddress",
         phone_number: "capo_account.types.phone_number.PhoneNumber",
         alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
-        *,
         config_overrides: Optional[AccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -110,8 +110,8 @@ class AlternateContactResource:
 
     def read(
         self,
-        alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
         *,
+        alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
         config_overrides: Optional[AccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> (
@@ -175,8 +175,8 @@ class AlternateContactResource:
 
     def delete(
         self,
-        alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
         *,
+        alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
         config_overrides: Optional[AccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -231,12 +231,12 @@ class AsyncAlternateContactResource:
 
     async def put(
         self,
+        *,
         name: "capo_account.types.name.Name",
         title: "capo_account.types.title.Title",
         email_address: "capo_account.types.email_address.EmailAddress",
         phone_number: "capo_account.types.phone_number.PhoneNumber",
         alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
-        *,
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -304,8 +304,8 @@ class AsyncAlternateContactResource:
 
     async def read(
         self,
-        alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
         *,
+        alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> (
@@ -370,8 +370,8 @@ class AsyncAlternateContactResource:
 
     async def delete(
         self,
-        alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
         *,
+        alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:

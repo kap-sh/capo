@@ -241,8 +241,8 @@ class ManagedBlockchainClient:
 
     def create_accessor(
         self,
-        accessor_type: "capo_managedblockchain.types.accessor_type.AccessorType",
         *,
+        accessor_type: "capo_managedblockchain.types.accessor_type.AccessorType",
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         client_request_token: Optional[
             "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString"
@@ -309,10 +309,10 @@ class ManagedBlockchainClient:
 
     def create_member(
         self,
+        *,
         invitation_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         member_configuration: "capo_managedblockchain.types.member_configuration.MemberConfiguration",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         client_request_token: Optional[
             "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString"
@@ -385,12 +385,12 @@ class ManagedBlockchainClient:
 
     def create_network(
         self,
+        *,
         name: "capo_managedblockchain.types.name_string.NameString",
         framework: "capo_managedblockchain.types.framework.Framework",
         framework_version: "capo_managedblockchain.types.framework_version_string.FrameworkVersionString",
         voting_policy: "capo_managedblockchain.types.voting_policy.VotingPolicy",
         member_configuration: "capo_managedblockchain.types.member_configuration.MemberConfiguration",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         client_request_token: Optional[
             "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString"
@@ -481,9 +481,9 @@ class ManagedBlockchainClient:
 
     def create_node(
         self,
+        *,
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         node_configuration: "capo_managedblockchain.types.node_configuration.NodeConfiguration",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         client_request_token: Optional[
             "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString"
@@ -554,10 +554,10 @@ class ManagedBlockchainClient:
 
     def create_proposal(
         self,
+        *,
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         member_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         actions: "capo_managedblockchain.types.proposal_actions.ProposalActions",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         client_request_token: Optional[
             "capo_managedblockchain.types.client_request_token_string.ClientRequestTokenString"
@@ -628,8 +628,8 @@ class ManagedBlockchainClient:
 
     def delete_accessor(
         self,
-        accessor_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         *,
+        accessor_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
     ) -> "capo_managedblockchain.types.delete_accessor_output.DeleteAccessorOutput":
         """<p>Deletes an accessor that your Amazon Web Services account owns. An accessor object is a container that has the information required for token based access to your Ethereum nodes including, the <code>BILLING_TOKEN</code>. After an accessor is deleted, the status of the accessor changes from <code>AVAILABLE</code> to <code>PENDING_DELETION</code>. An accessor in the <code>PENDING_DELETION</code> state can’t be used for new WebSocket requests or HTTP requests. However, WebSocket connections that were initiated while the accessor was in the <code>AVAILABLE</code> state remain open until they expire (up to 2 hours).</p>
@@ -677,9 +677,9 @@ class ManagedBlockchainClient:
 
     def delete_member(
         self,
+        *,
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         member_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
     ) -> "capo_managedblockchain.types.delete_member_output.DeleteMemberOutput":
         """<p>Deletes a member. Deleting a member removes the member and all associated resources from the network. <code>DeleteMember</code> can only be called for a specified <code>MemberId</code> if the principal performing the action is associated with the Amazon Web Services account that owns the member. In all other cases, the <code>DeleteMember</code> action is carried out as the result of an approved proposal to remove a member. If <code>MemberId</code> is the last member in a network specified by the last Amazon Web Services account, the network is deleted also.</p> <p>Applies only to Hyperledger Fabric.</p>
@@ -730,9 +730,9 @@ class ManagedBlockchainClient:
 
     def delete_node(
         self,
+        *,
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         node_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         member_id: Optional[
             "capo_managedblockchain.types.resource_id_string.ResourceIdString"
@@ -789,8 +789,8 @@ class ManagedBlockchainClient:
 
     def get_accessor(
         self,
-        accessor_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         *,
+        accessor_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
     ) -> "capo_managedblockchain.types.get_accessor_output.GetAccessorOutput":
         """<p>Returns detailed information about an accessor. An accessor object is a container that has the information required for token based access to your Ethereum nodes.</p>
@@ -838,9 +838,9 @@ class ManagedBlockchainClient:
 
     def get_member(
         self,
+        *,
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         member_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
     ) -> "capo_managedblockchain.types.get_member_output.GetMemberOutput":
         """<p>Returns detailed information about a member.</p> <p>Applies only to Hyperledger Fabric.</p>
@@ -890,8 +890,8 @@ class ManagedBlockchainClient:
 
     def get_network(
         self,
-        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         *,
+        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
     ) -> "capo_managedblockchain.types.get_network_output.GetNetworkOutput":
         """<p>Returns detailed information about a network.</p> <p>Applies to Hyperledger Fabric and Ethereum.</p>
@@ -939,9 +939,9 @@ class ManagedBlockchainClient:
 
     def get_node(
         self,
+        *,
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         node_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         member_id: Optional[
             "capo_managedblockchain.types.resource_id_string.ResourceIdString"
@@ -997,9 +997,9 @@ class ManagedBlockchainClient:
 
     def get_proposal(
         self,
+        *,
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         proposal_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
     ) -> "capo_managedblockchain.types.get_proposal_output.GetProposalOutput":
         """<p>Returns detailed information about a proposal.</p> <p>Applies only to Hyperledger Fabric.</p>
@@ -1223,8 +1223,8 @@ class ManagedBlockchainClient:
 
     def list_members(
         self,
-        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         *,
+        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         name: Optional["capo_managedblockchain.types.string.String"] = None,
         status: Optional[
@@ -1297,8 +1297,8 @@ class ManagedBlockchainClient:
 
     def iter_list_members(
         self,
-        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         *,
+        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         name: Optional["capo_managedblockchain.types.string.String"] = None,
         status: Optional[
@@ -1315,8 +1315,8 @@ class ManagedBlockchainClient:
         _token = next_token
         while True:
             _response = self.list_members(
-                network_id=network_id,
                 config_overrides=config_overrides,
+                network_id=network_id,
                 name=name,
                 status=status,
                 is_owned=is_owned,
@@ -1435,8 +1435,8 @@ class ManagedBlockchainClient:
 
     def list_nodes(
         self,
-        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         *,
+        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         member_id: Optional[
             "capo_managedblockchain.types.resource_id_string.ResourceIdString"
@@ -1505,8 +1505,8 @@ class ManagedBlockchainClient:
 
     def iter_list_nodes(
         self,
-        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         *,
+        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         member_id: Optional[
             "capo_managedblockchain.types.resource_id_string.ResourceIdString"
@@ -1522,8 +1522,8 @@ class ManagedBlockchainClient:
         _token = next_token
         while True:
             _response = self.list_nodes(
-                network_id=network_id,
                 config_overrides=config_overrides,
+                network_id=network_id,
                 member_id=member_id,
                 status=status,
                 max_results=max_results,
@@ -1537,8 +1537,8 @@ class ManagedBlockchainClient:
 
     def list_proposals(
         self,
-        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         *,
+        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         max_results: Optional[
             "capo_managedblockchain.types.proposal_list_max_results.ProposalListMaxResults"
@@ -1598,8 +1598,8 @@ class ManagedBlockchainClient:
 
     def iter_list_proposals(
         self,
-        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         *,
+        network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         max_results: Optional[
             "capo_managedblockchain.types.proposal_list_max_results.ProposalListMaxResults"
@@ -1611,8 +1611,8 @@ class ManagedBlockchainClient:
         _token = next_token
         while True:
             _response = self.list_proposals(
-                network_id=network_id,
                 config_overrides=config_overrides,
+                network_id=network_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1624,9 +1624,9 @@ class ManagedBlockchainClient:
 
     def list_proposal_votes(
         self,
+        *,
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         proposal_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         max_results: Optional[
             "capo_managedblockchain.types.proposal_list_max_results.ProposalListMaxResults"
@@ -1687,9 +1687,9 @@ class ManagedBlockchainClient:
 
     def iter_list_proposal_votes(
         self,
+        *,
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         proposal_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         max_results: Optional[
             "capo_managedblockchain.types.proposal_list_max_results.ProposalListMaxResults"
@@ -1701,9 +1701,9 @@ class ManagedBlockchainClient:
         _token = next_token
         while True:
             _response = self.list_proposal_votes(
+                config_overrides=config_overrides,
                 network_id=network_id,
                 proposal_id=proposal_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1715,8 +1715,8 @@ class ManagedBlockchainClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_managedblockchain.types.arn_string.ArnString",
         *,
+        resource_arn: "capo_managedblockchain.types.arn_string.ArnString",
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
     ) -> "capo_managedblockchain.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags for the specified resource. Each tag consists of a key and optional value.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
@@ -1763,8 +1763,8 @@ class ManagedBlockchainClient:
 
     def reject_invitation(
         self,
-        invitation_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         *,
+        invitation_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
     ) -> "capo_managedblockchain.types.reject_invitation_output.RejectInvitationOutput":
         """<p>Rejects an invitation to join a network. This action can be called by a principal in an Amazon Web Services account that has received an invitation to create a member and join a network.</p> <p>Applies only to Hyperledger Fabric.</p>
@@ -1813,9 +1813,9 @@ class ManagedBlockchainClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_managedblockchain.types.arn_string.ArnString",
         tags: "capo_managedblockchain.types.input_tag_map.InputTagMap",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
     ) -> "capo_managedblockchain.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or overwrites the specified tags for the specified Amazon Managed Blockchain resource. Each tag consists of a key and optional value.</p> <p>When you specify a tag key that already exists, the tag value is overwritten with the new value. Use <code>UntagResource</code> to remove tag keys.</p> <p>A resource can have up to 50 tags. If you try to create more than 50 tags for a resource, your request fails and returns an error.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
@@ -1865,9 +1865,9 @@ class ManagedBlockchainClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_managedblockchain.types.arn_string.ArnString",
         tag_keys: "capo_managedblockchain.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
     ) -> "capo_managedblockchain.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags from the Amazon Managed Blockchain resource.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/managed-blockchain/latest/ethereum-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Ethereum Developer Guide</i>, or <a href="https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/tagging-resources.html">Tagging Resources</a> in the <i>Amazon Managed Blockchain Hyperledger Fabric Developer Guide</i>.</p>
@@ -1916,9 +1916,9 @@ class ManagedBlockchainClient:
 
     def update_member(
         self,
+        *,
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         member_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         log_publishing_configuration: Optional[
             "capo_managedblockchain.types.member_log_publishing_configuration.MemberLogPublishingConfiguration"
@@ -1974,9 +1974,9 @@ class ManagedBlockchainClient:
 
     def update_node(
         self,
+        *,
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         node_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
         member_id: Optional[
             "capo_managedblockchain.types.resource_id_string.ResourceIdString"
@@ -2038,11 +2038,11 @@ class ManagedBlockchainClient:
 
     def vote_on_proposal(
         self,
+        *,
         network_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         proposal_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         voter_member_id: "capo_managedblockchain.types.resource_id_string.ResourceIdString",
         vote: "capo_managedblockchain.types.vote_value.VoteValue",
-        *,
         config_overrides: Optional[ManagedBlockchainClientConfig] = None,
     ) -> "capo_managedblockchain.types.vote_on_proposal_output.VoteOnProposalOutput":
         """<p>Casts a vote for a specified <code>ProposalId</code> on behalf of a member. The member to vote as, specified by <code>VoterMemberId</code>, must be in the same Amazon Web Services account as the principal that calls the action.</p> <p>Applies only to Hyperledger Fabric.</p>

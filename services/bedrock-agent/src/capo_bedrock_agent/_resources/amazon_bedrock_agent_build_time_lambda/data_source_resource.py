@@ -55,8 +55,8 @@ class DataSourceResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         name: "capo_bedrock_agent.types.name.Name",
-        data_source_configuration: "capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration",
         *,
+        data_source_configuration: "capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -346,9 +346,9 @@ class DataSourceResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
+        *,
         name: "capo_bedrock_agent.types.name.Name",
         data_source_configuration: "capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration",
-        *,
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -463,8 +463,8 @@ class AsyncDataSourceResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         name: "capo_bedrock_agent.types.name.Name",
-        data_source_configuration: "capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration",
         *,
+        data_source_configuration: "capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -758,9 +758,9 @@ class AsyncDataSourceResource:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
+        *,
         name: "capo_bedrock_agent.types.name.Name",
         data_source_configuration: "capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"

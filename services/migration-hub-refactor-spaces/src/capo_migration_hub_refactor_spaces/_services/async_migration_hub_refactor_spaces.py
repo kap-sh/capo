@@ -237,11 +237,11 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def create_application(
         self,
+        *,
         name: "capo_migration_hub_refactor_spaces.types.application_name.ApplicationName",
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         vpc_id: "capo_migration_hub_refactor_spaces.types.vpc_id.VpcId",
         proxy_type: "capo_migration_hub_refactor_spaces.types.proxy_type.ProxyType",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
         api_gateway_proxy: Optional[
             "capo_migration_hub_refactor_spaces.types.api_gateway_proxy_input.ApiGatewayProxyInput"
@@ -340,9 +340,9 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def create_environment(
         self,
+        *,
         name: "capo_migration_hub_refactor_spaces.types.environment_name.EnvironmentName",
         network_fabric_type: "capo_migration_hub_refactor_spaces.types.network_fabric_type.NetworkFabricType",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
         description: Optional[
             "capo_migration_hub_refactor_spaces.types.description.Description"
@@ -437,11 +437,11 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def create_route(
         self,
+        *,
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
         service_identifier: "capo_migration_hub_refactor_spaces.types.service_id.ServiceId",
         route_type: "capo_migration_hub_refactor_spaces.types.route_type.RouteType",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
         default_route: Optional[
             "capo_migration_hub_refactor_spaces.types.default_route_input.DefaultRouteInput"
@@ -544,11 +544,11 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def create_service(
         self,
+        *,
         name: "capo_migration_hub_refactor_spaces.types.service_name.ServiceName",
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
         endpoint_type: "capo_migration_hub_refactor_spaces.types.service_endpoint_type.ServiceEndpointType",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
         description: Optional[
             "capo_migration_hub_refactor_spaces.types.description.Description"
@@ -665,9 +665,9 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def delete_application(
         self,
+        *,
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes an Amazon Web Services Migration Hub Refactor Spaces application. Before you can delete an application, you must first delete any services or routes within the application.</p>
@@ -719,8 +719,8 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def delete_environment(
         self,
-        environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         *,
+        environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.delete_environment_response.DeleteEnvironmentResponse":
         """<p>Deletes an Amazon Web Services Migration Hub Refactor Spaces environment. Before you can delete an environment, you must first delete any applications and services within the environment.</p>
@@ -770,8 +770,8 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def delete_resource_policy(
         self,
-        identifier: "capo_migration_hub_refactor_spaces.types.resource_policy_identifier.ResourcePolicyIdentifier",
         *,
+        identifier: "capo_migration_hub_refactor_spaces.types.resource_policy_identifier.ResourcePolicyIdentifier",
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.delete_resource_policy_response.DeleteResourcePolicyResponse":
         """<p>Deletes the resource policy set for the environment. </p>
@@ -820,10 +820,10 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def delete_route(
         self,
+        *,
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
         route_identifier: "capo_migration_hub_refactor_spaces.types.route_id.RouteId",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.delete_route_response.DeleteRouteResponse":
         """<p>Deletes an Amazon Web Services Migration Hub Refactor Spaces route.</p>
@@ -877,10 +877,10 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def delete_service(
         self,
+        *,
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
         service_identifier: "capo_migration_hub_refactor_spaces.types.service_id.ServiceId",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.delete_service_response.DeleteServiceResponse":
         """<p>Deletes an Amazon Web Services Migration Hub Refactor Spaces service. </p>
@@ -934,9 +934,9 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def get_application(
         self,
+        *,
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.get_application_response.GetApplicationResponse":
         """<p>Gets an Amazon Web Services Migration Hub Refactor Spaces application.</p>
@@ -997,8 +997,8 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def get_environment(
         self,
-        environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         *,
+        environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.get_environment_response.GetEnvironmentResponse":
         """<p>Gets an Amazon Web Services Migration Hub Refactor Spaces environment.</p>
@@ -1057,8 +1057,8 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def get_resource_policy(
         self,
-        identifier: "capo_migration_hub_refactor_spaces.types.resource_policy_identifier.ResourcePolicyIdentifier",
         *,
+        identifier: "capo_migration_hub_refactor_spaces.types.resource_policy_identifier.ResourcePolicyIdentifier",
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Gets the resource-based permission policy that is set for the given environment. </p>
@@ -1107,10 +1107,10 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def get_route(
         self,
+        *,
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
         route_identifier: "capo_migration_hub_refactor_spaces.types.route_id.RouteId",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.get_route_response.GetRouteResponse":
         """<p>Gets an Amazon Web Services Migration Hub Refactor Spaces route.</p>
@@ -1172,10 +1172,10 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def get_service(
         self,
+        *,
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
         service_identifier: "capo_migration_hub_refactor_spaces.types.service_id.ServiceId",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.get_service_response.GetServiceResponse":
         """<p>Gets an Amazon Web Services Migration Hub Refactor Spaces service. </p>
@@ -1238,8 +1238,8 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def list_applications(
         self,
-        environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         *,
+        environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
         next_token: Optional[
             "capo_migration_hub_refactor_spaces.types.next_token.NextToken"
@@ -1312,8 +1312,8 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def iter_list_applications(
         self,
-        environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         *,
+        environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
         next_token: Optional[
             "capo_migration_hub_refactor_spaces.types.next_token.NextToken"
@@ -1325,8 +1325,8 @@ class AsyncMigrationHubRefactorSpacesClient:
         _token = next_token
         while True:
             _response = await self.list_applications(
-                environment_identifier=environment_identifier,
                 config_overrides=config_overrides,
+                environment_identifier=environment_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1434,8 +1434,8 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def list_environment_vpcs(
         self,
-        environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         *,
+        environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
         next_token: Optional[
             "capo_migration_hub_refactor_spaces.types.next_token.NextToken"
@@ -1496,8 +1496,8 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def iter_list_environment_vpcs(
         self,
-        environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         *,
+        environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
         next_token: Optional[
             "capo_migration_hub_refactor_spaces.types.next_token.NextToken"
@@ -1509,8 +1509,8 @@ class AsyncMigrationHubRefactorSpacesClient:
         _token = next_token
         while True:
             _response = await self.list_environment_vpcs(
-                environment_identifier=environment_identifier,
                 config_overrides=config_overrides,
+                environment_identifier=environment_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1524,9 +1524,9 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def list_routes(
         self,
+        *,
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
         next_token: Optional[
             "capo_migration_hub_refactor_spaces.types.next_token.NextToken"
@@ -1601,9 +1601,9 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def iter_list_routes(
         self,
+        *,
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
         next_token: Optional[
             "capo_migration_hub_refactor_spaces.types.next_token.NextToken"
@@ -1615,9 +1615,9 @@ class AsyncMigrationHubRefactorSpacesClient:
         _token = next_token
         while True:
             _response = await self.list_routes(
+                config_overrides=config_overrides,
                 environment_identifier=environment_identifier,
                 application_identifier=application_identifier,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1631,9 +1631,9 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def list_services(
         self,
+        *,
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
         next_token: Optional[
             "capo_migration_hub_refactor_spaces.types.next_token.NextToken"
@@ -1708,9 +1708,9 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def iter_list_services(
         self,
+        *,
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
         next_token: Optional[
             "capo_migration_hub_refactor_spaces.types.next_token.NextToken"
@@ -1722,9 +1722,9 @@ class AsyncMigrationHubRefactorSpacesClient:
         _token = next_token
         while True:
             _response = await self.list_services(
+                config_overrides=config_overrides,
                 environment_identifier=environment_identifier,
                 application_identifier=application_identifier,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1738,8 +1738,8 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_migration_hub_refactor_spaces.types.string.String",
         *,
+        resource_arn: "capo_migration_hub_refactor_spaces.types.string.String",
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags of a resource. The caller account must be the same as the resource’s <code>OwnerAccountId</code>. Listing tags in other accounts is not supported. </p>
@@ -1796,9 +1796,9 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_migration_hub_refactor_spaces.types.resource_arn.ResourceArn",
         policy: "capo_migration_hub_refactor_spaces.types.policy_string.PolicyString",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.put_resource_policy_response.PutResourcePolicyResponse":
         """<p>Attaches a resource-based permission policy to the Amazon Web Services Migration Hub Refactor Spaces environment. The policy must contain the same actions and condition statements as the <code>arn:aws:ram::aws:permission/AWSRAMDefaultPermissionRefactorSpacesEnvironment</code> permission in Resource Access Manager. The policy must not contain new lines or blank lines. </p>
@@ -1850,9 +1850,9 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_migration_hub_refactor_spaces.types.string.String",
         tags: "capo_migration_hub_refactor_spaces.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.tag_resource_response.TagResourceResponse":
         """<p>Removes the tags of a given resource. Tags are metadata which can be used to manage a resource. To tag a resource, the caller account must be the same as the resource’s <code>OwnerAccountId</code>. Tagging resources in other accounts is not supported.</p> <note> <p>Amazon Web Services Migration Hub Refactor Spaces does not propagate tags to orchestrated resources, such as an environment’s transit gateway.</p> </note>
@@ -1911,9 +1911,9 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_migration_hub_refactor_spaces.types.string.String",
         tag_keys: "capo_migration_hub_refactor_spaces.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.untag_resource_response.UntagResourceResponse":
         """<p>Adds to or modifies the tags of the given resource. Tags are metadata which can be used to manage a resource. To untag a resource, the caller account must be the same as the resource’s <code>OwnerAccountId</code>. Untagging resources across accounts is not supported. </p>
@@ -1972,11 +1972,11 @@ class AsyncMigrationHubRefactorSpacesClient:
 
     async def update_route(
         self,
+        *,
         environment_identifier: "capo_migration_hub_refactor_spaces.types.environment_id.EnvironmentId",
         application_identifier: "capo_migration_hub_refactor_spaces.types.application_id.ApplicationId",
         route_identifier: "capo_migration_hub_refactor_spaces.types.route_id.RouteId",
         activation_state: "capo_migration_hub_refactor_spaces.types.route_activation_state.RouteActivationState",
-        *,
         config_overrides: Optional[AsyncMigrationHubRefactorSpacesClientConfig] = None,
     ) -> "capo_migration_hub_refactor_spaces.types.update_route_response.UpdateRouteResponse":
         """<p> Updates an Amazon Web Services Migration Hub Refactor Spaces route. </p>

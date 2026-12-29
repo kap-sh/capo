@@ -226,8 +226,8 @@ class AsyncLambdaWebClient:
 
     async def delete_resource_policy(
         self,
-        resource_arn: "capo_lambda_web.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_lambda_web.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
         revision_id: Optional[
             "capo_lambda_web.types.policy_revision_id.PolicyRevisionId"
@@ -281,8 +281,8 @@ class AsyncLambdaWebClient:
 
     async def get_resource_policy(
         self,
-        resource_arn: "capo_lambda_web.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_lambda_web.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
     ) -> "capo_lambda_web.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Retrieves the resource-based policy attached to a web function.</p>
@@ -371,8 +371,8 @@ class AsyncLambdaWebClient:
 
     async def list_tags(
         self,
-        resource: "capo_lambda_web.types.resource_arn.ResourceArn",
         *,
+        resource: "capo_lambda_web.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
     ) -> "capo_lambda_web.types.list_tags_response.ListTagsResponse":
         """<p>Returns a list of tags applied to a web function.</p>
@@ -421,9 +421,9 @@ class AsyncLambdaWebClient:
 
     async def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_lambda_web.types.resource_arn.ResourceArn",
         policy: "capo_lambda_web.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
         revision_id: Optional[
             "capo_lambda_web.types.policy_revision_id.PolicyRevisionId"
@@ -482,9 +482,9 @@ class AsyncLambdaWebClient:
 
     async def tag_resource(
         self,
+        *,
         resource: "capo_lambda_web.types.resource_arn.ResourceArn",
         tags: "capo_lambda_web.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
     ) -> None:
         """<p>Adds tags to a web function. If a tag key already exists, the existing value is overwritten with the new value.</p>
@@ -535,9 +535,9 @@ class AsyncLambdaWebClient:
 
     async def untag_resource(
         self,
+        *,
         resource: "capo_lambda_web.types.resource_arn.ResourceArn",
         tag_keys: "capo_lambda_web.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
     ) -> None:
         """<p>Removes tags from a web function.</p>
@@ -587,8 +587,8 @@ class AsyncLambdaWebClient:
 
     async def create_web_function(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
         revision_config: Optional[
             "capo_lambda_web.types.revision_config.RevisionConfig"
@@ -665,8 +665,8 @@ class AsyncLambdaWebClient:
 
     async def get_web_function(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
     ) -> "capo_lambda_web.types.get_web_function_response.GetWebFunctionResponse":
         """<p>Retrieves details about a web function, including its current state and configuration.</p>
@@ -715,8 +715,8 @@ class AsyncLambdaWebClient:
 
     async def wait_until_web_function_active(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 300,
@@ -725,10 +725,10 @@ class AsyncLambdaWebClient:
         """Waits for the web function's state to be Active. This should be used after new function creation.
 
         Args:
-            function_name (str): <p>The web function to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            function_name (str): <p>The web function to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -737,7 +737,7 @@ class AsyncLambdaWebClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_web_function(  # noqa: F841
-                    function_name=function_name, config_overrides=config_overrides
+                    config_overrides=config_overrides, function_name=function_name
                 )
             except ServiceError as e:
                 op_error = e
@@ -778,8 +778,8 @@ class AsyncLambdaWebClient:
 
     async def wait_until_web_function_deleted(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 300,
@@ -788,10 +788,10 @@ class AsyncLambdaWebClient:
         """Waits for the web function to be deleted. This should be used after function deletion.
 
         Args:
-            function_name (str): <p>The web function to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            function_name (str): <p>The web function to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -800,7 +800,7 @@ class AsyncLambdaWebClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_web_function(  # noqa: F841
-                    function_name=function_name, config_overrides=config_overrides
+                    config_overrides=config_overrides, function_name=function_name
                 )
             except ServiceError as e:
                 op_error = e
@@ -825,8 +825,8 @@ class AsyncLambdaWebClient:
 
     async def delete_web_function(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
     ) -> None:
         """<p>Deletes a web function and all of its associated revisions and endpoints.</p> <p>To use this operation, you must have the <code>DeleteWebFunction</code> permission on the web function. You don't need the <code>DeleteWebFunctionRevision</code> or <code>DeleteWebFunctionEndpoint</code> permission.</p>
@@ -955,11 +955,11 @@ class AsyncLambdaWebClient:
 
     async def create_web_function_endpoint(
         self,
+        *,
         function_name: "capo_lambda_web.types.function_name.FunctionName",
         endpoint_name: "capo_lambda_web.types.endpoint_name.EndpointName",
         endpoint_type: "capo_lambda_web.types.endpoint_type.EndpointType",
         auth_type: "capo_lambda_web.types.auth_type.AuthType",
-        *,
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
         description: Optional["capo_lambda_web.types.description.Description"] = None,
         auto_deployment_mode: Optional[
@@ -1048,9 +1048,9 @@ class AsyncLambdaWebClient:
 
     async def get_web_function_endpoint(
         self,
+        *,
         function_name: "capo_lambda_web.types.function_name.FunctionName",
         endpoint_name: "capo_lambda_web.types.endpoint_name.EndpointName",
-        *,
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
     ) -> "capo_lambda_web.types.get_web_function_endpoint_response.GetWebFunctionEndpointResponse":
         """<p>Retrieves details about a web function endpoint, including its current state, configuration, and domain name.</p>
@@ -1101,9 +1101,9 @@ class AsyncLambdaWebClient:
 
     async def wait_until_web_function_endpoint_active(
         self,
+        *,
         function_name: "capo_lambda_web.types.function_name.FunctionName",
         endpoint_name: "capo_lambda_web.types.endpoint_name.EndpointName",
-        *,
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 300,
@@ -1112,11 +1112,11 @@ class AsyncLambdaWebClient:
         """Waits for the web function endpoint's state to be Active. This should be used after new endpoint creation.
 
         Args:
-            function_name (str): <p>The web function.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
-            endpoint_name (str): <p>The endpoint to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The endpoint name, for example <code>my-endpoint</code>.</p> </li> <li> <p>The endpoint ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the endpoint name, it is limited to 64 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            function_name (str): <p>The web function.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            endpoint_name (str): <p>The endpoint to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The endpoint name, for example <code>my-endpoint</code>.</p> </li> <li> <p>The endpoint ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the endpoint name, it is limited to 64 characters in length.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1125,9 +1125,9 @@ class AsyncLambdaWebClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_web_function_endpoint(  # noqa: F841
+                    config_overrides=config_overrides,
                     function_name=function_name,
                     endpoint_name=endpoint_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1168,9 +1168,9 @@ class AsyncLambdaWebClient:
 
     async def wait_until_web_function_endpoint_deleted(
         self,
+        *,
         function_name: "capo_lambda_web.types.function_name.FunctionName",
         endpoint_name: "capo_lambda_web.types.endpoint_name.EndpointName",
-        *,
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 300,
@@ -1179,11 +1179,11 @@ class AsyncLambdaWebClient:
         """Waits for the web function endpoint to be deleted. This should be used after endpoint deletion.
 
         Args:
-            function_name (str): <p>The web function.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
-            endpoint_name (str): <p>The endpoint to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The endpoint name, for example <code>my-endpoint</code>.</p> </li> <li> <p>The endpoint ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the endpoint name, it is limited to 64 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            function_name (str): <p>The web function.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            endpoint_name (str): <p>The endpoint to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The endpoint name, for example <code>my-endpoint</code>.</p> </li> <li> <p>The endpoint ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the endpoint name, it is limited to 64 characters in length.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1192,9 +1192,9 @@ class AsyncLambdaWebClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_web_function_endpoint(  # noqa: F841
+                    config_overrides=config_overrides,
                     function_name=function_name,
                     endpoint_name=endpoint_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1219,9 +1219,9 @@ class AsyncLambdaWebClient:
 
     async def wait_until_web_function_endpoint_updated(
         self,
+        *,
         function_name: "capo_lambda_web.types.function_name.FunctionName",
         endpoint_name: "capo_lambda_web.types.endpoint_name.EndpointName",
-        *,
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 300,
@@ -1230,11 +1230,11 @@ class AsyncLambdaWebClient:
         """Waits for the web function endpoint's update status to be Successful. This should be used after endpoint updates.
 
         Args:
-            function_name (str): <p>The web function.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
-            endpoint_name (str): <p>The endpoint to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The endpoint name, for example <code>my-endpoint</code>.</p> </li> <li> <p>The endpoint ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the endpoint name, it is limited to 64 characters in length.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            function_name (str): <p>The web function.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            endpoint_name (str): <p>The endpoint to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The endpoint name, for example <code>my-endpoint</code>.</p> </li> <li> <p>The endpoint ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the endpoint name, it is limited to 64 characters in length.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1243,9 +1243,9 @@ class AsyncLambdaWebClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_web_function_endpoint(  # noqa: F841
+                    config_overrides=config_overrides,
                     function_name=function_name,
                     endpoint_name=endpoint_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1283,9 +1283,9 @@ class AsyncLambdaWebClient:
 
     async def update_web_function_endpoint(
         self,
+        *,
         function_name: "capo_lambda_web.types.function_name.FunctionName",
         endpoint_name: "capo_lambda_web.types.endpoint_name.EndpointName",
-        *,
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
         description: Optional["capo_lambda_web.types.description.Description"] = None,
         auth_type: Optional["capo_lambda_web.types.auth_type.AuthType"] = None,
@@ -1370,9 +1370,9 @@ class AsyncLambdaWebClient:
 
     async def delete_web_function_endpoint(
         self,
+        *,
         function_name: "capo_lambda_web.types.function_name.FunctionName",
         endpoint_name: "capo_lambda_web.types.endpoint_name.EndpointName",
-        *,
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
     ) -> None:
         """<p>Deletes a web function endpoint.</p>
@@ -1422,8 +1422,8 @@ class AsyncLambdaWebClient:
 
     async def list_web_function_endpoints(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
         filters: Optional["capo_lambda_web.types.filter_list.FilterList"] = None,
         max_results: Optional["capo_lambda_web.types.max_results.MaxResults"] = None,
@@ -1484,8 +1484,8 @@ class AsyncLambdaWebClient:
 
     async def iter_list_web_function_endpoints(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
         filters: Optional["capo_lambda_web.types.filter_list.FilterList"] = None,
         max_results: Optional["capo_lambda_web.types.max_results.MaxResults"] = None,
@@ -1494,8 +1494,8 @@ class AsyncLambdaWebClient:
         _token = next_token
         while True:
             _response = await self.list_web_function_endpoints(
-                function_name=function_name,
                 config_overrides=config_overrides,
+                function_name=function_name,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -1510,10 +1510,10 @@ class AsyncLambdaWebClient:
 
     async def create_web_function_revision(
         self,
+        *,
         function_name: "capo_lambda_web.types.function_name.FunctionName",
         build_config: "capo_lambda_web.types.build_config.BuildConfig",
         service_config: "capo_lambda_web.types.service_config.ServiceConfig",
-        *,
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
         description: Optional["capo_lambda_web.types.description.Description"] = None,
         kms_key_arn: Optional["capo_lambda_web.types.kms_key_arn.KmsKeyArn"] = None,
@@ -1599,9 +1599,9 @@ class AsyncLambdaWebClient:
 
     async def get_web_function_revision(
         self,
+        *,
         function_name: "capo_lambda_web.types.function_name.FunctionName",
         revision_id: "capo_lambda_web.types.revision_id.RevisionId",
-        *,
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
     ) -> "capo_lambda_web.types.get_web_function_revision_response.GetWebFunctionRevisionResponse":
         """<p>Retrieves details about a web function revision, including its state and configuration.</p>
@@ -1662,9 +1662,9 @@ class AsyncLambdaWebClient:
 
     async def wait_until_web_function_revision_active(
         self,
+        *,
         function_name: "capo_lambda_web.types.function_name.FunctionName",
         revision_id: "capo_lambda_web.types.revision_id.RevisionId",
-        *,
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 300,
@@ -1673,11 +1673,11 @@ class AsyncLambdaWebClient:
         """Waits for the web function revision's state to be Active. This should be used after new revision creation.
 
         Args:
-            function_name (str): <p>The web function.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
-            revision_id (str): <p>The revision to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The revision identifier.</p> </li> <li> <p>The revision ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            function_name (str): <p>The web function.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            revision_id (str): <p>The revision to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The revision identifier.</p> </li> <li> <p>The revision ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1686,9 +1686,9 @@ class AsyncLambdaWebClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_web_function_revision(  # noqa: F841
+                    config_overrides=config_overrides,
                     function_name=function_name,
                     revision_id=revision_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1722,9 +1722,9 @@ class AsyncLambdaWebClient:
 
     async def delete_web_function_revision(
         self,
+        *,
         function_name: "capo_lambda_web.types.function_name.FunctionName",
         revision_id: "capo_lambda_web.types.revision_id.RevisionId",
-        *,
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
     ) -> None:
         """<p>Deletes a web function revision. You cannot delete a revision that is currently serving traffic on an endpoint.</p>
@@ -1774,8 +1774,8 @@ class AsyncLambdaWebClient:
 
     async def list_web_function_revisions(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
         filters: Optional["capo_lambda_web.types.filter_list.FilterList"] = None,
         max_results: Optional["capo_lambda_web.types.max_results.MaxResults"] = None,
@@ -1836,8 +1836,8 @@ class AsyncLambdaWebClient:
 
     async def iter_list_web_function_revisions(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
         filters: Optional["capo_lambda_web.types.filter_list.FilterList"] = None,
         max_results: Optional["capo_lambda_web.types.max_results.MaxResults"] = None,
@@ -1846,8 +1846,8 @@ class AsyncLambdaWebClient:
         _token = next_token
         while True:
             _response = await self.list_web_function_revisions(
-                function_name=function_name,
                 config_overrides=config_overrides,
+                function_name=function_name,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,

@@ -49,8 +49,8 @@ class ProvisioningProfileResource:
 
     def create(
         self,
-        provisioning_type: "capo_iot_managed_integrations.types.provisioning_type.ProvisioningType",
         *,
+        provisioning_type: "capo_iot_managed_integrations.types.provisioning_type.ProvisioningType",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         ca_certificate: Optional[
             "capo_iot_managed_integrations.types.ca_certificate.CaCertificate"
@@ -153,8 +153,8 @@ class ProvisioningProfileResource:
 
     def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.provisioning_profile_id.ProvisioningProfileId",
         *,
+        identifier: "capo_iot_managed_integrations.types.provisioning_profile_id.ProvisioningProfileId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_provisioning_profile_response.GetProvisioningProfileResponse":
         """<p>Get details of a provisioning profile.</p>
@@ -214,8 +214,8 @@ class ProvisioningProfileResource:
 
     def delete(
         self,
-        identifier: "capo_iot_managed_integrations.types.provisioning_profile_id.ProvisioningProfileId",
         *,
+        identifier: "capo_iot_managed_integrations.types.provisioning_profile_id.ProvisioningProfileId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete a provisioning profile.</p>
@@ -327,8 +327,8 @@ class AsyncProvisioningProfileResource:
 
     async def create(
         self,
-        provisioning_type: "capo_iot_managed_integrations.types.provisioning_type.ProvisioningType",
         *,
+        provisioning_type: "capo_iot_managed_integrations.types.provisioning_type.ProvisioningType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         ca_certificate: Optional[
             "capo_iot_managed_integrations.types.ca_certificate.CaCertificate"
@@ -432,8 +432,8 @@ class AsyncProvisioningProfileResource:
 
     async def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.provisioning_profile_id.ProvisioningProfileId",
         *,
+        identifier: "capo_iot_managed_integrations.types.provisioning_profile_id.ProvisioningProfileId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_provisioning_profile_response.GetProvisioningProfileResponse":
         """<p>Get details of a provisioning profile.</p>
@@ -494,8 +494,8 @@ class AsyncProvisioningProfileResource:
 
     async def delete(
         self,
-        identifier: "capo_iot_managed_integrations.types.provisioning_profile_id.ProvisioningProfileId",
         *,
+        identifier: "capo_iot_managed_integrations.types.provisioning_profile_id.ProvisioningProfileId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete a provisioning profile.</p>

@@ -90,9 +90,9 @@ class KnowledgeBase:
 
     def create(
         self,
+        *,
         name: "capo_qconnect.types.name.Name",
         knowledge_base_type: "capo_qconnect.types.knowledge_base_type.KnowledgeBaseType",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         client_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -208,8 +208,8 @@ class KnowledgeBase:
 
     def read(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[QConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_knowledge_base_response.GetKnowledgeBaseResponse":
         """<p>Retrieves information about the knowledge base.</p>
@@ -266,8 +266,8 @@ class KnowledgeBase:
 
     def delete(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[QConnectClientConfig] = None,
     ) -> (
         "capo_qconnect.types.delete_knowledge_base_response.DeleteKnowledgeBaseResponse"
@@ -379,9 +379,9 @@ class KnowledgeBase:
 
     def delete_import_job(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         import_job_id: "capo_qconnect.types.uuid.Uuid",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_import_job_response.DeleteImportJobResponse":
         """<p>Deletes the quick response import job.</p>
@@ -431,9 +431,9 @@ class KnowledgeBase:
 
     def get_import_job(
         self,
+        *,
         import_job_id: "capo_qconnect.types.uuid.Uuid",
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_import_job_response.GetImportJobResponse":
         """<p>Retrieves the started import job.</p>
@@ -489,8 +489,8 @@ class KnowledgeBase:
 
     def list_import_jobs(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[QConnectClientConfig] = None,
         next_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -545,9 +545,9 @@ class KnowledgeBase:
 
     def register_knowledge_base_replica_key(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         replica_kms_key: "capo_qconnect.types.replica_kms_key.ReplicaKmsKey",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
     ) -> "capo_qconnect.types.register_knowledge_base_replica_key_response.RegisterKnowledgeBaseReplicaKeyResponse":
@@ -615,8 +615,8 @@ class KnowledgeBase:
 
     def remove_knowledge_base_template_uri(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[QConnectClientConfig] = None,
     ) -> "capo_qconnect.types.remove_knowledge_base_template_uri_response.RemoveKnowledgeBaseTemplateUriResponse":
         """<p>Removes a URI template from a knowledge base.</p>
@@ -662,9 +662,9 @@ class KnowledgeBase:
 
     def search_content(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -721,9 +721,9 @@ class KnowledgeBase:
 
     def search_message_templates(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.message_template_search_expression.MessageTemplateSearchExpression",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -793,9 +793,9 @@ class KnowledgeBase:
 
     def search_quick_responses(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.quick_response_search_expression.QuickResponseSearchExpression",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         next_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -884,9 +884,9 @@ class KnowledgeBase:
 
     def start_content_upload(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         content_type: "capo_qconnect.types.content_type.ContentType",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         presigned_url_time_to_live: Optional[
             "capo_qconnect.types.time_to_live.TimeToLive"
@@ -951,10 +951,10 @@ class KnowledgeBase:
 
     def start_import_job(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         import_job_type: "capo_qconnect.types.import_job_type.ImportJobType",
         upload_id: "capo_qconnect.types.upload_id.UploadId",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
         client_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -1036,9 +1036,9 @@ class KnowledgeBase:
 
     def update_knowledge_base_template_uri(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         template_uri: "capo_qconnect.types.uri.Uri",
-        *,
         config_overrides: Optional[QConnectClientConfig] = None,
     ) -> "capo_qconnect.types.update_knowledge_base_template_uri_response.UpdateKnowledgeBaseTemplateUriResponse":
         """<p>Updates the template URI of a knowledge base. This is only supported for knowledge bases of type EXTERNAL. Include a single variable in <code>${variable}</code> format; this interpolated by Amazon Q in Connect using ingested content. For example, if you ingest a Salesforce article, it has an <code>Id</code> value, and you can set the template URI to <code>https://myInstanceName.lightning.force.com/lightning/r/Knowledge__kav/*${Id}*/view</code>. </p>
@@ -1103,9 +1103,9 @@ class AsyncKnowledgeBase:
 
     async def create(
         self,
+        *,
         name: "capo_qconnect.types.name.Name",
         knowledge_base_type: "capo_qconnect.types.knowledge_base_type.KnowledgeBaseType",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -1222,8 +1222,8 @@ class AsyncKnowledgeBase:
 
     async def read(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_knowledge_base_response.GetKnowledgeBaseResponse":
         """<p>Retrieves information about the knowledge base.</p>
@@ -1281,8 +1281,8 @@ class AsyncKnowledgeBase:
 
     async def delete(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> (
         "capo_qconnect.types.delete_knowledge_base_response.DeleteKnowledgeBaseResponse"
@@ -1396,9 +1396,9 @@ class AsyncKnowledgeBase:
 
     async def delete_import_job(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         import_job_id: "capo_qconnect.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.delete_import_job_response.DeleteImportJobResponse":
         """<p>Deletes the quick response import job.</p>
@@ -1449,9 +1449,9 @@ class AsyncKnowledgeBase:
 
     async def get_import_job(
         self,
+        *,
         import_job_id: "capo_qconnect.types.uuid.Uuid",
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.get_import_job_response.GetImportJobResponse":
         """<p>Retrieves the started import job.</p>
@@ -1508,8 +1508,8 @@ class AsyncKnowledgeBase:
 
     async def list_import_jobs(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -1565,9 +1565,9 @@ class AsyncKnowledgeBase:
 
     async def register_knowledge_base_replica_key(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         replica_kms_key: "capo_qconnect.types.replica_kms_key.ReplicaKmsKey",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional["capo_qconnect.types.client_token.ClientToken"] = None,
     ) -> "capo_qconnect.types.register_knowledge_base_replica_key_response.RegisterKnowledgeBaseReplicaKeyResponse":
@@ -1636,8 +1636,8 @@ class AsyncKnowledgeBase:
 
     async def remove_knowledge_base_template_uri(
         self,
-        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.remove_knowledge_base_template_uri_response.RemoveKnowledgeBaseTemplateUriResponse":
         """<p>Removes a URI template from a knowledge base.</p>
@@ -1684,9 +1684,9 @@ class AsyncKnowledgeBase:
 
     async def search_content(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -1744,9 +1744,9 @@ class AsyncKnowledgeBase:
 
     async def search_message_templates(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.message_template_search_expression.MessageTemplateSearchExpression",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional["capo_qconnect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_qconnect.types.max_results.MaxResults"] = None,
@@ -1817,9 +1817,9 @@ class AsyncKnowledgeBase:
 
     async def search_quick_responses(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_qconnect.types.quick_response_search_expression.QuickResponseSearchExpression",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         next_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -1909,9 +1909,9 @@ class AsyncKnowledgeBase:
 
     async def start_content_upload(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         content_type: "capo_qconnect.types.content_type.ContentType",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         presigned_url_time_to_live: Optional[
             "capo_qconnect.types.time_to_live.TimeToLive"
@@ -1977,10 +1977,10 @@ class AsyncKnowledgeBase:
 
     async def start_import_job(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         import_job_type: "capo_qconnect.types.import_job_type.ImportJobType",
         upload_id: "capo_qconnect.types.upload_id.UploadId",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         client_token: Optional[
             "capo_qconnect.types.non_empty_string.NonEmptyString"
@@ -2063,9 +2063,9 @@ class AsyncKnowledgeBase:
 
     async def update_knowledge_base_template_uri(
         self,
+        *,
         knowledge_base_id: "capo_qconnect.types.uuid_or_arn.UuidOrArn",
         template_uri: "capo_qconnect.types.uri.Uri",
-        *,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
     ) -> "capo_qconnect.types.update_knowledge_base_template_uri_response.UpdateKnowledgeBaseTemplateUriResponse":
         """<p>Updates the template URI of a knowledge base. This is only supported for knowledge bases of type EXTERNAL. Include a single variable in <code>${variable}</code> format; this interpolated by Amazon Q in Connect using ingested content. For example, if you ingest a Salesforce article, it has an <code>Id</code> value, and you can set the template URI to <code>https://myInstanceName.lightning.force.com/lightning/r/Knowledge__kav/*${Id}*/view</code>. </p>

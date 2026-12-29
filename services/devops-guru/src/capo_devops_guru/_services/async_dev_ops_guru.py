@@ -259,8 +259,8 @@ class AsyncDevOpsGuruClient:
 
     async def add_notification_channel(
         self,
-        config: "capo_devops_guru.types.notification_channel_config.NotificationChannelConfig",
         *,
+        config: "capo_devops_guru.types.notification_channel_config.NotificationChannelConfig",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
     ) -> "capo_devops_guru.types.add_notification_channel_response.AddNotificationChannelResponse":
         """<p> Adds a notification channel to DevOps Guru. A notification channel is used to notify you about important DevOps Guru events, such as when an insight is generated. </p> <p>If you use an Amazon SNS topic in another account, you must attach a policy to it that grants DevOps Guru permission to send it notifications. DevOps Guru adds the required policy on your behalf to send notifications using Amazon SNS in your account. DevOps Guru only supports standard SNS topics. For more information, see <a href="https://docs.aws.amazon.com/devops-guru/latest/userguide/sns-required-permissions.html">Permissions for Amazon SNS topics</a>.</p> <p>If you use an Amazon SNS topic that is encrypted by an Amazon Web Services Key Management Service customer-managed key (CMK), then you must add permissions to the CMK. For more information, see <a href="https://docs.aws.amazon.com/devops-guru/latest/userguide/sns-kms-permissions.html">Permissions for Amazon Web Services KMS–encrypted Amazon SNS topics</a>.</p>
@@ -311,8 +311,8 @@ class AsyncDevOpsGuruClient:
 
     async def delete_insight(
         self,
-        id: "capo_devops_guru.types.insight_id.InsightId",
         *,
+        id: "capo_devops_guru.types.insight_id.InsightId",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
     ) -> "capo_devops_guru.types.delete_insight_response.DeleteInsightResponse":
         """<p>Deletes the insight along with the associated anomalies, events and recommendations.</p>
@@ -403,8 +403,8 @@ class AsyncDevOpsGuruClient:
 
     async def describe_account_overview(
         self,
-        from_time: "capo_devops_guru.types.timestamp.Timestamp",
         *,
+        from_time: "capo_devops_guru.types.timestamp.Timestamp",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         to_time: Optional["capo_devops_guru.types.timestamp.Timestamp"] = None,
     ) -> "capo_devops_guru.types.describe_account_overview_response.DescribeAccountOverviewResponse":
@@ -456,8 +456,8 @@ class AsyncDevOpsGuruClient:
 
     async def describe_anomaly(
         self,
-        id: "capo_devops_guru.types.anomaly_id.AnomalyId",
         *,
+        id: "capo_devops_guru.types.anomaly_id.AnomalyId",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         account_id: Optional[
             "capo_devops_guru.types.aws_account_id.AwsAccountId"
@@ -603,8 +603,8 @@ class AsyncDevOpsGuruClient:
 
     async def describe_insight(
         self,
-        id: "capo_devops_guru.types.insight_id.InsightId",
         *,
+        id: "capo_devops_guru.types.insight_id.InsightId",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         account_id: Optional[
             "capo_devops_guru.types.aws_account_id.AwsAccountId"
@@ -716,8 +716,8 @@ class AsyncDevOpsGuruClient:
 
     async def describe_organization_overview(
         self,
-        from_time: "capo_devops_guru.types.timestamp.Timestamp",
         *,
+        from_time: "capo_devops_guru.types.timestamp.Timestamp",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         to_time: Optional["capo_devops_guru.types.timestamp.Timestamp"] = None,
         account_ids: Optional[
@@ -781,8 +781,8 @@ class AsyncDevOpsGuruClient:
 
     async def describe_organization_resource_collection_health(
         self,
-        organization_resource_collection_type: "capo_devops_guru.types.organization_resource_collection_type.OrganizationResourceCollectionType",
         *,
+        organization_resource_collection_type: "capo_devops_guru.types.organization_resource_collection_type.OrganizationResourceCollectionType",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         account_ids: Optional[
             "capo_devops_guru.types.account_id_list.AccountIdList"
@@ -855,8 +855,8 @@ class AsyncDevOpsGuruClient:
 
     async def iter_describe_organization_resource_collection_health(
         self,
-        organization_resource_collection_type: "capo_devops_guru.types.organization_resource_collection_type.OrganizationResourceCollectionType",
         *,
+        organization_resource_collection_type: "capo_devops_guru.types.organization_resource_collection_type.OrganizationResourceCollectionType",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         account_ids: Optional[
             "capo_devops_guru.types.account_id_list.AccountIdList"
@@ -874,8 +874,8 @@ class AsyncDevOpsGuruClient:
         _token = next_token
         while True:
             _response = await self.describe_organization_resource_collection_health(
-                organization_resource_collection_type=organization_resource_collection_type,
                 config_overrides=config_overrides,
+                organization_resource_collection_type=organization_resource_collection_type,
                 account_ids=account_ids,
                 organizational_unit_ids=organizational_unit_ids,
                 next_token=_token,
@@ -889,8 +889,8 @@ class AsyncDevOpsGuruClient:
 
     async def describe_resource_collection_health(
         self,
-        resource_collection_type: "capo_devops_guru.types.resource_collection_type.ResourceCollectionType",
         *,
+        resource_collection_type: "capo_devops_guru.types.resource_collection_type.ResourceCollectionType",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         next_token: Optional[
             "capo_devops_guru.types.uuid_next_token.UuidNextToken"
@@ -944,8 +944,8 @@ class AsyncDevOpsGuruClient:
 
     async def iter_describe_resource_collection_health(
         self,
-        resource_collection_type: "capo_devops_guru.types.resource_collection_type.ResourceCollectionType",
         *,
+        resource_collection_type: "capo_devops_guru.types.resource_collection_type.ResourceCollectionType",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         next_token: Optional[
             "capo_devops_guru.types.uuid_next_token.UuidNextToken"
@@ -954,8 +954,8 @@ class AsyncDevOpsGuruClient:
         _token = next_token
         while True:
             _response = await self.describe_resource_collection_health(
-                resource_collection_type=resource_collection_type,
                 config_overrides=config_overrides,
+                resource_collection_type=resource_collection_type,
                 next_token=_token,
             )
             yield _response
@@ -1082,8 +1082,8 @@ class AsyncDevOpsGuruClient:
 
     async def get_resource_collection(
         self,
-        resource_collection_type: "capo_devops_guru.types.resource_collection_type.ResourceCollectionType",
         *,
+        resource_collection_type: "capo_devops_guru.types.resource_collection_type.ResourceCollectionType",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         next_token: Optional[
             "capo_devops_guru.types.uuid_next_token.UuidNextToken"
@@ -1138,8 +1138,8 @@ class AsyncDevOpsGuruClient:
 
     async def iter_get_resource_collection(
         self,
-        resource_collection_type: "capo_devops_guru.types.resource_collection_type.ResourceCollectionType",
         *,
+        resource_collection_type: "capo_devops_guru.types.resource_collection_type.ResourceCollectionType",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         next_token: Optional[
             "capo_devops_guru.types.uuid_next_token.UuidNextToken"
@@ -1148,8 +1148,8 @@ class AsyncDevOpsGuruClient:
         _token = next_token
         while True:
             _response = await self.get_resource_collection(
-                resource_collection_type=resource_collection_type,
                 config_overrides=config_overrides,
+                resource_collection_type=resource_collection_type,
                 next_token=_token,
             )
             yield _response
@@ -1160,8 +1160,8 @@ class AsyncDevOpsGuruClient:
 
     async def list_anomalies_for_insight(
         self,
-        insight_id: "capo_devops_guru.types.insight_id.InsightId",
         *,
+        insight_id: "capo_devops_guru.types.insight_id.InsightId",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         start_time_range: Optional[
             "capo_devops_guru.types.start_time_range.StartTimeRange"
@@ -1240,8 +1240,8 @@ class AsyncDevOpsGuruClient:
 
     async def iter_list_anomalies_for_insight(
         self,
-        insight_id: "capo_devops_guru.types.insight_id.InsightId",
         *,
+        insight_id: "capo_devops_guru.types.insight_id.InsightId",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         start_time_range: Optional[
             "capo_devops_guru.types.start_time_range.StartTimeRange"
@@ -1262,8 +1262,8 @@ class AsyncDevOpsGuruClient:
         _token = next_token
         while True:
             _response = await self.list_anomalies_for_insight(
-                insight_id=insight_id,
                 config_overrides=config_overrides,
+                insight_id=insight_id,
                 start_time_range=start_time_range,
                 max_results=max_results,
                 next_token=_token,
@@ -1278,8 +1278,8 @@ class AsyncDevOpsGuruClient:
 
     async def list_anomalous_log_groups(
         self,
-        insight_id: "capo_devops_guru.types.insight_id.InsightId",
         *,
+        insight_id: "capo_devops_guru.types.insight_id.InsightId",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         max_results: Optional[
             "capo_devops_guru.types.list_anomalous_log_groups_max_results.ListAnomalousLogGroupsMaxResults"
@@ -1340,8 +1340,8 @@ class AsyncDevOpsGuruClient:
 
     async def iter_list_anomalous_log_groups(
         self,
-        insight_id: "capo_devops_guru.types.insight_id.InsightId",
         *,
+        insight_id: "capo_devops_guru.types.insight_id.InsightId",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         max_results: Optional[
             "capo_devops_guru.types.list_anomalous_log_groups_max_results.ListAnomalousLogGroupsMaxResults"
@@ -1353,8 +1353,8 @@ class AsyncDevOpsGuruClient:
         _token = next_token
         while True:
             _response = await self.list_anomalous_log_groups(
-                insight_id=insight_id,
                 config_overrides=config_overrides,
+                insight_id=insight_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1366,8 +1366,8 @@ class AsyncDevOpsGuruClient:
 
     async def list_events(
         self,
-        filters: "capo_devops_guru.types.list_events_filters.ListEventsFilters",
         *,
+        filters: "capo_devops_guru.types.list_events_filters.ListEventsFilters",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         max_results: Optional[
             "capo_devops_guru.types.list_events_max_results.ListEventsMaxResults"
@@ -1434,8 +1434,8 @@ class AsyncDevOpsGuruClient:
 
     async def iter_list_events(
         self,
-        filters: "capo_devops_guru.types.list_events_filters.ListEventsFilters",
         *,
+        filters: "capo_devops_guru.types.list_events_filters.ListEventsFilters",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         max_results: Optional[
             "capo_devops_guru.types.list_events_max_results.ListEventsMaxResults"
@@ -1450,8 +1450,8 @@ class AsyncDevOpsGuruClient:
         _token = next_token
         while True:
             _response = await self.list_events(
-                filters=filters,
                 config_overrides=config_overrides,
+                filters=filters,
                 max_results=max_results,
                 next_token=_token,
                 account_id=account_id,
@@ -1466,8 +1466,8 @@ class AsyncDevOpsGuruClient:
 
     async def list_insights(
         self,
-        status_filter: "capo_devops_guru.types.list_insights_status_filter.ListInsightsStatusFilter",
         *,
+        status_filter: "capo_devops_guru.types.list_insights_status_filter.ListInsightsStatusFilter",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         max_results: Optional[
             "capo_devops_guru.types.list_insights_max_results.ListInsightsMaxResults"
@@ -1527,8 +1527,8 @@ class AsyncDevOpsGuruClient:
 
     async def iter_list_insights(
         self,
-        status_filter: "capo_devops_guru.types.list_insights_status_filter.ListInsightsStatusFilter",
         *,
+        status_filter: "capo_devops_guru.types.list_insights_status_filter.ListInsightsStatusFilter",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         max_results: Optional[
             "capo_devops_guru.types.list_insights_max_results.ListInsightsMaxResults"
@@ -1540,8 +1540,8 @@ class AsyncDevOpsGuruClient:
         _token = next_token
         while True:
             _response = await self.list_insights(
-                status_filter=status_filter,
                 config_overrides=config_overrides,
+                status_filter=status_filter,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1719,8 +1719,8 @@ class AsyncDevOpsGuruClient:
 
     async def list_organization_insights(
         self,
-        status_filter: "capo_devops_guru.types.list_insights_status_filter.ListInsightsStatusFilter",
         *,
+        status_filter: "capo_devops_guru.types.list_insights_status_filter.ListInsightsStatusFilter",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         max_results: Optional[
             "capo_devops_guru.types.list_insights_max_results.ListInsightsMaxResults"
@@ -1791,8 +1791,8 @@ class AsyncDevOpsGuruClient:
 
     async def iter_list_organization_insights(
         self,
-        status_filter: "capo_devops_guru.types.list_insights_status_filter.ListInsightsStatusFilter",
         *,
+        status_filter: "capo_devops_guru.types.list_insights_status_filter.ListInsightsStatusFilter",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         max_results: Optional[
             "capo_devops_guru.types.list_insights_max_results.ListInsightsMaxResults"
@@ -1810,8 +1810,8 @@ class AsyncDevOpsGuruClient:
         _token = next_token
         while True:
             _response = await self.list_organization_insights(
-                status_filter=status_filter,
                 config_overrides=config_overrides,
+                status_filter=status_filter,
                 max_results=max_results,
                 account_ids=account_ids,
                 organizational_unit_ids=organizational_unit_ids,
@@ -1825,8 +1825,8 @@ class AsyncDevOpsGuruClient:
 
     async def list_recommendations(
         self,
-        insight_id: "capo_devops_guru.types.insight_id.InsightId",
         *,
+        insight_id: "capo_devops_guru.types.insight_id.InsightId",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         next_token: Optional[
             "capo_devops_guru.types.uuid_next_token.UuidNextToken"
@@ -1891,8 +1891,8 @@ class AsyncDevOpsGuruClient:
 
     async def iter_list_recommendations(
         self,
-        insight_id: "capo_devops_guru.types.insight_id.InsightId",
         *,
+        insight_id: "capo_devops_guru.types.insight_id.InsightId",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         next_token: Optional[
             "capo_devops_guru.types.uuid_next_token.UuidNextToken"
@@ -1905,8 +1905,8 @@ class AsyncDevOpsGuruClient:
         _token = next_token
         while True:
             _response = await self.list_recommendations(
-                insight_id=insight_id,
                 config_overrides=config_overrides,
+                insight_id=insight_id,
                 next_token=_token,
                 locale=locale,
                 account_id=account_id,
@@ -1974,8 +1974,8 @@ class AsyncDevOpsGuruClient:
 
     async def remove_notification_channel(
         self,
-        id: "capo_devops_guru.types.notification_channel_id.NotificationChannelId",
         *,
+        id: "capo_devops_guru.types.notification_channel_id.NotificationChannelId",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
     ) -> "capo_devops_guru.types.remove_notification_channel_response.RemoveNotificationChannelResponse":
         """<p> Removes a notification channel from DevOps Guru. A notification channel is used to notify you when DevOps Guru generates an insight that contains information about how to improve your operations. </p>
@@ -2025,9 +2025,9 @@ class AsyncDevOpsGuruClient:
 
     async def search_insights(
         self,
+        *,
         start_time_range: "capo_devops_guru.types.start_time_range.StartTimeRange",
         type: "capo_devops_guru.types.insight_type.InsightType",
-        *,
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         filters: Optional[
             "capo_devops_guru.types.search_insights_filters.SearchInsightsFilters"
@@ -2095,9 +2095,9 @@ class AsyncDevOpsGuruClient:
 
     async def iter_search_insights(
         self,
+        *,
         start_time_range: "capo_devops_guru.types.start_time_range.StartTimeRange",
         type: "capo_devops_guru.types.insight_type.InsightType",
-        *,
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         filters: Optional[
             "capo_devops_guru.types.search_insights_filters.SearchInsightsFilters"
@@ -2112,12 +2112,12 @@ class AsyncDevOpsGuruClient:
         _token = next_token
         while True:
             _response = await self.search_insights(
-                start_time_range=start_time_range,
-                type=type,
                 config_overrides=config_overrides,
+                start_time_range=start_time_range,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
+                type=type,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -2127,10 +2127,10 @@ class AsyncDevOpsGuruClient:
 
     async def search_organization_insights(
         self,
+        *,
         account_ids: "capo_devops_guru.types.search_insights_account_id_list.SearchInsightsAccountIdList",
         start_time_range: "capo_devops_guru.types.start_time_range.StartTimeRange",
         type: "capo_devops_guru.types.insight_type.InsightType",
-        *,
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         filters: Optional[
             "capo_devops_guru.types.search_organization_insights_filters.SearchOrganizationInsightsFilters"
@@ -2199,10 +2199,10 @@ class AsyncDevOpsGuruClient:
 
     async def iter_search_organization_insights(
         self,
+        *,
         account_ids: "capo_devops_guru.types.search_insights_account_id_list.SearchInsightsAccountIdList",
         start_time_range: "capo_devops_guru.types.start_time_range.StartTimeRange",
         type: "capo_devops_guru.types.insight_type.InsightType",
-        *,
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         filters: Optional[
             "capo_devops_guru.types.search_organization_insights_filters.SearchOrganizationInsightsFilters"
@@ -2217,13 +2217,13 @@ class AsyncDevOpsGuruClient:
         _token = next_token
         while True:
             _response = await self.search_organization_insights(
+                config_overrides=config_overrides,
                 account_ids=account_ids,
                 start_time_range=start_time_range,
-                type=type,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
+                type=type,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -2233,8 +2233,8 @@ class AsyncDevOpsGuruClient:
 
     async def start_cost_estimation(
         self,
-        resource_collection: "capo_devops_guru.types.cost_estimation_resource_collection_filter.CostEstimationResourceCollectionFilter",
         *,
+        resource_collection: "capo_devops_guru.types.cost_estimation_resource_collection_filter.CostEstimationResourceCollectionFilter",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
         client_token: Optional[
             "capo_devops_guru.types.client_token.ClientToken"
@@ -2342,9 +2342,9 @@ class AsyncDevOpsGuruClient:
 
     async def update_resource_collection(
         self,
+        *,
         action: "capo_devops_guru.types.update_resource_collection_action.UpdateResourceCollectionAction",
         resource_collection: "capo_devops_guru.types.update_resource_collection_filter.UpdateResourceCollectionFilter",
-        *,
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
     ) -> "capo_devops_guru.types.update_resource_collection_response.UpdateResourceCollectionResponse":
         """<p> Updates the collection of resources that DevOps Guru analyzes. The two types of Amazon Web Services resource collections supported are Amazon Web Services CloudFormation stacks and Amazon Web Services resources that contain the same Amazon Web Services tag. DevOps Guru can be configured to analyze the Amazon Web Services resources that are defined in the stacks or that are tagged using the same tag <i>key</i>. You can specify up to 500 Amazon Web Services CloudFormation stacks. This method also creates the IAM role required for you to use DevOps Guru. </p>
@@ -2394,8 +2394,8 @@ class AsyncDevOpsGuruClient:
 
     async def update_service_integration(
         self,
-        service_integration: "capo_devops_guru.types.update_service_integration_config.UpdateServiceIntegrationConfig",
         *,
+        service_integration: "capo_devops_guru.types.update_service_integration_config.UpdateServiceIntegrationConfig",
         config_overrides: Optional[AsyncDevOpsGuruClientConfig] = None,
     ) -> "capo_devops_guru.types.update_service_integration_response.UpdateServiceIntegrationResponse":
         """<p> Enables or disables integration with a service that can be integrated with DevOps Guru. The one service that can be integrated with DevOps Guru is Amazon Web Services Systems Manager, which can be used to create an OpsItem for each generated insight. </p>

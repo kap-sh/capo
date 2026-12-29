@@ -215,9 +215,9 @@ class AsyncCloudHSMClient:
 
     async def add_tags_to_resource(
         self,
+        *,
         resource_arn: "capo_cloudhsm.types.string.String",
         tag_list: "capo_cloudhsm.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
     ) -> "capo_cloudhsm.types.add_tags_to_resource_response.AddTagsToResourceResponse":
         """<p>This is documentation for <b>AWS CloudHSM Classic</b>. For more information, see <a href="http://aws.amazon.com/cloudhsm/faqs-classic/">AWS CloudHSM Classic FAQs</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/classic/userguide/">AWS CloudHSM Classic User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/classic/APIReference/">AWS CloudHSM Classic API Reference</a>.</p> <p> <b>For information about the current version of AWS CloudHSM</b>, see <a href="http://aws.amazon.com/cloudhsm/">AWS CloudHSM</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/">AWS CloudHSM User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/latest/APIReference/">AWS CloudHSM API Reference</a>.</p> <p>Adds or overwrites one or more tags for the specified AWS CloudHSM resource.</p> <p>Each tag consists of a key and a value. Tag keys must be unique to each resource.</p>
@@ -266,8 +266,8 @@ class AsyncCloudHSMClient:
 
     async def create_hapg(
         self,
-        label: "capo_cloudhsm.types.label.Label",
         *,
+        label: "capo_cloudhsm.types.label.Label",
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
     ) -> "capo_cloudhsm.types.create_hapg_response.CreateHapgResponse":
         """<p>This is documentation for <b>AWS CloudHSM Classic</b>. For more information, see <a href="http://aws.amazon.com/cloudhsm/faqs-classic/">AWS CloudHSM Classic FAQs</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/classic/userguide/">AWS CloudHSM Classic User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/classic/APIReference/">AWS CloudHSM Classic API Reference</a>.</p> <p> <b>For information about the current version of AWS CloudHSM</b>, see <a href="http://aws.amazon.com/cloudhsm/">AWS CloudHSM</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/">AWS CloudHSM User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/latest/APIReference/">AWS CloudHSM API Reference</a>.</p> <p>Creates a high-availability partition group. A high-availability partition group is a group of partitions that spans multiple physical HSMs.</p>
@@ -314,11 +314,11 @@ class AsyncCloudHSMClient:
 
     async def create_hsm(
         self,
+        *,
         subnet_id: "capo_cloudhsm.types.subnet_id.SubnetId",
         ssh_key: "capo_cloudhsm.types.ssh_key.SshKey",
         iam_role_arn: "capo_cloudhsm.types.iam_role_arn.IamRoleArn",
         subscription_type: "capo_cloudhsm.types.subscription_type.SubscriptionType",
-        *,
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
         eni_ip: Optional["capo_cloudhsm.types.ip_address.IpAddress"] = None,
         external_id: Optional["capo_cloudhsm.types.external_id.ExternalId"] = None,
@@ -386,8 +386,8 @@ class AsyncCloudHSMClient:
 
     async def create_luna_client(
         self,
-        certificate: "capo_cloudhsm.types.certificate.Certificate",
         *,
+        certificate: "capo_cloudhsm.types.certificate.Certificate",
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
         label: Optional["capo_cloudhsm.types.client_label.ClientLabel"] = None,
     ) -> "capo_cloudhsm.types.create_luna_client_response.CreateLunaClientResponse":
@@ -438,8 +438,8 @@ class AsyncCloudHSMClient:
 
     async def delete_hapg(
         self,
-        hapg_arn: "capo_cloudhsm.types.hapg_arn.HapgArn",
         *,
+        hapg_arn: "capo_cloudhsm.types.hapg_arn.HapgArn",
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
     ) -> "capo_cloudhsm.types.delete_hapg_response.DeleteHapgResponse":
         """<p>This is documentation for <b>AWS CloudHSM Classic</b>. For more information, see <a href="http://aws.amazon.com/cloudhsm/faqs-classic/">AWS CloudHSM Classic FAQs</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/classic/userguide/">AWS CloudHSM Classic User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/classic/APIReference/">AWS CloudHSM Classic API Reference</a>.</p> <p> <b>For information about the current version of AWS CloudHSM</b>, see <a href="http://aws.amazon.com/cloudhsm/">AWS CloudHSM</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/">AWS CloudHSM User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/latest/APIReference/">AWS CloudHSM API Reference</a>.</p> <p>Deletes a high-availability partition group.</p>
@@ -486,8 +486,8 @@ class AsyncCloudHSMClient:
 
     async def delete_hsm(
         self,
-        hsm_arn: "capo_cloudhsm.types.hsm_arn.HsmArn",
         *,
+        hsm_arn: "capo_cloudhsm.types.hsm_arn.HsmArn",
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
     ) -> "capo_cloudhsm.types.delete_hsm_response.DeleteHsmResponse":
         """<p>This is documentation for <b>AWS CloudHSM Classic</b>. For more information, see <a href="http://aws.amazon.com/cloudhsm/faqs-classic/">AWS CloudHSM Classic FAQs</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/classic/userguide/">AWS CloudHSM Classic User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/classic/APIReference/">AWS CloudHSM Classic API Reference</a>.</p> <p> <b>For information about the current version of AWS CloudHSM</b>, see <a href="http://aws.amazon.com/cloudhsm/">AWS CloudHSM</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/">AWS CloudHSM User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/latest/APIReference/">AWS CloudHSM API Reference</a>.</p> <p>Deletes an HSM. After completion, this operation cannot be undone and your key material cannot be recovered.</p>
@@ -534,8 +534,8 @@ class AsyncCloudHSMClient:
 
     async def delete_luna_client(
         self,
-        client_arn: "capo_cloudhsm.types.client_arn.ClientArn",
         *,
+        client_arn: "capo_cloudhsm.types.client_arn.ClientArn",
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
     ) -> "capo_cloudhsm.types.delete_luna_client_response.DeleteLunaClientResponse":
         """<p>This is documentation for <b>AWS CloudHSM Classic</b>. For more information, see <a href="http://aws.amazon.com/cloudhsm/faqs-classic/">AWS CloudHSM Classic FAQs</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/classic/userguide/">AWS CloudHSM Classic User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/classic/APIReference/">AWS CloudHSM Classic API Reference</a>.</p> <p> <b>For information about the current version of AWS CloudHSM</b>, see <a href="http://aws.amazon.com/cloudhsm/">AWS CloudHSM</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/">AWS CloudHSM User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/latest/APIReference/">AWS CloudHSM API Reference</a>.</p> <p>Deletes a client.</p>
@@ -582,8 +582,8 @@ class AsyncCloudHSMClient:
 
     async def describe_hapg(
         self,
-        hapg_arn: "capo_cloudhsm.types.hapg_arn.HapgArn",
         *,
+        hapg_arn: "capo_cloudhsm.types.hapg_arn.HapgArn",
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
     ) -> "capo_cloudhsm.types.describe_hapg_response.DescribeHapgResponse":
         """<p>This is documentation for <b>AWS CloudHSM Classic</b>. For more information, see <a href="http://aws.amazon.com/cloudhsm/faqs-classic/">AWS CloudHSM Classic FAQs</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/classic/userguide/">AWS CloudHSM Classic User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/classic/APIReference/">AWS CloudHSM Classic API Reference</a>.</p> <p> <b>For information about the current version of AWS CloudHSM</b>, see <a href="http://aws.amazon.com/cloudhsm/">AWS CloudHSM</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/">AWS CloudHSM User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/latest/APIReference/">AWS CloudHSM API Reference</a>.</p> <p>Retrieves information about a high-availability partition group.</p>
@@ -738,10 +738,10 @@ class AsyncCloudHSMClient:
 
     async def get_config(
         self,
+        *,
         client_arn: "capo_cloudhsm.types.client_arn.ClientArn",
         client_version: "capo_cloudhsm.types.client_version.ClientVersion",
         hapg_list: "capo_cloudhsm.types.hapg_list.HapgList",
-        *,
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
     ) -> "capo_cloudhsm.types.get_config_response.GetConfigResponse":
         """<p>This is documentation for <b>AWS CloudHSM Classic</b>. For more information, see <a href="http://aws.amazon.com/cloudhsm/faqs-classic/">AWS CloudHSM Classic FAQs</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/classic/userguide/">AWS CloudHSM Classic User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/classic/APIReference/">AWS CloudHSM Classic API Reference</a>.</p> <p> <b>For information about the current version of AWS CloudHSM</b>, see <a href="http://aws.amazon.com/cloudhsm/">AWS CloudHSM</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/">AWS CloudHSM User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/latest/APIReference/">AWS CloudHSM API Reference</a>.</p> <p>Gets the configuration files necessary to connect to all high availability partition groups the client is associated with.</p>
@@ -982,8 +982,8 @@ class AsyncCloudHSMClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_cloudhsm.types.string.String",
         *,
+        resource_arn: "capo_cloudhsm.types.string.String",
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
     ) -> "capo_cloudhsm.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>This is documentation for <b>AWS CloudHSM Classic</b>. For more information, see <a href="http://aws.amazon.com/cloudhsm/faqs-classic/">AWS CloudHSM Classic FAQs</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/classic/userguide/">AWS CloudHSM Classic User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/classic/APIReference/">AWS CloudHSM Classic API Reference</a>.</p> <p> <b>For information about the current version of AWS CloudHSM</b>, see <a href="http://aws.amazon.com/cloudhsm/">AWS CloudHSM</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/">AWS CloudHSM User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/latest/APIReference/">AWS CloudHSM API Reference</a>.</p> <p>Returns a list of all tags for the specified AWS CloudHSM resource.</p>
@@ -1030,8 +1030,8 @@ class AsyncCloudHSMClient:
 
     async def modify_hapg(
         self,
-        hapg_arn: "capo_cloudhsm.types.hapg_arn.HapgArn",
         *,
+        hapg_arn: "capo_cloudhsm.types.hapg_arn.HapgArn",
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
         label: Optional["capo_cloudhsm.types.label.Label"] = None,
         partition_serial_list: Optional[
@@ -1088,8 +1088,8 @@ class AsyncCloudHSMClient:
 
     async def modify_hsm(
         self,
-        hsm_arn: "capo_cloudhsm.types.hsm_arn.HsmArn",
         *,
+        hsm_arn: "capo_cloudhsm.types.hsm_arn.HsmArn",
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
         subnet_id: Optional["capo_cloudhsm.types.subnet_id.SubnetId"] = None,
         eni_ip: Optional["capo_cloudhsm.types.ip_address.IpAddress"] = None,
@@ -1156,9 +1156,9 @@ class AsyncCloudHSMClient:
 
     async def modify_luna_client(
         self,
+        *,
         client_arn: "capo_cloudhsm.types.client_arn.ClientArn",
         certificate: "capo_cloudhsm.types.certificate.Certificate",
-        *,
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
     ) -> "capo_cloudhsm.types.modify_luna_client_response.ModifyLunaClientResponse":
         """<p>This is documentation for <b>AWS CloudHSM Classic</b>. For more information, see <a href="http://aws.amazon.com/cloudhsm/faqs-classic/">AWS CloudHSM Classic FAQs</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/classic/userguide/">AWS CloudHSM Classic User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/classic/APIReference/">AWS CloudHSM Classic API Reference</a>.</p> <p> <b>For information about the current version of AWS CloudHSM</b>, see <a href="http://aws.amazon.com/cloudhsm/">AWS CloudHSM</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/">AWS CloudHSM User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/latest/APIReference/">AWS CloudHSM API Reference</a>.</p> <p>Modifies the certificate used by the client.</p> <p>This action can potentially start a workflow to install the new certificate on the client's HSMs.</p>
@@ -1205,9 +1205,9 @@ class AsyncCloudHSMClient:
 
     async def remove_tags_from_resource(
         self,
+        *,
         resource_arn: "capo_cloudhsm.types.string.String",
         tag_key_list: "capo_cloudhsm.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncCloudHSMClientConfig] = None,
     ) -> "capo_cloudhsm.types.remove_tags_from_resource_response.RemoveTagsFromResourceResponse":
         """<p>This is documentation for <b>AWS CloudHSM Classic</b>. For more information, see <a href="http://aws.amazon.com/cloudhsm/faqs-classic/">AWS CloudHSM Classic FAQs</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/classic/userguide/">AWS CloudHSM Classic User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/classic/APIReference/">AWS CloudHSM Classic API Reference</a>.</p> <p> <b>For information about the current version of AWS CloudHSM</b>, see <a href="http://aws.amazon.com/cloudhsm/">AWS CloudHSM</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/">AWS CloudHSM User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/latest/APIReference/">AWS CloudHSM API Reference</a>.</p> <p>Removes one or more tags from the specified AWS CloudHSM resource.</p> <p>To remove a tag, specify only the tag key to remove (not the value). To overwrite the value for an existing tag, use <a>AddTagsToResource</a>.</p>

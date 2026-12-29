@@ -43,10 +43,10 @@ class LifecyclePolicy:
 
     def update(
         self,
+        *,
         type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy_version: "capo_opensearchserverless.types.policy_version.PolicyVersion",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -117,9 +117,9 @@ class LifecyclePolicy:
 
     def delete(
         self,
+        *,
         type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -175,8 +175,8 @@ class LifecyclePolicy:
 
     def list(
         self,
-        type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         *,
+        type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         resources: Optional[
             "capo_opensearchserverless.types.lifecycle_resource_filter.LifecycleResourceFilter"
@@ -240,10 +240,10 @@ class AsyncLifecyclePolicy:
 
     async def update(
         self,
+        *,
         type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy_version: "capo_opensearchserverless.types.policy_version.PolicyVersion",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -315,9 +315,9 @@ class AsyncLifecyclePolicy:
 
     async def delete(
         self,
+        *,
         type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -374,8 +374,8 @@ class AsyncLifecyclePolicy:
 
     async def list(
         self,
-        type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         *,
+        type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         resources: Optional[
             "capo_opensearchserverless.types.lifecycle_resource_filter.LifecycleResourceFilter"

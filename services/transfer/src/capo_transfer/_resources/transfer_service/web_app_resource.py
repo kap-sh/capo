@@ -47,8 +47,8 @@ class WebAppResource:
 
     def create(
         self,
-        identity_provider_details: "capo_transfer.types.web_app_identity_provider_details.WebAppIdentityProviderDetails",
         *,
+        identity_provider_details: "capo_transfer.types.web_app_identity_provider_details.WebAppIdentityProviderDetails",
         config_overrides: Optional[TransferClientConfig] = None,
         access_endpoint: Optional[
             "capo_transfer.types.web_app_access_endpoint.WebAppAccessEndpoint"
@@ -347,8 +347,8 @@ class AsyncWebAppResource:
 
     async def create(
         self,
-        identity_provider_details: "capo_transfer.types.web_app_identity_provider_details.WebAppIdentityProviderDetails",
         *,
+        identity_provider_details: "capo_transfer.types.web_app_identity_provider_details.WebAppIdentityProviderDetails",
         config_overrides: Optional[AsyncTransferClientConfig] = None,
         access_endpoint: Optional[
             "capo_transfer.types.web_app_access_endpoint.WebAppAccessEndpoint"

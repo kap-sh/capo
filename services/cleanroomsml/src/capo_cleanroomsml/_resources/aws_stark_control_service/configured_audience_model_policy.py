@@ -40,9 +40,9 @@ class ConfiguredAudienceModelPolicy:
 
     def put(
         self,
+        *,
         configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         configured_audience_model_policy: "capo_cleanroomsml.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         previous_policy_hash: Optional["capo_cleanroomsml.types.hash.Hash"] = None,
         policy_existence_condition: Optional[
@@ -101,8 +101,8 @@ class ConfiguredAudienceModelPolicy:
 
     def read(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_configured_audience_model_policy_response.GetConfiguredAudienceModelPolicyResponse":
         """<p>Returns information about a configured audience model policy.</p>
@@ -149,8 +149,8 @@ class ConfiguredAudienceModelPolicy:
 
     def delete(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified configured audience model policy.</p>
@@ -200,9 +200,9 @@ class AsyncConfiguredAudienceModelPolicy:
 
     async def put(
         self,
+        *,
         configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         configured_audience_model_policy: "capo_cleanroomsml.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         previous_policy_hash: Optional["capo_cleanroomsml.types.hash.Hash"] = None,
         policy_existence_condition: Optional[
@@ -262,8 +262,8 @@ class AsyncConfiguredAudienceModelPolicy:
 
     async def read(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_configured_audience_model_policy_response.GetConfiguredAudienceModelPolicyResponse":
         """<p>Returns information about a configured audience model policy.</p>
@@ -311,8 +311,8 @@ class AsyncConfiguredAudienceModelPolicy:
 
     async def delete(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified configured audience model policy.</p>

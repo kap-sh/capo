@@ -163,9 +163,9 @@ class AsyncSageMakerRuntimeHTTP2Client:
     @asynccontextmanager
     async def invoke_endpoint_with_bidirectional_stream(
         self,
+        *,
         endpoint_name: str,
         body: "AsyncIterator[capo_sagemaker_runtime_http2.types.request_stream_event._RequestStreamEvent] | capo_sagemaker_runtime_http2.types.request_stream_event._RequestStreamEvent",
-        *,
         config_overrides: Optional[AsyncSageMakerRuntimeHTTP2ClientConfig] = None,
         target_variant: Optional[str] = None,
         model_invocation_path: Optional[str] = None,

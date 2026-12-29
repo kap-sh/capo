@@ -70,8 +70,8 @@ class ScopeResource:
 
     def create(
         self,
-        targets: "capo_networkflowmonitor.types.target_resource_list.TargetResourceList",
         *,
+        targets: "capo_networkflowmonitor.types.target_resource_list.TargetResourceList",
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         client_token: Optional[
             "capo_networkflowmonitor.types.uuid_string.UuidString"
@@ -131,8 +131,8 @@ class ScopeResource:
 
     def read(
         self,
-        scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         *,
+        scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_scope_output.GetScopeOutput":
         """<p>Gets information about a scope, including the name, status, tags, and target details. The scope in Network Flow Monitor is an account.</p>
@@ -181,8 +181,8 @@ class ScopeResource:
 
     def update(
         self,
-        scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         *,
+        scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         resources_to_add: Optional[
             "capo_networkflowmonitor.types.target_resource_list.TargetResourceList"
@@ -244,8 +244,8 @@ class ScopeResource:
 
     def delete(
         self,
-        scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         *,
+        scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.delete_scope_output.DeleteScopeOutput":
         """<p>Deletes a scope that has been defined.</p>
@@ -350,9 +350,9 @@ class ScopeResource:
 
     def get_query_results_workload_insights_top_contributors(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         query_id: str,
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -412,9 +412,9 @@ class ScopeResource:
 
     def get_query_results_workload_insights_top_contributors_data(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         query_id: str,
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -474,9 +474,9 @@ class ScopeResource:
 
     def get_query_status_workload_insights_top_contributors(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         query_id: str,
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_query_status_workload_insights_top_contributors_output.GetQueryStatusWorkloadInsightsTopContributorsOutput":
         """<p>Return the data for a query with the Network Flow Monitor query interface. Specify the query that you want to return results for by providing a query ID and a monitor name. This query returns the top contributors for workload insights.</p> <p>When you start a query, use this call to check the status of the query to make sure that it has has <code>SUCCEEDED</code> before you review the results. Use the same query ID that you used for the corresponding API call to start the query, <code>StartQueryWorkloadInsightsTopContributors</code>.</p> <p>Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.</p>
@@ -527,9 +527,9 @@ class ScopeResource:
 
     def get_query_status_workload_insights_top_contributors_data(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         query_id: str,
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_query_status_workload_insights_top_contributors_data_output.GetQueryStatusWorkloadInsightsTopContributorsDataOutput":
         """<p>Returns the current status of a query for the Network Flow Monitor query interface, for a specified query ID and monitor. This call returns the query status for the top contributors data for workload insights.</p> <p>When you start a query, use this call to check the status of the query to make sure that it has has <code>SUCCEEDED</code> before you review the results. Use the same query ID that you used for the corresponding API call to start the query, <code>StartQueryWorkloadInsightsTopContributorsData</code>.</p> <p>Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.</p> <p>The top contributor network flows overall are for a specific metric type, for example, the number of retransmissions.</p>
@@ -580,12 +580,12 @@ class ScopeResource:
 
     def start_query_workload_insights_top_contributors(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         metric_name: "capo_networkflowmonitor.types.workload_insights_metric.WorkloadInsightsMetric",
         destination_category: "capo_networkflowmonitor.types.destination_category.DestinationCategory",
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         limit: Optional["capo_networkflowmonitor.types.limit.Limit"] = None,
     ) -> "capo_networkflowmonitor.types.start_query_workload_insights_top_contributors_output.StartQueryWorkloadInsightsTopContributorsOutput":
@@ -646,12 +646,12 @@ class ScopeResource:
 
     def start_query_workload_insights_top_contributors_data(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         metric_name: "capo_networkflowmonitor.types.workload_insights_metric.WorkloadInsightsMetric",
         destination_category: "capo_networkflowmonitor.types.destination_category.DestinationCategory",
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.start_query_workload_insights_top_contributors_data_output.StartQueryWorkloadInsightsTopContributorsDataOutput":
         """<p>Create a query with the Network Flow Monitor query interface that you can run to return data for workload insights top contributors. Specify the scope that you want to create a query for.</p> <p>The call returns a query ID that you can use with <a href="https://docs.aws.amazon.com/networkflowmonitor/2.0/APIReference/API_GetQueryResultsWorkloadInsightsTopContributorsData.html"> GetQueryResultsWorkloadInsightsTopContributorsData</a> to run the query and return the data for the top contributors for the workload insights for a scope.</p> <p>Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.</p>
@@ -708,9 +708,9 @@ class ScopeResource:
 
     def stop_query_workload_insights_top_contributors(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         query_id: str,
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.stop_query_workload_insights_top_contributors_output.StopQueryWorkloadInsightsTopContributorsOutput":
         """<p>Stop a top contributors query for workload insights. Specify the query that you want to stop by providing a query ID and a scope ID. </p> <p>Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.</p>
@@ -761,9 +761,9 @@ class ScopeResource:
 
     def stop_query_workload_insights_top_contributors_data(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         query_id: str,
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.stop_query_workload_insights_top_contributors_data_output.StopQueryWorkloadInsightsTopContributorsDataOutput":
         """<p>Stop a top contributors data query for workload insights. Specify the query that you want to stop by providing a query ID and a scope ID. </p> <p>Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.</p>
@@ -819,8 +819,8 @@ class AsyncScopeResource:
 
     async def create(
         self,
-        targets: "capo_networkflowmonitor.types.target_resource_list.TargetResourceList",
         *,
+        targets: "capo_networkflowmonitor.types.target_resource_list.TargetResourceList",
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         client_token: Optional[
             "capo_networkflowmonitor.types.uuid_string.UuidString"
@@ -881,8 +881,8 @@ class AsyncScopeResource:
 
     async def read(
         self,
-        scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         *,
+        scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_scope_output.GetScopeOutput":
         """<p>Gets information about a scope, including the name, status, tags, and target details. The scope in Network Flow Monitor is an account.</p>
@@ -932,8 +932,8 @@ class AsyncScopeResource:
 
     async def update(
         self,
-        scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         *,
+        scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         resources_to_add: Optional[
             "capo_networkflowmonitor.types.target_resource_list.TargetResourceList"
@@ -996,8 +996,8 @@ class AsyncScopeResource:
 
     async def delete(
         self,
-        scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         *,
+        scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.delete_scope_output.DeleteScopeOutput":
         """<p>Deletes a scope that has been defined.</p>
@@ -1104,9 +1104,9 @@ class AsyncScopeResource:
 
     async def get_query_results_workload_insights_top_contributors(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1167,9 +1167,9 @@ class AsyncScopeResource:
 
     async def get_query_results_workload_insights_top_contributors_data(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1230,9 +1230,9 @@ class AsyncScopeResource:
 
     async def get_query_status_workload_insights_top_contributors(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_query_status_workload_insights_top_contributors_output.GetQueryStatusWorkloadInsightsTopContributorsOutput":
         """<p>Return the data for a query with the Network Flow Monitor query interface. Specify the query that you want to return results for by providing a query ID and a monitor name. This query returns the top contributors for workload insights.</p> <p>When you start a query, use this call to check the status of the query to make sure that it has has <code>SUCCEEDED</code> before you review the results. Use the same query ID that you used for the corresponding API call to start the query, <code>StartQueryWorkloadInsightsTopContributors</code>.</p> <p>Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.</p>
@@ -1284,9 +1284,9 @@ class AsyncScopeResource:
 
     async def get_query_status_workload_insights_top_contributors_data(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_query_status_workload_insights_top_contributors_data_output.GetQueryStatusWorkloadInsightsTopContributorsDataOutput":
         """<p>Returns the current status of a query for the Network Flow Monitor query interface, for a specified query ID and monitor. This call returns the query status for the top contributors data for workload insights.</p> <p>When you start a query, use this call to check the status of the query to make sure that it has has <code>SUCCEEDED</code> before you review the results. Use the same query ID that you used for the corresponding API call to start the query, <code>StartQueryWorkloadInsightsTopContributorsData</code>.</p> <p>Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.</p> <p>The top contributor network flows overall are for a specific metric type, for example, the number of retransmissions.</p>
@@ -1338,12 +1338,12 @@ class AsyncScopeResource:
 
     async def start_query_workload_insights_top_contributors(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         metric_name: "capo_networkflowmonitor.types.workload_insights_metric.WorkloadInsightsMetric",
         destination_category: "capo_networkflowmonitor.types.destination_category.DestinationCategory",
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         limit: Optional["capo_networkflowmonitor.types.limit.Limit"] = None,
     ) -> "capo_networkflowmonitor.types.start_query_workload_insights_top_contributors_output.StartQueryWorkloadInsightsTopContributorsOutput":
@@ -1405,12 +1405,12 @@ class AsyncScopeResource:
 
     async def start_query_workload_insights_top_contributors_data(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         metric_name: "capo_networkflowmonitor.types.workload_insights_metric.WorkloadInsightsMetric",
         destination_category: "capo_networkflowmonitor.types.destination_category.DestinationCategory",
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.start_query_workload_insights_top_contributors_data_output.StartQueryWorkloadInsightsTopContributorsDataOutput":
         """<p>Create a query with the Network Flow Monitor query interface that you can run to return data for workload insights top contributors. Specify the scope that you want to create a query for.</p> <p>The call returns a query ID that you can use with <a href="https://docs.aws.amazon.com/networkflowmonitor/2.0/APIReference/API_GetQueryResultsWorkloadInsightsTopContributorsData.html"> GetQueryResultsWorkloadInsightsTopContributorsData</a> to run the query and return the data for the top contributors for the workload insights for a scope.</p> <p>Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.</p>
@@ -1468,9 +1468,9 @@ class AsyncScopeResource:
 
     async def stop_query_workload_insights_top_contributors(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.stop_query_workload_insights_top_contributors_output.StopQueryWorkloadInsightsTopContributorsOutput":
         """<p>Stop a top contributors query for workload insights. Specify the query that you want to stop by providing a query ID and a scope ID. </p> <p>Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.</p>
@@ -1522,9 +1522,9 @@ class AsyncScopeResource:
 
     async def stop_query_workload_insights_top_contributors_data(
         self,
+        *,
         scope_id: "capo_networkflowmonitor.types.scope_id.ScopeId",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.stop_query_workload_insights_top_contributors_data_output.StopQueryWorkloadInsightsTopContributorsDataOutput":
         """<p>Stop a top contributors data query for workload insights. Specify the query that you want to stop by providing a query ID and a scope ID. </p> <p>Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.</p>

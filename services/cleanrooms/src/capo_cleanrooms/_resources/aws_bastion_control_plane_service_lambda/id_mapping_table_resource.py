@@ -54,10 +54,10 @@ class IdMappingTableResource:
 
     def create(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         name: "capo_cleanrooms.types.resource_alias.ResourceAlias",
         input_reference_config: "capo_cleanrooms.types.id_mapping_table_input_reference_config.IdMappingTableInputReferenceConfig",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -125,9 +125,9 @@ class IdMappingTableResource:
 
     def read(
         self,
+        *,
         id_mapping_table_identifier: "capo_cleanrooms.types.uuid.UUID",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_id_mapping_table_output.GetIdMappingTableOutput":
         """<p>Retrieves an ID mapping table.</p>
@@ -177,9 +177,9 @@ class IdMappingTableResource:
 
     def update(
         self,
+        *,
         id_mapping_table_identifier: "capo_cleanrooms.types.uuid.UUID",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -239,9 +239,9 @@ class IdMappingTableResource:
 
     def delete(
         self,
+        *,
         id_mapping_table_identifier: "capo_cleanrooms.types.uuid.UUID",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_id_mapping_table_output.DeleteIdMappingTableOutput":
         """<p>Deletes an ID mapping table.</p>
@@ -291,8 +291,8 @@ class IdMappingTableResource:
 
     def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -352,9 +352,9 @@ class IdMappingTableResource:
 
     def populate_id_mapping_table(
         self,
+        *,
         id_mapping_table_identifier: "capo_cleanrooms.types.uuid.UUID",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         job_type: Optional["capo_cleanrooms.types.job_type.JobType"] = None,
     ) -> "capo_cleanrooms.types.populate_id_mapping_table_output.PopulateIdMappingTableOutput":
@@ -415,10 +415,10 @@ class AsyncIdMappingTableResource:
 
     async def create(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         name: "capo_cleanrooms.types.resource_alias.ResourceAlias",
         input_reference_config: "capo_cleanrooms.types.id_mapping_table_input_reference_config.IdMappingTableInputReferenceConfig",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -487,9 +487,9 @@ class AsyncIdMappingTableResource:
 
     async def read(
         self,
+        *,
         id_mapping_table_identifier: "capo_cleanrooms.types.uuid.UUID",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_id_mapping_table_output.GetIdMappingTableOutput":
         """<p>Retrieves an ID mapping table.</p>
@@ -540,9 +540,9 @@ class AsyncIdMappingTableResource:
 
     async def update(
         self,
+        *,
         id_mapping_table_identifier: "capo_cleanrooms.types.uuid.UUID",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -603,9 +603,9 @@ class AsyncIdMappingTableResource:
 
     async def delete(
         self,
+        *,
         id_mapping_table_identifier: "capo_cleanrooms.types.uuid.UUID",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_id_mapping_table_output.DeleteIdMappingTableOutput":
         """<p>Deletes an ID mapping table.</p>
@@ -656,8 +656,8 @@ class AsyncIdMappingTableResource:
 
     async def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -718,9 +718,9 @@ class AsyncIdMappingTableResource:
 
     async def populate_id_mapping_table(
         self,
+        *,
         id_mapping_table_identifier: "capo_cleanrooms.types.uuid.UUID",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         job_type: Optional["capo_cleanrooms.types.job_type.JobType"] = None,
     ) -> "capo_cleanrooms.types.populate_id_mapping_table_output.PopulateIdMappingTableOutput":

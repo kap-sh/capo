@@ -458,11 +458,11 @@ class StorageGatewayClient:
 
     def activate_gateway(
         self,
+        *,
         activation_key: "capo_storage_gateway.types.activation_key.ActivationKey",
         gateway_name: "capo_storage_gateway.types.gateway_name.GatewayName",
         gateway_timezone: "capo_storage_gateway.types.gateway_timezone.GatewayTimezone",
         gateway_region: "capo_storage_gateway.types.region_id.RegionId",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         gateway_type: Optional[
             "capo_storage_gateway.types.gateway_type.GatewayType"
@@ -541,9 +541,9 @@ class StorageGatewayClient:
 
     def add_cache(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         disk_ids: "capo_storage_gateway.types.disk_ids.DiskIds",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.add_cache_output.AddCacheOutput":
         """<p>Configures one or more gateway local disks as cache for a gateway. This operation is only supported in the cached volume, tape, and file gateway type (see <a href="https://docs.aws.amazon.com/storagegateway/latest/userguide/StorageGatewayConcepts.html">How Storage Gateway works (architecture)</a>.</p> <p>In the request, you specify the gateway Amazon Resource Name (ARN) to which you want to add cache, and one or more disk IDs that you want to configure as cache.</p>
@@ -595,9 +595,9 @@ class StorageGatewayClient:
 
     def add_tags_to_resource(
         self,
+        *,
         resource_arn: "capo_storage_gateway.types.resource_arn.ResourceARN",
         tags: "capo_storage_gateway.types.tags.Tags",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> (
         "capo_storage_gateway.types.add_tags_to_resource_output.AddTagsToResourceOutput"
@@ -652,9 +652,9 @@ class StorageGatewayClient:
 
     def add_upload_buffer(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         disk_ids: "capo_storage_gateway.types.disk_ids.DiskIds",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.add_upload_buffer_output.AddUploadBufferOutput":
         """<p>Configures one or more gateway local disks as upload buffer for a specified gateway. This operation is supported for the stored volume, cached volume, and tape gateway types.</p> <p>In the request, you specify the gateway Amazon Resource Name (ARN) to which you want to add upload buffer, and one or more disk IDs that you want to configure as upload buffer.</p>
@@ -706,9 +706,9 @@ class StorageGatewayClient:
 
     def add_working_storage(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         disk_ids: "capo_storage_gateway.types.disk_ids.DiskIds",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> (
         "capo_storage_gateway.types.add_working_storage_output.AddWorkingStorageOutput"
@@ -762,9 +762,9 @@ class StorageGatewayClient:
 
     def assign_tape_pool(
         self,
+        *,
         tape_arn: "capo_storage_gateway.types.tape_arn.TapeARN",
         pool_id: "capo_storage_gateway.types.pool_id.PoolId",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         bypass_governance_retention: Optional[
             "capo_storage_gateway.types.boolean2.Boolean2"
@@ -817,12 +817,12 @@ class StorageGatewayClient:
 
     def associate_file_system(
         self,
+        *,
         user_name: "capo_storage_gateway.types.domain_user_name.DomainUserName",
         password: "capo_storage_gateway.types.domain_user_password.DomainUserPassword",
         client_token: "capo_storage_gateway.types.client_token.ClientToken",
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         location_arn: "capo_storage_gateway.types.file_system_location_arn.FileSystemLocationARN",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         tags: Optional["capo_storage_gateway.types.tags.Tags"] = None,
         audit_destination_arn: Optional[
@@ -907,10 +907,10 @@ class StorageGatewayClient:
 
     def attach_volume(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         network_interface_id: "capo_storage_gateway.types.network_interface_id.NetworkInterfaceId",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         target_name: Optional[
             "capo_storage_gateway.types.target_name.TargetName"
@@ -969,9 +969,9 @@ class StorageGatewayClient:
 
     def cancel_archival(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         tape_arn: "capo_storage_gateway.types.tape_arn.TapeARN",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.cancel_archival_output.CancelArchivalOutput":
         """<p>Cancels archiving of a virtual tape to the virtual tape shelf (VTS) after the archiving process is initiated. This operation is only supported in the tape gateway type.</p>
@@ -1023,8 +1023,8 @@ class StorageGatewayClient:
 
     def cancel_cache_report(
         self,
-        cache_report_arn: "capo_storage_gateway.types.cache_report_arn.CacheReportARN",
         *,
+        cache_report_arn: "capo_storage_gateway.types.cache_report_arn.CacheReportARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> (
         "capo_storage_gateway.types.cancel_cache_report_output.CancelCacheReportOutput"
@@ -1071,9 +1071,9 @@ class StorageGatewayClient:
 
     def cancel_retrieval(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         tape_arn: "capo_storage_gateway.types.tape_arn.TapeARN",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.cancel_retrieval_output.CancelRetrievalOutput":
         """<p>Cancels retrieval of a virtual tape from the virtual tape shelf (VTS) to a gateway after the retrieval process is initiated. The virtual tape is returned to the VTS. This operation is only supported in the tape gateway type.</p>
@@ -1125,12 +1125,12 @@ class StorageGatewayClient:
 
     def create_cachedi_scsi_volume(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         volume_size_in_bytes: "capo_storage_gateway.types.long.long",
         target_name: "capo_storage_gateway.types.target_name.TargetName",
         network_interface_id: "capo_storage_gateway.types.network_interface_id.NetworkInterfaceId",
         client_token: "capo_storage_gateway.types.client_token.ClientToken",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         snapshot_id: Optional[
             "capo_storage_gateway.types.snapshot_id.SnapshotId"
@@ -1212,11 +1212,11 @@ class StorageGatewayClient:
 
     def create_nfs_file_share(
         self,
+        *,
         client_token: "capo_storage_gateway.types.client_token.ClientToken",
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         role: "capo_storage_gateway.types.role.Role",
         location_arn: "capo_storage_gateway.types.location_arn.LocationARN",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         nfs_file_share_defaults: Optional[
             "capo_storage_gateway.types.nfs_file_share_defaults.NFSFileShareDefaults"
@@ -1359,11 +1359,11 @@ class StorageGatewayClient:
 
     def create_smb_file_share(
         self,
+        *,
         client_token: "capo_storage_gateway.types.client_token.ClientToken",
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         role: "capo_storage_gateway.types.role.Role",
         location_arn: "capo_storage_gateway.types.location_arn.LocationARN",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         encryption_type: Optional[
             "capo_storage_gateway.types.encryption_type.EncryptionType"
@@ -1534,9 +1534,9 @@ class StorageGatewayClient:
 
     def create_snapshot(
         self,
+        *,
         volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         snapshot_description: "capo_storage_gateway.types.snapshot_description.SnapshotDescription",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         tags: Optional["capo_storage_gateway.types.tags.Tags"] = None,
     ) -> "capo_storage_gateway.types.create_snapshot_output.CreateSnapshotOutput":
@@ -1594,9 +1594,9 @@ class StorageGatewayClient:
 
     def create_snapshot_from_volume_recovery_point(
         self,
+        *,
         volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         snapshot_description: "capo_storage_gateway.types.snapshot_description.SnapshotDescription",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         tags: Optional["capo_storage_gateway.types.tags.Tags"] = None,
     ) -> "capo_storage_gateway.types.create_snapshot_from_volume_recovery_point_output.CreateSnapshotFromVolumeRecoveryPointOutput":
@@ -1654,12 +1654,12 @@ class StorageGatewayClient:
 
     def create_storedi_scsi_volume(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         disk_id: "capo_storage_gateway.types.disk_id.DiskId",
         preserve_existing_data: "capo_storage_gateway.types.boolean2.Boolean2",
         target_name: "capo_storage_gateway.types.target_name.TargetName",
         network_interface_id: "capo_storage_gateway.types.network_interface_id.NetworkInterfaceId",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         snapshot_id: Optional[
             "capo_storage_gateway.types.snapshot_id.SnapshotId"
@@ -1735,9 +1735,9 @@ class StorageGatewayClient:
 
     def create_tape_pool(
         self,
+        *,
         pool_name: "capo_storage_gateway.types.pool_name.PoolName",
         storage_class: "capo_storage_gateway.types.tape_storage_class.TapeStorageClass",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         retention_lock_type: Optional[
             "capo_storage_gateway.types.retention_lock_type.RetentionLockType"
@@ -1800,12 +1800,12 @@ class StorageGatewayClient:
 
     def create_tapes(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         tape_size_in_bytes: "capo_storage_gateway.types.tape_size.TapeSize",
         client_token: "capo_storage_gateway.types.client_token.ClientToken",
         num_tapes_to_create: "capo_storage_gateway.types.num_tapes_to_create.NumTapesToCreate",
         tape_barcode_prefix: "capo_storage_gateway.types.tape_barcode_prefix.TapeBarcodePrefix",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         kms_encrypted: Optional["capo_storage_gateway.types.boolean.Boolean"] = None,
         kms_key: Optional["capo_storage_gateway.types.kms_key.KMSKey"] = None,
@@ -1884,10 +1884,10 @@ class StorageGatewayClient:
 
     def create_tape_with_barcode(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         tape_size_in_bytes: "capo_storage_gateway.types.tape_size.TapeSize",
         tape_barcode: "capo_storage_gateway.types.tape_barcode.TapeBarcode",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         kms_encrypted: Optional["capo_storage_gateway.types.boolean.Boolean"] = None,
         kms_key: Optional["capo_storage_gateway.types.kms_key.KMSKey"] = None,
@@ -1962,8 +1962,8 @@ class StorageGatewayClient:
 
     def delete_automatic_tape_creation_policy(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.delete_automatic_tape_creation_policy_output.DeleteAutomaticTapeCreationPolicyOutput":
         """<p>Deletes the automatic tape creation policy of a gateway. If you delete this policy, new virtual tapes must be created manually. Use the Amazon Resource Name (ARN) of the gateway in your request to remove the policy.</p>
@@ -2005,9 +2005,9 @@ class StorageGatewayClient:
 
     def delete_bandwidth_rate_limit(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         bandwidth_type: "capo_storage_gateway.types.bandwidth_type.BandwidthType",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.delete_bandwidth_rate_limit_output.DeleteBandwidthRateLimitOutput":
         """<p>Deletes the bandwidth rate limits of a gateway. You can delete either the upload and download bandwidth rate limit, or you can delete both. If you delete only one of the limits, the other limit remains unchanged. To specify which gateway to work with, use the Amazon Resource Name (ARN) of the gateway in your request. This operation is supported only for the stored volume, cached volume, and tape gateway types.</p>
@@ -2059,8 +2059,8 @@ class StorageGatewayClient:
 
     def delete_cache_report(
         self,
-        cache_report_arn: "capo_storage_gateway.types.cache_report_arn.CacheReportARN",
         *,
+        cache_report_arn: "capo_storage_gateway.types.cache_report_arn.CacheReportARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> (
         "capo_storage_gateway.types.delete_cache_report_output.DeleteCacheReportOutput"
@@ -2107,9 +2107,9 @@ class StorageGatewayClient:
 
     def delete_chap_credentials(
         self,
+        *,
         target_arn: "capo_storage_gateway.types.target_arn.TargetARN",
         initiator_name: "capo_storage_gateway.types.iqn_name.IqnName",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.delete_chap_credentials_output.DeleteChapCredentialsOutput":
         """<p>Deletes Challenge-Handshake Authentication Protocol (CHAP) credentials for a specified iSCSI target and initiator pair. This operation is supported in volume and tape gateway types.</p>
@@ -2162,8 +2162,8 @@ class StorageGatewayClient:
 
     def delete_file_share(
         self,
-        file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         *,
+        file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         force_delete: Optional["capo_storage_gateway.types.boolean2.Boolean2"] = None,
     ) -> "capo_storage_gateway.types.delete_file_share_output.DeleteFileShareOutput":
@@ -2212,8 +2212,8 @@ class StorageGatewayClient:
 
     def delete_gateway(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.delete_gateway_output.DeleteGatewayOutput":
         """<p>Deletes a gateway. To specify which gateway to delete, use the Amazon Resource Name (ARN) of the gateway in your request. The operation deletes the gateway; however, it does not delete the gateway virtual machine (VM) from your host computer.</p> <p>After you delete a gateway, you cannot reactivate it. Completed snapshots of the gateway volumes are not deleted upon deleting the gateway, however, pending snapshots will not complete. After you delete a gateway, your next step is to remove it from your environment.</p> <important> <p>You no longer pay software charges after the gateway is deleted; however, your existing Amazon EBS snapshots persist and you will continue to be billed for these snapshots. You can choose to remove all remaining Amazon EBS snapshots by canceling your Amazon EC2 subscription. If you prefer not to cancel your Amazon EC2 subscription, you can delete your snapshots using the Amazon EC2 console. For more information, see the <a href="http://aws.amazon.com/storagegateway">Storage Gateway detail page</a>.</p> </important>
@@ -2261,8 +2261,8 @@ class StorageGatewayClient:
 
     def delete_snapshot_schedule(
         self,
-        volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         *,
+        volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.delete_snapshot_schedule_output.DeleteSnapshotScheduleOutput":
         """<p>Deletes a snapshot of a volume.</p> <p>You can take snapshots of your gateway volumes on a scheduled or ad hoc basis. This API action enables you to delete a snapshot schedule for a volume. For more information, see <a href="https://docs.aws.amazon.com/storagegateway/latest/userguide/backing-up-volumes.html">Backing up your volumes</a>. In the <code>DeleteSnapshotSchedule</code> request, you identify the volume by providing its Amazon Resource Name (ARN). This operation is only supported for cached volume gateway types.</p> <note> <p>To list or delete a snapshot, you must use the Amazon EC2 API. For more information, go to <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeSnapshots.html">DescribeSnapshots</a> in the <i>Amazon Elastic Compute Cloud API Reference</i>.</p> </note>
@@ -2313,9 +2313,9 @@ class StorageGatewayClient:
 
     def delete_tape(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         tape_arn: "capo_storage_gateway.types.tape_arn.TapeARN",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         bypass_governance_retention: Optional[
             "capo_storage_gateway.types.boolean2.Boolean2"
@@ -2374,8 +2374,8 @@ class StorageGatewayClient:
 
     def delete_tape_archive(
         self,
-        tape_arn: "capo_storage_gateway.types.tape_arn.TapeARN",
         *,
+        tape_arn: "capo_storage_gateway.types.tape_arn.TapeARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         bypass_governance_retention: Optional[
             "capo_storage_gateway.types.boolean2.Boolean2"
@@ -2434,8 +2434,8 @@ class StorageGatewayClient:
 
     def delete_tape_pool(
         self,
-        pool_arn: "capo_storage_gateway.types.pool_arn.PoolARN",
         *,
+        pool_arn: "capo_storage_gateway.types.pool_arn.PoolARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.delete_tape_pool_output.DeleteTapePoolOutput":
         """<p>Delete a custom tape pool. A custom tape pool can only be deleted if there are no tapes in the pool and if there are no automatic tape creation policies that reference the custom tape pool.</p>
@@ -2480,8 +2480,8 @@ class StorageGatewayClient:
 
     def delete_volume(
         self,
-        volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         *,
+        volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.delete_volume_output.DeleteVolumeOutput":
         """<p>Deletes the specified storage volume that you previously created using the <a>CreateCachediSCSIVolume</a> or <a>CreateStorediSCSIVolume</a> API. This operation is only supported in the cached volume and stored volume types. For stored volume gateways, the local disk that was configured as the storage volume is not deleted. You can reuse the local disk to create another storage volume.</p> <p>Before you delete a volume, make sure there are no iSCSI connections to the volume you are deleting. You should also make sure there is no snapshot in progress. You can use the Amazon Elastic Compute Cloud (Amazon EC2) API to query snapshots on the volume you are deleting and check the snapshot status. For more information, go to <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeSnapshots.html">DescribeSnapshots</a> in the <i>Amazon Elastic Compute Cloud API Reference</i>.</p> <p>In the request, you must provide the Amazon Resource Name (ARN) of the storage volume you want to delete.</p>
@@ -2532,8 +2532,8 @@ class StorageGatewayClient:
 
     def describe_availability_monitor_test(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_availability_monitor_test_output.DescribeAvailabilityMonitorTestOutput":
         """<p>Returns information about the most recent high availability monitoring test that was performed on the host in a cluster. If a test isn't performed, the status and start time in the response would be null.</p>
@@ -2575,8 +2575,8 @@ class StorageGatewayClient:
 
     def describe_bandwidth_rate_limit(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_bandwidth_rate_limit_output.DescribeBandwidthRateLimitOutput":
         """<p>Returns the bandwidth rate limits of a gateway. By default, these limits are not set, which means no bandwidth rate limiting is in effect. This operation is supported only for the stored volume, cached volume, and tape gateway types. To describe bandwidth rate limits for S3 file gateways, use <a>DescribeBandwidthRateLimitSchedule</a>.</p> <p>This operation returns a value for a bandwidth rate limit only if the limit is set. If no limits are set for the gateway, then this operation returns only the gateway ARN in the response body. To specify which gateway to describe, use the Amazon Resource Name (ARN) of the gateway in your request.</p>
@@ -2624,8 +2624,8 @@ class StorageGatewayClient:
 
     def describe_bandwidth_rate_limit_schedule(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_bandwidth_rate_limit_schedule_output.DescribeBandwidthRateLimitScheduleOutput":
         """<p> Returns information about the bandwidth rate limit schedule of a gateway. By default, gateways do not have bandwidth rate limit schedules, which means no bandwidth rate limiting is in effect. This operation is supported only for volume, tape and S3 file gateways. FSx file gateways do not support bandwidth rate limits.</p> <p>This operation returns information about a gateway's bandwidth rate limit schedule. A bandwidth rate limit schedule consists of one or more bandwidth rate limit intervals. A bandwidth rate limit interval defines a period of time on one or more days of the week, during which bandwidth rate limits are specified for uploading, downloading, or both. </p> <p> A bandwidth rate limit interval consists of one or more days of the week, a start hour and minute, an ending hour and minute, and bandwidth rate limits for uploading and downloading </p> <p> If no bandwidth rate limit schedule intervals are set for the gateway, this operation returns an empty response. To specify which gateway to describe, use the Amazon Resource Name (ARN) of the gateway in your request.</p>
@@ -2667,8 +2667,8 @@ class StorageGatewayClient:
 
     def describe_cache(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_cache_output.DescribeCacheOutput":
         """<p>Returns information about the cache of a gateway. This operation is only supported in the cached volume, tape, and file gateway types.</p> <p>The response includes disk IDs that are configured as cache, and it includes the amount of cache allocated and used.</p>
@@ -2716,8 +2716,8 @@ class StorageGatewayClient:
 
     def describe_cachedi_scsi_volumes(
         self,
-        volume_ar_ns: "capo_storage_gateway.types.volume_ar_ns.VolumeARNs",
         *,
+        volume_ar_ns: "capo_storage_gateway.types.volume_ar_ns.VolumeARNs",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_cachedi_scsi_volumes_output.DescribeCachediSCSIVolumesOutput":
         """<p>Returns a description of the gateway volumes specified in the request. This operation is only supported in the cached volume gateway types.</p> <p>The list of gateway volumes in the request must be from one gateway. In the response, Storage Gateway returns volume information sorted by volume Amazon Resource Name (ARN).</p>
@@ -2768,8 +2768,8 @@ class StorageGatewayClient:
 
     def describe_cache_report(
         self,
-        cache_report_arn: "capo_storage_gateway.types.cache_report_arn.CacheReportARN",
         *,
+        cache_report_arn: "capo_storage_gateway.types.cache_report_arn.CacheReportARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_cache_report_output.DescribeCacheReportOutput":
         """<p>Returns information about the specified cache report, including completion status and generation progress.</p>
@@ -2814,8 +2814,8 @@ class StorageGatewayClient:
 
     def describe_chap_credentials(
         self,
-        target_arn: "capo_storage_gateway.types.target_arn.TargetARN",
         *,
+        target_arn: "capo_storage_gateway.types.target_arn.TargetARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_chap_credentials_output.DescribeChapCredentialsOutput":
         """<p>Returns an array of Challenge-Handshake Authentication Protocol (CHAP) credentials information for a specified iSCSI target, one for each target-initiator pair. This operation is supported in the volume and tape gateway types.</p>
@@ -2876,8 +2876,8 @@ class StorageGatewayClient:
 
     def describe_file_system_associations(
         self,
-        file_system_association_arn_list: "capo_storage_gateway.types.file_system_association_arn_list.FileSystemAssociationARNList",
         *,
+        file_system_association_arn_list: "capo_storage_gateway.types.file_system_association_arn_list.FileSystemAssociationARNList",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_file_system_associations_output.DescribeFileSystemAssociationsOutput":
         """<p>Gets the file system association information. This operation is only supported for FSx File Gateways.</p>
@@ -2922,8 +2922,8 @@ class StorageGatewayClient:
 
     def describe_gateway_information(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_gateway_information_output.DescribeGatewayInformationOutput":
         """<p>Returns metadata about a gateway such as its name, network interfaces, time zone, status, and software version. To specify which gateway to describe, use the Amazon Resource Name (ARN) of the gateway in your request.</p>
@@ -2983,8 +2983,8 @@ class StorageGatewayClient:
 
     def describe_maintenance_start_time(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_maintenance_start_time_output.DescribeMaintenanceStartTimeOutput":
         """<p>Returns your gateway's maintenance window schedule information, with values for monthly or weekly cadence, specific day and time to begin maintenance, and which types of updates to apply. Time values returned are for the gateway's time zone.</p>
@@ -3032,8 +3032,8 @@ class StorageGatewayClient:
 
     def describe_nfs_file_shares(
         self,
-        file_share_arn_list: "capo_storage_gateway.types.file_share_arn_list.FileShareARNList",
         *,
+        file_share_arn_list: "capo_storage_gateway.types.file_share_arn_list.FileShareARNList",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_nfs_file_shares_output.DescribeNFSFileSharesOutput":
         """<p>Gets a description for one or more Network File System (NFS) file shares from an S3 File Gateway. This operation is only supported for S3 File Gateways.</p>
@@ -3078,8 +3078,8 @@ class StorageGatewayClient:
 
     def describe_smb_file_shares(
         self,
-        file_share_arn_list: "capo_storage_gateway.types.file_share_arn_list.FileShareARNList",
         *,
+        file_share_arn_list: "capo_storage_gateway.types.file_share_arn_list.FileShareARNList",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_smb_file_shares_output.DescribeSMBFileSharesOutput":
         """<p>Gets a description for one or more Server Message Block (SMB) file shares from a S3 File Gateway. This operation is only supported for S3 File Gateways.</p>
@@ -3124,8 +3124,8 @@ class StorageGatewayClient:
 
     def describe_smb_settings(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_smb_settings_output.DescribeSMBSettingsOutput":
         """<p>Gets a description of a Server Message Block (SMB) file share settings from a file gateway. This operation is only supported for file gateways.</p>
@@ -3167,8 +3167,8 @@ class StorageGatewayClient:
 
     def describe_snapshot_schedule(
         self,
-        volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         *,
+        volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_snapshot_schedule_output.DescribeSnapshotScheduleOutput":
         """<p>Describes the snapshot schedule for the specified gateway volume. The snapshot schedule information includes intervals at which snapshots are automatically initiated on the volume. This operation is only supported in the cached volume and stored volume types.</p>
@@ -3219,8 +3219,8 @@ class StorageGatewayClient:
 
     def describe_storedi_scsi_volumes(
         self,
-        volume_ar_ns: "capo_storage_gateway.types.volume_ar_ns.VolumeARNs",
         *,
+        volume_ar_ns: "capo_storage_gateway.types.volume_ar_ns.VolumeARNs",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_storedi_scsi_volumes_output.DescribeStorediSCSIVolumesOutput":
         """<p>Returns the description of the gateway volumes specified in the request. The list of gateway volumes in the request must be from one gateway. In the response, Storage Gateway returns volume information sorted by volume ARNs. This operation is only supported in stored volume gateway type.</p>
@@ -3353,8 +3353,8 @@ class StorageGatewayClient:
 
     def describe_tape_recovery_points(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         marker: Optional["capo_storage_gateway.types.marker.Marker"] = None,
         limit: Optional[
@@ -3408,8 +3408,8 @@ class StorageGatewayClient:
 
     def iter_describe_tape_recovery_points(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         marker: Optional["capo_storage_gateway.types.marker.Marker"] = None,
         limit: Optional[
@@ -3419,8 +3419,8 @@ class StorageGatewayClient:
         _token = marker
         while True:
             _response = self.describe_tape_recovery_points(
-                gateway_arn=gateway_arn,
                 config_overrides=config_overrides,
+                gateway_arn=gateway_arn,
                 marker=_token,
                 limit=limit,
             )
@@ -3434,8 +3434,8 @@ class StorageGatewayClient:
 
     def describe_tapes(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         tape_ar_ns: Optional["capo_storage_gateway.types.tape_ar_ns.TapeARNs"] = None,
         marker: Optional["capo_storage_gateway.types.marker.Marker"] = None,
@@ -3499,8 +3499,8 @@ class StorageGatewayClient:
 
     def iter_describe_tapes(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         tape_ar_ns: Optional["capo_storage_gateway.types.tape_ar_ns.TapeARNs"] = None,
         marker: Optional["capo_storage_gateway.types.marker.Marker"] = None,
@@ -3511,8 +3511,8 @@ class StorageGatewayClient:
         _token = marker
         while True:
             _response = self.describe_tapes(
-                gateway_arn=gateway_arn,
                 config_overrides=config_overrides,
+                gateway_arn=gateway_arn,
                 tape_ar_ns=tape_ar_ns,
                 marker=_token,
                 limit=limit,
@@ -3527,8 +3527,8 @@ class StorageGatewayClient:
 
     def describe_upload_buffer(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_upload_buffer_output.DescribeUploadBufferOutput":
         """<p>Returns information about the upload buffer of a gateway. This operation is supported for the stored volume, cached volume, and tape gateway types.</p> <p>The response includes disk IDs that are configured as upload buffer space, and it includes the amount of upload buffer space allocated and used.</p>
@@ -3580,8 +3580,8 @@ class StorageGatewayClient:
 
     def describe_vtl_devices(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         vtl_device_ar_ns: Optional[
             "capo_storage_gateway.types.vtl_device_ar_ns.VTLDeviceARNs"
@@ -3647,8 +3647,8 @@ class StorageGatewayClient:
 
     def iter_describe_vtl_devices(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         vtl_device_ar_ns: Optional[
             "capo_storage_gateway.types.vtl_device_ar_ns.VTLDeviceARNs"
@@ -3661,8 +3661,8 @@ class StorageGatewayClient:
         _token = marker
         while True:
             _response = self.describe_vtl_devices(
-                gateway_arn=gateway_arn,
                 config_overrides=config_overrides,
+                gateway_arn=gateway_arn,
                 vtl_device_ar_ns=vtl_device_ar_ns,
                 marker=_token,
                 limit=limit,
@@ -3677,8 +3677,8 @@ class StorageGatewayClient:
 
     def describe_working_storage(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.describe_working_storage_output.DescribeWorkingStorageOutput":
         """<p>Returns information about the working storage of a gateway. This operation is only supported in the stored volumes gateway type. This operation is deprecated in cached volumes API version (20120630). Use DescribeUploadBuffer instead.</p> <note> <p>Working storage is also referred to as upload buffer. You can also use the DescribeUploadBuffer operation to add upload buffer to a stored volume gateway.</p> </note> <p>The response includes disk IDs that are configured as working storage, and it includes the amount of working storage allocated and used.</p>
@@ -3726,8 +3726,8 @@ class StorageGatewayClient:
 
     def detach_volume(
         self,
-        volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         *,
+        volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         force_detach: Optional["capo_storage_gateway.types.boolean.Boolean"] = None,
     ) -> "capo_storage_gateway.types.detach_volume_output.DetachVolumeOutput":
@@ -3776,8 +3776,8 @@ class StorageGatewayClient:
 
     def disable_gateway(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.disable_gateway_output.DisableGatewayOutput":
         """<p>Disables a tape gateway when the gateway is no longer functioning. For example, if your gateway VM is damaged, you can disable the gateway so you can recover virtual tapes.</p> <p>Use this operation for a tape gateway that is not reachable or not functioning. This operation is only supported in the tape gateway type.</p> <important> <p>After a gateway is disabled, it cannot be enabled.</p> </important>
@@ -3825,8 +3825,8 @@ class StorageGatewayClient:
 
     def disassociate_file_system(
         self,
-        file_system_association_arn: "capo_storage_gateway.types.file_system_association_arn.FileSystemAssociationARN",
         *,
+        file_system_association_arn: "capo_storage_gateway.types.file_system_association_arn.FileSystemAssociationARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         force_delete: Optional["capo_storage_gateway.types.boolean2.Boolean2"] = None,
     ) -> "capo_storage_gateway.types.disassociate_file_system_output.DisassociateFileSystemOutput":
@@ -3875,8 +3875,8 @@ class StorageGatewayClient:
 
     def evict_files_failing_upload(
         self,
-        file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         *,
+        file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         force_remove: Optional["capo_storage_gateway.types.boolean2.Boolean2"] = None,
     ) -> "capo_storage_gateway.types.evict_files_failing_upload_output.EvictFilesFailingUploadOutput":
@@ -3925,11 +3925,11 @@ class StorageGatewayClient:
 
     def join_domain(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         domain_name: "capo_storage_gateway.types.domain_name.DomainName",
         user_name: "capo_storage_gateway.types.domain_user_name.DomainUserName",
         password: "capo_storage_gateway.types.domain_user_password.DomainUserPassword",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         organizational_unit: Optional[
             "capo_storage_gateway.types.organizational_unit.OrganizationalUnit"
@@ -4367,8 +4367,8 @@ class StorageGatewayClient:
 
     def list_local_disks(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.list_local_disks_output.ListLocalDisksOutput":
         """<p>Returns a list of the gateway's local disks. To specify which gateway to describe, you use the Amazon Resource Name (ARN) of the gateway in the body of the request.</p> <p>The request returns a list of all disks, specifying which are configured as working storage, cache storage, or stored volume or not configured at all. The response includes a <code>DiskStatus</code> field. This field can have a value of present (the disk is available to use), missing (the disk is no longer connected to the gateway), or mismatch (the disk node is occupied by a disk that has incorrect metadata or the disk content is corrupted).</p>
@@ -4416,8 +4416,8 @@ class StorageGatewayClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_storage_gateway.types.resource_arn.ResourceARN",
         *,
+        resource_arn: "capo_storage_gateway.types.resource_arn.ResourceARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         marker: Optional["capo_storage_gateway.types.marker.Marker"] = None,
         limit: Optional[
@@ -4478,8 +4478,8 @@ class StorageGatewayClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_storage_gateway.types.resource_arn.ResourceARN",
         *,
+        resource_arn: "capo_storage_gateway.types.resource_arn.ResourceARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         marker: Optional["capo_storage_gateway.types.marker.Marker"] = None,
         limit: Optional[
@@ -4489,8 +4489,8 @@ class StorageGatewayClient:
         _token = marker
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 marker=_token,
                 limit=limit,
             )
@@ -4667,8 +4667,8 @@ class StorageGatewayClient:
 
     def list_volume_initiators(
         self,
-        volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         *,
+        volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.list_volume_initiators_output.ListVolumeInitiatorsOutput":
         """<p>Lists iSCSI initiators that are connected to a volume. You can use this operation to determine whether a volume is being used or not. This operation is only supported in the cached volume and stored volume gateway types.</p>
@@ -4713,8 +4713,8 @@ class StorageGatewayClient:
 
     def list_volume_recovery_points(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.list_volume_recovery_points_output.ListVolumeRecoveryPointsOutput":
         """<p>Lists the recovery points for a specified gateway. This operation is only supported in the cached volume gateway type.</p> <p>Each cache volume has one recovery point. A volume recovery point is a point in time at which all data of the volume is consistent and from which you can create a snapshot or clone a new cached volume from a source volume. To create a snapshot from a volume recovery point use the <a>CreateSnapshotFromVolumeRecoveryPoint</a> operation.</p>
@@ -4853,8 +4853,8 @@ class StorageGatewayClient:
 
     def notify_when_uploaded(
         self,
-        file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         *,
+        file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.notify_when_uploaded_output.NotifyWhenUploadedOutput":
         """<p>Sends you notification through Amazon EventBridge when all files written to your file share have been uploaded to Amazon S3.</p> <p>Storage Gateway can send a notification through Amazon EventBridge when all files written to your file share up to that point in time have been uploaded to Amazon S3. These files include files written to the file share up to the time that you make a request for notification. When the upload is done, Storage Gateway sends you notification through EventBridge. You can configure EventBridge to send the notification through event targets such as Amazon SNS or Lambda function. This operation is only supported for S3 File Gateways.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/filegateway/latest/files3/monitoring-file-gateway.html#get-notification">Getting file upload notification</a> in the <i>Amazon S3 File Gateway User Guide</i>.</p>
@@ -4896,8 +4896,8 @@ class StorageGatewayClient:
 
     def refresh_cache(
         self,
-        file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         *,
+        file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         folder_list: Optional[
             "capo_storage_gateway.types.folder_list.FolderList"
@@ -4952,9 +4952,9 @@ class StorageGatewayClient:
 
     def remove_tags_from_resource(
         self,
+        *,
         resource_arn: "capo_storage_gateway.types.resource_arn.ResourceARN",
         tag_keys: "capo_storage_gateway.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.remove_tags_from_resource_output.RemoveTagsFromResourceOutput":
         """<p>Removes one or more tags from the specified resource. This operation is supported in storage gateways of all types.</p>
@@ -5007,8 +5007,8 @@ class StorageGatewayClient:
 
     def reset_cache(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.reset_cache_output.ResetCacheOutput":
         """<p>Resets all cache disks that have encountered an error and makes the disks available for reconfiguration as cache storage. If your cache disk encounters an error, the gateway prevents read and write operations on virtual tapes in the gateway. For example, an error can occur when a disk is corrupted or removed from the gateway. When a cache is reset, the gateway loses its cache storage. At this point, you can reconfigure the disks as cache disks. This operation is only supported in the cached volume and tape types.</p> <important> <p>If the cache disk you are resetting contains data that has not been uploaded to Amazon S3 yet, that data can be lost. After you reset cache disks, there will be no configured cache disks left in the gateway, so you must configure at least one new cache disk for your gateway to function properly.</p> </important>
@@ -5056,9 +5056,9 @@ class StorageGatewayClient:
 
     def retrieve_tape_archive(
         self,
+        *,
         tape_arn: "capo_storage_gateway.types.tape_arn.TapeARN",
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.retrieve_tape_archive_output.RetrieveTapeArchiveOutput":
         """<p>Retrieves an archived virtual tape from the virtual tape shelf (VTS) to a tape gateway. Virtual tapes archived in the VTS are not associated with any gateway. However after a tape is retrieved, it is associated with a gateway, even though it is also listed in the VTS, that is, archive. This operation is only supported in the tape gateway type.</p> <p>Once a tape is successfully retrieved to a gateway, it cannot be retrieved again to another gateway. You must archive the tape again before you can retrieve it to another gateway. This operation is only supported in the tape gateway type.</p>
@@ -5111,9 +5111,9 @@ class StorageGatewayClient:
 
     def retrieve_tape_recovery_point(
         self,
+        *,
         tape_arn: "capo_storage_gateway.types.tape_arn.TapeARN",
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.retrieve_tape_recovery_point_output.RetrieveTapeRecoveryPointOutput":
         """<p>Retrieves the recovery point for the specified virtual tape. This operation is only supported in the tape gateway type.</p> <p>A recovery point is a point in time view of a virtual tape at which all the data on the tape is consistent. If your gateway crashes, virtual tapes that have recovery points can be recovered to a new gateway.</p> <note> <p>The virtual tape can be retrieved to only one gateway. The retrieved tape is read-only. The virtual tape can be retrieved to only a tape gateway. There is no charge for retrieving recovery points.</p> </note>
@@ -5165,9 +5165,9 @@ class StorageGatewayClient:
 
     def set_local_console_password(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         local_console_password: "capo_storage_gateway.types.local_console_password.LocalConsolePassword",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.set_local_console_password_output.SetLocalConsolePasswordOutput":
         """<p>Sets the password for your VM local console. When you log in to the local console for the first time, you log in to the VM with the default credentials. We recommend that you set a new password. You don't need to know the default password to set a new password.</p>
@@ -5229,9 +5229,9 @@ class StorageGatewayClient:
 
     def set_smb_guest_password(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         password: "capo_storage_gateway.types.smb_guest_password.SMBGuestPassword",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.set_smb_guest_password_output.SetSMBGuestPasswordOutput":
         """<p>Sets the password for the guest user <code>smbguest</code>. The <code>smbguest</code> user is the user when the authentication method for the file share is set to <code>GuestAccess</code>. This operation only supported for S3 File Gateways</p>
@@ -5288,8 +5288,8 @@ class StorageGatewayClient:
 
     def shutdown_gateway(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.shutdown_gateway_output.ShutdownGatewayOutput":
         """<p>Shuts down a Tape Gateway or Volume Gateway. To specify which gateway to shut down, use the Amazon Resource Name (ARN) of the gateway in the body of your request.</p> <note> <p>This API action cannot be used to shut down S3 File Gateway or FSx File Gateway.</p> </note> <p>The operation shuts down the gateway service component running in the gateway's virtual machine (VM) and not the host VM.</p> <note> <p>If you want to shut down the VM, it is recommended that you first shut down the gateway component in the VM to avoid unpredictable conditions.</p> </note> <p>After the gateway is shutdown, you cannot call any other API except <a>StartGateway</a>, <a>DescribeGatewayInformation</a>, and <a>ListGateways</a>. For more information, see <a>ActivateGateway</a>. Your applications cannot read from or write to the gateway's storage volumes, and there are no snapshots taken.</p> <note> <p>When you make a shutdown request, you will get a <code>200 OK</code> success response immediately. However, it might take some time for the gateway to shut down. You can call the <a>DescribeGatewayInformation</a> API to check the status. For more information, see <a>ActivateGateway</a>.</p> </note> <p>If do not intend to use the gateway again, you must delete the gateway (using <a>DeleteGateway</a>) to no longer pay software charges associated with the gateway.</p>
@@ -5337,8 +5337,8 @@ class StorageGatewayClient:
 
     def start_availability_monitor_test(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.start_availability_monitor_test_output.StartAvailabilityMonitorTestOutput":
         """<p>Start a test that verifies that the specified gateway is configured for High Availability monitoring in your host environment. This request only initiates the test and that a successful response only indicates that the test was started. It doesn't indicate that the test passed. For the status of the test, invoke the <code>DescribeAvailabilityMonitorTest</code> API.</p> <note> <p>Starting this test will cause your gateway to go offline for a brief period.</p> </note>
@@ -5380,12 +5380,12 @@ class StorageGatewayClient:
 
     def start_cache_report(
         self,
+        *,
         file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         role: "capo_storage_gateway.types.role.Role",
         location_arn: "capo_storage_gateway.types.location_arn.LocationARN",
         bucket_region: "capo_storage_gateway.types.region_id.RegionId",
         client_token: "capo_storage_gateway.types.client_token.ClientToken",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         vpc_endpoint_dns_name: Optional[
             "capo_storage_gateway.types.dns_host_name.DNSHostName"
@@ -5459,8 +5459,8 @@ class StorageGatewayClient:
 
     def start_gateway(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.start_gateway_output.StartGatewayOutput":
         """<p>Starts a gateway that you previously shut down (see <a>ShutdownGateway</a>). After the gateway starts, you can then make other API calls, your applications can read from or write to the gateway's storage volumes and you will be able to take snapshot backups.</p> <note> <p>When you make a request, you will get a 200 OK success response immediately. However, it might take some time for the gateway to be ready. You should call <a>DescribeGatewayInformation</a> and check the status before making any additional API calls. For more information, see <a>ActivateGateway</a>.</p> </note> <p>To specify which gateway to start, use the Amazon Resource Name (ARN) of the gateway in your request.</p>
@@ -5508,9 +5508,9 @@ class StorageGatewayClient:
 
     def update_automatic_tape_creation_policy(
         self,
+        *,
         automatic_tape_creation_rules: "capo_storage_gateway.types.automatic_tape_creation_rules.AutomaticTapeCreationRules",
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.update_automatic_tape_creation_policy_output.UpdateAutomaticTapeCreationPolicyOutput":
         """<p>Updates the automatic tape creation policy of a gateway. Use this to update the policy with a new set of automatic tape creation rules. This is only supported for tape gateways.</p> <p>By default, there is no automatic tape creation policy.</p> <note> <p>A gateway can have only one automatic tape creation policy.</p> </note>
@@ -5556,8 +5556,8 @@ class StorageGatewayClient:
 
     def update_bandwidth_rate_limit(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         average_upload_rate_limit_in_bits_per_sec: Optional[
             "capo_storage_gateway.types.bandwidth_upload_rate_limit.BandwidthUploadRateLimit"
@@ -5623,9 +5623,9 @@ class StorageGatewayClient:
 
     def update_bandwidth_rate_limit_schedule(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         bandwidth_rate_limit_intervals: "capo_storage_gateway.types.bandwidth_rate_limit_intervals.BandwidthRateLimitIntervals",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.update_bandwidth_rate_limit_schedule_output.UpdateBandwidthRateLimitScheduleOutput":
         """<p> Updates the bandwidth rate limit schedule for a specified gateway. By default, gateways do not have bandwidth rate limit schedules, which means no bandwidth rate limiting is in effect. Use this to initiate or update a gateway's bandwidth rate limit schedule. This operation is supported for volume, tape, and S3 file gateways. S3 file gateways support bandwidth rate limits for upload only. FSx file gateways do not support bandwidth rate limits.</p>
@@ -5671,10 +5671,10 @@ class StorageGatewayClient:
 
     def update_chap_credentials(
         self,
+        *,
         target_arn: "capo_storage_gateway.types.target_arn.TargetARN",
         secret_to_authenticate_initiator: "capo_storage_gateway.types.chap_secret.ChapSecret",
         initiator_name: "capo_storage_gateway.types.iqn_name.IqnName",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         secret_to_authenticate_target: Optional[
             "capo_storage_gateway.types.chap_secret.ChapSecret"
@@ -5745,8 +5745,8 @@ class StorageGatewayClient:
 
     def update_file_system_association(
         self,
-        file_system_association_arn: "capo_storage_gateway.types.file_system_association_arn.FileSystemAssociationARN",
         *,
+        file_system_association_arn: "capo_storage_gateway.types.file_system_association_arn.FileSystemAssociationARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         user_name: Optional[
             "capo_storage_gateway.types.domain_user_name.DomainUserName"
@@ -5824,8 +5824,8 @@ class StorageGatewayClient:
 
     def update_gateway_information(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         gateway_name: Optional[
             "capo_storage_gateway.types.gateway_name.GatewayName"
@@ -5898,8 +5898,8 @@ class StorageGatewayClient:
 
     def update_gateway_software_now(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         target_software_version: Optional[
             "capo_storage_gateway.types.target_software_version.TargetSoftwareVersion"
@@ -5955,8 +5955,8 @@ class StorageGatewayClient:
 
     def update_maintenance_start_time(
         self,
-        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         hour_of_day: Optional[
             "capo_storage_gateway.types.hour_of_day.HourOfDay"
@@ -6036,8 +6036,8 @@ class StorageGatewayClient:
 
     def update_nfs_file_share(
         self,
-        file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         *,
+        file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         encryption_type: Optional[
             "capo_storage_gateway.types.encryption_type.EncryptionType"
@@ -6160,8 +6160,8 @@ class StorageGatewayClient:
 
     def update_smb_file_share(
         self,
-        file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         *,
+        file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN",
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         encryption_type: Optional[
             "capo_storage_gateway.types.encryption_type.EncryptionType"
@@ -6306,9 +6306,9 @@ class StorageGatewayClient:
 
     def update_smb_file_share_visibility(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         file_shares_visible: "capo_storage_gateway.types.boolean.Boolean",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.update_smb_file_share_visibility_output.UpdateSMBFileShareVisibilityOutput":
         """<p>Controls whether the shares on an S3 File Gateway are visible in a net view or browse list. The operation is only supported for S3 File Gateways.</p>
@@ -6354,9 +6354,9 @@ class StorageGatewayClient:
 
     def update_smb_ldaps_settings(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         transport: "capo_storage_gateway.types.ldap_transport.LdapTransport",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         ldaps_ca_certificate_bundle: Optional[
             "capo_storage_gateway.types.ldaps_ca_certificate_bundle.LdapsCaCertificateBundle"
@@ -6429,9 +6429,9 @@ class StorageGatewayClient:
 
     def update_smb_local_groups(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         smb_local_groups: "capo_storage_gateway.types.smb_local_groups.SMBLocalGroups",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.update_smb_local_groups_output.UpdateSMBLocalGroupsOutput":
         """<p>Updates the list of Active Directory users and groups that have special permissions for SMB file shares on the gateway.</p>
@@ -6477,9 +6477,9 @@ class StorageGatewayClient:
 
     def update_smb_security_strategy(
         self,
+        *,
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         smb_security_strategy: "capo_storage_gateway.types.smb_security_strategy.SMBSecurityStrategy",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.update_smb_security_strategy_output.UpdateSMBSecurityStrategyOutput":
         """<p>Updates the SMB security strategy level for an Amazon S3 file gateway. This action is only supported for Amazon S3 file gateways.</p> <note> <p>For information about configuring this setting using the Amazon Web Services console, see <a href="https://docs.aws.amazon.com/filegateway/latest/files3/security-strategy.html">Setting a security level for your gateway</a> in the <i>Amazon S3 File Gateway User Guide</i>.</p> <p>A higher security strategy level can affect performance of the gateway.</p> </note>
@@ -6525,10 +6525,10 @@ class StorageGatewayClient:
 
     def update_snapshot_schedule(
         self,
+        *,
         volume_arn: "capo_storage_gateway.types.volume_arn.VolumeARN",
         start_at: "capo_storage_gateway.types.hour_of_day.HourOfDay",
         recurrence_in_hours: "capo_storage_gateway.types.recurrence_in_hours.RecurrenceInHours",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
         description: Optional[
             "capo_storage_gateway.types.description.Description"
@@ -6593,9 +6593,9 @@ class StorageGatewayClient:
 
     def update_vtl_device_type(
         self,
+        *,
         vtl_device_arn: "capo_storage_gateway.types.vtl_device_arn.VTLDeviceARN",
         device_type: "capo_storage_gateway.types.device_type.DeviceType",
-        *,
         config_overrides: Optional[StorageGatewayClientConfig] = None,
     ) -> "capo_storage_gateway.types.update_vtl_device_type_output.UpdateVTLDeviceTypeOutput":
         """<p>Updates the type of medium changer in a tape gateway. When you activate a tape gateway, you select a medium changer type for the tape gateway. This operation enables you to select a different type of medium changer after a tape gateway is activated. This operation is only supported in the tape gateway type.</p>

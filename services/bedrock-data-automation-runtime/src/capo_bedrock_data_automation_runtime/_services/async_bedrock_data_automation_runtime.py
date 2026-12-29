@@ -191,9 +191,9 @@ class AsyncBedrockDataAutomationRuntimeClient:
 
     async def invoke_data_automation(
         self,
+        *,
         input_configuration: "capo_bedrock_data_automation_runtime.types.sync_input_configuration.SyncInputConfiguration",
         data_automation_profile_arn: "capo_bedrock_data_automation_runtime.types.data_automation_profile_arn.DataAutomationProfileArn",
-        *,
         config_overrides: Optional[
             AsyncBedrockDataAutomationRuntimeClientConfig
         ] = None,
@@ -320,8 +320,8 @@ class AsyncBedrockDataAutomationRuntimeClient:
     async def tag_resource(
         self,
         resource_arn: "capo_bedrock_data_automation_runtime.types.taggable_resource_arn.TaggableResourceArn",
-        tags: "capo_bedrock_data_automation_runtime.types.tag_list.TagList",
         *,
+        tags: "capo_bedrock_data_automation_runtime.types.tag_list.TagList",
         config_overrides: Optional[
             AsyncBedrockDataAutomationRuntimeClientConfig
         ] = None,
@@ -372,8 +372,8 @@ class AsyncBedrockDataAutomationRuntimeClient:
     async def untag_resource(
         self,
         resource_arn: "capo_bedrock_data_automation_runtime.types.taggable_resource_arn.TaggableResourceArn",
-        tag_keys: "capo_bedrock_data_automation_runtime.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_bedrock_data_automation_runtime.types.tag_key_list.TagKeyList",
         config_overrides: Optional[
             AsyncBedrockDataAutomationRuntimeClientConfig
         ] = None,
@@ -422,10 +422,10 @@ class AsyncBedrockDataAutomationRuntimeClient:
 
     async def invoke_data_automation_async(
         self,
+        *,
         input_configuration: "capo_bedrock_data_automation_runtime.types.input_configuration.InputConfiguration",
         output_configuration: "capo_bedrock_data_automation_runtime.types.output_configuration.OutputConfiguration",
         data_automation_profile_arn: "capo_bedrock_data_automation_runtime.types.data_automation_profile_arn.DataAutomationProfileArn",
-        *,
         config_overrides: Optional[
             AsyncBedrockDataAutomationRuntimeClientConfig
         ] = None,

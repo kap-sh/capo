@@ -55,11 +55,11 @@ class AnalysisTemplateResource:
 
     def create(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         name: "capo_cleanrooms.types.table_alias.TableAlias",
         format: "capo_cleanrooms.types.analysis_format.AnalysisFormat",
         source: "capo_cleanrooms.types.analysis_source.AnalysisSource",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -173,9 +173,9 @@ class AnalysisTemplateResource:
 
     def read(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_template_identifier: "capo_cleanrooms.types.analysis_template_identifier.AnalysisTemplateIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_analysis_template_output.GetAnalysisTemplateOutput":
         """<p>Retrieves an analysis template.</p>
@@ -235,9 +235,9 @@ class AnalysisTemplateResource:
 
     def update(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_template_identifier: "capo_cleanrooms.types.analysis_template_identifier.AnalysisTemplateIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -305,9 +305,9 @@ class AnalysisTemplateResource:
 
     def delete(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_template_identifier: "capo_cleanrooms.types.analysis_template_identifier.AnalysisTemplateIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_analysis_template_output.DeleteAnalysisTemplateOutput":
         """<p>Deletes an analysis template.</p>
@@ -357,8 +357,8 @@ class AnalysisTemplateResource:
 
     def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -421,11 +421,11 @@ class AsyncAnalysisTemplateResource:
 
     async def create(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         name: "capo_cleanrooms.types.table_alias.TableAlias",
         format: "capo_cleanrooms.types.analysis_format.AnalysisFormat",
         source: "capo_cleanrooms.types.analysis_source.AnalysisSource",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -540,9 +540,9 @@ class AsyncAnalysisTemplateResource:
 
     async def read(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_template_identifier: "capo_cleanrooms.types.analysis_template_identifier.AnalysisTemplateIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_analysis_template_output.GetAnalysisTemplateOutput":
         """<p>Retrieves an analysis template.</p>
@@ -603,9 +603,9 @@ class AsyncAnalysisTemplateResource:
 
     async def update(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_template_identifier: "capo_cleanrooms.types.analysis_template_identifier.AnalysisTemplateIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -674,9 +674,9 @@ class AsyncAnalysisTemplateResource:
 
     async def delete(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_template_identifier: "capo_cleanrooms.types.analysis_template_identifier.AnalysisTemplateIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_analysis_template_output.DeleteAnalysisTemplateOutput":
         """<p>Deletes an analysis template.</p>
@@ -727,8 +727,8 @@ class AsyncAnalysisTemplateResource:
 
     async def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"

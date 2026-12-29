@@ -53,10 +53,10 @@ class ModelManifestResource:
 
     def put(
         self,
+        *,
         name: "capo_iotfleetwise.types.resource_name.resourceName",
         nodes: "capo_iotfleetwise.types.list_of_strings.listOfStrings",
         signal_catalog_arn: "capo_iotfleetwise.types.arn.arn",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         tags: Optional["capo_iotfleetwise.types.tag_list.TagList"] = None,
@@ -119,8 +119,8 @@ class ModelManifestResource:
 
     def read(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_model_manifest_response.GetModelManifestResponse":
         """<p> Retrieves information about a vehicle model (model manifest). </p>
@@ -168,8 +168,8 @@ class ModelManifestResource:
 
     def update(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         nodes_to_add: Optional["capo_iotfleetwise.types.node_paths.NodePaths"] = None,
@@ -239,8 +239,8 @@ class ModelManifestResource:
 
     def delete(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_model_manifest_response.DeleteModelManifestResponse":
         """<p> Deletes a vehicle model (model manifest).</p>
@@ -350,8 +350,8 @@ class ModelManifestResource:
 
     def list_model_manifest_nodes(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -413,10 +413,10 @@ class AsyncModelManifestResource:
 
     async def put(
         self,
+        *,
         name: "capo_iotfleetwise.types.resource_name.resourceName",
         nodes: "capo_iotfleetwise.types.list_of_strings.listOfStrings",
         signal_catalog_arn: "capo_iotfleetwise.types.arn.arn",
-        *,
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         tags: Optional["capo_iotfleetwise.types.tag_list.TagList"] = None,
@@ -480,8 +480,8 @@ class AsyncModelManifestResource:
 
     async def read(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_model_manifest_response.GetModelManifestResponse":
         """<p> Retrieves information about a vehicle model (model manifest). </p>
@@ -530,8 +530,8 @@ class AsyncModelManifestResource:
 
     async def update(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         nodes_to_add: Optional["capo_iotfleetwise.types.node_paths.NodePaths"] = None,
@@ -602,8 +602,8 @@ class AsyncModelManifestResource:
 
     async def delete(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_model_manifest_response.DeleteModelManifestResponse":
         """<p> Deletes a vehicle model (model manifest).</p>
@@ -715,8 +715,8 @@ class AsyncModelManifestResource:
 
     async def list_model_manifest_nodes(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,

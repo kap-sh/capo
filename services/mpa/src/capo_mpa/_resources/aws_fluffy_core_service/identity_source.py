@@ -39,8 +39,8 @@ class IdentitySource:
 
     def create(
         self,
-        identity_source_parameters: "capo_mpa.types.identity_source_parameters.IdentitySourceParameters",
         *,
+        identity_source_parameters: "capo_mpa.types.identity_source_parameters.IdentitySourceParameters",
         config_overrides: Optional[MPAClientConfig] = None,
         client_token: Optional["capo_mpa.types.token.Token"] = None,
         tags: Optional["capo_mpa.types.tags.Tags"] = None,
@@ -107,8 +107,8 @@ class IdentitySource:
 
     def read(
         self,
-        identity_source_arn: "capo_mpa.types.string.String",
         *,
+        identity_source_arn: "capo_mpa.types.string.String",
         config_overrides: Optional[MPAClientConfig] = None,
     ) -> "capo_mpa.types.get_identity_source_response.GetIdentitySourceResponse":
         """<p>Returns details for an identity source. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Identity Source</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -156,8 +156,8 @@ class IdentitySource:
 
     def delete(
         self,
-        identity_source_arn: "capo_mpa.types.string.String",
         *,
+        identity_source_arn: "capo_mpa.types.string.String",
         config_overrides: Optional[MPAClientConfig] = None,
     ) -> None:
         """<p>Deletes an identity source. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Identity Source</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -260,8 +260,8 @@ class AsyncIdentitySource:
 
     async def create(
         self,
-        identity_source_parameters: "capo_mpa.types.identity_source_parameters.IdentitySourceParameters",
         *,
+        identity_source_parameters: "capo_mpa.types.identity_source_parameters.IdentitySourceParameters",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         client_token: Optional["capo_mpa.types.token.Token"] = None,
         tags: Optional["capo_mpa.types.tags.Tags"] = None,
@@ -329,8 +329,8 @@ class AsyncIdentitySource:
 
     async def read(
         self,
-        identity_source_arn: "capo_mpa.types.string.String",
         *,
+        identity_source_arn: "capo_mpa.types.string.String",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.get_identity_source_response.GetIdentitySourceResponse":
         """<p>Returns details for an identity source. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Identity Source</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -379,8 +379,8 @@ class AsyncIdentitySource:
 
     async def delete(
         self,
-        identity_source_arn: "capo_mpa.types.string.String",
         *,
+        identity_source_arn: "capo_mpa.types.string.String",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> None:
         """<p>Deletes an identity source. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Identity Source</a> in the <i>Multi-party approval User Guide</i>.</p>

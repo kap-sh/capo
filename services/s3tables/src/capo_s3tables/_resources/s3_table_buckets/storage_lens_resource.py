@@ -40,8 +40,8 @@ class StorageLensResource:
 
     def delete_storage_lens_configuration(
         self,
-        storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         *,
+        storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         config_overrides: Optional[S3TablesClientConfig] = None,
     ) -> None:
         """<p>Deletes an Amazon S3 Storage Lens for Tables configuration. Send the request to the configuration's home Region. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteStorageLensConfiguration</code> permission to use this operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </dd> </dl>
@@ -88,8 +88,8 @@ class StorageLensResource:
 
     def get_storage_lens_configuration(
         self,
-        storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         *,
+        storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         config_overrides: Optional[S3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_storage_lens_configuration_response.GetStorageLensConfigurationResponse":
         """<p>Gets an Amazon S3 Storage Lens for Tables configuration. Send the request to the configuration's home Region. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>. For a complete list of S3 Storage Lens for Tables metrics, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html">Amazon S3 Storage Lens for Tables metrics glossary</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetStorageLensConfiguration</code> permission to use this operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </dd> </dl>
@@ -188,9 +188,9 @@ class StorageLensResource:
 
     def put_storage_lens_configuration(
         self,
+        *,
         storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         storage_lens_configuration: "capo_s3tables.types.storage_lens_configuration.StorageLensConfiguration",
-        *,
         config_overrides: Optional[S3TablesClientConfig] = None,
         tags: Optional["capo_s3tables.types.tags.Tags"] = None,
     ) -> "capo_s3tables.types.put_storage_lens_configuration_response.PutStorageLensConfigurationResponse":
@@ -250,8 +250,8 @@ class AsyncStorageLensResource:
 
     async def delete_storage_lens_configuration(
         self,
-        storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         *,
+        storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Deletes an Amazon S3 Storage Lens for Tables configuration. Send the request to the configuration's home Region. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteStorageLensConfiguration</code> permission to use this operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </dd> </dl>
@@ -299,8 +299,8 @@ class AsyncStorageLensResource:
 
     async def get_storage_lens_configuration(
         self,
-        storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         *,
+        storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_storage_lens_configuration_response.GetStorageLensConfigurationResponse":
         """<p>Gets an Amazon S3 Storage Lens for Tables configuration. Send the request to the configuration's home Region. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>. For a complete list of S3 Storage Lens for Tables metrics, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html">Amazon S3 Storage Lens for Tables metrics glossary</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetStorageLensConfiguration</code> permission to use this operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </dd> </dl>
@@ -401,9 +401,9 @@ class AsyncStorageLensResource:
 
     async def put_storage_lens_configuration(
         self,
+        *,
         storage_lens_id: "capo_s3tables.types.storage_lens_configuration_id.StorageLensConfigurationId",
         storage_lens_configuration: "capo_s3tables.types.storage_lens_configuration.StorageLensConfiguration",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         tags: Optional["capo_s3tables.types.tags.Tags"] = None,
     ) -> "capo_s3tables.types.put_storage_lens_configuration_response.PutStorageLensConfigurationResponse":

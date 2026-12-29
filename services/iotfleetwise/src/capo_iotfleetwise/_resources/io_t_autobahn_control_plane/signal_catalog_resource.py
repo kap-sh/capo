@@ -54,8 +54,8 @@ class SignalCatalogResource:
 
     def put(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         nodes: Optional["capo_iotfleetwise.types.nodes.Nodes"] = None,
@@ -118,8 +118,8 @@ class SignalCatalogResource:
 
     def read(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_signal_catalog_response.GetSignalCatalogResponse":
         """<p> Retrieves information about a signal catalog. </p>
@@ -167,8 +167,8 @@ class SignalCatalogResource:
 
     def update(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         nodes_to_add: Optional["capo_iotfleetwise.types.nodes.Nodes"] = None,
@@ -238,8 +238,8 @@ class SignalCatalogResource:
 
     def delete(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_signal_catalog_response.DeleteSignalCatalogResponse":
         """<p> Deletes a signal catalog. </p>
@@ -339,8 +339,8 @@ class SignalCatalogResource:
 
     def import_signal_catalog(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         vss: Optional["capo_iotfleetwise.types.formatted_vss.FormattedVss"] = None,
@@ -403,8 +403,8 @@ class SignalCatalogResource:
 
     def list_signal_catalog_nodes(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -472,8 +472,8 @@ class AsyncSignalCatalogResource:
 
     async def put(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         nodes: Optional["capo_iotfleetwise.types.nodes.Nodes"] = None,
@@ -537,8 +537,8 @@ class AsyncSignalCatalogResource:
 
     async def read(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_signal_catalog_response.GetSignalCatalogResponse":
         """<p> Retrieves information about a signal catalog. </p>
@@ -587,8 +587,8 @@ class AsyncSignalCatalogResource:
 
     async def update(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         nodes_to_add: Optional["capo_iotfleetwise.types.nodes.Nodes"] = None,
@@ -659,8 +659,8 @@ class AsyncSignalCatalogResource:
 
     async def delete(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_signal_catalog_response.DeleteSignalCatalogResponse":
         """<p> Deletes a signal catalog. </p>
@@ -762,8 +762,8 @@ class AsyncSignalCatalogResource:
 
     async def import_signal_catalog(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         vss: Optional["capo_iotfleetwise.types.formatted_vss.FormattedVss"] = None,
@@ -827,8 +827,8 @@ class AsyncSignalCatalogResource:
 
     async def list_signal_catalog_nodes(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,

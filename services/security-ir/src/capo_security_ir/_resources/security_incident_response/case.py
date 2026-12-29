@@ -88,6 +88,7 @@ class Case:
 
     def create(
         self,
+        *,
         resolver_type: "capo_security_ir.types.resolver_type.ResolverType",
         title: "capo_security_ir.types.case_title.CaseTitle",
         description: "capo_security_ir.types.case_description.CaseDescription",
@@ -95,7 +96,6 @@ class Case:
         reported_incident_start_date: datetime.datetime,
         impacted_accounts: "capo_security_ir.types.impacted_accounts.ImpactedAccounts",
         watchers: "capo_security_ir.types.watchers.Watchers",
-        *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
         client_token: Optional[str] = None,
         threat_actor_ip_addresses: Optional[
@@ -198,8 +198,8 @@ class Case:
 
     def read(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.get_case_response.GetCaseResponse":
         """<p>Returns the attributes of a case.</p>
@@ -263,8 +263,8 @@ class Case:
 
     def update(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[SecurityIRClientConfig] = None,
         title: Optional["capo_security_ir.types.case_title.CaseTitle"] = None,
         description: Optional[
@@ -488,8 +488,8 @@ class Case:
 
     def close_case(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.close_case_response.CloseCaseResponse":
         """<p>Closes an existing case.</p>
@@ -546,9 +546,9 @@ class Case:
 
     def create_case_comment(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         body: "capo_security_ir.types.comment_body.CommentBody",
-        *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -624,9 +624,9 @@ class Case:
 
     def get_case_attachment_download_url(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         attachment_id: "capo_security_ir.types.attachment_id.AttachmentId",
-        *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.get_case_attachment_download_url_response.GetCaseAttachmentDownloadUrlResponse":
         """<p>Returns a Pre-Signed URL for uploading attachments into a case.</p>
@@ -697,10 +697,10 @@ class Case:
 
     def get_case_attachment_upload_url(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         file_name: "capo_security_ir.types.file_name.FileName",
         content_length: "capo_security_ir.types.content_length.ContentLength",
-        *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_security_ir.types.get_case_attachment_upload_url_response.GetCaseAttachmentUploadUrlResponse":
@@ -789,8 +789,8 @@ class Case:
 
     def list_case_edits(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[SecurityIRClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -855,8 +855,8 @@ class Case:
 
     def list_comments(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[SecurityIRClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -931,8 +931,8 @@ class Case:
 
     def list_investigations(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[SecurityIRClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -999,10 +999,10 @@ class Case:
 
     def send_feedback(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         result_id: "capo_security_ir.types.result_id.ResultId",
         usefulness: "capo_security_ir.types.usefulness_rating.UsefulnessRating",
-        *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
         comment: Optional[
             "capo_security_ir.types.feedback_comment.FeedbackComment"
@@ -1072,10 +1072,10 @@ class Case:
 
     def update_case_comment(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         comment_id: "capo_security_ir.types.comment_id.CommentId",
         body: "capo_security_ir.types.comment_body.CommentBody",
-        *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> (
         "capo_security_ir.types.update_case_comment_response.UpdateCaseCommentResponse"
@@ -1161,9 +1161,9 @@ class Case:
 
     def update_case_status(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         case_status: "capo_security_ir.types.self_managed_case_status.SelfManagedCaseStatus",
-        *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.update_case_status_response.UpdateCaseStatusResponse":
         """<p>Updates the state transitions for a designated cases.</p> <p> <b>Self-managed</b>: the following states are available for self-managed cases. </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Submitted → Post-incident Activities</p> </li> <li> <p>Submitted → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident Activities → Containment, Eradication, and Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the <code>CloseCase</code> API to close. </p>
@@ -1222,9 +1222,9 @@ class Case:
 
     def update_resolver_type(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         resolver_type: "capo_security_ir.types.resolver_type.ResolverType",
-        *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.update_resolver_type_response.UpdateResolverTypeResponse":
         """<p>Updates the resolver type for a case.</p> <important> <p>This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.</p> </important>
@@ -1288,6 +1288,7 @@ class AsyncCase:
 
     async def create(
         self,
+        *,
         resolver_type: "capo_security_ir.types.resolver_type.ResolverType",
         title: "capo_security_ir.types.case_title.CaseTitle",
         description: "capo_security_ir.types.case_description.CaseDescription",
@@ -1295,7 +1296,6 @@ class AsyncCase:
         reported_incident_start_date: datetime.datetime,
         impacted_accounts: "capo_security_ir.types.impacted_accounts.ImpactedAccounts",
         watchers: "capo_security_ir.types.watchers.Watchers",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         client_token: Optional[str] = None,
         threat_actor_ip_addresses: Optional[
@@ -1399,8 +1399,8 @@ class AsyncCase:
 
     async def read(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.get_case_response.GetCaseResponse":
         """<p>Returns the attributes of a case.</p>
@@ -1465,8 +1465,8 @@ class AsyncCase:
 
     async def update(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         title: Optional["capo_security_ir.types.case_title.CaseTitle"] = None,
         description: Optional[
@@ -1692,8 +1692,8 @@ class AsyncCase:
 
     async def close_case(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.close_case_response.CloseCaseResponse":
         """<p>Closes an existing case.</p>
@@ -1751,9 +1751,9 @@ class AsyncCase:
 
     async def create_case_comment(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         body: "capo_security_ir.types.comment_body.CommentBody",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -1830,9 +1830,9 @@ class AsyncCase:
 
     async def get_case_attachment_download_url(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         attachment_id: "capo_security_ir.types.attachment_id.AttachmentId",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.get_case_attachment_download_url_response.GetCaseAttachmentDownloadUrlResponse":
         """<p>Returns a Pre-Signed URL for uploading attachments into a case.</p>
@@ -1904,10 +1904,10 @@ class AsyncCase:
 
     async def get_case_attachment_upload_url(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         file_name: "capo_security_ir.types.file_name.FileName",
         content_length: "capo_security_ir.types.content_length.ContentLength",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_security_ir.types.get_case_attachment_upload_url_response.GetCaseAttachmentUploadUrlResponse":
@@ -1997,8 +1997,8 @@ class AsyncCase:
 
     async def list_case_edits(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2064,8 +2064,8 @@ class AsyncCase:
 
     async def list_comments(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2141,8 +2141,8 @@ class AsyncCase:
 
     async def list_investigations(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2210,10 +2210,10 @@ class AsyncCase:
 
     async def send_feedback(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         result_id: "capo_security_ir.types.result_id.ResultId",
         usefulness: "capo_security_ir.types.usefulness_rating.UsefulnessRating",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         comment: Optional[
             "capo_security_ir.types.feedback_comment.FeedbackComment"
@@ -2284,10 +2284,10 @@ class AsyncCase:
 
     async def update_case_comment(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         comment_id: "capo_security_ir.types.comment_id.CommentId",
         body: "capo_security_ir.types.comment_body.CommentBody",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> (
         "capo_security_ir.types.update_case_comment_response.UpdateCaseCommentResponse"
@@ -2374,9 +2374,9 @@ class AsyncCase:
 
     async def update_case_status(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         case_status: "capo_security_ir.types.self_managed_case_status.SelfManagedCaseStatus",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.update_case_status_response.UpdateCaseStatusResponse":
         """<p>Updates the state transitions for a designated cases.</p> <p> <b>Self-managed</b>: the following states are available for self-managed cases. </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Submitted → Post-incident Activities</p> </li> <li> <p>Submitted → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident Activities → Containment, Eradication, and Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the <code>CloseCase</code> API to close. </p>
@@ -2436,9 +2436,9 @@ class AsyncCase:
 
     async def update_resolver_type(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         resolver_type: "capo_security_ir.types.resolver_type.ResolverType",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.update_resolver_type_response.UpdateResolverTypeResponse":
         """<p>Updates the resolver type for a case.</p> <important> <p>This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.</p> </important>

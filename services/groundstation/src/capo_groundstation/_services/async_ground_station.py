@@ -316,9 +316,9 @@ class AsyncGroundStationClient:
 
     async def get_agent_task_response_url(
         self,
+        *,
         agent_id: "capo_groundstation.types.uuid.Uuid",
         task_id: "capo_groundstation.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_agent_task_response_url_response.GetAgentTaskResponseUrlResponse":
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Gets a presigned URL for uploading agent task response logs.</p>
@@ -367,9 +367,9 @@ class AsyncGroundStationClient:
 
     async def get_minute_usage(
         self,
+        *,
         month: "capo_groundstation.types.month.Month",
         year: "capo_groundstation.types.year.Year",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_minute_usage_response.GetMinuteUsageResponse":
         """<p>Returns the number of reserved minutes used by account.</p>
@@ -418,8 +418,8 @@ class AsyncGroundStationClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_groundstation.types.any_arn.AnyArn",
         *,
+        resource_arn: "capo_groundstation.types.any_arn.AnyArn",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags for a specified resource.</p>
@@ -466,9 +466,9 @@ class AsyncGroundStationClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_groundstation.types.any_arn.AnyArn",
         tags: "capo_groundstation.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns a tag to a resource.</p>
@@ -517,9 +517,9 @@ class AsyncGroundStationClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_groundstation.types.any_arn.AnyArn",
         tag_keys: "capo_groundstation.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.untag_resource_response.UntagResourceResponse":
         """<p>Deassigns a resource tag.</p>
@@ -568,9 +568,9 @@ class AsyncGroundStationClient:
 
     async def register_agent(
         self,
+        *,
         discovery_data: "capo_groundstation.types.discovery_data.DiscoveryData",
         agent_details: "capo_groundstation.types.agent_details.AgentDetails",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         tags: Optional["capo_groundstation.types.tags_map.TagsMap"] = None,
     ) -> "capo_groundstation.types.register_agent_response.RegisterAgentResponse":
@@ -623,8 +623,8 @@ class AsyncGroundStationClient:
 
     async def get_agent_configuration(
         self,
-        agent_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        agent_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_agent_configuration_response.GetAgentConfigurationResponse":
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Gets the latest configuration information for a registered agent.</p>
@@ -671,11 +671,11 @@ class AsyncGroundStationClient:
 
     async def update_agent_status(
         self,
+        *,
         agent_id: "capo_groundstation.types.uuid.Uuid",
         task_id: "capo_groundstation.types.uuid.Uuid",
         aggregate_status: "capo_groundstation.types.aggregate_status.AggregateStatus",
         component_statuses: "capo_groundstation.types.component_status_list.ComponentStatusList",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.update_agent_status_response.UpdateAgentStatusResponse":
         """<note> <p> For use by AWS Ground Station Agent and shouldn't be called directly.</p> </note> <p>Update the status of the agent.</p>
@@ -728,9 +728,9 @@ class AsyncGroundStationClient:
 
     async def create_config(
         self,
+        *,
         name: "capo_groundstation.types.safe_name.SafeName",
         config_data: "capo_groundstation.types.config_type_data.ConfigTypeData",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         tags: Optional["capo_groundstation.types.tags_map.TagsMap"] = None,
     ) -> "capo_groundstation.types.config_id_response.ConfigIdResponse":
@@ -784,9 +784,9 @@ class AsyncGroundStationClient:
 
     async def get_config(
         self,
+        *,
         config_id: "capo_groundstation.types.uuid.Uuid",
         config_type: "capo_groundstation.types.config_capability_type.ConfigCapabilityType",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_config_response.GetConfigResponse":
         """<p>Returns <code>Config</code> information.</p> <p>Only one <code>Config</code> response can be returned.</p>
@@ -835,11 +835,11 @@ class AsyncGroundStationClient:
 
     async def update_config(
         self,
+        *,
         config_id: "capo_groundstation.types.uuid.Uuid",
         name: "capo_groundstation.types.safe_name.SafeName",
         config_type: "capo_groundstation.types.config_capability_type.ConfigCapabilityType",
         config_data: "capo_groundstation.types.config_type_data.ConfigTypeData",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.config_id_response.ConfigIdResponse":
         """<p>Updates the <code>Config</code> used when scheduling contacts.</p> <p>Updating a <code>Config</code> will not update the execution parameters for existing future contacts scheduled with this <code>Config</code>.</p>
@@ -892,9 +892,9 @@ class AsyncGroundStationClient:
 
     async def delete_config(
         self,
+        *,
         config_id: "capo_groundstation.types.uuid.Uuid",
         config_type: "capo_groundstation.types.config_capability_type.ConfigCapabilityType",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.config_id_response.ConfigIdResponse":
         """<p>Deletes a <code>Config</code>.</p>
@@ -1025,11 +1025,11 @@ class AsyncGroundStationClient:
 
     async def reserve_contact(
         self,
+        *,
         mission_profile_arn: "capo_groundstation.types.mission_profile_arn.MissionProfileArn",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         ground_station: "capo_groundstation.types.ground_station_name.GroundStationName",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         satellite_arn: Optional[
             "capo_groundstation.types.satellite_arn.satelliteArn"
@@ -1099,8 +1099,8 @@ class AsyncGroundStationClient:
 
     async def describe_contact(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.describe_contact_response.DescribeContactResponse":
         """<p>Describes an existing contact.</p>
@@ -1147,8 +1147,8 @@ class AsyncGroundStationClient:
 
     async def wait_until_contact_scheduled(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 900,
@@ -1157,10 +1157,10 @@ class AsyncGroundStationClient:
         """Waits until a contact has been scheduled
 
         Args:
-            contact_id (str): <p>UUID of a contact.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            contact_id (str): <p>UUID of a contact.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1169,7 +1169,7 @@ class AsyncGroundStationClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_contact(  # noqa: F841
-                    contact_id=contact_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, contact_id=contact_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -1203,8 +1203,8 @@ class AsyncGroundStationClient:
 
     async def update_contact(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         client_token: Optional[
             "capo_groundstation.types.client_token.ClientToken"
@@ -1270,8 +1270,8 @@ class AsyncGroundStationClient:
 
     async def cancel_contact(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.contact_id_response.ContactIdResponse":
         """<p>Cancels or stops a contact with a specified contact ID based on its position in the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/contacts.lifecycle.html">contact lifecycle</a>.</p> <p>For contacts that:</p> <ul> <li> <p>Have yet to start, the contact will be cancelled.</p> </li> <li> <p>Have started but have yet to finish, the contact will be stopped.</p> </li> </ul>
@@ -1318,10 +1318,10 @@ class AsyncGroundStationClient:
 
     async def list_contacts(
         self,
+        *,
         status_list: "capo_groundstation.types.status_list.StatusList",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         max_results: Optional[
             "capo_groundstation.types.pagination_max_results.PaginationMaxResults"
@@ -1408,10 +1408,10 @@ class AsyncGroundStationClient:
 
     async def iter_list_contacts(
         self,
+        *,
         status_list: "capo_groundstation.types.status_list.StatusList",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         max_results: Optional[
             "capo_groundstation.types.pagination_max_results.PaginationMaxResults"
@@ -1435,12 +1435,12 @@ class AsyncGroundStationClient:
         _token = next_token
         while True:
             _response = await self.list_contacts(
-                status_list=status_list,
-                start_time=start_time,
-                end_time=end_time,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                status_list=status_list,
+                start_time=start_time,
+                end_time=end_time,
                 ground_station=ground_station,
                 satellite_arn=satellite_arn,
                 mission_profile_arn=mission_profile_arn,
@@ -1456,9 +1456,9 @@ class AsyncGroundStationClient:
 
     async def describe_contact_version(
         self,
+        *,
         contact_id: "capo_groundstation.types.uuid.Uuid",
         version_id: "capo_groundstation.types.version_id.VersionId",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.describe_contact_version_response.DescribeContactVersionResponse":
         """<p>Describes a specific version of a contact.</p>
@@ -1507,9 +1507,9 @@ class AsyncGroundStationClient:
 
     async def wait_until_contact_updated(
         self,
+        *,
         contact_id: "capo_groundstation.types.uuid.Uuid",
         version_id: "capo_groundstation.types.version_id.VersionId",
-        *,
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 900,
@@ -1518,11 +1518,11 @@ class AsyncGroundStationClient:
         """Waits until a contact has been updated
 
         Args:
-            contact_id (str): <p>UUID of a contact.</p>
-            version_id (int): <p>Version ID of a contact.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            contact_id (str): <p>UUID of a contact.</p>
+            version_id (int): <p>Version ID of a contact.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1531,9 +1531,9 @@ class AsyncGroundStationClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_contact_version(  # noqa: F841
+                    config_overrides=config_overrides,
                     contact_id=contact_id,
                     version_id=version_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1565,8 +1565,8 @@ class AsyncGroundStationClient:
 
     async def list_contact_versions(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         max_results: Optional[
             "capo_groundstation.types.pagination_max_results.PaginationMaxResults"
@@ -1625,8 +1625,8 @@ class AsyncGroundStationClient:
 
     async def iter_list_contact_versions(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         max_results: Optional[
             "capo_groundstation.types.pagination_max_results.PaginationMaxResults"
@@ -1638,8 +1638,8 @@ class AsyncGroundStationClient:
         _token = next_token
         while True:
             _response = await self.list_contact_versions(
-                contact_id=contact_id,
                 config_overrides=config_overrides,
+                contact_id=contact_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1653,8 +1653,8 @@ class AsyncGroundStationClient:
 
     async def create_dataflow_endpoint_group(
         self,
-        endpoint_details: "capo_groundstation.types.endpoint_details_list.EndpointDetailsList",
         *,
+        endpoint_details: "capo_groundstation.types.endpoint_details_list.EndpointDetailsList",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         tags: Optional["capo_groundstation.types.tags_map.TagsMap"] = None,
         contact_pre_pass_duration_seconds: Optional[
@@ -1721,8 +1721,8 @@ class AsyncGroundStationClient:
 
     async def get_dataflow_endpoint_group(
         self,
-        dataflow_endpoint_group_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        dataflow_endpoint_group_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_dataflow_endpoint_group_response.GetDataflowEndpointGroupResponse":
         """<p>Returns the dataflow endpoint group.</p>
@@ -1769,8 +1769,8 @@ class AsyncGroundStationClient:
 
     async def delete_dataflow_endpoint_group(
         self,
-        dataflow_endpoint_group_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        dataflow_endpoint_group_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.dataflow_endpoint_group_id_response.DataflowEndpointGroupIdResponse":
         """<p>Deletes a dataflow endpoint group.</p>
@@ -1899,8 +1899,8 @@ class AsyncGroundStationClient:
 
     async def create_dataflow_endpoint_group_v2(
         self,
-        endpoints: "capo_groundstation.types.create_endpoint_details_list.CreateEndpointDetailsList",
         *,
+        endpoints: "capo_groundstation.types.create_endpoint_details_list.CreateEndpointDetailsList",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         contact_pre_pass_duration_seconds: Optional[
             "capo_groundstation.types.dataflow_endpoint_group_duration_in_seconds.DataflowEndpointGroupDurationInSeconds"
@@ -1968,8 +1968,8 @@ class AsyncGroundStationClient:
 
     async def create_ephemeris(
         self,
-        name: "capo_groundstation.types.safe_name.SafeName",
         *,
+        name: "capo_groundstation.types.safe_name.SafeName",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         satellite_id: Optional["capo_groundstation.types.uuid.Uuid"] = None,
         enabled: Optional[bool] = None,
@@ -2048,8 +2048,8 @@ class AsyncGroundStationClient:
 
     async def describe_ephemeris(
         self,
-        ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> (
         "capo_groundstation.types.describe_ephemeris_response.DescribeEphemerisResponse"
@@ -2098,9 +2098,9 @@ class AsyncGroundStationClient:
 
     async def update_ephemeris(
         self,
+        *,
         ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         enabled: bool,
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         name: Optional["capo_groundstation.types.safe_name.SafeName"] = None,
         priority: Optional[
@@ -2159,8 +2159,8 @@ class AsyncGroundStationClient:
 
     async def delete_ephemeris(
         self,
-        ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.ephemeris_id_response.EphemerisIdResponse":
         """<p>Delete an ephemeris.</p>
@@ -2208,9 +2208,9 @@ class AsyncGroundStationClient:
 
     async def list_ephemerides(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         satellite_id: Optional["capo_groundstation.types.uuid.Uuid"] = None,
         ephemeris_type: Optional[
@@ -2287,9 +2287,9 @@ class AsyncGroundStationClient:
 
     async def iter_list_ephemerides(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         satellite_id: Optional["capo_groundstation.types.uuid.Uuid"] = None,
         ephemeris_type: Optional[
@@ -2308,11 +2308,11 @@ class AsyncGroundStationClient:
         _token = next_token
         while True:
             _response = await self.list_ephemerides(
-                start_time=start_time,
-                end_time=end_time,
                 config_overrides=config_overrides,
                 satellite_id=satellite_id,
                 ephemeris_type=ephemeris_type,
+                start_time=start_time,
+                end_time=end_time,
                 status_list=status_list,
                 max_results=max_results,
                 next_token=_token,
@@ -2417,8 +2417,8 @@ class AsyncGroundStationClient:
 
     async def list_antennas(
         self,
-        ground_station_id: "capo_groundstation.types.ground_station_name.GroundStationName",
         *,
+        ground_station_id: "capo_groundstation.types.ground_station_name.GroundStationName",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         max_results: Optional[
             "capo_groundstation.types.pagination_max_results.PaginationMaxResults"
@@ -2476,8 +2476,8 @@ class AsyncGroundStationClient:
 
     async def iter_list_antennas(
         self,
-        ground_station_id: "capo_groundstation.types.ground_station_name.GroundStationName",
         *,
+        ground_station_id: "capo_groundstation.types.ground_station_name.GroundStationName",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         max_results: Optional[
             "capo_groundstation.types.pagination_max_results.PaginationMaxResults"
@@ -2489,8 +2489,8 @@ class AsyncGroundStationClient:
         _token = next_token
         while True:
             _response = await self.list_antennas(
-                ground_station_id=ground_station_id,
                 config_overrides=config_overrides,
+                ground_station_id=ground_station_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2504,10 +2504,10 @@ class AsyncGroundStationClient:
 
     async def list_ground_station_reservations(
         self,
+        *,
         ground_station_id: "capo_groundstation.types.ground_station_name.GroundStationName",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         reservation_types: Optional[
             "capo_groundstation.types.reservation_type_filter_list.ReservationTypeFilterList"
@@ -2575,10 +2575,10 @@ class AsyncGroundStationClient:
 
     async def iter_list_ground_station_reservations(
         self,
+        *,
         ground_station_id: "capo_groundstation.types.ground_station_name.GroundStationName",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         reservation_types: Optional[
             "capo_groundstation.types.reservation_type_filter_list.ReservationTypeFilterList"
@@ -2593,10 +2593,10 @@ class AsyncGroundStationClient:
         _token = next_token
         while True:
             _response = await self.list_ground_station_reservations(
+                config_overrides=config_overrides,
                 ground_station_id=ground_station_id,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 reservation_types=reservation_types,
                 max_results=max_results,
                 next_token=_token,
@@ -2611,11 +2611,11 @@ class AsyncGroundStationClient:
 
     async def create_mission_profile(
         self,
+        *,
         name: "capo_groundstation.types.safe_name.SafeName",
         minimum_viable_contact_duration_seconds: "capo_groundstation.types.positive_duration_in_seconds.PositiveDurationInSeconds",
         dataflow_edges: "capo_groundstation.types.dataflow_edge_list.DataflowEdgeList",
         tracking_config_arn: "capo_groundstation.types.config_arn.ConfigArn",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         contact_pre_pass_duration_seconds: Optional[
             "capo_groundstation.types.duration_in_seconds.DurationInSeconds"
@@ -2704,8 +2704,8 @@ class AsyncGroundStationClient:
 
     async def get_mission_profile(
         self,
-        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_mission_profile_response.GetMissionProfileResponse":
         """<p>Returns a mission profile.</p>
@@ -2752,8 +2752,8 @@ class AsyncGroundStationClient:
 
     async def update_mission_profile(
         self,
-        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         name: Optional["capo_groundstation.types.safe_name.SafeName"] = None,
         contact_pre_pass_duration_seconds: Optional[
@@ -2856,8 +2856,8 @@ class AsyncGroundStationClient:
 
     async def delete_mission_profile(
         self,
-        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> (
         "capo_groundstation.types.mission_profile_id_response.MissionProfileIdResponse"
@@ -2988,8 +2988,8 @@ class AsyncGroundStationClient:
 
     async def get_satellite(
         self,
-        satellite_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        satellite_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_satellite_response.GetSatelliteResponse":
         """<p>Returns a satellite.</p>

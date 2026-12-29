@@ -274,8 +274,8 @@ class AsyncEventBridgeV2Client:
 
     async def create_event_bus(
         self,
-        name: "capo_eventbridgev2.types.event_bus_name.EventBusName",
         *,
+        name: "capo_eventbridgev2.types.event_bus_name.EventBusName",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         description: Optional[
             "capo_eventbridgev2.types.description.Description"
@@ -357,10 +357,10 @@ class AsyncEventBridgeV2Client:
 
     async def create_event_source(
         self,
+        *,
         name: "capo_eventbridgev2.types.event_source_name.EventSourceName",
         event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         configuration: "capo_eventbridgev2.types.event_source_configuration.EventSourceConfiguration",
-        *,
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         description: Optional[
             "capo_eventbridgev2.types.description.Description"
@@ -462,10 +462,10 @@ class AsyncEventBridgeV2Client:
 
     async def create_subscriber(
         self,
+        *,
         name: "capo_eventbridgev2.types.subscriber_name.SubscriberName",
         event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         invoke_configuration: "capo_eventbridgev2.types.invoke_configuration.InvokeConfiguration",
-        *,
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         description: Optional[
             "capo_eventbridgev2.types.description.Description"
@@ -608,8 +608,8 @@ class AsyncEventBridgeV2Client:
 
     async def delete_event_bus(
         self,
-        event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         *,
+        event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
     ) -> "capo_eventbridgev2.types.delete_event_bus_response.DeleteEventBusResponse":
         """<p>Deletes an event bus. Deletion is asynchronous: the bus moves to DELETING and disappears when complete (see the EventBusDeleted waiter). A bus with subscribers or event sources cannot be deleted.</p>
@@ -661,8 +661,8 @@ class AsyncEventBridgeV2Client:
 
     async def delete_event_source(
         self,
-        event_source_arn: "capo_eventbridgev2.types.event_source_arn.EventSourceArn",
         *,
+        event_source_arn: "capo_eventbridgev2.types.event_source_arn.EventSourceArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
     ) -> "capo_eventbridgev2.types.delete_event_source_response.DeleteEventSourceResponse":
         """<p>Deletes an EventSource. Forwarding from its origin stops.</p>
@@ -713,8 +713,8 @@ class AsyncEventBridgeV2Client:
 
     async def delete_resource_policy(
         self,
-        resource_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         *,
+        resource_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         policy_name: Optional["capo_eventbridgev2.types.policy_name.PolicyName"] = None,
         expected_revision_id: Optional[
@@ -775,8 +775,8 @@ class AsyncEventBridgeV2Client:
 
     async def delete_subscriber(
         self,
-        subscriber_arn: "capo_eventbridgev2.types.subscriber_arn.SubscriberArn",
         *,
+        subscriber_arn: "capo_eventbridgev2.types.subscriber_arn.SubscriberArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
     ) -> "capo_eventbridgev2.types.delete_subscriber_response.DeleteSubscriberResponse":
         """<p>Deletes a subscriber. Events are no longer delivered to its target.</p>
@@ -826,8 +826,8 @@ class AsyncEventBridgeV2Client:
 
     async def describe_event_bus(
         self,
-        event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         *,
+        event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
     ) -> (
         "capo_eventbridgev2.types.describe_event_bus_response.DescribeEventBusResponse"
@@ -878,8 +878,8 @@ class AsyncEventBridgeV2Client:
 
     async def wait_until_event_bus_active(
         self,
-        event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         *,
+        event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -890,10 +890,10 @@ class AsyncEventBridgeV2Client:
         """Waits until the event bus reports ACTIVE. Use after CreateEventBus (bus starts in CREATING) or UpdateEventBus (bus moves to UPDATING) before invoking operations that require an ACTIVE bus. Fails fast on the terminal failure states CREATE_FAILED, UPDATE_FAILED, and DELETE_FAILED, surfacing StateReason. CREATING, UPDATING, and DELETING are intentionally unmodeled intermediate states that fall through to the implicit retry.
 
         Args:
-            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -902,7 +902,7 @@ class AsyncEventBridgeV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_event_bus(  # noqa: F841
-                    event_bus_arn=event_bus_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, event_bus_arn=event_bus_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -946,8 +946,8 @@ class AsyncEventBridgeV2Client:
 
     async def wait_until_event_bus_deleted(
         self,
-        event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         *,
+        event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -956,10 +956,10 @@ class AsyncEventBridgeV2Client:
         """Waits until the event bus is fully deleted, signaled by DescribeEventBus returning ResourceNotFoundException. Use after DeleteEventBus. Fails fast on the terminal DELETE_FAILED state, surfacing StateReason; retry DeleteEventBus after removing subscribers.
 
         Args:
-            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            event_bus_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -968,7 +968,7 @@ class AsyncEventBridgeV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_event_bus(  # noqa: F841
-                    event_bus_arn=event_bus_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, event_bus_arn=event_bus_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -996,8 +996,8 @@ class AsyncEventBridgeV2Client:
 
     async def describe_event_source(
         self,
-        event_source_arn: "capo_eventbridgev2.types.event_source_arn.EventSourceArn",
         *,
+        event_source_arn: "capo_eventbridgev2.types.event_source_arn.EventSourceArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
     ) -> "capo_eventbridgev2.types.describe_event_source_response.DescribeEventSourceResponse":
         """<p>Returns the full configuration and lifecycle state of an EventSource.</p>
@@ -1056,8 +1056,8 @@ class AsyncEventBridgeV2Client:
 
     async def describe_subscriber(
         self,
-        subscriber_arn: "capo_eventbridgev2.types.subscriber_arn.SubscriberArn",
         *,
+        subscriber_arn: "capo_eventbridgev2.types.subscriber_arn.SubscriberArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
     ) -> "capo_eventbridgev2.types.describe_subscriber_response.DescribeSubscriberResponse":
         """<p>Returns the full configuration and state of a subscriber.</p>
@@ -1118,8 +1118,8 @@ class AsyncEventBridgeV2Client:
 
     async def wait_until_msk_subscriber_active(
         self,
-        subscriber_arn: "capo_eventbridgev2.types.subscriber_arn.SubscriberArn",
         *,
+        subscriber_arn: "capo_eventbridgev2.types.subscriber_arn.SubscriberArn",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 300,
@@ -1128,10 +1128,10 @@ class AsyncEventBridgeV2Client:
         """Waits until an Amazon MSK subscriber's connectivity reports ACTIVE. Use after CreateSubscriber or UpdateSubscriber on a subscriber that targets an MSK cluster. Fails fast on PROVISION_FAILED, surfacing MskDetails.StateReason. PROVISIONING falls through to the implicit retry. Applies only to MSK subscribers; other subscribers return no MskDetails, so the waiter times out.
 
         Args:
-            subscriber_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            subscriber_arn (str): <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1140,7 +1140,7 @@ class AsyncEventBridgeV2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_subscriber(  # noqa: F841
-                    subscriber_arn=subscriber_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, subscriber_arn=subscriber_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -1178,8 +1178,8 @@ class AsyncEventBridgeV2Client:
 
     async def get_resource_policy(
         self,
-        resource_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         *,
+        resource_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         policy_name: Optional["capo_eventbridgev2.types.policy_name.PolicyName"] = None,
     ) -> "capo_eventbridgev2.types.get_resource_policy_response.GetResourcePolicyResponse":
@@ -1425,8 +1425,8 @@ class AsyncEventBridgeV2Client:
 
     async def list_resource_policies(
         self,
-        resource_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         *,
+        resource_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         next_token: Optional["capo_eventbridgev2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_eventbridgev2.types.max_results.MaxResults"] = None,
@@ -1483,8 +1483,8 @@ class AsyncEventBridgeV2Client:
 
     async def iter_list_resource_policies(
         self,
-        resource_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         *,
+        resource_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         next_token: Optional["capo_eventbridgev2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_eventbridgev2.types.max_results.MaxResults"] = None,
@@ -1492,8 +1492,8 @@ class AsyncEventBridgeV2Client:
         _token = next_token
         while True:
             _response = await self.list_resource_policies(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1603,8 +1603,8 @@ class AsyncEventBridgeV2Client:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_eventbridgev2.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_eventbridgev2.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
     ) -> "capo_eventbridgev2.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags on an event bus, subscriber, or event source.</p>
@@ -1653,9 +1653,9 @@ class AsyncEventBridgeV2Client:
 
     async def put_events(
         self,
+        *,
         event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         entries: "capo_eventbridgev2.types.put_events_request_entry_list.PutEventsRequestEntryList",
-        *,
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         deduplication_configuration: Optional[
             "capo_eventbridgev2.types.deduplication_configuration.DeduplicationConfiguration"
@@ -1720,9 +1720,9 @@ class AsyncEventBridgeV2Client:
 
     async def put_raw_events(
         self,
+        *,
         event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         entries: "capo_eventbridgev2.types.put_raw_events_request_entry_list.PutRawEventsRequestEntryList",
-        *,
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         schema_registry_configuration: Optional[
             "capo_eventbridgev2.types.schema_registry_configuration.SchemaRegistryConfiguration"
@@ -1797,9 +1797,9 @@ class AsyncEventBridgeV2Client:
 
     async def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         policy_document: "capo_eventbridgev2.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         policy_name: Optional["capo_eventbridgev2.types.policy_name.PolicyName"] = None,
         expected_revision_id: Optional[
@@ -1864,8 +1864,8 @@ class AsyncEventBridgeV2Client:
 
     async def revoke_resource(
         self,
-        arn: "capo_eventbridgev2.types.revocable_resource_arn.RevocableResourceArn",
         *,
+        arn: "capo_eventbridgev2.types.revocable_resource_arn.RevocableResourceArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
     ) -> "capo_eventbridgev2.types.revoke_resource_response.RevokeResourceResponse":
         """<p>Revokes a subscriber or an EventSource. The bus owner calls this to withdraw a misbehaving resource attached to their bus. Revocation is terminal: there is no operation that clears it. A revoked resource refuses mutating operations with InvalidStateException; delete stays available for cleanup.</p>
@@ -1916,8 +1916,8 @@ class AsyncEventBridgeV2Client:
 
     async def rotate_webhook_credentials(
         self,
-        event_source_arn: "capo_eventbridgev2.types.webhook_event_source_arn.WebhookEventSourceArn",
         *,
+        event_source_arn: "capo_eventbridgev2.types.webhook_event_source_arn.WebhookEventSourceArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         credential: Optional[
             "capo_eventbridgev2.types.webhook_credential.WebhookCredential"
@@ -1993,9 +1993,9 @@ class AsyncEventBridgeV2Client:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_eventbridgev2.types.taggable_resource_arn.TaggableResourceArn",
         tags: "capo_eventbridgev2.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
     ) -> "capo_eventbridgev2.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or replaces tags on an event bus, subscriber, or event source.</p>
@@ -2049,9 +2049,9 @@ class AsyncEventBridgeV2Client:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_eventbridgev2.types.taggable_resource_arn.TaggableResourceArn",
         tag_keys: "capo_eventbridgev2.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
     ) -> "capo_eventbridgev2.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from an event bus, subscriber, or event source.</p>
@@ -2104,8 +2104,8 @@ class AsyncEventBridgeV2Client:
 
     async def update_event_bus(
         self,
-        event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         *,
+        event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         description: Optional[
             "capo_eventbridgev2.types.description.Description"
@@ -2174,8 +2174,8 @@ class AsyncEventBridgeV2Client:
 
     async def update_event_source(
         self,
-        event_source_arn: "capo_eventbridgev2.types.event_source_arn.EventSourceArn",
         *,
+        event_source_arn: "capo_eventbridgev2.types.event_source_arn.EventSourceArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         configuration: Optional[
             "capo_eventbridgev2.types.event_source_configuration.EventSourceConfiguration"
@@ -2251,8 +2251,8 @@ class AsyncEventBridgeV2Client:
 
     async def update_subscriber(
         self,
-        subscriber_arn: "capo_eventbridgev2.types.subscriber_arn.SubscriberArn",
         *,
+        subscriber_arn: "capo_eventbridgev2.types.subscriber_arn.SubscriberArn",
         config_overrides: Optional[AsyncEventBridgeV2ClientConfig] = None,
         description: Optional[
             "capo_eventbridgev2.types.description.Description"

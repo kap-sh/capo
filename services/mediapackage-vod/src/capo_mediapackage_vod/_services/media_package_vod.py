@@ -201,8 +201,8 @@ class MediaPackageVodClient:
 
     def configure_logs(
         self,
-        id: "capo_mediapackage_vod.types.__string.__string",
         *,
+        id: "capo_mediapackage_vod.types.__string.__string",
         config_overrides: Optional[MediaPackageVodClientConfig] = None,
         egress_access_logs: Optional[
             "capo_mediapackage_vod.types.egress_access_logs.EgressAccessLogs"
@@ -471,8 +471,8 @@ class MediaPackageVodClient:
 
     def delete_asset(
         self,
-        id: "capo_mediapackage_vod.types.__string.__string",
         *,
+        id: "capo_mediapackage_vod.types.__string.__string",
         config_overrides: Optional[MediaPackageVodClientConfig] = None,
     ) -> "capo_mediapackage_vod.types.delete_asset_response.DeleteAssetResponse":
         """Deletes an existing MediaPackage VOD Asset resource.
@@ -521,8 +521,8 @@ class MediaPackageVodClient:
 
     def delete_packaging_configuration(
         self,
-        id: "capo_mediapackage_vod.types.__string.__string",
         *,
+        id: "capo_mediapackage_vod.types.__string.__string",
         config_overrides: Optional[MediaPackageVodClientConfig] = None,
     ) -> "capo_mediapackage_vod.types.delete_packaging_configuration_response.DeletePackagingConfigurationResponse":
         """Deletes a MediaPackage VOD PackagingConfiguration resource.
@@ -571,8 +571,8 @@ class MediaPackageVodClient:
 
     def delete_packaging_group(
         self,
-        id: "capo_mediapackage_vod.types.__string.__string",
         *,
+        id: "capo_mediapackage_vod.types.__string.__string",
         config_overrides: Optional[MediaPackageVodClientConfig] = None,
     ) -> "capo_mediapackage_vod.types.delete_packaging_group_response.DeletePackagingGroupResponse":
         """Deletes a MediaPackage VOD PackagingGroup resource.
@@ -621,8 +621,8 @@ class MediaPackageVodClient:
 
     def describe_asset(
         self,
-        id: "capo_mediapackage_vod.types.__string.__string",
         *,
+        id: "capo_mediapackage_vod.types.__string.__string",
         config_overrides: Optional[MediaPackageVodClientConfig] = None,
     ) -> "capo_mediapackage_vod.types.describe_asset_response.DescribeAssetResponse":
         """Returns a description of a MediaPackage VOD Asset resource.
@@ -671,8 +671,8 @@ class MediaPackageVodClient:
 
     def describe_packaging_configuration(
         self,
-        id: "capo_mediapackage_vod.types.__string.__string",
         *,
+        id: "capo_mediapackage_vod.types.__string.__string",
         config_overrides: Optional[MediaPackageVodClientConfig] = None,
     ) -> "capo_mediapackage_vod.types.describe_packaging_configuration_response.DescribePackagingConfigurationResponse":
         """Returns a description of a MediaPackage VOD PackagingConfiguration resource.
@@ -721,8 +721,8 @@ class MediaPackageVodClient:
 
     def describe_packaging_group(
         self,
-        id: "capo_mediapackage_vod.types.__string.__string",
         *,
+        id: "capo_mediapackage_vod.types.__string.__string",
         config_overrides: Optional[MediaPackageVodClientConfig] = None,
     ) -> "capo_mediapackage_vod.types.describe_packaging_group_response.DescribePackagingGroupResponse":
         """Returns a description of a MediaPackage VOD PackagingGroup resource.
@@ -1031,8 +1031,8 @@ class MediaPackageVodClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_mediapackage_vod.types.__string.__string",
         *,
+        resource_arn: "capo_mediapackage_vod.types.__string.__string",
         config_overrides: Optional[MediaPackageVodClientConfig] = None,
     ) -> "capo_mediapackage_vod.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """Returns a list of the tags assigned to the specified resource.
@@ -1075,8 +1075,8 @@ class MediaPackageVodClient:
 
     def tag_resource(
         self,
-        resource_arn: "capo_mediapackage_vod.types.__string.__string",
         *,
+        resource_arn: "capo_mediapackage_vod.types.__string.__string",
         config_overrides: Optional[MediaPackageVodClientConfig] = None,
         tags: Optional[
             "capo_mediapackage_vod.types.__map_of__string.__mapOf__string"
@@ -1123,8 +1123,8 @@ class MediaPackageVodClient:
 
     def untag_resource(
         self,
-        resource_arn: "capo_mediapackage_vod.types.__string.__string",
         *,
+        resource_arn: "capo_mediapackage_vod.types.__string.__string",
         config_overrides: Optional[MediaPackageVodClientConfig] = None,
         tag_keys: Optional[
             "capo_mediapackage_vod.types.__list_of__string.__listOf__string"
@@ -1171,8 +1171,8 @@ class MediaPackageVodClient:
 
     def update_packaging_group(
         self,
-        id: "capo_mediapackage_vod.types.__string.__string",
         *,
+        id: "capo_mediapackage_vod.types.__string.__string",
         config_overrides: Optional[MediaPackageVodClientConfig] = None,
         authorization: Optional[
             "capo_mediapackage_vod.types.authorization.Authorization"

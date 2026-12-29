@@ -321,8 +321,8 @@ class forecastClient:
 
     def create_auto_predictor(
         self,
-        predictor_name: "capo_forecast.types.name.Name",
         *,
+        predictor_name: "capo_forecast.types.name.Name",
         config_overrides: Optional[forecastClientConfig] = None,
         forecast_horizon: Optional["capo_forecast.types.integer.Integer"] = None,
         forecast_types: Optional[
@@ -441,11 +441,11 @@ class forecastClient:
 
     def create_dataset(
         self,
+        *,
         dataset_name: "capo_forecast.types.name.Name",
         domain: "capo_forecast.types.domain.Domain",
         dataset_type: "capo_forecast.types.dataset_type.DatasetType",
         schema: "capo_forecast.types.schema.Schema",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         data_frequency: Optional["capo_forecast.types.frequency.Frequency"] = None,
         encryption_config: Optional[
@@ -519,9 +519,9 @@ class forecastClient:
 
     def create_dataset_group(
         self,
+        *,
         dataset_group_name: "capo_forecast.types.name.Name",
         domain: "capo_forecast.types.domain.Domain",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         dataset_arns: Optional["capo_forecast.types.arn_list.ArnList"] = None,
         tags: Optional["capo_forecast.types.tags.Tags"] = None,
@@ -589,10 +589,10 @@ class forecastClient:
 
     def create_dataset_import_job(
         self,
+        *,
         dataset_import_job_name: "capo_forecast.types.name.Name",
         dataset_arn: "capo_forecast.types.arn.Arn",
         data_source: "capo_forecast.types.data_source.DataSource",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         timestamp_format: Optional[
             "capo_forecast.types.timestamp_format.TimestampFormat"
@@ -690,10 +690,10 @@ class forecastClient:
 
     def create_explainability(
         self,
+        *,
         explainability_name: "capo_forecast.types.name.Name",
         resource_arn: "capo_forecast.types.arn.Arn",
         explainability_config: "capo_forecast.types.explainability_config.ExplainabilityConfig",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         data_source: Optional["capo_forecast.types.data_source.DataSource"] = None,
         schema: Optional["capo_forecast.types.schema.Schema"] = None,
@@ -781,10 +781,10 @@ class forecastClient:
 
     def create_explainability_export(
         self,
+        *,
         explainability_export_name: "capo_forecast.types.name.Name",
         explainability_arn: "capo_forecast.types.arn.Arn",
         destination: "capo_forecast.types.data_destination.DataDestination",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         tags: Optional["capo_forecast.types.tags.Tags"] = None,
         format: Optional["capo_forecast.types.format.Format"] = None,
@@ -853,9 +853,9 @@ class forecastClient:
 
     def create_forecast(
         self,
+        *,
         forecast_name: "capo_forecast.types.name.Name",
         predictor_arn: "capo_forecast.types.arn.Arn",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         forecast_types: Optional[
             "capo_forecast.types.forecast_types.ForecastTypes"
@@ -929,10 +929,10 @@ class forecastClient:
 
     def create_forecast_export_job(
         self,
+        *,
         forecast_export_job_name: "capo_forecast.types.name.Name",
         forecast_arn: "capo_forecast.types.arn.Arn",
         destination: "capo_forecast.types.data_destination.DataDestination",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         tags: Optional["capo_forecast.types.tags.Tags"] = None,
         format: Optional["capo_forecast.types.format.Format"] = None,
@@ -1004,9 +1004,9 @@ class forecastClient:
 
     def create_monitor(
         self,
+        *,
         monitor_name: "capo_forecast.types.name.Name",
         resource_arn: "capo_forecast.types.arn.Arn",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         tags: Optional["capo_forecast.types.tags.Tags"] = None,
     ) -> "capo_forecast.types.create_monitor_response.CreateMonitorResponse":
@@ -1068,11 +1068,11 @@ class forecastClient:
 
     def create_predictor(
         self,
+        *,
         predictor_name: "capo_forecast.types.name.Name",
         forecast_horizon: "capo_forecast.types.integer.Integer",
         input_data_config: "capo_forecast.types.input_data_config.InputDataConfig",
         featurization_config: "capo_forecast.types.featurization_config.FeaturizationConfig",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         algorithm_arn: Optional["capo_forecast.types.arn.Arn"] = None,
         forecast_types: Optional[
@@ -1192,10 +1192,10 @@ class forecastClient:
 
     def create_predictor_backtest_export_job(
         self,
+        *,
         predictor_backtest_export_job_name: "capo_forecast.types.name.Name",
         predictor_arn: "capo_forecast.types.arn.Arn",
         destination: "capo_forecast.types.data_destination.DataDestination",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         tags: Optional["capo_forecast.types.tags.Tags"] = None,
         format: Optional["capo_forecast.types.format.Format"] = None,
@@ -1266,9 +1266,9 @@ class forecastClient:
 
     def create_what_if_analysis(
         self,
+        *,
         what_if_analysis_name: "capo_forecast.types.name.Name",
         forecast_arn: "capo_forecast.types.arn.Arn",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         time_series_selector: Optional[
             "capo_forecast.types.time_series_selector.TimeSeriesSelector"
@@ -1338,9 +1338,9 @@ class forecastClient:
 
     def create_what_if_forecast(
         self,
+        *,
         what_if_forecast_name: "capo_forecast.types.name.Name",
         what_if_analysis_arn: "capo_forecast.types.arn.Arn",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         time_series_transformations: Optional[
             "capo_forecast.types.time_series_transformations.TimeSeriesTransformations"
@@ -1418,10 +1418,10 @@ class forecastClient:
 
     def create_what_if_forecast_export(
         self,
+        *,
         what_if_forecast_export_name: "capo_forecast.types.name.Name",
         what_if_forecast_arns: "capo_forecast.types.what_if_forecast_arn_list_for_export.WhatIfForecastArnListForExport",
         destination: "capo_forecast.types.data_destination.DataDestination",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
         tags: Optional["capo_forecast.types.tags.Tags"] = None,
         format: Optional["capo_forecast.types.format.Format"] = None,
@@ -1491,8 +1491,8 @@ class forecastClient:
 
     def delete_dataset(
         self,
-        dataset_arn: "capo_forecast.types.arn.Arn",
         *,
+        dataset_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes an Amazon Forecast dataset that was created using the <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDataset.html">CreateDataset</a> operation. You can only delete datasets that have a status of <code>ACTIVE</code> or <code>CREATE_FAILED</code>. To get the status use the <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_DescribeDataset.html">DescribeDataset</a> operation.</p> <note> <p>Forecast does not automatically update any dataset groups that contain the deleted dataset. In order to update the dataset group, use the <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_UpdateDatasetGroup.html">UpdateDatasetGroup</a> operation, omitting the deleted dataset's ARN.</p> </note>
@@ -1536,8 +1536,8 @@ class forecastClient:
 
     def delete_dataset_group(
         self,
-        dataset_group_arn: "capo_forecast.types.arn.Arn",
         *,
+        dataset_group_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes a dataset group created using the <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetGroup.html">CreateDatasetGroup</a> operation. You can only delete dataset groups that have a status of <code>ACTIVE</code>, <code>CREATE_FAILED</code>, or <code>UPDATE_FAILED</code>. To get the status, use the <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_DescribeDatasetGroup.html">DescribeDatasetGroup</a> operation.</p> <p>This operation deletes only the dataset group, not the datasets in the group.</p>
@@ -1581,8 +1581,8 @@ class forecastClient:
 
     def delete_dataset_import_job(
         self,
-        dataset_import_job_arn: "capo_forecast.types.arn.Arn",
         *,
+        dataset_import_job_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes a dataset import job created using the <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetImportJob.html">CreateDatasetImportJob</a> operation. You can delete only dataset import jobs that have a status of <code>ACTIVE</code> or <code>CREATE_FAILED</code>. To get the status, use the <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_DescribeDatasetImportJob.html">DescribeDatasetImportJob</a> operation.</p>
@@ -1626,8 +1626,8 @@ class forecastClient:
 
     def delete_explainability(
         self,
-        explainability_arn: "capo_forecast.types.arn.Arn",
         *,
+        explainability_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes an Explainability resource.</p> <p>You can delete only predictor that have a status of <code>ACTIVE</code> or <code>CREATE_FAILED</code>. To get the status, use the <a>DescribeExplainability</a> operation.</p>
@@ -1671,8 +1671,8 @@ class forecastClient:
 
     def delete_explainability_export(
         self,
-        explainability_export_arn: "capo_forecast.types.arn.Arn",
         *,
+        explainability_export_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes an Explainability export.</p>
@@ -1716,8 +1716,8 @@ class forecastClient:
 
     def delete_forecast(
         self,
-        forecast_arn: "capo_forecast.types.arn.Arn",
         *,
+        forecast_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes a forecast created using the <a>CreateForecast</a> operation. You can delete only forecasts that have a status of <code>ACTIVE</code> or <code>CREATE_FAILED</code>. To get the status, use the <a>DescribeForecast</a> operation.</p> <p>You can't delete a forecast while it is being exported. After a forecast is deleted, you can no longer query the forecast.</p>
@@ -1761,8 +1761,8 @@ class forecastClient:
 
     def delete_forecast_export_job(
         self,
-        forecast_export_job_arn: "capo_forecast.types.arn.Arn",
         *,
+        forecast_export_job_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes a forecast export job created using the <a>CreateForecastExportJob</a> operation. You can delete only export jobs that have a status of <code>ACTIVE</code> or <code>CREATE_FAILED</code>. To get the status, use the <a>DescribeForecastExportJob</a> operation.</p>
@@ -1806,8 +1806,8 @@ class forecastClient:
 
     def delete_monitor(
         self,
-        monitor_arn: "capo_forecast.types.arn.Arn",
         *,
+        monitor_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes a monitor resource. You can only delete a monitor resource with a status of <code>ACTIVE</code>, <code>ACTIVE_STOPPED</code>, <code>CREATE_FAILED</code>, or <code>CREATE_STOPPED</code>.</p>
@@ -1851,8 +1851,8 @@ class forecastClient:
 
     def delete_predictor(
         self,
-        predictor_arn: "capo_forecast.types.arn.Arn",
         *,
+        predictor_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes a predictor created using the <a>DescribePredictor</a> or <a>CreatePredictor</a> operations. You can delete only predictor that have a status of <code>ACTIVE</code> or <code>CREATE_FAILED</code>. To get the status, use the <a>DescribePredictor</a> operation.</p>
@@ -1896,8 +1896,8 @@ class forecastClient:
 
     def delete_predictor_backtest_export_job(
         self,
-        predictor_backtest_export_job_arn: "capo_forecast.types.arn.Arn",
         *,
+        predictor_backtest_export_job_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes a predictor backtest export job.</p>
@@ -1941,8 +1941,8 @@ class forecastClient:
 
     def delete_resource_tree(
         self,
-        resource_arn: "capo_forecast.types.arn.Arn",
         *,
+        resource_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes an entire resource tree. This operation will delete the parent resource and its child resources.</p> <p>Child resources are resources that were created from another resource. For example, when a forecast is generated from a predictor, the forecast is the child resource and the predictor is the parent resource.</p> <p>Amazon Forecast resources possess the following parent-child resource hierarchies:</p> <ul> <li> <p> <b>Dataset</b>: dataset import jobs</p> </li> <li> <p> <b>Dataset Group</b>: predictors, predictor backtest export jobs, forecasts, forecast export jobs</p> </li> <li> <p> <b>Predictor</b>: predictor backtest export jobs, forecasts, forecast export jobs</p> </li> <li> <p> <b>Forecast</b>: forecast export jobs</p> </li> </ul> <note> <p> <code>DeleteResourceTree</code> will only delete Amazon Forecast resources, and will not delete datasets or exported files stored in Amazon S3. </p> </note>
@@ -1986,8 +1986,8 @@ class forecastClient:
 
     def delete_what_if_analysis(
         self,
-        what_if_analysis_arn: "capo_forecast.types.arn.Arn",
         *,
+        what_if_analysis_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes a what-if analysis created using the <a>CreateWhatIfAnalysis</a> operation. You can delete only what-if analyses that have a status of <code>ACTIVE</code> or <code>CREATE_FAILED</code>. To get the status, use the <a>DescribeWhatIfAnalysis</a> operation. </p> <p>You can't delete a what-if analysis while any of its forecasts are being exported.</p>
@@ -2031,8 +2031,8 @@ class forecastClient:
 
     def delete_what_if_forecast(
         self,
-        what_if_forecast_arn: "capo_forecast.types.long_arn.LongArn",
         *,
+        what_if_forecast_arn: "capo_forecast.types.long_arn.LongArn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes a what-if forecast created using the <a>CreateWhatIfForecast</a> operation. You can delete only what-if forecasts that have a status of <code>ACTIVE</code> or <code>CREATE_FAILED</code>. To get the status, use the <a>DescribeWhatIfForecast</a> operation. </p> <p>You can't delete a what-if forecast while it is being exported. After a what-if forecast is deleted, you can no longer query the what-if analysis.</p>
@@ -2076,8 +2076,8 @@ class forecastClient:
 
     def delete_what_if_forecast_export(
         self,
-        what_if_forecast_export_arn: "capo_forecast.types.long_arn.LongArn",
         *,
+        what_if_forecast_export_arn: "capo_forecast.types.long_arn.LongArn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Deletes a what-if forecast export created using the <a>CreateWhatIfForecastExport</a> operation. You can delete only what-if forecast exports that have a status of <code>ACTIVE</code> or <code>CREATE_FAILED</code>. To get the status, use the <a>DescribeWhatIfForecastExport</a> operation. </p>
@@ -2121,8 +2121,8 @@ class forecastClient:
 
     def describe_auto_predictor(
         self,
-        predictor_arn: "capo_forecast.types.arn.Arn",
         *,
+        predictor_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_auto_predictor_response.DescribeAutoPredictorResponse":
         """<p>Describes a predictor created using the CreateAutoPredictor operation.</p>
@@ -2167,8 +2167,8 @@ class forecastClient:
 
     def describe_dataset(
         self,
-        dataset_arn: "capo_forecast.types.arn.Arn",
         *,
+        dataset_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_dataset_response.DescribeDatasetResponse":
         """<p>Describes an Amazon Forecast dataset created using the <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDataset.html">CreateDataset</a> operation.</p> <p>In addition to listing the parameters specified in the <code>CreateDataset</code> request, this operation includes the following dataset properties:</p> <ul> <li> <p> <code>CreationTime</code> </p> </li> <li> <p> <code>LastModificationTime</code> </p> </li> <li> <p> <code>Status</code> </p> </li> </ul>
@@ -2213,8 +2213,8 @@ class forecastClient:
 
     def describe_dataset_group(
         self,
-        dataset_group_arn: "capo_forecast.types.arn.Arn",
         *,
+        dataset_group_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_dataset_group_response.DescribeDatasetGroupResponse":
         """<p>Describes a dataset group created using the <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetGroup.html">CreateDatasetGroup</a> operation.</p> <p>In addition to listing the parameters provided in the <code>CreateDatasetGroup</code> request, this operation includes the following properties:</p> <ul> <li> <p> <code>DatasetArns</code> - The datasets belonging to the group.</p> </li> <li> <p> <code>CreationTime</code> </p> </li> <li> <p> <code>LastModificationTime</code> </p> </li> <li> <p> <code>Status</code> </p> </li> </ul>
@@ -2259,8 +2259,8 @@ class forecastClient:
 
     def describe_dataset_import_job(
         self,
-        dataset_import_job_arn: "capo_forecast.types.arn.Arn",
         *,
+        dataset_import_job_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_dataset_import_job_response.DescribeDatasetImportJobResponse":
         """<p>Describes a dataset import job created using the <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetImportJob.html">CreateDatasetImportJob</a> operation.</p> <p>In addition to listing the parameters provided in the <code>CreateDatasetImportJob</code> request, this operation includes the following properties:</p> <ul> <li> <p> <code>CreationTime</code> </p> </li> <li> <p> <code>LastModificationTime</code> </p> </li> <li> <p> <code>DataSize</code> </p> </li> <li> <p> <code>FieldStatistics</code> </p> </li> <li> <p> <code>Status</code> </p> </li> <li> <p> <code>Message</code> - If an error occurred, information about the error.</p> </li> </ul>
@@ -2305,8 +2305,8 @@ class forecastClient:
 
     def describe_explainability(
         self,
-        explainability_arn: "capo_forecast.types.arn.Arn",
         *,
+        explainability_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_explainability_response.DescribeExplainabilityResponse":
         """<p>Describes an Explainability resource created using the <a>CreateExplainability</a> operation.</p>
@@ -2351,8 +2351,8 @@ class forecastClient:
 
     def describe_explainability_export(
         self,
-        explainability_export_arn: "capo_forecast.types.arn.Arn",
         *,
+        explainability_export_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_explainability_export_response.DescribeExplainabilityExportResponse":
         """<p>Describes an Explainability export created using the <a>CreateExplainabilityExport</a> operation.</p>
@@ -2397,8 +2397,8 @@ class forecastClient:
 
     def describe_forecast(
         self,
-        forecast_arn: "capo_forecast.types.arn.Arn",
         *,
+        forecast_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_forecast_response.DescribeForecastResponse":
         """<p>Describes a forecast created using the <a>CreateForecast</a> operation.</p> <p>In addition to listing the properties provided in the <code>CreateForecast</code> request, this operation lists the following properties:</p> <ul> <li> <p> <code>DatasetGroupArn</code> - The dataset group that provided the training data.</p> </li> <li> <p> <code>CreationTime</code> </p> </li> <li> <p> <code>LastModificationTime</code> </p> </li> <li> <p> <code>Status</code> </p> </li> <li> <p> <code>Message</code> - If an error occurred, information about the error.</p> </li> </ul>
@@ -2443,8 +2443,8 @@ class forecastClient:
 
     def describe_forecast_export_job(
         self,
-        forecast_export_job_arn: "capo_forecast.types.arn.Arn",
         *,
+        forecast_export_job_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_forecast_export_job_response.DescribeForecastExportJobResponse":
         """<p>Describes a forecast export job created using the <a>CreateForecastExportJob</a> operation.</p> <p>In addition to listing the properties provided by the user in the <code>CreateForecastExportJob</code> request, this operation lists the following properties:</p> <ul> <li> <p> <code>CreationTime</code> </p> </li> <li> <p> <code>LastModificationTime</code> </p> </li> <li> <p> <code>Status</code> </p> </li> <li> <p> <code>Message</code> - If an error occurred, information about the error.</p> </li> </ul>
@@ -2489,8 +2489,8 @@ class forecastClient:
 
     def describe_monitor(
         self,
-        monitor_arn: "capo_forecast.types.arn.Arn",
         *,
+        monitor_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_monitor_response.DescribeMonitorResponse":
         """<p>Describes a monitor resource. In addition to listing the properties provided in the <a>CreateMonitor</a> request, this operation lists the following properties:</p> <ul> <li> <p> <code>Baseline</code> </p> </li> <li> <p> <code>CreationTime</code> </p> </li> <li> <p> <code>LastEvaluationTime</code> </p> </li> <li> <p> <code>LastEvaluationState</code> </p> </li> <li> <p> <code>LastModificationTime</code> </p> </li> <li> <p> <code>Message</code> </p> </li> <li> <p> <code>Status</code> </p> </li> </ul>
@@ -2535,8 +2535,8 @@ class forecastClient:
 
     def describe_predictor(
         self,
-        predictor_arn: "capo_forecast.types.arn.Arn",
         *,
+        predictor_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_predictor_response.DescribePredictorResponse":
         """<note> <p> This operation is only valid for legacy predictors created with CreatePredictor. If you are not using a legacy predictor, use <a>DescribeAutoPredictor</a>.</p> </note> <p>Describes a predictor created using the <a>CreatePredictor</a> operation.</p> <p>In addition to listing the properties provided in the <code>CreatePredictor</code> request, this operation lists the following properties:</p> <ul> <li> <p> <code>DatasetImportJobArns</code> - The dataset import jobs used to import training data.</p> </li> <li> <p> <code>AutoMLAlgorithmArns</code> - If AutoML is performed, the algorithms that were evaluated.</p> </li> <li> <p> <code>CreationTime</code> </p> </li> <li> <p> <code>LastModificationTime</code> </p> </li> <li> <p> <code>Status</code> </p> </li> <li> <p> <code>Message</code> - If an error occurred, information about the error.</p> </li> </ul>
@@ -2581,8 +2581,8 @@ class forecastClient:
 
     def describe_predictor_backtest_export_job(
         self,
-        predictor_backtest_export_job_arn: "capo_forecast.types.arn.Arn",
         *,
+        predictor_backtest_export_job_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_predictor_backtest_export_job_response.DescribePredictorBacktestExportJobResponse":
         """<p>Describes a predictor backtest export job created using the <a>CreatePredictorBacktestExportJob</a> operation.</p> <p>In addition to listing the properties provided by the user in the <code>CreatePredictorBacktestExportJob</code> request, this operation lists the following properties:</p> <ul> <li> <p> <code>CreationTime</code> </p> </li> <li> <p> <code>LastModificationTime</code> </p> </li> <li> <p> <code>Status</code> </p> </li> <li> <p> <code>Message</code> (if an error occurred)</p> </li> </ul>
@@ -2627,8 +2627,8 @@ class forecastClient:
 
     def describe_what_if_analysis(
         self,
-        what_if_analysis_arn: "capo_forecast.types.arn.Arn",
         *,
+        what_if_analysis_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_what_if_analysis_response.DescribeWhatIfAnalysisResponse":
         """<p>Describes the what-if analysis created using the <a>CreateWhatIfAnalysis</a> operation.</p> <p>In addition to listing the properties provided in the <code>CreateWhatIfAnalysis</code> request, this operation lists the following properties:</p> <ul> <li> <p> <code>CreationTime</code> </p> </li> <li> <p> <code>LastModificationTime</code> </p> </li> <li> <p> <code>Message</code> - If an error occurred, information about the error.</p> </li> <li> <p> <code>Status</code> </p> </li> </ul>
@@ -2673,8 +2673,8 @@ class forecastClient:
 
     def describe_what_if_forecast(
         self,
-        what_if_forecast_arn: "capo_forecast.types.long_arn.LongArn",
         *,
+        what_if_forecast_arn: "capo_forecast.types.long_arn.LongArn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_what_if_forecast_response.DescribeWhatIfForecastResponse":
         """<p>Describes the what-if forecast created using the <a>CreateWhatIfForecast</a> operation.</p> <p>In addition to listing the properties provided in the <code>CreateWhatIfForecast</code> request, this operation lists the following properties:</p> <ul> <li> <p> <code>CreationTime</code> </p> </li> <li> <p> <code>LastModificationTime</code> </p> </li> <li> <p> <code>Message</code> - If an error occurred, information about the error.</p> </li> <li> <p> <code>Status</code> </p> </li> </ul>
@@ -2719,8 +2719,8 @@ class forecastClient:
 
     def describe_what_if_forecast_export(
         self,
-        what_if_forecast_export_arn: "capo_forecast.types.long_arn.LongArn",
         *,
+        what_if_forecast_export_arn: "capo_forecast.types.long_arn.LongArn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.describe_what_if_forecast_export_response.DescribeWhatIfForecastExportResponse":
         """<p>Describes the what-if forecast export created using the <a>CreateWhatIfForecastExport</a> operation.</p> <p>In addition to listing the properties provided in the <code>CreateWhatIfForecastExport</code> request, this operation lists the following properties:</p> <ul> <li> <p> <code>CreationTime</code> </p> </li> <li> <p> <code>LastModificationTime</code> </p> </li> <li> <p> <code>Message</code> - If an error occurred, information about the error.</p> </li> <li> <p> <code>Status</code> </p> </li> </ul>
@@ -2765,8 +2765,8 @@ class forecastClient:
 
     def get_accuracy_metrics(
         self,
-        predictor_arn: "capo_forecast.types.arn.Arn",
         *,
+        predictor_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.get_accuracy_metrics_response.GetAccuracyMetricsResponse":
         """<p>Provides metrics on the accuracy of the models that were trained by the <a>CreatePredictor</a> operation. Use metrics to see how well the model performed and to decide whether to use the predictor to generate a forecast. For more information, see <a href="https://docs.aws.amazon.com/forecast/latest/dg/metrics.html">Predictor Metrics</a>.</p> <p>This operation generates metrics for each backtest window that was evaluated. The number of backtest windows (<code>NumberOfBacktestWindows</code>) is specified using the <a>EvaluationParameters</a> object, which is optionally included in the <code>CreatePredictor</code> request. If <code>NumberOfBacktestWindows</code> isn't specified, the number defaults to one.</p> <p>The parameters of the <code>filling</code> method determine which items contribute to the metrics. If you want all items to contribute, specify <code>zero</code>. If you want only those items that have complete data in the range being evaluated to contribute, specify <code>nan</code>. For more information, see <a>FeaturizationMethod</a>.</p> <note> <p>Before you can get accuracy metrics, the <code>Status</code> of the predictor must be <code>ACTIVE</code>, signifying that training has completed. To get the status, use the <a>DescribePredictor</a> operation.</p> </note>
@@ -3344,8 +3344,8 @@ class forecastClient:
 
     def list_monitor_evaluations(
         self,
-        monitor_arn: "capo_forecast.types.arn.Arn",
         *,
+        monitor_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
         next_token: Optional["capo_forecast.types.next_token.NextToken"] = None,
         max_results: Optional["capo_forecast.types.max_results.MaxResults"] = None,
@@ -3403,8 +3403,8 @@ class forecastClient:
 
     def iter_list_monitor_evaluations(
         self,
-        monitor_arn: "capo_forecast.types.arn.Arn",
         *,
+        monitor_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
         next_token: Optional["capo_forecast.types.next_token.NextToken"] = None,
         max_results: Optional["capo_forecast.types.max_results.MaxResults"] = None,
@@ -3413,10 +3413,10 @@ class forecastClient:
         _token = next_token
         while True:
             _response = self.list_monitor_evaluations(
-                monitor_arn=monitor_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                monitor_arn=monitor_arn,
                 filters=filters,
             )
             _page = _resolve_path(_response, ("predictor_monitor_evaluations",))
@@ -3663,8 +3663,8 @@ class forecastClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_forecast.types.arn.Arn",
         *,
+        resource_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for an Amazon Forecast resource.</p>
@@ -3955,8 +3955,8 @@ class forecastClient:
 
     def resume_resource(
         self,
-        resource_arn: "capo_forecast.types.arn.Arn",
         *,
+        resource_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Resumes a stopped monitor resource.</p>
@@ -4001,8 +4001,8 @@ class forecastClient:
 
     def stop_resource(
         self,
-        resource_arn: "capo_forecast.types.arn.Arn",
         *,
+        resource_arn: "capo_forecast.types.arn.Arn",
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> None:
         """<p>Stops a resource.</p> <p>The resource undergoes the following states: <code>CREATE_STOPPING</code> and <code>CREATE_STOPPED</code>. You cannot resume a resource once it has been stopped.</p> <p>This operation can be applied to the following resources (and their corresponding child resources):</p> <ul> <li> <p>Dataset Import Job</p> </li> <li> <p>Predictor Job</p> </li> <li> <p>Forecast Job</p> </li> <li> <p>Forecast Export Job</p> </li> <li> <p>Predictor Backtest Export Job</p> </li> <li> <p>Explainability Job</p> </li> <li> <p>Explainability Export Job</p> </li> </ul>
@@ -4046,9 +4046,9 @@ class forecastClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_forecast.types.arn.Arn",
         tags: "capo_forecast.types.tags.Tags",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.tag_resource_response.TagResourceResponse":
         """<p>Associates the specified tags to a resource with the specified <code>resourceArn</code>. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are also deleted.</p>
@@ -4104,9 +4104,9 @@ class forecastClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_forecast.types.arn.Arn",
         tag_keys: "capo_forecast.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.untag_resource_response.UntagResourceResponse":
         """<p>Deletes the specified tags from a resource.</p>
@@ -4161,9 +4161,9 @@ class forecastClient:
 
     def update_dataset_group(
         self,
+        *,
         dataset_group_arn: "capo_forecast.types.arn.Arn",
         dataset_arns: "capo_forecast.types.arn_list.ArnList",
-        *,
         config_overrides: Optional[forecastClientConfig] = None,
     ) -> "capo_forecast.types.update_dataset_group_response.UpdateDatasetGroupResponse":
         """<p>Replaces the datasets in a dataset group with the specified datasets.</p> <note> <p>The <code>Status</code> of the dataset group must be <code>ACTIVE</code> before you can use the dataset group to create a predictor. Use the <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_DescribeDatasetGroup.html">DescribeDatasetGroup</a> operation to get the status.</p> </note>

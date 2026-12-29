@@ -679,9 +679,9 @@ class AsyncRDSClient:
 
     async def add_db_cluster_to_db_cluster_group(
         self,
+        *,
         db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
         db_cluster_identifier: "capo_rds.types.string.String",
-        *,
         config_overrides: Optional[AsyncRDSClientConfig] = None,
         db_cluster_group_upgrade_wave: Optional[
             "capo_rds.types.integer_optional.IntegerOptional"
@@ -1877,9 +1877,9 @@ class AsyncRDSClient:
 
     async def create_branch(
         self,
+        *,
         branch_name: "capo_rds.types.branch_name.BranchName",
         source_db_cluster_identifier: "capo_rds.types.branch_source_identifier.BranchSourceIdentifier",
-        *,
         config_overrides: Optional[AsyncRDSClientConfig] = None,
         scaling_configuration: Optional[
             "capo_rds.types.branch_scaling_configuration.BranchScalingConfiguration"
@@ -2784,9 +2784,9 @@ class AsyncRDSClient:
 
     async def create_db_cluster_group(
         self,
+        *,
         db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
         engine: "capo_rds.types.string.String",
-        *,
         config_overrides: Optional[AsyncRDSClientConfig] = None,
         preferred_maintenance_window: Optional["capo_rds.types.string.String"] = None,
         copy_tags_to_snapshot: Optional[
@@ -2910,9 +2910,9 @@ class AsyncRDSClient:
 
     async def create_db_cluster_group_snapshot(
         self,
+        *,
         db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
         db_cluster_group_snapshot_identifier: "capo_rds.types.db_cluster_group_snapshot_identifier.DBClusterGroupSnapshotIdentifier",
-        *,
         config_overrides: Optional[AsyncRDSClientConfig] = None,
         tags: Optional["capo_rds.types.tag_list.TagList"] = None,
     ) -> "capo_rds.types.create_db_cluster_group_snapshot_result.CreateDBClusterGroupSnapshotResult":
@@ -4937,9 +4937,9 @@ class AsyncRDSClient:
 
     async def delete_branch(
         self,
+        *,
         branch_name: "capo_rds.types.branch_source_identifier.BranchSourceIdentifier",
         db_cluster_identifier: "capo_rds.types.branch_source_identifier.BranchSourceIdentifier",
-        *,
         config_overrides: Optional[AsyncRDSClientConfig] = None,
     ) -> "capo_rds.types.delete_branch_result.DeleteBranchResult":
         """<p>Deletes a branch. Amazon RDS sets the status of the branch to <code>deleting</code> and deletes it asynchronously.</p> <p>You can't delete a branch that other branches were created from. Delete those branches first.</p>
@@ -5293,8 +5293,8 @@ class AsyncRDSClient:
 
     async def delete_db_cluster_group(
         self,
-        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
         *,
+        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
         config_overrides: Optional[AsyncRDSClientConfig] = None,
         delete_automated_backups: Optional[
             "capo_rds.types.boolean_optional.BooleanOptional"
@@ -5352,8 +5352,8 @@ class AsyncRDSClient:
 
     async def delete_db_cluster_group_automated_backup(
         self,
-        db_cluster_group_resource_id: "capo_rds.types.db_cluster_group_resource_id.DBClusterGroupResourceId",
         *,
+        db_cluster_group_resource_id: "capo_rds.types.db_cluster_group_resource_id.DBClusterGroupResourceId",
         config_overrides: Optional[AsyncRDSClientConfig] = None,
     ) -> "capo_rds.types.delete_db_cluster_group_automated_backup_result.DeleteDBClusterGroupAutomatedBackupResult":
         """<p>Deletes the automated backups of a DB cluster group.</p>
@@ -5405,8 +5405,8 @@ class AsyncRDSClient:
 
     async def delete_db_cluster_group_snapshot(
         self,
-        db_cluster_group_snapshot_identifier: "capo_rds.types.db_cluster_group_snapshot_identifier.DBClusterGroupSnapshotIdentifier",
         *,
+        db_cluster_group_snapshot_identifier: "capo_rds.types.db_cluster_group_snapshot_identifier.DBClusterGroupSnapshotIdentifier",
         config_overrides: Optional[AsyncRDSClientConfig] = None,
     ) -> "capo_rds.types.delete_db_cluster_group_snapshot_result.DeleteDBClusterGroupSnapshotResult":
         """<p>Deletes a DB cluster group snapshot.</p>
@@ -14421,8 +14421,8 @@ class AsyncRDSClient:
 
     async def modify_db_cluster_group(
         self,
-        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
         *,
+        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
         config_overrides: Optional[AsyncRDSClientConfig] = None,
         preferred_maintenance_window: Optional["capo_rds.types.string.String"] = None,
         preferred_backup_window: Optional["capo_rds.types.string.String"] = None,
@@ -16153,9 +16153,9 @@ class AsyncRDSClient:
 
     async def move_data_group(
         self,
+        *,
         data_group_identifier: "capo_rds.types.data_group_identifier.DataGroupIdentifier",
         move_operation: "capo_rds.types.move_data_group_operation.MoveDataGroupOperation",
-        *,
         config_overrides: Optional[AsyncRDSClientConfig] = None,
         target_db_cluster_identifier: Optional[
             "capo_rds.types.db_cluster_identifier.DBClusterIdentifier"
@@ -16673,9 +16673,9 @@ class AsyncRDSClient:
 
     async def remove_db_cluster_from_db_cluster_group(
         self,
+        *,
         db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
         db_cluster_identifier: "capo_rds.types.string.String",
-        *,
         config_overrides: Optional[AsyncRDSClientConfig] = None,
     ) -> None:
         """<p>Removes a DB cluster from a DB cluster group. The DB cluster continues to run as a standalone DB cluster.</p>
@@ -17747,9 +17747,9 @@ class AsyncRDSClient:
 
     async def restore_db_cluster_group_from_snapshot(
         self,
+        *,
         db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
         db_cluster_group_snapshot_identifier: "capo_rds.types.db_cluster_group_snapshot_identifier.DBClusterGroupSnapshotIdentifier",
-        *,
         config_overrides: Optional[AsyncRDSClientConfig] = None,
         member_cluster_provisioning_configuration: Optional[
             "capo_rds.types.member_cluster_provisioning_configuration.MemberClusterProvisioningConfiguration"
@@ -17900,8 +17900,8 @@ class AsyncRDSClient:
 
     async def restore_db_cluster_group_to_point_in_time(
         self,
-        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
         *,
+        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
         config_overrides: Optional[AsyncRDSClientConfig] = None,
         member_cluster_provisioning_configuration: Optional[
             "capo_rds.types.member_cluster_provisioning_configuration.MemberClusterProvisioningConfiguration"
@@ -19443,8 +19443,8 @@ class AsyncRDSClient:
 
     async def resync_integration(
         self,
-        integration_identifier: "capo_rds.types.integration_identifier.IntegrationIdentifier",
         *,
+        integration_identifier: "capo_rds.types.integration_identifier.IntegrationIdentifier",
         config_overrides: Optional[AsyncRDSClientConfig] = None,
         tables: Optional[
             "capo_rds.types.table_identifier_list.TableIdentifierList"

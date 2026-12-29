@@ -80,8 +80,8 @@ class KmsKeyAssociationResource:
 
     def put_default_encryption_configuration(
         self,
-        encryption_type: "capo_iot_managed_integrations.types.encryption_type.EncryptionType",
         *,
+        encryption_type: "capo_iot_managed_integrations.types.encryption_type.EncryptionType",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         kms_key_arn: Optional[
             "capo_iot_managed_integrations.types.kms_key_arn.KmsKeyArn"
@@ -188,8 +188,8 @@ class AsyncKmsKeyAssociationResource:
 
     async def put_default_encryption_configuration(
         self,
-        encryption_type: "capo_iot_managed_integrations.types.encryption_type.EncryptionType",
         *,
+        encryption_type: "capo_iot_managed_integrations.types.encryption_type.EncryptionType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         kms_key_arn: Optional[
             "capo_iot_managed_integrations.types.kms_key_arn.KmsKeyArn"

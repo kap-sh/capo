@@ -45,8 +45,8 @@ class WorkflowDefinitionResource:
 
     def create(
         self,
-        name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[NovaActClientConfig] = None,
         description: Optional[
             "capo_nova_act.types.workflow_description.WorkflowDescription"
@@ -124,8 +124,8 @@ class WorkflowDefinitionResource:
 
     def read(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[NovaActClientConfig] = None,
     ) -> "capo_nova_act.types.get_workflow_definition_response.GetWorkflowDefinitionResponse":
         """<p>Retrieves the details and configuration of a specific workflow definition.</p>
@@ -185,8 +185,8 @@ class WorkflowDefinitionResource:
 
     def delete(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[NovaActClientConfig] = None,
     ) -> "capo_nova_act.types.delete_workflow_definition_response.DeleteWorkflowDefinitionResponse":
         """<p>Deletes a workflow definition and all associated resources. This operation cannot be undone.</p>
@@ -296,8 +296,8 @@ class AsyncWorkflowDefinitionResource:
 
     async def create(
         self,
-        name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
         description: Optional[
             "capo_nova_act.types.workflow_description.WorkflowDescription"
@@ -376,8 +376,8 @@ class AsyncWorkflowDefinitionResource:
 
     async def read(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
     ) -> "capo_nova_act.types.get_workflow_definition_response.GetWorkflowDefinitionResponse":
         """<p>Retrieves the details and configuration of a specific workflow definition.</p>
@@ -438,8 +438,8 @@ class AsyncWorkflowDefinitionResource:
 
     async def delete(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
     ) -> "capo_nova_act.types.delete_workflow_definition_response.DeleteWorkflowDefinitionResponse":
         """<p>Deletes a workflow definition and all associated resources. This operation cannot be undone.</p>

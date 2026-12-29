@@ -41,10 +41,10 @@ class RepositoryResource:
 
     def put(
         self,
+        *,
         provider: "capo_proton.types.repository_provider.RepositoryProvider",
         name: "capo_proton.types.repository_name.RepositoryName",
         connection_arn: "capo_proton.types.arn.Arn",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         encryption_key: Optional["capo_proton.types.arn.Arn"] = None,
         tags: Optional["capo_proton.types.tag_list.TagList"] = None,
@@ -105,9 +105,9 @@ class RepositoryResource:
 
     def read(
         self,
+        *,
         provider: "capo_proton.types.repository_provider.RepositoryProvider",
         name: "capo_proton.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_repository_output.GetRepositoryOutput":
         """<p>Get detail data for a linked repository.</p>
@@ -157,9 +157,9 @@ class RepositoryResource:
 
     def delete(
         self,
+        *,
         provider: "capo_proton.types.repository_provider.RepositoryProvider",
         name: "capo_proton.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_repository_output.DeleteRepositoryOutput":
         """<p>De-register and unlink your repository.</p>
@@ -270,10 +270,10 @@ class AsyncRepositoryResource:
 
     async def put(
         self,
+        *,
         provider: "capo_proton.types.repository_provider.RepositoryProvider",
         name: "capo_proton.types.repository_name.RepositoryName",
         connection_arn: "capo_proton.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         encryption_key: Optional["capo_proton.types.arn.Arn"] = None,
         tags: Optional["capo_proton.types.tag_list.TagList"] = None,
@@ -335,9 +335,9 @@ class AsyncRepositoryResource:
 
     async def read(
         self,
+        *,
         provider: "capo_proton.types.repository_provider.RepositoryProvider",
         name: "capo_proton.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.get_repository_output.GetRepositoryOutput":
         """<p>Get detail data for a linked repository.</p>
@@ -388,9 +388,9 @@ class AsyncRepositoryResource:
 
     async def delete(
         self,
+        *,
         provider: "capo_proton.types.repository_provider.RepositoryProvider",
         name: "capo_proton.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_repository_output.DeleteRepositoryOutput":
         """<p>De-register and unlink your repository.</p>

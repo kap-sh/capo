@@ -54,8 +54,8 @@ class Service:
 
     def create(
         self,
-        name: "capo_vpc_lattice.types.service_name.ServiceName",
         *,
+        name: "capo_vpc_lattice.types.service_name.ServiceName",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -144,8 +144,8 @@ class Service:
 
     def read(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_service_response.GetServiceResponse":
         """<p>Retrieves information about the specified service.</p>
@@ -193,8 +193,8 @@ class Service:
 
     def update(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         certificate_arn: Optional[
             "capo_vpc_lattice.types.certificate_arn.CertificateArn"
@@ -266,8 +266,8 @@ class Service:
 
     def delete(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_response.DeleteServiceResponse":
         """<p>Deletes a service. A service can't be deleted if it's associated with a service network. If you delete a service, all resources related to the service, such as the resource policy, auth policy, listeners, listener rules, and access log subscriptions, are also deleted. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/services.html#delete-service">Delete a service</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
@@ -373,8 +373,8 @@ class AsyncService:
 
     async def create(
         self,
-        name: "capo_vpc_lattice.types.service_name.ServiceName",
         *,
+        name: "capo_vpc_lattice.types.service_name.ServiceName",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -464,8 +464,8 @@ class AsyncService:
 
     async def read(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_service_response.GetServiceResponse":
         """<p>Retrieves information about the specified service.</p>
@@ -514,8 +514,8 @@ class AsyncService:
 
     async def update(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         certificate_arn: Optional[
             "capo_vpc_lattice.types.certificate_arn.CertificateArn"
@@ -588,8 +588,8 @@ class AsyncService:
 
     async def delete(
         self,
-        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         *,
+        service_identifier: "capo_vpc_lattice.types.service_identifier.ServiceIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_response.DeleteServiceResponse":
         """<p>Deletes a service. A service can't be deleted if it's associated with a service network. If you delete a service, all resources related to the service, such as the resource policy, auth policy, listeners, listener rules, and access log subscriptions, are also deleted. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/services.html#delete-service">Delete a service</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>

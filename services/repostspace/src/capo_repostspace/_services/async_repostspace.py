@@ -217,11 +217,11 @@ class AsyncrepostspaceClient:
 
     async def batch_add_channel_role_to_accessors(
         self,
+        *,
         space_id: "capo_repostspace.types.space_id.SpaceId",
         channel_id: "capo_repostspace.types.channel_id.ChannelId",
         accessor_ids: "capo_repostspace.types.accessor_id_list.AccessorIdList",
         channel_role: "capo_repostspace.types.channel_role.ChannelRole",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> "capo_repostspace.types.batch_add_channel_role_to_accessors_output.BatchAddChannelRoleToAccessorsOutput":
         """<p>Add role to multiple users or groups in a private re:Post channel.</p>
@@ -281,10 +281,10 @@ class AsyncrepostspaceClient:
 
     async def batch_add_role(
         self,
+        *,
         space_id: "capo_repostspace.types.space_id.SpaceId",
         accessor_ids: "capo_repostspace.types.accessor_id_list.AccessorIdList",
         role: "capo_repostspace.types.role.Role",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> "capo_repostspace.types.batch_add_role_output.BatchAddRoleOutput":
         """<p>Add a role to multiple users or groups in a private re:Post.</p>
@@ -342,11 +342,11 @@ class AsyncrepostspaceClient:
 
     async def batch_remove_channel_role_from_accessors(
         self,
+        *,
         space_id: "capo_repostspace.types.space_id.SpaceId",
         channel_id: "capo_repostspace.types.channel_id.ChannelId",
         accessor_ids: "capo_repostspace.types.accessor_id_list.AccessorIdList",
         channel_role: "capo_repostspace.types.channel_role.ChannelRole",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> "capo_repostspace.types.batch_remove_channel_role_from_accessors_output.BatchRemoveChannelRoleFromAccessorsOutput":
         """<p>Remove a role from multiple users or groups in a private re:Post channel.</p>
@@ -406,10 +406,10 @@ class AsyncrepostspaceClient:
 
     async def batch_remove_role(
         self,
+        *,
         space_id: "capo_repostspace.types.space_id.SpaceId",
         accessor_ids: "capo_repostspace.types.accessor_id_list.AccessorIdList",
         role: "capo_repostspace.types.role.Role",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> "capo_repostspace.types.batch_remove_role_output.BatchRemoveRoleOutput":
         """<p>Remove a role from multiple users or groups in a private re:Post.</p>
@@ -467,9 +467,9 @@ class AsyncrepostspaceClient:
 
     async def create_channel(
         self,
+        *,
         space_id: "capo_repostspace.types.space_id.SpaceId",
         channel_name: "capo_repostspace.types.channel_name.ChannelName",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
         channel_description: Optional[
             "capo_repostspace.types.channel_description.ChannelDescription"
@@ -541,10 +541,10 @@ class AsyncrepostspaceClient:
 
     async def create_space(
         self,
+        *,
         name: "capo_repostspace.types.space_name.SpaceName",
         subdomain: "capo_repostspace.types.space_subdomain.SpaceSubdomain",
         tier: "capo_repostspace.types.tier_level.TierLevel",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
         description: Optional[
             "capo_repostspace.types.space_description.SpaceDescription"
@@ -631,8 +631,8 @@ class AsyncrepostspaceClient:
 
     async def delete_space(
         self,
-        space_id: "capo_repostspace.types.space_id.SpaceId",
         *,
+        space_id: "capo_repostspace.types.space_id.SpaceId",
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> None:
         """<p>Deletes an AWS re:Post Private private re:Post.</p>
@@ -679,9 +679,9 @@ class AsyncrepostspaceClient:
 
     async def deregister_admin(
         self,
+        *,
         space_id: "capo_repostspace.types.space_id.SpaceId",
         admin_id: "capo_repostspace.types.admin_id.AdminId",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> None:
         """<p>Removes the user or group from the list of administrators of the private re:Post.</p>
@@ -730,9 +730,9 @@ class AsyncrepostspaceClient:
 
     async def get_channel(
         self,
+        *,
         space_id: "capo_repostspace.types.space_id.SpaceId",
         channel_id: "capo_repostspace.types.channel_id.ChannelId",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> "capo_repostspace.types.get_channel_output.GetChannelOutput":
         """<p>Displays information about a channel in a private re:Post.</p>
@@ -796,9 +796,9 @@ class AsyncrepostspaceClient:
 
     async def wait_until_channel_created(
         self,
+        *,
         space_id: "capo_repostspace.types.space_id.SpaceId",
         channel_id: "capo_repostspace.types.channel_id.ChannelId",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -807,11 +807,11 @@ class AsyncrepostspaceClient:
         """Wait for channel_created.
 
         Args:
-            space_id (str): <p>The unique ID of the private re:Post.</p>
-            channel_id (str): <p>The unique ID of the private re:Post channel.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            space_id (str): <p>The unique ID of the private re:Post.</p>
+            channel_id (str): <p>The unique ID of the private re:Post channel.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -820,9 +820,9 @@ class AsyncrepostspaceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_channel(  # noqa: F841
+                    config_overrides=config_overrides,
                     space_id=space_id,
                     channel_id=channel_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -858,9 +858,9 @@ class AsyncrepostspaceClient:
 
     async def wait_until_channel_deleted(
         self,
+        *,
         space_id: "capo_repostspace.types.space_id.SpaceId",
         channel_id: "capo_repostspace.types.channel_id.ChannelId",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -869,11 +869,11 @@ class AsyncrepostspaceClient:
         """Wait for channel_deleted.
 
         Args:
-            space_id (str): <p>The unique ID of the private re:Post.</p>
-            channel_id (str): <p>The unique ID of the private re:Post channel.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            space_id (str): <p>The unique ID of the private re:Post.</p>
+            channel_id (str): <p>The unique ID of the private re:Post channel.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -882,9 +882,9 @@ class AsyncrepostspaceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_channel(  # noqa: F841
+                    config_overrides=config_overrides,
                     space_id=space_id,
                     channel_id=channel_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -922,8 +922,8 @@ class AsyncrepostspaceClient:
 
     async def get_space(
         self,
-        space_id: "capo_repostspace.types.space_id.SpaceId",
         *,
+        space_id: "capo_repostspace.types.space_id.SpaceId",
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> "capo_repostspace.types.get_space_output.GetSpaceOutput":
         """<p>Displays information about the AWS re:Post Private private re:Post.</p>
@@ -979,8 +979,8 @@ class AsyncrepostspaceClient:
 
     async def wait_until_space_created(
         self,
-        space_id: "capo_repostspace.types.space_id.SpaceId",
         *,
+        space_id: "capo_repostspace.types.space_id.SpaceId",
         max_wait_time: float,
         min_delay: float = 300,
         max_delay: float = 7200,
@@ -989,10 +989,10 @@ class AsyncrepostspaceClient:
         """Wait for space_created.
 
         Args:
-            space_id (str): <p>The ID of the private re:Post.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            space_id (str): <p>The ID of the private re:Post.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1001,7 +1001,7 @@ class AsyncrepostspaceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_space(  # noqa: F841
-                    space_id=space_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, space_id=space_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -1035,8 +1035,8 @@ class AsyncrepostspaceClient:
 
     async def wait_until_space_deleted(
         self,
-        space_id: "capo_repostspace.types.space_id.SpaceId",
         *,
+        space_id: "capo_repostspace.types.space_id.SpaceId",
         max_wait_time: float,
         min_delay: float = 300,
         max_delay: float = 7200,
@@ -1045,10 +1045,10 @@ class AsyncrepostspaceClient:
         """Wait for space_deleted.
 
         Args:
-            space_id (str): <p>The ID of the private re:Post.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            space_id (str): <p>The ID of the private re:Post.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1057,7 +1057,7 @@ class AsyncrepostspaceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_space(  # noqa: F841
-                    space_id=space_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, space_id=space_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -1093,8 +1093,8 @@ class AsyncrepostspaceClient:
 
     async def list_channels(
         self,
-        space_id: "capo_repostspace.types.space_id.SpaceId",
         *,
+        space_id: "capo_repostspace.types.space_id.SpaceId",
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -1165,8 +1165,8 @@ class AsyncrepostspaceClient:
 
     async def iter_list_channels(
         self,
-        space_id: "capo_repostspace.types.space_id.SpaceId",
         *,
+        space_id: "capo_repostspace.types.space_id.SpaceId",
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -1176,8 +1176,8 @@ class AsyncrepostspaceClient:
         _token = next_token
         while True:
             _response = await self.list_channels(
-                space_id=space_id,
                 config_overrides=config_overrides,
+                space_id=space_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1278,8 +1278,8 @@ class AsyncrepostspaceClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_repostspace.types.arn.Arn",
         *,
+        resource_arn: "capo_repostspace.types.arn.Arn",
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> "capo_repostspace.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns the tags that are associated with the AWS re:Post Private resource specified by the resourceArn. The only resource that can be tagged is a private re:Post.</p>
@@ -1340,9 +1340,9 @@ class AsyncrepostspaceClient:
 
     async def register_admin(
         self,
+        *,
         space_id: "capo_repostspace.types.space_id.SpaceId",
         admin_id: "capo_repostspace.types.admin_id.AdminId",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> None:
         """<p>Adds a user or group to the list of administrators of the private re:Post.</p>
@@ -1391,11 +1391,11 @@ class AsyncrepostspaceClient:
 
     async def send_invites(
         self,
+        *,
         space_id: "capo_repostspace.types.space_id.SpaceId",
         accessor_ids: "capo_repostspace.types.accessor_id_list.AccessorIdList",
         title: "capo_repostspace.types.invite_title.InviteTitle",
         body: "capo_repostspace.types.invite_body.InviteBody",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> None:
         """<p>Sends an invitation email to selected users and groups.</p>
@@ -1456,9 +1456,9 @@ class AsyncrepostspaceClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_repostspace.types.arn.Arn",
         tags: "capo_repostspace.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> "capo_repostspace.types.tag_resource_response.TagResourceResponse":
         """<p>Associates tags with an AWS re:Post Private resource. Currently, the only resource that can be tagged is the private re:Post. If you specify a new tag key for the resource, the tag is appended to the list of tags that are associated with the resource. If you specify a tag key that’s already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p>
@@ -1517,9 +1517,9 @@ class AsyncrepostspaceClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_repostspace.types.arn.Arn",
         tag_keys: "capo_repostspace.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
     ) -> "capo_repostspace.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the association of the tag with the AWS re:Post Private resource.</p>
@@ -1570,10 +1570,10 @@ class AsyncrepostspaceClient:
 
     async def update_channel(
         self,
+        *,
         space_id: "capo_repostspace.types.space_id.SpaceId",
         channel_id: "capo_repostspace.types.channel_id.ChannelId",
         channel_name: "capo_repostspace.types.channel_name.ChannelName",
-        *,
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
         channel_description: Optional[
             "capo_repostspace.types.channel_description.ChannelDescription"
@@ -1646,8 +1646,8 @@ class AsyncrepostspaceClient:
 
     async def update_space(
         self,
-        space_id: "capo_repostspace.types.space_id.SpaceId",
         *,
+        space_id: "capo_repostspace.types.space_id.SpaceId",
         config_overrides: Optional[AsyncrepostspaceClientConfig] = None,
         description: Optional[
             "capo_repostspace.types.space_description.SpaceDescription"

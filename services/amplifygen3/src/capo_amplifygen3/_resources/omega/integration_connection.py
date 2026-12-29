@@ -45,9 +45,9 @@ class IntegrationConnection:
 
     def create(
         self,
+        *,
         integration_arn: "capo_amplifygen3.types.integration_arn.IntegrationArn",
         environment_arn: "capo_amplifygen3.types.environment_arn.EnvironmentArn",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.create_integration_connection_response.CreateIntegrationConnectionResponse":
         """<p>Creates a connection between an integration configuration and an environment.</p>
@@ -98,8 +98,8 @@ class IntegrationConnection:
 
     def read(
         self,
-        connection_id: "capo_amplifygen3.types.connection_id.ConnectionId",
         *,
+        connection_id: "capo_amplifygen3.types.connection_id.ConnectionId",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_integration_connection_response.GetIntegrationConnectionResponse":
         """<p>Retrieves an integration connection.</p>
@@ -147,8 +147,8 @@ class IntegrationConnection:
 
     def delete(
         self,
-        connection_id: "capo_amplifygen3.types.connection_id.ConnectionId",
         *,
+        connection_id: "capo_amplifygen3.types.connection_id.ConnectionId",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_integration_connection_response.DeleteIntegrationConnectionResponse":
         """<p>Deletes an integration connection.</p>
@@ -265,9 +265,9 @@ class AsyncIntegrationConnection:
 
     async def create(
         self,
+        *,
         integration_arn: "capo_amplifygen3.types.integration_arn.IntegrationArn",
         environment_arn: "capo_amplifygen3.types.environment_arn.EnvironmentArn",
-        *,
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.create_integration_connection_response.CreateIntegrationConnectionResponse":
         """<p>Creates a connection between an integration configuration and an environment.</p>
@@ -319,8 +319,8 @@ class AsyncIntegrationConnection:
 
     async def read(
         self,
-        connection_id: "capo_amplifygen3.types.connection_id.ConnectionId",
         *,
+        connection_id: "capo_amplifygen3.types.connection_id.ConnectionId",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_integration_connection_response.GetIntegrationConnectionResponse":
         """<p>Retrieves an integration connection.</p>
@@ -369,8 +369,8 @@ class AsyncIntegrationConnection:
 
     async def delete(
         self,
-        connection_id: "capo_amplifygen3.types.connection_id.ConnectionId",
         *,
+        connection_id: "capo_amplifygen3.types.connection_id.ConnectionId",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_integration_connection_response.DeleteIntegrationConnectionResponse":
         """<p>Deletes an integration connection.</p>

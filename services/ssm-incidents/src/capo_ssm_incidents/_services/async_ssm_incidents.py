@@ -270,9 +270,9 @@ class AsyncSSMIncidentsClient:
 
     async def batch_get_incident_findings(
         self,
+        *,
         incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         finding_ids: "capo_ssm_incidents.types.finding_id_list.FindingIdList",
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.batch_get_incident_findings_output.BatchGetIncidentFindingsOutput":
         """<p>Retrieves details about all specified findings for an incident, including descriptive details about each finding. A finding represents a recent application environment change made by an CodeDeploy deployment or an CloudFormation stack creation or update that can be investigated as a potential cause of the incident.</p>
@@ -323,8 +323,8 @@ class AsyncSSMIncidentsClient:
 
     async def create_replication_set(
         self,
-        regions: "capo_ssm_incidents.types.region_map_input.RegionMapInput",
         *,
+        regions: "capo_ssm_incidents.types.region_map_input.RegionMapInput",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         client_token: Optional[
             "capo_ssm_incidents.types.client_token.ClientToken"
@@ -385,9 +385,9 @@ class AsyncSSMIncidentsClient:
 
     async def create_response_plan(
         self,
+        *,
         name: "capo_ssm_incidents.types.response_plan_name.ResponsePlanName",
         incident_template: "capo_ssm_incidents.types.incident_template.IncidentTemplate",
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         client_token: Optional[
             "capo_ssm_incidents.types.client_token.ClientToken"
@@ -480,11 +480,11 @@ class AsyncSSMIncidentsClient:
 
     async def create_timeline_event(
         self,
+        *,
         incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         event_time: datetime.datetime,
         event_type: "capo_ssm_incidents.types.timeline_event_type.TimelineEventType",
         event_data: "capo_ssm_incidents.types.event_data.EventData",
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         client_token: Optional[
             "capo_ssm_incidents.types.client_token.ClientToken"
@@ -553,8 +553,8 @@ class AsyncSSMIncidentsClient:
 
     async def delete_incident_record(
         self,
-        arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.delete_incident_record_output.DeleteIncidentRecordOutput":
         """<p>Delete an incident record from Incident Manager. </p>
@@ -602,8 +602,8 @@ class AsyncSSMIncidentsClient:
 
     async def delete_replication_set(
         self,
-        arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.delete_replication_set_output.DeleteReplicationSetOutput":
         """<p>Deletes all Regions in your replication set. Deleting the replication set deletes all Incident Manager data.</p>
@@ -652,9 +652,9 @@ class AsyncSSMIncidentsClient:
 
     async def delete_resource_policy(
         self,
+        *,
         resource_arn: "capo_ssm_incidents.types.arn.Arn",
         policy_id: "capo_ssm_incidents.types.policy_id.PolicyId",
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.delete_resource_policy_output.DeleteResourcePolicyOutput":
         """<p>Deletes the resource policy that Resource Access Manager uses to share your Incident Manager resource.</p>
@@ -705,8 +705,8 @@ class AsyncSSMIncidentsClient:
 
     async def delete_response_plan(
         self,
-        arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> (
         "capo_ssm_incidents.types.delete_response_plan_output.DeleteResponsePlanOutput"
@@ -756,9 +756,9 @@ class AsyncSSMIncidentsClient:
 
     async def delete_timeline_event(
         self,
+        *,
         incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         event_id: "capo_ssm_incidents.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.delete_timeline_event_output.DeleteTimelineEventOutput":
         """<p>Deletes a timeline event from an incident.</p>
@@ -808,8 +808,8 @@ class AsyncSSMIncidentsClient:
 
     async def get_incident_record(
         self,
-        arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.get_incident_record_output.GetIncidentRecordOutput":
         """<p>Returns the details for the specified incident record.</p>
@@ -858,8 +858,8 @@ class AsyncSSMIncidentsClient:
 
     async def get_replication_set(
         self,
-        arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.get_replication_set_output.GetReplicationSetOutput":
         """<p>Retrieve your Incident Manager replication set.</p>
@@ -908,8 +908,8 @@ class AsyncSSMIncidentsClient:
 
     async def wait_until_wait_for_replication_set_active(
         self,
-        arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        arn: "capo_ssm_incidents.types.arn.Arn",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 30,
@@ -918,10 +918,10 @@ class AsyncSSMIncidentsClient:
         """Wait for a replication set to become ACTIVE
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the replication set you want to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the replication set you want to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -930,7 +930,7 @@ class AsyncSSMIncidentsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_replication_set(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -978,8 +978,8 @@ class AsyncSSMIncidentsClient:
 
     async def wait_until_wait_for_replication_set_deleted(
         self,
-        arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        arn: "capo_ssm_incidents.types.arn.Arn",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 30,
@@ -988,10 +988,10 @@ class AsyncSSMIncidentsClient:
         """Wait for a replication set to be deleted
 
         Args:
-            arn (str): <p>The Amazon Resource Name (ARN) of the replication set you want to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            arn (str): <p>The Amazon Resource Name (ARN) of the replication set you want to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1000,7 +1000,7 @@ class AsyncSSMIncidentsClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_replication_set(  # noqa: F841
-                    arn=arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, arn=arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -1038,8 +1038,8 @@ class AsyncSSMIncidentsClient:
 
     async def get_resource_policies(
         self,
-        resource_arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        resource_arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         max_results: Optional["capo_ssm_incidents.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm_incidents.types.next_token.NextToken"] = None,
@@ -1096,8 +1096,8 @@ class AsyncSSMIncidentsClient:
 
     async def iter_get_resource_policies(
         self,
-        resource_arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        resource_arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         max_results: Optional["capo_ssm_incidents.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm_incidents.types.next_token.NextToken"] = None,
@@ -1105,8 +1105,8 @@ class AsyncSSMIncidentsClient:
         _token = next_token
         while True:
             _response = await self.get_resource_policies(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1120,8 +1120,8 @@ class AsyncSSMIncidentsClient:
 
     async def get_response_plan(
         self,
-        arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.get_response_plan_output.GetResponsePlanOutput":
         """<p>Retrieves the details of the specified response plan.</p>
@@ -1170,9 +1170,9 @@ class AsyncSSMIncidentsClient:
 
     async def get_timeline_event(
         self,
+        *,
         incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         event_id: "capo_ssm_incidents.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.get_timeline_event_output.GetTimelineEventOutput":
         """<p>Retrieves a timeline event based on its ID and incident record.</p>
@@ -1223,8 +1223,8 @@ class AsyncSSMIncidentsClient:
 
     async def list_incident_findings(
         self,
-        incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_ssm_incidents.types.next_token.NextToken"] = None,
@@ -1281,8 +1281,8 @@ class AsyncSSMIncidentsClient:
 
     async def iter_list_incident_findings(
         self,
-        incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_ssm_incidents.types.next_token.NextToken"] = None,
@@ -1290,8 +1290,8 @@ class AsyncSSMIncidentsClient:
         _token = next_token
         while True:
             _response = await self.list_incident_findings(
-                incident_record_arn=incident_record_arn,
                 config_overrides=config_overrides,
+                incident_record_arn=incident_record_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1386,8 +1386,8 @@ class AsyncSSMIncidentsClient:
 
     async def list_related_items(
         self,
-        incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         max_results: Optional["capo_ssm_incidents.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm_incidents.types.next_token.NextToken"] = None,
@@ -1443,8 +1443,8 @@ class AsyncSSMIncidentsClient:
 
     async def iter_list_related_items(
         self,
-        incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         max_results: Optional["capo_ssm_incidents.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm_incidents.types.next_token.NextToken"] = None,
@@ -1452,8 +1452,8 @@ class AsyncSSMIncidentsClient:
         _token = next_token
         while True:
             _response = await self.list_related_items(
-                incident_record_arn=incident_record_arn,
                 config_overrides=config_overrides,
+                incident_record_arn=incident_record_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1617,8 +1617,8 @@ class AsyncSSMIncidentsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags that are attached to the specified response plan or incident.</p>
@@ -1667,8 +1667,8 @@ class AsyncSSMIncidentsClient:
 
     async def list_timeline_events(
         self,
-        incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         filters: Optional["capo_ssm_incidents.types.filter_list.FilterList"] = None,
         sort_by: Optional[
@@ -1740,8 +1740,8 @@ class AsyncSSMIncidentsClient:
 
     async def iter_list_timeline_events(
         self,
-        incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         filters: Optional["capo_ssm_incidents.types.filter_list.FilterList"] = None,
         sort_by: Optional[
@@ -1754,8 +1754,8 @@ class AsyncSSMIncidentsClient:
         _token = next_token
         while True:
             _response = await self.list_timeline_events(
-                incident_record_arn=incident_record_arn,
                 config_overrides=config_overrides,
+                incident_record_arn=incident_record_arn,
                 filters=filters,
                 sort_by=sort_by,
                 sort_order=sort_order,
@@ -1772,9 +1772,9 @@ class AsyncSSMIncidentsClient:
 
     async def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_ssm_incidents.types.arn.Arn",
         policy: "capo_ssm_incidents.types.policy.Policy",
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.put_resource_policy_output.PutResourcePolicyOutput":
         """<p>Adds a resource policy to the specified response plan. The resource policy is used to share the response plan using Resource Access Manager (RAM). For more information about cross-account sharing, see <a href="https://docs.aws.amazon.com/incident-manager/latest/userguide/incident-manager-cross-account-cross-region.html">Cross-Region and cross-account incident management</a>.</p>
@@ -1825,8 +1825,8 @@ class AsyncSSMIncidentsClient:
 
     async def start_incident(
         self,
-        response_plan_arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        response_plan_arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         client_token: Optional[
             "capo_ssm_incidents.types.client_token.ClientToken"
@@ -1903,9 +1903,9 @@ class AsyncSSMIncidentsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_ssm_incidents.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.tag_resource_response.TagResourceResponse":
         """<p>Adds a tag to a response plan.</p>
@@ -1958,9 +1958,9 @@ class AsyncSSMIncidentsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_ssm_incidents.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
     ) -> "capo_ssm_incidents.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag from a resource.</p>
@@ -2012,9 +2012,9 @@ class AsyncSSMIncidentsClient:
 
     async def update_deletion_protection(
         self,
+        *,
         arn: "capo_ssm_incidents.types.arn.Arn",
         deletion_protected: bool,
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         client_token: Optional[
             "capo_ssm_incidents.types.client_token.ClientToken"
@@ -2072,8 +2072,8 @@ class AsyncSSMIncidentsClient:
 
     async def update_incident_record(
         self,
-        arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         client_token: Optional[
             "capo_ssm_incidents.types.client_token.ClientToken"
@@ -2162,9 +2162,9 @@ class AsyncSSMIncidentsClient:
 
     async def update_related_items(
         self,
+        *,
         incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         related_items_update: "capo_ssm_incidents.types.related_items_update.RelatedItemsUpdate",
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         client_token: Optional[
             "capo_ssm_incidents.types.client_token.ClientToken"
@@ -2225,9 +2225,9 @@ class AsyncSSMIncidentsClient:
 
     async def update_replication_set(
         self,
+        *,
         arn: "capo_ssm_incidents.types.arn.Arn",
         actions: "capo_ssm_incidents.types.update_action_list.UpdateActionList",
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         client_token: Optional[
             "capo_ssm_incidents.types.client_token.ClientToken"
@@ -2286,8 +2286,8 @@ class AsyncSSMIncidentsClient:
 
     async def update_response_plan(
         self,
-        arn: "capo_ssm_incidents.types.arn.Arn",
         *,
+        arn: "capo_ssm_incidents.types.arn.Arn",
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         client_token: Optional[
             "capo_ssm_incidents.types.client_token.ClientToken"
@@ -2412,9 +2412,9 @@ class AsyncSSMIncidentsClient:
 
     async def update_timeline_event(
         self,
+        *,
         incident_record_arn: "capo_ssm_incidents.types.arn.Arn",
         event_id: "capo_ssm_incidents.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         client_token: Optional[
             "capo_ssm_incidents.types.client_token.ClientToken"

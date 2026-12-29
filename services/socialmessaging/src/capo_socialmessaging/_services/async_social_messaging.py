@@ -297,8 +297,8 @@ class AsyncSocialMessagingClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_socialmessaging.types.arn.Arn",
         *,
+        resource_arn: "capo_socialmessaging.types.arn.Arn",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>List all tags associated with a resource, such as a phone number or WABA.</p>
@@ -347,9 +347,9 @@ class AsyncSocialMessagingClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_socialmessaging.types.arn.Arn",
         tags: "capo_socialmessaging.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.tag_resource_output.TagResourceOutput":
         """<p>Adds or overwrites only the specified tags for the specified resource. When you specify an existing tag key, the value is overwritten with the new value.</p>
@@ -400,9 +400,9 @@ class AsyncSocialMessagingClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_socialmessaging.types.arn.Arn",
         tag_keys: "capo_socialmessaging.types.string_list.StringList",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes the specified tags from a resource. </p>
@@ -535,8 +535,8 @@ class AsyncSocialMessagingClient:
 
     async def get_linked_whats_app_business_account(
         self,
-        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         *,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.get_linked_whats_app_business_account_output.GetLinkedWhatsAppBusinessAccountOutput":
         """<p>Get the details of your linked WhatsApp Business Account.</p>
@@ -587,8 +587,8 @@ class AsyncSocialMessagingClient:
 
     async def disassociate_whats_app_business_account(
         self,
-        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         *,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.disassociate_whats_app_business_account_output.DisassociateWhatsAppBusinessAccountOutput":
         """<p>Disassociate a WhatsApp Business Account (WABA) from your Amazon Web Services account.</p>
@@ -719,8 +719,8 @@ class AsyncSocialMessagingClient:
 
     async def create_whats_app_dataset(
         self,
-        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         *,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.create_whats_app_dataset_output.CreateWhatsAppDatasetOutput":
         """<p>Creates a Meta Conversions API dataset for a WhatsApp Business Account.</p>
@@ -772,10 +772,10 @@ class AsyncSocialMessagingClient:
 
     async def create_whats_app_flow(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         flow_name: "capo_socialmessaging.types.meta_flow_name.MetaFlowName",
         categories: "capo_socialmessaging.types.meta_flow_category_list.MetaFlowCategoryList",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         flow_json: Optional[
             "capo_socialmessaging.types.meta_flow_json_blob.MetaFlowJsonBlob"
@@ -853,9 +853,9 @@ class AsyncSocialMessagingClient:
 
     async def create_whats_app_message_template(
         self,
+        *,
         template_definition: "capo_socialmessaging.types.meta_template_definition.MetaTemplateDefinition",
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.create_whats_app_message_template_output.CreateWhatsAppMessageTemplateOutput":
         """<p>Creates a new WhatsApp message template from a custom definition.</p> <note> <p>Amazon Web Services End User Messaging Social does not store any WhatsApp message template content.</p> </note>
@@ -909,9 +909,9 @@ class AsyncSocialMessagingClient:
 
     async def create_whats_app_message_template_from_library(
         self,
+        *,
         meta_library_template: "capo_socialmessaging.types.meta_library_template.MetaLibraryTemplate",
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.create_whats_app_message_template_from_library_output.CreateWhatsAppMessageTemplateFromLibraryOutput":
         """<p>Creates a new WhatsApp message template using a template from Meta's template library.</p>
@@ -966,8 +966,8 @@ class AsyncSocialMessagingClient:
 
     async def create_whats_app_message_template_media(
         self,
-        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         *,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         source_s3_file: Optional["capo_socialmessaging.types.s3_file.S3File"] = None,
     ) -> "capo_socialmessaging.types.create_whats_app_message_template_media_output.CreateWhatsAppMessageTemplateMediaOutput":
@@ -1034,9 +1034,9 @@ class AsyncSocialMessagingClient:
 
     async def delete_whats_app_flow(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         flow_id: "capo_socialmessaging.types.meta_flow_id.MetaFlowId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.delete_whats_app_flow_output.DeleteWhatsAppFlowOutput":
         """<p>Deletes a WhatsApp Flow permanently. Only Flows in DRAFT status can be deleted. Published or deprecated Flows cannot be deleted.</p>
@@ -1090,9 +1090,9 @@ class AsyncSocialMessagingClient:
 
     async def delete_whats_app_message_template(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         template_name: "capo_socialmessaging.types.meta_template_name.MetaTemplateName",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         meta_template_id: Optional[
             "capo_socialmessaging.types.meta_template_id.MetaTemplateId"
@@ -1158,9 +1158,9 @@ class AsyncSocialMessagingClient:
 
     async def deprecate_whats_app_flow(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         flow_id: "capo_socialmessaging.types.meta_flow_id.MetaFlowId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.deprecate_whats_app_flow_output.DeprecateWhatsAppFlowOutput":
         """<p>Deprecates a published WhatsApp Flow, marking it as no longer recommended for use. The Flow must be in PUBLISHED status. This is an irreversible operation.</p>
@@ -1214,9 +1214,9 @@ class AsyncSocialMessagingClient:
 
     async def get_whats_app_flow(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         flow_id: "capo_socialmessaging.types.meta_flow_id.MetaFlowId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.get_whats_app_flow_output.GetWhatsAppFlowOutput":
         """<p>Retrieves the metadata and status of a WhatsApp Flow, including validation errors, preview information, and health status.</p>
@@ -1270,9 +1270,9 @@ class AsyncSocialMessagingClient:
 
     async def get_whats_app_flow_preview(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         flow_id: "capo_socialmessaging.types.meta_flow_id.MetaFlowId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         invalidate: Optional[bool] = None,
     ) -> "capo_socialmessaging.types.get_whats_app_flow_preview_output.GetWhatsAppFlowPreviewOutput":
@@ -1330,8 +1330,8 @@ class AsyncSocialMessagingClient:
 
     async def get_whats_app_message_template(
         self,
-        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         *,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         meta_template_id: Optional[
             "capo_socialmessaging.types.meta_template_id.MetaTemplateId"
@@ -1401,9 +1401,9 @@ class AsyncSocialMessagingClient:
 
     async def list_whats_app_flow_assets(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         flow_id: "capo_socialmessaging.types.meta_flow_id.MetaFlowId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1467,9 +1467,9 @@ class AsyncSocialMessagingClient:
 
     async def iter_list_whats_app_flow_assets(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         flow_id: "capo_socialmessaging.types.meta_flow_id.MetaFlowId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1479,9 +1479,9 @@ class AsyncSocialMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_whats_app_flow_assets(
+                config_overrides=config_overrides,
                 id=id,
                 flow_id=flow_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1495,8 +1495,8 @@ class AsyncSocialMessagingClient:
 
     async def list_whats_app_flows(
         self,
-        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         *,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1560,8 +1560,8 @@ class AsyncSocialMessagingClient:
 
     async def iter_list_whats_app_flows(
         self,
-        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         *,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1571,8 +1571,8 @@ class AsyncSocialMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_whats_app_flows(
-                id=id,
                 config_overrides=config_overrides,
+                id=id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1586,8 +1586,8 @@ class AsyncSocialMessagingClient:
 
     async def list_whats_app_message_templates(
         self,
-        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         *,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1649,8 +1649,8 @@ class AsyncSocialMessagingClient:
 
     async def iter_list_whats_app_message_templates(
         self,
-        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         *,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1660,8 +1660,8 @@ class AsyncSocialMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_whats_app_message_templates(
-                id=id,
                 config_overrides=config_overrides,
+                id=id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1675,8 +1675,8 @@ class AsyncSocialMessagingClient:
 
     async def list_whats_app_template_library(
         self,
-        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         *,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1742,8 +1742,8 @@ class AsyncSocialMessagingClient:
 
     async def iter_list_whats_app_template_library(
         self,
-        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         *,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1754,10 +1754,10 @@ class AsyncSocialMessagingClient:
         _token = next_token
         while True:
             _response = await self.list_whats_app_template_library(
-                id=id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                id=id,
                 filters=filters,
             )
             _page = _resolve_path(_response, ("meta_library_templates",))
@@ -1770,9 +1770,9 @@ class AsyncSocialMessagingClient:
 
     async def publish_whats_app_flow(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         flow_id: "capo_socialmessaging.types.meta_flow_id.MetaFlowId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.publish_whats_app_flow_output.PublishWhatsAppFlowOutput":
         """<p>Publishes a WhatsApp Flow, making it available for use in template messages. The Flow must be in DRAFT status with valid Flow JSON that passes Meta's validation. This is an irreversible operation.</p>
@@ -1826,9 +1826,9 @@ class AsyncSocialMessagingClient:
 
     async def put_whats_app_business_account_event_destinations(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         event_destinations: "capo_socialmessaging.types.whats_app_business_account_event_destinations.WhatsAppBusinessAccountEventDestinations",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.put_whats_app_business_account_event_destinations_output.PutWhatsAppBusinessAccountEventDestinationsOutput":
         """<p>Add an event destination to log event data from WhatsApp for a WhatsApp Business Account (WABA). A WABA can only have one event destination at a time. All resources associated with the WABA use the same event destination.</p>
@@ -1880,10 +1880,10 @@ class AsyncSocialMessagingClient:
 
     async def send_whats_app_conversion_event(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         dataset_id: "capo_socialmessaging.types.whats_app_dataset_id.WhatsAppDatasetId",
         event_data: "capo_socialmessaging.types.whats_app_conversion_event_blob.WhatsAppConversionEventBlob",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.send_whats_app_conversion_event_output.SendWhatsAppConversionEventOutput":
         """<p>Sends a conversion event to Meta's Conversions API for the specified WhatsApp Business Account dataset.</p>
@@ -1949,9 +1949,9 @@ class AsyncSocialMessagingClient:
 
     async def update_whats_app_flow(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         flow_id: "capo_socialmessaging.types.meta_flow_id.MetaFlowId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         flow_name: Optional[
             "capo_socialmessaging.types.meta_flow_name.MetaFlowName"
@@ -2029,10 +2029,10 @@ class AsyncSocialMessagingClient:
 
     async def update_whats_app_flow_assets(
         self,
+        *,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         flow_id: "capo_socialmessaging.types.meta_flow_id.MetaFlowId",
         flow_json: "capo_socialmessaging.types.meta_flow_json_blob.MetaFlowJsonBlob",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.update_whats_app_flow_assets_output.UpdateWhatsAppFlowAssetsOutput":
         """<p>Updates the Flow JSON definition (assets) of a WhatsApp Flow. Updating a published Flow's assets reverts it to DRAFT status, requiring re-publishing.</p>
@@ -2088,8 +2088,8 @@ class AsyncSocialMessagingClient:
 
     async def update_whats_app_message_template(
         self,
-        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         *,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         meta_template_id: Optional[
             "capo_socialmessaging.types.meta_template_id.MetaTemplateId"
@@ -2183,8 +2183,8 @@ class AsyncSocialMessagingClient:
 
     async def get_linked_whats_app_business_account_phone_number(
         self,
-        id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.get_linked_whats_app_business_account_phone_number_output.GetLinkedWhatsAppBusinessAccountPhoneNumberOutput":
         """<p>Retrieve the WABA account id and phone number details of a WhatsApp business account phone number.</p>
@@ -2236,9 +2236,9 @@ class AsyncSocialMessagingClient:
 
     async def delete_whats_app_message_media(
         self,
+        *,
         media_id: "capo_socialmessaging.types.whats_app_media_id.WhatsAppMediaId",
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.delete_whats_app_message_media_output.DeleteWhatsAppMessageMediaOutput":
         """<p>Delete a media object from the WhatsApp service. If the object is still in an Amazon S3 bucket you should delete it from there too.</p>
@@ -2292,8 +2292,8 @@ class AsyncSocialMessagingClient:
 
     async def delete_whats_app_username(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.delete_whats_app_username_output.DeleteWhatsAppUsernameOutput":
         """<p>Deletes the business username of a WhatsApp business phone number. Other businesses can then claim the username.</p> <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
@@ -2344,8 +2344,8 @@ class AsyncSocialMessagingClient:
 
     async def get_whats_app_business_public_key(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.get_whats_app_business_public_key_output.GetWhatsAppBusinessPublicKeyOutput":
         """<p>Retrieves the business public key for a phone number and its signature status.</p>
@@ -2397,8 +2397,8 @@ class AsyncSocialMessagingClient:
 
     async def get_whats_app_call_permission(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         destination_phone_number: Optional[
             "capo_socialmessaging.types.whats_app_destination_phone_number.WhatsAppDestinationPhoneNumber"
@@ -2472,9 +2472,9 @@ class AsyncSocialMessagingClient:
 
     async def get_whats_app_message_media(
         self,
+        *,
         media_id: "capo_socialmessaging.types.whats_app_media_id.WhatsAppMediaId",
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         metadata_only: Optional[bool] = None,
         destination_s3_presigned_url: Optional[
@@ -2554,8 +2554,8 @@ class AsyncSocialMessagingClient:
 
     async def list_whats_app_username_suggestions(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.list_whats_app_username_suggestions_output.ListWhatsAppUsernameSuggestionsOutput":
         """<p>Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp business phone number. A reserved username is more likely to be approved. To adopt one, call <code>UpdateWhatsAppUsername</code>. If a Facebook Page or Instagram account already uses a suggested username, you must link your phone number to that account first.</p> <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
@@ -2606,8 +2606,8 @@ class AsyncSocialMessagingClient:
 
     async def post_whats_app_message_media(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         source_s3_presigned_url: Optional[
             "capo_socialmessaging.types.s3_presigned_url.S3PresignedUrl"
@@ -2679,8 +2679,8 @@ class AsyncSocialMessagingClient:
 
     async def put_whats_app_business_public_key(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         business_public_key: Optional[
             "capo_socialmessaging.types.business_public_key_pem.BusinessPublicKeyPem"
@@ -2744,10 +2744,10 @@ class AsyncSocialMessagingClient:
 
     async def send_whats_app_call_event(
         self,
+        *,
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         meta_api_version: str,
         call_event: "capo_socialmessaging.types.whats_app_call_event_blob.WhatsAppCallEventBlob",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.send_whats_app_call_event_output.SendWhatsAppCallEventOutput":
         """<p>Sends a WhatsApp calling event, such as connecting or terminating a call, for a business phone number. This operation passes the event through to Meta. To use this operation, the origination phone number must belong to a WhatsApp Business Account that is linked to your Amazon Web Services account.</p>
@@ -2814,10 +2814,10 @@ class AsyncSocialMessagingClient:
 
     async def send_whats_app_message(
         self,
+        *,
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         message: "capo_socialmessaging.types.whats_app_message_blob.WhatsAppMessageBlob",
         meta_api_version: str,
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.send_whats_app_message_output.SendWhatsAppMessageOutput":
         """<p>Send a WhatsApp message. For examples of sending a message using the Amazon Web Services CLI, see <a href="https://docs.aws.amazon.com/social-messaging/latest/userguide/send-message.html">Sending messages</a> in the <i> <i>Amazon Web Services End User Messaging Social User Guide</i> </i>.</p>
@@ -2882,9 +2882,9 @@ class AsyncSocialMessagingClient:
 
     async def update_linked_whats_app_business_account_phone_number(
         self,
+        *,
         id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         call_settings: "capo_socialmessaging.types.whats_app_call_settings.WhatsAppCallSettings",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.update_linked_whats_app_business_account_phone_number_output.UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput":
         """<p>Updates the calling settings for a linked WhatsApp business phone number, such as whether calling is enabled and the hours during which the business accepts calls.</p>
@@ -2939,9 +2939,9 @@ class AsyncSocialMessagingClient:
 
     async def update_whats_app_username(
         self,
+        *,
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         username: "capo_socialmessaging.types.meta_whats_app_username.MetaWhatsAppUsername",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         transfer_action: Optional[
             "capo_socialmessaging.types.meta_whats_app_username_transfer_action.MetaWhatsAppUsernameTransferAction"

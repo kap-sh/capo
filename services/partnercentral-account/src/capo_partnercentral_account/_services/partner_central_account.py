@@ -356,8 +356,8 @@ class PartnerCentralAccountClient:
 
     def get_business_plan_settings(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_settings_response.GetBusinessPlanSettingsResponse":
         """<p>Returns your business plan settings for a catalog, including whether you allow AWS to make changes to your business plans. If you have never turned on AWS engagement in the catalog, <code>AllowAwsEngagement</code> is <code>DISABLED</code>.</p>
@@ -409,8 +409,8 @@ class PartnerCentralAccountClient:
 
     def get_verification(
         self,
-        verification_type: "capo_partnercentral_account.types.verification_type.VerificationType",
         *,
+        verification_type: "capo_partnercentral_account.types.verification_type.VerificationType",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_verification_response.GetVerificationResponse":
         """<p>Retrieves the current status and details of a verification process for a partner account. This operation allows partners to check the progress and results of business or registrant verification processes.</p>
@@ -468,8 +468,8 @@ class PartnerCentralAccountClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_partnercentral_account.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_partnercentral_account.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all tags associated with a specific AWS Partner Central Account resource.</p>
@@ -517,8 +517,8 @@ class PartnerCentralAccountClient:
 
     def put_business_plan_settings(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         allow_aws_engagement: Optional[
             "capo_partnercentral_account.types.aws_engagement.AwsEngagement"
@@ -584,9 +584,9 @@ class PartnerCentralAccountClient:
 
     def send_email_verification_code(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         email: "capo_partnercentral_account.types.email.Email",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.send_email_verification_code_response.SendEmailVerificationCodeResponse":
         """<p>Sends an email verification code to the specified email address for account verification purposes.</p>
@@ -718,9 +718,9 @@ class PartnerCentralAccountClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_account.types.taggable_resource_arn.TaggableResourceArn",
         tags: "capo_partnercentral_account.types.tag_list.TagList",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or updates tags for a specified AWS Partner Central Account resource.</p>
@@ -771,9 +771,9 @@ class PartnerCentralAccountClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_account.types.taggable_resource_arn.TaggableResourceArn",
         tag_keys: "capo_partnercentral_account.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes specified tags from an AWS Partner Central Account resource.</p>
@@ -824,10 +824,10 @@ class PartnerCentralAccountClient:
 
     def create_business_plan(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         name: "capo_partnercentral_account.types.business_plan_name.BusinessPlanName",
         location: "capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -931,9 +931,9 @@ class PartnerCentralAccountClient:
 
     def get_business_plan(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_response.GetBusinessPlanResponse":
         """<p>Returns the details of a business plan. To get the plan's items, attachments, and change history, call <code>ListBusinessPlanItems</code>, <code>ListBusinessPlanAttachments</code>, and <code>ListBusinessPlanHistory</code>.</p>
@@ -998,9 +998,9 @@ class PartnerCentralAccountClient:
 
     def update_business_plan(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         name: Optional[
             "capo_partnercentral_account.types.business_plan_name.BusinessPlanName"
@@ -1103,8 +1103,8 @@ class PartnerCentralAccountClient:
 
     def list_business_plans(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -1198,8 +1198,8 @@ class PartnerCentralAccountClient:
 
     def iter_list_business_plans(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -1226,8 +1226,8 @@ class PartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = self.list_business_plans(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
                 status=status,
@@ -1246,11 +1246,11 @@ class PartnerCentralAccountClient:
 
     def associate_business_plan(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
         association_resource_identifier: "capo_partnercentral_account.types.association_resource_identifier.AssociationResourceIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.associate_business_plan_response.AssociateBusinessPlanResponse":
         """<p>Links an item in a business plan to an opportunity or a campaign in AWS Partner Central. If the link already exists, the request succeeds without changing anything. You can link items in a plan of any status, and each item can have up to 20 associations.</p>
@@ -1309,9 +1309,9 @@ class PartnerCentralAccountClient:
 
     def cancel_business_plan(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -1384,10 +1384,10 @@ class PartnerCentralAccountClient:
 
     def cancel_business_plan_submission_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         task_id: "capo_partnercentral_account.types.business_plan_submission_task_id.BusinessPlanSubmissionTaskId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -1452,12 +1452,12 @@ class PartnerCentralAccountClient:
 
     def create_business_plan_item(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         type: "capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType",
         name: "capo_partnercentral_account.types.business_plan_item_name.BusinessPlanItemName",
         detail: "capo_partnercentral_account.types.business_plan_item_detail.BusinessPlanItemDetail",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         status: Optional[
             "capo_partnercentral_account.types.business_plan_item_status.BusinessPlanItemStatus"
@@ -1596,10 +1596,10 @@ class PartnerCentralAccountClient:
 
     def delete_business_plan_attachment(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         file_name: "capo_partnercentral_account.types.file_name.FileName",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -1664,10 +1664,10 @@ class PartnerCentralAccountClient:
 
     def delete_business_plan_item(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.delete_business_plan_item_response.DeleteBusinessPlanItemResponse":
         """<p>Permanently deletes an item from a business plan. The plan must be in <code>DRAFT</code> status.</p> <p>Before you delete an item, remove its child activities, contribution links, and associations.</p> <p>To stop working on an item without deleting it, call <code>UpdateBusinessPlanItem</code> and set its <code>Status</code> to <code>DROPPED</code>.</p>
@@ -1725,11 +1725,11 @@ class PartnerCentralAccountClient:
 
     def disassociate_business_plan(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
         association_resource_identifier: "capo_partnercentral_account.types.association_resource_identifier.AssociationResourceIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.disassociate_business_plan_response.DisassociateBusinessPlanResponse":
         """<p>Removes the link between an item in a business plan and an opportunity or a campaign. If the link doesn't exist, the request succeeds without changing anything.</p>
@@ -1788,10 +1788,10 @@ class PartnerCentralAccountClient:
 
     def get_business_plan_attachment(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         file_name: "capo_partnercentral_account.types.file_name.FileName",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_attachment_response.GetBusinessPlanAttachmentResponse":
         """<p>Returns the details of an attachment in a business plan and a presigned URL that you can use to download the file. You can get an attachment only after its attachment import task succeeds.</p>
@@ -1858,10 +1858,10 @@ class PartnerCentralAccountClient:
 
     def get_business_plan_attachment_import_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         task_id: "capo_partnercentral_account.types.business_plan_attachment_import_task_id.BusinessPlanAttachmentImportTaskId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_attachment_import_task_response.GetBusinessPlanAttachmentImportTaskResponse":
         """<p>Returns the details of an attachment import task. If the task status is <code>FAILED</code>, <code>ErrorDetailList</code> describes why the file wasn't attached.</p>
@@ -1918,10 +1918,10 @@ class PartnerCentralAccountClient:
 
     def get_business_plan_item(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_item_response.GetBusinessPlanItemResponse":
         """<p>Returns the details of an item in a business plan, including its <code>Detail</code>. You can get the items of a plan in any status.</p>
@@ -1988,9 +1988,9 @@ class PartnerCentralAccountClient:
 
     def get_business_plan_item_schema(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_item_schema_response.GetBusinessPlanItemSchemaResponse":
         """<p>Returns the JSON Schema (draft-07) that the items of a business plan must follow. Use the schema to build the <code>Detail</code> of each item. A plan keeps the schema that it was created with.</p>
@@ -2045,10 +2045,10 @@ class PartnerCentralAccountClient:
 
     def get_business_plan_submission_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         task_id: "capo_partnercentral_account.types.business_plan_submission_task_id.BusinessPlanSubmissionTaskId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_submission_task_response.GetBusinessPlanSubmissionTaskResponse":
         """<p>Returns the details of a submission task. When AWS approves the plan, the task status is <code>SUCCEEDED</code> and the plan status is <code>ACTIVE</code>. When AWS asks for changes, the task status is <code>FAILED</code>, <code>ErrorDetailList</code> contains the reason <code>REWORK_NEEDED</code>, and the plan returns to <code>DRAFT</code> status.</p>
@@ -2105,9 +2105,9 @@ class PartnerCentralAccountClient:
 
     def list_business_plan_attachment_import_tasks(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -2174,9 +2174,9 @@ class PartnerCentralAccountClient:
 
     def iter_list_business_plan_attachment_import_tasks(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -2188,9 +2188,9 @@ class PartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = self.list_business_plan_attachment_import_tasks(
+                config_overrides=config_overrides,
                 catalog=catalog,
                 plan_identifier=plan_identifier,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2204,9 +2204,9 @@ class PartnerCentralAccountClient:
 
     def list_business_plan_attachments(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         plan_item_id: Optional[
             "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId"
@@ -2279,9 +2279,9 @@ class PartnerCentralAccountClient:
 
     def iter_list_business_plan_attachments(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         plan_item_id: Optional[
             "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId"
@@ -2296,9 +2296,9 @@ class PartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = self.list_business_plan_attachments(
+                config_overrides=config_overrides,
                 catalog=catalog,
                 plan_identifier=plan_identifier,
-                config_overrides=config_overrides,
                 plan_item_id=plan_item_id,
                 max_results=max_results,
                 next_token=_token,
@@ -2313,9 +2313,9 @@ class PartnerCentralAccountClient:
 
     def list_business_plan_history(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -2410,9 +2410,9 @@ class PartnerCentralAccountClient:
 
     def iter_list_business_plan_history(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -2433,9 +2433,9 @@ class PartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = self.list_business_plan_history(
+                config_overrides=config_overrides,
                 catalog=catalog,
                 plan_identifier=plan_identifier,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 scope=scope,
@@ -2452,9 +2452,9 @@ class PartnerCentralAccountClient:
 
     def list_business_plan_submission_tasks(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -2521,9 +2521,9 @@ class PartnerCentralAccountClient:
 
     def iter_list_business_plan_submission_tasks(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -2535,9 +2535,9 @@ class PartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = self.list_business_plan_submission_tasks(
+                config_overrides=config_overrides,
                 catalog=catalog,
                 plan_identifier=plan_identifier,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2551,10 +2551,10 @@ class PartnerCentralAccountClient:
 
     def start_business_plan_attachment_import_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         file_url: "capo_partnercentral_account.types.file_url.FileUrl",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         plan_item_id: Optional[
             "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId"
@@ -2638,9 +2638,9 @@ class PartnerCentralAccountClient:
 
     def start_business_plan_submission_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -2703,11 +2703,11 @@ class PartnerCentralAccountClient:
 
     def update_business_plan_item(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         name: "capo_partnercentral_account.types.business_plan_item_name.BusinessPlanItemName",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         type: Optional[
             "capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType"
@@ -2848,8 +2848,8 @@ class PartnerCentralAccountClient:
 
     def list_business_plan_associations(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -2925,8 +2925,8 @@ class PartnerCentralAccountClient:
 
     def iter_list_business_plan_associations(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -2944,8 +2944,8 @@ class PartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = self.list_business_plan_associations(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
                 plan_identifier=plan_identifier,
@@ -2961,8 +2961,8 @@ class PartnerCentralAccountClient:
 
     def list_business_plan_items(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -3078,8 +3078,8 @@ class PartnerCentralAccountClient:
 
     def iter_list_business_plan_items(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -3112,8 +3112,8 @@ class PartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = self.list_business_plan_items(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
                 plan_identifier=plan_identifier,
@@ -3134,13 +3134,13 @@ class PartnerCentralAccountClient:
 
     def create_connection_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         connection_type: "capo_partnercentral_account.types.connection_type.ConnectionType",
         email: "capo_partnercentral_account.types.email.Email",
         message: "capo_partnercentral_account.types.unicode_string_including_new_line.UnicodeStringIncludingNewLine",
         name: "capo_partnercentral_account.types.sensitive_unicode_string.SensitiveUnicodeString",
         receiver_identifier: "capo_partnercentral_account.types.participant_identifier.ParticipantIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -3230,9 +3230,9 @@ class PartnerCentralAccountClient:
 
     def get_connection_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_connection_invitation_response.GetConnectionInvitationResponse":
         """<p>Retrieves detailed information about a specific connection invitation.</p>
@@ -3292,8 +3292,8 @@ class PartnerCentralAccountClient:
 
     def list_connection_invitations(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         next_token: Optional[
             "capo_partnercentral_account.types.next_token.NextToken"
@@ -3376,8 +3376,8 @@ class PartnerCentralAccountClient:
 
     def iter_list_connection_invitations(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         next_token: Optional[
             "capo_partnercentral_account.types.next_token.NextToken"
@@ -3401,8 +3401,8 @@ class PartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = self.list_connection_invitations(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 next_token=_token,
                 connection_type=connection_type,
                 max_results=max_results,
@@ -3420,9 +3420,9 @@ class PartnerCentralAccountClient:
 
     def accept_connection_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -3493,9 +3493,9 @@ class PartnerCentralAccountClient:
 
     def cancel_connection_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -3565,9 +3565,9 @@ class PartnerCentralAccountClient:
 
     def reject_connection_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -3641,8 +3641,8 @@ class PartnerCentralAccountClient:
 
     def get_connection_preferences(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_connection_preferences_response.GetConnectionPreferencesResponse":
         """<p>Retrieves the connection preferences for a partner account, including access settings and exclusions.</p>
@@ -3689,10 +3689,10 @@ class PartnerCentralAccountClient:
 
     def update_connection_preferences(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         revision: "capo_partnercentral_account.types.revision.Revision",
         access_type: "capo_partnercentral_account.types.access_type.AccessType",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         excluded_participant_identifiers: Optional[
             "capo_partnercentral_account.types.participant_identifier_list.ParticipantIdentifierList"
@@ -3752,9 +3752,9 @@ class PartnerCentralAccountClient:
 
     def get_connection(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_id.ConnectionId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_connection_response.GetConnectionResponse":
         """<p>Retrieves detailed information about a specific connection between partners.</p>
@@ -3814,8 +3814,8 @@ class PartnerCentralAccountClient:
 
     def list_connections(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         next_token: Optional[
             "capo_partnercentral_account.types.next_token.NextToken"
@@ -3886,8 +3886,8 @@ class PartnerCentralAccountClient:
 
     def iter_list_connections(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         next_token: Optional[
             "capo_partnercentral_account.types.next_token.NextToken"
@@ -3905,8 +3905,8 @@ class PartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = self.list_connections(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 next_token=_token,
                 connection_type=connection_type,
                 max_results=max_results,
@@ -3922,11 +3922,11 @@ class PartnerCentralAccountClient:
 
     def cancel_connection(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_id.ConnectionId",
         connection_type: "capo_partnercentral_account.types.connection_type.ConnectionType",
         reason: str,
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -3998,12 +3998,12 @@ class PartnerCentralAccountClient:
 
     def create_partner(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         legal_name: "capo_partnercentral_account.types.sensitive_unicode_string.SensitiveUnicodeString",
         primary_solution_type: "capo_partnercentral_account.types.primary_solution_type.PrimarySolutionType",
         alliance_lead_contact: "capo_partnercentral_account.types.alliance_lead_contact.AllianceLeadContact",
         email_verification_code: "capo_partnercentral_account.types.email_verification_code.EmailVerificationCode",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -4093,9 +4093,9 @@ class PartnerCentralAccountClient:
 
     def get_partner(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_partner_response.GetPartnerResponse":
         """<p>Retrieves detailed information about a specific partner account.</p>
@@ -4157,8 +4157,8 @@ class PartnerCentralAccountClient:
 
     def list_partners(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         next_token: Optional[
             "capo_partnercentral_account.types.next_token.NextToken"
@@ -4223,8 +4223,8 @@ class PartnerCentralAccountClient:
 
     def iter_list_partners(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         next_token: Optional[
             "capo_partnercentral_account.types.next_token.NextToken"
@@ -4233,8 +4233,8 @@ class PartnerCentralAccountClient:
         _token = next_token
         while True:
             _response = self.list_partners(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("partner_summary_list",))
@@ -4247,11 +4247,11 @@ class PartnerCentralAccountClient:
 
     def associate_aws_training_certification_email_domain(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         email: "capo_partnercentral_account.types.email.Email",
         email_verification_code: "capo_partnercentral_account.types.email_verification_code.EmailVerificationCode",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -4326,10 +4326,10 @@ class PartnerCentralAccountClient:
 
     def cancel_profile_update_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         task_id: "capo_partnercentral_account.types.profile_task_id.ProfileTaskId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -4389,10 +4389,10 @@ class PartnerCentralAccountClient:
 
     def disassociate_aws_training_certification_email_domain(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         domain_name: "capo_partnercentral_account.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -4452,9 +4452,9 @@ class PartnerCentralAccountClient:
 
     def get_alliance_lead_contact(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_alliance_lead_contact_response.GetAllianceLeadContactResponse":
         """<p>Retrieves the alliance lead contact information for a partner account.</p>
@@ -4514,9 +4514,9 @@ class PartnerCentralAccountClient:
 
     def get_profile_update_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_profile_update_task_response.GetProfileUpdateTaskResponse":
         """<p>Retrieves information about a specific profile update task.</p>
@@ -4566,9 +4566,9 @@ class PartnerCentralAccountClient:
 
     def get_profile_visibility(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_profile_visibility_response.GetProfileVisibilityResponse":
         """<p>Retrieves the visibility settings for a partner profile, determining who can see the profile information.</p>
@@ -4618,9 +4618,9 @@ class PartnerCentralAccountClient:
 
     def get_qualifications_association_details(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_qualifications_association_details_response.GetQualificationsAssociationDetailsResponse":
         """<p>Returns your current qualifications association status, the primary partner, and the full list of partners associated under the primary partner.</p>
@@ -4670,9 +4670,9 @@ class PartnerCentralAccountClient:
 
     def get_qualifications_association_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_qualifications_association_task_response.GetQualificationsAssociationTaskResponse":
         """<p>Retrieves the status and details of the most recent qualifications association task for your partner account. Use this operation to poll the progress of an association task initiated by <code>StartQualificationsAssociationTask</code>.</p>
@@ -4722,9 +4722,9 @@ class PartnerCentralAccountClient:
 
     def get_qualifications_disassociation_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_qualifications_disassociation_task_response.GetQualificationsDisassociationTaskResponse":
         """<p>Retrieves the status and details of the most recent qualifications disassociation task for your partner account. Use this operation to poll the progress of a disassociation task initiated by <code>StartQualificationsDisassociationTask</code>.</p>
@@ -4774,10 +4774,10 @@ class PartnerCentralAccountClient:
 
     def put_alliance_lead_contact(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         alliance_lead_contact: "capo_partnercentral_account.types.alliance_lead_contact.AllianceLeadContact",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         email_verification_code: Optional[
             "capo_partnercentral_account.types.email_verification_code.EmailVerificationCode"
@@ -4858,10 +4858,10 @@ class PartnerCentralAccountClient:
 
     def put_profile_visibility(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         visibility: "capo_partnercentral_account.types.profile_visibility.ProfileVisibility",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.put_profile_visibility_response.PutProfileVisibilityResponse":
         """<p>Sets the visibility level for a partner profile, controlling who can view the profile information.</p>
@@ -4914,10 +4914,10 @@ class PartnerCentralAccountClient:
 
     def start_profile_update_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         task_details: "capo_partnercentral_account.types.task_details.TaskDetails",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -4978,10 +4978,10 @@ class PartnerCentralAccountClient:
 
     def start_qualifications_association_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         primary_partner: "capo_partnercentral_account.types.qualifications_association_partner.QualificationsAssociationPartner",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -5041,10 +5041,10 @@ class PartnerCentralAccountClient:
 
     def start_qualifications_disassociation_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.partner_identifier.PartnerIdentifier",
         associated_partner: "capo_partnercentral_account.types.qualifications_association_partner.QualificationsAssociationPartner",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"

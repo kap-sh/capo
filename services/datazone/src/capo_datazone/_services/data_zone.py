@@ -852,9 +852,9 @@ class DataZoneClient:
 
     def accept_predictions(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
         accept_rule: Optional["capo_datazone.types.accept_rule.AcceptRule"] = None,
@@ -933,9 +933,9 @@ class DataZoneClient:
 
     def accept_subscription_request(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.subscription_request_id.SubscriptionRequestId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         decision_comment: Optional[
             "capo_datazone.types.decision_comment.DecisionComment"
@@ -1033,11 +1033,11 @@ class DataZoneClient:
 
     def add_entity_owner(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_type: "capo_datazone.types.data_zone_entity_type.DataZoneEntityType",
         entity_identifier: str,
         owner: "capo_datazone.types.owner_properties.OwnerProperties",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.add_entity_owner_output.AddEntityOwnerOutput":
@@ -1099,13 +1099,13 @@ class DataZoneClient:
 
     def add_policy_grant(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_type: "capo_datazone.types.target_entity_type.TargetEntityType",
         entity_identifier: str,
         policy_type: "capo_datazone.types.managed_policy_type.ManagedPolicyType",
         principal: "capo_datazone.types.policy_grant_principal.PolicyGrantPrincipal",
         detail: "capo_datazone.types.policy_grant_detail.PolicyGrantDetail",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.add_policy_grant_output.AddPolicyGrantOutput":
@@ -1170,10 +1170,10 @@ class DataZoneClient:
 
     def associate_environment_role(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
         environment_role_arn: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.associate_environment_role_output.AssociateEnvironmentRoleOutput":
         """<p>Associates the environment role in Amazon DataZone.</p>
@@ -1227,11 +1227,11 @@ class DataZoneClient:
 
     def associate_governed_terms(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_identifier: "capo_datazone.types.entity_identifier.EntityIdentifier",
         entity_type: "capo_datazone.types.governed_entity_type.GovernedEntityType",
         governed_glossary_terms: "capo_datazone.types.governed_glossary_terms.GovernedGlossaryTerms",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.associate_governed_terms_output.AssociateGovernedTermsOutput":
         """<p>Associates governed terms with an asset.</p>
@@ -1287,11 +1287,11 @@ class DataZoneClient:
 
     def batch_get_attributes_metadata(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_type: "capo_datazone.types.attribute_entity_type.AttributeEntityType",
         entity_identifier: "capo_datazone.types.entity_id.EntityId",
         attribute_identifiers: "capo_datazone.types.attributes_list.AttributesList",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         entity_revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.batch_get_attributes_metadata_output.BatchGetAttributesMetadataOutput":
@@ -1362,11 +1362,11 @@ class DataZoneClient:
 
     def batch_put_attributes_metadata(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_type: "capo_datazone.types.attribute_entity_type.AttributeEntityType",
         entity_identifier: "capo_datazone.types.entity_id.EntityId",
         attributes: "capo_datazone.types.attributes.Attributes",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.batch_put_attributes_metadata_output.BatchPutAttributesMetadataOutput":
@@ -1437,9 +1437,9 @@ class DataZoneClient:
 
     def cancel_subscription(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.subscription_id.SubscriptionId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.cancel_subscription_output.CancelSubscriptionOutput":
         """<p>Cancels the subscription to the specified asset.</p>
@@ -1501,11 +1501,11 @@ class DataZoneClient:
 
     def create_account_pool(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.account_pool_name.AccountPoolName",
         resolution_strategy: "capo_datazone.types.resolution_strategy.ResolutionStrategy",
         account_source: "capo_datazone.types.account_source.AccountSource",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
     ) -> "capo_datazone.types.create_account_pool_output.CreateAccountPoolOutput":
@@ -1589,11 +1589,11 @@ class DataZoneClient:
 
     def create_asset_filter(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         asset_identifier: "capo_datazone.types.asset_id.AssetId",
         name: "capo_datazone.types.filter_name.FilterName",
         configuration: "capo_datazone.types.asset_filter_configuration.AssetFilterConfiguration",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         client_token: Optional[str] = None,
@@ -1682,9 +1682,9 @@ class DataZoneClient:
 
     def create_connection(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.connection_name.ConnectionName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         aws_location: Optional["capo_datazone.types.aws_location.AwsLocation"] = None,
         client_token: Optional[str] = None,
@@ -1797,10 +1797,10 @@ class DataZoneClient:
 
     def create_designation(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.designation_name.DesignationName",
         policy: "capo_datazone.types.cedar_designation_policy.CedarDesignationPolicy",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         deletion_protection: Optional[bool] = None,
@@ -1884,10 +1884,10 @@ class DataZoneClient:
 
     def create_environment(
         self,
+        *,
         project_identifier: "capo_datazone.types.project_id.ProjectId",
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[str] = None,
         environment_profile_identifier: Optional[
@@ -2012,11 +2012,11 @@ class DataZoneClient:
 
     def create_environment_action(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
         name: str,
         parameters: "capo_datazone.types.action_parameters.ActionParameters",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[str] = None,
     ) -> "capo_datazone.types.create_environment_action_output.CreateEnvironmentActionOutput":
@@ -2076,10 +2076,10 @@ class DataZoneClient:
 
     def create_environment_blueprint(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.environment_blueprint_name.EnvironmentBlueprintName",
         provisioning_properties: "capo_datazone.types.provisioning_properties.ProvisioningProperties",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         user_parameters: Optional[
@@ -2175,11 +2175,11 @@ class DataZoneClient:
 
     def create_environment_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.environment_profile_name.EnvironmentProfileName",
         environment_blueprint_identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
         project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         user_parameters: Optional[
@@ -2283,8 +2283,8 @@ class DataZoneClient:
 
     def create_group_profile(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         group_identifier: Optional[
             "capo_datazone.types.group_identifier.GroupIdentifier"
@@ -2358,11 +2358,11 @@ class DataZoneClient:
 
     def create_listing_change_set(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_identifier: "capo_datazone.types.entity_identifier.EntityIdentifier",
         entity_type: "capo_datazone.types.entity_type.EntityType",
         action: "capo_datazone.types.change_action.ChangeAction",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         entity_revision: Optional["capo_datazone.types.revision.Revision"] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
@@ -2428,9 +2428,9 @@ class DataZoneClient:
 
     def create_project(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         resource_tags: Optional["capo_datazone.types.tags.Tags"] = None,
@@ -2548,11 +2548,11 @@ class DataZoneClient:
 
     def create_project_membership(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: "capo_datazone.types.project_id.ProjectId",
         member: "capo_datazone.types.member.Member",
         designation: "capo_datazone.types.user_designation.UserDesignation",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         user_created_designation_id: Optional[
             "capo_datazone.types.designation_id.DesignationId"
@@ -2613,9 +2613,9 @@ class DataZoneClient:
 
     def create_project_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.project_profile_name.ProjectProfileName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         status: Optional["capo_datazone.types.status.Status"] = None,
@@ -2731,10 +2731,10 @@ class DataZoneClient:
 
     def create_subscription_grant(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
         granted_entity: "capo_datazone.types.granted_entity_input.GrantedEntityInput",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         subscription_target_identifier: Optional[
             "capo_datazone.types.subscription_target_id.SubscriptionTargetId"
@@ -2829,11 +2829,11 @@ class DataZoneClient:
 
     def create_subscription_request(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         subscribed_principals: "capo_datazone.types.subscribed_principal_inputs.SubscribedPrincipalInputs",
         subscribed_listings: "capo_datazone.types.subscribed_listing_inputs.SubscribedListingInputs",
         request_reason: "capo_datazone.types.request_reason.RequestReason",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional[str] = None,
         metadata_forms: Optional[
@@ -2946,6 +2946,7 @@ class DataZoneClient:
 
     def create_subscription_target(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
         name: "capo_datazone.types.subscription_target_name.SubscriptionTargetName",
@@ -2954,7 +2955,6 @@ class DataZoneClient:
         authorized_principals: "capo_datazone.types.authorized_principal_identifiers.AuthorizedPrincipalIdentifiers",
         manage_access_role: "capo_datazone.types.iam_role_arn.IamRoleArn",
         applicable_asset_types: "capo_datazone.types.applicable_asset_types.ApplicableAssetTypes",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         provider: Optional[str] = None,
         client_token: Optional[str] = None,
@@ -3062,9 +3062,9 @@ class DataZoneClient:
 
     def create_user_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         user_identifier: "capo_datazone.types.user_identifier.UserIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         user_type: Optional["capo_datazone.types.user_type.UserType"] = None,
         session_name: Optional[str] = None,
@@ -3138,9 +3138,9 @@ class DataZoneClient:
 
     def delete_account_pool(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.account_pool_id.AccountPoolId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_account_pool_output.DeleteAccountPoolOutput":
         """<p>Deletes an account pool.</p>
@@ -3191,10 +3191,10 @@ class DataZoneClient:
 
     def delete_asset_filter(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         asset_identifier: "capo_datazone.types.asset_id.AssetId",
         identifier: "capo_datazone.types.filter_id.FilterId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> None:
         """<p>Deletes an asset filter.</p> <p>Prerequisites:</p> <ul> <li> <p>The asset filter must exist. </p> </li> <li> <p>The domain and asset must not have been deleted.</p> </li> <li> <p>Ensure the --identifier refers to a valid filter ID.</p> </li> </ul>
@@ -3246,9 +3246,9 @@ class DataZoneClient:
 
     def delete_connection(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.connection_id.ConnectionId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_connection_output.DeleteConnectionOutput":
         """<p>Deletes and connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services.</p>
@@ -3299,8 +3299,8 @@ class DataZoneClient:
 
     def delete_data_export_configuration(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_data_export_configuration_output.DeleteDataExportConfigurationOutput":
         """<p>Deletes data export configuration for a domain.</p> <p>This operation does not delete the S3 table created by the PutDataExportConfiguration operation.</p> <p>To temporarily disable export without deleting the configuration, use the PutDataExportConfiguration operation with the <code>--no-enable-export</code> flag instead. This allows you to re-enable export for the same domain using the <code>--enable-export</code> flag without deleting S3 table.</p>
@@ -3350,9 +3350,9 @@ class DataZoneClient:
 
     def delete_designation(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.designation_id.DesignationId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_designation_output.DeleteDesignationOutput":
         """<p>Deletes a user-created designation. Managed designations cannot be deleted. The call fails if the designation has <code>deletionProtection</code> enabled or if any project member still holds it. This operation is idempotent.</p>
@@ -3404,9 +3404,9 @@ class DataZoneClient:
 
     def delete_environment(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.environment_id.EnvironmentId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> None:
         """<p>Deletes an environment in Amazon DataZone.</p>
@@ -3455,10 +3455,10 @@ class DataZoneClient:
 
     def delete_environment_action(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
         identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> None:
         """<p>Deletes an action for the environment, for example, deletes a console link for an analytics tool that is available in this environment.</p>
@@ -3510,9 +3510,9 @@ class DataZoneClient:
 
     def delete_environment_blueprint(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> None:
         """<p>Deletes a blueprint in Amazon DataZone.</p>
@@ -3562,9 +3562,9 @@ class DataZoneClient:
 
     def delete_environment_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.environment_profile_id.EnvironmentProfileId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> None:
         """<p>Deletes an environment profile in Amazon DataZone.</p>
@@ -3613,9 +3613,9 @@ class DataZoneClient:
 
     def delete_lineage_event(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.lineage_event_identifier.LineageEventIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_lineage_event_output.DeleteLineageEventOutput":
         """<p>Deletes the specified lineage event.</p>
@@ -3666,9 +3666,9 @@ class DataZoneClient:
 
     def delete_project(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         skip_deletion_check: Optional[bool] = None,
     ) -> "capo_datazone.types.delete_project_output.DeleteProjectOutput":
@@ -3723,10 +3723,10 @@ class DataZoneClient:
 
     def delete_project_membership(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: "capo_datazone.types.project_id.ProjectId",
         member: "capo_datazone.types.member.Member",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_project_membership_output.DeleteProjectMembershipOutput":
         """<p>Deletes project membership in Amazon DataZone.</p>
@@ -3780,9 +3780,9 @@ class DataZoneClient:
 
     def delete_project_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.project_profile_id.ProjectProfileId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_project_profile_output.DeleteProjectProfileOutput":
         """<p>Deletes a project profile.</p>
@@ -3833,9 +3833,9 @@ class DataZoneClient:
 
     def delete_subscription_grant(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.subscription_grant_id.SubscriptionGrantId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_subscription_grant_output.DeleteSubscriptionGrantOutput":
         """<p>Deletes and subscription grant in Amazon DataZone.</p>
@@ -3899,9 +3899,9 @@ class DataZoneClient:
 
     def delete_subscription_request(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.subscription_request_id.SubscriptionRequestId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> None:
         """<p>Deletes a subscription request in Amazon DataZone.</p>
@@ -3951,10 +3951,10 @@ class DataZoneClient:
 
     def delete_subscription_target(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
         identifier: "capo_datazone.types.subscription_target_id.SubscriptionTargetId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> None:
         """<p>Deletes a subscription target in Amazon DataZone.</p>
@@ -4006,11 +4006,11 @@ class DataZoneClient:
 
     def delete_time_series_data_points(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_identifier: "capo_datazone.types.entity_identifier.EntityIdentifier",
         entity_type: "capo_datazone.types.time_series_entity_type.TimeSeriesEntityType",
         form_name: "capo_datazone.types.time_series_form_name.TimeSeriesFormName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.delete_time_series_data_points_output.DeleteTimeSeriesDataPointsOutput":
@@ -4070,10 +4070,10 @@ class DataZoneClient:
 
     def disassociate_environment_role(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
         environment_role_arn: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.disassociate_environment_role_output.DisassociateEnvironmentRoleOutput":
         """<p>Disassociates the environment role in Amazon DataZone.</p>
@@ -4127,11 +4127,11 @@ class DataZoneClient:
 
     def disassociate_governed_terms(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_identifier: "capo_datazone.types.entity_identifier.EntityIdentifier",
         entity_type: "capo_datazone.types.governed_entity_type.GovernedEntityType",
         governed_glossary_terms: "capo_datazone.types.governed_glossary_terms.GovernedGlossaryTerms",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.disassociate_governed_terms_output.DisassociateGovernedTermsOutput":
         """<p>Disassociates restricted terms from an asset.</p>
@@ -4187,9 +4187,9 @@ class DataZoneClient:
 
     def get_account_pool(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.account_pool_id.AccountPoolId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_account_pool_output.GetAccountPoolOutput":
         """<p>Gets the details of the account pool.</p>
@@ -4248,10 +4248,10 @@ class DataZoneClient:
 
     def get_asset_filter(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         asset_identifier: "capo_datazone.types.asset_id.AssetId",
         identifier: "capo_datazone.types.filter_id.FilterId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_asset_filter_output.GetAssetFilterOutput":
         """<p>Gets an asset filter.</p> <p>Prerequisites:</p> <ul> <li> <p>Domain (<code>--domain-identifier</code>), asset (<code>--asset-identifier</code>), and filter (<code>--identifier</code>) must all exist. </p> </li> <li> <p>The asset filter should not have been deleted.</p> </li> <li> <p>The asset must still exist (since the filter is linked to it).</p> </li> </ul>
@@ -4312,9 +4312,9 @@ class DataZoneClient:
 
     def get_connection(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.connection_id.ConnectionId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         with_secret: Optional[bool] = None,
     ) -> "capo_datazone.types.get_connection_output.GetConnectionOutput":
@@ -4377,8 +4377,8 @@ class DataZoneClient:
 
     def get_data_export_configuration(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_data_export_configuration_output.GetDataExportConfigurationOutput":
         """<p>Gets data export configuration details.</p>
@@ -4427,9 +4427,9 @@ class DataZoneClient:
 
     def get_designation(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.designation_id.DesignationId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_designation_output.GetDesignationOutput":
         """<p>Gets the details of a designation, including its Cedar permit policy. Returns the full designation record for both system-managed and user-created designations.</p>
@@ -4488,9 +4488,9 @@ class DataZoneClient:
 
     def get_environment(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.environment_id.EnvironmentId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_environment_output.GetEnvironmentOutput":
         """<p>Gets an Amazon DataZone environment.</p>
@@ -4549,10 +4549,10 @@ class DataZoneClient:
 
     def get_environment_action(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
         identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_environment_action_output.GetEnvironmentActionOutput":
         """<p>Gets the specified environment action.</p>
@@ -4605,9 +4605,9 @@ class DataZoneClient:
 
     def get_environment_blueprint(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_environment_blueprint_output.GetEnvironmentBlueprintOutput":
         """<p>Gets an Amazon DataZone blueprint.</p>
@@ -4670,9 +4670,9 @@ class DataZoneClient:
 
     def get_environment_credentials(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_environment_credentials_output.GetEnvironmentCredentialsOutput":
         """<p>Gets the credentials of an environment in Amazon DataZone.</p>
@@ -4723,9 +4723,9 @@ class DataZoneClient:
 
     def get_environment_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.environment_profile_id.EnvironmentProfileId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> (
         "capo_datazone.types.get_environment_profile_output.GetEnvironmentProfileOutput"
@@ -4788,9 +4788,9 @@ class DataZoneClient:
 
     def get_group_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         group_identifier: "capo_datazone.types.group_identifier.GroupIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_group_profile_output.GetGroupProfileOutput":
         """<p>Gets a group profile in Amazon DataZone.</p>
@@ -4849,8 +4849,8 @@ class DataZoneClient:
 
     def get_iam_portal_login_url(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> (
         "capo_datazone.types.get_iam_portal_login_url_output.GetIamPortalLoginUrlOutput"
@@ -4902,9 +4902,9 @@ class DataZoneClient:
 
     def get_job_run(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.run_identifier.RunIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_job_run_output.GetJobRunOutput":
         """<p>The details of the job run.</p>
@@ -4955,9 +4955,9 @@ class DataZoneClient:
 
     def get_lineage_event(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.lineage_event_identifier.LineageEventIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_lineage_event_output.GetLineageEventOutput":
         """<p>Describes the lineage event.</p>
@@ -5016,9 +5016,9 @@ class DataZoneClient:
 
     def get_lineage_node(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.lineage_node_identifier.LineageNodeIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         event_timestamp: Optional[datetime.datetime] = None,
     ) -> "capo_datazone.types.get_lineage_node_output.GetLineageNodeOutput":
@@ -5081,9 +5081,9 @@ class DataZoneClient:
 
     def get_project(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_project_output.GetProjectOutput":
         """<p>Gets a project in Amazon DataZone.</p>
@@ -5142,9 +5142,9 @@ class DataZoneClient:
 
     def get_project_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.project_profile_id.ProjectProfileId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_project_profile_output.GetProjectProfileOutput":
         """<p>The details of the project profile.</p>
@@ -5205,9 +5205,9 @@ class DataZoneClient:
 
     def get_subscription(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.subscription_id.SubscriptionId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_subscription_output.GetSubscriptionOutput":
         """<p>Gets a subscription in Amazon DataZone.</p>
@@ -5266,9 +5266,9 @@ class DataZoneClient:
 
     def get_subscription_grant(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.subscription_grant_id.SubscriptionGrantId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_subscription_grant_output.GetSubscriptionGrantOutput":
         """<p>Gets the subscription grant in Amazon DataZone.</p>
@@ -5329,9 +5329,9 @@ class DataZoneClient:
 
     def get_subscription_request_details(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.subscription_request_id.SubscriptionRequestId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_subscription_request_details_output.GetSubscriptionRequestDetailsOutput":
         """<p>Gets the details of the specified subscription request.</p>
@@ -5394,10 +5394,10 @@ class DataZoneClient:
 
     def get_subscription_target(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
         identifier: "capo_datazone.types.subscription_target_id.SubscriptionTargetId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> (
         "capo_datazone.types.get_subscription_target_output.GetSubscriptionTargetOutput"
@@ -5462,12 +5462,12 @@ class DataZoneClient:
 
     def get_time_series_data_point(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_identifier: "capo_datazone.types.entity_identifier.EntityIdentifier",
         entity_type: "capo_datazone.types.time_series_entity_type.TimeSeriesEntityType",
         identifier: "capo_datazone.types.time_series_data_point_identifier.TimeSeriesDataPointIdentifier",
         form_name: "capo_datazone.types.time_series_form_name.TimeSeriesFormName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_time_series_data_point_output.GetTimeSeriesDataPointOutput":
         """<p>Gets the existing data point for the asset.</p>
@@ -5524,9 +5524,9 @@ class DataZoneClient:
 
     def get_user_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         user_identifier: "capo_datazone.types.user_identifier.UserIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         type: Optional["capo_datazone.types.user_profile_type.UserProfileType"] = None,
         session_name: Optional[str] = None,
@@ -5593,8 +5593,8 @@ class DataZoneClient:
 
     def list_account_pools(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional["capo_datazone.types.account_pool_name.AccountPoolName"] = None,
         sort_by: Optional[
@@ -5687,8 +5687,8 @@ class DataZoneClient:
 
     def iter_list_account_pools(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional["capo_datazone.types.account_pool_name.AccountPoolName"] = None,
         sort_by: Optional[
@@ -5703,8 +5703,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_account_pools(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 name=name,
                 sort_by=sort_by,
                 sort_order=sort_order,
@@ -5721,9 +5721,9 @@ class DataZoneClient:
 
     def list_accounts_in_account_pool(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.account_pool_id.AccountPoolId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         next_token: Optional[
             "capo_datazone.types.pagination_token.PaginationToken"
@@ -5794,9 +5794,9 @@ class DataZoneClient:
 
     def iter_list_accounts_in_account_pool(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.account_pool_id.AccountPoolId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         next_token: Optional[
             "capo_datazone.types.pagination_token.PaginationToken"
@@ -5806,9 +5806,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_accounts_in_account_pool(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 identifier=identifier,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5822,9 +5822,9 @@ class DataZoneClient:
 
     def list_asset_filters(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         asset_identifier: "capo_datazone.types.asset_id.AssetId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional["capo_datazone.types.filter_status.FilterStatus"] = None,
         next_token: Optional[
@@ -5899,9 +5899,9 @@ class DataZoneClient:
 
     def iter_list_asset_filters(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         asset_identifier: "capo_datazone.types.asset_id.AssetId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional["capo_datazone.types.filter_status.FilterStatus"] = None,
         next_token: Optional[
@@ -5912,9 +5912,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_asset_filters(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 asset_identifier=asset_identifier,
-                config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
                 max_results=max_results,
@@ -5929,9 +5929,9 @@ class DataZoneClient:
 
     def list_asset_revisions(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         next_token: Optional[
             "capo_datazone.types.pagination_token.PaginationToken"
@@ -5992,9 +5992,9 @@ class DataZoneClient:
 
     def iter_list_asset_revisions(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         next_token: Optional[
             "capo_datazone.types.pagination_token.PaginationToken"
@@ -6004,9 +6004,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_asset_revisions(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 identifier=identifier,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -6020,8 +6020,8 @@ class DataZoneClient:
 
     def list_connections(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -6119,8 +6119,8 @@ class DataZoneClient:
 
     def iter_list_connections(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -6141,8 +6141,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_connections(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 max_results=max_results,
                 next_token=_token,
                 sort_by=sort_by,
@@ -6163,9 +6163,9 @@ class DataZoneClient:
 
     def list_data_product_revisions(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_product_id.DataProductId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -6226,9 +6226,9 @@ class DataZoneClient:
 
     def iter_list_data_product_revisions(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_product_id.DataProductId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -6238,9 +6238,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_data_product_revisions(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 identifier=identifier,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -6254,9 +6254,9 @@ class DataZoneClient:
 
     def list_data_source_run_activities(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_run_id.DataSourceRunId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.data_asset_activity_status.DataAssetActivityStatus"
@@ -6337,9 +6337,9 @@ class DataZoneClient:
 
     def iter_list_data_source_run_activities(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_run_id.DataSourceRunId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.data_asset_activity_status.DataAssetActivityStatus"
@@ -6352,9 +6352,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_data_source_run_activities(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 identifier=identifier,
-                config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
                 max_results=max_results,
@@ -6369,8 +6369,8 @@ class DataZoneClient:
 
     def list_designations(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         next_token: Optional[
             "capo_datazone.types.pagination_token.PaginationToken"
@@ -6439,8 +6439,8 @@ class DataZoneClient:
 
     def iter_list_designations(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         next_token: Optional[
             "capo_datazone.types.pagination_token.PaginationToken"
@@ -6452,8 +6452,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_designations(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -6467,10 +6467,10 @@ class DataZoneClient:
 
     def list_entity_owners(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_type: "capo_datazone.types.data_zone_entity_type.DataZoneEntityType",
         entity_identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional[
             "capo_datazone.types.max_results_for_list_domains.MaxResultsForListDomains"
@@ -6534,10 +6534,10 @@ class DataZoneClient:
 
     def iter_list_entity_owners(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_type: "capo_datazone.types.data_zone_entity_type.DataZoneEntityType",
         entity_identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional[
             "capo_datazone.types.max_results_for_list_domains.MaxResultsForListDomains"
@@ -6549,10 +6549,10 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_entity_owners(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 entity_type=entity_type,
                 entity_identifier=entity_identifier,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -6566,9 +6566,9 @@ class DataZoneClient:
 
     def list_environment_actions(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         next_token: Optional[
             "capo_datazone.types.pagination_token.PaginationToken"
@@ -6628,9 +6628,9 @@ class DataZoneClient:
 
     def iter_list_environment_actions(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         next_token: Optional[
             "capo_datazone.types.pagination_token.PaginationToken"
@@ -6640,9 +6640,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_environment_actions(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 environment_identifier=environment_identifier,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -6656,8 +6656,8 @@ class DataZoneClient:
 
     def list_environment_blueprints(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -6738,8 +6738,8 @@ class DataZoneClient:
 
     def iter_list_environment_blueprints(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -6753,8 +6753,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_environment_blueprints(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 max_results=max_results,
                 next_token=_token,
                 name=name,
@@ -6770,8 +6770,8 @@ class DataZoneClient:
 
     def list_environment_profiles(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         aws_account_id: Optional[
             "capo_datazone.types.aws_account_id.AwsAccountId"
@@ -6882,8 +6882,8 @@ class DataZoneClient:
 
     def iter_list_environment_profiles(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         aws_account_id: Optional[
             "capo_datazone.types.aws_account_id.AwsAccountId"
@@ -6904,8 +6904,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_environment_profiles(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 aws_account_id=aws_account_id,
                 aws_account_region=aws_account_region,
                 environment_blueprint_identifier=environment_blueprint_identifier,
@@ -6924,9 +6924,9 @@ class DataZoneClient:
 
     def list_environments(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         aws_account_id: Optional[
             "capo_datazone.types.aws_account_id.AwsAccountId"
@@ -7032,9 +7032,9 @@ class DataZoneClient:
 
     def iter_list_environments(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         aws_account_id: Optional[
             "capo_datazone.types.aws_account_id.AwsAccountId"
@@ -7059,12 +7059,12 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_environments(
-                domain_identifier=domain_identifier,
-                project_identifier=project_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 aws_account_id=aws_account_id,
                 status=status,
                 aws_account_region=aws_account_region,
+                project_identifier=project_identifier,
                 environment_profile_identifier=environment_profile_identifier,
                 environment_blueprint_identifier=environment_blueprint_identifier,
                 provider=provider,
@@ -7082,9 +7082,9 @@ class DataZoneClient:
 
     def list_job_runs(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         job_identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional["capo_datazone.types.job_run_status.JobRunStatus"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
@@ -7153,9 +7153,9 @@ class DataZoneClient:
 
     def iter_list_job_runs(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         job_identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional["capo_datazone.types.job_run_status.JobRunStatus"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
@@ -7167,9 +7167,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_job_runs(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 job_identifier=job_identifier,
-                config_overrides=config_overrides,
                 status=status,
                 sort_order=sort_order,
                 next_token=_token,
@@ -7185,8 +7185,8 @@ class DataZoneClient:
 
     def list_lineage_events(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         timestamp_after: Optional[datetime.datetime] = None,
@@ -7262,8 +7262,8 @@ class DataZoneClient:
 
     def iter_list_lineage_events(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         timestamp_after: Optional[datetime.datetime] = None,
@@ -7279,8 +7279,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_lineage_events(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 max_results=max_results,
                 timestamp_after=timestamp_after,
                 timestamp_before=timestamp_before,
@@ -7298,9 +7298,9 @@ class DataZoneClient:
 
     def list_lineage_node_history(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.lineage_node_identifier.LineageNodeIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -7377,9 +7377,9 @@ class DataZoneClient:
 
     def iter_list_lineage_node_history(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.lineage_node_identifier.LineageNodeIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -7393,11 +7393,11 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_lineage_node_history(
-                domain_identifier=domain_identifier,
-                identifier=identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 max_results=max_results,
                 next_token=_token,
+                identifier=identifier,
                 direction=direction,
                 event_timestamp_gte=event_timestamp_gte,
                 event_timestamp_lte=event_timestamp_lte,
@@ -7413,9 +7413,9 @@ class DataZoneClient:
 
     def list_notifications(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         type: "capo_datazone.types.notification_type.NotificationType",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         after_timestamp: Optional[datetime.datetime] = None,
         before_timestamp: Optional[datetime.datetime] = None,
@@ -7504,9 +7504,9 @@ class DataZoneClient:
 
     def iter_list_notifications(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         type: "capo_datazone.types.notification_type.NotificationType",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         after_timestamp: Optional[datetime.datetime] = None,
         before_timestamp: Optional[datetime.datetime] = None,
@@ -7522,9 +7522,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_notifications(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 type=type,
-                config_overrides=config_overrides,
                 after_timestamp=after_timestamp,
                 before_timestamp=before_timestamp,
                 subjects=subjects,
@@ -7542,11 +7542,11 @@ class DataZoneClient:
 
     def list_policy_grants(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_type: "capo_datazone.types.target_entity_type.TargetEntityType",
         entity_identifier: str,
         policy_type: "capo_datazone.types.managed_policy_type.ManagedPolicyType",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional[
             "capo_datazone.types.max_results_for_list_domains.MaxResultsForListDomains"
@@ -7612,11 +7612,11 @@ class DataZoneClient:
 
     def iter_list_policy_grants(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_type: "capo_datazone.types.target_entity_type.TargetEntityType",
         entity_identifier: str,
         policy_type: "capo_datazone.types.managed_policy_type.ManagedPolicyType",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional[
             "capo_datazone.types.max_results_for_list_domains.MaxResultsForListDomains"
@@ -7628,11 +7628,11 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_policy_grants(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 entity_type=entity_type,
                 entity_identifier=entity_identifier,
                 policy_type=policy_type,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7646,9 +7646,9 @@ class DataZoneClient:
 
     def list_project_memberships(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         sort_by: Optional[
             "capo_datazone.types.sort_field_project.SortFieldProject"
@@ -7719,9 +7719,9 @@ class DataZoneClient:
 
     def iter_list_project_memberships(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         sort_by: Optional[
             "capo_datazone.types.sort_field_project.SortFieldProject"
@@ -7735,9 +7735,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_project_memberships(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 project_identifier=project_identifier,
-                config_overrides=config_overrides,
                 sort_by=sort_by,
                 sort_order=sort_order,
                 next_token=_token,
@@ -7753,8 +7753,8 @@ class DataZoneClient:
 
     def list_project_profiles(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional[
             "capo_datazone.types.project_profile_name.ProjectProfileName"
@@ -7851,8 +7851,8 @@ class DataZoneClient:
 
     def iter_list_project_profiles(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional[
             "capo_datazone.types.project_profile_name.ProjectProfileName"
@@ -7869,8 +7869,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_project_profiles(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 name=name,
                 sort_by=sort_by,
                 sort_order=sort_order,
@@ -7887,8 +7887,8 @@ class DataZoneClient:
 
     def list_projects(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         user_identifier: Optional[str] = None,
         group_identifier: Optional[str] = None,
@@ -7979,8 +7979,8 @@ class DataZoneClient:
 
     def iter_list_projects(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         user_identifier: Optional[str] = None,
         group_identifier: Optional[str] = None,
@@ -7994,8 +7994,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_projects(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 user_identifier=user_identifier,
                 group_identifier=group_identifier,
                 name=name,
@@ -8013,8 +8013,8 @@ class DataZoneClient:
 
     def list_subscription_grants(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         environment_id: Optional[
             "capo_datazone.types.environment_id.EnvironmentId"
@@ -8143,8 +8143,8 @@ class DataZoneClient:
 
     def iter_list_subscription_grants(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         environment_id: Optional[
             "capo_datazone.types.environment_id.EnvironmentId"
@@ -8181,8 +8181,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_subscription_grants(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 environment_id=environment_id,
                 subscription_target_id=subscription_target_id,
                 subscribed_listing_id=subscribed_listing_id,
@@ -8207,8 +8207,8 @@ class DataZoneClient:
 
     def list_subscription_requests(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.subscription_request_status.SubscriptionRequestStatus"
@@ -8333,8 +8333,8 @@ class DataZoneClient:
 
     def iter_list_subscription_requests(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.subscription_request_status.SubscriptionRequestStatus"
@@ -8368,8 +8368,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_subscription_requests(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 status=status,
                 subscribed_listing_id=subscribed_listing_id,
                 owning_project_id=owning_project_id,
@@ -8393,8 +8393,8 @@ class DataZoneClient:
 
     def list_subscriptions(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         subscription_request_identifier: Optional[
             "capo_datazone.types.subscription_request_id.SubscriptionRequestId"
@@ -8523,8 +8523,8 @@ class DataZoneClient:
 
     def iter_list_subscriptions(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         subscription_request_identifier: Optional[
             "capo_datazone.types.subscription_request_id.SubscriptionRequestId"
@@ -8561,8 +8561,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_subscriptions(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 subscription_request_identifier=subscription_request_identifier,
                 status=status,
                 subscribed_listing_id=subscribed_listing_id,
@@ -8587,9 +8587,9 @@ class DataZoneClient:
 
     def list_subscription_targets(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         sort_by: Optional["capo_datazone.types.sort_key.SortKey"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
@@ -8670,9 +8670,9 @@ class DataZoneClient:
 
     def iter_list_subscription_targets(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         sort_by: Optional["capo_datazone.types.sort_key.SortKey"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
@@ -8684,9 +8684,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_subscription_targets(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 environment_identifier=environment_identifier,
-                config_overrides=config_overrides,
                 sort_by=sort_by,
                 sort_order=sort_order,
                 max_results=max_results,
@@ -8702,8 +8702,8 @@ class DataZoneClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists tags for the specified resource in Amazon DataZone.</p>
@@ -8752,11 +8752,11 @@ class DataZoneClient:
 
     def list_time_series_data_points(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_identifier: "capo_datazone.types.entity_identifier.EntityIdentifier",
         entity_type: "capo_datazone.types.time_series_entity_type.TimeSeriesEntityType",
         form_name: "capo_datazone.types.time_series_form_name.TimeSeriesFormName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         started_at: Optional[datetime.datetime] = None,
         ended_at: Optional[datetime.datetime] = None,
@@ -8829,11 +8829,11 @@ class DataZoneClient:
 
     def iter_list_time_series_data_points(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_identifier: "capo_datazone.types.entity_identifier.EntityIdentifier",
         entity_type: "capo_datazone.types.time_series_entity_type.TimeSeriesEntityType",
         form_name: "capo_datazone.types.time_series_form_name.TimeSeriesFormName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         started_at: Optional[datetime.datetime] = None,
         ended_at: Optional[datetime.datetime] = None,
@@ -8845,11 +8845,11 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_time_series_data_points(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 entity_identifier=entity_identifier,
                 entity_type=entity_type,
                 form_name=form_name,
-                config_overrides=config_overrides,
                 started_at=started_at,
                 ended_at=ended_at,
                 next_token=_token,
@@ -8865,9 +8865,9 @@ class DataZoneClient:
 
     def post_lineage_event(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         event: "capo_datazone.types.lineage_event.LineageEvent",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.post_lineage_event_output.PostLineageEventOutput":
@@ -8933,11 +8933,11 @@ class DataZoneClient:
 
     def post_time_series_data_points(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_identifier: "capo_datazone.types.entity_identifier.EntityIdentifier",
         entity_type: "capo_datazone.types.time_series_entity_type.TimeSeriesEntityType",
         forms: "capo_datazone.types.time_series_data_point_form_input_list.TimeSeriesDataPointFormInputList",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.post_time_series_data_points_output.PostTimeSeriesDataPointsOutput":
@@ -8999,9 +8999,9 @@ class DataZoneClient:
 
     def put_data_export_configuration(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         enable_export: bool,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         encryption_configuration: Optional[
             "capo_datazone.types.encryption_configuration.EncryptionConfiguration"
@@ -9065,9 +9065,9 @@ class DataZoneClient:
 
     def query_graph(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         match: "capo_datazone.types.match_clauses.MatchClauses",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -9141,9 +9141,9 @@ class DataZoneClient:
 
     def iter_query_graph(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         match: "capo_datazone.types.match_clauses.MatchClauses",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -9156,9 +9156,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.query_graph(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 match=match,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 additional_attributes=additional_attributes,
@@ -9173,9 +9173,9 @@ class DataZoneClient:
 
     def reject_predictions(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
         reject_rule: Optional["capo_datazone.types.reject_rule.RejectRule"] = None,
@@ -9246,9 +9246,9 @@ class DataZoneClient:
 
     def reject_subscription_request(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.subscription_request_id.SubscriptionRequestId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         decision_comment: Optional[
             "capo_datazone.types.decision_comment.DecisionComment"
@@ -9333,11 +9333,11 @@ class DataZoneClient:
 
     def remove_entity_owner(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_type: "capo_datazone.types.data_zone_entity_type.DataZoneEntityType",
         entity_identifier: str,
         owner: "capo_datazone.types.owner_properties.OwnerProperties",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.remove_entity_owner_output.RemoveEntityOwnerOutput":
@@ -9397,12 +9397,12 @@ class DataZoneClient:
 
     def remove_policy_grant(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         entity_type: "capo_datazone.types.target_entity_type.TargetEntityType",
         entity_identifier: str,
         policy_type: "capo_datazone.types.managed_policy_type.ManagedPolicyType",
         principal: "capo_datazone.types.policy_grant_principal.PolicyGrantPrincipal",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         grant_identifier: Optional[
             "capo_datazone.types.grant_identifier.GrantIdentifier"
@@ -9469,9 +9469,9 @@ class DataZoneClient:
 
     def revoke_subscription(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.subscription_id.SubscriptionId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         retain_permissions: Optional[bool] = None,
     ) -> "capo_datazone.types.revoke_subscription_output.RevokeSubscriptionOutput":
@@ -9537,9 +9537,9 @@ class DataZoneClient:
 
     def search(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         search_scope: "capo_datazone.types.inventory_search_scope.InventorySearchScope",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         owning_project_identifier: Optional[
             "capo_datazone.types.project_id.ProjectId"
@@ -9630,9 +9630,9 @@ class DataZoneClient:
 
     def iter_search(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         search_scope: "capo_datazone.types.inventory_search_scope.InventorySearchScope",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         owning_project_identifier: Optional[
             "capo_datazone.types.project_id.ProjectId"
@@ -9652,12 +9652,12 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.search(
-                domain_identifier=domain_identifier,
-                search_scope=search_scope,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 owning_project_identifier=owning_project_identifier,
                 max_results=max_results,
                 next_token=_token,
+                search_scope=search_scope,
                 search_text=search_text,
                 search_in=search_in,
                 filters=filters,
@@ -9674,9 +9674,9 @@ class DataZoneClient:
 
     def search_group_profiles(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         group_type: "capo_datazone.types.group_search_type.GroupSearchType",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         search_text: Optional[
             "capo_datazone.types.group_search_text.GroupSearchText"
@@ -9766,9 +9766,9 @@ class DataZoneClient:
 
     def iter_search_group_profiles(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         group_type: "capo_datazone.types.group_search_type.GroupSearchType",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         search_text: Optional[
             "capo_datazone.types.group_search_text.GroupSearchText"
@@ -9781,9 +9781,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.search_group_profiles(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 group_type=group_type,
-                config_overrides=config_overrides,
                 search_text=search_text,
                 max_results=max_results,
                 next_token=_token,
@@ -9798,8 +9798,8 @@ class DataZoneClient:
 
     def search_listings(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         search_text: Optional[str] = None,
         search_in: Optional["capo_datazone.types.search_in_list.SearchInList"] = None,
@@ -9893,8 +9893,8 @@ class DataZoneClient:
 
     def iter_search_listings(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         search_text: Optional[str] = None,
         search_in: Optional["capo_datazone.types.search_in_list.SearchInList"] = None,
@@ -9914,8 +9914,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.search_listings(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 search_text=search_text,
                 search_in=search_in,
                 max_results=max_results,
@@ -9935,10 +9935,10 @@ class DataZoneClient:
 
     def search_types(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         search_scope: "capo_datazone.types.types_search_scope.TypesSearchScope",
         managed: bool,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -10024,10 +10024,10 @@ class DataZoneClient:
 
     def iter_search_types(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         search_scope: "capo_datazone.types.types_search_scope.TypesSearchScope",
         managed: bool,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -10041,16 +10041,16 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.search_types(
-                domain_identifier=domain_identifier,
-                search_scope=search_scope,
-                managed=managed,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 max_results=max_results,
                 next_token=_token,
+                search_scope=search_scope,
                 search_text=search_text,
                 search_in=search_in,
                 filters=filters,
                 sort=sort,
+                managed=managed,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -10062,9 +10062,9 @@ class DataZoneClient:
 
     def search_user_profiles(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         user_type: "capo_datazone.types.user_search_type.UserSearchType",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         search_text: Optional[
             "capo_datazone.types.user_search_text.UserSearchText"
@@ -10154,9 +10154,9 @@ class DataZoneClient:
 
     def iter_search_user_profiles(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         user_type: "capo_datazone.types.user_search_type.UserSearchType",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         search_text: Optional[
             "capo_datazone.types.user_search_text.UserSearchText"
@@ -10169,9 +10169,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.search_user_profiles(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 user_type=user_type,
-                config_overrides=config_overrides,
                 search_text=search_text,
                 max_results=max_results,
                 next_token=_token,
@@ -10186,11 +10186,11 @@ class DataZoneClient:
 
     def start_notebook_import(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
         source_location: "capo_datazone.types.source_location.SourceLocation",
         name: "capo_datazone.types.notebook_name.NotebookName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         type: Optional["capo_datazone.types.notebook_type.NotebookType"] = None,
@@ -10283,10 +10283,10 @@ class DataZoneClient:
 
     def start_notebook_sync(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
         source_location: "capo_datazone.types.source_location.SourceLocation",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         git_metadata: Optional["capo_datazone.types.git_metadata.GitMetadata"] = None,
         notebook_id: Optional["capo_datazone.types.notebook_id.NotebookId"] = None,
@@ -10385,9 +10385,9 @@ class DataZoneClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_datazone.types.tags.Tags",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.tag_resource_response.TagResourceResponse":
         """<p>Tags a resource in Amazon DataZone.</p>
@@ -10438,9 +10438,9 @@ class DataZoneClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_datazone.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.untag_resource_response.UntagResourceResponse":
         """<p>Untags a resource in Amazon DataZone.</p>
@@ -10490,9 +10490,9 @@ class DataZoneClient:
 
     def update_account_pool(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.account_pool_id.AccountPoolId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional["capo_datazone.types.account_pool_name.AccountPoolName"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -10588,10 +10588,10 @@ class DataZoneClient:
 
     def update_asset_filter(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         asset_identifier: "capo_datazone.types.asset_id.AssetId",
         identifier: "capo_datazone.types.filter_id.FilterId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional[str] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -10682,9 +10682,9 @@ class DataZoneClient:
 
     def update_connection(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.connection_id.ConnectionId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         configurations: Optional[
             "capo_datazone.types.configurations.Configurations"
@@ -10776,9 +10776,9 @@ class DataZoneClient:
 
     def update_designation(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.designation_id.DesignationId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional["capo_datazone.types.designation_name.DesignationName"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -10869,9 +10869,9 @@ class DataZoneClient:
 
     def update_environment(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.environment_id.EnvironmentId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional[str] = None,
         description: Optional[str] = None,
@@ -10974,10 +10974,10 @@ class DataZoneClient:
 
     def update_environment_action(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
         identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         parameters: Optional[
             "capo_datazone.types.action_parameters.ActionParameters"
@@ -11045,9 +11045,9 @@ class DataZoneClient:
 
     def update_environment_blueprint(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[str] = None,
         provisioning_properties: Optional[
@@ -11147,9 +11147,9 @@ class DataZoneClient:
 
     def update_environment_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.environment_profile_id.EnvironmentProfileId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional[
             "capo_datazone.types.environment_profile_name.EnvironmentProfileName"
@@ -11255,10 +11255,10 @@ class DataZoneClient:
 
     def update_group_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         group_identifier: "capo_datazone.types.group_identifier.GroupIdentifier",
         status: "capo_datazone.types.group_profile_status.GroupProfileStatus",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.update_group_profile_output.UpdateGroupProfileOutput":
         """<p>Updates the specified group profile in Amazon DataZone.</p>
@@ -11321,9 +11321,9 @@ class DataZoneClient:
 
     def update_project(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional["capo_datazone.types.project_name.ProjectName"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -11441,9 +11441,9 @@ class DataZoneClient:
 
     def update_project_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.project_profile_id.ProjectProfileId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional[
             "capo_datazone.types.project_profile_name.ProjectProfileName"
@@ -11565,10 +11565,10 @@ class DataZoneClient:
 
     def update_root_domain_unit_owner(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         current_owner: "capo_datazone.types.user_identifier.UserIdentifier",
         new_owner: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.update_root_domain_unit_owner_output.UpdateRootDomainUnitOwnerOutput":
@@ -11627,11 +11627,11 @@ class DataZoneClient:
 
     def update_subscription_grant_status(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.subscription_grant_id.SubscriptionGrantId",
         asset_identifier: "capo_datazone.types.asset_id.AssetId",
         status: "capo_datazone.types.subscription_grant_status.SubscriptionGrantStatus",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         failure_cause: Optional[
             "capo_datazone.types.failure_cause.FailureCause"
@@ -11709,10 +11709,10 @@ class DataZoneClient:
 
     def update_subscription_request(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.subscription_request_id.SubscriptionRequestId",
         request_reason: "capo_datazone.types.request_reason.RequestReason",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.update_subscription_request_output.UpdateSubscriptionRequestOutput":
         """<p>Updates a specified subscription request in Amazon DataZone.</p>
@@ -11793,10 +11793,10 @@ class DataZoneClient:
 
     def update_subscription_target(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_identifier: "capo_datazone.types.environment_id.EnvironmentId",
         identifier: "capo_datazone.types.subscription_target_id.SubscriptionTargetId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional[
             "capo_datazone.types.subscription_target_name.SubscriptionTargetName"
@@ -11919,10 +11919,10 @@ class DataZoneClient:
 
     def update_user_profile(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         user_identifier: "capo_datazone.types.user_identifier.UserIdentifier",
         status: "capo_datazone.types.user_profile_status.UserProfileStatus",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         type: Optional["capo_datazone.types.user_profile_type.UserProfileType"] = None,
         session_name: Optional[str] = None,
@@ -11993,11 +11993,11 @@ class DataZoneClient:
 
     def create_asset(
         self,
+        *,
         name: "capo_datazone.types.asset_name.AssetName",
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         type_identifier: "capo_datazone.types.asset_type_identifier.AssetTypeIdentifier",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         external_identifier: Optional[
             "capo_datazone.types.external_identifier.ExternalIdentifier"
@@ -12108,9 +12108,9 @@ class DataZoneClient:
 
     def get_asset(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_asset_output.GetAssetOutput":
@@ -12170,9 +12170,9 @@ class DataZoneClient:
 
     def delete_asset(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_asset_output.DeleteAssetOutput":
         """<p>Deletes an asset in Amazon DataZone.</p> <ul> <li> <p>--domain-identifier must refer to a valid and existing domain. </p> </li> <li> <p>--identifier must refer to an existing asset in the specified domain.</p> </li> <li> <p>Asset must not be referenced in any existing asset filters.</p> </li> <li> <p>Asset must not be linked to any draft or published data product.</p> </li> <li> <p>User must have delete permissions for the domain and project.</p> </li> </ul>
@@ -12224,10 +12224,10 @@ class DataZoneClient:
 
     def create_asset_revision(
         self,
+        *,
         name: "capo_datazone.types.asset_name.AssetName",
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         type_revision: Optional["capo_datazone.types.revision.Revision"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -12335,10 +12335,10 @@ class DataZoneClient:
 
     def update_asset_owner(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
         target_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.update_asset_owner_output.UpdateAssetOwnerOutput":
@@ -12398,11 +12398,11 @@ class DataZoneClient:
 
     def create_asset_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.type_name.TypeName",
         forms_input: "capo_datazone.types.forms_input_map.FormsInputMap",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
     ) -> "capo_datazone.types.create_asset_type_output.CreateAssetTypeOutput":
@@ -12481,9 +12481,9 @@ class DataZoneClient:
 
     def delete_asset_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_type_identifier.AssetTypeIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_asset_type_output.DeleteAssetTypeOutput":
         """<p>Deletes an asset type in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The asset type must exist in the domain. </p> </li> <li> <p>You must have DeleteAssetType permission.</p> </li> <li> <p>The asset type must not be in use (e.g., assigned to any asset). If used, deletion will fail.</p> </li> <li> <p>You should retrieve the asset type using get-asset-type to confirm its presence before deletion.</p> </li> </ul>
@@ -12535,9 +12535,9 @@ class DataZoneClient:
 
     def get_asset_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_type_identifier.AssetTypeIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_asset_type_output.GetAssetTypeOutput":
@@ -12600,10 +12600,10 @@ class DataZoneClient:
 
     def create_data_product(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.data_product_name.DataProductName",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.data_product_description.DataProductDescription"
@@ -12710,9 +12710,9 @@ class DataZoneClient:
 
     def get_data_product(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_product_id.DataProductId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_data_product_output.GetDataProductOutput":
@@ -12775,9 +12775,9 @@ class DataZoneClient:
 
     def delete_data_product(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_product_id.DataProductId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_data_product_output.DeleteDataProductOutput":
         """<p>Deletes a data product in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The data product must exist and not be deleted or archived. </p> </li> <li> <p>The user must have delete permissions for the data product.</p> </li> <li> <p>Domain and project must be active.</p> </li> </ul>
@@ -12829,10 +12829,10 @@ class DataZoneClient:
 
     def create_data_product_revision(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_product_id.DataProductId",
         name: "capo_datazone.types.data_product_name.DataProductName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.data_product_description.DataProductDescription"
@@ -12940,11 +12940,11 @@ class DataZoneClient:
 
     def create_data_source(
         self,
+        *,
         name: "capo_datazone.types.name.Name",
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: str,
         type: "capo_datazone.types.data_source_type.DataSourceType",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         environment_identifier: Optional[str] = None,
@@ -13073,9 +13073,9 @@ class DataZoneClient:
 
     def get_data_source(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_data_source_output.GetDataSourceOutput":
         """<p>Gets an Amazon DataZone data source.</p>
@@ -13136,9 +13136,9 @@ class DataZoneClient:
 
     def update_data_source(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional["capo_datazone.types.name.Name"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -13260,9 +13260,9 @@ class DataZoneClient:
 
     def delete_data_source(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional[str] = None,
         retain_permissions_on_revoke_failure: Optional[bool] = None,
@@ -13336,9 +13336,9 @@ class DataZoneClient:
 
     def list_data_sources(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         environment_identifier: Optional[str] = None,
         connection_identifier: Optional[str] = None,
@@ -13442,9 +13442,9 @@ class DataZoneClient:
 
     def iter_list_data_sources(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         project_identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         environment_identifier: Optional[str] = None,
         connection_identifier: Optional[str] = None,
@@ -13461,9 +13461,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_data_sources(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 project_identifier=project_identifier,
-                config_overrides=config_overrides,
                 environment_identifier=environment_identifier,
                 connection_identifier=connection_identifier,
                 type=type,
@@ -13482,9 +13482,9 @@ class DataZoneClient:
 
     def start_data_source_run(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         data_source_identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_datazone.types.start_data_source_run_output.StartDataSourceRunOutput":
@@ -13542,9 +13542,9 @@ class DataZoneClient:
 
     def get_data_source_run(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_run_id.DataSourceRunId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_data_source_run_output.GetDataSourceRunOutput":
         """<p>Gets an Amazon DataZone data source run.</p>
@@ -13597,9 +13597,9 @@ class DataZoneClient:
 
     def list_data_source_runs(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         data_source_identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.data_source_run_status.DataSourceRunStatus"
@@ -13668,9 +13668,9 @@ class DataZoneClient:
 
     def iter_list_data_source_runs(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         data_source_identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.data_source_run_status.DataSourceRunStatus"
@@ -13683,9 +13683,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_data_source_runs(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 data_source_identifier=data_source_identifier,
-                config_overrides=config_overrides,
                 status=status,
                 next_token=_token,
                 max_results=max_results,
@@ -13700,8 +13700,8 @@ class DataZoneClient:
 
     def create_domain(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[str] = None,
         single_sign_on: Optional[
@@ -13791,8 +13791,8 @@ class DataZoneClient:
 
     def get_domain(
         self,
-        identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_domain_output.GetDomainOutput":
         """<p>Gets an Amazon DataZone domain.</p>
@@ -13840,8 +13840,8 @@ class DataZoneClient:
 
     def update_domain(
         self,
-        identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[str] = None,
         single_sign_on: Optional[
@@ -13919,8 +13919,8 @@ class DataZoneClient:
 
     def delete_domain(
         self,
-        identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional[str] = None,
         skip_deletion_check: Optional[bool] = None,
@@ -14083,10 +14083,10 @@ class DataZoneClient:
 
     def create_domain_unit(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.domain_unit_name.DomainUnitName",
         parent_domain_unit_identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.domain_unit_description.DomainUnitDescription"
@@ -14172,9 +14172,9 @@ class DataZoneClient:
 
     def get_domain_unit(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_domain_unit_output.GetDomainUnitOutput":
         """<p>Gets the details of the specified domain unit.</p>
@@ -14233,9 +14233,9 @@ class DataZoneClient:
 
     def update_domain_unit(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.domain_unit_description.DomainUnitDescription"
@@ -14318,9 +14318,9 @@ class DataZoneClient:
 
     def delete_domain_unit(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_domain_unit_output.DeleteDomainUnitOutput":
         """<p>Deletes a domain unit.</p>
@@ -14372,9 +14372,9 @@ class DataZoneClient:
 
     def list_domain_units_for_parent(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         parent_domain_unit_identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional[
             "capo_datazone.types.max_results_for_list_domains.MaxResultsForListDomains"
@@ -14436,9 +14436,9 @@ class DataZoneClient:
 
     def iter_list_domain_units_for_parent(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         parent_domain_unit_identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional[
             "capo_datazone.types.max_results_for_list_domains.MaxResultsForListDomains"
@@ -14450,9 +14450,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_domain_units_for_parent(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 parent_domain_unit_identifier=parent_domain_unit_identifier,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -14466,10 +14466,10 @@ class DataZoneClient:
 
     def put_environment_blueprint_configuration(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_blueprint_identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
         enabled_regions: "capo_datazone.types.enabled_region_list.EnabledRegionList",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         provisioning_role_arn: Optional["capo_datazone.types.role_arn.RoleArn"] = None,
         manage_access_role_arn: Optional["capo_datazone.types.role_arn.RoleArn"] = None,
@@ -14569,9 +14569,9 @@ class DataZoneClient:
 
     def get_environment_blueprint_configuration(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_blueprint_identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_environment_blueprint_configuration_output.GetEnvironmentBlueprintConfigurationOutput":
         """<p>Gets the blueprint configuration in Amazon DataZone.</p>
@@ -14622,9 +14622,9 @@ class DataZoneClient:
 
     def delete_environment_blueprint_configuration(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         environment_blueprint_identifier: "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_environment_blueprint_configuration_output.DeleteEnvironmentBlueprintConfigurationOutput":
         """<p>Deletes the blueprint configuration in Amazon DataZone.</p>
@@ -14675,8 +14675,8 @@ class DataZoneClient:
 
     def list_environment_blueprint_configurations(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -14735,8 +14735,8 @@ class DataZoneClient:
 
     def iter_list_environment_blueprint_configurations(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -14746,8 +14746,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_environment_blueprint_configurations(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -14761,11 +14761,11 @@ class DataZoneClient:
 
     def create_form_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.form_type_name.FormTypeName",
         model: "capo_datazone.types.model.Model",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional["capo_datazone.types.form_type_status.FormTypeStatus"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -14848,9 +14848,9 @@ class DataZoneClient:
 
     def delete_form_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         form_type_identifier: "capo_datazone.types.form_type_identifier.FormTypeIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_form_type_output.DeleteFormTypeOutput":
         """<p>Deletes and metadata form type in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The form type must exist in the domain. </p> </li> <li> <p>The form type must not be in use by any asset types or assets.</p> </li> <li> <p>The domain must be valid and accessible.</p> </li> <li> <p>User must have delete permissions on the form type.</p> </li> <li> <p>Any dependencies (such as linked asset types) must be removed first.</p> </li> </ul>
@@ -14902,9 +14902,9 @@ class DataZoneClient:
 
     def get_form_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         form_type_identifier: "capo_datazone.types.form_type_identifier.FormTypeIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_form_type_output.GetFormTypeOutput":
@@ -14967,10 +14967,10 @@ class DataZoneClient:
 
     def create_glossary(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.glossary_name.GlossaryName",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.glossary_description.GlossaryDescription"
@@ -15064,9 +15064,9 @@ class DataZoneClient:
 
     def get_glossary(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.glossary_id.GlossaryId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_glossary_output.GetGlossaryOutput":
         """<p>Gets a business glossary in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The specified glossary ID must exist and be associated with the given domain. </p> </li> <li> <p>The caller must have the <code>datazone:GetGlossary</code> permission on the domain.</p> </li> </ul>
@@ -15125,9 +15125,9 @@ class DataZoneClient:
 
     def update_glossary(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.glossary_id.GlossaryId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional["capo_datazone.types.glossary_name.GlossaryName"] = None,
         description: Optional[
@@ -15217,9 +15217,9 @@ class DataZoneClient:
 
     def delete_glossary(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.glossary_id.GlossaryId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_glossary_output.DeleteGlossaryOutput":
         """<p>Deletes a business glossary in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The glossary must be in DISABLED state. </p> </li> <li> <p>The glossary must not have any glossary terms associated with it.</p> </li> <li> <p>The glossary must exist in the specified domain.</p> </li> <li> <p>The caller must have the <code>datazone:DeleteGlossary</code> permission in the domain and glossary.</p> </li> <li> <p>Glossary should not be linked to any active metadata forms.</p> </li> </ul>
@@ -15271,10 +15271,10 @@ class DataZoneClient:
 
     def create_glossary_term(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         glossary_identifier: "capo_datazone.types.glossary_term_id.GlossaryTermId",
         name: "capo_datazone.types.glossary_term_name.GlossaryTermName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.glossary_term_status.GlossaryTermStatus"
@@ -15381,9 +15381,9 @@ class DataZoneClient:
 
     def get_glossary_term(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.glossary_term_id.GlossaryTermId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_glossary_term_output.GetGlossaryTermOutput":
         """<p>Gets a business glossary term in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Glossary term with identifier must exist in the domain. </p> </li> <li> <p>User must have permission on the glossary term.</p> </li> <li> <p>Domain must be accessible and active.</p> </li> </ul>
@@ -15442,9 +15442,9 @@ class DataZoneClient:
 
     def update_glossary_term(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.glossary_term_id.GlossaryTermId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         glossary_identifier: Optional[
             "capo_datazone.types.glossary_term_id.GlossaryTermId"
@@ -15555,9 +15555,9 @@ class DataZoneClient:
 
     def delete_glossary_term(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.glossary_term_id.GlossaryTermId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_glossary_term_output.DeleteGlossaryTermOutput":
         """<p>Deletes a business glossary term in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>Glossary term must exist and be active. </p> </li> <li> <p>The term must not be linked to other assets or child terms.</p> </li> <li> <p>Caller must have delete permissions in the domain/glossary.</p> </li> <li> <p>Ensure all associations (such as to assets or parent terms) are removed before deletion.</p> </li> </ul>
@@ -15609,9 +15609,9 @@ class DataZoneClient:
 
     def get_listing(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.listing_id.ListingId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         listing_revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_listing_output.GetListingOutput":
@@ -15674,9 +15674,9 @@ class DataZoneClient:
 
     def delete_listing(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.listing_id.ListingId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_listing_output.DeleteListingOutput":
         """<p>Deletes a listing (a record of an asset at a given time).</p>
@@ -15728,10 +15728,10 @@ class DataZoneClient:
 
     def start_metadata_generation_run(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         target: "capo_datazone.types.metadata_generation_run_target.MetadataGenerationRunTarget",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         type: Optional[
             "capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType"
@@ -15803,9 +15803,9 @@ class DataZoneClient:
 
     def get_metadata_generation_run(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.metadata_generation_run_identifier.MetadataGenerationRunIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         type: Optional[
             "capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType"
@@ -15862,9 +15862,9 @@ class DataZoneClient:
 
     def cancel_metadata_generation_run(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.metadata_generation_run_identifier.MetadataGenerationRunIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.cancel_metadata_generation_run_output.CancelMetadataGenerationRunOutput":
         """<p>Cancels the metadata generation run.</p> <p>Prerequisites:</p> <ul> <li> <p>The run must exist and be in a cancelable status (e.g., SUBMITTED, IN_PROGRESS). </p> </li> <li> <p>Runs in SUCCEEDED status cannot be cancelled.</p> </li> <li> <p>User must have access to the run and cancel permissions.</p> </li> </ul>
@@ -15916,8 +15916,8 @@ class DataZoneClient:
 
     def list_metadata_generation_runs(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.metadata_generation_run_status.MetadataGenerationRunStatus"
@@ -15992,8 +15992,8 @@ class DataZoneClient:
 
     def iter_list_metadata_generation_runs(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.metadata_generation_run_status.MetadataGenerationRunStatus"
@@ -16010,8 +16010,8 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_metadata_generation_runs(
-                domain_identifier=domain_identifier,
                 config_overrides=config_overrides,
+                domain_identifier=domain_identifier,
                 status=status,
                 type=type,
                 next_token=_token,
@@ -16028,10 +16028,10 @@ class DataZoneClient:
 
     def create_notebook(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
         name: "capo_datazone.types.notebook_name.NotebookName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         type: Optional["capo_datazone.types.notebook_type.NotebookType"] = None,
@@ -16126,9 +16126,9 @@ class DataZoneClient:
 
     def get_notebook(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_id.NotebookId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_notebook_output.GetNotebookOutput":
         """<p>Gets the details of a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio.</p>
@@ -16187,9 +16187,9 @@ class DataZoneClient:
 
     def update_notebook(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_id.NotebookId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         status: Optional["capo_datazone.types.notebook_status.NotebookStatus"] = None,
@@ -16299,9 +16299,9 @@ class DataZoneClient:
 
     def delete_notebook(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_id.NotebookId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_notebook_output.DeleteNotebookOutput":
         """<p>Deletes a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio.</p>
@@ -16352,9 +16352,9 @@ class DataZoneClient:
 
     def list_notebooks(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
@@ -16438,9 +16438,9 @@ class DataZoneClient:
 
     def iter_list_notebooks(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
@@ -16454,9 +16454,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_notebooks(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 owning_project_identifier=owning_project_identifier,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 sort_order=sort_order,
                 sort_by=sort_by,
@@ -16474,11 +16474,11 @@ class DataZoneClient:
 
     def start_notebook_export(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         notebook_identifier: "capo_datazone.types.notebook_id.NotebookId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
         file_format: "capo_datazone.types.file_format.FileFormat",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.start_notebook_export_output.StartNotebookExportOutput":
@@ -16540,9 +16540,9 @@ class DataZoneClient:
 
     def get_notebook_export(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.export_id.ExportId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_notebook_export_output.GetNotebookExportOutput":
         """<p>Gets the details of a notebook export in Amazon SageMaker Unified Studio.</p>
@@ -16603,10 +16603,10 @@ class DataZoneClient:
 
     def start_notebook_run(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
         notebook_identifier: "capo_datazone.types.notebook_id.NotebookId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         schedule_identifier: Optional[
             "capo_datazone.types.schedule_id.ScheduleId"
@@ -16731,9 +16731,9 @@ class DataZoneClient:
 
     def get_notebook_run(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_run_id.NotebookRunId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_notebook_run_output.GetNotebookRunOutput":
         """<p>Gets the details of a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook run</a> in Amazon SageMaker Unified Studio.</p>
@@ -16792,9 +16792,9 @@ class DataZoneClient:
 
     def list_notebook_runs(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         notebook_identifier: Optional[
             "capo_datazone.types.notebook_id.NotebookId"
@@ -16876,9 +16876,9 @@ class DataZoneClient:
 
     def iter_list_notebook_runs(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         notebook_identifier: Optional[
             "capo_datazone.types.notebook_id.NotebookId"
@@ -16898,9 +16898,9 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_notebook_runs(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 owning_project_identifier=owning_project_identifier,
-                config_overrides=config_overrides,
                 notebook_identifier=notebook_identifier,
                 status=status,
                 schedule_identifier=schedule_identifier,
@@ -16918,9 +16918,9 @@ class DataZoneClient:
 
     def stop_notebook_run(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_run_id.NotebookRunId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.stop_notebook_run_output.StopNotebookRunOutput":
@@ -16977,13 +16977,13 @@ class DataZoneClient:
 
     def create_rule(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.rule_name.RuleName",
         target: "capo_datazone.types.rule_target.RuleTarget",
         action: "capo_datazone.types.rule_action.RuleAction",
         scope: "capo_datazone.types.rule_scope.RuleScope",
         detail: "capo_datazone.types.rule_detail.RuleDetail",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
@@ -17070,9 +17070,9 @@ class DataZoneClient:
 
     def get_rule(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_rule_output.GetRuleOutput":
@@ -17132,9 +17132,9 @@ class DataZoneClient:
 
     def update_rule(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional["capo_datazone.types.rule_name.RuleName"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -17224,9 +17224,9 @@ class DataZoneClient:
 
     def delete_rule(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_rule_output.DeleteRuleOutput":
         """<p>Deletes a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
@@ -17278,10 +17278,10 @@ class DataZoneClient:
 
     def list_rules(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         target_type: "capo_datazone.types.rule_target_type.RuleTargetType",
         target_identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         rule_type: Optional["capo_datazone.types.rule_type.RuleType"] = None,
         action: Optional["capo_datazone.types.rule_action.RuleAction"] = None,
@@ -17376,10 +17376,10 @@ class DataZoneClient:
 
     def iter_list_rules(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         target_type: "capo_datazone.types.rule_target_type.RuleTargetType",
         target_identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         rule_type: Optional["capo_datazone.types.rule_type.RuleType"] = None,
         action: Optional["capo_datazone.types.rule_action.RuleAction"] = None,
@@ -17397,10 +17397,10 @@ class DataZoneClient:
         _token = next_token
         while True:
             _response = self.list_rules(
+                config_overrides=config_overrides,
                 domain_identifier=domain_identifier,
                 target_type=target_type,
                 target_identifier=target_identifier,
-                config_overrides=config_overrides,
                 rule_type=rule_type,
                 action=action,
                 project_ids=project_ids,

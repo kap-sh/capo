@@ -637,9 +637,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def add_custom_attributes(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         custom_attributes: "capo_cognito_identity_provider.types.custom_attributes_list_type.CustomAttributesListType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.add_custom_attributes_response.AddCustomAttributesResponse":
         """<p>Adds additional user attributes to the user pool schema. Custom attributes can be mutable or immutable and have a <code>custom:</code> or <code>dev:</code> prefix. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-custom-attributes">Custom attributes</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -692,9 +692,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def add_user_pool_client_secret(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_secret: Optional[
             "capo_cognito_identity_provider.types.client_secret_type.ClientSecretType"
@@ -775,10 +775,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_add_user_to_group(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         group_name: "capo_cognito_identity_provider.types.group_name_type.GroupNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> None:
         """<p>Adds a user to a group. A user who is in a group can present a preferred-role claim to an identity pool, and populates a <code>cognito:groups</code> claim to their access and identity tokens.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -841,9 +841,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_confirm_sign_up(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_metadata: Optional[
             "capo_cognito_identity_provider.types.client_metadata_type.ClientMetadataType"
@@ -917,9 +917,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_create_user(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         user_attributes: Optional[
             "capo_cognito_identity_provider.types.attribute_list_type.AttributeListType"
@@ -1053,9 +1053,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_delete_software_token(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.admin_delete_software_token_response.AdminDeleteSoftwareTokenResponse":
         """<p>Deletes a user's registered time-based one-time password (TOTP) multi-factor authentication (MFA) factor, also known as a software token. After this operation, the user can no longer sign in with TOTP MFA, and can register a new TOTP factor with <code>AssociateSoftwareToken</code>. Use this operation when a user loses access to their TOTP-generating device, for example, a lost or reset phone, and needs to register a new one.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -1119,9 +1119,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_delete_user(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> None:
         """<p>Deletes a user profile in your user pool.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -1182,10 +1182,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_delete_user_attributes(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         user_attribute_names: "capo_cognito_identity_provider.types.attribute_name_list_type.AttributeNameListType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.admin_delete_user_attributes_response.AdminDeleteUserAttributesResponse":
         """<p>Deletes attribute values from a user. This operation doesn't affect tokens for existing user sessions. The next ID token that the user receives will no longer have the deleted attributes.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -1250,9 +1250,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_disable_provider_for_user(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.string_type.StringType",
         user: "capo_cognito_identity_provider.types.provider_user_identifier_type.ProviderUserIdentifierType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.admin_disable_provider_for_user_response.AdminDisableProviderForUserResponse":
         """<p>Prevents the user from signing in with the specified external (SAML or social) identity provider (IdP). If the user that you want to deactivate is a Amazon Cognito user pools native username + password user, they can't use their password to sign in. If the user to deactivate is a linked external IdP user, any link between that user and an existing user is removed. When the external user signs in again, and the user is no longer attached to the previously linked <code>DestinationUser</code>, the user must create a new user account.</p> <p>The value of <code>ProviderName</code> must match the name of a user pool IdP.</p> <p>To deactivate a local user, set <code>ProviderName</code> to <code>Cognito</code> and the <code>ProviderAttributeName</code> to <code>Cognito_Subject</code>. The <code>ProviderAttributeValue</code> must be user's local username.</p> <p>The <code>ProviderAttributeName</code> must always be <code>Cognito_Subject</code> for social IdPs. The <code>ProviderAttributeValue</code> must always be the exact subject that was used when the user was originally linked as a source user.</p> <p>For de-linking a SAML identity, there are two scenarios. If the linked identity has not yet been used to sign in, the <code>ProviderAttributeName</code> and <code>ProviderAttributeValue</code> must be the same values that were used for the <code>SourceUser</code> when the identities were originally linked using <code> AdminLinkProviderForUser</code> call. This is also true if the linking was done with <code>ProviderAttributeName</code> set to <code>Cognito_Subject</code>. If the user has already signed in, the <code>ProviderAttributeName</code> must be <code>Cognito_Subject</code> and <code>ProviderAttributeValue</code> must be the <code>NameID</code> from their SAML assertion.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -1306,9 +1306,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_disable_user(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.admin_disable_user_response.AdminDisableUserResponse":
         """<p>Deactivates a user profile and revokes all access tokens for the user. A deactivated user can't sign in, but still appears in the responses to <code>ListUsers</code> API requests.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -1371,9 +1371,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_enable_user(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.admin_enable_user_response.AdminEnableUserResponse":
         """<p>Activates sign-in for a user profile that previously had sign-in access disabled.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -1436,10 +1436,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_forget_device(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         device_key: "capo_cognito_identity_provider.types.device_key_type.DeviceKeyType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> None:
         """<p>Forgets, or deletes, a remembered device from a user's profile. After you forget the device, the user can no longer complete device authentication with that device and when applicable, must submit MFA codes again. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html">Working with devices</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -1503,10 +1503,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_get_device(
         self,
+        *,
         device_key: "capo_cognito_identity_provider.types.device_key_type.DeviceKeyType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.admin_get_device_response.AdminGetDeviceResponse":
         """<p>Given the device key, returns details for a user's device. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html">Working with devices</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -1584,9 +1584,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_get_user(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.admin_get_user_response.AdminGetUserResponse":
         """<p>Given a username, returns details about a user profile in a user pool. You can specify alias attributes in the <code>Username</code> request parameter.</p> <p>This operation contributes to your monthly active user (MAU) count for the purpose of billing.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -1660,9 +1660,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_get_user_auth_factors(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.admin_get_user_auth_factors_response.AdminGetUserAuthFactorsResponse":
         """<p>Lists the authentication options for a user in a user pool. Returns the following:</p> <ol> <li> <p>The user's multi-factor authentication (MFA) preferences.</p> </li> <li> <p>The user's options for choice-based authentication with the <code>USER_AUTH</code> flow.</p> </li> </ol> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -1738,10 +1738,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_initiate_auth(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         auth_flow: "capo_cognito_identity_provider.types.auth_flow_type.AuthFlowType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         auth_parameters: Optional[
             "capo_cognito_identity_provider.types.auth_parameters_type.AuthParametersType"
@@ -1861,10 +1861,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_link_provider_for_user(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.string_type.StringType",
         destination_user: "capo_cognito_identity_provider.types.provider_user_identifier_type.ProviderUserIdentifierType",
         source_user: "capo_cognito_identity_provider.types.provider_user_identifier_type.ProviderUserIdentifierType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.admin_link_provider_for_user_response.AdminLinkProviderForUserResponse":
         """<p>Links an existing user account in a user pool, or <code>DestinationUser</code>, to an identity from an external IdP, or <code>SourceUser</code>, based on a specified attribute name and value from the external IdP.</p> <p>This operation connects a local user profile with a user identity who hasn't yet signed in from their third-party IdP. When the user signs in with their IdP, they get access-control configuration from the local user profile. Linked local users can also sign in with SDK-based API operations like <code>InitiateAuth</code> after they sign in at least once through their IdP. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation-consolidate-users.html">Linking federated users</a>.</p> <note> <p>The maximum number of federated identities linked to a user is five.</p> </note> <important> <p>Because this API allows a user with an external federated identity to sign in as a local user, it is critical that it only be used with external IdPs and linked attributes that you trust.</p> </important> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -1921,9 +1921,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_list_devices(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         limit: Optional[
             "capo_cognito_identity_provider.types.query_limit_type.QueryLimitType"
@@ -2011,9 +2011,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_list_groups_for_user(
         self,
+        *,
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         limit: Optional[
             "capo_cognito_identity_provider.types.query_limit_type.QueryLimitType"
@@ -2088,9 +2088,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def iter_admin_list_groups_for_user(
         self,
+        *,
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         limit: Optional[
             "capo_cognito_identity_provider.types.query_limit_type.QueryLimitType"
@@ -2102,9 +2102,9 @@ class AsyncCognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = await self.admin_list_groups_for_user(
+                config_overrides=config_overrides,
                 username=username,
                 user_pool_id=user_pool_id,
-                config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
             )
@@ -2118,9 +2118,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_list_user_auth_events(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         max_results: Optional[
             "capo_cognito_identity_provider.types.query_limit_type.QueryLimitType"
@@ -2196,9 +2196,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def iter_admin_list_user_auth_events(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         max_results: Optional[
             "capo_cognito_identity_provider.types.query_limit_type.QueryLimitType"
@@ -2210,9 +2210,9 @@ class AsyncCognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = await self.admin_list_user_auth_events(
+                config_overrides=config_overrides,
                 user_pool_id=user_pool_id,
                 username=username,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2226,9 +2226,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_list_user_sessions(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key.PaginationKey"
@@ -2316,10 +2316,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_remove_user_from_group(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         group_name: "capo_cognito_identity_provider.types.group_name_type.GroupNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> None:
         """<p>Given a username and a group name, removes them from the group. User pool groups are identifiers that you can reference from the contents of ID and access tokens, and set preferred IAM roles for identity-pool authentication. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html">Adding groups to a user pool</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -2382,9 +2382,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_reset_user_password(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_metadata: Optional[
             "capo_cognito_identity_provider.types.client_metadata_type.ClientMetadataType"
@@ -2466,10 +2466,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_respond_to_auth_challenge(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         challenge_name: "capo_cognito_identity_provider.types.challenge_name_type.ChallengeNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         challenge_responses: Optional[
             "capo_cognito_identity_provider.types.challenge_responses_type.ChallengeResponsesType"
@@ -2593,10 +2593,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_revoke_user_session(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         session_id: "capo_cognito_identity_provider.types.session_id_type.SessionIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         revoke_associated_sessions: Optional[
             "capo_cognito_identity_provider.types.revoke_associated_sessions_type.RevokeAssociatedSessionsType"
@@ -2673,9 +2673,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_set_user_mfa_preference(
         self,
+        *,
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         sms_mfa_settings: Optional[
             "capo_cognito_identity_provider.types.sms_mfa_settings_type.SMSMfaSettingsType"
@@ -2763,10 +2763,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_set_user_password(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         password: "capo_cognito_identity_provider.types.password_type.PasswordType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         permanent: Optional[
             "capo_cognito_identity_provider.types.boolean_type.BooleanType"
@@ -2839,10 +2839,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_set_user_settings(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         mfa_options: "capo_cognito_identity_provider.types.mfa_option_list_type.MFAOptionListType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.admin_set_user_settings_response.AdminSetUserSettingsResponse":
         """<p> <i>This action is no longer supported.</i> You can use it to configure only SMS MFA. You can't use it to configure time-based one-time password (TOTP) software token MFA.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -2906,11 +2906,11 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_update_auth_event_feedback(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         event_id: "capo_cognito_identity_provider.types.event_id_type.EventIdType",
         feedback_value: "capo_cognito_identity_provider.types.feedback_value_type.FeedbackValueType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.admin_update_auth_event_feedback_response.AdminUpdateAuthEventFeedbackResponse":
         """<p>Provides the feedback for an authentication event generated by threat protection features. Your response indicates that you think that the event either was from a valid user or was an unwanted authentication attempt. This feedback improves the risk evaluation decision for the user pool as part of Amazon Cognito threat protection. To activate this setting, your user pool must be on the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-plus.html"> Plus tier</a>.</p> <p>To train the threat-protection model to recognize trusted and untrusted sign-in characteristics, configure threat protection in audit-only mode and provide a mechanism for users or administrators to submit feedback. Your feedback can tell Amazon Cognito that a risk rating was assigned at a level you don't agree with.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -2980,10 +2980,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_update_device_status(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         device_key: "capo_cognito_identity_provider.types.device_key_type.DeviceKeyType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         device_remembered_status: Optional[
             "capo_cognito_identity_provider.types.device_remembered_status_type.DeviceRememberedStatusType"
@@ -3055,10 +3055,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_update_user_attributes(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         user_attributes: "capo_cognito_identity_provider.types.attribute_list_type.AttributeListType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_metadata: Optional[
             "capo_cognito_identity_provider.types.client_metadata_type.ClientMetadataType"
@@ -3136,9 +3136,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def admin_user_global_sign_out(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.admin_user_global_sign_out_response.AdminUserGlobalSignOutResponse":
         """<p>Invalidates the identity, access, and refresh tokens that Amazon Cognito issued to a user. Call this operation with your administrative credentials when your user signs out of your app. This results in the following behavior.</p> <ul> <li> <p>Amazon Cognito no longer accepts <i>token-authorized</i> user operations that you authorize with a signed-out user's access tokens. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a>.</p> <p>Amazon Cognito returns an <code>Access Token has been revoked</code> error when your app attempts to authorize a user pools API request with a revoked access token that contains the scope <code>aws.cognito.signin.user.admin</code>.</p> </li> <li> <p>Amazon Cognito no longer accepts a signed-out user's ID token in a <a href="https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_GetId.html">GetId </a> request to an identity pool with <code>ServerSideTokenCheck</code> enabled for its user pool IdP configuration in <a href="https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_CognitoIdentityProvider.html">CognitoIdentityProvider</a>.</p> </li> <li> <p>Amazon Cognito no longer accepts a signed-out user's refresh tokens in refresh requests.</p> </li> </ul> <p>Other requests might be valid until your user's token expires. This operation doesn't clear the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html">managed login</a> session cookie. To clear the session for a user who signed in with managed login or the classic hosted UI, direct their browser session to the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/logout-endpoint.html">logout endpoint</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -3201,10 +3201,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def associate_managed_login_branding(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         managed_login_branding_id: "capo_cognito_identity_provider.types.managed_login_branding_id_type.ManagedLoginBrandingIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.associate_managed_login_branding_response.AssociateManagedLoginBrandingResponse":
         """<p>Assigns an Amazon Cognito managed login branding style to an app client. The app client then displays that style in managed login. You can assign one style to multiple app clients and reuse a single style across your user pool.</p> <p>When the app client currently displays another style, this operation moves it to the requested style in one step, so that managed login is never without a style. The style that the app client left remains in your user pool, even when it has no other app clients. You can assign it to app clients again, or delete it.</p> <p>When the app client already displays the requested style, this operation changes nothing and returns the existing assignment.</p> <p>You can assign a style to a maximum of 100 app clients. For more information about quotas, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html">Quotas in Amazon Cognito</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -3366,10 +3366,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def associate_terms(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         terms_id: "capo_cognito_identity_provider.types.terms_id_type.TermsIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.associate_terms_response.AssociateTermsResponse":
         """<p>Assigns a set of Amazon Cognito terms documents to an app client. The app client then displays links to those documents in the sign-up page of managed login. You can assign one set of terms documents to multiple app clients and reuse a single set across your user pool.</p> <p>An app client displays one set of terms documents for each <code>TermsName</code>, for example one <code>terms-of-use</code> document and one <code>privacy-policy</code> document. When the app client is already assigned another set with the same <code>TermsName</code>, this operation moves it to the requested set in one step. The set that the app client left remains in your user pool, even when it has no other app clients. You can assign it to app clients again, or delete it.</p> <p>When the <code>TermsName</code> differs, the app client keeps its existing assignment and gains an additional one.</p> <p>When the app client is already assigned the requested terms documents, this operation changes nothing and returns the existing assignment.</p> <p>You can assign a set of terms documents to a maximum of 100 app clients. For more information about quotas, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html">Quotas in Amazon Cognito</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -3447,9 +3447,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def cancel_point_in_time_recovery(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         restore_id: "capo_cognito_identity_provider.types.restore_id_type.RestoreIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.cancel_point_in_time_recovery_response.CancelPointInTimeRecoveryResponse":
         """<p>Cancels a point-in-time recovery of a user pool before Amazon Cognito applies any changes. You can cancel a recovery when its status is <code>PREVIEW_GENERATING</code> or <code>PREVIEW_GENERATED</code>. When you cancel a recovery, Amazon Cognito discards the recovery preview, resumes write operations in the user pool, and sets the status of the recovery to <code>PREVIEW_CANCELLED</code>. Your user pool data doesn't change.</p> <p>You can't cancel a recovery after you start it with a request.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -3503,9 +3503,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def change_password(
         self,
+        *,
         proposed_password: "capo_cognito_identity_provider.types.password_type.PasswordType",
         access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         previous_password: Optional[
             "capo_cognito_identity_provider.types.password_type.PasswordType"
@@ -3580,9 +3580,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def complete_web_authn_registration(
         self,
+        *,
         access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         credential: "capo_cognito_identity_provider.types.document.Document",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.complete_web_authn_registration_response.CompleteWebAuthnRegistrationResponse":
         """<p>Completes registration of a passkey authenticator for the currently signed-in user.</p> <p>Authorize this action with a signed-in user's access token. It must include the scope <code>aws.cognito.signin.user.admin</code>.</p>
@@ -3654,9 +3654,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def confirm_device(
         self,
+        *,
         access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         device_key: "capo_cognito_identity_provider.types.device_key_type.DeviceKeyType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         device_secret_verifier_config: Optional[
             "capo_cognito_identity_provider.types.device_secret_verifier_config_type.DeviceSecretVerifierConfigType"
@@ -3739,11 +3739,11 @@ class AsyncCognitoIdentityProviderClient:
 
     async def confirm_forgot_password(
         self,
+        *,
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         confirmation_code: "capo_cognito_identity_provider.types.confirmation_code_type.ConfirmationCodeType",
         password: "capo_cognito_identity_provider.types.password_type.PasswordType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         secret_hash: Optional[
             "capo_cognito_identity_provider.types.secret_hash_type.SecretHashType"
@@ -3845,10 +3845,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def confirm_sign_up(
         self,
+        *,
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         confirmation_code: "capo_cognito_identity_provider.types.confirmation_code_type.ConfirmationCodeType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         secret_hash: Optional[
             "capo_cognito_identity_provider.types.secret_hash_type.SecretHashType"
@@ -3971,11 +3971,11 @@ class AsyncCognitoIdentityProviderClient:
 
     async def create_cimd_policy(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         policy_name: "capo_cognito_identity_provider.types.cimd_policy_name_type.CIMDPolicyNameType",
         url_patterns: "capo_cognito_identity_provider.types.url_pattern_list_type.URLPatternListType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         cache_duration: Optional[
             "capo_cognito_identity_provider.types.cache_duration_type.CacheDurationType"
@@ -4063,9 +4063,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def create_group(
         self,
+        *,
         group_name: "capo_cognito_identity_provider.types.group_name_type.GroupNameType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         description: Optional[
             "capo_cognito_identity_provider.types.description_type.DescriptionType"
@@ -4139,11 +4139,11 @@ class AsyncCognitoIdentityProviderClient:
 
     async def create_identity_provider(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         provider_name: "capo_cognito_identity_provider.types.provider_name_type_v2.ProviderNameTypeV2",
         provider_type: "capo_cognito_identity_provider.types.identity_provider_type_type.IdentityProviderTypeType",
         provider_details: "capo_cognito_identity_provider.types.provider_details_type.ProviderDetailsType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         attribute_mapping: Optional[
             "capo_cognito_identity_provider.types.attribute_mapping_type.AttributeMappingType"
@@ -4218,8 +4218,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def create_managed_login_branding(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_id: Optional[
             "capo_cognito_identity_provider.types.optional_client_id_type.OptionalClientIdType"
@@ -4302,10 +4302,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def create_resource_server(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         identifier: "capo_cognito_identity_provider.types.resource_server_identifier_type.ResourceServerIdentifierType",
         name: "capo_cognito_identity_provider.types.resource_server_name_type.ResourceServerNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         scopes: Optional[
             "capo_cognito_identity_provider.types.resource_server_scope_list_type.ResourceServerScopeListType"
@@ -4366,11 +4366,11 @@ class AsyncCognitoIdentityProviderClient:
 
     async def create_terms(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         terms_name: "capo_cognito_identity_provider.types.terms_name_type.TermsNameType",
         terms_source: "capo_cognito_identity_provider.types.terms_source_type.TermsSourceType",
         enforcement: "capo_cognito_identity_provider.types.terms_enforcement_type.TermsEnforcementType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_id: Optional[
             "capo_cognito_identity_provider.types.optional_client_id_type.OptionalClientIdType"
@@ -4443,10 +4443,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def create_user_import_job(
         self,
+        *,
         job_name: "capo_cognito_identity_provider.types.user_import_job_name_type.UserImportJobNameType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         cloud_watch_logs_role_arn: "capo_cognito_identity_provider.types.arn_type.ArnType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         password_hashing_algorithm: Optional[
             "capo_cognito_identity_provider.types.password_hashing_algorithm_type.PasswordHashingAlgorithmType"
@@ -4508,8 +4508,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def create_user_pool(
         self,
-        pool_name: "capo_cognito_identity_provider.types.user_pool_name_type.UserPoolNameType",
         *,
+        pool_name: "capo_cognito_identity_provider.types.user_pool_name_type.UserPoolNameType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         policies: Optional[
             "capo_cognito_identity_provider.types.user_pool_policy_type.UserPoolPolicyType"
@@ -4732,9 +4732,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def create_user_pool_client(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_name: "capo_cognito_identity_provider.types.client_name_type.ClientNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         generate_secret: Optional[
             "capo_cognito_identity_provider.types.generate_secret.GenerateSecret"
@@ -4963,9 +4963,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def create_user_pool_domain(
         self,
+        *,
         domain: "capo_cognito_identity_provider.types.domain_type.DomainType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         managed_login_version: Optional[
             "capo_cognito_identity_provider.types.wrapped_integer_type.WrappedIntegerType"
@@ -5037,9 +5037,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def create_user_pool_replica(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         region_name: "capo_cognito_identity_provider.types.region_name_type.RegionNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         user_pool_tags: Optional[
             "capo_cognito_identity_provider.types.user_pool_tags_type.UserPoolTagsType"
@@ -5106,9 +5106,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_cimd_policy(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         cimd_policy_id: "capo_cognito_identity_provider.types.cimd_policy_id_type.CIMDPolicyIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.delete_cimd_policy_response.DeleteCIMDPolicyResponse":
         """<p>Deletes a Client ID Metadata Document (CIMD) policy.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -5161,9 +5161,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_group(
         self,
+        *,
         group_name: "capo_cognito_identity_provider.types.group_name_type.GroupNameType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> None:
         """<p>Deletes a group from the specified user pool. When you delete a group, that group no longer contributes to users' <code>cognito:preferred_group</code> or <code>cognito:groups</code> claims, and no longer influence access-control decision that are based on group membership. For more information about user pool groups, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html">Adding groups to a user pool</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -5213,9 +5213,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_identity_provider(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         provider_name: "capo_cognito_identity_provider.types.provider_name_type.ProviderNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> None:
         """<p>Deletes a user pool identity provider (IdP). After you delete an IdP, users can no longer sign in to your user pool through that IdP. For more information about user pool IdPs, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation.html">Third-party IdP sign-in</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -5266,9 +5266,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_managed_login_branding(
         self,
+        *,
         managed_login_branding_id: "capo_cognito_identity_provider.types.managed_login_branding_id_type.ManagedLoginBrandingIdType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> None:
         """<p>Deletes a managed login branding style. When you delete a style, you delete the branding association for an app client. When an app client doesn't have a style assigned, your managed login pages for that app client are nonfunctional until you create a new style or switch the domain branding version.</p> <note> <p>You can't delete a style that more than one app client displays. Remove the additional assignments with before you delete the style.</p> </note> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -5319,9 +5319,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_resource_server(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         identifier: "capo_cognito_identity_provider.types.resource_server_identifier_type.ResourceServerIdentifierType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> None:
         """<p>Deletes a resource server. After you delete a resource server, users can no longer generate access tokens with scopes that are associate with that resource server.</p> <p>Resource servers are associated with custom scopes and machine-to-machine (M2M) authorization. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html">Access control with resource servers</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -5371,9 +5371,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_terms(
         self,
+        *,
         terms_id: "capo_cognito_identity_provider.types.terms_id_type.TermsIdType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> None:
         """<p>Deletes the terms documents with the requested ID from your app client.</p> <note> <p>You can't delete terms documents that more than one app client displays. Remove the additional assignments with before you delete the documents.</p> </note> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -5424,8 +5424,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_user(
         self,
-        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         *,
+        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> None:
         """<p>Deletes the profile of the currently signed-in user. A deleted user profile can no longer be used to sign in and can't be restored.</p> <p>Authorize this action with a signed-in user's access token. It must include the scope <code>aws.cognito.signin.user.admin</code>.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a>.</p> </note>
@@ -5486,9 +5486,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_user_attributes(
         self,
+        *,
         user_attribute_names: "capo_cognito_identity_provider.types.attribute_name_list_type.AttributeNameListType",
         access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.delete_user_attributes_response.DeleteUserAttributesResponse":
         """<p>Deletes attributes from the currently signed-in user. For example, your application can submit a request to this operation when a user wants to remove their <code>birthdate</code> attribute value.</p> <p>Authorize this action with a signed-in user's access token. It must include the scope <code>aws.cognito.signin.user.admin</code>.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a>.</p> </note>
@@ -5554,8 +5554,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_user_pool(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> None:
         """<p>Deletes a user pool. After you delete a user pool, users can no longer sign in to any associated applications. </p> <p>When you delete a user pool, it's no longer visible or operational in your Amazon Web Services account. Amazon Cognito retains deleted user pools in an inactive state for 14 days, then begins a cleanup process that fully removes them from Amazon Web Services systems. In case of accidental deletion, contact Amazon Web Services Support within 14 days for restoration assistance.</p> <p>Amazon Cognito begins full deletion of all resources from deleted user pools after 14 days. In the case of large user pools, the cleanup process might take significant additional time before all user data is permanently deleted.</p>
@@ -5604,9 +5604,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_user_pool_client(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> None:
         """<p>Deletes a user pool app client. After you delete an app client, users can no longer sign in to the associated application.</p> <note> <p>Deleting an app client doesn't delete the managed login branding style or the terms documents that the app client displayed. Those resources remain in your user pool, and you can assign them to other app clients or delete them.</p> </note>
@@ -5667,10 +5667,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_user_pool_client_secret(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         client_secret_id: "capo_cognito_identity_provider.types.client_secret_id_type.ClientSecretIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.delete_user_pool_client_secret_response.DeleteUserPoolClientSecretResponse":
         """<p>Deletes a specific client secret from a user pool app client. You cannot delete the last remaining secret for an app client.</p> <p>When you delete the secret that the app client had when you created it, <code>DescribeUserPoolClient</code> and <code>UpdateUserPoolClient</code> no longer return <code>ClientSecret</code> for the app client.</p>
@@ -5733,9 +5733,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_user_pool_domain(
         self,
+        *,
         domain: "capo_cognito_identity_provider.types.domain_type.DomainType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.delete_user_pool_domain_response.DeleteUserPoolDomainResponse":
         """<p>Given a user pool ID and domain identifier, deletes a user pool domain. After you delete a user pool domain, your managed login pages and authorization server are no longer available.</p>
@@ -5787,9 +5787,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_user_pool_replica(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         region_name: "capo_cognito_identity_provider.types.region_name_type.RegionNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.delete_user_pool_replica_response.DeleteUserPoolReplicaResponse":
         """<p>Deletes a secondary replica user pool. You can only delete replicas that are in the INACTIVE status. This operation must be called from the primary Region.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -5847,9 +5847,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def delete_web_authn_credential(
         self,
+        *,
         access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         credential_id: "capo_cognito_identity_provider.types.string_type.StringType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.delete_web_authn_credential_response.DeleteWebAuthnCredentialResponse":
         """<p>Deletes a registered passkey, or WebAuthn, authenticator for the currently signed-in user.</p> <p>Authorize this action with a signed-in user's access token. It must include the scope <code>aws.cognito.signin.user.admin</code>.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a>.</p> </note>
@@ -5914,9 +5914,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_cimd_policy(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         cimd_policy_id: "capo_cognito_identity_provider.types.cimd_policy_id_type.CIMDPolicyIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.describe_cimd_policy_response.DescribeCIMDPolicyResponse":
         """<p>Returns the configuration of a Client ID Metadata Document (CIMD) policy.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -5977,9 +5977,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_identity_provider(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         provider_name: "capo_cognito_identity_provider.types.provider_name_type.ProviderNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.describe_identity_provider_response.DescribeIdentityProviderResponse":
         """<p>Given a user pool ID and identity provider (IdP) name, returns details about the IdP.</p>
@@ -6030,9 +6030,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_managed_login_branding(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         managed_login_branding_id: "capo_cognito_identity_provider.types.managed_login_branding_id_type.ManagedLoginBrandingIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         return_merged_resources: Optional[
             "capo_cognito_identity_provider.types.boolean_type.BooleanType"
@@ -6090,9 +6090,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_managed_login_branding_by_client(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         return_merged_resources: Optional[
             "capo_cognito_identity_provider.types.boolean_type.BooleanType"
@@ -6162,9 +6162,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_point_in_time_recovery(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         restore_id: "capo_cognito_identity_provider.types.restore_id_type.RestoreIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.describe_point_in_time_recovery_response.DescribePointInTimeRecoveryResponse":
         """<p>Returns details about a point-in-time recovery of a user pool, including its status and the point in time that it restores the user pool to. After Amazon Cognito generates the recovery preview, the response also includes the number of entities that the recovery creates, updates, and deletes. Review the preview before you apply the recovery with a request or discard it with a request.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -6217,9 +6217,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_resource_server(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         identifier: "capo_cognito_identity_provider.types.resource_server_identifier_type.ResourceServerIdentifierType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.describe_resource_server_response.DescribeResourceServerResponse":
         """<p>Describes a resource server. For more information about resource servers, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html">Access control with resource servers</a>.</p>
@@ -6271,8 +6271,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_risk_configuration(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_id: Optional[
             "capo_cognito_identity_provider.types.client_id_type.ClientIdType"
@@ -6352,9 +6352,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_terms(
         self,
+        *,
         terms_id: "capo_cognito_identity_provider.types.terms_id_type.TermsIdType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.describe_terms_response.DescribeTermsResponse":
         """<p>Returns details for the requested terms documents ID. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -6406,10 +6406,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_terms_by_client(
         self,
+        *,
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         terms_name: "capo_cognito_identity_provider.types.terms_name_type.TermsNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.describe_terms_by_client_response.DescribeTermsByClientResponse":
         """<p>Returns details for the terms documents that are associated with an app client, identified by the app client ID, user pool ID, and terms name. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p> <p>To call <code>DescribeTermsByClient</code>, you must have the <code>cognito-idp:DescribeTermsByClient</code> Identity and Access Management (IAM) permission. An IAM policy that denies <code>cognito-idp:DescribeTerms</code> also denies requests to <code>DescribeTermsByClient</code>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -6473,9 +6473,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_user_import_job(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         job_id: "capo_cognito_identity_provider.types.user_import_job_id_type.UserImportJobIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.describe_user_import_job_response.DescribeUserImportJobResponse":
         """<p>Describes a user import job. For more information about user CSV import, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html">Importing users from a CSV file</a>.</p>
@@ -6527,8 +6527,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_user_pool(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.describe_user_pool_response.DescribeUserPoolResponse":
         """<p>Given a user pool ID, returns configuration information. This operation is useful when you want to inspect an existing user pool and programmatically replicate the configuration to another user pool.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -6579,9 +6579,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_user_pool_client(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.describe_user_pool_client_response.DescribeUserPoolClientResponse":
         """<p>Given an app client ID, returns configuration information. This operation is useful when you want to inspect an existing app client and programmatically replicate the configuration to another app client. For more information about app clients, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html">App clients</a>.</p> <p>The response includes <code>ClientSecret</code> only when Amazon Cognito generated the app client's original secret and you haven't deleted it. The response doesn't include custom secrets that you provided, or secrets that you added with <code>AddUserPoolClientSecret</code>. After you delete the original secret with <code>DeleteUserPoolClientSecret</code>, the response doesn't include <code>ClientSecret</code>. To get the IDs and creation dates of all of an app client's secrets without their values, use <code>ListUserPoolClientSecrets</code>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -6656,8 +6656,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def describe_user_pool_domain(
         self,
-        domain: "capo_cognito_identity_provider.types.domain_type.DomainType",
         *,
+        domain: "capo_cognito_identity_provider.types.domain_type.DomainType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.describe_user_pool_domain_response.DescribeUserPoolDomainResponse":
         """<p>Given a user pool domain name, returns information about the domain configuration.</p> <note> <p>This operation doesn't return results when you query a prefix domain in a secondary Region. Prefix domains are Region-specific and can only be described in the Region where they were created. To describe a prefix domain for a replica user pool, make the request to the primary Region's endpoint.</p> </note> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -6706,10 +6706,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def disassociate_managed_login_branding(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         managed_login_branding_id: "capo_cognito_identity_provider.types.managed_login_branding_id_type.ManagedLoginBrandingIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.disassociate_managed_login_branding_response.DisassociateManagedLoginBrandingResponse":
         """<p>Removes the assignment of a managed login branding style from an app client. The app client then displays the default Amazon Cognito style in managed login.</p> <p>The branding style remains in your user pool, even when the requested app client was its last one. You can assign it to app clients again, or delete it with .</p> <p>When the requested app client doesn't display the requested style, this operation changes nothing and succeeds. When the requested style doesn't exist, this operation returns a <code>ResourceNotFoundException</code> error.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -6776,10 +6776,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def disassociate_terms(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         terms_id: "capo_cognito_identity_provider.types.terms_id_type.TermsIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.disassociate_terms_response.DisassociateTermsResponse":
         """<p>Removes the assignment of a set of terms documents from an app client. The sign-up page of managed login for the app client stops displaying links to those documents.</p> <p>The terms documents remain in your user pool, even when the requested app client was their last one. You can assign them to app clients again, or delete them with .</p> <p>When the requested app client isn't assigned the requested terms documents, this operation changes nothing and succeeds. When the requested terms documents don't exist, this operation returns a <code>ResourceNotFoundException</code> error.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -6844,8 +6844,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def forget_device(
         self,
-        device_key: "capo_cognito_identity_provider.types.device_key_type.DeviceKeyType",
         *,
+        device_key: "capo_cognito_identity_provider.types.device_key_type.DeviceKeyType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         access_token: Optional[
             "capo_cognito_identity_provider.types.token_model_type.TokenModelType"
@@ -6914,9 +6914,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def forgot_password(
         self,
+        *,
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         secret_hash: Optional[
             "capo_cognito_identity_provider.types.secret_hash_type.SecretHashType"
@@ -7012,9 +7012,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_client_token(
         self,
+        *,
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         secret: "capo_cognito_identity_provider.types.client_secret_type.ClientSecretType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         scopes: Optional[
             "capo_cognito_identity_provider.types.scope_list_type.ScopeListType"
@@ -7108,8 +7108,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_csv_header(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.get_csv_header_response.GetCSVHeaderResponse":
         """<p>Given a user pool ID, generates a comma-separated value (CSV) list populated with available user attributes in the user pool. This list is the header for the CSV file that determines the users in a user import job. Save the content of <code>CSVHeader</code> in the response as a <code>.csv</code> file and populate it with the usernames and attributes of users that you want to import. For more information about CSV user import, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html">Importing users from a CSV file</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -7159,10 +7159,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_derived_token(
         self,
+        *,
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         subject_token: "capo_cognito_identity_provider.types.get_derived_token_token_model_type.GetDerivedTokenTokenModelType",
         subject_token_type: "capo_cognito_identity_provider.types.token_type_identifier_type.TokenTypeIdentifierType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_secret: Optional[
             "capo_cognito_identity_provider.types.client_secret_type.ClientSecretType"
@@ -7304,8 +7304,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_device(
         self,
-        device_key: "capo_cognito_identity_provider.types.device_key_type.DeviceKeyType",
         *,
+        device_key: "capo_cognito_identity_provider.types.device_key_type.DeviceKeyType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         access_token: Optional[
             "capo_cognito_identity_provider.types.token_model_type.TokenModelType"
@@ -7387,9 +7387,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_group(
         self,
+        *,
         group_name: "capo_cognito_identity_provider.types.group_name_type.GroupNameType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.get_group_response.GetGroupResponse":
         """<p>Given a user pool ID and a group name, returns information about the user group.</p> <p> For more information about user pool groups, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-user-groups.html">Adding groups to a user pool</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -7441,9 +7441,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_identity_provider_by_identifier(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         idp_identifier: "capo_cognito_identity_provider.types.idp_identifier_type.IdpIdentifierType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.get_identity_provider_by_identifier_response.GetIdentityProviderByIdentifierResponse":
         """<p>Given the identifier of an identity provider (IdP), for example <code>examplecorp</code>, returns information about the user pool configuration for that IdP. For more information about IdPs, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-identity-federation.html">Third-party IdP sign-in</a>.</p>
@@ -7494,8 +7494,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_log_delivery_configuration(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.get_log_delivery_configuration_response.GetLogDeliveryConfigurationResponse":
         """<p>Given a user pool ID, returns the logging configuration. User pools can export message-delivery error and threat-protection activity logs to external Amazon Web Services services. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/exporting-quotas-and-usage.html">Exporting user pool logs</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -7544,8 +7544,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_provisioned_limit(
         self,
-        limit_definition: "capo_cognito_identity_provider.types.limit_definition_type.LimitDefinitionType",
         *,
+        limit_definition: "capo_cognito_identity_provider.types.limit_definition_type.LimitDefinitionType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.get_provisioned_limit_response.GetProvisionedLimitResponse":
         """<p>Returns the current provisioned limit for a specific API category.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -7600,8 +7600,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_signing_certificate(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.get_signing_certificate_response.GetSigningCertificateResponse":
         """<p>Given a user pool ID, returns the signing certificate for SAML 2.0 federation.</p> <p>Issued certificates are valid for 10 years from the date of issue. Amazon Cognito issues and assigns a new signing certificate annually. This renewal process returns a new value in the response to <code>GetSigningCertificate</code>, but doesn't invalidate the original certificate.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-SAML-signing-encryption.html#cognito-user-pools-SAML-signing">Signing SAML requests</a>.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -7649,9 +7649,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_tokens_from_refresh_token(
         self,
+        *,
         refresh_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_secret: Optional[
             "capo_cognito_identity_provider.types.client_secret_type.ClientSecretType"
@@ -7750,8 +7750,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_ui_customization(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_id: Optional[
             "capo_cognito_identity_provider.types.client_id_type.ClientIdType"
@@ -7830,8 +7830,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_user(
         self,
-        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         *,
+        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.get_user_response.GetUserResponse":
         """<p>Gets user attributes and and MFA settings for the currently signed-in user.</p> <p>Authorize this action with a signed-in user's access token. It must include the scope <code>aws.cognito.signin.user.admin</code>.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a>.</p> </note>
@@ -7910,9 +7910,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_user_attribute_verification_code(
         self,
+        *,
         access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         attribute_name: "capo_cognito_identity_provider.types.attribute_name_type.AttributeNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_metadata: Optional[
             "capo_cognito_identity_provider.types.client_metadata_type.ClientMetadataType"
@@ -7994,8 +7994,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_user_auth_factors(
         self,
-        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         *,
+        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.get_user_auth_factors_response.GetUserAuthFactorsResponse":
         """<p>Lists the authentication options for the currently signed-in user. Returns the following:</p> <ol> <li> <p>The user's multi-factor authentication (MFA) preferences.</p> </li> <li> <p>The user's options for choice-based authentication with the <code>USER_AUTH</code> flow.</p> </li> </ol> <p>Authorize this action with a signed-in user's access token. It must include the scope <code>aws.cognito.signin.user.admin</code>.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a>.</p> </note>
@@ -8072,9 +8072,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_user_pool_client_session_configuration(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.get_user_pool_client_session_configuration_response.GetUserPoolClientSessionConfigurationResponse":
         """<p>Retrieves the session configuration for a user pool app client. If you have never called <code>SetUserPoolClientSessionConfiguration</code> for the app client, this operation returns the default SSO session maximum validity of <code>60</code> minutes.</p>
@@ -8155,8 +8155,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_user_pool_mfa_config(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.get_user_pool_mfa_config_response.GetUserPoolMfaConfigResponse":
         """<p>Given a user pool ID, returns configuration for sign-in with WebAuthn authenticators and for multi-factor authentication (MFA). This operation describes the following:</p> <ul> <li> <p>The WebAuthn relying party (RP) ID and user-verification settings.</p> </li> <li> <p>The required, optional, or disabled state of MFA for all user pool users.</p> </li> <li> <p>The message templates for email and SMS MFA.</p> </li> <li> <p>The enabled or disabled state of time-based one-time password (TOTP) MFA.</p> </li> </ul> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -8205,8 +8205,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def get_user_pool_session_configuration(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.get_user_pool_session_configuration_response.GetUserPoolSessionConfigurationResponse":
         """<p>Retrieves the session tracking configuration for a user pool, including whether session tracking is enabled and the pool-wide maximum number of active token sessions for each user. If you have never called <code>SetUserPoolSessionConfiguration</code> for the user pool, this operation returns the default values: <code>UserSessionTracking</code> as <code>DISABLED</code> and a <code>MaxPerUser</code> value of <code>20</code>.</p>
@@ -8262,8 +8262,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def global_sign_out(
         self,
-        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         *,
+        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.global_sign_out_response.GlobalSignOutResponse":
         """<p>Invalidates the identity, access, and refresh tokens that Amazon Cognito issued to a user. Call this operation when your user signs out of your app. This results in the following behavior. </p> <ul> <li> <p>Amazon Cognito no longer accepts <i>token-authorized</i> user operations that you authorize with a signed-out user's access tokens. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a>.</p> <p>Amazon Cognito returns an <code>Access Token has been revoked</code> error when your app attempts to authorize a user pools API request with a revoked access token that contains the scope <code>aws.cognito.signin.user.admin</code>.</p> </li> <li> <p>Amazon Cognito no longer accepts a signed-out user's ID token in a <a href="https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_GetId.html">GetId </a> request to an identity pool with <code>ServerSideTokenCheck</code> enabled for its user pool IdP configuration in <a href="https://docs.aws.amazon.com/cognitoidentity/latest/APIReference/API_CognitoIdentityProvider.html">CognitoIdentityProvider</a>.</p> </li> <li> <p>Amazon Cognito no longer accepts a signed-out user's refresh tokens in refresh requests.</p> </li> </ul> <p>Other requests might be valid until your user's token expires. This operation doesn't clear the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html">managed login</a> session cookie. To clear the session for a user who signed in with managed login or the classic hosted UI, direct their browser session to the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/logout-endpoint.html">logout endpoint</a>.</p> <p>Authorize this action with a signed-in user's access token. It must include the scope <code>aws.cognito.signin.user.admin</code>.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a>.</p> </note>
@@ -8326,9 +8326,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def initiate_auth(
         self,
+        *,
         auth_flow: "capo_cognito_identity_provider.types.auth_flow_type.AuthFlowType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         auth_parameters: Optional[
             "capo_cognito_identity_provider.types.auth_parameters_type.AuthParametersType"
@@ -8450,9 +8450,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def initiate_point_in_time_recovery(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         restore_timestamp: "capo_cognito_identity_provider.types.date_type.DateType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.initiate_point_in_time_recovery_response.InitiatePointInTimeRecoveryResponse":
         """<p>Initiates a point-in-time recovery of a user pool to a time in the past that you specify. This operation is the first step of a recovery and doesn't change your user pool data. Amazon Cognito pauses write operations in the user pool and generates a recovery preview, which might not be available immediately. The preview shows the number of entities that the recovery creates, updates, and deletes. To check the status of the recovery and review the preview, make a request. When the status is <code>PREVIEW_GENERATED</code>, apply the recovery with a request or discard it with a request. The time that it takes to generate the recovery preview doesn't depend on the size of your user pool.</p> <important> <p>Point-in-time recovery is a disaster recovery feature. Use it to recover from accidental or unauthorized changes that affect your user data, for example the deletion or corruption of many users. Don't use point-in-time recovery to remove users that were created recently or to revert changes to individual users. To delete or update individual users, use operations like and .</p> </important> <p>While a recovery is in progress, Amazon Cognito blocks operations that write to the user pool, for example user sign-up, user creation, and attribute updates. Sign-in and read operations continue to work, with the following exceptions:</p> <ul> <li> <p>Users who must set a new password, set up MFA, or respond to a TOTP MFA challenge can't complete sign-in. Sign-in with the <code>NEW_PASSWORD_REQUIRED</code>, <code>MFA_SETUP</code>, and <code>SOFTWARE_TOKEN_MFA</code> challenges fails until the recovery ends.</p> </li> <li> <p>Federated users can sign in only if they have previously signed in to the user pool and their attributes from the external identity provider haven't changed.</p> </li> <li> <p>You can't create or start user import jobs. Start your import jobs after the recovery ends.</p> </li> </ul> <p>If you don't start or cancel the recovery within 24 hours after you initiate it, the recovery preview expires. Amazon Cognito then resumes write operations and doesn't change your user pool data. The 24-hour period includes the time that Amazon Cognito takes to generate the recovery preview.</p> <p>A point-in-time recovery restores user data, including user profiles and attributes, group memberships, passwords, MFA settings, and passkeys. It doesn't restore user pool configuration, for example app clients, the attribute schema, encryption settings, or multi-Region replication settings. Users who changed their password after the recovery point keep their current password.</p> <p>The following requirements and limits apply to point-in-time recovery:</p> <ul> <li> <p>Your user pool must be on the Essentials or Plus <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html">feature plan</a>. With the Essentials feature plan, you can recover your user pool to a point in time up to 1 day in the past. With the Plus feature plan, you can recover up to 14 days in the past. Your user pool must have been on the required feature plan at the recovery point. For example, to recover to a point in time 14 days ago, your user pool must have been on the Plus feature plan for the past 14 days.</p> </li> <li> <p>The recovery point must be at least 15 minutes in the past and can't be earlier than the creation time of the user pool.</p> </li> <li> <p>A user pool can have only one active recovery at a time.</p> </li> <li> <p>An Amazon Web Services account can have up to five active recoveries at a time across all of its user pools. An organization in Amazon Web Services Organizations can have up to ten active recoveries at a time across all of its accounts.</p> </li> <li> <p>You can complete one recovery of a user pool in a 24-hour period.</p> </li> <li> <p>You can create up to three recovery previews of a user pool, ten recovery previews in an Amazon Web Services account, and 15 recovery previews in an organization in Amazon Web Services Organizations in a 24-hour period. You can create up to ten recovery previews of a user pool in a 30-day period.</p> </li> <li> <p>You can't initiate a recovery while a user import job is in progress in your user pool. Wait for the import job to complete, or stop it with a request, and then initiate the recovery.</p> </li> <li> <p>In a user pool with multi-Region replication, you can initiate a recovery only in the primary Amazon Web Services Region, and only after replication is complete.</p> </li> <li> <p>If your user pool uses a customer managed key in KMS for encryption, the key must remain enabled and accessible to Amazon Cognito for the duration of the recovery.</p> </li> <li> <p>Some user pools don't support point-in-time recovery, for example some older user pools and user pools that contain user data with characters or formats that point-in-time recovery doesn't support. If your user pool doesn't support it, Amazon Cognito returns an error when you initiate a recovery. To get help with this limitation, contact Amazon Web Services Support.</p> </li> </ul> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -8507,8 +8507,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_cimd_policies(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
@@ -8579,8 +8579,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def iter_list_cimd_policies(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
@@ -8592,8 +8592,8 @@ class AsyncCognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = await self.list_cimd_policies(
-                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
+                user_pool_id=user_pool_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8607,9 +8607,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_client_metadata_ur_ls(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         cimd_policy_id: "capo_cognito_identity_provider.types.cimd_policy_id_type.CIMDPolicyIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
@@ -8672,9 +8672,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def iter_list_client_metadata_ur_ls(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         cimd_policy_id: "capo_cognito_identity_provider.types.cimd_policy_id_type.CIMDPolicyIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
@@ -8686,9 +8686,9 @@ class AsyncCognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = await self.list_client_metadata_ur_ls(
+                config_overrides=config_overrides,
                 user_pool_id=user_pool_id,
                 cimd_policy_id=cimd_policy_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8702,8 +8702,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_devices(
         self,
-        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         *,
+        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         limit: Optional[
             "capo_cognito_identity_provider.types.query_limit_type.QueryLimitType"
@@ -8793,8 +8793,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_groups(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         limit: Optional[
             "capo_cognito_identity_provider.types.query_limit_type.QueryLimitType"
@@ -8856,8 +8856,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def iter_list_groups(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         limit: Optional[
             "capo_cognito_identity_provider.types.query_limit_type.QueryLimitType"
@@ -8869,8 +8869,8 @@ class AsyncCognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = await self.list_groups(
-                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
+                user_pool_id=user_pool_id,
                 limit=limit,
                 next_token=_token,
             )
@@ -8884,8 +8884,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_identity_providers(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         max_results: Optional[
             "capo_cognito_identity_provider.types.list_providers_limit_type.ListProvidersLimitType"
@@ -8946,8 +8946,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def iter_list_identity_providers(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         max_results: Optional[
             "capo_cognito_identity_provider.types.list_providers_limit_type.ListProvidersLimitType"
@@ -8959,8 +8959,8 @@ class AsyncCognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = await self.list_identity_providers(
-                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
+                user_pool_id=user_pool_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -8974,9 +8974,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_managed_login_branding_associations(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         managed_login_branding_id: "capo_cognito_identity_provider.types.managed_login_branding_id_type.ManagedLoginBrandingIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         max_results: Optional[
             "capo_cognito_identity_provider.types.list_max_results_type.ListMaxResultsType"
@@ -9052,8 +9052,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_managed_login_brandings(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         max_results: Optional[
             "capo_cognito_identity_provider.types.list_max_results_type.ListMaxResultsType"
@@ -9115,8 +9115,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_point_in_time_recoveries(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
@@ -9179,8 +9179,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_resource_servers(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         max_results: Optional[
             "capo_cognito_identity_provider.types.list_resource_servers_limit_type.ListResourceServersLimitType"
@@ -9242,8 +9242,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def iter_list_resource_servers(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         max_results: Optional[
             "capo_cognito_identity_provider.types.list_resource_servers_limit_type.ListResourceServersLimitType"
@@ -9255,8 +9255,8 @@ class AsyncCognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = await self.list_resource_servers(
-                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
+                user_pool_id=user_pool_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -9270,8 +9270,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_cognito_identity_provider.types.arn_type.ArnType",
         *,
+        resource_arn: "capo_cognito_identity_provider.types.arn_type.ArnType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags that are assigned to an Amazon Cognito user pool. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/tagging.html">Tagging resources</a>.</p>
@@ -9321,8 +9321,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_terms(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         max_results: Optional[
             "capo_cognito_identity_provider.types.list_terms_request_max_results_integer.ListTermsRequestMaxResultsInteger"
@@ -9384,9 +9384,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_terms_associations(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         terms_id: "capo_cognito_identity_provider.types.terms_id_type.TermsIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         max_results: Optional[
             "capo_cognito_identity_provider.types.list_max_results_type.ListMaxResultsType"
@@ -9460,9 +9460,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_user_import_jobs(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         max_results: "capo_cognito_identity_provider.types.pool_query_limit_type.PoolQueryLimitType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         pagination_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
@@ -9520,8 +9520,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_user_pool_clients(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         max_results: Optional[
             "capo_cognito_identity_provider.types.query_limit.QueryLimit"
@@ -9599,8 +9599,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def iter_list_user_pool_clients(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         max_results: Optional[
             "capo_cognito_identity_provider.types.query_limit.QueryLimit"
@@ -9615,8 +9615,8 @@ class AsyncCognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = await self.list_user_pool_clients(
-                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
+                user_pool_id=user_pool_id,
                 max_results=max_results,
                 next_token=_token,
                 client_type=client_type,
@@ -9631,9 +9631,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_user_pool_client_secrets(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key.PaginationKey"
@@ -9713,8 +9713,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_user_pool_replicas(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
@@ -9776,8 +9776,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_user_pools(
         self,
-        max_results: "capo_cognito_identity_provider.types.pool_query_limit_type.PoolQueryLimitType",
         *,
+        max_results: "capo_cognito_identity_provider.types.pool_query_limit_type.PoolQueryLimitType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
@@ -9831,8 +9831,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def iter_list_user_pools(
         self,
-        max_results: "capo_cognito_identity_provider.types.pool_query_limit_type.PoolQueryLimitType",
         *,
+        max_results: "capo_cognito_identity_provider.types.pool_query_limit_type.PoolQueryLimitType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
@@ -9841,9 +9841,9 @@ class AsyncCognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = await self.list_user_pools(
-                max_results=max_results,
                 config_overrides=config_overrides,
                 next_token=_token,
+                max_results=max_results,
             )
             _page = _resolve_path(_response, ("user_pools",))
             for _item in _page or []:
@@ -9855,8 +9855,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_users(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         attributes_to_get: Optional[
             "capo_cognito_identity_provider.types.searched_attribute_names_list_type.SearchedAttributeNamesListType"
@@ -9946,8 +9946,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def iter_list_users(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         attributes_to_get: Optional[
             "capo_cognito_identity_provider.types.searched_attribute_names_list_type.SearchedAttributeNamesListType"
@@ -9965,8 +9965,8 @@ class AsyncCognitoIdentityProviderClient:
         _token = pagination_token
         while True:
             _response = await self.list_users(
-                user_pool_id=user_pool_id,
                 config_overrides=config_overrides,
+                user_pool_id=user_pool_id,
                 attributes_to_get=attributes_to_get,
                 limit=limit,
                 pagination_token=_token,
@@ -9982,8 +9982,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_user_sessions(
         self,
-        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         *,
+        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key.PaginationKey"
@@ -10072,9 +10072,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_users_in_group(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         group_name: "capo_cognito_identity_provider.types.group_name_type.GroupNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         limit: Optional[
             "capo_cognito_identity_provider.types.query_limit_type.QueryLimitType"
@@ -10148,9 +10148,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def iter_list_users_in_group(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         group_name: "capo_cognito_identity_provider.types.group_name_type.GroupNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         limit: Optional[
             "capo_cognito_identity_provider.types.query_limit_type.QueryLimitType"
@@ -10162,9 +10162,9 @@ class AsyncCognitoIdentityProviderClient:
         _token = next_token
         while True:
             _response = await self.list_users_in_group(
+                config_overrides=config_overrides,
                 user_pool_id=user_pool_id,
                 group_name=group_name,
-                config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
             )
@@ -10178,8 +10178,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def list_web_authn_credentials(
         self,
-        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         *,
+        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity_provider.types.pagination_key.PaginationKey"
@@ -10253,9 +10253,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def resend_confirmation_code(
         self,
+        *,
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         secret_hash: Optional[
             "capo_cognito_identity_provider.types.secret_hash_type.SecretHashType"
@@ -10351,9 +10351,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def respond_to_auth_challenge(
         self,
+        *,
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         challenge_name: "capo_cognito_identity_provider.types.challenge_name_type.ChallengeNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         session: Optional[
             "capo_cognito_identity_provider.types.session_type.SessionType"
@@ -10476,9 +10476,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def revoke_token(
         self,
+        *,
         token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_secret: Optional[
             "capo_cognito_identity_provider.types.client_secret_type.ClientSecretType"
@@ -10556,9 +10556,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def revoke_user_session(
         self,
+        *,
         access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         session_id: "capo_cognito_identity_provider.types.session_id_type.SessionIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         revoke_associated_sessions: Optional[
             "capo_cognito_identity_provider.types.revoke_associated_sessions_type.RevokeAssociatedSessionsType"
@@ -10636,9 +10636,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def set_log_delivery_configuration(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         log_configurations: "capo_cognito_identity_provider.types.log_configuration_list_type.LogConfigurationListType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.set_log_delivery_configuration_response.SetLogDeliveryConfigurationResponse":
         """<p>Sets up or modifies the logging configuration of a user pool. User pools can export user notification logs and, when threat protection is active, user-activity logs. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/exporting-quotas-and-usage.html">Exporting user pool logs</a>.</p>
@@ -10690,8 +10690,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def set_risk_configuration(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_id: Optional[
             "capo_cognito_identity_provider.types.client_id_type.ClientIdType"
@@ -10795,8 +10795,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def set_ui_customization(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_id: Optional[
             "capo_cognito_identity_provider.types.client_id_type.ClientIdType"
@@ -10885,8 +10885,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def set_user_mfa_preference(
         self,
-        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         *,
+        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         sms_mfa_settings: Optional[
             "capo_cognito_identity_provider.types.sms_mfa_settings_type.SMSMfaSettingsType"
@@ -10973,10 +10973,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def set_user_pool_client_session_configuration(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         sso_session: "capo_cognito_identity_provider.types.client_sso_session_config_type.ClientSSOSessionConfigType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.set_user_pool_client_session_configuration_response.SetUserPoolClientSessionConfigurationResponse":
         """<p>Sets the session configuration for a user pool app client. The configurable client-level setting is the maximum validity period for silent reuse of an SSO session. This operation performs a full replacement of the client-level session configuration; every request parameter is required, and session tracking must be enabled for the user pool. The user pool must be in the Essentials or Plus tier. Otherwise, this operation returns a <code>FeatureUnavailableInTierException</code>.</p>
@@ -11061,8 +11061,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def set_user_pool_mfa_config(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         sms_mfa_configuration: Optional[
             "capo_cognito_identity_provider.types.sms_mfa_config_type.SmsMfaConfigType"
@@ -11148,10 +11148,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def set_user_pool_session_configuration(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         user_session_tracking: "capo_cognito_identity_provider.types.user_session_tracking_type.UserSessionTrackingType",
         token_session: "capo_cognito_identity_provider.types.user_pool_token_session_config_type.UserPoolTokenSessionConfigType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.set_user_pool_session_configuration_response.SetUserPoolSessionConfigurationResponse":
         """<p>Enables or disables session tracking for a user pool, and sets the pool-wide maximum number of active token sessions that each user can have. This operation performs a full replacement of the pool-level session configuration; every request parameter is required. The user pool must be in the Essentials or Plus tier. Otherwise, this operation returns a <code>FeatureUnavailableInTierException</code>.</p>
@@ -11213,9 +11213,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def set_user_settings(
         self,
+        *,
         access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         mfa_options: "capo_cognito_identity_provider.types.mfa_option_list_type.MFAOptionListType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.set_user_settings_response.SetUserSettingsResponse":
         """<p> <i>This action is no longer supported.</i> You can use it to configure only SMS MFA. You can't use it to configure time-based one-time password (TOTP) software token or email MFA.</p> <p>Authorize this action with a signed-in user's access token. It must include the scope <code>aws.cognito.signin.user.admin</code>.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a>.</p> </note>
@@ -11280,9 +11280,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def sign_up(
         self,
+        *,
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         secret_hash: Optional[
             "capo_cognito_identity_provider.types.secret_hash_type.SecretHashType"
@@ -11412,9 +11412,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def start_point_in_time_recovery(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         restore_id: "capo_cognito_identity_provider.types.restore_id_type.RestoreIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.start_point_in_time_recovery_response.StartPointInTimeRecoveryResponse":
         """<p>Applies a point-in-time recovery to a user pool. Before you start a recovery, review the recovery preview in the response to a request. You can start a recovery when its status is <code>PREVIEW_GENERATED</code>.</p> <p>When you start a recovery, Amazon Cognito sets its status to <code>RESTORING</code> and restores user data in the user pool to its state at the recovery point. Write operations in the user pool remain paused until the recovery is complete. Sign-in and read operations continue to work. When the status of the recovery changes to <code>RESTORE_COMPLETED</code>, Amazon Cognito resumes write operations.</p> <p>You can't cancel a recovery after you start it.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -11468,9 +11468,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def start_user_import_job(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         job_id: "capo_cognito_identity_provider.types.user_import_job_id_type.UserImportJobIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.start_user_import_job_response.StartUserImportJobResponse":
         """<p>Instructs your user pool to start importing users from a CSV file that contains their usernames and attributes. For more information about importing users from a CSV file, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html">Importing users from a CSV file</a>.</p>
@@ -11523,8 +11523,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def start_web_authn_registration(
         self,
-        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         *,
+        access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.start_web_authn_registration_response.StartWebAuthnRegistrationResponse":
         """<p>Requests credential creation options from your user pool for the currently signed-in user. Returns information about the user pool, the user profile, and authentication requirements. Users must provide this information in their request to enroll your application with their passkey provider.</p> <p>Authorize this action with a signed-in user's access token. It must include the scope <code>aws.cognito.signin.user.admin</code>.</p>
@@ -11588,9 +11588,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def stop_user_import_job(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         job_id: "capo_cognito_identity_provider.types.user_import_job_id_type.UserImportJobIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.stop_user_import_job_response.StopUserImportJobResponse":
         """<p>Instructs your user pool to stop a running job that's importing users from a CSV file that contains their usernames and attributes. For more information about importing users from a CSV file, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html">Importing users from a CSV file</a>.</p>
@@ -11643,9 +11643,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_cognito_identity_provider.types.arn_type.ArnType",
         tags: "capo_cognito_identity_provider.types.user_pool_tags_type.UserPoolTagsType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> (
         "capo_cognito_identity_provider.types.tag_resource_response.TagResourceResponse"
@@ -11699,9 +11699,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_cognito_identity_provider.types.arn_type.ArnType",
         tag_keys: "capo_cognito_identity_provider.types.user_pool_tags_list_type.UserPoolTagsListType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.untag_resource_response.UntagResourceResponse":
         """<p>Given tag IDs that you previously assigned to a user pool, removes them.</p>
@@ -11753,12 +11753,12 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_auth_event_feedback(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         username: "capo_cognito_identity_provider.types.username_type.UsernameType",
         event_id: "capo_cognito_identity_provider.types.event_id_type.EventIdType",
         feedback_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         feedback_value: "capo_cognito_identity_provider.types.feedback_value_type.FeedbackValueType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.update_auth_event_feedback_response.UpdateAuthEventFeedbackResponse":
         """<p>Provides the feedback for an authentication event generated by threat protection features. The user's response indicates that you think that the event either was from a valid user or was an unwanted authentication attempt. This feedback improves the risk evaluation decision for the user pool as part of Amazon Cognito threat protection. To activate this setting, your user pool must be on the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-plus.html"> Plus tier</a>.</p> <p>This operation requires a <code>FeedbackToken</code> that Amazon Cognito generates and adds to notification emails when users have potentially suspicious authentication events. Users invoke this operation when they select the link that corresponds to <code>{one-click-link-valid}</code> or <code>{one-click-link-invalid}</code> in your notification template. Because <code>FeedbackToken</code> is a required parameter, you can't make requests to <code>UpdateAuthEventFeedback</code> without the contents of the notification email message.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a>.</p> </note>
@@ -11828,11 +11828,11 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_cimd_policy(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         cimd_policy_id: "capo_cognito_identity_provider.types.cimd_policy_id_type.CIMDPolicyIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
         url_patterns: "capo_cognito_identity_provider.types.url_pattern_list_type.URLPatternListType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         policy_name: Optional[
             "capo_cognito_identity_provider.types.cimd_policy_name_type.CIMDPolicyNameType"
@@ -11926,11 +11926,11 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_client_metadata_url_state(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         cimd_policy_id: "capo_cognito_identity_provider.types.cimd_policy_id_type.CIMDPolicyIdType",
         url: "capo_cognito_identity_provider.types.metadata_url_type.MetadataURLType",
         action: "capo_cognito_identity_provider.types.cimd_cache_action_type.CIMDCacheActionType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.update_client_metadata_url_state_response.UpdateClientMetadataURLStateResponse":
         """<p>Changes the cache state of a client metadata document URL for a Client ID Metadata Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata document again, or invalidate it to remove the cached document.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -11988,9 +11988,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_device_status(
         self,
+        *,
         access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         device_key: "capo_cognito_identity_provider.types.device_key_type.DeviceKeyType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         device_remembered_status: Optional[
             "capo_cognito_identity_provider.types.device_remembered_status_type.DeviceRememberedStatusType"
@@ -12063,9 +12063,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_group(
         self,
+        *,
         group_name: "capo_cognito_identity_provider.types.group_name_type.GroupNameType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         description: Optional[
             "capo_cognito_identity_provider.types.description_type.DescriptionType"
@@ -12137,9 +12137,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_identity_provider(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         provider_name: "capo_cognito_identity_provider.types.provider_name_type.ProviderNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         provider_details: Optional[
             "capo_cognito_identity_provider.types.provider_details_type.ProviderDetailsType"
@@ -12300,9 +12300,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_provisioned_limit(
         self,
+        *,
         limit_definition: "capo_cognito_identity_provider.types.limit_definition_type.LimitDefinitionType",
         requested_limit_value: "capo_cognito_identity_provider.types.integer_type.IntegerType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.update_provisioned_limit_response.UpdateProvisionedLimitResponse":
         """<p>Sets the provisioned limit for a specific API category. The value must be between the default limit and your account-level maximum limit in Service Quotas.</p> <p>If you use managed login user pools, submit an Amazon Web Services Support case and receive Amazon Cognito approval before you adjust the <code>UserAuthentication</code> or <code>UserFederation</code> categories. Without approval, adjustments succeed but don't apply to managed login.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -12360,10 +12360,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_resource_server(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         identifier: "capo_cognito_identity_provider.types.resource_server_identifier_type.ResourceServerIdentifierType",
         name: "capo_cognito_identity_provider.types.resource_server_name_type.ResourceServerNameType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         scopes: Optional[
             "capo_cognito_identity_provider.types.resource_server_scope_list_type.ResourceServerScopeListType"
@@ -12423,9 +12423,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_terms(
         self,
+        *,
         terms_id: "capo_cognito_identity_provider.types.terms_id_type.TermsIdType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         terms_name: Optional[
             "capo_cognito_identity_provider.types.terms_name_type.TermsNameType"
@@ -12505,9 +12505,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_user_attributes(
         self,
+        *,
         user_attributes: "capo_cognito_identity_provider.types.attribute_list_type.AttributeListType",
         access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_metadata: Optional[
             "capo_cognito_identity_provider.types.client_metadata_type.ClientMetadataType"
@@ -12589,8 +12589,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_user_pool(
         self,
-        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         *,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         policies: Optional[
             "capo_cognito_identity_provider.types.user_pool_policy_type.UserPoolPolicyType"
@@ -12792,9 +12792,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_user_pool_client(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         client_name: Optional[
             "capo_cognito_identity_provider.types.client_name_type.ClientNameType"
@@ -13011,9 +13011,9 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_user_pool_domain(
         self,
+        *,
         domain: "capo_cognito_identity_provider.types.domain_type.DomainType",
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         managed_login_version: Optional[
             "capo_cognito_identity_provider.types.wrapped_integer_type.WrappedIntegerType"
@@ -13085,10 +13085,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def update_user_pool_replica(
         self,
+        *,
         user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
         region_name: "capo_cognito_identity_provider.types.region_name_type.RegionNameType",
         status: "capo_cognito_identity_provider.types.update_replica_status_type.UpdateReplicaStatusType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.update_user_pool_replica_response.UpdateUserPoolReplicaResponse":
         """<p>Updates replica-specific settings for a user pool replica. You can modify the status to activate or deactivate the replica. This request can be made in both primary and secondary regions of the user pool.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
@@ -13148,8 +13148,8 @@ class AsyncCognitoIdentityProviderClient:
 
     async def verify_software_token(
         self,
-        user_code: "capo_cognito_identity_provider.types.software_token_mfa_user_code_type.SoftwareTokenMFAUserCodeType",
         *,
+        user_code: "capo_cognito_identity_provider.types.software_token_mfa_user_code_type.SoftwareTokenMFAUserCodeType",
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
         access_token: Optional[
             "capo_cognito_identity_provider.types.token_model_type.TokenModelType"
@@ -13248,10 +13248,10 @@ class AsyncCognitoIdentityProviderClient:
 
     async def verify_user_attribute(
         self,
+        *,
         access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
         attribute_name: "capo_cognito_identity_provider.types.attribute_name_type.AttributeNameType",
         code: "capo_cognito_identity_provider.types.confirmation_code_type.ConfirmationCodeType",
-        *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.verify_user_attribute_response.VerifyUserAttributeResponse":
         """<p>Submits a verification code for a signed-in user who has added or changed a value of an auto-verified attribute. When successful, the user's attribute becomes verified and the attribute <code>email_verified</code> or <code>phone_number_verified</code> becomes <code>true</code>.</p> <p> If your user pool requires verification before Amazon Cognito updates the attribute value, this operation updates the affected attribute to its pending value.</p> <p>Authorize this action with a signed-in user's access token. It must include the scope <code>aws.cognito.signin.user.admin</code>.</p> <note> <p>Amazon Cognito doesn't evaluate Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in policies. For more information about authorization models in Amazon Cognito, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a>.</p> </note>

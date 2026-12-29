@@ -55,10 +55,10 @@ class AgentCollaboratorResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
+        *,
         agent_descriptor: "capo_bedrock_agent.types.agent_descriptor.AgentDescriptor",
         collaborator_name: "capo_bedrock_agent.types.name.Name",
         collaboration_instruction: "capo_bedrock_agent.types.collaboration_instruction.CollaborationInstruction",
-        *,
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         relay_conversation_history: Optional[
             "capo_bedrock_agent.types.relay_conversation_history.RelayConversationHistory"
@@ -154,8 +154,8 @@ class AgentCollaboratorResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        collaborator_id: "capo_bedrock_agent.types.id.Id",
         *,
+        collaborator_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.disassociate_agent_collaborator_response.DisassociateAgentCollaboratorResponse":
         """<p>Disassociates an agent collaborator.</p>
@@ -210,8 +210,8 @@ class AgentCollaboratorResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.version.Version",
-        collaborator_id: "capo_bedrock_agent.types.id.Id",
         *,
+        collaborator_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[BedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_agent_collaborator_response.GetAgentCollaboratorResponse":
         """<p>Retrieves information about an agent's collaborator.</p>
@@ -345,11 +345,11 @@ class AgentCollaboratorResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
+        *,
         collaborator_id: "capo_bedrock_agent.types.id.Id",
         agent_descriptor: "capo_bedrock_agent.types.agent_descriptor.AgentDescriptor",
         collaborator_name: "capo_bedrock_agent.types.name.Name",
         collaboration_instruction: "capo_bedrock_agent.types.collaboration_instruction.CollaborationInstruction",
-        *,
         config_overrides: Optional[BedrockAgentClientConfig] = None,
         relay_conversation_history: Optional[
             "capo_bedrock_agent.types.relay_conversation_history.RelayConversationHistory"
@@ -445,10 +445,10 @@ class AsyncAgentCollaboratorResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
+        *,
         agent_descriptor: "capo_bedrock_agent.types.agent_descriptor.AgentDescriptor",
         collaborator_name: "capo_bedrock_agent.types.name.Name",
         collaboration_instruction: "capo_bedrock_agent.types.collaboration_instruction.CollaborationInstruction",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         relay_conversation_history: Optional[
             "capo_bedrock_agent.types.relay_conversation_history.RelayConversationHistory"
@@ -545,8 +545,8 @@ class AsyncAgentCollaboratorResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        collaborator_id: "capo_bedrock_agent.types.id.Id",
         *,
+        collaborator_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.disassociate_agent_collaborator_response.DisassociateAgentCollaboratorResponse":
         """<p>Disassociates an agent collaborator.</p>
@@ -602,8 +602,8 @@ class AsyncAgentCollaboratorResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.version.Version",
-        collaborator_id: "capo_bedrock_agent.types.id.Id",
         *,
+        collaborator_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_agent_collaborator_response.GetAgentCollaboratorResponse":
         """<p>Retrieves information about an agent's collaborator.</p>
@@ -739,11 +739,11 @@ class AsyncAgentCollaboratorResource:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
+        *,
         collaborator_id: "capo_bedrock_agent.types.id.Id",
         agent_descriptor: "capo_bedrock_agent.types.agent_descriptor.AgentDescriptor",
         collaborator_name: "capo_bedrock_agent.types.name.Name",
         collaboration_instruction: "capo_bedrock_agent.types.collaboration_instruction.CollaborationInstruction",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         relay_conversation_history: Optional[
             "capo_bedrock_agent.types.relay_conversation_history.RelayConversationHistory"

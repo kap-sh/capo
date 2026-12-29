@@ -32,8 +32,8 @@ class EnvironmentOutputResource:
 
     def list(
         self,
-        environment_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        environment_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -108,8 +108,8 @@ class AsyncEnvironmentOutputResource:
 
     async def list(
         self,
-        environment_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        environment_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"

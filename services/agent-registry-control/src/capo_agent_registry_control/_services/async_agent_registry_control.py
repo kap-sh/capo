@@ -272,8 +272,8 @@ class AsyncAgentRegistryControlClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_agent_registry_control.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_agent_registry_control.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags associated with the specified Amazon Web Services Agent Registry resource. Returns the current tag key-value pairs on the resource.</p>
@@ -322,9 +322,9 @@ class AsyncAgentRegistryControlClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_agent_registry_control.types.resource_arn.ResourceArn",
         tags: "capo_agent_registry_control.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or overwrites one or more tags for the specified Amazon Web Services Agent Registry resource. Tags are key-value pairs that you can use to categorize and manage Amazon Web Services resources. If a tag with the same key already exists on the resource, the service replaces its value with the value you specify.</p>
@@ -376,9 +376,9 @@ class AsyncAgentRegistryControlClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_agent_registry_control.types.resource_arn.ResourceArn",
         tag_keys: "capo_agent_registry_control.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified Amazon Web Services Agent Registry resource. The operation removes only the tags whose keys you supply; other tags on the resource remain unchanged.</p>
@@ -429,10 +429,10 @@ class AsyncAgentRegistryControlClient:
 
     async def update_publisher_association_approval_status(
         self,
+        *,
         record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
         approval_status: "capo_agent_registry_control.types.association_approval_status.AssociationApprovalStatus",
         approval_status_reason: "capo_agent_registry_control.types.status_reason.StatusReason",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.update_publisher_association_approval_status_response.UpdatePublisherAssociationApprovalStatusResponse":
         """<p>Records a curator's decision, <code>APPROVED</code> or <code>REJECTED</code>, on the publisher association of a registry record. Repeating the decision that the association already has changes nothing. The same <code>approvalStatus</code> with a different <code>approvalStatusReason</code> updates the reason. If you have no access to a publisher association for the registry record, the request fails with <code>AccessDeniedException</code>. The request fails with <code>ConflictException</code> if the association isn't in a status that accepts the decision, such as <code>SUSPENDED</code>, or if it changed while the request was being applied. Get the association again before you decide whether to resubmit.</p>
@@ -497,8 +497,8 @@ class AsyncAgentRegistryControlClient:
 
     async def disassociate_publisher(
         self,
-        record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
         *,
+        record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> None:
         """<p>Removes the publisher association from a registry record and releases the record's public identifier. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with <code>AccessDeniedException</code>.</p>
@@ -647,9 +647,9 @@ class AsyncAgentRegistryControlClient:
 
     async def associate_publisher(
         self,
+        *,
         record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
         publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         subdomain: Optional[
             "capo_agent_registry_control.types.subdomain.Subdomain"
@@ -731,8 +731,8 @@ class AsyncAgentRegistryControlClient:
 
     async def create_publisher(
         self,
-        value: "capo_agent_registry_control.types.identifier.Identifier",
         *,
+        value: "capo_agent_registry_control.types.identifier.Identifier",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         tags: Optional["capo_agent_registry_control.types.tag_map.TagMap"] = None,
         client_token: Optional[
@@ -803,8 +803,8 @@ class AsyncAgentRegistryControlClient:
 
     async def get_publisher(
         self,
-        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         *,
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.publisher.Publisher":
         """<p>Gets a publisher, including its domain verification status and the Domain Name System (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>
@@ -861,8 +861,8 @@ class AsyncAgentRegistryControlClient:
 
     async def delete_publisher(
         self,
-        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         *,
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> None:
         """<p>Deletes a publisher. You can't delete a publisher that has registry record associations. Call <code>DisassociatePublisher</code> for each associated registry record first. The request fails with <code>ConflictException</code> while the publisher has associations or while another delete of the publisher is in progress. Association removals can take a few seconds to take effect, so a delete that follows a disassociation can briefly fail with <code>ConflictException</code>. Retry after a short wait. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>
@@ -993,8 +993,8 @@ class AsyncAgentRegistryControlClient:
 
     async def validate_publisher(
         self,
-        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         *,
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.validate_publisher_response.ValidatePublisherResponse":
         """<p>Restarts domain verification for a publisher that is <code>FAILED</code> or <code>SUSPENDED</code>. The publisher returns to <code>ACTION_REQUIRED</code> with a new <code>domainChallenge</code>, which the response includes. Update the Domain Name System (DNS) TXT record with the new <code>recordValue</code>. The previous value no longer verifies the domain. The request fails with <code>ConflictException</code> if the publisher is <code>ACTIVE</code>, verification is already in progress (<code>ACTION_REQUIRED</code>), or the publisher is being deleted.</p>
@@ -1053,10 +1053,10 @@ class AsyncAgentRegistryControlClient:
 
     async def create_registry_record(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         name: "capo_agent_registry_control.types.registry_record_name.RegistryRecordName",
         record_type: "capo_agent_registry_control.types.record_type.RecordType",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         display_name: Optional[
             "capo_agent_registry_control.types.registry_record_display_name.RegistryRecordDisplayName"
@@ -1187,9 +1187,9 @@ class AsyncAgentRegistryControlClient:
 
     async def get_registry_record(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.get_registry_record_response.GetRegistryRecordResponse":
         """<p>Retrieves the details of a registry record. The response describes the record's latest revision, including a revision that isn't approved yet. For a skill record, the operation also returns the skill package in <code>artifact</code> and the source that the registry last synchronized the skill from in <code>synchronizedSource</code>.</p>
@@ -1251,9 +1251,9 @@ class AsyncAgentRegistryControlClient:
 
     async def wait_until_registry_record_approved(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -1262,11 +1262,11 @@ class AsyncAgentRegistryControlClient:
         """Wait for registry_record_approved.
 
         Args:
-            registry_id (str): <p>The identifier of the registry containing the record (ARN or ID)</p>
-            record_id (str): <p>The identifier of the registry record to retrieve (ARN or ID)</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            registry_id (str): <p>The identifier of the registry containing the record (ARN or ID)</p>
+            record_id (str): <p>The identifier of the registry record to retrieve (ARN or ID)</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1275,9 +1275,9 @@ class AsyncAgentRegistryControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_registry_record(  # noqa: F841
+                    config_overrides=config_overrides,
                     registry_id=registry_id,
                     record_id=record_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1321,9 +1321,9 @@ class AsyncAgentRegistryControlClient:
 
     async def update_registry_record(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         name: Optional[
             "capo_agent_registry_control.types.registry_record_name.RegistryRecordName"
@@ -1460,9 +1460,9 @@ class AsyncAgentRegistryControlClient:
 
     async def delete_registry_record(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.delete_registry_record_response.DeleteRegistryRecordResponse":
         """<p>Deletes a registry record</p>
@@ -1514,8 +1514,8 @@ class AsyncAgentRegistryControlClient:
 
     async def list_registry_records(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         max_results: Optional[
             "capo_agent_registry_control.types.max_results.MaxResults"
@@ -1593,8 +1593,8 @@ class AsyncAgentRegistryControlClient:
 
     async def iter_list_registry_records(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         max_results: Optional[
             "capo_agent_registry_control.types.max_results.MaxResults"
@@ -1609,8 +1609,8 @@ class AsyncAgentRegistryControlClient:
         _token = next_token
         while True:
             _response = await self.list_registry_records(
-                registry_id=registry_id,
                 config_overrides=config_overrides,
+                registry_id=registry_id,
                 max_results=max_results,
                 next_token=_token,
                 filters=filters,
@@ -1625,10 +1625,10 @@ class AsyncAgentRegistryControlClient:
 
     async def quarantine_registered_workload(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
         reason: "capo_agent_registry_control.types.quarantine_action_reason.QuarantineActionReason",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.quarantine_registered_workload_response.QuarantineRegisteredWorkloadResponse":
         """<p>Quarantines the workload that a registry record describes. The service denies invocations of the workload and stops its active sessions. The operation is asynchronous, so call <code>GetRegistryRecord</code> to check the quarantine status.</p>
@@ -1705,9 +1705,9 @@ class AsyncAgentRegistryControlClient:
 
     async def submit_registry_record_for_approval(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.submit_registry_record_for_approval_response.SubmitRegistryRecordForApprovalResponse":
         """<p>Submits a DRAFT registry record for approval, moving it into the registry's approval workflow. Depending on the registry's approval configuration, the record is either auto-approved or set to PENDING_APPROVAL for a curator to approve or reject.</p>
@@ -1759,9 +1759,9 @@ class AsyncAgentRegistryControlClient:
 
     async def unquarantine_registered_workload(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.unquarantine_registered_workload_response.UnquarantineRegisteredWorkloadResponse":
         """<p>Lifts the quarantine on the workload that a registry record describes. You can call this operation from any registry that has auto-detection enabled and whose auto-detected record comes from the quarantined workload. This operation is asynchronous. Call <code>GetRegistryRecord</code> to confirm that the record no longer has a quarantine status.</p>
@@ -1813,11 +1813,11 @@ class AsyncAgentRegistryControlClient:
 
     async def update_registry_record_status(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
         status: "capo_agent_registry_control.types.registry_record_status.RegistryRecordStatus",
         status_reason: str,
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.update_registry_record_status_response.UpdateRegistryRecordStatusResponse":
         """<p>Updates the status of a registry record as part of the registry's curation workflow, for example to approve or reject a record that is pending approval, or to deprecate an approved record so that it is no longer discoverable</p>
@@ -1873,8 +1873,8 @@ class AsyncAgentRegistryControlClient:
 
     async def create_registry(
         self,
-        name: "capo_agent_registry_control.types.registry_name.RegistryName",
         *,
+        name: "capo_agent_registry_control.types.registry_name.RegistryName",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         description: Optional[
             "capo_agent_registry_control.types.description.Description"
@@ -1989,8 +1989,8 @@ class AsyncAgentRegistryControlClient:
 
     async def get_registry(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.get_registry_response.GetRegistryResponse":
         """<p>Gets a registry by identifier (ARN or ID)</p>
@@ -2049,8 +2049,8 @@ class AsyncAgentRegistryControlClient:
 
     async def wait_until_registry_ready(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -2059,10 +2059,10 @@ class AsyncAgentRegistryControlClient:
         """Wait for registry_ready.
 
         Args:
-            registry_id (str): <p>The identifier of the registry to retrieve (ARN or ID)</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            registry_id (str): <p>The identifier of the registry to retrieve (ARN or ID)</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2071,7 +2071,7 @@ class AsyncAgentRegistryControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_registry(  # noqa: F841
-                    registry_id=registry_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, registry_id=registry_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -2115,8 +2115,8 @@ class AsyncAgentRegistryControlClient:
 
     async def update_registry(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         name: Optional[
             "capo_agent_registry_control.types.registry_name.RegistryName"
@@ -2234,8 +2234,8 @@ class AsyncAgentRegistryControlClient:
 
     async def delete_registry(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.delete_registry_response.DeleteRegistryResponse":
         """<p>Deletes a registry. Deletion is asynchronous: the registry transitions to the DELETING status and is removed along with its registry records.</p>

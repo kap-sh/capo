@@ -503,8 +503,8 @@ class ProtonClient:
 
     def cancel_component_deployment(
         self,
-        component_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        component_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.cancel_component_deployment_output.CancelComponentDeploymentOutput":
         """<p>Attempts to cancel a component deployment (for a component that is in the <code>IN_PROGRESS</code> deployment status).</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
@@ -565,8 +565,8 @@ class ProtonClient:
 
     def cancel_environment_deployment(
         self,
-        environment_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        environment_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.cancel_environment_deployment_output.CancelEnvironmentDeploymentOutput":
         """<p>Attempts to cancel an environment deployment on an <a>UpdateEnvironment</a> action, if the deployment is <code>IN_PROGRESS</code>. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-update.html">Update an environment</a> in the <i>Proton User guide</i>.</p> <p>The following list includes potential cancellation scenarios.</p> <ul> <li> <p>If the cancellation attempt succeeds, the resulting deployment state is <code>CANCELLED</code>.</p> </li> <li> <p>If the cancellation attempt fails, the resulting deployment state is <code>FAILED</code>.</p> </li> <li> <p>If the current <a>UpdateEnvironment</a> action succeeds before the cancellation attempt starts, the resulting deployment state is <code>SUCCEEDED</code> and the cancellation attempt has no effect.</p> </li> </ul>
@@ -629,9 +629,9 @@ class ProtonClient:
 
     def cancel_service_instance_deployment(
         self,
+        *,
         service_instance_name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.cancel_service_instance_deployment_output.CancelServiceInstanceDeploymentOutput":
         """<p>Attempts to cancel a service instance deployment on an <a>UpdateServiceInstance</a> action, if the deployment is <code>IN_PROGRESS</code>. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-svc-instance-update.html">Update a service instance</a> in the <i>Proton User guide</i>.</p> <p>The following list includes potential cancellation scenarios.</p> <ul> <li> <p>If the cancellation attempt succeeds, the resulting deployment state is <code>CANCELLED</code>.</p> </li> <li> <p>If the cancellation attempt fails, the resulting deployment state is <code>FAILED</code>.</p> </li> <li> <p>If the current <a>UpdateServiceInstance</a> action succeeds before the cancellation attempt starts, the resulting deployment state is <code>SUCCEEDED</code> and the cancellation attempt has no effect.</p> </li> </ul>
@@ -694,8 +694,8 @@ class ProtonClient:
 
     def cancel_service_pipeline_deployment(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.cancel_service_pipeline_deployment_output.CancelServicePipelineDeploymentOutput":
         """<p>Attempts to cancel a service pipeline deployment on an <a>UpdateServicePipeline</a> action, if the deployment is <code>IN_PROGRESS</code>. For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-svc-pipeline-update.html">Update a service pipeline</a> in the <i>Proton User guide</i>.</p> <p>The following list includes potential cancellation scenarios.</p> <ul> <li> <p>If the cancellation attempt succeeds, the resulting deployment state is <code>CANCELLED</code>.</p> </li> <li> <p>If the cancellation attempt fails, the resulting deployment state is <code>FAILED</code>.</p> </li> <li> <p>If the current <a>UpdateServicePipeline</a> action succeeds before the cancellation attempt starts, the resulting deployment state is <code>SUCCEEDED</code> and the cancellation attempt has no effect.</p> </li> </ul>
@@ -756,11 +756,11 @@ class ProtonClient:
 
     def get_repository_sync_status(
         self,
+        *,
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
         sync_type: "capo_proton.types.sync_type.SyncType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_repository_sync_status_output.GetRepositorySyncStatusOutput":
         """<p>Get the sync status of a repository used for Proton template sync. For more information about template sync, see .</p> <note> <p>A repository sync status isn't tied to the Proton Repository resource (or any other Proton resource). Therefore, tags on an Proton Repository resource have no effect on this action. Specifically, you can't use these tags to control access to this action using Attribute-based access control (ABAC).</p> <p>For more information about ABAC, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/security_iam_service-with-iam.html#security_iam_service-with-iam-tags">ABAC</a> in the <i>Proton User Guide</i>.</p> </note>
@@ -854,9 +854,9 @@ class ProtonClient:
 
     def get_service_instance_sync_status(
         self,
+        *,
         service_name: "capo_proton.types.resource_name.ResourceName",
         service_instance_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_instance_sync_status_output.GetServiceInstanceSyncStatusOutput":
         """<p>Get the status of the synced service instance.</p>
@@ -906,10 +906,10 @@ class ProtonClient:
 
     def get_template_sync_status(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
         template_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> (
         "capo_proton.types.get_template_sync_status_output.GetTemplateSyncStatusOutput"
@@ -963,10 +963,10 @@ class ProtonClient:
 
     def list_repository_sync_definitions(
         self,
+        *,
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         sync_type: "capo_proton.types.sync_type.SyncType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -1023,10 +1023,10 @@ class ProtonClient:
 
     def iter_list_repository_sync_definitions(
         self,
+        *,
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         sync_type: "capo_proton.types.sync_type.SyncType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -1035,10 +1035,10 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_repository_sync_definitions(
+                config_overrides=config_overrides,
                 repository_name=repository_name,
                 repository_provider=repository_provider,
                 sync_type=sync_type,
-                config_overrides=config_overrides,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("sync_definitions",))
@@ -1051,8 +1051,8 @@ class ProtonClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_proton.types.arn.Arn",
         *,
+        resource_arn: "capo_proton.types.arn.Arn",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -1110,8 +1110,8 @@ class ProtonClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_proton.types.arn.Arn",
         *,
+        resource_arn: "capo_proton.types.arn.Arn",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -1121,8 +1121,8 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1136,8 +1136,8 @@ class ProtonClient:
 
     def notify_resource_deployment_status_change(
         self,
-        resource_arn: "capo_proton.types.arn.Arn",
         *,
+        resource_arn: "capo_proton.types.arn.Arn",
         config_overrides: Optional[ProtonClientConfig] = None,
         status: Optional[
             "capo_proton.types.resource_deployment_status.ResourceDeploymentStatus"
@@ -1219,9 +1219,9 @@ class ProtonClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_proton.types.arn.Arn",
         tags: "capo_proton.types.tag_list.TagList",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.tag_resource_output.TagResourceOutput":
         """<p>Tag a resource. A tag is a key-value pair of metadata that you associate with an Proton resource.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
@@ -1272,9 +1272,9 @@ class ProtonClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_proton.types.arn.Arn",
         tag_keys: "capo_proton.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.untag_resource_output.UntagResourceOutput":
         """<p>Remove a customer tag from a resource. A tag is a key-value pair of metadata associated with an Proton resource.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/resources.html">Proton resources and tagging</a> in the <i>Proton User Guide</i>.</p>
@@ -1437,8 +1437,8 @@ class ProtonClient:
 
     def list_component_outputs(
         self,
-        component_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        component_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -1506,8 +1506,8 @@ class ProtonClient:
 
     def iter_list_component_outputs(
         self,
-        component_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        component_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -1517,8 +1517,8 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_component_outputs(
-                component_name=component_name,
                 config_overrides=config_overrides,
+                component_name=component_name,
                 next_token=_token,
                 deployment_id=deployment_id,
             )
@@ -1532,8 +1532,8 @@ class ProtonClient:
 
     def list_component_provisioned_resources(
         self,
-        component_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        component_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -1587,8 +1587,8 @@ class ProtonClient:
 
     def iter_list_component_provisioned_resources(
         self,
-        component_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        component_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -1597,8 +1597,8 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_component_provisioned_resources(
-                component_name=component_name,
                 config_overrides=config_overrides,
+                component_name=component_name,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("provisioned_resources",))
@@ -1611,10 +1611,10 @@ class ProtonClient:
 
     def create_component(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         template_file: "capo_proton.types.template_file_contents.TemplateFileContents",
         manifest: "capo_proton.types.template_manifest_contents.TemplateManifestContents",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         service_name: Optional["capo_proton.types.resource_name.ResourceName"] = None,
@@ -1720,8 +1720,8 @@ class ProtonClient:
 
     def get_component(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_component_output.GetComponentOutput":
         """<p>Get detailed data for a component.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
@@ -1775,8 +1775,8 @@ class ProtonClient:
 
     def wait_until_component_deployed(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 4999,
@@ -1785,10 +1785,10 @@ class ProtonClient:
         """Wait until a Component is deployed. Use this after invoking CreateComponent or UpdateComponent
 
         Args:
-            name (str): <p>The name of the component that you want to get the detailed data for.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the component that you want to get the detailed data for.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1797,7 +1797,7 @@ class ProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_component(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -1831,8 +1831,8 @@ class ProtonClient:
 
     def wait_until_component_deleted(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 4999,
@@ -1841,10 +1841,10 @@ class ProtonClient:
         """Wait until a Component is deleted. Use this after invoking DeleteComponent
 
         Args:
-            name (str): <p>The name of the component that you want to get the detailed data for.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the component that you want to get the detailed data for.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1853,7 +1853,7 @@ class ProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_component(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -1883,9 +1883,9 @@ class ProtonClient:
 
     def update_component(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         deployment_type: "capo_proton.types.component_deployment_update_type.ComponentDeploymentUpdateType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         service_name: Optional[
@@ -1987,8 +1987,8 @@ class ProtonClient:
 
     def delete_component(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_component_output.DeleteComponentOutput":
         """<p>Delete an Proton component resource.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p>
@@ -2157,8 +2157,8 @@ class ProtonClient:
 
     def get_deployment(
         self,
-        id: "capo_proton.types.deployment_id.DeploymentId",
         *,
+        id: "capo_proton.types.deployment_id.DeploymentId",
         config_overrides: Optional[ProtonClientConfig] = None,
         environment_name: Optional[
             "capo_proton.types.resource_name.ResourceName"
@@ -2232,8 +2232,8 @@ class ProtonClient:
 
     def delete_deployment(
         self,
-        id: "capo_proton.types.deployment_id.DeploymentId",
         *,
+        id: "capo_proton.types.deployment_id.DeploymentId",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_deployment_output.DeleteDeploymentOutput":
         """<p>Delete the deployment.</p>
@@ -2400,9 +2400,9 @@ class ProtonClient:
 
     def create_environment_account_connection(
         self,
+        *,
         management_account_id: "capo_proton.types.aws_account_id.AwsAccountId",
         environment_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         client_token: Optional["capo_proton.types.client_token.ClientToken"] = None,
         role_arn: Optional["capo_proton.types.role_arn.RoleArn"] = None,
@@ -2474,8 +2474,8 @@ class ProtonClient:
 
     def get_environment_account_connection(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_environment_account_connection_output.GetEnvironmentAccountConnectionOutput":
         """<p>In an environment account, get the detailed data for an environment account connection.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
@@ -2523,8 +2523,8 @@ class ProtonClient:
 
     def update_environment_account_connection(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[ProtonClientConfig] = None,
         role_arn: Optional["capo_proton.types.role_arn.RoleArn"] = None,
         component_role_arn: Optional["capo_proton.types.role_arn.RoleArn"] = None,
@@ -2585,8 +2585,8 @@ class ProtonClient:
 
     def delete_environment_account_connection(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_environment_account_connection_output.DeleteEnvironmentAccountConnectionOutput":
         """<p>In an environment account, delete an environment account connection.</p> <p>After you delete an environment account connection that’s in use by an Proton environment, Proton <i>can’t</i> manage the environment infrastructure resources until a new environment account connection is accepted for the environment account and associated environment. You're responsible for cleaning up provisioned resources that remain without an environment connection.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
@@ -2635,8 +2635,8 @@ class ProtonClient:
 
     def list_environment_account_connections(
         self,
-        requested_by: "capo_proton.types.environment_account_connection_requester_account_type.EnvironmentAccountConnectionRequesterAccountType",
         *,
+        requested_by: "capo_proton.types.environment_account_connection_requester_account_type.EnvironmentAccountConnectionRequesterAccountType",
         config_overrides: Optional[ProtonClientConfig] = None,
         environment_name: Optional[
             "capo_proton.types.resource_name.ResourceName"
@@ -2705,8 +2705,8 @@ class ProtonClient:
 
     def iter_list_environment_account_connections(
         self,
-        requested_by: "capo_proton.types.environment_account_connection_requester_account_type.EnvironmentAccountConnectionRequesterAccountType",
         *,
+        requested_by: "capo_proton.types.environment_account_connection_requester_account_type.EnvironmentAccountConnectionRequesterAccountType",
         config_overrides: Optional[ProtonClientConfig] = None,
         environment_name: Optional[
             "capo_proton.types.resource_name.ResourceName"
@@ -2722,8 +2722,8 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_environment_account_connections(
-                requested_by=requested_by,
                 config_overrides=config_overrides,
+                requested_by=requested_by,
                 environment_name=environment_name,
                 statuses=statuses,
                 next_token=_token,
@@ -2739,8 +2739,8 @@ class ProtonClient:
 
     def accept_environment_account_connection(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.accept_environment_account_connection_output.AcceptEnvironmentAccountConnectionOutput":
         """<p>In a management account, an environment account connection request is accepted. When the environment account connection request is accepted, Proton can use the associated IAM role to provision environment infrastructure resources in the associated environment account.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
@@ -2789,8 +2789,8 @@ class ProtonClient:
 
     def reject_environment_account_connection(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.reject_environment_account_connection_output.RejectEnvironmentAccountConnectionOutput":
         """<p>In a management account, reject an environment account connection from another environment account.</p> <p>After you reject an environment account connection request, you <i>can't</i> accept or use the rejected environment account connection.</p> <p>You <i>can’t</i> reject an environment account connection that's connected to an environment.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
@@ -2839,8 +2839,8 @@ class ProtonClient:
 
     def list_environment_outputs(
         self,
-        environment_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        environment_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -2910,8 +2910,8 @@ class ProtonClient:
 
     def iter_list_environment_outputs(
         self,
-        environment_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        environment_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -2921,8 +2921,8 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_environment_outputs(
-                environment_name=environment_name,
                 config_overrides=config_overrides,
+                environment_name=environment_name,
                 next_token=_token,
                 deployment_id=deployment_id,
             )
@@ -2936,8 +2936,8 @@ class ProtonClient:
 
     def list_environment_provisioned_resources(
         self,
-        environment_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        environment_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -2991,8 +2991,8 @@ class ProtonClient:
 
     def iter_list_environment_provisioned_resources(
         self,
-        environment_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        environment_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -3001,8 +3001,8 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_environment_provisioned_resources(
-                environment_name=environment_name,
                 config_overrides=config_overrides,
+                environment_name=environment_name,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("provisioned_resources",))
@@ -3015,11 +3015,11 @@ class ProtonClient:
 
     def create_environment(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         spec: "capo_proton.types.spec_contents.SpecContents",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         template_minor_version: Optional[
             "capo_proton.types.template_version_part.TemplateVersionPart"
@@ -3134,8 +3134,8 @@ class ProtonClient:
 
     def get_environment(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_environment_output.GetEnvironmentOutput":
         """<p>Get detailed data for an environment.</p>
@@ -3191,8 +3191,8 @@ class ProtonClient:
 
     def wait_until_environment_deployed(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 4999,
@@ -3201,10 +3201,10 @@ class ProtonClient:
         """Wait until an Environment is deployed. Use this after invoking CreateEnvironment or UpdateEnvironment
 
         Args:
-            name (str): <p>The name of the environment that you want to get the detailed data for.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the environment that you want to get the detailed data for.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3213,7 +3213,7 @@ class ProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_environment(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -3247,9 +3247,9 @@ class ProtonClient:
 
     def update_environment(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         deployment_type: "capo_proton.types.deployment_update_type.DeploymentUpdateType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         spec: Optional["capo_proton.types.spec_contents.SpecContents"] = None,
@@ -3365,8 +3365,8 @@ class ProtonClient:
 
     def delete_environment(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_environment_output.DeleteEnvironmentOutput":
         """<p>Delete an environment.</p>
@@ -3520,8 +3520,8 @@ class ProtonClient:
 
     def create_environment_template(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         display_name: Optional["capo_proton.types.display_name.DisplayName"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -3615,8 +3615,8 @@ class ProtonClient:
 
     def get_environment_template(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> (
         "capo_proton.types.get_environment_template_output.GetEnvironmentTemplateOutput"
@@ -3676,8 +3676,8 @@ class ProtonClient:
 
     def update_environment_template(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         display_name: Optional["capo_proton.types.display_name.DisplayName"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -3759,8 +3759,8 @@ class ProtonClient:
 
     def delete_environment_template(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_environment_template_output.DeleteEnvironmentTemplateOutput":
         """<p>If no other major or minor versions of an environment template exist, delete the environment template.</p>
@@ -3909,9 +3909,9 @@ class ProtonClient:
 
     def create_environment_template_version(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         source: "capo_proton.types.template_version_source_input.TemplateVersionSourceInput",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         client_token: Optional["capo_proton.types.client_token.ClientToken"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -4005,10 +4005,10 @@ class ProtonClient:
 
     def get_environment_template_version(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_environment_template_version_output.GetEnvironmentTemplateVersionOutput":
         """<p>Get detailed data for a major or minor version of an environment template.</p>
@@ -4072,10 +4072,10 @@ class ProtonClient:
 
     def wait_until_environment_template_version_registered(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 300,
@@ -4084,12 +4084,12 @@ class ProtonClient:
         """Wait until an EnvironmentTemplateVersion is registered. Use this after invoking CreateEnvironmentTemplateVersion
 
         Args:
-            template_name (str): <p>The name of the environment template a version of which you want to get detailed data for.</p>
-            major_version (str): <p>To get environment template major version detail data, include <code>major Version</code>.</p>
-            minor_version (str): <p>To get environment template minor version detail data, include <code>minorVersion</code>.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            template_name (str): <p>The name of the environment template a version of which you want to get detailed data for.</p>
+            major_version (str): <p>To get environment template major version detail data, include <code>major Version</code>.</p>
+            minor_version (str): <p>To get environment template minor version detail data, include <code>minorVersion</code>.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -4098,10 +4098,10 @@ class ProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_environment_template_version(  # noqa: F841
+                    config_overrides=config_overrides,
                     template_name=template_name,
                     major_version=major_version,
                     minor_version=minor_version,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -4143,10 +4143,10 @@ class ProtonClient:
 
     def update_environment_template_version(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         status: Optional[
@@ -4232,10 +4232,10 @@ class ProtonClient:
 
     def delete_environment_template_version(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_environment_template_version_output.DeleteEnvironmentTemplateVersionOutput":
         """<p>If no other minor versions of an environment template exist, delete a major version of the environment template if it's not the <code>Recommended</code> version. Delete the <code>Recommended</code> version of the environment template if no other major versions or minor versions of the environment template exist. A major version of an environment template is a version that's not backward compatible.</p> <p>Delete a minor version of an environment template if it <i>isn't</i> the <code>Recommended</code> version. Delete a <code>Recommended</code> minor version of the environment template if no other minor versions of the environment template exist. A minor version of an environment template is a version that's backward compatible.</p>
@@ -4300,8 +4300,8 @@ class ProtonClient:
 
     def list_environment_template_versions(
         self,
-        template_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        template_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional["capo_proton.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4377,8 +4377,8 @@ class ProtonClient:
 
     def iter_list_environment_template_versions(
         self,
-        template_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        template_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional["capo_proton.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4391,10 +4391,10 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_environment_template_versions(
-                template_name=template_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                template_name=template_name,
                 major_version=major_version,
             )
             _page = _resolve_path(_response, ("template_versions",))
@@ -4407,10 +4407,10 @@ class ProtonClient:
 
     def create_repository(
         self,
+        *,
         provider: "capo_proton.types.repository_provider.RepositoryProvider",
         name: "capo_proton.types.repository_name.RepositoryName",
         connection_arn: "capo_proton.types.arn.Arn",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         encryption_key: Optional["capo_proton.types.arn.Arn"] = None,
         tags: Optional["capo_proton.types.tag_list.TagList"] = None,
@@ -4471,9 +4471,9 @@ class ProtonClient:
 
     def get_repository(
         self,
+        *,
         provider: "capo_proton.types.repository_provider.RepositoryProvider",
         name: "capo_proton.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_repository_output.GetRepositoryOutput":
         """<p>Get detail data for a linked repository.</p>
@@ -4523,9 +4523,9 @@ class ProtonClient:
 
     def delete_repository(
         self,
+        *,
         provider: "capo_proton.types.repository_provider.RepositoryProvider",
         name: "capo_proton.types.repository_name.RepositoryName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_repository_output.DeleteRepositoryOutput":
         """<p>De-register and unlink your repository.</p>
@@ -4655,9 +4655,9 @@ class ProtonClient:
 
     def list_service_instance_outputs(
         self,
+        *,
         service_instance_name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -4731,9 +4731,9 @@ class ProtonClient:
 
     def iter_list_service_instance_outputs(
         self,
+        *,
         service_instance_name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -4743,9 +4743,9 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_service_instance_outputs(
+                config_overrides=config_overrides,
                 service_instance_name=service_instance_name,
                 service_name=service_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 deployment_id=deployment_id,
             )
@@ -4759,9 +4759,9 @@ class ProtonClient:
 
     def list_service_instance_provisioned_resources(
         self,
+        *,
         service_name: "capo_proton.types.resource_name.ResourceName",
         service_instance_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -4818,9 +4818,9 @@ class ProtonClient:
 
     def iter_list_service_instance_provisioned_resources(
         self,
+        *,
         service_name: "capo_proton.types.resource_name.ResourceName",
         service_instance_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -4829,9 +4829,9 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_service_instance_provisioned_resources(
+                config_overrides=config_overrides,
                 service_name=service_name,
                 service_instance_name=service_instance_name,
-                config_overrides=config_overrides,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("provisioned_resources",))
@@ -4844,10 +4844,10 @@ class ProtonClient:
 
     def create_service_instance(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
         spec: "capo_proton.types.spec_contents.SpecContents",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         template_major_version: Optional[
             "capo_proton.types.template_version_part.TemplateVersionPart"
@@ -4944,9 +4944,9 @@ class ProtonClient:
 
     def get_service_instance(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_instance_output.GetServiceInstanceOutput":
         """<p>Get detailed data for a service instance. A service instance is an instantiation of service template and it runs in a specific environment.</p>
@@ -5006,9 +5006,9 @@ class ProtonClient:
 
     def wait_until_service_instance_deployed(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 4999,
@@ -5017,11 +5017,11 @@ class ProtonClient:
         """Wait until a ServiceInstance is deployed. Use this after invoking CreateService or UpdateServiceInstance
 
         Args:
-            name (str): <p>The name of a service instance that you want to get the detailed data for.</p>
-            service_name (str): <p>The name of the service that you want the service instance input for.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of a service instance that you want to get the detailed data for.</p>
+            service_name (str): <p>The name of the service that you want the service instance input for.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5030,9 +5030,9 @@ class ProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_service_instance(  # noqa: F841
+                    config_overrides=config_overrides,
                     name=name,
                     service_name=service_name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5066,10 +5066,10 @@ class ProtonClient:
 
     def update_service_instance(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         service_name: "capo_proton.types.resource_name.ResourceName",
         deployment_type: "capo_proton.types.deployment_update_type.DeploymentUpdateType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         spec: Optional["capo_proton.types.spec_contents.SpecContents"] = None,
         template_major_version: Optional[
@@ -5287,8 +5287,8 @@ class ProtonClient:
 
     def list_service_pipeline_outputs(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -5360,8 +5360,8 @@ class ProtonClient:
 
     def iter_list_service_pipeline_outputs(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -5371,8 +5371,8 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_service_pipeline_outputs(
-                service_name=service_name,
                 config_overrides=config_overrides,
+                service_name=service_name,
                 next_token=_token,
                 deployment_id=deployment_id,
             )
@@ -5386,8 +5386,8 @@ class ProtonClient:
 
     def list_service_pipeline_provisioned_resources(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -5442,8 +5442,8 @@ class ProtonClient:
 
     def iter_list_service_pipeline_provisioned_resources(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional[
             "capo_proton.types.empty_next_token.EmptyNextToken"
@@ -5452,8 +5452,8 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_service_pipeline_provisioned_resources(
-                service_name=service_name,
                 config_overrides=config_overrides,
+                service_name=service_name,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("provisioned_resources",))
@@ -5466,10 +5466,10 @@ class ProtonClient:
 
     def update_service_pipeline(
         self,
+        *,
         service_name: "capo_proton.types.resource_name.ResourceName",
         spec: "capo_proton.types.spec_contents.SpecContents",
         deployment_type: "capo_proton.types.deployment_update_type.DeploymentUpdateType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         template_major_version: Optional[
             "capo_proton.types.template_version_part.TemplateVersionPart"
@@ -5557,11 +5557,11 @@ class ProtonClient:
 
     def create_service(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         spec: "capo_proton.types.spec_contents.SpecContents",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         template_minor_version: Optional[
@@ -5662,8 +5662,8 @@ class ProtonClient:
 
     def get_service(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_output.GetServiceOutput":
         """<p>Get detailed data for a service.</p>
@@ -5715,8 +5715,8 @@ class ProtonClient:
 
     def wait_until_service_created(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 4999,
@@ -5725,10 +5725,10 @@ class ProtonClient:
         """Wait until an Service has deployed its instances and possibly pipeline. Use this after invoking CreateService
 
         Args:
-            name (str): <p>The name of the service that you want to get the detailed data for.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the service that you want to get the detailed data for.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5737,7 +5737,7 @@ class ProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_service(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -5787,8 +5787,8 @@ class ProtonClient:
 
     def wait_until_service_updated(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 4999,
@@ -5797,10 +5797,10 @@ class ProtonClient:
         """Wait until a Service, its instances, and possibly pipeline have been deployed after UpdateService is invoked
 
         Args:
-            name (str): <p>The name of the service that you want to get the detailed data for.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the service that you want to get the detailed data for.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5809,7 +5809,7 @@ class ProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_service(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -5868,8 +5868,8 @@ class ProtonClient:
 
     def wait_until_service_deleted(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 4999,
@@ -5878,10 +5878,10 @@ class ProtonClient:
         """Wait until a Service, its instances, and possibly pipeline have been deleted after DeleteService is invoked
 
         Args:
-            name (str): <p>The name of the service that you want to get the detailed data for.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the service that you want to get the detailed data for.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5890,7 +5890,7 @@ class ProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_service(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -5920,8 +5920,8 @@ class ProtonClient:
 
     def wait_until_service_pipeline_deployed(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 3600,
@@ -5930,10 +5930,10 @@ class ProtonClient:
         """Wait until an ServicePipeline is deployed. Use this after invoking CreateService or UpdateServicePipeline
 
         Args:
-            name (str): <p>The name of the service that you want to get the detailed data for.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            name (str): <p>The name of the service that you want to get the detailed data for.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5942,7 +5942,7 @@ class ProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_service(  # noqa: F841
-                    name=name, config_overrides=config_overrides
+                    config_overrides=config_overrides, name=name
                 )
             except ServiceError as e:
                 op_error = e
@@ -5976,8 +5976,8 @@ class ProtonClient:
 
     def update_service(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         spec: Optional["capo_proton.types.spec_contents.SpecContents"] = None,
@@ -6054,8 +6054,8 @@ class ProtonClient:
 
     def delete_service(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_service_output.DeleteServiceOutput":
         """<p>Delete a service, with its instances and pipeline.</p> <note> <p>You can't delete a service if it has any service instances that have components attached to them.</p> <p>For more information about components, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html">Proton components</a> in the <i>Proton User Guide</i>.</p> </note>
@@ -6198,8 +6198,8 @@ class ProtonClient:
 
     def get_service_sync_blocker_summary(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         service_instance_name: Optional[
             "capo_proton.types.resource_name.ResourceName"
@@ -6253,9 +6253,9 @@ class ProtonClient:
 
     def update_service_sync_blocker(
         self,
+        *,
         id: str,
         resolved_reason: str,
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.update_service_sync_blocker_output.UpdateServiceSyncBlockerOutput":
         """<p>Update the service sync blocker by resolving it.</p>
@@ -6306,12 +6306,12 @@ class ProtonClient:
 
     def create_service_sync_config(
         self,
+        *,
         service_name: "capo_proton.types.resource_name.ResourceName",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
         file_path: "capo_proton.types.ops_file_path.OpsFilePath",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.create_service_sync_config_output.CreateServiceSyncConfigOutput":
         """<p>Create the Proton Ops configuration file.</p>
@@ -6368,8 +6368,8 @@ class ProtonClient:
 
     def get_service_sync_config(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_sync_config_output.GetServiceSyncConfigOutput":
         """<p>Get detailed information for the service sync configuration.</p>
@@ -6417,12 +6417,12 @@ class ProtonClient:
 
     def update_service_sync_config(
         self,
+        *,
         service_name: "capo_proton.types.resource_name.ResourceName",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
         file_path: "capo_proton.types.ops_file_path.OpsFilePath",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.update_service_sync_config_output.UpdateServiceSyncConfigOutput":
         """<p>Update the Proton Ops config file.</p>
@@ -6479,8 +6479,8 @@ class ProtonClient:
 
     def delete_service_sync_config(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_service_sync_config_output.DeleteServiceSyncConfigOutput":
         """<p>Delete the Proton Ops file.</p>
@@ -6529,8 +6529,8 @@ class ProtonClient:
 
     def create_service_template(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         display_name: Optional["capo_proton.types.display_name.DisplayName"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -6624,8 +6624,8 @@ class ProtonClient:
 
     def get_service_template(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_template_output.GetServiceTemplateOutput":
         """<p>Get detailed data for a service template.</p>
@@ -6683,8 +6683,8 @@ class ProtonClient:
 
     def update_service_template(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         display_name: Optional["capo_proton.types.display_name.DisplayName"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -6764,8 +6764,8 @@ class ProtonClient:
 
     def delete_service_template(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_service_template_output.DeleteServiceTemplateOutput":
         """<p>If no other major or minor versions of the service template exist, delete the service template.</p>
@@ -6912,10 +6912,10 @@ class ProtonClient:
 
     def create_service_template_version(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         source: "capo_proton.types.template_version_source_input.TemplateVersionSourceInput",
         compatible_environment_templates: "capo_proton.types.compatible_environment_template_input_list.CompatibleEnvironmentTemplateInputList",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         client_token: Optional["capo_proton.types.client_token.ClientToken"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -7017,10 +7017,10 @@ class ProtonClient:
 
     def get_service_template_version(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_template_version_output.GetServiceTemplateVersionOutput":
         """<p>Get detailed data for a major or minor version of a service template.</p>
@@ -7084,10 +7084,10 @@ class ProtonClient:
 
     def wait_until_service_template_version_registered(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 300,
@@ -7096,12 +7096,12 @@ class ProtonClient:
         """Wait until a ServiceTemplateVersion is registered. Use this after invoking CreateServiceTemplateVersion
 
         Args:
-            template_name (str): <p>The name of the service template a version of which you want to get detailed data for.</p>
-            major_version (str): <p>To get service template major version detail data, include <code>major Version</code>.</p>
-            minor_version (str): <p>To get service template minor version detail data, include <code>minorVersion</code>.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            template_name (str): <p>The name of the service template a version of which you want to get detailed data for.</p>
+            major_version (str): <p>To get service template major version detail data, include <code>major Version</code>.</p>
+            minor_version (str): <p>To get service template minor version detail data, include <code>minorVersion</code>.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -7110,10 +7110,10 @@ class ProtonClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_service_template_version(  # noqa: F841
+                    config_overrides=config_overrides,
                     template_name=template_name,
                     major_version=major_version,
                     minor_version=minor_version,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -7155,10 +7155,10 @@ class ProtonClient:
 
     def update_service_template_version(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         status: Optional[
@@ -7258,10 +7258,10 @@ class ProtonClient:
 
     def delete_service_template_version(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_service_template_version_output.DeleteServiceTemplateVersionOutput":
         """<p>If no other minor versions of a service template exist, delete a major version of the service template if it's not the <code>Recommended</code> version. Delete the <code>Recommended</code> version of the service template if no other major versions or minor versions of the service template exist. A major version of a service template is a version that <i>isn't</i> backwards compatible.</p> <p>Delete a minor version of a service template if it's not the <code>Recommended</code> version. Delete a <code>Recommended</code> minor version of the service template if no other minor versions of the service template exist. A minor version of a service template is a version that's backwards compatible.</p>
@@ -7326,8 +7326,8 @@ class ProtonClient:
 
     def list_service_template_versions(
         self,
-        template_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        template_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional["capo_proton.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -7403,8 +7403,8 @@ class ProtonClient:
 
     def iter_list_service_template_versions(
         self,
-        template_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        template_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional["capo_proton.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -7417,10 +7417,10 @@ class ProtonClient:
         _token = next_token
         while True:
             _response = self.list_service_template_versions(
-                template_name=template_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                template_name=template_name,
                 major_version=major_version,
             )
             _page = _resolve_path(_response, ("template_versions",))
@@ -7433,12 +7433,12 @@ class ProtonClient:
 
     def create_template_sync_config(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         subdirectory: Optional["capo_proton.types.subdirectory.Subdirectory"] = None,
     ) -> "capo_proton.types.create_template_sync_config_output.CreateTemplateSyncConfigOutput":
@@ -7499,9 +7499,9 @@ class ProtonClient:
 
     def get_template_sync_config(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> (
         "capo_proton.types.get_template_sync_config_output.GetTemplateSyncConfigOutput"
@@ -7553,12 +7553,12 @@ class ProtonClient:
 
     def update_template_sync_config(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         subdirectory: Optional["capo_proton.types.subdirectory.Subdirectory"] = None,
     ) -> "capo_proton.types.update_template_sync_config_output.UpdateTemplateSyncConfigOutput":
@@ -7619,9 +7619,9 @@ class ProtonClient:
 
     def delete_template_sync_config(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_template_sync_config_output.DeleteTemplateSyncConfigOutput":
         """<p>Delete a template sync configuration.</p>

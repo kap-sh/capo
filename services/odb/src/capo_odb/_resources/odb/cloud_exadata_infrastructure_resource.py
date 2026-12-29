@@ -54,11 +54,11 @@ class CloudExadataInfrastructureResource:
 
     def create(
         self,
+        *,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
         shape: "capo_odb.types.general_input_string.GeneralInputString",
         compute_count: int,
         storage_count: int,
-        *,
         config_overrides: Optional[odbClientConfig] = None,
         availability_zone: Optional[str] = None,
         availability_zone_id: Optional[str] = None,
@@ -170,8 +170,8 @@ class CloudExadataInfrastructureResource:
 
     def read(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.get_cloud_exadata_infrastructure_output.GetCloudExadataInfrastructureOutput":
         """<p>Returns information about the specified Exadata infrastructure.</p>
@@ -233,8 +233,8 @@ class CloudExadataInfrastructureResource:
 
     def update(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -303,8 +303,8 @@ class CloudExadataInfrastructureResource:
 
     def delete(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.delete_cloud_exadata_infrastructure_output.DeleteCloudExadataInfrastructureOutput":
         """<p>Deletes the specified Exadata infrastructure. Before you use this operation, make sure to delete all of the VM clusters that are hosted on this Exadata infrastructure.</p>
@@ -417,8 +417,8 @@ class CloudExadataInfrastructureResource:
 
     def get_cloud_exadata_infrastructure_unallocated_resources(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         db_servers: Optional["capo_odb.types.string_list.StringList"] = None,
     ) -> "capo_odb.types.get_cloud_exadata_infrastructure_unallocated_resources_output.GetCloudExadataInfrastructureUnallocatedResourcesOutput":
@@ -471,9 +471,9 @@ class CloudExadataInfrastructureResource:
 
     def get_db_server(
         self,
+        *,
         cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         db_server_id: "capo_odb.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.get_db_server_output.GetDbServerOutput":
         """<p>Returns information about the specified database server.</p>
@@ -521,8 +521,8 @@ class CloudExadataInfrastructureResource:
 
     def list_db_servers(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -578,8 +578,8 @@ class CloudExadataInfrastructureResource:
 
     def update_cloud_exadata_infrastructure_storage_capacity(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.update_cloud_exadata_infrastructure_storage_capacity_output.UpdateCloudExadataInfrastructureStorageCapacityOutput":
         """<p>Adds storage capacity to the specified Exadata infrastructure.</p>
@@ -629,9 +629,9 @@ class CloudExadataInfrastructureResource:
 
     def update_exascale_cloud_exadata_infrastructure(
         self,
+        *,
         cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         total_storage_size_in_g_bs: int,
-        *,
         config_overrides: Optional[odbClientConfig] = None,
         total_vm_storage_size_in_g_bs: Optional[int] = None,
     ) -> "capo_odb.types.update_exascale_cloud_exadata_infrastructure_output.UpdateExascaleCloudExadataInfrastructureOutput":
@@ -692,11 +692,11 @@ class AsyncCloudExadataInfrastructureResource:
 
     async def create(
         self,
+        *,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
         shape: "capo_odb.types.general_input_string.GeneralInputString",
         compute_count: int,
         storage_count: int,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         availability_zone: Optional[str] = None,
         availability_zone_id: Optional[str] = None,
@@ -809,8 +809,8 @@ class AsyncCloudExadataInfrastructureResource:
 
     async def read(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_cloud_exadata_infrastructure_output.GetCloudExadataInfrastructureOutput":
         """<p>Returns information about the specified Exadata infrastructure.</p>
@@ -873,8 +873,8 @@ class AsyncCloudExadataInfrastructureResource:
 
     async def update(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -944,8 +944,8 @@ class AsyncCloudExadataInfrastructureResource:
 
     async def delete(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_cloud_exadata_infrastructure_output.DeleteCloudExadataInfrastructureOutput":
         """<p>Deletes the specified Exadata infrastructure. Before you use this operation, make sure to delete all of the VM clusters that are hosted on this Exadata infrastructure.</p>
@@ -1060,8 +1060,8 @@ class AsyncCloudExadataInfrastructureResource:
 
     async def get_cloud_exadata_infrastructure_unallocated_resources(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         db_servers: Optional["capo_odb.types.string_list.StringList"] = None,
     ) -> "capo_odb.types.get_cloud_exadata_infrastructure_unallocated_resources_output.GetCloudExadataInfrastructureUnallocatedResourcesOutput":
@@ -1115,9 +1115,9 @@ class AsyncCloudExadataInfrastructureResource:
 
     async def get_db_server(
         self,
+        *,
         cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         db_server_id: "capo_odb.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_db_server_output.GetDbServerOutput":
         """<p>Returns information about the specified database server.</p>
@@ -1168,8 +1168,8 @@ class AsyncCloudExadataInfrastructureResource:
 
     async def list_db_servers(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1226,8 +1226,8 @@ class AsyncCloudExadataInfrastructureResource:
 
     async def update_cloud_exadata_infrastructure_storage_capacity(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.update_cloud_exadata_infrastructure_storage_capacity_output.UpdateCloudExadataInfrastructureStorageCapacityOutput":
         """<p>Adds storage capacity to the specified Exadata infrastructure.</p>
@@ -1278,9 +1278,9 @@ class AsyncCloudExadataInfrastructureResource:
 
     async def update_exascale_cloud_exadata_infrastructure(
         self,
+        *,
         cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         total_storage_size_in_g_bs: int,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         total_vm_storage_size_in_g_bs: Optional[int] = None,
     ) -> "capo_odb.types.update_exascale_cloud_exadata_infrastructure_output.UpdateExascaleCloudExadataInfrastructureOutput":

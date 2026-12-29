@@ -33,8 +33,8 @@ class TableBucketLoggingResource:
 
     def get_table_bucket_logging(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[S3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_bucket_logging_response.GetTableBucketLoggingResponse":
         """<p>Gets the server access logging configuration for a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-server-logs.html">Server access logging for table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketLogging</code> permission to use this operation.</p> </dd> </dl>
@@ -93,9 +93,9 @@ class TableBucketLoggingResource:
 
     def put_table_bucket_logging(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         table_bucket_logging_status: "capo_s3tables.types.table_bucket_logging_status.TableBucketLoggingStatus",
-        *,
         config_overrides: Optional[S3TablesClientConfig] = None,
     ) -> None:
         """<p>Sets, updates, or removes the server access logging configuration for a table bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the table bucket and its tables to the target general purpose bucket that you specify. To disable logging, call this operation with an empty <code>tableBucketLoggingStatus</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-server-logs.html">Server access logging for table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketLogging</code> permission to use this operation.</p> </dd> </dl>
@@ -159,8 +159,8 @@ class AsyncTableBucketLoggingResource:
 
     async def get_table_bucket_logging(
         self,
-        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         *,
+        table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_bucket_logging_response.GetTableBucketLoggingResponse":
         """<p>Gets the server access logging configuration for a table bucket. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-server-logs.html">Server access logging for table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableBucketLogging</code> permission to use this operation.</p> </dd> </dl>
@@ -220,9 +220,9 @@ class AsyncTableBucketLoggingResource:
 
     async def put_table_bucket_logging(
         self,
+        *,
         table_bucket_arn: "capo_s3tables.types.table_bucket_arn.TableBucketARN",
         table_bucket_logging_status: "capo_s3tables.types.table_bucket_logging_status.TableBucketLoggingStatus",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Sets, updates, or removes the server access logging configuration for a table bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the table bucket and its tables to the target general purpose bucket that you specify. To disable logging, call this operation with an empty <code>tableBucketLoggingStatus</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-server-logs.html">Server access logging for table buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:PutTableBucketLogging</code> permission to use this operation.</p> </dd> </dl>

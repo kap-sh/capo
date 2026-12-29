@@ -40,9 +40,9 @@ class Channel:
 
     def put(
         self,
+        *,
         arn: "capo_notifications.types.channel_arn.ChannelArn",
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
-        *,
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.associate_channel_response.AssociateChannelResponse":
         """<p>Associates a delivery <a href="https://docs.aws.amazon.com/notifications/latest/userguide/managing-delivery-channels.html">Channel</a> with a particular <code>NotificationConfiguration</code>. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
@@ -94,9 +94,9 @@ class Channel:
 
     def delete(
         self,
+        *,
         arn: "capo_notifications.types.channel_arn.ChannelArn",
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
-        *,
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.disassociate_channel_response.DisassociateChannelResponse":
         """<p>Disassociates a Channel from a specified <code>NotificationConfiguration</code>. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
@@ -146,8 +146,8 @@ class Channel:
 
     def list(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -208,9 +208,9 @@ class AsyncChannel:
 
     async def put(
         self,
+        *,
         arn: "capo_notifications.types.channel_arn.ChannelArn",
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.associate_channel_response.AssociateChannelResponse":
         """<p>Associates a delivery <a href="https://docs.aws.amazon.com/notifications/latest/userguide/managing-delivery-channels.html">Channel</a> with a particular <code>NotificationConfiguration</code>. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
@@ -263,9 +263,9 @@ class AsyncChannel:
 
     async def delete(
         self,
+        *,
         arn: "capo_notifications.types.channel_arn.ChannelArn",
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.disassociate_channel_response.DisassociateChannelResponse":
         """<p>Disassociates a Channel from a specified <code>NotificationConfiguration</code>. Supported Channels include Amazon Q Developer in chat applications, the Console Mobile Application, and emails (notifications-contacts).</p>
@@ -316,8 +316,8 @@ class AsyncChannel:
 
     async def list(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,

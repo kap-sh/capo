@@ -33,8 +33,8 @@ class ContactInformationResource:
 
     def put(
         self,
-        contact_information: "capo_account.types.contact_information.ContactInformation",
         *,
+        contact_information: "capo_account.types.contact_information.ContactInformation",
         config_overrides: Optional[AccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -157,8 +157,8 @@ class AsyncContactInformationResource:
 
     async def put(
         self,
-        contact_information: "capo_account.types.contact_information.ContactInformation",
         *,
+        contact_information: "capo_account.types.contact_information.ContactInformation",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:

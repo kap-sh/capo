@@ -266,9 +266,9 @@ class Route53DomainsClient:
 
     def accept_domain_transfer_from_another_aws_account(
         self,
+        *,
         domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         password: "capo_route_53_domains.types.password.Password",
-        *,
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.accept_domain_transfer_from_another_aws_account_response.AcceptDomainTransferFromAnotherAwsAccountResponse":
         """<p>Accepts the transfer of a domain from another Amazon Web Services account to the currentAmazon Web Services account. You initiate a transfer between Amazon Web Services accounts using <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_TransferDomainToAnotherAwsAccount.html">TransferDomainToAnotherAwsAccount</a>.</p> <p>If you use the CLI command at <a href="https://docs.aws.amazon.com/cli/latest/reference/route53domains/accept-domain-transfer-from-another-aws-account.html">accept-domain-transfer-from-another-aws-account</a>, use JSON format as input instead of text because otherwise CLI will throw an error from domain transfer input that includes single quotes.</p> <p>Use either <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ListOperations.html">ListOperations</a> or <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetOperationDetail.html">GetOperationDetail</a> to determine whether the operation succeeded. <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetOperationDetail.html">GetOperationDetail</a> provides additional information, for example, <code>Domain Transfer from Aws Account 111122223333 has been cancelled</code>. </p>
@@ -340,9 +340,9 @@ class Route53DomainsClient:
 
     def associate_delegation_signer_to_domain(
         self,
+        *,
         domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         signing_attributes: "capo_route_53_domains.types.dnssec_signing_attributes.DnssecSigningAttributes",
-        *,
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.associate_delegation_signer_to_domain_response.AssociateDelegationSignerToDomainResponse":
         """<p> Creates a delegation signer (DS) record in the registry zone for this domain name.</p> <p>Note that creating DS record at the registry impacts DNSSEC validation of your DNS records. This action may render your domain name unavailable on the internet if the steps are completed in the wrong order, or with incorrect timing. For more information about DNSSEC signing, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring-dnssec.html">Configuring DNSSEC signing</a> in the <i>Route 53 developer guide</i>.</p>
@@ -404,8 +404,8 @@ class Route53DomainsClient:
 
     def cancel_domain_transfer_to_another_aws_account(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.cancel_domain_transfer_to_another_aws_account_response.CancelDomainTransferToAnotherAwsAccountResponse":
         """<p>Cancels the transfer of a domain from the current Amazon Web Services account to another Amazon Web Services account. You initiate a transfer betweenAmazon Web Services accounts using <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_TransferDomainToAnotherAwsAccount.html">TransferDomainToAnotherAwsAccount</a>. </p> <important> <p>You must cancel the transfer before the other Amazon Web Services account accepts the transfer using <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_AcceptDomainTransferFromAnotherAwsAccount.html">AcceptDomainTransferFromAnotherAwsAccount</a>.</p> </important> <p>Use either <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ListOperations.html">ListOperations</a> or <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetOperationDetail.html">GetOperationDetail</a> to determine whether the operation succeeded. <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetOperationDetail.html">GetOperationDetail</a> provides additional information, for example, <code>Domain Transfer from Aws Account 111122223333 has been cancelled</code>. </p>
@@ -463,8 +463,8 @@ class Route53DomainsClient:
 
     def check_domain_availability(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
         idn_lang_code: Optional[
             "capo_route_53_domains.types.lang_code.LangCode"
@@ -527,8 +527,8 @@ class Route53DomainsClient:
 
     def check_domain_transferability(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
         auth_code: Optional[
             "capo_route_53_domains.types.domain_auth_code.DomainAuthCode"
@@ -601,8 +601,8 @@ class Route53DomainsClient:
 
     def delete_domain(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.delete_domain_response.DeleteDomainResponse":
         """<p>This operation deletes the specified domain. This action is permanent. For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-delete.html">Deleting a domain name registration</a>.</p> <p>To transfer the domain registration to another registrar, use the transfer process that’s provided by the registrar to which you want to transfer the registration. Otherwise, the following apply:</p> <ol> <li> <p>You can’t get a refund for the cost of a deleted domain registration.</p> </li> <li> <p>The registry for the top-level domain might hold the domain name for a brief time before releasing it for other users to register (varies by registry). </p> </li> <li> <p>When the registration has been deleted, we'll send you a confirmation to the registrant contact. The email will come from <code>noreply@domainnameverification.net</code> or <code>noreply@emailverification.info</code> or <code>noreply@registrar.amazon</code>.</p> </li> </ol>
@@ -660,9 +660,9 @@ class Route53DomainsClient:
 
     def delete_tags_for_domain(
         self,
+        *,
         domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         tags_to_delete: "capo_route_53_domains.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.delete_tags_for_domain_response.DeleteTagsForDomainResponse":
         """<p>This operation deletes the specified tags for a domain.</p> <p>All tag operations are eventually consistent; subsequent operations might not immediately represent all issued operations.</p>
@@ -721,8 +721,8 @@ class Route53DomainsClient:
 
     def disable_domain_auto_renew(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.disable_domain_auto_renew_response.DisableDomainAutoRenewResponse":
         """<p>This operation disables automatic renewal of domain registration for the specified domain.</p>
@@ -778,8 +778,8 @@ class Route53DomainsClient:
 
     def disable_domain_transfer_lock(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.disable_domain_transfer_lock_response.DisableDomainTransferLockResponse":
         """<p>This operation removes the transfer lock on the domain (specifically the <code>clientTransferProhibited</code> status) to allow domain transfers. We recommend you refrain from performing this action unless you intend to transfer the domain to a different registrar. Successful submission returns an operation ID that you can use to track the progress and completion of the action. If the request is not completed successfully, the domain registrant will be notified by email.</p>
@@ -838,9 +838,9 @@ class Route53DomainsClient:
 
     def disassociate_delegation_signer_from_domain(
         self,
+        *,
         domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         id: "capo_route_53_domains.types.string.String",
-        *,
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.disassociate_delegation_signer_from_domain_response.DisassociateDelegationSignerFromDomainResponse":
         """<p>Deletes a delegation signer (DS) record in the registry zone for this domain name.</p>
@@ -901,8 +901,8 @@ class Route53DomainsClient:
 
     def enable_domain_auto_renew(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.enable_domain_auto_renew_response.EnableDomainAutoRenewResponse":
         """<p>This operation configures Amazon Route 53 to automatically renew the specified domain before the domain registration expires. The cost of renewing your domain registration is billed to your Amazon Web Services account.</p> <p>The period during which you can renew a domain name varies by TLD. For a list of TLDs and their renewal policies, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/registrar-tld-list.html">Domains That You Can Register with Amazon Route 53</a> in the <i>Amazon Route 53 Developer Guide</i>. Route 53 requires that you renew before the end of the renewal period so we can complete processing before the deadline.</p>
@@ -959,8 +959,8 @@ class Route53DomainsClient:
 
     def enable_domain_transfer_lock(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.enable_domain_transfer_lock_response.EnableDomainTransferLockResponse":
         """<p>This operation sets the transfer lock on the domain (specifically the <code>clientTransferProhibited</code> status) to prevent domain transfers. Successful submission returns an operation ID that you can use to track the progress and completion of the action. If the request is not completed successfully, the domain registrant will be notified by email.</p>
@@ -1079,8 +1079,8 @@ class Route53DomainsClient:
 
     def get_domain_detail(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> (
         "capo_route_53_domains.types.get_domain_detail_response.GetDomainDetailResponse"
@@ -1150,8 +1150,8 @@ class Route53DomainsClient:
 
     def get_domain_prices(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> (
         "capo_route_53_domains.types.get_domain_prices_response.GetDomainPricesResponse"
@@ -1210,10 +1210,10 @@ class Route53DomainsClient:
 
     def get_domain_suggestions(
         self,
+        *,
         domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         suggestion_count: "capo_route_53_domains.types.integer.Integer",
         only_available: "capo_route_53_domains.types.boolean.Boolean",
-        *,
         config_overrides: Optional[Route53DomainsClientConfig] = None,
         only_standard_prices: Optional[
             "capo_route_53_domains.types.boolean.Boolean"
@@ -1280,8 +1280,8 @@ class Route53DomainsClient:
 
     def get_operation_detail(
         self,
-        operation_id: "capo_route_53_domains.types.operation_id.OperationId",
         *,
+        operation_id: "capo_route_53_domains.types.operation_id.OperationId",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.get_operation_detail_response.GetOperationDetailResponse":
         """<p>This operation returns the current status of an operation that is not completed.</p>
@@ -1667,8 +1667,8 @@ class Route53DomainsClient:
 
     def list_tags_for_domain(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.list_tags_for_domain_response.ListTagsForDomainResponse":
         """<p>This operation returns all of the tags that are associated with the specified domain.</p> <p>All tag operations are eventually consistent; subsequent operations might not immediately represent all issued operations.</p>
@@ -1725,9 +1725,9 @@ class Route53DomainsClient:
 
     def push_domain(
         self,
+        *,
         domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         target: "capo_route_53_domains.types.label.Label",
-        *,
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> None:
         """<p> Moves a domain from Amazon Web Services to another registrar. </p> <p>Supported actions:</p> <ul> <li> <p>Changes the IPS tags of a .uk domain, and pushes it to transit. Transit means that the domain is ready to be transferred to another registrar.</p> </li> </ul>
@@ -1785,12 +1785,12 @@ class Route53DomainsClient:
 
     def register_domain(
         self,
+        *,
         domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         duration_in_years: "capo_route_53_domains.types.duration_in_years.DurationInYears",
         admin_contact: "capo_route_53_domains.types.contact_detail.ContactDetail",
         registrant_contact: "capo_route_53_domains.types.contact_detail.ContactDetail",
         tech_contact: "capo_route_53_domains.types.contact_detail.ContactDetail",
-        *,
         config_overrides: Optional[Route53DomainsClientConfig] = None,
         idn_lang_code: Optional[
             "capo_route_53_domains.types.lang_code.LangCode"
@@ -1914,8 +1914,8 @@ class Route53DomainsClient:
 
     def reject_domain_transfer_from_another_aws_account(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.reject_domain_transfer_from_another_aws_account_response.RejectDomainTransferFromAnotherAwsAccountResponse":
         """<p>Rejects the transfer of a domain from another Amazon Web Services account to the current Amazon Web Services account. You initiate a transfer betweenAmazon Web Services accounts using <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_TransferDomainToAnotherAwsAccount.html">TransferDomainToAnotherAwsAccount</a>. </p> <p>Use either <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ListOperations.html">ListOperations</a> or <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetOperationDetail.html">GetOperationDetail</a> to determine whether the operation succeeded. <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetOperationDetail.html">GetOperationDetail</a> provides additional information, for example, <code>Domain Transfer from Aws Account 111122223333 has been cancelled</code>. </p>
@@ -1973,9 +1973,9 @@ class Route53DomainsClient:
 
     def renew_domain(
         self,
+        *,
         domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         current_expiry_year: "capo_route_53_domains.types.current_expiry_year.CurrentExpiryYear",
-        *,
         config_overrides: Optional[Route53DomainsClientConfig] = None,
         duration_in_years: Optional[
             "capo_route_53_domains.types.duration_in_years.DurationInYears"
@@ -2119,8 +2119,8 @@ class Route53DomainsClient:
 
     def resend_operation_authorization(
         self,
-        operation_id: "capo_route_53_domains.types.operation_id.OperationId",
         *,
+        operation_id: "capo_route_53_domains.types.operation_id.OperationId",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> None:
         """<p> Resend the form of authorization email for this operation. </p>
@@ -2174,8 +2174,8 @@ class Route53DomainsClient:
 
     def restore_domain(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
         consent: Optional["capo_route_53_domains.types.consent.Consent"] = None,
     ) -> "capo_route_53_domains.types.restore_domain_response.RestoreDomainResponse":
@@ -2237,8 +2237,8 @@ class Route53DomainsClient:
 
     def retrieve_domain_auth_code(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.retrieve_domain_auth_code_response.RetrieveDomainAuthCodeResponse":
         """<p>This operation returns the authorization code for the domain. To transfer a domain to another registrar, you provide this value to the new registrar.</p>
@@ -2305,11 +2305,11 @@ class Route53DomainsClient:
 
     def transfer_domain(
         self,
+        *,
         domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         admin_contact: "capo_route_53_domains.types.contact_detail.ContactDetail",
         registrant_contact: "capo_route_53_domains.types.contact_detail.ContactDetail",
         tech_contact: "capo_route_53_domains.types.contact_detail.ContactDetail",
-        *,
         config_overrides: Optional[Route53DomainsClientConfig] = None,
         idn_lang_code: Optional[
             "capo_route_53_domains.types.lang_code.LangCode"
@@ -2449,9 +2449,9 @@ class Route53DomainsClient:
 
     def transfer_domain_to_another_aws_account(
         self,
+        *,
         domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         account_id: "capo_route_53_domains.types.account_id.AccountId",
-        *,
         config_overrides: Optional[Route53DomainsClientConfig] = None,
     ) -> "capo_route_53_domains.types.transfer_domain_to_another_aws_account_response.TransferDomainToAnotherAwsAccountResponse":
         """<p>Transfers a domain from the current Amazon Web Services account to another Amazon Web Services account. Note the following:</p> <ul> <li> <p>The Amazon Web Services account that you're transferring the domain to must accept the transfer. If the other account doesn't accept the transfer within 3 days, we cancel the transfer. See <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_AcceptDomainTransferFromAnotherAwsAccount.html">AcceptDomainTransferFromAnotherAwsAccount</a>. </p> </li> <li> <p>You can cancel the transfer before the other account accepts it. See <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_CancelDomainTransferToAnotherAwsAccount.html">CancelDomainTransferToAnotherAwsAccount</a>. </p> </li> <li> <p>The other account can reject the transfer. See <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_RejectDomainTransferFromAnotherAwsAccount.html">RejectDomainTransferFromAnotherAwsAccount</a>. </p> </li> </ul> <important> <p>When you transfer a domain from one Amazon Web Services account to another, Route 53 doesn't transfer the hosted zone that is associated with the domain. DNS resolution isn't affected if the domain and the hosted zone are owned by separate accounts, so transferring the hosted zone is optional. For information about transferring the hosted zone to another Amazon Web Services account, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-migrating.html">Migrating a Hosted Zone to a Different Amazon Web Services Account</a> in the <i>Amazon Route 53 Developer Guide</i>.</p> </important> <p>Use either <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ListOperations.html">ListOperations</a> or <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetOperationDetail.html">GetOperationDetail</a> to determine whether the operation succeeded. <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetOperationDetail.html">GetOperationDetail</a> provides additional information, for example, <code>Domain Transfer from Aws Account 111122223333 has been cancelled</code>. </p>
@@ -2523,8 +2523,8 @@ class Route53DomainsClient:
 
     def update_domain_contact(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
         admin_contact: Optional[
             "capo_route_53_domains.types.contact_detail.ContactDetail"
@@ -2621,8 +2621,8 @@ class Route53DomainsClient:
 
     def update_domain_contact_privacy(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
         admin_privacy: Optional["capo_route_53_domains.types.boolean.Boolean"] = None,
         registrant_privacy: Optional[
@@ -2699,9 +2699,9 @@ class Route53DomainsClient:
 
     def update_domain_nameservers(
         self,
+        *,
         domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         nameservers: "capo_route_53_domains.types.nameserver_list.NameserverList",
-        *,
         config_overrides: Optional[Route53DomainsClientConfig] = None,
         fi_auth_key: Optional[
             "capo_route_53_domains.types.fi_auth_key.FIAuthKey"
@@ -2778,8 +2778,8 @@ class Route53DomainsClient:
 
     def update_tags_for_domain(
         self,
-        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         *,
+        domain_name: "capo_route_53_domains.types.domain_name.DomainName",
         config_overrides: Optional[Route53DomainsClientConfig] = None,
         tags_to_update: Optional["capo_route_53_domains.types.tag_list.TagList"] = None,
     ) -> "capo_route_53_domains.types.update_tags_for_domain_response.UpdateTagsForDomainResponse":

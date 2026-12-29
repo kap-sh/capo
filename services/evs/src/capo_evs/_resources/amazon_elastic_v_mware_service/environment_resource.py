@@ -92,12 +92,12 @@ class EnvironmentResource:
 
     def create(
         self,
+        *,
         vpc_id: "capo_evs.types.vpc_id.VpcId",
         service_access_subnet_id: "capo_evs.types.subnet_id.SubnetId",
         vcf_version: "capo_evs.types.vcf_version.VcfVersion",
         terms_accepted: bool,
         initial_vlans: "capo_evs.types.initial_vlans.InitialVlans",
-        *,
         config_overrides: Optional[evsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
         environment_name: Optional[
@@ -219,8 +219,8 @@ class EnvironmentResource:
 
     def read(
         self,
-        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         config_overrides: Optional[evsClientConfig] = None,
     ) -> "capo_evs.types.get_environment_response.GetEnvironmentResponse":
         """<p>Returns a description of the specified environment.</p>
@@ -273,8 +273,8 @@ class EnvironmentResource:
 
     def delete(
         self,
-        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         config_overrides: Optional[evsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.delete_environment_response.DeleteEnvironmentResponse":
@@ -387,10 +387,10 @@ class EnvironmentResource:
 
     def associate_eip_to_vlan(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         vlan_name: str,
         allocation_id: "capo_evs.types.allocation_id.AllocationId",
-        *,
         config_overrides: Optional[evsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.associate_eip_to_vlan_response.AssociateEipToVlanResponse":
@@ -445,11 +445,11 @@ class EnvironmentResource:
 
     def create_entitlement(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         connector_id: "capo_evs.types.connector_id.ConnectorId",
         entitlement_type: "capo_evs.types.entitlement_type.EntitlementType",
         vm_ids: "capo_evs.types.vm_id_list.VmIdList",
-        *,
         config_overrides: Optional[evsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.create_entitlement_response.CreateEntitlementResponse":
@@ -506,11 +506,11 @@ class EnvironmentResource:
 
     def create_environment_connector(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         type: "capo_evs.types.connector_type.ConnectorType",
         appliance_fqdn: "capo_evs.types.appliance_fqdn.ApplianceFqdn",
         secret_identifier: "capo_evs.types.secret_identifier.SecretIdentifier",
-        *,
         config_overrides: Optional[evsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.create_environment_connector_response.CreateEnvironmentConnectorResponse":
@@ -567,9 +567,9 @@ class EnvironmentResource:
 
     def create_environment_host(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         host: "capo_evs.types.host_info_for_create.HostInfoForCreate",
-        *,
         config_overrides: Optional[evsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
         esx_version: Optional["capo_evs.types.esx_version.EsxVersion"] = None,
@@ -627,11 +627,11 @@ class EnvironmentResource:
 
     def delete_entitlement(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         connector_id: "capo_evs.types.connector_id.ConnectorId",
         entitlement_type: "capo_evs.types.entitlement_type.EntitlementType",
         vm_ids: "capo_evs.types.vm_id_list.VmIdList",
-        *,
         config_overrides: Optional[evsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.delete_entitlement_response.DeleteEntitlementResponse":
@@ -688,9 +688,9 @@ class EnvironmentResource:
 
     def delete_environment_connector(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         connector_id: "capo_evs.types.connector_id.ConnectorId",
-        *,
         config_overrides: Optional[evsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.delete_environment_connector_response.DeleteEnvironmentConnectorResponse":
@@ -743,9 +743,9 @@ class EnvironmentResource:
 
     def delete_environment_host(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         host_name: "capo_evs.types.host_name.HostName",
-        *,
         config_overrides: Optional[evsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> (
@@ -799,10 +799,10 @@ class EnvironmentResource:
 
     def disassociate_eip_from_vlan(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         vlan_name: str,
         association_id: "capo_evs.types.association_id.AssociationId",
-        *,
         config_overrides: Optional[evsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.disassociate_eip_from_vlan_response.DisassociateEipFromVlanResponse":
@@ -857,8 +857,8 @@ class EnvironmentResource:
 
     def get_depot_url(
         self,
-        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         config_overrides: Optional[evsClientConfig] = None,
         rotate: Optional[bool] = None,
     ) -> "capo_evs.types.get_depot_url_response.GetDepotUrlResponse":
@@ -908,8 +908,8 @@ class EnvironmentResource:
 
     def list_environment_connectors(
         self,
-        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         config_overrides: Optional[evsClientConfig] = None,
         next_token: Optional["capo_evs.types.pagination_token.PaginationToken"] = None,
         max_results: Optional["capo_evs.types.max_results.MaxResults"] = None,
@@ -962,8 +962,8 @@ class EnvironmentResource:
 
     def list_environment_hosts(
         self,
-        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         config_overrides: Optional[evsClientConfig] = None,
         next_token: Optional["capo_evs.types.pagination_token.PaginationToken"] = None,
         max_results: Optional["capo_evs.types.max_results.MaxResults"] = None,
@@ -1016,8 +1016,8 @@ class EnvironmentResource:
 
     def list_environment_vlans(
         self,
-        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         config_overrides: Optional[evsClientConfig] = None,
         next_token: Optional["capo_evs.types.pagination_token.PaginationToken"] = None,
         max_results: Optional["capo_evs.types.max_results.MaxResults"] = None,
@@ -1070,10 +1070,10 @@ class EnvironmentResource:
 
     def list_vm_entitlements(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         connector_id: "capo_evs.types.connector_id.ConnectorId",
         entitlement_type: "capo_evs.types.entitlement_type.EntitlementType",
-        *,
         config_overrides: Optional[evsClientConfig] = None,
         next_token: Optional["capo_evs.types.pagination_token.PaginationToken"] = None,
         max_results: Optional["capo_evs.types.max_results.MaxResults"] = None,
@@ -1130,9 +1130,9 @@ class EnvironmentResource:
 
     def update_environment_connector(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         connector_id: "capo_evs.types.connector_id.ConnectorId",
-        *,
         config_overrides: Optional[evsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
         appliance_fqdn: Optional["capo_evs.types.appliance_fqdn.ApplianceFqdn"] = None,
@@ -1200,12 +1200,12 @@ class AsyncEnvironmentResource:
 
     async def create(
         self,
+        *,
         vpc_id: "capo_evs.types.vpc_id.VpcId",
         service_access_subnet_id: "capo_evs.types.subnet_id.SubnetId",
         vcf_version: "capo_evs.types.vcf_version.VcfVersion",
         terms_accepted: bool,
         initial_vlans: "capo_evs.types.initial_vlans.InitialVlans",
-        *,
         config_overrides: Optional[AsyncevsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
         environment_name: Optional[
@@ -1328,8 +1328,8 @@ class AsyncEnvironmentResource:
 
     async def read(
         self,
-        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncevsClientConfig] = None,
     ) -> "capo_evs.types.get_environment_response.GetEnvironmentResponse":
         """<p>Returns a description of the specified environment.</p>
@@ -1383,8 +1383,8 @@ class AsyncEnvironmentResource:
 
     async def delete(
         self,
-        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncevsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.delete_environment_response.DeleteEnvironmentResponse":
@@ -1499,10 +1499,10 @@ class AsyncEnvironmentResource:
 
     async def associate_eip_to_vlan(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         vlan_name: str,
         allocation_id: "capo_evs.types.allocation_id.AllocationId",
-        *,
         config_overrides: Optional[AsyncevsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.associate_eip_to_vlan_response.AssociateEipToVlanResponse":
@@ -1558,11 +1558,11 @@ class AsyncEnvironmentResource:
 
     async def create_entitlement(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         connector_id: "capo_evs.types.connector_id.ConnectorId",
         entitlement_type: "capo_evs.types.entitlement_type.EntitlementType",
         vm_ids: "capo_evs.types.vm_id_list.VmIdList",
-        *,
         config_overrides: Optional[AsyncevsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.create_entitlement_response.CreateEntitlementResponse":
@@ -1620,11 +1620,11 @@ class AsyncEnvironmentResource:
 
     async def create_environment_connector(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         type: "capo_evs.types.connector_type.ConnectorType",
         appliance_fqdn: "capo_evs.types.appliance_fqdn.ApplianceFqdn",
         secret_identifier: "capo_evs.types.secret_identifier.SecretIdentifier",
-        *,
         config_overrides: Optional[AsyncevsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.create_environment_connector_response.CreateEnvironmentConnectorResponse":
@@ -1682,9 +1682,9 @@ class AsyncEnvironmentResource:
 
     async def create_environment_host(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         host: "capo_evs.types.host_info_for_create.HostInfoForCreate",
-        *,
         config_overrides: Optional[AsyncevsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
         esx_version: Optional["capo_evs.types.esx_version.EsxVersion"] = None,
@@ -1743,11 +1743,11 @@ class AsyncEnvironmentResource:
 
     async def delete_entitlement(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         connector_id: "capo_evs.types.connector_id.ConnectorId",
         entitlement_type: "capo_evs.types.entitlement_type.EntitlementType",
         vm_ids: "capo_evs.types.vm_id_list.VmIdList",
-        *,
         config_overrides: Optional[AsyncevsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.delete_entitlement_response.DeleteEntitlementResponse":
@@ -1805,9 +1805,9 @@ class AsyncEnvironmentResource:
 
     async def delete_environment_connector(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         connector_id: "capo_evs.types.connector_id.ConnectorId",
-        *,
         config_overrides: Optional[AsyncevsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.delete_environment_connector_response.DeleteEnvironmentConnectorResponse":
@@ -1861,9 +1861,9 @@ class AsyncEnvironmentResource:
 
     async def delete_environment_host(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         host_name: "capo_evs.types.host_name.HostName",
-        *,
         config_overrides: Optional[AsyncevsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> (
@@ -1918,10 +1918,10 @@ class AsyncEnvironmentResource:
 
     async def disassociate_eip_from_vlan(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         vlan_name: str,
         association_id: "capo_evs.types.association_id.AssociationId",
-        *,
         config_overrides: Optional[AsyncevsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
     ) -> "capo_evs.types.disassociate_eip_from_vlan_response.DisassociateEipFromVlanResponse":
@@ -1977,8 +1977,8 @@ class AsyncEnvironmentResource:
 
     async def get_depot_url(
         self,
-        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncevsClientConfig] = None,
         rotate: Optional[bool] = None,
     ) -> "capo_evs.types.get_depot_url_response.GetDepotUrlResponse":
@@ -2029,8 +2029,8 @@ class AsyncEnvironmentResource:
 
     async def list_environment_connectors(
         self,
-        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncevsClientConfig] = None,
         next_token: Optional["capo_evs.types.pagination_token.PaginationToken"] = None,
         max_results: Optional["capo_evs.types.max_results.MaxResults"] = None,
@@ -2084,8 +2084,8 @@ class AsyncEnvironmentResource:
 
     async def list_environment_hosts(
         self,
-        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncevsClientConfig] = None,
         next_token: Optional["capo_evs.types.pagination_token.PaginationToken"] = None,
         max_results: Optional["capo_evs.types.max_results.MaxResults"] = None,
@@ -2139,8 +2139,8 @@ class AsyncEnvironmentResource:
 
     async def list_environment_vlans(
         self,
-        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_evs.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncevsClientConfig] = None,
         next_token: Optional["capo_evs.types.pagination_token.PaginationToken"] = None,
         max_results: Optional["capo_evs.types.max_results.MaxResults"] = None,
@@ -2194,10 +2194,10 @@ class AsyncEnvironmentResource:
 
     async def list_vm_entitlements(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         connector_id: "capo_evs.types.connector_id.ConnectorId",
         entitlement_type: "capo_evs.types.entitlement_type.EntitlementType",
-        *,
         config_overrides: Optional[AsyncevsClientConfig] = None,
         next_token: Optional["capo_evs.types.pagination_token.PaginationToken"] = None,
         max_results: Optional["capo_evs.types.max_results.MaxResults"] = None,
@@ -2255,9 +2255,9 @@ class AsyncEnvironmentResource:
 
     async def update_environment_connector(
         self,
+        *,
         environment_id: "capo_evs.types.environment_id.EnvironmentId",
         connector_id: "capo_evs.types.connector_id.ConnectorId",
-        *,
         config_overrides: Optional[AsyncevsClientConfig] = None,
         client_token: Optional["capo_evs.types.client_token.ClientToken"] = None,
         appliance_fqdn: Optional["capo_evs.types.appliance_fqdn.ApplianceFqdn"] = None,

@@ -635,8 +635,8 @@ class ResourceGroupsTaggingAPIClient:
 
     def get_tag_values(
         self,
-        key: "capo_resource_groups_tagging_api.types.tag_key.TagKey",
         *,
+        key: "capo_resource_groups_tagging_api.types.tag_key.TagKey",
         config_overrides: Optional[ResourceGroupsTaggingAPIClientConfig] = None,
         pagination_token: Optional[
             "capo_resource_groups_tagging_api.types.pagination_token.PaginationToken"
@@ -700,8 +700,8 @@ class ResourceGroupsTaggingAPIClient:
 
     def iter_get_tag_values(
         self,
-        key: "capo_resource_groups_tagging_api.types.tag_key.TagKey",
         *,
+        key: "capo_resource_groups_tagging_api.types.tag_key.TagKey",
         config_overrides: Optional[ResourceGroupsTaggingAPIClientConfig] = None,
         pagination_token: Optional[
             "capo_resource_groups_tagging_api.types.pagination_token.PaginationToken"
@@ -710,9 +710,9 @@ class ResourceGroupsTaggingAPIClient:
         _token = pagination_token
         while True:
             _response = self.get_tag_values(
-                key=key,
                 config_overrides=config_overrides,
                 pagination_token=_token,
+                key=key,
             )
             _page = _resolve_path(_response, ("tag_values",))
             for _item in _page or []:
@@ -817,8 +817,8 @@ class ResourceGroupsTaggingAPIClient:
 
     def start_report_creation(
         self,
-        s3_bucket: "capo_resource_groups_tagging_api.types.s3_bucket.S3Bucket",
         *,
+        s3_bucket: "capo_resource_groups_tagging_api.types.s3_bucket.S3Bucket",
         config_overrides: Optional[ResourceGroupsTaggingAPIClientConfig] = None,
     ) -> "capo_resource_groups_tagging_api.types.start_report_creation_output.StartReportCreationOutput":
         """<p>Generates a report that lists all tagged resources in the accounts across your organization and tells whether each resource is compliant with the effective tag policy. Compliance data is refreshed daily. The report is generated asynchronously.</p> <p>The generated report is saved to the following location:</p> <p> <code>s3://amzn-s3-demo-bucket/AwsTagPolicies/o-exampleorgid/YYYY-MM-ddTHH:mm:ssZ/report.csv</code> </p> <p>For more information about evaluating resource compliance with tag policies, including the required permissions, review <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/tag-policies-orgs.html#tag-policies-permissions-org">Permissions for evaluating organization-wide compliance</a> in the <i>Tagging Amazon Web Services Resources and Tag Editor</i> user guide. </p> <p>You can call this operation only from the organization's management account and from the us-east-1 Region.</p> <p>If the account associated with the identity used to call <code>StartReportCreation</code> is different from the account that owns the Amazon S3 bucket, there must be a bucket policy attached to the bucket to provide access. For more information, review <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/tag-policies-orgs.html#bucket-policy">Amazon S3 bucket policy for report storage</a> in the <i>Tagging Amazon Web Services Resources and Tag Editor</i> user guide.</p>
@@ -877,9 +877,9 @@ class ResourceGroupsTaggingAPIClient:
 
     def tag_resources(
         self,
+        *,
         resource_arn_list: "capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag.ResourceARNListForTagUntag",
         tags: "capo_resource_groups_tagging_api.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[ResourceGroupsTaggingAPIClientConfig] = None,
     ) -> (
         "capo_resource_groups_tagging_api.types.tag_resources_output.TagResourcesOutput"
@@ -940,9 +940,9 @@ class ResourceGroupsTaggingAPIClient:
 
     def untag_resources(
         self,
+        *,
         resource_arn_list: "capo_resource_groups_tagging_api.types.resource_arn_list_for_tag_untag.ResourceARNListForTagUntag",
         tag_keys: "capo_resource_groups_tagging_api.types.tag_key_list_for_untag.TagKeyListForUntag",
-        *,
         config_overrides: Optional[ResourceGroupsTaggingAPIClientConfig] = None,
     ) -> "capo_resource_groups_tagging_api.types.untag_resources_output.UntagResourcesOutput":
         """<p>Removes the specified tags from the specified resources. When you specify a tag key, the action removes both that key and its associated value. The operation succeeds even if you attempt to remove tags from a resource that were already removed. Note the following:</p> <ul> <li> <p>To remove tags from a resource, you need the necessary permissions for the service that the resource belongs to as well as permissions for removing tags. For more information, see the documentation for the service whose resource you want to untag.</p> </li> <li> <p>You can only tag resources that are located in the specified Amazon Web Services Region for the calling Amazon Web Services account.</p> </li> </ul> <p> <b>Minimum permissions</b> </p> <p>In addition to the <code>tag:UntagResources</code> permission required by this operation, you must also have the remove tags permission defined by the service that created the resource. For example, to remove the tags from an Amazon EC2 instance using the <code>UntagResources</code> operation, you must have both of the following permissions:</p> <ul> <li> <p> <code>tag:UntagResources</code> </p> </li> <li> <p> <code>ec2:DeleteTags</code> </p> </li> </ul> <note> <p>In addition, some services might have specific requirements for untagging some types of resources. For example, to untag Amazon Web Services Glue Connection, you must also have the <code>glue:GetConnection</code> permission. If the expected minimum permissions don't work, check the documentation for that service's tagging APIs for more information.</p> </note>

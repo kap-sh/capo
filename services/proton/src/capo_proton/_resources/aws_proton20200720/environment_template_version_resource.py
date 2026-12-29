@@ -47,9 +47,9 @@ class EnvironmentTemplateVersionResource:
 
     def create(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         source: "capo_proton.types.template_version_source_input.TemplateVersionSourceInput",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         client_token: Optional["capo_proton.types.client_token.ClientToken"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -143,10 +143,10 @@ class EnvironmentTemplateVersionResource:
 
     def read(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_environment_template_version_output.GetEnvironmentTemplateVersionOutput":
         """<p>Get detailed data for a major or minor version of an environment template.</p>
@@ -210,10 +210,10 @@ class EnvironmentTemplateVersionResource:
 
     def update(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         status: Optional[
@@ -299,10 +299,10 @@ class EnvironmentTemplateVersionResource:
 
     def delete(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_environment_template_version_output.DeleteEnvironmentTemplateVersionOutput":
         """<p>If no other minor versions of an environment template exist, delete a major version of the environment template if it's not the <code>Recommended</code> version. Delete the <code>Recommended</code> version of the environment template if no other major versions or minor versions of the environment template exist. A major version of an environment template is a version that's not backward compatible.</p> <p>Delete a minor version of an environment template if it <i>isn't</i> the <code>Recommended</code> version. Delete a <code>Recommended</code> minor version of the environment template if no other minor versions of the environment template exist. A minor version of an environment template is a version that's backward compatible.</p>
@@ -367,8 +367,8 @@ class EnvironmentTemplateVersionResource:
 
     def list(
         self,
-        template_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        template_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional["capo_proton.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -449,9 +449,9 @@ class AsyncEnvironmentTemplateVersionResource:
 
     async def create(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         source: "capo_proton.types.template_version_source_input.TemplateVersionSourceInput",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         client_token: Optional["capo_proton.types.client_token.ClientToken"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -546,10 +546,10 @@ class AsyncEnvironmentTemplateVersionResource:
 
     async def read(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.get_environment_template_version_output.GetEnvironmentTemplateVersionOutput":
         """<p>Get detailed data for a major or minor version of an environment template.</p>
@@ -614,10 +614,10 @@ class AsyncEnvironmentTemplateVersionResource:
 
     async def update(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         status: Optional[
@@ -704,10 +704,10 @@ class AsyncEnvironmentTemplateVersionResource:
 
     async def delete(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_environment_template_version_output.DeleteEnvironmentTemplateVersionOutput":
         """<p>If no other minor versions of an environment template exist, delete a major version of the environment template if it's not the <code>Recommended</code> version. Delete the <code>Recommended</code> version of the environment template if no other major versions or minor versions of the environment template exist. A major version of an environment template is a version that's not backward compatible.</p> <p>Delete a minor version of an environment template if it <i>isn't</i> the <code>Recommended</code> version. Delete a <code>Recommended</code> minor version of the environment template if no other minor versions of the environment template exist. A minor version of an environment template is a version that's backward compatible.</p>
@@ -773,8 +773,8 @@ class AsyncEnvironmentTemplateVersionResource:
 
     async def list(
         self,
-        template_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        template_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         next_token: Optional["capo_proton.types.next_token.NextToken"] = None,
         max_results: Optional[

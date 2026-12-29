@@ -176,8 +176,8 @@ class AsyncMarketplaceEntitlementServiceClient:
 
     async def get_entitlements(
         self,
-        product_code: "capo_marketplace_entitlement_service.types.product_code.ProductCode",
         *,
+        product_code: "capo_marketplace_entitlement_service.types.product_code.ProductCode",
         config_overrides: Optional[
             AsyncMarketplaceEntitlementServiceClientConfig
         ] = None,
@@ -256,8 +256,8 @@ class AsyncMarketplaceEntitlementServiceClient:
 
     async def iter_get_entitlements(
         self,
-        product_code: "capo_marketplace_entitlement_service.types.product_code.ProductCode",
         *,
+        product_code: "capo_marketplace_entitlement_service.types.product_code.ProductCode",
         config_overrides: Optional[
             AsyncMarketplaceEntitlementServiceClientConfig
         ] = None,
@@ -274,8 +274,8 @@ class AsyncMarketplaceEntitlementServiceClient:
         _token = next_token
         while True:
             _response = await self.get_entitlements(
-                product_code=product_code,
                 config_overrides=config_overrides,
+                product_code=product_code,
                 filter=filter,
                 next_token=_token,
                 max_results=max_results,

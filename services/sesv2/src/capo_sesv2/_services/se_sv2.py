@@ -525,9 +525,9 @@ class SESv2Client:
 
     def associate_email_identity_certificate(
         self,
+        *,
         email_identity: "capo_sesv2.types.identity.Identity",
         certificate_arn: "capo_sesv2.types.certificate_arn.CertificateArn",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         from_address: Optional["capo_sesv2.types.email_address.EmailAddress"] = None,
     ) -> "capo_sesv2.types.associate_email_identity_certificate_response.AssociateEmailIdentityCertificateResponse":
@@ -580,8 +580,8 @@ class SESv2Client:
 
     def batch_get_metric_data(
         self,
-        queries: "capo_sesv2.types.batch_get_metric_data_queries.BatchGetMetricDataQueries",
         *,
+        queries: "capo_sesv2.types.batch_get_metric_data_queries.BatchGetMetricDataQueries",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.batch_get_metric_data_response.BatchGetMetricDataResponse":
         """<p>Retrieves batches of metric data collected based on your sending activity.</p> <p>You can execute this operation no more than 16 times per second, and with at most 160 queries from the batches per second (cumulative).</p>
@@ -628,8 +628,8 @@ class SESv2Client:
 
     def cancel_export_job(
         self,
-        job_id: "capo_sesv2.types.job_id.JobId",
         *,
+        job_id: "capo_sesv2.types.job_id.JobId",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.cancel_export_job_response.CancelExportJobResponse":
         """<p>Cancels an export job.</p>
@@ -681,8 +681,8 @@ class SESv2Client:
 
     def create_configuration_set(
         self,
-        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         tracking_options: Optional[
             "capo_sesv2.types.tracking_options.TrackingOptions"
@@ -787,10 +787,10 @@ class SESv2Client:
 
     def create_configuration_set_event_destination(
         self,
+        *,
         configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         event_destination_name: "capo_sesv2.types.event_destination_name.EventDestinationName",
         event_destination: "capo_sesv2.types.event_destination_definition.EventDestinationDefinition",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.create_configuration_set_event_destination_response.CreateConfigurationSetEventDestinationResponse":
         """<p>Create an event destination. <i>Events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the specified target.</p> <p>A single configuration set can include more than one event destination.</p>
@@ -842,9 +842,9 @@ class SESv2Client:
 
     def create_contact(
         self,
+        *,
         contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         email_address: "capo_sesv2.types.email_address.EmailAddress",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         topic_preferences: Optional[
             "capo_sesv2.types.topic_preference_list.TopicPreferenceList"
@@ -925,8 +925,8 @@ class SESv2Client:
 
     def create_contact_list(
         self,
-        contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         *,
+        contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         topics: Optional["capo_sesv2.types.topics.Topics"] = None,
         description: Optional["capo_sesv2.types.description.Description"] = None,
@@ -991,13 +991,13 @@ class SESv2Client:
 
     def create_custom_verification_email_template(
         self,
+        *,
         template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         from_email_address: "capo_sesv2.types.email_address.EmailAddress",
         template_subject: "capo_sesv2.types.email_template_subject.EmailTemplateSubject",
         template_content: "capo_sesv2.types.template_content.TemplateContent",
         success_redirection_url: "capo_sesv2.types.success_redirection_url.SuccessRedirectionURL",
         failure_redirection_url: "capo_sesv2.types.failure_redirection_url.FailureRedirectionURL",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         tags: Optional["capo_sesv2.types.tag_list.TagList"] = None,
     ) -> "capo_sesv2.types.create_custom_verification_email_template_response.CreateCustomVerificationEmailTemplateResponse":
@@ -1059,8 +1059,8 @@ class SESv2Client:
 
     def create_dedicated_ip_pool(
         self,
-        pool_name: "capo_sesv2.types.pool_name.PoolName",
         *,
+        pool_name: "capo_sesv2.types.pool_name.PoolName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         tags: Optional["capo_sesv2.types.tag_list.TagList"] = None,
         scaling_mode: Optional["capo_sesv2.types.scaling_mode.ScalingMode"] = None,
@@ -1116,9 +1116,9 @@ class SESv2Client:
 
     def create_deliverability_test_report(
         self,
+        *,
         from_email_address: "capo_sesv2.types.email_address.EmailAddress",
         content: "capo_sesv2.types.email_content.EmailContent",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         report_name: Optional["capo_sesv2.types.report_name.ReportName"] = None,
         tags: Optional["capo_sesv2.types.tag_list.TagList"] = None,
@@ -1180,8 +1180,8 @@ class SESv2Client:
 
     def create_dns_setup_url(
         self,
-        email_identity: "capo_sesv2.types.identity.Identity",
         *,
+        email_identity: "capo_sesv2.types.identity.Identity",
         config_overrides: Optional[SESv2ClientConfig] = None,
         dkim: Optional["capo_sesv2.types.dns_setup_dkim.DnsSetupDkim"] = None,
         mail_from: Optional[
@@ -1263,8 +1263,8 @@ class SESv2Client:
 
     def create_email_identity(
         self,
-        email_identity: "capo_sesv2.types.identity.Identity",
         *,
+        email_identity: "capo_sesv2.types.identity.Identity",
         config_overrides: Optional[SESv2ClientConfig] = None,
         tags: Optional["capo_sesv2.types.tag_list.TagList"] = None,
         dkim_signing_attributes: Optional[
@@ -1339,10 +1339,10 @@ class SESv2Client:
 
     def create_email_identity_policy(
         self,
+        *,
         email_identity: "capo_sesv2.types.identity.Identity",
         policy_name: "capo_sesv2.types.policy_name.PolicyName",
         policy: "capo_sesv2.types.policy.Policy",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.create_email_identity_policy_response.CreateEmailIdentityPolicyResponse":
         """<p>Creates the specified sending authorization policy for the given identity (an email address or a domain).</p> <note> <p>This API is for the identity owner only. If you have not verified the identity, this API will return an error.</p> </note> <p>Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1394,9 +1394,9 @@ class SESv2Client:
 
     def create_email_template(
         self,
+        *,
         template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         template_content: "capo_sesv2.types.email_template_content.EmailTemplateContent",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         tags: Optional["capo_sesv2.types.tag_list.TagList"] = None,
     ) -> "capo_sesv2.types.create_email_template_response.CreateEmailTemplateResponse":
@@ -1449,9 +1449,9 @@ class SESv2Client:
 
     def create_export_job(
         self,
+        *,
         export_data_source: "capo_sesv2.types.export_data_source.ExportDataSource",
         export_destination: "capo_sesv2.types.export_destination.ExportDestination",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.create_export_job_response.CreateExportJobResponse":
         """<p>Creates an export job for a data source and destination.</p> <p>Export jobs run asynchronously. This operation returns a <code>JobId</code>. Call <code>GetExportJob</code> with that ID until <code>JobStatus</code> is <code>COMPLETED</code>, <code>FAILED</code>, or <code>CANCELLED</code>. When the status is <code>COMPLETED</code>, download the export file from the pre-signed URL in <code>ExportDestination.S3Url</code>. When the status is <code>FAILED</code>, see <code>FailureInfo</code>. To store a copy in your own bucket, upload the downloaded file to your bucket. Do not include <code>S3Url</code> in the request.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1518,9 +1518,9 @@ class SESv2Client:
 
     def create_import_job(
         self,
+        *,
         import_destination: "capo_sesv2.types.import_destination.ImportDestination",
         import_data_source: "capo_sesv2.types.import_data_source.ImportDataSource",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.create_import_job_response.CreateImportJobResponse":
         """<p>Creates an import job for a data destination.</p>
@@ -1568,9 +1568,9 @@ class SESv2Client:
 
     def create_multi_region_endpoint(
         self,
+        *,
         endpoint_name: "capo_sesv2.types.endpoint_name.EndpointName",
         details: "capo_sesv2.types.details.Details",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         tags: Optional["capo_sesv2.types.tag_list.TagList"] = None,
     ) -> "capo_sesv2.types.create_multi_region_endpoint_response.CreateMultiRegionEndpointResponse":
@@ -1623,8 +1623,8 @@ class SESv2Client:
 
     def create_tenant(
         self,
-        tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         *,
+        tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         tags: Optional["capo_sesv2.types.tag_list.TagList"] = None,
         suppression_attributes: Optional[
@@ -1681,9 +1681,9 @@ class SESv2Client:
 
     def create_tenant_resource_association(
         self,
+        *,
         tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         resource_arn: "capo_sesv2.types.amazon_resource_name.AmazonResourceName",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.create_tenant_resource_association_response.CreateTenantResourceAssociationResponse":
         """<p>Associate a resource with a tenant.</p> <p> <i>Resources</i> can be email identities, configuration sets, or email templates. When you associate a resource with a tenant, you can use that resource when sending emails on behalf of that tenant.</p> <p>A single resource can be associated with multiple tenants, allowing for resource sharing across different tenants while maintaining isolation in email sending operations.</p>
@@ -1732,8 +1732,8 @@ class SESv2Client:
 
     def delete_configuration_set(
         self,
-        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_configuration_set_response.DeleteConfigurationSetResponse":
         """<p>Delete an existing configuration set.</p> <p> <i>Configuration sets</i> are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.</p>
@@ -1780,9 +1780,9 @@ class SESv2Client:
 
     def delete_configuration_set_event_destination(
         self,
+        *,
         configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         event_destination_name: "capo_sesv2.types.event_destination_name.EventDestinationName",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_configuration_set_event_destination_response.DeleteConfigurationSetEventDestinationResponse":
         """<p>Delete an event destination.</p> <p> <i>Events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the specified target.</p>
@@ -1830,9 +1830,9 @@ class SESv2Client:
 
     def delete_contact(
         self,
+        *,
         contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         email_address: "capo_sesv2.types.email_address.EmailAddress",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_contact_response.DeleteContactResponse":
         """<p>Removes a contact from a contact list.</p>
@@ -1880,8 +1880,8 @@ class SESv2Client:
 
     def delete_contact_list(
         self,
-        contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         *,
+        contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_contact_list_response.DeleteContactListResponse":
         """<p>Deletes a contact list and all of the contacts on that list.</p> <p>While a configuration set uses the contact list in its <code>ContactListOptions</code>, the request fails.</p>
@@ -1928,8 +1928,8 @@ class SESv2Client:
 
     def delete_custom_verification_email_template(
         self,
-        template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         *,
+        template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_custom_verification_email_template_response.DeleteCustomVerificationEmailTemplateResponse":
         """<p>Deletes an existing custom verification email template.</p> <p>For more information about custom verification email templates, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom">Using custom verification email templates</a> in the <i>Amazon SES Developer Guide</i>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1975,8 +1975,8 @@ class SESv2Client:
 
     def delete_dedicated_ip_pool(
         self,
-        pool_name: "capo_sesv2.types.pool_name.PoolName",
         *,
+        pool_name: "capo_sesv2.types.pool_name.PoolName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_dedicated_ip_pool_response.DeleteDedicatedIpPoolResponse":
         """<p>Delete a dedicated IP pool.</p>
@@ -2023,8 +2023,8 @@ class SESv2Client:
 
     def delete_email_identity(
         self,
-        email_identity: "capo_sesv2.types.identity.Identity",
         *,
+        email_identity: "capo_sesv2.types.identity.Identity",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_email_identity_response.DeleteEmailIdentityResponse":
         """<p>Deletes an email identity. An identity can be either an email address or a domain name.</p>
@@ -2071,9 +2071,9 @@ class SESv2Client:
 
     def delete_email_identity_policy(
         self,
+        *,
         email_identity: "capo_sesv2.types.identity.Identity",
         policy_name: "capo_sesv2.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_email_identity_policy_response.DeleteEmailIdentityPolicyResponse":
         """<p>Deletes the specified sending authorization policy for the given identity (an email address or a domain). This API returns successfully even if a policy with the specified name does not exist.</p> <note> <p>This API is for the identity owner only. If you have not verified the identity, this API will return an error.</p> </note> <p>Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -2121,8 +2121,8 @@ class SESv2Client:
 
     def delete_email_template(
         self,
-        template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         *,
+        template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_email_template_response.DeleteEmailTemplateResponse":
         """<p>Deletes an email template.</p> <p>You can execute this operation no more than once per second.</p>
@@ -2168,8 +2168,8 @@ class SESv2Client:
 
     def delete_multi_region_endpoint(
         self,
-        endpoint_name: "capo_sesv2.types.endpoint_name.EndpointName",
         *,
+        endpoint_name: "capo_sesv2.types.endpoint_name.EndpointName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_multi_region_endpoint_response.DeleteMultiRegionEndpointResponse":
         """<p>Deletes a multi-region endpoint (global-endpoint).</p> <p>Only multi-region endpoints (global-endpoints) whose primary region is the AWS-Region where operation is executed can be deleted.</p>
@@ -2216,8 +2216,8 @@ class SESv2Client:
 
     def delete_suppressed_destination(
         self,
-        email_address: "capo_sesv2.types.email_address.EmailAddress",
         *,
+        email_address: "capo_sesv2.types.email_address.EmailAddress",
         config_overrides: Optional[SESv2ClientConfig] = None,
         tenant_name: Optional["capo_sesv2.types.tenant_name.TenantName"] = None,
     ) -> "capo_sesv2.types.delete_suppressed_destination_response.DeleteSuppressedDestinationResponse":
@@ -2267,8 +2267,8 @@ class SESv2Client:
 
     def delete_tenant(
         self,
-        tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         *,
+        tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_tenant_response.DeleteTenantResponse":
         """<p>Delete an existing tenant.</p> <p>When you delete a tenant, its associations with resources are removed, but the resources themselves are not deleted.</p>
@@ -2314,9 +2314,9 @@ class SESv2Client:
 
     def delete_tenant_resource_association(
         self,
+        *,
         tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         resource_arn: "capo_sesv2.types.amazon_resource_name.AmazonResourceName",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.delete_tenant_resource_association_response.DeleteTenantResourceAssociationResponse":
         """<p>Delete an association between a tenant and a resource.</p> <p>When you delete a tenant-resource association, the resource itself is not deleted, only its association with the specific tenant is removed. After removal, the resource will no longer be available for use with that tenant's email sending operations.</p>
@@ -2364,8 +2364,8 @@ class SESv2Client:
 
     def disassociate_email_identity_certificate(
         self,
-        email_identity: "capo_sesv2.types.identity.Identity",
         *,
+        email_identity: "capo_sesv2.types.identity.Identity",
         config_overrides: Optional[SESv2ClientConfig] = None,
         from_address: Optional["capo_sesv2.types.email_address.EmailAddress"] = None,
     ) -> "capo_sesv2.types.disassociate_email_identity_certificate_response.DisassociateEmailIdentityCertificateResponse":
@@ -2461,8 +2461,8 @@ class SESv2Client:
 
     def get_blacklist_reports(
         self,
-        blacklist_item_names: "capo_sesv2.types.blacklist_item_names.BlacklistItemNames",
         *,
+        blacklist_item_names: "capo_sesv2.types.blacklist_item_names.BlacklistItemNames",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_blacklist_reports_response.GetBlacklistReportsResponse":
         """<p>Retrieve a list of the blacklists that your dedicated IP addresses appear on.</p>
@@ -2508,8 +2508,8 @@ class SESv2Client:
 
     def get_configuration_set(
         self,
-        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_configuration_set_response.GetConfigurationSetResponse":
         """<p>Get information about an existing configuration set, including the dedicated IP pool that it's associated with, whether or not it's enabled for sending email, and more.</p> <p> <i>Configuration sets</i> are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.</p>
@@ -2555,8 +2555,8 @@ class SESv2Client:
 
     def get_configuration_set_event_destinations(
         self,
-        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_configuration_set_event_destinations_response.GetConfigurationSetEventDestinationsResponse":
         """<p>Retrieve a list of event destinations that are associated with a configuration set.</p> <p> <i>Events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the specified target.</p>
@@ -2602,9 +2602,9 @@ class SESv2Client:
 
     def get_contact(
         self,
+        *,
         contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         email_address: "capo_sesv2.types.email_address.EmailAddress",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_contact_response.GetContactResponse":
         """<p>Returns a contact from a contact list.</p>
@@ -2660,8 +2660,8 @@ class SESv2Client:
 
     def get_contact_list(
         self,
-        contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         *,
+        contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_contact_list_response.GetContactListResponse":
         """<p>Returns contact list metadata. It does not return any information about the contacts present in the list.</p>
@@ -2707,8 +2707,8 @@ class SESv2Client:
 
     def get_custom_verification_email_template(
         self,
-        template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         *,
+        template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_custom_verification_email_template_response.GetCustomVerificationEmailTemplateResponse":
         """<p>Returns the custom email verification template for the template name you specify.</p> <p>For more information about custom verification email templates, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom">Using custom verification email templates</a> in the <i>Amazon SES Developer Guide</i>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -2754,8 +2754,8 @@ class SESv2Client:
 
     def get_dedicated_ip(
         self,
-        ip: "capo_sesv2.types.ip.Ip",
         *,
+        ip: "capo_sesv2.types.ip.Ip",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_dedicated_ip_response.GetDedicatedIpResponse":
         """<p>Get information about a dedicated IP address, including the name of the dedicated IP pool that it's associated with, as well information about the automatic warm-up process for the address.</p>
@@ -2801,8 +2801,8 @@ class SESv2Client:
 
     def get_dedicated_ip_pool(
         self,
-        pool_name: "capo_sesv2.types.pool_name.PoolName",
         *,
+        pool_name: "capo_sesv2.types.pool_name.PoolName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_dedicated_ip_pool_response.GetDedicatedIpPoolResponse":
         """<p>Retrieve information about the dedicated pool.</p>
@@ -2966,8 +2966,8 @@ class SESv2Client:
 
     def get_deliverability_test_report(
         self,
-        report_id: "capo_sesv2.types.report_id.ReportId",
         *,
+        report_id: "capo_sesv2.types.report_id.ReportId",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_deliverability_test_report_response.GetDeliverabilityTestReportResponse":
         """<p>Retrieve the results of a predictive inbox placement test.</p>
@@ -3013,8 +3013,8 @@ class SESv2Client:
 
     def get_domain_deliverability_campaign(
         self,
-        campaign_id: "capo_sesv2.types.campaign_id.CampaignId",
         *,
+        campaign_id: "capo_sesv2.types.campaign_id.CampaignId",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_domain_deliverability_campaign_response.GetDomainDeliverabilityCampaignResponse":
         """<p>Retrieve all the deliverability data for a specific campaign. This data is available for a campaign only if the campaign sent email by using a domain that the Deliverability dashboard is enabled for.</p>
@@ -3060,10 +3060,10 @@ class SESv2Client:
 
     def get_domain_statistics_report(
         self,
+        *,
         domain: "capo_sesv2.types.identity.Identity",
         start_date: "capo_sesv2.types.timestamp.Timestamp",
         end_date: "capo_sesv2.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_domain_statistics_report_response.GetDomainStatisticsReportResponse":
         """<p>Retrieve inbox placement and engagement rates for the domains that you use to send email.</p>
@@ -3113,8 +3113,8 @@ class SESv2Client:
 
     def get_email_address_insights(
         self,
-        email_address: "capo_sesv2.types.email_address.EmailAddress",
         *,
+        email_address: "capo_sesv2.types.email_address.EmailAddress",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_email_address_insights_response.GetEmailAddressInsightsResponse":
         """<p>Provides validation insights about a specific email address, including syntax validation, DNS record checks, mailbox existence, and other deliverability factors.</p>
@@ -3165,8 +3165,8 @@ class SESv2Client:
 
     def get_email_identity(
         self,
-        email_identity: "capo_sesv2.types.identity.Identity",
         *,
+        email_identity: "capo_sesv2.types.identity.Identity",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_email_identity_response.GetEmailIdentityResponse":
         """<p>Provides information about a specific identity, including the identity's verification status, sending authorization policies, its DKIM authentication status, and its custom Mail-From settings.</p>
@@ -3212,8 +3212,8 @@ class SESv2Client:
 
     def get_email_identity_policies(
         self,
-        email_identity: "capo_sesv2.types.identity.Identity",
         *,
+        email_identity: "capo_sesv2.types.identity.Identity",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_email_identity_policies_response.GetEmailIdentityPoliciesResponse":
         """<p>Returns the requested sending authorization policies for the given identity (an email address or a domain). The policies are returned as a map of policy names to policy contents. You can retrieve a maximum of 20 policies at a time.</p> <note> <p>This API is for the identity owner only. If you have not verified the identity, this API will return an error.</p> </note> <p>Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -3259,8 +3259,8 @@ class SESv2Client:
 
     def get_email_template(
         self,
-        template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         *,
+        template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_email_template_response.GetEmailTemplateResponse":
         """<p>Displays the template object (which includes the subject line, HTML part and text part) for the template you specify.</p> <p>You can execute this operation no more than 50 times per second.</p>
@@ -3306,8 +3306,8 @@ class SESv2Client:
 
     def get_export_job(
         self,
-        job_id: "capo_sesv2.types.job_id.JobId",
         *,
+        job_id: "capo_sesv2.types.job_id.JobId",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_export_job_response.GetExportJobResponse":
         """<p>Provides information about an export job.</p> <p>When the job status is <code>COMPLETED</code>, the response includes a pre-signed URL in <code>ExportDestination.S3Url</code> that you use to download the export file.</p>
@@ -3401,8 +3401,8 @@ class SESv2Client:
 
     def get_import_job(
         self,
-        job_id: "capo_sesv2.types.job_id.JobId",
         *,
+        job_id: "capo_sesv2.types.job_id.JobId",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_import_job_response.GetImportJobResponse":
         """<p>Provides information about an import job.</p>
@@ -3448,8 +3448,8 @@ class SESv2Client:
 
     def get_message_insights(
         self,
-        message_id: "capo_sesv2.types.outbound_message_id.OutboundMessageId",
         *,
+        message_id: "capo_sesv2.types.outbound_message_id.OutboundMessageId",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_message_insights_response.GetMessageInsightsResponse":
         """<p>Provides information about a specific message, including the from address, the subject, the recipient address, email tags, as well as events associated with the message.</p> <p>You can execute this operation no more than once per second.</p>
@@ -3505,8 +3505,8 @@ class SESv2Client:
 
     def get_multi_region_endpoint(
         self,
-        endpoint_name: "capo_sesv2.types.endpoint_name.EndpointName",
         *,
+        endpoint_name: "capo_sesv2.types.endpoint_name.EndpointName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_multi_region_endpoint_response.GetMultiRegionEndpointResponse":
         """<p>Displays the multi-region endpoint (global-endpoint) configuration.</p> <p>Only multi-region endpoints (global-endpoints) whose primary region is the AWS-Region where operation is executed can be displayed.</p>
@@ -3552,8 +3552,8 @@ class SESv2Client:
 
     def get_recommendation(
         self,
-        recommendation_id: "capo_sesv2.types.recommendation_id.RecommendationId",
         *,
+        recommendation_id: "capo_sesv2.types.recommendation_id.RecommendationId",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_recommendation_response.GetRecommendationResponse":
         """<p>Retrieves details about a recommendation for your Amazon SES account in the current Amazon Web Services Region.</p>
@@ -3600,9 +3600,9 @@ class SESv2Client:
 
     def get_reputation_entity(
         self,
+        *,
         reputation_entity_reference: "capo_sesv2.types.reputation_entity_reference.ReputationEntityReference",
         reputation_entity_type: "capo_sesv2.types.reputation_entity_type.ReputationEntityType",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_reputation_entity_response.GetReputationEntityResponse":
         """<p>Retrieve information about a specific reputation entity, including its reputation management policy, customer-managed status, Amazon Web Services Amazon SES-managed status, and aggregate sending status.</p> <p> <i>Reputation entities</i> represent resources in your Amazon SES account that have reputation tracking and management capabilities. The reputation impact reflects the highest impact reputation finding for the entity. Reputation findings can be retrieved using the <code>ListRecommendations</code> operation.</p>
@@ -3650,8 +3650,8 @@ class SESv2Client:
 
     def get_suppressed_destination(
         self,
-        email_address: "capo_sesv2.types.email_address.EmailAddress",
         *,
+        email_address: "capo_sesv2.types.email_address.EmailAddress",
         config_overrides: Optional[SESv2ClientConfig] = None,
         tenant_name: Optional["capo_sesv2.types.tenant_name.TenantName"] = None,
     ) -> "capo_sesv2.types.get_suppressed_destination_response.GetSuppressedDestinationResponse":
@@ -3701,8 +3701,8 @@ class SESv2Client:
 
     def get_tenant(
         self,
-        tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         *,
+        tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.get_tenant_response.GetTenantResponse":
         """<p>Get information about a specific tenant, including the tenant's name, ID, ARN, creation timestamp, tags, sending status, and suppression attributes.</p>
@@ -3898,8 +3898,8 @@ class SESv2Client:
 
     def list_contacts(
         self,
-        contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         *,
+        contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         filter: Optional[
             "capo_sesv2.types.list_contacts_filter.ListContactsFilter"
@@ -3982,8 +3982,8 @@ class SESv2Client:
 
     def iter_list_contacts(
         self,
-        contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         *,
+        contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         filter: Optional[
             "capo_sesv2.types.list_contacts_filter.ListContactsFilter"
@@ -3997,8 +3997,8 @@ class SESv2Client:
         _token = next_token
         while True:
             _response = self.list_contacts(
-                contact_list_name=contact_list_name,
                 config_overrides=config_overrides,
+                contact_list_name=contact_list_name,
                 filter=filter,
                 page_size=page_size,
                 next_token=_token,
@@ -4225,10 +4225,10 @@ class SESv2Client:
 
     def list_domain_deliverability_campaigns(
         self,
+        *,
         start_date: "capo_sesv2.types.timestamp.Timestamp",
         end_date: "capo_sesv2.types.timestamp.Timestamp",
         subscribed_domain: "capo_sesv2.types.domain.Domain",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         next_token: Optional["capo_sesv2.types.next_token.NextToken"] = None,
         page_size: Optional["capo_sesv2.types.max_items.MaxItems"] = None,
@@ -4286,10 +4286,10 @@ class SESv2Client:
 
     def iter_list_domain_deliverability_campaigns(
         self,
+        *,
         start_date: "capo_sesv2.types.timestamp.Timestamp",
         end_date: "capo_sesv2.types.timestamp.Timestamp",
         subscribed_domain: "capo_sesv2.types.domain.Domain",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         next_token: Optional["capo_sesv2.types.next_token.NextToken"] = None,
         page_size: Optional["capo_sesv2.types.max_items.MaxItems"] = None,
@@ -4297,10 +4297,10 @@ class SESv2Client:
         _token = next_token
         while True:
             _response = self.list_domain_deliverability_campaigns(
+                config_overrides=config_overrides,
                 start_date=start_date,
                 end_date=end_date,
                 subscribed_domain=subscribed_domain,
-                config_overrides=config_overrides,
                 next_token=_token,
                 page_size=page_size,
             )
@@ -4388,8 +4388,8 @@ class SESv2Client:
 
     def list_email_identity_certificates(
         self,
-        email_identity: "capo_sesv2.types.identity.Identity",
         *,
+        email_identity: "capo_sesv2.types.identity.Identity",
         config_overrides: Optional[SESv2ClientConfig] = None,
         next_token: Optional["capo_sesv2.types.next_token.NextToken"] = None,
         page_size: Optional["capo_sesv2.types.max_items.MaxItems"] = None,
@@ -4443,8 +4443,8 @@ class SESv2Client:
 
     def iter_list_email_identity_certificates(
         self,
-        email_identity: "capo_sesv2.types.identity.Identity",
         *,
+        email_identity: "capo_sesv2.types.identity.Identity",
         config_overrides: Optional[SESv2ClientConfig] = None,
         next_token: Optional["capo_sesv2.types.next_token.NextToken"] = None,
         page_size: Optional["capo_sesv2.types.max_items.MaxItems"] = None,
@@ -4452,8 +4452,8 @@ class SESv2Client:
         _token = next_token
         while True:
             _response = self.list_email_identity_certificates(
-                email_identity=email_identity,
                 config_overrides=config_overrides,
+                email_identity=email_identity,
                 next_token=_token,
                 page_size=page_size,
             )
@@ -4775,8 +4775,8 @@ class SESv2Client:
 
     def list_recommendation_events(
         self,
-        recommendation_id: "capo_sesv2.types.recommendation_id.RecommendationId",
         *,
+        recommendation_id: "capo_sesv2.types.recommendation_id.RecommendationId",
         config_overrides: Optional[SESv2ClientConfig] = None,
         type: Optional[
             "capo_sesv2.types.recommendation_event_type.RecommendationEventType"
@@ -4853,8 +4853,8 @@ class SESv2Client:
 
     def iter_list_recommendation_events(
         self,
-        recommendation_id: "capo_sesv2.types.recommendation_id.RecommendationId",
         *,
+        recommendation_id: "capo_sesv2.types.recommendation_id.RecommendationId",
         config_overrides: Optional[SESv2ClientConfig] = None,
         type: Optional[
             "capo_sesv2.types.recommendation_event_type.RecommendationEventType"
@@ -4866,8 +4866,8 @@ class SESv2Client:
         _token = next_token
         while True:
             _response = self.list_recommendation_events(
-                recommendation_id=recommendation_id,
                 config_overrides=config_overrides,
+                recommendation_id=recommendation_id,
                 type=type,
                 sort_order=sort_order,
                 next_token=_token,
@@ -5046,8 +5046,8 @@ class SESv2Client:
 
     def list_resource_tenants(
         self,
-        resource_arn: "capo_sesv2.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_sesv2.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         page_size: Optional["capo_sesv2.types.max_items.MaxItems"] = None,
         next_token: Optional["capo_sesv2.types.next_token.NextToken"] = None,
@@ -5101,8 +5101,8 @@ class SESv2Client:
 
     def iter_list_resource_tenants(
         self,
-        resource_arn: "capo_sesv2.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_sesv2.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         page_size: Optional["capo_sesv2.types.max_items.MaxItems"] = None,
         next_token: Optional["capo_sesv2.types.next_token.NextToken"] = None,
@@ -5110,8 +5110,8 @@ class SESv2Client:
         _token = next_token
         while True:
             _response = self.list_resource_tenants(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 page_size=page_size,
                 next_token=_token,
             )
@@ -5225,8 +5225,8 @@ class SESv2Client:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_sesv2.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_sesv2.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieve a list of the tags (keys and values) that are associated with a specified resource. A <i>tag</i> is a label that you optionally define and associate with a resource. Each tag consists of a required <i>tag key</i> and an optional associated <i>tag value</i>. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.</p>
@@ -5272,8 +5272,8 @@ class SESv2Client:
 
     def list_tenant_resources(
         self,
-        tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         *,
+        tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         filter: Optional[
             "capo_sesv2.types.list_tenant_resources_filter.ListTenantResourcesFilter"
@@ -5333,8 +5333,8 @@ class SESv2Client:
 
     def iter_list_tenant_resources(
         self,
-        tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         *,
+        tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         filter: Optional[
             "capo_sesv2.types.list_tenant_resources_filter.ListTenantResourcesFilter"
@@ -5345,8 +5345,8 @@ class SESv2Client:
         _token = next_token
         while True:
             _response = self.list_tenant_resources(
-                tenant_name=tenant_name,
                 config_overrides=config_overrides,
+                tenant_name=tenant_name,
                 filter=filter,
                 page_size=page_size,
                 next_token=_token,
@@ -5489,8 +5489,8 @@ class SESv2Client:
 
     def put_account_delivery_attributes(
         self,
-        shared_pool_delivery_mode: "capo_sesv2.types.account_shared_pool_delivery_mode.AccountSharedPoolDeliveryMode",
         *,
+        shared_pool_delivery_mode: "capo_sesv2.types.account_shared_pool_delivery_mode.AccountSharedPoolDeliveryMode",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.put_account_delivery_attributes_response.PutAccountDeliveryAttributesResponse":
         """<p>Set the shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. The mode controls whether Amazon SES can deliver your email from shared IP addresses in other Amazon Web Services Regions within the same Amazon Web Services partition.</p> <p>A change may take a few minutes to take effect. Messages that are already queued for delivery keep the mode that they were sent with.</p>
@@ -5535,9 +5535,9 @@ class SESv2Client:
 
     def put_account_details(
         self,
+        *,
         mail_type: "capo_sesv2.types.mail_type.MailType",
         website_url: "capo_sesv2.types.website_url.WebsiteURL",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         contact_language: Optional[
             "capo_sesv2.types.contact_language.ContactLanguage"
@@ -5619,8 +5619,8 @@ class SESv2Client:
 
     def put_account_pricing_attributes(
         self,
-        plan: "capo_sesv2.types.pricing_plan.PricingPlan",
         *,
+        plan: "capo_sesv2.types.pricing_plan.PricingPlan",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.put_account_pricing_attributes_response.PutAccountPricingAttributesResponse":
         """<p>Set the pricing plan for your Amazon SES account.</p>
@@ -5766,8 +5766,8 @@ class SESv2Client:
 
     def put_account_vdm_attributes(
         self,
-        vdm_attributes: "capo_sesv2.types.vdm_attributes.VdmAttributes",
         *,
+        vdm_attributes: "capo_sesv2.types.vdm_attributes.VdmAttributes",
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.put_account_vdm_attributes_response.PutAccountVdmAttributesResponse":
         """<p>Update your Amazon SES account VDM attributes.</p> <p>You can execute this operation no more than once per second.</p>
@@ -5812,8 +5812,8 @@ class SESv2Client:
 
     def put_configuration_set_archiving_options(
         self,
-        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         archive_arn: Optional["capo_sesv2.types.archive_arn.ArchiveArn"] = None,
     ) -> "capo_sesv2.types.put_configuration_set_archiving_options_response.PutConfigurationSetArchivingOptionsResponse":
@@ -5869,8 +5869,8 @@ class SESv2Client:
 
     def put_configuration_set_delivery_options(
         self,
-        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         tls_policy: Optional["capo_sesv2.types.tls_policy.TlsPolicy"] = None,
         sending_pool_name: Optional[
@@ -5938,8 +5938,8 @@ class SESv2Client:
 
     def put_configuration_set_reputation_options(
         self,
-        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         reputation_metrics_enabled: Optional["capo_sesv2.types.enabled.Enabled"] = None,
     ) -> "capo_sesv2.types.put_configuration_set_reputation_options_response.PutConfigurationSetReputationOptionsResponse":
@@ -5989,8 +5989,8 @@ class SESv2Client:
 
     def put_configuration_set_sending_options(
         self,
-        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         sending_enabled: Optional["capo_sesv2.types.enabled.Enabled"] = None,
     ) -> "capo_sesv2.types.put_configuration_set_sending_options_response.PutConfigurationSetSendingOptionsResponse":
@@ -6040,8 +6040,8 @@ class SESv2Client:
 
     def put_configuration_set_suppression_options(
         self,
-        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         suppression_scope: Optional[
             "capo_sesv2.types.suppression_list_scope.SuppressionListScope"
@@ -6105,8 +6105,8 @@ class SESv2Client:
 
     def put_configuration_set_tracking_options(
         self,
-        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         custom_redirect_domain: Optional[
             "capo_sesv2.types.custom_redirect_domain.CustomRedirectDomain"
@@ -6161,8 +6161,8 @@ class SESv2Client:
 
     def put_configuration_set_vdm_options(
         self,
-        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         vdm_options: Optional["capo_sesv2.types.vdm_options.VdmOptions"] = None,
     ) -> "capo_sesv2.types.put_configuration_set_vdm_options_response.PutConfigurationSetVdmOptionsResponse":
@@ -6212,9 +6212,9 @@ class SESv2Client:
 
     def put_dedicated_ip_in_pool(
         self,
+        *,
         ip: "capo_sesv2.types.ip.Ip",
         destination_pool_name: "capo_sesv2.types.pool_name.PoolName",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.put_dedicated_ip_in_pool_response.PutDedicatedIpInPoolResponse":
         """<p>Move a dedicated IP address to an existing dedicated IP pool.</p> <note> <p>The dedicated IP address that you specify must already exist, and must be associated with your Amazon Web Services account. </p> <p>The dedicated IP pool you specify must already exist. You can create a new pool by using the <code>CreateDedicatedIpPool</code> operation.</p> </note>
@@ -6262,9 +6262,9 @@ class SESv2Client:
 
     def put_dedicated_ip_pool_scaling_attributes(
         self,
+        *,
         pool_name: "capo_sesv2.types.pool_name.PoolName",
         scaling_mode: "capo_sesv2.types.scaling_mode.ScalingMode",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.put_dedicated_ip_pool_scaling_attributes_response.PutDedicatedIpPoolScalingAttributesResponse":
         """<p>Used to convert a dedicated IP pool to a different scaling mode.</p> <note> <p> <code>MANAGED</code> pools cannot be converted to <code>STANDARD</code> scaling mode.</p> </note>
@@ -6319,9 +6319,9 @@ class SESv2Client:
 
     def put_dedicated_ip_warmup_attributes(
         self,
+        *,
         ip: "capo_sesv2.types.ip.Ip",
         warmup_percentage: "capo_sesv2.types.percentage100_wrapper.Percentage100Wrapper",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.put_dedicated_ip_warmup_attributes_response.PutDedicatedIpWarmupAttributesResponse":
         """<p></p>
@@ -6369,8 +6369,8 @@ class SESv2Client:
 
     def put_deliverability_dashboard_option(
         self,
-        dashboard_enabled: "capo_sesv2.types.enabled.Enabled",
         *,
+        dashboard_enabled: "capo_sesv2.types.enabled.Enabled",
         config_overrides: Optional[SESv2ClientConfig] = None,
         subscribed_domains: Optional[
             "capo_sesv2.types.domain_deliverability_tracking_options.DomainDeliverabilityTrackingOptions"
@@ -6424,8 +6424,8 @@ class SESv2Client:
 
     def put_email_identity_configuration_set_attributes(
         self,
-        email_identity: "capo_sesv2.types.identity.Identity",
         *,
+        email_identity: "capo_sesv2.types.identity.Identity",
         config_overrides: Optional[SESv2ClientConfig] = None,
         configuration_set_name: Optional[
             "capo_sesv2.types.configuration_set_name.ConfigurationSetName"
@@ -6478,8 +6478,8 @@ class SESv2Client:
 
     def put_email_identity_dkim_attributes(
         self,
-        email_identity: "capo_sesv2.types.identity.Identity",
         *,
+        email_identity: "capo_sesv2.types.identity.Identity",
         config_overrides: Optional[SESv2ClientConfig] = None,
         signing_enabled: Optional["capo_sesv2.types.enabled.Enabled"] = None,
     ) -> "capo_sesv2.types.put_email_identity_dkim_attributes_response.PutEmailIdentityDkimAttributesResponse":
@@ -6529,9 +6529,9 @@ class SESv2Client:
 
     def put_email_identity_dkim_signing_attributes(
         self,
+        *,
         email_identity: "capo_sesv2.types.identity.Identity",
         signing_attributes_origin: "capo_sesv2.types.dkim_signing_attributes_origin.DkimSigningAttributesOrigin",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         signing_attributes: Optional[
             "capo_sesv2.types.dkim_signing_attributes.DkimSigningAttributes"
@@ -6597,8 +6597,8 @@ class SESv2Client:
 
     def put_email_identity_feedback_attributes(
         self,
-        email_identity: "capo_sesv2.types.identity.Identity",
         *,
+        email_identity: "capo_sesv2.types.identity.Identity",
         config_overrides: Optional[SESv2ClientConfig] = None,
         email_forwarding_enabled: Optional["capo_sesv2.types.enabled.Enabled"] = None,
     ) -> "capo_sesv2.types.put_email_identity_feedback_attributes_response.PutEmailIdentityFeedbackAttributesResponse":
@@ -6648,8 +6648,8 @@ class SESv2Client:
 
     def put_email_identity_mail_from_attributes(
         self,
-        email_identity: "capo_sesv2.types.identity.Identity",
         *,
+        email_identity: "capo_sesv2.types.identity.Identity",
         config_overrides: Optional[SESv2ClientConfig] = None,
         mail_from_domain: Optional[
             "capo_sesv2.types.mail_from_domain_name.MailFromDomainName"
@@ -6707,9 +6707,9 @@ class SESv2Client:
 
     def put_suppressed_destination(
         self,
+        *,
         email_address: "capo_sesv2.types.email_address.EmailAddress",
         reason: "capo_sesv2.types.suppression_list_reason.SuppressionListReason",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         tenant_name: Optional["capo_sesv2.types.tenant_name.TenantName"] = None,
     ) -> "capo_sesv2.types.put_suppressed_destination_response.PutSuppressedDestinationResponse":
@@ -6761,8 +6761,8 @@ class SESv2Client:
 
     def put_tenant_suppression_attributes(
         self,
-        tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         *,
+        tenant_name: "capo_sesv2.types.tenant_name.TenantName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         suppressed_reasons: Optional[
             "capo_sesv2.types.suppression_list_reasons.SuppressionListReasons"
@@ -6820,9 +6820,9 @@ class SESv2Client:
 
     def send_bulk_email(
         self,
+        *,
         default_content: "capo_sesv2.types.bulk_email_content.BulkEmailContent",
         bulk_email_entries: "capo_sesv2.types.bulk_email_entry_list.BulkEmailEntryList",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         from_email_address: Optional[
             "capo_sesv2.types.email_address.EmailAddress"
@@ -6935,9 +6935,9 @@ class SESv2Client:
 
     def send_custom_verification_email(
         self,
+        *,
         email_address: "capo_sesv2.types.email_address.EmailAddress",
         template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         configuration_set_name: Optional[
             "capo_sesv2.types.configuration_set_name.ConfigurationSetName"
@@ -6995,8 +6995,8 @@ class SESv2Client:
 
     def send_email(
         self,
-        content: "capo_sesv2.types.email_content.EmailContent",
         *,
+        content: "capo_sesv2.types.email_content.EmailContent",
         config_overrides: Optional[SESv2ClientConfig] = None,
         from_email_address: Optional[
             "capo_sesv2.types.email_address.EmailAddress"
@@ -7115,9 +7115,9 @@ class SESv2Client:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_sesv2.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_sesv2.types.tag_list.TagList",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.tag_resource_response.TagResourceResponse":
         """<p>Add one or more tags (keys and values) to a specified resource. A <i>tag</i> is a label that you optionally define and associate with a resource. Tags can help you categorize and manage resources in different ways, such as by purpose, owner, environment, or other criteria. A resource can have as many as 50 tags.</p> <p>Each tag consists of a required <i>tag key</i> and an associated <i>tag value</i>, both of which you define. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.</p>
@@ -7166,9 +7166,9 @@ class SESv2Client:
 
     def test_render_email_template(
         self,
+        *,
         template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         template_data: "capo_sesv2.types.email_template_data.EmailTemplateData",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.test_render_email_template_response.TestRenderEmailTemplateResponse":
         """<p>Creates a preview of the MIME content of an email when provided with a template and a set of replacement data.</p> <p>You can execute this operation no more than once per second.</p>
@@ -7216,9 +7216,9 @@ class SESv2Client:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_sesv2.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_sesv2.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.untag_resource_response.UntagResourceResponse":
         """<p>Remove one or more tags (keys and values) from a specified resource.</p>
@@ -7267,8 +7267,8 @@ class SESv2Client:
 
     def update_configuration_set(
         self,
-        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         message_security_options: Optional[
             "capo_sesv2.types.message_security_options.MessageSecurityOptions"
@@ -7332,10 +7332,10 @@ class SESv2Client:
 
     def update_configuration_set_event_destination(
         self,
+        *,
         configuration_set_name: "capo_sesv2.types.configuration_set_name.ConfigurationSetName",
         event_destination_name: "capo_sesv2.types.event_destination_name.EventDestinationName",
         event_destination: "capo_sesv2.types.event_destination_definition.EventDestinationDefinition",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.update_configuration_set_event_destination_response.UpdateConfigurationSetEventDestinationResponse":
         """<p>Update the configuration of an event destination for a configuration set.</p> <p> <i>Events</i> include message sends, deliveries, opens, clicks, bounces, and complaints. <i>Event destinations</i> are places that you can send information about these events to. For example, you can send event data to Amazon EventBridge and associate a rule to send the event to the specified target.</p>
@@ -7385,9 +7385,9 @@ class SESv2Client:
 
     def update_contact(
         self,
+        *,
         contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         email_address: "capo_sesv2.types.email_address.EmailAddress",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
         topic_preferences: Optional[
             "capo_sesv2.types.topic_preference_list.TopicPreferenceList"
@@ -7468,8 +7468,8 @@ class SESv2Client:
 
     def update_contact_list(
         self,
-        contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         *,
+        contact_list_name: "capo_sesv2.types.contact_list_name.ContactListName",
         config_overrides: Optional[SESv2ClientConfig] = None,
         topics: Optional["capo_sesv2.types.topics.Topics"] = None,
         description: Optional["capo_sesv2.types.description.Description"] = None,
@@ -7530,13 +7530,13 @@ class SESv2Client:
 
     def update_custom_verification_email_template(
         self,
+        *,
         template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         from_email_address: "capo_sesv2.types.email_address.EmailAddress",
         template_subject: "capo_sesv2.types.email_template_subject.EmailTemplateSubject",
         template_content: "capo_sesv2.types.template_content.TemplateContent",
         success_redirection_url: "capo_sesv2.types.success_redirection_url.SuccessRedirectionURL",
         failure_redirection_url: "capo_sesv2.types.failure_redirection_url.FailureRedirectionURL",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.update_custom_verification_email_template_response.UpdateCustomVerificationEmailTemplateResponse":
         """<p>Updates an existing custom verification email template.</p> <p>For more information about custom verification email templates, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom">Using custom verification email templates</a> in the <i>Amazon SES Developer Guide</i>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -7592,10 +7592,10 @@ class SESv2Client:
 
     def update_email_identity_policy(
         self,
+        *,
         email_identity: "capo_sesv2.types.identity.Identity",
         policy_name: "capo_sesv2.types.policy_name.PolicyName",
         policy: "capo_sesv2.types.policy.Policy",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.update_email_identity_policy_response.UpdateEmailIdentityPolicyResponse":
         """<p>Updates the specified sending authorization policy for the given identity (an email address or a domain). This API returns successfully even if a policy with the specified name does not exist.</p> <note> <p>This API is for the identity owner only. If you have not verified the identity, this API will return an error.</p> </note> <p>Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -7645,9 +7645,9 @@ class SESv2Client:
 
     def update_email_template(
         self,
+        *,
         template_name: "capo_sesv2.types.email_template_name.EmailTemplateName",
         template_content: "capo_sesv2.types.email_template_content.EmailTemplateContent",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.update_email_template_response.UpdateEmailTemplateResponse":
         """<p>Updates an email template. Email templates enable you to send personalized email to one or more destinations in a single API operation. For more information, see the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/send-personalized-email-api.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -7695,8 +7695,8 @@ class SESv2Client:
 
     def update_recommendation(
         self,
-        recommendation_id: "capo_sesv2.types.recommendation_id.RecommendationId",
         *,
+        recommendation_id: "capo_sesv2.types.recommendation_id.RecommendationId",
         config_overrides: Optional[SESv2ClientConfig] = None,
         status: Optional[
             "capo_sesv2.types.recommendation_decision.RecommendationDecision"
@@ -7750,10 +7750,10 @@ class SESv2Client:
 
     def update_reputation_entity_customer_managed_status(
         self,
+        *,
         reputation_entity_type: "capo_sesv2.types.reputation_entity_type.ReputationEntityType",
         reputation_entity_reference: "capo_sesv2.types.reputation_entity_reference.ReputationEntityReference",
         sending_status: "capo_sesv2.types.sending_status.SendingStatus",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.update_reputation_entity_customer_managed_status_response.UpdateReputationEntityCustomerManagedStatusResponse":
         """<p>Update the customer-managed sending status for a reputation entity. This allows you to enable, disable, or reinstate sending for the entity.</p> <p>The customer-managed status works in conjunction with the Amazon Web Services Amazon SES-managed status to determine the overall sending capability. When you update the customer-managed status, the Amazon Web Services Amazon SES-managed status remains unchanged. If Amazon Web Services Amazon SES has disabled the entity, it will not be allowed to send regardless of the customer-managed status setting. When you reinstate an entity through the customer-managed status, it can continue sending only if the Amazon Web Services Amazon SES-managed status also permits sending, even if there are active reputation findings, until the findings are resolved or new violations occur.</p>
@@ -7804,10 +7804,10 @@ class SESv2Client:
 
     def update_reputation_entity_policy(
         self,
+        *,
         reputation_entity_type: "capo_sesv2.types.reputation_entity_type.ReputationEntityType",
         reputation_entity_reference: "capo_sesv2.types.reputation_entity_reference.ReputationEntityReference",
         reputation_entity_policy: "capo_sesv2.types.amazon_resource_name.AmazonResourceName",
-        *,
         config_overrides: Optional[SESv2ClientConfig] = None,
     ) -> "capo_sesv2.types.update_reputation_entity_policy_response.UpdateReputationEntityPolicyResponse":
         """<p>Update the reputation management policy for a reputation entity. The policy determines how the entity responds to reputation findings, such as automatically pausing sending when certain thresholds are exceeded.</p> <p>Reputation management policies are Amazon Web Services Amazon SES-managed (predefined policies). You can select from none, standard, and strict policies.</p>

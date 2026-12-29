@@ -265,10 +265,10 @@ class AsyncApplicationInsightsClient:
 
     async def add_workload(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.component_name.ComponentName",
         workload_configuration: "capo_application_insights.types.workload_configuration.WorkloadConfiguration",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
     ) -> "capo_application_insights.types.add_workload_response.AddWorkloadResponse":
         """<p>Adds a workload to a component. Each component can have at most five workloads.</p>
@@ -449,10 +449,10 @@ class AsyncApplicationInsightsClient:
 
     async def create_component(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.custom_component_name.CustomComponentName",
         resource_list: "capo_application_insights.types.resource_list.ResourceList",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
     ) -> "capo_application_insights.types.create_component_response.CreateComponentResponse":
         """<p>Creates a custom component by grouping similar standalone instances to monitor.</p>
@@ -516,12 +516,12 @@ class AsyncApplicationInsightsClient:
 
     async def create_log_pattern(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         pattern_set_name: "capo_application_insights.types.log_pattern_set_name.LogPatternSetName",
         pattern_name: "capo_application_insights.types.log_pattern_name.LogPatternName",
         pattern: "capo_application_insights.types.log_pattern_regex.LogPatternRegex",
         rank: "capo_application_insights.types.log_pattern_rank.LogPatternRank",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
     ) -> "capo_application_insights.types.create_log_pattern_response.CreateLogPatternResponse":
         """<p>Adds an log pattern to a <code>LogPatternSet</code>.</p>
@@ -589,8 +589,8 @@ class AsyncApplicationInsightsClient:
 
     async def delete_application(
         self,
-        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         *,
+        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
     ) -> "capo_application_insights.types.delete_application_response.DeleteApplicationResponse":
         """<p>Removes the specified application from monitoring. Does not delete the application.</p>
@@ -650,9 +650,9 @@ class AsyncApplicationInsightsClient:
 
     async def delete_component(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.custom_component_name.CustomComponentName",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
     ) -> "capo_application_insights.types.delete_component_response.DeleteComponentResponse":
         """<p>Ungroups a custom component. When you ungroup custom components, all applicable monitors that are set up for the component are removed and the instances revert to their standalone status.</p>
@@ -713,10 +713,10 @@ class AsyncApplicationInsightsClient:
 
     async def delete_log_pattern(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         pattern_set_name: "capo_application_insights.types.log_pattern_set_name.LogPatternSetName",
         pattern_name: "capo_application_insights.types.log_pattern_name.LogPatternName",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
     ) -> "capo_application_insights.types.delete_log_pattern_response.DeleteLogPatternResponse":
         """<p>Removes the specified log pattern from a <code>LogPatternSet</code>.</p>
@@ -780,8 +780,8 @@ class AsyncApplicationInsightsClient:
 
     async def describe_application(
         self,
-        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         *,
+        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         account_id: Optional[
             "capo_application_insights.types.account_id.AccountId"
@@ -846,9 +846,9 @@ class AsyncApplicationInsightsClient:
 
     async def describe_component(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.component_name.ComponentName",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         account_id: Optional[
             "capo_application_insights.types.account_id.AccountId"
@@ -915,9 +915,9 @@ class AsyncApplicationInsightsClient:
 
     async def describe_component_configuration(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.component_name.ComponentName",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         account_id: Optional[
             "capo_application_insights.types.account_id.AccountId"
@@ -984,10 +984,10 @@ class AsyncApplicationInsightsClient:
 
     async def describe_component_configuration_recommendation(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.component_name.ComponentName",
         tier: "capo_application_insights.types.tier.Tier",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         workload_name: Optional[
             "capo_application_insights.types.workload_name.WorkloadName"
@@ -1063,10 +1063,10 @@ class AsyncApplicationInsightsClient:
 
     async def describe_log_pattern(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         pattern_set_name: "capo_application_insights.types.log_pattern_set_name.LogPatternSetName",
         pattern_name: "capo_application_insights.types.log_pattern_name.LogPatternName",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         account_id: Optional[
             "capo_application_insights.types.account_id.AccountId"
@@ -1135,8 +1135,8 @@ class AsyncApplicationInsightsClient:
 
     async def describe_observation(
         self,
-        observation_id: "capo_application_insights.types.observation_id.ObservationId",
         *,
+        observation_id: "capo_application_insights.types.observation_id.ObservationId",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         account_id: Optional[
             "capo_application_insights.types.account_id.AccountId"
@@ -1201,8 +1201,8 @@ class AsyncApplicationInsightsClient:
 
     async def describe_problem(
         self,
-        problem_id: "capo_application_insights.types.problem_id.ProblemId",
         *,
+        problem_id: "capo_application_insights.types.problem_id.ProblemId",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         account_id: Optional[
             "capo_application_insights.types.account_id.AccountId"
@@ -1267,8 +1267,8 @@ class AsyncApplicationInsightsClient:
 
     async def describe_problem_observations(
         self,
-        problem_id: "capo_application_insights.types.problem_id.ProblemId",
         *,
+        problem_id: "capo_application_insights.types.problem_id.ProblemId",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         account_id: Optional[
             "capo_application_insights.types.account_id.AccountId"
@@ -1333,10 +1333,10 @@ class AsyncApplicationInsightsClient:
 
     async def describe_workload(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.component_name.ComponentName",
         workload_id: "capo_application_insights.types.workload_id.WorkloadId",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         account_id: Optional[
             "capo_application_insights.types.account_id.AccountId"
@@ -1506,8 +1506,8 @@ class AsyncApplicationInsightsClient:
 
     async def list_components(
         self,
-        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         *,
+        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         max_results: Optional[
             "capo_application_insights.types.max_entities.MaxEntities"
@@ -1584,8 +1584,8 @@ class AsyncApplicationInsightsClient:
 
     async def iter_list_components(
         self,
-        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         *,
+        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         max_results: Optional[
             "capo_application_insights.types.max_entities.MaxEntities"
@@ -1600,8 +1600,8 @@ class AsyncApplicationInsightsClient:
         _token = next_token
         while True:
             _response = await self.list_components(
-                resource_group_name=resource_group_name,
                 config_overrides=config_overrides,
+                resource_group_name=resource_group_name,
                 max_results=max_results,
                 next_token=_token,
                 account_id=account_id,
@@ -1752,8 +1752,8 @@ class AsyncApplicationInsightsClient:
 
     async def list_log_patterns(
         self,
-        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         *,
+        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         pattern_set_name: Optional[
             "capo_application_insights.types.log_pattern_set_name.LogPatternSetName"
@@ -1836,8 +1836,8 @@ class AsyncApplicationInsightsClient:
 
     async def iter_list_log_patterns(
         self,
-        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         *,
+        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         pattern_set_name: Optional[
             "capo_application_insights.types.log_pattern_set_name.LogPatternSetName"
@@ -1855,8 +1855,8 @@ class AsyncApplicationInsightsClient:
         _token = next_token
         while True:
             _response = await self.list_log_patterns(
-                resource_group_name=resource_group_name,
                 config_overrides=config_overrides,
+                resource_group_name=resource_group_name,
                 pattern_set_name=pattern_set_name,
                 max_results=max_results,
                 next_token=_token,
@@ -1870,8 +1870,8 @@ class AsyncApplicationInsightsClient:
 
     async def list_log_pattern_sets(
         self,
-        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         *,
+        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         max_results: Optional[
             "capo_application_insights.types.max_entities.MaxEntities"
@@ -1948,8 +1948,8 @@ class AsyncApplicationInsightsClient:
 
     async def iter_list_log_pattern_sets(
         self,
-        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         *,
+        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         max_results: Optional[
             "capo_application_insights.types.max_entities.MaxEntities"
@@ -1964,8 +1964,8 @@ class AsyncApplicationInsightsClient:
         _token = next_token
         while True:
             _response = await self.list_log_pattern_sets(
-                resource_group_name=resource_group_name,
                 config_overrides=config_overrides,
+                resource_group_name=resource_group_name,
                 max_results=max_results,
                 next_token=_token,
                 account_id=account_id,
@@ -2126,8 +2126,8 @@ class AsyncApplicationInsightsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_application_insights.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_application_insights.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
     ) -> "capo_application_insights.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieve a list of the tags (keys and values) that are associated with a specified application. A <i>tag</i> is a label that you optionally define and associate with an application. Each tag consists of a required <i>tag key</i> and an optional associated <i>tag value</i>. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.</p>
@@ -2185,9 +2185,9 @@ class AsyncApplicationInsightsClient:
 
     async def list_workloads(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.component_name.ComponentName",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         max_results: Optional[
             "capo_application_insights.types.max_entities.MaxEntities"
@@ -2268,9 +2268,9 @@ class AsyncApplicationInsightsClient:
 
     async def iter_list_workloads(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.component_name.ComponentName",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         max_results: Optional[
             "capo_application_insights.types.max_entities.MaxEntities"
@@ -2285,9 +2285,9 @@ class AsyncApplicationInsightsClient:
         _token = next_token
         while True:
             _response = await self.list_workloads(
+                config_overrides=config_overrides,
                 resource_group_name=resource_group_name,
                 component_name=component_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 account_id=account_id,
@@ -2300,10 +2300,10 @@ class AsyncApplicationInsightsClient:
 
     async def remove_workload(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.component_name.ComponentName",
         workload_id: "capo_application_insights.types.workload_id.WorkloadId",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
     ) -> "capo_application_insights.types.remove_workload_response.RemoveWorkloadResponse":
         """<p>Remove workload from a component.</p>
@@ -2366,9 +2366,9 @@ class AsyncApplicationInsightsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_application_insights.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_application_insights.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
     ) -> "capo_application_insights.types.tag_resource_response.TagResourceResponse":
         """<p>Add one or more tags (keys and values) to a specified application. A <i>tag</i> is a label that you optionally define and associate with an application. Tags can help you categorize and manage application in different ways, such as by purpose, owner, environment, or other criteria. </p> <p>Each tag consists of a required <i>tag key</i> and an associated <i>tag value</i>, both of which you define. A tag key is a general label that acts as a category for more specific tag values. A tag value acts as a descriptor within a tag key.</p>
@@ -2429,9 +2429,9 @@ class AsyncApplicationInsightsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_application_insights.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_application_insights.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
     ) -> (
         "capo_application_insights.types.untag_resource_response.UntagResourceResponse"
@@ -2493,8 +2493,8 @@ class AsyncApplicationInsightsClient:
 
     async def update_application(
         self,
-        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         *,
+        resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         ops_center_enabled: Optional[
             "capo_application_insights.types.ops_center_enabled.OpsCenterEnabled"
@@ -2595,9 +2595,9 @@ class AsyncApplicationInsightsClient:
 
     async def update_component(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.custom_component_name.CustomComponentName",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         new_component_name: Optional[
             "capo_application_insights.types.custom_component_name.CustomComponentName"
@@ -2671,9 +2671,9 @@ class AsyncApplicationInsightsClient:
 
     async def update_component_configuration(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.component_name.ComponentName",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         monitor: Optional["capo_application_insights.types.monitor.Monitor"] = None,
         tier: Optional["capo_application_insights.types.tier.Tier"] = None,
@@ -2755,10 +2755,10 @@ class AsyncApplicationInsightsClient:
 
     async def update_log_pattern(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         pattern_set_name: "capo_application_insights.types.log_pattern_set_name.LogPatternSetName",
         pattern_name: "capo_application_insights.types.log_pattern_name.LogPatternName",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         pattern: Optional[
             "capo_application_insights.types.log_pattern_regex.LogPatternRegex"
@@ -2834,8 +2834,8 @@ class AsyncApplicationInsightsClient:
 
     async def update_problem(
         self,
-        problem_id: "capo_application_insights.types.problem_id.ProblemId",
         *,
+        problem_id: "capo_application_insights.types.problem_id.ProblemId",
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         update_status: Optional[
             "capo_application_insights.types.update_status.UpdateStatus"
@@ -2908,10 +2908,10 @@ class AsyncApplicationInsightsClient:
 
     async def update_workload(
         self,
+        *,
         resource_group_name: "capo_application_insights.types.resource_group_name.ResourceGroupName",
         component_name: "capo_application_insights.types.component_name.ComponentName",
         workload_configuration: "capo_application_insights.types.workload_configuration.WorkloadConfiguration",
-        *,
         config_overrides: Optional[AsyncApplicationInsightsClientConfig] = None,
         workload_id: Optional[
             "capo_application_insights.types.workload_id.WorkloadId"

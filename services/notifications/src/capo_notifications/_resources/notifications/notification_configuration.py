@@ -52,9 +52,9 @@ class NotificationConfiguration:
 
     def create(
         self,
+        *,
         name: "capo_notifications.types.notification_configuration_name.NotificationConfigurationName",
         description: "capo_notifications.types.notification_configuration_description.NotificationConfigurationDescription",
-        *,
         config_overrides: Optional[NotificationsClientConfig] = None,
         aggregation_duration: Optional[
             "capo_notifications.types.aggregation_duration.AggregationDuration"
@@ -115,8 +115,8 @@ class NotificationConfiguration:
 
     def put(
         self,
-        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
         name: Optional[
             "capo_notifications.types.notification_configuration_name.NotificationConfigurationName"
@@ -183,8 +183,8 @@ class NotificationConfiguration:
 
     def read(
         self,
-        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.get_notification_configuration_response.GetNotificationConfigurationResponse":
         """<p>Returns a specified <code>NotificationConfiguration</code>.</p>
@@ -232,8 +232,8 @@ class NotificationConfiguration:
 
     def delete(
         self,
-        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.delete_notification_configuration_response.DeleteNotificationConfigurationResponse":
         """<p>Deletes a <code>NotificationConfiguration</code>.</p>
@@ -359,9 +359,9 @@ class AsyncNotificationConfiguration:
 
     async def create(
         self,
+        *,
         name: "capo_notifications.types.notification_configuration_name.NotificationConfigurationName",
         description: "capo_notifications.types.notification_configuration_description.NotificationConfigurationDescription",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         aggregation_duration: Optional[
             "capo_notifications.types.aggregation_duration.AggregationDuration"
@@ -423,8 +423,8 @@ class AsyncNotificationConfiguration:
 
     async def put(
         self,
-        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         name: Optional[
             "capo_notifications.types.notification_configuration_name.NotificationConfigurationName"
@@ -492,8 +492,8 @@ class AsyncNotificationConfiguration:
 
     async def read(
         self,
-        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.get_notification_configuration_response.GetNotificationConfigurationResponse":
         """<p>Returns a specified <code>NotificationConfiguration</code>.</p>
@@ -542,8 +542,8 @@ class AsyncNotificationConfiguration:
 
     async def delete(
         self,
-        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.delete_notification_configuration_response.DeleteNotificationConfigurationResponse":
         """<p>Deletes a <code>NotificationConfiguration</code>.</p>

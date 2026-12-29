@@ -46,10 +46,10 @@ class VodSourceResource:
 
     def put(
         self,
+        *,
         http_package_configurations: "capo_mediatailor.types.http_package_configurations.HttpPackageConfigurations",
         source_location_name: "capo_mediatailor.types.__string.__string",
         vod_source_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         tags: Optional[
             "capo_mediatailor.types.__map_of__string.__mapOf__string"
@@ -102,9 +102,9 @@ class VodSourceResource:
 
     def read(
         self,
+        *,
         source_location_name: "capo_mediatailor.types.__string.__string",
         vod_source_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> (
         "capo_mediatailor.types.describe_vod_source_response.DescribeVodSourceResponse"
@@ -151,10 +151,10 @@ class VodSourceResource:
 
     def update(
         self,
+        *,
         http_package_configurations: "capo_mediatailor.types.http_package_configurations.HttpPackageConfigurations",
         source_location_name: "capo_mediatailor.types.__string.__string",
         vod_source_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.update_vod_source_response.UpdateVodSourceResponse":
         """<p>Updates a VOD source's configuration.</p>
@@ -201,9 +201,9 @@ class VodSourceResource:
 
     def delete(
         self,
+        *,
         source_location_name: "capo_mediatailor.types.__string.__string",
         vod_source_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_vod_source_response.DeleteVodSourceResponse":
         """<p>The video on demand (VOD) source to delete.</p>
@@ -248,8 +248,8 @@ class VodSourceResource:
 
     def list(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mediatailor.types.__string.__string"] = None,
@@ -305,10 +305,10 @@ class AsyncVodSourceResource:
 
     async def put(
         self,
+        *,
         http_package_configurations: "capo_mediatailor.types.http_package_configurations.HttpPackageConfigurations",
         source_location_name: "capo_mediatailor.types.__string.__string",
         vod_source_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         tags: Optional[
             "capo_mediatailor.types.__map_of__string.__mapOf__string"
@@ -362,9 +362,9 @@ class AsyncVodSourceResource:
 
     async def read(
         self,
+        *,
         source_location_name: "capo_mediatailor.types.__string.__string",
         vod_source_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> (
         "capo_mediatailor.types.describe_vod_source_response.DescribeVodSourceResponse"
@@ -412,10 +412,10 @@ class AsyncVodSourceResource:
 
     async def update(
         self,
+        *,
         http_package_configurations: "capo_mediatailor.types.http_package_configurations.HttpPackageConfigurations",
         source_location_name: "capo_mediatailor.types.__string.__string",
         vod_source_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.update_vod_source_response.UpdateVodSourceResponse":
         """<p>Updates a VOD source's configuration.</p>
@@ -463,9 +463,9 @@ class AsyncVodSourceResource:
 
     async def delete(
         self,
+        *,
         source_location_name: "capo_mediatailor.types.__string.__string",
         vod_source_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_vod_source_response.DeleteVodSourceResponse":
         """<p>The video on demand (VOD) source to delete.</p>
@@ -511,8 +511,8 @@ class AsyncVodSourceResource:
 
     async def list(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mediatailor.types.__string.__string"] = None,

@@ -178,10 +178,10 @@ class AutoScalingPlansClient:
 
     def create_scaling_plan(
         self,
+        *,
         scaling_plan_name: "capo_auto_scaling_plans.types.scaling_plan_name.ScalingPlanName",
         application_source: "capo_auto_scaling_plans.types.application_source.ApplicationSource",
         scaling_instructions: "capo_auto_scaling_plans.types.scaling_instructions.ScalingInstructions",
-        *,
         config_overrides: Optional[AutoScalingPlansClientConfig] = None,
     ) -> "capo_auto_scaling_plans.types.create_scaling_plan_response.CreateScalingPlanResponse":
         """<p>Creates a scaling plan. </p>
@@ -232,9 +232,9 @@ class AutoScalingPlansClient:
 
     def delete_scaling_plan(
         self,
+        *,
         scaling_plan_name: "capo_auto_scaling_plans.types.scaling_plan_name.ScalingPlanName",
         scaling_plan_version: "capo_auto_scaling_plans.types.scaling_plan_version.ScalingPlanVersion",
-        *,
         config_overrides: Optional[AutoScalingPlansClientConfig] = None,
     ) -> "capo_auto_scaling_plans.types.delete_scaling_plan_response.DeleteScalingPlanResponse":
         """<p>Deletes the specified scaling plan.</p> <p>Deleting a scaling plan deletes the underlying <a>ScalingInstruction</a> for all of the scalable resources that are covered by the plan.</p> <p>If the plan has launched resources or has scaling activities in progress, you must delete those resources separately.</p>
@@ -283,9 +283,9 @@ class AutoScalingPlansClient:
 
     def describe_scaling_plan_resources(
         self,
+        *,
         scaling_plan_name: "capo_auto_scaling_plans.types.scaling_plan_name.ScalingPlanName",
         scaling_plan_version: "capo_auto_scaling_plans.types.scaling_plan_version.ScalingPlanVersion",
-        *,
         config_overrides: Optional[AutoScalingPlansClientConfig] = None,
         max_results: Optional[
             "capo_auto_scaling_plans.types.max_results.MaxResults"
@@ -420,6 +420,7 @@ class AutoScalingPlansClient:
 
     def get_scaling_plan_resource_forecast_data(
         self,
+        *,
         scaling_plan_name: "capo_auto_scaling_plans.types.scaling_plan_name.ScalingPlanName",
         scaling_plan_version: "capo_auto_scaling_plans.types.scaling_plan_version.ScalingPlanVersion",
         service_namespace: "capo_auto_scaling_plans.types.service_namespace.ServiceNamespace",
@@ -428,7 +429,6 @@ class AutoScalingPlansClient:
         forecast_data_type: "capo_auto_scaling_plans.types.forecast_data_type.ForecastDataType",
         start_time: "capo_auto_scaling_plans.types.timestamp_type.TimestampType",
         end_time: "capo_auto_scaling_plans.types.timestamp_type.TimestampType",
-        *,
         config_overrides: Optional[AutoScalingPlansClientConfig] = None,
     ) -> "capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_response.GetScalingPlanResourceForecastDataResponse":
         """<p>Retrieves the forecast data for a scalable resource.</p> <p>Capacity forecasts are represented as predicted values, or data points, that are calculated using historical data points from a specified CloudWatch load metric. Data points are available for up to 56 days. </p>
@@ -487,9 +487,9 @@ class AutoScalingPlansClient:
 
     def update_scaling_plan(
         self,
+        *,
         scaling_plan_name: "capo_auto_scaling_plans.types.scaling_plan_name.ScalingPlanName",
         scaling_plan_version: "capo_auto_scaling_plans.types.scaling_plan_version.ScalingPlanVersion",
-        *,
         config_overrides: Optional[AutoScalingPlansClientConfig] = None,
         application_source: Optional[
             "capo_auto_scaling_plans.types.application_source.ApplicationSource"

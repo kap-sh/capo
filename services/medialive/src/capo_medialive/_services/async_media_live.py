@@ -503,8 +503,8 @@ class AsyncMediaLiveClient:
 
     async def accept_input_device_transfer(
         self,
-        input_device_id: "capo_medialive.types.__string.__string",
         *,
+        input_device_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.accept_input_device_transfer_response.AcceptInputDeviceTransferResponse":
         """Accept an incoming input device transfer. The ownership of the device will transfer to your AWS account.
@@ -752,8 +752,8 @@ class AsyncMediaLiveClient:
 
     async def batch_update_schedule(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         creates: Optional[
             "capo_medialive.types.batch_schedule_action_create_request.BatchScheduleActionCreateRequest"
@@ -817,8 +817,8 @@ class AsyncMediaLiveClient:
 
     async def cancel_input_device_transfer(
         self,
-        input_device_id: "capo_medialive.types.__string.__string",
         *,
+        input_device_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.cancel_input_device_transfer_response.CancelInputDeviceTransferResponse":
         """Cancel an input device transfer that you have requested.
@@ -1083,8 +1083,8 @@ class AsyncMediaLiveClient:
 
     async def create_channel_placement_group(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         name: Optional["capo_medialive.types.__string.__string"] = None,
         nodes: Optional[
@@ -1842,8 +1842,8 @@ class AsyncMediaLiveClient:
 
     async def create_multiplex_program(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         multiplex_program_settings: Optional[
             "capo_medialive.types.multiplex_program_settings.MultiplexProgramSettings"
@@ -1983,8 +1983,8 @@ class AsyncMediaLiveClient:
 
     async def create_node(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         name: Optional["capo_medialive.types.__string.__string"] = None,
         node_interface_mappings: Optional[
@@ -2058,8 +2058,8 @@ class AsyncMediaLiveClient:
 
     async def create_node_registration_script(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         id: Optional["capo_medialive.types.__string.__string"] = None,
         name: Optional["capo_medialive.types.__string.__string"] = None,
@@ -2133,8 +2133,8 @@ class AsyncMediaLiveClient:
 
     async def create_partner_input(
         self,
-        input_id: "capo_medialive.types.__string.__string",
         *,
+        input_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         request_id: Optional["capo_medialive.types.__string.__string"] = None,
         tags: Optional["capo_medialive.types.tags.Tags"] = None,
@@ -2353,8 +2353,8 @@ class AsyncMediaLiveClient:
 
     async def create_tags(
         self,
-        resource_arn: "capo_medialive.types.__string.__string",
         *,
+        resource_arn: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         tags: Optional["capo_medialive.types.tags.Tags"] = None,
     ) -> None:
@@ -2400,8 +2400,8 @@ class AsyncMediaLiveClient:
 
     async def delete_channel(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.delete_channel_response.DeleteChannelResponse":
         """Starts deletion of channel. The associated outputs are also deleted.
@@ -2453,9 +2453,9 @@ class AsyncMediaLiveClient:
 
     async def delete_channel_placement_group(
         self,
+        *,
         channel_placement_group_id: "capo_medialive.types.__string.__string",
         cluster_id: "capo_medialive.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.delete_channel_placement_group_response.DeleteChannelPlacementGroupResponse":
         """Delete the specified ChannelPlacementGroup that exists in the specified Cluster.
@@ -2509,8 +2509,8 @@ class AsyncMediaLiveClient:
 
     async def delete_cloud_watch_alarm_template(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> None:
         """Deletes a cloudwatch alarm template.
@@ -2558,8 +2558,8 @@ class AsyncMediaLiveClient:
 
     async def delete_cloud_watch_alarm_template_group(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> None:
         """Deletes a cloudwatch alarm template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted.
@@ -2607,8 +2607,8 @@ class AsyncMediaLiveClient:
 
     async def delete_cluster(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.delete_cluster_response.DeleteClusterResponse":
         """Delete a Cluster. The Cluster must be idle.
@@ -2660,8 +2660,8 @@ class AsyncMediaLiveClient:
 
     async def delete_event_bridge_rule_template(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> None:
         """Deletes an eventbridge rule template.
@@ -2709,8 +2709,8 @@ class AsyncMediaLiveClient:
 
     async def delete_event_bridge_rule_template_group(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> None:
         """Deletes an eventbridge rule template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted.
@@ -2758,8 +2758,8 @@ class AsyncMediaLiveClient:
 
     async def delete_input(
         self,
-        input_id: "capo_medialive.types.__string.__string",
         *,
+        input_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.delete_input_response.DeleteInputResponse":
         """Deletes the input end point
@@ -2811,8 +2811,8 @@ class AsyncMediaLiveClient:
 
     async def delete_input_security_group(
         self,
-        input_security_group_id: "capo_medialive.types.__string.__string",
         *,
+        input_security_group_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.delete_input_security_group_response.DeleteInputSecurityGroupResponse":
         """Deletes an Input Security Group
@@ -2863,8 +2863,8 @@ class AsyncMediaLiveClient:
 
     async def delete_multiplex(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.delete_multiplex_response.DeleteMultiplexResponse":
         """Delete a multiplex. The multiplex must be idle.
@@ -2916,9 +2916,9 @@ class AsyncMediaLiveClient:
 
     async def delete_multiplex_program(
         self,
+        *,
         multiplex_id: "capo_medialive.types.__string.__string",
         program_name: "capo_medialive.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.delete_multiplex_program_response.DeleteMultiplexProgramResponse":
         """Delete a program from a multiplex.
@@ -2972,8 +2972,8 @@ class AsyncMediaLiveClient:
 
     async def delete_network(
         self,
-        network_id: "capo_medialive.types.__string.__string",
         *,
+        network_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.delete_network_response.DeleteNetworkResponse":
         """Delete a Network. The Network must have no resources associated with it.
@@ -3025,9 +3025,9 @@ class AsyncMediaLiveClient:
 
     async def delete_node(
         self,
+        *,
         cluster_id: "capo_medialive.types.__string.__string",
         node_id: "capo_medialive.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.delete_node_response.DeleteNodeResponse":
         """Delete a Node. The Node must be IDLE.
@@ -3081,8 +3081,8 @@ class AsyncMediaLiveClient:
 
     async def delete_reservation(
         self,
-        reservation_id: "capo_medialive.types.__string.__string",
         *,
+        reservation_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.delete_reservation_response.DeleteReservationResponse":
         """Delete an expired reservation, or cancel an active reservation during the calendar month (UTC) in which you purchased it. You can't cancel an active reservation that you purchased in an earlier month, including one that renewed automatically. You also can't cancel an active reservation during the last hour of the month, from 23:00 UTC on the last day of the month.
@@ -3134,8 +3134,8 @@ class AsyncMediaLiveClient:
 
     async def delete_schedule(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.delete_schedule_response.DeleteScheduleResponse":
         """Delete all schedule actions on a channel.
@@ -3186,8 +3186,8 @@ class AsyncMediaLiveClient:
 
     async def delete_sdi_source(
         self,
-        sdi_source_id: "capo_medialive.types.__string.__string",
         *,
+        sdi_source_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.delete_sdi_source_response.DeleteSdiSourceResponse":
         """Delete an SdiSource. The SdiSource must not be part of any SidSourceMapping and must not be attached to any input.
@@ -3239,8 +3239,8 @@ class AsyncMediaLiveClient:
 
     async def delete_signal_map(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> None:
         """Deletes the specified signal map.
@@ -3288,8 +3288,8 @@ class AsyncMediaLiveClient:
 
     async def delete_tags(
         self,
-        resource_arn: "capo_medialive.types.__string.__string",
         *,
+        resource_arn: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         tag_keys: Optional[
             "capo_medialive.types.__list_of__string.__listOf__string"
@@ -3383,8 +3383,8 @@ class AsyncMediaLiveClient:
 
     async def describe_channel(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.describe_channel_response.DescribeChannelResponse":
         """Gets details about a channel
@@ -3435,8 +3435,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_channel_created(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -3445,10 +3445,10 @@ class AsyncMediaLiveClient:
         """Wait until a channel has been created
 
         Args:
-            channel_id (str): channel ID
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            channel_id (str): channel ID
         """
         start = time.monotonic()
         attempt = 0
@@ -3457,7 +3457,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_channel(  # noqa: F841
-                    channel_id=channel_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, channel_id=channel_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -3495,8 +3495,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_channel_deleted(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -3505,10 +3505,10 @@ class AsyncMediaLiveClient:
         """Wait until a channel has been deleted
 
         Args:
-            channel_id (str): channel ID
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            channel_id (str): channel ID
         """
         start = time.monotonic()
         attempt = 0
@@ -3517,7 +3517,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_channel(  # noqa: F841
-                    channel_id=channel_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, channel_id=channel_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -3548,8 +3548,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_channel_running(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -3558,10 +3558,10 @@ class AsyncMediaLiveClient:
         """Wait until a channel is running
 
         Args:
-            channel_id (str): channel ID
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            channel_id (str): channel ID
         """
         start = time.monotonic()
         attempt = 0
@@ -3570,7 +3570,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_channel(  # noqa: F841
-                    channel_id=channel_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, channel_id=channel_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -3601,8 +3601,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_channel_stopped(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -3611,10 +3611,10 @@ class AsyncMediaLiveClient:
         """Wait until a channel is not running
 
         Args:
-            channel_id (str): channel ID
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            channel_id (str): channel ID
         """
         start = time.monotonic()
         attempt = 0
@@ -3623,7 +3623,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_channel(  # noqa: F841
-                    channel_id=channel_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, channel_id=channel_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -3666,9 +3666,9 @@ class AsyncMediaLiveClient:
 
     async def describe_channel_placement_group(
         self,
+        *,
         channel_placement_group_id: "capo_medialive.types.__string.__string",
         cluster_id: "capo_medialive.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.describe_channel_placement_group_response.DescribeChannelPlacementGroupResponse":
         """Get details about a ChannelPlacementGroup.
@@ -3721,9 +3721,9 @@ class AsyncMediaLiveClient:
 
     async def wait_until_channel_placement_group_assigned(
         self,
+        *,
         channel_placement_group_id: "capo_medialive.types.__string.__string",
         cluster_id: "capo_medialive.types.__string.__string",
-        *,
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -3732,11 +3732,11 @@ class AsyncMediaLiveClient:
         """Wait until the channel placement group has been assigned
 
         Args:
-            channel_placement_group_id (str): The ID of the channel placement group.
-            cluster_id (str): The ID of the cluster.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            channel_placement_group_id (str): The ID of the channel placement group.
+            cluster_id (str): The ID of the cluster.
         """
         start = time.monotonic()
         attempt = 0
@@ -3745,9 +3745,9 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_channel_placement_group(  # noqa: F841
+                    config_overrides=config_overrides,
                     channel_placement_group_id=channel_placement_group_id,
                     cluster_id=cluster_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3780,9 +3780,9 @@ class AsyncMediaLiveClient:
 
     async def wait_until_channel_placement_group_deleted(
         self,
+        *,
         channel_placement_group_id: "capo_medialive.types.__string.__string",
         cluster_id: "capo_medialive.types.__string.__string",
-        *,
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -3791,11 +3791,11 @@ class AsyncMediaLiveClient:
         """Wait until the channel placement group has been deleted
 
         Args:
-            channel_placement_group_id (str): The ID of the channel placement group.
-            cluster_id (str): The ID of the cluster.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            channel_placement_group_id (str): The ID of the channel placement group.
+            cluster_id (str): The ID of the cluster.
         """
         start = time.monotonic()
         attempt = 0
@@ -3804,9 +3804,9 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_channel_placement_group(  # noqa: F841
+                    config_overrides=config_overrides,
                     channel_placement_group_id=channel_placement_group_id,
                     cluster_id=cluster_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3839,9 +3839,9 @@ class AsyncMediaLiveClient:
 
     async def wait_until_channel_placement_group_unassigned(
         self,
+        *,
         channel_placement_group_id: "capo_medialive.types.__string.__string",
         cluster_id: "capo_medialive.types.__string.__string",
-        *,
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -3850,11 +3850,11 @@ class AsyncMediaLiveClient:
         """Wait until the channel placement group has been unassigned
 
         Args:
-            channel_placement_group_id (str): The ID of the channel placement group.
-            cluster_id (str): The ID of the cluster.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            channel_placement_group_id (str): The ID of the channel placement group.
+            cluster_id (str): The ID of the cluster.
         """
         start = time.monotonic()
         attempt = 0
@@ -3863,9 +3863,9 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_channel_placement_group(  # noqa: F841
+                    config_overrides=config_overrides,
                     channel_placement_group_id=channel_placement_group_id,
                     cluster_id=cluster_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3898,8 +3898,8 @@ class AsyncMediaLiveClient:
 
     async def describe_cluster(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.describe_cluster_response.DescribeClusterResponse":
         """Get details about a Cluster.
@@ -3950,8 +3950,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_cluster_created(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -3960,10 +3960,10 @@ class AsyncMediaLiveClient:
         """Wait until a cluster has been created
 
         Args:
-            cluster_id (str): The ID of the cluster.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_id (str): The ID of the cluster.
         """
         start = time.monotonic()
         attempt = 0
@@ -3972,7 +3972,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_cluster(  # noqa: F841
-                    cluster_id=cluster_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, cluster_id=cluster_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -4010,8 +4010,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_cluster_deleted(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -4020,10 +4020,10 @@ class AsyncMediaLiveClient:
         """Wait until a cluster has been deleted
 
         Args:
-            cluster_id (str): The ID of the cluster.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_id (str): The ID of the cluster.
         """
         start = time.monotonic()
         attempt = 0
@@ -4032,7 +4032,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_cluster(  # noqa: F841
-                    cluster_id=cluster_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, cluster_id=cluster_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -4063,8 +4063,8 @@ class AsyncMediaLiveClient:
 
     async def describe_input(
         self,
-        input_id: "capo_medialive.types.__string.__string",
         *,
+        input_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.describe_input_response.DescribeInputResponse":
         """Produces details about an input
@@ -4115,8 +4115,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_input_attached(
         self,
-        input_id: "capo_medialive.types.__string.__string",
         *,
+        input_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -4125,10 +4125,10 @@ class AsyncMediaLiveClient:
         """Wait until an input has been attached
 
         Args:
-            input_id (str): Unique ID of the input
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            input_id (str): Unique ID of the input
         """
         start = time.monotonic()
         attempt = 0
@@ -4137,7 +4137,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_input(  # noqa: F841
-                    input_id=input_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, input_id=input_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -4168,8 +4168,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_input_deleted(
         self,
-        input_id: "capo_medialive.types.__string.__string",
         *,
+        input_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -4178,10 +4178,10 @@ class AsyncMediaLiveClient:
         """Wait until an input has been deleted
 
         Args:
-            input_id (str): Unique ID of the input
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            input_id (str): Unique ID of the input
         """
         start = time.monotonic()
         attempt = 0
@@ -4190,7 +4190,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_input(  # noqa: F841
-                    input_id=input_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, input_id=input_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -4221,8 +4221,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_input_detached(
         self,
-        input_id: "capo_medialive.types.__string.__string",
         *,
+        input_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -4231,10 +4231,10 @@ class AsyncMediaLiveClient:
         """Wait until an input has been detached
 
         Args:
-            input_id (str): Unique ID of the input
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            input_id (str): Unique ID of the input
         """
         start = time.monotonic()
         attempt = 0
@@ -4243,7 +4243,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_input(  # noqa: F841
-                    input_id=input_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, input_id=input_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -4278,8 +4278,8 @@ class AsyncMediaLiveClient:
 
     async def describe_input_device(
         self,
-        input_device_id: "capo_medialive.types.__string.__string",
         *,
+        input_device_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.describe_input_device_response.DescribeInputDeviceResponse":
         """Gets the details for the input device
@@ -4331,8 +4331,8 @@ class AsyncMediaLiveClient:
     @asynccontextmanager
     async def describe_input_device_thumbnail(
         self,
-        input_device_id: "capo_medialive.types.__string.__string",
         *,
+        input_device_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         accept: Optional["capo_medialive.types.accept_header.AcceptHeader"] = None,
     ) -> "AsyncGenerator[capo_medialive.types.describe_input_device_thumbnail_response.DescribeInputDeviceThumbnailResponse]":
@@ -4401,8 +4401,8 @@ class AsyncMediaLiveClient:
 
     async def describe_input_security_group(
         self,
-        input_security_group_id: "capo_medialive.types.__string.__string",
         *,
+        input_security_group_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.describe_input_security_group_response.DescribeInputSecurityGroupResponse":
         """Produces a summary of an Input Security Group
@@ -4453,8 +4453,8 @@ class AsyncMediaLiveClient:
 
     async def describe_multiplex(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.describe_multiplex_response.DescribeMultiplexResponse":
         """Gets details about a multiplex.
@@ -4505,8 +4505,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_multiplex_created(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -4515,10 +4515,10 @@ class AsyncMediaLiveClient:
         """Wait until a multiplex has been created
 
         Args:
-            multiplex_id (str): The ID of the multiplex.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            multiplex_id (str): The ID of the multiplex.
         """
         start = time.monotonic()
         attempt = 0
@@ -4527,7 +4527,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_multiplex(  # noqa: F841
-                    multiplex_id=multiplex_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, multiplex_id=multiplex_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -4565,8 +4565,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_multiplex_deleted(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -4575,10 +4575,10 @@ class AsyncMediaLiveClient:
         """Wait until a multiplex has been deleted
 
         Args:
-            multiplex_id (str): The ID of the multiplex.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            multiplex_id (str): The ID of the multiplex.
         """
         start = time.monotonic()
         attempt = 0
@@ -4587,7 +4587,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_multiplex(  # noqa: F841
-                    multiplex_id=multiplex_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, multiplex_id=multiplex_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -4618,8 +4618,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_multiplex_running(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -4628,10 +4628,10 @@ class AsyncMediaLiveClient:
         """Wait until a multiplex is running
 
         Args:
-            multiplex_id (str): The ID of the multiplex.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            multiplex_id (str): The ID of the multiplex.
         """
         start = time.monotonic()
         attempt = 0
@@ -4640,7 +4640,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_multiplex(  # noqa: F841
-                    multiplex_id=multiplex_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, multiplex_id=multiplex_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -4671,8 +4671,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_multiplex_stopped(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -4681,10 +4681,10 @@ class AsyncMediaLiveClient:
         """Wait until a multiplex has is stopped
 
         Args:
-            multiplex_id (str): The ID of the multiplex.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            multiplex_id (str): The ID of the multiplex.
         """
         start = time.monotonic()
         attempt = 0
@@ -4693,7 +4693,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_multiplex(  # noqa: F841
-                    multiplex_id=multiplex_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, multiplex_id=multiplex_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -4724,9 +4724,9 @@ class AsyncMediaLiveClient:
 
     async def describe_multiplex_program(
         self,
+        *,
         multiplex_id: "capo_medialive.types.__string.__string",
         program_name: "capo_medialive.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.describe_multiplex_program_response.DescribeMultiplexProgramResponse":
         """Get the details for a program in a multiplex.
@@ -4779,8 +4779,8 @@ class AsyncMediaLiveClient:
 
     async def describe_network(
         self,
-        network_id: "capo_medialive.types.__string.__string",
         *,
+        network_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.describe_network_response.DescribeNetworkResponse":
         """Get details about a Network.
@@ -4831,9 +4831,9 @@ class AsyncMediaLiveClient:
 
     async def describe_node(
         self,
+        *,
         cluster_id: "capo_medialive.types.__string.__string",
         node_id: "capo_medialive.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.describe_node_response.DescribeNodeResponse":
         """Get details about a Node in the specified Cluster.
@@ -4886,9 +4886,9 @@ class AsyncMediaLiveClient:
 
     async def wait_until_node_deregistered(
         self,
+        *,
         cluster_id: "capo_medialive.types.__string.__string",
         node_id: "capo_medialive.types.__string.__string",
-        *,
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -4897,11 +4897,11 @@ class AsyncMediaLiveClient:
         """Wait until a node has been deregistered
 
         Args:
-            cluster_id (str): The ID of the cluster
-            node_id (str): The ID of the node.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_id (str): The ID of the cluster
+            node_id (str): The ID of the node.
         """
         start = time.monotonic()
         attempt = 0
@@ -4910,9 +4910,9 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_node(  # noqa: F841
+                    config_overrides=config_overrides,
                     cluster_id=cluster_id,
                     node_id=node_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -4947,9 +4947,9 @@ class AsyncMediaLiveClient:
 
     async def wait_until_node_registered(
         self,
+        *,
         cluster_id: "capo_medialive.types.__string.__string",
         node_id: "capo_medialive.types.__string.__string",
-        *,
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -4958,11 +4958,11 @@ class AsyncMediaLiveClient:
         """Wait until a node has been registered
 
         Args:
-            cluster_id (str): The ID of the cluster
-            node_id (str): The ID of the node.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_id (str): The ID of the cluster
+            node_id (str): The ID of the node.
         """
         start = time.monotonic()
         attempt = 0
@@ -4971,9 +4971,9 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_node(  # noqa: F841
+                    config_overrides=config_overrides,
                     cluster_id=cluster_id,
                     node_id=node_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5015,8 +5015,8 @@ class AsyncMediaLiveClient:
 
     async def describe_offering(
         self,
-        offering_id: "capo_medialive.types.__string.__string",
         *,
+        offering_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.describe_offering_response.DescribeOfferingResponse":
         """Get details for an offering.
@@ -5067,8 +5067,8 @@ class AsyncMediaLiveClient:
 
     async def describe_reservation(
         self,
-        reservation_id: "capo_medialive.types.__string.__string",
         *,
+        reservation_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> (
         "capo_medialive.types.describe_reservation_response.DescribeReservationResponse"
@@ -5121,8 +5121,8 @@ class AsyncMediaLiveClient:
 
     async def describe_schedule(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -5179,8 +5179,8 @@ class AsyncMediaLiveClient:
 
     async def iter_describe_schedule(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -5188,8 +5188,8 @@ class AsyncMediaLiveClient:
         _token = next_token
         while True:
             _response = await self.describe_schedule(
-                channel_id=channel_id,
                 config_overrides=config_overrides,
+                channel_id=channel_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5203,8 +5203,8 @@ class AsyncMediaLiveClient:
 
     async def describe_sdi_source(
         self,
-        sdi_source_id: "capo_medialive.types.__string.__string",
         *,
+        sdi_source_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.describe_sdi_source_response.DescribeSdiSourceResponse":
         """Gets details about a SdiSource.
@@ -5255,8 +5255,8 @@ class AsyncMediaLiveClient:
 
     async def describe_thumbnails(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         pipeline_id: Optional["capo_medialive.types.__string.__string"] = None,
         thumbnail_type: Optional["capo_medialive.types.__string.__string"] = None,
@@ -5316,8 +5316,8 @@ class AsyncMediaLiveClient:
 
     async def get_cloud_watch_alarm_template(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.get_cloud_watch_alarm_template_response.GetCloudWatchAlarmTemplateResponse":
         """Retrieves the specified cloudwatch alarm template.
@@ -5366,8 +5366,8 @@ class AsyncMediaLiveClient:
 
     async def get_cloud_watch_alarm_template_group(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.get_cloud_watch_alarm_template_group_response.GetCloudWatchAlarmTemplateGroupResponse":
         """Retrieves the specified cloudwatch alarm template group.
@@ -5416,8 +5416,8 @@ class AsyncMediaLiveClient:
 
     async def get_event_bridge_rule_template(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.get_event_bridge_rule_template_response.GetEventBridgeRuleTemplateResponse":
         """Retrieves the specified eventbridge rule template.
@@ -5466,8 +5466,8 @@ class AsyncMediaLiveClient:
 
     async def get_event_bridge_rule_template_group(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.get_event_bridge_rule_template_group_response.GetEventBridgeRuleTemplateGroupResponse":
         """Retrieves the specified eventbridge rule template group.
@@ -5516,8 +5516,8 @@ class AsyncMediaLiveClient:
 
     async def get_signal_map(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.get_signal_map_response.GetSignalMapResponse":
         """Retrieves the specified signal map.
@@ -5566,8 +5566,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_signal_map_created(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -5576,10 +5576,10 @@ class AsyncMediaLiveClient:
         """Wait until a signal map has been created
 
         Args:
-            identifier (str): A signal map's identifier. Can be either be its id or current name.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
         """
         start = time.monotonic()
         attempt = 0
@@ -5588,7 +5588,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_signal_map(  # noqa: F841
-                    identifier=identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, identifier=identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -5624,8 +5624,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_signal_map_monitor_deleted(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -5634,10 +5634,10 @@ class AsyncMediaLiveClient:
         """Wait until a signal map's monitor has been deleted
 
         Args:
-            identifier (str): A signal map's identifier. Can be either be its id or current name.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
         """
         start = time.monotonic()
         attempt = 0
@@ -5646,7 +5646,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_signal_map(  # noqa: F841
-                    identifier=identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, identifier=identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -5686,8 +5686,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_signal_map_monitor_deployed(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -5696,10 +5696,10 @@ class AsyncMediaLiveClient:
         """Wait until a signal map's monitor has been deployed
 
         Args:
-            identifier (str): A signal map's identifier. Can be either be its id or current name.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
         """
         start = time.monotonic()
         attempt = 0
@@ -5708,7 +5708,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_signal_map(  # noqa: F841
-                    identifier=identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, identifier=identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -5769,8 +5769,8 @@ class AsyncMediaLiveClient:
 
     async def wait_until_signal_map_updated(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -5779,10 +5779,10 @@ class AsyncMediaLiveClient:
         """Wait until a signal map has been updated
 
         Args:
-            identifier (str): A signal map's identifier. Can be either be its id or current name.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            identifier (str): A signal map's identifier. Can be either be its id or current name.
         """
         start = time.monotonic()
         attempt = 0
@@ -5791,7 +5791,7 @@ class AsyncMediaLiveClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_signal_map(  # noqa: F841
-                    identifier=identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, identifier=identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -5834,8 +5834,8 @@ class AsyncMediaLiveClient:
 
     async def list_alerts(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -5898,8 +5898,8 @@ class AsyncMediaLiveClient:
 
     async def iter_list_alerts(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -5908,8 +5908,8 @@ class AsyncMediaLiveClient:
         _token = next_token
         while True:
             _response = await self.list_alerts(
-                channel_id=channel_id,
                 config_overrides=config_overrides,
+                channel_id=channel_id,
                 max_results=max_results,
                 next_token=_token,
                 state_filter=state_filter,
@@ -5924,8 +5924,8 @@ class AsyncMediaLiveClient:
 
     async def list_channel_placement_groups(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -5983,8 +5983,8 @@ class AsyncMediaLiveClient:
 
     async def iter_list_channel_placement_groups(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -5992,8 +5992,8 @@ class AsyncMediaLiveClient:
         _token = next_token
         while True:
             _response = await self.list_channel_placement_groups(
-                cluster_id=cluster_id,
                 config_overrides=config_overrides,
+                cluster_id=cluster_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -6268,8 +6268,8 @@ class AsyncMediaLiveClient:
 
     async def list_cluster_alerts(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -6332,8 +6332,8 @@ class AsyncMediaLiveClient:
 
     async def iter_list_cluster_alerts(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -6342,8 +6342,8 @@ class AsyncMediaLiveClient:
         _token = next_token
         while True:
             _response = await self.list_cluster_alerts(
-                cluster_id=cluster_id,
                 config_overrides=config_overrides,
+                cluster_id=cluster_id,
                 max_results=max_results,
                 next_token=_token,
                 state_filter=state_filter,
@@ -6909,8 +6909,8 @@ class AsyncMediaLiveClient:
 
     async def list_multiplex_alerts(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -6973,8 +6973,8 @@ class AsyncMediaLiveClient:
 
     async def iter_list_multiplex_alerts(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -6983,9 +6983,9 @@ class AsyncMediaLiveClient:
         _token = next_token
         while True:
             _response = await self.list_multiplex_alerts(
-                multiplex_id=multiplex_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
+                multiplex_id=multiplex_id,
                 next_token=_token,
                 state_filter=state_filter,
             )
@@ -7076,8 +7076,8 @@ class AsyncMediaLiveClient:
 
     async def list_multiplex_programs(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -7136,8 +7136,8 @@ class AsyncMediaLiveClient:
 
     async def iter_list_multiplex_programs(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -7145,9 +7145,9 @@ class AsyncMediaLiveClient:
         _token = next_token
         while True:
             _response = await self.list_multiplex_programs(
-                multiplex_id=multiplex_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
+                multiplex_id=multiplex_id,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("multiplex_programs",))
@@ -7237,8 +7237,8 @@ class AsyncMediaLiveClient:
 
     async def list_nodes(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -7296,8 +7296,8 @@ class AsyncMediaLiveClient:
 
     async def iter_list_nodes(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         max_results: Optional["capo_medialive.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_medialive.types.__string.__string"] = None,
@@ -7307,8 +7307,8 @@ class AsyncMediaLiveClient:
         _token = next_token
         while True:
             _response = await self.list_nodes(
-                cluster_id=cluster_id,
                 config_overrides=config_overrides,
+                cluster_id=cluster_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7760,8 +7760,8 @@ class AsyncMediaLiveClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_medialive.types.__string.__string",
         *,
+        resource_arn: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """Produces list of tags that have been created for a resource
@@ -7851,8 +7851,8 @@ class AsyncMediaLiveClient:
 
     async def purchase_offering(
         self,
-        offering_id: "capo_medialive.types.__string.__string",
         *,
+        offering_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         count: Optional["capo_medialive.types.__integer_min1.__integerMin1"] = None,
         name: Optional["capo_medialive.types.__string.__string"] = None,
@@ -7931,8 +7931,8 @@ class AsyncMediaLiveClient:
 
     async def reboot_input_device(
         self,
-        input_device_id: "capo_medialive.types.__string.__string",
         *,
+        input_device_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         force: Optional[
             "capo_medialive.types.reboot_input_device_force.RebootInputDeviceForce"
@@ -7990,8 +7990,8 @@ class AsyncMediaLiveClient:
 
     async def reject_input_device_transfer(
         self,
-        input_device_id: "capo_medialive.types.__string.__string",
         *,
+        input_device_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.reject_input_device_transfer_response.RejectInputDeviceTransferResponse":
         """Reject the transfer of the specified input device to your AWS account.
@@ -8044,8 +8044,8 @@ class AsyncMediaLiveClient:
 
     async def restart_channel_pipelines(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         pipeline_ids: Optional[
             "capo_medialive.types.__list_of_channel_pipeline_id_to_restart.__listOfChannelPipelineIdToRestart"
@@ -8103,8 +8103,8 @@ class AsyncMediaLiveClient:
 
     async def start_channel(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.start_channel_response.StartChannelResponse":
         """Starts an existing channel
@@ -8156,8 +8156,8 @@ class AsyncMediaLiveClient:
 
     async def start_delete_monitor_deployment(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.start_delete_monitor_deployment_response.StartDeleteMonitorDeploymentResponse":
         """Initiates a deployment to delete the monitor of the specified signal map.
@@ -8207,8 +8207,8 @@ class AsyncMediaLiveClient:
 
     async def start_input_device(
         self,
-        input_device_id: "capo_medialive.types.__string.__string",
         *,
+        input_device_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.start_input_device_response.StartInputDeviceResponse":
         """Start an input device that is attached to a MediaConnect flow. (There is no need to start a device that is attached to a MediaLive input; MediaLive starts the device when the channel starts.)
@@ -8260,8 +8260,8 @@ class AsyncMediaLiveClient:
 
     async def start_input_device_maintenance_window(
         self,
-        input_device_id: "capo_medialive.types.__string.__string",
         *,
+        input_device_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.start_input_device_maintenance_window_response.StartInputDeviceMaintenanceWindowResponse":
         """Start a maintenance window for the specified input device. Starting a maintenance window will give the device up to two hours to install software. If the device was streaming prior to the maintenance, it will resume streaming when the software is fully installed. Devices automatically install updates while they are powered on and their MediaLive channels are stopped. A maintenance window allows you to update a device without having to stop MediaLive channels that use the device. The device must remain powered on and connected to the internet for the duration of the maintenance.
@@ -8313,8 +8313,8 @@ class AsyncMediaLiveClient:
 
     async def start_monitor_deployment(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         dry_run: Optional["capo_medialive.types.__boolean.__boolean"] = None,
     ) -> "capo_medialive.types.start_monitor_deployment_response.StartMonitorDeploymentResponse":
@@ -8367,8 +8367,8 @@ class AsyncMediaLiveClient:
 
     async def start_multiplex(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.start_multiplex_response.StartMultiplexResponse":
         """Start (run) the multiplex. Starting the multiplex does not start the channels. You must explicitly start each channel.
@@ -8420,8 +8420,8 @@ class AsyncMediaLiveClient:
 
     async def start_update_signal_map(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         cloud_watch_alarm_template_group_identifiers: Optional[
             "capo_medialive.types.__list_of__string_pattern_s.__listOf__stringPatternS"
@@ -8507,8 +8507,8 @@ class AsyncMediaLiveClient:
 
     async def stop_channel(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.stop_channel_response.StopChannelResponse":
         """Stops a running channel
@@ -8560,8 +8560,8 @@ class AsyncMediaLiveClient:
 
     async def stop_input_device(
         self,
-        input_device_id: "capo_medialive.types.__string.__string",
         *,
+        input_device_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.stop_input_device_response.StopInputDeviceResponse":
         """Stop an input device that is attached to a MediaConnect flow. (There is no need to stop a device that is attached to a MediaLive input; MediaLive automatically stops the device when the channel stops.)
@@ -8613,8 +8613,8 @@ class AsyncMediaLiveClient:
 
     async def stop_multiplex(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
     ) -> "capo_medialive.types.stop_multiplex_response.StopMultiplexResponse":
         """Stops a running multiplex. If the multiplex isn't running, this action has no effect.
@@ -8666,8 +8666,8 @@ class AsyncMediaLiveClient:
 
     async def transfer_input_device(
         self,
-        input_device_id: "capo_medialive.types.__string.__string",
         *,
+        input_device_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         target_customer_id: Optional["capo_medialive.types.__string.__string"] = None,
         target_region: Optional["capo_medialive.types.__string.__string"] = None,
@@ -8783,8 +8783,8 @@ class AsyncMediaLiveClient:
 
     async def update_channel(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         cdi_input_specification: Optional[
             "capo_medialive.types.cdi_input_specification.CdiInputSpecification"
@@ -8927,8 +8927,8 @@ class AsyncMediaLiveClient:
 
     async def update_channel_class(
         self,
-        channel_id: "capo_medialive.types.__string.__string",
         *,
+        channel_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         channel_class: Optional[
             "capo_medialive.types.channel_class.ChannelClass"
@@ -8995,9 +8995,9 @@ class AsyncMediaLiveClient:
 
     async def update_channel_placement_group(
         self,
+        *,
         channel_placement_group_id: "capo_medialive.types.__string.__string",
         cluster_id: "capo_medialive.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         name: Optional["capo_medialive.types.__string.__string"] = None,
         nodes: Optional[
@@ -9061,8 +9061,8 @@ class AsyncMediaLiveClient:
 
     async def update_cloud_watch_alarm_template(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         comparison_operator: Optional[
             "capo_medialive.types.cloud_watch_alarm_template_comparison_operator.CloudWatchAlarmTemplateComparisonOperator"
@@ -9178,8 +9178,8 @@ class AsyncMediaLiveClient:
 
     async def update_cloud_watch_alarm_template_group(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         description: Optional[
             "capo_medialive.types.__string_min0_max1024.__stringMin0Max1024"
@@ -9235,8 +9235,8 @@ class AsyncMediaLiveClient:
 
     async def update_cluster(
         self,
-        cluster_id: "capo_medialive.types.__string.__string",
         *,
+        cluster_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         name: Optional["capo_medialive.types.__string.__string"] = None,
         network_settings: Optional[
@@ -9297,8 +9297,8 @@ class AsyncMediaLiveClient:
 
     async def update_event_bridge_rule_template(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         description: Optional[
             "capo_medialive.types.__string_min0_max1024.__stringMin0Max1024"
@@ -9376,8 +9376,8 @@ class AsyncMediaLiveClient:
 
     async def update_event_bridge_rule_template_group(
         self,
-        identifier: "capo_medialive.types.__string.__string",
         *,
+        identifier: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         description: Optional[
             "capo_medialive.types.__string_min0_max1024.__stringMin0Max1024"
@@ -9433,8 +9433,8 @@ class AsyncMediaLiveClient:
 
     async def update_input(
         self,
-        input_id: "capo_medialive.types.__string.__string",
         *,
+        input_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         destinations: Optional[
             "capo_medialive.types.__list_of_input_destination_request.__listOfInputDestinationRequest"
@@ -9554,8 +9554,8 @@ class AsyncMediaLiveClient:
 
     async def update_input_device(
         self,
-        input_device_id: "capo_medialive.types.__string.__string",
         *,
+        input_device_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         hd_device_settings: Optional[
             "capo_medialive.types.input_device_configurable_settings.InputDeviceConfigurableSettings"
@@ -9627,8 +9627,8 @@ class AsyncMediaLiveClient:
 
     async def update_input_security_group(
         self,
-        input_security_group_id: "capo_medialive.types.__string.__string",
         *,
+        input_security_group_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         tags: Optional["capo_medialive.types.tags.Tags"] = None,
         whitelist_rules: Optional[
@@ -9689,8 +9689,8 @@ class AsyncMediaLiveClient:
 
     async def update_multiplex(
         self,
-        multiplex_id: "capo_medialive.types.__string.__string",
         *,
+        multiplex_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         multiplex_settings: Optional[
             "capo_medialive.types.multiplex_settings.MultiplexSettings"
@@ -9757,9 +9757,9 @@ class AsyncMediaLiveClient:
 
     async def update_multiplex_program(
         self,
+        *,
         multiplex_id: "capo_medialive.types.__string.__string",
         program_name: "capo_medialive.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         multiplex_program_settings: Optional[
             "capo_medialive.types.multiplex_program_settings.MultiplexProgramSettings"
@@ -9819,8 +9819,8 @@ class AsyncMediaLiveClient:
 
     async def update_network(
         self,
-        network_id: "capo_medialive.types.__string.__string",
         *,
+        network_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         ip_pools: Optional[
             "capo_medialive.types.__list_of_ip_pool_update_request.__listOfIpPoolUpdateRequest"
@@ -9887,9 +9887,9 @@ class AsyncMediaLiveClient:
 
     async def update_node(
         self,
+        *,
         cluster_id: "capo_medialive.types.__string.__string",
         node_id: "capo_medialive.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         name: Optional["capo_medialive.types.__string.__string"] = None,
         role: Optional["capo_medialive.types.node_role.NodeRole"] = None,
@@ -9956,9 +9956,9 @@ class AsyncMediaLiveClient:
 
     async def update_node_state(
         self,
+        *,
         cluster_id: "capo_medialive.types.__string.__string",
         node_id: "capo_medialive.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         state: Optional[
             "capo_medialive.types.update_node_state_shape.UpdateNodeStateShape"
@@ -10018,8 +10018,8 @@ class AsyncMediaLiveClient:
 
     async def update_reservation(
         self,
-        reservation_id: "capo_medialive.types.__string.__string",
         *,
+        reservation_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         name: Optional["capo_medialive.types.__string.__string"] = None,
         renewal_settings: Optional[
@@ -10081,8 +10081,8 @@ class AsyncMediaLiveClient:
 
     async def update_sdi_source(
         self,
-        sdi_source_id: "capo_medialive.types.__string.__string",
         *,
+        sdi_source_id: "capo_medialive.types.__string.__string",
         config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
         mode: Optional["capo_medialive.types.sdi_source_mode.SdiSourceMode"] = None,
         name: Optional["capo_medialive.types.__string.__string"] = None,

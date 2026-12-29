@@ -191,8 +191,8 @@ class CloudControlClient:
 
     def cancel_resource_request(
         self,
-        request_token: "capo_cloudcontrol.types.request_token.RequestToken",
         *,
+        request_token: "capo_cloudcontrol.types.request_token.RequestToken",
         config_overrides: Optional[CloudControlClientConfig] = None,
     ) -> "capo_cloudcontrol.types.cancel_resource_request_output.CancelResourceRequestOutput":
         """<p>Cancels the specified resource operation request. For more information, see <a href="https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-manage-requests.html#resource-operations-manage-requests-cancel">Canceling resource operation requests</a> in the <i>Amazon Web Services Cloud Control API User Guide</i>.</p> <p>Only resource operations requests with a status of <code>PENDING</code> or <code>IN_PROGRESS</code> can be canceled.</p>
@@ -249,9 +249,9 @@ class CloudControlClient:
 
     def create_resource(
         self,
+        *,
         type_name: "capo_cloudcontrol.types.type_name.TypeName",
         desired_state: "capo_cloudcontrol.types.properties.Properties",
-        *,
         config_overrides: Optional[CloudControlClientConfig] = None,
         type_version_id: Optional[
             "capo_cloudcontrol.types.type_version_id.TypeVersionId"
@@ -355,9 +355,9 @@ class CloudControlClient:
 
     def delete_resource(
         self,
+        *,
         type_name: "capo_cloudcontrol.types.type_name.TypeName",
         identifier: "capo_cloudcontrol.types.identifier.Identifier",
-        *,
         config_overrides: Optional[CloudControlClientConfig] = None,
         type_version_id: Optional[
             "capo_cloudcontrol.types.type_version_id.TypeVersionId"
@@ -448,9 +448,9 @@ class CloudControlClient:
 
     def get_resource(
         self,
+        *,
         type_name: "capo_cloudcontrol.types.type_name.TypeName",
         identifier: "capo_cloudcontrol.types.identifier.Identifier",
-        *,
         config_overrides: Optional[CloudControlClientConfig] = None,
         type_version_id: Optional[
             "capo_cloudcontrol.types.type_version_id.TypeVersionId"
@@ -530,8 +530,8 @@ class CloudControlClient:
 
     def get_resource_request_status(
         self,
-        request_token: "capo_cloudcontrol.types.request_token.RequestToken",
         *,
+        request_token: "capo_cloudcontrol.types.request_token.RequestToken",
         config_overrides: Optional[CloudControlClientConfig] = None,
     ) -> "capo_cloudcontrol.types.get_resource_request_status_output.GetResourceRequestStatusOutput":
         """<p>Returns the current status of a resource operation request. For more information, see <a href="https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/resource-operations-manage-requests.html#resource-operations-manage-requests-track">Tracking the progress of resource operation requests</a> in the <i>Amazon Web Services Cloud Control API User Guide</i>.</p>
@@ -585,8 +585,8 @@ class CloudControlClient:
 
     def wait_until_resource_request_success(
         self,
-        request_token: "capo_cloudcontrol.types.request_token.RequestToken",
         *,
+        request_token: "capo_cloudcontrol.types.request_token.RequestToken",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -595,10 +595,10 @@ class CloudControlClient:
         """Wait until resource operation request is successful
 
         Args:
-            request_token (str): <p>A unique token used to track the progress of the resource operation request.</p> <p>Request tokens are included in the <code>ProgressEvent</code> type returned by a resource operation request.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            request_token (str): <p>A unique token used to track the progress of the resource operation request.</p> <p>Request tokens are included in the <code>ProgressEvent</code> type returned by a resource operation request.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -607,7 +607,7 @@ class CloudControlClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_resource_request_status(  # noqa: F841
-                    request_token=request_token, config_overrides=config_overrides
+                    config_overrides=config_overrides, request_token=request_token
                 )
             except ServiceError as e:
                 op_error = e
@@ -742,8 +742,8 @@ class CloudControlClient:
 
     def list_resources(
         self,
-        type_name: "capo_cloudcontrol.types.type_name.TypeName",
         *,
+        type_name: "capo_cloudcontrol.types.type_name.TypeName",
         config_overrides: Optional[CloudControlClientConfig] = None,
         type_version_id: Optional[
             "capo_cloudcontrol.types.type_version_id.TypeVersionId"
@@ -850,8 +850,8 @@ class CloudControlClient:
 
     def iter_list_resources(
         self,
-        type_name: "capo_cloudcontrol.types.type_name.TypeName",
         *,
+        type_name: "capo_cloudcontrol.types.type_name.TypeName",
         config_overrides: Optional[CloudControlClientConfig] = None,
         type_version_id: Optional[
             "capo_cloudcontrol.types.type_version_id.TypeVersionId"
@@ -868,8 +868,8 @@ class CloudControlClient:
         _token = next_token
         while True:
             _response = self.list_resources(
-                type_name=type_name,
                 config_overrides=config_overrides,
+                type_name=type_name,
                 type_version_id=type_version_id,
                 role_arn=role_arn,
                 next_token=_token,
@@ -886,10 +886,10 @@ class CloudControlClient:
 
     def update_resource(
         self,
+        *,
         type_name: "capo_cloudcontrol.types.type_name.TypeName",
         identifier: "capo_cloudcontrol.types.identifier.Identifier",
         patch_document: "capo_cloudcontrol.types.patch_document.PatchDocument",
-        *,
         config_overrides: Optional[CloudControlClientConfig] = None,
         type_version_id: Optional[
             "capo_cloudcontrol.types.type_version_id.TypeVersionId"

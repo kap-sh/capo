@@ -53,11 +53,11 @@ class ConfiguredAudienceModel:
 
     def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         output_config: "capo_cleanroomsml.types.configured_audience_model_output_config.ConfiguredAudienceModelOutputConfig",
         shared_audience_metrics: "capo_cleanroomsml.types.metrics_list.MetricsList",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -142,8 +142,8 @@ class ConfiguredAudienceModel:
 
     def read(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_configured_audience_model_response.GetConfiguredAudienceModelResponse":
         """<p>Returns information about a specified configured audience model.</p>
@@ -190,8 +190,8 @@ class ConfiguredAudienceModel:
 
     def update(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         output_config: Optional[
             "capo_cleanroomsml.types.configured_audience_model_output_config.ConfiguredAudienceModelOutputConfig"
@@ -275,8 +275,8 @@ class ConfiguredAudienceModel:
 
     def delete(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified configured audience model. You can't delete a configured audience model if there are any lookalike models that use the configured audience model. If you delete a configured audience model, it will be removed from any collaborations that it is associated to.</p>
@@ -378,11 +378,11 @@ class AsyncConfiguredAudienceModel:
 
     async def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         audience_model_arn: "capo_cleanroomsml.types.audience_model_arn.AudienceModelArn",
         output_config: "capo_cleanroomsml.types.configured_audience_model_output_config.ConfiguredAudienceModelOutputConfig",
         shared_audience_metrics: "capo_cleanroomsml.types.metrics_list.MetricsList",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -468,8 +468,8 @@ class AsyncConfiguredAudienceModel:
 
     async def read(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_configured_audience_model_response.GetConfiguredAudienceModelResponse":
         """<p>Returns information about a specified configured audience model.</p>
@@ -517,8 +517,8 @@ class AsyncConfiguredAudienceModel:
 
     async def update(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         output_config: Optional[
             "capo_cleanroomsml.types.configured_audience_model_output_config.ConfiguredAudienceModelOutputConfig"
@@ -603,8 +603,8 @@ class AsyncConfiguredAudienceModel:
 
     async def delete(
         self,
-        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         *,
+        configured_audience_model_arn: "capo_cleanroomsml.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified configured audience model. You can't delete a configured audience model if there are any lookalike models that use the configured audience model. If you delete a configured audience model, it will be removed from any collaborations that it is associated to.</p>

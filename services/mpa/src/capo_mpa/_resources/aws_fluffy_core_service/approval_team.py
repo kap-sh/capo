@@ -53,12 +53,12 @@ class ApprovalTeam:
 
     def create(
         self,
+        *,
         approval_strategy: "capo_mpa.types.approval_strategy.ApprovalStrategy",
         approvers: "capo_mpa.types.approval_team_request_approvers.ApprovalTeamRequestApprovers",
         description: "capo_mpa.types.description.Description",
         policies: "capo_mpa.types.policies_references.PoliciesReferences",
         name: "capo_mpa.types.approval_team_name.ApprovalTeamName",
-        *,
         config_overrides: Optional[MPAClientConfig] = None,
         client_token: Optional["capo_mpa.types.token.Token"] = None,
         tags: Optional["capo_mpa.types.tags.Tags"] = None,
@@ -132,8 +132,8 @@ class ApprovalTeam:
 
     def read(
         self,
-        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[MPAClientConfig] = None,
     ) -> "capo_mpa.types.get_approval_team_response.GetApprovalTeamResponse":
         """<p>Returns details for an approval team.</p>
@@ -189,8 +189,8 @@ class ApprovalTeam:
 
     def update(
         self,
-        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[MPAClientConfig] = None,
         approval_strategy: Optional[
             "capo_mpa.types.approval_strategy.ApprovalStrategy"
@@ -268,9 +268,9 @@ class ApprovalTeam:
 
     def delete(
         self,
+        *,
         arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         version_id: "capo_mpa.types.string.String",
-        *,
         config_overrides: Optional[MPAClientConfig] = None,
     ) -> "capo_mpa.types.delete_inactive_approval_team_version_response.DeleteInactiveApprovalTeamVersionResponse":
         """<p>Deletes an inactive approval team. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-health.html">Team health</a> in the <i>Multi-party approval User Guide</i>.</p> <p>You can also use this operation to delete a team draft. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/update-team.html#update-team-draft-status">Interacting with drafts</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -381,8 +381,8 @@ class ApprovalTeam:
 
     def start_active_approval_team_deletion(
         self,
-        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[MPAClientConfig] = None,
         pending_window_days: Optional[int] = None,
     ) -> "capo_mpa.types.start_active_approval_team_deletion_response.StartActiveApprovalTeamDeletionResponse":
@@ -435,8 +435,8 @@ class ApprovalTeam:
 
     def start_approval_team_baseline(
         self,
-        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[MPAClientConfig] = None,
         approver_ids: Optional[
             "capo_mpa.types.start_approval_team_baseline_approver_ids.StartApprovalTeamBaselineApproverIds"
@@ -495,12 +495,12 @@ class AsyncApprovalTeam:
 
     async def create(
         self,
+        *,
         approval_strategy: "capo_mpa.types.approval_strategy.ApprovalStrategy",
         approvers: "capo_mpa.types.approval_team_request_approvers.ApprovalTeamRequestApprovers",
         description: "capo_mpa.types.description.Description",
         policies: "capo_mpa.types.policies_references.PoliciesReferences",
         name: "capo_mpa.types.approval_team_name.ApprovalTeamName",
-        *,
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         client_token: Optional["capo_mpa.types.token.Token"] = None,
         tags: Optional["capo_mpa.types.tags.Tags"] = None,
@@ -575,8 +575,8 @@ class AsyncApprovalTeam:
 
     async def read(
         self,
-        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.get_approval_team_response.GetApprovalTeamResponse":
         """<p>Returns details for an approval team.</p>
@@ -633,8 +633,8 @@ class AsyncApprovalTeam:
 
     async def update(
         self,
-        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         approval_strategy: Optional[
             "capo_mpa.types.approval_strategy.ApprovalStrategy"
@@ -713,9 +713,9 @@ class AsyncApprovalTeam:
 
     async def delete(
         self,
+        *,
         arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         version_id: "capo_mpa.types.string.String",
-        *,
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.delete_inactive_approval_team_version_response.DeleteInactiveApprovalTeamVersionResponse":
         """<p>Deletes an inactive approval team. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-health.html">Team health</a> in the <i>Multi-party approval User Guide</i>.</p> <p>You can also use this operation to delete a team draft. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/update-team.html#update-team-draft-status">Interacting with drafts</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -828,8 +828,8 @@ class AsyncApprovalTeam:
 
     async def start_active_approval_team_deletion(
         self,
-        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         pending_window_days: Optional[int] = None,
     ) -> "capo_mpa.types.start_active_approval_team_deletion_response.StartActiveApprovalTeamDeletionResponse":
@@ -883,8 +883,8 @@ class AsyncApprovalTeam:
 
     async def start_approval_team_baseline(
         self,
-        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         approver_ids: Optional[
             "capo_mpa.types.start_approval_team_baseline_approver_ids.StartApprovalTeamBaselineApproverIds"

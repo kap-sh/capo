@@ -61,8 +61,8 @@ class Engagement:
 
     def create(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -147,9 +147,9 @@ class Engagement:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_arn_or_identifier.EngagementArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_engagement_response.GetEngagementResponse":
         """<p>Use this action to retrieve the engagement record for a given <code>EngagementIdentifier</code>.</p>
@@ -209,8 +209,8 @@ class Engagement:
 
     def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         created_by: Optional[
             "capo_partnercentral_selling.types.aws_account_list.AwsAccountList"
@@ -327,9 +327,9 @@ class Engagement:
 
     def list_engagement_members(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_arn_or_identifier.EngagementArnOrIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.member_page_size.MemberPageSize"
@@ -399,8 +399,8 @@ class Engagement:
 
     def search_engagements(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         keyword: Optional[
             "capo_partnercentral_selling.types.engagement_search_keyword.EngagementSearchKeyword"
@@ -515,8 +515,8 @@ class AsyncEngagement:
 
     async def create(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -602,9 +602,9 @@ class AsyncEngagement:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_arn_or_identifier.EngagementArnOrIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_engagement_response.GetEngagementResponse":
         """<p>Use this action to retrieve the engagement record for a given <code>EngagementIdentifier</code>.</p>
@@ -665,8 +665,8 @@ class AsyncEngagement:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         created_by: Optional[
             "capo_partnercentral_selling.types.aws_account_list.AwsAccountList"
@@ -784,9 +784,9 @@ class AsyncEngagement:
 
     async def list_engagement_members(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         identifier: "capo_partnercentral_selling.types.engagement_arn_or_identifier.EngagementArnOrIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.member_page_size.MemberPageSize"
@@ -857,8 +857,8 @@ class AsyncEngagement:
 
     async def search_engagements(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         keyword: Optional[
             "capo_partnercentral_selling.types.engagement_search_keyword.EngagementSearchKeyword"

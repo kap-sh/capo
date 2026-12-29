@@ -39,9 +39,9 @@ class OptimizePromptResource:
     @contextmanager
     def optimize_prompt(
         self,
+        *,
         input: "capo_bedrock_agent_runtime.types.input_prompt.InputPrompt",
         target_model_id: str,
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "Generator[capo_bedrock_agent_runtime.types.optimize_prompt_response.OptimizePromptResponse]":
         """<p>Optimizes a prompt for the task that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html">Optimize a prompt</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
@@ -124,9 +124,9 @@ class AsyncOptimizePromptResource:
     @asynccontextmanager
     async def optimize_prompt(
         self,
+        *,
         input: "capo_bedrock_agent_runtime.types.input_prompt.InputPrompt",
         target_model_id: str,
-        *,
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
     ) -> "AsyncGenerator[capo_bedrock_agent_runtime.types.optimize_prompt_response.OptimizePromptResponse]":
         """<p>Optimizes a prompt for the task that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-optimize.html">Optimize a prompt</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>

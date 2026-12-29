@@ -61,12 +61,12 @@ class RelationshipResource:
 
     def create(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         association_type: "capo_partnercentral_channel.types.association_type.AssociationType",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
         display_name: "capo_partnercentral_channel.types.relationship_display_name.RelationshipDisplayName",
         sector: "capo_partnercentral_channel.types.sector.Sector",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         associated_account_id: Optional[
             "capo_partnercentral_channel.types.account_id.AccountId"
@@ -173,10 +173,10 @@ class RelationshipResource:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
         identifier: "capo_partnercentral_channel.types.relationship_identifier.RelationshipIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.get_relationship_response.GetRelationshipResponse":
         """<p>Retrieves details of a specific partner relationship.</p>
@@ -236,10 +236,10 @@ class RelationshipResource:
 
     def update(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.relationship_identifier.RelationshipIdentifier",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         revision: Optional[
             "capo_partnercentral_channel.types.revision.Revision"
@@ -315,10 +315,10 @@ class RelationshipResource:
 
     def delete(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.relationship_identifier.RelationshipIdentifier",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_channel.types.client_token.ClientToken"
@@ -383,8 +383,8 @@ class RelationshipResource:
 
     def list(
         self,
-        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         max_results: Optional[int] = None,
         associated_account_ids: Optional[
@@ -484,12 +484,12 @@ class AsyncRelationshipResource:
 
     async def create(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         association_type: "capo_partnercentral_channel.types.association_type.AssociationType",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
         display_name: "capo_partnercentral_channel.types.relationship_display_name.RelationshipDisplayName",
         sector: "capo_partnercentral_channel.types.sector.Sector",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         associated_account_id: Optional[
             "capo_partnercentral_channel.types.account_id.AccountId"
@@ -597,10 +597,10 @@ class AsyncRelationshipResource:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
         identifier: "capo_partnercentral_channel.types.relationship_identifier.RelationshipIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.get_relationship_response.GetRelationshipResponse":
         """<p>Retrieves details of a specific partner relationship.</p>
@@ -661,10 +661,10 @@ class AsyncRelationshipResource:
 
     async def update(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.relationship_identifier.RelationshipIdentifier",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         revision: Optional[
             "capo_partnercentral_channel.types.revision.Revision"
@@ -741,10 +741,10 @@ class AsyncRelationshipResource:
 
     async def delete(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.relationship_identifier.RelationshipIdentifier",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_channel.types.client_token.ClientToken"
@@ -810,8 +810,8 @@ class AsyncRelationshipResource:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         max_results: Optional[int] = None,
         associated_account_ids: Optional[

@@ -292,8 +292,8 @@ class LookoutEquipmentClient:
 
     def create_dataset(
         self,
-        dataset_name: "capo_lookoutequipment.types.dataset_name.DatasetName",
         *,
+        dataset_name: "capo_lookoutequipment.types.dataset_name.DatasetName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         dataset_schema: Optional[
             "capo_lookoutequipment.types.dataset_schema.DatasetSchema"
@@ -365,13 +365,13 @@ class LookoutEquipmentClient:
 
     def create_inference_scheduler(
         self,
+        *,
         model_name: "capo_lookoutequipment.types.model_name.ModelName",
         inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_name.InferenceSchedulerName",
         data_upload_frequency: "capo_lookoutequipment.types.data_upload_frequency.DataUploadFrequency",
         data_input_configuration: "capo_lookoutequipment.types.inference_input_configuration.InferenceInputConfiguration",
         data_output_configuration: "capo_lookoutequipment.types.inference_output_configuration.InferenceOutputConfiguration",
         role_arn: "capo_lookoutequipment.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         data_delay_offset_in_minutes: Optional[
             "capo_lookoutequipment.types.data_delay_offset_in_minutes.DataDelayOffsetInMinutes"
@@ -454,11 +454,11 @@ class LookoutEquipmentClient:
 
     def create_label(
         self,
+        *,
         label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         start_time: "capo_lookoutequipment.types.timestamp.Timestamp",
         end_time: "capo_lookoutequipment.types.timestamp.Timestamp",
         rating: "capo_lookoutequipment.types.label_rating.LabelRating",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         fault_code: Optional["capo_lookoutequipment.types.fault_code.FaultCode"] = None,
         notes: Optional["capo_lookoutequipment.types.comments.Comments"] = None,
@@ -533,8 +533,8 @@ class LookoutEquipmentClient:
 
     def create_label_group(
         self,
-        label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         *,
+        label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         fault_codes: Optional[
             "capo_lookoutequipment.types.fault_codes.FaultCodes"
@@ -600,9 +600,9 @@ class LookoutEquipmentClient:
 
     def create_model(
         self,
+        *,
         model_name: "capo_lookoutequipment.types.model_name.ModelName",
         dataset_name: "capo_lookoutequipment.types.dataset_identifier.DatasetIdentifier",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         dataset_schema: Optional[
             "capo_lookoutequipment.types.dataset_schema.DatasetSchema"
@@ -735,10 +735,10 @@ class LookoutEquipmentClient:
 
     def create_retraining_scheduler(
         self,
+        *,
         model_name: "capo_lookoutequipment.types.model_name.ModelName",
         retraining_frequency: "capo_lookoutequipment.types.retraining_frequency.RetrainingFrequency",
         lookback_window: "capo_lookoutequipment.types.lookback_window.LookbackWindow",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         retraining_start_date: Optional[
             "capo_lookoutequipment.types.timestamp.Timestamp"
@@ -818,8 +818,8 @@ class LookoutEquipmentClient:
 
     def delete_dataset(
         self,
-        dataset_name: "capo_lookoutequipment.types.dataset_identifier.DatasetIdentifier",
         *,
+        dataset_name: "capo_lookoutequipment.types.dataset_identifier.DatasetIdentifier",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> None:
         """<p> Deletes a dataset and associated artifacts. The operation will check to see if any inference scheduler or data ingestion job is currently using the dataset, and if there isn't, the dataset, its metadata, and any associated data stored in S3 will be deleted. This does not affect any models that used this dataset for training and evaluation, but does prevent it from being used in the future. </p>
@@ -866,8 +866,8 @@ class LookoutEquipmentClient:
 
     def delete_inference_scheduler(
         self,
-        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         *,
+        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> None:
         """<p>Deletes an inference scheduler that has been set up. Prior inference results will not be deleted.</p>
@@ -914,9 +914,9 @@ class LookoutEquipmentClient:
 
     def delete_label(
         self,
+        *,
         label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         label_id: "capo_lookoutequipment.types.label_id.LabelId",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> None:
         """<p> Deletes a label. </p>
@@ -965,8 +965,8 @@ class LookoutEquipmentClient:
 
     def delete_label_group(
         self,
-        label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         *,
+        label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> None:
         """<p> Deletes a group of labels. </p>
@@ -1013,8 +1013,8 @@ class LookoutEquipmentClient:
 
     def delete_model(
         self,
-        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         *,
+        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> None:
         """<p>Deletes a machine learning model currently available for Amazon Lookout for Equipment. This will prevent it from being used with an inference scheduler, even one that is already set up. </p>
@@ -1061,8 +1061,8 @@ class LookoutEquipmentClient:
 
     def delete_resource_policy(
         self,
-        resource_arn: "capo_lookoutequipment.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_lookoutequipment.types.resource_arn.ResourceArn",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> None:
         """<p>Deletes the resource policy attached to the resource.</p>
@@ -1109,8 +1109,8 @@ class LookoutEquipmentClient:
 
     def delete_retraining_scheduler(
         self,
-        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         *,
+        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> None:
         """<p>Deletes a retraining scheduler from a model. The retraining scheduler must be in the <code>STOPPED</code> status. </p>
@@ -1162,8 +1162,8 @@ class LookoutEquipmentClient:
 
     def describe_data_ingestion_job(
         self,
-        job_id: "capo_lookoutequipment.types.ingestion_job_id.IngestionJobId",
         *,
+        job_id: "capo_lookoutequipment.types.ingestion_job_id.IngestionJobId",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.describe_data_ingestion_job_response.DescribeDataIngestionJobResponse":
         """<p>Provides information on a specific data ingestion job such as creation time, dataset ARN, and status.</p>
@@ -1211,8 +1211,8 @@ class LookoutEquipmentClient:
 
     def describe_dataset(
         self,
-        dataset_name: "capo_lookoutequipment.types.dataset_identifier.DatasetIdentifier",
         *,
+        dataset_name: "capo_lookoutequipment.types.dataset_identifier.DatasetIdentifier",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> (
         "capo_lookoutequipment.types.describe_dataset_response.DescribeDatasetResponse"
@@ -1262,8 +1262,8 @@ class LookoutEquipmentClient:
 
     def describe_inference_scheduler(
         self,
-        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         *,
+        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.describe_inference_scheduler_response.DescribeInferenceSchedulerResponse":
         """<p> Specifies information about the inference scheduler being used, including name, model, status, and associated metadata </p>
@@ -1311,9 +1311,9 @@ class LookoutEquipmentClient:
 
     def describe_label(
         self,
+        *,
         label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         label_id: "capo_lookoutequipment.types.label_id.LabelId",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.describe_label_response.DescribeLabelResponse":
         """<p> Returns the name of the label. </p>
@@ -1363,8 +1363,8 @@ class LookoutEquipmentClient:
 
     def describe_label_group(
         self,
-        label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         *,
+        label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.describe_label_group_response.DescribeLabelGroupResponse":
         """<p> Returns information about the label group. </p>
@@ -1412,8 +1412,8 @@ class LookoutEquipmentClient:
 
     def describe_model(
         self,
-        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         *,
+        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.describe_model_response.DescribeModelResponse":
         """<p>Provides a JSON containing the overall information about a specific machine learning model, including model name and ARN, dataset, training and evaluation information, status, and so on. </p>
@@ -1461,9 +1461,9 @@ class LookoutEquipmentClient:
 
     def describe_model_version(
         self,
+        *,
         model_name: "capo_lookoutequipment.types.model_name.ModelName",
         model_version: "capo_lookoutequipment.types.model_version.ModelVersion",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.describe_model_version_response.DescribeModelVersionResponse":
         """<p>Retrieves information about a specific machine learning model version.</p>
@@ -1513,8 +1513,8 @@ class LookoutEquipmentClient:
 
     def describe_resource_policy(
         self,
-        resource_arn: "capo_lookoutequipment.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_lookoutequipment.types.resource_arn.ResourceArn",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.describe_resource_policy_response.DescribeResourcePolicyResponse":
         """<p>Provides the details of a resource policy attached to a resource.</p>
@@ -1562,8 +1562,8 @@ class LookoutEquipmentClient:
 
     def describe_retraining_scheduler(
         self,
-        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         *,
+        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.describe_retraining_scheduler_response.DescribeRetrainingSchedulerResponse":
         """<p>Provides a description of the retraining scheduler, including information such as the model name and retraining parameters. </p>
@@ -1616,8 +1616,8 @@ class LookoutEquipmentClient:
 
     def import_dataset(
         self,
-        source_dataset_arn: "capo_lookoutequipment.types.dataset_arn.DatasetArn",
         *,
+        source_dataset_arn: "capo_lookoutequipment.types.dataset_arn.DatasetArn",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         dataset_name: Optional[
             "capo_lookoutequipment.types.dataset_name.DatasetName"
@@ -1690,9 +1690,9 @@ class LookoutEquipmentClient:
 
     def import_model_version(
         self,
+        *,
         source_model_version_arn: "capo_lookoutequipment.types.model_version_arn.ModelVersionArn",
         dataset_name: "capo_lookoutequipment.types.dataset_identifier.DatasetIdentifier",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         model_name: Optional["capo_lookoutequipment.types.model_name.ModelName"] = None,
         labels_input_configuration: Optional[
@@ -1964,10 +1964,10 @@ class LookoutEquipmentClient:
 
     def list_inference_events(
         self,
+        *,
         inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         interval_start_time: "capo_lookoutequipment.types.timestamp.Timestamp",
         interval_end_time: "capo_lookoutequipment.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         next_token: Optional["capo_lookoutequipment.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2029,10 +2029,10 @@ class LookoutEquipmentClient:
 
     def iter_list_inference_events(
         self,
+        *,
         inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         interval_start_time: "capo_lookoutequipment.types.timestamp.Timestamp",
         interval_end_time: "capo_lookoutequipment.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         next_token: Optional["capo_lookoutequipment.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2042,12 +2042,12 @@ class LookoutEquipmentClient:
         _token = next_token
         while True:
             _response = self.list_inference_events(
-                inference_scheduler_name=inference_scheduler_name,
-                interval_start_time=interval_start_time,
-                interval_end_time=interval_end_time,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                inference_scheduler_name=inference_scheduler_name,
+                interval_start_time=interval_start_time,
+                interval_end_time=interval_end_time,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -2057,8 +2057,8 @@ class LookoutEquipmentClient:
 
     def list_inference_executions(
         self,
-        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         *,
+        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         next_token: Optional["capo_lookoutequipment.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2134,8 +2134,8 @@ class LookoutEquipmentClient:
 
     def iter_list_inference_executions(
         self,
-        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         *,
+        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         next_token: Optional["capo_lookoutequipment.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2154,10 +2154,10 @@ class LookoutEquipmentClient:
         _token = next_token
         while True:
             _response = self.list_inference_executions(
-                inference_scheduler_name=inference_scheduler_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                inference_scheduler_name=inference_scheduler_name,
                 data_start_time_after=data_start_time_after,
                 data_end_time_before=data_end_time_before,
                 status=status,
@@ -2362,8 +2362,8 @@ class LookoutEquipmentClient:
 
     def list_labels(
         self,
-        label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         *,
+        label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         interval_start_time: Optional[
             "capo_lookoutequipment.types.timestamp.Timestamp"
@@ -2440,8 +2440,8 @@ class LookoutEquipmentClient:
 
     def iter_list_labels(
         self,
-        label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         *,
+        label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         interval_start_time: Optional[
             "capo_lookoutequipment.types.timestamp.Timestamp"
@@ -2461,8 +2461,8 @@ class LookoutEquipmentClient:
         _token = next_token
         while True:
             _response = self.list_labels(
-                label_group_name=label_group_name,
                 config_overrides=config_overrides,
+                label_group_name=label_group_name,
                 interval_start_time=interval_start_time,
                 interval_end_time=interval_end_time,
                 fault_code=fault_code,
@@ -2582,8 +2582,8 @@ class LookoutEquipmentClient:
 
     def list_model_versions(
         self,
-        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         *,
+        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         next_token: Optional["capo_lookoutequipment.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2677,8 +2677,8 @@ class LookoutEquipmentClient:
 
     def iter_list_model_versions(
         self,
-        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         *,
+        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         next_token: Optional["capo_lookoutequipment.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2706,8 +2706,8 @@ class LookoutEquipmentClient:
         _token = next_token
         while True:
             _response = self.list_model_versions(
-                model_name=model_name,
                 config_overrides=config_overrides,
+                model_name=model_name,
                 next_token=_token,
                 max_results=max_results,
                 status=status,
@@ -2826,8 +2826,8 @@ class LookoutEquipmentClient:
 
     def list_sensor_statistics(
         self,
-        dataset_name: "capo_lookoutequipment.types.dataset_name.DatasetName",
         *,
+        dataset_name: "capo_lookoutequipment.types.dataset_name.DatasetName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         ingestion_job_id: Optional[
             "capo_lookoutequipment.types.ingestion_job_id.IngestionJobId"
@@ -2891,8 +2891,8 @@ class LookoutEquipmentClient:
 
     def iter_list_sensor_statistics(
         self,
-        dataset_name: "capo_lookoutequipment.types.dataset_name.DatasetName",
         *,
+        dataset_name: "capo_lookoutequipment.types.dataset_name.DatasetName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         ingestion_job_id: Optional[
             "capo_lookoutequipment.types.ingestion_job_id.IngestionJobId"
@@ -2905,8 +2905,8 @@ class LookoutEquipmentClient:
         _token = next_token
         while True:
             _response = self.list_sensor_statistics(
-                dataset_name=dataset_name,
                 config_overrides=config_overrides,
+                dataset_name=dataset_name,
                 ingestion_job_id=ingestion_job_id,
                 max_results=max_results,
                 next_token=_token,
@@ -2919,8 +2919,8 @@ class LookoutEquipmentClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_lookoutequipment.types.amazon_resource_arn.AmazonResourceArn",
         *,
+        resource_arn: "capo_lookoutequipment.types.amazon_resource_arn.AmazonResourceArn",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all the tags for a specified resource, including key and value. </p>
@@ -2968,9 +2968,9 @@ class LookoutEquipmentClient:
 
     def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_lookoutequipment.types.resource_arn.ResourceArn",
         resource_policy: "capo_lookoutequipment.types.policy.Policy",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         policy_revision_id: Optional[
             "capo_lookoutequipment.types.policy_revision_id.PolicyRevisionId"
@@ -3035,10 +3035,10 @@ class LookoutEquipmentClient:
 
     def start_data_ingestion_job(
         self,
+        *,
         dataset_name: "capo_lookoutequipment.types.dataset_identifier.DatasetIdentifier",
         ingestion_input_configuration: "capo_lookoutequipment.types.ingestion_input_configuration.IngestionInputConfiguration",
         role_arn: "capo_lookoutequipment.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         client_token: Optional[
             "capo_lookoutequipment.types.idempotence_token.IdempotenceToken"
@@ -3099,8 +3099,8 @@ class LookoutEquipmentClient:
 
     def start_inference_scheduler(
         self,
-        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         *,
+        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.start_inference_scheduler_response.StartInferenceSchedulerResponse":
         """<p>Starts an inference scheduler. </p>
@@ -3149,8 +3149,8 @@ class LookoutEquipmentClient:
 
     def start_retraining_scheduler(
         self,
-        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         *,
+        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.start_retraining_scheduler_response.StartRetrainingSchedulerResponse":
         """<p>Starts a retraining scheduler. </p>
@@ -3204,8 +3204,8 @@ class LookoutEquipmentClient:
 
     def stop_inference_scheduler(
         self,
-        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         *,
+        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.stop_inference_scheduler_response.StopInferenceSchedulerResponse":
         """<p>Stops an inference scheduler. </p>
@@ -3254,8 +3254,8 @@ class LookoutEquipmentClient:
 
     def stop_retraining_scheduler(
         self,
-        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         *,
+        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.stop_retraining_scheduler_response.StopRetrainingSchedulerResponse":
         """<p>Stops a retraining scheduler. </p>
@@ -3309,9 +3309,9 @@ class LookoutEquipmentClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_lookoutequipment.types.amazon_resource_arn.AmazonResourceArn",
         tags: "capo_lookoutequipment.types.tag_list.TagList",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.tag_resource_response.TagResourceResponse":
         """<p>Associates a given tag to a resource in your account. A tag is a key-value pair which can be added to an Amazon Lookout for Equipment resource as metadata. Tags can be used for organizing your resources as well as helping you to search and filter by tag. Multiple tags can be added to a resource, either when you create it, or later. Up to 50 tags can be associated with each resource. </p>
@@ -3362,9 +3362,9 @@ class LookoutEquipmentClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_lookoutequipment.types.amazon_resource_arn.AmazonResourceArn",
         tag_keys: "capo_lookoutequipment.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a specific tag from a given resource. The tag is specified by its key. </p>
@@ -3414,9 +3414,9 @@ class LookoutEquipmentClient:
 
     def update_active_model_version(
         self,
+        *,
         model_name: "capo_lookoutequipment.types.model_name.ModelName",
         model_version: "capo_lookoutequipment.types.model_version.ModelVersion",
-        *,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
     ) -> "capo_lookoutequipment.types.update_active_model_version_response.UpdateActiveModelVersionResponse":
         """<p>Sets the active model version for a given machine learning model.</p>
@@ -3467,8 +3467,8 @@ class LookoutEquipmentClient:
 
     def update_inference_scheduler(
         self,
-        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         *,
+        inference_scheduler_name: "capo_lookoutequipment.types.inference_scheduler_identifier.InferenceSchedulerIdentifier",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         data_delay_offset_in_minutes: Optional[
             "capo_lookoutequipment.types.data_delay_offset_in_minutes.DataDelayOffsetInMinutes"
@@ -3545,8 +3545,8 @@ class LookoutEquipmentClient:
 
     def update_label_group(
         self,
-        label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         *,
+        label_group_name: "capo_lookoutequipment.types.label_group_name.LabelGroupName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         fault_codes: Optional[
             "capo_lookoutequipment.types.fault_codes.FaultCodes"
@@ -3599,8 +3599,8 @@ class LookoutEquipmentClient:
 
     def update_model(
         self,
-        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         *,
+        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         labels_input_configuration: Optional[
             "capo_lookoutequipment.types.labels_input_configuration.LabelsInputConfiguration"
@@ -3671,8 +3671,8 @@ class LookoutEquipmentClient:
 
     def update_retraining_scheduler(
         self,
-        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         *,
+        model_name: "capo_lookoutequipment.types.model_name.ModelName",
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         retraining_start_date: Optional[
             "capo_lookoutequipment.types.timestamp.Timestamp"

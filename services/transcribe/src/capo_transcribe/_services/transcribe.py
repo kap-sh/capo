@@ -311,9 +311,9 @@ class TranscribeClient:
 
     def create_call_analytics_category(
         self,
+        *,
         category_name: "capo_transcribe.types.category_name.CategoryName",
         rules: "capo_transcribe.types.rule_list.RuleList",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
         tags: Optional["capo_transcribe.types.tag_list.TagList"] = None,
         input_type: Optional["capo_transcribe.types.input_type.InputType"] = None,
@@ -381,11 +381,11 @@ class TranscribeClient:
 
     def create_language_model(
         self,
+        *,
         language_code: "capo_transcribe.types.clm_language_code.CLMLanguageCode",
         base_model_name: "capo_transcribe.types.base_model_name.BaseModelName",
         model_name: "capo_transcribe.types.model_name.ModelName",
         input_data_config: "capo_transcribe.types.input_data_config.InputDataConfig",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
         encryption_configuration: Optional[
             "capo_transcribe.types.encryption_configuration.EncryptionConfiguration"
@@ -459,10 +459,10 @@ class TranscribeClient:
 
     def create_medical_vocabulary(
         self,
+        *,
         vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         language_code: "capo_transcribe.types.language_code.LanguageCode",
         vocabulary_file_uri: "capo_transcribe.types.uri.Uri",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
         tags: Optional["capo_transcribe.types.tag_list.TagList"] = None,
     ) -> "capo_transcribe.types.create_medical_vocabulary_response.CreateMedicalVocabularyResponse":
@@ -528,9 +528,9 @@ class TranscribeClient:
 
     def create_vocabulary(
         self,
+        *,
         vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         language_code: "capo_transcribe.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
         phrases: Optional["capo_transcribe.types.phrases.Phrases"] = None,
         vocabulary_file_uri: Optional["capo_transcribe.types.uri.Uri"] = None,
@@ -614,9 +614,9 @@ class TranscribeClient:
 
     def create_vocabulary_filter(
         self,
+        *,
         vocabulary_filter_name: "capo_transcribe.types.vocabulary_filter_name.VocabularyFilterName",
         language_code: "capo_transcribe.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
         words: Optional["capo_transcribe.types.words.Words"] = None,
         vocabulary_filter_file_uri: Optional["capo_transcribe.types.uri.Uri"] = None,
@@ -700,8 +700,8 @@ class TranscribeClient:
 
     def delete_call_analytics_category(
         self,
-        category_name: "capo_transcribe.types.category_name.CategoryName",
         *,
+        category_name: "capo_transcribe.types.category_name.CategoryName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.delete_call_analytics_category_response.DeleteCallAnalyticsCategoryResponse":
         """<p>Deletes a Call Analytics category. To use this operation, specify the name of the category you want to delete using <code>CategoryName</code>. Category names are case sensitive.</p>
@@ -759,8 +759,8 @@ class TranscribeClient:
 
     def delete_call_analytics_job(
         self,
-        call_analytics_job_name: "capo_transcribe.types.call_analytics_job_name.CallAnalyticsJobName",
         *,
+        call_analytics_job_name: "capo_transcribe.types.call_analytics_job_name.CallAnalyticsJobName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.delete_call_analytics_job_response.DeleteCallAnalyticsJobResponse":
         """<p>Deletes a Call Analytics job. To use this operation, specify the name of the job you want to delete using <code>CallAnalyticsJobName</code>. Job names are case sensitive.</p>
@@ -817,8 +817,8 @@ class TranscribeClient:
 
     def delete_language_model(
         self,
-        model_name: "capo_transcribe.types.model_name.ModelName",
         *,
+        model_name: "capo_transcribe.types.model_name.ModelName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> None:
         """<p>Deletes a custom language model. To use this operation, specify the name of the language model you want to delete using <code>ModelName</code>. custom language model names are case sensitive.</p>
@@ -873,8 +873,8 @@ class TranscribeClient:
 
     def delete_medical_scribe_job(
         self,
-        medical_scribe_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         *,
+        medical_scribe_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> None:
         """<p>Deletes a Medical Scribe job. To use this operation, specify the name of the job you want to delete using <code>MedicalScribeJobName</code>. Job names are case sensitive.</p>
@@ -929,8 +929,8 @@ class TranscribeClient:
 
     def delete_medical_transcription_job(
         self,
-        medical_transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         *,
+        medical_transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> None:
         """<p>Deletes a medical transcription job. To use this operation, specify the name of the job you want to delete using <code>MedicalTranscriptionJobName</code>. Job names are case sensitive.</p>
@@ -985,8 +985,8 @@ class TranscribeClient:
 
     def delete_medical_vocabulary(
         self,
-        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         *,
+        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> None:
         """<p>Deletes a custom medical vocabulary. To use this operation, specify the name of the custom vocabulary you want to delete using <code>VocabularyName</code>. Custom vocabulary names are case sensitive.</p>
@@ -1042,8 +1042,8 @@ class TranscribeClient:
 
     def delete_transcription_job(
         self,
-        transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         *,
+        transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> None:
         """<p>Deletes a transcription job. To use this operation, specify the name of the job you want to delete using <code>TranscriptionJobName</code>. Job names are case sensitive.</p>
@@ -1098,8 +1098,8 @@ class TranscribeClient:
 
     def delete_vocabulary(
         self,
-        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         *,
+        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> None:
         """<p>Deletes a custom vocabulary. To use this operation, specify the name of the custom vocabulary you want to delete using <code>VocabularyName</code>. Custom vocabulary names are case sensitive.</p>
@@ -1155,8 +1155,8 @@ class TranscribeClient:
 
     def delete_vocabulary_filter(
         self,
-        vocabulary_filter_name: "capo_transcribe.types.vocabulary_filter_name.VocabularyFilterName",
         *,
+        vocabulary_filter_name: "capo_transcribe.types.vocabulary_filter_name.VocabularyFilterName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> None:
         """<p>Deletes a custom vocabulary filter. To use this operation, specify the name of the custom vocabulary filter you want to delete using <code>VocabularyFilterName</code>. Custom vocabulary filter names are case sensitive.</p>
@@ -1212,8 +1212,8 @@ class TranscribeClient:
 
     def describe_language_model(
         self,
-        model_name: "capo_transcribe.types.model_name.ModelName",
         *,
+        model_name: "capo_transcribe.types.model_name.ModelName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.describe_language_model_response.DescribeLanguageModelResponse":
         """<p>Provides information about the specified custom language model.</p> <p>This operation also shows if the base language model that you used to create your custom language model has been updated. If Amazon Transcribe has updated the base model, you can create a new custom language model using the updated base model.</p> <p>If you tried to create a new custom language model and the request wasn't successful, you can use <code>DescribeLanguageModel</code> to help identify the reason for this failure.</p>
@@ -1271,8 +1271,8 @@ class TranscribeClient:
 
     def wait_until_language_model_completed(
         self,
-        model_name: "capo_transcribe.types.model_name.ModelName",
         *,
+        model_name: "capo_transcribe.types.model_name.ModelName",
         max_wait_time: float,
         min_delay: float = 120,
         max_delay: float = 120,
@@ -1281,10 +1281,10 @@ class TranscribeClient:
         """Wait for language_model_completed.
 
         Args:
-            model_name (str): <p>The name of the custom language model you want information about. Model names are case sensitive.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            model_name (str): <p>The name of the custom language model you want information about. Model names are case sensitive.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1293,7 +1293,7 @@ class TranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_language_model(  # noqa: F841
-                    model_name=model_name, config_overrides=config_overrides
+                    config_overrides=config_overrides, model_name=model_name
                 )
             except ServiceError as e:
                 op_error = e
@@ -1327,8 +1327,8 @@ class TranscribeClient:
 
     def get_call_analytics_category(
         self,
-        category_name: "capo_transcribe.types.category_name.CategoryName",
         *,
+        category_name: "capo_transcribe.types.category_name.CategoryName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.get_call_analytics_category_response.GetCallAnalyticsCategoryResponse":
         """<p>Provides information about the specified Call Analytics category.</p> <p>To get a list of your Call Analytics categories, use the operation.</p>
@@ -1386,8 +1386,8 @@ class TranscribeClient:
 
     def get_call_analytics_job(
         self,
-        call_analytics_job_name: "capo_transcribe.types.call_analytics_job_name.CallAnalyticsJobName",
         *,
+        call_analytics_job_name: "capo_transcribe.types.call_analytics_job_name.CallAnalyticsJobName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.get_call_analytics_job_response.GetCallAnalyticsJobResponse":
         """<p>Provides information about the specified Call Analytics job.</p> <p>To view the job's status, refer to <code>CallAnalyticsJobStatus</code>. If the status is <code>COMPLETED</code>, the job is finished. You can find your completed transcript at the URI specified in <code>TranscriptFileUri</code>. If the status is <code>FAILED</code>, <code>FailureReason</code> provides details on why your transcription job failed.</p> <p>If you enabled personally identifiable information (PII) redaction, the redacted transcript appears at the location specified in <code>RedactedTranscriptFileUri</code>.</p> <p>If you chose to redact the audio in your media file, you can find your redacted media file at the location specified in <code>RedactedMediaFileUri</code>.</p> <p>To get a list of your Call Analytics jobs, use the operation.</p>
@@ -1445,8 +1445,8 @@ class TranscribeClient:
 
     def wait_until_call_analytics_job_completed(
         self,
-        call_analytics_job_name: "capo_transcribe.types.call_analytics_job_name.CallAnalyticsJobName",
         *,
+        call_analytics_job_name: "capo_transcribe.types.call_analytics_job_name.CallAnalyticsJobName",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -1455,10 +1455,10 @@ class TranscribeClient:
         """Wait for call_analytics_job_completed.
 
         Args:
-            call_analytics_job_name (str): <p>The name of the Call Analytics job you want information about. Job names are case sensitive.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            call_analytics_job_name (str): <p>The name of the Call Analytics job you want information about. Job names are case sensitive.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1467,8 +1467,8 @@ class TranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_call_analytics_job(  # noqa: F841
-                    call_analytics_job_name=call_analytics_job_name,
                     config_overrides=config_overrides,
+                    call_analytics_job_name=call_analytics_job_name,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1506,8 +1506,8 @@ class TranscribeClient:
 
     def get_medical_scribe_job(
         self,
-        medical_scribe_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         *,
+        medical_scribe_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.get_medical_scribe_job_response.GetMedicalScribeJobResponse":
         """<p>Provides information about the specified Medical Scribe job.</p> <p>To view the status of the specified medical transcription job, check the <code>MedicalScribeJobStatus</code> field. If the status is <code>COMPLETED</code>, the job is finished. You can find the results at the location specified in <code>MedicalScribeOutput</code>. If the status is <code>FAILED</code>, <code>FailureReason</code> provides details on why your Medical Scribe job failed.</p> <p>To get a list of your Medical Scribe jobs, use the operation.</p>
@@ -1565,8 +1565,8 @@ class TranscribeClient:
 
     def wait_until_medical_scribe_job_completed(
         self,
-        medical_scribe_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         *,
+        medical_scribe_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -1575,10 +1575,10 @@ class TranscribeClient:
         """Wait for medical_scribe_job_completed.
 
         Args:
-            medical_scribe_job_name (str): <p>The name of the Medical Scribe job you want information about. Job names are case sensitive.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            medical_scribe_job_name (str): <p>The name of the Medical Scribe job you want information about. Job names are case sensitive.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1587,8 +1587,8 @@ class TranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_medical_scribe_job(  # noqa: F841
-                    medical_scribe_job_name=medical_scribe_job_name,
                     config_overrides=config_overrides,
+                    medical_scribe_job_name=medical_scribe_job_name,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1626,8 +1626,8 @@ class TranscribeClient:
 
     def get_medical_transcription_job(
         self,
-        medical_transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         *,
+        medical_transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.get_medical_transcription_job_response.GetMedicalTranscriptionJobResponse":
         """<p>Provides information about the specified medical transcription job.</p> <p>To view the status of the specified medical transcription job, check the <code>TranscriptionJobStatus</code> field. If the status is <code>COMPLETED</code>, the job is finished. You can find the results at the location specified in <code>TranscriptFileUri</code>. If the status is <code>FAILED</code>, <code>FailureReason</code> provides details on why your transcription job failed.</p> <p>To get a list of your medical transcription jobs, use the operation.</p>
@@ -1685,8 +1685,8 @@ class TranscribeClient:
 
     def wait_until_medical_transcription_job_completed(
         self,
-        medical_transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         *,
+        medical_transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -1695,10 +1695,10 @@ class TranscribeClient:
         """Wait for medical_transcription_job_completed.
 
         Args:
-            medical_transcription_job_name (str): <p>The name of the medical transcription job you want information about. Job names are case sensitive.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            medical_transcription_job_name (str): <p>The name of the medical transcription job you want information about. Job names are case sensitive.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1707,8 +1707,8 @@ class TranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_medical_transcription_job(  # noqa: F841
-                    medical_transcription_job_name=medical_transcription_job_name,
                     config_overrides=config_overrides,
+                    medical_transcription_job_name=medical_transcription_job_name,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1748,8 +1748,8 @@ class TranscribeClient:
 
     def get_medical_vocabulary(
         self,
-        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         *,
+        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.get_medical_vocabulary_response.GetMedicalVocabularyResponse":
         """<p>Provides information about the specified custom medical vocabulary.</p> <p>To view the status of the specified custom medical vocabulary, check the <code>VocabularyState</code> field. If the status is <code>READY</code>, your custom vocabulary is available to use. If the status is <code>FAILED</code>, <code>FailureReason</code> provides details on why your vocabulary failed.</p> <p>To get a list of your custom medical vocabularies, use the operation.</p>
@@ -1807,8 +1807,8 @@ class TranscribeClient:
 
     def wait_until_medical_vocabulary_ready(
         self,
-        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         *,
+        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -1817,10 +1817,10 @@ class TranscribeClient:
         """Wait for medical_vocabulary_ready.
 
         Args:
-            vocabulary_name (str): <p>The name of the custom medical vocabulary you want information about. Custom medical vocabulary names are case sensitive.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            vocabulary_name (str): <p>The name of the custom medical vocabulary you want information about. Custom medical vocabulary names are case sensitive.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1829,7 +1829,7 @@ class TranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_medical_vocabulary(  # noqa: F841
-                    vocabulary_name=vocabulary_name, config_overrides=config_overrides
+                    config_overrides=config_overrides, vocabulary_name=vocabulary_name
                 )
             except ServiceError as e:
                 op_error = e
@@ -1859,8 +1859,8 @@ class TranscribeClient:
 
     def get_transcription_job(
         self,
-        transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         *,
+        transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.get_transcription_job_response.GetTranscriptionJobResponse":
         """<p>Provides information about the specified transcription job.</p> <p>To view the status of the specified transcription job, check the <code>TranscriptionJobStatus</code> field. If the status is <code>COMPLETED</code>, the job is finished. You can find the results at the location specified in <code>TranscriptFileUri</code>. If the status is <code>FAILED</code>, <code>FailureReason</code> provides details on why your transcription job failed.</p> <p>If you enabled content redaction, the redacted transcript can be found at the location specified in <code>RedactedTranscriptFileUri</code>.</p> <p>To get a list of your transcription jobs, use the operation.</p>
@@ -1918,8 +1918,8 @@ class TranscribeClient:
 
     def wait_until_transcription_job_completed(
         self,
-        transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         *,
+        transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -1928,10 +1928,10 @@ class TranscribeClient:
         """Wait for transcription_job_completed.
 
         Args:
-            transcription_job_name (str): <p>The name of the transcription job you want information about. Job names are case sensitive.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            transcription_job_name (str): <p>The name of the transcription job you want information about. Job names are case sensitive.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1940,8 +1940,8 @@ class TranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_transcription_job(  # noqa: F841
-                    transcription_job_name=transcription_job_name,
                     config_overrides=config_overrides,
+                    transcription_job_name=transcription_job_name,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1979,8 +1979,8 @@ class TranscribeClient:
 
     def get_vocabulary(
         self,
-        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         *,
+        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.get_vocabulary_response.GetVocabularyResponse":
         """<p>Provides information about the specified custom vocabulary.</p> <p>To view the status of the specified custom vocabulary, check the <code>VocabularyState</code> field. If the status is <code>READY</code>, your custom vocabulary is available to use. If the status is <code>FAILED</code>, <code>FailureReason</code> provides details on why your custom vocabulary failed.</p> <p>To get a list of your custom vocabularies, use the operation.</p>
@@ -2038,8 +2038,8 @@ class TranscribeClient:
 
     def wait_until_vocabulary_ready(
         self,
-        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         *,
+        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -2048,10 +2048,10 @@ class TranscribeClient:
         """Wait for vocabulary_ready.
 
         Args:
-            vocabulary_name (str): <p>The name of the custom vocabulary you want information about. Custom vocabulary names are case sensitive.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            vocabulary_name (str): <p>The name of the custom vocabulary you want information about. Custom vocabulary names are case sensitive.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2060,7 +2060,7 @@ class TranscribeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_vocabulary(  # noqa: F841
-                    vocabulary_name=vocabulary_name, config_overrides=config_overrides
+                    config_overrides=config_overrides, vocabulary_name=vocabulary_name
                 )
             except ServiceError as e:
                 op_error = e
@@ -2090,8 +2090,8 @@ class TranscribeClient:
 
     def get_vocabulary_filter(
         self,
-        vocabulary_filter_name: "capo_transcribe.types.vocabulary_filter_name.VocabularyFilterName",
         *,
+        vocabulary_filter_name: "capo_transcribe.types.vocabulary_filter_name.VocabularyFilterName",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.get_vocabulary_filter_response.GetVocabularyFilterResponse":
         """<p>Provides information about the specified custom vocabulary filter.</p> <p>To get a list of your custom vocabulary filters, use the operation.</p>
@@ -2739,8 +2739,8 @@ class TranscribeClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_transcribe.types.transcribe_arn.TranscribeArn",
         *,
+        resource_arn: "capo_transcribe.types.transcribe_arn.TranscribeArn",
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all tags associated with the specified transcription job, vocabulary, model, or resource.</p> <p>To learn more about using tags with Amazon Transcribe, refer to <a href="https://docs.aws.amazon.com/transcribe/latest/dg/tagging.html">Tagging resources</a>.</p>
@@ -3094,9 +3094,9 @@ class TranscribeClient:
 
     def start_call_analytics_job(
         self,
+        *,
         call_analytics_job_name: "capo_transcribe.types.call_analytics_job_name.CallAnalyticsJobName",
         media: "capo_transcribe.types.media.Media",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
         output_location: Optional["capo_transcribe.types.uri.Uri"] = None,
         output_encryption_kms_key_id: Optional[
@@ -3188,12 +3188,12 @@ class TranscribeClient:
 
     def start_medical_scribe_job(
         self,
+        *,
         medical_scribe_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         media: "capo_transcribe.types.media.Media",
         output_bucket_name: "capo_transcribe.types.output_bucket_name.OutputBucketName",
         data_access_role_arn: "capo_transcribe.types.data_access_role_arn.DataAccessRoleArn",
         settings: "capo_transcribe.types.medical_scribe_settings.MedicalScribeSettings",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
         output_encryption_kms_key_id: Optional[
             "capo_transcribe.types.kms_key_id.KMSKeyId"
@@ -3298,13 +3298,13 @@ class TranscribeClient:
 
     def start_medical_transcription_job(
         self,
+        *,
         medical_transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         language_code: "capo_transcribe.types.language_code.LanguageCode",
         media: "capo_transcribe.types.media.Media",
         output_bucket_name: "capo_transcribe.types.output_bucket_name.OutputBucketName",
         specialty: "capo_transcribe.types.specialty.Specialty",
         type: "capo_transcribe.types.type.Type",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
         media_sample_rate_hertz: Optional[
             "capo_transcribe.types.medical_media_sample_rate_hertz.MedicalMediaSampleRateHertz"
@@ -3413,9 +3413,9 @@ class TranscribeClient:
 
     def start_transcription_job(
         self,
+        *,
         transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
         media: "capo_transcribe.types.media.Media",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
         language_code: Optional[
             "capo_transcribe.types.language_code.LanguageCode"
@@ -3571,9 +3571,9 @@ class TranscribeClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_transcribe.types.transcribe_arn.TranscribeArn",
         tags: "capo_transcribe.types.tag_list.TagList",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.tag_resource_response.TagResourceResponse":
         """<p>Adds one or more custom tags, each in the form of a key:value pair, to the specified resource.</p> <p>To learn more about using tags with Amazon Transcribe, refer to <a href="https://docs.aws.amazon.com/transcribe/latest/dg/tagging.html">Tagging resources</a>.</p>
@@ -3634,8 +3634,8 @@ class TranscribeClient:
 
     def transcribe_audio(
         self,
-        media: "capo_transcribe.types.sync_media.SyncMedia",
         *,
+        media: "capo_transcribe.types.sync_media.SyncMedia",
         config_overrides: Optional[TranscribeClientConfig] = None,
         language: Optional["capo_transcribe.types.sync_language.SyncLanguage"] = None,
         language_detection_mode: Optional[
@@ -3748,9 +3748,9 @@ class TranscribeClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_transcribe.types.transcribe_arn.TranscribeArn",
         tag_keys: "capo_transcribe.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags from the specified Amazon Transcribe resource.</p> <p>If you include <code>UntagResource</code> in your request, you must also include <code>ResourceArn</code> and <code>TagKeys</code>.</p>
@@ -3811,9 +3811,9 @@ class TranscribeClient:
 
     def update_call_analytics_category(
         self,
+        *,
         category_name: "capo_transcribe.types.category_name.CategoryName",
         rules: "capo_transcribe.types.rule_list.RuleList",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
         input_type: Optional["capo_transcribe.types.input_type.InputType"] = None,
     ) -> "capo_transcribe.types.update_call_analytics_category_response.UpdateCallAnalyticsCategoryResponse":
@@ -3878,8 +3878,8 @@ class TranscribeClient:
 
     def update_language_model(
         self,
-        model_name: "capo_transcribe.types.model_name.ModelName",
         *,
+        model_name: "capo_transcribe.types.model_name.ModelName",
         config_overrides: Optional[TranscribeClientConfig] = None,
         data_access_role_arn: Optional[
             "capo_transcribe.types.data_access_role_arn.DataAccessRoleArn"
@@ -3950,10 +3950,10 @@ class TranscribeClient:
 
     def update_medical_vocabulary(
         self,
+        *,
         vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         language_code: "capo_transcribe.types.language_code.LanguageCode",
         vocabulary_file_uri: "capo_transcribe.types.uri.Uri",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
     ) -> "capo_transcribe.types.update_medical_vocabulary_response.UpdateMedicalVocabularyResponse":
         """<p>Updates an existing custom medical vocabulary with new values. This operation overwrites all existing information with your new values; you cannot append new terms onto an existing custom vocabulary.</p>
@@ -4016,9 +4016,9 @@ class TranscribeClient:
 
     def update_vocabulary(
         self,
+        *,
         vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
         language_code: "capo_transcribe.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[TranscribeClientConfig] = None,
         phrases: Optional["capo_transcribe.types.phrases.Phrases"] = None,
         vocabulary_file_uri: Optional["capo_transcribe.types.uri.Uri"] = None,
@@ -4099,8 +4099,8 @@ class TranscribeClient:
 
     def update_vocabulary_filter(
         self,
-        vocabulary_filter_name: "capo_transcribe.types.vocabulary_filter_name.VocabularyFilterName",
         *,
+        vocabulary_filter_name: "capo_transcribe.types.vocabulary_filter_name.VocabularyFilterName",
         config_overrides: Optional[TranscribeClientConfig] = None,
         words: Optional["capo_transcribe.types.words.Words"] = None,
         vocabulary_filter_file_uri: Optional["capo_transcribe.types.uri.Uri"] = None,

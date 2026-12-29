@@ -467,11 +467,11 @@ class AsyncQBusinessClient:
 
     async def associate_permission(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         statement_id: "capo_qbusiness.types.statement_id.StatementId",
         actions: "capo_qbusiness.types.q_iam_actions.QIamActions",
         principal: "capo_qbusiness.types.principal_role_arn.PrincipalRoleArn",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         conditions: Optional[
             "capo_qbusiness.types.permission_conditions.PermissionConditions"
@@ -536,10 +536,10 @@ class AsyncQBusinessClient:
 
     async def batch_delete_document(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         documents: "capo_qbusiness.types.delete_documents.DeleteDocuments",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         data_source_sync_id: Optional[
             "capo_qbusiness.types.execution_id.ExecutionId"
@@ -599,10 +599,10 @@ class AsyncQBusinessClient:
 
     async def batch_put_document(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         documents: "capo_qbusiness.types.documents.Documents",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         role_arn: Optional["capo_qbusiness.types.role_arn.RoleArn"] = None,
         data_source_sync_id: Optional[
@@ -667,9 +667,9 @@ class AsyncQBusinessClient:
 
     async def cancel_subscription(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         subscription_id: "capo_qbusiness.types.subscription_id.SubscriptionId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.cancel_subscription_response.CancelSubscriptionResponse":
         """<p>Unsubscribes a user or a group from their pricing tier in an Amazon Q Business application. An unsubscribed user or group loses all Amazon Q Business feature access at the start of next month. </p>
@@ -721,8 +721,8 @@ class AsyncQBusinessClient:
     @asynccontextmanager
     async def chat(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         user_id: Optional["capo_qbusiness.types.user_id.UserId"] = None,
         user_groups: Optional["capo_qbusiness.types.user_groups.UserGroups"] = None,
@@ -821,8 +821,8 @@ class AsyncQBusinessClient:
 
     async def chat_sync(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         user_id: Optional["capo_qbusiness.types.user_id.UserId"] = None,
         user_groups: Optional["capo_qbusiness.types.user_groups.UserGroups"] = None,
@@ -935,11 +935,11 @@ class AsyncQBusinessClient:
 
     async def check_document_access(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         user_id: "capo_qbusiness.types.string.String",
         document_id: "capo_qbusiness.types.document_id.DocumentId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         data_source_id: Optional[
             "capo_qbusiness.types.data_source_id.DataSourceId"
@@ -1000,9 +1000,9 @@ class AsyncQBusinessClient:
 
     async def create_anonymous_web_experience_url(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         web_experience_id: "capo_qbusiness.types.web_experience_id.WebExperienceId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         session_duration_in_minutes: Optional[
             "capo_qbusiness.types.session_duration_in_minutes.SessionDurationInMinutes"
@@ -1060,10 +1060,10 @@ class AsyncQBusinessClient:
 
     async def create_chat_response_configuration(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         display_name: "capo_qbusiness.types.display_name.DisplayName",
         response_configurations: "capo_qbusiness.types.response_configurations.ResponseConfigurations",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         client_token: Optional["capo_qbusiness.types.string.String"] = None,
         tags: Optional["capo_qbusiness.types.tags.Tags"] = None,
@@ -1127,10 +1127,10 @@ class AsyncQBusinessClient:
 
     async def create_subscription(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         principal: "capo_qbusiness.types.subscription_principal.SubscriptionPrincipal",
         type: "capo_qbusiness.types.subscription_type.SubscriptionType",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         client_token: Optional["capo_qbusiness.types.client_token.ClientToken"] = None,
     ) -> "capo_qbusiness.types.create_subscription_response.CreateSubscriptionResponse":
@@ -1189,9 +1189,9 @@ class AsyncQBusinessClient:
 
     async def create_user(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         user_id: "capo_qbusiness.types.string.String",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         user_aliases: Optional["capo_qbusiness.types.user_aliases.UserAliases"] = None,
         client_token: Optional["capo_qbusiness.types.client_token.ClientToken"] = None,
@@ -1253,10 +1253,10 @@ class AsyncQBusinessClient:
 
     async def delete_attachment(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         conversation_id: "capo_qbusiness.types.conversation_id.ConversationId",
         attachment_id: "capo_qbusiness.types.attachment_id.AttachmentId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         user_id: Optional["capo_qbusiness.types.user_id.UserId"] = None,
     ) -> "capo_qbusiness.types.delete_attachment_response.DeleteAttachmentResponse":
@@ -1314,8 +1314,8 @@ class AsyncQBusinessClient:
 
     async def delete_chat_controls_configuration(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.delete_chat_controls_configuration_response.DeleteChatControlsConfigurationResponse":
         """<p>Deletes chat controls configured for an existing Amazon Q Business application.</p>
@@ -1364,9 +1364,9 @@ class AsyncQBusinessClient:
 
     async def delete_chat_response_configuration(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         chat_response_configuration_id: "capo_qbusiness.types.chat_response_configuration_id.ChatResponseConfigurationId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.delete_chat_response_configuration_response.DeleteChatResponseConfigurationResponse":
         """<p>Deletes a specified chat response configuration from an Amazon Q Business application.</p>
@@ -1418,9 +1418,9 @@ class AsyncQBusinessClient:
 
     async def delete_conversation(
         self,
+        *,
         conversation_id: "capo_qbusiness.types.conversation_id.ConversationId",
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         user_id: Optional["capo_qbusiness.types.user_id.UserId"] = None,
     ) -> "capo_qbusiness.types.delete_conversation_response.DeleteConversationResponse":
@@ -1477,10 +1477,10 @@ class AsyncQBusinessClient:
 
     async def delete_group(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         group_name: "capo_qbusiness.types.group_name.GroupName",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         data_source_id: Optional[
             "capo_qbusiness.types.data_source_id.DataSourceId"
@@ -1540,9 +1540,9 @@ class AsyncQBusinessClient:
 
     async def delete_user(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         user_id: "capo_qbusiness.types.string.String",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.delete_user_response.DeleteUserResponse":
         """<p>Deletes a user by email id.</p>
@@ -1594,9 +1594,9 @@ class AsyncQBusinessClient:
 
     async def disassociate_permission(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         statement_id: "capo_qbusiness.types.string.String",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.disassociate_permission_response.DisassociatePermissionResponse":
         """<p>Removes a permission policy from a Amazon Q Business application, revoking the cross-account access that was previously granted to an ISV. This operation deletes the specified policy statement from the application's permission policy.</p>
@@ -1648,8 +1648,8 @@ class AsyncQBusinessClient:
 
     async def get_chat_controls_configuration(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         max_results: Optional[
             "capo_qbusiness.types.max_results_integer_for_get_topic_configurations.MaxResultsIntegerForGetTopicConfigurations"
@@ -1708,8 +1708,8 @@ class AsyncQBusinessClient:
 
     async def iter_get_chat_controls_configuration(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         max_results: Optional[
             "capo_qbusiness.types.max_results_integer_for_get_topic_configurations.MaxResultsIntegerForGetTopicConfigurations"
@@ -1719,8 +1719,8 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.get_chat_controls_configuration(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1734,9 +1734,9 @@ class AsyncQBusinessClient:
 
     async def get_chat_response_configuration(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         chat_response_configuration_id: "capo_qbusiness.types.chat_response_configuration_id.ChatResponseConfigurationId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_chat_response_configuration_response.GetChatResponseConfigurationResponse":
         """<p>Retrieves detailed information about a specific chat response configuration from an Amazon Q Business application. This operation returns the complete configuration settings and metadata.</p>
@@ -1787,10 +1787,10 @@ class AsyncQBusinessClient:
 
     async def get_document_content(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         document_id: "capo_qbusiness.types.document_id.DocumentId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         data_source_id: Optional[
             "capo_qbusiness.types.data_source_id.DataSourceId"
@@ -1857,10 +1857,10 @@ class AsyncQBusinessClient:
 
     async def get_group(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         group_name: "capo_qbusiness.types.group_name.GroupName",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         data_source_id: Optional[
             "capo_qbusiness.types.data_source_id.DataSourceId"
@@ -1920,11 +1920,11 @@ class AsyncQBusinessClient:
 
     async def get_media(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         conversation_id: "capo_qbusiness.types.conversation_id.ConversationId",
         message_id: "capo_qbusiness.types.message_id.MessageId",
         media_id: "capo_qbusiness.types.media_id.MediaId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_media_response.GetMediaResponse":
         """<p>Returns the image bytes corresponding to a media object. If you have implemented your own application with the Chat and ChatSync APIs, and have enabled content extraction from visual data in Amazon Q Business, you use the GetMedia API operation to download the images so you can show them in your UI with responses.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/extracting-meaning-from-images.html">Extracting semantic meaning from images and visuals</a>.</p>
@@ -1981,8 +1981,8 @@ class AsyncQBusinessClient:
 
     async def get_policy(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_policy_response.GetPolicyResponse":
         """<p>Retrieves the current permission policy for a Amazon Q Business application. The policy is returned as a JSON-formatted string and defines the IAM actions that are allowed or denied for the application's resources.</p>
@@ -2031,9 +2031,9 @@ class AsyncQBusinessClient:
 
     async def get_user(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         user_id: "capo_qbusiness.types.string.String",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_user_response.GetUserResponse":
         """<p>Describes the universally unique identifier (UUID) associated with a local user in a data source.</p>
@@ -2085,8 +2085,8 @@ class AsyncQBusinessClient:
 
     async def list_attachments(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         conversation_id: Optional[
             "capo_qbusiness.types.conversation_id.ConversationId"
@@ -2156,8 +2156,8 @@ class AsyncQBusinessClient:
 
     async def iter_list_attachments(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         conversation_id: Optional[
             "capo_qbusiness.types.conversation_id.ConversationId"
@@ -2171,8 +2171,8 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_attachments(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 conversation_id=conversation_id,
                 user_id=user_id,
                 next_token=_token,
@@ -2188,8 +2188,8 @@ class AsyncQBusinessClient:
 
     async def list_chat_response_configurations(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         max_results: Optional["capo_qbusiness.types.integer.Integer"] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
@@ -2246,8 +2246,8 @@ class AsyncQBusinessClient:
 
     async def iter_list_chat_response_configurations(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         max_results: Optional["capo_qbusiness.types.integer.Integer"] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
@@ -2255,8 +2255,8 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_chat_response_configurations(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2270,8 +2270,8 @@ class AsyncQBusinessClient:
 
     async def list_conversations(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         user_id: Optional["capo_qbusiness.types.user_id.UserId"] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
@@ -2335,8 +2335,8 @@ class AsyncQBusinessClient:
 
     async def iter_list_conversations(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         user_id: Optional["capo_qbusiness.types.user_id.UserId"] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
@@ -2347,8 +2347,8 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_conversations(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 user_id=user_id,
                 next_token=_token,
                 max_results=max_results,
@@ -2363,10 +2363,10 @@ class AsyncQBusinessClient:
 
     async def list_data_source_sync_jobs(
         self,
+        *,
         data_source_id: "capo_qbusiness.types.data_source_id.DataSourceId",
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2444,10 +2444,10 @@ class AsyncQBusinessClient:
 
     async def iter_list_data_source_sync_jobs(
         self,
+        *,
         data_source_id: "capo_qbusiness.types.data_source_id.DataSourceId",
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2462,10 +2462,10 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_data_source_sync_jobs(
+                config_overrides=config_overrides,
                 data_source_id=data_source_id,
                 application_id=application_id,
                 index_id=index_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 start_time=start_time,
@@ -2482,9 +2482,9 @@ class AsyncQBusinessClient:
 
     async def list_documents(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         data_source_ids: Optional[
             "capo_qbusiness.types.data_source_ids.DataSourceIds"
@@ -2551,9 +2551,9 @@ class AsyncQBusinessClient:
 
     async def iter_list_documents(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         data_source_ids: Optional[
             "capo_qbusiness.types.data_source_ids.DataSourceIds"
@@ -2566,9 +2566,9 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_documents(
+                config_overrides=config_overrides,
                 application_id=application_id,
                 index_id=index_id,
-                config_overrides=config_overrides,
                 data_source_ids=data_source_ids,
                 next_token=_token,
                 max_results=max_results,
@@ -2583,10 +2583,10 @@ class AsyncQBusinessClient:
 
     async def list_groups(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         updated_earlier_than: "capo_qbusiness.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         data_source_id: Optional[
             "capo_qbusiness.types.data_source_id.DataSourceId"
@@ -2656,10 +2656,10 @@ class AsyncQBusinessClient:
 
     async def iter_list_groups(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         updated_earlier_than: "capo_qbusiness.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         data_source_id: Optional[
             "capo_qbusiness.types.data_source_id.DataSourceId"
@@ -2672,10 +2672,10 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_groups(
+                config_overrides=config_overrides,
                 application_id=application_id,
                 index_id=index_id,
                 updated_earlier_than=updated_earlier_than,
-                config_overrides=config_overrides,
                 data_source_id=data_source_id,
                 next_token=_token,
                 max_results=max_results,
@@ -2690,9 +2690,9 @@ class AsyncQBusinessClient:
 
     async def list_messages(
         self,
+        *,
         conversation_id: "capo_qbusiness.types.conversation_id.ConversationId",
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         user_id: Optional["capo_qbusiness.types.user_id.UserId"] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
@@ -2758,9 +2758,9 @@ class AsyncQBusinessClient:
 
     async def iter_list_messages(
         self,
+        *,
         conversation_id: "capo_qbusiness.types.conversation_id.ConversationId",
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         user_id: Optional["capo_qbusiness.types.user_id.UserId"] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
@@ -2771,9 +2771,9 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_messages(
+                config_overrides=config_overrides,
                 conversation_id=conversation_id,
                 application_id=application_id,
-                config_overrides=config_overrides,
                 user_id=user_id,
                 next_token=_token,
                 max_results=max_results,
@@ -2788,9 +2788,9 @@ class AsyncQBusinessClient:
 
     async def list_plugin_actions(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         plugin_id: "capo_qbusiness.types.plugin_id.PluginId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2851,9 +2851,9 @@ class AsyncQBusinessClient:
 
     async def iter_list_plugin_actions(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         plugin_id: "capo_qbusiness.types.plugin_id.PluginId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2863,9 +2863,9 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_plugin_actions(
+                config_overrides=config_overrides,
                 application_id=application_id,
                 plugin_id=plugin_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2879,8 +2879,8 @@ class AsyncQBusinessClient:
 
     async def list_plugin_type_actions(
         self,
-        plugin_type: "capo_qbusiness.types.plugin_type.PluginType",
         *,
+        plugin_type: "capo_qbusiness.types.plugin_type.PluginType",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2938,8 +2938,8 @@ class AsyncQBusinessClient:
 
     async def iter_list_plugin_type_actions(
         self,
-        plugin_type: "capo_qbusiness.types.plugin_type.PluginType",
         *,
+        plugin_type: "capo_qbusiness.types.plugin_type.PluginType",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2949,8 +2949,8 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_plugin_type_actions(
-                plugin_type=plugin_type,
                 config_overrides=config_overrides,
+                plugin_type=plugin_type,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3043,8 +3043,8 @@ class AsyncQBusinessClient:
 
     async def list_subscriptions(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3104,8 +3104,8 @@ class AsyncQBusinessClient:
 
     async def iter_list_subscriptions(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3115,8 +3115,8 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_subscriptions(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3130,8 +3130,8 @@ class AsyncQBusinessClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_qbusiness.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_qbusiness.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Gets a list of tags associated with a specified resource. Amazon Q Business applications and data sources can have tags associated with them.</p>
@@ -3180,10 +3180,10 @@ class AsyncQBusinessClient:
 
     async def put_feedback(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         conversation_id: "capo_qbusiness.types.conversation_id.ConversationId",
         message_id: "capo_qbusiness.types.system_message_id.SystemMessageId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         user_id: Optional["capo_qbusiness.types.user_id.UserId"] = None,
         message_copied_at: Optional["capo_qbusiness.types.timestamp.Timestamp"] = None,
@@ -3248,12 +3248,12 @@ class AsyncQBusinessClient:
 
     async def put_group(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         group_name: "capo_qbusiness.types.group_name.GroupName",
         type: "capo_qbusiness.types.membership_type.MembershipType",
         group_members: "capo_qbusiness.types.group_members.GroupMembers",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         data_source_id: Optional[
             "capo_qbusiness.types.data_source_id.DataSourceId"
@@ -3321,10 +3321,10 @@ class AsyncQBusinessClient:
 
     async def search_relevant_content(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         query_text: "capo_qbusiness.types.query_text.QueryText",
         content_source: "capo_qbusiness.types.content_source.ContentSource",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         attribute_filter: Optional[
             "capo_qbusiness.types.attribute_filter.AttributeFilter"
@@ -3391,10 +3391,10 @@ class AsyncQBusinessClient:
 
     async def iter_search_relevant_content(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         query_text: "capo_qbusiness.types.query_text.QueryText",
         content_source: "capo_qbusiness.types.content_source.ContentSource",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         attribute_filter: Optional[
             "capo_qbusiness.types.attribute_filter.AttributeFilter"
@@ -3405,10 +3405,10 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.search_relevant_content(
+                config_overrides=config_overrides,
                 application_id=application_id,
                 query_text=query_text,
                 content_source=content_source,
-                config_overrides=config_overrides,
                 attribute_filter=attribute_filter,
                 max_results=max_results,
                 next_token=_token,
@@ -3423,10 +3423,10 @@ class AsyncQBusinessClient:
 
     async def start_data_source_sync_job(
         self,
+        *,
         data_source_id: "capo_qbusiness.types.data_source_id.DataSourceId",
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.start_data_source_sync_job_response.StartDataSourceSyncJobResponse":
         """<p>Starts a data source connector synchronization job. If a synchronization job is already in progress, Amazon Q Business returns a <code>ConflictException</code>.</p>
@@ -3481,10 +3481,10 @@ class AsyncQBusinessClient:
 
     async def stop_data_source_sync_job(
         self,
+        *,
         data_source_id: "capo_qbusiness.types.data_source_id.DataSourceId",
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.stop_data_source_sync_job_response.StopDataSourceSyncJobResponse":
         """<p>Stops an Amazon Q Business data source connector synchronization job already in progress.</p>
@@ -3538,9 +3538,9 @@ class AsyncQBusinessClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_qbusiness.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_qbusiness.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.tag_resource_response.TagResourceResponse":
         """<p>Adds the specified tag to the specified Amazon Q Business application or data source resource. If the tag already exists, the existing value is replaced with the new value.</p>
@@ -3592,9 +3592,9 @@ class AsyncQBusinessClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_qbusiness.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_qbusiness.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag from an Amazon Q Business application or a data source.</p>
@@ -3645,8 +3645,8 @@ class AsyncQBusinessClient:
 
     async def update_chat_controls_configuration(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         client_token: Optional["capo_qbusiness.types.client_token.ClientToken"] = None,
         response_scope: Optional[
@@ -3750,10 +3750,10 @@ class AsyncQBusinessClient:
 
     async def update_chat_response_configuration(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         chat_response_configuration_id: "capo_qbusiness.types.chat_response_configuration_id.ChatResponseConfigurationId",
         response_configurations: "capo_qbusiness.types.response_configurations.ResponseConfigurations",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         display_name: Optional["capo_qbusiness.types.display_name.DisplayName"] = None,
         client_token: Optional["capo_qbusiness.types.string.String"] = None,
@@ -3816,10 +3816,10 @@ class AsyncQBusinessClient:
 
     async def update_subscription(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         subscription_id: "capo_qbusiness.types.subscription_id.SubscriptionId",
         type: "capo_qbusiness.types.subscription_type.SubscriptionType",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.update_subscription_response.UpdateSubscriptionResponse":
         """<p>Updates the pricing tier for an Amazon Q Business subscription. Upgrades are instant. Downgrades apply at the start of the next month. Subscription tier determines feature access for the user. For more information on subscriptions and pricing tiers, see <a href="https://aws.amazon.com/q/business/pricing/">Amazon Q Business pricing</a>.</p>
@@ -3873,9 +3873,9 @@ class AsyncQBusinessClient:
 
     async def update_user(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         user_id: "capo_qbusiness.types.string.String",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         user_aliases_to_update: Optional[
             "capo_qbusiness.types.user_aliases.UserAliases"
@@ -3940,8 +3940,8 @@ class AsyncQBusinessClient:
 
     async def create_application(
         self,
-        display_name: "capo_qbusiness.types.application_name.ApplicationName",
         *,
+        display_name: "capo_qbusiness.types.application_name.ApplicationName",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         role_arn: Optional["capo_qbusiness.types.role_arn.RoleArn"] = None,
         identity_type: Optional[
@@ -4073,8 +4073,8 @@ class AsyncQBusinessClient:
 
     async def get_application(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_application_response.GetApplicationResponse":
         """<p>Gets information about an existing Amazon Q Business application.</p>
@@ -4133,8 +4133,8 @@ class AsyncQBusinessClient:
 
     async def update_application(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         identity_center_instance_arn: Optional[
             "capo_qbusiness.types.instance_arn.InstanceArn"
@@ -4228,8 +4228,8 @@ class AsyncQBusinessClient:
 
     async def delete_application(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes an Amazon Q Business application.</p>
@@ -4358,11 +4358,11 @@ class AsyncQBusinessClient:
 
     async def create_data_accessor(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         principal: "capo_qbusiness.types.principal_role_arn.PrincipalRoleArn",
         action_configurations: "capo_qbusiness.types.action_configuration_list.ActionConfigurationList",
         display_name: "capo_qbusiness.types.data_accessor_name.DataAccessorName",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         client_token: Optional["capo_qbusiness.types.client_token.ClientToken"] = None,
         authentication_detail: Optional[
@@ -4446,9 +4446,9 @@ class AsyncQBusinessClient:
 
     async def get_data_accessor(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         data_accessor_id: "capo_qbusiness.types.data_accessor_id.DataAccessorId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_data_accessor_response.GetDataAccessorResponse":
         """<p>Retrieves information about a specified data accessor. This operation returns details about the data accessor, including its display name, unique identifier, Amazon Resource Name (ARN), the associated Amazon Q Business application and IAM Identity Center application, the IAM role for the ISV, the action configurations, and the timestamps for when the data accessor was created and last updated.</p>
@@ -4509,10 +4509,10 @@ class AsyncQBusinessClient:
 
     async def update_data_accessor(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         data_accessor_id: "capo_qbusiness.types.data_accessor_id.DataAccessorId",
         action_configurations: "capo_qbusiness.types.action_configuration_list.ActionConfigurationList",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         authentication_detail: Optional[
             "capo_qbusiness.types.data_accessor_authentication_detail.DataAccessorAuthenticationDetail"
@@ -4590,9 +4590,9 @@ class AsyncQBusinessClient:
 
     async def delete_data_accessor(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         data_accessor_id: "capo_qbusiness.types.data_accessor_id.DataAccessorId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> (
         "capo_qbusiness.types.delete_data_accessor_response.DeleteDataAccessorResponse"
@@ -4646,8 +4646,8 @@ class AsyncQBusinessClient:
 
     async def list_data_accessors(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional[
             "capo_qbusiness.types.next_token1500.NextToken1500"
@@ -4718,8 +4718,8 @@ class AsyncQBusinessClient:
 
     async def iter_list_data_accessors(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional[
             "capo_qbusiness.types.next_token1500.NextToken1500"
@@ -4731,8 +4731,8 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_data_accessors(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4746,9 +4746,9 @@ class AsyncQBusinessClient:
 
     async def create_index(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         display_name: "capo_qbusiness.types.index_name.IndexName",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         description: Optional["capo_qbusiness.types.description.Description"] = None,
         type: Optional["capo_qbusiness.types.index_type.IndexType"] = None,
@@ -4824,9 +4824,9 @@ class AsyncQBusinessClient:
 
     async def get_index(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_index_response.GetIndexResponse":
         """<p>Gets information about an existing Amazon Q Business index.</p>
@@ -4877,9 +4877,9 @@ class AsyncQBusinessClient:
 
     async def update_index(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         display_name: Optional[
             "capo_qbusiness.types.application_name.ApplicationName"
@@ -4956,9 +4956,9 @@ class AsyncQBusinessClient:
 
     async def delete_index(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.delete_index_response.DeleteIndexResponse":
         """<p>Deletes an Amazon Q Business index.</p>
@@ -5010,8 +5010,8 @@ class AsyncQBusinessClient:
 
     async def list_indices(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -5070,8 +5070,8 @@ class AsyncQBusinessClient:
 
     async def iter_list_indices(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -5081,8 +5081,8 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_indices(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5096,11 +5096,11 @@ class AsyncQBusinessClient:
 
     async def create_data_source(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         display_name: "capo_qbusiness.types.data_source_name.DataSourceName",
         configuration: "capo_qbusiness.types.data_source_configuration.DataSourceConfiguration",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         vpc_configuration: Optional[
             "capo_qbusiness.types.data_source_vpc_configuration.DataSourceVpcConfiguration"
@@ -5199,10 +5199,10 @@ class AsyncQBusinessClient:
 
     async def get_data_source(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         data_source_id: "capo_qbusiness.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_data_source_response.GetDataSourceResponse":
         """<p>Gets information about an existing Amazon Q Business data source connector.</p>
@@ -5255,10 +5255,10 @@ class AsyncQBusinessClient:
 
     async def update_data_source(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         data_source_id: "capo_qbusiness.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         display_name: Optional[
             "capo_qbusiness.types.data_source_name.DataSourceName"
@@ -5355,10 +5355,10 @@ class AsyncQBusinessClient:
 
     async def delete_data_source(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
         data_source_id: "capo_qbusiness.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.delete_data_source_response.DeleteDataSourceResponse":
         """<p>Deletes an Amazon Q Business data source connector. While the data source is being deleted, the <code>Status</code> field returned by a call to the <code>DescribeDataSource</code> API is set to <code>DELETING</code>. </p>
@@ -5412,9 +5412,9 @@ class AsyncQBusinessClient:
 
     async def list_data_sources(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -5475,9 +5475,9 @@ class AsyncQBusinessClient:
 
     async def iter_list_data_sources(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         index_id: "capo_qbusiness.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -5487,9 +5487,9 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_data_sources(
+                config_overrides=config_overrides,
                 application_id=application_id,
                 index_id=index_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5503,11 +5503,11 @@ class AsyncQBusinessClient:
 
     async def create_plugin(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         display_name: "capo_qbusiness.types.plugin_name.PluginName",
         type: "capo_qbusiness.types.plugin_type.PluginType",
         auth_configuration: "capo_qbusiness.types.plugin_auth_configuration.PluginAuthConfiguration",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         server_url: Optional["capo_qbusiness.types.url.Url"] = None,
         custom_plugin_configuration: Optional[
@@ -5590,9 +5590,9 @@ class AsyncQBusinessClient:
 
     async def get_plugin(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         plugin_id: "capo_qbusiness.types.plugin_id.PluginId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_plugin_response.GetPluginResponse":
         """<p>Gets information about an existing Amazon Q Business plugin.</p>
@@ -5651,9 +5651,9 @@ class AsyncQBusinessClient:
 
     async def update_plugin(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         plugin_id: "capo_qbusiness.types.plugin_id.PluginId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         display_name: Optional["capo_qbusiness.types.plugin_name.PluginName"] = None,
         state: Optional["capo_qbusiness.types.plugin_state.PluginState"] = None,
@@ -5738,9 +5738,9 @@ class AsyncQBusinessClient:
 
     async def delete_plugin(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         plugin_id: "capo_qbusiness.types.plugin_id.PluginId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.delete_plugin_response.DeletePluginResponse":
         """<p>Deletes an Amazon Q Business plugin.</p>
@@ -5792,8 +5792,8 @@ class AsyncQBusinessClient:
 
     async def list_plugins(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -5852,8 +5852,8 @@ class AsyncQBusinessClient:
 
     async def iter_list_plugins(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -5863,8 +5863,8 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_plugins(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5878,11 +5878,11 @@ class AsyncQBusinessClient:
 
     async def create_retriever(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         type: "capo_qbusiness.types.retriever_type.RetrieverType",
         display_name: "capo_qbusiness.types.retriever_name.RetrieverName",
         configuration: "capo_qbusiness.types.retriever_configuration.RetrieverConfiguration",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         role_arn: Optional["capo_qbusiness.types.role_arn.RoleArn"] = None,
         client_token: Optional["capo_qbusiness.types.client_token.ClientToken"] = None,
@@ -5951,9 +5951,9 @@ class AsyncQBusinessClient:
 
     async def get_retriever(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         retriever_id: "capo_qbusiness.types.retriever_id.RetrieverId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_retriever_response.GetRetrieverResponse":
         """<p>Gets information about an existing retriever used by an Amazon Q Business application.</p>
@@ -6004,9 +6004,9 @@ class AsyncQBusinessClient:
 
     async def update_retriever(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         retriever_id: "capo_qbusiness.types.retriever_id.RetrieverId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         configuration: Optional[
             "capo_qbusiness.types.retriever_configuration.RetrieverConfiguration"
@@ -6074,9 +6074,9 @@ class AsyncQBusinessClient:
 
     async def delete_retriever(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         retriever_id: "capo_qbusiness.types.retriever_id.RetrieverId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.delete_retriever_response.DeleteRetrieverResponse":
         """<p>Deletes the retriever used by an Amazon Q Business application.</p>
@@ -6128,8 +6128,8 @@ class AsyncQBusinessClient:
 
     async def list_retrievers(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -6188,8 +6188,8 @@ class AsyncQBusinessClient:
 
     async def iter_list_retrievers(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -6199,8 +6199,8 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_retrievers(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -6214,8 +6214,8 @@ class AsyncQBusinessClient:
 
     async def create_web_experience(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         title: Optional[
             "capo_qbusiness.types.web_experience_title.WebExperienceTitle"
@@ -6327,9 +6327,9 @@ class AsyncQBusinessClient:
 
     async def get_web_experience(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         web_experience_id: "capo_qbusiness.types.web_experience_id.WebExperienceId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.get_web_experience_response.GetWebExperienceResponse":
         """<p>Gets information about an existing Amazon Q Business web experience.</p>
@@ -6380,9 +6380,9 @@ class AsyncQBusinessClient:
 
     async def update_web_experience(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         web_experience_id: "capo_qbusiness.types.web_experience_id.WebExperienceId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         role_arn: Optional["capo_qbusiness.types.role_arn.RoleArn"] = None,
         authentication_configuration: Optional[
@@ -6492,9 +6492,9 @@ class AsyncQBusinessClient:
 
     async def delete_web_experience(
         self,
+        *,
         application_id: "capo_qbusiness.types.application_id.ApplicationId",
         web_experience_id: "capo_qbusiness.types.web_experience_id.WebExperienceId",
-        *,
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
     ) -> "capo_qbusiness.types.delete_web_experience_response.DeleteWebExperienceResponse":
         """<p>Deletes an Amazon Q Business web experience.</p>
@@ -6546,8 +6546,8 @@ class AsyncQBusinessClient:
 
     async def list_web_experiences(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -6608,8 +6608,8 @@ class AsyncQBusinessClient:
 
     async def iter_list_web_experiences(
         self,
-        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         *,
+        application_id: "capo_qbusiness.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncQBusinessClientConfig] = None,
         next_token: Optional["capo_qbusiness.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -6619,8 +6619,8 @@ class AsyncQBusinessClient:
         _token = next_token
         while True:
             _response = await self.list_web_experiences(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 next_token=_token,
                 max_results=max_results,
             )

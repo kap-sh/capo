@@ -167,9 +167,9 @@ class AsyncPricingPlanManagerClient:
 
     async def approve_paid_subscription(
         self,
+        *,
         arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         if_match: str,
-        *,
         config_overrides: Optional[AsyncPricingPlanManagerClientConfig] = None,
         client_token: Optional[
             "capo_pricing_plan_manager.types.idempotency_token.IdempotencyToken"
@@ -233,10 +233,10 @@ class AsyncPricingPlanManagerClient:
 
     async def associate_resources_to_subscription(
         self,
+        *,
         arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         resource_arns: "capo_pricing_plan_manager.types.resource_arns.ResourceArns",
         if_match: str,
-        *,
         config_overrides: Optional[AsyncPricingPlanManagerClientConfig] = None,
         client_token: Optional[
             "capo_pricing_plan_manager.types.idempotency_token.IdempotencyToken"
@@ -302,9 +302,9 @@ class AsyncPricingPlanManagerClient:
 
     async def cancel_subscription(
         self,
+        *,
         arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         if_match: str,
-        *,
         config_overrides: Optional[AsyncPricingPlanManagerClientConfig] = None,
         client_token: Optional[
             "capo_pricing_plan_manager.types.idempotency_token.IdempotencyToken"
@@ -368,9 +368,9 @@ class AsyncPricingPlanManagerClient:
 
     async def cancel_subscription_change(
         self,
+        *,
         arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         if_match: str,
-        *,
         config_overrides: Optional[AsyncPricingPlanManagerClientConfig] = None,
         client_token: Optional[
             "capo_pricing_plan_manager.types.idempotency_token.IdempotencyToken"
@@ -434,10 +434,10 @@ class AsyncPricingPlanManagerClient:
 
     async def create_subscription(
         self,
+        *,
         plan_family: str,
         plan_tier: str,
         resource_arns: "capo_pricing_plan_manager.types.resource_arns.ResourceArns",
-        *,
         config_overrides: Optional[AsyncPricingPlanManagerClientConfig] = None,
         usage_level: Optional[str] = None,
         approval_mode: Optional[
@@ -517,10 +517,10 @@ class AsyncPricingPlanManagerClient:
 
     async def disassociate_resources_from_subscription(
         self,
+        *,
         arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         resource_arns: "capo_pricing_plan_manager.types.resource_arns.ResourceArns",
         if_match: str,
-        *,
         config_overrides: Optional[AsyncPricingPlanManagerClientConfig] = None,
         client_token: Optional[
             "capo_pricing_plan_manager.types.idempotency_token.IdempotencyToken"
@@ -586,8 +586,8 @@ class AsyncPricingPlanManagerClient:
 
     async def get_subscription(
         self,
-        arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         *,
+        arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         config_overrides: Optional[AsyncPricingPlanManagerClientConfig] = None,
     ) -> (
         "capo_pricing_plan_manager.types.get_subscription_output.GetSubscriptionOutput"
@@ -718,10 +718,10 @@ class AsyncPricingPlanManagerClient:
 
     async def update_subscription(
         self,
+        *,
         arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         plan_tier: str,
         if_match: str,
-        *,
         config_overrides: Optional[AsyncPricingPlanManagerClientConfig] = None,
         usage_level: Optional[str] = None,
         client_token: Optional[

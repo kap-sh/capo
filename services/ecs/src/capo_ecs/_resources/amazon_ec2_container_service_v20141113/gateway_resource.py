@@ -115,9 +115,9 @@ class GatewayResource:
     def create_gateway(
         self,
         name: "capo_ecs.types.string.String",
+        *,
         infrastructure_role_arn: "capo_ecs.types.string.String",
         configuration: "capo_ecs.types.gateway_configuration.GatewayConfiguration",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
         client_token: Optional["capo_ecs.types.string.String"] = None,
         deletion_protection: Optional[
@@ -718,9 +718,9 @@ class AsyncGatewayResource:
     async def create_gateway(
         self,
         name: "capo_ecs.types.string.String",
+        *,
         infrastructure_role_arn: "capo_ecs.types.string.String",
         configuration: "capo_ecs.types.gateway_configuration.GatewayConfiguration",
-        *,
         config_overrides: Optional[AsyncECSClientConfig] = None,
         client_token: Optional["capo_ecs.types.string.String"] = None,
         deletion_protection: Optional[

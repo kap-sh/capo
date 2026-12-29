@@ -203,12 +203,12 @@ class AsynccodestarnotificationsClient:
 
     async def create_notification_rule(
         self,
+        *,
         name: "capo_codestar_notifications.types.notification_rule_name.NotificationRuleName",
         event_type_ids: "capo_codestar_notifications.types.event_type_ids.EventTypeIds",
         resource: "capo_codestar_notifications.types.notification_rule_resource.NotificationRuleResource",
         targets: "capo_codestar_notifications.types.targets.Targets",
         detail_type: "capo_codestar_notifications.types.detail_type.DetailType",
-        *,
         config_overrides: Optional[AsynccodestarnotificationsClientConfig] = None,
         client_request_token: Optional[
             "capo_codestar_notifications.types.client_request_token.ClientRequestToken"
@@ -293,8 +293,8 @@ class AsynccodestarnotificationsClient:
 
     async def delete_notification_rule(
         self,
-        arn: "capo_codestar_notifications.types.notification_rule_arn.NotificationRuleArn",
         *,
+        arn: "capo_codestar_notifications.types.notification_rule_arn.NotificationRuleArn",
         config_overrides: Optional[AsynccodestarnotificationsClientConfig] = None,
     ) -> "capo_codestar_notifications.types.delete_notification_rule_result.DeleteNotificationRuleResult":
         """<p>Deletes a notification rule for a resource.</p>
@@ -341,8 +341,8 @@ class AsynccodestarnotificationsClient:
 
     async def delete_target(
         self,
-        target_address: "capo_codestar_notifications.types.target_address.TargetAddress",
         *,
+        target_address: "capo_codestar_notifications.types.target_address.TargetAddress",
         config_overrides: Optional[AsynccodestarnotificationsClientConfig] = None,
         force_unsubscribe_all: Optional[
             "capo_codestar_notifications.types.force_unsubscribe_all.ForceUnsubscribeAll"
@@ -403,8 +403,8 @@ class AsynccodestarnotificationsClient:
 
     async def describe_notification_rule(
         self,
-        arn: "capo_codestar_notifications.types.notification_rule_arn.NotificationRuleArn",
         *,
+        arn: "capo_codestar_notifications.types.notification_rule_arn.NotificationRuleArn",
         config_overrides: Optional[AsynccodestarnotificationsClientConfig] = None,
     ) -> "capo_codestar_notifications.types.describe_notification_rule_result.DescribeNotificationRuleResult":
         """<p>Returns information about a specified notification rule.</p>
@@ -644,8 +644,8 @@ class AsynccodestarnotificationsClient:
 
     async def list_tags_for_resource(
         self,
-        arn: "capo_codestar_notifications.types.notification_rule_arn.NotificationRuleArn",
         *,
+        arn: "capo_codestar_notifications.types.notification_rule_arn.NotificationRuleArn",
         config_overrides: Optional[AsynccodestarnotificationsClientConfig] = None,
     ) -> "capo_codestar_notifications.types.list_tags_for_resource_result.ListTagsForResourceResult":
         """<p>Returns a list of the tags associated with a notification rule.</p>
@@ -796,9 +796,9 @@ class AsynccodestarnotificationsClient:
 
     async def subscribe(
         self,
+        *,
         arn: "capo_codestar_notifications.types.notification_rule_arn.NotificationRuleArn",
         target: "capo_codestar_notifications.types.target.Target",
-        *,
         config_overrides: Optional[AsynccodestarnotificationsClientConfig] = None,
         client_request_token: Optional[
             "capo_codestar_notifications.types.client_request_token.ClientRequestToken"
@@ -861,9 +861,9 @@ class AsynccodestarnotificationsClient:
 
     async def tag_resource(
         self,
+        *,
         arn: "capo_codestar_notifications.types.notification_rule_arn.NotificationRuleArn",
         tags: "capo_codestar_notifications.types.tags.Tags",
-        *,
         config_overrides: Optional[AsynccodestarnotificationsClientConfig] = None,
     ) -> "capo_codestar_notifications.types.tag_resource_result.TagResourceResult":
         """<p>Associates a set of provided tags with a notification rule.</p>
@@ -913,9 +913,9 @@ class AsynccodestarnotificationsClient:
 
     async def unsubscribe(
         self,
+        *,
         arn: "capo_codestar_notifications.types.notification_rule_arn.NotificationRuleArn",
         target_address: "capo_codestar_notifications.types.target_address.TargetAddress",
-        *,
         config_overrides: Optional[AsynccodestarnotificationsClientConfig] = None,
     ) -> "capo_codestar_notifications.types.unsubscribe_result.UnsubscribeResult":
         """<p>Removes an association between a notification rule and an Amazon Q Developer in chat applications topic so that subscribers to that topic stop receiving notifications when the events described in the rule are triggered.</p>
@@ -974,9 +974,9 @@ class AsynccodestarnotificationsClient:
 
     async def untag_resource(
         self,
+        *,
         arn: "capo_codestar_notifications.types.notification_rule_arn.NotificationRuleArn",
         tag_keys: "capo_codestar_notifications.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsynccodestarnotificationsClientConfig] = None,
     ) -> "capo_codestar_notifications.types.untag_resource_result.UntagResourceResult":
         """<p>Removes the association between one or more provided tags and a notification rule.</p>
@@ -1026,8 +1026,8 @@ class AsynccodestarnotificationsClient:
 
     async def update_notification_rule(
         self,
-        arn: "capo_codestar_notifications.types.notification_rule_arn.NotificationRuleArn",
         *,
+        arn: "capo_codestar_notifications.types.notification_rule_arn.NotificationRuleArn",
         config_overrides: Optional[AsynccodestarnotificationsClientConfig] = None,
         name: Optional[
             "capo_codestar_notifications.types.notification_rule_name.NotificationRuleName"

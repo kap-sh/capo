@@ -547,8 +547,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_iot_managed_integrations.types.io_t_managed_integrations_resource_arn.IoTManagedIntegrationsResourceARN",
         *,
+        resource_arn: "capo_iot_managed_integrations.types.io_t_managed_integrations_resource_arn.IoTManagedIntegrationsResourceARN",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for a specified resource.</p>
@@ -652,9 +652,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def send_connector_event(
         self,
+        *,
         connector_id: "capo_iot_managed_integrations.types.connector_id.ConnectorId",
         operation: "capo_iot_managed_integrations.types.connector_event_operation.ConnectorEventOperation",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         user_id: Optional[
             "capo_iot_managed_integrations.types.third_party_user_id.ThirdPartyUserId"
@@ -779,9 +779,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_iot_managed_integrations.types.io_t_managed_integrations_resource_arn.IoTManagedIntegrationsResourceARN",
         tags: "capo_iot_managed_integrations.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> (
         "capo_iot_managed_integrations.types.tag_resource_response.TagResourceResponse"
@@ -844,9 +844,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_iot_managed_integrations.types.io_t_managed_integrations_resource_arn.IoTManagedIntegrationsResourceARN",
         tag_keys: "capo_iot_managed_integrations.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a specified resource.</p>
@@ -897,8 +897,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def create_account_association(
         self,
-        connector_destination_id: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         *,
+        connector_destination_id: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         client_token: Optional[
             "capo_iot_managed_integrations.types.client_token.ClientToken"
@@ -1002,8 +1002,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_account_association(
         self,
-        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         *,
+        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_account_association_response.GetAccountAssociationResponse":
         """<p>Get an account association for an Amazon Web Services account linked to a customer-managed destination.</p>
@@ -1063,8 +1063,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def update_account_association(
         self,
-        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         *,
+        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         name: Optional[
             "capo_iot_managed_integrations.types.account_association_name.AccountAssociationName"
@@ -1125,8 +1125,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def delete_account_association(
         self,
-        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         *,
+        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Remove a third-party account association for an end user.</p> <note> <p>You must first call the <code>DeregisterAccountAssociation</code> to remove the connection between the managed thing and the third-party account before calling the <code>DeleteAccountAssociation</code> API.</p> </note>
@@ -1268,8 +1268,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def start_account_association_refresh(
         self,
-        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         *,
+        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.start_account_association_refresh_response.StartAccountAssociationRefreshResponse":
         """<p>Initiates a refresh of an existing account association to update its authorization and connection status.</p>
@@ -1332,9 +1332,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def create_cloud_connector(
         self,
+        *,
         name: "capo_iot_managed_integrations.types.display_name.DisplayName",
         endpoint_config: "capo_iot_managed_integrations.types.endpoint_config.EndpointConfig",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         description: Optional[
             "capo_iot_managed_integrations.types.cloud_connector_description.CloudConnectorDescription"
@@ -1415,8 +1415,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_cloud_connector(
         self,
-        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         *,
+        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_cloud_connector_response.GetCloudConnectorResponse":
         """<p>Get configuration details for a cloud connector.</p>
@@ -1476,8 +1476,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def update_cloud_connector(
         self,
-        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         *,
+        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         name: Optional[
             "capo_iot_managed_integrations.types.display_name.DisplayName"
@@ -1545,8 +1545,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def delete_cloud_connector(
         self,
-        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         *,
+        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete a cloud connector.</p>
@@ -1705,9 +1705,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def create_connector_destination(
         self,
+        *,
         cloud_connector_id: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         auth_config: "capo_iot_managed_integrations.types.auth_config.AuthConfig",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         name: Optional[
             "capo_iot_managed_integrations.types.connector_destination_name.ConnectorDestinationName"
@@ -1791,8 +1791,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_connector_destination(
         self,
-        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_connector_destination_response.GetConnectorDestinationResponse":
         """<p>Get connector destination details linked to a cloud-to-cloud (C2C) connector.</p>
@@ -1841,8 +1841,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def update_connector_destination(
         self,
-        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         description: Optional[
             "capo_iot_managed_integrations.types.connector_destination_description.ConnectorDestinationDescription"
@@ -1919,8 +1919,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def delete_connector_destination(
         self,
-        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete a connector destination linked to a cloud-to-cloud (C2C) connector.</p> <note> <p>Deletion can't be done if the account association has used this connector destination.</p> </note>
@@ -2135,8 +2135,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_credential_locker(
         self,
-        identifier: "capo_iot_managed_integrations.types.credential_locker_id.CredentialLockerId",
         *,
+        identifier: "capo_iot_managed_integrations.types.credential_locker_id.CredentialLockerId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_credential_locker_response.GetCredentialLockerResponse":
         """<p>Get information on an existing credential locker</p>
@@ -2196,8 +2196,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def delete_credential_locker(
         self,
-        identifier: "capo_iot_managed_integrations.types.credential_locker_id.CredentialLockerId",
         *,
+        identifier: "capo_iot_managed_integrations.types.credential_locker_id.CredentialLockerId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete a credential locker. </p> <note> <p>This operation can't be undone and any existing device won't be able to use IoT managed integrations.</p> </note>
@@ -2339,11 +2339,11 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def create_destination(
         self,
+        *,
         delivery_destination_arn: "capo_iot_managed_integrations.types.delivery_destination_arn.DeliveryDestinationArn",
         delivery_destination_type: "capo_iot_managed_integrations.types.delivery_destination_type.DeliveryDestinationType",
         name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         role_arn: "capo_iot_managed_integrations.types.delivery_destination_role_arn.DeliveryDestinationRoleArn",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         client_token: Optional[
             "capo_iot_managed_integrations.types.client_token.ClientToken"
@@ -2425,8 +2425,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def delete_destination(
         self,
-        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         *,
+        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Deletes a notification destination specified by name. </p>
@@ -2473,8 +2473,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_destination(
         self,
-        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         *,
+        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_destination_response.GetDestinationResponse":
         """<p>Gets a destination by name. </p>
@@ -2616,8 +2616,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def update_destination(
         self,
-        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         *,
+        name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         delivery_destination_arn: Optional[
             "capo_iot_managed_integrations.types.delivery_destination_arn.DeliveryDestinationArn"
@@ -2688,8 +2688,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def start_device_discovery(
         self,
-        discovery_type: "capo_iot_managed_integrations.types.discovery_type.DiscoveryType",
         *,
+        discovery_type: "capo_iot_managed_integrations.types.discovery_type.DiscoveryType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         custom_protocol_detail: Optional[
             "capo_iot_managed_integrations.types.custom_protocol_detail.CustomProtocolDetail"
@@ -2817,8 +2817,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_device_discovery(
         self,
-        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         *,
+        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_device_discovery_response.GetDeviceDiscoveryResponse":
         """<p> Get the current state of a device discovery.</p>
@@ -2984,8 +2984,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def list_discovered_devices(
         self,
-        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         *,
+        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         next_token: Optional[
             "capo_iot_managed_integrations.types.next_token.NextToken"
@@ -3058,8 +3058,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def iter_list_discovered_devices(
         self,
-        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         *,
+        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         next_token: Optional[
             "capo_iot_managed_integrations.types.next_token.NextToken"
@@ -3071,8 +3071,8 @@ class AsyncIoTManagedIntegrationsClient:
         _token = next_token
         while True:
             _response = await self.list_discovered_devices(
-                identifier=identifier,
                 config_overrides=config_overrides,
+                identifier=identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3086,9 +3086,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def create_event_log_configuration(
         self,
+        *,
         resource_type: "capo_iot_managed_integrations.types.smart_home_resource_type.SmartHomeResourceType",
         event_log_level: "capo_iot_managed_integrations.types.log_level.LogLevel",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         resource_id: Optional[
             "capo_iot_managed_integrations.types.smart_home_resource_id.SmartHomeResourceId"
@@ -3153,8 +3153,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def delete_event_log_configuration(
         self,
-        id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         *,
+        id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete an event log configuration.</p>
@@ -3201,8 +3201,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_event_log_configuration(
         self,
-        id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         *,
+        id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_event_log_configuration_response.GetEventLogConfigurationResponse":
         """<p>Get an event log configuration.</p>
@@ -3334,9 +3334,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def update_event_log_configuration(
         self,
+        *,
         id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         event_log_level: "capo_iot_managed_integrations.types.log_level.LogLevel",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Update an event log configuration by log configuration ID.</p>
@@ -3430,8 +3430,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def put_hub_configuration(
         self,
-        hub_token_timer_expiry_setting_in_seconds: "capo_iot_managed_integrations.types.hub_token_timer_expiry_setting_in_seconds.HubTokenTimerExpirySettingInSeconds",
         *,
+        hub_token_timer_expiry_setting_in_seconds: "capo_iot_managed_integrations.types.hub_token_timer_expiry_setting_in_seconds.HubTokenTimerExpirySettingInSeconds",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.put_hub_configuration_response.PutHubConfigurationResponse":
         """<p>Update a hub configuration.</p>
@@ -3527,8 +3527,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def put_default_encryption_configuration(
         self,
-        encryption_type: "capo_iot_managed_integrations.types.encryption_type.EncryptionType",
         *,
+        encryption_type: "capo_iot_managed_integrations.types.encryption_type.EncryptionType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         kms_key_arn: Optional[
             "capo_iot_managed_integrations.types.kms_key_arn.KmsKeyArn"
@@ -3585,9 +3585,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def deregister_account_association(
         self,
+        *,
         managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Deregister an account association from a managed thing.</p>
@@ -3740,10 +3740,10 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def register_account_association(
         self,
+        *,
         managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         device_discovery_id: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.register_account_association_response.RegisterAccountAssociationResponse":
         """<p>Registers an account association with a managed thing, establishing a connection between a device and a third-party account.</p>
@@ -3797,9 +3797,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def send_managed_thing_command(
         self,
+        *,
         managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         endpoints: "capo_iot_managed_integrations.types.command_endpoints.CommandEndpoints",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         connector_association_id: Optional[
             "capo_iot_managed_integrations.types.connector_association_id.ConnectorAssociationId"
@@ -3874,10 +3874,10 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def create_managed_thing(
         self,
+        *,
         role: "capo_iot_managed_integrations.types.role.Role",
         authentication_material: "capo_iot_managed_integrations.types.auth_material_string.AuthMaterialString",
         authentication_material_type: "capo_iot_managed_integrations.types.auth_material_type.AuthMaterialType",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         owner: Optional["capo_iot_managed_integrations.types.owner.Owner"] = None,
         credential_locker_id: Optional[
@@ -4020,8 +4020,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_managed_thing(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_response.GetManagedThingResponse":
         """<p> Get details of a managed thing including its attributes and capabilities.</p>
@@ -4082,8 +4082,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def update_managed_thing(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         owner: Optional["capo_iot_managed_integrations.types.owner.Owner"] = None,
         credential_locker_id: Optional[
@@ -4215,8 +4215,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def delete_managed_thing(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         force: Optional[bool] = None,
     ) -> None:
@@ -4466,8 +4466,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_managed_thing_capabilities(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_capabilities_response.GetManagedThingCapabilitiesResponse":
         """<p>Get the capabilities for a managed thing using the device ID.</p>
@@ -4518,8 +4518,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_managed_thing_certificate(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_certificate_response.GetManagedThingCertificateResponse":
         """<p>Retrieves the certificate PEM for a managed IoT thing.</p>
@@ -4575,8 +4575,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_managed_thing_connectivity_data(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_connectivity_data_response.GetManagedThingConnectivityDataResponse":
         """<p>Get the connectivity status of a managed thing.</p>
@@ -4627,8 +4627,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_managed_thing_meta_data(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_meta_data_response.GetManagedThingMetaDataResponse":
         """<p>Get the metadata information for a managed thing.</p> <note> <p>The <code>managedThing</code> <code>metadata</code> parameter is used for associating attributes with a <code>managedThing</code> that can be used for grouping over-the-air (OTA) tasks. Name value pairs in <code>metadata</code> can be used in the <code>OtaTargetQueryString</code> parameter for the <code>CreateOtaTask</code> API operation.</p> </note>
@@ -4679,8 +4679,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def list_managed_thing_schemas(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         endpoint_id_filter: Optional[
             "capo_iot_managed_integrations.types.endpoint_id.EndpointId"
@@ -4755,8 +4755,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def iter_list_managed_thing_schemas(
         self,
-        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        identifier: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         endpoint_id_filter: Optional[
             "capo_iot_managed_integrations.types.endpoint_id.EndpointId"
@@ -4774,8 +4774,8 @@ class AsyncIoTManagedIntegrationsClient:
         _token = next_token
         while True:
             _response = await self.list_managed_thing_schemas(
-                identifier=identifier,
                 config_overrides=config_overrides,
+                identifier=identifier,
                 endpoint_id_filter=endpoint_id_filter,
                 capability_id_filter=capability_id_filter,
                 next_token=_token,
@@ -4791,8 +4791,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_managed_thing_state(
         self,
-        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_state_response.GetManagedThingStateResponse":
         """<p> Returns the managed thing state for the given device Id.</p>
@@ -4853,9 +4853,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def create_notification_configuration(
         self,
+        *,
         event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         destination_name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         client_token: Optional[
             "capo_iot_managed_integrations.types.client_token.ClientToken"
@@ -4929,8 +4929,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def delete_notification_configuration(
         self,
-        event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         *,
+        event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Deletes a notification configuration. </p>
@@ -4977,8 +4977,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_notification_configuration(
         self,
-        event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         *,
+        event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_notification_configuration_response.GetNotificationConfigurationResponse":
         """<p> Get a notification configuration for a specified event type.</p>
@@ -5122,9 +5122,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def update_notification_configuration(
         self,
+        *,
         event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         destination_name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p> Update a notification configuration.</p>
@@ -5254,8 +5254,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def delete_ota_task_configuration(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_configuration_id.OtaTaskConfigurationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_configuration_id.OtaTaskConfigurationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete the over-the-air (OTA) task configuration.</p>
@@ -5302,8 +5302,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_ota_task_configuration(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_configuration_id.OtaTaskConfigurationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_configuration_id.OtaTaskConfigurationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_ota_task_configuration_response.GetOtaTaskConfigurationResponse":
         """<p>Get a configuraiton for the over-the-air (OTA) task.</p>
@@ -5455,9 +5455,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def create_ota_task(
         self,
+        *,
         s3_url: "capo_iot_managed_integrations.types.s3_url.S3Url",
         ota_type: "capo_iot_managed_integrations.types.ota_type.OtaType",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         description: Optional[
             "capo_iot_managed_integrations.types.ota_description.OtaDescription"
@@ -5575,8 +5575,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_ota_task(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_ota_task_response.GetOtaTaskResponse":
         """<p>Get details of the over-the-air (OTA) task by its task id.</p>
@@ -5635,8 +5635,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def update_ota_task(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         description: Optional[
             "capo_iot_managed_integrations.types.ota_description.OtaDescription"
@@ -5695,8 +5695,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def delete_ota_task(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete the over-the-air (OTA) task.</p>
@@ -5828,8 +5828,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def list_ota_task_executions(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         next_token: Optional[
             "capo_iot_managed_integrations.types.ota_next_token.OtaNextToken"
@@ -5890,8 +5890,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def iter_list_ota_task_executions(
         self,
-        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         *,
+        identifier: "capo_iot_managed_integrations.types.ota_task_id.OtaTaskId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         next_token: Optional[
             "capo_iot_managed_integrations.types.ota_next_token.OtaNextToken"
@@ -5903,8 +5903,8 @@ class AsyncIoTManagedIntegrationsClient:
         _token = next_token
         while True:
             _response = await self.list_ota_task_executions(
-                identifier=identifier,
                 config_overrides=config_overrides,
+                identifier=identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5918,8 +5918,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def create_provisioning_profile(
         self,
-        provisioning_type: "capo_iot_managed_integrations.types.provisioning_type.ProvisioningType",
         *,
+        provisioning_type: "capo_iot_managed_integrations.types.provisioning_type.ProvisioningType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         ca_certificate: Optional[
             "capo_iot_managed_integrations.types.ca_certificate.CaCertificate"
@@ -6023,8 +6023,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_provisioning_profile(
         self,
-        identifier: "capo_iot_managed_integrations.types.provisioning_profile_id.ProvisioningProfileId",
         *,
+        identifier: "capo_iot_managed_integrations.types.provisioning_profile_id.ProvisioningProfileId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_provisioning_profile_response.GetProvisioningProfileResponse":
         """<p>Get details of a provisioning profile.</p>
@@ -6085,8 +6085,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def delete_provisioning_profile(
         self,
-        identifier: "capo_iot_managed_integrations.types.provisioning_profile_id.ProvisioningProfileId",
         *,
+        identifier: "capo_iot_managed_integrations.types.provisioning_profile_id.ProvisioningProfileId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete a provisioning profile.</p>
@@ -6221,8 +6221,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_runtime_log_configuration(
         self,
-        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_runtime_log_configuration_response.GetRuntimeLogConfigurationResponse":
         """<p>Get the runtime log configuration for a specific managed thing.</p>
@@ -6271,9 +6271,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def put_runtime_log_configuration(
         self,
+        *,
         managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         runtime_log_configurations: "capo_iot_managed_integrations.types.runtime_log_configurations.RuntimeLogConfigurations",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Set the runtime log configuration for a specific managed thing.</p>
@@ -6322,8 +6322,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def reset_runtime_log_configuration(
         self,
-        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Reset a runtime log configuration for a specific managed thing.</p>
@@ -6370,9 +6370,9 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def get_schema_version(
         self,
+        *,
         type: "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
         schema_versioned_id: "capo_iot_managed_integrations.types.schema_versioned_id.SchemaVersionedId",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         format: Optional[
             "capo_iot_managed_integrations.types.schema_version_format.SchemaVersionFormat"
@@ -6442,8 +6442,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def list_schema_versions(
         self,
-        type: "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
         *,
+        type: "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         max_results: Optional[
             "capo_iot_managed_integrations.types.max_results.MaxResults"
@@ -6540,8 +6540,8 @@ class AsyncIoTManagedIntegrationsClient:
 
     async def iter_list_schema_versions(
         self,
-        type: "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
         *,
+        type: "capo_iot_managed_integrations.types.schema_version_type.SchemaVersionType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         max_results: Optional[
             "capo_iot_managed_integrations.types.max_results.MaxResults"
@@ -6565,8 +6565,8 @@ class AsyncIoTManagedIntegrationsClient:
         _token = next_token
         while True:
             _response = await self.list_schema_versions(
-                type=type,
                 config_overrides=config_overrides,
+                type=type,
                 max_results=max_results,
                 next_token=_token,
                 schema_id=schema_id,

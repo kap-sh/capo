@@ -47,11 +47,11 @@ class TemplateGroupAccessControlEntryResource:
 
     def put(
         self,
+        *,
         template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         group_security_identifier: "capo_pca_connector_ad.types.group_security_identifier.GroupSecurityIdentifier",
         group_display_name: "capo_pca_connector_ad.types.display_name.DisplayName",
         access_rights: "capo_pca_connector_ad.types.access_rights.AccessRights",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -112,9 +112,9 @@ class TemplateGroupAccessControlEntryResource:
 
     def read(
         self,
+        *,
         template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         group_security_identifier: "capo_pca_connector_ad.types.group_security_identifier.GroupSecurityIdentifier",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_template_group_access_control_entry_response.GetTemplateGroupAccessControlEntryResponse":
         """<p>Retrieves the group access control entries for a template.</p>
@@ -164,9 +164,9 @@ class TemplateGroupAccessControlEntryResource:
 
     def update(
         self,
+        *,
         template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         group_security_identifier: "capo_pca_connector_ad.types.group_security_identifier.GroupSecurityIdentifier",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         group_display_name: Optional[
             "capo_pca_connector_ad.types.display_name.DisplayName"
@@ -227,9 +227,9 @@ class TemplateGroupAccessControlEntryResource:
 
     def delete(
         self,
+        *,
         template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         group_security_identifier: "capo_pca_connector_ad.types.group_security_identifier.GroupSecurityIdentifier",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes a group access control entry.</p>
@@ -278,8 +278,8 @@ class TemplateGroupAccessControlEntryResource:
 
     def list(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_ad.types.max_results.MaxResults"
@@ -342,11 +342,11 @@ class AsyncTemplateGroupAccessControlEntryResource:
 
     async def put(
         self,
+        *,
         template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         group_security_identifier: "capo_pca_connector_ad.types.group_security_identifier.GroupSecurityIdentifier",
         group_display_name: "capo_pca_connector_ad.types.display_name.DisplayName",
         access_rights: "capo_pca_connector_ad.types.access_rights.AccessRights",
-        *,
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -408,9 +408,9 @@ class AsyncTemplateGroupAccessControlEntryResource:
 
     async def read(
         self,
+        *,
         template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         group_security_identifier: "capo_pca_connector_ad.types.group_security_identifier.GroupSecurityIdentifier",
-        *,
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_template_group_access_control_entry_response.GetTemplateGroupAccessControlEntryResponse":
         """<p>Retrieves the group access control entries for a template.</p>
@@ -461,9 +461,9 @@ class AsyncTemplateGroupAccessControlEntryResource:
 
     async def update(
         self,
+        *,
         template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         group_security_identifier: "capo_pca_connector_ad.types.group_security_identifier.GroupSecurityIdentifier",
-        *,
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
         group_display_name: Optional[
             "capo_pca_connector_ad.types.display_name.DisplayName"
@@ -525,9 +525,9 @@ class AsyncTemplateGroupAccessControlEntryResource:
 
     async def delete(
         self,
+        *,
         template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         group_security_identifier: "capo_pca_connector_ad.types.group_security_identifier.GroupSecurityIdentifier",
-        *,
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes a group access control entry.</p>
@@ -577,8 +577,8 @@ class AsyncTemplateGroupAccessControlEntryResource:
 
     async def list(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_ad.types.max_results.MaxResults"

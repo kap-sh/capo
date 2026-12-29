@@ -121,10 +121,10 @@ class NetworkMigrationDefinitionResource:
 
     def create(
         self,
+        *,
         name: "capo_mgn.types.network_migration_definition_name.NetworkMigrationDefinitionName",
         target_s3_configuration: "capo_mgn.types.target_s3_configuration.TargetS3Configuration",
         target_network: "capo_mgn.types.target_network.TargetNetwork",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         client_token: Optional[
             "capo_mgn.types.client_idempotency_token.ClientIdempotencyToken"
@@ -250,8 +250,8 @@ class NetworkMigrationDefinitionResource:
 
     def update(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional[
             "capo_mgn.types.network_migration_definition_name.NetworkMigrationDefinitionName"
@@ -381,8 +381,8 @@ class NetworkMigrationDefinitionResource:
 
     def delete(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.delete_network_migration_definition_response.DeleteNetworkMigrationDefinitionResponse":
         """<p>Deletes a network migration definition. This operation removes the migration definition and all associated metadata.</p>
@@ -505,8 +505,8 @@ class NetworkMigrationDefinitionResource:
 
     def get_network_migration_definition(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.network_migration_definition.NetworkMigrationDefinition":
         """<p>Retrieves the details of a network migration definition including source and target configurations.</p>
@@ -566,11 +566,11 @@ class NetworkMigrationDefinitionResource:
 
     def get_network_migration_mapper_segment_construct(
         self,
+        *,
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         segment_id: "capo_mgn.types.segment_id.SegmentID",
         construct_id: "capo_mgn.types.construct_id.ConstructID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.get_network_migration_mapper_segment_construct_response.GetNetworkMigrationMapperSegmentConstructResponse":
         """<p>Retrieves detailed information about a specific construct within a mapper segment, including its properties and configuration data.</p>
@@ -628,9 +628,9 @@ class NetworkMigrationDefinitionResource:
 
     def list_network_migration_analyses(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_analyses_filters.ListNetworkMigrationAnalysesFilters"
@@ -698,9 +698,9 @@ class NetworkMigrationDefinitionResource:
 
     def list_network_migration_analysis_results(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_analysis_results_filters.ListNetworkMigrationAnalysisResultsFilters"
@@ -768,9 +768,9 @@ class NetworkMigrationDefinitionResource:
 
     def list_network_migration_code_generations(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_code_generations_filters.ListNetworkMigrationCodeGenerationsFilters"
@@ -838,9 +838,9 @@ class NetworkMigrationDefinitionResource:
 
     def list_network_migration_code_generation_segments(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_code_generation_segments_filters.ListNetworkMigrationCodeGenerationSegmentsFilters"
@@ -909,9 +909,9 @@ class NetworkMigrationDefinitionResource:
 
     def list_network_migration_deployed_stacks(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -973,9 +973,9 @@ class NetworkMigrationDefinitionResource:
 
     def list_network_migration_deployments(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_deployer_job_filters.ListNetworkMigrationDeployerJobFilters"
@@ -1043,8 +1043,8 @@ class NetworkMigrationDefinitionResource:
 
     def list_network_migration_executions(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_execution_request_filters.ListNetworkMigrationExecutionRequestFilters"
@@ -1120,8 +1120,8 @@ class NetworkMigrationDefinitionResource:
 
     def list_network_migration_insights(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[mgnClientConfig] = None,
         network_migration_execution_id: Optional[
             "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID"
@@ -1207,10 +1207,10 @@ class NetworkMigrationDefinitionResource:
 
     def list_network_migration_mapper_segment_constructs(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         segment_id: "capo_mgn.types.segment_id.SegmentID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mapper_segment_constructs_filters.ListNetworkMigrationMapperSegmentConstructsFilters"
@@ -1292,9 +1292,9 @@ class NetworkMigrationDefinitionResource:
 
     def list_network_migration_mapper_segments(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mapper_segments_filters.ListNetworkMigrationMapperSegmentsFilters"
@@ -1374,9 +1374,9 @@ class NetworkMigrationDefinitionResource:
 
     def list_network_migration_mappings(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mappings_filters.ListNetworkMigrationMappingsFilters"
@@ -1444,9 +1444,9 @@ class NetworkMigrationDefinitionResource:
 
     def list_network_migration_mapping_updates(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mapping_updates_filters.ListNetworkMigrationMappingUpdatesFilters"
@@ -1514,9 +1514,9 @@ class NetworkMigrationDefinitionResource:
 
     def start_network_migration_analysis(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.start_network_migration_analysis_response.StartNetworkMigrationAnalysisResponse":
         """<p>Starts a network migration analysis job to evaluate connectivity and compatibility of the migration mappings.</p>
@@ -1572,9 +1572,9 @@ class NetworkMigrationDefinitionResource:
 
     def start_network_migration_code_generation(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         code_generation_output_format_types: Optional[
             "capo_mgn.types.code_generation_output_format_types.CodeGenerationOutputFormatTypes"
@@ -1638,9 +1638,9 @@ class NetworkMigrationDefinitionResource:
 
     def start_network_migration_deployment(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.start_network_migration_deployer_job_response.StartNetworkMigrationDeployerJobResponse":
         """<p>Starts a deployment job to create the target network infrastructure based on the generated code templates.</p>
@@ -1696,9 +1696,9 @@ class NetworkMigrationDefinitionResource:
 
     def start_network_migration_mapping(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         security_group_mapping_strategy: Optional[
             "capo_mgn.types.security_group_mapping_strategy.SecurityGroupMappingStrategy"
@@ -1760,9 +1760,9 @@ class NetworkMigrationDefinitionResource:
 
     def start_network_migration_mapping_update(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         constructs: Optional[
             "capo_mgn.types.start_network_migration_mapping_update_constructs.StartNetworkMigrationMappingUpdateConstructs"
@@ -1842,10 +1842,10 @@ class NetworkMigrationDefinitionResource:
 
     def update_network_migration_mapper_segment(
         self,
+        *,
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         segment_id: "capo_mgn.types.segment_id.SegmentID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         scope_tags: Optional["capo_mgn.types.scope_tags_map.ScopeTagsMap"] = None,
     ) -> (
@@ -1934,10 +1934,10 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def create(
         self,
+        *,
         name: "capo_mgn.types.network_migration_definition_name.NetworkMigrationDefinitionName",
         target_s3_configuration: "capo_mgn.types.target_s3_configuration.TargetS3Configuration",
         target_network: "capo_mgn.types.target_network.TargetNetwork",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         client_token: Optional[
             "capo_mgn.types.client_idempotency_token.ClientIdempotencyToken"
@@ -2064,8 +2064,8 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def update(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         name: Optional[
             "capo_mgn.types.network_migration_definition_name.NetworkMigrationDefinitionName"
@@ -2196,8 +2196,8 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def delete(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
     ) -> "capo_mgn.types.delete_network_migration_definition_response.DeleteNetworkMigrationDefinitionResponse":
         """<p>Deletes a network migration definition. This operation removes the migration definition and all associated metadata.</p>
@@ -2322,8 +2322,8 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def get_network_migration_definition(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
     ) -> "capo_mgn.types.network_migration_definition.NetworkMigrationDefinition":
         """<p>Retrieves the details of a network migration definition including source and target configurations.</p>
@@ -2384,11 +2384,11 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def get_network_migration_mapper_segment_construct(
         self,
+        *,
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         segment_id: "capo_mgn.types.segment_id.SegmentID",
         construct_id: "capo_mgn.types.construct_id.ConstructID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
     ) -> "capo_mgn.types.get_network_migration_mapper_segment_construct_response.GetNetworkMigrationMapperSegmentConstructResponse":
         """<p>Retrieves detailed information about a specific construct within a mapper segment, including its properties and configuration data.</p>
@@ -2447,9 +2447,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def list_network_migration_analyses(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_analyses_filters.ListNetworkMigrationAnalysesFilters"
@@ -2518,9 +2518,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def list_network_migration_analysis_results(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_analysis_results_filters.ListNetworkMigrationAnalysisResultsFilters"
@@ -2589,9 +2589,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def list_network_migration_code_generations(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_code_generations_filters.ListNetworkMigrationCodeGenerationsFilters"
@@ -2660,9 +2660,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def list_network_migration_code_generation_segments(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_code_generation_segments_filters.ListNetworkMigrationCodeGenerationSegmentsFilters"
@@ -2732,9 +2732,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def list_network_migration_deployed_stacks(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -2797,9 +2797,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def list_network_migration_deployments(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_deployer_job_filters.ListNetworkMigrationDeployerJobFilters"
@@ -2868,8 +2868,8 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def list_network_migration_executions(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_execution_request_filters.ListNetworkMigrationExecutionRequestFilters"
@@ -2946,8 +2946,8 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def list_network_migration_insights(
         self,
-        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         *,
+        network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         network_migration_execution_id: Optional[
             "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID"
@@ -3034,10 +3034,10 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def list_network_migration_mapper_segment_constructs(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         segment_id: "capo_mgn.types.segment_id.SegmentID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mapper_segment_constructs_filters.ListNetworkMigrationMapperSegmentConstructsFilters"
@@ -3120,9 +3120,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def list_network_migration_mapper_segments(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mapper_segments_filters.ListNetworkMigrationMapperSegmentsFilters"
@@ -3203,9 +3203,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def list_network_migration_mappings(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mappings_filters.ListNetworkMigrationMappingsFilters"
@@ -3274,9 +3274,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def list_network_migration_mapping_updates(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.list_network_migration_mapping_updates_filters.ListNetworkMigrationMappingUpdatesFilters"
@@ -3345,9 +3345,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def start_network_migration_analysis(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
     ) -> "capo_mgn.types.start_network_migration_analysis_response.StartNetworkMigrationAnalysisResponse":
         """<p>Starts a network migration analysis job to evaluate connectivity and compatibility of the migration mappings.</p>
@@ -3404,9 +3404,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def start_network_migration_code_generation(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         code_generation_output_format_types: Optional[
             "capo_mgn.types.code_generation_output_format_types.CodeGenerationOutputFormatTypes"
@@ -3471,9 +3471,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def start_network_migration_deployment(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
     ) -> "capo_mgn.types.start_network_migration_deployer_job_response.StartNetworkMigrationDeployerJobResponse":
         """<p>Starts a deployment job to create the target network infrastructure based on the generated code templates.</p>
@@ -3530,9 +3530,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def start_network_migration_mapping(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         security_group_mapping_strategy: Optional[
             "capo_mgn.types.security_group_mapping_strategy.SecurityGroupMappingStrategy"
@@ -3595,9 +3595,9 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def start_network_migration_mapping_update(
         self,
+        *,
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         constructs: Optional[
             "capo_mgn.types.start_network_migration_mapping_update_constructs.StartNetworkMigrationMappingUpdateConstructs"
@@ -3678,10 +3678,10 @@ class AsyncNetworkMigrationDefinitionResource:
 
     async def update_network_migration_mapper_segment(
         self,
+        *,
         network_migration_definition_id: "capo_mgn.types.network_migration_definition_id.NetworkMigrationDefinitionID",
         network_migration_execution_id: "capo_mgn.types.network_migration_execution_id.NetworkMigrationExecutionID",
         segment_id: "capo_mgn.types.segment_id.SegmentID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         scope_tags: Optional["capo_mgn.types.scope_tags_map.ScopeTagsMap"] = None,
     ) -> (

@@ -259,9 +259,9 @@ class finspacedataClient:
 
     def associate_user_to_permission_group(
         self,
+        *,
         permission_group_id: "capo_finspace_data.types.permission_group_id.PermissionGroupId",
         user_id: "capo_finspace_data.types.user_id.UserId",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
         client_token: Optional[
             "capo_finspace_data.types.client_token.ClientToken"
@@ -319,11 +319,11 @@ class finspacedataClient:
 
     def create_changeset(
         self,
+        *,
         dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         change_type: "capo_finspace_data.types.change_type.ChangeType",
         source_params: "capo_finspace_data.types.source_params.SourceParams",
         format_params: "capo_finspace_data.types.format_params.FormatParams",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
         client_token: Optional[
             "capo_finspace_data.types.client_token.ClientToken"
@@ -386,10 +386,10 @@ class finspacedataClient:
 
     def create_dataset(
         self,
+        *,
         dataset_title: "capo_finspace_data.types.dataset_title.DatasetTitle",
         kind: "capo_finspace_data.types.dataset_kind.DatasetKind",
         permission_group_params: "capo_finspace_data.types.permission_group_params.PermissionGroupParams",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
         client_token: Optional[
             "capo_finspace_data.types.client_token.ClientToken"
@@ -482,9 +482,9 @@ class finspacedataClient:
 
     def create_data_view(
         self,
+        *,
         dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         destination_type_params: "capo_finspace_data.types.data_view_destination_type_params.DataViewDestinationTypeParams",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
         client_token: Optional[
             "capo_finspace_data.types.client_token.ClientToken"
@@ -564,9 +564,9 @@ class finspacedataClient:
 
     def create_permission_group(
         self,
+        *,
         name: "capo_finspace_data.types.permission_group_name.PermissionGroupName",
         application_permissions: "capo_finspace_data.types.application_permission_list.ApplicationPermissionList",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
         description: Optional[
             "capo_finspace_data.types.permission_group_description.PermissionGroupDescription"
@@ -640,9 +640,9 @@ class finspacedataClient:
 
     def create_user(
         self,
+        *,
         email_address: "capo_finspace_data.types.email.Email",
         type: "capo_finspace_data.types.user_type.UserType",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
         first_name: Optional["capo_finspace_data.types.first_name.FirstName"] = None,
         last_name: Optional["capo_finspace_data.types.last_name.LastName"] = None,
@@ -725,8 +725,8 @@ class finspacedataClient:
 
     def delete_dataset(
         self,
-        dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         *,
+        dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         config_overrides: Optional[finspacedataClientConfig] = None,
         client_token: Optional[
             "capo_finspace_data.types.client_token.ClientToken"
@@ -783,8 +783,8 @@ class finspacedataClient:
 
     def delete_permission_group(
         self,
-        permission_group_id: "capo_finspace_data.types.permission_group_id.PermissionGroupId",
         *,
+        permission_group_id: "capo_finspace_data.types.permission_group_id.PermissionGroupId",
         config_overrides: Optional[finspacedataClientConfig] = None,
         client_token: Optional[
             "capo_finspace_data.types.client_token.ClientToken"
@@ -841,8 +841,8 @@ class finspacedataClient:
 
     def disable_user(
         self,
-        user_id: "capo_finspace_data.types.user_id.UserId",
         *,
+        user_id: "capo_finspace_data.types.user_id.UserId",
         config_overrides: Optional[finspacedataClientConfig] = None,
         client_token: Optional[
             "capo_finspace_data.types.client_token.ClientToken"
@@ -898,9 +898,9 @@ class finspacedataClient:
 
     def disassociate_user_from_permission_group(
         self,
+        *,
         permission_group_id: "capo_finspace_data.types.permission_group_id.PermissionGroupId",
         user_id: "capo_finspace_data.types.user_id.UserId",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
         client_token: Optional[
             "capo_finspace_data.types.client_token.ClientToken"
@@ -958,8 +958,8 @@ class finspacedataClient:
 
     def enable_user(
         self,
-        user_id: "capo_finspace_data.types.user_id.UserId",
         *,
+        user_id: "capo_finspace_data.types.user_id.UserId",
         config_overrides: Optional[finspacedataClientConfig] = None,
         client_token: Optional[
             "capo_finspace_data.types.client_token.ClientToken"
@@ -1016,9 +1016,9 @@ class finspacedataClient:
 
     def get_changeset(
         self,
+        *,
         dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         changeset_id: "capo_finspace_data.types.changeset_id.ChangesetId",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
     ) -> "capo_finspace_data.types.get_changeset_response.GetChangesetResponse":
         """<p>Get information about a Changeset.</p>
@@ -1069,8 +1069,8 @@ class finspacedataClient:
 
     def get_dataset(
         self,
-        dataset_id: "capo_finspace_data.types.string_value_length1to255.StringValueLength1to255",
         *,
+        dataset_id: "capo_finspace_data.types.string_value_length1to255.StringValueLength1to255",
         config_overrides: Optional[finspacedataClientConfig] = None,
     ) -> "capo_finspace_data.types.get_dataset_response.GetDatasetResponse":
         """<p>Returns information about a Dataset.</p>
@@ -1119,9 +1119,9 @@ class finspacedataClient:
 
     def get_data_view(
         self,
+        *,
         data_view_id: "capo_finspace_data.types.data_view_id.DataViewId",
         dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
     ) -> "capo_finspace_data.types.get_data_view_response.GetDataViewResponse":
         """<p>Gets information about a Dataview.</p>
@@ -1171,9 +1171,9 @@ class finspacedataClient:
 
     def get_external_data_view_access_details(
         self,
+        *,
         data_view_id: "capo_finspace_data.types.data_view_id.DataViewId",
         dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
     ) -> "capo_finspace_data.types.get_external_data_view_access_details_response.GetExternalDataViewAccessDetailsResponse":
         """<p>Returns the credentials to access the external Dataview from an S3 location. To call this API:</p> <ul> <li> <p>You must retrieve the programmatic credentials.</p> </li> <li> <p>You must be a member of a FinSpace user group, where the dataset that you want to access has <code>Read Dataset Data</code> permissions.</p> </li> </ul>
@@ -1235,8 +1235,8 @@ class finspacedataClient:
 
     def get_permission_group(
         self,
-        permission_group_id: "capo_finspace_data.types.permission_group_id.PermissionGroupId",
         *,
+        permission_group_id: "capo_finspace_data.types.permission_group_id.PermissionGroupId",
         config_overrides: Optional[finspacedataClientConfig] = None,
     ) -> "capo_finspace_data.types.get_permission_group_response.GetPermissionGroupResponse":
         """<p>Retrieves the details of a specific permission group.</p>
@@ -1296,8 +1296,8 @@ class finspacedataClient:
 
     def get_programmatic_access_credentials(
         self,
-        environment_id: "capo_finspace_data.types.id_type.IdType",
         *,
+        environment_id: "capo_finspace_data.types.id_type.IdType",
         config_overrides: Optional[finspacedataClientConfig] = None,
         duration_in_minutes: Optional[
             "capo_finspace_data.types.session_duration.SessionDuration"
@@ -1362,8 +1362,8 @@ class finspacedataClient:
 
     def get_user(
         self,
-        user_id: "capo_finspace_data.types.user_id.UserId",
         *,
+        user_id: "capo_finspace_data.types.user_id.UserId",
         config_overrides: Optional[finspacedataClientConfig] = None,
     ) -> "capo_finspace_data.types.get_user_response.GetUserResponse":
         """<p>Retrieves details for a specific user.</p>
@@ -1468,8 +1468,8 @@ class finspacedataClient:
 
     def list_changesets(
         self,
-        dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         *,
+        dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         config_overrides: Optional[finspacedataClientConfig] = None,
         max_results: Optional[
             "capo_finspace_data.types.result_limit.ResultLimit"
@@ -1530,8 +1530,8 @@ class finspacedataClient:
 
     def iter_list_changesets(
         self,
-        dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         *,
+        dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         config_overrides: Optional[finspacedataClientConfig] = None,
         max_results: Optional[
             "capo_finspace_data.types.result_limit.ResultLimit"
@@ -1543,8 +1543,8 @@ class finspacedataClient:
         _token = next_token
         while True:
             _response = self.list_changesets(
-                dataset_id=dataset_id,
                 config_overrides=config_overrides,
+                dataset_id=dataset_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1651,8 +1651,8 @@ class finspacedataClient:
 
     def list_data_views(
         self,
-        dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         *,
+        dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         config_overrides: Optional[finspacedataClientConfig] = None,
         next_token: Optional[
             "capo_finspace_data.types.pagination_token.PaginationToken"
@@ -1712,8 +1712,8 @@ class finspacedataClient:
 
     def iter_list_data_views(
         self,
-        dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         *,
+        dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         config_overrides: Optional[finspacedataClientConfig] = None,
         next_token: Optional[
             "capo_finspace_data.types.pagination_token.PaginationToken"
@@ -1725,8 +1725,8 @@ class finspacedataClient:
         _token = next_token
         while True:
             _response = self.list_data_views(
-                dataset_id=dataset_id,
                 config_overrides=config_overrides,
+                dataset_id=dataset_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1740,8 +1740,8 @@ class finspacedataClient:
 
     def list_permission_groups(
         self,
-        max_results: "capo_finspace_data.types.result_limit.ResultLimit",
         *,
+        max_results: "capo_finspace_data.types.result_limit.ResultLimit",
         config_overrides: Optional[finspacedataClientConfig] = None,
         next_token: Optional[
             "capo_finspace_data.types.pagination_token.PaginationToken"
@@ -1804,8 +1804,8 @@ class finspacedataClient:
 
     def iter_list_permission_groups(
         self,
-        max_results: "capo_finspace_data.types.result_limit.ResultLimit",
         *,
+        max_results: "capo_finspace_data.types.result_limit.ResultLimit",
         config_overrides: Optional[finspacedataClientConfig] = None,
         next_token: Optional[
             "capo_finspace_data.types.pagination_token.PaginationToken"
@@ -1814,9 +1814,9 @@ class finspacedataClient:
         _token = next_token
         while True:
             _response = self.list_permission_groups(
-                max_results=max_results,
                 config_overrides=config_overrides,
                 next_token=_token,
+                max_results=max_results,
             )
             _page = _resolve_path(_response, ("permission_groups",))
             for _item in _page or []:
@@ -1828,9 +1828,9 @@ class finspacedataClient:
 
     def list_permission_groups_by_user(
         self,
+        *,
         user_id: "capo_finspace_data.types.user_id.UserId",
         max_results: "capo_finspace_data.types.result_limit.ResultLimit",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
         next_token: Optional[
             "capo_finspace_data.types.pagination_token.PaginationToken"
@@ -1898,8 +1898,8 @@ class finspacedataClient:
 
     def list_users(
         self,
-        max_results: "capo_finspace_data.types.result_limit.ResultLimit",
         *,
+        max_results: "capo_finspace_data.types.result_limit.ResultLimit",
         config_overrides: Optional[finspacedataClientConfig] = None,
         next_token: Optional[
             "capo_finspace_data.types.pagination_token.PaginationToken"
@@ -1960,8 +1960,8 @@ class finspacedataClient:
 
     def iter_list_users(
         self,
-        max_results: "capo_finspace_data.types.result_limit.ResultLimit",
         *,
+        max_results: "capo_finspace_data.types.result_limit.ResultLimit",
         config_overrides: Optional[finspacedataClientConfig] = None,
         next_token: Optional[
             "capo_finspace_data.types.pagination_token.PaginationToken"
@@ -1970,9 +1970,9 @@ class finspacedataClient:
         _token = next_token
         while True:
             _response = self.list_users(
-                max_results=max_results,
                 config_overrides=config_overrides,
                 next_token=_token,
+                max_results=max_results,
             )
             _page = _resolve_path(_response, ("users",))
             for _item in _page or []:
@@ -1984,9 +1984,9 @@ class finspacedataClient:
 
     def list_users_by_permission_group(
         self,
+        *,
         permission_group_id: "capo_finspace_data.types.permission_group_id.PermissionGroupId",
         max_results: "capo_finspace_data.types.result_limit.ResultLimit",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
         next_token: Optional[
             "capo_finspace_data.types.pagination_token.PaginationToken"
@@ -2054,8 +2054,8 @@ class finspacedataClient:
 
     def reset_user_password(
         self,
-        user_id: "capo_finspace_data.types.user_id.UserId",
         *,
+        user_id: "capo_finspace_data.types.user_id.UserId",
         config_overrides: Optional[finspacedataClientConfig] = None,
         client_token: Optional[
             "capo_finspace_data.types.client_token.ClientToken"
@@ -2123,11 +2123,11 @@ class finspacedataClient:
 
     def update_changeset(
         self,
+        *,
         dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         changeset_id: "capo_finspace_data.types.changeset_id.ChangesetId",
         source_params: "capo_finspace_data.types.source_params.SourceParams",
         format_params: "capo_finspace_data.types.format_params.FormatParams",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
         client_token: Optional[
             "capo_finspace_data.types.client_token.ClientToken"
@@ -2189,10 +2189,10 @@ class finspacedataClient:
 
     def update_dataset(
         self,
+        *,
         dataset_id: "capo_finspace_data.types.dataset_id.DatasetId",
         dataset_title: "capo_finspace_data.types.dataset_title.DatasetTitle",
         kind: "capo_finspace_data.types.dataset_kind.DatasetKind",
-        *,
         config_overrides: Optional[finspacedataClientConfig] = None,
         client_token: Optional[
             "capo_finspace_data.types.client_token.ClientToken"
@@ -2268,8 +2268,8 @@ class finspacedataClient:
 
     def update_permission_group(
         self,
-        permission_group_id: "capo_finspace_data.types.permission_group_id.PermissionGroupId",
         *,
+        permission_group_id: "capo_finspace_data.types.permission_group_id.PermissionGroupId",
         config_overrides: Optional[finspacedataClientConfig] = None,
         name: Optional[
             "capo_finspace_data.types.permission_group_name.PermissionGroupName"
@@ -2353,8 +2353,8 @@ class finspacedataClient:
 
     def update_user(
         self,
-        user_id: "capo_finspace_data.types.user_id.UserId",
         *,
+        user_id: "capo_finspace_data.types.user_id.UserId",
         config_overrides: Optional[finspacedataClientConfig] = None,
         type: Optional["capo_finspace_data.types.user_type.UserType"] = None,
         first_name: Optional["capo_finspace_data.types.first_name.FirstName"] = None,

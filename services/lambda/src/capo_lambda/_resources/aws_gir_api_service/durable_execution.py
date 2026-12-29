@@ -59,8 +59,8 @@ class DurableExecution:
 
     def read(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         include_execution_data: Optional[
             "capo_lambda.types.include_execution_data.IncludeExecutionData"
@@ -127,9 +127,9 @@ class DurableExecution:
 
     def checkpoint_durable_execution(
         self,
+        *,
         durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         checkpoint_token: "capo_lambda.types.checkpoint_token.CheckpointToken",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         updates: Optional[
             "capo_lambda.types.operation_updates.OperationUpdates"
@@ -217,8 +217,8 @@ class DurableExecution:
 
     def delete_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.delete_durable_execution_response.DeleteDurableExecutionResponse":
         """<p>Deletes a completed Lambda <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable execution</a> and its data. The execution must be in a terminal state (<code>SUCCEEDED</code>, <code>FAILED</code>, <code>STOPPED</code>, or <code>TIMED_OUT</code>). Otherwise, this operation returns a <code>ResourceConflictException</code>.</p> <p>The execution has <code>DELETING</code> status until the deletion finishes. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-delete.html">Deleting durable executions</a>.</p>
@@ -266,8 +266,8 @@ class DurableExecution:
 
     def get_durable_execution_history(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         include_execution_data: Optional[
             "capo_lambda.types.include_execution_data.IncludeExecutionData"
@@ -348,9 +348,9 @@ class DurableExecution:
 
     def get_durable_execution_state(
         self,
+        *,
         durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         checkpoint_token: "capo_lambda.types.checkpoint_token.CheckpointToken",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.item_count.ItemCount"] = None,
@@ -422,8 +422,8 @@ class DurableExecution:
 
     def pause_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         client_token: Optional["capo_lambda.types.client_token.ClientToken"] = None,
         reason: Optional["capo_lambda.types.pause_reason.PauseReason"] = None,
@@ -501,8 +501,8 @@ class DurableExecution:
 
     def resume_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         client_token: Optional["capo_lambda.types.client_token.ClientToken"] = None,
         reason: Optional["capo_lambda.types.resume_reason.ResumeReason"] = None,
@@ -573,8 +573,8 @@ class DurableExecution:
 
     def stop_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         error: Optional["capo_lambda.types.error_object.ErrorObject"] = None,
     ) -> (
@@ -646,8 +646,8 @@ class AsyncDurableExecution:
 
     async def read(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         include_execution_data: Optional[
             "capo_lambda.types.include_execution_data.IncludeExecutionData"
@@ -715,9 +715,9 @@ class AsyncDurableExecution:
 
     async def checkpoint_durable_execution(
         self,
+        *,
         durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         checkpoint_token: "capo_lambda.types.checkpoint_token.CheckpointToken",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         updates: Optional[
             "capo_lambda.types.operation_updates.OperationUpdates"
@@ -806,8 +806,8 @@ class AsyncDurableExecution:
 
     async def delete_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.delete_durable_execution_response.DeleteDurableExecutionResponse":
         """<p>Deletes a completed Lambda <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable execution</a> and its data. The execution must be in a terminal state (<code>SUCCEEDED</code>, <code>FAILED</code>, <code>STOPPED</code>, or <code>TIMED_OUT</code>). Otherwise, this operation returns a <code>ResourceConflictException</code>.</p> <p>The execution has <code>DELETING</code> status until the deletion finishes. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-delete.html">Deleting durable executions</a>.</p>
@@ -856,8 +856,8 @@ class AsyncDurableExecution:
 
     async def get_durable_execution_history(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         include_execution_data: Optional[
             "capo_lambda.types.include_execution_data.IncludeExecutionData"
@@ -939,9 +939,9 @@ class AsyncDurableExecution:
 
     async def get_durable_execution_state(
         self,
+        *,
         durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         checkpoint_token: "capo_lambda.types.checkpoint_token.CheckpointToken",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.item_count.ItemCount"] = None,
@@ -1014,8 +1014,8 @@ class AsyncDurableExecution:
 
     async def pause_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         client_token: Optional["capo_lambda.types.client_token.ClientToken"] = None,
         reason: Optional["capo_lambda.types.pause_reason.PauseReason"] = None,
@@ -1094,8 +1094,8 @@ class AsyncDurableExecution:
 
     async def resume_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         client_token: Optional["capo_lambda.types.client_token.ClientToken"] = None,
         reason: Optional["capo_lambda.types.resume_reason.ResumeReason"] = None,
@@ -1167,8 +1167,8 @@ class AsyncDurableExecution:
 
     async def stop_durable_execution(
         self,
-        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         *,
+        durable_execution_arn: "capo_lambda.types.durable_execution_arn.DurableExecutionArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         error: Optional["capo_lambda.types.error_object.ErrorObject"] = None,
     ) -> (

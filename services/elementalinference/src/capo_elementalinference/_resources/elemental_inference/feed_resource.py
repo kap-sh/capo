@@ -69,9 +69,9 @@ class FeedResource:
 
     def create(
         self,
+        *,
         name: "capo_elementalinference.types.resource_name.ResourceName",
         outputs: "capo_elementalinference.types.create_output_list.CreateOutputList",
-        *,
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         access_role_arn: Optional[
             "capo_elementalinference.types.iam_role_arn.IamRoleArn"
@@ -132,8 +132,8 @@ class FeedResource:
 
     def read(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_feed_response.GetFeedResponse":
         """<p>Retrieves information about the specified feed.</p>
@@ -180,10 +180,10 @@ class FeedResource:
 
     def update(
         self,
+        *,
         name: "capo_elementalinference.types.resource_name.ResourceName",
         id: "capo_elementalinference.types.feed_id.FeedId",
         outputs: "capo_elementalinference.types.update_output_list.UpdateOutputList",
-        *,
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         access_role_arn: Optional[
             "capo_elementalinference.types.iam_role_arn.IamRoleArn"
@@ -243,8 +243,8 @@ class FeedResource:
 
     def delete(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_feed_response.DeleteFeedResponse":
         """<p>Deletes the specified feed. You can delete the feed at any time. Elemental Inference doesn't block you from deleting a feed when the calling application is calling PutMedia or GetMetadata on that feed, although both these calls will start to fail. For more information about managing inactive feeds, see the Elemental Inference User Guide. </p>
@@ -346,9 +346,9 @@ class FeedResource:
 
     def associate_feed(
         self,
+        *,
         id: "capo_elementalinference.types.feed_id.FeedId",
         outputs: "capo_elementalinference.types.create_output_list.CreateOutputList",
-        *,
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         associated_resource_name: Optional[
             "capo_elementalinference.types.associated_resource_name.AssociatedResourceName"
@@ -411,11 +411,11 @@ class FeedResource:
 
     def create_schedule_action(
         self,
+        *,
         id: "capo_elementalinference.types.feed_id.FeedId",
         action_name: "capo_elementalinference.types.resource_name.ResourceName",
         start_configuration: "capo_elementalinference.types.schedule_action_start_configuration.ScheduleActionStartConfiguration",
         operations: "capo_elementalinference.types.schedule_action_operations.ScheduleActionOperations",
-        *,
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.create_schedule_action_response.CreateScheduleActionResponse":
         """<p>Creates a schedule action on a feed. A schedule action applies configuration changes to the feed at a time that you specify, in the same way as an UpdateFeed request. </p> <p>Elemental Inference validates the targets of the action when you create it.</p>
@@ -471,8 +471,8 @@ class FeedResource:
 
     def delete_feed_policy(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> None:
         """<p>Deletes the resource-based policy attached to the specified feed. After you delete the policy, the operation revokes the cross-account access that the policy granted. </p>
@@ -519,9 +519,9 @@ class FeedResource:
 
     def delete_schedule_action(
         self,
+        *,
         id: "capo_elementalinference.types.feed_id.FeedId",
         action_name: "capo_elementalinference.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_schedule_action_response.DeleteScheduleActionResponse":
         """<p>Deletes a schedule action from a feed. A deleted action never runs.</p> <p>You can delete only an action whose status is PENDING. Deleting an action doesn't reverse changes that the action already made to the feed. When you delete or archive a feed, Elemental Inference deletes all the schedule actions on that feed. </p>
@@ -572,8 +572,8 @@ class FeedResource:
 
     def disassociate_feed(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         associated_resource_name: Optional[
             "capo_elementalinference.types.associated_resource_name.AssociatedResourceName"
@@ -633,8 +633,8 @@ class FeedResource:
 
     def get_feed_policy(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_feed_policy_response.GetFeedPolicyResponse":
         """<p>Retrieves the resource-based policy attached to the specified feed.</p>
@@ -682,8 +682,8 @@ class FeedResource:
 
     def list_schedule_actions(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -739,9 +739,9 @@ class FeedResource:
 
     def put_feed_policy(
         self,
+        *,
         id: "capo_elementalinference.types.feed_id.FeedId",
         policy: "capo_elementalinference.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.put_feed_policy_response.PutFeedPolicyResponse":
         """<p>Attaches or replaces a resource-based policy on the specified feed. A resource-based policy grants cross-account access to the feed. </p>
@@ -797,9 +797,9 @@ class AsyncFeedResource:
 
     async def create(
         self,
+        *,
         name: "capo_elementalinference.types.resource_name.ResourceName",
         outputs: "capo_elementalinference.types.create_output_list.CreateOutputList",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         access_role_arn: Optional[
             "capo_elementalinference.types.iam_role_arn.IamRoleArn"
@@ -861,8 +861,8 @@ class AsyncFeedResource:
 
     async def read(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_feed_response.GetFeedResponse":
         """<p>Retrieves information about the specified feed.</p>
@@ -910,10 +910,10 @@ class AsyncFeedResource:
 
     async def update(
         self,
+        *,
         name: "capo_elementalinference.types.resource_name.ResourceName",
         id: "capo_elementalinference.types.feed_id.FeedId",
         outputs: "capo_elementalinference.types.update_output_list.UpdateOutputList",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         access_role_arn: Optional[
             "capo_elementalinference.types.iam_role_arn.IamRoleArn"
@@ -974,8 +974,8 @@ class AsyncFeedResource:
 
     async def delete(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_feed_response.DeleteFeedResponse":
         """<p>Deletes the specified feed. You can delete the feed at any time. Elemental Inference doesn't block you from deleting a feed when the calling application is calling PutMedia or GetMetadata on that feed, although both these calls will start to fail. For more information about managing inactive feeds, see the Elemental Inference User Guide. </p>
@@ -1079,9 +1079,9 @@ class AsyncFeedResource:
 
     async def associate_feed(
         self,
+        *,
         id: "capo_elementalinference.types.feed_id.FeedId",
         outputs: "capo_elementalinference.types.create_output_list.CreateOutputList",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         associated_resource_name: Optional[
             "capo_elementalinference.types.associated_resource_name.AssociatedResourceName"
@@ -1145,11 +1145,11 @@ class AsyncFeedResource:
 
     async def create_schedule_action(
         self,
+        *,
         id: "capo_elementalinference.types.feed_id.FeedId",
         action_name: "capo_elementalinference.types.resource_name.ResourceName",
         start_configuration: "capo_elementalinference.types.schedule_action_start_configuration.ScheduleActionStartConfiguration",
         operations: "capo_elementalinference.types.schedule_action_operations.ScheduleActionOperations",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.create_schedule_action_response.CreateScheduleActionResponse":
         """<p>Creates a schedule action on a feed. A schedule action applies configuration changes to the feed at a time that you specify, in the same way as an UpdateFeed request. </p> <p>Elemental Inference validates the targets of the action when you create it.</p>
@@ -1206,8 +1206,8 @@ class AsyncFeedResource:
 
     async def delete_feed_policy(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> None:
         """<p>Deletes the resource-based policy attached to the specified feed. After you delete the policy, the operation revokes the cross-account access that the policy granted. </p>
@@ -1255,9 +1255,9 @@ class AsyncFeedResource:
 
     async def delete_schedule_action(
         self,
+        *,
         id: "capo_elementalinference.types.feed_id.FeedId",
         action_name: "capo_elementalinference.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_schedule_action_response.DeleteScheduleActionResponse":
         """<p>Deletes a schedule action from a feed. A deleted action never runs.</p> <p>You can delete only an action whose status is PENDING. Deleting an action doesn't reverse changes that the action already made to the feed. When you delete or archive a feed, Elemental Inference deletes all the schedule actions on that feed. </p>
@@ -1309,8 +1309,8 @@ class AsyncFeedResource:
 
     async def disassociate_feed(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         associated_resource_name: Optional[
             "capo_elementalinference.types.associated_resource_name.AssociatedResourceName"
@@ -1371,8 +1371,8 @@ class AsyncFeedResource:
 
     async def get_feed_policy(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_feed_policy_response.GetFeedPolicyResponse":
         """<p>Retrieves the resource-based policy attached to the specified feed.</p>
@@ -1421,8 +1421,8 @@ class AsyncFeedResource:
 
     async def list_schedule_actions(
         self,
-        id: "capo_elementalinference.types.feed_id.FeedId",
         *,
+        id: "capo_elementalinference.types.feed_id.FeedId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1479,9 +1479,9 @@ class AsyncFeedResource:
 
     async def put_feed_policy(
         self,
+        *,
         id: "capo_elementalinference.types.feed_id.FeedId",
         policy: "capo_elementalinference.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.put_feed_policy_response.PutFeedPolicyResponse":
         """<p>Attaches or replaces a resource-based policy on the specified feed. A resource-based policy grants cross-account access to the feed. </p>

@@ -40,12 +40,12 @@ class TemplateSyncConfigResource:
 
     def put(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         subdirectory: Optional["capo_proton.types.subdirectory.Subdirectory"] = None,
     ) -> "capo_proton.types.create_template_sync_config_output.CreateTemplateSyncConfigOutput":
@@ -106,9 +106,9 @@ class TemplateSyncConfigResource:
 
     def read(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> (
         "capo_proton.types.get_template_sync_config_output.GetTemplateSyncConfigOutput"
@@ -160,12 +160,12 @@ class TemplateSyncConfigResource:
 
     def update(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         subdirectory: Optional["capo_proton.types.subdirectory.Subdirectory"] = None,
     ) -> "capo_proton.types.update_template_sync_config_output.UpdateTemplateSyncConfigOutput":
@@ -226,9 +226,9 @@ class TemplateSyncConfigResource:
 
     def delete(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_template_sync_config_output.DeleteTemplateSyncConfigOutput":
         """<p>Delete a template sync configuration.</p>
@@ -284,12 +284,12 @@ class AsyncTemplateSyncConfigResource:
 
     async def put(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         subdirectory: Optional["capo_proton.types.subdirectory.Subdirectory"] = None,
     ) -> "capo_proton.types.create_template_sync_config_output.CreateTemplateSyncConfigOutput":
@@ -351,9 +351,9 @@ class AsyncTemplateSyncConfigResource:
 
     async def read(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> (
         "capo_proton.types.get_template_sync_config_output.GetTemplateSyncConfigOutput"
@@ -406,12 +406,12 @@ class AsyncTemplateSyncConfigResource:
 
     async def update(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
         repository_provider: "capo_proton.types.repository_provider.RepositoryProvider",
         repository_name: "capo_proton.types.repository_name.RepositoryName",
         branch: "capo_proton.types.git_branch_name.GitBranchName",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         subdirectory: Optional["capo_proton.types.subdirectory.Subdirectory"] = None,
     ) -> "capo_proton.types.update_template_sync_config_output.UpdateTemplateSyncConfigOutput":
@@ -473,9 +473,9 @@ class AsyncTemplateSyncConfigResource:
 
     async def delete(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_type: "capo_proton.types.template_type.TemplateType",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_template_sync_config_output.DeleteTemplateSyncConfigOutput":
         """<p>Delete a template sync configuration.</p>

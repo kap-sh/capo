@@ -425,9 +425,9 @@ class AsyncContinuumClient:
 
     async def batch_delete_pentests(
         self,
+        *,
         pentest_ids: "capo_continuum.types.pentest_id_list.PentestIdList",
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.batch_delete_pentests_output.BatchDeletePentestsOutput":
         """<p>Deletes multiple penetration tests in a single request.</p>
@@ -490,9 +490,9 @@ class AsyncContinuumClient:
 
     async def batch_get_pentest_findings(
         self,
+        *,
         environment_id: str,
         finding_ids: "capo_continuum.types.pentest_finding_id_list.PentestFindingIdList",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.batch_get_pentest_findings_output.BatchGetPentestFindingsOutput":
         """<p>Retrieves multiple security testing findings in a single request.</p>
@@ -555,9 +555,9 @@ class AsyncContinuumClient:
 
     async def batch_get_pentest_jobs(
         self,
+        *,
         pentest_job_ids: "capo_continuum.types.pentest_job_id_list.PentestJobIdList",
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.batch_get_pentest_jobs_output.BatchGetPentestJobsOutput":
         """<p>Retrieves multiple security testing jobs in a single request.</p>
@@ -618,9 +618,9 @@ class AsyncContinuumClient:
 
     async def batch_get_pentest_job_tasks(
         self,
+        *,
         environment_id: str,
         task_ids: "capo_continuum.types.pentest_task_id_list.PentestTaskIdList",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.batch_get_pentest_job_tasks_output.BatchGetPentestJobTasksOutput":
         """<p>Retrieves multiple security testing tasks for a pentest job in a single request.</p>
@@ -681,9 +681,9 @@ class AsyncContinuumClient:
 
     async def batch_get_pentests(
         self,
+        *,
         pentest_ids: "capo_continuum.types.pentest_id_list.PentestIdList",
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.batch_get_pentests_output.BatchGetPentestsOutput":
         """<p>Retrieves multiple penetration tests in a single request.</p>
@@ -744,9 +744,9 @@ class AsyncContinuumClient:
 
     async def batch_get_pentest_threat_model_runs(
         self,
+        *,
         pentest_threat_model_run_ids: "capo_continuum.types.pentest_threat_model_run_id_list.PentestThreatModelRunIdList",
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.batch_get_pentest_threat_model_runs_output.BatchGetPentestThreatModelRunsOutput":
         """<p>Retrieves details for one or more pentest threat model runs.</p>
@@ -809,9 +809,9 @@ class AsyncContinuumClient:
 
     async def batch_get_pentest_threats(
         self,
+        *,
         threat_ids: "capo_continuum.types.pentest_threat_id_list.PentestThreatIdList",
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.batch_get_pentest_threats_output.BatchGetPentestThreatsOutput":
         """<p>Retrieves details for one or more threats.</p>
@@ -874,8 +874,8 @@ class AsyncContinuumClient:
 
     async def batch_get_target_domains(
         self,
-        target_domain_ids: "capo_continuum.types.target_domain_id_list.TargetDomainIdList",
         *,
+        target_domain_ids: "capo_continuum.types.target_domain_id_list.TargetDomainIdList",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.batch_get_target_domains_output.BatchGetTargetDomainsOutput":
         """<p>Retrieves multiple target domains in a single request.</p>
@@ -924,8 +924,8 @@ class AsyncContinuumClient:
 
     async def create_package_decision(
         self,
-        purl: "capo_continuum.types.package_url.PackageUrl",
         *,
+        purl: "capo_continuum.types.package_url.PackageUrl",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         client_token: Optional["capo_continuum.types.client_token.ClientToken"] = None,
     ) -> "capo_continuum.types.create_package_decision_response.CreatePackageDecisionResponse":
@@ -978,9 +978,9 @@ class AsyncContinuumClient:
 
     async def create_pentest(
         self,
+        *,
         title: str,
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         assets: Optional["capo_continuum.types.pentest_assets.PentestAssets"] = None,
         exclude_risk_types: Optional[
@@ -1114,8 +1114,8 @@ class AsyncContinuumClient:
 
     async def create_supply_chain_policy(
         self,
-        policy: "capo_continuum.types.supply_chain_policy.SupplyChainPolicy",
         *,
+        policy: "capo_continuum.types.supply_chain_policy.SupplyChainPolicy",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
         client_token: Optional["capo_continuum.types.client_token.ClientToken"] = None,
@@ -1173,8 +1173,8 @@ class AsyncContinuumClient:
 
     async def create_supply_chain_policy_exception(
         self,
-        exception: "capo_continuum.types.supply_chain_policy_exception.SupplyChainPolicyException",
         *,
+        exception: "capo_continuum.types.supply_chain_policy_exception.SupplyChainPolicyException",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
         client_token: Optional["capo_continuum.types.client_token.ClientToken"] = None,
@@ -1233,9 +1233,9 @@ class AsyncContinuumClient:
 
     async def create_target_domain(
         self,
+        *,
         target_domain_name: str,
         verification_method: "capo_continuum.types.domain_verification_method.DomainVerificationMethod",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
     ) -> "capo_continuum.types.create_target_domain_output.CreateTargetDomainOutput":
@@ -1291,8 +1291,8 @@ class AsyncContinuumClient:
 
     async def delete_supply_chain_policy(
         self,
-        id: "capo_continuum.types.policy_id.PolicyId",
         *,
+        id: "capo_continuum.types.policy_id.PolicyId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
         """<p>Deletes a policy and every policy exception that references it.</p>
@@ -1339,8 +1339,8 @@ class AsyncContinuumClient:
 
     async def delete_supply_chain_policy_exception(
         self,
-        id: "capo_continuum.types.policy_exception_id.PolicyExceptionId",
         *,
+        id: "capo_continuum.types.policy_exception_id.PolicyExceptionId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
         """<p>Deletes a policy exception. Subsequent decisions no longer consider this exception.</p>
@@ -1387,8 +1387,8 @@ class AsyncContinuumClient:
 
     async def delete_target_domain(
         self,
-        target_domain_id: "capo_continuum.types.target_domain_id.TargetDomainId",
         *,
+        target_domain_id: "capo_continuum.types.target_domain_id.TargetDomainId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.delete_target_domain_output.DeleteTargetDomainOutput":
         """<p>Deletes a target domain record.</p>
@@ -1438,8 +1438,8 @@ class AsyncContinuumClient:
 
     async def get_package_decision(
         self,
-        decision_id: "capo_continuum.types.decision_id.DecisionId",
         *,
+        decision_id: "capo_continuum.types.decision_id.DecisionId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> (
         "capo_continuum.types.get_package_decision_response.GetPackageDecisionResponse"
@@ -1490,8 +1490,8 @@ class AsyncContinuumClient:
 
     async def get_resource_policy(
         self,
-        arn: "capo_continuum.types.resource_policy_target_arn.ResourcePolicyTargetArn",
         *,
+        arn: "capo_continuum.types.resource_policy_target_arn.ResourcePolicyTargetArn",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_resource_policy_output.GetResourcePolicyOutput":
         """<p>Retrieves the resource policy attached to a Continuum resource.</p>
@@ -1550,8 +1550,8 @@ class AsyncContinuumClient:
 
     async def get_supply_chain_managed_policy(
         self,
-        id: "capo_continuum.types.managed_policy_id.ManagedPolicyId",
         *,
+        id: "capo_continuum.types.managed_policy_id.ManagedPolicyId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_supply_chain_managed_policy_response.GetSupplyChainManagedPolicyResponse":
         """<p>Returns one read-only policy created and managed by an AWS service, such as the malicious-package baseline. You can read a service-managed policy and create policy exceptions for it, but you can't change or delete it.</p>
@@ -1600,8 +1600,8 @@ class AsyncContinuumClient:
 
     async def get_supply_chain_policy(
         self,
-        id: "capo_continuum.types.policy_id.PolicyId",
         *,
+        id: "capo_continuum.types.policy_id.PolicyId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_supply_chain_policy_response.GetSupplyChainPolicyResponse":
         """<p>Returns one policy owned by the calling account. The path identifier is the opaque ID returned by CreateSupplyChainPolicy.</p>
@@ -1650,8 +1650,8 @@ class AsyncContinuumClient:
 
     async def get_supply_chain_policy_exception(
         self,
-        id: "capo_continuum.types.policy_exception_id.PolicyExceptionId",
         *,
+        id: "capo_continuum.types.policy_exception_id.PolicyExceptionId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_supply_chain_policy_exception_response.GetSupplyChainPolicyExceptionResponse":
         """<p>Returns one policy exception owned by the calling account, with its status computed from expiresAt. The path identifier is the opaque ID returned by CreateSupplyChainPolicyException.</p>
@@ -1700,8 +1700,8 @@ class AsyncContinuumClient:
 
     async def get_vulnerability(
         self,
-        vulnerability_id: "capo_continuum.types.vulnerability_id.VulnerabilityId",
         *,
+        vulnerability_id: "capo_continuum.types.vulnerability_id.VulnerabilityId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_vulnerability_response.GetVulnerabilityResponse":
         """<p>Returns metadata for one vulnerability ID, such as an ID from MandatoryBaselineEvidence.vulnerabilityIds.</p>
@@ -1750,8 +1750,8 @@ class AsyncContinuumClient:
 
     async def list_decision_evidence(
         self,
-        decision_id: "capo_continuum.types.decision_id.DecisionId",
         *,
+        decision_id: "capo_continuum.types.decision_id.DecisionId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -1808,8 +1808,8 @@ class AsyncContinuumClient:
 
     async def iter_list_decision_evidence(
         self,
-        decision_id: "capo_continuum.types.decision_id.DecisionId",
         *,
+        decision_id: "capo_continuum.types.decision_id.DecisionId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -1817,8 +1817,8 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_decision_evidence(
-                decision_id=decision_id,
                 config_overrides=config_overrides,
+                decision_id=decision_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1919,10 +1919,10 @@ class AsyncContinuumClient:
 
     async def list_pentest_actor_messages(
         self,
+        *,
         environment_id: str,
         pentest_id: str,
         actor_identifier: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -1993,10 +1993,10 @@ class AsyncContinuumClient:
 
     async def iter_list_pentest_actor_messages(
         self,
+        *,
         environment_id: str,
         pentest_id: str,
         actor_identifier: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -2006,10 +2006,10 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_pentest_actor_messages(
+                config_overrides=config_overrides,
                 environment_id=environment_id,
                 pentest_id=pentest_id,
                 actor_identifier=actor_identifier,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2023,9 +2023,9 @@ class AsyncContinuumClient:
 
     async def list_pentest_discovered_endpoints(
         self,
+        *,
         pentest_job_id: str,
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         prefix: Optional[str] = None,
@@ -2100,9 +2100,9 @@ class AsyncContinuumClient:
 
     async def iter_list_pentest_discovered_endpoints(
         self,
+        *,
         pentest_job_id: str,
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         prefix: Optional[str] = None,
@@ -2111,10 +2111,10 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_pentest_discovered_endpoints(
-                pentest_job_id=pentest_job_id,
-                environment_id=environment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
+                pentest_job_id=pentest_job_id,
+                environment_id=environment_id,
                 prefix=prefix,
                 next_token=_token,
             )
@@ -2128,8 +2128,8 @@ class AsyncContinuumClient:
 
     async def list_pentest_findings(
         self,
-        environment_id: str,
         *,
+        environment_id: str,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         pentest_job_id: Optional[str] = None,
@@ -2216,8 +2216,8 @@ class AsyncContinuumClient:
 
     async def iter_list_pentest_findings(
         self,
-        environment_id: str,
         *,
+        environment_id: str,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         pentest_job_id: Optional[str] = None,
@@ -2237,10 +2237,10 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_pentest_findings(
-                environment_id=environment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 pentest_job_id=pentest_job_id,
+                environment_id=environment_id,
                 next_token=_token,
                 risk_level=risk_level,
                 status=status,
@@ -2258,8 +2258,8 @@ class AsyncContinuumClient:
 
     async def list_pentest_integrated_resources(
         self,
-        environment_id: str,
         *,
+        environment_id: str,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         integration_id: Optional[
             "capo_continuum.types.pentest_integration_id.PentestIntegrationId"
@@ -2328,8 +2328,8 @@ class AsyncContinuumClient:
 
     async def iter_list_pentest_integrated_resources(
         self,
-        environment_id: str,
         *,
+        environment_id: str,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         integration_id: Optional[
             "capo_continuum.types.pentest_integration_id.PentestIntegrationId"
@@ -2343,8 +2343,8 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_pentest_integrated_resources(
-                environment_id=environment_id,
                 config_overrides=config_overrides,
+                environment_id=environment_id,
                 integration_id=integration_id,
                 resource_type=resource_type,
                 next_token=_token,
@@ -2360,9 +2360,9 @@ class AsyncContinuumClient:
 
     async def list_pentest_jobs(
         self,
+        *,
         pentest_id: str,
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -2427,9 +2427,9 @@ class AsyncContinuumClient:
 
     async def iter_list_pentest_jobs(
         self,
+        *,
         pentest_id: str,
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -2440,10 +2440,10 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_pentest_jobs(
-                pentest_id=pentest_id,
-                environment_id=environment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
+                pentest_id=pentest_id,
+                environment_id=environment_id,
                 next_token=_token,
                 job_type=job_type,
             )
@@ -2457,9 +2457,9 @@ class AsyncContinuumClient:
 
     async def list_pentest_job_tasks(
         self,
+        *,
         environment_id: str,
         pentest_job_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         step_name: Optional[
@@ -2528,9 +2528,9 @@ class AsyncContinuumClient:
 
     async def iter_list_pentest_job_tasks(
         self,
+        *,
         environment_id: str,
         pentest_job_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         step_name: Optional[
@@ -2542,10 +2542,10 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_pentest_job_tasks(
-                environment_id=environment_id,
-                pentest_job_id=pentest_job_id,
                 config_overrides=config_overrides,
+                environment_id=environment_id,
                 max_results=max_results,
+                pentest_job_id=pentest_job_id,
                 step_name=step_name,
                 category_name=category_name,
                 next_token=_token,
@@ -2560,8 +2560,8 @@ class AsyncContinuumClient:
 
     async def list_pentests(
         self,
-        environment_id: str,
         *,
+        environment_id: str,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -2618,8 +2618,8 @@ class AsyncContinuumClient:
 
     async def iter_list_pentests(
         self,
-        environment_id: str,
         *,
+        environment_id: str,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -2627,10 +2627,10 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_pentests(
-                environment_id=environment_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                environment_id=environment_id,
             )
             _page = _resolve_path(_response, ("pentest_summaries",))
             for _item in _page or []:
@@ -2642,9 +2642,9 @@ class AsyncContinuumClient:
 
     async def list_pentest_threat_model_runs(
         self,
+        *,
         pentest_id: str,
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -2703,9 +2703,9 @@ class AsyncContinuumClient:
 
     async def iter_list_pentest_threat_model_runs(
         self,
+        *,
         pentest_id: str,
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -2713,9 +2713,9 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_pentest_threat_model_runs(
+                config_overrides=config_overrides,
                 pentest_id=pentest_id,
                 environment_id=environment_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2729,9 +2729,9 @@ class AsyncContinuumClient:
 
     async def list_pentest_threats(
         self,
+        *,
         pentest_threat_model_run_id: str,
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
@@ -2800,9 +2800,9 @@ class AsyncContinuumClient:
 
     async def iter_list_pentest_threats(
         self,
+        *,
         pentest_threat_model_run_id: str,
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
@@ -2810,9 +2810,9 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_pentest_threats(
+                config_overrides=config_overrides,
                 pentest_threat_model_run_id=pentest_threat_model_run_id,
                 environment_id=environment_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2986,8 +2986,8 @@ class AsyncContinuumClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_continuum.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_continuum.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Returns the tags on a Continuum resource.</p>
@@ -3113,8 +3113,8 @@ class AsyncContinuumClient:
 
     async def put_resource_policy(
         self,
-        arn: "capo_continuum.types.resource_policy_target_arn.ResourcePolicyTargetArn",
         *,
+        arn: "capo_continuum.types.resource_policy_target_arn.ResourcePolicyTargetArn",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         policy: Optional[
             "capo_continuum.types.resource_policy_input_document.ResourcePolicyInputDocument"
@@ -3199,8 +3199,8 @@ class AsyncContinuumClient:
 
     async def start_integration_authorization(
         self,
-        provider_type: "capo_continuum.types.integration_authorization_provider_type.IntegrationAuthorizationProviderType",
         *,
+        provider_type: "capo_continuum.types.integration_authorization_provider_type.IntegrationAuthorizationProviderType",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         name: Optional["capo_continuum.types.integration_name.IntegrationName"] = None,
     ) -> "capo_continuum.types.start_integration_authorization_output.StartIntegrationAuthorizationOutput":
@@ -3266,10 +3266,10 @@ class AsyncContinuumClient:
 
     async def start_pentest_code_remediation(
         self,
+        *,
         environment_id: str,
         pentest_job_id: str,
         finding_ids: "capo_continuum.types.pentest_finding_id_list.PentestFindingIdList",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.start_pentest_code_remediation_output.StartPentestCodeRemediationOutput":
         """<p>Start code remediation for the findings.</p>
@@ -3324,9 +3324,9 @@ class AsyncContinuumClient:
 
     async def start_pentest_job(
         self,
+        *,
         environment_id: str,
         pentest_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         job_type: Optional[
             "capo_continuum.types.pentest_job_type.PentestJobType"
@@ -3391,9 +3391,9 @@ class AsyncContinuumClient:
 
     async def start_pentest_threat_model_run(
         self,
+        *,
         environment_id: str,
         pentest_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.start_pentest_threat_model_run_output.StartPentestThreatModelRunOutput":
         """<p>Starts a threat model run for a pentest.</p>
@@ -3446,9 +3446,9 @@ class AsyncContinuumClient:
 
     async def stop_pentest_job(
         self,
+        *,
         environment_id: str,
         pentest_job_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.stop_pentest_job_output.StopPentestJobOutput":
         """<p>Stops the execution of a running penetration test.</p>
@@ -3500,9 +3500,9 @@ class AsyncContinuumClient:
 
     async def stop_pentest_threat_model_run(
         self,
+        *,
         environment_id: str,
         pentest_threat_model_run_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.stop_pentest_threat_model_run_output.StopPentestThreatModelRunOutput":
         """<p>Stops a running pentest threat model run.</p>
@@ -3554,9 +3554,9 @@ class AsyncContinuumClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_continuum.types.taggable_resource_arn.TaggableResourceArn",
         tags: "capo_continuum.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.tag_resource_output.TagResourceOutput":
         """<p>Adds tags to a Continuum resource, or changes the values of tags that it already has. Tags that the request doesn't name stay as they are.</p>
@@ -3607,9 +3607,9 @@ class AsyncContinuumClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_continuum.types.taggable_resource_arn.TaggableResourceArn",
         tag_keys: "capo_continuum.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes tags from a Continuum resource. A key that the resource doesn't have is ignored.</p>
@@ -3660,9 +3660,9 @@ class AsyncContinuumClient:
 
     async def update_pentest(
         self,
+        *,
         pentest_id: str,
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         title: Optional[str] = None,
         assets: Optional["capo_continuum.types.pentest_assets.PentestAssets"] = None,
@@ -3799,9 +3799,9 @@ class AsyncContinuumClient:
 
     async def update_pentest_finding(
         self,
+        *,
         finding_id: str,
         environment_id: str,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         risk_level: Optional[
             "capo_continuum.types.pentest_risk_level.PentestRiskLevel"
@@ -3913,10 +3913,10 @@ class AsyncContinuumClient:
 
     async def update_pentest_integrated_resources(
         self,
+        *,
         environment_id: str,
         integration_id: "capo_continuum.types.pentest_integration_id.PentestIntegrationId",
         items: "capo_continuum.types.pentest_integrated_resource_input_item_list.PentestIntegratedResourceInputItemList",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.update_pentest_integrated_resources_output.UpdatePentestIntegratedResourcesOutput":
         """<p>Updates the integrated resources for an Environment.</p>
@@ -3970,9 +3970,9 @@ class AsyncContinuumClient:
 
     async def update_supply_chain_policy(
         self,
+        *,
         id: "capo_continuum.types.policy_id.PolicyId",
         policy: "capo_continuum.types.supply_chain_policy.SupplyChainPolicy",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.update_supply_chain_policy_response.UpdateSupplyChainPolicyResponse":
         """<p>Updates an existing policy. You can change the description, add rules, and change rules that have no active policy exception. The name can't be changed, existing rules can't be removed, and rules with an active policy exception can't be changed until the exception expires or is deleted. The policy's ID, ARN, and tags don't change.</p>
@@ -4024,9 +4024,9 @@ class AsyncContinuumClient:
 
     async def update_supply_chain_policy_exception(
         self,
+        *,
         id: "capo_continuum.types.policy_exception_id.PolicyExceptionId",
         exception: "capo_continuum.types.supply_chain_policy_exception.SupplyChainPolicyException",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.update_supply_chain_policy_exception_response.UpdateSupplyChainPolicyExceptionResponse":
         """<p>Replaces the mutable fields of an active policy exception: the rules it suppresses, the package it applies to, the justification, and the expiry time. The name and the referenced policy can't be changed, and an expired exception can't be updated. The exception's ID, ARN, and tags don't change.</p>
@@ -4078,9 +4078,9 @@ class AsyncContinuumClient:
 
     async def update_target_domain(
         self,
+        *,
         target_domain_id: "capo_continuum.types.target_domain_id.TargetDomainId",
         verification_method: "capo_continuum.types.domain_verification_method.DomainVerificationMethod",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.update_target_domain_output.UpdateTargetDomainOutput":
         """<p>Updates a target domain record.</p>
@@ -4132,8 +4132,8 @@ class AsyncContinuumClient:
 
     async def verify_target_domain(
         self,
-        target_domain_id: "capo_continuum.types.target_domain_id.TargetDomainId",
         *,
+        target_domain_id: "capo_continuum.types.target_domain_id.TargetDomainId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.verify_target_domain_output.VerifyTargetDomainOutput":
         """<p>Verify ownership for a registered target domain.</p>
@@ -4259,8 +4259,8 @@ class AsyncContinuumClient:
 
     async def get_collector(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_collector_output.GetCollectorOutput":
         """<p>Retrieves the current state of the Collector for the caller's account.</p>
@@ -4309,8 +4309,8 @@ class AsyncContinuumClient:
 
     async def update_collector(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         name: Optional["capo_continuum.types.collector_name.CollectorName"] = None,
         kubernetes_cluster_role: Optional[
@@ -4378,8 +4378,8 @@ class AsyncContinuumClient:
 
     async def delete_collector(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
         """<p>Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION, then the service removes its schedule, AWS Config service-linked recorder, versioned S3 bucket, KMS key, and persisted record.</p>
@@ -4468,9 +4468,9 @@ class AsyncContinuumClient:
 
     async def get_collector_data_access_authorization(
         self,
+        *,
         account_id: "capo_continuum.types.aws_account_id.AwsAccountId",
         collector_id: "capo_continuum.types.collector_id.CollectorId",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         environment_arn: Optional[
             "capo_continuum.types.environment_arn.EnvironmentArn"
@@ -4526,8 +4526,8 @@ class AsyncContinuumClient:
 
     async def list_associated_environments(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -4584,8 +4584,8 @@ class AsyncContinuumClient:
 
     async def iter_list_associated_environments(
         self,
-        collector_id: "capo_continuum.types.collector_id.CollectorId",
         *,
+        collector_id: "capo_continuum.types.collector_id.CollectorId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -4593,8 +4593,8 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_associated_environments(
-                collector_id=collector_id,
                 config_overrides=config_overrides,
+                collector_id=collector_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4608,8 +4608,8 @@ class AsyncContinuumClient:
 
     async def create_environment(
         self,
-        name: "capo_continuum.types.environment_name.EnvironmentName",
         *,
+        name: "capo_continuum.types.environment_name.EnvironmentName",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         configuration: Optional[
             "capo_continuum.types.create_environment_configuration.CreateEnvironmentConfiguration"
@@ -4670,8 +4670,8 @@ class AsyncContinuumClient:
 
     async def get_environment(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_environment_output.GetEnvironmentOutput":
         """<p>Retrieves the current state and configuration of an environment.</p>
@@ -4720,8 +4720,8 @@ class AsyncContinuumClient:
 
     async def update_environment(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         name: Optional["capo_continuum.types.environment_name.EnvironmentName"] = None,
         configuration: Optional[
@@ -4781,8 +4781,8 @@ class AsyncContinuumClient:
 
     async def delete_environment(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
         """<p>Deletes an environment and its associated resources.</p>
@@ -4905,10 +4905,10 @@ class AsyncContinuumClient:
 
     async def associate_collector(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         collector_arn: "capo_continuum.types.association_collector_arn.AssociationCollectorArn",
         collector_data_access_role_arn: "capo_continuum.types.environment_source_role_arn.EnvironmentSourceRoleArn",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         client_token: Optional[
             "capo_continuum.types.association_client_token.AssociationClientToken"
@@ -4969,9 +4969,9 @@ class AsyncContinuumClient:
 
     async def disassociate_collector(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         collector_arn: "capo_continuum.types.association_collector_arn.AssociationCollectorArn",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
         """<p>Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.</p>
@@ -5020,8 +5020,8 @@ class AsyncContinuumClient:
 
     async def list_associated_collectors(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -5078,8 +5078,8 @@ class AsyncContinuumClient:
 
     async def iter_list_associated_collectors(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -5087,8 +5087,8 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_associated_collectors(
-                environment_id=environment_id,
                 config_overrides=config_overrides,
+                environment_id=environment_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5102,9 +5102,9 @@ class AsyncContinuumClient:
 
     async def create_code_finding(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         ocsf_document: object,
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         client_token: Optional[
             "capo_continuum.types.finding_client_token.FindingClientToken"
@@ -5163,9 +5163,9 @@ class AsyncContinuumClient:
 
     async def get_code_finding(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         finding_id: "capo_continuum.types.finding_id.FindingId",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_code_finding_output.GetCodeFindingOutput":
         """<p>Retrieves the current state and details of a finding.</p>
@@ -5216,8 +5216,8 @@ class AsyncContinuumClient:
 
     async def list_code_findings(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -5274,8 +5274,8 @@ class AsyncContinuumClient:
 
     async def iter_list_code_findings(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -5283,8 +5283,8 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_code_findings(
-                environment_id=environment_id,
                 config_overrides=config_overrides,
+                environment_id=environment_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5298,9 +5298,9 @@ class AsyncContinuumClient:
 
     async def get_code_issue(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         issue_id: "capo_continuum.types.issue_id.IssueId",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_code_issue_output.GetCodeIssueOutput":
         """<p>Retrieves the current state and details of an issue.</p>
@@ -5351,8 +5351,8 @@ class AsyncContinuumClient:
 
     async def list_code_issues(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -5409,8 +5409,8 @@ class AsyncContinuumClient:
 
     async def iter_list_code_issues(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -5418,8 +5418,8 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_code_issues(
-                environment_id=environment_id,
                 config_overrides=config_overrides,
+                environment_id=environment_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5433,10 +5433,10 @@ class AsyncContinuumClient:
 
     async def get_code_issue_artifact(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         issue_id: "capo_continuum.types.issue_id.IssueId",
         artifact_id: "capo_continuum.types.issue_artifact_id.IssueArtifactId",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> (
         "capo_continuum.types.get_code_issue_artifact_output.GetCodeIssueArtifactOutput"
@@ -5491,9 +5491,9 @@ class AsyncContinuumClient:
 
     async def list_code_issue_artifacts(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         issue_id: "capo_continuum.types.issue_id.IssueId",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         artifact_type: Optional[
             "capo_continuum.types.issue_artifact_type.IssueArtifactType"
@@ -5558,9 +5558,9 @@ class AsyncContinuumClient:
 
     async def iter_list_code_issue_artifacts(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         issue_id: "capo_continuum.types.issue_id.IssueId",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         artifact_type: Optional[
             "capo_continuum.types.issue_artifact_type.IssueArtifactType"
@@ -5571,9 +5571,9 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_code_issue_artifacts(
+                config_overrides=config_overrides,
                 environment_id=environment_id,
                 issue_id=issue_id,
-                config_overrides=config_overrides,
                 artifact_type=artifact_type,
                 max_results=max_results,
                 next_token=_token,
@@ -5588,8 +5588,8 @@ class AsyncContinuumClient:
 
     async def create_code_scan(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         client_token: Optional[
             "capo_continuum.types.scan_client_token.ScanClientToken"
@@ -5647,9 +5647,9 @@ class AsyncContinuumClient:
 
     async def get_code_scan(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         scan_run_id: "capo_continuum.types.scan_run_id.ScanRunId",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_code_scan_output.GetCodeScanOutput":
         """<p>Retrieves one customer-visible environment scan.</p>
@@ -5700,9 +5700,9 @@ class AsyncContinuumClient:
 
     async def wait_until_code_scan_succeeded(
         self,
+        *,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         scan_run_id: "capo_continuum.types.scan_run_id.ScanRunId",
-        *,
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 28800,
@@ -5711,11 +5711,11 @@ class AsyncContinuumClient:
         """Waits until the scan reaches SUCCEEDED, at which point the scan has finished and its findings are available from ListCodeFindings (filter on scanRunId). Triage of those findings and creation of issues continue asynchronously after the scan succeeds. Fails if the scan reaches FAILED. Scans run a build followed by analysis and can take from minutes to several hours. SDKs that use exponential backoff wait at least 60 seconds between polls and back off to at most 8 hours between polls, until the caller's maximum wait time elapses. SDKs and the AWS CLI that use a fixed delay poll every 60 seconds for up to 480 attempts (8 hours).
 
         Args:
-            environment_id (str): <p>The identifier of the environment.</p>
-            scan_run_id (str): <p>The identifier of the scan Run.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            environment_id (str): <p>The identifier of the environment.</p>
+            scan_run_id (str): <p>The identifier of the scan Run.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5724,9 +5724,9 @@ class AsyncContinuumClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_code_scan(  # noqa: F841
+                    config_overrides=config_overrides,
                     environment_id=environment_id,
                     scan_run_id=scan_run_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5756,8 +5756,8 @@ class AsyncContinuumClient:
 
     async def list_code_scans(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -5814,8 +5814,8 @@ class AsyncContinuumClient:
 
     async def iter_list_code_scans(
         self,
-        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
@@ -5823,8 +5823,8 @@ class AsyncContinuumClient:
         _token = next_token
         while True:
             _response = await self.list_code_scans(
-                environment_id=environment_id,
                 config_overrides=config_overrides,
+                environment_id=environment_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5838,9 +5838,9 @@ class AsyncContinuumClient:
 
     async def create_integration(
         self,
+        *,
         name: "capo_continuum.types.integration_name.IntegrationName",
         provider_configuration: "capo_continuum.types.provider_configuration.ProviderConfiguration",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
         client_token: Optional[
             "capo_continuum.types.integration_client_token.IntegrationClientToken"
@@ -5917,8 +5917,8 @@ class AsyncContinuumClient:
 
     async def get_integration(
         self,
-        integration_id: "capo_continuum.types.integration_id.IntegrationId",
         *,
+        integration_id: "capo_continuum.types.integration_id.IntegrationId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_integration_output.GetIntegrationOutput":
         """<p>Retrieves information about an integration.</p>
@@ -5967,9 +5967,9 @@ class AsyncContinuumClient:
 
     async def update_integration(
         self,
+        *,
         integration_id: "capo_continuum.types.integration_id.IntegrationId",
         provider_configuration: "capo_continuum.types.update_provider_configuration.UpdateProviderConfiguration",
-        *,
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> "capo_continuum.types.update_integration_output.UpdateIntegrationOutput":
         """<p>Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.</p> <p>The caller must have iam:PassRole permission for the supplied role, including when only the external ID changes. Continuum verifies that the role can be assumed with the requested external ID and can access the existing bucket before saving both credentials atomically. Omitting externalId preserves its current value. Repeating both current credentials leaves updatedAt unchanged, but still requires authorization and access validation.</p>
@@ -6031,8 +6031,8 @@ class AsyncContinuumClient:
 
     async def delete_integration(
         self,
-        integration_id: "capo_continuum.types.integration_id.IntegrationId",
         *,
+        integration_id: "capo_continuum.types.integration_id.IntegrationId",
         config_overrides: Optional[AsyncContinuumClientConfig] = None,
     ) -> None:
         """<p>Deletes an integration and releases its name and account quota. Its retained CreateIntegration token receipt can still replay the original result without recreating the integration. Shared provider registrations are retained: deleting one integration does not remove provider access used by another integration. A fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code and a new clientToken.</p>

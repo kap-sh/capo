@@ -463,9 +463,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def add_tags_to_resource(
         self,
+        *,
         resource_arn: "capo_database_migration_service.types.string.String",
         tags: "capo_database_migration_service.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.add_tags_to_resource_response.AddTagsToResourceResponse":
         """<p>Adds metadata tags to an DMS resource, including replication instance, endpoint, subnet group, and migration task. These tags can also be used with cost allocation reporting to track cost associated with DMS resources, or used in a Condition statement in an IAM policy for DMS. For more information, see <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_Tag.html"> <code>Tag</code> </a> data type description.</p>
@@ -519,10 +519,10 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def apply_pending_maintenance_action(
         self,
+        *,
         replication_instance_arn: "capo_database_migration_service.types.string.String",
         apply_action: "capo_database_migration_service.types.string.String",
         opt_in_type: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.apply_pending_maintenance_action_response.ApplyPendingMaintenanceActionResponse":
         """<p>Applies a pending maintenance action to a resource (for example, to a replication instance).</p>
@@ -621,9 +621,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def cancel_metadata_model_conversion(
         self,
+        *,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         request_identifier: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.cancel_metadata_model_conversion_response.CancelMetadataModelConversionResponse":
         """<p>Cancels a single metadata model conversion operation that was started with <code>StartMetadataModelConversion</code>.</p> <p> <b>Required permissions:</b> <code>dms:CancelMetadataModelConversion</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p>
@@ -678,9 +678,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def cancel_metadata_model_creation(
         self,
+        *,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         request_identifier: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.cancel_metadata_model_creation_response.CancelMetadataModelCreationResponse":
         """<p>Cancels a single metadata model creation operation that was started with <code>StartMetadataModelCreation</code>.</p> <p> <b>Required permissions:</b> <code>dms:CancelMetadataModelCreation</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p>
@@ -735,8 +735,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def cancel_replication_task_assessment_run(
         self,
-        replication_task_assessment_run_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_task_assessment_run_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.cancel_replication_task_assessment_run_response.CancelReplicationTaskAssessmentRunResponse":
         """<p>Cancels a single premigration assessment run.</p> <p>This operation prevents any individual assessments from running if they haven't started running. It also attempts to cancel any individual assessments that are currently running.</p>
@@ -783,10 +783,10 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def create_data_migration(
         self,
+        *,
         migration_project_identifier: "capo_database_migration_service.types.string.String",
         data_migration_type: "capo_database_migration_service.types.migration_type_value.MigrationTypeValue",
         service_access_role_arn: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         data_migration_name: Optional[
             "capo_database_migration_service.types.string.String"
@@ -902,9 +902,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def create_data_provider(
         self,
+        *,
         engine: "capo_database_migration_service.types.string.String",
         settings: "capo_database_migration_service.types.data_provider_settings.DataProviderSettings",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         data_provider_name: Optional[
             "capo_database_migration_service.types.string.String"
@@ -982,10 +982,10 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def create_endpoint(
         self,
+        *,
         endpoint_identifier: "capo_database_migration_service.types.string.String",
         endpoint_type: "capo_database_migration_service.types.replication_endpoint_type_value.ReplicationEndpointTypeValue",
         engine_name: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         username: Optional[
             "capo_database_migration_service.types.string.String"
@@ -1257,9 +1257,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def create_event_subscription(
         self,
+        *,
         subscription_name: "capo_database_migration_service.types.string.String",
         sns_topic_arn: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         source_type: Optional[
             "capo_database_migration_service.types.string.String"
@@ -1343,10 +1343,10 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def create_fleet_advisor_collector(
         self,
+        *,
         collector_name: "capo_database_migration_service.types.string.String",
         service_access_role_arn: "capo_database_migration_service.types.string.String",
         s3_bucket_name: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         description: Optional[
             "capo_database_migration_service.types.string.String"
@@ -1513,10 +1513,10 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def create_migration_project(
         self,
+        *,
         source_data_provider_descriptors: "capo_database_migration_service.types.data_provider_descriptor_definition_list.DataProviderDescriptorDefinitionList",
         target_data_provider_descriptors: "capo_database_migration_service.types.data_provider_descriptor_definition_list.DataProviderDescriptorDefinitionList",
         instance_profile_identifier: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         migration_project_name: Optional[
             "capo_database_migration_service.types.string.String"
@@ -1607,13 +1607,13 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def create_replication_config(
         self,
+        *,
         replication_config_identifier: "capo_database_migration_service.types.string.String",
         source_endpoint_arn: "capo_database_migration_service.types.string.String",
         target_endpoint_arn: "capo_database_migration_service.types.string.String",
         compute_config: "capo_database_migration_service.types.compute_config.ComputeConfig",
         replication_type: "capo_database_migration_service.types.migration_type_value.MigrationTypeValue",
         table_mappings: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         replication_settings: Optional[
             "capo_database_migration_service.types.string.String"
@@ -1697,9 +1697,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def create_replication_instance(
         self,
+        *,
         replication_instance_identifier: "capo_database_migration_service.types.string.String",
         replication_instance_class: "capo_database_migration_service.types.replication_instance_class.ReplicationInstanceClass",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         allocated_storage: Optional[
             "capo_database_migration_service.types.integer_optional.IntegerOptional"
@@ -1853,10 +1853,10 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def create_replication_subnet_group(
         self,
+        *,
         replication_subnet_group_identifier: "capo_database_migration_service.types.string.String",
         replication_subnet_group_description: "capo_database_migration_service.types.string.String",
         subnet_ids: "capo_database_migration_service.types.subnet_identifier_list.SubnetIdentifierList",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         tags: Optional["capo_database_migration_service.types.tag_list.TagList"] = None,
     ) -> "capo_database_migration_service.types.create_replication_subnet_group_response.CreateReplicationSubnetGroupResponse":
@@ -1920,13 +1920,13 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def create_replication_task(
         self,
+        *,
         replication_task_identifier: "capo_database_migration_service.types.string.String",
         source_endpoint_arn: "capo_database_migration_service.types.string.String",
         target_endpoint_arn: "capo_database_migration_service.types.string.String",
         replication_instance_arn: "capo_database_migration_service.types.string.String",
         migration_type: "capo_database_migration_service.types.migration_type_value.MigrationTypeValue",
         table_mappings: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         replication_task_settings: Optional[
             "capo_database_migration_service.types.string.String"
@@ -2032,8 +2032,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_certificate(
         self,
-        certificate_arn: "capo_database_migration_service.types.string.String",
         *,
+        certificate_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_certificate_response.DeleteCertificateResponse":
         """<p>Deletes the specified certificate. </p>
@@ -2085,9 +2085,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_connection(
         self,
+        *,
         endpoint_arn: "capo_database_migration_service.types.string.String",
         replication_instance_arn: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_connection_response.DeleteConnectionResponse":
         """<p>Deletes the connection between a replication instance and an endpoint.</p>
@@ -2142,8 +2142,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_data_migration(
         self,
-        data_migration_identifier: "capo_database_migration_service.types.string.String",
         *,
+        data_migration_identifier: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_data_migration_response.DeleteDataMigrationResponse":
         """<p>Deletes the specified data migration.</p>
@@ -2200,8 +2200,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_data_provider(
         self,
-        data_provider_identifier: "capo_database_migration_service.types.string.String",
         *,
+        data_provider_identifier: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_data_provider_response.DeleteDataProviderResponse":
         """<p>Deletes the specified data provider.</p> <p> <b>Required permissions:</b> <code>dms:DeleteDataProvider</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p> <note> <p>All migration projects associated with the data provider must be deleted or modified before you can delete the data provider.</p> </note>
@@ -2255,8 +2255,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_endpoint(
         self,
-        endpoint_arn: "capo_database_migration_service.types.string.String",
         *,
+        endpoint_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_endpoint_response.DeleteEndpointResponse":
         """<p>Deletes the specified endpoint.</p> <note> <p>All tasks associated with the endpoint must be deleted before you can delete the endpoint.</p> </note> <p></p>
@@ -2319,8 +2319,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_event_subscription(
         self,
-        subscription_name: "capo_database_migration_service.types.string.String",
         *,
+        subscription_name: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_event_subscription_response.DeleteEventSubscriptionResponse":
         """<p> Deletes an DMS event subscription. </p>
@@ -2367,8 +2367,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_fleet_advisor_collector(
         self,
-        collector_referenced_id: "capo_database_migration_service.types.string.String",
         *,
+        collector_referenced_id: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> None:
         """<important> <p> End of support notice: On May 20, 2026, Amazon Web Services will end support for Amazon Web Services DMS Fleet Advisor;. After May 20, 2026, you will no longer be able to access the Amazon Web Services DMS Fleet Advisor; console or Amazon Web Services DMS Fleet Advisor; resources. For more information, see <a href="https://docs.aws.amazon.com/dms/latest/userguide/dms_fleet.advisor-end-of-support.html">Amazon Web Services DMS Fleet Advisor end of support</a>. </p> </important> <p>Deletes the specified Fleet Advisor collector.</p>
@@ -2413,8 +2413,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_fleet_advisor_databases(
         self,
-        database_ids: "capo_database_migration_service.types.string_list.StringList",
         *,
+        database_ids: "capo_database_migration_service.types.string_list.StringList",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_fleet_advisor_databases_response.DeleteFleetAdvisorDatabasesResponse":
         """<important> <p> End of support notice: On May 20, 2026, Amazon Web Services will end support for Amazon Web Services DMS Fleet Advisor;. After May 20, 2026, you will no longer be able to access the Amazon Web Services DMS Fleet Advisor; console or Amazon Web Services DMS Fleet Advisor; resources. For more information, see <a href="https://docs.aws.amazon.com/dms/latest/userguide/dms_fleet.advisor-end-of-support.html">Amazon Web Services DMS Fleet Advisor end of support</a>. </p> </important> <p>Deletes the specified Fleet Advisor collector databases.</p>
@@ -2461,8 +2461,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_instance_profile(
         self,
-        instance_profile_identifier: "capo_database_migration_service.types.string.String",
         *,
+        instance_profile_identifier: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_instance_profile_response.DeleteInstanceProfileResponse":
         """<p>Deletes the specified instance profile.</p> <p> <b>Required permissions:</b> <code>dms:DeleteInstanceProfile</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p> <note> <p>All migration projects associated with the instance profile must be deleted or modified before you can delete the instance profile.</p> </note>
@@ -2516,8 +2516,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_migration_project(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.string.String",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_migration_project_response.DeleteMigrationProjectResponse":
         """<p>Deletes the specified migration project.</p> <p> <b>Required permissions:</b> <code>dms:DeleteMigrationProject</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p> <note> <p>The migration project must be closed before you can delete it.</p> </note>
@@ -2571,8 +2571,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_replication_config(
         self,
-        replication_config_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_config_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_replication_config_response.DeleteReplicationConfigResponse":
         """<p>Deletes an DMS Serverless replication configuration. This effectively deprovisions any and all replications that use this configuration. You can't delete the configuration for an DMS Serverless replication that is ongoing. You can delete the configuration when the replication is in a non-RUNNING and non-STARTING state.</p>
@@ -2619,8 +2619,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_replication_instance(
         self,
-        replication_instance_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_instance_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_replication_instance_response.DeleteReplicationInstanceResponse":
         """<p>Deletes the specified replication instance.</p> <note> <p>You must delete any migration tasks that are associated with the replication instance before you can delete it.</p> </note> <p></p>
@@ -2674,8 +2674,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_replication_subnet_group(
         self,
-        replication_subnet_group_identifier: "capo_database_migration_service.types.string.String",
         *,
+        replication_subnet_group_identifier: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_replication_subnet_group_response.DeleteReplicationSubnetGroupResponse":
         """<p>Deletes a subnet group.</p>
@@ -2728,8 +2728,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_replication_task(
         self,
-        replication_task_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_task_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_replication_task_response.DeleteReplicationTaskResponse":
         """<p>Deletes the specified replication task.</p>
@@ -2781,8 +2781,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def delete_replication_task_assessment_run(
         self,
-        replication_task_assessment_run_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_task_assessment_run_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.delete_replication_task_assessment_run_response.DeleteReplicationTaskAssessmentRunResponse":
         """<p>Deletes the record of a single premigration assessment run.</p> <p>This operation removes all metadata that DMS maintains about this assessment run. However, the operation leaves untouched all information about this assessment run that is stored in your Amazon S3 bucket.</p>
@@ -3258,8 +3258,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_conversion_configuration(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.describe_conversion_configuration_response.DescribeConversionConfigurationResponse":
         """<p>Returns configuration parameters for a schema conversion project.</p> <p> <b>Required permissions:</b> <code>dms:DescribeConversionConfiguration</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p>
@@ -3692,8 +3692,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_endpoint_settings(
         self,
-        engine_name: "capo_database_migration_service.types.string.String",
         *,
+        engine_name: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         max_records: Optional[
             "capo_database_migration_service.types.integer_optional.IntegerOptional"
@@ -3747,8 +3747,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_endpoint_settings(
         self,
-        engine_name: "capo_database_migration_service.types.string.String",
         *,
+        engine_name: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         max_records: Optional[
             "capo_database_migration_service.types.integer_optional.IntegerOptional"
@@ -3758,8 +3758,8 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_endpoint_settings(
-                engine_name=engine_name,
                 config_overrides=config_overrides,
+                engine_name=engine_name,
                 max_records=max_records,
                 marker=_token,
             )
@@ -4223,8 +4223,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_extension_pack_associations(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -4290,8 +4290,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_extension_pack_associations(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -4304,8 +4304,8 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_extension_pack_associations(
-                migration_project_identifier=migration_project_identifier,
                 config_overrides=config_overrides,
+                migration_project_identifier=migration_project_identifier,
                 filters=filters,
                 marker=_token,
                 max_records=max_records,
@@ -4318,8 +4318,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def wait_until_extension_pack_associated(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -4335,10 +4335,10 @@ class AsyncDatabaseMigrationServiceClient:
         """Wait until DMS extension pack is associated.
 
         Args:
-            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             filters (list[capo_database_migration_service.types.filter.Filter], optional): <p>The filters to apply to the extension pack installation requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>.</p> </li> </ul>
             marker (str, optional): <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
             max_records (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
@@ -4350,8 +4350,8 @@ class AsyncDatabaseMigrationServiceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_extension_pack_associations(  # noqa: F841
-                    migration_project_identifier=migration_project_identifier,
                     config_overrides=config_overrides,
+                    migration_project_identifier=migration_project_identifier,
                     filters=filters,
                     marker=marker,
                     max_records=max_records,
@@ -4911,10 +4911,10 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_metadata_model(
         self,
+        *,
         selection_rules: "capo_database_migration_service.types.string.String",
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         origin: "capo_database_migration_service.types.origin_type_value.OriginTypeValue",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.describe_metadata_model_response.DescribeMetadataModelResponse":
         """<p>Gets detailed information about the specified metadata model, including its definition and corresponding converted objects in the target database if applicable.</p> <p> <b>Required permissions:</b> <code>dms:DescribeMetadataModel</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p>
@@ -4970,8 +4970,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_metadata_model_assessments(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -5038,8 +5038,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_metadata_model_assessments(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -5052,8 +5052,8 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_metadata_model_assessments(
-                migration_project_identifier=migration_project_identifier,
                 config_overrides=config_overrides,
+                migration_project_identifier=migration_project_identifier,
                 filters=filters,
                 marker=_token,
                 max_records=max_records,
@@ -5066,8 +5066,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def wait_until_metadata_model_assessed(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -5083,10 +5083,10 @@ class AsyncDatabaseMigrationServiceClient:
         """Wait until DMS metadata model is assessed.
 
         Args:
-            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             filters (list[capo_database_migration_service.types.filter.Filter], optional): <p>The filters to apply to the metadata model assessment requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>.</p> </li> </ul>
             marker (str, optional): <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
             max_records (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
@@ -5098,8 +5098,8 @@ class AsyncDatabaseMigrationServiceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_metadata_model_assessments(  # noqa: F841
-                    migration_project_identifier=migration_project_identifier,
                     config_overrides=config_overrides,
+                    migration_project_identifier=migration_project_identifier,
                     filters=filters,
                     marker=marker,
                     max_records=max_records,
@@ -5136,10 +5136,10 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_metadata_model_children(
         self,
+        *,
         selection_rules: "capo_database_migration_service.types.string.String",
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         origin: "capo_database_migration_service.types.origin_type_value.OriginTypeValue",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         marker: Optional["capo_database_migration_service.types.string.String"] = None,
         max_records: Optional[
@@ -5205,10 +5205,10 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_metadata_model_children(
         self,
+        *,
         selection_rules: "capo_database_migration_service.types.string.String",
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         origin: "capo_database_migration_service.types.origin_type_value.OriginTypeValue",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         marker: Optional["capo_database_migration_service.types.string.String"] = None,
         max_records: Optional[
@@ -5218,10 +5218,10 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_metadata_model_children(
+                config_overrides=config_overrides,
                 selection_rules=selection_rules,
                 migration_project_identifier=migration_project_identifier,
                 origin=origin,
-                config_overrides=config_overrides,
                 marker=_token,
                 max_records=max_records,
             )
@@ -5235,8 +5235,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_metadata_model_conversions(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -5303,8 +5303,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_metadata_model_conversions(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -5317,8 +5317,8 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_metadata_model_conversions(
-                migration_project_identifier=migration_project_identifier,
                 config_overrides=config_overrides,
+                migration_project_identifier=migration_project_identifier,
                 filters=filters,
                 marker=_token,
                 max_records=max_records,
@@ -5331,8 +5331,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def wait_until_metadata_model_conversion_cancelled(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -5348,10 +5348,10 @@ class AsyncDatabaseMigrationServiceClient:
         """Wait until DMS metadata model conversion is cancelled.
 
         Args:
-            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             filters (list[capo_database_migration_service.types.filter.Filter], optional): <p>The filters to apply to the metadata model conversion requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>, <code>CANCELING</code>, <code>CANCELED</code>.</p> </li> </ul>
             marker (str, optional): <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
             max_records (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
@@ -5363,8 +5363,8 @@ class AsyncDatabaseMigrationServiceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_metadata_model_conversions(  # noqa: F841
-                    migration_project_identifier=migration_project_identifier,
                     config_overrides=config_overrides,
+                    migration_project_identifier=migration_project_identifier,
                     filters=filters,
                     marker=marker,
                     max_records=max_records,
@@ -5403,8 +5403,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def wait_until_metadata_model_converted(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -5420,10 +5420,10 @@ class AsyncDatabaseMigrationServiceClient:
         """Wait until DMS metadata model is converted.
 
         Args:
-            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             filters (list[capo_database_migration_service.types.filter.Filter], optional): <p>The filters to apply to the metadata model conversion requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>, <code>CANCELING</code>, <code>CANCELED</code>.</p> </li> </ul>
             marker (str, optional): <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
             max_records (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
@@ -5435,8 +5435,8 @@ class AsyncDatabaseMigrationServiceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_metadata_model_conversions(  # noqa: F841
-                    migration_project_identifier=migration_project_identifier,
                     config_overrides=config_overrides,
+                    migration_project_identifier=migration_project_identifier,
                     filters=filters,
                     marker=marker,
                     max_records=max_records,
@@ -5473,8 +5473,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_metadata_model_creations(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -5542,8 +5542,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_metadata_model_creations(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -5556,11 +5556,11 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_metadata_model_creations(
-                migration_project_identifier=migration_project_identifier,
                 config_overrides=config_overrides,
                 filters=filters,
                 marker=_token,
                 max_records=max_records,
+                migration_project_identifier=migration_project_identifier,
             )
             _page = _resolve_path(_response, ("requests",))
             for _item in _page or []:
@@ -5572,8 +5572,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def wait_until_metadata_model_created(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 120,
@@ -5589,13 +5589,13 @@ class AsyncDatabaseMigrationServiceClient:
         """Wait until DMS metadata model is created.
 
         Args:
-            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
             filters (list[capo_database_migration_service.types.filter.Filter], optional): <p>The filters to apply to the metadata model creation requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>, <code>CANCELING</code>, <code>CANCELED</code>.</p> </li> </ul>
             marker (str, optional): <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
             max_records (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
+            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5604,11 +5604,11 @@ class AsyncDatabaseMigrationServiceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_metadata_model_creations(  # noqa: F841
-                    migration_project_identifier=migration_project_identifier,
                     config_overrides=config_overrides,
                     filters=filters,
                     marker=marker,
                     max_records=max_records,
+                    migration_project_identifier=migration_project_identifier,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5642,8 +5642,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def wait_until_metadata_model_creation_cancelled(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -5659,13 +5659,13 @@ class AsyncDatabaseMigrationServiceClient:
         """Wait until DMS metadata model creation is cancelled.
 
         Args:
-            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
             filters (list[capo_database_migration_service.types.filter.Filter], optional): <p>The filters to apply to the metadata model creation requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>, <code>CANCELING</code>, <code>CANCELED</code>.</p> </li> </ul>
             marker (str, optional): <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
             max_records (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
+            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5674,11 +5674,11 @@ class AsyncDatabaseMigrationServiceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_metadata_model_creations(  # noqa: F841
-                    migration_project_identifier=migration_project_identifier,
                     config_overrides=config_overrides,
                     filters=filters,
                     marker=marker,
                     max_records=max_records,
+                    migration_project_identifier=migration_project_identifier,
                 )
             except ServiceError as e:
                 op_error = e
@@ -5714,8 +5714,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_metadata_model_exports_as_script(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -5782,8 +5782,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_metadata_model_exports_as_script(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -5796,8 +5796,8 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_metadata_model_exports_as_script(
-                migration_project_identifier=migration_project_identifier,
                 config_overrides=config_overrides,
+                migration_project_identifier=migration_project_identifier,
                 filters=filters,
                 marker=_token,
                 max_records=max_records,
@@ -5810,8 +5810,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def wait_until_metadata_model_exported_as_script(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         max_wait_time: float,
         min_delay: float = 20,
         max_delay: float = 120,
@@ -5827,10 +5827,10 @@ class AsyncDatabaseMigrationServiceClient:
         """Wait until DMS metadata model is exported as script.
 
         Args:
-            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             filters (list[capo_database_migration_service.types.filter.Filter], optional): <p>The filters to apply to the metadata model export requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>.</p> </li> </ul>
             marker (str, optional): <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
             max_records (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
@@ -5842,8 +5842,8 @@ class AsyncDatabaseMigrationServiceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_metadata_model_exports_as_script(  # noqa: F841
-                    migration_project_identifier=migration_project_identifier,
                     config_overrides=config_overrides,
+                    migration_project_identifier=migration_project_identifier,
                     filters=filters,
                     marker=marker,
                     max_records=max_records,
@@ -5882,8 +5882,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_metadata_model_exports_to_target(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -5950,8 +5950,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_metadata_model_exports_to_target(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -5964,8 +5964,8 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_metadata_model_exports_to_target(
-                migration_project_identifier=migration_project_identifier,
                 config_overrides=config_overrides,
+                migration_project_identifier=migration_project_identifier,
                 filters=filters,
                 marker=_token,
                 max_records=max_records,
@@ -5978,8 +5978,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def wait_until_metadata_model_exported_to_target(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         max_wait_time: float,
         min_delay: float = 20,
         max_delay: float = 120,
@@ -5995,10 +5995,10 @@ class AsyncDatabaseMigrationServiceClient:
         """Wait until DMS metadata model is exported to target.
 
         Args:
-            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             filters (list[capo_database_migration_service.types.filter.Filter], optional): <p>The filters to apply to the metadata model export requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>.</p> </li> </ul>
             marker (str, optional): <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
             max_records (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
@@ -6010,8 +6010,8 @@ class AsyncDatabaseMigrationServiceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_metadata_model_exports_to_target(  # noqa: F841
-                    migration_project_identifier=migration_project_identifier,
                     config_overrides=config_overrides,
+                    migration_project_identifier=migration_project_identifier,
                     filters=filters,
                     marker=marker,
                     max_records=max_records,
@@ -6050,8 +6050,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_metadata_model_imports(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -6118,8 +6118,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_metadata_model_imports(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         filters: Optional[
             "capo_database_migration_service.types.filter_list.FilterList"
@@ -6132,8 +6132,8 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_metadata_model_imports(
-                migration_project_identifier=migration_project_identifier,
                 config_overrides=config_overrides,
+                migration_project_identifier=migration_project_identifier,
                 filters=filters,
                 marker=_token,
                 max_records=max_records,
@@ -6146,8 +6146,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def wait_until_metadata_model_imported(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 120,
@@ -6163,10 +6163,10 @@ class AsyncDatabaseMigrationServiceClient:
         """Wait until DMS metadata model is imported.
 
         Args:
-            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            migration_project_identifier (str): <p>The migration project name or Amazon Resource Name (ARN).</p>
             filters (list[capo_database_migration_service.types.filter.Filter], optional): <p>The filters to apply to the metadata model import requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>.</p> </li> </ul>
             marker (str, optional): <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
             max_records (int, optional): <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
@@ -6178,8 +6178,8 @@ class AsyncDatabaseMigrationServiceClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_metadata_model_imports(  # noqa: F841
-                    migration_project_identifier=migration_project_identifier,
                     config_overrides=config_overrides,
+                    migration_project_identifier=migration_project_identifier,
                     filters=filters,
                     marker=marker,
                     max_records=max_records,
@@ -6659,8 +6659,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_refresh_schemas_status(
         self,
-        endpoint_arn: "capo_database_migration_service.types.string.String",
         *,
+        endpoint_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.describe_refresh_schemas_status_response.DescribeRefreshSchemasStatusResponse":
         """<p>Returns the status of the RefreshSchemas operation.</p>
@@ -7057,8 +7057,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_replication_instance_task_logs(
         self,
-        replication_instance_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_instance_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         max_records: Optional[
             "capo_database_migration_service.types.integer_optional.IntegerOptional"
@@ -7114,8 +7114,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_replication_instance_task_logs(
         self,
-        replication_instance_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_instance_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         max_records: Optional[
             "capo_database_migration_service.types.integer_optional.IntegerOptional"
@@ -7125,8 +7125,8 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_replication_instance_task_logs(
-                replication_instance_arn=replication_instance_arn,
                 config_overrides=config_overrides,
+                replication_instance_arn=replication_instance_arn,
                 max_records=max_records,
                 marker=_token,
             )
@@ -7312,8 +7312,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_replication_table_statistics(
         self,
-        replication_config_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_config_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         max_records: Optional[
             "capo_database_migration_service.types.integer_optional.IntegerOptional"
@@ -7375,8 +7375,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_replication_table_statistics(
         self,
-        replication_config_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_config_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         max_records: Optional[
             "capo_database_migration_service.types.integer_optional.IntegerOptional"
@@ -7389,8 +7389,8 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_replication_table_statistics(
-                replication_config_arn=replication_config_arn,
                 config_overrides=config_overrides,
+                replication_config_arn=replication_config_arn,
                 max_records=max_records,
                 marker=_token,
                 filters=filters,
@@ -8268,8 +8268,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_schemas(
         self,
-        endpoint_arn: "capo_database_migration_service.types.string.String",
         *,
+        endpoint_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         max_records: Optional[
             "capo_database_migration_service.types.integer_optional.IntegerOptional"
@@ -8331,8 +8331,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_schemas(
         self,
-        endpoint_arn: "capo_database_migration_service.types.string.String",
         *,
+        endpoint_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         max_records: Optional[
             "capo_database_migration_service.types.integer_optional.IntegerOptional"
@@ -8342,8 +8342,8 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_schemas(
-                endpoint_arn=endpoint_arn,
                 config_overrides=config_overrides,
+                endpoint_arn=endpoint_arn,
                 max_records=max_records,
                 marker=_token,
             )
@@ -8355,8 +8355,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def describe_table_statistics(
         self,
-        replication_task_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_task_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         max_records: Optional[
             "capo_database_migration_service.types.integer_optional.IntegerOptional"
@@ -8425,8 +8425,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def iter_describe_table_statistics(
         self,
-        replication_task_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_task_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         max_records: Optional[
             "capo_database_migration_service.types.integer_optional.IntegerOptional"
@@ -8439,8 +8439,8 @@ class AsyncDatabaseMigrationServiceClient:
         _token = marker
         while True:
             _response = await self.describe_table_statistics(
-                replication_task_arn=replication_task_arn,
                 config_overrides=config_overrides,
+                replication_task_arn=replication_task_arn,
                 max_records=max_records,
                 marker=_token,
                 filters=filters,
@@ -8453,9 +8453,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def export_metadata_model_assessment(
         self,
+        *,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         selection_rules: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         file_name: Optional[
             "capo_database_migration_service.types.string.String"
@@ -8520,9 +8520,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def get_target_selection_rules(
         self,
+        *,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         selection_rules: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.get_target_selection_rules_response.GetTargetSelectionRulesResponse":
         """<p>Converts source selection rules into their target counterparts for schema conversion operations.</p> <p> <b>Required permissions:</b> <code>dms:GetTargetSelectionRules</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p>
@@ -8577,8 +8577,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def import_certificate(
         self,
-        certificate_identifier: "capo_database_migration_service.types.string.String",
         *,
+        certificate_identifier: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         certificate_pem: Optional[
             "capo_database_migration_service.types.secret_string.SecretString"
@@ -8725,9 +8725,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def modify_conversion_configuration(
         self,
+        *,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         conversion_configuration: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.modify_conversion_configuration_response.ModifyConversionConfigurationResponse":
         """<p>Modifies the specified schema conversion configuration using the provided parameters. </p> <p> <b>Required permissions:</b> <code>dms:UpdateConversionConfiguration</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p>
@@ -8781,8 +8781,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def modify_data_migration(
         self,
-        data_migration_identifier: "capo_database_migration_service.types.string.String",
         *,
+        data_migration_identifier: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         data_migration_name: Optional[
             "capo_database_migration_service.types.string.String"
@@ -8900,8 +8900,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def modify_data_provider(
         self,
-        data_provider_identifier: "capo_database_migration_service.types.string.String",
         *,
+        data_provider_identifier: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         data_provider_name: Optional[
             "capo_database_migration_service.types.string.String"
@@ -8989,8 +8989,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def modify_endpoint(
         self,
-        endpoint_arn: "capo_database_migration_service.types.string.String",
         *,
+        endpoint_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         endpoint_identifier: Optional[
             "capo_database_migration_service.types.string.String"
@@ -9265,8 +9265,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def modify_event_subscription(
         self,
-        subscription_name: "capo_database_migration_service.types.string.String",
         *,
+        subscription_name: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         sns_topic_arn: Optional[
             "capo_database_migration_service.types.string.String"
@@ -9344,8 +9344,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def modify_instance_profile(
         self,
-        instance_profile_identifier: "capo_database_migration_service.types.string.String",
         *,
+        instance_profile_identifier: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         availability_zone: Optional[
             "capo_database_migration_service.types.string.String"
@@ -9450,8 +9450,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def modify_migration_project(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.string.String",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         migration_project_name: Optional[
             "capo_database_migration_service.types.string.String"
@@ -9555,8 +9555,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def modify_replication_config(
         self,
-        replication_config_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_config_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         replication_config_identifier: Optional[
             "capo_database_migration_service.types.string.String"
@@ -9654,8 +9654,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def modify_replication_instance(
         self,
-        replication_instance_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_instance_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         allocated_storage: Optional[
             "capo_database_migration_service.types.integer_optional.IntegerOptional"
@@ -9786,9 +9786,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def modify_replication_subnet_group(
         self,
+        *,
         replication_subnet_group_identifier: "capo_database_migration_service.types.string.String",
         subnet_ids: "capo_database_migration_service.types.subnet_identifier_list.SubnetIdentifierList",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         replication_subnet_group_description: Optional[
             "capo_database_migration_service.types.string.String"
@@ -9854,8 +9854,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def modify_replication_task(
         self,
-        replication_task_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_task_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         replication_task_identifier: Optional[
             "capo_database_migration_service.types.string.String"
@@ -9951,9 +9951,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def move_replication_task(
         self,
+        *,
         replication_task_arn: "capo_database_migration_service.types.string.String",
         target_replication_instance_arn: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.move_replication_task_response.MoveReplicationTaskResponse":
         """<p>Moves a replication task from its current replication instance to a different target replication instance using the specified parameters. The target replication instance must be created with the same or later DMS version as the current replication instance.</p>
@@ -10004,8 +10004,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def reboot_replication_instance(
         self,
-        replication_instance_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_instance_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         force_failover: Optional[
             "capo_database_migration_service.types.boolean_optional.BooleanOptional"
@@ -10063,9 +10063,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def refresh_schemas(
         self,
+        *,
         endpoint_arn: "capo_database_migration_service.types.string.String",
         replication_instance_arn: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.refresh_schemas_response.RefreshSchemasResponse":
         """<p>Populates the schema for the specified endpoint. This is an asynchronous operation and can take several minutes. You can check the status of this operation by calling the DescribeRefreshSchemasStatus operation.</p>
@@ -10121,9 +10121,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def reload_replication_tables(
         self,
+        *,
         replication_config_arn: "capo_database_migration_service.types.string.String",
         tables_to_reload: "capo_database_migration_service.types.table_list_to_reload.TableListToReload",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         reload_option: Optional[
             "capo_database_migration_service.types.reload_option_value.ReloadOptionValue"
@@ -10177,9 +10177,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def reload_tables(
         self,
+        *,
         replication_task_arn: "capo_database_migration_service.types.string.String",
         tables_to_reload: "capo_database_migration_service.types.table_list_to_reload.TableListToReload",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         reload_option: Optional[
             "capo_database_migration_service.types.reload_option_value.ReloadOptionValue"
@@ -10233,9 +10233,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def remove_tags_from_resource(
         self,
+        *,
         resource_arn: "capo_database_migration_service.types.string.String",
         tag_keys: "capo_database_migration_service.types.key_list.KeyList",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.remove_tags_from_resource_response.RemoveTagsFromResourceResponse":
         """<p>Removes metadata tags from an DMS resource, including replication instance, endpoint, subnet group, and migration task. For more information, see <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_Tag.html"> <code>Tag</code> </a> data type description.</p>
@@ -10329,9 +10329,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_data_migration(
         self,
+        *,
         data_migration_identifier: "capo_database_migration_service.types.string.String",
         start_type: "capo_database_migration_service.types.start_replication_migration_type_value.StartReplicationMigrationTypeValue",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.start_data_migration_response.StartDataMigrationResponse":
         """<p>Starts the specified data migration.</p>
@@ -10392,8 +10392,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_extension_pack_association(
         self,
-        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         *,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.start_extension_pack_association_response.StartExtensionPackAssociationResponse":
         """<p>Queues the installation of the extension pack on your target database. If other requests created by <code>Start*</code> operations are already in the migration project's queue, the installation begins after they complete.</p> <p>This operation requires a non-virtual target data provider.</p> <p>If the extension pack already exists, the operation reinstalls it. To ensure compatibility, reconvert your database objects if the version has changed since your last conversion. For more information, see <a href="https://docs.aws.amazon.com/dms/latest/userguide/extension-pack.html">Using extension packs in DMS Schema Conversion</a>.</p> <p>To check the status of the request, call <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeExtensionPackAssociations.html">DescribeExtensionPackAssociations</a> using the returned <code>RequestIdentifier</code> as a filter.</p> <p> <b>Required permissions:</b> <code>dms:AssociateExtensionPack</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p>
@@ -10451,9 +10451,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_metadata_model_assessment(
         self,
+        *,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         selection_rules: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.start_metadata_model_assessment_response.StartMetadataModelAssessmentResponse":
         """<p>Queues an assessment of the selected source metadata models (database objects such as tables, views, and procedures) to evaluate conversion complexity to the target database format. If other requests created by <code>Start*</code> operations are already in the migration project's queue, the assessment begins after they complete.</p> <p>The assessment request loads metadata models that are not yet in the metadata tree, but does not reload metadata models that are already present. If your source database has changed since the metadata was loaded, refresh the affected metadata models with <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelImport.html">StartMetadataModelImport</a> before calling this operation.</p> <p>To check the status of the assessment request, call <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeMetadataModelAssessments.html">DescribeMetadataModelAssessments</a> using the returned <code>RequestIdentifier</code> as a filter.</p> <p>To export the conversion assessment report after the request completes successfully, call <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_ExportMetadataModelAssessment.html">ExportMetadataModelAssessment</a>.</p> <p> <b>Required permissions:</b> <code>dms:StartMetadataModelAssessment</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p>
@@ -10513,9 +10513,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_metadata_model_conversion(
         self,
+        *,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         selection_rules: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.start_metadata_model_conversion_response.StartMetadataModelConversionResponse":
         """<p>Queues a conversion of the selected source metadata models (database objects such as tables, views, and procedures) to the target database format. If other requests created by <code>Start*</code> operations are already in the migration project's queue, the conversion begins after they complete.</p> <p>The conversion request loads metadata models that are not yet in the metadata tree, but does not reload metadata models that are already present. If your source database has changed since the metadata was loaded, refresh the affected metadata models with <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelImport.html">StartMetadataModelImport</a> before calling this operation.</p> <note> <p>If converted objects already exist in the target metadata tree, the conversion overwrites them, including any manual edits.</p> </note> <p>To check the status of the conversion request, call <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeMetadataModelConversions.html">DescribeMetadataModelConversions</a> using the returned <code>RequestIdentifier</code> as a filter.</p> <p>To cancel a queued or in-progress request, call <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_CancelMetadataModelConversion.html">CancelMetadataModelConversion</a> with the returned <code>RequestIdentifier</code>.</p> <p>After the conversion completes successfully:</p> <ul> <li> <p>To export a post-conversion assessment report, call <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_ExportMetadataModelAssessment.html">ExportMetadataModelAssessment</a>.</p> </li> <li> <p>To retrieve converted code, use any of the following options:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeMetadataModel.html">DescribeMetadataModel</a> and <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeMetadataModelChildren.html">DescribeMetadataModelChildren</a> – navigate the target metadata tree and retrieve converted definitions.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelExportAsScript.html">StartMetadataModelExportAsScript</a> – export as data definition language (DDL) scripts to your Amazon S3 bucket.</p> </li> <li> <p> <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelExportToTarget.html">StartMetadataModelExportToTarget</a> – apply directly to your target database.</p> </li> </ul> </li> </ul> <p> <b>Required permissions:</b> <code>dms:StartMetadataModelConversion</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p>
@@ -10575,11 +10575,11 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_metadata_model_creation(
         self,
+        *,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         selection_rules: "capo_database_migration_service.types.string.String",
         metadata_model_name: "capo_database_migration_service.types.string.String",
         properties: "capo_database_migration_service.types.metadata_model_properties.MetadataModelProperties",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.start_metadata_model_creation_response.StartMetadataModelCreationResponse":
         """<p>Queues the creation of a metadata model in the source metadata tree. If other requests created by <code>Start*</code> operations are already in the migration project's queue, the creation begins after they complete.</p> <note> <p>This operation supports only Microsoft SQL Server to Aurora PostgreSQL and Microsoft SQL Server to Amazon RDS for PostgreSQL conversion paths.</p> </note> <p>To check the status of the creation request, call <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeMetadataModelCreations.html">DescribeMetadataModelCreations</a> using the returned <code>RequestIdentifier</code> as a filter.</p> <p>To cancel a queued or in-progress request, call <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_CancelMetadataModelCreation.html">CancelMetadataModelCreation</a> with the returned <code>RequestIdentifier</code>.</p> <important> <p>Calling <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelImport.html">StartMetadataModelImport</a> with <code>Refresh</code> deletes metadata models created by this operation.</p> </important> <p>After the creation completes successfully:</p> <ul> <li> <p>To evaluate conversion complexity, call <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelAssessment.html">StartMetadataModelAssessment</a>.</p> </li> <li> <p>To convert to the target database format, call <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelConversion.html">StartMetadataModelConversion</a>.</p> </li> </ul> <p> <b>Required permissions:</b> <code>dms:StartMetadataModelCreation</code>. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html">Actions, resources, and condition keys for Database Migration Service</a>.</p>
@@ -10639,10 +10639,10 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_metadata_model_export_as_script(
         self,
+        *,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         selection_rules: "capo_database_migration_service.types.string.String",
         origin: "capo_database_migration_service.types.origin_type_value.OriginTypeValue",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         file_name: Optional[
             "capo_database_migration_service.types.string.String"
@@ -10710,9 +10710,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_metadata_model_export_to_target(
         self,
+        *,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         selection_rules: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         overwrite_extension_pack: Optional[
             "capo_database_migration_service.types.boolean_optional.BooleanOptional"
@@ -10778,10 +10778,10 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_metadata_model_import(
         self,
+        *,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
         selection_rules: "capo_database_migration_service.types.string.String",
         origin: "capo_database_migration_service.types.origin_type_value.OriginTypeValue",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         refresh: Optional[
             "capo_database_migration_service.types.boolean.Boolean"
@@ -10849,9 +10849,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_recommendations(
         self,
+        *,
         database_id: "capo_database_migration_service.types.string.String",
         settings: "capo_database_migration_service.types.recommendation_settings.RecommendationSettings",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> None:
         """<important> <p> End of support notice: On May 20, 2026, Amazon Web Services will end support for Amazon Web Services DMS Fleet Advisor;. After May 20, 2026, you will no longer be able to access the Amazon Web Services DMS Fleet Advisor; console or Amazon Web Services DMS Fleet Advisor; resources. For more information, see <a href="https://docs.aws.amazon.com/dms/latest/userguide/dms_fleet.advisor-end-of-support.html">Amazon Web Services DMS Fleet Advisor end of support</a>. </p> </important> <p>Starts the analysis of your source database to provide recommendations of target engines.</p> <p>You can create recommendations for multiple source databases using <a href="https://docs.aws.amazon.com/dms/latest/APIReference/API_BatchStartRecommendations.html">BatchStartRecommendations</a>.</p>
@@ -10898,9 +10898,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_replication(
         self,
+        *,
         replication_config_arn: "capo_database_migration_service.types.string.String",
         start_replication_type: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         premigration_assessment_settings: Optional[
             "capo_database_migration_service.types.string.String"
@@ -10975,9 +10975,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_replication_task(
         self,
+        *,
         replication_task_arn: "capo_database_migration_service.types.string.String",
         start_replication_task_type: "capo_database_migration_service.types.start_replication_task_type_value.StartReplicationTaskTypeValue",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         cdc_start_time: Optional[
             "capo_database_migration_service.types.t_stamp.TStamp"
@@ -11050,8 +11050,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_replication_task_assessment(
         self,
-        replication_task_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_task_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.start_replication_task_assessment_response.StartReplicationTaskAssessmentResponse":
         """<p> Starts the replication task assessment for unsupported data types in the source database. </p> <p>You can only use this operation for a task if the following conditions are true:</p> <ul> <li> <p>The task must be in the <code>stopped</code> state.</p> </li> <li> <p>The task must have successful connections to the source and target.</p> </li> </ul> <p>If either of these conditions are not met, an <code>InvalidResourceStateFault</code> error will result. </p> <p>For information about DMS task assessments, see <a href="https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.AssessmentReport.html">Creating a task assessment report</a> in the <i>Database Migration Service User Guide</i>.</p>
@@ -11097,11 +11097,11 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def start_replication_task_assessment_run(
         self,
+        *,
         replication_task_arn: "capo_database_migration_service.types.string.String",
         service_access_role_arn: "capo_database_migration_service.types.string.String",
         result_location_bucket: "capo_database_migration_service.types.string.String",
         assessment_run_name: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
         result_location_folder: Optional[
             "capo_database_migration_service.types.string.String"
@@ -11197,8 +11197,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def stop_data_migration(
         self,
-        data_migration_identifier: "capo_database_migration_service.types.string.String",
         *,
+        data_migration_identifier: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.stop_data_migration_response.StopDataMigrationResponse":
         """<p>Stops the specified data migration.</p>
@@ -11255,8 +11255,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def stop_replication(
         self,
-        replication_config_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_config_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.stop_replication_response.StopReplicationResponse":
         """<p>For a given DMS Serverless replication configuration, DMS stops any and all ongoing DMS Serverless replications. This command doesn't deprovision the stopped replications.</p>
@@ -11303,8 +11303,8 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def stop_replication_task(
         self,
-        replication_task_arn: "capo_database_migration_service.types.string.String",
         *,
+        replication_task_arn: "capo_database_migration_service.types.string.String",
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.stop_replication_task_response.StopReplicationTaskResponse":
         """<p>Stops the replication task.</p>
@@ -11356,9 +11356,9 @@ class AsyncDatabaseMigrationServiceClient:
 
     async def test_connection(
         self,
+        *,
         replication_instance_arn: "capo_database_migration_service.types.string.String",
         endpoint_arn: "capo_database_migration_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
     ) -> "capo_database_migration_service.types.test_connection_response.TestConnectionResponse":
         """<p>Tests the connection between the replication instance and the endpoint.</p>

@@ -35,8 +35,8 @@ class DbNodeResource:
 
     def read(
         self,
-        db_node_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        db_node_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
         cloud_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
         exadb_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
@@ -147,8 +147,8 @@ class DbNodeResource:
 
     def reboot_db_node(
         self,
-        db_node_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        db_node_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
         cloud_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
         exadb_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
@@ -204,8 +204,8 @@ class DbNodeResource:
 
     def start_db_node(
         self,
-        db_node_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        db_node_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
         cloud_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
         exadb_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
@@ -259,8 +259,8 @@ class DbNodeResource:
 
     def stop_db_node(
         self,
-        db_node_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        db_node_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
         cloud_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
         exadb_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
@@ -317,8 +317,8 @@ class AsyncDbNodeResource:
 
     async def read(
         self,
-        db_node_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        db_node_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         cloud_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
         exadb_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
@@ -437,8 +437,8 @@ class AsyncDbNodeResource:
 
     async def reboot_db_node(
         self,
-        db_node_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        db_node_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         cloud_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
         exadb_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
@@ -495,8 +495,8 @@ class AsyncDbNodeResource:
 
     async def start_db_node(
         self,
-        db_node_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        db_node_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         cloud_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
         exadb_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
@@ -553,8 +553,8 @@ class AsyncDbNodeResource:
 
     async def stop_db_node(
         self,
-        db_node_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        db_node_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         cloud_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
         exadb_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,

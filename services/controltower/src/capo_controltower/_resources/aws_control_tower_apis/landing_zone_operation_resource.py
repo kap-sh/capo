@@ -39,8 +39,8 @@ class LandingZoneOperationResource:
 
     def read(
         self,
-        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         *,
+        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_landing_zone_operation_output.GetLandingZoneOperationOutput":
         """<p>Returns the status of the specified landing zone operation. Details for an operation are available for 90 days.</p>
@@ -153,8 +153,8 @@ class AsyncLandingZoneOperationResource:
 
     async def read(
         self,
-        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         *,
+        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_landing_zone_operation_output.GetLandingZoneOperationOutput":
         """<p>Returns the status of the specified landing zone operation. Details for an operation are available for 90 days.</p>

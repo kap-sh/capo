@@ -448,8 +448,8 @@ class AsyncAssuranceClient:
 
     async def accept_invitation(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.accept_invitation_output.AcceptInvitationOutput":
         """<p>Accepts a pending invitation to connect your account to an environment. To use this operation, you must have permission to call <code>iam:CreateServiceLinkedRole</code>.</p> <p>The invitation becomes ACTIVE when AWS Assurance can assume its service-linked role in your account. If AWS Assurance can't create or assume the role, the request fails and the invitation stays PENDING.</p>
@@ -505,11 +505,11 @@ class AsyncAssuranceClient:
 
     async def assign_permission_set(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         principal_type: "capo_assurance.types.principal_type.PrincipalType",
         principal_id: "capo_assurance.types.principal_id.PrincipalId",
         permission_set_id: "capo_assurance.types.permission_set_id.PermissionSetId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         scopes: Optional[
             "capo_assurance.types.assignment_scope_list.AssignmentScopeList"
@@ -577,10 +577,10 @@ class AsyncAssuranceClient:
 
     async def batch_get_comment(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         keys: "capo_assurance.types.comment_key_list.CommentKeyList",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.batch_get_comment_output.BatchGetCommentOutput":
         """<p>Retrieves multiple comments in a single request. Use it instead of calling <code>GetComment</code> for each comment. If the operation can't return a comment, it lists the comment in <code>errors</code> and still succeeds.</p>
@@ -649,9 +649,9 @@ class AsyncAssuranceClient:
 
     async def batch_get_control(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         keys: "capo_assurance.types.control_key_list.ControlKeyList",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.batch_get_control_output.BatchGetControlOutput":
         """<p>Retrieves multiple controls in a single request. Use it instead of calling <code>GetControl</code> for each control. If the operation can't return a control, it lists the control in <code>errors</code> and still succeeds.</p>
@@ -708,10 +708,10 @@ class AsyncAssuranceClient:
 
     async def batch_get_task(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         keys: "capo_assurance.types.task_key_list.TaskKeyList",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.batch_get_task_output.BatchGetTaskOutput":
         """<p>Retrieves multiple tasks in a single request. Use it instead of calling <code>GetTask</code> for each task. If the operation can't return a task, it lists the task in <code>errors</code> and still succeeds.</p>
@@ -778,9 +778,9 @@ class AsyncAssuranceClient:
 
     async def chat(
         self,
+        *,
         message: "capo_assurance.types.chat_input_content.ChatInputContent",
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         session_id: Optional[
             "capo_assurance.types.chat_session_id.ChatSessionId"
@@ -866,12 +866,12 @@ class AsyncAssuranceClient:
 
     async def create_comment(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         task_id: Optional["capo_assurance.types.task_id.TaskId"] = None,
         content: Optional["capo_assurance.types.comment_content.CommentContent"] = None,
@@ -951,13 +951,13 @@ class AsyncAssuranceClient:
 
     async def create_control(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         parent_control_id: "capo_assurance.types.control_id.ControlID",
         title: "capo_assurance.types.control_title.ControlTitle",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         description: Optional[
             "capo_assurance.types.control_description.ControlDescription"
@@ -1053,12 +1053,12 @@ class AsyncAssuranceClient:
 
     async def create_control_group(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         title: "capo_assurance.types.control_title.ControlTitle",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         description: Optional[
             "capo_assurance.types.control_description.ControlDescription"
@@ -1134,8 +1134,8 @@ class AsyncAssuranceClient:
 
     async def create_environment(
         self,
-        environment_name: "capo_assurance.types.environment_name.EnvironmentName",
         *,
+        environment_name: "capo_assurance.types.environment_name.EnvironmentName",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         description: Optional[
             "capo_assurance.types.environment_description.EnvironmentDescription"
@@ -1236,9 +1236,9 @@ class AsyncAssuranceClient:
 
     async def create_environment_connection(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         provider_config: "capo_assurance.types.connection_provider_config.ConnectionProviderConfig",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.create_environment_connection_output.CreateEnvironmentConnectionOutput":
         """<p>Creates a connection between a governance environment and an evidence source. Specify the source in <code>providerConfig</code>.</p> <p>If you call this operation again for a source that is already connected, AWS Assurance returns the current status of the connection and doesn't create a second one.</p>
@@ -1307,10 +1307,10 @@ class AsyncAssuranceClient:
 
     async def create_framework(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         title: Optional["capo_assurance.types.framework_title.FrameworkTitle"] = None,
         description: Optional[
@@ -1380,9 +1380,9 @@ class AsyncAssuranceClient:
 
     async def create_invitation(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         invitee_account_id: "capo_assurance.types.invitee_account_id.InviteeAccountId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.create_invitation_output.CreateInvitationOutput":
         """<p>Creates a pending invitation for a customer account to connect to an environment. Call this operation from the account that owns the environment.</p> <p>At most one non-terminal (PENDING or ACTIVE) invitation can exist per <code>(environment, inviteeAccountId)</code> pair. If you call this operation when a non-terminal invitation already exists, the service returns <code>ConflictException</code>.</p>
@@ -1440,10 +1440,10 @@ class AsyncAssuranceClient:
 
     async def create_permission_set(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         name: "capo_assurance.types.permission_set_name.PermissionSetName",
         permissions: "capo_assurance.types.permissions_list.PermissionsList",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         description: Optional[
             "capo_assurance.types.permission_set_description.PermissionSetDescription"
@@ -1509,9 +1509,9 @@ class AsyncAssuranceClient:
 
     async def create_project(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         resource_filters: Optional[
             "capo_assurance.types.resource_filters_list.ResourceFiltersList"
@@ -1575,13 +1575,13 @@ class AsyncAssuranceClient:
 
     async def delete_comment(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         comment_id: "capo_assurance.types.comment_id.CommentId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.delete_comment_output.DeleteCommentOutput":
         """<p>Deletes a specific comment by its identifying fields.</p>
@@ -1646,11 +1646,11 @@ class AsyncAssuranceClient:
 
     async def delete_control(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.delete_control_output.DeleteControlOutput":
         """<p>Deletes a custom control. The operation also removes any associated evaluation metadata (control intents and workflow type).</p>
@@ -1712,11 +1712,11 @@ class AsyncAssuranceClient:
 
     async def delete_control_group(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.delete_control_group_output.DeleteControlGroupOutput":
         """<p>Deletes a control group. The group must be empty (no child controls) before you delete it.</p>
@@ -1778,8 +1778,8 @@ class AsyncAssuranceClient:
 
     async def delete_environment(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.delete_environment_output.DeleteEnvironmentOutput":
         """<p>Deletes a governance environment.</p>
@@ -1835,8 +1835,8 @@ class AsyncAssuranceClient:
 
     async def delete_environment_connection(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         connection_id: Optional[
             "capo_assurance.types.connection_id.ConnectionId"
@@ -1903,10 +1903,10 @@ class AsyncAssuranceClient:
 
     async def delete_evidence(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         evidence_id: str,
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.delete_evidence_output.DeleteEvidenceOutput":
         """<p>Removes an evidence item.</p>
@@ -1965,10 +1965,10 @@ class AsyncAssuranceClient:
 
     async def delete_framework(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.delete_framework_output.DeleteFrameworkOutput":
         """<p>Deletes a custom framework that you no longer need. You can delete only custom frameworks. Managed frameworks are read-only. Before you delete a framework, you must disable it in every project where it is enabled. Otherwise, you receive a <code>ConflictException</code>.</p> <p>A framework in <code>PENDING</code> status must be empty (no control groups or controls) before you delete it. Otherwise, you receive a <code>ConflictException</code>. When you delete an <code>ACTIVE</code> (published) framework, AWS Assurance also deletes its control groups and controls.</p> <p>In every project, AWS Assurance also deletes your data for this framework version:</p> <ul> <li> <p>Assessments and their results</p> </li> <li> <p>Annotations</p> </li> <li> <p>Tasks, task history, and comments</p> </li> <li> <p>Decisions that mark a control or requirement as not applicable, and their justifications</p> </li> </ul> <p>Consider this data permanently deleted as soon as the operation succeeds. Your evidence remains available, but it is no longer linked to the framework's controls.</p> <p>To keep an assessment report, export it before you disable the framework. First, call <code>StartAssessmentReportExport</code>. Then wait until <code>GetAssessmentReportExport</code> reports <code>COMPLETED</code>. Finally, get the report with <code>GetAssessmentReportContent</code>.</p> <p>The deletion can continue after the operation returns and might take some time. For example, the deletion might take longer while an assessment that uses the framework is still running. Until the deletion completes, creating a framework with the same name and version returns a <code>ConflictException</code>.</p>
@@ -2028,9 +2028,9 @@ class AsyncAssuranceClient:
 
     async def delete_invitation(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         invitee_account_id: "capo_assurance.types.invitee_account_id.InviteeAccountId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.delete_invitation_output.DeleteInvitationOutput":
         """<p>Deletes an invitation or unlinks a connected account for an environment. Call this operation from the environment owner account. This operation is idempotent—deleting an already-removed invitation or connection has no effect.</p> <p>Withdraws a pending invitation or removes an active connection, in any state. After you remove the connection, AWS Assurance no longer evaluates that account.</p>
@@ -2087,9 +2087,9 @@ class AsyncAssuranceClient:
 
     async def delete_permission_set(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         permission_set_id: "capo_assurance.types.permission_set_id.PermissionSetId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.delete_permission_set_output.DeletePermissionSetOutput":
         """<p>Deletes a permission set.</p>
@@ -2147,9 +2147,9 @@ class AsyncAssuranceClient:
 
     async def delete_project(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.delete_project_output.DeleteProjectOutput":
         """<p>Deletes a project and all its associated resources.</p>
@@ -2206,8 +2206,8 @@ class AsyncAssuranceClient:
 
     async def deregister_organization_delegated_admin(
         self,
-        account_id: "capo_assurance.types.aws_account_id.AwsAccountId",
         *,
+        account_id: "capo_assurance.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.deregister_organization_delegated_admin_output.DeregisterOrganizationDelegatedAdminOutput":
         """<p>Removes the delegated administrator for AWS Assurance from your organization. The account that was the delegated administrator can no longer manage organization-scoped environments. The management account keeps ownership of any resources that the delegated administrator created.</p> <p>Only the management account of the organization can call this operation.</p>
@@ -2263,11 +2263,11 @@ class AsyncAssuranceClient:
 
     async def disable_framework(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.disable_framework_output.DisableFrameworkOutput":
         """<p>Disables a previously enabled framework for a specific project.</p>
@@ -2328,10 +2328,10 @@ class AsyncAssuranceClient:
 
     async def enable_framework(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         framework_version: Optional[
             "capo_assurance.types.framework_version.FrameworkVersion"
@@ -2403,6 +2403,7 @@ class AsyncAssuranceClient:
 
     async def get_annotation(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
@@ -2411,7 +2412,6 @@ class AsyncAssuranceClient:
         assessment_id: "capo_assurance.types.assessment_id.AssessmentId",
         evidence_id: str,
         evidence_version: int,
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_annotation_output.GetAnnotationOutput":
         """<p>Retrieves the annotation for a specific piece of evidence.</p>
@@ -2488,13 +2488,13 @@ class AsyncAssuranceClient:
 
     async def get_assessment(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         project: "capo_assurance.types.project_name.ProjectName",
         assessment_id: "capo_assurance.types.assessment_id.AssessmentId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_assessment_output.GetAssessmentOutput":
         """<p>Retrieves a single assessment.</p>
@@ -2567,10 +2567,10 @@ class AsyncAssuranceClient:
 
     async def get_assessment_report_content(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         export_id: "capo_assurance.types.export_id.ExportId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_assessment_report_content_output.GetAssessmentReportContentOutput":
         """<p>Returns an assessment report. The export must have the status <code>COMPLETED</code>.</p> <p>A completed report stays available for at least 12 hours after the export starts. If the report is no longer available, start a new export.</p>
@@ -2640,10 +2640,10 @@ class AsyncAssuranceClient:
 
     async def get_assessment_report_export(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         export_id: "capo_assurance.types.export_id.ExportId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_assessment_report_export_output.GetAssessmentReportExportOutput":
         """<p>Gets the status of an assessment report export.</p>
@@ -2711,9 +2711,9 @@ class AsyncAssuranceClient:
 
     async def get_chat_messages(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         session_id: "capo_assurance.types.chat_session_id.ChatSessionId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2790,9 +2790,9 @@ class AsyncAssuranceClient:
 
     async def iter_get_chat_messages(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         session_id: "capo_assurance.types.chat_session_id.ChatSessionId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2802,9 +2802,9 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.get_chat_messages(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 session_id=session_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2818,13 +2818,13 @@ class AsyncAssuranceClient:
 
     async def get_comment(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         comment_id: "capo_assurance.types.comment_id.CommentId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_comment_output.GetCommentOutput":
         """<p>Retrieves a specific comment by its identifying fields.</p>
@@ -2897,11 +2897,11 @@ class AsyncAssuranceClient:
 
     async def get_control(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         control_id: "capo_assurance.types.control_id.ControlID",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_control_output.GetControlOutput":
         """<p>Retrieves a single leaf control within a framework version, including its title, description, and requirements.</p>
@@ -2962,11 +2962,11 @@ class AsyncAssuranceClient:
 
     async def get_control_group(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         control_id: "capo_assurance.types.control_id.ControlID",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_control_group_output.GetControlGroupOutput":
         """<p>Retrieves a single control group's own attributes (title, description, status) within a framework version. Use ListControls with the group's controlId to retrieve the leaf controls within it.</p>
@@ -3027,12 +3027,12 @@ class AsyncAssuranceClient:
 
     async def get_control_status(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_control_status_output.GetControlStatusOutput":
         """<p>Retrieves the effective compliance status of a control in a project. The status combines the most recent assessment of the control with the not-applicable decisions that you declare on the control or its requirements. The framework version must be enabled in the project.</p>
@@ -3100,8 +3100,8 @@ class AsyncAssuranceClient:
 
     async def get_environment(
         self,
-        lookup: "capo_assurance.types.environment_lookup.EnvironmentLookup",
         *,
+        lookup: "capo_assurance.types.environment_lookup.EnvironmentLookup",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_environment_output.GetEnvironmentOutput":
         """<p>Retrieves a governance environment by ARN or domain. Provide exactly one of <code>environmentArn</code> or <code>domain</code>.</p>
@@ -3156,10 +3156,10 @@ class AsyncAssuranceClient:
 
     async def get_evidence(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         evidence_id: str,
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         evidence_version: Optional[int] = None,
     ) -> "capo_assurance.types.get_evidence_output.GetEvidenceOutput":
@@ -3230,10 +3230,10 @@ class AsyncAssuranceClient:
 
     async def get_evidence_content(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         evidence_id: str,
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         evidence_version: Optional[int] = None,
     ) -> "capo_assurance.types.get_evidence_content_output.GetEvidenceContentOutput":
@@ -3307,10 +3307,10 @@ class AsyncAssuranceClient:
 
     async def get_framework(
         self,
+        *,
         framework: "capo_assurance.types.framework_name.FrameworkName",
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_framework_output.GetFrameworkOutput":
         """<p>Retrieves a framework resource by type and key fields.</p>
@@ -3369,8 +3369,8 @@ class AsyncAssuranceClient:
 
     async def get_invitation(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         invitee_account_id: Optional[
             "capo_assurance.types.invitee_account_id.InviteeAccountId"
@@ -3431,9 +3431,9 @@ class AsyncAssuranceClient:
 
     async def get_permission_set(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         permission_set_id: "capo_assurance.types.permission_set_id.PermissionSetId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_permission_set_output.GetPermissionSetOutput":
         """<p>Retrieves a permission set by ID.</p>
@@ -3490,9 +3490,9 @@ class AsyncAssuranceClient:
 
     async def get_project(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_project_output.GetProjectOutput":
         """<p>Retrieves a project and all its associated resources.</p>
@@ -3549,10 +3549,10 @@ class AsyncAssuranceClient:
 
     async def get_resource_activities_query_results(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         query_id: "capo_assurance.types.resource_activities_query_id.ResourceActivitiesQueryId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         next_token: Optional[
             "capo_assurance.types.pagination_token.PaginationToken"
@@ -3615,10 +3615,10 @@ class AsyncAssuranceClient:
 
     async def iter_get_resource_activities_query_results(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         query_id: "capo_assurance.types.resource_activities_query_id.ResourceActivitiesQueryId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         next_token: Optional[
             "capo_assurance.types.pagination_token.PaginationToken"
@@ -3628,10 +3628,10 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.get_resource_activities_query_results(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 project=project,
                 query_id=query_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3645,13 +3645,13 @@ class AsyncAssuranceClient:
 
     async def get_task(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         task_id: "capo_assurance.types.task_id.TaskId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.get_task_output.GetTaskOutput":
         """<p>Retrieves a specific task by its identifying fields.</p>
@@ -3723,13 +3723,13 @@ class AsyncAssuranceClient:
 
     async def list_assessment_annotations(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         assessment_id: "capo_assurance.types.assessment_id.AssessmentId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3804,13 +3804,13 @@ class AsyncAssuranceClient:
 
     async def iter_list_assessment_annotations(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         assessment_id: "capo_assurance.types.assessment_id.AssessmentId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -3820,13 +3820,13 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_assessment_annotations(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 project=project,
                 framework=framework,
                 framework_version=framework_version,
                 control_id=control_id,
                 assessment_id=assessment_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3840,13 +3840,13 @@ class AsyncAssuranceClient:
 
     async def list_assessment_journal_records(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         assessment_id: "capo_assurance.types.assessment_id.AssessmentId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         next_token: Optional[
             "capo_assurance.types.pagination_token.PaginationToken"
@@ -3921,13 +3921,13 @@ class AsyncAssuranceClient:
 
     async def iter_list_assessment_journal_records(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         assessment_id: "capo_assurance.types.assessment_id.AssessmentId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         next_token: Optional[
             "capo_assurance.types.pagination_token.PaginationToken"
@@ -3937,13 +3937,13 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_assessment_journal_records(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 project=project,
                 framework=framework,
                 framework_version=framework_version,
                 control_id=control_id,
                 assessment_id=assessment_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3957,11 +3957,11 @@ class AsyncAssuranceClient:
 
     async def list_assessment_outcomes(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         control_id: Optional["capo_assurance.types.control_id.ControlID"] = None,
         resource_identifier: Optional[
@@ -4072,11 +4072,11 @@ class AsyncAssuranceClient:
 
     async def iter_list_assessment_outcomes(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         control_id: Optional["capo_assurance.types.control_id.ControlID"] = None,
         resource_identifier: Optional[
@@ -4101,11 +4101,11 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_assessment_outcomes(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 project=project,
                 framework=framework,
                 framework_version=framework_version,
-                config_overrides=config_overrides,
                 control_id=control_id,
                 resource_identifier=resource_identifier,
                 aggregation_level=aggregation_level,
@@ -4126,9 +4126,9 @@ class AsyncAssuranceClient:
 
     async def list_assessments(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         filters: Optional[
             "capo_assurance.types.assessment_filter_list.AssessmentFilterList"
@@ -4201,9 +4201,9 @@ class AsyncAssuranceClient:
 
     async def iter_list_assessments(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         filters: Optional[
             "capo_assurance.types.assessment_filter_list.AssessmentFilterList"
@@ -4216,9 +4216,9 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_assessments(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 project=project,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -4233,8 +4233,8 @@ class AsyncAssuranceClient:
 
     async def list_chat_sessions(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -4299,8 +4299,8 @@ class AsyncAssuranceClient:
 
     async def iter_list_chat_sessions(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -4310,8 +4310,8 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_chat_sessions(
-                environment_arn=environment_arn,
                 config_overrides=config_overrides,
+                environment_arn=environment_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4325,12 +4325,12 @@ class AsyncAssuranceClient:
 
     async def list_comments(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         filters: Optional[
             "capo_assurance.types.comment_filter_list.CommentFilterList"
@@ -4409,12 +4409,12 @@ class AsyncAssuranceClient:
 
     async def iter_list_comments(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         filters: Optional[
             "capo_assurance.types.comment_filter_list.CommentFilterList"
@@ -4427,12 +4427,12 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_comments(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 project=project,
                 framework=framework,
                 framework_version=framework_version,
                 control_id=control_id,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -4447,8 +4447,8 @@ class AsyncAssuranceClient:
 
     async def list_connection_items(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         connection_id: Optional[
             "capo_assurance.types.connection_id.ConnectionId"
@@ -4554,8 +4554,8 @@ class AsyncAssuranceClient:
 
     async def iter_list_connection_items(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         connection_id: Optional[
             "capo_assurance.types.connection_id.ConnectionId"
@@ -4574,8 +4574,8 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_connection_items(
-                environment_arn=environment_arn,
                 config_overrides=config_overrides,
+                environment_arn=environment_arn,
                 connection_id=connection_id,
                 provider_config=provider_config,
                 parent_id=parent_id,
@@ -4592,10 +4592,10 @@ class AsyncAssuranceClient:
 
     async def list_control_groups(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -4664,10 +4664,10 @@ class AsyncAssuranceClient:
 
     async def iter_list_control_groups(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -4679,10 +4679,10 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_control_groups(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 framework=framework,
                 framework_version=framework_version,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4696,11 +4696,11 @@ class AsyncAssuranceClient:
 
     async def list_control_resources(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         project: Optional["capo_assurance.types.project_name.ProjectName"] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
@@ -4777,11 +4777,11 @@ class AsyncAssuranceClient:
 
     async def iter_list_control_resources(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         project: Optional["capo_assurance.types.project_name.ProjectName"] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
@@ -4792,11 +4792,11 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_control_resources(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 framework=framework,
                 framework_version=framework_version,
                 control_id=control_id,
-                config_overrides=config_overrides,
                 project=project,
                 max_results=max_results,
                 next_token=_token,
@@ -4811,11 +4811,11 @@ class AsyncAssuranceClient:
 
     async def list_controls(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_group_id: "capo_assurance.types.control_id.ControlID",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -4886,11 +4886,11 @@ class AsyncAssuranceClient:
 
     async def iter_list_controls(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_group_id: "capo_assurance.types.control_id.ControlID",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -4900,11 +4900,11 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_controls(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 framework=framework,
                 framework_version=framework_version,
                 control_group_id=control_group_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4918,8 +4918,8 @@ class AsyncAssuranceClient:
 
     async def list_discovered_resources(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         project: Optional["capo_assurance.types.project_name.ProjectName"] = None,
         account_id: Optional["capo_assurance.types.aws_account_id.AwsAccountId"] = None,
@@ -4992,8 +4992,8 @@ class AsyncAssuranceClient:
 
     async def iter_list_discovered_resources(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         project: Optional["capo_assurance.types.project_name.ProjectName"] = None,
         account_id: Optional["capo_assurance.types.aws_account_id.AwsAccountId"] = None,
@@ -5005,8 +5005,8 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_discovered_resources(
-                environment_arn=environment_arn,
                 config_overrides=config_overrides,
+                environment_arn=environment_arn,
                 project=project,
                 account_id=account_id,
                 max_results=max_results,
@@ -5022,8 +5022,8 @@ class AsyncAssuranceClient:
 
     async def list_enabled_frameworks(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         project: Optional["capo_assurance.types.project_name.ProjectName"] = None,
         filters: Optional[
@@ -5098,8 +5098,8 @@ class AsyncAssuranceClient:
 
     async def iter_list_enabled_frameworks(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         project: Optional["capo_assurance.types.project_name.ProjectName"] = None,
         filters: Optional[
@@ -5113,8 +5113,8 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_enabled_frameworks(
-                environment_arn=environment_arn,
                 config_overrides=config_overrides,
+                environment_arn=environment_arn,
                 project=project,
                 filters=filters,
                 max_results=max_results,
@@ -5130,8 +5130,8 @@ class AsyncAssuranceClient:
 
     async def list_environment_connections(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         filters: Optional[
             "capo_assurance.types.connection_filter_list.ConnectionFilterList"
@@ -5206,8 +5206,8 @@ class AsyncAssuranceClient:
 
     async def iter_list_environment_connections(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         filters: Optional[
             "capo_assurance.types.connection_filter_list.ConnectionFilterList"
@@ -5220,8 +5220,8 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_environment_connections(
-                environment_arn=environment_arn,
                 config_overrides=config_overrides,
+                environment_arn=environment_arn,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -5321,9 +5321,9 @@ class AsyncAssuranceClient:
 
     async def list_evidence(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -5404,9 +5404,9 @@ class AsyncAssuranceClient:
 
     async def iter_list_evidence(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -5419,11 +5419,11 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_evidence(
-                environment_arn=environment_arn,
-                project=project,
                 config_overrides=config_overrides,
+                environment_arn=environment_arn,
                 max_results=max_results,
                 next_token=_token,
+                project=project,
                 filters=filters,
             )
             _page = _resolve_path(_response, ("evidence",))
@@ -5436,11 +5436,11 @@ class AsyncAssuranceClient:
 
     async def list_evidence_annotations(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         evidence_id: str,
         evidence_version: int,
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -5511,11 +5511,11 @@ class AsyncAssuranceClient:
 
     async def iter_list_evidence_annotations(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         evidence_id: str,
         evidence_version: int,
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -5525,11 +5525,11 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_evidence_annotations(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 project=project,
                 evidence_id=evidence_id,
                 evidence_version=evidence_version,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5543,8 +5543,8 @@ class AsyncAssuranceClient:
 
     async def list_frameworks(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         type: Optional["capo_assurance.types.framework_type.FrameworkType"] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
@@ -5613,8 +5613,8 @@ class AsyncAssuranceClient:
 
     async def iter_list_frameworks(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         type: Optional["capo_assurance.types.framework_type.FrameworkType"] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
@@ -5625,9 +5625,9 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_frameworks(
-                environment_arn=environment_arn,
                 config_overrides=config_overrides,
                 type=type,
+                environment_arn=environment_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5736,8 +5736,8 @@ class AsyncAssuranceClient:
 
     async def list_outbound_invitations(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         status: Optional[
             "capo_assurance.types.invitation_status.InvitationStatus"
@@ -5808,8 +5808,8 @@ class AsyncAssuranceClient:
 
     async def iter_list_outbound_invitations(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         status: Optional[
             "capo_assurance.types.invitation_status.InvitationStatus"
@@ -5822,8 +5822,8 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_outbound_invitations(
-                environment_arn=environment_arn,
                 config_overrides=config_overrides,
+                environment_arn=environment_arn,
                 status=status,
                 max_results=max_results,
                 next_token=_token,
@@ -5838,8 +5838,8 @@ class AsyncAssuranceClient:
 
     async def list_permission_set_assignments(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -5904,8 +5904,8 @@ class AsyncAssuranceClient:
 
     async def iter_list_permission_set_assignments(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -5915,8 +5915,8 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_permission_set_assignments(
-                environment_arn=environment_arn,
                 config_overrides=config_overrides,
+                environment_arn=environment_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5930,8 +5930,8 @@ class AsyncAssuranceClient:
 
     async def list_permission_sets(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -5996,8 +5996,8 @@ class AsyncAssuranceClient:
 
     async def iter_list_permission_sets(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -6007,8 +6007,8 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_permission_sets(
-                environment_arn=environment_arn,
                 config_overrides=config_overrides,
+                environment_arn=environment_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -6022,8 +6022,8 @@ class AsyncAssuranceClient:
 
     async def list_projects(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -6088,8 +6088,8 @@ class AsyncAssuranceClient:
 
     async def iter_list_projects(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -6099,8 +6099,8 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_projects(
-                environment_arn=environment_arn,
                 config_overrides=config_overrides,
+                environment_arn=environment_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -6114,8 +6114,8 @@ class AsyncAssuranceClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_assurance.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_assurance.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists tags for a resource.</p>
@@ -6170,13 +6170,13 @@ class AsyncAssuranceClient:
 
     async def list_task_history(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         task_id: "capo_assurance.types.task_id.TaskId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -6261,13 +6261,13 @@ class AsyncAssuranceClient:
 
     async def iter_list_task_history(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         task_id: "capo_assurance.types.task_id.TaskId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         max_results: Optional["capo_assurance.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -6277,13 +6277,13 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_task_history(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 project=project,
                 framework=framework,
                 framework_version=framework_version,
                 control_id=control_id,
                 task_id=task_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -6297,9 +6297,9 @@ class AsyncAssuranceClient:
 
     async def list_tasks(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         filters: Optional[
             "capo_assurance.types.task_filter_list.TaskFilterList"
@@ -6372,9 +6372,9 @@ class AsyncAssuranceClient:
 
     async def iter_list_tasks(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         filters: Optional[
             "capo_assurance.types.task_filter_list.TaskFilterList"
@@ -6387,9 +6387,9 @@ class AsyncAssuranceClient:
         _token = next_token
         while True:
             _response = await self.list_tasks(
+                config_overrides=config_overrides,
                 environment_arn=environment_arn,
                 project=project,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -6404,10 +6404,10 @@ class AsyncAssuranceClient:
 
     async def publish_framework(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.publish_framework_output.PublishFrameworkOutput":
         """<p>Publishes a custom framework, transitioning its status from PENDING to ACTIVE. You can enable only ACTIVE frameworks on an environment.</p>
@@ -6467,13 +6467,13 @@ class AsyncAssuranceClient:
 
     async def put_control_status_override(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         type: "capo_assurance.types.status_override_type.StatusOverrideType",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         requirement_id: Optional[
             "capo_assurance.types.requirement_id.RequirementId"
@@ -6570,9 +6570,9 @@ class AsyncAssuranceClient:
 
     async def put_evidence(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         content: Optional[
             "capo_assurance.types.evidence_content.EvidenceContent"
@@ -6689,8 +6689,8 @@ class AsyncAssuranceClient:
 
     async def register_organization_delegated_admin(
         self,
-        account_id: "capo_assurance.types.aws_account_id.AwsAccountId",
         *,
+        account_id: "capo_assurance.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.register_organization_delegated_admin_output.RegisterOrganizationDelegatedAdminOutput":
         """<p>Registers a member account of your organization as the delegated administrator for AWS Assurance. The delegated administrator can then manage organization-scoped environments together with the management account.</p> <p>Only the management account of the organization can call this operation.</p>
@@ -6746,8 +6746,8 @@ class AsyncAssuranceClient:
 
     async def reject_invitation(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.reject_invitation_output.RejectInvitationOutput":
         """<p>Rejects (declines) a pending invitation. Call this operation from the invited account. This operation is idempotent—re-rejecting an already REJECTED invitation has no effect.</p>
@@ -6803,9 +6803,9 @@ class AsyncAssuranceClient:
 
     async def revoke_permission_set(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         assignment_id: "capo_assurance.types.assignment_id.AssignmentId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.revoke_permission_set_output.RevokePermissionSetOutput":
         """<p>Revokes a permission set assignment.</p>
@@ -6863,11 +6863,11 @@ class AsyncAssuranceClient:
 
     async def start_assessment(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         control_id: Optional["capo_assurance.types.control_id.ControlID"] = None,
         context: Optional[str] = None,
@@ -6936,11 +6936,11 @@ class AsyncAssuranceClient:
 
     async def start_assessment_report_export(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         control_ids: Optional[
             "capo_assurance.types.assessment_report_control_id_list.AssessmentReportControlIdList"
@@ -7007,10 +7007,10 @@ class AsyncAssuranceClient:
 
     async def start_resource_activities_query(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         actor_arn: "capo_assurance.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         start_time: Optional[datetime.datetime] = None,
         end_time: Optional[datetime.datetime] = None,
@@ -7083,9 +7083,9 @@ class AsyncAssuranceClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_assurance.types.resource_arn.ResourceArn",
         tags: "capo_assurance.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.tag_resource_output.TagResourceOutput":
         """<p>Adds or overwrites tags on a resource.</p>
@@ -7142,9 +7142,9 @@ class AsyncAssuranceClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_assurance.types.resource_arn.ResourceArn",
         tag_keys: "capo_assurance.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
     ) -> "capo_assurance.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes tags from a resource.</p>
@@ -7201,13 +7201,13 @@ class AsyncAssuranceClient:
 
     async def update_comment(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         comment_id: "capo_assurance.types.comment_id.CommentId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         content: Optional["capo_assurance.types.comment_content.CommentContent"] = None,
     ) -> "capo_assurance.types.update_comment_output.UpdateCommentOutput":
@@ -7285,11 +7285,11 @@ class AsyncAssuranceClient:
 
     async def update_control(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         parent_control_id: Optional["capo_assurance.types.control_id.ControlID"] = None,
         title: Optional["capo_assurance.types.control_title.ControlTitle"] = None,
@@ -7389,11 +7389,11 @@ class AsyncAssuranceClient:
 
     async def update_control_group(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         title: Optional["capo_assurance.types.control_title.ControlTitle"] = None,
         description: Optional[
@@ -7471,8 +7471,8 @@ class AsyncAssuranceClient:
 
     async def update_environment(
         self,
-        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         *,
+        environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         description: Optional[
             "capo_assurance.types.environment_description.EnvironmentDescription"
@@ -7566,10 +7566,10 @@ class AsyncAssuranceClient:
 
     async def update_evidence(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         evidence_id: str,
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         title: Optional["capo_assurance.types.evidence_title.EvidenceTitle"] = None,
         description: Optional[
@@ -7663,10 +7663,10 @@ class AsyncAssuranceClient:
 
     async def update_framework(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         title: Optional["capo_assurance.types.framework_title.FrameworkTitle"] = None,
         description: Optional[
@@ -7736,9 +7736,9 @@ class AsyncAssuranceClient:
 
     async def update_permission_set(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         permission_set_id: "capo_assurance.types.permission_set_id.PermissionSetId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         name: Optional[
             "capo_assurance.types.permission_set_name.PermissionSetName"
@@ -7814,9 +7814,9 @@ class AsyncAssuranceClient:
 
     async def update_project(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         resource_filters: Optional[
             "capo_assurance.types.resource_filters_list.ResourceFiltersList"
@@ -7879,13 +7879,13 @@ class AsyncAssuranceClient:
 
     async def update_task(
         self,
+        *,
         environment_arn: "capo_assurance.types.environment_arn.EnvironmentArn",
         project: "capo_assurance.types.project_name.ProjectName",
         framework: "capo_assurance.types.framework_name.FrameworkName",
         framework_version: "capo_assurance.types.framework_version.FrameworkVersion",
         control_id: "capo_assurance.types.control_id.ControlID",
         task_id: "capo_assurance.types.task_id.TaskId",
-        *,
         config_overrides: Optional[AsyncAssuranceClientConfig] = None,
         assessment_id: Optional[
             "capo_assurance.types.assessment_id.AssessmentId"

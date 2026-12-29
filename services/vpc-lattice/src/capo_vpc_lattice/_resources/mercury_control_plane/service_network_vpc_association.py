@@ -54,9 +54,9 @@ class ServiceNetworkVpcAssociation:
 
     def create(
         self,
+        *,
         service_network_identifier: "capo_vpc_lattice.types.service_network_identifier_without_regex.ServiceNetworkIdentifierWithoutRegex",
         vpc_identifier: "capo_vpc_lattice.types.vpc_id.VpcId",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -133,8 +133,8 @@ class ServiceNetworkVpcAssociation:
 
     def read(
         self,
-        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         *,
+        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_service_network_vpc_association_response.GetServiceNetworkVpcAssociationResponse":
         """<p>Retrieves information about the specified association between a service network and a VPC.</p>
@@ -182,8 +182,8 @@ class ServiceNetworkVpcAssociation:
 
     def update(
         self,
-        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         *,
+        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         security_group_ids: Optional[
             "capo_vpc_lattice.types.security_group_list.SecurityGroupList"
@@ -246,8 +246,8 @@ class ServiceNetworkVpcAssociation:
 
     def delete(
         self,
-        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         *,
+        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_network_vpc_association_response.DeleteServiceNetworkVpcAssociationResponse":
         """<p>Disassociates the VPC from the service network. You can't disassociate the VPC if there is a create or update association in progress.</p>
@@ -363,9 +363,9 @@ class AsyncServiceNetworkVpcAssociation:
 
     async def create(
         self,
+        *,
         service_network_identifier: "capo_vpc_lattice.types.service_network_identifier_without_regex.ServiceNetworkIdentifierWithoutRegex",
         vpc_identifier: "capo_vpc_lattice.types.vpc_id.VpcId",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -443,8 +443,8 @@ class AsyncServiceNetworkVpcAssociation:
 
     async def read(
         self,
-        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         *,
+        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_service_network_vpc_association_response.GetServiceNetworkVpcAssociationResponse":
         """<p>Retrieves information about the specified association between a service network and a VPC.</p>
@@ -493,8 +493,8 @@ class AsyncServiceNetworkVpcAssociation:
 
     async def update(
         self,
-        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         *,
+        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         security_group_ids: Optional[
             "capo_vpc_lattice.types.security_group_list.SecurityGroupList"
@@ -558,8 +558,8 @@ class AsyncServiceNetworkVpcAssociation:
 
     async def delete(
         self,
-        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         *,
+        service_network_vpc_association_identifier: "capo_vpc_lattice.types.service_network_vpc_association_identifier.ServiceNetworkVpcAssociationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_network_vpc_association_response.DeleteServiceNetworkVpcAssociationResponse":
         """<p>Disassociates the VPC from the service network. You can't disassociate the VPC if there is a create or update association in progress.</p>

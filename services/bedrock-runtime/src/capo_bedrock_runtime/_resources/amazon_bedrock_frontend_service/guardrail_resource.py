@@ -43,10 +43,10 @@ class GuardrailResource:
     def apply_guardrail(
         self,
         guardrail_identifier: "capo_bedrock_runtime.types.guardrail_identifier.GuardrailIdentifier",
+        *,
         guardrail_version: "capo_bedrock_runtime.types.guardrail_version.GuardrailVersion",
         source: "capo_bedrock_runtime.types.guardrail_content_source.GuardrailContentSource",
         content: "capo_bedrock_runtime.types.guardrail_content_block_list.GuardrailContentBlockList",
-        *,
         config_overrides: Optional[BedrockRuntimeClientConfig] = None,
         output_scope: Optional[
             "capo_bedrock_runtime.types.guardrail_output_scope.GuardrailOutputScope"
@@ -131,9 +131,9 @@ class GuardrailResource:
 
     def invoke_guardrail_checks(
         self,
+        *,
         messages: "capo_bedrock_runtime.types.guardrail_checks_message_list.GuardrailChecksMessageList",
         checks: "capo_bedrock_runtime.types.guardrail_checks_config.GuardrailChecksConfig",
-        *,
         config_overrides: Optional[BedrockRuntimeClientConfig] = None,
     ) -> "capo_bedrock_runtime.types.invoke_guardrail_checks_response.InvokeGuardrailChecksResponse":
         """<p>Evaluates messages against inline guardrail checks. You specify the check configurations directly in the request, and Amazon Bedrock returns per-check results with severity or confidence scores.</p>
@@ -199,10 +199,10 @@ class AsyncGuardrailResource:
     async def apply_guardrail(
         self,
         guardrail_identifier: "capo_bedrock_runtime.types.guardrail_identifier.GuardrailIdentifier",
+        *,
         guardrail_version: "capo_bedrock_runtime.types.guardrail_version.GuardrailVersion",
         source: "capo_bedrock_runtime.types.guardrail_content_source.GuardrailContentSource",
         content: "capo_bedrock_runtime.types.guardrail_content_block_list.GuardrailContentBlockList",
-        *,
         config_overrides: Optional[AsyncBedrockRuntimeClientConfig] = None,
         output_scope: Optional[
             "capo_bedrock_runtime.types.guardrail_output_scope.GuardrailOutputScope"
@@ -288,9 +288,9 @@ class AsyncGuardrailResource:
 
     async def invoke_guardrail_checks(
         self,
+        *,
         messages: "capo_bedrock_runtime.types.guardrail_checks_message_list.GuardrailChecksMessageList",
         checks: "capo_bedrock_runtime.types.guardrail_checks_config.GuardrailChecksConfig",
-        *,
         config_overrides: Optional[AsyncBedrockRuntimeClientConfig] = None,
     ) -> "capo_bedrock_runtime.types.invoke_guardrail_checks_response.InvokeGuardrailChecksResponse":
         """<p>Evaluates messages against inline guardrail checks. You specify the check configurations directly in the request, and Amazon Bedrock returns per-check results with severity or confidence scores.</p>

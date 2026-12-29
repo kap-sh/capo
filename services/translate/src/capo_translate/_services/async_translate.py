@@ -226,9 +226,9 @@ class AsyncTranslateClient:
 
     async def create_parallel_data(
         self,
+        *,
         name: "capo_translate.types.resource_name.ResourceName",
         parallel_data_config: "capo_translate.types.parallel_data_config.ParallelDataConfig",
-        *,
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
         description: Optional["capo_translate.types.description.Description"] = None,
         encryption_key: Optional[
@@ -316,8 +316,8 @@ class AsyncTranslateClient:
 
     async def delete_parallel_data(
         self,
-        name: "capo_translate.types.resource_name.ResourceName",
         *,
+        name: "capo_translate.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
     ) -> (
         "capo_translate.types.delete_parallel_data_response.DeleteParallelDataResponse"
@@ -379,8 +379,8 @@ class AsyncTranslateClient:
 
     async def delete_terminology(
         self,
-        name: "capo_translate.types.resource_name.ResourceName",
         *,
+        name: "capo_translate.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
     ) -> None:
         """<p>A synchronous action that deletes a custom terminology.</p>
@@ -438,8 +438,8 @@ class AsyncTranslateClient:
 
     async def describe_text_translation_job(
         self,
-        job_id: "capo_translate.types.job_id.JobId",
         *,
+        job_id: "capo_translate.types.job_id.JobId",
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
     ) -> "capo_translate.types.describe_text_translation_job_response.DescribeTextTranslationJobResponse":
         """<p>Gets the properties associated with an asynchronous batch translation job including name, ID, status, source and target languages, input/output S3 buckets, and so on.</p>
@@ -498,8 +498,8 @@ class AsyncTranslateClient:
 
     async def get_parallel_data(
         self,
-        name: "capo_translate.types.resource_name.ResourceName",
         *,
+        name: "capo_translate.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
     ) -> "capo_translate.types.get_parallel_data_response.GetParallelDataResponse":
         """<p>Provides information about a parallel data resource.</p>
@@ -559,8 +559,8 @@ class AsyncTranslateClient:
 
     async def get_terminology(
         self,
-        name: "capo_translate.types.resource_name.ResourceName",
         *,
+        name: "capo_translate.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
         terminology_data_format: Optional[
             "capo_translate.types.terminology_data_format.TerminologyDataFormat"
@@ -626,10 +626,10 @@ class AsyncTranslateClient:
 
     async def import_terminology(
         self,
+        *,
         name: "capo_translate.types.resource_name.ResourceName",
         merge_strategy: "capo_translate.types.merge_strategy.MergeStrategy",
         terminology_data: "capo_translate.types.terminology_data.TerminologyData",
-        *,
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
         description: Optional["capo_translate.types.description.Description"] = None,
         encryption_key: Optional[
@@ -906,8 +906,8 @@ class AsyncTranslateClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_translate.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_translate.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
     ) -> "capo_translate.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all tags associated with a given Amazon Translate resource. For more information, see <a href="https://docs.aws.amazon.com/translate/latest/dg/tagging.html"> Tagging your resources</a>.</p>
@@ -1153,12 +1153,12 @@ class AsyncTranslateClient:
 
     async def start_text_translation_job(
         self,
+        *,
         input_data_config: "capo_translate.types.input_data_config.InputDataConfig",
         output_data_config: "capo_translate.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_translate.types.iam_role_arn.IamRoleArn",
         source_language_code: "capo_translate.types.language_code_string.LanguageCodeString",
         target_language_codes: "capo_translate.types.target_language_code_string_list.TargetLanguageCodeStringList",
-        *,
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
         job_name: Optional["capo_translate.types.job_name.JobName"] = None,
         terminology_names: Optional[
@@ -1257,8 +1257,8 @@ class AsyncTranslateClient:
 
     async def stop_text_translation_job(
         self,
-        job_id: "capo_translate.types.job_id.JobId",
         *,
+        job_id: "capo_translate.types.job_id.JobId",
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
     ) -> "capo_translate.types.stop_text_translation_job_response.StopTextTranslationJobResponse":
         """<p>Stops an asynchronous batch translation job that is in progress.</p> <p>If the job's state is <code>IN_PROGRESS</code>, the job will be marked for termination and put into the <code>STOP_REQUESTED</code> state. If the job completes before it can be stopped, it is put into the <code>COMPLETED</code> state. Otherwise, the job is put into the <code>STOPPED</code> state.</p> <p>Asynchronous batch translation jobs are started with the <a>StartTextTranslationJob</a> operation. You can use the <a>DescribeTextTranslationJob</a> or <a>ListTextTranslationJobs</a> operations to get a batch translation job's <code>JobId</code>.</p>
@@ -1317,9 +1317,9 @@ class AsyncTranslateClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_translate.types.resource_arn.ResourceArn",
         tags: "capo_translate.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
     ) -> "capo_translate.types.tag_resource_response.TagResourceResponse":
         """<p>Associates a specific tag with a resource. A tag is a key-value pair that adds as a metadata to a resource. For more information, see <a href="https://docs.aws.amazon.com/translate/latest/dg/tagging.html"> Tagging your resources</a>.</p>
@@ -1382,10 +1382,10 @@ class AsyncTranslateClient:
 
     async def translate_document(
         self,
+        *,
         document: "capo_translate.types.document.Document",
         source_language_code: "capo_translate.types.language_code_string.LanguageCodeString",
         target_language_code: "capo_translate.types.language_code_string.LanguageCodeString",
-        *,
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
         terminology_names: Optional[
             "capo_translate.types.resource_name_list.ResourceNameList"
@@ -1487,10 +1487,10 @@ class AsyncTranslateClient:
 
     async def translate_text(
         self,
+        *,
         text: "capo_translate.types.bounded_length_string.BoundedLengthString",
         source_language_code: "capo_translate.types.language_code_string.LanguageCodeString",
         target_language_code: "capo_translate.types.language_code_string.LanguageCodeString",
-        *,
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
         terminology_names: Optional[
             "capo_translate.types.resource_name_list.ResourceNameList"
@@ -1570,9 +1570,9 @@ class AsyncTranslateClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_translate.types.resource_arn.ResourceArn",
         tag_keys: "capo_translate.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
     ) -> "capo_translate.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a specific tag associated with an Amazon Translate resource. For more information, see <a href="https://docs.aws.amazon.com/translate/latest/dg/tagging.html"> Tagging your resources</a>.</p>
@@ -1634,9 +1634,9 @@ class AsyncTranslateClient:
 
     async def update_parallel_data(
         self,
+        *,
         name: "capo_translate.types.resource_name.ResourceName",
         parallel_data_config: "capo_translate.types.parallel_data_config.ParallelDataConfig",
-        *,
         config_overrides: Optional[AsyncTranslateClientConfig] = None,
         description: Optional["capo_translate.types.description.Description"] = None,
         client_token: Optional[

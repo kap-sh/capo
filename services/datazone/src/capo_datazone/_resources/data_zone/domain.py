@@ -49,8 +49,8 @@ class Domain:
 
     def create(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[str] = None,
         single_sign_on: Optional[
@@ -140,8 +140,8 @@ class Domain:
 
     def read(
         self,
-        identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_domain_output.GetDomainOutput":
         """<p>Gets an Amazon DataZone domain.</p>
@@ -189,8 +189,8 @@ class Domain:
 
     def update(
         self,
-        identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[str] = None,
         single_sign_on: Optional[
@@ -268,8 +268,8 @@ class Domain:
 
     def delete(
         self,
-        identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional[str] = None,
         skip_deletion_check: Optional[bool] = None,
@@ -409,8 +409,8 @@ class AsyncDomain:
 
     async def create(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         description: Optional[str] = None,
         single_sign_on: Optional[
@@ -501,8 +501,8 @@ class AsyncDomain:
 
     async def read(
         self,
-        identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_domain_output.GetDomainOutput":
         """<p>Gets an Amazon DataZone domain.</p>
@@ -553,8 +553,8 @@ class AsyncDomain:
 
     async def update(
         self,
-        identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         description: Optional[str] = None,
         single_sign_on: Optional[
@@ -633,8 +633,8 @@ class AsyncDomain:
 
     async def delete(
         self,
-        identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         client_token: Optional[str] = None,
         skip_deletion_check: Optional[bool] = None,

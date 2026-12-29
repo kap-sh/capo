@@ -58,10 +58,10 @@ class PaymentIntentResource:
     def create(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_connector_id: "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId",
         checkout_details: "capo_bedrock_agentcore.types.payment_intent_checkout_details.PaymentIntentCheckoutDetails",
         capture_strategy: "capo_bedrock_agentcore.types.capture_strategy.CaptureStrategy",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -430,8 +430,8 @@ class PaymentIntentResource:
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
         payment_intent_id: "capo_bedrock_agentcore.types.payment_intent_id.PaymentIntentId",
-        parent_origin: "capo_bedrock_agentcore.types.buyer_approval_parent_origin.BuyerApprovalParentOrigin",
         *,
+        parent_origin: "capo_bedrock_agentcore.types.buyer_approval_parent_origin.BuyerApprovalParentOrigin",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -597,10 +597,10 @@ class AsyncPaymentIntentResource:
     async def create(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_connector_id: "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId",
         checkout_details: "capo_bedrock_agentcore.types.payment_intent_checkout_details.PaymentIntentCheckoutDetails",
         capture_strategy: "capo_bedrock_agentcore.types.capture_strategy.CaptureStrategy",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -974,8 +974,8 @@ class AsyncPaymentIntentResource:
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
         payment_intent_id: "capo_bedrock_agentcore.types.payment_intent_id.PaymentIntentId",
-        parent_origin: "capo_bedrock_agentcore.types.buyer_approval_parent_origin.BuyerApprovalParentOrigin",
         *,
+        parent_origin: "capo_bedrock_agentcore.types.buyer_approval_parent_origin.BuyerApprovalParentOrigin",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[

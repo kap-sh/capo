@@ -220,11 +220,11 @@ class AsyncOSISClient:
 
     async def create_pipeline(
         self,
+        *,
         pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         min_units: "capo_osis.types.pipeline_units.PipelineUnits",
         max_units: "capo_osis.types.pipeline_units.PipelineUnits",
         pipeline_configuration_body: "capo_osis.types.pipeline_configuration_body.PipelineConfigurationBody",
-        *,
         config_overrides: Optional[AsyncOSISClientConfig] = None,
         log_publishing_options: Optional[
             "capo_osis.types.log_publishing_options.LogPublishingOptions"
@@ -311,9 +311,9 @@ class AsyncOSISClient:
 
     async def create_pipeline_endpoint(
         self,
+        *,
         pipeline_arn: "capo_osis.types.pipeline_arn.PipelineArn",
         vpc_options: "capo_osis.types.pipeline_endpoint_vpc_options.PipelineEndpointVpcOptions",
-        *,
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.create_pipeline_endpoint_response.CreatePipelineEndpointResponse":
         """<p>Creates a VPC endpoint for an OpenSearch Ingestion pipeline. Pipeline endpoints allow you to ingest data from your VPC into pipelines that you have access to.</p>
@@ -365,8 +365,8 @@ class AsyncOSISClient:
 
     async def delete_pipeline(
         self,
-        pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         *,
+        pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.delete_pipeline_response.DeletePipelineResponse":
         """<p>Deletes an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/delete-pipeline.html">Deleting Amazon OpenSearch Ingestion pipelines</a>.</p>
@@ -416,8 +416,8 @@ class AsyncOSISClient:
 
     async def delete_pipeline_endpoint(
         self,
-        endpoint_id: "capo_osis.types.pipeline_endpoint_id.PipelineEndpointId",
         *,
+        endpoint_id: "capo_osis.types.pipeline_endpoint_id.PipelineEndpointId",
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.delete_pipeline_endpoint_response.DeletePipelineEndpointResponse":
         """<p>Deletes a VPC endpoint for an OpenSearch Ingestion pipeline.</p>
@@ -465,8 +465,8 @@ class AsyncOSISClient:
 
     async def delete_resource_policy(
         self,
-        resource_arn: "capo_osis.types.pipeline_arn.PipelineArn",
         *,
+        resource_arn: "capo_osis.types.pipeline_arn.PipelineArn",
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.delete_resource_policy_response.DeleteResourcePolicyResponse":
         """<p>Deletes a resource-based policy from an OpenSearch Ingestion resource.</p>
@@ -516,8 +516,8 @@ class AsyncOSISClient:
 
     async def get_pipeline(
         self,
-        pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         *,
+        pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.get_pipeline_response.GetPipelineResponse":
         """<p>Retrieves information about an OpenSearch Ingestion pipeline.</p>
@@ -566,8 +566,8 @@ class AsyncOSISClient:
 
     async def get_pipeline_blueprint(
         self,
-        blueprint_name: "capo_osis.types.string.String",
         *,
+        blueprint_name: "capo_osis.types.string.String",
         config_overrides: Optional[AsyncOSISClientConfig] = None,
         format: Optional["capo_osis.types.blueprint_format.BlueprintFormat"] = None,
     ) -> "capo_osis.types.get_pipeline_blueprint_response.GetPipelineBlueprintResponse":
@@ -620,8 +620,8 @@ class AsyncOSISClient:
 
     async def get_pipeline_change_progress(
         self,
-        pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         *,
+        pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.get_pipeline_change_progress_response.GetPipelineChangeProgressResponse":
         """<p>Returns progress information for the current change happening on an OpenSearch Ingestion pipeline. Currently, this operation only returns information when a pipeline is being created.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/creating-pipeline.html#get-pipeline-progress">Tracking the status of pipeline creation</a>.</p>
@@ -670,8 +670,8 @@ class AsyncOSISClient:
 
     async def get_resource_policy(
         self,
-        resource_arn: "capo_osis.types.pipeline_arn.PipelineArn",
         *,
+        resource_arn: "capo_osis.types.pipeline_arn.PipelineArn",
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Retrieves the resource-based policy attached to an OpenSearch Ingestion resource.</p>
@@ -991,8 +991,8 @@ class AsyncOSISClient:
 
     async def list_tags_for_resource(
         self,
-        arn: "capo_osis.types.pipeline_arn.PipelineArn",
         *,
+        arn: "capo_osis.types.pipeline_arn.PipelineArn",
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all resource tags associated with an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/tag-pipeline.html">Tagging Amazon OpenSearch Ingestion pipelines</a>.</p>
@@ -1041,9 +1041,9 @@ class AsyncOSISClient:
 
     async def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_osis.types.pipeline_arn.PipelineArn",
         policy: "capo_osis.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.put_resource_policy_response.PutResourcePolicyResponse":
         """<p>Attaches a resource-based policy to an OpenSearch Ingestion resource. Resource-based policies grant permissions to principals to perform actions on the resource.</p>
@@ -1095,9 +1095,9 @@ class AsyncOSISClient:
 
     async def revoke_pipeline_endpoint_connections(
         self,
+        *,
         pipeline_arn: "capo_osis.types.pipeline_arn.PipelineArn",
         endpoint_ids: "capo_osis.types.pipeline_endpoint_ids_list.PipelineEndpointIdsList",
-        *,
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.revoke_pipeline_endpoint_connections_response.RevokePipelineEndpointConnectionsResponse":
         """<p>Revokes pipeline endpoints from specified endpoint IDs.</p>
@@ -1148,8 +1148,8 @@ class AsyncOSISClient:
 
     async def start_pipeline(
         self,
-        pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         *,
+        pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.start_pipeline_response.StartPipelineResponse":
         """<p>Starts an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/pipeline--stop-start.html#pipeline--start">Starting an OpenSearch Ingestion pipeline</a>.</p>
@@ -1199,8 +1199,8 @@ class AsyncOSISClient:
 
     async def stop_pipeline(
         self,
-        pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         *,
+        pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.stop_pipeline_response.StopPipelineResponse":
         """<p>Stops an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/pipeline--stop-start.html#pipeline--stop">Stopping an OpenSearch Ingestion pipeline</a>.</p>
@@ -1250,9 +1250,9 @@ class AsyncOSISClient:
 
     async def tag_resource(
         self,
+        *,
         arn: "capo_osis.types.pipeline_arn.PipelineArn",
         tags: "capo_osis.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.tag_resource_response.TagResourceResponse":
         """<p>Tags an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/tag-pipeline.html">Tagging Amazon OpenSearch Ingestion pipelines</a>.</p>
@@ -1304,9 +1304,9 @@ class AsyncOSISClient:
 
     async def untag_resource(
         self,
+        *,
         arn: "capo_osis.types.pipeline_arn.PipelineArn",
         tag_keys: "capo_osis.types.string_list.StringList",
-        *,
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from an OpenSearch Ingestion pipeline. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/tag-pipeline.html">Tagging Amazon OpenSearch Ingestion pipelines</a>.</p>
@@ -1357,8 +1357,8 @@ class AsyncOSISClient:
 
     async def update_pipeline(
         self,
-        pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         *,
+        pipeline_name: "capo_osis.types.pipeline_name.PipelineName",
         config_overrides: Optional[AsyncOSISClientConfig] = None,
         min_units: Optional["capo_osis.types.pipeline_units.PipelineUnits"] = None,
         max_units: Optional["capo_osis.types.pipeline_units.PipelineUnits"] = None,
@@ -1444,8 +1444,8 @@ class AsyncOSISClient:
 
     async def validate_pipeline(
         self,
-        pipeline_configuration_body: "capo_osis.types.pipeline_configuration_body.PipelineConfigurationBody",
         *,
+        pipeline_configuration_body: "capo_osis.types.pipeline_configuration_body.PipelineConfigurationBody",
         config_overrides: Optional[AsyncOSISClientConfig] = None,
     ) -> "capo_osis.types.validate_pipeline_response.ValidatePipelineResponse":
         r"""<p>Checks whether an OpenSearch Ingestion pipeline configuration is valid prior to creation. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/creating-pipeline.html">Creating Amazon OpenSearch Ingestion pipelines</a>.</p>

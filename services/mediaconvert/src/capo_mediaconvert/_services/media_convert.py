@@ -309,8 +309,8 @@ class MediaConvertClient:
 
     def cancel_job(
         self,
-        id: "capo_mediaconvert.types.__string.__string",
         *,
+        id: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
     ) -> "capo_mediaconvert.types.cancel_job_response.CancelJobResponse":
         """Permanently cancel a job. Once you have canceled a job, you can't start it again.
@@ -808,8 +808,8 @@ class MediaConvertClient:
 
     def delete_job_template(
         self,
-        name: "capo_mediaconvert.types.__string.__string",
         *,
+        name: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
     ) -> (
         "capo_mediaconvert.types.delete_job_template_response.DeleteJobTemplateResponse"
@@ -904,8 +904,8 @@ class MediaConvertClient:
 
     def delete_preset(
         self,
-        name: "capo_mediaconvert.types.__string.__string",
         *,
+        name: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
     ) -> "capo_mediaconvert.types.delete_preset_response.DeletePresetResponse":
         """Permanently delete a preset you have created.
@@ -955,8 +955,8 @@ class MediaConvertClient:
 
     def delete_queue(
         self,
-        name: "capo_mediaconvert.types.__string.__string",
         *,
+        name: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
     ) -> "capo_mediaconvert.types.delete_queue_response.DeleteQueueResponse":
         """Permanently delete a queue you have created.
@@ -1095,8 +1095,8 @@ class MediaConvertClient:
 
     def disassociate_certificate(
         self,
-        arn: "capo_mediaconvert.types.__string.__string",
         *,
+        arn: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
     ) -> "capo_mediaconvert.types.disassociate_certificate_response.DisassociateCertificateResponse":
         """Removes an association between the Amazon Resource Name (ARN) of an AWS Certificate Manager (ACM) certificate and an AWS Elemental MediaConvert resource.
@@ -1146,8 +1146,8 @@ class MediaConvertClient:
 
     def get_job(
         self,
-        id: "capo_mediaconvert.types.__string.__string",
         *,
+        id: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
     ) -> "capo_mediaconvert.types.get_job_response.GetJobResponse":
         """Retrieve the JSON for a specific transcoding job.
@@ -1195,8 +1195,8 @@ class MediaConvertClient:
 
     def get_jobs_query_results(
         self,
-        id: "capo_mediaconvert.types.__string.__string",
         *,
+        id: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
     ) -> "capo_mediaconvert.types.get_jobs_query_results_response.GetJobsQueryResultsResponse":
         """Retrieve a JSON array of up to twenty of your most recent jobs matched by a jobs query.
@@ -1246,8 +1246,8 @@ class MediaConvertClient:
 
     def get_job_template(
         self,
-        name: "capo_mediaconvert.types.__string.__string",
         *,
+        name: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
     ) -> "capo_mediaconvert.types.get_job_template_response.GetJobTemplateResponse":
         """Retrieve the JSON for a specific job template.
@@ -1340,8 +1340,8 @@ class MediaConvertClient:
 
     def get_preset(
         self,
-        name: "capo_mediaconvert.types.__string.__string",
         *,
+        name: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
     ) -> "capo_mediaconvert.types.get_preset_response.GetPresetResponse":
         """Retrieve the JSON for a specific preset.
@@ -1391,8 +1391,8 @@ class MediaConvertClient:
 
     def get_queue(
         self,
-        name: "capo_mediaconvert.types.__string.__string",
         *,
+        name: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
     ) -> "capo_mediaconvert.types.get_queue_response.GetQueueResponse":
         """Retrieve the JSON for a specific queue.
@@ -1836,8 +1836,8 @@ class MediaConvertClient:
 
     def list_tags_for_resource(
         self,
-        arn: "capo_mediaconvert.types.__string.__string",
         *,
+        arn: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
     ) -> "capo_mediaconvert.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """Retrieve the tags for a MediaConvert resource.
@@ -2300,8 +2300,8 @@ class MediaConvertClient:
 
     def untag_resource(
         self,
-        arn: "capo_mediaconvert.types.__string.__string",
         *,
+        arn: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
         tag_keys: Optional[
             "capo_mediaconvert.types.__list_of__string.__listOf__string"
@@ -2357,8 +2357,8 @@ class MediaConvertClient:
 
     def update_job_template(
         self,
-        name: "capo_mediaconvert.types.__string.__string",
         *,
+        name: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
         acceleration_settings: Optional[
             "capo_mediaconvert.types.acceleration_settings.AccelerationSettings"
@@ -2458,8 +2458,8 @@ class MediaConvertClient:
 
     def update_preset(
         self,
-        name: "capo_mediaconvert.types.__string.__string",
         *,
+        name: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
         category: Optional["capo_mediaconvert.types.__string.__string"] = None,
         description: Optional["capo_mediaconvert.types.__string.__string"] = None,
@@ -2523,8 +2523,8 @@ class MediaConvertClient:
 
     def update_queue(
         self,
-        name: "capo_mediaconvert.types.__string.__string",
         *,
+        name: "capo_mediaconvert.types.__string.__string",
         config_overrides: Optional[MediaConvertClientConfig] = None,
         concurrent_jobs: Optional["capo_mediaconvert.types.__integer.__integer"] = None,
         description: Optional["capo_mediaconvert.types.__string.__string"] = None,

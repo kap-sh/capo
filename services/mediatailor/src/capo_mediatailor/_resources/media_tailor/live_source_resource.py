@@ -46,10 +46,10 @@ class LiveSourceResource:
 
     def put(
         self,
+        *,
         http_package_configurations: "capo_mediatailor.types.http_package_configurations.HttpPackageConfigurations",
         live_source_name: "capo_mediatailor.types.__string.__string",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         tags: Optional[
             "capo_mediatailor.types.__map_of__string.__mapOf__string"
@@ -102,9 +102,9 @@ class LiveSourceResource:
 
     def read(
         self,
+        *,
         live_source_name: "capo_mediatailor.types.__string.__string",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.describe_live_source_response.DescribeLiveSourceResponse":
         """<p>The live source to describe.</p>
@@ -149,10 +149,10 @@ class LiveSourceResource:
 
     def update(
         self,
+        *,
         http_package_configurations: "capo_mediatailor.types.http_package_configurations.HttpPackageConfigurations",
         live_source_name: "capo_mediatailor.types.__string.__string",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.update_live_source_response.UpdateLiveSourceResponse":
         """<p>Updates a live source's configuration.</p>
@@ -199,9 +199,9 @@ class LiveSourceResource:
 
     def delete(
         self,
+        *,
         live_source_name: "capo_mediatailor.types.__string.__string",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_live_source_response.DeleteLiveSourceResponse":
         """<p>The live source to delete.</p>
@@ -246,8 +246,8 @@ class LiveSourceResource:
 
     def list(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mediatailor.types.__string.__string"] = None,
@@ -303,10 +303,10 @@ class AsyncLiveSourceResource:
 
     async def put(
         self,
+        *,
         http_package_configurations: "capo_mediatailor.types.http_package_configurations.HttpPackageConfigurations",
         live_source_name: "capo_mediatailor.types.__string.__string",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         tags: Optional[
             "capo_mediatailor.types.__map_of__string.__mapOf__string"
@@ -360,9 +360,9 @@ class AsyncLiveSourceResource:
 
     async def read(
         self,
+        *,
         live_source_name: "capo_mediatailor.types.__string.__string",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.describe_live_source_response.DescribeLiveSourceResponse":
         """<p>The live source to describe.</p>
@@ -408,10 +408,10 @@ class AsyncLiveSourceResource:
 
     async def update(
         self,
+        *,
         http_package_configurations: "capo_mediatailor.types.http_package_configurations.HttpPackageConfigurations",
         live_source_name: "capo_mediatailor.types.__string.__string",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.update_live_source_response.UpdateLiveSourceResponse":
         """<p>Updates a live source's configuration.</p>
@@ -459,9 +459,9 @@ class AsyncLiveSourceResource:
 
     async def delete(
         self,
+        *,
         live_source_name: "capo_mediatailor.types.__string.__string",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_live_source_response.DeleteLiveSourceResponse":
         """<p>The live source to delete.</p>
@@ -507,8 +507,8 @@ class AsyncLiveSourceResource:
 
     async def list(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mediatailor.types.__string.__string"] = None,

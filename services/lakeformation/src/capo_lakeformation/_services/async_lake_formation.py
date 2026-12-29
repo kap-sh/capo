@@ -373,9 +373,9 @@ class AsyncLakeFormationClient:
 
     async def add_lf_tags_to_resource(
         self,
+        *,
         resource: "capo_lakeformation.types.resource.Resource",
         lf_tags: "capo_lakeformation.types.lf_tags_list.LFTagsList",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -433,9 +433,9 @@ class AsyncLakeFormationClient:
 
     async def analyze_access(
         self,
+        *,
         principal: "capo_lakeformation.types.data_lake_principal.DataLakePrincipal",
         resource: "capo_lakeformation.types.resource.Resource",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         groups: Optional[
             "capo_lakeformation.types.analyze_access_group_list.AnalyzeAccessGroupList"
@@ -501,10 +501,10 @@ class AsyncLakeFormationClient:
 
     async def assume_decorated_role_with_saml(
         self,
+        *,
         saml_assertion: "capo_lakeformation.types.saml_assertion_string.SAMLAssertionString",
         role_arn: "capo_lakeformation.types.iam_role_arn.IAMRoleArn",
         principal_arn: "capo_lakeformation.types.iamsaml_provider_arn.IAMSAMLProviderArn",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         duration_seconds: Optional[
             "capo_lakeformation.types.credential_timeout_duration_second_integer.CredentialTimeoutDurationSecondInteger"
@@ -563,9 +563,9 @@ class AsyncLakeFormationClient:
 
     async def attach_rls_policy(
         self,
+        *,
         name: "capo_lakeformation.types.name_string.NameString",
         resource: "capo_lakeformation.types.resource.Resource",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         principal: Optional[
             "capo_lakeformation.types.data_lake_principal.DataLakePrincipal"
@@ -635,8 +635,8 @@ class AsyncLakeFormationClient:
 
     async def batch_grant_permissions(
         self,
-        entries: "capo_lakeformation.types.batch_permissions_request_entry_list.BatchPermissionsRequestEntryList",
         *,
+        entries: "capo_lakeformation.types.batch_permissions_request_entry_list.BatchPermissionsRequestEntryList",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -688,8 +688,8 @@ class AsyncLakeFormationClient:
 
     async def batch_revoke_permissions(
         self,
-        entries: "capo_lakeformation.types.batch_permissions_request_entry_list.BatchPermissionsRequestEntryList",
         *,
+        entries: "capo_lakeformation.types.batch_permissions_request_entry_list.BatchPermissionsRequestEntryList",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -741,8 +741,8 @@ class AsyncLakeFormationClient:
 
     async def cancel_transaction(
         self,
-        transaction_id: "capo_lakeformation.types.transaction_id_string.TransactionIdString",
         *,
+        transaction_id: "capo_lakeformation.types.transaction_id_string.TransactionIdString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> (
         "capo_lakeformation.types.cancel_transaction_response.CancelTransactionResponse"
@@ -795,8 +795,8 @@ class AsyncLakeFormationClient:
 
     async def commit_transaction(
         self,
-        transaction_id: "capo_lakeformation.types.transaction_id_string.TransactionIdString",
         *,
+        transaction_id: "capo_lakeformation.types.transaction_id_string.TransactionIdString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> (
         "capo_lakeformation.types.commit_transaction_response.CommitTransactionResponse"
@@ -848,8 +848,8 @@ class AsyncLakeFormationClient:
 
     async def create_data_cells_filter(
         self,
-        table_data: "capo_lakeformation.types.data_cells_filter.DataCellsFilter",
         *,
+        table_data: "capo_lakeformation.types.data_cells_filter.DataCellsFilter",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "capo_lakeformation.types.create_data_cells_filter_response.CreateDataCellsFilterResponse":
         """<p>Creates a data cell filter to allow one to grant access to certain columns on certain rows.</p>
@@ -978,9 +978,9 @@ class AsyncLakeFormationClient:
 
     async def create_lake_formation_opt_in(
         self,
+        *,
         principal: "capo_lakeformation.types.data_lake_principal.DataLakePrincipal",
         resource: "capo_lakeformation.types.resource.Resource",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         condition: Optional["capo_lakeformation.types.condition.Condition"] = None,
     ) -> "capo_lakeformation.types.create_lake_formation_opt_in_response.CreateLakeFormationOptInResponse":
@@ -1032,9 +1032,9 @@ class AsyncLakeFormationClient:
 
     async def create_lf_tag(
         self,
+        *,
         tag_key: "capo_lakeformation.types.lf_tag_key.LFTagKey",
         tag_values: "capo_lakeformation.types.tag_value_list.TagValueList",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -1092,9 +1092,9 @@ class AsyncLakeFormationClient:
 
     async def create_lf_tag_expression(
         self,
+        *,
         name: "capo_lakeformation.types.name_string.NameString",
         expression: "capo_lakeformation.types.expression.Expression",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         description: Optional[
             "capo_lakeformation.types.description_string.DescriptionString"
@@ -1158,10 +1158,10 @@ class AsyncLakeFormationClient:
 
     async def create_rls_policy(
         self,
+        *,
         name: "capo_lakeformation.types.name_string.NameString",
         attachment_columns: "capo_lakeformation.types.column_list.ColumnList",
         filter_expression: "capo_lakeformation.types.predicate_string.PredicateString",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "capo_lakeformation.types.create_rls_policy_response.CreateRLSPolicyResponse":
         """<p>Creates a row-level security (RLS) policy. A row-level security policy defines a filter expression that Lake Formation evaluates to determine which rows of a table a principal is allowed to see. The policy is created independently of any resource, and is later associated with a resource and principal using <code>AttachRLSPolicy</code>.</p>
@@ -1336,9 +1336,9 @@ class AsyncLakeFormationClient:
 
     async def delete_lake_formation_opt_in(
         self,
+        *,
         principal: "capo_lakeformation.types.data_lake_principal.DataLakePrincipal",
         resource: "capo_lakeformation.types.resource.Resource",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         condition: Optional["capo_lakeformation.types.condition.Condition"] = None,
     ) -> "capo_lakeformation.types.delete_lake_formation_opt_in_response.DeleteLakeFormationOptInResponse":
@@ -1389,8 +1389,8 @@ class AsyncLakeFormationClient:
 
     async def delete_lf_tag(
         self,
-        tag_key: "capo_lakeformation.types.lf_tag_key.LFTagKey",
         *,
+        tag_key: "capo_lakeformation.types.lf_tag_key.LFTagKey",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -1445,8 +1445,8 @@ class AsyncLakeFormationClient:
 
     async def delete_lf_tag_expression(
         self,
-        name: "capo_lakeformation.types.name_string.NameString",
         *,
+        name: "capo_lakeformation.types.name_string.NameString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -1501,11 +1501,11 @@ class AsyncLakeFormationClient:
 
     async def delete_objects_on_cancel(
         self,
+        *,
         database_name: "capo_lakeformation.types.name_string.NameString",
         table_name: "capo_lakeformation.types.name_string.NameString",
         transaction_id: "capo_lakeformation.types.transaction_id_string.TransactionIdString",
         objects: "capo_lakeformation.types.virtual_object_list.VirtualObjectList",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -1569,8 +1569,8 @@ class AsyncLakeFormationClient:
 
     async def delete_rls_policy(
         self,
-        name: "capo_lakeformation.types.name_string.NameString",
         *,
+        name: "capo_lakeformation.types.name_string.NameString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "capo_lakeformation.types.delete_rls_policy_response.DeleteRLSPolicyResponse":
         """<p>Deletes a row-level security policy. Any active attachments of the policy are automatically removed as part of the deletion, so you do not need to detach the policy first.</p>
@@ -1620,8 +1620,8 @@ class AsyncLakeFormationClient:
 
     async def deregister_resource(
         self,
-        resource_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         *,
+        resource_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "capo_lakeformation.types.deregister_resource_response.DeregisterResourceResponse":
         """<p>Deregisters the resource as managed by the Data Catalog.</p> <p>When you deregister a path, Lake Formation removes the path from the inline policy attached to your service-linked role.</p>
@@ -1722,8 +1722,8 @@ class AsyncLakeFormationClient:
 
     async def describe_resource(
         self,
-        resource_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         *,
+        resource_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "capo_lakeformation.types.describe_resource_response.DescribeResourceResponse":
         """<p>Retrieves the current data access role for the given resource registered in Lake Formation.</p>
@@ -1771,8 +1771,8 @@ class AsyncLakeFormationClient:
 
     async def describe_transaction(
         self,
-        transaction_id: "capo_lakeformation.types.transaction_id_string.TransactionIdString",
         *,
+        transaction_id: "capo_lakeformation.types.transaction_id_string.TransactionIdString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "capo_lakeformation.types.describe_transaction_response.DescribeTransactionResponse":
         """<p>Returns the details of a single transaction.</p>
@@ -1820,9 +1820,9 @@ class AsyncLakeFormationClient:
 
     async def detach_rls_policy(
         self,
+        *,
         name: "capo_lakeformation.types.name_string.NameString",
         resource: "capo_lakeformation.types.resource.Resource",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         principal: Optional[
             "capo_lakeformation.types.data_lake_principal.DataLakePrincipal"
@@ -1946,11 +1946,11 @@ class AsyncLakeFormationClient:
 
     async def get_data_cells_filter(
         self,
+        *,
         table_catalog_id: "capo_lakeformation.types.catalog_id_string.CatalogIdString",
         database_name: "capo_lakeformation.types.name_string.NameString",
         table_name: "capo_lakeformation.types.name_string.NameString",
         name: "capo_lakeformation.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "capo_lakeformation.types.get_data_cells_filter_response.GetDataCellsFilterResponse":
         """<p>Returns a data cells filter.</p>
@@ -2095,8 +2095,8 @@ class AsyncLakeFormationClient:
 
     async def get_effective_permissions_for_path(
         self,
-        resource_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         *,
+        resource_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -2158,8 +2158,8 @@ class AsyncLakeFormationClient:
 
     async def iter_get_effective_permissions_for_path(
         self,
-        resource_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         *,
+        resource_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -2170,9 +2170,9 @@ class AsyncLakeFormationClient:
         _token = next_token
         while True:
             _response = await self.get_effective_permissions_for_path(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
+                resource_arn=resource_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2184,8 +2184,8 @@ class AsyncLakeFormationClient:
 
     async def get_glue_function_session_context(
         self,
-        user_defined_function_arns: "capo_lakeformation.types.resource_arn_list.ResourceArnList",
         *,
+        user_defined_function_arns: "capo_lakeformation.types.resource_arn_list.ResourceArnList",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         duration_seconds: Optional[
             "capo_lakeformation.types.session_duration_second_integer.SessionDurationSecondInteger"
@@ -2240,8 +2240,8 @@ class AsyncLakeFormationClient:
 
     async def get_lf_tag(
         self,
-        tag_key: "capo_lakeformation.types.lf_tag_key.LFTagKey",
         *,
+        tag_key: "capo_lakeformation.types.lf_tag_key.LFTagKey",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -2296,8 +2296,8 @@ class AsyncLakeFormationClient:
 
     async def get_lf_tag_expression(
         self,
-        name: "capo_lakeformation.types.name_string.NameString",
         *,
+        name: "capo_lakeformation.types.name_string.NameString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -2352,8 +2352,8 @@ class AsyncLakeFormationClient:
 
     async def get_query_state(
         self,
-        query_id: "capo_lakeformation.types.get_query_state_request_query_id_string.GetQueryStateRequestQueryIdString",
         *,
+        query_id: "capo_lakeformation.types.get_query_state_request_query_id_string.GetQueryStateRequestQueryIdString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "capo_lakeformation.types.get_query_state_response.GetQueryStateResponse":
         """<p>Returns the state of a query previously submitted. Clients are expected to poll <code>GetQueryState</code> to monitor the current state of the planning before retrieving the work units. A query state is only visible to the principal that made the initial call to <code>StartQueryPlanning</code>.</p>
@@ -2400,8 +2400,8 @@ class AsyncLakeFormationClient:
 
     async def get_query_statistics(
         self,
-        query_id: "capo_lakeformation.types.get_query_statistics_request_query_id_string.GetQueryStatisticsRequestQueryIdString",
         *,
+        query_id: "capo_lakeformation.types.get_query_statistics_request_query_id_string.GetQueryStatisticsRequestQueryIdString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "capo_lakeformation.types.get_query_statistics_response.GetQueryStatisticsResponse":
         """<p>Retrieves statistics on the planning and execution of a query.</p>
@@ -2451,8 +2451,8 @@ class AsyncLakeFormationClient:
 
     async def get_resource_lf_tags(
         self,
-        resource: "capo_lakeformation.types.resource.Resource",
         *,
+        resource: "capo_lakeformation.types.resource.Resource",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -2514,8 +2514,8 @@ class AsyncLakeFormationClient:
 
     async def get_rls_policy(
         self,
-        name: "capo_lakeformation.types.name_string.NameString",
         *,
+        name: "capo_lakeformation.types.name_string.NameString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "capo_lakeformation.types.get_rls_policy_response.GetRLSPolicyResponse":
         """<p>Returns the definition of a row-level security policy, including its attachment columns and filter expression.</p>
@@ -2564,9 +2564,9 @@ class AsyncLakeFormationClient:
 
     async def get_table_objects(
         self,
+        *,
         database_name: "capo_lakeformation.types.name_string.NameString",
         table_name: "capo_lakeformation.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -2653,9 +2653,9 @@ class AsyncLakeFormationClient:
 
     async def iter_get_table_objects(
         self,
+        *,
         database_name: "capo_lakeformation.types.name_string.NameString",
         table_name: "capo_lakeformation.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -2677,10 +2677,10 @@ class AsyncLakeFormationClient:
         _token = next_token
         while True:
             _response = await self.get_table_objects(
-                database_name=database_name,
-                table_name=table_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
+                database_name=database_name,
+                table_name=table_name,
                 transaction_id=transaction_id,
                 query_as_of_time=query_as_of_time,
                 partition_predicate=partition_predicate,
@@ -2766,8 +2766,8 @@ class AsyncLakeFormationClient:
 
     async def get_temporary_glue_function_credentials(
         self,
-        user_defined_function_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         *,
+        user_defined_function_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         audit_context: Optional[
             "capo_lakeformation.types.audit_context.AuditContext"
@@ -2823,9 +2823,9 @@ class AsyncLakeFormationClient:
 
     async def get_temporary_glue_partition_credentials(
         self,
+        *,
         table_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         partition: "capo_lakeformation.types.partition_value_list.PartitionValueList",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         permissions: Optional[
             "capo_lakeformation.types.permission_list.PermissionList"
@@ -2901,8 +2901,8 @@ class AsyncLakeFormationClient:
 
     async def get_temporary_glue_table_credentials(
         self,
-        table_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         *,
+        table_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         permissions: Optional[
             "capo_lakeformation.types.permission_list.PermissionList"
@@ -2987,10 +2987,10 @@ class AsyncLakeFormationClient:
     @asynccontextmanager
     async def get_work_unit_results(
         self,
+        *,
         query_id: "capo_lakeformation.types.get_work_unit_results_request_query_id_string.GetWorkUnitResultsRequestQueryIdString",
         work_unit_id: "capo_lakeformation.types.get_work_unit_results_request_work_unit_id_long.GetWorkUnitResultsRequestWorkUnitIdLong",
         work_unit_token: "capo_lakeformation.types.synthetic_get_work_unit_results_request_work_unit_token_string.SyntheticGetWorkUnitResultsRequestWorkUnitTokenString",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "AsyncGenerator[capo_lakeformation.types.get_work_unit_results_response.GetWorkUnitResultsResponse]":
         """<p>Returns the work units resulting from the query. Work units can be executed in any order and in parallel. </p>
@@ -3070,8 +3070,8 @@ class AsyncLakeFormationClient:
 
     async def get_work_units(
         self,
-        query_id: "capo_lakeformation.types.get_work_units_request_query_id_string.GetWorkUnitsRequestQueryIdString",
         *,
+        query_id: "capo_lakeformation.types.get_work_units_request_query_id_string.GetWorkUnitsRequestQueryIdString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         next_token: Optional["capo_lakeformation.types.token.Token"] = None,
         page_size: Optional[int] = None,
@@ -3128,8 +3128,8 @@ class AsyncLakeFormationClient:
 
     async def iter_get_work_units(
         self,
-        query_id: "capo_lakeformation.types.get_work_units_request_query_id_string.GetWorkUnitsRequestQueryIdString",
         *,
+        query_id: "capo_lakeformation.types.get_work_units_request_query_id_string.GetWorkUnitsRequestQueryIdString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         next_token: Optional["capo_lakeformation.types.token.Token"] = None,
         page_size: Optional[int] = None,
@@ -3137,10 +3137,10 @@ class AsyncLakeFormationClient:
         _token = next_token
         while True:
             _response = await self.get_work_units(
-                query_id=query_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 page_size=page_size,
+                query_id=query_id,
             )
             _page = _resolve_path(_response, ("work_unit_ranges",))
             for _item in _page or []:
@@ -3152,10 +3152,10 @@ class AsyncLakeFormationClient:
 
     async def grant_permissions(
         self,
+        *,
         principal: "capo_lakeformation.types.data_lake_principal.DataLakePrincipal",
         resource: "capo_lakeformation.types.resource.Resource",
         permissions: "capo_lakeformation.types.permission_list.PermissionList",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -3946,9 +3946,9 @@ class AsyncLakeFormationClient:
 
     async def list_table_storage_optimizers(
         self,
+        *,
         database_name: "capo_lakeformation.types.name_string.NameString",
         table_name: "capo_lakeformation.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -4018,9 +4018,9 @@ class AsyncLakeFormationClient:
 
     async def iter_list_table_storage_optimizers(
         self,
+        *,
         database_name: "capo_lakeformation.types.name_string.NameString",
         table_name: "capo_lakeformation.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -4034,10 +4034,10 @@ class AsyncLakeFormationClient:
         _token = next_token
         while True:
             _response = await self.list_table_storage_optimizers(
-                database_name=database_name,
-                table_name=table_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
+                database_name=database_name,
+                table_name=table_name,
                 storage_optimizer_type=storage_optimizer_type,
                 max_results=max_results,
                 next_token=_token,
@@ -4146,8 +4146,8 @@ class AsyncLakeFormationClient:
 
     async def put_data_lake_settings(
         self,
-        data_lake_settings: "capo_lakeformation.types.data_lake_settings.DataLakeSettings",
         *,
+        data_lake_settings: "capo_lakeformation.types.data_lake_settings.DataLakeSettings",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -4199,8 +4199,8 @@ class AsyncLakeFormationClient:
 
     async def register_resource(
         self,
-        resource_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         *,
+        resource_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         use_service_linked_role: Optional[
             "capo_lakeformation.types.nullable_boolean.NullableBoolean"
@@ -4285,9 +4285,9 @@ class AsyncLakeFormationClient:
 
     async def remove_lf_tags_from_resource(
         self,
+        *,
         resource: "capo_lakeformation.types.resource.Resource",
         lf_tags: "capo_lakeformation.types.lf_tags_list.LFTagsList",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -4346,10 +4346,10 @@ class AsyncLakeFormationClient:
 
     async def revoke_permissions(
         self,
+        *,
         principal: "capo_lakeformation.types.data_lake_principal.DataLakePrincipal",
         resource: "capo_lakeformation.types.resource.Resource",
         permissions: "capo_lakeformation.types.permission_list.PermissionList",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -4417,8 +4417,8 @@ class AsyncLakeFormationClient:
 
     async def search_databases_by_lf_tags(
         self,
-        expression: "capo_lakeformation.types.expression.Expression",
         *,
+        expression: "capo_lakeformation.types.expression.Expression",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         next_token: Optional["capo_lakeformation.types.token.Token"] = None,
         max_results: Optional[
@@ -4484,8 +4484,8 @@ class AsyncLakeFormationClient:
 
     async def iter_search_databases_by_lf_tags(
         self,
-        expression: "capo_lakeformation.types.expression.Expression",
         *,
+        expression: "capo_lakeformation.types.expression.Expression",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         next_token: Optional["capo_lakeformation.types.token.Token"] = None,
         max_results: Optional[
@@ -4498,11 +4498,11 @@ class AsyncLakeFormationClient:
         _token = next_token
         while True:
             _response = await self.search_databases_by_lf_tags(
-                expression=expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 catalog_id=catalog_id,
+                expression=expression,
             )
             _page = _resolve_path(_response, ("database_list",))
             for _item in _page or []:
@@ -4514,8 +4514,8 @@ class AsyncLakeFormationClient:
 
     async def search_tables_by_lf_tags(
         self,
-        expression: "capo_lakeformation.types.expression.Expression",
         *,
+        expression: "capo_lakeformation.types.expression.Expression",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         next_token: Optional["capo_lakeformation.types.token.Token"] = None,
         max_results: Optional[
@@ -4581,8 +4581,8 @@ class AsyncLakeFormationClient:
 
     async def iter_search_tables_by_lf_tags(
         self,
-        expression: "capo_lakeformation.types.expression.Expression",
         *,
+        expression: "capo_lakeformation.types.expression.Expression",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         next_token: Optional["capo_lakeformation.types.token.Token"] = None,
         max_results: Optional[
@@ -4595,11 +4595,11 @@ class AsyncLakeFormationClient:
         _token = next_token
         while True:
             _response = await self.search_tables_by_lf_tags(
-                expression=expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 catalog_id=catalog_id,
+                expression=expression,
             )
             _page = _resolve_path(_response, ("table_list",))
             for _item in _page or []:
@@ -4611,9 +4611,9 @@ class AsyncLakeFormationClient:
 
     async def start_query_planning(
         self,
+        *,
         query_planning_context: "capo_lakeformation.types.query_planning_context.QueryPlanningContext",
         query_string: "capo_lakeformation.types.synthetic_start_query_planning_request_query_string.SyntheticStartQueryPlanningRequestQueryString",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "capo_lakeformation.types.start_query_planning_response.StartQueryPlanningResponse":
         """<p>Submits a request to process a query statement.</p> <p>This operation generates work units that can be retrieved with the <code>GetWorkUnits</code> operation as soon as the query state is WORKUNITS_AVAILABLE or FINISHED.</p>
@@ -4724,8 +4724,8 @@ class AsyncLakeFormationClient:
 
     async def update_data_cells_filter(
         self,
-        table_data: "capo_lakeformation.types.data_cells_filter.DataCellsFilter",
         *,
+        table_data: "capo_lakeformation.types.data_cells_filter.DataCellsFilter",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
     ) -> "capo_lakeformation.types.update_data_cells_filter_response.UpdateDataCellsFilterResponse":
         """<p>Updates a data cell filter.</p>
@@ -4853,8 +4853,8 @@ class AsyncLakeFormationClient:
 
     async def update_lf_tag(
         self,
-        tag_key: "capo_lakeformation.types.lf_tag_key.LFTagKey",
         *,
+        tag_key: "capo_lakeformation.types.lf_tag_key.LFTagKey",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -4922,9 +4922,9 @@ class AsyncLakeFormationClient:
 
     async def update_lf_tag_expression(
         self,
+        *,
         name: "capo_lakeformation.types.name_string.NameString",
         expression: "capo_lakeformation.types.expression.Expression",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         description: Optional[
             "capo_lakeformation.types.description_string.DescriptionString"
@@ -4988,9 +4988,9 @@ class AsyncLakeFormationClient:
 
     async def update_resource(
         self,
+        *,
         role_arn: "capo_lakeformation.types.iam_role_arn.IAMRoleArn",
         resource_arn: "capo_lakeformation.types.resource_arn_string.ResourceArnString",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         with_federation: Optional[
             "capo_lakeformation.types.nullable_boolean.NullableBoolean"
@@ -5058,8 +5058,8 @@ class AsyncLakeFormationClient:
 
     async def update_rls_policy(
         self,
-        name: "capo_lakeformation.types.name_string.NameString",
         *,
+        name: "capo_lakeformation.types.name_string.NameString",
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         filter_expression: Optional[
             "capo_lakeformation.types.predicate_string.PredicateString"
@@ -5116,10 +5116,10 @@ class AsyncLakeFormationClient:
 
     async def update_table_objects(
         self,
+        *,
         database_name: "capo_lakeformation.types.name_string.NameString",
         table_name: "capo_lakeformation.types.name_string.NameString",
         write_operations: "capo_lakeformation.types.write_operation_list.WriteOperationList",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"
@@ -5188,10 +5188,10 @@ class AsyncLakeFormationClient:
 
     async def update_table_storage_optimizer(
         self,
+        *,
         database_name: "capo_lakeformation.types.name_string.NameString",
         table_name: "capo_lakeformation.types.name_string.NameString",
         storage_optimizer_config: "capo_lakeformation.types.storage_optimizer_config_map.StorageOptimizerConfigMap",
-        *,
         config_overrides: Optional[AsyncLakeFormationClientConfig] = None,
         catalog_id: Optional[
             "capo_lakeformation.types.catalog_id_string.CatalogIdString"

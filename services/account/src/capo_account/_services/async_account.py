@@ -244,8 +244,8 @@ class AsyncAccountClient:
 
     async def put_account_name(
         self,
-        account_name: "capo_account.types.account_name.AccountName",
         *,
+        account_name: "capo_account.types.account_name.AccountName",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -362,12 +362,12 @@ class AsyncAccountClient:
 
     async def put_alternate_contact(
         self,
+        *,
         name: "capo_account.types.name.Name",
         title: "capo_account.types.title.Title",
         email_address: "capo_account.types.email_address.EmailAddress",
         phone_number: "capo_account.types.phone_number.PhoneNumber",
         alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
-        *,
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -435,8 +435,8 @@ class AsyncAccountClient:
 
     async def get_alternate_contact(
         self,
-        alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
         *,
+        alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> (
@@ -501,8 +501,8 @@ class AsyncAccountClient:
 
     async def delete_alternate_contact(
         self,
-        alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
         *,
+        alternate_contact_type: "capo_account.types.alternate_contact_type.AlternateContactType",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -604,8 +604,8 @@ class AsyncAccountClient:
 
     async def put_contact_information(
         self,
-        contact_information: "capo_account.types.contact_information.ContactInformation",
         *,
+        contact_information: "capo_account.types.contact_information.ContactInformation",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -834,9 +834,9 @@ class AsyncAccountClient:
 
     async def put_mpa_configuration(
         self,
+        *,
         mpa_approval_team_arn: "capo_account.types.mpa_approval_team_arn.MpaApprovalTeamArn",
         protected_actions_version: "capo_account.types.protected_actions_version.ProtectedActionsVersion",
-        *,
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         client_token: Optional[str] = None,
         requester_comment: Optional[
@@ -961,8 +961,8 @@ class AsyncAccountClient:
 
     async def verify_phone_number(
         self,
-        otp: "capo_account.types.otp.Otp",
         *,
+        otp: "capo_account.types.otp.Otp",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> "capo_account.types.verify_phone_number_response.VerifyPhoneNumberResponse":
@@ -1026,9 +1026,9 @@ class AsyncAccountClient:
 
     async def accept_primary_email_update(
         self,
+        *,
         primary_email: "capo_account.types.primary_email_address.PrimaryEmailAddress",
         otp: "capo_account.types.otp.Otp",
-        *,
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
         requester_comment: Optional[
@@ -1212,8 +1212,8 @@ class AsyncAccountClient:
 
     async def start_primary_email_update(
         self,
-        primary_email: "capo_account.types.primary_email_address.PrimaryEmailAddress",
         *,
+        primary_email: "capo_account.types.primary_email_address.PrimaryEmailAddress",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> "capo_account.types.start_primary_email_update_response.StartPrimaryEmailUpdateResponse":
@@ -1279,8 +1279,8 @@ class AsyncAccountClient:
 
     async def disable_region(
         self,
-        region_name: "capo_account.types.region_name.RegionName",
         *,
+        region_name: "capo_account.types.region_name.RegionName",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -1331,8 +1331,8 @@ class AsyncAccountClient:
 
     async def enable_region(
         self,
-        region_name: "capo_account.types.region_name.RegionName",
         *,
+        region_name: "capo_account.types.region_name.RegionName",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -1383,8 +1383,8 @@ class AsyncAccountClient:
 
     async def get_region_opt_status(
         self,
-        region_name: "capo_account.types.region_name.RegionName",
         *,
+        region_name: "capo_account.types.region_name.RegionName",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> "capo_account.types.get_region_opt_status_response.GetRegionOptStatusResponse":

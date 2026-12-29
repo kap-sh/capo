@@ -37,8 +37,8 @@ class RuntimeLogConfigurationResource:
 
     def get_runtime_log_configuration(
         self,
-        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_runtime_log_configuration_response.GetRuntimeLogConfigurationResponse":
         """<p>Get the runtime log configuration for a specific managed thing.</p>
@@ -86,9 +86,9 @@ class RuntimeLogConfigurationResource:
 
     def put_runtime_log_configuration(
         self,
+        *,
         managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         runtime_log_configurations: "capo_iot_managed_integrations.types.runtime_log_configurations.RuntimeLogConfigurations",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Set the runtime log configuration for a specific managed thing.</p>
@@ -136,8 +136,8 @@ class RuntimeLogConfigurationResource:
 
     def reset_runtime_log_configuration(
         self,
-        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Reset a runtime log configuration for a specific managed thing.</p>
@@ -188,8 +188,8 @@ class AsyncRuntimeLogConfigurationResource:
 
     async def get_runtime_log_configuration(
         self,
-        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_runtime_log_configuration_response.GetRuntimeLogConfigurationResponse":
         """<p>Get the runtime log configuration for a specific managed thing.</p>
@@ -238,9 +238,9 @@ class AsyncRuntimeLogConfigurationResource:
 
     async def put_runtime_log_configuration(
         self,
+        *,
         managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         runtime_log_configurations: "capo_iot_managed_integrations.types.runtime_log_configurations.RuntimeLogConfigurations",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Set the runtime log configuration for a specific managed thing.</p>
@@ -289,8 +289,8 @@ class AsyncRuntimeLogConfigurationResource:
 
     async def reset_runtime_log_configuration(
         self,
-        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Reset a runtime log configuration for a specific managed thing.</p>

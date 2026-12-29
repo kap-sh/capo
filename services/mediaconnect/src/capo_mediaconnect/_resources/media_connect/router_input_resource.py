@@ -66,12 +66,12 @@ class RouterInputResource:
 
     def create(
         self,
+        *,
         name: str,
         configuration: "capo_mediaconnect.types.router_input_configuration.RouterInputConfiguration",
         maximum_bitrate: int,
         routing_scope: "capo_mediaconnect.types.routing_scope.RoutingScope",
         tier: "capo_mediaconnect.types.router_input_tier.RouterInputTier",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         region_name: Optional[str] = None,
         availability_zone: Optional[str] = None,
@@ -170,8 +170,8 @@ class RouterInputResource:
 
     def read(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_input_response.GetRouterInputResponse":
         """<p>Retrieves information about a specific router input in AWS Elemental MediaConnect.</p>
@@ -221,8 +221,8 @@ class RouterInputResource:
 
     def update(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         name: Optional[str] = None,
         configuration: Optional[
@@ -320,8 +320,8 @@ class RouterInputResource:
 
     def delete(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> (
         "capo_mediaconnect.types.delete_router_input_response.DeleteRouterInputResponse"
@@ -432,8 +432,8 @@ class RouterInputResource:
 
     def get_router_input_source_metadata(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_input_source_metadata_response.GetRouterInputSourceMetadataResponse":
         """<p>Retrieves detailed metadata information about a specific router input source, including stream details and connection state.</p>
@@ -482,8 +482,8 @@ class RouterInputResource:
 
     def get_router_input_thumbnail(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_input_thumbnail_response.GetRouterInputThumbnailResponse":
         """<p>Retrieves the thumbnail for a router input in AWS Elemental MediaConnect.</p>
@@ -532,8 +532,8 @@ class RouterInputResource:
 
     def restart_router_input(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.restart_router_input_response.RestartRouterInputResponse":
         """<p>Restarts a router input. This operation can be used to recover from errors or refresh the input state.</p>
@@ -583,8 +583,8 @@ class RouterInputResource:
 
     def start_router_input(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.start_router_input_response.StartRouterInputResponse":
         """<p>Starts a router input in AWS Elemental MediaConnect.</p>
@@ -634,8 +634,8 @@ class RouterInputResource:
 
     def stop_router_input(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.stop_router_input_response.StopRouterInputResponse":
         """<p>Stops a router input in AWS Elemental MediaConnect.</p>
@@ -685,8 +685,8 @@ class RouterInputResource:
 
     def batch_get_router_input(
         self,
-        arns: "capo_mediaconnect.types.router_input_arn_list.RouterInputArnList",
         *,
+        arns: "capo_mediaconnect.types.router_input_arn_list.RouterInputArnList",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse":
         """<p>Retrieves information about multiple router inputs in AWS Elemental MediaConnect.</p>
@@ -739,12 +739,12 @@ class AsyncRouterInputResource:
 
     async def create(
         self,
+        *,
         name: str,
         configuration: "capo_mediaconnect.types.router_input_configuration.RouterInputConfiguration",
         maximum_bitrate: int,
         routing_scope: "capo_mediaconnect.types.routing_scope.RoutingScope",
         tier: "capo_mediaconnect.types.router_input_tier.RouterInputTier",
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         region_name: Optional[str] = None,
         availability_zone: Optional[str] = None,
@@ -844,8 +844,8 @@ class AsyncRouterInputResource:
 
     async def read(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_input_response.GetRouterInputResponse":
         """<p>Retrieves information about a specific router input in AWS Elemental MediaConnect.</p>
@@ -896,8 +896,8 @@ class AsyncRouterInputResource:
 
     async def update(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         name: Optional[str] = None,
         configuration: Optional[
@@ -996,8 +996,8 @@ class AsyncRouterInputResource:
 
     async def delete(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> (
         "capo_mediaconnect.types.delete_router_input_response.DeleteRouterInputResponse"
@@ -1110,8 +1110,8 @@ class AsyncRouterInputResource:
 
     async def get_router_input_source_metadata(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_input_source_metadata_response.GetRouterInputSourceMetadataResponse":
         """<p>Retrieves detailed metadata information about a specific router input source, including stream details and connection state.</p>
@@ -1161,8 +1161,8 @@ class AsyncRouterInputResource:
 
     async def get_router_input_thumbnail(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_input_thumbnail_response.GetRouterInputThumbnailResponse":
         """<p>Retrieves the thumbnail for a router input in AWS Elemental MediaConnect.</p>
@@ -1212,8 +1212,8 @@ class AsyncRouterInputResource:
 
     async def restart_router_input(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.restart_router_input_response.RestartRouterInputResponse":
         """<p>Restarts a router input. This operation can be used to recover from errors or refresh the input state.</p>
@@ -1264,8 +1264,8 @@ class AsyncRouterInputResource:
 
     async def start_router_input(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.start_router_input_response.StartRouterInputResponse":
         """<p>Starts a router input in AWS Elemental MediaConnect.</p>
@@ -1316,8 +1316,8 @@ class AsyncRouterInputResource:
 
     async def stop_router_input(
         self,
-        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         *,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.stop_router_input_response.StopRouterInputResponse":
         """<p>Stops a router input in AWS Elemental MediaConnect.</p>
@@ -1368,8 +1368,8 @@ class AsyncRouterInputResource:
 
     async def batch_get_router_input(
         self,
-        arns: "capo_mediaconnect.types.router_input_arn_list.RouterInputArnList",
         *,
+        arns: "capo_mediaconnect.types.router_input_arn_list.RouterInputArnList",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse":
         """<p>Retrieves information about multiple router inputs in AWS Elemental MediaConnect.</p>

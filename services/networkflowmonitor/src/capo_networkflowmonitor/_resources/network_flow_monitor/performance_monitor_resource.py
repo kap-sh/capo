@@ -65,9 +65,9 @@ class PerformanceMonitorResource:
 
     def put(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         targets: "capo_networkflowmonitor.types.performance_monitor_targets.PerformanceMonitorTargets",
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         scope_arn: Optional["capo_networkflowmonitor.types.arn.Arn"] = None,
         client_token: Optional[
@@ -133,8 +133,8 @@ class PerformanceMonitorResource:
 
     def read(
         self,
-        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_performance_monitor_output.GetPerformanceMonitorOutput":
         """<p>Returns information about a performance monitor, including the resources that it monitors, its status, and the tags for the monitor.</p>
@@ -182,8 +182,8 @@ class PerformanceMonitorResource:
 
     def update(
         self,
-        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         targets_to_add: Optional[
             "capo_networkflowmonitor.types.performance_monitor_targets.PerformanceMonitorTargets"
@@ -252,8 +252,8 @@ class PerformanceMonitorResource:
 
     def delete(
         self,
-        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.delete_performance_monitor_output.DeletePerformanceMonitorOutput":
         """<p>Delete a performance monitor. Network Flow Monitor stops tracking network performance for the resources that the monitor included.</p>
@@ -368,9 +368,9 @@ class PerformanceMonitorResource:
 
     def get_query_results_performance_monitor(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -431,9 +431,9 @@ class PerformanceMonitorResource:
 
     def get_query_status_performance_monitor(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_query_status_performance_monitor_output.GetQueryStatusPerformanceMonitorOutput":
         """<p>Returns the current status of a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. This call returns the query status for the top paths for a performance monitor.</p> <p>When you run a query, use this call to check the status of the query to make sure that the query has <code>SUCCEEDED</code> before you review the results. Use the same query ID that you used for the corresponding API call to start (create) the query, <code>StartQueryPerformanceMonitor</code>.</p>
@@ -484,11 +484,11 @@ class PerformanceMonitorResource:
 
     def start_query_performance_monitor(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         query_type: "capo_networkflowmonitor.types.performance_monitor_query_type.PerformanceMonitorQueryType",
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         filter_parameters: Optional[
             "capo_networkflowmonitor.types.filter_parameters.FilterParameters"
@@ -553,9 +553,9 @@ class PerformanceMonitorResource:
 
     def stop_query_performance_monitor(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.stop_query_performance_monitor_output.StopQueryPerformanceMonitorOutput":
         """<p>Stop a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. Use the same query ID that you used for the corresponding API call to start the query, <code>StartQueryPerformanceMonitor</code>.</p>
@@ -611,9 +611,9 @@ class AsyncPerformanceMonitorResource:
 
     async def put(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         targets: "capo_networkflowmonitor.types.performance_monitor_targets.PerformanceMonitorTargets",
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         scope_arn: Optional["capo_networkflowmonitor.types.arn.Arn"] = None,
         client_token: Optional[
@@ -680,8 +680,8 @@ class AsyncPerformanceMonitorResource:
 
     async def read(
         self,
-        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_performance_monitor_output.GetPerformanceMonitorOutput":
         """<p>Returns information about a performance monitor, including the resources that it monitors, its status, and the tags for the monitor.</p>
@@ -730,8 +730,8 @@ class AsyncPerformanceMonitorResource:
 
     async def update(
         self,
-        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         targets_to_add: Optional[
             "capo_networkflowmonitor.types.performance_monitor_targets.PerformanceMonitorTargets"
@@ -801,8 +801,8 @@ class AsyncPerformanceMonitorResource:
 
     async def delete(
         self,
-        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.delete_performance_monitor_output.DeletePerformanceMonitorOutput":
         """<p>Delete a performance monitor. Network Flow Monitor stops tracking network performance for the resources that the monitor included.</p>
@@ -919,9 +919,9 @@ class AsyncPerformanceMonitorResource:
 
     async def get_query_results_performance_monitor(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -983,9 +983,9 @@ class AsyncPerformanceMonitorResource:
 
     async def get_query_status_performance_monitor(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_query_status_performance_monitor_output.GetQueryStatusPerformanceMonitorOutput":
         """<p>Returns the current status of a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. This call returns the query status for the top paths for a performance monitor.</p> <p>When you run a query, use this call to check the status of the query to make sure that the query has <code>SUCCEEDED</code> before you review the results. Use the same query ID that you used for the corresponding API call to start (create) the query, <code>StartQueryPerformanceMonitor</code>.</p>
@@ -1037,11 +1037,11 @@ class AsyncPerformanceMonitorResource:
 
     async def start_query_performance_monitor(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         query_type: "capo_networkflowmonitor.types.performance_monitor_query_type.PerformanceMonitorQueryType",
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         filter_parameters: Optional[
             "capo_networkflowmonitor.types.filter_parameters.FilterParameters"
@@ -1107,9 +1107,9 @@ class AsyncPerformanceMonitorResource:
 
     async def stop_query_performance_monitor(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.stop_query_performance_monitor_output.StopQueryPerformanceMonitorOutput":
         """<p>Stop a query for the Network Flow Monitor query interface, for a specified query ID and performance monitor. Use the same query ID that you used for the corresponding API call to start the query, <code>StartQueryPerformanceMonitor</code>.</p>

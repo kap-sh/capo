@@ -269,10 +269,10 @@ class HealthLakeClient:
 
     def create_data_transformation_profile(
         self,
+        *,
         source_format: "capo_healthlake.types.source_format.SourceFormat",
         source: "capo_healthlake.types.create_data_transformation_profile_source.CreateDataTransformationProfileSource",
         profile_name: "capo_healthlake.types.profile_name_string.ProfileNameString",
-        *,
         config_overrides: Optional[HealthLakeClientConfig] = None,
         kms_key_id: Optional["capo_healthlake.types.kms_key_id.KmsKeyId"] = None,
         profile_description: Optional[
@@ -357,8 +357,8 @@ class HealthLakeClient:
 
     def create_fhir_datastore(
         self,
-        datastore_type_version: "capo_healthlake.types.fhir_version.FHIRVersion",
         *,
+        datastore_type_version: "capo_healthlake.types.fhir_version.FHIRVersion",
         config_overrides: Optional[HealthLakeClientConfig] = None,
         datastore_name: Optional[
             "capo_healthlake.types.datastore_name.DatastoreName"
@@ -464,8 +464,8 @@ class HealthLakeClient:
 
     def delete_data_transformation_profile(
         self,
-        profile_id: "capo_healthlake.types.profile_id_string.ProfileIdString",
         *,
+        profile_id: "capo_healthlake.types.profile_id_string.ProfileIdString",
         config_overrides: Optional[HealthLakeClientConfig] = None,
     ) -> "capo_healthlake.types.delete_data_transformation_profile_response.DeleteDataTransformationProfileResponse":
         """<p>Deletes a data transformation profile and all its versions, including the DRAFT and all published versions.</p>
@@ -513,8 +513,8 @@ class HealthLakeClient:
 
     def delete_fhir_datastore(
         self,
-        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         config_overrides: Optional[HealthLakeClientConfig] = None,
     ) -> "capo_healthlake.types.delete_fhir_datastore_response.DeleteFHIRDatastoreResponse":
         """<p>Delete a FHIR-enabled data store.</p>
@@ -563,8 +563,8 @@ class HealthLakeClient:
 
     def describe_data_transformation_job(
         self,
-        job_id: "capo_healthlake.types.data_transformation_job_id.DataTransformationJobId",
         *,
+        job_id: "capo_healthlake.types.data_transformation_job_id.DataTransformationJobId",
         config_overrides: Optional[HealthLakeClientConfig] = None,
     ) -> "capo_healthlake.types.describe_data_transformation_job_response.DescribeDataTransformationJobResponse":
         """<p>Describes a data transformation job, including its current status, configuration, and progress information.</p>
@@ -612,8 +612,8 @@ class HealthLakeClient:
 
     def wait_until_data_transformation_job_completed(
         self,
-        job_id: "capo_healthlake.types.data_transformation_job_id.DataTransformationJobId",
         *,
+        job_id: "capo_healthlake.types.data_transformation_job_id.DataTransformationJobId",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -622,10 +622,10 @@ class HealthLakeClient:
         """Wait for data_transformation_job_completed.
 
         Args:
-            job_id (str): <p>The unique identifier of the data transformation job to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            job_id (str): <p>The unique identifier of the data transformation job to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -634,7 +634,7 @@ class HealthLakeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_data_transformation_job(  # noqa: F841
-                    job_id=job_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, job_id=job_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -681,8 +681,8 @@ class HealthLakeClient:
 
     def describe_fhir_datastore(
         self,
-        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         config_overrides: Optional[HealthLakeClientConfig] = None,
     ) -> "capo_healthlake.types.describe_fhir_datastore_response.DescribeFHIRDatastoreResponse":
         """<p>Get properties for a FHIR-enabled data store.</p>
@@ -729,8 +729,8 @@ class HealthLakeClient:
 
     def wait_until_fhir_datastore_active(
         self,
-        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 120,
@@ -739,10 +739,10 @@ class HealthLakeClient:
         """Wait for fhir_datastore_active.
 
         Args:
-            datastore_id (str): <p>The data store identifier.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            datastore_id (str): <p>The data store identifier.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -751,7 +751,7 @@ class HealthLakeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_fhir_datastore(  # noqa: F841
-                    datastore_id=datastore_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, datastore_id=datastore_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -794,8 +794,8 @@ class HealthLakeClient:
 
     def wait_until_fhir_datastore_deleted(
         self,
-        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         max_wait_time: float,
         min_delay: float = 120,
         max_delay: float = 120,
@@ -804,10 +804,10 @@ class HealthLakeClient:
         """Wait for fhir_datastore_deleted.
 
         Args:
-            datastore_id (str): <p>The data store identifier.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            datastore_id (str): <p>The data store identifier.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -816,7 +816,7 @@ class HealthLakeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_fhir_datastore(  # noqa: F841
-                    datastore_id=datastore_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, datastore_id=datastore_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -841,9 +841,9 @@ class HealthLakeClient:
 
     def describe_fhir_export_job(
         self,
+        *,
         datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         job_id: "capo_healthlake.types.job_id.JobId",
-        *,
         config_overrides: Optional[HealthLakeClientConfig] = None,
     ) -> "capo_healthlake.types.describe_fhir_export_job_response.DescribeFHIRExportJobResponse":
         """<p>Get FHIR export job properties.</p>
@@ -892,9 +892,9 @@ class HealthLakeClient:
 
     def wait_until_fhir_export_job_completed(
         self,
+        *,
         datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         job_id: "capo_healthlake.types.job_id.JobId",
-        *,
         max_wait_time: float,
         min_delay: float = 120,
         max_delay: float = 120,
@@ -903,11 +903,11 @@ class HealthLakeClient:
         """Wait for fhir_export_job_completed.
 
         Args:
-            datastore_id (str): <p>The data store identifier from which FHIR data is being exported from.</p>
-            job_id (str): <p>The export job identifier.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            datastore_id (str): <p>The data store identifier from which FHIR data is being exported from.</p>
+            job_id (str): <p>The export job identifier.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -916,9 +916,9 @@ class HealthLakeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_fhir_export_job(  # noqa: F841
+                    config_overrides=config_overrides,
                     datastore_id=datastore_id,
                     job_id=job_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -976,9 +976,9 @@ class HealthLakeClient:
 
     def describe_fhir_import_job(
         self,
+        *,
         datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         job_id: "capo_healthlake.types.job_id.JobId",
-        *,
         config_overrides: Optional[HealthLakeClientConfig] = None,
     ) -> "capo_healthlake.types.describe_fhir_import_job_response.DescribeFHIRImportJobResponse":
         """<p>Get the import job properties to learn more about the job or job progress.</p>
@@ -1027,9 +1027,9 @@ class HealthLakeClient:
 
     def wait_until_fhir_import_job_completed(
         self,
+        *,
         datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         job_id: "capo_healthlake.types.job_id.JobId",
-        *,
         max_wait_time: float,
         min_delay: float = 120,
         max_delay: float = 120,
@@ -1038,11 +1038,11 @@ class HealthLakeClient:
         """Wait for fhir_import_job_completed.
 
         Args:
-            datastore_id (str): <p>The data store identifier.</p>
-            job_id (str): <p>The import job identifier.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            datastore_id (str): <p>The data store identifier.</p>
+            job_id (str): <p>The import job identifier.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1051,9 +1051,9 @@ class HealthLakeClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_fhir_import_job(  # noqa: F841
+                    config_overrides=config_overrides,
                     datastore_id=datastore_id,
                     job_id=job_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1093,8 +1093,8 @@ class HealthLakeClient:
 
     def get_data_transformation_profile(
         self,
-        profile_id: "capo_healthlake.types.profile_id_string.ProfileIdString",
         *,
+        profile_id: "capo_healthlake.types.profile_id_string.ProfileIdString",
         config_overrides: Optional[HealthLakeClientConfig] = None,
         profile_version: Optional[
             "capo_healthlake.types.profile_version.ProfileVersion"
@@ -1270,8 +1270,8 @@ class HealthLakeClient:
 
     def list_data_transformation_profiles(
         self,
-        source_format: "capo_healthlake.types.source_format.SourceFormat",
         *,
+        source_format: "capo_healthlake.types.source_format.SourceFormat",
         config_overrides: Optional[HealthLakeClientConfig] = None,
         max_results: Optional["capo_healthlake.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -1328,8 +1328,8 @@ class HealthLakeClient:
 
     def iter_list_data_transformation_profiles(
         self,
-        source_format: "capo_healthlake.types.source_format.SourceFormat",
         *,
+        source_format: "capo_healthlake.types.source_format.SourceFormat",
         config_overrides: Optional[HealthLakeClientConfig] = None,
         max_results: Optional["capo_healthlake.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -1339,8 +1339,8 @@ class HealthLakeClient:
         _token = next_token
         while True:
             _response = self.list_data_transformation_profiles(
-                source_format=source_format,
                 config_overrides=config_overrides,
+                source_format=source_format,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1354,8 +1354,8 @@ class HealthLakeClient:
 
     def list_data_transformation_profile_versions(
         self,
-        profile_id: "capo_healthlake.types.profile_id_string.ProfileIdString",
         *,
+        profile_id: "capo_healthlake.types.profile_id_string.ProfileIdString",
         config_overrides: Optional[HealthLakeClientConfig] = None,
         max_results: Optional["capo_healthlake.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -1413,8 +1413,8 @@ class HealthLakeClient:
 
     def iter_list_data_transformation_profile_versions(
         self,
-        profile_id: "capo_healthlake.types.profile_id_string.ProfileIdString",
         *,
+        profile_id: "capo_healthlake.types.profile_id_string.ProfileIdString",
         config_overrides: Optional[HealthLakeClientConfig] = None,
         max_results: Optional["capo_healthlake.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -1424,8 +1424,8 @@ class HealthLakeClient:
         _token = next_token
         while True:
             _response = self.list_data_transformation_profile_versions(
-                profile_id=profile_id,
                 config_overrides=config_overrides,
+                profile_id=profile_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1526,8 +1526,8 @@ class HealthLakeClient:
 
     def list_fhir_export_jobs(
         self,
-        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         config_overrides: Optional[HealthLakeClientConfig] = None,
         next_token: Optional["capo_healthlake.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1605,8 +1605,8 @@ class HealthLakeClient:
 
     def iter_list_fhir_export_jobs(
         self,
-        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         config_overrides: Optional[HealthLakeClientConfig] = None,
         next_token: Optional["capo_healthlake.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1624,8 +1624,8 @@ class HealthLakeClient:
         _token = next_token
         while True:
             _response = self.list_fhir_export_jobs(
-                datastore_id=datastore_id,
                 config_overrides=config_overrides,
+                datastore_id=datastore_id,
                 next_token=_token,
                 max_results=max_results,
                 job_name=job_name,
@@ -1641,8 +1641,8 @@ class HealthLakeClient:
 
     def list_fhir_import_jobs(
         self,
-        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         config_overrides: Optional[HealthLakeClientConfig] = None,
         next_token: Optional["capo_healthlake.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1720,8 +1720,8 @@ class HealthLakeClient:
 
     def iter_list_fhir_import_jobs(
         self,
-        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         config_overrides: Optional[HealthLakeClientConfig] = None,
         next_token: Optional["capo_healthlake.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1739,8 +1739,8 @@ class HealthLakeClient:
         _token = next_token
         while True:
             _response = self.list_fhir_import_jobs(
-                datastore_id=datastore_id,
                 config_overrides=config_overrides,
+                datastore_id=datastore_id,
                 next_token=_token,
                 max_results=max_results,
                 job_name=job_name,
@@ -1756,8 +1756,8 @@ class HealthLakeClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_healthlake.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_healthlake.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[HealthLakeClientConfig] = None,
     ) -> "capo_healthlake.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of all existing tags associated with a data store.</p>
@@ -1802,9 +1802,9 @@ class HealthLakeClient:
 
     def publish_data_transformation_profile(
         self,
+        *,
         profile_id: "capo_healthlake.types.profile_id_string.ProfileIdString",
         source_format: "capo_healthlake.types.source_format.SourceFormat",
-        *,
         config_overrides: Optional[HealthLakeClientConfig] = None,
         from_existing_version: Optional[
             "capo_healthlake.types.profile_version.ProfileVersion"
@@ -1867,9 +1867,9 @@ class HealthLakeClient:
 
     def restore_fhir_datastore(
         self,
+        *,
         source_datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         restore_configuration: "capo_healthlake.types.restore_configuration.RestoreConfiguration",
-        *,
         config_overrides: Optional[HealthLakeClientConfig] = None,
         datastore_name: Optional[
             "capo_healthlake.types.datastore_name.DatastoreName"
@@ -1972,12 +1972,12 @@ class HealthLakeClient:
 
     def start_data_transformation_job(
         self,
+        *,
         input_data_config: "capo_healthlake.types.transformation_input_data_config.TransformationInputDataConfig",
         output_data_config: "capo_healthlake.types.transformation_output_data_config.TransformationOutputDataConfig",
         data_access_role_arn: "capo_healthlake.types.data_transformation_iam_role_arn.DataTransformationIamRoleArn",
         client_token: "capo_healthlake.types.client_token.ClientToken",
         profile_id: "capo_healthlake.types.profile_id_string.ProfileIdString",
-        *,
         config_overrides: Optional[HealthLakeClientConfig] = None,
         job_name: Optional[
             "capo_healthlake.types.data_transformation_job_name.DataTransformationJobName"
@@ -2047,10 +2047,10 @@ class HealthLakeClient:
 
     def start_fhir_export_job(
         self,
+        *,
         output_data_config: "capo_healthlake.types.output_data_config.OutputDataConfig",
         datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         data_access_role_arn: "capo_healthlake.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[HealthLakeClientConfig] = None,
         job_name: Optional["capo_healthlake.types.job_name.JobName"] = None,
         client_token: Optional[
@@ -2114,11 +2114,11 @@ class HealthLakeClient:
 
     def start_fhir_import_job(
         self,
+        *,
         input_data_config: "capo_healthlake.types.input_data_config.InputDataConfig",
         job_output_data_config: "capo_healthlake.types.output_data_config.OutputDataConfig",
         datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         data_access_role_arn: "capo_healthlake.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[HealthLakeClientConfig] = None,
         job_name: Optional["capo_healthlake.types.job_name.JobName"] = None,
         client_token: Optional[
@@ -2213,9 +2213,9 @@ class HealthLakeClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_healthlake.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_healthlake.types.tag_list.TagList",
-        *,
         config_overrides: Optional[HealthLakeClientConfig] = None,
     ) -> "capo_healthlake.types.tag_resource_response.TagResourceResponse":
         """<p>Add a user-specifed key and value tag to a data store.</p>
@@ -2262,9 +2262,9 @@ class HealthLakeClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_healthlake.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_healthlake.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[HealthLakeClientConfig] = None,
     ) -> "capo_healthlake.types.untag_resource_response.UntagResourceResponse":
         """<p>Remove a user-specifed key and value tag from a data store.</p>
@@ -2311,9 +2311,9 @@ class HealthLakeClient:
 
     def update_data_transformation_profile(
         self,
+        *,
         profile_id: "capo_healthlake.types.profile_id_string.ProfileIdString",
         profile_mapping: "capo_healthlake.types.profile_mapping.ProfileMapping",
-        *,
         config_overrides: Optional[HealthLakeClientConfig] = None,
         change_description: Optional[
             "capo_healthlake.types.change_description.ChangeDescription"
@@ -2381,8 +2381,8 @@ class HealthLakeClient:
 
     def update_fhir_datastore(
         self,
-        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
         config_overrides: Optional[HealthLakeClientConfig] = None,
         datastore_name: Optional[
             "capo_healthlake.types.datastore_name.DatastoreName"
@@ -2473,9 +2473,9 @@ class HealthLakeClient:
     @contextmanager
     def update_profile_with_agent(
         self,
+        *,
         profile_id: "capo_healthlake.types.profile_id_string.ProfileIdString",
         input_message: "capo_healthlake.types.agent_input_message.AgentInputMessage",
-        *,
         config_overrides: Optional[HealthLakeClientConfig] = None,
         conversation_id: Optional[
             "capo_healthlake.types.conversation_id_string.ConversationIdString"

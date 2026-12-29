@@ -52,9 +52,9 @@ class EnvironmentAccountConnectionResource:
 
     def create(
         self,
+        *,
         management_account_id: "capo_proton.types.aws_account_id.AwsAccountId",
         environment_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         client_token: Optional["capo_proton.types.client_token.ClientToken"] = None,
         role_arn: Optional["capo_proton.types.role_arn.RoleArn"] = None,
@@ -126,8 +126,8 @@ class EnvironmentAccountConnectionResource:
 
     def read(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_environment_account_connection_output.GetEnvironmentAccountConnectionOutput":
         """<p>In an environment account, get the detailed data for an environment account connection.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
@@ -175,8 +175,8 @@ class EnvironmentAccountConnectionResource:
 
     def update(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[ProtonClientConfig] = None,
         role_arn: Optional["capo_proton.types.role_arn.RoleArn"] = None,
         component_role_arn: Optional["capo_proton.types.role_arn.RoleArn"] = None,
@@ -237,8 +237,8 @@ class EnvironmentAccountConnectionResource:
 
     def delete(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_environment_account_connection_output.DeleteEnvironmentAccountConnectionOutput":
         """<p>In an environment account, delete an environment account connection.</p> <p>After you delete an environment account connection that’s in use by an Proton environment, Proton <i>can’t</i> manage the environment infrastructure resources until a new environment account connection is accepted for the environment account and associated environment. You're responsible for cleaning up provisioned resources that remain without an environment connection.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
@@ -287,8 +287,8 @@ class EnvironmentAccountConnectionResource:
 
     def list(
         self,
-        requested_by: "capo_proton.types.environment_account_connection_requester_account_type.EnvironmentAccountConnectionRequesterAccountType",
         *,
+        requested_by: "capo_proton.types.environment_account_connection_requester_account_type.EnvironmentAccountConnectionRequesterAccountType",
         config_overrides: Optional[ProtonClientConfig] = None,
         environment_name: Optional[
             "capo_proton.types.resource_name.ResourceName"
@@ -357,8 +357,8 @@ class EnvironmentAccountConnectionResource:
 
     def accept_environment_account_connection(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.accept_environment_account_connection_output.AcceptEnvironmentAccountConnectionOutput":
         """<p>In a management account, an environment account connection request is accepted. When the environment account connection request is accepted, Proton can use the associated IAM role to provision environment infrastructure resources in the associated environment account.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
@@ -407,8 +407,8 @@ class EnvironmentAccountConnectionResource:
 
     def reject_environment_account_connection(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.reject_environment_account_connection_output.RejectEnvironmentAccountConnectionOutput":
         """<p>In a management account, reject an environment account connection from another environment account.</p> <p>After you reject an environment account connection request, you <i>can't</i> accept or use the rejected environment account connection.</p> <p>You <i>can’t</i> reject an environment account connection that's connected to an environment.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
@@ -462,9 +462,9 @@ class AsyncEnvironmentAccountConnectionResource:
 
     async def create(
         self,
+        *,
         management_account_id: "capo_proton.types.aws_account_id.AwsAccountId",
         environment_name: "capo_proton.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         client_token: Optional["capo_proton.types.client_token.ClientToken"] = None,
         role_arn: Optional["capo_proton.types.role_arn.RoleArn"] = None,
@@ -537,8 +537,8 @@ class AsyncEnvironmentAccountConnectionResource:
 
     async def read(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.get_environment_account_connection_output.GetEnvironmentAccountConnectionOutput":
         """<p>In an environment account, get the detailed data for an environment account connection.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
@@ -587,8 +587,8 @@ class AsyncEnvironmentAccountConnectionResource:
 
     async def update(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         role_arn: Optional["capo_proton.types.role_arn.RoleArn"] = None,
         component_role_arn: Optional["capo_proton.types.role_arn.RoleArn"] = None,
@@ -650,8 +650,8 @@ class AsyncEnvironmentAccountConnectionResource:
 
     async def delete(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_environment_account_connection_output.DeleteEnvironmentAccountConnectionOutput":
         """<p>In an environment account, delete an environment account connection.</p> <p>After you delete an environment account connection that’s in use by an Proton environment, Proton <i>can’t</i> manage the environment infrastructure resources until a new environment account connection is accepted for the environment account and associated environment. You're responsible for cleaning up provisioned resources that remain without an environment connection.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
@@ -701,8 +701,8 @@ class AsyncEnvironmentAccountConnectionResource:
 
     async def list(
         self,
-        requested_by: "capo_proton.types.environment_account_connection_requester_account_type.EnvironmentAccountConnectionRequesterAccountType",
         *,
+        requested_by: "capo_proton.types.environment_account_connection_requester_account_type.EnvironmentAccountConnectionRequesterAccountType",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         environment_name: Optional[
             "capo_proton.types.resource_name.ResourceName"
@@ -772,8 +772,8 @@ class AsyncEnvironmentAccountConnectionResource:
 
     async def accept_environment_account_connection(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.accept_environment_account_connection_output.AcceptEnvironmentAccountConnectionOutput":
         """<p>In a management account, an environment account connection request is accepted. When the environment account connection request is accepted, Proton can use the associated IAM role to provision environment infrastructure resources in the associated environment account.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>
@@ -823,8 +823,8 @@ class AsyncEnvironmentAccountConnectionResource:
 
     async def reject_environment_account_connection(
         self,
-        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         *,
+        id: "capo_proton.types.environment_account_connection_id.EnvironmentAccountConnectionId",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.reject_environment_account_connection_output.RejectEnvironmentAccountConnectionOutput":
         """<p>In a management account, reject an environment account connection from another environment account.</p> <p>After you reject an environment account connection request, you <i>can't</i> accept or use the rejected environment account connection.</p> <p>You <i>can’t</i> reject an environment account connection that's connected to an environment.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html">Environment account connections</a> in the <i>Proton User guide</i>.</p>

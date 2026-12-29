@@ -135,8 +135,8 @@ class ResourcePolicyResource:
     def put_resource_policy(
         self,
         resource_arn: "capo_bedrock.types.resource_policy_resource_arn.ResourcePolicyResourceArn",
-        resource_policy: "capo_bedrock.types.resource_policy_document.ResourcePolicyDocument",
         *,
+        resource_policy: "capo_bedrock.types.resource_policy_document.ResourcePolicyDocument",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_resource_policy_response.PutResourcePolicyResponse":
         """<p>Adds a resource policy for a Bedrock resource.</p>
@@ -292,8 +292,8 @@ class AsyncResourcePolicyResource:
     async def put_resource_policy(
         self,
         resource_arn: "capo_bedrock.types.resource_policy_resource_arn.ResourcePolicyResourceArn",
-        resource_policy: "capo_bedrock.types.resource_policy_document.ResourcePolicyDocument",
         *,
+        resource_policy: "capo_bedrock.types.resource_policy_document.ResourcePolicyDocument",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_resource_policy_response.PutResourcePolicyResponse":
         """<p>Adds a resource policy for a Bedrock resource.</p>

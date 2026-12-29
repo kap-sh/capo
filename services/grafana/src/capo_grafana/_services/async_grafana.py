@@ -268,8 +268,8 @@ class AsyncgrafanaClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> (
         "capo_grafana.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -406,9 +406,9 @@ class AsyncgrafanaClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_grafana.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.tag_resource_response.TagResourceResponse":
         """<p>The <code>TagResource</code> operation associates tags with an Amazon Managed Grafana resource. Currently, the only resource that can be tagged is workspaces. </p> <p>If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p>
@@ -459,9 +459,9 @@ class AsyncgrafanaClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_grafana.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.untag_resource_response.UntagResourceResponse":
         """<p>The <code>UntagResource</code> operation removes the association of the tag with the Amazon Managed Grafana resource. </p>
@@ -512,11 +512,11 @@ class AsyncgrafanaClient:
 
     async def create_workspace_api_key(
         self,
+        *,
         key_name: "capo_grafana.types.api_key_name.ApiKeyName",
         key_role: str,
         seconds_to_live: int,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.create_workspace_api_key_response.CreateWorkspaceApiKeyResponse":
         """<p>Creates a Grafana API key for the workspace. This key can be used to authenticate requests sent to the workspace's HTTP API. See <a href="https://docs.aws.amazon.com/grafana/latest/userguide/Using-Grafana-APIs.html"/> for available APIs and example requests.</p> <note> <p>In workspaces compatible with Grafana version 9 or above, use workspace service accounts instead of API keys. API keys will be removed in a future release.</p> </note>
@@ -585,9 +585,9 @@ class AsyncgrafanaClient:
 
     async def delete_workspace_api_key(
         self,
+        *,
         key_name: "capo_grafana.types.api_key_name.ApiKeyName",
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.delete_workspace_api_key_response.DeleteWorkspaceApiKeyResponse":
         """<p>Deletes a Grafana API key for the workspace.</p> <note> <p>In workspaces compatible with Grafana version 9 or above, use workspace service accounts instead of API keys. API keys will be removed in a future release.</p> </note>
@@ -639,8 +639,8 @@ class AsyncgrafanaClient:
 
     async def describe_workspace_authentication(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.describe_workspace_authentication_response.DescribeWorkspaceAuthenticationResponse":
         """<p>Displays information about the authentication methods used in one Amazon Managed Grafana workspace.</p>
@@ -702,9 +702,9 @@ class AsyncgrafanaClient:
 
     async def update_workspace_authentication(
         self,
+        *,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         authentication_providers: "capo_grafana.types.authentication_providers.AuthenticationProviders",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         saml_configuration: Optional[
             "capo_grafana.types.saml_configuration.SamlConfiguration"
@@ -785,8 +785,8 @@ class AsyncgrafanaClient:
 
     async def describe_workspace_configuration(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.describe_workspace_configuration_response.DescribeWorkspaceConfigurationResponse":
         """<p>Gets the current configuration string for the given workspace.</p>
@@ -834,9 +834,9 @@ class AsyncgrafanaClient:
 
     async def update_workspace_configuration(
         self,
+        *,
         configuration: "capo_grafana.types.overridable_configuration_json.OverridableConfigurationJson",
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         grafana_version: Optional[
             "capo_grafana.types.grafana_version.GrafanaVersion"
@@ -894,9 +894,9 @@ class AsyncgrafanaClient:
 
     async def associate_license(
         self,
+        *,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         license_type: "capo_grafana.types.license_type.LicenseType",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         grafana_token: Optional["capo_grafana.types.grafana_token.GrafanaToken"] = None,
     ) -> "capo_grafana.types.associate_license_response.AssociateLicenseResponse":
@@ -961,9 +961,9 @@ class AsyncgrafanaClient:
 
     async def disassociate_license(
         self,
+        *,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         license_type: "capo_grafana.types.license_type.LicenseType",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.disassociate_license_response.DisassociateLicenseResponse":
         """<p>Removes the Grafana Enterprise license from a workspace.</p>
@@ -1024,8 +1024,8 @@ class AsyncgrafanaClient:
 
     async def list_permissions(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -1096,8 +1096,8 @@ class AsyncgrafanaClient:
 
     async def iter_list_permissions(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -1110,13 +1110,13 @@ class AsyncgrafanaClient:
         _token = next_token
         while True:
             _response = await self.list_permissions(
-                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 user_type=user_type,
                 user_id=user_id,
                 group_id=group_id,
+                workspace_id=workspace_id,
             )
             _page = _resolve_path(_response, ("permissions",))
             for _item in _page or []:
@@ -1128,9 +1128,9 @@ class AsyncgrafanaClient:
 
     async def update_permissions(
         self,
+        *,
         update_instruction_batch: "capo_grafana.types.update_instruction_batch.UpdateInstructionBatch",
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.update_permissions_response.UpdatePermissionsResponse":
         """<p>Updates which users in a workspace have the Grafana <code>Admin</code> or <code>Editor</code> roles.</p>
@@ -1181,10 +1181,10 @@ class AsyncgrafanaClient:
 
     async def create_workspace_service_account(
         self,
+        *,
         name: "capo_grafana.types.service_account_name.ServiceAccountName",
         grafana_role: "capo_grafana.types.role.Role",
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.create_workspace_service_account_response.CreateWorkspaceServiceAccountResponse":
         """<p>Creates a service account for the workspace. A service account can be used to call Grafana HTTP APIs, and run automated workloads. After creating the service account with the correct <code>GrafanaRole</code> for your use case, use <code>CreateWorkspaceServiceAccountToken</code> to create a token that can be used to authenticate and authorize Grafana HTTP API calls.</p> <p>You can only create service accounts for workspaces that are compatible with Grafana version 9 and above.</p> <note> <p>For more information about service accounts, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/service-accounts.html">Service accounts</a> in the <i> Amazon Managed Grafana User Guide</i>.</p> <p>For more information about the Grafana HTTP APIs, see <a href="https://docs.aws.amazon.com/grafana/latest/userguide/Using-Grafana-APIs.html">Using Grafana HTTP APIs</a> in the <i> Amazon Managed Grafana User Guide</i>.</p> </note>
@@ -1239,9 +1239,9 @@ class AsyncgrafanaClient:
 
     async def delete_workspace_service_account(
         self,
+        *,
         service_account_id: str,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.delete_workspace_service_account_response.DeleteWorkspaceServiceAccountResponse":
         """<p>Deletes a workspace service account from the workspace.</p> <p>This will delete any tokens created for the service account, as well. If the tokens are currently in use, the will fail to authenticate / authorize after they are deleted.</p> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
@@ -1293,8 +1293,8 @@ class AsyncgrafanaClient:
 
     async def list_workspace_service_accounts(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -1354,8 +1354,8 @@ class AsyncgrafanaClient:
 
     async def iter_list_workspace_service_accounts(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -1365,10 +1365,10 @@ class AsyncgrafanaClient:
         _token = next_token
         while True:
             _response = await self.list_workspace_service_accounts(
-                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                workspace_id=workspace_id,
             )
             _page = _resolve_path(_response, ("service_accounts",))
             for _item in _page or []:
@@ -1380,11 +1380,11 @@ class AsyncgrafanaClient:
 
     async def create_workspace_service_account_token(
         self,
+        *,
         name: "capo_grafana.types.service_account_token_name.ServiceAccountTokenName",
         seconds_to_live: int,
         service_account_id: str,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.create_workspace_service_account_token_response.CreateWorkspaceServiceAccountTokenResponse":
         """<p>Creates a token that can be used to authenticate and authorize Grafana HTTP API operations for the given <a href="https://docs.aws.amazon.com/grafana/latest/userguide/service-accounts.html">workspace service account</a>. The service account acts as a user for the API operations, and defines the permissions that are used by the API.</p> <important> <p>When you create the service account token, you will receive a key that is used when calling Grafana APIs. Do not lose this key, as it will not be retrievable again.</p> <p>If you do lose the key, you can delete the token and recreate it to receive a new key. This will disable the initial key.</p> </important> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
@@ -1453,10 +1453,10 @@ class AsyncgrafanaClient:
 
     async def delete_workspace_service_account_token(
         self,
+        *,
         token_id: str,
         service_account_id: str,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.delete_workspace_service_account_token_response.DeleteWorkspaceServiceAccountTokenResponse":
         """<p>Deletes a token for the workspace service account.</p> <p>This will disable the key associated with the token. If any automation is currently using the key, it will no longer be authenticated or authorized to perform actions with the Grafana HTTP APIs.</p> <p>Service accounts are only available for workspaces that are compatible with Grafana version 9 and above.</p>
@@ -1510,9 +1510,9 @@ class AsyncgrafanaClient:
 
     async def list_workspace_service_account_tokens(
         self,
+        *,
         service_account_id: str,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -1574,9 +1574,9 @@ class AsyncgrafanaClient:
 
     async def iter_list_workspace_service_account_tokens(
         self,
+        *,
         service_account_id: str,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -1586,11 +1586,11 @@ class AsyncgrafanaClient:
         _token = next_token
         while True:
             _response = await self.list_workspace_service_account_tokens(
-                service_account_id=service_account_id,
-                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                service_account_id=service_account_id,
+                workspace_id=workspace_id,
             )
             _page = _resolve_path(_response, ("service_account_tokens",))
             for _item in _page or []:
@@ -1602,10 +1602,10 @@ class AsyncgrafanaClient:
 
     async def create_workspace(
         self,
+        *,
         account_access_type: "capo_grafana.types.account_access_type.AccountAccessType",
         permission_type: "capo_grafana.types.permission_type.PermissionType",
         authentication_providers: "capo_grafana.types.authentication_providers.AuthenticationProviders",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         client_token: Optional["capo_grafana.types.client_token.ClientToken"] = None,
         organization_role_name: Optional[
@@ -1771,8 +1771,8 @@ class AsyncgrafanaClient:
 
     async def describe_workspace(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.describe_workspace_response.DescribeWorkspaceResponse":
         """<p>Displays information about one Amazon Managed Grafana workspace.</p>
@@ -1831,8 +1831,8 @@ class AsyncgrafanaClient:
 
     async def update_workspace(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         account_access_type: Optional[
             "capo_grafana.types.account_access_type.AccountAccessType"
@@ -1991,8 +1991,8 @@ class AsyncgrafanaClient:
 
     async def delete_workspace(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.delete_workspace_response.DeleteWorkspaceResponse":
         """<p>Deletes an Amazon Managed Grafana workspace.</p>

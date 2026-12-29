@@ -62,9 +62,9 @@ class DecoderManifestResource:
 
     def put(
         self,
+        *,
         name: "capo_iotfleetwise.types.resource_name.resourceName",
         model_manifest_arn: "capo_iotfleetwise.types.arn.arn",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         signal_decoders: Optional[
@@ -143,8 +143,8 @@ class DecoderManifestResource:
 
     def read(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_decoder_manifest_response.GetDecoderManifestResponse":
         """<p> Retrieves information about a created decoder manifest. </p>
@@ -192,8 +192,8 @@ class DecoderManifestResource:
 
     def update(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         signal_decoders_to_add: Optional[
@@ -294,8 +294,8 @@ class DecoderManifestResource:
 
     def delete(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_decoder_manifest_response.DeleteDecoderManifestResponse":
         """<p> Deletes a decoder manifest. You can't delete a decoder manifest if it has vehicles associated with it. </p>
@@ -405,9 +405,9 @@ class DecoderManifestResource:
 
     def import_decoder_manifest(
         self,
+        *,
         name: "capo_iotfleetwise.types.resource_name.resourceName",
         network_file_definitions: "capo_iotfleetwise.types.network_file_definitions.NetworkFileDefinitions",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.import_decoder_manifest_response.ImportDecoderManifestResponse":
         """<p> Creates a decoder manifest using your existing CAN DBC file from your local device. </p> <p>The CAN signal name must be unique and not repeated across CAN message definitions in a .dbc file. </p>
@@ -460,8 +460,8 @@ class DecoderManifestResource:
 
     def list_decoder_manifest_network_interfaces(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -517,8 +517,8 @@ class DecoderManifestResource:
 
     def list_decoder_manifest_signals(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -579,9 +579,9 @@ class AsyncDecoderManifestResource:
 
     async def put(
         self,
+        *,
         name: "capo_iotfleetwise.types.resource_name.resourceName",
         model_manifest_arn: "capo_iotfleetwise.types.arn.arn",
-        *,
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         signal_decoders: Optional[
@@ -661,8 +661,8 @@ class AsyncDecoderManifestResource:
 
     async def read(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_decoder_manifest_response.GetDecoderManifestResponse":
         """<p> Retrieves information about a created decoder manifest. </p>
@@ -711,8 +711,8 @@ class AsyncDecoderManifestResource:
 
     async def update(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         signal_decoders_to_add: Optional[
@@ -814,8 +814,8 @@ class AsyncDecoderManifestResource:
 
     async def delete(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_decoder_manifest_response.DeleteDecoderManifestResponse":
         """<p> Deletes a decoder manifest. You can't delete a decoder manifest if it has vehicles associated with it. </p>
@@ -927,9 +927,9 @@ class AsyncDecoderManifestResource:
 
     async def import_decoder_manifest(
         self,
+        *,
         name: "capo_iotfleetwise.types.resource_name.resourceName",
         network_file_definitions: "capo_iotfleetwise.types.network_file_definitions.NetworkFileDefinitions",
-        *,
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.import_decoder_manifest_response.ImportDecoderManifestResponse":
         """<p> Creates a decoder manifest using your existing CAN DBC file from your local device. </p> <p>The CAN signal name must be unique and not repeated across CAN message definitions in a .dbc file. </p>
@@ -983,8 +983,8 @@ class AsyncDecoderManifestResource:
 
     async def list_decoder_manifest_network_interfaces(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -1041,8 +1041,8 @@ class AsyncDecoderManifestResource:
 
     async def list_decoder_manifest_signals(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,

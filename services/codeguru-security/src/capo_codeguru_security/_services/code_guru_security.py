@@ -199,8 +199,8 @@ class CodeGuruSecurityClient:
 
     def batch_get_findings(
         self,
-        finding_identifiers: "capo_codeguru_security.types.finding_identifiers.FindingIdentifiers",
         *,
+        finding_identifiers: "capo_codeguru_security.types.finding_identifiers.FindingIdentifiers",
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
     ) -> "capo_codeguru_security.types.batch_get_findings_response.BatchGetFindingsResponse":
         """<p>Returns a list of requested findings from standard scans.</p>
@@ -247,9 +247,9 @@ class CodeGuruSecurityClient:
 
     def create_scan(
         self,
+        *,
         resource_id: "capo_codeguru_security.types.resource_id.ResourceId",
         scan_name: "capo_codeguru_security.types.scan_name.ScanName",
-        *,
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
         client_token: Optional[
             "capo_codeguru_security.types.client_token.ClientToken"
@@ -321,8 +321,8 @@ class CodeGuruSecurityClient:
 
     def create_upload_url(
         self,
-        scan_name: "capo_codeguru_security.types.scan_name.ScanName",
         *,
+        scan_name: "capo_codeguru_security.types.scan_name.ScanName",
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
     ) -> "capo_codeguru_security.types.create_upload_url_response.CreateUploadUrlResponse":
         """<p>Generates a pre-signed URL, request headers used to upload a code resource, and code artifact identifier for the uploaded resource.</p> <p>You can upload your code resource to the URL with the request headers using any HTTP client.</p>
@@ -419,8 +419,8 @@ class CodeGuruSecurityClient:
 
     def get_findings(
         self,
-        scan_name: "capo_codeguru_security.types.scan_name.ScanName",
         *,
+        scan_name: "capo_codeguru_security.types.scan_name.ScanName",
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
         next_token: Optional[
             "capo_codeguru_security.types.next_token.NextToken"
@@ -483,8 +483,8 @@ class CodeGuruSecurityClient:
 
     def iter_get_findings(
         self,
-        scan_name: "capo_codeguru_security.types.scan_name.ScanName",
         *,
+        scan_name: "capo_codeguru_security.types.scan_name.ScanName",
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
         next_token: Optional[
             "capo_codeguru_security.types.next_token.NextToken"
@@ -495,8 +495,8 @@ class CodeGuruSecurityClient:
         _token = next_token
         while True:
             _response = self.get_findings(
-                scan_name=scan_name,
                 config_overrides=config_overrides,
+                scan_name=scan_name,
                 next_token=_token,
                 max_results=max_results,
                 status=status,
@@ -511,8 +511,8 @@ class CodeGuruSecurityClient:
 
     def get_metrics_summary(
         self,
-        date: datetime.datetime,
         *,
+        date: datetime.datetime,
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
     ) -> "capo_codeguru_security.types.get_metrics_summary_response.GetMetricsSummaryResponse":
         """<p>Returns a summary of metrics for an account from a specified date, including number of open findings, the categories with most findings, the scans with most open findings, and scans with most open critical findings. </p>
@@ -559,8 +559,8 @@ class CodeGuruSecurityClient:
 
     def get_scan(
         self,
-        scan_name: "capo_codeguru_security.types.scan_name.ScanName",
         *,
+        scan_name: "capo_codeguru_security.types.scan_name.ScanName",
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
         run_id: Optional["capo_codeguru_security.types.uuid.Uuid"] = None,
     ) -> "capo_codeguru_security.types.get_scan_response.GetScanResponse":
@@ -612,9 +612,9 @@ class CodeGuruSecurityClient:
 
     def list_findings_metrics(
         self,
+        *,
         start_date: datetime.datetime,
         end_date: datetime.datetime,
-        *,
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
         next_token: Optional[
             "capo_codeguru_security.types.next_token.NextToken"
@@ -673,9 +673,9 @@ class CodeGuruSecurityClient:
 
     def iter_list_findings_metrics(
         self,
+        *,
         start_date: datetime.datetime,
         end_date: datetime.datetime,
-        *,
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
         next_token: Optional[
             "capo_codeguru_security.types.next_token.NextToken"
@@ -685,11 +685,11 @@ class CodeGuruSecurityClient:
         _token = next_token
         while True:
             _response = self.list_findings_metrics(
-                start_date=start_date,
-                end_date=end_date,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                start_date=start_date,
+                end_date=end_date,
             )
             _page = _resolve_path(_response, ("findings_metrics",))
             for _item in _page or []:
@@ -779,8 +779,8 @@ class CodeGuruSecurityClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_codeguru_security.types.scan_name_arn.ScanNameArn",
         *,
+        resource_arn: "capo_codeguru_security.types.scan_name_arn.ScanNameArn",
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
     ) -> "capo_codeguru_security.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of all tags associated with a scan.</p>
@@ -829,9 +829,9 @@ class CodeGuruSecurityClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_codeguru_security.types.scan_name_arn.ScanNameArn",
         tags: "capo_codeguru_security.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
     ) -> "capo_codeguru_security.types.tag_resource_response.TagResourceResponse":
         """<p>Use to add one or more tags to an existing scan.</p>
@@ -882,9 +882,9 @@ class CodeGuruSecurityClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_codeguru_security.types.scan_name_arn.ScanNameArn",
         tag_keys: "capo_codeguru_security.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
     ) -> "capo_codeguru_security.types.untag_resource_response.UntagResourceResponse":
         """<p>Use to remove one or more tags from an existing scan.</p>
@@ -935,8 +935,8 @@ class CodeGuruSecurityClient:
 
     def update_account_configuration(
         self,
-        encryption_config: "capo_codeguru_security.types.encryption_config.EncryptionConfig",
         *,
+        encryption_config: "capo_codeguru_security.types.encryption_config.EncryptionConfig",
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
     ) -> "capo_codeguru_security.types.update_account_configuration_response.UpdateAccountConfigurationResponse":
         """<p>Use to update the encryption configuration for an account.</p>

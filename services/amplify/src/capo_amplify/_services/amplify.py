@@ -296,8 +296,8 @@ class AmplifyClient:
 
     def create_app(
         self,
-        name: "capo_amplify.types.name.Name",
         *,
+        name: "capo_amplify.types.name.Name",
         config_overrides: Optional[AmplifyClientConfig] = None,
         description: Optional["capo_amplify.types.description.Description"] = None,
         repository: Optional["capo_amplify.types.repository.Repository"] = None,
@@ -464,9 +464,9 @@ class AmplifyClient:
 
     def create_backend_environment(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         environment_name: "capo_amplify.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         stack_name: Optional["capo_amplify.types.stack_name.StackName"] = None,
         deployment_artifacts: Optional[
@@ -526,9 +526,9 @@ class AmplifyClient:
 
     def create_branch(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         description: Optional["capo_amplify.types.description.Description"] = None,
         stage: Optional["capo_amplify.types.stage.Stage"] = None,
@@ -694,9 +694,9 @@ class AmplifyClient:
 
     def create_deployment(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         file_map: Optional["capo_amplify.types.file_map.FileMap"] = None,
     ) -> "capo_amplify.types.create_deployment_result.CreateDeploymentResult":
@@ -749,10 +749,10 @@ class AmplifyClient:
 
     def create_domain_association(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         domain_name: "capo_amplify.types.domain_name.DomainName",
         sub_domain_settings: "capo_amplify.types.sub_domain_settings.SubDomainSettings",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         enable_auto_sub_domain: Optional[
             "capo_amplify.types.enable_auto_sub_domain.EnableAutoSubDomain"
@@ -831,9 +831,9 @@ class AmplifyClient:
 
     def create_webhook(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         description: Optional["capo_amplify.types.description.Description"] = None,
     ) -> "capo_amplify.types.create_webhook_result.CreateWebhookResult":
@@ -888,8 +888,8 @@ class AmplifyClient:
 
     def delete_app(
         self,
-        app_id: "capo_amplify.types.app_id.AppId",
         *,
+        app_id: "capo_amplify.types.app_id.AppId",
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.delete_app_result.DeleteAppResult":
         """<p>Deletes an existing Amplify app specified by an app ID. </p>
@@ -943,9 +943,9 @@ class AmplifyClient:
 
     def delete_backend_environment(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         environment_name: "capo_amplify.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.delete_backend_environment_result.DeleteBackendEnvironmentResult":
         """<p>Deletes a backend environment for an Amplify app. </p> <p>This API is available only to Amplify Gen 1 applications where the backend is created using Amplify Studio or the Amplify command line interface (CLI). This API isn’t available to Amplify Gen 2 applications. When you deploy an application with Amplify Gen 2, you provision the app's backend infrastructure using Typescript code.</p>
@@ -995,9 +995,9 @@ class AmplifyClient:
 
     def delete_branch(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.delete_branch_result.DeleteBranchResult":
         """<p> Deletes a branch for an Amplify app. </p>
@@ -1055,9 +1055,9 @@ class AmplifyClient:
 
     def delete_domain_association(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         domain_name: "capo_amplify.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.delete_domain_association_result.DeleteDomainAssociationResult":
         """<p>Deletes a domain association for an Amplify app. </p>
@@ -1107,10 +1107,10 @@ class AmplifyClient:
 
     def delete_job(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
         job_id: "capo_amplify.types.job_id.JobId",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.delete_job_result.DeleteJobResult":
         """<p> Deletes a job for a branch of an Amplify app. </p>
@@ -1160,8 +1160,8 @@ class AmplifyClient:
 
     def delete_webhook(
         self,
-        webhook_id: "capo_amplify.types.webhook_id.WebhookId",
         *,
+        webhook_id: "capo_amplify.types.webhook_id.WebhookId",
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.delete_webhook_result.DeleteWebhookResult":
         """<p>Deletes a webhook. </p>
@@ -1209,9 +1209,9 @@ class AmplifyClient:
 
     def generate_access_logs(
         self,
+        *,
         domain_name: "capo_amplify.types.domain_name.DomainName",
         app_id: "capo_amplify.types.app_id.AppId",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         start_time: Optional["capo_amplify.types.start_time.StartTime"] = None,
         end_time: Optional["capo_amplify.types.end_time.EndTime"] = None,
@@ -1268,8 +1268,8 @@ class AmplifyClient:
 
     def get_app(
         self,
-        app_id: "capo_amplify.types.app_id.AppId",
         *,
+        app_id: "capo_amplify.types.app_id.AppId",
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.get_app_result.GetAppResult":
         """<p>Returns an existing Amplify app specified by an app ID.</p>
@@ -1317,8 +1317,8 @@ class AmplifyClient:
 
     def get_artifact_url(
         self,
-        artifact_id: "capo_amplify.types.artifact_id.ArtifactId",
         *,
+        artifact_id: "capo_amplify.types.artifact_id.ArtifactId",
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.get_artifact_url_result.GetArtifactUrlResult":
         """<p>Returns the artifact info that corresponds to an artifact id. </p>
@@ -1366,9 +1366,9 @@ class AmplifyClient:
 
     def get_backend_environment(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         environment_name: "capo_amplify.types.environment_name.EnvironmentName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> (
         "capo_amplify.types.get_backend_environment_result.GetBackendEnvironmentResult"
@@ -1419,9 +1419,9 @@ class AmplifyClient:
 
     def get_branch(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.get_branch_result.GetBranchResult":
         """<p> Returns a branch for an Amplify app. </p>
@@ -1476,9 +1476,9 @@ class AmplifyClient:
 
     def get_domain_association(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         domain_name: "capo_amplify.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.get_domain_association_result.GetDomainAssociationResult":
         """<p>Returns the domain information for an Amplify app. </p>
@@ -1527,10 +1527,10 @@ class AmplifyClient:
 
     def get_job(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
         job_id: "capo_amplify.types.job_id.JobId",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.get_job_result.GetJobResult":
         """<p> Returns a job for a branch of an Amplify app. </p>
@@ -1578,8 +1578,8 @@ class AmplifyClient:
 
     def get_webhook(
         self,
-        webhook_id: "capo_amplify.types.webhook_id.WebhookId",
         *,
+        webhook_id: "capo_amplify.types.webhook_id.WebhookId",
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.get_webhook_result.GetWebhookResult":
         """<p>Returns the webhook information that corresponds to a specified webhook ID. </p>
@@ -1709,10 +1709,10 @@ class AmplifyClient:
 
     def list_artifacts(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
         job_id: "capo_amplify.types.job_id.JobId",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         next_token: Optional["capo_amplify.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplify.types.max_results.MaxResults"] = None,
@@ -1771,8 +1771,8 @@ class AmplifyClient:
 
     def list_backend_environments(
         self,
-        app_id: "capo_amplify.types.app_id.AppId",
         *,
+        app_id: "capo_amplify.types.app_id.AppId",
         config_overrides: Optional[AmplifyClientConfig] = None,
         environment_name: Optional[
             "capo_amplify.types.environment_name.EnvironmentName"
@@ -1832,8 +1832,8 @@ class AmplifyClient:
 
     def list_branches(
         self,
-        app_id: "capo_amplify.types.app_id.AppId",
         *,
+        app_id: "capo_amplify.types.app_id.AppId",
         config_overrides: Optional[AmplifyClientConfig] = None,
         next_token: Optional["capo_amplify.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplify.types.max_results.MaxResults"] = None,
@@ -1895,8 +1895,8 @@ class AmplifyClient:
 
     def iter_list_branches(
         self,
-        app_id: "capo_amplify.types.app_id.AppId",
         *,
+        app_id: "capo_amplify.types.app_id.AppId",
         config_overrides: Optional[AmplifyClientConfig] = None,
         next_token: Optional["capo_amplify.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplify.types.max_results.MaxResults"] = None,
@@ -1904,8 +1904,8 @@ class AmplifyClient:
         _token = next_token
         while True:
             _response = self.list_branches(
-                app_id=app_id,
                 config_overrides=config_overrides,
+                app_id=app_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1919,8 +1919,8 @@ class AmplifyClient:
 
     def list_domain_associations(
         self,
-        app_id: "capo_amplify.types.app_id.AppId",
         *,
+        app_id: "capo_amplify.types.app_id.AppId",
         config_overrides: Optional[AmplifyClientConfig] = None,
         next_token: Optional["capo_amplify.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplify.types.max_results.MaxResults"] = None,
@@ -1974,8 +1974,8 @@ class AmplifyClient:
 
     def iter_list_domain_associations(
         self,
-        app_id: "capo_amplify.types.app_id.AppId",
         *,
+        app_id: "capo_amplify.types.app_id.AppId",
         config_overrides: Optional[AmplifyClientConfig] = None,
         next_token: Optional["capo_amplify.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplify.types.max_results.MaxResults"] = None,
@@ -1983,8 +1983,8 @@ class AmplifyClient:
         _token = next_token
         while True:
             _response = self.list_domain_associations(
-                app_id=app_id,
                 config_overrides=config_overrides,
+                app_id=app_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1998,9 +1998,9 @@ class AmplifyClient:
 
     def list_jobs(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         next_token: Optional["capo_amplify.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplify.types.max_results.MaxResults"] = None,
@@ -2055,9 +2055,9 @@ class AmplifyClient:
 
     def iter_list_jobs(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         next_token: Optional["capo_amplify.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplify.types.max_results.MaxResults"] = None,
@@ -2065,9 +2065,9 @@ class AmplifyClient:
         _token = next_token
         while True:
             _response = self.list_jobs(
+                config_overrides=config_overrides,
                 app_id=app_id,
                 branch_name=branch_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2081,8 +2081,8 @@ class AmplifyClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_amplify.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_amplify.types.resource_arn.ResourceArn",
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> (
         "capo_amplify.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -2130,8 +2130,8 @@ class AmplifyClient:
 
     def list_webhooks(
         self,
-        app_id: "capo_amplify.types.app_id.AppId",
         *,
+        app_id: "capo_amplify.types.app_id.AppId",
         config_overrides: Optional[AmplifyClientConfig] = None,
         next_token: Optional["capo_amplify.types.next_token.NextToken"] = None,
         max_results: Optional["capo_amplify.types.max_results.MaxResults"] = None,
@@ -2186,9 +2186,9 @@ class AmplifyClient:
 
     def start_deployment(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         job_id: Optional["capo_amplify.types.job_id.JobId"] = None,
         source_url: Optional["capo_amplify.types.source_url.SourceUrl"] = None,
@@ -2252,10 +2252,10 @@ class AmplifyClient:
 
     def start_job(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
         job_type: "capo_amplify.types.job_type.JobType",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         job_id: Optional["capo_amplify.types.job_id.JobId"] = None,
         job_reason: Optional["capo_amplify.types.job_reason.JobReason"] = None,
@@ -2327,10 +2327,10 @@ class AmplifyClient:
 
     def stop_job(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
         job_id: "capo_amplify.types.job_id.JobId",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.stop_job_result.StopJobResult":
         """<p> Stops a job that is in progress for a branch of an Amplify app. </p>
@@ -2378,9 +2378,9 @@ class AmplifyClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_amplify.types.resource_arn.ResourceArn",
         tags: "capo_amplify.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.tag_resource_response.TagResourceResponse":
         """<p>Tags the resource with a tag key and value.</p>
@@ -2428,9 +2428,9 @@ class AmplifyClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_amplify.types.resource_arn.ResourceArn",
         tag_keys: "capo_amplify.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
     ) -> "capo_amplify.types.untag_resource_response.UntagResourceResponse":
         """<p>Untags a resource with a specified Amazon Resource Name (ARN).</p>
@@ -2478,8 +2478,8 @@ class AmplifyClient:
 
     def update_app(
         self,
-        app_id: "capo_amplify.types.app_id.AppId",
         *,
+        app_id: "capo_amplify.types.app_id.AppId",
         config_overrides: Optional[AmplifyClientConfig] = None,
         name: Optional["capo_amplify.types.name.Name"] = None,
         description: Optional["capo_amplify.types.description.Description"] = None,
@@ -2647,9 +2647,9 @@ class AmplifyClient:
 
     def update_branch(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         branch_name: "capo_amplify.types.branch_name.BranchName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         description: Optional["capo_amplify.types.description.Description"] = None,
         framework: Optional["capo_amplify.types.framework.Framework"] = None,
@@ -2810,9 +2810,9 @@ class AmplifyClient:
 
     def update_domain_association(
         self,
+        *,
         app_id: "capo_amplify.types.app_id.AppId",
         domain_name: "capo_amplify.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[AmplifyClientConfig] = None,
         enable_auto_sub_domain: Optional[
             "capo_amplify.types.enable_auto_sub_domain.EnableAutoSubDomain"
@@ -2894,8 +2894,8 @@ class AmplifyClient:
 
     def update_webhook(
         self,
-        webhook_id: "capo_amplify.types.webhook_id.WebhookId",
         *,
+        webhook_id: "capo_amplify.types.webhook_id.WebhookId",
         config_overrides: Optional[AmplifyClientConfig] = None,
         branch_name: Optional["capo_amplify.types.branch_name.BranchName"] = None,
         description: Optional["capo_amplify.types.description.Description"] = None,

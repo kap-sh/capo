@@ -47,8 +47,8 @@ class WaveResource:
 
     def create(
         self,
-        name: "capo_mgn.types.wave_name.WaveName",
         *,
+        name: "capo_mgn.types.wave_name.WaveName",
         config_overrides: Optional[mgnClientConfig] = None,
         description: Optional["capo_mgn.types.wave_description.WaveDescription"] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
@@ -117,8 +117,8 @@ class WaveResource:
 
     def delete(
         self,
-        wave_id: "capo_mgn.types.wave_id.WaveID",
         *,
+        wave_id: "capo_mgn.types.wave_id.WaveID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_wave_response.DeleteWaveResponse":
@@ -233,8 +233,8 @@ class WaveResource:
 
     def archive_wave(
         self,
-        wave_id: "capo_mgn.types.wave_id.WaveID",
         *,
+        wave_id: "capo_mgn.types.wave_id.WaveID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.wave.Wave":
@@ -289,9 +289,9 @@ class WaveResource:
 
     def associate_applications(
         self,
+        *,
         wave_id: "capo_mgn.types.wave_id.WaveID",
         application_i_ds: "capo_mgn.types.application_i_ds.ApplicationIDs",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.associate_applications_response.AssociateApplicationsResponse":
@@ -344,9 +344,9 @@ class WaveResource:
 
     def disassociate_applications(
         self,
+        *,
         wave_id: "capo_mgn.types.wave_id.WaveID",
         application_i_ds: "capo_mgn.types.application_i_ds.ApplicationIDs",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.disassociate_applications_response.DisassociateApplicationsResponse":
@@ -398,8 +398,8 @@ class WaveResource:
 
     def unarchive_wave(
         self,
-        wave_id: "capo_mgn.types.wave_id.WaveID",
         *,
+        wave_id: "capo_mgn.types.wave_id.WaveID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.wave.Wave":
@@ -453,8 +453,8 @@ class WaveResource:
 
     def update_wave(
         self,
-        wave_id: "capo_mgn.types.wave_id.WaveID",
         *,
+        wave_id: "capo_mgn.types.wave_id.WaveID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional["capo_mgn.types.wave_name.WaveName"] = None,
         description: Optional["capo_mgn.types.wave_description.WaveDescription"] = None,
@@ -521,8 +521,8 @@ class AsyncWaveResource:
 
     async def create(
         self,
-        name: "capo_mgn.types.wave_name.WaveName",
         *,
+        name: "capo_mgn.types.wave_name.WaveName",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         description: Optional["capo_mgn.types.wave_description.WaveDescription"] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
@@ -592,8 +592,8 @@ class AsyncWaveResource:
 
     async def delete(
         self,
-        wave_id: "capo_mgn.types.wave_id.WaveID",
         *,
+        wave_id: "capo_mgn.types.wave_id.WaveID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_wave_response.DeleteWaveResponse":
@@ -712,8 +712,8 @@ class AsyncWaveResource:
 
     async def archive_wave(
         self,
-        wave_id: "capo_mgn.types.wave_id.WaveID",
         *,
+        wave_id: "capo_mgn.types.wave_id.WaveID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.wave.Wave":
@@ -769,9 +769,9 @@ class AsyncWaveResource:
 
     async def associate_applications(
         self,
+        *,
         wave_id: "capo_mgn.types.wave_id.WaveID",
         application_i_ds: "capo_mgn.types.application_i_ds.ApplicationIDs",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.associate_applications_response.AssociateApplicationsResponse":
@@ -825,9 +825,9 @@ class AsyncWaveResource:
 
     async def disassociate_applications(
         self,
+        *,
         wave_id: "capo_mgn.types.wave_id.WaveID",
         application_i_ds: "capo_mgn.types.application_i_ds.ApplicationIDs",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.disassociate_applications_response.DisassociateApplicationsResponse":
@@ -880,8 +880,8 @@ class AsyncWaveResource:
 
     async def unarchive_wave(
         self,
-        wave_id: "capo_mgn.types.wave_id.WaveID",
         *,
+        wave_id: "capo_mgn.types.wave_id.WaveID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.wave.Wave":
@@ -936,8 +936,8 @@ class AsyncWaveResource:
 
     async def update_wave(
         self,
-        wave_id: "capo_mgn.types.wave_id.WaveID",
         *,
+        wave_id: "capo_mgn.types.wave_id.WaveID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         name: Optional["capo_mgn.types.wave_name.WaveName"] = None,
         description: Optional["capo_mgn.types.wave_description.WaveDescription"] = None,

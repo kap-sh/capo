@@ -45,8 +45,8 @@ class Space:
 
     def read(
         self,
-        name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.get_space_response.GetSpaceResponse":
         """<p>Returns information about an space.</p>
@@ -95,8 +95,8 @@ class Space:
 
     def update(
         self,
-        name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         description: Optional[
             "capo_codecatalyst.types.space_description.SpaceDescription"
@@ -151,8 +151,8 @@ class Space:
 
     def delete(
         self,
-        name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.delete_space_response.DeleteSpaceResponse":
         """<p>Deletes a space.</p> <important> <p>Deleting a space cannot be undone. Additionally, since space names must be unique across Amazon CodeCatalyst, you cannot reuse names of deleted spaces.</p> </important>
@@ -251,8 +251,8 @@ class Space:
 
     def list_dev_environments(
         self,
-        space_name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        space_name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         project_name: Optional["capo_codecatalyst.types.name_string.NameString"] = None,
         filters: Optional["capo_codecatalyst.types.filters.Filters"] = None,
@@ -322,8 +322,8 @@ class AsyncSpace:
 
     async def read(
         self,
-        name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[AsyncCodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.get_space_response.GetSpaceResponse":
         """<p>Returns information about an space.</p>
@@ -373,8 +373,8 @@ class AsyncSpace:
 
     async def update(
         self,
-        name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[AsyncCodeCatalystClientConfig] = None,
         description: Optional[
             "capo_codecatalyst.types.space_description.SpaceDescription"
@@ -430,8 +430,8 @@ class AsyncSpace:
 
     async def delete(
         self,
-        name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[AsyncCodeCatalystClientConfig] = None,
     ) -> "capo_codecatalyst.types.delete_space_response.DeleteSpaceResponse":
         """<p>Deletes a space.</p> <important> <p>Deleting a space cannot be undone. Additionally, since space names must be unique across Amazon CodeCatalyst, you cannot reuse names of deleted spaces.</p> </important>
@@ -532,8 +532,8 @@ class AsyncSpace:
 
     async def list_dev_environments(
         self,
-        space_name: "capo_codecatalyst.types.name_string.NameString",
         *,
+        space_name: "capo_codecatalyst.types.name_string.NameString",
         config_overrides: Optional[AsyncCodeCatalystClientConfig] = None,
         project_name: Optional["capo_codecatalyst.types.name_string.NameString"] = None,
         filters: Optional["capo_codecatalyst.types.filters.Filters"] = None,

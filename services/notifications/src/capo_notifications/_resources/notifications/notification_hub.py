@@ -40,8 +40,8 @@ class NotificationHub:
 
     def put(
         self,
-        notification_hub_region: "capo_notifications.types.region.Region",
         *,
+        notification_hub_region: "capo_notifications.types.region.Region",
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.register_notification_hub_response.RegisterNotificationHubResponse":
         """<p>Registers a <code>NotificationHub</code> in the specified Region.</p> <p>There is a maximum of one <code>NotificationHub</code> per Region. You can have a maximum of 3 <code>NotificationHub</code> resources at a time.</p>
@@ -90,8 +90,8 @@ class NotificationHub:
 
     def delete(
         self,
-        notification_hub_region: "capo_notifications.types.region.Region",
         *,
+        notification_hub_region: "capo_notifications.types.region.Region",
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.deregister_notification_hub_response.DeregisterNotificationHubResponse":
         """<p>Deregisters a <code>NotificationHub</code> in the specified Region.</p> <note> <p>You can't deregister the last <code>NotificationHub</code> in the account. <code>NotificationEvents</code> stored in the deregistered <code>NotificationHub</code> are no longer visible. Recreating a new <code>NotificationHub</code> in the same Region restores access to those <code>NotificationEvents</code>.</p> </note>
@@ -197,8 +197,8 @@ class AsyncNotificationHub:
 
     async def put(
         self,
-        notification_hub_region: "capo_notifications.types.region.Region",
         *,
+        notification_hub_region: "capo_notifications.types.region.Region",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.register_notification_hub_response.RegisterNotificationHubResponse":
         """<p>Registers a <code>NotificationHub</code> in the specified Region.</p> <p>There is a maximum of one <code>NotificationHub</code> per Region. You can have a maximum of 3 <code>NotificationHub</code> resources at a time.</p>
@@ -248,8 +248,8 @@ class AsyncNotificationHub:
 
     async def delete(
         self,
-        notification_hub_region: "capo_notifications.types.region.Region",
         *,
+        notification_hub_region: "capo_notifications.types.region.Region",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.deregister_notification_hub_response.DeregisterNotificationHubResponse":
         """<p>Deregisters a <code>NotificationHub</code> in the specified Region.</p> <note> <p>You can't deregister the last <code>NotificationHub</code> in the account. <code>NotificationEvents</code> stored in the deregistered <code>NotificationHub</code> are no longer visible. Recreating a new <code>NotificationHub</code> in the same Region restores access to those <code>NotificationEvents</code>.</p> </note>

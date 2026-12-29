@@ -65,12 +65,12 @@ class RouterOutputResource:
 
     def create(
         self,
+        *,
         name: str,
         configuration: "capo_mediaconnect.types.router_output_configuration.RouterOutputConfiguration",
         maximum_bitrate: int,
         routing_scope: "capo_mediaconnect.types.routing_scope.RoutingScope",
         tier: "capo_mediaconnect.types.router_output_tier.RouterOutputTier",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         region_name: Optional[str] = None,
         availability_zone: Optional[str] = None,
@@ -165,8 +165,8 @@ class RouterOutputResource:
 
     def read(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_output_response.GetRouterOutputResponse":
         """<p>Retrieves information about a specific router output in AWS Elemental MediaConnect.</p>
@@ -216,8 +216,8 @@ class RouterOutputResource:
 
     def update(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         name: Optional[str] = None,
         configuration: Optional[
@@ -311,8 +311,8 @@ class RouterOutputResource:
 
     def delete(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_router_output_response.DeleteRouterOutputResponse":
         """<p>Deletes a router output from AWS Elemental MediaConnect.</p>
@@ -423,8 +423,8 @@ class RouterOutputResource:
 
     def restart_router_output(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.restart_router_output_response.RestartRouterOutputResponse":
         """<p>Restarts a router output. This operation can be used to recover from errors or refresh the output state.</p>
@@ -474,8 +474,8 @@ class RouterOutputResource:
 
     def start_router_output(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> (
         "capo_mediaconnect.types.start_router_output_response.StartRouterOutputResponse"
@@ -527,8 +527,8 @@ class RouterOutputResource:
 
     def stop_router_output(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.stop_router_output_response.StopRouterOutputResponse":
         """<p>Stops a router output in AWS Elemental MediaConnect.</p>
@@ -578,8 +578,8 @@ class RouterOutputResource:
 
     def take_router_input(
         self,
-        router_output_arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        router_output_arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         router_input_arn: Optional[
             "capo_mediaconnect.types.router_input_arn.RouterInputArn"
@@ -635,8 +635,8 @@ class RouterOutputResource:
 
     def batch_get_router_output(
         self,
-        arns: "capo_mediaconnect.types.router_output_arn_list.RouterOutputArnList",
         *,
+        arns: "capo_mediaconnect.types.router_output_arn_list.RouterOutputArnList",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_router_output_response.BatchGetRouterOutputResponse":
         """<p>Retrieves information about multiple router outputs in AWS Elemental MediaConnect.</p>
@@ -689,12 +689,12 @@ class AsyncRouterOutputResource:
 
     async def create(
         self,
+        *,
         name: str,
         configuration: "capo_mediaconnect.types.router_output_configuration.RouterOutputConfiguration",
         maximum_bitrate: int,
         routing_scope: "capo_mediaconnect.types.routing_scope.RoutingScope",
         tier: "capo_mediaconnect.types.router_output_tier.RouterOutputTier",
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         region_name: Optional[str] = None,
         availability_zone: Optional[str] = None,
@@ -790,8 +790,8 @@ class AsyncRouterOutputResource:
 
     async def read(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_output_response.GetRouterOutputResponse":
         """<p>Retrieves information about a specific router output in AWS Elemental MediaConnect.</p>
@@ -842,8 +842,8 @@ class AsyncRouterOutputResource:
 
     async def update(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         name: Optional[str] = None,
         configuration: Optional[
@@ -938,8 +938,8 @@ class AsyncRouterOutputResource:
 
     async def delete(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_router_output_response.DeleteRouterOutputResponse":
         """<p>Deletes a router output from AWS Elemental MediaConnect.</p>
@@ -1052,8 +1052,8 @@ class AsyncRouterOutputResource:
 
     async def restart_router_output(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.restart_router_output_response.RestartRouterOutputResponse":
         """<p>Restarts a router output. This operation can be used to recover from errors or refresh the output state.</p>
@@ -1104,8 +1104,8 @@ class AsyncRouterOutputResource:
 
     async def start_router_output(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> (
         "capo_mediaconnect.types.start_router_output_response.StartRouterOutputResponse"
@@ -1158,8 +1158,8 @@ class AsyncRouterOutputResource:
 
     async def stop_router_output(
         self,
-        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.stop_router_output_response.StopRouterOutputResponse":
         """<p>Stops a router output in AWS Elemental MediaConnect.</p>
@@ -1210,8 +1210,8 @@ class AsyncRouterOutputResource:
 
     async def take_router_input(
         self,
-        router_output_arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         *,
+        router_output_arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         router_input_arn: Optional[
             "capo_mediaconnect.types.router_input_arn.RouterInputArn"
@@ -1268,8 +1268,8 @@ class AsyncRouterOutputResource:
 
     async def batch_get_router_output(
         self,
-        arns: "capo_mediaconnect.types.router_output_arn_list.RouterOutputArnList",
         *,
+        arns: "capo_mediaconnect.types.router_output_arn_list.RouterOutputArnList",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_router_output_response.BatchGetRouterOutputResponse":
         """<p>Retrieves information about multiple router outputs in AWS Elemental MediaConnect.</p>

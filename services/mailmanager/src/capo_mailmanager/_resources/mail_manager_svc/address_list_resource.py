@@ -45,8 +45,8 @@ class AddressListResource:
 
     def create(
         self,
-        address_list_name: "capo_mailmanager.types.address_list_name.AddressListName",
         *,
+        address_list_name: "capo_mailmanager.types.address_list_name.AddressListName",
         config_overrides: Optional[MailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -118,8 +118,8 @@ class AddressListResource:
 
     def read(
         self,
-        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         *,
+        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_address_list_response.GetAddressListResponse":
         """<p>Fetch attributes of an address list.</p>
@@ -177,8 +177,8 @@ class AddressListResource:
 
     def delete(
         self,
-        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         *,
+        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> (
         "capo_mailmanager.types.delete_address_list_response.DeleteAddressListResponse"
@@ -307,8 +307,8 @@ class AsyncAddressListResource:
 
     async def create(
         self,
-        address_list_name: "capo_mailmanager.types.address_list_name.AddressListName",
         *,
+        address_list_name: "capo_mailmanager.types.address_list_name.AddressListName",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -382,8 +382,8 @@ class AsyncAddressListResource:
 
     async def read(
         self,
-        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         *,
+        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_address_list_response.GetAddressListResponse":
         """<p>Fetch attributes of an address list.</p>
@@ -443,8 +443,8 @@ class AsyncAddressListResource:
 
     async def delete(
         self,
-        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         *,
+        address_list_id: "capo_mailmanager.types.address_list_id.AddressListId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> (
         "capo_mailmanager.types.delete_address_list_response.DeleteAddressListResponse"

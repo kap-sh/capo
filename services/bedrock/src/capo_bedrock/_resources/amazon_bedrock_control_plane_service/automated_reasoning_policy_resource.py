@@ -268,8 +268,8 @@ class AutomatedReasoningPolicyResource:
     def update(
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
-        policy_definition: "capo_bedrock.types.automated_reasoning_policy_definition.AutomatedReasoningPolicyDefinition",
         *,
+        policy_definition: "capo_bedrock.types.automated_reasoning_policy_definition.AutomatedReasoningPolicyDefinition",
         config_overrides: Optional[BedrockClientConfig] = None,
         name: Optional[
             "capo_bedrock.types.automated_reasoning_policy_name.AutomatedReasoningPolicyName"
@@ -538,9 +538,9 @@ class AutomatedReasoningPolicyResource:
     def create_automated_reasoning_policy_test_case(
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
+        *,
         guard_content: "capo_bedrock.types.automated_reasoning_policy_test_guard_content.AutomatedReasoningPolicyTestGuardContent",
         expected_aggregated_findings_result: "capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         query_content: Optional[
             "capo_bedrock.types.automated_reasoning_policy_test_query_content.AutomatedReasoningPolicyTestQueryContent"
@@ -626,8 +626,8 @@ class AutomatedReasoningPolicyResource:
     def create_automated_reasoning_policy_version(
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
-        last_updated_definition_hash: "capo_bedrock.types.automated_reasoning_policy_hash.AutomatedReasoningPolicyHash",
         *,
+        last_updated_definition_hash: "capo_bedrock.types.automated_reasoning_policy_hash.AutomatedReasoningPolicyHash",
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -705,8 +705,8 @@ class AutomatedReasoningPolicyResource:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         build_workflow_id: "capo_bedrock.types.automated_reasoning_policy_build_workflow_id.AutomatedReasoningPolicyBuildWorkflowId",
-        last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         *,
+        last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_automated_reasoning_policy_build_workflow_response.DeleteAutomatedReasoningPolicyBuildWorkflowResponse":
         """<p>Deletes an Automated Reasoning policy build workflow and its associated artifacts. This permanently removes the workflow history and any generated assets.</p>
@@ -763,8 +763,8 @@ class AutomatedReasoningPolicyResource:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         test_case_id: "capo_bedrock.types.automated_reasoning_policy_test_case_id.AutomatedReasoningPolicyTestCaseId",
-        last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         *,
+        last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_automated_reasoning_policy_test_case_response.DeleteAutomatedReasoningPolicyTestCaseResponse":
         """<p>Deletes an Automated Reasoning policy test. This operation is idempotent; if you delete a test more than once, each call succeeds.</p>
@@ -1009,8 +1009,8 @@ class AutomatedReasoningPolicyResource:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         build_workflow_id: "capo_bedrock.types.automated_reasoning_policy_build_workflow_id.AutomatedReasoningPolicyBuildWorkflowId",
-        asset_type: "capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.AutomatedReasoningPolicyBuildResultAssetType",
         *,
+        asset_type: "capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.AutomatedReasoningPolicyBuildResultAssetType",
         config_overrides: Optional[BedrockClientConfig] = None,
         asset_id: Optional[
             "capo_bedrock.types.automated_reasoning_policy_build_result_asset_id.AutomatedReasoningPolicyBuildResultAssetId"
@@ -1211,8 +1211,8 @@ class AutomatedReasoningPolicyResource:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         build_workflow_id: "capo_bedrock.types.automated_reasoning_policy_build_workflow_id.AutomatedReasoningPolicyBuildWorkflowId",
-        test_case_id: "capo_bedrock.types.automated_reasoning_policy_test_case_id.AutomatedReasoningPolicyTestCaseId",
         *,
+        test_case_id: "capo_bedrock.types.automated_reasoning_policy_test_case_id.AutomatedReasoningPolicyTestCaseId",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.get_automated_reasoning_policy_test_result_response.GetAutomatedReasoningPolicyTestResultResponse":
         """<p>Retrieves the test result for a specific Automated Reasoning policy test. Returns detailed validation findings and execution status.</p>
@@ -1483,9 +1483,9 @@ class AutomatedReasoningPolicyResource:
     def start_automated_reasoning_policy_build_workflow(
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
+        *,
         build_workflow_type: "capo_bedrock.types.automated_reasoning_policy_build_workflow_type.AutomatedReasoningPolicyBuildWorkflowType",
         source_content: "capo_bedrock.types.automated_reasoning_policy_build_workflow_source.AutomatedReasoningPolicyBuildWorkflowSource",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -1628,9 +1628,9 @@ class AutomatedReasoningPolicyResource:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         build_workflow_id: "capo_bedrock.types.automated_reasoning_policy_build_workflow_id.AutomatedReasoningPolicyBuildWorkflowId",
+        *,
         annotations: "capo_bedrock.types.automated_reasoning_policy_annotation_list.AutomatedReasoningPolicyAnnotationList",
         last_updated_annotation_set_hash: "capo_bedrock.types.automated_reasoning_policy_hash.AutomatedReasoningPolicyHash",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.update_automated_reasoning_policy_annotations_response.UpdateAutomatedReasoningPolicyAnnotationsResponse":
         """<p>Updates the annotations for an Automated Reasoning policy build workflow. This allows you to modify extracted rules, variables, and types before finalizing the policy.</p>
@@ -1699,10 +1699,10 @@ class AutomatedReasoningPolicyResource:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         test_case_id: "capo_bedrock.types.automated_reasoning_policy_test_case_id.AutomatedReasoningPolicyTestCaseId",
+        *,
         guard_content: "capo_bedrock.types.automated_reasoning_policy_test_guard_content.AutomatedReasoningPolicyTestGuardContent",
         last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         expected_aggregated_findings_result: "capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         query_content: Optional[
             "capo_bedrock.types.automated_reasoning_policy_test_query_content.AutomatedReasoningPolicyTestQueryContent"
@@ -1962,8 +1962,8 @@ class AsyncAutomatedReasoningPolicyResource:
     async def update(
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
-        policy_definition: "capo_bedrock.types.automated_reasoning_policy_definition.AutomatedReasoningPolicyDefinition",
         *,
+        policy_definition: "capo_bedrock.types.automated_reasoning_policy_definition.AutomatedReasoningPolicyDefinition",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         name: Optional[
             "capo_bedrock.types.automated_reasoning_policy_name.AutomatedReasoningPolicyName"
@@ -2236,9 +2236,9 @@ class AsyncAutomatedReasoningPolicyResource:
     async def create_automated_reasoning_policy_test_case(
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
+        *,
         guard_content: "capo_bedrock.types.automated_reasoning_policy_test_guard_content.AutomatedReasoningPolicyTestGuardContent",
         expected_aggregated_findings_result: "capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         query_content: Optional[
             "capo_bedrock.types.automated_reasoning_policy_test_query_content.AutomatedReasoningPolicyTestQueryContent"
@@ -2325,8 +2325,8 @@ class AsyncAutomatedReasoningPolicyResource:
     async def create_automated_reasoning_policy_version(
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
-        last_updated_definition_hash: "capo_bedrock.types.automated_reasoning_policy_hash.AutomatedReasoningPolicyHash",
         *,
+        last_updated_definition_hash: "capo_bedrock.types.automated_reasoning_policy_hash.AutomatedReasoningPolicyHash",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -2405,8 +2405,8 @@ class AsyncAutomatedReasoningPolicyResource:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         build_workflow_id: "capo_bedrock.types.automated_reasoning_policy_build_workflow_id.AutomatedReasoningPolicyBuildWorkflowId",
-        last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         *,
+        last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_automated_reasoning_policy_build_workflow_response.DeleteAutomatedReasoningPolicyBuildWorkflowResponse":
         """<p>Deletes an Automated Reasoning policy build workflow and its associated artifacts. This permanently removes the workflow history and any generated assets.</p>
@@ -2464,8 +2464,8 @@ class AsyncAutomatedReasoningPolicyResource:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         test_case_id: "capo_bedrock.types.automated_reasoning_policy_test_case_id.AutomatedReasoningPolicyTestCaseId",
-        last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         *,
+        last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_automated_reasoning_policy_test_case_response.DeleteAutomatedReasoningPolicyTestCaseResponse":
         """<p>Deletes an Automated Reasoning policy test. This operation is idempotent; if you delete a test more than once, each call succeeds.</p>
@@ -2714,8 +2714,8 @@ class AsyncAutomatedReasoningPolicyResource:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         build_workflow_id: "capo_bedrock.types.automated_reasoning_policy_build_workflow_id.AutomatedReasoningPolicyBuildWorkflowId",
-        asset_type: "capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.AutomatedReasoningPolicyBuildResultAssetType",
         *,
+        asset_type: "capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.AutomatedReasoningPolicyBuildResultAssetType",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         asset_id: Optional[
             "capo_bedrock.types.automated_reasoning_policy_build_result_asset_id.AutomatedReasoningPolicyBuildResultAssetId"
@@ -2919,8 +2919,8 @@ class AsyncAutomatedReasoningPolicyResource:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         build_workflow_id: "capo_bedrock.types.automated_reasoning_policy_build_workflow_id.AutomatedReasoningPolicyBuildWorkflowId",
-        test_case_id: "capo_bedrock.types.automated_reasoning_policy_test_case_id.AutomatedReasoningPolicyTestCaseId",
         *,
+        test_case_id: "capo_bedrock.types.automated_reasoning_policy_test_case_id.AutomatedReasoningPolicyTestCaseId",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.get_automated_reasoning_policy_test_result_response.GetAutomatedReasoningPolicyTestResultResponse":
         """<p>Retrieves the test result for a specific Automated Reasoning policy test. Returns detailed validation findings and execution status.</p>
@@ -3195,9 +3195,9 @@ class AsyncAutomatedReasoningPolicyResource:
     async def start_automated_reasoning_policy_build_workflow(
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
+        *,
         build_workflow_type: "capo_bedrock.types.automated_reasoning_policy_build_workflow_type.AutomatedReasoningPolicyBuildWorkflowType",
         source_content: "capo_bedrock.types.automated_reasoning_policy_build_workflow_source.AutomatedReasoningPolicyBuildWorkflowSource",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -3342,9 +3342,9 @@ class AsyncAutomatedReasoningPolicyResource:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         build_workflow_id: "capo_bedrock.types.automated_reasoning_policy_build_workflow_id.AutomatedReasoningPolicyBuildWorkflowId",
+        *,
         annotations: "capo_bedrock.types.automated_reasoning_policy_annotation_list.AutomatedReasoningPolicyAnnotationList",
         last_updated_annotation_set_hash: "capo_bedrock.types.automated_reasoning_policy_hash.AutomatedReasoningPolicyHash",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.update_automated_reasoning_policy_annotations_response.UpdateAutomatedReasoningPolicyAnnotationsResponse":
         """<p>Updates the annotations for an Automated Reasoning policy build workflow. This allows you to modify extracted rules, variables, and types before finalizing the policy.</p>
@@ -3414,10 +3414,10 @@ class AsyncAutomatedReasoningPolicyResource:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         test_case_id: "capo_bedrock.types.automated_reasoning_policy_test_case_id.AutomatedReasoningPolicyTestCaseId",
+        *,
         guard_content: "capo_bedrock.types.automated_reasoning_policy_test_guard_content.AutomatedReasoningPolicyTestGuardContent",
         last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         expected_aggregated_findings_result: "capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         query_content: Optional[
             "capo_bedrock.types.automated_reasoning_policy_test_query_content.AutomatedReasoningPolicyTestQueryContent"

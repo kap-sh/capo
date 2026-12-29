@@ -54,10 +54,10 @@ class LicenseEndpointResource:
 
     def create(
         self,
+        *,
         vpc_id: "capo_deadline.types.vpc_id.VpcId",
         subnet_ids: "capo_deadline.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_deadline.types.security_group_id_list.SecurityGroupIdList",
-        *,
         config_overrides: Optional[deadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         tags: Optional["capo_deadline.types.tags.Tags"] = None,
@@ -119,8 +119,8 @@ class LicenseEndpointResource:
 
     def read(
         self,
-        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         *,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         config_overrides: Optional[deadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_license_endpoint_response.GetLicenseEndpointResponse":
         """Gets a licence endpoint.
@@ -168,8 +168,8 @@ class LicenseEndpointResource:
 
     def delete(
         self,
-        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         *,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         config_overrides: Optional[deadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_license_endpoint_response.DeleteLicenseEndpointResponse":
         """Deletes a license endpoint.
@@ -271,9 +271,9 @@ class LicenseEndpointResource:
 
     def delete_metered_product(
         self,
+        *,
         license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         product_id: "capo_deadline.types.metered_product_id.MeteredProductId",
-        *,
         config_overrides: Optional[deadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_metered_product_response.DeleteMeteredProductResponse":
         """Deletes a metered product.
@@ -323,8 +323,8 @@ class LicenseEndpointResource:
 
     def list_metered_products(
         self,
-        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         *,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         config_overrides: Optional[deadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -382,9 +382,9 @@ class LicenseEndpointResource:
 
     def put_metered_product(
         self,
+        *,
         license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         product_id: "capo_deadline.types.metered_product_id.MeteredProductId",
-        *,
         config_overrides: Optional[deadlineClientConfig] = None,
     ) -> "capo_deadline.types.put_metered_product_response.PutMeteredProductResponse":
         """Adds a metered product.
@@ -439,10 +439,10 @@ class AsyncLicenseEndpointResource:
 
     async def create(
         self,
+        *,
         vpc_id: "capo_deadline.types.vpc_id.VpcId",
         subnet_ids: "capo_deadline.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_deadline.types.security_group_id_list.SecurityGroupIdList",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         tags: Optional["capo_deadline.types.tags.Tags"] = None,
@@ -505,8 +505,8 @@ class AsyncLicenseEndpointResource:
 
     async def read(
         self,
-        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         *,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_license_endpoint_response.GetLicenseEndpointResponse":
         """Gets a licence endpoint.
@@ -555,8 +555,8 @@ class AsyncLicenseEndpointResource:
 
     async def delete(
         self,
-        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         *,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_license_endpoint_response.DeleteLicenseEndpointResponse":
         """Deletes a license endpoint.
@@ -660,9 +660,9 @@ class AsyncLicenseEndpointResource:
 
     async def delete_metered_product(
         self,
+        *,
         license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         product_id: "capo_deadline.types.metered_product_id.MeteredProductId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_metered_product_response.DeleteMeteredProductResponse":
         """Deletes a metered product.
@@ -713,8 +713,8 @@ class AsyncLicenseEndpointResource:
 
     async def list_metered_products(
         self,
-        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         *,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         next_token: Optional["capo_deadline.types.next_token.NextToken"] = None,
         max_results: Optional["capo_deadline.types.max_results.MaxResults"] = None,
@@ -773,9 +773,9 @@ class AsyncLicenseEndpointResource:
 
     async def put_metered_product(
         self,
+        *,
         license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
         product_id: "capo_deadline.types.metered_product_id.MeteredProductId",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.put_metered_product_response.PutMeteredProductResponse":
         """Adds a metered product.

@@ -37,8 +37,8 @@ class GenericResource:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_location.types.arn.Arn",
         *,
+        resource_arn: "capo_location.types.arn.Arn",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags that are applied to the specified Amazon Location resource.</p>
@@ -86,9 +86,9 @@ class GenericResource:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_location.types.arn.Arn",
         tags: "capo_location.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified Amazon Location Service resource.</p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only resources with certain tag values.</p> <p>You can use the <code>TagResource</code> operation with an Amazon Location Service resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the tags already associated with the resource. If you specify a tag key that's already associated with the resource, the new tag value that you specify replaces the previous value for that tag. </p> <p>You can associate up to 50 tags with a resource.</p>
@@ -138,9 +138,9 @@ class GenericResource:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_location.types.arn.Arn",
         tag_keys: "capo_location.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified Amazon Location resource.</p>
@@ -195,8 +195,8 @@ class AsyncGenericResource:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_location.types.arn.Arn",
         *,
+        resource_arn: "capo_location.types.arn.Arn",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags that are applied to the specified Amazon Location resource.</p>
@@ -245,9 +245,9 @@ class AsyncGenericResource:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_location.types.arn.Arn",
         tags: "capo_location.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified Amazon Location Service resource.</p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only resources with certain tag values.</p> <p>You can use the <code>TagResource</code> operation with an Amazon Location Service resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the tags already associated with the resource. If you specify a tag key that's already associated with the resource, the new tag value that you specify replaces the previous value for that tag. </p> <p>You can associate up to 50 tags with a resource.</p>
@@ -298,9 +298,9 @@ class AsyncGenericResource:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_location.types.arn.Arn",
         tag_keys: "capo_location.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified Amazon Location resource.</p>

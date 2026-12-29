@@ -49,9 +49,9 @@ class DictionaryResource:
 
     def create(
         self,
+        *,
         name: "capo_elementalinference.types.resource_name.ResourceName",
         language: "capo_elementalinference.types.dictionary_language.DictionaryLanguage",
-        *,
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         entries: Optional[
             "capo_elementalinference.types.dictionary_entries_payload.DictionaryEntriesPayload"
@@ -112,8 +112,8 @@ class DictionaryResource:
 
     def read(
         self,
-        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         *,
+        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_dictionary_response.GetDictionaryResponse":
         """<p>Retrieves information about the specified dictionary.</p>
@@ -161,8 +161,8 @@ class DictionaryResource:
 
     def update(
         self,
-        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         *,
+        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         name: Optional[
             "capo_elementalinference.types.resource_name.ResourceName"
@@ -229,8 +229,8 @@ class DictionaryResource:
 
     def delete(
         self,
-        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         *,
+        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_dictionary_response.DeleteDictionaryResponse":
         """<p>Deletes the specified dictionary. You cannot delete a dictionary that is referenced by a feed. You must first remove the dictionary reference from the feed's subtitling configuration. </p>
@@ -331,8 +331,8 @@ class DictionaryResource:
 
     def export_dictionary_entries(
         self,
-        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         *,
+        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.export_dictionary_entries_response.ExportDictionaryEntriesResponse":
         """<p>Exports the entries from the specified dictionary.</p>
@@ -385,9 +385,9 @@ class AsyncDictionaryResource:
 
     async def create(
         self,
+        *,
         name: "capo_elementalinference.types.resource_name.ResourceName",
         language: "capo_elementalinference.types.dictionary_language.DictionaryLanguage",
-        *,
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         entries: Optional[
             "capo_elementalinference.types.dictionary_entries_payload.DictionaryEntriesPayload"
@@ -449,8 +449,8 @@ class AsyncDictionaryResource:
 
     async def read(
         self,
-        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         *,
+        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.get_dictionary_response.GetDictionaryResponse":
         """<p>Retrieves information about the specified dictionary.</p>
@@ -499,8 +499,8 @@ class AsyncDictionaryResource:
 
     async def update(
         self,
-        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         *,
+        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
         name: Optional[
             "capo_elementalinference.types.resource_name.ResourceName"
@@ -568,8 +568,8 @@ class AsyncDictionaryResource:
 
     async def delete(
         self,
-        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         *,
+        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.delete_dictionary_response.DeleteDictionaryResponse":
         """<p>Deletes the specified dictionary. You cannot delete a dictionary that is referenced by a feed. You must first remove the dictionary reference from the feed's subtitling configuration. </p>
@@ -672,8 +672,8 @@ class AsyncDictionaryResource:
 
     async def export_dictionary_entries(
         self,
-        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         *,
+        id: "capo_elementalinference.types.dictionary_id.DictionaryId",
         config_overrides: Optional[AsyncElementalInferenceClientConfig] = None,
     ) -> "capo_elementalinference.types.export_dictionary_entries_response.ExportDictionaryEntriesResponse":
         """<p>Exports the entries from the specified dictionary.</p>

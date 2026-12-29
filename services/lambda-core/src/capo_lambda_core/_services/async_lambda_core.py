@@ -239,8 +239,8 @@ class AsyncLambdaCoreClient:
 
     async def create_runtime(
         self,
-        name: "capo_lambda_core.types.runtime_name.RuntimeName",
         *,
+        name: "capo_lambda_core.types.runtime_name.RuntimeName",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         tags: Optional["capo_lambda_core.types.tag_map.TagMap"] = None,
         description: Optional[
@@ -317,8 +317,8 @@ class AsyncLambdaCoreClient:
 
     async def get_runtime(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
     ) -> "capo_lambda_core.types.get_runtime_response.GetRuntimeResponse":
         """Retrieves the configuration and metadata of a runtime.
@@ -372,8 +372,8 @@ class AsyncLambdaCoreClient:
 
     async def update_runtime(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         description: Optional[
             "capo_lambda_core.types.runtime_description.RuntimeDescription"
@@ -446,8 +446,8 @@ class AsyncLambdaCoreClient:
 
     async def delete_runtime(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         recovery_window_in_days: Optional[int] = None,
     ) -> "capo_lambda_core.types.delete_runtime_response.DeleteRuntimeResponse":
@@ -586,8 +586,8 @@ class AsyncLambdaCoreClient:
 
     async def restore_runtime(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         runtime_version: Optional[
             "capo_lambda_core.types.runtime_version_name.RuntimeVersionName"
@@ -658,10 +658,10 @@ class AsyncLambdaCoreClient:
 
     async def create_runtime_alias(
         self,
+        *,
         runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         runtime_version: "capo_lambda_core.types.runtime_version_name.RuntimeVersionName",
         name: "capo_lambda_core.types.runtime_alias_name.RuntimeAliasName",
-        *,
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         description: Optional[
             "capo_lambda_core.types.runtime_alias_description.RuntimeAliasDescription"
@@ -733,9 +733,9 @@ class AsyncLambdaCoreClient:
 
     async def get_runtime_alias(
         self,
+        *,
         runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         name: "capo_lambda_core.types.runtime_alias_name.RuntimeAliasName",
-        *,
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
     ) -> "capo_lambda_core.types.get_runtime_alias_response.GetRuntimeAliasResponse":
         """Retrieves the configuration, state, and metadata of a runtime alias.
@@ -791,9 +791,9 @@ class AsyncLambdaCoreClient:
 
     async def wait_until_runtime_alias_active(
         self,
+        *,
         runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         name: "capo_lambda_core.types.runtime_alias_name.RuntimeAliasName",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -802,11 +802,11 @@ class AsyncLambdaCoreClient:
         """Wait until a runtime alias has finished provisioning/updating and reached the ACTIVE state.
 
         Args:
-            runtime_name (str): The name or ARN of the runtime.
-            name (str): The name of the runtime alias to retrieve.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            runtime_name (str): The name or ARN of the runtime.
+            name (str): The name of the runtime alias to retrieve.
         """
         start = time.monotonic()
         attempt = 0
@@ -815,9 +815,9 @@ class AsyncLambdaCoreClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_runtime_alias(  # noqa: F841
+                    config_overrides=config_overrides,
                     runtime_name=runtime_name,
                     name=name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -840,10 +840,10 @@ class AsyncLambdaCoreClient:
 
     async def update_runtime_alias(
         self,
+        *,
         runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         name: "capo_lambda_core.types.runtime_alias_name.RuntimeAliasName",
         runtime_version: "capo_lambda_core.types.runtime_version_name.RuntimeVersionName",
-        *,
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         description: Optional[
             "capo_lambda_core.types.runtime_alias_description.RuntimeAliasDescription"
@@ -914,9 +914,9 @@ class AsyncLambdaCoreClient:
 
     async def delete_runtime_alias(
         self,
+        *,
         runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         name: "capo_lambda_core.types.runtime_alias_name.RuntimeAliasName",
-        *,
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         recovery_window_in_days: Optional[int] = None,
     ) -> "capo_lambda_core.types.delete_runtime_alias_response.DeleteRuntimeAliasResponse":
@@ -977,8 +977,8 @@ class AsyncLambdaCoreClient:
 
     async def list_runtime_aliases(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1040,8 +1040,8 @@ class AsyncLambdaCoreClient:
 
     async def iter_list_runtime_aliases(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1049,8 +1049,8 @@ class AsyncLambdaCoreClient:
         _token = next_token
         while True:
             _response = await self.list_runtime_aliases(
-                runtime_name=runtime_name,
                 config_overrides=config_overrides,
+                runtime_name=runtime_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1064,10 +1064,10 @@ class AsyncLambdaCoreClient:
 
     async def create_runtime_version(
         self,
+        *,
         runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         image_uri: str,
         name: "capo_lambda_core.types.runtime_version_name.RuntimeVersionName",
-        *,
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         release_notes: Optional[str] = None,
         dry_run: Optional[bool] = None,
@@ -1135,9 +1135,9 @@ class AsyncLambdaCoreClient:
 
     async def get_runtime_version(
         self,
+        *,
         runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         name: "capo_lambda_core.types.runtime_version_name.RuntimeVersionName",
-        *,
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
     ) -> (
         "capo_lambda_core.types.get_runtime_version_response.GetRuntimeVersionResponse"
@@ -1195,9 +1195,9 @@ class AsyncLambdaCoreClient:
 
     async def wait_until_runtime_version_active(
         self,
+        *,
         runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         name: "capo_lambda_core.types.runtime_version_name.RuntimeVersionName",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -1208,11 +1208,11 @@ class AsyncLambdaCoreClient:
         """Wait until a runtime version has finished provisioning and reached the ACTIVE state.
 
         Args:
-            runtime_name (str): The name or ARN of the runtime.
-            name (str): The name of the runtime version to retrieve.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            runtime_name (str): The name or ARN of the runtime.
+            name (str): The name of the runtime version to retrieve.
         """
         start = time.monotonic()
         attempt = 0
@@ -1221,9 +1221,9 @@ class AsyncLambdaCoreClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_runtime_version(  # noqa: F841
+                    config_overrides=config_overrides,
                     runtime_name=runtime_name,
                     name=name,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1253,10 +1253,10 @@ class AsyncLambdaCoreClient:
 
     async def update_runtime_version(
         self,
+        *,
         runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         name: "capo_lambda_core.types.runtime_version_name.RuntimeVersionName",
         release_notes: str,
-        *,
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
     ) -> "capo_lambda_core.types.update_runtime_version_response.UpdateRuntimeVersionResponse":
         """Updates the runtime version release notes. The runtime version must be in the ACTIVE state. The runtime version image is immutable. To change the runtime contents, create a new runtime version.
@@ -1315,9 +1315,9 @@ class AsyncLambdaCoreClient:
 
     async def delete_runtime_version(
         self,
+        *,
         runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         name: "capo_lambda_core.types.runtime_version_name.RuntimeVersionName",
-        *,
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         recovery_window_in_days: Optional[int] = None,
     ) -> "capo_lambda_core.types.delete_runtime_version_response.DeleteRuntimeVersionResponse":
@@ -1378,8 +1378,8 @@ class AsyncLambdaCoreClient:
 
     async def list_runtime_versions(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1441,8 +1441,8 @@ class AsyncLambdaCoreClient:
 
     async def iter_list_runtime_versions(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1452,8 +1452,8 @@ class AsyncLambdaCoreClient:
         _token = next_token
         while True:
             _response = await self.list_runtime_versions(
-                runtime_name=runtime_name,
                 config_overrides=config_overrides,
+                runtime_name=runtime_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1467,9 +1467,9 @@ class AsyncLambdaCoreClient:
 
     async def create_network_connector(
         self,
+        *,
         name: "capo_lambda_core.types.network_connector_name.NetworkConnectorName",
         configuration: "capo_lambda_core.types.network_connector_configuration.NetworkConnectorConfiguration",
-        *,
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         operator_role: Optional[
             "capo_lambda_core.types.network_connector_role_arn.NetworkConnectorRoleArn"
@@ -1539,8 +1539,8 @@ class AsyncLambdaCoreClient:
 
     async def get_network_connector(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
     ) -> "capo_lambda_core.types.get_network_connector_response.GetNetworkConnectorResponse":
         """<p>Retrieves the current configuration, state, and metadata of a network connector. The <code>Identifier</code> parameter accepts the connector ID, name, or full ARN. Use this operation to poll connector state after creation or update, or to inspect the current VPC configuration and any failure reasons.</p> <p>The response includes the full connector configuration, current state, and — if the connector has been updated — the <code>LastUpdateStatus</code> and <code>LastUpdateStatusReasonCode</code> fields that indicate whether the most recent update succeeded or failed.</p>
@@ -1588,8 +1588,8 @@ class AsyncLambdaCoreClient:
 
     async def update_network_connector(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         configuration: Optional[
             "capo_lambda_core.types.network_connector_configuration.NetworkConnectorConfiguration"
@@ -1658,8 +1658,8 @@ class AsyncLambdaCoreClient:
 
     async def delete_network_connector(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
     ) -> "capo_lambda_core.types.delete_network_connector_response.DeleteNetworkConnectorResponse":
         """<p>Initiates deletion of a network connector. The connector transitions to <code>DELETING</code> state while elastic network interfaces are cleaned up asynchronously. After deletion completes, subsequent calls to <code>GetNetworkConnector</code> return <code>ResourceNotFoundException</code>.</p> <p>This operation is idempotent — calling delete on a connector that is already deleting or has been deleted succeeds without error. You can delete connectors in <code>ACTIVE</code> or <code>FAILED</code> states. Before deleting a connector, ensure that no Lambda compute resources are using it, as they will lose VPC egress connectivity immediately.</p> <p>Deleting with an unqualified identifier removes the connector and all of its versions. To remove a single historical version, supply its version-qualified ARN; the connector and its remaining versions are unaffected. You can't delete the latest version on its own — delete the connector to remove it.</p>
@@ -1800,8 +1800,8 @@ class AsyncLambdaCoreClient:
 
     async def list_network_connector_versions(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         state: Optional[
             "capo_lambda_core.types.network_connector_state.NetworkConnectorState"
@@ -1867,8 +1867,8 @@ class AsyncLambdaCoreClient:
 
     async def iter_list_network_connector_versions(
         self,
-        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         *,
+        identifier: "capo_lambda_core.types.network_connector_identifier.NetworkConnectorIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         state: Optional[
             "capo_lambda_core.types.network_connector_state.NetworkConnectorState"
@@ -1883,8 +1883,8 @@ class AsyncLambdaCoreClient:
         _token = marker
         while True:
             _response = await self.list_network_connector_versions(
-                identifier=identifier,
                 config_overrides=config_overrides,
+                identifier=identifier,
                 state=state,
                 marker=_token,
                 max_items=max_items,

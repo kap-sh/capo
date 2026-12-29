@@ -55,8 +55,8 @@ class GatewayRateLimitResource:
     def batch_put_gateway_rate_limits(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
-        rate_limits: "capo_bedrock_agentcore_control.types.batch_put_limit_entries.BatchPutLimitEntries",
         *,
+        rate_limits: "capo_bedrock_agentcore_control.types.batch_put_limit_entries.BatchPutLimitEntries",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -116,9 +116,9 @@ class GatewayRateLimitResource:
     def create_gateway_rate_limit(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
+        *,
         dimension_keys: "capo_bedrock_agentcore_control.types.dimension_keys.DimensionKeys",
         entries: "capo_bedrock_agentcore_control.types.limit_entries.LimitEntries",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -359,8 +359,8 @@ class GatewayRateLimitResource:
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
         rate_limit_id: "capo_bedrock_agentcore_control.types.gateway_rate_limit_id.GatewayRateLimitId",
-        entries: "capo_bedrock_agentcore_control.types.limit_entries.LimitEntries",
         *,
+        entries: "capo_bedrock_agentcore_control.types.limit_entries.LimitEntries",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.gateway_rate_limit_description.GatewayRateLimitDescription"
@@ -425,8 +425,8 @@ class AsyncGatewayRateLimitResource:
     async def batch_put_gateway_rate_limits(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
-        rate_limits: "capo_bedrock_agentcore_control.types.batch_put_limit_entries.BatchPutLimitEntries",
         *,
+        rate_limits: "capo_bedrock_agentcore_control.types.batch_put_limit_entries.BatchPutLimitEntries",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -487,9 +487,9 @@ class AsyncGatewayRateLimitResource:
     async def create_gateway_rate_limit(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
+        *,
         dimension_keys: "capo_bedrock_agentcore_control.types.dimension_keys.DimensionKeys",
         entries: "capo_bedrock_agentcore_control.types.limit_entries.LimitEntries",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -734,8 +734,8 @@ class AsyncGatewayRateLimitResource:
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
         rate_limit_id: "capo_bedrock_agentcore_control.types.gateway_rate_limit_id.GatewayRateLimitId",
-        entries: "capo_bedrock_agentcore_control.types.limit_entries.LimitEntries",
         *,
+        entries: "capo_bedrock_agentcore_control.types.limit_entries.LimitEntries",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.gateway_rate_limit_description.GatewayRateLimitDescription"

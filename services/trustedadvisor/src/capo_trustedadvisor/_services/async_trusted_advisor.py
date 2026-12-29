@@ -203,8 +203,8 @@ class AsyncTrustedAdvisorClient:
 
     async def batch_update_recommendation_resource_exclusion(
         self,
-        recommendation_resource_exclusions: "capo_trustedadvisor.types.recommendation_resource_exclusion_list.RecommendationResourceExclusionList",
         *,
+        recommendation_resource_exclusions: "capo_trustedadvisor.types.recommendation_resource_exclusion_list.RecommendationResourceExclusionList",
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
     ) -> "capo_trustedadvisor.types.batch_update_recommendation_resource_exclusion_response.BatchUpdateRecommendationResourceExclusionResponse":
         """<p>Update one or more exclusion statuses for a list of recommendation resources. This API supports up to 25 unique recommendation resource ARNs per request. This API currently doesn't support prioritized recommendation resources. This API updates global recommendations, eliminating the need to call the API in each AWS Region. After submitting an exclusion update, note that it might take a few minutes for the changes to be reflected in the system.</p>
@@ -259,8 +259,8 @@ class AsyncTrustedAdvisorClient:
 
     async def get_organization_recommendation(
         self,
-        organization_recommendation_identifier: "capo_trustedadvisor.types.organization_recommendation_identifier.OrganizationRecommendationIdentifier",
         *,
+        organization_recommendation_identifier: "capo_trustedadvisor.types.organization_recommendation_identifier.OrganizationRecommendationIdentifier",
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
     ) -> "capo_trustedadvisor.types.get_organization_recommendation_response.GetOrganizationRecommendationResponse":
         """<p>Get a specific recommendation within an AWS Organizations organization. This API supports only prioritized recommendations and provides global priority recommendations, eliminating the need to call the API in each AWS Region. </p>
@@ -326,8 +326,8 @@ class AsyncTrustedAdvisorClient:
 
     async def get_recommendation(
         self,
-        recommendation_identifier: "capo_trustedadvisor.types.account_recommendation_identifier.AccountRecommendationIdentifier",
         *,
+        recommendation_identifier: "capo_trustedadvisor.types.account_recommendation_identifier.AccountRecommendationIdentifier",
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
         language: Optional[
             "capo_trustedadvisor.types.recommendation_language.RecommendationLanguage"
@@ -519,8 +519,8 @@ class AsyncTrustedAdvisorClient:
 
     async def list_organization_recommendation_accounts(
         self,
-        organization_recommendation_identifier: "capo_trustedadvisor.types.organization_recommendation_identifier.OrganizationRecommendationIdentifier",
         *,
+        organization_recommendation_identifier: "capo_trustedadvisor.types.organization_recommendation_identifier.OrganizationRecommendationIdentifier",
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -600,8 +600,8 @@ class AsyncTrustedAdvisorClient:
 
     async def iter_list_organization_recommendation_accounts(
         self,
-        organization_recommendation_identifier: "capo_trustedadvisor.types.organization_recommendation_identifier.OrganizationRecommendationIdentifier",
         *,
+        organization_recommendation_identifier: "capo_trustedadvisor.types.organization_recommendation_identifier.OrganizationRecommendationIdentifier",
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -612,10 +612,10 @@ class AsyncTrustedAdvisorClient:
         _token = next_token
         while True:
             _response = await self.list_organization_recommendation_accounts(
-                organization_recommendation_identifier=organization_recommendation_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                organization_recommendation_identifier=organization_recommendation_identifier,
                 affected_account_id=affected_account_id,
             )
             _page = _resolve_path(
@@ -630,8 +630,8 @@ class AsyncTrustedAdvisorClient:
 
     async def list_organization_recommendation_resources(
         self,
-        organization_recommendation_identifier: "capo_trustedadvisor.types.organization_recommendation_identifier.OrganizationRecommendationIdentifier",
         *,
+        organization_recommendation_identifier: "capo_trustedadvisor.types.organization_recommendation_identifier.OrganizationRecommendationIdentifier",
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -716,8 +716,8 @@ class AsyncTrustedAdvisorClient:
 
     async def iter_list_organization_recommendation_resources(
         self,
-        organization_recommendation_identifier: "capo_trustedadvisor.types.organization_recommendation_identifier.OrganizationRecommendationIdentifier",
         *,
+        organization_recommendation_identifier: "capo_trustedadvisor.types.organization_recommendation_identifier.OrganizationRecommendationIdentifier",
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -735,13 +735,13 @@ class AsyncTrustedAdvisorClient:
         _token = next_token
         while True:
             _response = await self.list_organization_recommendation_resources(
-                organization_recommendation_identifier=organization_recommendation_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 status=status,
                 exclusion_status=exclusion_status,
                 region_code=region_code,
+                organization_recommendation_identifier=organization_recommendation_identifier,
                 affected_account_id=affected_account_id,
             )
             _page = _resolve_path(
@@ -914,8 +914,8 @@ class AsyncTrustedAdvisorClient:
 
     async def list_recommendation_resources(
         self,
-        recommendation_identifier: "capo_trustedadvisor.types.account_recommendation_identifier.AccountRecommendationIdentifier",
         *,
+        recommendation_identifier: "capo_trustedadvisor.types.account_recommendation_identifier.AccountRecommendationIdentifier",
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -999,8 +999,8 @@ class AsyncTrustedAdvisorClient:
 
     async def iter_list_recommendation_resources(
         self,
-        recommendation_identifier: "capo_trustedadvisor.types.account_recommendation_identifier.AccountRecommendationIdentifier",
         *,
+        recommendation_identifier: "capo_trustedadvisor.types.account_recommendation_identifier.AccountRecommendationIdentifier",
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1018,13 +1018,13 @@ class AsyncTrustedAdvisorClient:
         _token = next_token
         while True:
             _response = await self.list_recommendation_resources(
-                recommendation_identifier=recommendation_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 status=status,
                 exclusion_status=exclusion_status,
                 region_code=region_code,
+                recommendation_identifier=recommendation_identifier,
                 language=language,
             )
             _page = _resolve_path(_response, ("recommendation_resource_summaries",))
@@ -1205,8 +1205,8 @@ class AsyncTrustedAdvisorClient:
 
     async def list_recommendations_for_resource(
         self,
-        aws_resource_arn: "capo_trustedadvisor.types.aws_resource_arn.AwsResourceArn",
         *,
+        aws_resource_arn: "capo_trustedadvisor.types.aws_resource_arn.AwsResourceArn",
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1289,8 +1289,8 @@ class AsyncTrustedAdvisorClient:
 
     async def iter_list_recommendations_for_resource(
         self,
-        aws_resource_arn: "capo_trustedadvisor.types.aws_resource_arn.AwsResourceArn",
         *,
+        aws_resource_arn: "capo_trustedadvisor.types.aws_resource_arn.AwsResourceArn",
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1308,10 +1308,10 @@ class AsyncTrustedAdvisorClient:
         _token = next_token
         while True:
             _response = await self.list_recommendations_for_resource(
-                aws_resource_arn=aws_resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                aws_resource_arn=aws_resource_arn,
                 pillar=pillar,
                 status=status,
                 check_arn=check_arn,
@@ -1327,9 +1327,9 @@ class AsyncTrustedAdvisorClient:
 
     async def update_organization_recommendation_lifecycle(
         self,
+        *,
         lifecycle_stage: "capo_trustedadvisor.types.update_recommendation_lifecycle_stage.UpdateRecommendationLifecycleStage",
         organization_recommendation_identifier: "capo_trustedadvisor.types.organization_recommendation_identifier.OrganizationRecommendationIdentifier",
-        *,
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
         update_reason: Optional[
             "capo_trustedadvisor.types.recommendation_update_reason.RecommendationUpdateReason"
@@ -1408,9 +1408,9 @@ class AsyncTrustedAdvisorClient:
 
     async def update_recommendation_lifecycle(
         self,
+        *,
         lifecycle_stage: "capo_trustedadvisor.types.update_recommendation_lifecycle_stage.UpdateRecommendationLifecycleStage",
         recommendation_identifier: "capo_trustedadvisor.types.account_recommendation_identifier.AccountRecommendationIdentifier",
-        *,
         config_overrides: Optional[AsyncTrustedAdvisorClientConfig] = None,
         update_reason: Optional[
             "capo_trustedadvisor.types.recommendation_update_reason.RecommendationUpdateReason"

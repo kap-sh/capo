@@ -39,11 +39,11 @@ class NotebookExport:
 
     def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         notebook_identifier: "capo_datazone.types.notebook_id.NotebookId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
         file_format: "capo_datazone.types.file_format.FileFormat",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.start_notebook_export_output.StartNotebookExportOutput":
@@ -105,9 +105,9 @@ class NotebookExport:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.export_id.ExportId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_notebook_export_output.GetNotebookExportOutput":
         """<p>Gets the details of a notebook export in Amazon SageMaker Unified Studio.</p>
@@ -173,11 +173,11 @@ class AsyncNotebookExport:
 
     async def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         notebook_identifier: "capo_datazone.types.notebook_id.NotebookId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
         file_format: "capo_datazone.types.file_format.FileFormat",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.start_notebook_export_output.StartNotebookExportOutput":
@@ -240,9 +240,9 @@ class AsyncNotebookExport:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.export_id.ExportId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_notebook_export_output.GetNotebookExportOutput":
         """<p>Gets the details of a notebook export in Amazon SageMaker Unified Studio.</p>

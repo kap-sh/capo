@@ -369,10 +369,10 @@ class AsynckendraClient:
 
     async def associate_entities_to_experience(
         self,
+        *,
         id: "capo_kendra.types.experience_id.ExperienceId",
         index_id: "capo_kendra.types.index_id.IndexId",
         entity_list: "capo_kendra.types.associate_entity_list.AssociateEntityList",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.associate_entities_to_experience_response.AssociateEntitiesToExperienceResponse":
         """<p>Grants users or groups in your IAM Identity Center identity source access to your Amazon Kendra experience. You can create an Amazon Kendra experience such as a search application. For more information on creating a search application experience, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/deploying-search-experience-no-code.html">Building a search experience with no code</a>.</p>
@@ -426,10 +426,10 @@ class AsynckendraClient:
 
     async def associate_personas_to_entities(
         self,
+        *,
         id: "capo_kendra.types.experience_id.ExperienceId",
         index_id: "capo_kendra.types.index_id.IndexId",
         personas: "capo_kendra.types.entity_persona_configuration_list.EntityPersonaConfigurationList",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.associate_personas_to_entities_response.AssociatePersonasToEntitiesResponse":
         """<p>Defines the specific permissions of users or groups in your IAM Identity Center identity source with access to your Amazon Kendra experience. You can create an Amazon Kendra experience such as a search application. For more information on creating a search application experience, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/deploying-search-experience-no-code.html">Building a search experience with no code</a>.</p>
@@ -483,9 +483,9 @@ class AsynckendraClient:
 
     async def batch_delete_document(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         document_id_list: "capo_kendra.types.document_id_list.DocumentIdList",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         data_source_sync_job_metric_target: Optional[
             "capo_kendra.types.data_source_sync_job_metric_target.DataSourceSyncJobMetricTarget"
@@ -544,9 +544,9 @@ class AsynckendraClient:
 
     async def batch_delete_featured_results_set(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         featured_results_set_ids: "capo_kendra.types.featured_results_set_id_list.FeaturedResultsSetIdList",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.batch_delete_featured_results_set_response.BatchDeleteFeaturedResultsSetResponse":
         """<p>Removes one or more sets of featured results. Features results are placed above all other results for certain queries. If there's an exact match of a query, then one or more specific documents are featured in the search results.</p>
@@ -597,9 +597,9 @@ class AsynckendraClient:
 
     async def batch_get_document_status(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         document_info_list: "capo_kendra.types.document_info_list.DocumentInfoList",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.batch_get_document_status_response.BatchGetDocumentStatusResponse":
         """<p>Returns the indexing status for one or more documents submitted with the <a href="https://docs.aws.amazon.com/kendra/latest/dg/API_BatchPutDocument.html"> BatchPutDocument</a> API.</p> <p>When you use the <code>BatchPutDocument</code> API, documents are indexed asynchronously. You can use the <code>BatchGetDocumentStatus</code> API to get the current status of a list of documents so that you can determine if they have been successfully indexed.</p> <p>You can also use the <code>BatchGetDocumentStatus</code> API to check the status of the <a href="https://docs.aws.amazon.com/kendra/latest/dg/API_BatchDeleteDocument.html"> BatchDeleteDocument</a> API. When a document is deleted from the index, Amazon Kendra returns <code>NOT_FOUND</code> as the status.</p>
@@ -651,9 +651,9 @@ class AsynckendraClient:
 
     async def batch_put_document(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         documents: "capo_kendra.types.document_list.DocumentList",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         role_arn: Optional["capo_kendra.types.role_arn.RoleArn"] = None,
         custom_document_enrichment_configuration: Optional[
@@ -718,8 +718,8 @@ class AsynckendraClient:
 
     async def clear_query_suggestions(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> None:
         """<p>Clears existing query suggestions from an index.</p> <p>This deletes existing suggestions only, not the queries in the query log. After you clear suggestions, Amazon Kendra learns new suggestions based on new queries added to the query log from the time you cleared suggestions. If you do not see any new suggestions, then please allow Amazon Kendra to collect enough queries to learn new suggestions.</p> <p> <code>ClearQuerySuggestions</code> is currently not supported in the Amazon Web Services GovCloud (US-West) region.</p>
@@ -767,9 +767,9 @@ class AsynckendraClient:
 
     async def create_access_control_configuration(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         name: "capo_kendra.types.access_control_configuration_name.AccessControlConfigurationName",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         description: Optional["capo_kendra.types.description.Description"] = None,
         access_control_list: Optional[
@@ -847,10 +847,10 @@ class AsynckendraClient:
 
     async def create_data_source(
         self,
+        *,
         name: "capo_kendra.types.data_source_name.DataSourceName",
         index_id: "capo_kendra.types.index_id.IndexId",
         type: "capo_kendra.types.data_source_type.DataSourceType",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         configuration: Optional[
             "capo_kendra.types.data_source_configuration.DataSourceConfiguration"
@@ -953,9 +953,9 @@ class AsynckendraClient:
 
     async def create_experience(
         self,
+        *,
         name: "capo_kendra.types.experience_name.ExperienceName",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         role_arn: Optional["capo_kendra.types.role_arn.RoleArn"] = None,
         configuration: Optional[
@@ -1029,11 +1029,11 @@ class AsynckendraClient:
 
     async def create_faq(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         name: "capo_kendra.types.faq_name.FaqName",
         s3_path: "capo_kendra.types.s3_path.S3Path",
         role_arn: "capo_kendra.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         description: Optional["capo_kendra.types.description.Description"] = None,
         tags: Optional["capo_kendra.types.tag_list.TagList"] = None,
@@ -1113,9 +1113,9 @@ class AsynckendraClient:
 
     async def create_featured_results_set(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         featured_results_set_name: "capo_kendra.types.featured_results_set_name.FeaturedResultsSetName",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         description: Optional[
             "capo_kendra.types.featured_results_set_description.FeaturedResultsSetDescription"
@@ -1200,9 +1200,9 @@ class AsynckendraClient:
 
     async def create_index(
         self,
+        *,
         name: "capo_kendra.types.index_name.IndexName",
         role_arn: "capo_kendra.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         edition: Optional["capo_kendra.types.index_edition.IndexEdition"] = None,
         server_side_encryption_configuration: Optional[
@@ -1310,11 +1310,11 @@ class AsynckendraClient:
 
     async def create_query_suggestions_block_list(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         name: "capo_kendra.types.query_suggestions_block_list_name.QuerySuggestionsBlockListName",
         source_s3_path: "capo_kendra.types.s3_path.S3Path",
         role_arn: "capo_kendra.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         description: Optional["capo_kendra.types.description.Description"] = None,
         client_token: Optional[
@@ -1386,11 +1386,11 @@ class AsynckendraClient:
 
     async def create_thesaurus(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         name: "capo_kendra.types.thesaurus_name.ThesaurusName",
         role_arn: "capo_kendra.types.role_arn.RoleArn",
         source_s3_path: "capo_kendra.types.s3_path.S3Path",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         description: Optional["capo_kendra.types.description.Description"] = None,
         tags: Optional["capo_kendra.types.tag_list.TagList"] = None,
@@ -1462,9 +1462,9 @@ class AsynckendraClient:
 
     async def delete_access_control_configuration(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         id: "capo_kendra.types.access_control_configuration_id.AccessControlConfigurationId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.delete_access_control_configuration_response.DeleteAccessControlConfigurationResponse":
         """<p>Deletes an access control configuration that you created for your documents in an index. This includes user and group access information for your documents. This is useful for user context filtering, where search results are filtered based on the user or their group access to documents.</p>
@@ -1516,9 +1516,9 @@ class AsynckendraClient:
 
     async def delete_data_source(
         self,
+        *,
         id: "capo_kendra.types.data_source_id.DataSourceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> None:
         """<p>Deletes an Amazon Kendra data source connector. An exception is not thrown if the data source is already being deleted. While the data source is being deleted, the <code>Status</code> field returned by a call to the <code>DescribeDataSource</code> API is set to <code>DELETING</code>. For more information, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/delete-data-source.html">Deleting Data Sources</a>.</p> <p>Deleting an entire data source or re-syncing your index after deleting specific documents from a data source could take up to an hour or more, depending on the number of documents you want to delete.</p>
@@ -1568,9 +1568,9 @@ class AsynckendraClient:
 
     async def delete_experience(
         self,
+        *,
         id: "capo_kendra.types.experience_id.ExperienceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.delete_experience_response.DeleteExperienceResponse":
         """<p>Deletes your Amazon Kendra experience such as a search application. For more information on creating a search application experience, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/deploying-search-experience-no-code.html">Building a search experience with no code</a>.</p>
@@ -1622,9 +1622,9 @@ class AsynckendraClient:
 
     async def delete_faq(
         self,
+        *,
         id: "capo_kendra.types.faq_id.FaqId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> None:
         """<p>Removes a FAQ from an index.</p>
@@ -1674,8 +1674,8 @@ class AsynckendraClient:
 
     async def delete_index(
         self,
-        id: "capo_kendra.types.index_id.IndexId",
         *,
+        id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> None:
         """<p>Deletes an Amazon Kendra index. An exception is not thrown if the index is already being deleted. While the index is being deleted, the <code>Status</code> field returned by a call to the <code>DescribeIndex</code> API is set to <code>DELETING</code>.</p>
@@ -1721,9 +1721,9 @@ class AsynckendraClient:
 
     async def delete_principal_mapping(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         group_id: "capo_kendra.types.group_id.GroupId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         data_source_id: Optional[
             "capo_kendra.types.data_source_id.DataSourceId"
@@ -1785,9 +1785,9 @@ class AsynckendraClient:
 
     async def delete_query_suggestions_block_list(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         id: "capo_kendra.types.query_suggestions_block_list_id.QuerySuggestionsBlockListId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> None:
         """<p>Deletes a block list used for query suggestions for an index.</p> <p>A deleted block list might not take effect right away. Amazon Kendra needs to refresh the entire suggestions list to add back the queries that were previously blocked.</p> <p> <code>DeleteQuerySuggestionsBlockList</code> is currently not supported in the Amazon Web Services GovCloud (US-West) region.</p>
@@ -1837,9 +1837,9 @@ class AsynckendraClient:
 
     async def delete_thesaurus(
         self,
+        *,
         id: "capo_kendra.types.thesaurus_id.ThesaurusId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> None:
         """<p>Deletes an Amazon Kendra thesaurus. </p>
@@ -1889,9 +1889,9 @@ class AsynckendraClient:
 
     async def describe_access_control_configuration(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         id: "capo_kendra.types.access_control_configuration_id.AccessControlConfigurationId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.describe_access_control_configuration_response.DescribeAccessControlConfigurationResponse":
         """<p>Gets information about an access control configuration that you created for your documents in an index. This includes user and group access information for your documents. This is useful for user context filtering, where search results are filtered based on the user or their group access to documents.</p>
@@ -1942,9 +1942,9 @@ class AsynckendraClient:
 
     async def describe_data_source(
         self,
+        *,
         id: "capo_kendra.types.data_source_id.DataSourceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.describe_data_source_response.DescribeDataSourceResponse":
         """<p>Gets information about an Amazon Kendra data source connector.</p>
@@ -1995,9 +1995,9 @@ class AsynckendraClient:
 
     async def describe_experience(
         self,
+        *,
         id: "capo_kendra.types.experience_id.ExperienceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.describe_experience_response.DescribeExperienceResponse":
         """<p>Gets information about your Amazon Kendra experience such as a search application. For more information on creating a search application experience, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/deploying-search-experience-no-code.html">Building a search experience with no code</a>.</p>
@@ -2048,9 +2048,9 @@ class AsynckendraClient:
 
     async def describe_faq(
         self,
+        *,
         id: "capo_kendra.types.faq_id.FaqId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.describe_faq_response.DescribeFaqResponse":
         """<p>Gets information about a FAQ.</p>
@@ -2101,9 +2101,9 @@ class AsynckendraClient:
 
     async def describe_featured_results_set(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         featured_results_set_id: "capo_kendra.types.featured_results_set_id.FeaturedResultsSetId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.describe_featured_results_set_response.DescribeFeaturedResultsSetResponse":
         """<p>Gets information about a set of featured results. Features results are placed above all other results for certain queries. If there's an exact match of a query, then one or more specific documents are featured in the search results.</p>
@@ -2154,8 +2154,8 @@ class AsynckendraClient:
 
     async def describe_index(
         self,
-        id: "capo_kendra.types.index_id.IndexId",
         *,
+        id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.describe_index_response.DescribeIndexResponse":
         """<p>Gets information about an Amazon Kendra index.</p>
@@ -2212,9 +2212,9 @@ class AsynckendraClient:
 
     async def describe_principal_mapping(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         group_id: "capo_kendra.types.group_id.GroupId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         data_source_id: Optional[
             "capo_kendra.types.data_source_id.DataSourceId"
@@ -2271,9 +2271,9 @@ class AsynckendraClient:
 
     async def describe_query_suggestions_block_list(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         id: "capo_kendra.types.query_suggestions_block_list_id.QuerySuggestionsBlockListId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.describe_query_suggestions_block_list_response.DescribeQuerySuggestionsBlockListResponse":
         """<p>Gets information about a block list used for query suggestions for an index.</p> <p>This is used to check the current settings that are applied to a block list.</p> <p> <code>DescribeQuerySuggestionsBlockList</code> is currently not supported in the Amazon Web Services GovCloud (US-West) region.</p>
@@ -2324,8 +2324,8 @@ class AsynckendraClient:
 
     async def describe_query_suggestions_config(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.describe_query_suggestions_config_response.DescribeQuerySuggestionsConfigResponse":
         """<p>Gets information on the settings of query suggestions for an index.</p> <p>This is used to check the current settings applied to query suggestions.</p> <p> <code>DescribeQuerySuggestionsConfig</code> is currently not supported in the Amazon Web Services GovCloud (US-West) region.</p>
@@ -2374,9 +2374,9 @@ class AsynckendraClient:
 
     async def describe_thesaurus(
         self,
+        *,
         id: "capo_kendra.types.thesaurus_id.ThesaurusId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.describe_thesaurus_response.DescribeThesaurusResponse":
         """<p>Gets information about an Amazon Kendra thesaurus.</p>
@@ -2427,10 +2427,10 @@ class AsynckendraClient:
 
     async def disassociate_entities_from_experience(
         self,
+        *,
         id: "capo_kendra.types.experience_id.ExperienceId",
         index_id: "capo_kendra.types.index_id.IndexId",
         entity_list: "capo_kendra.types.disassociate_entity_list.DisassociateEntityList",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.disassociate_entities_from_experience_response.DisassociateEntitiesFromExperienceResponse":
         """<p>Prevents users or groups in your IAM Identity Center identity source from accessing your Amazon Kendra experience. You can create an Amazon Kendra experience such as a search application. For more information on creating a search application experience, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/deploying-search-experience-no-code.html">Building a search experience with no code</a>.</p>
@@ -2483,10 +2483,10 @@ class AsynckendraClient:
 
     async def disassociate_personas_from_entities(
         self,
+        *,
         id: "capo_kendra.types.experience_id.ExperienceId",
         index_id: "capo_kendra.types.index_id.IndexId",
         entity_ids: "capo_kendra.types.entity_ids_list.EntityIdsList",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.disassociate_personas_from_entities_response.DisassociatePersonasFromEntitiesResponse":
         """<p>Removes the specific permissions of users or groups in your IAM Identity Center identity source with access to your Amazon Kendra experience. You can create an Amazon Kendra experience such as a search application. For more information on creating a search application experience, see <a href="https://docs.aws.amazon.com/kendra/latest/dg/deploying-search-experience-no-code.html">Building a search experience with no code</a>.</p>
@@ -2539,9 +2539,9 @@ class AsynckendraClient:
 
     async def get_query_suggestions(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         query_text: "capo_kendra.types.suggestion_query_text.SuggestionQueryText",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         max_suggestions_count: Optional["capo_kendra.types.integer.Integer"] = None,
         suggestion_types: Optional[
@@ -2610,10 +2610,10 @@ class AsynckendraClient:
 
     async def get_snapshots(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         interval: "capo_kendra.types.interval.Interval",
         metric_type: "capo_kendra.types.metric_type.MetricType",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional["capo_kendra.types.integer.Integer"] = None,
@@ -2673,10 +2673,10 @@ class AsynckendraClient:
 
     async def iter_get_snapshots(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         interval: "capo_kendra.types.interval.Interval",
         metric_type: "capo_kendra.types.metric_type.MetricType",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional["capo_kendra.types.integer.Integer"] = None,
@@ -2684,10 +2684,10 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.get_snapshots(
+                config_overrides=config_overrides,
                 index_id=index_id,
                 interval=interval,
                 metric_type=metric_type,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2699,8 +2699,8 @@ class AsynckendraClient:
 
     async def list_access_control_configurations(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.string.String"] = None,
         max_results: Optional[
@@ -2759,8 +2759,8 @@ class AsynckendraClient:
 
     async def iter_list_access_control_configurations(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.string.String"] = None,
         max_results: Optional[
@@ -2770,8 +2770,8 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_access_control_configurations(
-                index_id=index_id,
                 config_overrides=config_overrides,
+                index_id=index_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2783,8 +2783,8 @@ class AsynckendraClient:
 
     async def list_data_sources(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2843,8 +2843,8 @@ class AsynckendraClient:
 
     async def iter_list_data_sources(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2854,8 +2854,8 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_data_sources(
-                index_id=index_id,
                 config_overrides=config_overrides,
+                index_id=index_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2867,9 +2867,9 @@ class AsynckendraClient:
 
     async def list_data_source_sync_jobs(
         self,
+        *,
         id: "capo_kendra.types.data_source_id.DataSourceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2941,9 +2941,9 @@ class AsynckendraClient:
 
     async def iter_list_data_source_sync_jobs(
         self,
+        *,
         id: "capo_kendra.types.data_source_id.DataSourceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2957,9 +2957,9 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_data_source_sync_jobs(
+                config_overrides=config_overrides,
                 id=id,
                 index_id=index_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 start_time_filter=start_time_filter,
@@ -2973,9 +2973,9 @@ class AsynckendraClient:
 
     async def list_entity_personas(
         self,
+        *,
         id: "capo_kendra.types.experience_id.ExperienceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3036,9 +3036,9 @@ class AsynckendraClient:
 
     async def iter_list_entity_personas(
         self,
+        *,
         id: "capo_kendra.types.experience_id.ExperienceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3048,9 +3048,9 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_entity_personas(
+                config_overrides=config_overrides,
                 id=id,
                 index_id=index_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3062,9 +3062,9 @@ class AsynckendraClient:
 
     async def list_experience_entities(
         self,
+        *,
         id: "capo_kendra.types.experience_id.ExperienceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
     ) -> "capo_kendra.types.list_experience_entities_response.ListExperienceEntitiesResponse":
@@ -3129,18 +3129,18 @@ class AsynckendraClient:
 
     async def iter_list_experience_entities(
         self,
+        *,
         id: "capo_kendra.types.experience_id.ExperienceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
     ) -> "AsyncIterator[capo_kendra.types.list_experience_entities_response.ListExperienceEntitiesResponse]":
         _token = next_token
         while True:
             _response = await self.list_experience_entities(
+                config_overrides=config_overrides,
                 id=id,
                 index_id=index_id,
-                config_overrides=config_overrides,
                 next_token=_token,
             )
             yield _response
@@ -3151,8 +3151,8 @@ class AsynckendraClient:
 
     async def list_experiences(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3211,8 +3211,8 @@ class AsynckendraClient:
 
     async def iter_list_experiences(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3222,8 +3222,8 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_experiences(
-                index_id=index_id,
                 config_overrides=config_overrides,
+                index_id=index_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3235,8 +3235,8 @@ class AsynckendraClient:
 
     async def list_faqs(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3295,8 +3295,8 @@ class AsynckendraClient:
 
     async def iter_list_faqs(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3306,8 +3306,8 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_faqs(
-                index_id=index_id,
                 config_overrides=config_overrides,
+                index_id=index_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3319,8 +3319,8 @@ class AsynckendraClient:
 
     async def list_featured_results_sets(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3379,9 +3379,9 @@ class AsynckendraClient:
 
     async def list_groups_older_than_ordering_id(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         ordering_id: "capo_kendra.types.principal_ordering_id.PrincipalOrderingId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         data_source_id: Optional[
             "capo_kendra.types.data_source_id.DataSourceId"
@@ -3449,9 +3449,9 @@ class AsynckendraClient:
 
     async def iter_list_groups_older_than_ordering_id(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         ordering_id: "capo_kendra.types.principal_ordering_id.PrincipalOrderingId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         data_source_id: Optional[
             "capo_kendra.types.data_source_id.DataSourceId"
@@ -3464,10 +3464,10 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_groups_older_than_ordering_id(
-                index_id=index_id,
-                ordering_id=ordering_id,
                 config_overrides=config_overrides,
+                index_id=index_id,
                 data_source_id=data_source_id,
+                ordering_id=ordering_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3556,8 +3556,8 @@ class AsynckendraClient:
 
     async def list_query_suggestions_block_lists(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3616,8 +3616,8 @@ class AsynckendraClient:
 
     async def iter_list_query_suggestions_block_lists(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3627,8 +3627,8 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_query_suggestions_block_lists(
-                index_id=index_id,
                 config_overrides=config_overrides,
+                index_id=index_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3640,8 +3640,8 @@ class AsynckendraClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_kendra.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_kendra.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> (
         "capo_kendra.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -3692,8 +3692,8 @@ class AsynckendraClient:
 
     async def list_thesauri(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3752,8 +3752,8 @@ class AsynckendraClient:
 
     async def iter_list_thesauri(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         next_token: Optional["capo_kendra.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -3763,8 +3763,8 @@ class AsynckendraClient:
         _token = next_token
         while True:
             _response = await self.list_thesauri(
-                index_id=index_id,
                 config_overrides=config_overrides,
+                index_id=index_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3776,10 +3776,10 @@ class AsynckendraClient:
 
     async def put_principal_mapping(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         group_id: "capo_kendra.types.group_id.GroupId",
         group_members: "capo_kendra.types.group_members.GroupMembers",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         data_source_id: Optional[
             "capo_kendra.types.data_source_id.DataSourceId"
@@ -3848,8 +3848,8 @@ class AsynckendraClient:
 
     async def query(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         query_text: Optional["capo_kendra.types.query_text.QueryText"] = None,
         attribute_filter: Optional[
@@ -3970,9 +3970,9 @@ class AsynckendraClient:
 
     async def retrieve(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         query_text: "capo_kendra.types.query_text.QueryText",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         attribute_filter: Optional[
             "capo_kendra.types.attribute_filter.AttributeFilter"
@@ -4055,9 +4055,9 @@ class AsynckendraClient:
 
     async def start_data_source_sync_job(
         self,
+        *,
         id: "capo_kendra.types.data_source_id.DataSourceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.start_data_source_sync_job_response.StartDataSourceSyncJobResponse":
         """<p>Starts a synchronization job for a data source connector. If a synchronization job is already in progress, Amazon Kendra returns a <code>ResourceInUseException</code> exception.</p> <p>Re-syncing your data source with your index after modifying, adding, or deleting documents from your data source respository could take up to an hour or more, depending on the number of documents to sync.</p>
@@ -4110,9 +4110,9 @@ class AsynckendraClient:
 
     async def stop_data_source_sync_job(
         self,
+        *,
         id: "capo_kendra.types.data_source_id.DataSourceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> None:
         """<p>Stops a synchronization job that is currently running. You can't stop a scheduled synchronization job.</p>
@@ -4161,9 +4161,9 @@ class AsynckendraClient:
 
     async def submit_feedback(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         query_id: "capo_kendra.types.query_id.QueryId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         click_feedback_items: Optional[
             "capo_kendra.types.click_feedback_list.ClickFeedbackList"
@@ -4225,9 +4225,9 @@ class AsynckendraClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_kendra.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_kendra.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.tag_resource_response.TagResourceResponse":
         """<p>Adds the specified tag to the specified index, FAQ, data source, or other resource. If the tag already exists, the existing value is replaced with the new value.</p>
@@ -4278,9 +4278,9 @@ class AsynckendraClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_kendra.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_kendra.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
     ) -> "capo_kendra.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag from an index, FAQ, data source, or other resource.</p>
@@ -4331,9 +4331,9 @@ class AsynckendraClient:
 
     async def update_access_control_configuration(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         id: "capo_kendra.types.access_control_configuration_id.AccessControlConfigurationId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         name: Optional[
             "capo_kendra.types.access_control_configuration_name.AccessControlConfigurationName"
@@ -4410,9 +4410,9 @@ class AsynckendraClient:
 
     async def update_data_source(
         self,
+        *,
         id: "capo_kendra.types.data_source_id.DataSourceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         name: Optional["capo_kendra.types.data_source_name.DataSourceName"] = None,
         configuration: Optional[
@@ -4502,9 +4502,9 @@ class AsynckendraClient:
 
     async def update_experience(
         self,
+        *,
         id: "capo_kendra.types.experience_id.ExperienceId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         name: Optional["capo_kendra.types.experience_name.ExperienceName"] = None,
         role_arn: Optional["capo_kendra.types.role_arn.RoleArn"] = None,
@@ -4572,9 +4572,9 @@ class AsynckendraClient:
 
     async def update_featured_results_set(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         featured_results_set_id: "capo_kendra.types.featured_results_set_id.FeaturedResultsSetId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         featured_results_set_name: Optional[
             "capo_kendra.types.featured_results_set_name.FeaturedResultsSetName"
@@ -4654,8 +4654,8 @@ class AsynckendraClient:
 
     async def update_index(
         self,
-        id: "capo_kendra.types.index_id.IndexId",
         *,
+        id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         name: Optional["capo_kendra.types.index_name.IndexName"] = None,
         role_arn: Optional["capo_kendra.types.role_arn.RoleArn"] = None,
@@ -4748,9 +4748,9 @@ class AsynckendraClient:
 
     async def update_query_suggestions_block_list(
         self,
+        *,
         index_id: "capo_kendra.types.index_id.IndexId",
         id: "capo_kendra.types.query_suggestions_block_list_id.QuerySuggestionsBlockListId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         name: Optional[
             "capo_kendra.types.query_suggestions_block_list_name.QuerySuggestionsBlockListName"
@@ -4818,8 +4818,8 @@ class AsynckendraClient:
 
     async def update_query_suggestions_config(
         self,
-        index_id: "capo_kendra.types.index_id.IndexId",
         *,
+        index_id: "capo_kendra.types.index_id.IndexId",
         config_overrides: Optional[AsynckendraClientConfig] = None,
         mode: Optional["capo_kendra.types.mode.Mode"] = None,
         query_log_look_back_window_in_days: Optional[
@@ -4907,9 +4907,9 @@ class AsynckendraClient:
 
     async def update_thesaurus(
         self,
+        *,
         id: "capo_kendra.types.thesaurus_id.ThesaurusId",
         index_id: "capo_kendra.types.index_id.IndexId",
-        *,
         config_overrides: Optional[AsynckendraClientConfig] = None,
         name: Optional["capo_kendra.types.thesaurus_name.ThesaurusName"] = None,
         description: Optional["capo_kendra.types.description.Description"] = None,

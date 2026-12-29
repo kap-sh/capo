@@ -288,9 +288,9 @@ class AsyncNeptuneGraphClient:
 
     async def cancel_query(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> None:
         """<p>Cancels a specified query.</p>
@@ -340,10 +340,10 @@ class AsyncNeptuneGraphClient:
     @asynccontextmanager
     async def execute_query(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         query_string: str,
         language: "capo_neptune_graph.types.query_language.QueryLanguage",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         parameters: Optional[
             "capo_neptune_graph.types.document_valued_map.DocumentValuedMap"
@@ -431,8 +431,8 @@ class AsyncNeptuneGraphClient:
 
     async def get_graph_summary(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         mode: Optional[
             "capo_neptune_graph.types.graph_summary_mode.GraphSummaryMode"
@@ -487,9 +487,9 @@ class AsyncNeptuneGraphClient:
 
     async def get_query(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_query_output.GetQueryOutput":
         """<p>Retrieves the status of a specified query.</p> <note> <p> When invoking this operation in a Neptune Analytics cluster, the IAM user or role making the request must have the <code>neptune-graph:GetQueryStatus</code> IAM action attached. </p> </note>
@@ -540,9 +540,9 @@ class AsyncNeptuneGraphClient:
 
     async def list_queries(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         max_results: int,
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         state: Optional[
             "capo_neptune_graph.types.query_state_input.QueryStateInput"
@@ -598,8 +598,8 @@ class AsyncNeptuneGraphClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_neptune_graph.types.arn.Arn",
         *,
+        resource_arn: "capo_neptune_graph.types.arn.Arn",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists tags associated with a specified resource.</p>
@@ -647,9 +647,9 @@ class AsyncNeptuneGraphClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_neptune_graph.types.arn.Arn",
         tags: "capo_neptune_graph.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.tag_resource_output.TagResourceOutput":
         r"""<p>Adds tags to the specified resource.</p>
@@ -699,9 +699,9 @@ class AsyncNeptuneGraphClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_neptune_graph.types.arn.Arn",
         tag_keys: "capo_neptune_graph.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes the specified tags from the specified resource.</p>
@@ -751,8 +751,8 @@ class AsyncNeptuneGraphClient:
 
     async def create_graph(
         self,
-        graph_name: "capo_neptune_graph.types.graph_name.GraphName",
         *,
+        graph_name: "capo_neptune_graph.types.graph_name.GraphName",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
         public_connectivity: Optional[bool] = None,
@@ -843,9 +843,9 @@ class AsyncNeptuneGraphClient:
 
     async def delete_graph(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         skip_snapshot: bool,
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.delete_graph_output.DeleteGraphOutput":
         """<p>Deletes the specified graph. Graphs cannot be deleted if delete-protection is enabled.</p>
@@ -896,8 +896,8 @@ class AsyncNeptuneGraphClient:
 
     async def get_graph(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_graph_output.GetGraphOutput":
         """<p>Gets information about a specified graph.</p>
@@ -945,8 +945,8 @@ class AsyncNeptuneGraphClient:
 
     async def wait_until_graph_available(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 28800,
@@ -955,10 +955,10 @@ class AsyncNeptuneGraphClient:
         """Wait until Graph is Available
 
         Args:
-            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -967,7 +967,7 @@ class AsyncNeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_graph(  # noqa: F841
-                    graph_identifier=graph_identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, graph_identifier=graph_identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -1004,8 +1004,8 @@ class AsyncNeptuneGraphClient:
 
     async def wait_until_graph_deleted(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 3600,
@@ -1014,10 +1014,10 @@ class AsyncNeptuneGraphClient:
         """Wait until Graph is Deleted
 
         Args:
-            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1026,7 +1026,7 @@ class AsyncNeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_graph(  # noqa: F841
-                    graph_identifier=graph_identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, graph_identifier=graph_identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -1056,8 +1056,8 @@ class AsyncNeptuneGraphClient:
 
     async def wait_until_graph_stopped(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         max_wait_time: float,
         min_delay: float = 20,
         max_delay: float = 1800,
@@ -1066,10 +1066,10 @@ class AsyncNeptuneGraphClient:
         """Wait until Graph is Stopped
 
         Args:
-            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1078,7 +1078,7 @@ class AsyncNeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_graph(  # noqa: F841
-                    graph_identifier=graph_identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, graph_identifier=graph_identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -1188,9 +1188,9 @@ class AsyncNeptuneGraphClient:
 
     async def reset_graph(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         skip_snapshot: bool,
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.reset_graph_output.ResetGraphOutput":
         """<p>Empties the data from a specified Neptune Analytics graph.</p>
@@ -1241,9 +1241,9 @@ class AsyncNeptuneGraphClient:
 
     async def restore_graph_from_snapshot(
         self,
+        *,
         snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         graph_name: "capo_neptune_graph.types.graph_name.GraphName",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         provisioned_memory: Optional[
             "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
@@ -1325,8 +1325,8 @@ class AsyncNeptuneGraphClient:
 
     async def start_graph(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.start_graph_output.StartGraphOutput":
         """<p>Starts the specific graph.</p> <note> <p>Graph sessions are started automatically when a query is sent to the graph. While this API is supported for graph sessions, it isn't required.</p> </note>
@@ -1375,8 +1375,8 @@ class AsyncNeptuneGraphClient:
 
     async def stop_graph(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.stop_graph_output.StopGraphOutput":
         """<p>Stops the specific graph.</p> <note> <p>Graph sessions are stopped automatically after a few minutes with no traffic. While this API is supported for graph sessions, it isn't required.</p> </note>
@@ -1425,8 +1425,8 @@ class AsyncNeptuneGraphClient:
 
     async def update_graph(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         public_connectivity: Optional[bool] = None,
         provisioned_memory: Optional[
@@ -1495,8 +1495,8 @@ class AsyncNeptuneGraphClient:
 
     async def create_private_graph_endpoint(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         vpc_id: Optional["capo_neptune_graph.types.vpc_id.VpcId"] = None,
         subnet_ids: Optional["capo_neptune_graph.types.subnet_ids.SubnetIds"] = None,
@@ -1560,9 +1560,9 @@ class AsyncNeptuneGraphClient:
 
     async def delete_private_graph_endpoint(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         vpc_id: "capo_neptune_graph.types.vpc_id.VpcId",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.delete_private_graph_endpoint_output.DeletePrivateGraphEndpointOutput":
         """<p>Deletes a private graph endpoint.</p>
@@ -1613,9 +1613,9 @@ class AsyncNeptuneGraphClient:
 
     async def get_private_graph_endpoint(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         vpc_id: "capo_neptune_graph.types.vpc_id.VpcId",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_private_graph_endpoint_output.GetPrivateGraphEndpointOutput":
         """<p>Retrieves information about a specified private endpoint.</p>
@@ -1665,9 +1665,9 @@ class AsyncNeptuneGraphClient:
 
     async def wait_until_private_graph_endpoint_available(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         vpc_id: "capo_neptune_graph.types.vpc_id.VpcId",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 1800,
@@ -1676,11 +1676,11 @@ class AsyncNeptuneGraphClient:
         """Wait until PrivateGraphEndpoint is Available
 
         Args:
-            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id (str): <p>The ID of the VPC where the private endpoint is located.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str): <p>The ID of the VPC where the private endpoint is located.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1689,9 +1689,9 @@ class AsyncNeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_private_graph_endpoint(  # noqa: F841
+                    config_overrides=config_overrides,
                     graph_identifier=graph_identifier,
                     vpc_id=vpc_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1730,9 +1730,9 @@ class AsyncNeptuneGraphClient:
 
     async def wait_until_private_graph_endpoint_deleted(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         vpc_id: "capo_neptune_graph.types.vpc_id.VpcId",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 1800,
@@ -1741,11 +1741,11 @@ class AsyncNeptuneGraphClient:
         """Wait until PrivateGraphEndpoint is Deleted
 
         Args:
-            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
-            vpc_id (str): <p>The ID of the VPC where the private endpoint is located.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            graph_identifier (str): <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id (str): <p>The ID of the VPC where the private endpoint is located.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1754,9 +1754,9 @@ class AsyncNeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_private_graph_endpoint(  # noqa: F841
+                    config_overrides=config_overrides,
                     graph_identifier=graph_identifier,
                     vpc_id=vpc_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1788,8 +1788,8 @@ class AsyncNeptuneGraphClient:
 
     async def list_private_graph_endpoints(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         next_token: Optional[
             "capo_neptune_graph.types.pagination_token.PaginationToken"
@@ -1847,8 +1847,8 @@ class AsyncNeptuneGraphClient:
 
     async def iter_list_private_graph_endpoints(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         next_token: Optional[
             "capo_neptune_graph.types.pagination_token.PaginationToken"
@@ -1858,8 +1858,8 @@ class AsyncNeptuneGraphClient:
         _token = next_token
         while True:
             _response = await self.list_private_graph_endpoints(
-                graph_identifier=graph_identifier,
                 config_overrides=config_overrides,
+                graph_identifier=graph_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1873,9 +1873,9 @@ class AsyncNeptuneGraphClient:
 
     async def create_graph_snapshot(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         snapshot_name: "capo_neptune_graph.types.snapshot_name.SnapshotName",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
     ) -> "capo_neptune_graph.types.create_graph_snapshot_output.CreateGraphSnapshotOutput":
@@ -1931,8 +1931,8 @@ class AsyncNeptuneGraphClient:
 
     async def delete_graph_snapshot(
         self,
-        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         *,
+        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.delete_graph_snapshot_output.DeleteGraphSnapshotOutput":
         """<p>Deletes the specified graph snapshot.</p>
@@ -1981,8 +1981,8 @@ class AsyncNeptuneGraphClient:
 
     async def get_graph_snapshot(
         self,
-        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         *,
+        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_graph_snapshot_output.GetGraphSnapshotOutput":
         """<p>Retrieves a specified graph snapshot.</p>
@@ -2030,8 +2030,8 @@ class AsyncNeptuneGraphClient:
 
     async def wait_until_graph_snapshot_available(
         self,
-        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         *,
+        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 7200,
@@ -2040,10 +2040,10 @@ class AsyncNeptuneGraphClient:
         """Wait until GraphSnapshot is Available
 
         Args:
-            snapshot_identifier (str): <p>The ID of the snapshot to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            snapshot_identifier (str): <p>The ID of the snapshot to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2052,8 +2052,8 @@ class AsyncNeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_graph_snapshot(  # noqa: F841
-                    snapshot_identifier=snapshot_identifier,
                     config_overrides=config_overrides,
+                    snapshot_identifier=snapshot_identifier,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2090,8 +2090,8 @@ class AsyncNeptuneGraphClient:
 
     async def wait_until_graph_snapshot_deleted(
         self,
-        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         *,
+        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 3600,
@@ -2100,10 +2100,10 @@ class AsyncNeptuneGraphClient:
         """Wait until GraphSnapshot is Deleted
 
         Args:
-            snapshot_identifier (str): <p>The ID of the snapshot to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            snapshot_identifier (str): <p>The ID of the snapshot to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2112,8 +2112,8 @@ class AsyncNeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_graph_snapshot(  # noqa: F841
-                    snapshot_identifier=snapshot_identifier,
                     config_overrides=config_overrides,
+                    snapshot_identifier=snapshot_identifier,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2234,8 +2234,8 @@ class AsyncNeptuneGraphClient:
 
     async def cancel_export_task(
         self,
-        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.cancel_export_task_output.CancelExportTaskOutput":
         """<p>Cancel the specified export task.</p>
@@ -2284,8 +2284,8 @@ class AsyncNeptuneGraphClient:
 
     async def cancel_import_task(
         self,
-        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.cancel_import_task_output.CancelImportTaskOutput":
         """<p>Deletes the specified import task.</p>
@@ -2334,10 +2334,10 @@ class AsyncNeptuneGraphClient:
 
     async def create_graph_using_import_task(
         self,
+        *,
         graph_name: "capo_neptune_graph.types.graph_name.GraphName",
         source: str,
         role_arn: "capo_neptune_graph.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
         public_connectivity: Optional[bool] = None,
@@ -2458,8 +2458,8 @@ class AsyncNeptuneGraphClient:
 
     async def get_export_task(
         self,
-        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_export_task_output.GetExportTaskOutput":
         """<p>Retrieves a specified export task.</p>
@@ -2507,8 +2507,8 @@ class AsyncNeptuneGraphClient:
 
     async def wait_until_export_task_successful(
         self,
-        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 28800,
@@ -2517,10 +2517,10 @@ class AsyncNeptuneGraphClient:
         """Wait until Export Task is Successful
 
         Args:
-            task_identifier (str): <p>The unique identifier of the export task.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            task_identifier (str): <p>The unique identifier of the export task.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2529,7 +2529,7 @@ class AsyncNeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_export_task(  # noqa: F841
-                    task_identifier=task_identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, task_identifier=task_identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -2573,8 +2573,8 @@ class AsyncNeptuneGraphClient:
 
     async def wait_until_export_task_cancelled(
         self,
-        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 3600,
@@ -2583,10 +2583,10 @@ class AsyncNeptuneGraphClient:
         """Wait until Export Task is Cancelled
 
         Args:
-            task_identifier (str): <p>The unique identifier of the export task.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            task_identifier (str): <p>The unique identifier of the export task.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2595,7 +2595,7 @@ class AsyncNeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_export_task(  # noqa: F841
-                    task_identifier=task_identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, task_identifier=task_identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -2629,8 +2629,8 @@ class AsyncNeptuneGraphClient:
 
     async def get_import_task(
         self,
-        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_import_task_output.GetImportTaskOutput":
         """<p>Retrieves a specified import task.</p>
@@ -2678,8 +2678,8 @@ class AsyncNeptuneGraphClient:
 
     async def wait_until_import_task_successful(
         self,
-        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 28800,
@@ -2688,10 +2688,10 @@ class AsyncNeptuneGraphClient:
         """Wait until Import Task is Successful
 
         Args:
-            task_identifier (str): <p>The unique identifier of the import task.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            task_identifier (str): <p>The unique identifier of the import task.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2700,7 +2700,7 @@ class AsyncNeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_import_task(  # noqa: F841
-                    task_identifier=task_identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, task_identifier=task_identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -2751,8 +2751,8 @@ class AsyncNeptuneGraphClient:
 
     async def wait_until_import_task_cancelled(
         self,
-        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         *,
+        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 3600,
@@ -2761,10 +2761,10 @@ class AsyncNeptuneGraphClient:
         """Wait until Import Task is Cancelled
 
         Args:
-            task_identifier (str): <p>The unique identifier of the import task.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            task_identifier (str): <p>The unique identifier of the import task.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2773,7 +2773,7 @@ class AsyncNeptuneGraphClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_import_task(  # noqa: F841
-                    task_identifier=task_identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, task_identifier=task_identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -2989,12 +2989,12 @@ class AsyncNeptuneGraphClient:
 
     async def start_export_task(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         role_arn: "capo_neptune_graph.types.role_arn.RoleArn",
         format: "capo_neptune_graph.types.export_format.ExportFormat",
         destination: str,
         kms_key_identifier: "capo_neptune_graph.types.kms_key_arn.KmsKeyArn",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         parquet_type: Optional[
             "capo_neptune_graph.types.parquet_type.ParquetType"
@@ -3067,10 +3067,10 @@ class AsyncNeptuneGraphClient:
 
     async def start_import_task(
         self,
+        *,
         source: str,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         role_arn: "capo_neptune_graph.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         import_options: Optional[
             "capo_neptune_graph.types.import_options.ImportOptions"

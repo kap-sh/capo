@@ -52,10 +52,10 @@ class SourceNetworkResource:
 
     def create(
         self,
+        *,
         vpc_id: "capo_drs.types.vpc_id.VpcID",
         origin_account_id: "capo_drs.types.account_id.AccountID",
         origin_region: "capo_drs.types.aws_region.AwsRegion",
-        *,
         config_overrides: Optional[drsClientConfig] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,
     ) -> "capo_drs.types.create_source_network_response.CreateSourceNetworkResponse":
@@ -121,8 +121,8 @@ class SourceNetworkResource:
 
     def delete(
         self,
-        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         *,
+        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.delete_source_network_response.DeleteSourceNetworkResponse":
         """<p>Delete Source Network resource.</p>
@@ -240,9 +240,9 @@ class SourceNetworkResource:
 
     def associate_source_network_stack(
         self,
+        *,
         source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         cfn_stack_name: "capo_drs.types.cfn_stack_name.CfnStackName",
-        *,
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.associate_source_network_stack_response.AssociateSourceNetworkStackResponse":
         """<p>Associate a Source Network to an existing CloudFormation Stack and modify launch templates to use this network. Can be used for reverting to previously deployed CloudFormation stacks.</p>
@@ -321,8 +321,8 @@ class SourceNetworkResource:
 
     def export_source_network_cfn_template(
         self,
-        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         *,
+        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.export_source_network_cfn_template_response.ExportSourceNetworkCfnTemplateResponse":
         """<p>Export the Source Network CloudFormation template to an S3 bucket.</p>
@@ -371,8 +371,8 @@ class SourceNetworkResource:
 
     def start_source_network_replication(
         self,
-        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         *,
+        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.start_source_network_replication_response.StartSourceNetworkReplicationResponse":
         """<p>Starts replication for a Source Network. This action would make the Source Network protected.</p>
@@ -432,8 +432,8 @@ class SourceNetworkResource:
 
     def stop_source_network_replication(
         self,
-        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         *,
+        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.stop_source_network_replication_response.StopSourceNetworkReplicationResponse":
         """<p>Stops replication for a Source Network. This action would make the Source Network unprotected.</p>
@@ -494,8 +494,8 @@ class SourceNetworkResource:
 
     def start_source_network_recovery(
         self,
-        source_networks: "capo_drs.types.start_source_network_recovery_request_network_entries.StartSourceNetworkRecoveryRequestNetworkEntries",
         *,
+        source_networks: "capo_drs.types.start_source_network_recovery_request_network_entries.StartSourceNetworkRecoveryRequestNetworkEntries",
         config_overrides: Optional[drsClientConfig] = None,
         deploy_as_new: Optional[bool] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,
@@ -584,10 +584,10 @@ class AsyncSourceNetworkResource:
 
     async def create(
         self,
+        *,
         vpc_id: "capo_drs.types.vpc_id.VpcID",
         origin_account_id: "capo_drs.types.account_id.AccountID",
         origin_region: "capo_drs.types.aws_region.AwsRegion",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,
     ) -> "capo_drs.types.create_source_network_response.CreateSourceNetworkResponse":
@@ -654,8 +654,8 @@ class AsyncSourceNetworkResource:
 
     async def delete(
         self,
-        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         *,
+        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_source_network_response.DeleteSourceNetworkResponse":
         """<p>Delete Source Network resource.</p>
@@ -775,9 +775,9 @@ class AsyncSourceNetworkResource:
 
     async def associate_source_network_stack(
         self,
+        *,
         source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         cfn_stack_name: "capo_drs.types.cfn_stack_name.CfnStackName",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.associate_source_network_stack_response.AssociateSourceNetworkStackResponse":
         """<p>Associate a Source Network to an existing CloudFormation Stack and modify launch templates to use this network. Can be used for reverting to previously deployed CloudFormation stacks.</p>
@@ -857,8 +857,8 @@ class AsyncSourceNetworkResource:
 
     async def export_source_network_cfn_template(
         self,
-        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         *,
+        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.export_source_network_cfn_template_response.ExportSourceNetworkCfnTemplateResponse":
         """<p>Export the Source Network CloudFormation template to an S3 bucket.</p>
@@ -908,8 +908,8 @@ class AsyncSourceNetworkResource:
 
     async def start_source_network_replication(
         self,
-        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         *,
+        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.start_source_network_replication_response.StartSourceNetworkReplicationResponse":
         """<p>Starts replication for a Source Network. This action would make the Source Network protected.</p>
@@ -970,8 +970,8 @@ class AsyncSourceNetworkResource:
 
     async def stop_source_network_replication(
         self,
-        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         *,
+        source_network_id: "capo_drs.types.source_network_id.SourceNetworkID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.stop_source_network_replication_response.StopSourceNetworkReplicationResponse":
         """<p>Stops replication for a Source Network. This action would make the Source Network unprotected.</p>
@@ -1033,8 +1033,8 @@ class AsyncSourceNetworkResource:
 
     async def start_source_network_recovery(
         self,
-        source_networks: "capo_drs.types.start_source_network_recovery_request_network_entries.StartSourceNetworkRecoveryRequestNetworkEntries",
         *,
+        source_networks: "capo_drs.types.start_source_network_recovery_request_network_entries.StartSourceNetworkRecoveryRequestNetworkEntries",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         deploy_as_new: Optional[bool] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,

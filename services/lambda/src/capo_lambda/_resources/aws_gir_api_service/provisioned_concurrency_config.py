@@ -36,10 +36,10 @@ class ProvisionedConcurrencyConfig:
 
     def put(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         qualifier: "capo_lambda.types.qualifier.Qualifier",
         provisioned_concurrent_executions: "capo_lambda.types.positive_integer.PositiveInteger",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.put_provisioned_concurrency_config_response.PutProvisionedConcurrencyConfigResponse":
         """<p>Adds a provisioned concurrency configuration to a function's alias or version.</p>
@@ -97,9 +97,9 @@ class ProvisionedConcurrencyConfig:
 
     def read(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         qualifier: "capo_lambda.types.qualifier.Qualifier",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_provisioned_concurrency_config_response.GetProvisionedConcurrencyConfigResponse":
         """<p>Retrieves the provisioned concurrency configuration for a function's alias or version.</p>
@@ -159,9 +159,9 @@ class ProvisionedConcurrencyConfig:
 
     def delete(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         qualifier: "capo_lambda.types.qualifier.Qualifier",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
         """<p>Deletes the provisioned concurrency configuration for a function.</p>
@@ -220,10 +220,10 @@ class AsyncProvisionedConcurrencyConfig:
 
     async def put(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         qualifier: "capo_lambda.types.qualifier.Qualifier",
         provisioned_concurrent_executions: "capo_lambda.types.positive_integer.PositiveInteger",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.put_provisioned_concurrency_config_response.PutProvisionedConcurrencyConfigResponse":
         """<p>Adds a provisioned concurrency configuration to a function's alias or version.</p>
@@ -282,9 +282,9 @@ class AsyncProvisionedConcurrencyConfig:
 
     async def read(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         qualifier: "capo_lambda.types.qualifier.Qualifier",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_provisioned_concurrency_config_response.GetProvisionedConcurrencyConfigResponse":
         """<p>Retrieves the provisioned concurrency configuration for a function's alias or version.</p>
@@ -345,9 +345,9 @@ class AsyncProvisionedConcurrencyConfig:
 
     async def delete(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         qualifier: "capo_lambda.types.qualifier.Qualifier",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> None:
         """<p>Deletes the provisioned concurrency configuration for a function.</p>

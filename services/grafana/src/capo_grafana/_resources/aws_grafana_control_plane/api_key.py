@@ -34,11 +34,11 @@ class ApiKey:
 
     def create_workspace_api_key(
         self,
+        *,
         key_name: "capo_grafana.types.api_key_name.ApiKeyName",
         key_role: str,
         seconds_to_live: int,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[grafanaClientConfig] = None,
     ) -> "capo_grafana.types.create_workspace_api_key_response.CreateWorkspaceApiKeyResponse":
         """<p>Creates a Grafana API key for the workspace. This key can be used to authenticate requests sent to the workspace's HTTP API. See <a href="https://docs.aws.amazon.com/grafana/latest/userguide/Using-Grafana-APIs.html"/> for available APIs and example requests.</p> <note> <p>In workspaces compatible with Grafana version 9 or above, use workspace service accounts instead of API keys. API keys will be removed in a future release.</p> </note>
@@ -106,9 +106,9 @@ class ApiKey:
 
     def delete_workspace_api_key(
         self,
+        *,
         key_name: "capo_grafana.types.api_key_name.ApiKeyName",
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[grafanaClientConfig] = None,
     ) -> "capo_grafana.types.delete_workspace_api_key_response.DeleteWorkspaceApiKeyResponse":
         """<p>Deletes a Grafana API key for the workspace.</p> <note> <p>In workspaces compatible with Grafana version 9 or above, use workspace service accounts instead of API keys. API keys will be removed in a future release.</p> </note>
@@ -164,11 +164,11 @@ class AsyncApiKey:
 
     async def create_workspace_api_key(
         self,
+        *,
         key_name: "capo_grafana.types.api_key_name.ApiKeyName",
         key_role: str,
         seconds_to_live: int,
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.create_workspace_api_key_response.CreateWorkspaceApiKeyResponse":
         """<p>Creates a Grafana API key for the workspace. This key can be used to authenticate requests sent to the workspace's HTTP API. See <a href="https://docs.aws.amazon.com/grafana/latest/userguide/Using-Grafana-APIs.html"/> for available APIs and example requests.</p> <note> <p>In workspaces compatible with Grafana version 9 or above, use workspace service accounts instead of API keys. API keys will be removed in a future release.</p> </note>
@@ -237,9 +237,9 @@ class AsyncApiKey:
 
     async def delete_workspace_api_key(
         self,
+        *,
         key_name: "capo_grafana.types.api_key_name.ApiKeyName",
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.delete_workspace_api_key_response.DeleteWorkspaceApiKeyResponse":
         """<p>Deletes a Grafana API key for the workspace.</p> <note> <p>In workspaces compatible with Grafana version 9 or above, use workspace service accounts instead of API keys. API keys will be removed in a future release.</p> </note>

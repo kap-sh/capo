@@ -38,8 +38,8 @@ class GetIngestedDocumentAclResource:
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
         data_source_id: "capo_bedrock_agent_runtime.types.data_source_id.DataSourceId",
-        document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         *,
+        document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.get_ingested_document_acl_response.GetIngestedDocumentAclResponse":
         """<p>Retrieves the ingested access control list (ACL) for a specific document in a knowledge base. Use this operation to inspect the allow and deny lists that were ingested for a document to troubleshoot access control issues. To use this operation, you must have the <code>bedrock:GetIngestedDocumentAcl</code> permission.</p>
@@ -108,8 +108,8 @@ class AsyncGetIngestedDocumentAclResource:
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
         data_source_id: "capo_bedrock_agent_runtime.types.data_source_id.DataSourceId",
-        document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         *,
+        document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.get_ingested_document_acl_response.GetIngestedDocumentAclResponse":
         """<p>Retrieves the ingested access control list (ACL) for a specific document in a knowledge base. Use this operation to inspect the allow and deny lists that were ingested for a document to troubleshoot access control issues. To use this operation, you must have the <code>bedrock:GetIngestedDocumentAcl</code> permission.</p>

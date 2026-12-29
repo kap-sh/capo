@@ -49,9 +49,9 @@ class WorkflowStepGroup:
 
     def create(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         name: "capo_migrationhuborchestrator.types.step_group_name.StepGroupName",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         description: Optional[
             "capo_migrationhuborchestrator.types.step_group_description.StepGroupDescription"
@@ -118,9 +118,9 @@ class WorkflowStepGroup:
 
     def read(
         self,
+        *,
         id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_workflow_step_group_response.GetWorkflowStepGroupResponse":
         """<p>Get the step group of a migration workflow.</p>
@@ -170,9 +170,9 @@ class WorkflowStepGroup:
 
     def update(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         name: Optional[
             "capo_migrationhuborchestrator.types.step_group_name.StepGroupName"
@@ -246,9 +246,9 @@ class WorkflowStepGroup:
 
     def delete(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.delete_workflow_step_group_response.DeleteWorkflowStepGroupResponse":
         """<p>Delete a step group in a migration workflow.</p>
@@ -298,8 +298,8 @@ class WorkflowStepGroup:
 
     def list(
         self,
-        workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         next_token: Optional[
             "capo_migrationhuborchestrator.types.next_token.NextToken"
@@ -364,9 +364,9 @@ class AsyncWorkflowStepGroup:
 
     async def create(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         name: "capo_migrationhuborchestrator.types.step_group_name.StepGroupName",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         description: Optional[
             "capo_migrationhuborchestrator.types.step_group_description.StepGroupDescription"
@@ -434,9 +434,9 @@ class AsyncWorkflowStepGroup:
 
     async def read(
         self,
+        *,
         id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_workflow_step_group_response.GetWorkflowStepGroupResponse":
         """<p>Get the step group of a migration workflow.</p>
@@ -487,9 +487,9 @@ class AsyncWorkflowStepGroup:
 
     async def update(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         name: Optional[
             "capo_migrationhuborchestrator.types.step_group_name.StepGroupName"
@@ -564,9 +564,9 @@ class AsyncWorkflowStepGroup:
 
     async def delete(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.delete_workflow_step_group_response.DeleteWorkflowStepGroupResponse":
         """<p>Delete a step group in a migration workflow.</p>
@@ -617,8 +617,8 @@ class AsyncWorkflowStepGroup:
 
     async def list(
         self,
-        workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         *,
+        workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         next_token: Optional[
             "capo_migrationhuborchestrator.types.next_token.NextToken"

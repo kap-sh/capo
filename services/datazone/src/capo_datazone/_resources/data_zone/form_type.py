@@ -42,11 +42,11 @@ class FormType:
 
     def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.form_type_name.FormTypeName",
         model: "capo_datazone.types.model.Model",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional["capo_datazone.types.form_type_status.FormTypeStatus"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -129,9 +129,9 @@ class FormType:
 
     def delete_form_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         form_type_identifier: "capo_datazone.types.form_type_identifier.FormTypeIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_form_type_output.DeleteFormTypeOutput":
         """<p>Deletes and metadata form type in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The form type must exist in the domain. </p> </li> <li> <p>The form type must not be in use by any asset types or assets.</p> </li> <li> <p>The domain must be valid and accessible.</p> </li> <li> <p>User must have delete permissions on the form type.</p> </li> <li> <p>Any dependencies (such as linked asset types) must be removed first.</p> </li> </ul>
@@ -183,9 +183,9 @@ class FormType:
 
     def get_form_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         form_type_identifier: "capo_datazone.types.form_type_identifier.FormTypeIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_form_type_output.GetFormTypeOutput":
@@ -253,11 +253,11 @@ class AsyncFormType:
 
     async def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.form_type_name.FormTypeName",
         model: "capo_datazone.types.model.Model",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         status: Optional["capo_datazone.types.form_type_status.FormTypeStatus"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -341,9 +341,9 @@ class AsyncFormType:
 
     async def delete_form_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         form_type_identifier: "capo_datazone.types.form_type_identifier.FormTypeIdentifier",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_form_type_output.DeleteFormTypeOutput":
         """<p>Deletes and metadata form type in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The form type must exist in the domain. </p> </li> <li> <p>The form type must not be in use by any asset types or assets.</p> </li> <li> <p>The domain must be valid and accessible.</p> </li> <li> <p>User must have delete permissions on the form type.</p> </li> <li> <p>Any dependencies (such as linked asset types) must be removed first.</p> </li> </ul>
@@ -396,9 +396,9 @@ class AsyncFormType:
 
     async def get_form_type(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         form_type_identifier: "capo_datazone.types.form_type_identifier.FormTypeIdentifier",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_form_type_output.GetFormTypeOutput":

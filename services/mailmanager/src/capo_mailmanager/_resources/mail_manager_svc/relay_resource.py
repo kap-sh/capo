@@ -49,11 +49,11 @@ class RelayResource:
 
     def create(
         self,
+        *,
         relay_name: "capo_mailmanager.types.relay_name.RelayName",
         server_name: "capo_mailmanager.types.relay_server_name.RelayServerName",
         server_port: "capo_mailmanager.types.relay_server_port.RelayServerPort",
         authentication: "capo_mailmanager.types.relay_authentication.RelayAuthentication",
-        *,
         config_overrides: Optional[MailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -127,8 +127,8 @@ class RelayResource:
 
     def read(
         self,
-        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         *,
+        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_relay_response.GetRelayResponse":
         """<p>Fetch the relay resource and it's attributes.</p>
@@ -184,8 +184,8 @@ class RelayResource:
 
     def update(
         self,
-        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         *,
+        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         config_overrides: Optional[MailManagerClientConfig] = None,
         relay_name: Optional["capo_mailmanager.types.relay_name.RelayName"] = None,
         server_name: Optional[
@@ -264,8 +264,8 @@ class RelayResource:
 
     def delete(
         self,
-        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         *,
+        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_relay_response.DeleteRelayResponse":
         """<p>Deletes an existing relay resource.</p>
@@ -389,11 +389,11 @@ class AsyncRelayResource:
 
     async def create(
         self,
+        *,
         relay_name: "capo_mailmanager.types.relay_name.RelayName",
         server_name: "capo_mailmanager.types.relay_server_name.RelayServerName",
         server_port: "capo_mailmanager.types.relay_server_port.RelayServerPort",
         authentication: "capo_mailmanager.types.relay_authentication.RelayAuthentication",
-        *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -469,8 +469,8 @@ class AsyncRelayResource:
 
     async def read(
         self,
-        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         *,
+        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_relay_response.GetRelayResponse":
         """<p>Fetch the relay resource and it's attributes.</p>
@@ -528,8 +528,8 @@ class AsyncRelayResource:
 
     async def update(
         self,
-        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         *,
+        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         relay_name: Optional["capo_mailmanager.types.relay_name.RelayName"] = None,
         server_name: Optional[
@@ -610,8 +610,8 @@ class AsyncRelayResource:
 
     async def delete(
         self,
-        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         *,
+        relay_id: "capo_mailmanager.types.relay_id.RelayId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_relay_response.DeleteRelayResponse":
         """<p>Deletes an existing relay resource.</p>

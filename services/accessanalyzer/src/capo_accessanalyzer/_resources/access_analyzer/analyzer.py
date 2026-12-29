@@ -49,9 +49,9 @@ class Analyzer:
 
     def put(
         self,
+        *,
         analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         type: "capo_accessanalyzer.types.type.Type",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         archive_rules: Optional[
             "capo_accessanalyzer.types.inline_archive_rules_list.InlineArchiveRulesList"
@@ -123,8 +123,8 @@ class Analyzer:
 
     def read(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.get_analyzer_response.GetAnalyzerResponse":
         """<p>Retrieves information about the specified analyzer.</p>
@@ -172,8 +172,8 @@ class Analyzer:
 
     def update(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         configuration: Optional[
             "capo_accessanalyzer.types.analyzer_configuration.AnalyzerConfiguration"
@@ -227,8 +227,8 @@ class Analyzer:
 
     def delete(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> None:
@@ -335,8 +335,8 @@ class Analyzer:
 
     def delete_service_linked_analyzer(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> None:
@@ -393,9 +393,9 @@ class AsyncAnalyzer:
 
     async def put(
         self,
+        *,
         analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         type: "capo_accessanalyzer.types.type.Type",
-        *,
         config_overrides: Optional[AsyncAccessAnalyzerClientConfig] = None,
         archive_rules: Optional[
             "capo_accessanalyzer.types.inline_archive_rules_list.InlineArchiveRulesList"
@@ -468,8 +468,8 @@ class AsyncAnalyzer:
 
     async def read(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AsyncAccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.get_analyzer_response.GetAnalyzerResponse":
         """<p>Retrieves information about the specified analyzer.</p>
@@ -518,8 +518,8 @@ class AsyncAnalyzer:
 
     async def update(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AsyncAccessAnalyzerClientConfig] = None,
         configuration: Optional[
             "capo_accessanalyzer.types.analyzer_configuration.AnalyzerConfiguration"
@@ -574,8 +574,8 @@ class AsyncAnalyzer:
 
     async def delete(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AsyncAccessAnalyzerClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> None:
@@ -684,8 +684,8 @@ class AsyncAnalyzer:
 
     async def delete_service_linked_analyzer(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AsyncAccessAnalyzerClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> None:

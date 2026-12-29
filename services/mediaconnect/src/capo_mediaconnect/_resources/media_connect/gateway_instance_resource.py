@@ -43,8 +43,8 @@ class GatewayInstanceResource:
 
     def read(
         self,
-        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         *,
+        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_gateway_instance_response.DescribeGatewayInstanceResponse":
         """<p> Displays the details of an instance. </p>
@@ -94,8 +94,8 @@ class GatewayInstanceResource:
 
     def update(
         self,
-        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         *,
+        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         bridge_placement: Optional[
             "capo_mediaconnect.types.bridge_placement.BridgePlacement"
@@ -151,8 +151,8 @@ class GatewayInstanceResource:
 
     def delete(
         self,
-        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         *,
+        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_mediaconnect.types.deregister_gateway_instance_response.DeregisterGatewayInstanceResponse":
@@ -268,8 +268,8 @@ class AsyncGatewayInstanceResource:
 
     async def read(
         self,
-        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         *,
+        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_gateway_instance_response.DescribeGatewayInstanceResponse":
         """<p> Displays the details of an instance. </p>
@@ -320,8 +320,8 @@ class AsyncGatewayInstanceResource:
 
     async def update(
         self,
-        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         *,
+        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         bridge_placement: Optional[
             "capo_mediaconnect.types.bridge_placement.BridgePlacement"
@@ -378,8 +378,8 @@ class AsyncGatewayInstanceResource:
 
     async def delete(
         self,
-        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         *,
+        gateway_instance_arn: "capo_mediaconnect.types.gateway_instance_arn.GatewayInstanceArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_mediaconnect.types.deregister_gateway_instance_response.DeregisterGatewayInstanceResponse":

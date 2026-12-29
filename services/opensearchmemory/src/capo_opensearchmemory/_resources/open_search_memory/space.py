@@ -100,8 +100,8 @@ class Space:
 
     def create(
         self,
-        name: "capo_opensearchmemory.types.space_name.SpaceName",
         *,
+        name: "capo_opensearchmemory.types.space_name.SpaceName",
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         memory_strategies: Optional[
             "capo_opensearchmemory.types.memory_strategy_list.MemoryStrategyList"
@@ -201,8 +201,8 @@ class Space:
 
     def read(
         self,
-        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         *,
+        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
     ) -> "capo_opensearchmemory.types.get_space_response.GetSpaceResponse":
         """<p>Returns a space's configuration and status.</p>
@@ -259,8 +259,8 @@ class Space:
 
     def update(
         self,
-        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         *,
+        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         memory_strategies: Optional[
             "capo_opensearchmemory.types.memory_strategy_list.MemoryStrategyList"
@@ -344,8 +344,8 @@ class Space:
 
     def delete(
         self,
-        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         *,
+        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
     ) -> "capo_opensearchmemory.types.delete_space_response.DeleteSpaceResponse":
         """<p>Deletes a space and its memories. Deletion can't be undone. After you delete the space, you can't retrieve its events, and the service removes them when they reach their expiry.</p> <p>The operation returns with <code>status</code> <code>DELETING</code>. When deletion finishes, <code>GetSpace</code> returns <code>ResourceNotFoundException</code>. If deletion fails, the status becomes <code>FAILED</code>. A space that is <code>CREATING</code> or <code>UPDATING</code> can't be deleted until that finishes: the request fails with <code>ConflictException</code>. Deleting a space that is already <code>DELETING</code> returns <code>DELETING</code> again.</p>
@@ -448,9 +448,9 @@ class Space:
 
     def batch_get_event(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         event_ids: "capo_opensearchmemory.types.batch_get_event_id_list.BatchGetEventIdList",
-        *,
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         actor_id: Optional["capo_opensearchmemory.types.actor_id.ActorId"] = None,
         session_id: Optional["capo_opensearchmemory.types.session_id.SessionId"] = None,
@@ -518,10 +518,10 @@ class Space:
 
     def create_event(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         actor_id: "capo_opensearchmemory.types.actor_id.ActorId",
         payload: "capo_opensearchmemory.types.event_payload.EventPayload",
-        *,
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         session_id: Optional["capo_opensearchmemory.types.session_id.SessionId"] = None,
         event_timestamp: Optional[
@@ -611,11 +611,11 @@ class Space:
 
     def create_memory(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         name: "capo_opensearchmemory.types.strategy_name.StrategyName",
         content: "capo_opensearchmemory.types.create_memory_content.CreateMemoryContent",
         actor_id: "capo_opensearchmemory.types.actor_id.ActorId",
-        *,
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         session_id: Optional["capo_opensearchmemory.types.session_id.SessionId"] = None,
         metadata: Optional[
@@ -697,9 +697,9 @@ class Space:
 
     def delete_event(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         event_id: "capo_opensearchmemory.types.event_id.EventId",
-        *,
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         actor_id: Optional["capo_opensearchmemory.types.actor_id.ActorId"] = None,
         session_id: Optional["capo_opensearchmemory.types.session_id.SessionId"] = None,
@@ -757,9 +757,9 @@ class Space:
 
     def delete_memory(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         memory_id: "capo_opensearchmemory.types.memory_id.MemoryId",
-        *,
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         actor_id: Optional["capo_opensearchmemory.types.actor_id.ActorId"] = None,
         strategy_name: Optional[
@@ -819,9 +819,9 @@ class Space:
 
     def get_event(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         event_id: "capo_opensearchmemory.types.event_id.EventId",
-        *,
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         actor_id: Optional["capo_opensearchmemory.types.actor_id.ActorId"] = None,
         session_id: Optional["capo_opensearchmemory.types.session_id.SessionId"] = None,
@@ -886,9 +886,9 @@ class Space:
 
     def get_memory(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         memory_id: "capo_opensearchmemory.types.memory_id.MemoryId",
-        *,
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         actor_id: Optional["capo_opensearchmemory.types.actor_id.ActorId"] = None,
         strategy_name: Optional[
@@ -958,10 +958,10 @@ class Space:
 
     def list_events(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         actor_id: "capo_opensearchmemory.types.actor_id.ActorId",
         session_id: "capo_opensearchmemory.types.session_id.SessionId",
-        *,
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         event_timestamp_before: Optional[
             "capo_opensearchmemory.types.event_timestamp.EventTimestamp"
@@ -1047,8 +1047,8 @@ class Space:
 
     def list_memories(
         self,
-        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         *,
+        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         memory_strategies: Optional[
             "capo_opensearchmemory.types.strategy_selector_list.StrategySelectorList"
@@ -1136,10 +1136,10 @@ class Space:
 
     def search_events(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         actor_id: "capo_opensearchmemory.types.actor_id.ActorId",
         query: "capo_opensearchmemory.types.search_query.SearchQuery",
-        *,
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         session_ids: Optional[
             "capo_opensearchmemory.types.session_id_list.SessionIdList"
@@ -1234,10 +1234,10 @@ class Space:
 
     def search_memories(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         actor_id: "capo_opensearchmemory.types.actor_id.ActorId",
         query: "capo_opensearchmemory.types.search_query.SearchQuery",
-        *,
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         memory_strategies: Optional[
             "capo_opensearchmemory.types.strategy_selector_list.StrategySelectorList"
@@ -1334,9 +1334,9 @@ class Space:
 
     def update_memory(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         memory_id: "capo_opensearchmemory.types.memory_id.MemoryId",
-        *,
         config_overrides: Optional[OpenSearchMemoryClientConfig] = None,
         content: Optional[
             "capo_opensearchmemory.types.memory_update_content.MemoryUpdateContent"
@@ -1441,8 +1441,8 @@ class AsyncSpace:
 
     async def create(
         self,
-        name: "capo_opensearchmemory.types.space_name.SpaceName",
         *,
+        name: "capo_opensearchmemory.types.space_name.SpaceName",
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         memory_strategies: Optional[
             "capo_opensearchmemory.types.memory_strategy_list.MemoryStrategyList"
@@ -1543,8 +1543,8 @@ class AsyncSpace:
 
     async def read(
         self,
-        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         *,
+        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
     ) -> "capo_opensearchmemory.types.get_space_response.GetSpaceResponse":
         """<p>Returns a space's configuration and status.</p>
@@ -1602,8 +1602,8 @@ class AsyncSpace:
 
     async def update(
         self,
-        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         *,
+        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         memory_strategies: Optional[
             "capo_opensearchmemory.types.memory_strategy_list.MemoryStrategyList"
@@ -1688,8 +1688,8 @@ class AsyncSpace:
 
     async def delete(
         self,
-        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         *,
+        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
     ) -> "capo_opensearchmemory.types.delete_space_response.DeleteSpaceResponse":
         """<p>Deletes a space and its memories. Deletion can't be undone. After you delete the space, you can't retrieve its events, and the service removes them when they reach their expiry.</p> <p>The operation returns with <code>status</code> <code>DELETING</code>. When deletion finishes, <code>GetSpace</code> returns <code>ResourceNotFoundException</code>. If deletion fails, the status becomes <code>FAILED</code>. A space that is <code>CREATING</code> or <code>UPDATING</code> can't be deleted until that finishes: the request fails with <code>ConflictException</code>. Deleting a space that is already <code>DELETING</code> returns <code>DELETING</code> again.</p>
@@ -1794,9 +1794,9 @@ class AsyncSpace:
 
     async def batch_get_event(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         event_ids: "capo_opensearchmemory.types.batch_get_event_id_list.BatchGetEventIdList",
-        *,
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         actor_id: Optional["capo_opensearchmemory.types.actor_id.ActorId"] = None,
         session_id: Optional["capo_opensearchmemory.types.session_id.SessionId"] = None,
@@ -1865,10 +1865,10 @@ class AsyncSpace:
 
     async def create_event(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         actor_id: "capo_opensearchmemory.types.actor_id.ActorId",
         payload: "capo_opensearchmemory.types.event_payload.EventPayload",
-        *,
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         session_id: Optional["capo_opensearchmemory.types.session_id.SessionId"] = None,
         event_timestamp: Optional[
@@ -1959,11 +1959,11 @@ class AsyncSpace:
 
     async def create_memory(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         name: "capo_opensearchmemory.types.strategy_name.StrategyName",
         content: "capo_opensearchmemory.types.create_memory_content.CreateMemoryContent",
         actor_id: "capo_opensearchmemory.types.actor_id.ActorId",
-        *,
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         session_id: Optional["capo_opensearchmemory.types.session_id.SessionId"] = None,
         metadata: Optional[
@@ -2046,9 +2046,9 @@ class AsyncSpace:
 
     async def delete_event(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         event_id: "capo_opensearchmemory.types.event_id.EventId",
-        *,
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         actor_id: Optional["capo_opensearchmemory.types.actor_id.ActorId"] = None,
         session_id: Optional["capo_opensearchmemory.types.session_id.SessionId"] = None,
@@ -2107,9 +2107,9 @@ class AsyncSpace:
 
     async def delete_memory(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         memory_id: "capo_opensearchmemory.types.memory_id.MemoryId",
-        *,
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         actor_id: Optional["capo_opensearchmemory.types.actor_id.ActorId"] = None,
         strategy_name: Optional[
@@ -2170,9 +2170,9 @@ class AsyncSpace:
 
     async def get_event(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         event_id: "capo_opensearchmemory.types.event_id.EventId",
-        *,
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         actor_id: Optional["capo_opensearchmemory.types.actor_id.ActorId"] = None,
         session_id: Optional["capo_opensearchmemory.types.session_id.SessionId"] = None,
@@ -2238,9 +2238,9 @@ class AsyncSpace:
 
     async def get_memory(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         memory_id: "capo_opensearchmemory.types.memory_id.MemoryId",
-        *,
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         actor_id: Optional["capo_opensearchmemory.types.actor_id.ActorId"] = None,
         strategy_name: Optional[
@@ -2311,10 +2311,10 @@ class AsyncSpace:
 
     async def list_events(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         actor_id: "capo_opensearchmemory.types.actor_id.ActorId",
         session_id: "capo_opensearchmemory.types.session_id.SessionId",
-        *,
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         event_timestamp_before: Optional[
             "capo_opensearchmemory.types.event_timestamp.EventTimestamp"
@@ -2401,8 +2401,8 @@ class AsyncSpace:
 
     async def list_memories(
         self,
-        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         *,
+        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         memory_strategies: Optional[
             "capo_opensearchmemory.types.strategy_selector_list.StrategySelectorList"
@@ -2491,10 +2491,10 @@ class AsyncSpace:
 
     async def search_events(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         actor_id: "capo_opensearchmemory.types.actor_id.ActorId",
         query: "capo_opensearchmemory.types.search_query.SearchQuery",
-        *,
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         session_ids: Optional[
             "capo_opensearchmemory.types.session_id_list.SessionIdList"
@@ -2590,10 +2590,10 @@ class AsyncSpace:
 
     async def search_memories(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         actor_id: "capo_opensearchmemory.types.actor_id.ActorId",
         query: "capo_opensearchmemory.types.search_query.SearchQuery",
-        *,
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         memory_strategies: Optional[
             "capo_opensearchmemory.types.strategy_selector_list.StrategySelectorList"
@@ -2691,9 +2691,9 @@ class AsyncSpace:
 
     async def update_memory(
         self,
+        *,
         space_id: "capo_opensearchmemory.types.space_id.SpaceId",
         memory_id: "capo_opensearchmemory.types.memory_id.MemoryId",
-        *,
         config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
         content: Optional[
             "capo_opensearchmemory.types.memory_update_content.MemoryUpdateContent"

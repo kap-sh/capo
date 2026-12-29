@@ -463,9 +463,9 @@ class AsyncBackupClient:
 
     async def associate_backup_vault_mpa_approval_team(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         mpa_approval_team_arn: "capo_backup.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         requester_comment: Optional[
             "capo_backup.types.requester_comment.RequesterComment"
@@ -532,9 +532,9 @@ class AsyncBackupClient:
 
     async def cancel_legal_hold(
         self,
+        *,
         legal_hold_id: "capo_backup.types.string.string",
         cancel_description: "capo_backup.types.string.string",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         retain_record_in_days: Optional["capo_backup.types.long.Long"] = None,
     ) -> "capo_backup.types.cancel_legal_hold_output.CancelLegalHoldOutput":
@@ -589,9 +589,9 @@ class AsyncBackupClient:
 
     async def create_backup_access_point(
         self,
+        *,
         name: "capo_backup.types.access_point_name.AccessPointName",
         recovery_point_arn: "capo_backup.types.recovery_point_arn.RecoveryPointArn",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         access_point_metadata: Optional[
             "capo_backup.types.access_point_metadata_map.AccessPointMetadataMap"
@@ -673,8 +673,8 @@ class AsyncBackupClient:
 
     async def create_backup_plan(
         self,
-        backup_plan: "capo_backup.types.backup_plan_input.BackupPlanInput",
         *,
+        backup_plan: "capo_backup.types.backup_plan_input.BackupPlanInput",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_plan_tags: Optional["capo_backup.types.tags.Tags"] = None,
         creator_request_id: Optional["capo_backup.types.string.string"] = None,
@@ -740,9 +740,9 @@ class AsyncBackupClient:
 
     async def create_backup_selection(
         self,
+        *,
         backup_plan_id: "capo_backup.types.string.string",
         backup_selection: "capo_backup.types.backup_selection.BackupSelection",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         creator_request_id: Optional["capo_backup.types.string.string"] = None,
     ) -> "capo_backup.types.create_backup_selection_output.CreateBackupSelectionOutput":
@@ -798,8 +798,8 @@ class AsyncBackupClient:
 
     async def create_backup_vault(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_vault_tags: Optional["capo_backup.types.tags.Tags"] = None,
         encryption_key_arn: Optional["capo_backup.types.arn.ARN"] = None,
@@ -869,9 +869,9 @@ class AsyncBackupClient:
 
     async def create_framework(
         self,
+        *,
         framework_name: "capo_backup.types.framework_name.FrameworkName",
         framework_controls: "capo_backup.types.framework_controls.FrameworkControls",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         framework_description: Optional[
             "capo_backup.types.framework_description.FrameworkDescription"
@@ -937,9 +937,9 @@ class AsyncBackupClient:
 
     async def create_legal_hold(
         self,
+        *,
         title: "capo_backup.types.string.string",
         description: "capo_backup.types.string.string",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         idempotency_token: Optional["capo_backup.types.string.string"] = None,
         recovery_point_selection: Optional[
@@ -1012,10 +1012,10 @@ class AsyncBackupClient:
 
     async def create_local_backup_vault(
         self,
+        *,
         appliance_arn: "capo_backup.types.string.string",
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         encryption_key_arn: "capo_backup.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_vault_tags: Optional["capo_backup.types.tags.Tags"] = None,
         creator_request_id: Optional["capo_backup.types.string.string"] = None,
@@ -1088,10 +1088,10 @@ class AsyncBackupClient:
 
     async def create_logically_air_gapped_backup_vault(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         min_retention_days: "capo_backup.types.long.Long",
         max_retention_days: "capo_backup.types.long.Long",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_vault_tags: Optional["capo_backup.types.tags.Tags"] = None,
         creator_request_id: Optional["capo_backup.types.string.string"] = None,
@@ -1170,10 +1170,10 @@ class AsyncBackupClient:
 
     async def create_report_plan(
         self,
+        *,
         report_plan_name: "capo_backup.types.report_plan_name.ReportPlanName",
         report_delivery_channel: "capo_backup.types.report_delivery_channel.ReportDeliveryChannel",
         report_setting: "capo_backup.types.report_setting.ReportSetting",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         report_plan_description: Optional[
             "capo_backup.types.report_plan_description.ReportPlanDescription"
@@ -1241,8 +1241,8 @@ class AsyncBackupClient:
 
     async def create_restore_access_backup_vault(
         self,
-        source_backup_vault_arn: "capo_backup.types.arn.ARN",
         *,
+        source_backup_vault_arn: "capo_backup.types.arn.ARN",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_vault_name: Optional[
             "capo_backup.types.backup_vault_name.BackupVaultName"
@@ -1326,8 +1326,8 @@ class AsyncBackupClient:
 
     async def create_restore_testing_plan(
         self,
-        restore_testing_plan: "capo_backup.types.restore_testing_plan_for_create.RestoreTestingPlanForCreate",
         *,
+        restore_testing_plan: "capo_backup.types.restore_testing_plan_for_create.RestoreTestingPlanForCreate",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         creator_request_id: Optional[str] = None,
         tags: Optional[
@@ -1397,9 +1397,9 @@ class AsyncBackupClient:
 
     async def create_restore_testing_selection(
         self,
+        *,
         restore_testing_plan_name: str,
         restore_testing_selection: "capo_backup.types.restore_testing_selection_for_create.RestoreTestingSelectionForCreate",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         creator_request_id: Optional[str] = None,
     ) -> "capo_backup.types.create_restore_testing_selection_output.CreateRestoreTestingSelectionOutput":
@@ -1467,8 +1467,8 @@ class AsyncBackupClient:
 
     async def create_tiering_configuration(
         self,
-        tiering_configuration: "capo_backup.types.tiering_configuration_input_for_create.TieringConfigurationInputForCreate",
         *,
+        tiering_configuration: "capo_backup.types.tiering_configuration_input_for_create.TieringConfigurationInputForCreate",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         tiering_configuration_tags: Optional["capo_backup.types.tags.Tags"] = None,
         creator_request_id: Optional[
@@ -1541,8 +1541,8 @@ class AsyncBackupClient:
 
     async def delete_backup_access_point(
         self,
-        access_point_arn: "capo_backup.types.access_point_arn.AccessPointArn",
         *,
+        access_point_arn: "capo_backup.types.access_point_arn.AccessPointArn",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Deletes a backup access point. This deletes the underlying Amazon S3 access point and, if no other backup access points remain for the recovery point, resumes lifecycle transitions for that recovery point.</p> <p>Always delete backup access points using this operation rather than deleting the underlying Amazon S3 access point directly.</p>
@@ -1589,8 +1589,8 @@ class AsyncBackupClient:
 
     async def delete_backup_plan(
         self,
-        backup_plan_id: "capo_backup.types.string.string",
         *,
+        backup_plan_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.delete_backup_plan_output.DeleteBackupPlanOutput":
         """<p>Deletes a backup plan. A backup plan can only be deleted after all associated selections of resources have been deleted. Deleting a backup plan deletes the current version of a backup plan. Previous versions, if any, will still exist.</p>
@@ -1639,9 +1639,9 @@ class AsyncBackupClient:
 
     async def delete_backup_selection(
         self,
+        *,
         backup_plan_id: "capo_backup.types.string.string",
         selection_id: "capo_backup.types.string.string",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Deletes the resource selection associated with a backup plan that is specified by the <code>SelectionId</code>.</p>
@@ -1689,8 +1689,8 @@ class AsyncBackupClient:
 
     async def delete_backup_vault(
         self,
-        backup_vault_name: "capo_backup.types.string.string",
         *,
+        backup_vault_name: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Deletes the backup vault identified by its name. A vault can be deleted only if it is empty.</p>
@@ -1738,8 +1738,8 @@ class AsyncBackupClient:
 
     async def delete_backup_vault_access_policy(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Deletes the policy document that manages permissions on a backup vault.</p>
@@ -1785,8 +1785,8 @@ class AsyncBackupClient:
 
     async def delete_backup_vault_lock_configuration(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Deletes Backup Vault Lock from a backup vault specified by a backup vault name.</p> <p>If the Vault Lock configuration is immutable, then you cannot delete Vault Lock using API operations, and you will receive an <code>InvalidRequestException</code> if you attempt to do so. For more information, see <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html">Vault Lock</a> in the <i>Backup Developer Guide</i>.</p>
@@ -1833,8 +1833,8 @@ class AsyncBackupClient:
 
     async def delete_backup_vault_notifications(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Deletes event notifications for the specified backup vault.</p>
@@ -1880,8 +1880,8 @@ class AsyncBackupClient:
 
     async def delete_framework(
         self,
-        framework_name: "capo_backup.types.framework_name.FrameworkName",
         *,
+        framework_name: "capo_backup.types.framework_name.FrameworkName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Deletes the framework specified by a framework name.</p>
@@ -1928,9 +1928,9 @@ class AsyncBackupClient:
 
     async def delete_recovery_point(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         recovery_point_arn: "capo_backup.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Deletes the recovery point specified by a recovery point ID.</p> <p>If the recovery point ID belongs to a continuous backup, calling this endpoint deletes the existing continuous backup and stops future continuous backup.</p> <p>When an IAM role's permissions are insufficient to call this API, the service sends back an HTTP 200 response with an empty HTTP body, but the recovery point is not deleted. Instead, it enters an <code>EXPIRED</code> state.</p> <p> <code>EXPIRED</code> recovery points can be deleted with this API once the IAM role has the <code>iam:CreateServiceLinkedRole</code> action. To learn more about adding this role, see <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/deleting-backups.html#deleting-backups-troubleshooting"> Troubleshooting manual deletions</a>.</p> <p>If the user or role is deleted or the permission within the role is removed, the deletion will not be successful and will enter an <code>EXPIRED</code> state.</p>
@@ -1980,8 +1980,8 @@ class AsyncBackupClient:
 
     async def delete_report_plan(
         self,
-        report_plan_name: "capo_backup.types.report_plan_name.ReportPlanName",
         *,
+        report_plan_name: "capo_backup.types.report_plan_name.ReportPlanName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Deletes the report plan specified by a report plan name.</p>
@@ -2028,8 +2028,8 @@ class AsyncBackupClient:
 
     async def delete_restore_testing_plan(
         self,
-        restore_testing_plan_name: str,
         *,
+        restore_testing_plan_name: str,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>This request deletes the specified restore testing plan.</p> <p>Deletion can only successfully occur if all associated restore testing selections are deleted first.</p>
@@ -2073,9 +2073,9 @@ class AsyncBackupClient:
 
     async def delete_restore_testing_selection(
         self,
+        *,
         restore_testing_plan_name: str,
         restore_testing_selection_name: str,
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Input the Restore Testing Plan name and Restore Testing Selection name.</p> <p>All testing selections associated with a restore testing plan must be deleted before the restore testing plan can be deleted.</p>
@@ -2121,8 +2121,8 @@ class AsyncBackupClient:
 
     async def delete_tiering_configuration(
         self,
-        tiering_configuration_name: "capo_backup.types.tiering_configuration_name.TieringConfigurationName",
         *,
+        tiering_configuration_name: "capo_backup.types.tiering_configuration_name.TieringConfigurationName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.delete_tiering_configuration_output.DeleteTieringConfigurationOutput":
         """<p>Deletes the tiering configuration specified by a tiering configuration name.</p>
@@ -2170,8 +2170,8 @@ class AsyncBackupClient:
 
     async def describe_backup_access_point(
         self,
-        access_point_arn: "capo_backup.types.access_point_arn.AccessPointArn",
         *,
+        access_point_arn: "capo_backup.types.access_point_arn.AccessPointArn",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.describe_backup_access_point_response.DescribeBackupAccessPointResponse":
         """<p>Returns metadata about a backup access point, including its status and the details of the underlying Amazon S3 access point.</p> <p>After a backup access point reaches the <code>AVAILABLE</code> status, use this operation to retrieve the Amazon S3 access point ARN and alias that you need to read the backup data.</p>
@@ -2230,8 +2230,8 @@ class AsyncBackupClient:
 
     async def describe_backup_job(
         self,
-        backup_job_id: "capo_backup.types.string.string",
         *,
+        backup_job_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.describe_backup_job_output.DescribeBackupJobOutput":
         """<p>Returns backup job details for the specified <code>BackupJobId</code>.</p>
@@ -2280,8 +2280,8 @@ class AsyncBackupClient:
 
     async def describe_backup_vault(
         self,
-        backup_vault_name: "capo_backup.types.string.string",
         *,
+        backup_vault_name: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_vault_account_id: Optional["capo_backup.types.string.string"] = None,
     ) -> "capo_backup.types.describe_backup_vault_output.DescribeBackupVaultOutput":
@@ -2333,8 +2333,8 @@ class AsyncBackupClient:
 
     async def describe_copy_job(
         self,
-        copy_job_id: "capo_backup.types.string.string",
         *,
+        copy_job_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.describe_copy_job_output.DescribeCopyJobOutput":
         """<p>Returns metadata associated with creating a copy of a resource.</p>
@@ -2382,8 +2382,8 @@ class AsyncBackupClient:
 
     async def describe_framework(
         self,
-        framework_name: "capo_backup.types.framework_name.FrameworkName",
         *,
+        framework_name: "capo_backup.types.framework_name.FrameworkName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.describe_framework_output.DescribeFrameworkOutput":
         """<p>Returns the framework details for the specified <code>FrameworkName</code>.</p>
@@ -2472,8 +2472,8 @@ class AsyncBackupClient:
 
     async def describe_protected_resource(
         self,
-        resource_arn: "capo_backup.types.arn.ARN",
         *,
+        resource_arn: "capo_backup.types.arn.ARN",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.describe_protected_resource_output.DescribeProtectedResourceOutput":
         """<p>Returns information about a saved resource, including the last time it was backed up, its Amazon Resource Name (ARN), and the Amazon Web Services service type of the saved resource.</p>
@@ -2521,9 +2521,9 @@ class AsyncBackupClient:
 
     async def describe_recovery_point(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         recovery_point_arn: "capo_backup.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_vault_account_id: Optional[
             "capo_backup.types.account_id.AccountId"
@@ -2619,8 +2619,8 @@ class AsyncBackupClient:
 
     async def describe_report_job(
         self,
-        report_job_id: "capo_backup.types.report_job_id.ReportJobId",
         *,
+        report_job_id: "capo_backup.types.report_job_id.ReportJobId",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.describe_report_job_output.DescribeReportJobOutput":
         """<p>Returns the details associated with creating a report as specified by its <code>ReportJobId</code>.</p>
@@ -2667,8 +2667,8 @@ class AsyncBackupClient:
 
     async def describe_report_plan(
         self,
-        report_plan_name: "capo_backup.types.report_plan_name.ReportPlanName",
         *,
+        report_plan_name: "capo_backup.types.report_plan_name.ReportPlanName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.describe_report_plan_output.DescribeReportPlanOutput":
         """<p>Returns a list of all report plans for an Amazon Web Services account and Amazon Web Services Region.</p>
@@ -2716,8 +2716,8 @@ class AsyncBackupClient:
 
     async def describe_restore_job(
         self,
-        restore_job_id: "capo_backup.types.restore_job_id.RestoreJobId",
         *,
+        restore_job_id: "capo_backup.types.restore_job_id.RestoreJobId",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.describe_restore_job_output.DescribeRestoreJobOutput":
         """<p>Returns metadata associated with a restore job that is specified by a job ID.</p>
@@ -2766,8 +2766,8 @@ class AsyncBackupClient:
 
     async def describe_scan_job(
         self,
-        scan_job_id: str,
         *,
+        scan_job_id: str,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.describe_scan_job_output.DescribeScanJobOutput":
         """<p>Returns scan job details for the specified ScanJobID.</p>
@@ -2815,8 +2815,8 @@ class AsyncBackupClient:
 
     async def disassociate_backup_vault_mpa_approval_team(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         requester_comment: Optional[
             "capo_backup.types.requester_comment.RequesterComment"
@@ -2881,9 +2881,9 @@ class AsyncBackupClient:
 
     async def disassociate_recovery_point(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         recovery_point_arn: "capo_backup.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified continuous backup recovery point from Backup and releases control of that continuous backup to the source service, such as Amazon RDS. The source service will continue to create and retain continuous backups using the lifecycle that you specified in your original backup plan.</p> <p>Does not support snapshot backup recovery points.</p>
@@ -2933,9 +2933,9 @@ class AsyncBackupClient:
 
     async def disassociate_recovery_point_from_parent(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         recovery_point_arn: "capo_backup.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>This action to a specific child (nested) recovery point removes the relationship between the specified recovery point and its parent (composite) recovery point.</p>
@@ -2984,8 +2984,8 @@ class AsyncBackupClient:
 
     async def export_backup_plan_template(
         self,
-        backup_plan_id: "capo_backup.types.string.string",
         *,
+        backup_plan_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.export_backup_plan_template_output.ExportBackupPlanTemplateOutput":
         """<p>Returns the backup plan that is specified by the plan ID as a backup template.</p>
@@ -3033,8 +3033,8 @@ class AsyncBackupClient:
 
     async def get_backup_plan(
         self,
-        backup_plan_id: "capo_backup.types.string.string",
         *,
+        backup_plan_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         version_id: Optional["capo_backup.types.string.string"] = None,
         max_scheduled_runs_preview: Optional[
@@ -3100,8 +3100,8 @@ class AsyncBackupClient:
 
     async def get_backup_plan_from_json(
         self,
-        backup_plan_template_json: "capo_backup.types.string.string",
         *,
+        backup_plan_template_json: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> (
         "capo_backup.types.get_backup_plan_from_json_output.GetBackupPlanFromJSONOutput"
@@ -3162,8 +3162,8 @@ class AsyncBackupClient:
 
     async def get_backup_plan_from_template(
         self,
-        backup_plan_template_id: "capo_backup.types.string.string",
         *,
+        backup_plan_template_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.get_backup_plan_from_template_output.GetBackupPlanFromTemplateOutput":
         """<p>Returns the template specified by its <code>templateId</code> as a backup plan.</p>
@@ -3223,9 +3223,9 @@ class AsyncBackupClient:
 
     async def get_backup_selection(
         self,
+        *,
         backup_plan_id: "capo_backup.types.string.string",
         selection_id: "capo_backup.types.string.string",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.get_backup_selection_output.GetBackupSelectionOutput":
         """<p>Returns selection metadata and a document in JSON format that specifies a list of resources that are associated with a backup plan.</p>
@@ -3275,8 +3275,8 @@ class AsyncBackupClient:
 
     async def get_backup_vault_access_policy(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.get_backup_vault_access_policy_output.GetBackupVaultAccessPolicyOutput":
         """<p>Returns the access policy document that is associated with the named backup vault.</p>
@@ -3324,8 +3324,8 @@ class AsyncBackupClient:
 
     async def get_backup_vault_notifications(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.get_backup_vault_notifications_output.GetBackupVaultNotificationsOutput":
         """<p>Returns event notifications for the specified backup vault.</p>
@@ -3373,8 +3373,8 @@ class AsyncBackupClient:
 
     async def get_legal_hold(
         self,
-        legal_hold_id: "capo_backup.types.string.string",
         *,
+        legal_hold_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.get_legal_hold_output.GetLegalHoldOutput":
         """<p>This action returns details for a specified legal hold. The details are the body of a legal hold in JSON format, in addition to metadata.</p>
@@ -3422,11 +3422,11 @@ class AsyncBackupClient:
 
     async def get_pitr_malware_scan_results(
         self,
+        *,
         recovery_point_arn: str,
         backup_vault_name: str,
         scan_end_time: datetime.datetime,
         malware_scanner: "capo_backup.types.malware_scanner.MalwareScanner",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.get_pitr_malware_scan_results_output.GetPITRMalwareScanResultsOutput":
         """<p>Returns the malware scan results for a specified point in time within a continuous (point-in-time recovery) backup.</p>
@@ -3480,9 +3480,9 @@ class AsyncBackupClient:
 
     async def get_recovery_point_index_details(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         recovery_point_arn: "capo_backup.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.get_recovery_point_index_details_output.GetRecoveryPointIndexDetailsOutput":
         """<p>This operation returns the metadata and details specific to the backup index associated with the specified recovery point.</p>
@@ -3532,9 +3532,9 @@ class AsyncBackupClient:
 
     async def get_recovery_point_restore_metadata(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         recovery_point_arn: "capo_backup.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_vault_account_id: Optional[
             "capo_backup.types.account_id.AccountId"
@@ -3602,8 +3602,8 @@ class AsyncBackupClient:
 
     async def get_restore_job_metadata(
         self,
-        restore_job_id: "capo_backup.types.restore_job_id.RestoreJobId",
         *,
+        restore_job_id: "capo_backup.types.restore_job_id.RestoreJobId",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> (
         "capo_backup.types.get_restore_job_metadata_output.GetRestoreJobMetadataOutput"
@@ -3663,9 +3663,9 @@ class AsyncBackupClient:
 
     async def get_restore_testing_inferred_metadata(
         self,
+        *,
         backup_vault_name: str,
         recovery_point_arn: str,
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_vault_account_id: Optional[str] = None,
     ) -> "capo_backup.types.get_restore_testing_inferred_metadata_output.GetRestoreTestingInferredMetadataOutput":
@@ -3719,8 +3719,8 @@ class AsyncBackupClient:
 
     async def get_restore_testing_plan(
         self,
-        restore_testing_plan_name: str,
         *,
+        restore_testing_plan_name: str,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> (
         "capo_backup.types.get_restore_testing_plan_output.GetRestoreTestingPlanOutput"
@@ -3768,9 +3768,9 @@ class AsyncBackupClient:
 
     async def get_restore_testing_selection(
         self,
+        *,
         restore_testing_plan_name: str,
         restore_testing_selection_name: str,
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.get_restore_testing_selection_output.GetRestoreTestingSelectionOutput":
         """<p>Returns RestoreTestingSelection, which displays resources and elements of the restore testing plan.</p>
@@ -3869,8 +3869,8 @@ class AsyncBackupClient:
 
     async def get_tiering_configuration(
         self,
-        tiering_configuration_name: "capo_backup.types.tiering_configuration_name.TieringConfigurationName",
         *,
+        tiering_configuration_name: "capo_backup.types.tiering_configuration_name.TieringConfigurationName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.get_tiering_configuration_output.GetTieringConfigurationOutput":
         """<p>Returns <code>TieringConfiguration</code> details for the specified <code>TieringConfigurationName</code>. The details are the body of a tiering configuration in JSON format, in addition to configuration metadata.</p>
@@ -4007,8 +4007,8 @@ class AsyncBackupClient:
 
     async def list_backup_access_points_by_recovery_point(
         self,
-        recovery_point_arn: "capo_backup.types.recovery_point_arn.RecoveryPointArn",
         *,
+        recovery_point_arn: "capo_backup.types.recovery_point_arn.RecoveryPointArn",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         max_results: Optional[
             "capo_backup.types.list_backup_access_points_by_recovery_point_request_max_results_integer.ListBackupAccessPointsByRecoveryPointRequestMaxResultsInteger"
@@ -4076,8 +4076,8 @@ class AsyncBackupClient:
 
     async def iter_list_backup_access_points_by_recovery_point(
         self,
-        recovery_point_arn: "capo_backup.types.recovery_point_arn.RecoveryPointArn",
         *,
+        recovery_point_arn: "capo_backup.types.recovery_point_arn.RecoveryPointArn",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         max_results: Optional[
             "capo_backup.types.list_backup_access_points_by_recovery_point_request_max_results_integer.ListBackupAccessPointsByRecoveryPointRequestMaxResultsInteger"
@@ -4087,10 +4087,10 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_backup_access_points_by_recovery_point(
-                recovery_point_arn=recovery_point_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                recovery_point_arn=recovery_point_arn,
             )
             _page = _resolve_path(_response, ("backup_access_points",))
             for _item in _page or []:
@@ -4102,8 +4102,8 @@ class AsyncBackupClient:
 
     async def list_backup_access_points_by_resource(
         self,
-        resource_arn: "capo_backup.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_backup.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         max_results: Optional[
             "capo_backup.types.list_backup_access_points_by_resource_request_max_results_integer.ListBackupAccessPointsByResourceRequestMaxResultsInteger"
@@ -4171,8 +4171,8 @@ class AsyncBackupClient:
 
     async def iter_list_backup_access_points_by_resource(
         self,
-        resource_arn: "capo_backup.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_backup.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         max_results: Optional[
             "capo_backup.types.list_backup_access_points_by_resource_request_max_results_integer.ListBackupAccessPointsByResourceRequestMaxResultsInteger"
@@ -4182,10 +4182,10 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_backup_access_points_by_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                resource_arn=resource_arn,
             )
             _page = _resolve_path(_response, ("backup_access_points",))
             for _item in _page or []:
@@ -4609,8 +4609,8 @@ class AsyncBackupClient:
 
     async def list_backup_plan_versions(
         self,
-        backup_plan_id: "capo_backup.types.string.string",
         *,
+        backup_plan_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         next_token: Optional["capo_backup.types.string.string"] = None,
         max_results: Optional["capo_backup.types.max_results.MaxResults"] = None,
@@ -4666,8 +4666,8 @@ class AsyncBackupClient:
 
     async def iter_list_backup_plan_versions(
         self,
-        backup_plan_id: "capo_backup.types.string.string",
         *,
+        backup_plan_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         next_token: Optional["capo_backup.types.string.string"] = None,
         max_results: Optional["capo_backup.types.max_results.MaxResults"] = None,
@@ -4675,8 +4675,8 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_backup_plan_versions(
-                backup_plan_id=backup_plan_id,
                 config_overrides=config_overrides,
+                backup_plan_id=backup_plan_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4690,8 +4690,8 @@ class AsyncBackupClient:
 
     async def list_backup_selections(
         self,
-        backup_plan_id: "capo_backup.types.string.string",
         *,
+        backup_plan_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         next_token: Optional["capo_backup.types.string.string"] = None,
         max_results: Optional["capo_backup.types.max_results.MaxResults"] = None,
@@ -4747,8 +4747,8 @@ class AsyncBackupClient:
 
     async def iter_list_backup_selections(
         self,
-        backup_plan_id: "capo_backup.types.string.string",
         *,
+        backup_plan_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         next_token: Optional["capo_backup.types.string.string"] = None,
         max_results: Optional["capo_backup.types.max_results.MaxResults"] = None,
@@ -4756,8 +4756,8 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_backup_selections(
-                backup_plan_id=backup_plan_id,
                 config_overrides=config_overrides,
+                backup_plan_id=backup_plan_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5447,8 +5447,8 @@ class AsyncBackupClient:
 
     async def list_protected_resources_by_backup_vault(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_vault_account_id: Optional[
             "capo_backup.types.account_id.AccountId"
@@ -5509,8 +5509,8 @@ class AsyncBackupClient:
 
     async def iter_list_protected_resources_by_backup_vault(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_vault_account_id: Optional[
             "capo_backup.types.account_id.AccountId"
@@ -5521,8 +5521,8 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_protected_resources_by_backup_vault(
-                backup_vault_name=backup_vault_name,
                 config_overrides=config_overrides,
+                backup_vault_name=backup_vault_name,
                 backup_vault_account_id=backup_vault_account_id,
                 next_token=_token,
                 max_results=max_results,
@@ -5537,8 +5537,8 @@ class AsyncBackupClient:
 
     async def list_recovery_points_by_backup_vault(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_vault_account_id: Optional[
             "capo_backup.types.account_id.AccountId"
@@ -5626,8 +5626,8 @@ class AsyncBackupClient:
 
     async def iter_list_recovery_points_by_backup_vault(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         backup_vault_account_id: Optional[
             "capo_backup.types.account_id.AccountId"
@@ -5646,8 +5646,8 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_recovery_points_by_backup_vault(
-                backup_vault_name=backup_vault_name,
                 config_overrides=config_overrides,
+                backup_vault_name=backup_vault_name,
                 backup_vault_account_id=backup_vault_account_id,
                 next_token=_token,
                 max_results=max_results,
@@ -5668,8 +5668,8 @@ class AsyncBackupClient:
 
     async def list_recovery_points_by_legal_hold(
         self,
-        legal_hold_id: "capo_backup.types.string.string",
         *,
+        legal_hold_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         next_token: Optional["capo_backup.types.string.string"] = None,
         max_results: Optional["capo_backup.types.max_results.MaxResults"] = None,
@@ -5724,8 +5724,8 @@ class AsyncBackupClient:
 
     async def iter_list_recovery_points_by_legal_hold(
         self,
-        legal_hold_id: "capo_backup.types.string.string",
         *,
+        legal_hold_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         next_token: Optional["capo_backup.types.string.string"] = None,
         max_results: Optional["capo_backup.types.max_results.MaxResults"] = None,
@@ -5733,8 +5733,8 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_recovery_points_by_legal_hold(
-                legal_hold_id=legal_hold_id,
                 config_overrides=config_overrides,
+                legal_hold_id=legal_hold_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5748,8 +5748,8 @@ class AsyncBackupClient:
 
     async def list_recovery_points_by_resource(
         self,
-        resource_arn: "capo_backup.types.arn.ARN",
         *,
+        resource_arn: "capo_backup.types.arn.ARN",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         next_token: Optional["capo_backup.types.string.string"] = None,
         max_results: Optional["capo_backup.types.max_results.MaxResults"] = None,
@@ -5811,8 +5811,8 @@ class AsyncBackupClient:
 
     async def iter_list_recovery_points_by_resource(
         self,
-        resource_arn: "capo_backup.types.arn.ARN",
         *,
+        resource_arn: "capo_backup.types.arn.ARN",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         next_token: Optional["capo_backup.types.string.string"] = None,
         max_results: Optional["capo_backup.types.max_results.MaxResults"] = None,
@@ -5823,8 +5823,8 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_recovery_points_by_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
                 max_results=max_results,
                 managed_by_aws_backup_only=managed_by_aws_backup_only,
@@ -6012,8 +6012,8 @@ class AsyncBackupClient:
 
     async def list_restore_access_backup_vaults(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         next_token: Optional["capo_backup.types.string.string"] = None,
         max_results: Optional["capo_backup.types.max_results.MaxResults"] = None,
@@ -6069,8 +6069,8 @@ class AsyncBackupClient:
 
     async def iter_list_restore_access_backup_vaults(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         next_token: Optional["capo_backup.types.string.string"] = None,
         max_results: Optional["capo_backup.types.max_results.MaxResults"] = None,
@@ -6078,8 +6078,8 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_restore_access_backup_vaults(
-                backup_vault_name=backup_vault_name,
                 config_overrides=config_overrides,
+                backup_vault_name=backup_vault_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -6230,8 +6230,8 @@ class AsyncBackupClient:
 
     async def list_restore_jobs_by_protected_resource(
         self,
-        resource_arn: "capo_backup.types.arn.ARN",
         *,
+        resource_arn: "capo_backup.types.arn.ARN",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         by_status: Optional[
             "capo_backup.types.restore_job_status.RestoreJobStatus"
@@ -6309,8 +6309,8 @@ class AsyncBackupClient:
 
     async def iter_list_restore_jobs_by_protected_resource(
         self,
-        resource_arn: "capo_backup.types.arn.ARN",
         *,
+        resource_arn: "capo_backup.types.arn.ARN",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         by_status: Optional[
             "capo_backup.types.restore_job_status.RestoreJobStatus"
@@ -6327,8 +6327,8 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_restore_jobs_by_protected_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 by_status=by_status,
                 by_recovery_point_creation_date_after=by_recovery_point_creation_date_after,
                 by_recovery_point_creation_date_before=by_recovery_point_creation_date_before,
@@ -6521,8 +6521,8 @@ class AsyncBackupClient:
 
     async def list_restore_testing_selections(
         self,
-        restore_testing_plan_name: str,
         *,
+        restore_testing_plan_name: str,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         max_results: Optional[
             "capo_backup.types.list_restore_testing_selections_input_max_results_integer.ListRestoreTestingSelectionsInputMaxResultsInteger"
@@ -6579,8 +6579,8 @@ class AsyncBackupClient:
 
     async def iter_list_restore_testing_selections(
         self,
-        restore_testing_plan_name: str,
         *,
+        restore_testing_plan_name: str,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         max_results: Optional[
             "capo_backup.types.list_restore_testing_selections_input_max_results_integer.ListRestoreTestingSelectionsInputMaxResultsInteger"
@@ -6590,10 +6590,10 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_restore_testing_selections(
-                restore_testing_plan_name=restore_testing_plan_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                restore_testing_plan_name=restore_testing_plan_name,
             )
             _page = _resolve_path(_response, ("restore_testing_selections",))
             for _item in _page or []:
@@ -6875,8 +6875,8 @@ class AsyncBackupClient:
 
     async def list_tags(
         self,
-        resource_arn: "capo_backup.types.arn.ARN",
         *,
+        resource_arn: "capo_backup.types.arn.ARN",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         next_token: Optional["capo_backup.types.string.string"] = None,
         max_results: Optional["capo_backup.types.max_results.MaxResults"] = None,
@@ -6939,8 +6939,8 @@ class AsyncBackupClient:
 
     async def iter_list_tags(
         self,
-        resource_arn: "capo_backup.types.arn.ARN",
         *,
+        resource_arn: "capo_backup.types.arn.ARN",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         next_token: Optional["capo_backup.types.string.string"] = None,
         max_results: Optional["capo_backup.types.max_results.MaxResults"] = None,
@@ -6948,8 +6948,8 @@ class AsyncBackupClient:
         _token = next_token
         while True:
             _response = await self.list_tags(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -7034,8 +7034,8 @@ class AsyncBackupClient:
 
     async def put_backup_vault_access_policy(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         policy: Optional["capo_backup.types.iam_policy.IAMPolicy"] = None,
     ) -> None:
@@ -7085,8 +7085,8 @@ class AsyncBackupClient:
 
     async def put_backup_vault_lock_configuration(
         self,
-        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         *,
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         min_retention_days: Optional["capo_backup.types.long.Long"] = None,
         max_retention_days: Optional["capo_backup.types.long.Long"] = None,
@@ -7145,10 +7145,10 @@ class AsyncBackupClient:
 
     async def put_backup_vault_notifications(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         sns_topic_arn: "capo_backup.types.arn.ARN",
         backup_vault_events: "capo_backup.types.backup_vault_events.BackupVaultEvents",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         reports_in_s3: Optional[
             "capo_backup.types.reports_in_s3_configuration.ReportsInS3Configuration"
@@ -7204,9 +7204,9 @@ class AsyncBackupClient:
 
     async def put_restore_validation_result(
         self,
+        *,
         restore_job_id: "capo_backup.types.restore_job_id.RestoreJobId",
         validation_status: "capo_backup.types.restore_validation_status.RestoreValidationStatus",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         validation_status_message: Optional["capo_backup.types.string.string"] = None,
     ) -> None:
@@ -7259,9 +7259,9 @@ class AsyncBackupClient:
 
     async def revoke_restore_access_backup_vault(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         restore_access_backup_vault_arn: "capo_backup.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         requester_comment: Optional[
             "capo_backup.types.requester_comment.RequesterComment"
@@ -7328,10 +7328,10 @@ class AsyncBackupClient:
 
     async def start_backup_job(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         resource_arn: "capo_backup.types.arn.ARN",
         iam_role_arn: "capo_backup.types.iam_role_arn.IAMRoleArn",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         logically_air_gapped_backup_vault_arn: Optional[
             "capo_backup.types.arn.ARN"
@@ -7436,11 +7436,11 @@ class AsyncBackupClient:
 
     async def start_copy_job(
         self,
+        *,
         recovery_point_arn: "capo_backup.types.arn.ARN",
         source_backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         destination_backup_vault_arn: "capo_backup.types.arn.ARN",
         iam_role_arn: "capo_backup.types.iam_role_arn.IAMRoleArn",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         idempotency_token: Optional["capo_backup.types.string.string"] = None,
         lifecycle: Optional["capo_backup.types.lifecycle.Lifecycle"] = None,
@@ -7504,8 +7504,8 @@ class AsyncBackupClient:
 
     async def start_report_job(
         self,
-        report_plan_name: "capo_backup.types.report_plan_name.ReportPlanName",
         *,
+        report_plan_name: "capo_backup.types.report_plan_name.ReportPlanName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         idempotency_token: Optional["capo_backup.types.string.string"] = None,
     ) -> "capo_backup.types.start_report_job_output.StartReportJobOutput":
@@ -7558,9 +7558,9 @@ class AsyncBackupClient:
 
     async def start_restore_job(
         self,
+        *,
         recovery_point_arn: "capo_backup.types.arn.ARN",
         metadata: "capo_backup.types.metadata.Metadata",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         iam_role_arn: Optional["capo_backup.types.iam_role_arn.IAMRoleArn"] = None,
         idempotency_token: Optional["capo_backup.types.string.string"] = None,
@@ -7640,13 +7640,13 @@ class AsyncBackupClient:
 
     async def start_scan_job(
         self,
+        *,
         backup_vault_name: str,
         iam_role_arn: str,
         malware_scanner: "capo_backup.types.malware_scanner.MalwareScanner",
         recovery_point_arn: str,
         scan_mode: "capo_backup.types.scan_mode.ScanMode",
         scanner_role_arn: str,
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         continuous_scan_end_time: Optional[datetime.datetime] = None,
         idempotency_token: Optional[str] = None,
@@ -7718,8 +7718,8 @@ class AsyncBackupClient:
 
     async def stop_backup_job(
         self,
-        backup_job_id: "capo_backup.types.string.string",
         *,
+        backup_job_id: "capo_backup.types.string.string",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Attempts to cancel a job to create a one-time backup of a resource.</p> <p>This action is not supported for the following services:</p> <ul> <li> <p>Amazon Aurora</p> </li> <li> <p>Amazon DocumentDB (with MongoDB compatibility)</p> </li> <li> <p>Amazon FSx for Lustre</p> </li> <li> <p>Amazon FSx for NetApp ONTAP</p> </li> <li> <p>Amazon FSx for OpenZFS</p> </li> <li> <p>Amazon FSx for Windows File Server</p> </li> <li> <p>Amazon Neptune</p> </li> <li> <p>SAP HANA databases on Amazon EC2 instances</p> </li> <li> <p>Amazon RDS</p> </li> </ul>
@@ -7766,9 +7766,9 @@ class AsyncBackupClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_backup.types.arn.ARN",
         tags: "capo_backup.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Assigns a set of key-value pairs to a resource.</p>
@@ -7825,9 +7825,9 @@ class AsyncBackupClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_backup.types.arn.ARN",
         tag_key_list: "capo_backup.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> None:
         """<p>Removes a set of key-value pairs from a recovery point, backup plan, or backup vault identified by an Amazon Resource Name (ARN)</p> <p>This API is not supported for recovery points for resource types including Aurora, Amazon DocumentDB. Amazon EBS, Amazon FSx, Neptune, and Amazon RDS.</p>
@@ -7883,9 +7883,9 @@ class AsyncBackupClient:
 
     async def update_backup_plan(
         self,
+        *,
         backup_plan_id: "capo_backup.types.string.string",
         backup_plan: "capo_backup.types.backup_plan_input.BackupPlanInput",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.update_backup_plan_output.UpdateBackupPlanOutput":
         """<p>Updates the specified backup plan. The new version is uniquely identified by its ID.</p>
@@ -7943,8 +7943,8 @@ class AsyncBackupClient:
 
     async def update_framework(
         self,
-        framework_name: "capo_backup.types.framework_name.FrameworkName",
         *,
+        framework_name: "capo_backup.types.framework_name.FrameworkName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         framework_description: Optional[
             "capo_backup.types.framework_description.FrameworkDescription"
@@ -8061,10 +8061,10 @@ class AsyncBackupClient:
 
     async def update_recovery_point_index_settings(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         recovery_point_arn: "capo_backup.types.arn.ARN",
         index: "capo_backup.types.index.Index",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         iam_role_arn: Optional["capo_backup.types.iam_role_arn.IAMRoleArn"] = None,
     ) -> "capo_backup.types.update_recovery_point_index_settings_output.UpdateRecoveryPointIndexSettingsOutput":
@@ -8121,9 +8121,9 @@ class AsyncBackupClient:
 
     async def update_recovery_point_lifecycle(
         self,
+        *,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
         recovery_point_arn: "capo_backup.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         lifecycle: Optional["capo_backup.types.lifecycle.Lifecycle"] = None,
     ) -> "capo_backup.types.update_recovery_point_lifecycle_output.UpdateRecoveryPointLifecycleOutput":
@@ -8242,8 +8242,8 @@ class AsyncBackupClient:
 
     async def update_report_plan(
         self,
-        report_plan_name: "capo_backup.types.report_plan_name.ReportPlanName",
         *,
+        report_plan_name: "capo_backup.types.report_plan_name.ReportPlanName",
         config_overrides: Optional[AsyncBackupClientConfig] = None,
         report_plan_description: Optional[
             "capo_backup.types.report_plan_description.ReportPlanDescription"
@@ -8315,9 +8315,9 @@ class AsyncBackupClient:
 
     async def update_restore_testing_plan(
         self,
+        *,
         restore_testing_plan: "capo_backup.types.restore_testing_plan_for_update.RestoreTestingPlanForUpdate",
         restore_testing_plan_name: str,
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.update_restore_testing_plan_output.UpdateRestoreTestingPlanOutput":
         """<p>This request will send changes to your specified restore testing plan. <code>RestoreTestingPlanName</code> cannot be updated after it is created.</p> <p> <code>RecoveryPointSelection</code> can contain:</p> <ul> <li> <p> <code>Algorithm</code> </p> </li> <li> <p> <code>ExcludeVaults</code> </p> </li> <li> <p> <code>IncludeVaults</code> </p> </li> <li> <p> <code>RecoveryPointTypes</code> </p> </li> <li> <p> <code>SelectionWindowDays</code> </p> </li> </ul>
@@ -8368,10 +8368,10 @@ class AsyncBackupClient:
 
     async def update_restore_testing_selection(
         self,
+        *,
         restore_testing_plan_name: str,
         restore_testing_selection: "capo_backup.types.restore_testing_selection_for_update.RestoreTestingSelectionForUpdate",
         restore_testing_selection_name: str,
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.update_restore_testing_selection_output.UpdateRestoreTestingSelectionOutput":
         """<p>Updates the specified restore testing selection.</p> <p>Most elements except the <code>RestoreTestingSelectionName</code> can be updated with this request.</p> <p>You can use either protected resource ARNs or conditions, but not both.</p>
@@ -8436,9 +8436,9 @@ class AsyncBackupClient:
 
     async def update_tiering_configuration(
         self,
+        *,
         tiering_configuration_name: "capo_backup.types.tiering_configuration_name.TieringConfigurationName",
         tiering_configuration: "capo_backup.types.tiering_configuration_input_for_update.TieringConfigurationInputForUpdate",
-        *,
         config_overrides: Optional[AsyncBackupClientConfig] = None,
     ) -> "capo_backup.types.update_tiering_configuration_output.UpdateTieringConfigurationOutput":
         """<p>This request will send changes to your specified tiering configuration. <code>TieringConfigurationName</code> cannot be updated after it is created.</p> <p> <code>ResourceSelection</code> can contain:</p> <ul> <li> <p> <code>Resources</code> </p> </li> <li> <p> <code>TieringDownSettingsInDays</code> </p> </li> <li> <p> <code>ResourceType</code> </p> </li> </ul>

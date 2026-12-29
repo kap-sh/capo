@@ -340,9 +340,9 @@ class TaskResource:
 
     def start_task(
         self,
-        container_instances: "capo_ecs.types.string_list.StringList",
         task_definition: "capo_ecs.types.string.String",
         *,
+        container_instances: "capo_ecs.types.string_list.StringList",
         config_overrides: Optional[ECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
         enable_ecs_managed_tags: Optional["capo_ecs.types.boolean.Boolean"] = None,
@@ -530,9 +530,9 @@ class TaskResource:
     def update_task_protection(
         self,
         cluster: "capo_ecs.types.string.String",
+        *,
         tasks: "capo_ecs.types.string_list.StringList",
         protection_enabled: "capo_ecs.types.boolean.Boolean",
-        *,
         config_overrides: Optional[ECSClientConfig] = None,
         expires_in_minutes: Optional[
             "capo_ecs.types.boxed_integer.BoxedInteger"
@@ -904,9 +904,9 @@ class AsyncTaskResource:
 
     async def start_task(
         self,
-        container_instances: "capo_ecs.types.string_list.StringList",
         task_definition: "capo_ecs.types.string.String",
         *,
+        container_instances: "capo_ecs.types.string_list.StringList",
         config_overrides: Optional[AsyncECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
         enable_ecs_managed_tags: Optional["capo_ecs.types.boolean.Boolean"] = None,
@@ -1100,9 +1100,9 @@ class AsyncTaskResource:
     async def update_task_protection(
         self,
         cluster: "capo_ecs.types.string.String",
+        *,
         tasks: "capo_ecs.types.string_list.StringList",
         protection_enabled: "capo_ecs.types.boolean.Boolean",
-        *,
         config_overrides: Optional[AsyncECSClientConfig] = None,
         expires_in_minutes: Optional[
             "capo_ecs.types.boxed_integer.BoxedInteger"

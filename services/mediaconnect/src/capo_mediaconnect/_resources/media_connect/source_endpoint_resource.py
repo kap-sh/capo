@@ -51,8 +51,8 @@ class SourceEndpointResource:
 
     def create(
         self,
-        configuration: "capo_mediaconnect.types.source_endpoint_configuration.SourceEndpointConfiguration",
         *,
+        configuration: "capo_mediaconnect.types.source_endpoint_configuration.SourceEndpointConfiguration",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         region_name: Optional[str] = None,
         description: Optional[str] = None,
@@ -121,8 +121,8 @@ class SourceEndpointResource:
 
     def read(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> (
         "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse"
@@ -173,8 +173,8 @@ class SourceEndpointResource:
 
     def update(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         description: Optional[str] = None,
         configuration: Optional[
@@ -234,8 +234,8 @@ class SourceEndpointResource:
 
     def delete(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.deregister_source_endpoint_response.DeregisterSourceEndpointResponse":
         """<p>Deregisters a source endpoint from MediaConnect.</p>
@@ -344,8 +344,8 @@ class SourceEndpointResource:
 
     def batch_get_source_endpoint(
         self,
-        arns: "capo_mediaconnect.types.source_endpoint_arn_list.SourceEndpointArnList",
         *,
+        arns: "capo_mediaconnect.types.source_endpoint_arn_list.SourceEndpointArnList",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_source_endpoint_response.BatchGetSourceEndpointResponse":
         """<p>Retrieves information about multiple source endpoints in a single request.</p>
@@ -398,8 +398,8 @@ class AsyncSourceEndpointResource:
 
     async def create(
         self,
-        configuration: "capo_mediaconnect.types.source_endpoint_configuration.SourceEndpointConfiguration",
         *,
+        configuration: "capo_mediaconnect.types.source_endpoint_configuration.SourceEndpointConfiguration",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         region_name: Optional[str] = None,
         description: Optional[str] = None,
@@ -469,8 +469,8 @@ class AsyncSourceEndpointResource:
 
     async def read(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> (
         "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse"
@@ -522,8 +522,8 @@ class AsyncSourceEndpointResource:
 
     async def update(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         description: Optional[str] = None,
         configuration: Optional[
@@ -584,8 +584,8 @@ class AsyncSourceEndpointResource:
 
     async def delete(
         self,
-        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.deregister_source_endpoint_response.DeregisterSourceEndpointResponse":
         """<p>Deregisters a source endpoint from MediaConnect.</p>
@@ -696,8 +696,8 @@ class AsyncSourceEndpointResource:
 
     async def batch_get_source_endpoint(
         self,
-        arns: "capo_mediaconnect.types.source_endpoint_arn_list.SourceEndpointArnList",
         *,
+        arns: "capo_mediaconnect.types.source_endpoint_arn_list.SourceEndpointArnList",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_source_endpoint_response.BatchGetSourceEndpointResponse":
         """<p>Retrieves information about multiple source endpoints in a single request.</p>

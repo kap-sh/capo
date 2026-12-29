@@ -55,10 +55,10 @@ class NotebookRun:
 
     def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
         notebook_identifier: "capo_datazone.types.notebook_id.NotebookId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         schedule_identifier: Optional[
             "capo_datazone.types.schedule_id.ScheduleId"
@@ -183,9 +183,9 @@ class NotebookRun:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_run_id.NotebookRunId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_notebook_run_output.GetNotebookRunOutput":
         """<p>Gets the details of a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook run</a> in Amazon SageMaker Unified Studio.</p>
@@ -244,9 +244,9 @@ class NotebookRun:
 
     def list(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         notebook_identifier: Optional[
             "capo_datazone.types.notebook_id.NotebookId"
@@ -328,9 +328,9 @@ class NotebookRun:
 
     def stop_notebook_run(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_run_id.NotebookRunId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.stop_notebook_run_output.StopNotebookRunOutput":
@@ -392,10 +392,10 @@ class AsyncNotebookRun:
 
     async def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
         notebook_identifier: "capo_datazone.types.notebook_id.NotebookId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         schedule_identifier: Optional[
             "capo_datazone.types.schedule_id.ScheduleId"
@@ -521,9 +521,9 @@ class AsyncNotebookRun:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_run_id.NotebookRunId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_notebook_run_output.GetNotebookRunOutput":
         """<p>Gets the details of a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook run</a> in Amazon SageMaker Unified Studio.</p>
@@ -583,9 +583,9 @@ class AsyncNotebookRun:
 
     async def list(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         notebook_identifier: Optional[
             "capo_datazone.types.notebook_id.NotebookId"
@@ -668,9 +668,9 @@ class AsyncNotebookRun:
 
     async def stop_notebook_run(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_run_id.NotebookRunId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.stop_notebook_run_output.StopNotebookRunOutput":

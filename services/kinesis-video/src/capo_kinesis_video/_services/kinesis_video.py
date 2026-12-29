@@ -253,8 +253,8 @@ class KinesisVideoClient:
 
     def create_signaling_channel(
         self,
-        channel_name: "capo_kinesis_video.types.channel_name.ChannelName",
         *,
+        channel_name: "capo_kinesis_video.types.channel_name.ChannelName",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         channel_type: Optional[
             "capo_kinesis_video.types.channel_type.ChannelType"
@@ -321,8 +321,8 @@ class KinesisVideoClient:
 
     def create_stream(
         self,
-        stream_name: "capo_kinesis_video.types.stream_name.StreamName",
         *,
+        stream_name: "capo_kinesis_video.types.stream_name.StreamName",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         device_name: Optional["capo_kinesis_video.types.device_name.DeviceName"] = None,
         media_type: Optional["capo_kinesis_video.types.media_type.MediaType"] = None,
@@ -455,8 +455,8 @@ class KinesisVideoClient:
 
     def delete_signaling_channel(
         self,
-        channel_arn: "capo_kinesis_video.types.resource_arn.ResourceARN",
         *,
+        channel_arn: "capo_kinesis_video.types.resource_arn.ResourceARN",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         current_version: Optional["capo_kinesis_video.types.version.Version"] = None,
     ) -> "capo_kinesis_video.types.delete_signaling_channel_output.DeleteSignalingChannelOutput":
@@ -509,8 +509,8 @@ class KinesisVideoClient:
 
     def delete_stream(
         self,
-        stream_arn: "capo_kinesis_video.types.resource_arn.ResourceARN",
         *,
+        stream_arn: "capo_kinesis_video.types.resource_arn.ResourceARN",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         current_version: Optional["capo_kinesis_video.types.version.Version"] = None,
     ) -> "capo_kinesis_video.types.delete_stream_output.DeleteStreamOutput":
@@ -1050,8 +1050,8 @@ class KinesisVideoClient:
 
     def get_data_endpoint(
         self,
-        api_name: "capo_kinesis_video.types.api_name.APIName",
         *,
+        api_name: "capo_kinesis_video.types.api_name.APIName",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         stream_name: Optional["capo_kinesis_video.types.stream_name.StreamName"] = None,
         stream_arn: Optional[
@@ -1108,8 +1108,8 @@ class KinesisVideoClient:
 
     def get_signaling_channel_endpoint(
         self,
-        channel_arn: "capo_kinesis_video.types.resource_arn.ResourceARN",
         *,
+        channel_arn: "capo_kinesis_video.types.resource_arn.ResourceARN",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         single_master_channel_endpoint_configuration: Optional[
             "capo_kinesis_video.types.single_master_channel_endpoint_configuration.SingleMasterChannelEndpointConfiguration"
@@ -1165,8 +1165,8 @@ class KinesisVideoClient:
 
     def list_edge_agent_configurations(
         self,
-        hub_device_arn: "capo_kinesis_video.types.hub_device_arn.HubDeviceArn",
         *,
+        hub_device_arn: "capo_kinesis_video.types.hub_device_arn.HubDeviceArn",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         max_results: Optional[
             "capo_kinesis_video.types.list_edge_agent_configurations_input_limit.ListEdgeAgentConfigurationsInputLimit"
@@ -1234,8 +1234,8 @@ class KinesisVideoClient:
 
     def iter_list_edge_agent_configurations(
         self,
-        hub_device_arn: "capo_kinesis_video.types.hub_device_arn.HubDeviceArn",
         *,
+        hub_device_arn: "capo_kinesis_video.types.hub_device_arn.HubDeviceArn",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         max_results: Optional[
             "capo_kinesis_video.types.list_edge_agent_configurations_input_limit.ListEdgeAgentConfigurationsInputLimit"
@@ -1245,8 +1245,8 @@ class KinesisVideoClient:
         _token = next_token
         while True:
             _response = self.list_edge_agent_configurations(
-                hub_device_arn=hub_device_arn,
                 config_overrides=config_overrides,
+                hub_device_arn=hub_device_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1433,8 +1433,8 @@ class KinesisVideoClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_kinesis_video.types.resource_arn.ResourceARN",
         *,
+        resource_arn: "capo_kinesis_video.types.resource_arn.ResourceARN",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         next_token: Optional["capo_kinesis_video.types.next_token.NextToken"] = None,
     ) -> "capo_kinesis_video.types.list_tags_for_resource_output.ListTagsForResourceOutput":
@@ -1544,8 +1544,8 @@ class KinesisVideoClient:
 
     def start_edge_configuration_update(
         self,
-        edge_config: "capo_kinesis_video.types.edge_config.EdgeConfig",
         *,
+        edge_config: "capo_kinesis_video.types.edge_config.EdgeConfig",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         stream_name: Optional["capo_kinesis_video.types.stream_name.StreamName"] = None,
         stream_arn: Optional[
@@ -1627,9 +1627,9 @@ class KinesisVideoClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_kinesis_video.types.resource_arn.ResourceARN",
         tags: "capo_kinesis_video.types.tag_list.TagList",
-        *,
         config_overrides: Optional[KinesisVideoClientConfig] = None,
     ) -> "capo_kinesis_video.types.tag_resource_output.TagResourceOutput":
         """<p>Adds one or more tags to a signaling channel. A <i>tag</i> is a key-value pair (the value is optional) that you can define and assign to Amazon Web Services resources. If you specify a tag that already exists, the tag value is replaced with the value that you specify in the request. For more information, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Using Cost Allocation Tags</a> in the <i>Billing and Cost Management and Cost Management User Guide</i>.</p>
@@ -1679,8 +1679,8 @@ class KinesisVideoClient:
 
     def tag_stream(
         self,
-        tags: "capo_kinesis_video.types.resource_tags.ResourceTags",
         *,
+        tags: "capo_kinesis_video.types.resource_tags.ResourceTags",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         stream_arn: Optional[
             "capo_kinesis_video.types.resource_arn.ResourceARN"
@@ -1739,9 +1739,9 @@ class KinesisVideoClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_kinesis_video.types.resource_arn.ResourceARN",
         tag_key_list: "capo_kinesis_video.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[KinesisVideoClientConfig] = None,
     ) -> "capo_kinesis_video.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes one or more tags from a signaling channel. In the request, specify only a tag key or keys; don't specify the value. If you specify a tag key that does not exist, it's ignored.</p>
@@ -1790,8 +1790,8 @@ class KinesisVideoClient:
 
     def untag_stream(
         self,
-        tag_key_list: "capo_kinesis_video.types.tag_key_list.TagKeyList",
         *,
+        tag_key_list: "capo_kinesis_video.types.tag_key_list.TagKeyList",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         stream_arn: Optional[
             "capo_kinesis_video.types.resource_arn.ResourceARN"
@@ -1849,10 +1849,10 @@ class KinesisVideoClient:
 
     def update_data_retention(
         self,
+        *,
         current_version: "capo_kinesis_video.types.version.Version",
         operation: "capo_kinesis_video.types.update_data_retention_operation.UpdateDataRetentionOperation",
         data_retention_change_in_hours: "capo_kinesis_video.types.data_retention_change_in_hours.DataRetentionChangeInHours",
-        *,
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         stream_name: Optional["capo_kinesis_video.types.stream_name.StreamName"] = None,
         stream_arn: Optional[
@@ -1977,9 +1977,9 @@ class KinesisVideoClient:
 
     def update_media_storage_configuration(
         self,
+        *,
         channel_arn: "capo_kinesis_video.types.resource_arn.ResourceARN",
         media_storage_configuration: "capo_kinesis_video.types.media_storage_configuration.MediaStorageConfiguration",
-        *,
         config_overrides: Optional[KinesisVideoClientConfig] = None,
     ) -> "capo_kinesis_video.types.update_media_storage_configuration_output.UpdateMediaStorageConfigurationOutput":
         """<p>Associates a <code>SignalingChannel</code> to a stream to store the media. There are two signaling modes that you can specify :</p> <ul> <li> <p>If <code>StorageStatus</code> is enabled, the data will be stored in the <code>StreamARN</code> provided. In order for WebRTC Ingestion to work, the stream must have data retention enabled.</p> </li> <li> <p>If <code>StorageStatus</code> is disabled, no data will be stored, and the <code>StreamARN</code> parameter will not be needed. </p> </li> </ul> <important> <p>If <code>StorageStatus</code> is enabled, direct peer-to-peer (master-viewer) connections no longer occur. Peers connect directly to the storage session. You must call the <code>JoinStorageSession</code> API to trigger an SDP offer send and establish a connection between a peer and the storage session. </p> </important>
@@ -2092,9 +2092,9 @@ class KinesisVideoClient:
 
     def update_signaling_channel(
         self,
+        *,
         channel_arn: "capo_kinesis_video.types.resource_arn.ResourceARN",
         current_version: "capo_kinesis_video.types.version.Version",
-        *,
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         single_master_configuration: Optional[
             "capo_kinesis_video.types.single_master_configuration.SingleMasterConfiguration"
@@ -2151,8 +2151,8 @@ class KinesisVideoClient:
 
     def update_stream(
         self,
-        current_version: "capo_kinesis_video.types.version.Version",
         *,
+        current_version: "capo_kinesis_video.types.version.Version",
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         stream_name: Optional["capo_kinesis_video.types.stream_name.StreamName"] = None,
         stream_arn: Optional[
@@ -2219,9 +2219,9 @@ class KinesisVideoClient:
 
     def update_stream_storage_configuration(
         self,
+        *,
         current_version: "capo_kinesis_video.types.version.Version",
         stream_storage_configuration: "capo_kinesis_video.types.stream_storage_configuration.StreamStorageConfiguration",
-        *,
         config_overrides: Optional[KinesisVideoClientConfig] = None,
         stream_name: Optional["capo_kinesis_video.types.stream_name.StreamName"] = None,
         stream_arn: Optional[

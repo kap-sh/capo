@@ -456,9 +456,9 @@ class AsyncCloudWatchOmniClient:
 
     async def batch_get_omni_slo_report(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         slo_ids: "capo_cloudwatchomni.types.slo_report_id_list.SloReportIdList",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         burn_rate: Optional[
             "capo_cloudwatchomni.types.slo_report_burn_rate_input.SloReportBurnRateInput"
@@ -521,12 +521,12 @@ class AsyncCloudWatchOmniClient:
 
     async def create_access_grant(
         self,
+        *,
         domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         name: str,
         principal: "capo_cloudwatchomni.types.access_grant_principal.AccessGrantPrincipal",
         permission: "capo_cloudwatchomni.types.access_grant_permission.AccessGrantPermission",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         scoped_actions: Optional[
             "capo_cloudwatchomni.types.scoped_actions_list.ScopedActionsList"
@@ -608,9 +608,9 @@ class AsyncCloudWatchOmniClient:
 
     async def create_access_profile(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         name: "capo_cloudwatchomni.types.access_profile_name.AccessProfileName",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         description: Optional[str] = None,
         tags: Optional["capo_cloudwatchomni.types.tag_map.TagMap"] = None,
@@ -684,11 +684,11 @@ class AsyncCloudWatchOmniClient:
 
     async def create_alert(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         profile_id: "capo_cloudwatchomni.types.profile_id.ProfileId",
         name: str,
         rule: "capo_cloudwatchomni.types.rule.Rule",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         description: Optional[str] = None,
         notifications_enabled: Optional[bool] = None,
@@ -782,9 +782,9 @@ class AsyncCloudWatchOmniClient:
 
     async def create_domain(
         self,
+        *,
         name: str,
         identity_providers: "capo_cloudwatchomni.types.identity_provider_list.IdentityProviderList",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         identity_provider_configuration: Optional[
             "capo_cloudwatchomni.types.identity_provider_configuration.IdentityProviderConfiguration"
@@ -859,11 +859,11 @@ class AsyncCloudWatchOmniClient:
 
     async def create_domain_access_grant_for_organization(
         self,
+        *,
         domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         name: str,
         principal: "capo_cloudwatchomni.types.organization_access_grant_principal.OrganizationAccessGrantPrincipal",
         permission: "capo_cloudwatchomni.types.organization_grant_permission.OrganizationGrantPermission",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         tags: Optional["capo_cloudwatchomni.types.tag_map.TagMap"] = None,
         client_token: Optional[
@@ -937,10 +937,10 @@ class AsyncCloudWatchOmniClient:
 
     async def create_domain_for_organization(
         self,
+        *,
         name: str,
         identity_providers: "capo_cloudwatchomni.types.identity_provider_list.IdentityProviderList",
         domain_access_role_arn: "capo_cloudwatchomni.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         identity_provider_configuration: Optional[
             "capo_cloudwatchomni.types.identity_provider_configuration.IdentityProviderConfiguration"
@@ -1016,9 +1016,9 @@ class AsyncCloudWatchOmniClient:
 
     async def create_integration(
         self,
+        *,
         integration_type: "capo_cloudwatchomni.types.integration_type.IntegrationType",
         name: str,
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         credential: Optional[
             "capo_cloudwatchomni.types.integration_credential.IntegrationCredential"
@@ -1111,8 +1111,8 @@ class AsyncCloudWatchOmniClient:
 
     async def create_lookup(
         self,
-        name: "capo_cloudwatchomni.types.lookup_name.LookupName",
         *,
+        name: "capo_cloudwatchomni.types.lookup_name.LookupName",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         description: Optional[
             "capo_cloudwatchomni.types.lookup_description.LookupDescription"
@@ -1209,10 +1209,10 @@ class AsyncCloudWatchOmniClient:
 
     async def create_omni_dashboard(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         name: str,
         body: str,
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         description: Optional[str] = None,
         tags: Optional["capo_cloudwatchomni.types.tag_map.TagMap"] = None,
@@ -1288,12 +1288,12 @@ class AsyncCloudWatchOmniClient:
 
     async def create_omni_slo(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         name: "capo_cloudwatchomni.types.slo_name.SloName",
         service_attributes: "capo_cloudwatchomni.types.slo_service_attributes.SloServiceAttributes",
         sli: "capo_cloudwatchomni.types.sli.Sli",
         objective: "capo_cloudwatchomni.types.slo_objective.SloObjective",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         description: Optional[
             "capo_cloudwatchomni.types.slo_description.SloDescription"
@@ -1379,8 +1379,8 @@ class AsyncCloudWatchOmniClient:
 
     async def create_one_time_deep_link_code(
         self,
-        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         *,
+        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         ttl_seconds: Optional[int] = None,
         redirect_url: Optional[str] = None,
@@ -1453,9 +1453,9 @@ class AsyncCloudWatchOmniClient:
 
     async def create_provisioning_roles_for_organization(
         self,
+        *,
         domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         target_account_id: "capo_cloudwatchomni.types.account_id.AccountId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         space_data_access_role_configuration: Optional[
             "capo_cloudwatchomni.types.space_data_access_role_configuration.SpaceDataAccessRoleConfiguration"
@@ -1537,10 +1537,10 @@ class AsyncCloudWatchOmniClient:
 
     async def create_space(
         self,
+        *,
         name: str,
         domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         data_access_role_arn: "capo_cloudwatchomni.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         identity_center_configuration: Optional[
             "capo_cloudwatchomni.types.space_identity_center_configuration.SpaceIdentityCenterConfiguration"
@@ -1630,9 +1630,9 @@ class AsyncCloudWatchOmniClient:
 
     async def create_view(
         self,
+        *,
         name: "capo_cloudwatchomni.types.view_name.ViewName",
         definition: "capo_cloudwatchomni.types.view_definition.ViewDefinition",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         description: Optional[
             "capo_cloudwatchomni.types.view_description.ViewDescription"
@@ -1704,8 +1704,8 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_access_grant(
         self,
-        grant_id: "capo_cloudwatchomni.types.grant_id.GrantId",
         *,
+        grant_id: "capo_cloudwatchomni.types.grant_id.GrantId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_access_grant_output.DeleteAccessGrantOutput":
         """Removes an existing AccessGrant, revoking the access it granted. A service-managed grant cannot be deleted.
@@ -1760,9 +1760,9 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_access_profile(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         profile_id: "capo_cloudwatchomni.types.profile_id.ProfileId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_access_profile_output.DeleteAccessProfileOutput":
         """Removes an access profile. An access profile cannot be deleted while access grants reference it.
@@ -1819,9 +1819,9 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_alert(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         alert_id: "capo_cloudwatchomni.types.alert_id.AlertId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_alert_output.DeleteAlertOutput":
         """Deletes an alert by its identifier. Idempotent: deleting an alert that has already been removed succeeds without error.
@@ -1877,8 +1877,8 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_domain(
         self,
-        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         *,
+        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_domain_output.DeleteDomainOutput":
         """Removes a domain and all of its resources. Call this operation in the Region where the domain was created. A domain cannot be deleted while it contains spaces.
@@ -1933,8 +1933,8 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_domain_access_grant_for_organization(
         self,
-        grant_id: "capo_cloudwatchomni.types.grant_id.GrantId",
         *,
+        grant_id: "capo_cloudwatchomni.types.grant_id.GrantId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_domain_access_grant_for_organization_output.DeleteDomainAccessGrantForOrganizationOutput":
         """Removes an existing organization access grant, revoking the access it granted. A service-managed grant cannot be deleted.
@@ -1989,8 +1989,8 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_domain_for_organization(
         self,
-        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         *,
+        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_domain_for_organization_output.DeleteDomainForOrganizationOutput":
         """Removes an organization domain and all of its resources. Call this operation in the Region where the domain was created. A domain cannot be deleted while it contains spaces.
@@ -2045,8 +2045,8 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_integration(
         self,
-        identifier: "capo_cloudwatchomni.types.integration_identifier.IntegrationIdentifier",
         *,
+        identifier: "capo_cloudwatchomni.types.integration_identifier.IntegrationIdentifier",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_integration_output.DeleteIntegrationOutput":
         """Deletes an integration. Returns the resulting status.
@@ -2100,8 +2100,8 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_lookup(
         self,
-        identifier: "capo_cloudwatchomni.types.lookup_identifier.LookupIdentifier",
         *,
+        identifier: "capo_cloudwatchomni.types.lookup_identifier.LookupIdentifier",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_lookup_response.DeleteLookupResponse":
         """Deletes the specified lookup table. Queries that join against the lookup table fail after it is deleted.
@@ -2156,9 +2156,9 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_omni_dashboard(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         dashboard_id: "capo_cloudwatchomni.types.dashboard_id.DashboardId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_omni_dashboard_output.DeleteOmniDashboardOutput":
         """Removes a dashboard from a space.
@@ -2215,9 +2215,9 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_omni_slo(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         slo_id: "capo_cloudwatchomni.types.slo_id.SloId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_cloudwatchomni.types.delete_omni_slo_output.DeleteOmniSloOutput":
@@ -2282,8 +2282,8 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_space(
         self,
-        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         *,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_space_output.DeleteSpaceOutput":
         """Removes a space and all of its resources.
@@ -2338,8 +2338,8 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_view(
         self,
-        name: "capo_cloudwatchomni.types.view_name.ViewName",
         *,
+        name: "capo_cloudwatchomni.types.view_name.ViewName",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_view_response.DeleteViewResponse":
         """Deletes the specified view. Queries that reference the view fail after it is deleted. Managed views cannot be deleted.
@@ -2394,8 +2394,8 @@ class AsyncCloudWatchOmniClient:
 
     async def get_access_grant(
         self,
-        grant_id: "capo_cloudwatchomni.types.grant_id.GrantId",
         *,
+        grant_id: "capo_cloudwatchomni.types.grant_id.GrantId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_access_grant_output.GetAccessGrantOutput":
         """Retrieves the full detail of a single AccessGrant by ID.
@@ -2450,9 +2450,9 @@ class AsyncCloudWatchOmniClient:
 
     async def get_access_profile(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         profile_id: "capo_cloudwatchomni.types.profile_id.ProfileId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_access_profile_output.GetAccessProfileOutput":
         """Retrieves an access profile by ID. The response indicates whether the calling principal is currently allowed to assume the profile.
@@ -2509,9 +2509,9 @@ class AsyncCloudWatchOmniClient:
 
     async def get_alert(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         alert_id: "capo_cloudwatchomni.types.alert_id.AlertId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_alert_output.GetAlertOutput":
         """Retrieves a single alert by its identifier. Use ListAlerts to enumerate alerts in the space.
@@ -2568,9 +2568,9 @@ class AsyncCloudWatchOmniClient:
 
     async def get_context_graph(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         node_filters: Optional[
             "capo_cloudwatchomni.types.node_filters.NodeFilters"
@@ -2664,9 +2664,9 @@ class AsyncCloudWatchOmniClient:
 
     async def iter_get_context_graph(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         node_filters: Optional[
             "capo_cloudwatchomni.types.node_filters.NodeFilters"
@@ -2685,11 +2685,11 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.get_context_graph(
-                start_time=start_time,
-                end_time=end_time,
                 config_overrides=config_overrides,
                 node_filters=node_filters,
                 edge_filters=edge_filters,
+                start_time=start_time,
+                end_time=end_time,
                 depth=depth,
                 max_results=max_results,
                 max_edges_per_node=max_edges_per_node,
@@ -2706,8 +2706,8 @@ class AsyncCloudWatchOmniClient:
 
     async def get_domain(
         self,
-        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         *,
+        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_domain_output.GetDomainOutput":
         """Retrieves the details of a domain by ID.
@@ -2762,8 +2762,8 @@ class AsyncCloudWatchOmniClient:
 
     async def get_domain_access_grant_for_organization(
         self,
-        grant_id: "capo_cloudwatchomni.types.grant_id.GrantId",
         *,
+        grant_id: "capo_cloudwatchomni.types.grant_id.GrantId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_domain_access_grant_for_organization_output.GetDomainAccessGrantForOrganizationOutput":
         """Retrieves the full detail of a single organization access grant by ID.
@@ -2818,8 +2818,8 @@ class AsyncCloudWatchOmniClient:
 
     async def get_domain_for_organization(
         self,
-        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         *,
+        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_domain_for_organization_output.GetDomainForOrganizationOutput":
         """Retrieves the details of an organization domain by ID.
@@ -2874,8 +2874,8 @@ class AsyncCloudWatchOmniClient:
 
     async def get_integration(
         self,
-        identifier: "capo_cloudwatchomni.types.integration_identifier.IntegrationIdentifier",
         *,
+        identifier: "capo_cloudwatchomni.types.integration_identifier.IntegrationIdentifier",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_integration_output.GetIntegrationOutput":
         """Returns the details of a single integration, identified by its identifier, Amazon Resource Name, or name.
@@ -2977,8 +2977,8 @@ class AsyncCloudWatchOmniClient:
 
     async def get_lookup(
         self,
-        identifier: "capo_cloudwatchomni.types.lookup_identifier.LookupIdentifier",
         *,
+        identifier: "capo_cloudwatchomni.types.lookup_identifier.LookupIdentifier",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_lookup_response.GetLookupResponse":
         """Returns the metadata of the specified lookup table.
@@ -3033,8 +3033,8 @@ class AsyncCloudWatchOmniClient:
 
     async def get_lookup_data(
         self,
-        identifier: "capo_cloudwatchomni.types.lookup_identifier.LookupIdentifier",
         *,
+        identifier: "capo_cloudwatchomni.types.lookup_identifier.LookupIdentifier",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_lookup_data_response.GetLookupDataResponse":
         """Returns the content of the specified lookup table as CSV.
@@ -3099,9 +3099,9 @@ class AsyncCloudWatchOmniClient:
 
     async def get_omni_dashboard(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         dashboard_id: "capo_cloudwatchomni.types.dashboard_id.DashboardId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_omni_dashboard_output.GetOmniDashboardOutput":
         """Retrieves a dashboard by ID within a space.
@@ -3158,9 +3158,9 @@ class AsyncCloudWatchOmniClient:
 
     async def get_omni_slo(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         slo_id: "capo_cloudwatchomni.types.slo_id.SloId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_omni_slo_output.GetOmniSloOutput":
         """Retrieves a single service level objective (SLO) by its identifier, including its definition and its current state. The state reports the measurement taken when the state last changed, not a live figure. Use ListOmniSlos to enumerate the SLOs in a space.
@@ -3217,8 +3217,8 @@ class AsyncCloudWatchOmniClient:
 
     async def get_space(
         self,
-        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         *,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_space_output.GetSpaceOutput":
         """Retrieves the details of a space by ID.
@@ -3273,9 +3273,9 @@ class AsyncCloudWatchOmniClient:
 
     async def get_space_credentials_for_organization(
         self,
+        *,
         context: "capo_cloudwatchomni.types.space_credential_request_context.SpaceCredentialRequestContext",
         credential_type: "capo_cloudwatchomni.types.organization_credential_type.OrganizationCredentialType",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_space_credentials_for_organization_output.GetSpaceCredentialsForOrganizationOutput":
         """Returns temporary credentials for a space in an organization member account. The credentials are valid for one hour. The caller must be the organization's management account or a delegated administrator with access to the target space. The target account must be an active member of the same organization as the domain, and the space must already exist.
@@ -3344,9 +3344,9 @@ class AsyncCloudWatchOmniClient:
 
     async def get_space_data_access(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         target_scopes: "capo_cloudwatchomni.types.data_access_target_list.DataAccessTargetList",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         duration_seconds: Optional[int] = None,
         audit_context: Optional[
@@ -3426,8 +3426,8 @@ class AsyncCloudWatchOmniClient:
 
     async def get_telemetry_query_results(
         self,
-        query_id: str,
         *,
+        query_id: str,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -3490,8 +3490,8 @@ class AsyncCloudWatchOmniClient:
 
     async def iter_get_telemetry_query_results(
         self,
-        query_id: str,
         *,
+        query_id: str,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -3499,8 +3499,8 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.get_telemetry_query_results(
-                query_id=query_id,
                 config_overrides=config_overrides,
+                query_id=query_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3514,8 +3514,8 @@ class AsyncCloudWatchOmniClient:
 
     async def get_view(
         self,
-        name: "capo_cloudwatchomni.types.view_name.ViewName",
         *,
+        name: "capo_cloudwatchomni.types.view_name.ViewName",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_view_response.GetViewResponse":
         """Returns the definition and metadata of the specified view.
@@ -3693,8 +3693,8 @@ class AsyncCloudWatchOmniClient:
 
     async def list_access_profiles(
         self,
-        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         *,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -3759,8 +3759,8 @@ class AsyncCloudWatchOmniClient:
 
     async def iter_list_access_profiles(
         self,
-        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         *,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -3768,8 +3768,8 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.list_access_profiles(
-                space_id=space_id,
                 config_overrides=config_overrides,
+                space_id=space_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3783,8 +3783,8 @@ class AsyncCloudWatchOmniClient:
 
     async def list_alerts(
         self,
-        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         *,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         filter_criteria: Optional[
             "capo_cloudwatchomni.types.alert_filter_criteria.AlertFilterCriteria"
@@ -3865,8 +3865,8 @@ class AsyncCloudWatchOmniClient:
 
     async def iter_list_alerts(
         self,
-        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         *,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         filter_criteria: Optional[
             "capo_cloudwatchomni.types.alert_filter_criteria.AlertFilterCriteria"
@@ -3883,8 +3883,8 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.list_alerts(
-                space_id=space_id,
                 config_overrides=config_overrides,
+                space_id=space_id,
                 filter_criteria=filter_criteria,
                 sort_by=sort_by,
                 sort_order=sort_order,
@@ -4565,8 +4565,8 @@ class AsyncCloudWatchOmniClient:
 
     async def list_omni_dashboards(
         self,
-        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         *,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         name_prefix: Optional[str] = None,
         next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
@@ -4635,8 +4635,8 @@ class AsyncCloudWatchOmniClient:
 
     async def iter_list_omni_dashboards(
         self,
-        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         *,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         name_prefix: Optional[str] = None,
         next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
@@ -4645,8 +4645,8 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.list_omni_dashboards(
-                space_id=space_id,
                 config_overrides=config_overrides,
+                space_id=space_id,
                 name_prefix=name_prefix,
                 next_token=_token,
                 max_results=max_results,
@@ -4661,8 +4661,8 @@ class AsyncCloudWatchOmniClient:
 
     async def list_omni_slos(
         self,
-        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         *,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         filter_criteria: Optional[
             "capo_cloudwatchomni.types.slo_filter_criteria.SloFilterCriteria"
@@ -4743,8 +4743,8 @@ class AsyncCloudWatchOmniClient:
 
     async def iter_list_omni_slos(
         self,
-        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         *,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         filter_criteria: Optional[
             "capo_cloudwatchomni.types.slo_filter_criteria.SloFilterCriteria"
@@ -4761,8 +4761,8 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.list_omni_slos(
-                space_id=space_id,
                 config_overrides=config_overrides,
+                space_id=space_id,
                 filter_criteria=filter_criteria,
                 sort_by=sort_by,
                 sort_order=sort_order,
@@ -4949,8 +4949,8 @@ class AsyncCloudWatchOmniClient:
 
     async def list_telemetry_fields(
         self,
-        data_set_name: str,
         *,
+        data_set_name: str,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         telemetry_type: Optional[
             "capo_cloudwatchomni.types.telemetry_type.TelemetryType"
@@ -5022,8 +5022,8 @@ class AsyncCloudWatchOmniClient:
 
     async def iter_list_telemetry_fields(
         self,
-        data_set_name: str,
         *,
+        data_set_name: str,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         telemetry_type: Optional[
             "capo_cloudwatchomni.types.telemetry_type.TelemetryType"
@@ -5035,8 +5035,8 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.list_telemetry_fields(
-                data_set_name=data_set_name,
                 config_overrides=config_overrides,
+                data_set_name=data_set_name,
                 telemetry_type=telemetry_type,
                 start_time=start_time,
                 end_time=end_time,
@@ -5307,9 +5307,9 @@ class AsyncCloudWatchOmniClient:
 
     async def search_principals(
         self,
+        *,
         domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         search_query: str,
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -5376,9 +5376,9 @@ class AsyncCloudWatchOmniClient:
 
     async def iter_search_principals(
         self,
+        *,
         domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         search_query: str,
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -5388,9 +5388,9 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.search_principals(
+                config_overrides=config_overrides,
                 domain_id=domain_id,
                 search_query=search_query,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5404,9 +5404,9 @@ class AsyncCloudWatchOmniClient:
 
     async def start_telemetry_query(
         self,
+        *,
         query_string: str,
         session_id: str,
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.start_telemetry_query_response.StartTelemetryQueryResponse":
         r"""Starts a telemetry query within a session. Submits the provided query string for execution in the specified session. Use GetTelemetryQueryResults to poll for results and check query status.
@@ -5518,8 +5518,8 @@ class AsyncCloudWatchOmniClient:
 
     async def stop_telemetry_query(
         self,
-        query_id: str,
         *,
+        query_id: str,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.stop_telemetry_query_response.StopTelemetryQueryResponse":
         """Stops a running telemetry query.
@@ -5574,8 +5574,8 @@ class AsyncCloudWatchOmniClient:
 
     async def stop_telemetry_query_session(
         self,
-        session_id: str,
         *,
+        session_id: str,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.stop_telemetry_query_session_response.StopTelemetryQuerySessionResponse":
         """Stops a telemetry query session. Terminates the specified session. After a session is stopped it cannot be reused.
@@ -5629,8 +5629,8 @@ class AsyncCloudWatchOmniClient:
 
     async def submit_feedback(
         self,
-        text: "capo_cloudwatchomni.types.feedback_text.FeedbackText",
         *,
+        text: "capo_cloudwatchomni.types.feedback_text.FeedbackText",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.submit_feedback_output.SubmitFeedbackOutput":
         """This operation is in preview release for Amazon CloudWatch Omni and is subject to change. Sends feedback about the CloudWatch Omni observability experience. Describe what was helpful, wrong, or missing in the `text` member. The feedback is recorded against the calling account, which is taken from the caller's identity rather than from the request.
@@ -5694,9 +5694,9 @@ class AsyncCloudWatchOmniClient:
 
     async def update_access_profile(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         profile_id: "capo_cloudwatchomni.types.profile_id.ProfileId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         name: Optional[
             "capo_cloudwatchomni.types.access_profile_name.AccessProfileName"
@@ -5765,9 +5765,9 @@ class AsyncCloudWatchOmniClient:
 
     async def update_alert(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         alert_id: "capo_cloudwatchomni.types.alert_id.AlertId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         profile_id: Optional["capo_cloudwatchomni.types.profile_id.ProfileId"] = None,
         name: Optional[str] = None,
@@ -5851,8 +5851,8 @@ class AsyncCloudWatchOmniClient:
 
     async def update_domain(
         self,
-        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         *,
+        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         name: Optional[str] = None,
         identity_providers: Optional[
@@ -5925,8 +5925,8 @@ class AsyncCloudWatchOmniClient:
 
     async def update_domain_for_organization(
         self,
-        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         *,
+        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         name: Optional[str] = None,
         identity_providers: Optional[
@@ -5998,8 +5998,8 @@ class AsyncCloudWatchOmniClient:
 
     async def update_integration(
         self,
-        identifier: "capo_cloudwatchomni.types.integration_identifier.IntegrationIdentifier",
         *,
+        identifier: "capo_cloudwatchomni.types.integration_identifier.IntegrationIdentifier",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         credential: Optional[
             "capo_cloudwatchomni.types.integration_credential.IntegrationCredential"
@@ -6080,8 +6080,8 @@ class AsyncCloudWatchOmniClient:
 
     async def update_lookup(
         self,
-        identifier: "capo_cloudwatchomni.types.lookup_identifier.LookupIdentifier",
         *,
+        identifier: "capo_cloudwatchomni.types.lookup_identifier.LookupIdentifier",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         description: Optional[
             "capo_cloudwatchomni.types.lookup_description.LookupDescription"
@@ -6167,9 +6167,9 @@ class AsyncCloudWatchOmniClient:
 
     async def update_omni_dashboard(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         dashboard_id: "capo_cloudwatchomni.types.dashboard_id.DashboardId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         body: Optional[str] = None,
         name: Optional[str] = None,
@@ -6240,9 +6240,9 @@ class AsyncCloudWatchOmniClient:
 
     async def update_omni_slo(
         self,
+        *,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         slo_id: "capo_cloudwatchomni.types.slo_id.SloId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         name: Optional["capo_cloudwatchomni.types.slo_name.SloName"] = None,
         description: Optional[
@@ -6330,8 +6330,8 @@ class AsyncCloudWatchOmniClient:
 
     async def update_space(
         self,
-        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         *,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         identity_center_configuration: Optional[
             "capo_cloudwatchomni.types.space_identity_center_configuration.SpaceIdentityCenterConfiguration"
@@ -6410,8 +6410,8 @@ class AsyncCloudWatchOmniClient:
 
     async def update_view(
         self,
-        name: "capo_cloudwatchomni.types.view_name.ViewName",
         *,
+        name: "capo_cloudwatchomni.types.view_name.ViewName",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         definition: Optional[
             "capo_cloudwatchomni.types.view_definition.ViewDefinition"
@@ -6479,10 +6479,10 @@ class AsyncCloudWatchOmniClient:
 
     async def create_experiment(
         self,
+        *,
         target: "capo_cloudwatchomni.types.experiment_target.ExperimentTarget",
         experiment_type: "capo_cloudwatchomni.types.experiment_type.ExperimentType",
         experiment_config: "capo_cloudwatchomni.types.experiment_config.ExperimentConfig",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         client_token: Optional[
             "capo_cloudwatchomni.types.client_token.ClientToken"
@@ -6588,8 +6588,8 @@ class AsyncCloudWatchOmniClient:
 
     async def get_experiment(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_experiment_output.GetExperimentOutput":
         """Retrieves the details of an experiment by ID. The response includes the experiment's target, type, configuration, run count, latest run, and baseline run. To read the experiment's tags, call ListTagsForResource with its ARN. Use ListExperiments to enumerate experiments.
@@ -6654,8 +6654,8 @@ class AsyncCloudWatchOmniClient:
 
     async def update_experiment(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         name: Optional[
             "capo_cloudwatchomni.types.experiment_name.ExperimentName"
@@ -6758,8 +6758,8 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_experiment(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_experiment_output.DeleteExperimentOutput":
         """Deletes an experiment and its runs. The runs' stored results and cases are also deleted; records in the caller's log group are kept. Fails with a ConflictException while a run is RUNNING or STOPPING; stop the runs first. Deleting an experiment that does not exist or was already deleted succeeds. A large experiment can take more than one call: while the delete is still in progress, the call fails with a ConflictException (DELETE_IN_PROGRESS), and repeating the call continues it.
@@ -6935,9 +6935,9 @@ class AsyncCloudWatchOmniClient:
 
     async def complete_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.complete_experiment_run_output.CompleteExperimentRunOutput":
         """Completes a run that is reported from the caller's code. Call this after reporting the run's cases with PutExperimentRunResults. The run's status becomes COMPLETED, and the service computes its summary and, when it has a rule, its verdict. Cases that were never reported count as not run. The run record is written to the run's log stream in the experiment's results log group. After the run ends, PutExperimentRunResults calls for it fail with a ConflictException (RUN_TERMINAL).
@@ -7005,9 +7005,9 @@ class AsyncCloudWatchOmniClient:
 
     async def delete_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.delete_experiment_run_output.DeleteExperimentRunOutput":
         """Deletes a run that has ended. Also deletes the run's stored results and cases, and the live control run of a target run. Records in the experiment's results log group, in the log stream {experimentId}/{runId}, are kept, so a deleted run's ID cannot be reused: PutExperimentRunResults fails with a ConflictException (RUN_ID_DELETED). Deleting a run that does not exist or was already deleted succeeds, but the experiment must exist. Fails with a ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING; stop or complete it first. Also fails with RUN_REFERENCED for a live control run while its target run exists, and for the control of a RUNNING or STOPPING run. A run with many cases can need more than one call: DELETE_IN_PROGRESS means the delete is still in progress, and repeating the call continues it.
@@ -7065,9 +7065,9 @@ class AsyncCloudWatchOmniClient:
 
     async def get_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
     ) -> "capo_cloudwatchomni.types.get_experiment_run_output.GetExperimentRunOutput":
         """Retrieves the details of a run. The response includes the run's status, progress, case summary, evaluator metrics and, when it has a rule, its verdict and the checks behind it. For a hosted run, it also includes the batch evaluation's progress.
@@ -7134,8 +7134,8 @@ class AsyncCloudWatchOmniClient:
 
     async def list_experiment_runs(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
@@ -7212,8 +7212,8 @@ class AsyncCloudWatchOmniClient:
 
     async def iter_list_experiment_runs(
         self,
-        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
@@ -7221,8 +7221,8 @@ class AsyncCloudWatchOmniClient:
         _token = next_token
         while True:
             _response = await self.list_experiment_runs(
-                experiment_id=experiment_id,
                 config_overrides=config_overrides,
+                experiment_id=experiment_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7236,10 +7236,10 @@ class AsyncCloudWatchOmniClient:
 
     async def put_experiment_run_results(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
         results: "capo_cloudwatchomni.types.experiment_case_result_list.ExperimentCaseResultList",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         client_token: Optional[
             "capo_cloudwatchomni.types.client_token.ClientToken"
@@ -7323,11 +7323,11 @@ class AsyncCloudWatchOmniClient:
 
     async def start_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         evaluators: "capo_cloudwatchomni.types.experiment_evaluator_list.ExperimentEvaluatorList",
         target: "capo_cloudwatchomni.types.target_config.TargetConfig",
         dataset: "capo_cloudwatchomni.types.experiment_run_dataset.ExperimentRunDataset",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         client_token: Optional[
             "capo_cloudwatchomni.types.client_token.ClientToken"
@@ -7450,9 +7450,9 @@ class AsyncCloudWatchOmniClient:
 
     async def stop_experiment_run(
         self,
+        *,
         experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
         run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
-        *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
         detail: Optional["capo_cloudwatchomni.types.detail_text.DetailText"] = None,
     ) -> "capo_cloudwatchomni.types.stop_experiment_run_output.StopExperimentRunOutput":

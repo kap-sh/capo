@@ -212,8 +212,8 @@ class LaunchConfigurationTemplateResource:
 
     def update(
         self,
-        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[mgnClientConfig] = None,
         post_launch_actions: Optional[
             "capo_mgn.types.post_launch_actions.PostLaunchActions"
@@ -347,8 +347,8 @@ class LaunchConfigurationTemplateResource:
 
     def delete(
         self,
-        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.delete_launch_configuration_template_response.DeleteLaunchConfigurationTemplateResponse":
         """<p>Deletes a single Launch Configuration Template by ID.</p>
@@ -465,8 +465,8 @@ class LaunchConfigurationTemplateResource:
 
     def list_template_actions(
         self,
-        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.template_actions_request_filters.TemplateActionsRequestFilters"
@@ -525,12 +525,12 @@ class LaunchConfigurationTemplateResource:
 
     def put_template_action(
         self,
+        *,
         launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         action_name: "capo_mgn.types.bounded_string.BoundedString",
         document_identifier: "capo_mgn.types.bounded_string.BoundedString",
         order: "capo_mgn.types.order_type.OrderType",
         action_id: "capo_mgn.types.action_id.ActionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         document_version: Optional[
             "capo_mgn.types.document_version.DocumentVersion"
@@ -633,9 +633,9 @@ class LaunchConfigurationTemplateResource:
 
     def remove_template_action(
         self,
+        *,
         launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         action_id: "capo_mgn.types.action_id.ActionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.remove_template_action_response.RemoveTemplateActionResponse":
         """<p>Remove template post migration custom action.</p>
@@ -836,8 +836,8 @@ class AsyncLaunchConfigurationTemplateResource:
 
     async def update(
         self,
-        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         post_launch_actions: Optional[
             "capo_mgn.types.post_launch_actions.PostLaunchActions"
@@ -972,8 +972,8 @@ class AsyncLaunchConfigurationTemplateResource:
 
     async def delete(
         self,
-        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
     ) -> "capo_mgn.types.delete_launch_configuration_template_response.DeleteLaunchConfigurationTemplateResponse":
         """<p>Deletes a single Launch Configuration Template by ID.</p>
@@ -1092,8 +1092,8 @@ class AsyncLaunchConfigurationTemplateResource:
 
     async def list_template_actions(
         self,
-        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.template_actions_request_filters.TemplateActionsRequestFilters"
@@ -1153,12 +1153,12 @@ class AsyncLaunchConfigurationTemplateResource:
 
     async def put_template_action(
         self,
+        *,
         launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         action_name: "capo_mgn.types.bounded_string.BoundedString",
         document_identifier: "capo_mgn.types.bounded_string.BoundedString",
         order: "capo_mgn.types.order_type.OrderType",
         action_id: "capo_mgn.types.action_id.ActionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         document_version: Optional[
             "capo_mgn.types.document_version.DocumentVersion"
@@ -1262,9 +1262,9 @@ class AsyncLaunchConfigurationTemplateResource:
 
     async def remove_template_action(
         self,
+        *,
         launch_configuration_template_id: "capo_mgn.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         action_id: "capo_mgn.types.action_id.ActionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
     ) -> "capo_mgn.types.remove_template_action_response.RemoveTemplateActionResponse":
         """<p>Remove template post migration custom action.</p>

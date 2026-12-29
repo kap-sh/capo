@@ -245,9 +245,9 @@ class AsyncBudgetsClient:
 
     async def create_budget(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget: "capo_budgets.types.budget.Budget",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         notifications_with_subscribers: Optional[
             "capo_budgets.types.notification_with_subscribers_list.NotificationWithSubscribersList"
@@ -322,6 +322,7 @@ class AsyncBudgetsClient:
 
     async def create_budget_action(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         notification_type: "capo_budgets.types.notification_type.NotificationType",
@@ -331,7 +332,6 @@ class AsyncBudgetsClient:
         execution_role_arn: "capo_budgets.types.role_arn.RoleArn",
         approval_model: "capo_budgets.types.approval_model.ApprovalModel",
         subscribers: "capo_budgets.types.subscribers.Subscribers",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         resource_tags: Optional[
             "capo_budgets.types.resource_tag_list.ResourceTagList"
@@ -409,11 +409,11 @@ class AsyncBudgetsClient:
 
     async def create_notification(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         notification: "capo_budgets.types.notification.Notification",
         subscribers: "capo_budgets.types.subscribers.Subscribers",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> "capo_budgets.types.create_notification_response.CreateNotificationResponse":
         """<p>Creates a notification. You must create the budget before you create the associated notification.</p>
@@ -480,11 +480,11 @@ class AsyncBudgetsClient:
 
     async def create_subscriber(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         notification: "capo_budgets.types.notification.Notification",
         subscriber: "capo_budgets.types.subscriber.Subscriber",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> "capo_budgets.types.create_subscriber_response.CreateSubscriberResponse":
         """<p>Creates a subscriber. You must create the associated budget and notification before you create the subscriber.</p>
@@ -549,9 +549,9 @@ class AsyncBudgetsClient:
 
     async def delete_budget(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> "capo_budgets.types.delete_budget_response.DeleteBudgetResponse":
         """<p>Deletes a budget. You can delete your budget at any time.</p> <important> <p>Deleting a budget also deletes the notifications and subscribers that are associated with that budget.</p> </important>
@@ -602,10 +602,10 @@ class AsyncBudgetsClient:
 
     async def delete_budget_action(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         action_id: "capo_budgets.types.action_id.ActionId",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> "capo_budgets.types.delete_budget_action_response.DeleteBudgetActionResponse":
         """<p> Deletes a budget action. </p>
@@ -667,10 +667,10 @@ class AsyncBudgetsClient:
 
     async def delete_notification(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         notification: "capo_budgets.types.notification.Notification",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> "capo_budgets.types.delete_notification_response.DeleteNotificationResponse":
         """<p>Deletes a notification.</p> <important> <p>Deleting a notification also deletes the subscribers that are associated with the notification.</p> </important>
@@ -723,11 +723,11 @@ class AsyncBudgetsClient:
 
     async def delete_subscriber(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         notification: "capo_budgets.types.notification.Notification",
         subscriber: "capo_budgets.types.subscriber.Subscriber",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> "capo_budgets.types.delete_subscriber_response.DeleteSubscriberResponse":
         """<p>Deletes a subscriber.</p> <important> <p>Deleting the last subscriber to a notification also deletes the notification.</p> </important>
@@ -790,9 +790,9 @@ class AsyncBudgetsClient:
 
     async def describe_budget(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         show_filter_expression: Optional[
             "capo_budgets.types.nullable_boolean.NullableBoolean"
@@ -857,10 +857,10 @@ class AsyncBudgetsClient:
 
     async def describe_budget_action(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         action_id: "capo_budgets.types.action_id.ActionId",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> "capo_budgets.types.describe_budget_action_response.DescribeBudgetActionResponse":
         """<p> Describes a budget action detail. </p>
@@ -921,10 +921,10 @@ class AsyncBudgetsClient:
 
     async def describe_budget_action_histories(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         action_id: "capo_budgets.types.action_id.ActionId",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         time_period: Optional["capo_budgets.types.time_period.TimePeriod"] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
@@ -997,10 +997,10 @@ class AsyncBudgetsClient:
 
     async def iter_describe_budget_action_histories(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         action_id: "capo_budgets.types.action_id.ActionId",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         time_period: Optional["capo_budgets.types.time_period.TimePeriod"] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
@@ -1009,10 +1009,10 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_action_histories(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 budget_name=budget_name,
                 action_id=action_id,
-                config_overrides=config_overrides,
                 time_period=time_period,
                 max_results=max_results,
                 next_token=_token,
@@ -1027,8 +1027,8 @@ class AsyncBudgetsClient:
 
     async def describe_budget_actions_for_account(
         self,
-        account_id: "capo_budgets.types.account_id.AccountId",
         *,
+        account_id: "capo_budgets.types.account_id.AccountId",
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_budgets.types.generic_string.GenericString"] = None,
@@ -1098,8 +1098,8 @@ class AsyncBudgetsClient:
 
     async def iter_describe_budget_actions_for_account(
         self,
-        account_id: "capo_budgets.types.account_id.AccountId",
         *,
+        account_id: "capo_budgets.types.account_id.AccountId",
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_budgets.types.generic_string.GenericString"] = None,
@@ -1108,8 +1108,8 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_actions_for_account(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 max_results=max_results,
                 next_token=_token,
                 metrics=metrics,
@@ -1124,9 +1124,9 @@ class AsyncBudgetsClient:
 
     async def describe_budget_actions_for_budget(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_budgets.types.generic_string.GenericString"] = None,
@@ -1192,9 +1192,9 @@ class AsyncBudgetsClient:
 
     async def iter_describe_budget_actions_for_budget(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_budgets.types.generic_string.GenericString"] = None,
@@ -1202,9 +1202,9 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_actions_for_budget(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 budget_name=budget_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1218,8 +1218,8 @@ class AsyncBudgetsClient:
 
     async def describe_budget_notifications_for_account(
         self,
-        account_id: "capo_budgets.types.account_id.AccountId",
         *,
+        account_id: "capo_budgets.types.account_id.AccountId",
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional[
             "capo_budgets.types.max_results_budget_notifications.MaxResultsBudgetNotifications"
@@ -1282,8 +1282,8 @@ class AsyncBudgetsClient:
 
     async def iter_describe_budget_notifications_for_account(
         self,
-        account_id: "capo_budgets.types.account_id.AccountId",
         *,
+        account_id: "capo_budgets.types.account_id.AccountId",
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional[
             "capo_budgets.types.max_results_budget_notifications.MaxResultsBudgetNotifications"
@@ -1294,8 +1294,8 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_notifications_for_account(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 max_results=max_results,
                 next_token=_token,
                 metrics=metrics,
@@ -1310,9 +1310,9 @@ class AsyncBudgetsClient:
 
     async def describe_budget_performance_history(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         time_period: Optional["capo_budgets.types.time_period.TimePeriod"] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
@@ -1386,9 +1386,9 @@ class AsyncBudgetsClient:
 
     async def iter_describe_budget_performance_history(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         time_period: Optional["capo_budgets.types.time_period.TimePeriod"] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
@@ -1397,9 +1397,9 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_performance_history(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 budget_name=budget_name,
-                config_overrides=config_overrides,
                 time_period=time_period,
                 max_results=max_results,
                 next_token=_token,
@@ -1412,8 +1412,8 @@ class AsyncBudgetsClient:
 
     async def describe_budgets(
         self,
-        account_id: "capo_budgets.types.account_id.AccountId",
         *,
+        account_id: "capo_budgets.types.account_id.AccountId",
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional[
             "capo_budgets.types.max_results_describe_budgets.MaxResultsDescribeBudgets"
@@ -1492,8 +1492,8 @@ class AsyncBudgetsClient:
 
     async def iter_describe_budgets(
         self,
-        account_id: "capo_budgets.types.account_id.AccountId",
         *,
+        account_id: "capo_budgets.types.account_id.AccountId",
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional[
             "capo_budgets.types.max_results_describe_budgets.MaxResultsDescribeBudgets"
@@ -1507,8 +1507,8 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budgets(
-                account_id=account_id,
                 config_overrides=config_overrides,
+                account_id=account_id,
                 max_results=max_results,
                 next_token=_token,
                 show_filter_expression=show_filter_expression,
@@ -1524,9 +1524,9 @@ class AsyncBudgetsClient:
 
     async def describe_budget_spend(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         group_by: Optional[
             "capo_budgets.types.group_definitions.GroupDefinitions"
@@ -1626,9 +1626,9 @@ class AsyncBudgetsClient:
 
     async def iter_describe_budget_spend(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         group_by: Optional[
             "capo_budgets.types.group_definitions.GroupDefinitions"
@@ -1644,9 +1644,9 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_spend(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 budget_name=budget_name,
-                config_overrides=config_overrides,
                 group_by=group_by,
                 filter_expression=filter_expression,
                 max_results=max_results,
@@ -1662,9 +1662,9 @@ class AsyncBudgetsClient:
 
     async def describe_budget_spend_for_principal(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         principal: "capo_budgets.types.spend_principal.SpendPrincipal",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional[
             "capo_budgets.types.max_results_describe_budgets.MaxResultsDescribeBudgets"
@@ -1751,9 +1751,9 @@ class AsyncBudgetsClient:
 
     async def iter_describe_budget_spend_for_principal(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         principal: "capo_budgets.types.spend_principal.SpendPrincipal",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional[
             "capo_budgets.types.max_results_describe_budgets.MaxResultsDescribeBudgets"
@@ -1765,9 +1765,9 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_budget_spend_for_principal(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 principal=principal,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1781,9 +1781,9 @@ class AsyncBudgetsClient:
 
     async def describe_notifications_for_budget(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_budgets.types.generic_string.GenericString"] = None,
@@ -1844,9 +1844,9 @@ class AsyncBudgetsClient:
 
     async def iter_describe_notifications_for_budget(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_budgets.types.generic_string.GenericString"] = None,
@@ -1854,9 +1854,9 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_notifications_for_budget(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 budget_name=budget_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1870,10 +1870,10 @@ class AsyncBudgetsClient:
 
     async def describe_subscribers_for_notification(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         notification: "capo_budgets.types.notification.Notification",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_budgets.types.generic_string.GenericString"] = None,
@@ -1948,10 +1948,10 @@ class AsyncBudgetsClient:
 
     async def iter_describe_subscribers_for_notification(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         notification: "capo_budgets.types.notification.Notification",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_budgets.types.generic_string.GenericString"] = None,
@@ -1959,10 +1959,10 @@ class AsyncBudgetsClient:
         _token = next_token
         while True:
             _response = await self.describe_subscribers_for_notification(
+                config_overrides=config_overrides,
                 account_id=account_id,
                 budget_name=budget_name,
                 notification=notification,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1976,11 +1976,11 @@ class AsyncBudgetsClient:
 
     async def execute_budget_action(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         action_id: "capo_budgets.types.action_id.ActionId",
         execution_type: "capo_budgets.types.execution_type.ExecutionType",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> (
         "capo_budgets.types.execute_budget_action_response.ExecuteBudgetActionResponse"
@@ -2036,8 +2036,8 @@ class AsyncBudgetsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_budgets.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_budgets.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> (
         "capo_budgets.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -2088,9 +2088,9 @@ class AsyncBudgetsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_budgets.types.amazon_resource_name.AmazonResourceName",
         resource_tags: "capo_budgets.types.resource_tag_list.ResourceTagList",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> "capo_budgets.types.tag_resource_response.TagResourceResponse":
         """<p>Creates tags for a budget or budget action resource.</p>
@@ -2142,9 +2142,9 @@ class AsyncBudgetsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_budgets.types.amazon_resource_name.AmazonResourceName",
         resource_tag_keys: "capo_budgets.types.resource_tag_key_list.ResourceTagKeyList",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> "capo_budgets.types.untag_resource_response.UntagResourceResponse":
         """<p>Deletes tags associated with a budget or budget action resource.</p>
@@ -2195,9 +2195,9 @@ class AsyncBudgetsClient:
 
     async def update_budget(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         new_budget: "capo_budgets.types.budget.Budget",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> "capo_budgets.types.update_budget_response.UpdateBudgetResponse":
         """<p>Updates a budget. You can change every part of a budget except for the <code>budgetName</code> and the <code>calculatedSpend</code>. When you modify a budget, the <code>calculatedSpend</code> drops to zero until Amazon Web Services has new usage data to use for forecasting.</p> <important> <p>Only one of <code>BudgetLimit</code> or <code>PlannedBudgetLimits</code> can be present in the syntax at one time. Use the syntax that matches your case. The Request Syntax section shows the <code>BudgetLimit</code> syntax. For <code>PlannedBudgetLimits</code>, see the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_UpdateBudget.html#API_UpdateBudget_Examples">Examples</a> section.</p> <p>Similarly, only one set of filter and metric selections can be present in the syntax at one time. Either <code>FilterExpression</code> and <code>Metrics</code> or <code>CostFilters</code> and <code>CostTypes</code>, not both or a different combination. We recommend using <code>FilterExpression</code> and <code>Metrics</code> as they provide more flexible and powerful filtering capabilities. The Request Syntax section shows the <code>FilterExpression</code>/<code>Metrics</code> syntax.</p> </important>
@@ -2258,10 +2258,10 @@ class AsyncBudgetsClient:
 
     async def update_budget_action(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         action_id: "capo_budgets.types.action_id.ActionId",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         notification_type: Optional[
             "capo_budgets.types.notification_type.NotificationType"
@@ -2362,11 +2362,11 @@ class AsyncBudgetsClient:
 
     async def update_notification(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         old_notification: "capo_budgets.types.notification.Notification",
         new_notification: "capo_budgets.types.notification.Notification",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> "capo_budgets.types.update_notification_response.UpdateNotificationResponse":
         """<p>Updates a notification.</p>
@@ -2422,12 +2422,12 @@ class AsyncBudgetsClient:
 
     async def update_subscriber(
         self,
+        *,
         account_id: "capo_budgets.types.account_id.AccountId",
         budget_name: "capo_budgets.types.budget_name.BudgetName",
         notification: "capo_budgets.types.notification.Notification",
         old_subscriber: "capo_budgets.types.subscriber.Subscriber",
         new_subscriber: "capo_budgets.types.subscriber.Subscriber",
-        *,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
     ) -> "capo_budgets.types.update_subscriber_response.UpdateSubscriberResponse":
         """<p>Updates a subscriber.</p>

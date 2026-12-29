@@ -49,10 +49,10 @@ class AssociationResource:
 
     def update(
         self,
+        *,
         record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
         approval_status: "capo_agent_registry_control.types.association_approval_status.AssociationApprovalStatus",
         approval_status_reason: "capo_agent_registry_control.types.status_reason.StatusReason",
-        *,
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.update_publisher_association_approval_status_response.UpdatePublisherAssociationApprovalStatusResponse":
         """<p>Records a curator's decision, <code>APPROVED</code> or <code>REJECTED</code>, on the publisher association of a registry record. Repeating the decision that the association already has changes nothing. The same <code>approvalStatus</code> with a different <code>approvalStatusReason</code> updates the reason. If you have no access to a publisher association for the registry record, the request fails with <code>AccessDeniedException</code>. The request fails with <code>ConflictException</code> if the association isn't in a status that accepts the decision, such as <code>SUSPENDED</code>, or if it changed while the request was being applied. Get the association again before you decide whether to resubmit.</p>
@@ -116,8 +116,8 @@ class AssociationResource:
 
     def delete(
         self,
-        record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
         *,
+        record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> None:
         """<p>Removes the publisher association from a registry record and releases the record's public identifier. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with <code>AccessDeniedException</code>.</p>
@@ -234,9 +234,9 @@ class AssociationResource:
 
     def associate_publisher(
         self,
+        *,
         record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
         publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
-        *,
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
         subdomain: Optional[
             "capo_agent_registry_control.types.subdomain.Subdomain"
@@ -322,10 +322,10 @@ class AsyncAssociationResource:
 
     async def update(
         self,
+        *,
         record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
         approval_status: "capo_agent_registry_control.types.association_approval_status.AssociationApprovalStatus",
         approval_status_reason: "capo_agent_registry_control.types.status_reason.StatusReason",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.update_publisher_association_approval_status_response.UpdatePublisherAssociationApprovalStatusResponse":
         """<p>Records a curator's decision, <code>APPROVED</code> or <code>REJECTED</code>, on the publisher association of a registry record. Repeating the decision that the association already has changes nothing. The same <code>approvalStatus</code> with a different <code>approvalStatusReason</code> updates the reason. If you have no access to a publisher association for the registry record, the request fails with <code>AccessDeniedException</code>. The request fails with <code>ConflictException</code> if the association isn't in a status that accepts the decision, such as <code>SUSPENDED</code>, or if it changed while the request was being applied. Get the association again before you decide whether to resubmit.</p>
@@ -390,8 +390,8 @@ class AsyncAssociationResource:
 
     async def delete(
         self,
-        record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
         *,
+        record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> None:
         """<p>Removes the publisher association from a registry record and releases the record's public identifier. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with <code>AccessDeniedException</code>.</p>
@@ -510,9 +510,9 @@ class AsyncAssociationResource:
 
     async def associate_publisher(
         self,
+        *,
         record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
         publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         subdomain: Optional[
             "capo_agent_registry_control.types.subdomain.Subdomain"

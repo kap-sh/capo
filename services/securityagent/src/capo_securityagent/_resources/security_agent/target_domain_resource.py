@@ -48,9 +48,9 @@ class TargetDomainResource:
 
     def create(
         self,
+        *,
         target_domain_name: str,
         verification_method: "capo_securityagent.types.domain_verification_method.DomainVerificationMethod",
-        *,
         config_overrides: Optional[SecurityAgentClientConfig] = None,
         tags: Optional["capo_securityagent.types.tag_map.TagMap"] = None,
     ) -> (
@@ -101,9 +101,9 @@ class TargetDomainResource:
 
     def update(
         self,
+        *,
         target_domain_id: "capo_securityagent.types.target_domain_id.TargetDomainId",
         verification_method: "capo_securityagent.types.domain_verification_method.DomainVerificationMethod",
-        *,
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> (
         "capo_securityagent.types.update_target_domain_output.UpdateTargetDomainOutput"
@@ -150,8 +150,8 @@ class TargetDomainResource:
 
     def delete(
         self,
-        target_domain_id: "capo_securityagent.types.target_domain_id.TargetDomainId",
         *,
+        target_domain_id: "capo_securityagent.types.target_domain_id.TargetDomainId",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> (
         "capo_securityagent.types.delete_target_domain_output.DeleteTargetDomainOutput"
@@ -244,8 +244,8 @@ class TargetDomainResource:
 
     def batch_get_target_domains(
         self,
-        target_domain_ids: "capo_securityagent.types.target_domain_id_list.TargetDomainIdList",
         *,
+        target_domain_ids: "capo_securityagent.types.target_domain_id_list.TargetDomainIdList",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_target_domains_output.BatchGetTargetDomainsOutput":
         """<p>Retrieves information about one or more target domains.</p>
@@ -293,9 +293,9 @@ class AsyncTargetDomainResource:
 
     async def create(
         self,
+        *,
         target_domain_name: str,
         verification_method: "capo_securityagent.types.domain_verification_method.DomainVerificationMethod",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         tags: Optional["capo_securityagent.types.tag_map.TagMap"] = None,
     ) -> (
@@ -347,9 +347,9 @@ class AsyncTargetDomainResource:
 
     async def update(
         self,
+        *,
         target_domain_id: "capo_securityagent.types.target_domain_id.TargetDomainId",
         verification_method: "capo_securityagent.types.domain_verification_method.DomainVerificationMethod",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> (
         "capo_securityagent.types.update_target_domain_output.UpdateTargetDomainOutput"
@@ -397,8 +397,8 @@ class AsyncTargetDomainResource:
 
     async def delete(
         self,
-        target_domain_id: "capo_securityagent.types.target_domain_id.TargetDomainId",
         *,
+        target_domain_id: "capo_securityagent.types.target_domain_id.TargetDomainId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> (
         "capo_securityagent.types.delete_target_domain_output.DeleteTargetDomainOutput"
@@ -493,8 +493,8 @@ class AsyncTargetDomainResource:
 
     async def batch_get_target_domains(
         self,
-        target_domain_ids: "capo_securityagent.types.target_domain_id_list.TargetDomainIdList",
         *,
+        target_domain_ids: "capo_securityagent.types.target_domain_id_list.TargetDomainIdList",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_target_domains_output.BatchGetTargetDomainsOutput":
         """<p>Retrieves information about one or more target domains.</p>

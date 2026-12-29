@@ -62,11 +62,11 @@ class EarthObservationJob:
 
     def create(
         self,
+        *,
         name: str,
         input_config: "capo_sagemaker_geospatial.types.input_config_input.InputConfigInput",
         job_config: "capo_sagemaker_geospatial.types.job_config_input.JobConfigInput",
         execution_role_arn: "capo_sagemaker_geospatial.types.execution_role_arn.ExecutionRoleArn",
-        *,
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
         client_token: Optional[str] = None,
         kms_key_id: Optional["capo_sagemaker_geospatial.types.kms_key.KmsKey"] = None,
@@ -158,8 +158,8 @@ class EarthObservationJob:
 
     def read(
         self,
-        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.get_earth_observation_job_output.GetEarthObservationJobOutput":
         """<p>Get the details for a previously initiated Earth Observation job.</p>
@@ -217,8 +217,8 @@ class EarthObservationJob:
 
     def delete(
         self,
-        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.delete_earth_observation_job_output.DeleteEarthObservationJobOutput":
         """<p>Use this operation to delete an Earth Observation job.</p>
@@ -361,10 +361,10 @@ class EarthObservationJob:
 
     def export_earth_observation_job(
         self,
+        *,
         arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         execution_role_arn: "capo_sagemaker_geospatial.types.execution_role_arn.ExecutionRoleArn",
         output_config: "capo_sagemaker_geospatial.types.output_config_input.OutputConfigInput",
-        *,
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
         client_token: Optional[str] = None,
         export_source_images: Optional[bool] = None,
@@ -428,13 +428,13 @@ class EarthObservationJob:
     @contextmanager
     def get_tile(
         self,
+        *,
         x: int,
         y: int,
         z: int,
         image_assets: "capo_sagemaker_geospatial.types.string_list_input.StringListInput",
         target: "capo_sagemaker_geospatial.types.target_options.TargetOptions",
         arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
-        *,
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
         image_mask: Optional[bool] = None,
         output_format: Optional[str] = None,
@@ -531,8 +531,8 @@ class EarthObservationJob:
 
     def stop_earth_observation_job(
         self,
-        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.stop_earth_observation_job_output.StopEarthObservationJobOutput":
         """<p>Use this operation to stop an existing earth observation job.</p>
@@ -586,11 +586,11 @@ class AsyncEarthObservationJob:
 
     async def create(
         self,
+        *,
         name: str,
         input_config: "capo_sagemaker_geospatial.types.input_config_input.InputConfigInput",
         job_config: "capo_sagemaker_geospatial.types.job_config_input.JobConfigInput",
         execution_role_arn: "capo_sagemaker_geospatial.types.execution_role_arn.ExecutionRoleArn",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         client_token: Optional[str] = None,
         kms_key_id: Optional["capo_sagemaker_geospatial.types.kms_key.KmsKey"] = None,
@@ -683,8 +683,8 @@ class AsyncEarthObservationJob:
 
     async def read(
         self,
-        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.get_earth_observation_job_output.GetEarthObservationJobOutput":
         """<p>Get the details for a previously initiated Earth Observation job.</p>
@@ -743,8 +743,8 @@ class AsyncEarthObservationJob:
 
     async def delete(
         self,
-        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.delete_earth_observation_job_output.DeleteEarthObservationJobOutput":
         """<p>Use this operation to delete an Earth Observation job.</p>
@@ -889,10 +889,10 @@ class AsyncEarthObservationJob:
 
     async def export_earth_observation_job(
         self,
+        *,
         arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         execution_role_arn: "capo_sagemaker_geospatial.types.execution_role_arn.ExecutionRoleArn",
         output_config: "capo_sagemaker_geospatial.types.output_config_input.OutputConfigInput",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         client_token: Optional[str] = None,
         export_source_images: Optional[bool] = None,
@@ -957,13 +957,13 @@ class AsyncEarthObservationJob:
     @asynccontextmanager
     async def get_tile(
         self,
+        *,
         x: int,
         y: int,
         z: int,
         image_assets: "capo_sagemaker_geospatial.types.string_list_input.StringListInput",
         target: "capo_sagemaker_geospatial.types.target_options.TargetOptions",
         arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         image_mask: Optional[bool] = None,
         output_format: Optional[str] = None,
@@ -1063,8 +1063,8 @@ class AsyncEarthObservationJob:
 
     async def stop_earth_observation_job(
         self,
-        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.earth_observation_job_arn.EarthObservationJobArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.stop_earth_observation_job_output.StopEarthObservationJobOutput":
         """<p>Use this operation to stop an existing earth observation job.</p>

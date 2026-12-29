@@ -73,8 +73,8 @@ class DataRetentionResource:
 
     def put_account_data_retention(
         self,
-        mode: "capo_bedrock.types.data_retention_mode.DataRetentionMode",
         *,
+        mode: "capo_bedrock.types.data_retention_mode.DataRetentionMode",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_account_data_retention_response.PutAccountDataRetentionResponse":
         """<p>Sets the account-wide data retention mode for Amazon Bedrock.</p>
@@ -167,8 +167,8 @@ class AsyncDataRetentionResource:
 
     async def put_account_data_retention(
         self,
-        mode: "capo_bedrock.types.data_retention_mode.DataRetentionMode",
         *,
+        mode: "capo_bedrock.types.data_retention_mode.DataRetentionMode",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_account_data_retention_response.PutAccountDataRetentionResponse":
         """<p>Sets the account-wide data retention mode for Amazon Bedrock.</p>

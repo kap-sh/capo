@@ -515,8 +515,8 @@ class Route53RecoveryControlConfigClient:
 
     def delete_cluster(
         self,
-        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
     ) -> "capo_route53_recovery_control_config.types.delete_cluster_response.DeleteClusterResponse":
         """<p>Delete a cluster.</p>
@@ -565,8 +565,8 @@ class Route53RecoveryControlConfigClient:
 
     def delete_control_panel(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
     ) -> "capo_route53_recovery_control_config.types.delete_control_panel_response.DeleteControlPanelResponse":
         """<p>Deletes a control panel.</p>
@@ -615,8 +615,8 @@ class Route53RecoveryControlConfigClient:
 
     def delete_routing_control(
         self,
-        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
     ) -> "capo_route53_recovery_control_config.types.delete_routing_control_response.DeleteRoutingControlResponse":
         """<p>Deletes a routing control.</p>
@@ -665,8 +665,8 @@ class Route53RecoveryControlConfigClient:
 
     def delete_safety_rule(
         self,
-        safety_rule_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        safety_rule_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
     ) -> "capo_route53_recovery_control_config.types.delete_safety_rule_response.DeleteSafetyRuleResponse":
         """<p>Deletes a safety rule.</p>/&gt;
@@ -712,8 +712,8 @@ class Route53RecoveryControlConfigClient:
 
     def describe_cluster(
         self,
-        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
     ) -> "capo_route53_recovery_control_config.types.describe_cluster_response.DescribeClusterResponse":
         """<p>Display the details about a cluster. The response includes the cluster name, endpoints, status, and Amazon Resource Name (ARN).</p>
@@ -762,8 +762,8 @@ class Route53RecoveryControlConfigClient:
 
     def wait_until_cluster_created(
         self,
-        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -772,10 +772,10 @@ class Route53RecoveryControlConfigClient:
         """Wait until a cluster is created
 
         Args:
-            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -784,7 +784,7 @@ class Route53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_cluster(  # noqa: F841
-                    cluster_arn=cluster_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, cluster_arn=cluster_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -813,8 +813,8 @@ class Route53RecoveryControlConfigClient:
 
     def wait_until_cluster_deleted(
         self,
-        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -823,10 +823,10 @@ class Route53RecoveryControlConfigClient:
         """Wait for a cluster to be deleted
 
         Args:
-            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -835,7 +835,7 @@ class Route53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_cluster(  # noqa: F841
-                    cluster_arn=cluster_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, cluster_arn=cluster_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -864,8 +864,8 @@ class Route53RecoveryControlConfigClient:
 
     def describe_control_panel(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
     ) -> "capo_route53_recovery_control_config.types.describe_control_panel_response.DescribeControlPanelResponse":
         """<p>Displays details about a control panel.</p>
@@ -914,8 +914,8 @@ class Route53RecoveryControlConfigClient:
 
     def wait_until_control_panel_created(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -924,10 +924,10 @@ class Route53RecoveryControlConfigClient:
         """Wait until a control panel is created
 
         Args:
-            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -936,8 +936,8 @@ class Route53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_control_panel(  # noqa: F841
-                    control_panel_arn=control_panel_arn,
                     config_overrides=config_overrides,
+                    control_panel_arn=control_panel_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -970,8 +970,8 @@ class Route53RecoveryControlConfigClient:
 
     def wait_until_control_panel_deleted(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -980,10 +980,10 @@ class Route53RecoveryControlConfigClient:
         """Wait until a control panel is deleted
 
         Args:
-            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -992,8 +992,8 @@ class Route53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_control_panel(  # noqa: F841
-                    control_panel_arn=control_panel_arn,
                     config_overrides=config_overrides,
+                    control_panel_arn=control_panel_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1022,8 +1022,8 @@ class Route53RecoveryControlConfigClient:
 
     def describe_routing_control(
         self,
-        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
     ) -> "capo_route53_recovery_control_config.types.describe_routing_control_response.DescribeRoutingControlResponse":
         """<p>Displays details about a routing control. A routing control has one of two states: ON and OFF. You can map the routing control state to the state of an Amazon Route 53 health check, which can be used to control routing.</p> <p>To get or update the routing control state, see the Recovery Cluster (data plane) API actions for Amazon Route 53 Application Recovery Controller.</p>
@@ -1072,8 +1072,8 @@ class Route53RecoveryControlConfigClient:
 
     def wait_until_routing_control_created(
         self,
-        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -1082,10 +1082,10 @@ class Route53RecoveryControlConfigClient:
         """Wait until a routing control is created
 
         Args:
-            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1094,8 +1094,8 @@ class Route53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_routing_control(  # noqa: F841
-                    routing_control_arn=routing_control_arn,
                     config_overrides=config_overrides,
+                    routing_control_arn=routing_control_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1128,8 +1128,8 @@ class Route53RecoveryControlConfigClient:
 
     def wait_until_routing_control_deleted(
         self,
-        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -1138,10 +1138,10 @@ class Route53RecoveryControlConfigClient:
         """Wait for a routing control to be deleted
 
         Args:
-            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1150,8 +1150,8 @@ class Route53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_routing_control(  # noqa: F841
-                    routing_control_arn=routing_control_arn,
                     config_overrides=config_overrides,
+                    routing_control_arn=routing_control_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1180,8 +1180,8 @@ class Route53RecoveryControlConfigClient:
 
     def describe_safety_rule(
         self,
-        safety_rule_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        safety_rule_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
     ) -> "capo_route53_recovery_control_config.types.describe_safety_rule_response.DescribeSafetyRuleResponse":
         """<p>Returns information about a safety rule.</p>
@@ -1226,8 +1226,8 @@ class Route53RecoveryControlConfigClient:
 
     def get_resource_policy(
         self,
-        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
     ) -> "capo_route53_recovery_control_config.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Get information about the resource policy for a cluster.</p>
@@ -1272,8 +1272,8 @@ class Route53RecoveryControlConfigClient:
 
     def list_associated_route53_health_checks(
         self,
-        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_control_config.types.max_results.MaxResults"
@@ -1331,8 +1331,8 @@ class Route53RecoveryControlConfigClient:
 
     def iter_list_associated_route53_health_checks(
         self,
-        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_control_config.types.max_results.MaxResults"
@@ -1344,10 +1344,10 @@ class Route53RecoveryControlConfigClient:
         _token = next_token
         while True:
             _response = self.list_associated_route53_health_checks(
-                routing_control_arn=routing_control_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                routing_control_arn=routing_control_arn,
             )
             _page = _resolve_path(_response, ("health_check_ids",))
             for _item in _page or []:
@@ -1535,8 +1535,8 @@ class Route53RecoveryControlConfigClient:
 
     def list_routing_controls(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_control_config.types.max_results.MaxResults"
@@ -1596,8 +1596,8 @@ class Route53RecoveryControlConfigClient:
 
     def iter_list_routing_controls(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_control_config.types.max_results.MaxResults"
@@ -1609,8 +1609,8 @@ class Route53RecoveryControlConfigClient:
         _token = next_token
         while True:
             _response = self.list_routing_controls(
-                control_panel_arn=control_panel_arn,
                 config_overrides=config_overrides,
+                control_panel_arn=control_panel_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1624,8 +1624,8 @@ class Route53RecoveryControlConfigClient:
 
     def list_safety_rules(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_control_config.types.max_results.MaxResults"
@@ -1685,8 +1685,8 @@ class Route53RecoveryControlConfigClient:
 
     def iter_list_safety_rules(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
         max_results: Optional[
             "capo_route53_recovery_control_config.types.max_results.MaxResults"
@@ -1698,8 +1698,8 @@ class Route53RecoveryControlConfigClient:
         _token = next_token
         while True:
             _response = self.list_safety_rules(
-                control_panel_arn=control_panel_arn,
                 config_overrides=config_overrides,
+                control_panel_arn=control_panel_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1713,8 +1713,8 @@ class Route53RecoveryControlConfigClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
     ) -> "capo_route53_recovery_control_config.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for a resource.</p>
@@ -1760,8 +1760,8 @@ class Route53RecoveryControlConfigClient:
 
     def tag_resource(
         self,
-        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
         tags: Optional[
             "capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s.__mapOf__stringMin0Max256PatternS"
@@ -1813,8 +1813,8 @@ class Route53RecoveryControlConfigClient:
 
     def untag_resource(
         self,
-        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
         tag_keys: Optional[
             "capo_route53_recovery_control_config.types.__list_of__string.__listOf__string"

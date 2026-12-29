@@ -221,8 +221,8 @@ class AsyncInternetMonitorClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_internetmonitor.types.monitor_arn.MonitorArn",
         *,
+        resource_arn: "capo_internetmonitor.types.monitor_arn.MonitorArn",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists the tags for a resource. Tags are supported only for monitors in Amazon CloudWatch Internet Monitor.</p>
@@ -271,9 +271,9 @@ class AsyncInternetMonitorClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_internetmonitor.types.monitor_arn.MonitorArn",
         tags: "capo_internetmonitor.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.tag_resource_output.TagResourceOutput":
         """<p>Adds a tag to a resource. Tags are supported only for monitors in Amazon CloudWatch Internet Monitor. You can add a maximum of 50 tags in Internet Monitor.</p> <p>A minimum of one tag is required for this call. It returns an error if you use the <code>TagResource</code> request with 0 tags.</p>
@@ -324,9 +324,9 @@ class AsyncInternetMonitorClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_internetmonitor.types.monitor_arn.MonitorArn",
         tag_keys: "capo_internetmonitor.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes a tag from a resource.</p>
@@ -377,8 +377,8 @@ class AsyncInternetMonitorClient:
 
     async def get_internet_event(
         self,
-        event_id: "capo_internetmonitor.types.internet_event_id.InternetEventId",
         *,
+        event_id: "capo_internetmonitor.types.internet_event_id.InternetEventId",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.get_internet_event_output.GetInternetEventOutput":
         """<p>Gets information that Amazon CloudWatch Internet Monitor has generated about an internet event. Internet Monitor displays information about recent global health events, called internet events, on a global outages map that is available to all Amazon Web Services customers. </p> <p>The information returned here includes the impacted location, when the event started and (if the event is over) ended, the type of event (<code>PERFORMANCE</code> or <code>AVAILABILITY</code>), and the status (<code>ACTIVE</code> or <code>RESOLVED</code>).</p>
@@ -529,8 +529,8 @@ class AsyncInternetMonitorClient:
 
     async def create_monitor(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         resources: Optional["capo_internetmonitor.types.set_of_ar_ns.SetOfARNs"] = None,
         client_token: Optional[str] = None,
@@ -619,8 +619,8 @@ class AsyncInternetMonitorClient:
 
     async def get_monitor(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         linked_account_id: Optional[
             "capo_internetmonitor.types.account_id.AccountId"
@@ -674,8 +674,8 @@ class AsyncInternetMonitorClient:
 
     async def update_monitor(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         resources_to_add: Optional[
             "capo_internetmonitor.types.set_of_ar_ns.SetOfARNs"
@@ -774,8 +774,8 @@ class AsyncInternetMonitorClient:
 
     async def delete_monitor(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.delete_monitor_output.DeleteMonitorOutput":
         """<p>Deletes a monitor in Amazon CloudWatch Internet Monitor. </p>
@@ -914,9 +914,9 @@ class AsyncInternetMonitorClient:
 
     async def get_query_results(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -977,9 +977,9 @@ class AsyncInternetMonitorClient:
 
     async def iter_get_query_results(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -989,9 +989,9 @@ class AsyncInternetMonitorClient:
         _token = next_token
         while True:
             _response = await self.get_query_results(
+                config_overrides=config_overrides,
                 monitor_name=monitor_name,
                 query_id=query_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1003,9 +1003,9 @@ class AsyncInternetMonitorClient:
 
     async def get_query_status(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.get_query_status_output.GetQueryStatusOutput":
         """<p>Returns the current status of a query for the Amazon CloudWatch Internet Monitor query interface, for a specified query ID and monitor. When you run a query, check the status to make sure that the query has <code>SUCCEEDED</code> before you review the results.</p> <ul> <li> <p> <code>QUEUED</code>: The query is scheduled to run.</p> </li> <li> <p> <code>RUNNING</code>: The query is in progress but not complete.</p> </li> <li> <p> <code>SUCCEEDED</code>: The query completed sucessfully.</p> </li> <li> <p> <code>FAILED</code>: The query failed due to an error.</p> </li> <li> <p> <code>CANCELED</code>: The query was canceled.</p> </li> </ul>
@@ -1056,11 +1056,11 @@ class AsyncInternetMonitorClient:
 
     async def start_query(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         query_type: "capo_internetmonitor.types.query_type.QueryType",
-        *,
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         filter_parameters: Optional[
             "capo_internetmonitor.types.filter_parameters.FilterParameters"
@@ -1127,9 +1127,9 @@ class AsyncInternetMonitorClient:
 
     async def stop_query(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.stop_query_output.StopQueryOutput":
         """<p>Stop a query that is progress for a specific monitor.</p>
@@ -1180,9 +1180,9 @@ class AsyncInternetMonitorClient:
 
     async def get_health_event(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         event_id: "capo_internetmonitor.types.health_event_name.HealthEventName",
-        *,
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         linked_account_id: Optional[
             "capo_internetmonitor.types.account_id.AccountId"
@@ -1238,8 +1238,8 @@ class AsyncInternetMonitorClient:
 
     async def list_health_events(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         start_time: Optional[datetime.datetime] = None,
         end_time: Optional[datetime.datetime] = None,
@@ -1317,8 +1317,8 @@ class AsyncInternetMonitorClient:
 
     async def iter_list_health_events(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         start_time: Optional[datetime.datetime] = None,
         end_time: Optional[datetime.datetime] = None,
@@ -1336,8 +1336,8 @@ class AsyncInternetMonitorClient:
         _token = next_token
         while True:
             _response = await self.list_health_events(
-                monitor_name=monitor_name,
                 config_overrides=config_overrides,
+                monitor_name=monitor_name,
                 start_time=start_time,
                 end_time=end_time,
                 next_token=_token,

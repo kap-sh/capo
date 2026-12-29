@@ -59,9 +59,9 @@ class RouteCalculatorResource:
 
     def put(
         self,
+        *,
         calculator_name: "capo_location.types.resource_name.ResourceName",
         data_source: str,
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -138,8 +138,8 @@ class RouteCalculatorResource:
 
     def read(
         self,
-        calculator_name: "capo_location.types.resource_name.ResourceName",
         *,
+        calculator_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.describe_route_calculator_response.DescribeRouteCalculatorResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Routes API V2 unless you require Grab data.</p> <ul> <li> <p> <code>DescribeRouteCalculator</code> is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Routes API version 2 has a simplified interface that can be used without creating or managing route calculator resources.</p> </li> <li> <p>If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under <code>geo-routes</code> or <code>geo_routes</code>, not under <code>location</code>.</p> </li> <li> <p>Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.</p> </li> <li> <p>Start your version 2 API journey with the Routes V2 <a href="/location/latest/APIReference/API_Operations_Amazon_Location_Service_Routes_V2.html">API Reference</a> or the <a href="/location/latest/developerguide/routes.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Retrieves the route calculator resource details.</p>
@@ -199,8 +199,8 @@ class RouteCalculatorResource:
 
     def update(
         self,
-        calculator_name: "capo_location.types.resource_name.ResourceName",
         *,
+        calculator_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -270,8 +270,8 @@ class RouteCalculatorResource:
 
     def delete(
         self,
-        calculator_name: "capo_location.types.resource_name.ResourceName",
         *,
+        calculator_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.delete_route_calculator_response.DeleteRouteCalculatorResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Routes API V2 unless you require Grab data.</p> <ul> <li> <p> <code>DeleteRouteCalculator</code> is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Routes API version 2 has a simplified interface that can be used without creating or managing route calculator resources.</p> </li> <li> <p>If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under <code>geo-routes</code> or <code>geo_routes</code>, not under <code>location</code>.</p> </li> <li> <p>Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.</p> </li> <li> <p>Start your version 2 API journey with the Routes V2 <a href="/location/latest/APIReference/API_Operations_Amazon_Location_Service_Routes_V2.html">API Reference</a> or the <a href="/location/latest/developerguide/routes.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Deletes a route calculator resource from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently.</p> </note>
@@ -381,10 +381,10 @@ class RouteCalculatorResource:
 
     def calculate_route(
         self,
+        *,
         calculator_name: "capo_location.types.resource_name.ResourceName",
         departure_position: "capo_location.types.position.Position",
         destination_position: "capo_location.types.position.Position",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         waypoint_positions: Optional[
             "capo_location.types.waypoint_position_list.WaypointPositionList"
@@ -513,10 +513,10 @@ class RouteCalculatorResource:
 
     def calculate_route_matrix(
         self,
+        *,
         calculator_name: "capo_location.types.resource_name.ResourceName",
         departure_positions: "capo_location.types.position_list.PositionList",
         destination_positions: "capo_location.types.position_list.PositionList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         travel_mode: Optional["capo_location.types.travel_mode.TravelMode"] = None,
         departure_time: Optional["capo_location.types.timestamp.Timestamp"] = None,
@@ -632,9 +632,9 @@ class AsyncRouteCalculatorResource:
 
     async def put(
         self,
+        *,
         calculator_name: "capo_location.types.resource_name.ResourceName",
         data_source: str,
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -712,8 +712,8 @@ class AsyncRouteCalculatorResource:
 
     async def read(
         self,
-        calculator_name: "capo_location.types.resource_name.ResourceName",
         *,
+        calculator_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.describe_route_calculator_response.DescribeRouteCalculatorResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Routes API V2 unless you require Grab data.</p> <ul> <li> <p> <code>DescribeRouteCalculator</code> is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Routes API version 2 has a simplified interface that can be used without creating or managing route calculator resources.</p> </li> <li> <p>If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under <code>geo-routes</code> or <code>geo_routes</code>, not under <code>location</code>.</p> </li> <li> <p>Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.</p> </li> <li> <p>Start your version 2 API journey with the Routes V2 <a href="/location/latest/APIReference/API_Operations_Amazon_Location_Service_Routes_V2.html">API Reference</a> or the <a href="/location/latest/developerguide/routes.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Retrieves the route calculator resource details.</p>
@@ -774,8 +774,8 @@ class AsyncRouteCalculatorResource:
 
     async def update(
         self,
-        calculator_name: "capo_location.types.resource_name.ResourceName",
         *,
+        calculator_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         description: Optional[
@@ -846,8 +846,8 @@ class AsyncRouteCalculatorResource:
 
     async def delete(
         self,
-        calculator_name: "capo_location.types.resource_name.ResourceName",
         *,
+        calculator_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.delete_route_calculator_response.DeleteRouteCalculatorResponse":
         """<important> <p>This operation is no longer current and may be deprecated in the future. We recommend you upgrade to the Routes API V2 unless you require Grab data.</p> <ul> <li> <p> <code>DeleteRouteCalculator</code> is part of a previous Amazon Location Service Routes API (version 1) which has been superseded by a more intuitive, powerful, and complete API (version 2).</p> </li> <li> <p>The Routes API version 2 has a simplified interface that can be used without creating or managing route calculator resources.</p> </li> <li> <p>If you are using an Amazon Web Services SDK or the Amazon Web Services CLI, note that the Routes API version 2 is found under <code>geo-routes</code> or <code>geo_routes</code>, not under <code>location</code>.</p> </li> <li> <p>Since Grab is not yet fully supported in Routes API version 2, we recommend you continue using API version 1 when using Grab.</p> </li> <li> <p>Start your version 2 API journey with the Routes V2 <a href="/location/latest/APIReference/API_Operations_Amazon_Location_Service_Routes_V2.html">API Reference</a> or the <a href="/location/latest/developerguide/routes.html">Developer Guide</a>.</p> </li> </ul> </important> <p>Deletes a route calculator resource from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently.</p> </note>
@@ -959,10 +959,10 @@ class AsyncRouteCalculatorResource:
 
     async def calculate_route(
         self,
+        *,
         calculator_name: "capo_location.types.resource_name.ResourceName",
         departure_position: "capo_location.types.position.Position",
         destination_position: "capo_location.types.position.Position",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         waypoint_positions: Optional[
             "capo_location.types.waypoint_position_list.WaypointPositionList"
@@ -1092,10 +1092,10 @@ class AsyncRouteCalculatorResource:
 
     async def calculate_route_matrix(
         self,
+        *,
         calculator_name: "capo_location.types.resource_name.ResourceName",
         departure_positions: "capo_location.types.position_list.PositionList",
         destination_positions: "capo_location.types.position_list.PositionList",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         travel_mode: Optional["capo_location.types.travel_mode.TravelMode"] = None,
         departure_time: Optional["capo_location.types.timestamp.Timestamp"] = None,

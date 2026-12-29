@@ -53,9 +53,9 @@ class GatewayRuleResource:
     def create_gateway_rule(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
+        *,
         priority: "capo_bedrock_agentcore_control.types.gateway_rule_priority.GatewayRulePriority",
         actions: "capo_bedrock_agentcore_control.types.actions.Actions",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -443,9 +443,9 @@ class AsyncGatewayRuleResource:
     async def create_gateway_rule(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
+        *,
         priority: "capo_bedrock_agentcore_control.types.gateway_rule_priority.GatewayRulePriority",
         actions: "capo_bedrock_agentcore_control.types.actions.Actions",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"

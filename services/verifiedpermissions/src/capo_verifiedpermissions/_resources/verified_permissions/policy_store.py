@@ -73,8 +73,8 @@ class PolicyStore:
 
     def create(
         self,
-        validation_settings: "capo_verifiedpermissions.types.validation_settings.ValidationSettings",
         *,
+        validation_settings: "capo_verifiedpermissions.types.validation_settings.ValidationSettings",
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
         client_token: Optional[
             "capo_verifiedpermissions.types.idempotency_token.IdempotencyToken"
@@ -172,8 +172,8 @@ class PolicyStore:
 
     def read(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
         tags: Optional[bool] = None,
     ) -> "capo_verifiedpermissions.types.get_policy_store_output.GetPolicyStoreOutput":
@@ -247,9 +247,9 @@ class PolicyStore:
 
     def update(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         validation_settings: "capo_verifiedpermissions.types.validation_settings.ValidationSettings",
-        *,
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
         deletion_protection: Optional[
             "capo_verifiedpermissions.types.deletion_protection.DeletionProtection"
@@ -328,8 +328,8 @@ class PolicyStore:
 
     def delete(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.delete_policy_store_output.DeletePolicyStoreOutput":
         """<p>Deletes the specified policy store.</p> <p>This operation is idempotent. If you specify a policy store that does not exist, the request response will still return a successful HTTP 200 status code.</p>
@@ -455,9 +455,9 @@ class PolicyStore:
 
     def batch_is_authorized(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         requests: "capo_verifiedpermissions.types.batch_is_authorized_input_list.BatchIsAuthorizedInputList",
-        *,
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
         entities: Optional[
             "capo_verifiedpermissions.types.entities_definition.EntitiesDefinition"
@@ -542,9 +542,9 @@ class PolicyStore:
 
     def batch_is_authorized_with_token(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         requests: "capo_verifiedpermissions.types.batch_is_authorized_with_token_input_list.BatchIsAuthorizedWithTokenInputList",
-        *,
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
         identity_token: Optional["capo_verifiedpermissions.types.token.Token"] = None,
         access_token: Optional["capo_verifiedpermissions.types.token.Token"] = None,
@@ -637,8 +637,8 @@ class PolicyStore:
 
     def get_schema(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.get_schema_output.GetSchemaOutput":
         r"""<p>Retrieve the details for the specified schema in the specified policy store.</p>
@@ -707,8 +707,8 @@ class PolicyStore:
 
     def is_authorized(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
         principal: Optional[
             "capo_verifiedpermissions.types.entity_identifier.EntityIdentifier"
@@ -819,8 +819,8 @@ class PolicyStore:
 
     def is_authorized_with_token(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
         identity_token: Optional["capo_verifiedpermissions.types.token.Token"] = None,
         access_token: Optional["capo_verifiedpermissions.types.token.Token"] = None,
@@ -935,9 +935,9 @@ class PolicyStore:
 
     def put_schema(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         definition: "capo_verifiedpermissions.types.schema_definition.SchemaDefinition",
-        *,
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.put_schema_output.PutSchemaOutput":
         r"""<p>Creates or updates the policy schema in the specified policy store. The schema is used to validate any Cedar policies and policy templates submitted to the policy store. Any changes to the schema validate only policies and templates submitted after the schema change. Existing policies and templates are not re-evaluated against the changed schema. If you later update a policy, then it is evaluated against the new schema at that time.</p> <note> <p>Verified Permissions is <i> <a href="https://wikipedia.org/wiki/Eventual_consistency">eventually consistent</a> </i>. It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.</p> </note>
@@ -1021,8 +1021,8 @@ class PolicyStore:
 
     def batch_get_policy(
         self,
-        requests: "capo_verifiedpermissions.types.batch_get_policy_input_list.BatchGetPolicyInputList",
         *,
+        requests: "capo_verifiedpermissions.types.batch_get_policy_input_list.BatchGetPolicyInputList",
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.batch_get_policy_output.BatchGetPolicyOutput":
         """<p>Retrieves information about a group (batch) of policies.</p> <note> <p>The <code>BatchGetPolicy</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>verifiedpermissions:GetPolicy</code> in their IAM policies.</p> </note>
@@ -1096,8 +1096,8 @@ class AsyncPolicyStore:
 
     async def create(
         self,
-        validation_settings: "capo_verifiedpermissions.types.validation_settings.ValidationSettings",
         *,
+        validation_settings: "capo_verifiedpermissions.types.validation_settings.ValidationSettings",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         client_token: Optional[
             "capo_verifiedpermissions.types.idempotency_token.IdempotencyToken"
@@ -1196,8 +1196,8 @@ class AsyncPolicyStore:
 
     async def read(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         tags: Optional[bool] = None,
     ) -> "capo_verifiedpermissions.types.get_policy_store_output.GetPolicyStoreOutput":
@@ -1272,9 +1272,9 @@ class AsyncPolicyStore:
 
     async def update(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         validation_settings: "capo_verifiedpermissions.types.validation_settings.ValidationSettings",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         deletion_protection: Optional[
             "capo_verifiedpermissions.types.deletion_protection.DeletionProtection"
@@ -1354,8 +1354,8 @@ class AsyncPolicyStore:
 
     async def delete(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.delete_policy_store_output.DeletePolicyStoreOutput":
         """<p>Deletes the specified policy store.</p> <p>This operation is idempotent. If you specify a policy store that does not exist, the request response will still return a successful HTTP 200 status code.</p>
@@ -1483,9 +1483,9 @@ class AsyncPolicyStore:
 
     async def batch_is_authorized(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         requests: "capo_verifiedpermissions.types.batch_is_authorized_input_list.BatchIsAuthorizedInputList",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         entities: Optional[
             "capo_verifiedpermissions.types.entities_definition.EntitiesDefinition"
@@ -1571,9 +1571,9 @@ class AsyncPolicyStore:
 
     async def batch_is_authorized_with_token(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         requests: "capo_verifiedpermissions.types.batch_is_authorized_with_token_input_list.BatchIsAuthorizedWithTokenInputList",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         identity_token: Optional["capo_verifiedpermissions.types.token.Token"] = None,
         access_token: Optional["capo_verifiedpermissions.types.token.Token"] = None,
@@ -1667,8 +1667,8 @@ class AsyncPolicyStore:
 
     async def get_schema(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.get_schema_output.GetSchemaOutput":
         r"""<p>Retrieve the details for the specified schema in the specified policy store.</p>
@@ -1738,8 +1738,8 @@ class AsyncPolicyStore:
 
     async def is_authorized(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         principal: Optional[
             "capo_verifiedpermissions.types.entity_identifier.EntityIdentifier"
@@ -1851,8 +1851,8 @@ class AsyncPolicyStore:
 
     async def is_authorized_with_token(
         self,
-        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         *,
+        policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         identity_token: Optional["capo_verifiedpermissions.types.token.Token"] = None,
         access_token: Optional["capo_verifiedpermissions.types.token.Token"] = None,
@@ -1968,9 +1968,9 @@ class AsyncPolicyStore:
 
     async def put_schema(
         self,
+        *,
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
         definition: "capo_verifiedpermissions.types.schema_definition.SchemaDefinition",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.put_schema_output.PutSchemaOutput":
         r"""<p>Creates or updates the policy schema in the specified policy store. The schema is used to validate any Cedar policies and policy templates submitted to the policy store. Any changes to the schema validate only policies and templates submitted after the schema change. Existing policies and templates are not re-evaluated against the changed schema. If you later update a policy, then it is evaluated against the new schema at that time.</p> <note> <p>Verified Permissions is <i> <a href="https://wikipedia.org/wiki/Eventual_consistency">eventually consistent</a> </i>. It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.</p> </note>
@@ -2055,8 +2055,8 @@ class AsyncPolicyStore:
 
     async def batch_get_policy(
         self,
-        requests: "capo_verifiedpermissions.types.batch_get_policy_input_list.BatchGetPolicyInputList",
         *,
+        requests: "capo_verifiedpermissions.types.batch_get_policy_input_list.BatchGetPolicyInputList",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.batch_get_policy_output.BatchGetPolicyOutput":
         """<p>Retrieves information about a group (batch) of policies.</p> <note> <p>The <code>BatchGetPolicy</code> operation doesn't have its own IAM permission. To authorize this operation for Amazon Web Services principals, include the permission <code>verifiedpermissions:GetPolicy</code> in their IAM policies.</p> </note>

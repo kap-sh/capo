@@ -52,9 +52,9 @@ class AccessSource:
 
     def create(
         self,
+        *,
         dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         protocol: "capo_route53globalresolver.types.dns_protocol.DnsProtocol",
-        *,
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         cidr: Optional["capo_route53globalresolver.types.cidr.Cidr"] = None,
         client_token: Optional[
@@ -150,8 +150,8 @@ class AccessSource:
 
     def read(
         self,
-        access_source_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        access_source_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.get_access_source_output.GetAccessSourceOutput":
         """<p>Retrieves information about an access source.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -199,8 +199,8 @@ class AccessSource:
 
     def update(
         self,
-        access_source_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        access_source_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         cidr: Optional["capo_route53globalresolver.types.cidr.Cidr"] = None,
         dns_view_id: Optional[
@@ -278,8 +278,8 @@ class AccessSource:
 
     def delete(
         self,
-        access_source_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        access_source_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.delete_access_source_output.DeleteAccessSourceOutput":
         """<p>Deletes an access source. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -389,9 +389,9 @@ class AsyncAccessSource:
 
     async def create(
         self,
+        *,
         dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         protocol: "capo_route53globalresolver.types.dns_protocol.DnsProtocol",
-        *,
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         cidr: Optional["capo_route53globalresolver.types.cidr.Cidr"] = None,
         client_token: Optional[
@@ -488,8 +488,8 @@ class AsyncAccessSource:
 
     async def read(
         self,
-        access_source_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        access_source_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.get_access_source_output.GetAccessSourceOutput":
         """<p>Retrieves information about an access source.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -538,8 +538,8 @@ class AsyncAccessSource:
 
     async def update(
         self,
-        access_source_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        access_source_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         cidr: Optional["capo_route53globalresolver.types.cidr.Cidr"] = None,
         dns_view_id: Optional[
@@ -618,8 +618,8 @@ class AsyncAccessSource:
 
     async def delete(
         self,
-        access_source_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        access_source_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.delete_access_source_output.DeleteAccessSourceOutput":
         """<p>Deletes an access source. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>

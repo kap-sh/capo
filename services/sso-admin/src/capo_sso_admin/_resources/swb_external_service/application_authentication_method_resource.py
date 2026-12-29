@@ -37,10 +37,10 @@ class ApplicationAuthenticationMethodResource:
 
     def put(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         authentication_method_type: "capo_sso_admin.types.authentication_method_type.AuthenticationMethodType",
         authentication_method: "capo_sso_admin.types.authentication_method.AuthenticationMethod",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> None:
         """<p>Adds or updates an authentication method for an application.</p>
@@ -91,9 +91,9 @@ class ApplicationAuthenticationMethodResource:
 
     def read(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         authentication_method_type: "capo_sso_admin.types.authentication_method_type.AuthenticationMethodType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.get_application_authentication_method_response.GetApplicationAuthenticationMethodResponse":
         """<p>Retrieves details about an authentication method used by an application.</p>
@@ -143,9 +143,9 @@ class ApplicationAuthenticationMethodResource:
 
     def delete(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         authentication_method_type: "capo_sso_admin.types.authentication_method_type.AuthenticationMethodType",
-        *,
         config_overrides: Optional[SSOAdminClientConfig] = None,
     ) -> None:
         """<p>Deletes an authentication method from an application.</p>
@@ -194,8 +194,8 @@ class ApplicationAuthenticationMethodResource:
 
     def list(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[SSOAdminClientConfig] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
     ) -> "capo_sso_admin.types.list_application_authentication_methods_response.ListApplicationAuthenticationMethodsResponse":
@@ -252,10 +252,10 @@ class AsyncApplicationAuthenticationMethodResource:
 
     async def put(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         authentication_method_type: "capo_sso_admin.types.authentication_method_type.AuthenticationMethodType",
         authentication_method: "capo_sso_admin.types.authentication_method.AuthenticationMethod",
-        *,
         config_overrides: Optional[AsyncSSOAdminClientConfig] = None,
     ) -> None:
         """<p>Adds or updates an authentication method for an application.</p>
@@ -307,9 +307,9 @@ class AsyncApplicationAuthenticationMethodResource:
 
     async def read(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         authentication_method_type: "capo_sso_admin.types.authentication_method_type.AuthenticationMethodType",
-        *,
         config_overrides: Optional[AsyncSSOAdminClientConfig] = None,
     ) -> "capo_sso_admin.types.get_application_authentication_method_response.GetApplicationAuthenticationMethodResponse":
         """<p>Retrieves details about an authentication method used by an application.</p>
@@ -360,9 +360,9 @@ class AsyncApplicationAuthenticationMethodResource:
 
     async def delete(
         self,
+        *,
         application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         authentication_method_type: "capo_sso_admin.types.authentication_method_type.AuthenticationMethodType",
-        *,
         config_overrides: Optional[AsyncSSOAdminClientConfig] = None,
     ) -> None:
         """<p>Deletes an authentication method from an application.</p>
@@ -412,8 +412,8 @@ class AsyncApplicationAuthenticationMethodResource:
 
     async def list(
         self,
-        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_sso_admin.types.application_arn.ApplicationArn",
         config_overrides: Optional[AsyncSSOAdminClientConfig] = None,
         next_token: Optional["capo_sso_admin.types.token.Token"] = None,
     ) -> "capo_sso_admin.types.list_application_authentication_methods_response.ListApplicationAuthenticationMethodsResponse":

@@ -260,11 +260,11 @@ class BackupExternalClient:
 
     def associate_disk(
         self,
+        *,
         appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         node_arn: "capo_backup_external.types.node_arn.NodeArn",
         disk_identifier: str,
         disk_type: "capo_backup_external.types.disk_type.DiskType",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.associate_disk_output.AssociateDiskOutput":
         """Associates a disk with the specified appliance node for data or metadata storage.
@@ -319,12 +319,12 @@ class BackupExternalClient:
 
     def create_appliance(
         self,
+        *,
         appliance_name: str,
         environment_type: "capo_backup_external.types.appliance_environment_type.ApplianceEnvironmentType",
         appliance_iam_role_arn: "capo_backup_external.types.role_arn.RoleArn",
         node_fault_tolerance: int,
         network_configuration: "capo_backup_external.types.appliance_network_configuration_for_create.ApplianceNetworkConfigurationForCreate",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
         client_token: Optional[
             "capo_backup_external.types.client_token.ClientToken"
@@ -403,11 +403,11 @@ class BackupExternalClient:
 
     def create_resource_provider(
         self,
+        *,
         appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         provider_configuration: "capo_backup_external.types.resource_provider_configuration.ResourceProviderConfiguration",
         provider_type: "capo_backup_external.types.resource_provider_type.ResourceProviderType",
         target_configuration: "capo_backup_external.types.resource_target_configurations.ResourceTargetConfigurations",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
         client_token: Optional[
             "capo_backup_external.types.client_token.ClientToken"
@@ -512,8 +512,8 @@ class BackupExternalClient:
 
     def delete_appliance(
         self,
-        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         *,
+        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_backup_external.types.delete_appliance_output.DeleteApplianceOutput":
@@ -566,9 +566,9 @@ class BackupExternalClient:
 
     def delete_node(
         self,
+        *,
         appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         node_arn: "capo_backup_external.types.node_arn.NodeArn",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.delete_node_output.DeleteNodeOutput":
         """Deletes the specified node from an appliance.
@@ -619,8 +619,8 @@ class BackupExternalClient:
 
     def delete_resource_provider(
         self,
-        arn: "capo_backup_external.types.resource_provider_arn.ResourceProviderArn",
         *,
+        arn: "capo_backup_external.types.resource_provider_arn.ResourceProviderArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.delete_resource_provider_output.DeleteResourceProviderOutput":
         """Deletes the specified resource provider.
@@ -669,8 +669,8 @@ class BackupExternalClient:
 
     def delete_resource_target(
         self,
-        arn: "capo_backup_external.types.resource_target_arn.ResourceTargetArn",
         *,
+        arn: "capo_backup_external.types.resource_target_arn.ResourceTargetArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.delete_resource_target_output.DeleteResourceTargetOutput":
         """Deletes the specified resource target.
@@ -719,8 +719,8 @@ class BackupExternalClient:
 
     def get_activation_credentials(
         self,
-        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         *,
+        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.get_activation_credentials_output.GetActivationCredentialsOutput":
         """Returns activation credentials and image information for the specified appliance.
@@ -779,9 +779,9 @@ class BackupExternalClient:
 
     def get_agent_download(
         self,
+        *,
         appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         platform: "capo_backup_external.types.agent_platform.AgentPlatform",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.get_agent_download_output.GetAgentDownloadOutput":
         """Returns the agent installer download URL and version for the specified appliance and platform.
@@ -844,8 +844,8 @@ class BackupExternalClient:
 
     def get_agent_upgrade_settings(
         self,
-        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         *,
+        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.get_agent_upgrade_settings_output.GetAgentUpgradeSettingsOutput":
         """Retrieves the current auto-upgrade settings for an appliance.
@@ -894,8 +894,8 @@ class BackupExternalClient:
 
     def get_appliance(
         self,
-        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         *,
+        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.get_appliance_output.GetApplianceOutput":
         """Returns the configuration and status of the specified appliance. To retrieve the nodes belonging to the appliance, use ListNodes.
@@ -944,10 +944,10 @@ class BackupExternalClient:
 
     def get_appliance_sizing_recommendation(
         self,
+        *,
         workloads: "capo_backup_external.types.sizing_workload_list.SizingWorkloadList",
         projection_years: int,
         node_type: "capo_backup_external.types.sizing_node_type.SizingNodeType",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
         node_fault_tolerance: Optional[int] = None,
     ) -> "capo_backup_external.types.get_appliance_sizing_recommendation_output.GetApplianceSizingRecommendationOutput":
@@ -1004,9 +1004,9 @@ class BackupExternalClient:
 
     def get_node(
         self,
+        *,
         appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         node_arn: "capo_backup_external.types.node_arn.NodeArn",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.get_node_output.GetNodeOutput":
         """Returns information about the specified appliance node.
@@ -1057,8 +1057,8 @@ class BackupExternalClient:
 
     def get_resource_provider(
         self,
-        arn: "capo_backup_external.types.resource_provider_arn.ResourceProviderArn",
         *,
+        arn: "capo_backup_external.types.resource_provider_arn.ResourceProviderArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.get_resource_provider_output.GetResourceProviderOutput":
         """Returns configuration, metadata, and status information for the specified resource provider.
@@ -1117,8 +1117,8 @@ class BackupExternalClient:
 
     def get_resource_target(
         self,
-        arn: "capo_backup_external.types.resource_target_arn.ResourceTargetArn",
         *,
+        arn: "capo_backup_external.types.resource_target_arn.ResourceTargetArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> (
         "capo_backup_external.types.get_resource_target_output.GetResourceTargetOutput"
@@ -1259,9 +1259,9 @@ class BackupExternalClient:
 
     def list_disks(
         self,
+        *,
         appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         node_arn: "capo_backup_external.types.node_arn.NodeArn",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_backup_external.types.next_token.NextToken"] = None,
@@ -1320,9 +1320,9 @@ class BackupExternalClient:
 
     def iter_list_disks(
         self,
+        *,
         appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         node_arn: "capo_backup_external.types.node_arn.NodeArn",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_backup_external.types.next_token.NextToken"] = None,
@@ -1330,9 +1330,9 @@ class BackupExternalClient:
         _token = next_token
         while True:
             _response = self.list_disks(
+                config_overrides=config_overrides,
                 appliance_arn=appliance_arn,
                 node_arn=node_arn,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1346,8 +1346,8 @@ class BackupExternalClient:
 
     def list_nodes(
         self,
-        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         *,
+        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_backup_external.types.next_token.NextToken"] = None,
@@ -1404,8 +1404,8 @@ class BackupExternalClient:
 
     def iter_list_nodes(
         self,
-        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         *,
+        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_backup_external.types.next_token.NextToken"] = None,
@@ -1413,8 +1413,8 @@ class BackupExternalClient:
         _token = next_token
         while True:
             _response = self.list_nodes(
-                appliance_arn=appliance_arn,
                 config_overrides=config_overrides,
+                appliance_arn=appliance_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1620,8 +1620,8 @@ class BackupExternalClient:
 
     def list_tags(
         self,
-        resource_arn: "capo_backup_external.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_backup_external.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.list_tags_output.ListTagsOutput":
         """Returns the tags associated with the specified resource.
@@ -1670,9 +1670,9 @@ class BackupExternalClient:
 
     def put_agent_upgrade_settings(
         self,
+        *,
         appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         enable_auto_upgrade: bool,
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
         start_hour_utc: Optional[
             "capo_backup_external.types.hour_of_day_utc.HourOfDayUtc"
@@ -1733,8 +1733,8 @@ class BackupExternalClient:
 
     def start_resource_provider_agent_upgrade(
         self,
-        arn: "capo_backup_external.types.resource_provider_arn.ResourceProviderArn",
         *,
+        arn: "capo_backup_external.types.resource_provider_arn.ResourceProviderArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.start_resource_provider_agent_upgrade_output.StartResourceProviderAgentUpgradeOutput":
         """Starts an agent upgrade for the specified resource provider. Returns the date and time that the upgrade started.
@@ -1783,9 +1783,9 @@ class BackupExternalClient:
 
     def start_resource_provider_migration(
         self,
+        *,
         arn: "capo_backup_external.types.resource_provider_arn.ResourceProviderArn",
         destination_appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.start_resource_provider_migration_output.StartResourceProviderMigrationOutput":
         """Starts migration of the specified resource provider to another appliance. Returns the date and time that migration started.
@@ -1836,8 +1836,8 @@ class BackupExternalClient:
 
     def start_resource_provider_sync(
         self,
-        arn: "capo_backup_external.types.resource_provider_arn.ResourceProviderArn",
         *,
+        arn: "capo_backup_external.types.resource_provider_arn.ResourceProviderArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.start_resource_provider_sync_output.StartResourceProviderSyncOutput":
         """Starts synchronization of the resource targets for the specified resource provider. Returns the date and time that synchronization started.
@@ -1886,9 +1886,9 @@ class BackupExternalClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_backup_external.types.taggable_resource_arn.TaggableResourceArn",
         tags: "capo_backup_external.types.aws_tag_map.AwsTagMap",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.tag_resource_output.TagResourceOutput":
         """Adds or updates tags on the specified resource.
@@ -1940,9 +1940,9 @@ class BackupExternalClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_backup_external.types.taggable_resource_arn.TaggableResourceArn",
         tag_keys: "capo_backup_external.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.untag_resource_output.UntagResourceOutput":
         """Removes the specified tags from a resource.
@@ -1993,8 +1993,8 @@ class BackupExternalClient:
 
     def update_appliance(
         self,
-        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         *,
+        appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
         appliance_name: Optional[str] = None,
         appliance_iam_role_arn: Optional[
@@ -2069,8 +2069,8 @@ class BackupExternalClient:
 
     def update_resource_provider(
         self,
-        arn: "capo_backup_external.types.resource_provider_arn.ResourceProviderArn",
         *,
+        arn: "capo_backup_external.types.resource_provider_arn.ResourceProviderArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
         name: Optional["capo_backup_external.types.resource_name.ResourceName"] = None,
         provider_configuration: Optional[
@@ -2169,8 +2169,8 @@ class BackupExternalClient:
 
     def update_resource_target(
         self,
-        arn: "capo_backup_external.types.resource_target_arn.ResourceTargetArn",
         *,
+        arn: "capo_backup_external.types.resource_target_arn.ResourceTargetArn",
         config_overrides: Optional[BackupExternalClientConfig] = None,
         name: Optional["capo_backup_external.types.resource_name.ResourceName"] = None,
         target_configuration: Optional[
@@ -2245,9 +2245,9 @@ class BackupExternalClient:
 
     def verify_nodes(
         self,
+        *,
         appliance_arn: "capo_backup_external.types.appliance_arn.ApplianceArn",
         node_arns: "capo_backup_external.types.node_arn_list.NodeArnList",
-        *,
         config_overrides: Optional[BackupExternalClientConfig] = None,
     ) -> "capo_backup_external.types.verify_nodes_output.VerifyNodesOutput":
         """Verifies the specified nodes, which must have a status of `PENDING_VERIFICATION`, so that they can be added to the appliance. Returns the updated management status of each node.

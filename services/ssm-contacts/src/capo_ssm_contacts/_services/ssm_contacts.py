@@ -281,10 +281,10 @@ class SSMContactsClient:
 
     def accept_page(
         self,
+        *,
         page_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         accept_type: "capo_ssm_contacts.types.accept_type.AcceptType",
         accept_code: "capo_ssm_contacts.types.accept_code.AcceptCode",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         contact_channel_id: Optional[
             "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn"
@@ -352,9 +352,9 @@ class SSMContactsClient:
 
     def activate_contact_channel(
         self,
+        *,
         contact_channel_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         activation_code: "capo_ssm_contacts.types.activation_code.ActivationCode",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.activate_contact_channel_result.ActivateContactChannelResult":
         """<p>Activates a contact's contact channel. Incident Manager can't engage a contact until the contact channel has been activated.</p>
@@ -404,10 +404,10 @@ class SSMContactsClient:
 
     def create_contact(
         self,
+        *,
         alias: "capo_ssm_contacts.types.contact_alias.ContactAlias",
         type: "capo_ssm_contacts.types.contact_type.ContactType",
         plan: "capo_ssm_contacts.types.plan.Plan",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         display_name: Optional[
             "capo_ssm_contacts.types.contact_name.ContactName"
@@ -478,11 +478,11 @@ class SSMContactsClient:
 
     def create_contact_channel(
         self,
+        *,
         contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         name: "capo_ssm_contacts.types.channel_name.ChannelName",
         type: "capo_ssm_contacts.types.channel_type.ChannelType",
         delivery_address: "capo_ssm_contacts.types.contact_channel_address.ContactChannelAddress",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         defer_activation: Optional[
             "capo_ssm_contacts.types.defer_activation.DeferActivation"
@@ -550,11 +550,11 @@ class SSMContactsClient:
 
     def create_rotation(
         self,
+        *,
         name: "capo_ssm_contacts.types.rotation_name.RotationName",
         contact_ids: "capo_ssm_contacts.types.rotation_contacts_arn_list.RotationContactsArnList",
         time_zone_id: "capo_ssm_contacts.types.time_zone_id.TimeZoneId",
         recurrence: "capo_ssm_contacts.types.recurrence_settings.RecurrenceSettings",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         start_time: Optional["capo_ssm_contacts.types.date_time.DateTime"] = None,
         tags: Optional["capo_ssm_contacts.types.tags_list.TagsList"] = None,
@@ -623,11 +623,11 @@ class SSMContactsClient:
 
     def create_rotation_override(
         self,
+        *,
         rotation_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         new_contact_ids: "capo_ssm_contacts.types.rotation_override_contacts_arn_list.RotationOverrideContactsArnList",
         start_time: "capo_ssm_contacts.types.date_time.DateTime",
         end_time: "capo_ssm_contacts.types.date_time.DateTime",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         idempotency_token: Optional[
             "capo_ssm_contacts.types.idempotency_token.IdempotencyToken"
@@ -688,8 +688,8 @@ class SSMContactsClient:
 
     def deactivate_contact_channel(
         self,
-        contact_channel_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_channel_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.deactivate_contact_channel_result.DeactivateContactChannelResult":
         """<p>To no longer receive Incident Manager engagements to a contact channel, you can deactivate the channel.</p>
@@ -737,8 +737,8 @@ class SSMContactsClient:
 
     def delete_contact(
         self,
-        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.delete_contact_result.DeleteContactResult":
         """<p>To remove a contact from Incident Manager, you can delete the contact. However, deleting a contact does not remove it from escalation plans and related response plans. Deleting an escalation plan also does not remove it from all related response plans. To modify an escalation plan, we recommend using the <a>UpdateContact</a> action to specify a different existing contact.</p>
@@ -787,8 +787,8 @@ class SSMContactsClient:
 
     def delete_contact_channel(
         self,
-        contact_channel_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_channel_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.delete_contact_channel_result.DeleteContactChannelResult":
         """<p>To stop receiving engagements on a contact channel, you can delete the channel from a contact. Deleting the contact channel does not remove it from the contact's engagement plan, but the stage that includes the channel will be ignored. If you delete the only contact channel for a contact, you'll no longer be able to engage that contact during an incident.</p>
@@ -836,8 +836,8 @@ class SSMContactsClient:
 
     def delete_rotation(
         self,
-        rotation_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        rotation_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.delete_rotation_result.DeleteRotationResult":
         """<p>Deletes a rotation from the system. If a rotation belongs to more than one on-call schedule, this operation deletes it from all of them.</p>
@@ -886,9 +886,9 @@ class SSMContactsClient:
 
     def delete_rotation_override(
         self,
+        *,
         rotation_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         rotation_override_id: "capo_ssm_contacts.types.uuid.Uuid",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.delete_rotation_override_result.DeleteRotationOverrideResult":
         """<p>Deletes an existing override for an on-call rotation.</p>
@@ -938,8 +938,8 @@ class SSMContactsClient:
 
     def describe_engagement(
         self,
-        engagement_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        engagement_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.describe_engagement_result.DescribeEngagementResult":
         """<p>Incident Manager uses engagements to engage contacts and escalation plans during an incident. Use this command to describe the engagement that occurred during an incident.</p>
@@ -988,8 +988,8 @@ class SSMContactsClient:
 
     def describe_page(
         self,
-        page_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        page_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.describe_page_result.DescribePageResult":
         """<p>Lists details of the engagement to a contact channel.</p>
@@ -1038,8 +1038,8 @@ class SSMContactsClient:
 
     def get_contact(
         self,
-        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.get_contact_result.GetContactResult":
         """<p>Retrieves information about the specified contact or escalation plan.</p>
@@ -1088,8 +1088,8 @@ class SSMContactsClient:
 
     def get_contact_channel(
         self,
-        contact_channel_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_channel_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.get_contact_channel_result.GetContactChannelResult":
         """<p>List details about a specific contact channel.</p>
@@ -1138,8 +1138,8 @@ class SSMContactsClient:
 
     def get_contact_policy(
         self,
-        contact_arn: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_arn: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.get_contact_policy_result.GetContactPolicyResult":
         """<p>Retrieves the resource policies attached to the specified contact or escalation plan.</p>
@@ -1187,8 +1187,8 @@ class SSMContactsClient:
 
     def get_rotation(
         self,
-        rotation_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        rotation_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.get_rotation_result.GetRotationResult":
         """<p>Retrieves information about an on-call rotation.</p>
@@ -1236,9 +1236,9 @@ class SSMContactsClient:
 
     def get_rotation_override(
         self,
+        *,
         rotation_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         rotation_override_id: "capo_ssm_contacts.types.uuid.Uuid",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> (
         "capo_ssm_contacts.types.get_rotation_override_result.GetRotationOverrideResult"
@@ -1290,8 +1290,8 @@ class SSMContactsClient:
 
     def list_contact_channels(
         self,
-        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         next_token: Optional[
             "capo_ssm_contacts.types.pagination_token.PaginationToken"
@@ -1352,8 +1352,8 @@ class SSMContactsClient:
 
     def iter_list_contact_channels(
         self,
-        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         next_token: Optional[
             "capo_ssm_contacts.types.pagination_token.PaginationToken"
@@ -1363,8 +1363,8 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_contact_channels(
-                contact_id=contact_id,
                 config_overrides=config_overrides,
+                contact_id=contact_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1566,8 +1566,8 @@ class SSMContactsClient:
 
     def list_page_receipts(
         self,
-        page_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        page_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         next_token: Optional[
             "capo_ssm_contacts.types.pagination_token.PaginationToken"
@@ -1625,8 +1625,8 @@ class SSMContactsClient:
 
     def iter_list_page_receipts(
         self,
-        page_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        page_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         next_token: Optional[
             "capo_ssm_contacts.types.pagination_token.PaginationToken"
@@ -1636,8 +1636,8 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_page_receipts(
-                page_id=page_id,
                 config_overrides=config_overrides,
+                page_id=page_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1651,8 +1651,8 @@ class SSMContactsClient:
 
     def list_page_resolutions(
         self,
-        page_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        page_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         next_token: Optional[
             "capo_ssm_contacts.types.pagination_token.PaginationToken"
@@ -1708,8 +1708,8 @@ class SSMContactsClient:
 
     def iter_list_page_resolutions(
         self,
-        page_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        page_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         next_token: Optional[
             "capo_ssm_contacts.types.pagination_token.PaginationToken"
@@ -1718,9 +1718,9 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_page_resolutions(
-                page_id=page_id,
                 config_overrides=config_overrides,
                 next_token=_token,
+                page_id=page_id,
             )
             _page = _resolve_path(_response, ("page_resolutions",))
             for _item in _page or []:
@@ -1732,8 +1732,8 @@ class SSMContactsClient:
 
     def list_pages_by_contact(
         self,
-        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         next_token: Optional[
             "capo_ssm_contacts.types.pagination_token.PaginationToken"
@@ -1793,8 +1793,8 @@ class SSMContactsClient:
 
     def iter_list_pages_by_contact(
         self,
-        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         next_token: Optional[
             "capo_ssm_contacts.types.pagination_token.PaginationToken"
@@ -1804,8 +1804,8 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_pages_by_contact(
-                contact_id=contact_id,
                 config_overrides=config_overrides,
+                contact_id=contact_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1819,8 +1819,8 @@ class SSMContactsClient:
 
     def list_pages_by_engagement(
         self,
-        engagement_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        engagement_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         next_token: Optional[
             "capo_ssm_contacts.types.pagination_token.PaginationToken"
@@ -1878,8 +1878,8 @@ class SSMContactsClient:
 
     def iter_list_pages_by_engagement(
         self,
-        engagement_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        engagement_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         next_token: Optional[
             "capo_ssm_contacts.types.pagination_token.PaginationToken"
@@ -1889,8 +1889,8 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_pages_by_engagement(
-                engagement_id=engagement_id,
                 config_overrides=config_overrides,
+                engagement_id=engagement_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1904,11 +1904,11 @@ class SSMContactsClient:
 
     def list_preview_rotation_shifts(
         self,
+        *,
         end_time: "capo_ssm_contacts.types.date_time.DateTime",
         members: "capo_ssm_contacts.types.rotation_preview_member_list.RotationPreviewMemberList",
         time_zone_id: "capo_ssm_contacts.types.time_zone_id.TimeZoneId",
         recurrence: "capo_ssm_contacts.types.recurrence_settings.RecurrenceSettings",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         rotation_start_time: Optional[
             "capo_ssm_contacts.types.date_time.DateTime"
@@ -1987,11 +1987,11 @@ class SSMContactsClient:
 
     def iter_list_preview_rotation_shifts(
         self,
+        *,
         end_time: "capo_ssm_contacts.types.date_time.DateTime",
         members: "capo_ssm_contacts.types.rotation_preview_member_list.RotationPreviewMemberList",
         time_zone_id: "capo_ssm_contacts.types.time_zone_id.TimeZoneId",
         recurrence: "capo_ssm_contacts.types.recurrence_settings.RecurrenceSettings",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         rotation_start_time: Optional[
             "capo_ssm_contacts.types.date_time.DateTime"
@@ -2008,13 +2008,13 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_preview_rotation_shifts(
+                config_overrides=config_overrides,
+                rotation_start_time=rotation_start_time,
+                start_time=start_time,
                 end_time=end_time,
                 members=members,
                 time_zone_id=time_zone_id,
                 recurrence=recurrence,
-                config_overrides=config_overrides,
-                rotation_start_time=rotation_start_time,
-                start_time=start_time,
                 overrides=overrides,
                 next_token=_token,
                 max_results=max_results,
@@ -2029,10 +2029,10 @@ class SSMContactsClient:
 
     def list_rotation_overrides(
         self,
+        *,
         rotation_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         start_time: "capo_ssm_contacts.types.date_time.DateTime",
         end_time: "capo_ssm_contacts.types.date_time.DateTime",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         next_token: Optional[
             "capo_ssm_contacts.types.pagination_token.PaginationToken"
@@ -2094,10 +2094,10 @@ class SSMContactsClient:
 
     def iter_list_rotation_overrides(
         self,
+        *,
         rotation_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         start_time: "capo_ssm_contacts.types.date_time.DateTime",
         end_time: "capo_ssm_contacts.types.date_time.DateTime",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         next_token: Optional[
             "capo_ssm_contacts.types.pagination_token.PaginationToken"
@@ -2107,10 +2107,10 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_rotation_overrides(
+                config_overrides=config_overrides,
                 rotation_id=rotation_id,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2213,9 +2213,9 @@ class SSMContactsClient:
 
     def list_rotation_shifts(
         self,
+        *,
         rotation_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         end_time: "capo_ssm_contacts.types.date_time.DateTime",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         start_time: Optional["capo_ssm_contacts.types.date_time.DateTime"] = None,
         next_token: Optional[
@@ -2280,9 +2280,9 @@ class SSMContactsClient:
 
     def iter_list_rotation_shifts(
         self,
+        *,
         rotation_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         end_time: "capo_ssm_contacts.types.date_time.DateTime",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         start_time: Optional["capo_ssm_contacts.types.date_time.DateTime"] = None,
         next_token: Optional[
@@ -2293,10 +2293,10 @@ class SSMContactsClient:
         _token = next_token
         while True:
             _response = self.list_rotation_shifts(
-                rotation_id=rotation_id,
-                end_time=end_time,
                 config_overrides=config_overrides,
+                rotation_id=rotation_id,
                 start_time=start_time,
+                end_time=end_time,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2310,8 +2310,8 @@ class SSMContactsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_ssm_contacts.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_ssm_contacts.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.list_tags_for_resource_result.ListTagsForResourceResult":
         """<p>Lists the tags of a contact, escalation plan, rotation, or on-call schedule.</p>
@@ -2359,9 +2359,9 @@ class SSMContactsClient:
 
     def put_contact_policy(
         self,
+        *,
         contact_arn: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         policy: "capo_ssm_contacts.types.policy.Policy",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.put_contact_policy_result.PutContactPolicyResult":
         """<p>Adds a resource policy to the specified contact or escalation plan. The resource policy is used to share the contact or escalation plan using Resource Access Manager (RAM). For more information about cross-account sharing, see <a href="https://docs.aws.amazon.com/incident-manager/latest/userguide/xa.html">Setting up cross-account functionality</a>.</p>
@@ -2412,8 +2412,8 @@ class SSMContactsClient:
 
     def send_activation_code(
         self,
-        contact_channel_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_channel_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.send_activation_code_result.SendActivationCodeResult":
         """<p>Sends an activation code to a contact channel. The contact can use this code to activate the contact channel in the console or with the <code>ActivateChannel</code> operation. Incident Manager can't engage a contact channel until it has been activated.</p>
@@ -2463,11 +2463,11 @@ class SSMContactsClient:
 
     def start_engagement(
         self,
+        *,
         contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         sender: "capo_ssm_contacts.types.sender.Sender",
         subject: "capo_ssm_contacts.types.subject.Subject",
         content: "capo_ssm_contacts.types.content.Content",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         public_subject: Optional[
             "capo_ssm_contacts.types.public_subject.PublicSubject"
@@ -2545,8 +2545,8 @@ class SSMContactsClient:
 
     def stop_engagement(
         self,
-        engagement_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        engagement_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         reason: Optional["capo_ssm_contacts.types.stop_reason.StopReason"] = None,
     ) -> "capo_ssm_contacts.types.stop_engagement_result.StopEngagementResult":
@@ -2598,9 +2598,9 @@ class SSMContactsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_ssm_contacts.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_ssm_contacts.types.tags_list.TagsList",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.tag_resource_result.TagResourceResult":
         """<p>Tags a contact or escalation plan. You can tag only contacts and escalation plans in the first region of your replication set.</p>
@@ -2651,9 +2651,9 @@ class SSMContactsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_ssm_contacts.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_ssm_contacts.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
     ) -> "capo_ssm_contacts.types.untag_resource_result.UntagResourceResult":
         """<p>Removes tags from the specified resource.</p>
@@ -2703,8 +2703,8 @@ class SSMContactsClient:
 
     def update_contact(
         self,
-        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         display_name: Optional[
             "capo_ssm_contacts.types.contact_name.ContactName"
@@ -2764,8 +2764,8 @@ class SSMContactsClient:
 
     def update_contact_channel(
         self,
-        contact_channel_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         *,
+        contact_channel_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         config_overrides: Optional[SSMContactsClientConfig] = None,
         name: Optional["capo_ssm_contacts.types.channel_name.ChannelName"] = None,
         delivery_address: Optional[
@@ -2825,9 +2825,9 @@ class SSMContactsClient:
 
     def update_rotation(
         self,
+        *,
         rotation_id: "capo_ssm_contacts.types.ssm_contacts_arn.SsmContactsArn",
         recurrence: "capo_ssm_contacts.types.recurrence_settings.RecurrenceSettings",
-        *,
         config_overrides: Optional[SSMContactsClientConfig] = None,
         contact_ids: Optional[
             "capo_ssm_contacts.types.rotation_contacts_arn_list.RotationContactsArnList"

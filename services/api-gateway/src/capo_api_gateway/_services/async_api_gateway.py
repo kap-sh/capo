@@ -453,10 +453,10 @@ class AsyncAPIGatewayClient:
 
     async def create_authorizer(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         name: "capo_api_gateway.types.string.String",
         type: "capo_api_gateway.types.authorizer_type.AuthorizerType",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         provider_ar_ns: Optional[
             "capo_api_gateway.types.list_of_ar_ns.ListOfARNs"
@@ -550,9 +550,9 @@ class AsyncAPIGatewayClient:
 
     async def create_base_path_mapping(
         self,
+        *,
         domain_name: "capo_api_gateway.types.string.String",
         rest_api_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         domain_name_id: Optional["capo_api_gateway.types.string.String"] = None,
         base_path: Optional["capo_api_gateway.types.string.String"] = None,
@@ -616,8 +616,8 @@ class AsyncAPIGatewayClient:
 
     async def create_deployment(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         stage_name: Optional["capo_api_gateway.types.string.String"] = None,
         stage_description: Optional["capo_api_gateway.types.string.String"] = None,
@@ -708,10 +708,10 @@ class AsyncAPIGatewayClient:
 
     async def create_documentation_part(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         location: "capo_api_gateway.types.documentation_part_location.DocumentationPartLocation",
         properties: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.documentation_part.DocumentationPart":
         """<p>Creates a documentation part.</p>
@@ -765,9 +765,9 @@ class AsyncAPIGatewayClient:
 
     async def create_documentation_version(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         documentation_version: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         stage_name: Optional["capo_api_gateway.types.string.String"] = None,
         description: Optional["capo_api_gateway.types.string.String"] = None,
@@ -827,8 +827,8 @@ class AsyncAPIGatewayClient:
 
     async def create_domain_name(
         self,
-        domain_name: "capo_api_gateway.types.string.String",
         *,
+        domain_name: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         certificate_name: Optional["capo_api_gateway.types.string.String"] = None,
         certificate_body: Optional["capo_api_gateway.types.string.String"] = None,
@@ -956,10 +956,10 @@ class AsyncAPIGatewayClient:
 
     async def create_domain_name_access_association(
         self,
+        *,
         domain_name_arn: "capo_api_gateway.types.string.String",
         access_association_source_type: "capo_api_gateway.types.access_association_source_type.AccessAssociationSourceType",
         access_association_source: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         tags: Optional[
             "capo_api_gateway.types.map_of_string_to_string.MapOfStringToString"
@@ -1018,10 +1018,10 @@ class AsyncAPIGatewayClient:
 
     async def create_model(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         name: "capo_api_gateway.types.string.String",
         content_type: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         description: Optional["capo_api_gateway.types.string.String"] = None,
         schema: Optional["capo_api_gateway.types.string.String"] = None,
@@ -1081,8 +1081,8 @@ class AsyncAPIGatewayClient:
 
     async def create_request_validator(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         name: Optional["capo_api_gateway.types.string.String"] = None,
         validate_request_body: Optional[
@@ -1148,10 +1148,10 @@ class AsyncAPIGatewayClient:
 
     async def create_resource(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         parent_id: "capo_api_gateway.types.string.String",
         path_part: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.resource.Resource":
         """<p>Creates a Resource resource.</p>
@@ -1203,8 +1203,8 @@ class AsyncAPIGatewayClient:
 
     async def create_rest_api(
         self,
-        name: "capo_api_gateway.types.string.String",
         *,
+        name: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         description: Optional["capo_api_gateway.types.string.String"] = None,
         version: Optional["capo_api_gateway.types.string.String"] = None,
@@ -1315,10 +1315,10 @@ class AsyncAPIGatewayClient:
 
     async def create_stage(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         stage_name: "capo_api_gateway.types.string.String",
         deployment_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         description: Optional["capo_api_gateway.types.string.String"] = None,
         cache_cluster_enabled: Optional[
@@ -1412,8 +1412,8 @@ class AsyncAPIGatewayClient:
 
     async def create_usage_plan(
         self,
-        name: "capo_api_gateway.types.string.String",
         *,
+        name: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         description: Optional["capo_api_gateway.types.string.String"] = None,
         api_stages: Optional[
@@ -1487,10 +1487,10 @@ class AsyncAPIGatewayClient:
 
     async def create_usage_plan_key(
         self,
+        *,
         usage_plan_id: "capo_api_gateway.types.string.String",
         key_id: "capo_api_gateway.types.string.String",
         key_type: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.usage_plan_key.UsagePlanKey":
         """<p>Creates a usage plan key for adding an existing API key to a usage plan.</p>
@@ -1544,9 +1544,9 @@ class AsyncAPIGatewayClient:
 
     async def create_vpc_link(
         self,
+        *,
         name: "capo_api_gateway.types.string.String",
         target_arns: "capo_api_gateway.types.list_of_string.ListOfString",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         description: Optional["capo_api_gateway.types.string.String"] = None,
         tags: Optional[
@@ -1605,8 +1605,8 @@ class AsyncAPIGatewayClient:
 
     async def delete_api_key(
         self,
-        api_key: "capo_api_gateway.types.string.String",
         *,
+        api_key: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes the ApiKey resource.</p>
@@ -1653,9 +1653,9 @@ class AsyncAPIGatewayClient:
 
     async def delete_authorizer(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         authorizer_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes an existing Authorizer resource.</p>
@@ -1704,9 +1704,9 @@ class AsyncAPIGatewayClient:
 
     async def delete_base_path_mapping(
         self,
+        *,
         domain_name: "capo_api_gateway.types.string.String",
         base_path: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         domain_name_id: Optional["capo_api_gateway.types.string.String"] = None,
     ) -> None:
@@ -1759,8 +1759,8 @@ class AsyncAPIGatewayClient:
 
     async def delete_client_certificate(
         self,
-        client_certificate_id: "capo_api_gateway.types.string.String",
         *,
+        client_certificate_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes the ClientCertificate resource.</p>
@@ -1807,9 +1807,9 @@ class AsyncAPIGatewayClient:
 
     async def delete_deployment(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         deployment_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes a Deployment resource. Deleting a deployment will only succeed if there are no Stage resources associated with it.</p>
@@ -1859,9 +1859,9 @@ class AsyncAPIGatewayClient:
 
     async def delete_documentation_part(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         documentation_part_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes a documentation part</p>
@@ -1910,9 +1910,9 @@ class AsyncAPIGatewayClient:
 
     async def delete_documentation_version(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         documentation_version: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes a documentation version.</p>
@@ -1961,8 +1961,8 @@ class AsyncAPIGatewayClient:
 
     async def delete_domain_name(
         self,
-        domain_name: "capo_api_gateway.types.string.String",
         *,
+        domain_name: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         domain_name_id: Optional["capo_api_gateway.types.string.String"] = None,
     ) -> None:
@@ -2013,8 +2013,8 @@ class AsyncAPIGatewayClient:
 
     async def delete_domain_name_access_association(
         self,
-        domain_name_access_association_arn: "capo_api_gateway.types.string.String",
         *,
+        domain_name_access_association_arn: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p> Deletes the DomainNameAccessAssociation resource.</p> <p>Only the Amazon Web Services account that created the DomainNameAccessAssociation resource can delete it. To stop an access association source in another Amazon Web Services account from accessing your private custom domain name, use the RejectDomainNameAccessAssociation operation.</p>
@@ -2061,9 +2061,9 @@ class AsyncAPIGatewayClient:
 
     async def delete_gateway_response(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         response_type: "capo_api_gateway.types.gateway_response_type.GatewayResponseType",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Clears any customization of a GatewayResponse of a specified response type on the given RestApi and resets it with the default settings.</p>
@@ -2112,10 +2112,10 @@ class AsyncAPIGatewayClient:
 
     async def delete_integration(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Represents a delete integration.</p>
@@ -2166,11 +2166,11 @@ class AsyncAPIGatewayClient:
 
     async def delete_integration_response(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
         status_code: "capo_api_gateway.types.status_code.StatusCode",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Represents a delete integration response.</p>
@@ -2223,10 +2223,10 @@ class AsyncAPIGatewayClient:
 
     async def delete_method(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes an existing Method resource.</p>
@@ -2276,11 +2276,11 @@ class AsyncAPIGatewayClient:
 
     async def delete_method_response(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
         status_code: "capo_api_gateway.types.status_code.StatusCode",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes an existing MethodResponse resource.</p>
@@ -2333,9 +2333,9 @@ class AsyncAPIGatewayClient:
 
     async def delete_model(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         model_name: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes a model.</p>
@@ -2384,9 +2384,9 @@ class AsyncAPIGatewayClient:
 
     async def delete_request_validator(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         request_validator_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes a RequestValidator of a given RestApi.</p>
@@ -2435,9 +2435,9 @@ class AsyncAPIGatewayClient:
 
     async def delete_resource(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes a Resource resource.</p>
@@ -2486,8 +2486,8 @@ class AsyncAPIGatewayClient:
 
     async def delete_rest_api(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified API.</p>
@@ -2534,9 +2534,9 @@ class AsyncAPIGatewayClient:
 
     async def delete_stage(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         stage_name: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes a Stage resource.</p>
@@ -2586,8 +2586,8 @@ class AsyncAPIGatewayClient:
 
     async def delete_usage_plan(
         self,
-        usage_plan_id: "capo_api_gateway.types.string.String",
         *,
+        usage_plan_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes a usage plan of a given plan Id.</p>
@@ -2634,9 +2634,9 @@ class AsyncAPIGatewayClient:
 
     async def delete_usage_plan_key(
         self,
+        *,
         usage_plan_id: "capo_api_gateway.types.string.String",
         key_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes a usage plan key and remove the underlying API key from the associated usage plan.</p>
@@ -2685,8 +2685,8 @@ class AsyncAPIGatewayClient:
 
     async def delete_vpc_link(
         self,
-        vpc_link_id: "capo_api_gateway.types.string.String",
         *,
+        vpc_link_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Deletes an existing VpcLink of a specified identifier.</p>
@@ -2733,9 +2733,9 @@ class AsyncAPIGatewayClient:
 
     async def flush_stage_authorizers_cache(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         stage_name: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Flushes all authorizer cache entries on a stage.</p>
@@ -2785,9 +2785,9 @@ class AsyncAPIGatewayClient:
 
     async def flush_stage_cache(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         stage_name: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Flushes a stage's cache.</p>
@@ -2932,8 +2932,8 @@ class AsyncAPIGatewayClient:
 
     async def get_api_key(
         self,
-        api_key: "capo_api_gateway.types.string.String",
         *,
+        api_key: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         include_value: Optional[
             "capo_api_gateway.types.nullable_boolean.NullableBoolean"
@@ -3084,9 +3084,9 @@ class AsyncAPIGatewayClient:
 
     async def get_authorizer(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         authorizer_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.authorizer.Authorizer":
         """<p>Describe an existing Authorizer resource.</p>
@@ -3134,8 +3134,8 @@ class AsyncAPIGatewayClient:
 
     async def get_authorizers(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -3191,9 +3191,9 @@ class AsyncAPIGatewayClient:
 
     async def get_base_path_mapping(
         self,
+        *,
         domain_name: "capo_api_gateway.types.string.String",
         base_path: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         domain_name_id: Optional["capo_api_gateway.types.string.String"] = None,
     ) -> "capo_api_gateway.types.base_path_mapping.BasePathMapping":
@@ -3247,8 +3247,8 @@ class AsyncAPIGatewayClient:
 
     async def get_base_path_mappings(
         self,
-        domain_name: "capo_api_gateway.types.string.String",
         *,
+        domain_name: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         domain_name_id: Optional["capo_api_gateway.types.string.String"] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
@@ -3310,8 +3310,8 @@ class AsyncAPIGatewayClient:
 
     async def iter_get_base_path_mappings(
         self,
-        domain_name: "capo_api_gateway.types.string.String",
         *,
+        domain_name: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         domain_name_id: Optional["capo_api_gateway.types.string.String"] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
@@ -3322,8 +3322,8 @@ class AsyncAPIGatewayClient:
         _token = position
         while True:
             _response = await self.get_base_path_mappings(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 domain_name_id=domain_name_id,
                 position=_token,
                 limit=limit,
@@ -3338,8 +3338,8 @@ class AsyncAPIGatewayClient:
 
     async def get_client_certificate(
         self,
-        client_certificate_id: "capo_api_gateway.types.string.String",
         *,
+        client_certificate_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.client_certificate.ClientCertificate":
         """<p>Gets information about the current ClientCertificate resource.</p>
@@ -3466,9 +3466,9 @@ class AsyncAPIGatewayClient:
 
     async def get_deployment(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         deployment_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         embed: Optional["capo_api_gateway.types.list_of_string.ListOfString"] = None,
     ) -> "capo_api_gateway.types.deployment.Deployment":
@@ -3521,8 +3521,8 @@ class AsyncAPIGatewayClient:
 
     async def get_deployments(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -3579,8 +3579,8 @@ class AsyncAPIGatewayClient:
 
     async def iter_get_deployments(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -3590,8 +3590,8 @@ class AsyncAPIGatewayClient:
         _token = position
         while True:
             _response = await self.get_deployments(
-                rest_api_id=rest_api_id,
                 config_overrides=config_overrides,
+                rest_api_id=rest_api_id,
                 position=_token,
                 limit=limit,
             )
@@ -3605,9 +3605,9 @@ class AsyncAPIGatewayClient:
 
     async def get_documentation_part(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         documentation_part_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.documentation_part.DocumentationPart":
         """<p>Gets a documentation part.</p>
@@ -3657,8 +3657,8 @@ class AsyncAPIGatewayClient:
 
     async def get_documentation_parts(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         type: Optional[
             "capo_api_gateway.types.documentation_part_type.DocumentationPartType"
@@ -3736,9 +3736,9 @@ class AsyncAPIGatewayClient:
 
     async def get_documentation_version(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         documentation_version: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.documentation_version.DocumentationVersion":
         """<p>Gets a documentation version.</p>
@@ -3787,8 +3787,8 @@ class AsyncAPIGatewayClient:
 
     async def get_documentation_versions(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -3846,8 +3846,8 @@ class AsyncAPIGatewayClient:
 
     async def get_domain_name(
         self,
-        domain_name: "capo_api_gateway.types.string.String",
         *,
+        domain_name: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         domain_name_id: Optional["capo_api_gateway.types.string.String"] = None,
     ) -> "capo_api_gateway.types.domain_name.DomainName":
@@ -4045,10 +4045,10 @@ class AsyncAPIGatewayClient:
 
     async def get_export(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         stage_name: "capo_api_gateway.types.string.String",
         export_type: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         parameters: Optional[
             "capo_api_gateway.types.map_of_string_to_string.MapOfStringToString"
@@ -4112,9 +4112,9 @@ class AsyncAPIGatewayClient:
 
     async def get_gateway_response(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         response_type: "capo_api_gateway.types.gateway_response_type.GatewayResponseType",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.gateway_response.GatewayResponse":
         """<p>Gets a GatewayResponse of a specified response type on the given RestApi.</p>
@@ -4164,8 +4164,8 @@ class AsyncAPIGatewayClient:
 
     async def get_gateway_responses(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -4223,10 +4223,10 @@ class AsyncAPIGatewayClient:
 
     async def get_integration(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.integration.Integration":
         """<p>Get the integration settings.</p>
@@ -4276,11 +4276,11 @@ class AsyncAPIGatewayClient:
 
     async def get_integration_response(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
         status_code: "capo_api_gateway.types.status_code.StatusCode",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.integration_response.IntegrationResponse":
         """<p>Represents a get integration response.</p>
@@ -4334,10 +4334,10 @@ class AsyncAPIGatewayClient:
 
     async def get_method(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.method.Method":
         """<p>Describe an existing Method resource.</p>
@@ -4386,11 +4386,11 @@ class AsyncAPIGatewayClient:
 
     async def get_method_response(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
         status_code: "capo_api_gateway.types.status_code.StatusCode",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.method_response.MethodResponse":
         """<p>Describes a MethodResponse resource.</p>
@@ -4443,9 +4443,9 @@ class AsyncAPIGatewayClient:
 
     async def get_model(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         model_name: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         flatten: Optional["capo_api_gateway.types.boolean.Boolean"] = None,
     ) -> "capo_api_gateway.types.model.Model":
@@ -4497,8 +4497,8 @@ class AsyncAPIGatewayClient:
 
     async def get_models(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -4554,8 +4554,8 @@ class AsyncAPIGatewayClient:
 
     async def iter_get_models(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -4565,8 +4565,8 @@ class AsyncAPIGatewayClient:
         _token = position
         while True:
             _response = await self.get_models(
-                rest_api_id=rest_api_id,
                 config_overrides=config_overrides,
+                rest_api_id=rest_api_id,
                 position=_token,
                 limit=limit,
             )
@@ -4580,9 +4580,9 @@ class AsyncAPIGatewayClient:
 
     async def get_model_template(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         model_name: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.template.Template":
         """<p>Generates a sample mapping template that can be used to transform a payload into the structure of a model.</p>
@@ -4630,9 +4630,9 @@ class AsyncAPIGatewayClient:
 
     async def get_request_validator(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         request_validator_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.request_validator.RequestValidator":
         """<p>Gets a RequestValidator of a given RestApi.</p>
@@ -4682,8 +4682,8 @@ class AsyncAPIGatewayClient:
 
     async def get_request_validators(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -4741,9 +4741,9 @@ class AsyncAPIGatewayClient:
 
     async def get_resource(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         embed: Optional["capo_api_gateway.types.list_of_string.ListOfString"] = None,
     ) -> "capo_api_gateway.types.resource.Resource":
@@ -4794,8 +4794,8 @@ class AsyncAPIGatewayClient:
 
     async def get_resources(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -4855,8 +4855,8 @@ class AsyncAPIGatewayClient:
 
     async def iter_get_resources(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -4867,8 +4867,8 @@ class AsyncAPIGatewayClient:
         _token = position
         while True:
             _response = await self.get_resources(
-                rest_api_id=rest_api_id,
                 config_overrides=config_overrides,
+                rest_api_id=rest_api_id,
                 position=_token,
                 limit=limit,
                 embed=embed,
@@ -4883,8 +4883,8 @@ class AsyncAPIGatewayClient:
 
     async def get_rest_api(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.rest_api.RestApi":
         """<p>Lists the RestApi resource in the collection.</p>
@@ -5007,10 +5007,10 @@ class AsyncAPIGatewayClient:
 
     async def get_sdk(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         stage_name: "capo_api_gateway.types.string.String",
         sdk_type: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         parameters: Optional[
             "capo_api_gateway.types.map_of_string_to_string.MapOfStringToString"
@@ -5068,8 +5068,8 @@ class AsyncAPIGatewayClient:
 
     async def get_sdk_type(
         self,
-        id: "capo_api_gateway.types.string.String",
         *,
+        id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.sdk_type.SdkType":
         """<p>Gets an SDK type.</p>
@@ -5168,9 +5168,9 @@ class AsyncAPIGatewayClient:
 
     async def get_stage(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         stage_name: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.stage.Stage":
         """<p>Gets information about a Stage resource.</p>
@@ -5220,8 +5220,8 @@ class AsyncAPIGatewayClient:
 
     async def get_stages(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         deployment_id: Optional["capo_api_gateway.types.string.String"] = None,
     ) -> "capo_api_gateway.types.stages.Stages":
@@ -5273,8 +5273,8 @@ class AsyncAPIGatewayClient:
 
     async def get_tags(
         self,
-        resource_arn: "capo_api_gateway.types.string.String",
         *,
+        resource_arn: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -5330,10 +5330,10 @@ class AsyncAPIGatewayClient:
 
     async def get_usage(
         self,
+        *,
         usage_plan_id: "capo_api_gateway.types.string.String",
         start_date: "capo_api_gateway.types.string.String",
         end_date: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         key_id: Optional["capo_api_gateway.types.string.String"] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
@@ -5397,10 +5397,10 @@ class AsyncAPIGatewayClient:
 
     async def iter_get_usage(
         self,
+        *,
         usage_plan_id: "capo_api_gateway.types.string.String",
         start_date: "capo_api_gateway.types.string.String",
         end_date: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         key_id: Optional["capo_api_gateway.types.string.String"] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
@@ -5411,11 +5411,11 @@ class AsyncAPIGatewayClient:
         _token = position
         while True:
             _response = await self.get_usage(
+                config_overrides=config_overrides,
                 usage_plan_id=usage_plan_id,
+                key_id=key_id,
                 start_date=start_date,
                 end_date=end_date,
-                config_overrides=config_overrides,
-                key_id=key_id,
                 position=_token,
                 limit=limit,
             )
@@ -5429,8 +5429,8 @@ class AsyncAPIGatewayClient:
 
     async def get_usage_plan(
         self,
-        usage_plan_id: "capo_api_gateway.types.string.String",
         *,
+        usage_plan_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.usage_plan.UsagePlan":
         """<p>Gets a usage plan of a given plan identifier.</p>
@@ -5476,9 +5476,9 @@ class AsyncAPIGatewayClient:
 
     async def get_usage_plan_key(
         self,
+        *,
         usage_plan_id: "capo_api_gateway.types.string.String",
         key_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.usage_plan_key.UsagePlanKey":
         """<p>Gets a usage plan key of a given key identifier.</p>
@@ -5528,8 +5528,8 @@ class AsyncAPIGatewayClient:
 
     async def get_usage_plan_keys(
         self,
-        usage_plan_id: "capo_api_gateway.types.string.String",
         *,
+        usage_plan_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -5591,8 +5591,8 @@ class AsyncAPIGatewayClient:
 
     async def iter_get_usage_plan_keys(
         self,
-        usage_plan_id: "capo_api_gateway.types.string.String",
         *,
+        usage_plan_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         position: Optional["capo_api_gateway.types.string.String"] = None,
         limit: Optional[
@@ -5603,8 +5603,8 @@ class AsyncAPIGatewayClient:
         _token = position
         while True:
             _response = await self.get_usage_plan_keys(
-                usage_plan_id=usage_plan_id,
                 config_overrides=config_overrides,
+                usage_plan_id=usage_plan_id,
                 position=_token,
                 limit=limit,
                 name_query=name_query,
@@ -5702,8 +5702,8 @@ class AsyncAPIGatewayClient:
 
     async def get_vpc_link(
         self,
-        vpc_link_id: "capo_api_gateway.types.string.String",
         *,
+        vpc_link_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> "capo_api_gateway.types.vpc_link.VpcLink":
         """<p>Gets a specified VPC link under the caller's account in a region.</p>
@@ -5826,9 +5826,9 @@ class AsyncAPIGatewayClient:
 
     async def import_api_keys(
         self,
+        *,
         body: "capo_api_gateway.types.blob.Blob",
         format: "capo_api_gateway.types.api_keys_format.ApiKeysFormat",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         fail_on_warnings: Optional["capo_api_gateway.types.boolean.Boolean"] = None,
     ) -> "capo_api_gateway.types.api_key_ids.ApiKeyIds":
@@ -5882,9 +5882,9 @@ class AsyncAPIGatewayClient:
 
     async def import_documentation_parts(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         body: "capo_api_gateway.types.blob.Blob",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         mode: Optional["capo_api_gateway.types.put_mode.PutMode"] = None,
         fail_on_warnings: Optional["capo_api_gateway.types.boolean.Boolean"] = None,
@@ -5944,8 +5944,8 @@ class AsyncAPIGatewayClient:
 
     async def import_rest_api(
         self,
-        body: "capo_api_gateway.types.blob.Blob",
         *,
+        body: "capo_api_gateway.types.blob.Blob",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         fail_on_warnings: Optional["capo_api_gateway.types.boolean.Boolean"] = None,
         parameters: Optional[
@@ -6003,9 +6003,9 @@ class AsyncAPIGatewayClient:
 
     async def put_gateway_response(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         response_type: "capo_api_gateway.types.gateway_response_type.GatewayResponseType",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         status_code: Optional["capo_api_gateway.types.status_code.StatusCode"] = None,
         response_parameters: Optional[
@@ -6073,11 +6073,11 @@ class AsyncAPIGatewayClient:
 
     async def put_integration(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
         type: "capo_api_gateway.types.integration_type.IntegrationType",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         integration_http_method: Optional[
             "capo_api_gateway.types.string.String"
@@ -6206,11 +6206,11 @@ class AsyncAPIGatewayClient:
 
     async def put_integration_response(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
         status_code: "capo_api_gateway.types.status_code.StatusCode",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         selection_pattern: Optional["capo_api_gateway.types.string.String"] = None,
         response_parameters: Optional[
@@ -6288,11 +6288,11 @@ class AsyncAPIGatewayClient:
 
     async def put_method(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
         authorization_type: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         authorizer_id: Optional["capo_api_gateway.types.string.String"] = None,
         api_key_required: Optional["capo_api_gateway.types.boolean.Boolean"] = None,
@@ -6380,11 +6380,11 @@ class AsyncAPIGatewayClient:
 
     async def put_method_response(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
         status_code: "capo_api_gateway.types.status_code.StatusCode",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         response_parameters: Optional[
             "capo_api_gateway.types.map_of_string_to_boolean.MapOfStringToBoolean"
@@ -6452,9 +6452,9 @@ class AsyncAPIGatewayClient:
 
     async def put_rest_api(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         body: "capo_api_gateway.types.blob.Blob",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         mode: Optional["capo_api_gateway.types.put_mode.PutMode"] = None,
         fail_on_warnings: Optional["capo_api_gateway.types.boolean.Boolean"] = None,
@@ -6518,9 +6518,9 @@ class AsyncAPIGatewayClient:
 
     async def reject_domain_name_access_association(
         self,
+        *,
         domain_name_access_association_arn: "capo_api_gateway.types.string.String",
         domain_name_arn: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Rejects a domain name access association with a private custom domain name.</p> <p>To reject a domain name access association with an access association source in another Amazon Web Services account, use this operation. To remove a domain name access association with an access association source in your own account, use the DeleteDomainNameAccessAssociation operation.</p>
@@ -6569,9 +6569,9 @@ class AsyncAPIGatewayClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_api_gateway.types.string.String",
         tags: "capo_api_gateway.types.map_of_string_to_string.MapOfStringToString",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Adds or updates a tag on a given resource.</p>
@@ -6621,9 +6621,9 @@ class AsyncAPIGatewayClient:
 
     async def test_invoke_authorizer(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         authorizer_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         headers: Optional[
             "capo_api_gateway.types.map_of_string_to_string.MapOfStringToString"
@@ -6705,10 +6705,10 @@ class AsyncAPIGatewayClient:
 
     async def test_invoke_method(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         path_with_query_string: Optional["capo_api_gateway.types.string.String"] = None,
         body: Optional["capo_api_gateway.types.string.String"] = None,
@@ -6790,9 +6790,9 @@ class AsyncAPIGatewayClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_api_gateway.types.string.String",
         tag_keys: "capo_api_gateway.types.list_of_string.ListOfString",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
     ) -> None:
         """<p>Removes a tag from a given resource.</p>
@@ -6893,8 +6893,8 @@ class AsyncAPIGatewayClient:
 
     async def update_api_key(
         self,
-        api_key: "capo_api_gateway.types.string.String",
         *,
+        api_key: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -6948,9 +6948,9 @@ class AsyncAPIGatewayClient:
 
     async def update_authorizer(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         authorizer_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7006,9 +7006,9 @@ class AsyncAPIGatewayClient:
 
     async def update_base_path_mapping(
         self,
+        *,
         domain_name: "capo_api_gateway.types.string.String",
         base_path: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         domain_name_id: Optional["capo_api_gateway.types.string.String"] = None,
         patch_operations: Optional[
@@ -7070,8 +7070,8 @@ class AsyncAPIGatewayClient:
 
     async def update_client_certificate(
         self,
-        client_certificate_id: "capo_api_gateway.types.string.String",
         *,
+        client_certificate_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7127,9 +7127,9 @@ class AsyncAPIGatewayClient:
 
     async def update_deployment(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         deployment_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7186,9 +7186,9 @@ class AsyncAPIGatewayClient:
 
     async def update_documentation_part(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         documentation_part_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7246,9 +7246,9 @@ class AsyncAPIGatewayClient:
 
     async def update_documentation_version(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         documentation_version: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7306,8 +7306,8 @@ class AsyncAPIGatewayClient:
 
     async def update_domain_name(
         self,
-        domain_name: "capo_api_gateway.types.string.String",
         *,
+        domain_name: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         domain_name_id: Optional["capo_api_gateway.types.string.String"] = None,
         patch_operations: Optional[
@@ -7365,9 +7365,9 @@ class AsyncAPIGatewayClient:
 
     async def update_gateway_response(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         response_type: "capo_api_gateway.types.gateway_response_type.GatewayResponseType",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7425,10 +7425,10 @@ class AsyncAPIGatewayClient:
 
     async def update_integration(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7486,11 +7486,11 @@ class AsyncAPIGatewayClient:
 
     async def update_integration_response(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
         status_code: "capo_api_gateway.types.status_code.StatusCode",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7552,10 +7552,10 @@ class AsyncAPIGatewayClient:
 
     async def update_method(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7612,11 +7612,11 @@ class AsyncAPIGatewayClient:
 
     async def update_method_response(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
         http_method: "capo_api_gateway.types.string.String",
         status_code: "capo_api_gateway.types.status_code.StatusCode",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7678,9 +7678,9 @@ class AsyncAPIGatewayClient:
 
     async def update_model(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         model_name: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7736,9 +7736,9 @@ class AsyncAPIGatewayClient:
 
     async def update_request_validator(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         request_validator_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7796,9 +7796,9 @@ class AsyncAPIGatewayClient:
 
     async def update_resource(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         resource_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7853,8 +7853,8 @@ class AsyncAPIGatewayClient:
 
     async def update_rest_api(
         self,
-        rest_api_id: "capo_api_gateway.types.string.String",
         *,
+        rest_api_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7908,9 +7908,9 @@ class AsyncAPIGatewayClient:
 
     async def update_stage(
         self,
+        *,
         rest_api_id: "capo_api_gateway.types.string.String",
         stage_name: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -7966,9 +7966,9 @@ class AsyncAPIGatewayClient:
 
     async def update_usage(
         self,
+        *,
         usage_plan_id: "capo_api_gateway.types.string.String",
         key_id: "capo_api_gateway.types.string.String",
-        *,
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -8024,8 +8024,8 @@ class AsyncAPIGatewayClient:
 
     async def update_usage_plan(
         self,
-        usage_plan_id: "capo_api_gateway.types.string.String",
         *,
+        usage_plan_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"
@@ -8079,8 +8079,8 @@ class AsyncAPIGatewayClient:
 
     async def update_vpc_link(
         self,
-        vpc_link_id: "capo_api_gateway.types.string.String",
         *,
+        vpc_link_id: "capo_api_gateway.types.string.String",
         config_overrides: Optional[AsyncAPIGatewayClientConfig] = None,
         patch_operations: Optional[
             "capo_api_gateway.types.list_of_patch_operation.ListOfPatchOperation"

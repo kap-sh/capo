@@ -34,8 +34,8 @@ class ManagedThingStateResource:
 
     def get_managed_thing_state(
         self,
-        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_state_response.GetManagedThingStateResponse":
         """<p> Returns the managed thing state for the given device Id.</p>
@@ -100,8 +100,8 @@ class AsyncManagedThingStateResource:
 
     async def get_managed_thing_state(
         self,
-        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         *,
+        managed_thing_id: "capo_iot_managed_integrations.types.managed_thing_id.ManagedThingId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_managed_thing_state_response.GetManagedThingStateResponse":
         """<p> Returns the managed thing state for the given device Id.</p>

@@ -71,8 +71,8 @@ class GeofenceCollectionResource:
 
     def put(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         pricing_plan_data_source: Optional[str] = None,
@@ -153,8 +153,8 @@ class GeofenceCollectionResource:
 
     def read(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.describe_geofence_collection_response.DescribeGeofenceCollectionResponse":
         """<p>Retrieves the geofence collection details.</p>
@@ -214,8 +214,8 @@ class GeofenceCollectionResource:
 
     def update(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         pricing_plan_data_source: Optional[str] = None,
@@ -287,8 +287,8 @@ class GeofenceCollectionResource:
 
     def delete(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.delete_geofence_collection_response.DeleteGeofenceCollectionResponse":
         """<p>Deletes a geofence collection from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently. If the geofence collection is the target of a tracker resource, the devices will no longer be monitored.</p> </note>
@@ -400,9 +400,9 @@ class GeofenceCollectionResource:
 
     def batch_delete_geofence(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         geofence_ids: "capo_location.types.id_list.IdList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> (
         "capo_location.types.batch_delete_geofence_response.BatchDeleteGeofenceResponse"
@@ -454,9 +454,9 @@ class GeofenceCollectionResource:
 
     def batch_evaluate_geofences(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         device_position_updates: "capo_location.types.device_position_update_list.DevicePositionUpdateList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.batch_evaluate_geofences_response.BatchEvaluateGeofencesResponse":
         """<p>Evaluates device positions against the geofence geometries from a given geofence collection.</p> <p>This operation always returns an empty response because geofences are asynchronously evaluated. The evaluation determines if the device has entered or exited a geofenced area, and then publishes one of the following events to Amazon EventBridge:</p> <ul> <li> <p> <code>ENTER</code> if Amazon Location determines that the tracked device has entered a geofenced area.</p> </li> <li> <p> <code>EXIT</code> if Amazon Location determines that the tracked device has exited a geofenced area.</p> </li> </ul> <note> <p>The last geofence that a device was observed within is tracked for 30 days after the most recent device position update.</p> </note> <note> <p>Geofence evaluation uses the given device position. It does not account for the optional <code>Accuracy</code> of a <code>DevicePositionUpdate</code>.</p> </note> <note> <p>The <code>DeviceID</code> is used as a string to represent the device. You do not need to have a <code>Tracker</code> associated with the <code>DeviceID</code>.</p> </note>
@@ -533,9 +533,9 @@ class GeofenceCollectionResource:
 
     def batch_put_geofence(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         entries: "capo_location.types.batch_put_geofence_request_entry_list.BatchPutGeofenceRequestEntryList",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.batch_put_geofence_response.BatchPutGeofenceResponse":
         """<p>A batch request for storing geofence geometries into a given geofence collection, or updates the geometry of an existing geofence if a geofence ID is included in the request.</p>
@@ -608,9 +608,9 @@ class GeofenceCollectionResource:
 
     def forecast_geofence_events(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         device_state: "capo_location.types.forecast_geofence_events_device_state.ForecastGeofenceEventsDeviceState",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         time_horizon_minutes: Optional[float] = None,
         distance_unit: Optional[
@@ -709,9 +709,9 @@ class GeofenceCollectionResource:
 
     def get_geofence(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         geofence_id: "capo_location.types.id.Id",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.get_geofence_response.GetGeofenceResponse":
         """<p>Retrieves the geofence details from a geofence collection.</p> <note> <p>The returned geometry will always match the geometry format used when the geofence was created.</p> </note>
@@ -769,8 +769,8 @@ class GeofenceCollectionResource:
 
     def list_geofences(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         next_token: Optional["capo_location.types.large_token.LargeToken"] = None,
         max_results: Optional[int] = None,
@@ -834,10 +834,10 @@ class GeofenceCollectionResource:
 
     def put_geofence(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         geofence_id: "capo_location.types.id.Id",
         geometry: "capo_location.types.geofence_geometry.GeofenceGeometry",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         geofence_properties: Optional[
             "capo_location.types.property_map.PropertyMap"
@@ -918,8 +918,8 @@ class AsyncGeofenceCollectionResource:
 
     async def put(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         pricing_plan_data_source: Optional[str] = None,
@@ -1001,8 +1001,8 @@ class AsyncGeofenceCollectionResource:
 
     async def read(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.describe_geofence_collection_response.DescribeGeofenceCollectionResponse":
         """<p>Retrieves the geofence collection details.</p>
@@ -1063,8 +1063,8 @@ class AsyncGeofenceCollectionResource:
 
     async def update(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         pricing_plan: Optional["capo_location.types.pricing_plan.PricingPlan"] = None,
         pricing_plan_data_source: Optional[str] = None,
@@ -1137,8 +1137,8 @@ class AsyncGeofenceCollectionResource:
 
     async def delete(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.delete_geofence_collection_response.DeleteGeofenceCollectionResponse":
         """<p>Deletes a geofence collection from your Amazon Web Services account.</p> <note> <p>This operation deletes the resource permanently. If the geofence collection is the target of a tracker resource, the devices will no longer be monitored.</p> </note>
@@ -1252,9 +1252,9 @@ class AsyncGeofenceCollectionResource:
 
     async def batch_delete_geofence(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         geofence_ids: "capo_location.types.id_list.IdList",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> (
         "capo_location.types.batch_delete_geofence_response.BatchDeleteGeofenceResponse"
@@ -1307,9 +1307,9 @@ class AsyncGeofenceCollectionResource:
 
     async def batch_evaluate_geofences(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         device_position_updates: "capo_location.types.device_position_update_list.DevicePositionUpdateList",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.batch_evaluate_geofences_response.BatchEvaluateGeofencesResponse":
         """<p>Evaluates device positions against the geofence geometries from a given geofence collection.</p> <p>This operation always returns an empty response because geofences are asynchronously evaluated. The evaluation determines if the device has entered or exited a geofenced area, and then publishes one of the following events to Amazon EventBridge:</p> <ul> <li> <p> <code>ENTER</code> if Amazon Location determines that the tracked device has entered a geofenced area.</p> </li> <li> <p> <code>EXIT</code> if Amazon Location determines that the tracked device has exited a geofenced area.</p> </li> </ul> <note> <p>The last geofence that a device was observed within is tracked for 30 days after the most recent device position update.</p> </note> <note> <p>Geofence evaluation uses the given device position. It does not account for the optional <code>Accuracy</code> of a <code>DevicePositionUpdate</code>.</p> </note> <note> <p>The <code>DeviceID</code> is used as a string to represent the device. You do not need to have a <code>Tracker</code> associated with the <code>DeviceID</code>.</p> </note>
@@ -1387,9 +1387,9 @@ class AsyncGeofenceCollectionResource:
 
     async def batch_put_geofence(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         entries: "capo_location.types.batch_put_geofence_request_entry_list.BatchPutGeofenceRequestEntryList",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.batch_put_geofence_response.BatchPutGeofenceResponse":
         """<p>A batch request for storing geofence geometries into a given geofence collection, or updates the geometry of an existing geofence if a geofence ID is included in the request.</p>
@@ -1463,9 +1463,9 @@ class AsyncGeofenceCollectionResource:
 
     async def forecast_geofence_events(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         device_state: "capo_location.types.forecast_geofence_events_device_state.ForecastGeofenceEventsDeviceState",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         time_horizon_minutes: Optional[float] = None,
         distance_unit: Optional[
@@ -1565,9 +1565,9 @@ class AsyncGeofenceCollectionResource:
 
     async def get_geofence(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         geofence_id: "capo_location.types.id.Id",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.get_geofence_response.GetGeofenceResponse":
         """<p>Retrieves the geofence details from a geofence collection.</p> <note> <p>The returned geometry will always match the geometry format used when the geofence was created.</p> </note>
@@ -1626,8 +1626,8 @@ class AsyncGeofenceCollectionResource:
 
     async def list_geofences(
         self,
-        collection_name: "capo_location.types.resource_name.ResourceName",
         *,
+        collection_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         next_token: Optional["capo_location.types.large_token.LargeToken"] = None,
         max_results: Optional[int] = None,
@@ -1692,10 +1692,10 @@ class AsyncGeofenceCollectionResource:
 
     async def put_geofence(
         self,
+        *,
         collection_name: "capo_location.types.resource_name.ResourceName",
         geofence_id: "capo_location.types.id.Id",
         geometry: "capo_location.types.geofence_geometry.GeofenceGeometry",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         geofence_properties: Optional[
             "capo_location.types.property_map.PropertyMap"

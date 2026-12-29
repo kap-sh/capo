@@ -55,13 +55,13 @@ class TrainedModelInferenceJob:
 
     def create(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         name: "capo_cleanroomsml.types.name_string.NameString",
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
         resource_config: "capo_cleanroomsml.types.inference_resource_config.InferenceResourceConfig",
         output_configuration: "capo_cleanroomsml.types.inference_output_configuration.InferenceOutputConfiguration",
         data_source: "capo_cleanroomsml.types.model_inference_data_source.ModelInferenceDataSource",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         trained_model_version_identifier: Optional[
             "capo_cleanroomsml.types.uuid.UUID"
@@ -170,9 +170,9 @@ class TrainedModelInferenceJob:
 
     def read(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         trained_model_inference_job_arn: "capo_cleanroomsml.types.trained_model_inference_job_arn.TrainedModelInferenceJobArn",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_trained_model_inference_job_response.GetTrainedModelInferenceJobResponse":
         """<p>Returns information about a trained model inference job.</p>
@@ -221,8 +221,8 @@ class TrainedModelInferenceJob:
 
     def list(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -290,9 +290,9 @@ class TrainedModelInferenceJob:
 
     def cancel_trained_model_inference_job(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         trained_model_inference_job_arn: "capo_cleanroomsml.types.trained_model_inference_job_arn.TrainedModelInferenceJobArn",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Submits a request to cancel a trained model inference job.</p>
@@ -345,13 +345,13 @@ class AsyncTrainedModelInferenceJob:
 
     async def create(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         name: "capo_cleanroomsml.types.name_string.NameString",
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
         resource_config: "capo_cleanroomsml.types.inference_resource_config.InferenceResourceConfig",
         output_configuration: "capo_cleanroomsml.types.inference_output_configuration.InferenceOutputConfiguration",
         data_source: "capo_cleanroomsml.types.model_inference_data_source.ModelInferenceDataSource",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         trained_model_version_identifier: Optional[
             "capo_cleanroomsml.types.uuid.UUID"
@@ -461,9 +461,9 @@ class AsyncTrainedModelInferenceJob:
 
     async def read(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         trained_model_inference_job_arn: "capo_cleanroomsml.types.trained_model_inference_job_arn.TrainedModelInferenceJobArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_trained_model_inference_job_response.GetTrainedModelInferenceJobResponse":
         """<p>Returns information about a trained model inference job.</p>
@@ -513,8 +513,8 @@ class AsyncTrainedModelInferenceJob:
 
     async def list(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -583,9 +583,9 @@ class AsyncTrainedModelInferenceJob:
 
     async def cancel_trained_model_inference_job(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         trained_model_inference_job_arn: "capo_cleanroomsml.types.trained_model_inference_job_arn.TrainedModelInferenceJobArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Submits a request to cancel a trained model inference job.</p>

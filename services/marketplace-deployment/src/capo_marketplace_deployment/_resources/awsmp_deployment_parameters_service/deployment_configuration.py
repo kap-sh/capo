@@ -36,10 +36,10 @@ class DeploymentConfiguration:
 
     def read(
         self,
+        *,
         catalog: "capo_marketplace_deployment.types.catalog.Catalog",
         product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         delivery_option_type: "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
-        *,
         config_overrides: Optional[MarketplaceDeploymentClientConfig] = None,
     ) -> "capo_marketplace_deployment.types.get_deployment_configuration_response.GetDeploymentConfigurationResponse":
         """<p>Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can call this operation.</p> <p>If the product and delivery option have no active deployment configuration, the operation returns a <code>ResourceNotFoundException</code>.</p>
@@ -110,10 +110,10 @@ class AsyncDeploymentConfiguration:
 
     async def read(
         self,
+        *,
         catalog: "capo_marketplace_deployment.types.catalog.Catalog",
         product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
         delivery_option_type: "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
-        *,
         config_overrides: Optional[AsyncMarketplaceDeploymentClientConfig] = None,
     ) -> "capo_marketplace_deployment.types.get_deployment_configuration_response.GetDeploymentConfigurationResponse":
         """<p>Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can call this operation.</p> <p>If the product and delivery option have no active deployment configuration, the operation returns a <code>ResourceNotFoundException</code>.</p>

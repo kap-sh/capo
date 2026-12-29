@@ -51,9 +51,9 @@ class RouterNetworkInterfaceResource:
 
     def create(
         self,
+        *,
         name: str,
         configuration: "capo_mediaconnect.types.router_network_interface_configuration.RouterNetworkInterfaceConfiguration",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         region_name: Optional[str] = None,
         tags: Optional["capo_mediaconnect.types.__map_of_string.__mapOfString"] = None,
@@ -120,8 +120,8 @@ class RouterNetworkInterfaceResource:
 
     def read(
         self,
-        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         *,
+        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_network_interface_response.GetRouterNetworkInterfaceResponse":
         """<p>Retrieves information about a specific router network interface in AWS Elemental MediaConnect.</p>
@@ -171,8 +171,8 @@ class RouterNetworkInterfaceResource:
 
     def update(
         self,
-        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         *,
+        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         name: Optional[str] = None,
         configuration: Optional[
@@ -231,8 +231,8 @@ class RouterNetworkInterfaceResource:
 
     def delete(
         self,
-        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         *,
+        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_router_network_interface_response.DeleteRouterNetworkInterfaceResponse":
         """<p>Deletes a router network interface from AWS Elemental MediaConnect.</p>
@@ -341,8 +341,8 @@ class RouterNetworkInterfaceResource:
 
     def batch_get_router_network_interface(
         self,
-        arns: "capo_mediaconnect.types.router_network_interface_arn_list.RouterNetworkInterfaceArnList",
         *,
+        arns: "capo_mediaconnect.types.router_network_interface_arn_list.RouterNetworkInterfaceArnList",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_router_network_interface_response.BatchGetRouterNetworkInterfaceResponse":
         """<p>Retrieves information about multiple router network interfaces in AWS Elemental MediaConnect.</p>
@@ -395,9 +395,9 @@ class AsyncRouterNetworkInterfaceResource:
 
     async def create(
         self,
+        *,
         name: str,
         configuration: "capo_mediaconnect.types.router_network_interface_configuration.RouterNetworkInterfaceConfiguration",
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         region_name: Optional[str] = None,
         tags: Optional["capo_mediaconnect.types.__map_of_string.__mapOfString"] = None,
@@ -465,8 +465,8 @@ class AsyncRouterNetworkInterfaceResource:
 
     async def read(
         self,
-        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         *,
+        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_router_network_interface_response.GetRouterNetworkInterfaceResponse":
         """<p>Retrieves information about a specific router network interface in AWS Elemental MediaConnect.</p>
@@ -517,8 +517,8 @@ class AsyncRouterNetworkInterfaceResource:
 
     async def update(
         self,
-        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         *,
+        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         name: Optional[str] = None,
         configuration: Optional[
@@ -578,8 +578,8 @@ class AsyncRouterNetworkInterfaceResource:
 
     async def delete(
         self,
-        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         *,
+        arn: "capo_mediaconnect.types.router_network_interface_arn.RouterNetworkInterfaceArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_router_network_interface_response.DeleteRouterNetworkInterfaceResponse":
         """<p>Deletes a router network interface from AWS Elemental MediaConnect.</p>
@@ -690,8 +690,8 @@ class AsyncRouterNetworkInterfaceResource:
 
     async def batch_get_router_network_interface(
         self,
-        arns: "capo_mediaconnect.types.router_network_interface_arn_list.RouterNetworkInterfaceArnList",
         *,
+        arns: "capo_mediaconnect.types.router_network_interface_arn_list.RouterNetworkInterfaceArnList",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_router_network_interface_response.BatchGetRouterNetworkInterfaceResponse":
         """<p>Retrieves information about multiple router network interfaces in AWS Elemental MediaConnect.</p>

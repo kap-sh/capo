@@ -70,10 +70,10 @@ class DbClusterResource:
 
     def create(
         self,
+        *,
         name: "capo_timestream_influxdb.types.db_cluster_name.DbClusterName",
         vpc_subnet_ids: "capo_timestream_influxdb.types.vpc_subnet_id_list.VpcSubnetIdList",
         vpc_security_group_ids: "capo_timestream_influxdb.types.vpc_security_group_id_list.VpcSecurityGroupIdList",
-        *,
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
         username: Optional["capo_timestream_influxdb.types.username.Username"] = None,
         password: Optional["capo_timestream_influxdb.types.password.Password"] = None,
@@ -245,8 +245,8 @@ class DbClusterResource:
 
     def read(
         self,
-        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         *,
+        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
     ) -> "capo_timestream_influxdb.types.get_db_cluster_output.GetDbClusterOutput":
         """<p>Retrieves information about a Timestream for InfluxDB cluster.</p>
@@ -294,8 +294,8 @@ class DbClusterResource:
 
     def update(
         self,
-        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         *,
+        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
         log_delivery_configuration: Optional[
             "capo_timestream_influxdb.types.log_delivery_configuration.LogDeliveryConfiguration"
@@ -392,8 +392,8 @@ class DbClusterResource:
 
     def delete(
         self,
-        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         *,
+        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
         retain_automated_backups: Optional[bool] = None,
     ) -> (
@@ -505,8 +505,8 @@ class DbClusterResource:
 
     def list_db_instances_for_cluster(
         self,
-        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         *,
+        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
         next_token: Optional[
             "capo_timestream_influxdb.types.next_token.NextToken"
@@ -566,8 +566,8 @@ class DbClusterResource:
 
     def reboot_db_cluster(
         self,
-        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         *,
+        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
         instance_ids: Optional[
             "capo_timestream_influxdb.types.db_instance_id_list.DbInstanceIdList"
@@ -629,10 +629,10 @@ class AsyncDbClusterResource:
 
     async def create(
         self,
+        *,
         name: "capo_timestream_influxdb.types.db_cluster_name.DbClusterName",
         vpc_subnet_ids: "capo_timestream_influxdb.types.vpc_subnet_id_list.VpcSubnetIdList",
         vpc_security_group_ids: "capo_timestream_influxdb.types.vpc_security_group_id_list.VpcSecurityGroupIdList",
-        *,
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
         username: Optional["capo_timestream_influxdb.types.username.Username"] = None,
         password: Optional["capo_timestream_influxdb.types.password.Password"] = None,
@@ -805,8 +805,8 @@ class AsyncDbClusterResource:
 
     async def read(
         self,
-        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         *,
+        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
     ) -> "capo_timestream_influxdb.types.get_db_cluster_output.GetDbClusterOutput":
         """<p>Retrieves information about a Timestream for InfluxDB cluster.</p>
@@ -855,8 +855,8 @@ class AsyncDbClusterResource:
 
     async def update(
         self,
-        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         *,
+        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
         log_delivery_configuration: Optional[
             "capo_timestream_influxdb.types.log_delivery_configuration.LogDeliveryConfiguration"
@@ -954,8 +954,8 @@ class AsyncDbClusterResource:
 
     async def delete(
         self,
-        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         *,
+        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
         retain_automated_backups: Optional[bool] = None,
     ) -> (
@@ -1069,8 +1069,8 @@ class AsyncDbClusterResource:
 
     async def list_db_instances_for_cluster(
         self,
-        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         *,
+        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
         next_token: Optional[
             "capo_timestream_influxdb.types.next_token.NextToken"
@@ -1131,8 +1131,8 @@ class AsyncDbClusterResource:
 
     async def reboot_db_cluster(
         self,
-        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         *,
+        db_cluster_id: "capo_timestream_influxdb.types.db_cluster_id.DbClusterId",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
         instance_ids: Optional[
             "capo_timestream_influxdb.types.db_instance_id_list.DbInstanceIdList"

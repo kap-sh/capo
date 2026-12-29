@@ -49,8 +49,8 @@ class PaymentSessionResource:
     def create(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
-        expiry_time_in_minutes: int,
         *,
+        expiry_time_in_minutes: int,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -317,8 +317,8 @@ class AsyncPaymentSessionResource:
     async def create(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
-        expiry_time_in_minutes: int,
         *,
+        expiry_time_in_minutes: int,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[

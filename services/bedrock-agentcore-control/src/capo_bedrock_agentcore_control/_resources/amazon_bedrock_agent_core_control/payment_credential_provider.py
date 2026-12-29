@@ -47,9 +47,9 @@ class PaymentCredentialProvider:
     def put(
         self,
         name: "capo_bedrock_agentcore_control.types.credential_provider_name.CredentialProviderName",
+        *,
         credential_provider_vendor: "capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType",
         provider_configuration_input: "capo_bedrock_agentcore_control.types.payment_provider_configuration_input.PaymentProviderConfigurationInput",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         tags: Optional["capo_bedrock_agentcore_control.types.tags_map.TagsMap"] = None,
     ) -> "capo_bedrock_agentcore_control.types.create_payment_credential_provider_response.CreatePaymentCredentialProviderResponse":
@@ -175,9 +175,9 @@ class PaymentCredentialProvider:
     def update(
         self,
         name: "capo_bedrock_agentcore_control.types.credential_provider_name.CredentialProviderName",
+        *,
         credential_provider_vendor: "capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType",
         provider_configuration_input: "capo_bedrock_agentcore_control.types.payment_provider_configuration_input.PaymentProviderConfigurationInput",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_payment_credential_provider_response.UpdatePaymentCredentialProviderResponse":
         """<p>Updates an existing payment credential provider with new authentication credentials.</p>
@@ -356,9 +356,9 @@ class AsyncPaymentCredentialProvider:
     async def put(
         self,
         name: "capo_bedrock_agentcore_control.types.credential_provider_name.CredentialProviderName",
+        *,
         credential_provider_vendor: "capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType",
         provider_configuration_input: "capo_bedrock_agentcore_control.types.payment_provider_configuration_input.PaymentProviderConfigurationInput",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         tags: Optional["capo_bedrock_agentcore_control.types.tags_map.TagsMap"] = None,
     ) -> "capo_bedrock_agentcore_control.types.create_payment_credential_provider_response.CreatePaymentCredentialProviderResponse":
@@ -486,9 +486,9 @@ class AsyncPaymentCredentialProvider:
     async def update(
         self,
         name: "capo_bedrock_agentcore_control.types.credential_provider_name.CredentialProviderName",
+        *,
         credential_provider_vendor: "capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.PaymentCredentialProviderVendorType",
         provider_configuration_input: "capo_bedrock_agentcore_control.types.payment_provider_configuration_input.PaymentProviderConfigurationInput",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_payment_credential_provider_response.UpdatePaymentCredentialProviderResponse":
         """<p>Updates an existing payment credential provider with new authentication credentials.</p>

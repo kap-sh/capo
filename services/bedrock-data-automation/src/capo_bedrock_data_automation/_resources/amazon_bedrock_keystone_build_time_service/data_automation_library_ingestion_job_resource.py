@@ -51,11 +51,11 @@ class DataAutomationLibraryIngestionJobResource:
     def create(
         self,
         library_arn: "capo_bedrock_data_automation.types.data_automation_library_arn.DataAutomationLibraryArn",
+        *,
         input_configuration: "capo_bedrock_data_automation.types.input_configuration.InputConfiguration",
         entity_type: "capo_bedrock_data_automation.types.entity_type.EntityType",
         operation_type: "capo_bedrock_data_automation.types.library_ingestion_job_operation_type.LibraryIngestionJobOperationType",
         output_configuration: "capo_bedrock_data_automation.types.output_configuration.OutputConfiguration",
-        *,
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_data_automation.types.client_token.ClientToken"
@@ -260,11 +260,11 @@ class AsyncDataAutomationLibraryIngestionJobResource:
     async def create(
         self,
         library_arn: "capo_bedrock_data_automation.types.data_automation_library_arn.DataAutomationLibraryArn",
+        *,
         input_configuration: "capo_bedrock_data_automation.types.input_configuration.InputConfiguration",
         entity_type: "capo_bedrock_data_automation.types.entity_type.EntityType",
         operation_type: "capo_bedrock_data_automation.types.library_ingestion_job_operation_type.LibraryIngestionJobOperationType",
         output_configuration: "capo_bedrock_data_automation.types.output_configuration.OutputConfiguration",
-        *,
         config_overrides: Optional[AsyncBedrockDataAutomationClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_data_automation.types.client_token.ClientToken"

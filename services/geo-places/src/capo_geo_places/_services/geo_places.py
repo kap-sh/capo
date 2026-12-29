@@ -207,8 +207,8 @@ class GeoPlacesClient:
 
     def autocomplete(
         self,
-        query_text: "capo_geo_places.types.sensitive_string.SensitiveString",
         *,
+        query_text: "capo_geo_places.types.sensitive_string.SensitiveString",
         config_overrides: Optional[GeoPlacesClientConfig] = None,
         max_results: Optional[int] = None,
         bias_position: Optional["capo_geo_places.types.position.Position"] = None,
@@ -446,8 +446,8 @@ class GeoPlacesClient:
 
     def get_place(
         self,
-        place_id: "capo_geo_places.types.sensitive_string.SensitiveString",
         *,
+        place_id: "capo_geo_places.types.sensitive_string.SensitiveString",
         config_overrides: Optional[GeoPlacesClientConfig] = None,
         additional_features: Optional[
             "capo_geo_places.types.get_place_additional_feature_list.GetPlaceAdditionalFeatureList"
@@ -543,8 +543,8 @@ class GeoPlacesClient:
 
     def reverse_geocode(
         self,
-        query_position: "capo_geo_places.types.position.Position",
         *,
+        query_position: "capo_geo_places.types.position.Position",
         config_overrides: Optional[GeoPlacesClientConfig] = None,
         query_radius: Optional[
             "capo_geo_places.types.distance_meters.DistanceMeters"
@@ -666,8 +666,8 @@ class GeoPlacesClient:
 
     def search_nearby(
         self,
-        query_position: "capo_geo_places.types.position.Position",
         *,
+        query_position: "capo_geo_places.types.position.Position",
         config_overrides: Optional[GeoPlacesClientConfig] = None,
         query_radius: Optional[
             "capo_geo_places.types.distance_meters.DistanceMeters"
@@ -900,8 +900,8 @@ class GeoPlacesClient:
 
     def suggest(
         self,
-        query_text: "capo_geo_places.types.sensitive_string.SensitiveString",
         *,
+        query_text: "capo_geo_places.types.sensitive_string.SensitiveString",
         config_overrides: Optional[GeoPlacesClientConfig] = None,
         max_results: Optional[int] = None,
         max_query_refinements: Optional[int] = None,

@@ -46,8 +46,8 @@ class PrivateGraphEndpointResource:
 
     def create_private_graph_endpoint(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
         vpc_id: Optional["capo_neptune_graph.types.vpc_id.VpcId"] = None,
         subnet_ids: Optional["capo_neptune_graph.types.subnet_ids.SubnetIds"] = None,
@@ -110,9 +110,9 @@ class PrivateGraphEndpointResource:
 
     def delete_private_graph_endpoint(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         vpc_id: "capo_neptune_graph.types.vpc_id.VpcId",
-        *,
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.delete_private_graph_endpoint_output.DeletePrivateGraphEndpointOutput":
         """<p>Deletes a private graph endpoint.</p>
@@ -162,9 +162,9 @@ class PrivateGraphEndpointResource:
 
     def get_private_graph_endpoint(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         vpc_id: "capo_neptune_graph.types.vpc_id.VpcId",
-        *,
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_private_graph_endpoint_output.GetPrivateGraphEndpointOutput":
         """<p>Retrieves information about a specified private endpoint.</p>
@@ -213,8 +213,8 @@ class PrivateGraphEndpointResource:
 
     def list_private_graph_endpoints(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
         next_token: Optional[
             "capo_neptune_graph.types.pagination_token.PaginationToken"
@@ -276,8 +276,8 @@ class AsyncPrivateGraphEndpointResource:
 
     async def create_private_graph_endpoint(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         vpc_id: Optional["capo_neptune_graph.types.vpc_id.VpcId"] = None,
         subnet_ids: Optional["capo_neptune_graph.types.subnet_ids.SubnetIds"] = None,
@@ -341,9 +341,9 @@ class AsyncPrivateGraphEndpointResource:
 
     async def delete_private_graph_endpoint(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         vpc_id: "capo_neptune_graph.types.vpc_id.VpcId",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.delete_private_graph_endpoint_output.DeletePrivateGraphEndpointOutput":
         """<p>Deletes a private graph endpoint.</p>
@@ -394,9 +394,9 @@ class AsyncPrivateGraphEndpointResource:
 
     async def get_private_graph_endpoint(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         vpc_id: "capo_neptune_graph.types.vpc_id.VpcId",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_private_graph_endpoint_output.GetPrivateGraphEndpointOutput":
         """<p>Retrieves information about a specified private endpoint.</p>
@@ -446,8 +446,8 @@ class AsyncPrivateGraphEndpointResource:
 
     async def list_private_graph_endpoints(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         next_token: Optional[
             "capo_neptune_graph.types.pagination_token.PaginationToken"

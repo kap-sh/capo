@@ -38,8 +38,8 @@ class JobResource:
 
     def delete(
         self,
-        job_id: "capo_mgn.types.job_id.JobID",
         *,
+        job_id: "capo_mgn.types.job_id.JobID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_job_response.DeleteJobResponse":
@@ -153,8 +153,8 @@ class JobResource:
 
     def describe_job_log_items(
         self,
-        job_id: "capo_mgn.types.job_id.JobID",
         *,
+        job_id: "capo_mgn.types.job_id.JobID",
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -216,8 +216,8 @@ class AsyncJobResource:
 
     async def delete(
         self,
-        job_id: "capo_mgn.types.job_id.JobID",
         *,
+        job_id: "capo_mgn.types.job_id.JobID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_job_response.DeleteJobResponse":
@@ -335,8 +335,8 @@ class AsyncJobResource:
 
     async def describe_job_log_items(
         self,
-        job_id: "capo_mgn.types.job_id.JobID",
         *,
+        job_id: "capo_mgn.types.job_id.JobID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,

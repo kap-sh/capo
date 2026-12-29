@@ -526,11 +526,11 @@ class AsyncCustomerProfilesClient:
 
     async def add_profile_key(
         self,
+        *,
         profile_id: "capo_customer_profiles.types.uuid.uuid",
         key_name: "capo_customer_profiles.types.name.name",
         values: "capo_customer_profiles.types.request_value_list.requestValueList",
         domain_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.add_profile_key_response.AddProfileKeyResponse":
         """<p>Associates a new key value with a specific profile, such as a Contact Record ContactId.</p> <p>A profile object can have a single unique key and any number of additional keys that can be used to identify the profile that it belongs to.</p>
@@ -585,10 +585,10 @@ class AsyncCustomerProfilesClient:
 
     async def associate_stream_for_segments(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         destination_arn: "capo_customer_profiles.types.destination_arn_string.DestinationArnString",
         destination_role_arn: "capo_customer_profiles.types.destination_role_arn.DestinationRoleArn",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.associate_stream_for_segments_response.AssociateStreamForSegmentsResponse":
         """<p>Associates an Amazon Kinesis data stream to receive segment membership events for a given domain. This is a domain-level configuration that applies to all segment subscriptions within the domain. A domain can have only one associated stream at a time. </p>
@@ -641,10 +641,10 @@ class AsyncCustomerProfilesClient:
 
     async def batch_get_calculated_attribute_for_profile(
         self,
+        *,
         calculated_attribute_name: "capo_customer_profiles.types.type_name.typeName",
         domain_name: "capo_customer_profiles.types.name.name",
         profile_ids: "capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_id_list.BatchGetCalculatedAttributeForProfileIdList",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         condition_overrides: Optional[
             "capo_customer_profiles.types.condition_overrides.ConditionOverrides"
@@ -726,12 +726,12 @@ class AsyncCustomerProfilesClient:
 
     async def batch_get_intent_for_profile(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         intent_domain: "capo_customer_profiles.types.intent_domain.IntentDomain",
         intents: "capo_customer_profiles.types.intent_type_list.IntentTypeList",
         key_name: "capo_customer_profiles.types.batch_get_intent_for_profile_request_key_name_string.BatchGetIntentForProfileRequestKeyNameString",
         key_values: "capo_customer_profiles.types.key_values.KeyValues",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.batch_get_intent_for_profile_response.BatchGetIntentForProfileResponse":
         """<p>Returns intents for a profile. Predictive Intent analyzes the recent web clickstream activity of the profile to generate the requested intents. The profile is identified using a search key, which consists of a <code>KeyName</code> and a <code>KeyValues</code> list.</p> <p>The search key must match exactly one profile. If no profile matches the search key, the operation returns a <code>ResourceNotFoundException</code>. If more than one profile matches the search key, the operation returns a <code>BadRequestException</code>.</p> <p>The operation supports partial success. Intents that can't be generated, for example because the intent type isn't enabled in the intent definition or the profile doesn't have enough recent activity, are returned in <code>Errors</code>.</p>
@@ -811,9 +811,9 @@ class AsyncCustomerProfilesClient:
 
     async def batch_get_profile(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         profile_ids: "capo_customer_profiles.types.batch_get_profile_id_list.BatchGetProfileIdList",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.batch_get_profile_response.BatchGetProfileResponse":
         """<p>Get a batch of profiles.</p>
@@ -874,10 +874,10 @@ class AsyncCustomerProfilesClient:
 
     async def batch_put_profile_object(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
         items: "capo_customer_profiles.types.batch_put_profile_object_request_item_list.BatchPutProfileObjectRequestItemList",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.batch_put_profile_object_response.BatchPutProfileObjectResponse":
         """<p>Adds multiple profile objects to a domain of a given ObjectType in a single API call.</p> <p>When adding a specific profile object, like a Contact Record, an inferred profile can get created if it is not mapped to an existing profile. The resulting profile will only have a phone number populated in the standard ProfileObject. Any additional Contact Records with the same phone number will be mapped to the same inferred profile.</p> <p>When a ProfileObject is created and if a ProfileObjectType already exists for the ProfileObject, it will provide data to a standard profile depending on the ProfileObjectType definition.</p> <p>BatchPutProfileObject needs an ObjectType, which can be created using PutProfileObjectType.</p>
@@ -940,11 +940,11 @@ class AsyncCustomerProfilesClient:
 
     async def create_calculated_attribute_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         calculated_attribute_name: "capo_customer_profiles.types.type_name.typeName",
         attribute_details: "capo_customer_profiles.types.attribute_details.AttributeDetails",
         statistic: "capo_customer_profiles.types.statistic.Statistic",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         display_name: Optional[
             "capo_customer_profiles.types.display_name.displayName"
@@ -1054,9 +1054,9 @@ class AsyncCustomerProfilesClient:
 
     async def create_domain(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         default_expiration_days: "capo_customer_profiles.types.expiration_days_integer.expirationDaysInteger",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         default_encryption_key: Optional[
             "capo_customer_profiles.types.encryption_key.encryptionKey"
@@ -1141,13 +1141,13 @@ class AsyncCustomerProfilesClient:
 
     async def create_domain_layout(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         layout_definition_name: "capo_customer_profiles.types.name.name",
         description: "capo_customer_profiles.types.sensitive_text.sensitiveText",
         display_name: "capo_customer_profiles.types.display_name.displayName",
         layout_type: "capo_customer_profiles.types.layout_type.LayoutType",
         layout: "capo_customer_profiles.types.sensitive_string1_to2000000.sensitiveString1To2000000",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         is_default: Optional["capo_customer_profiles.types.boolean.boolean"] = None,
         tags: Optional["capo_customer_profiles.types.tag_map.TagMap"] = None,
@@ -1237,10 +1237,10 @@ class AsyncCustomerProfilesClient:
 
     async def create_domain_replica_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         region: "capo_customer_profiles.types.aws_region.awsRegion",
         kms_key: "capo_customer_profiles.types.encryption_key.encryptionKey",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         dead_letter_queue_url: Optional[
             "capo_customer_profiles.types.sqs_queue_url.sqsQueueUrl"
@@ -1300,10 +1300,10 @@ class AsyncCustomerProfilesClient:
 
     async def create_event_stream(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         uri: "capo_customer_profiles.types.string1_to255.string1To255",
         event_stream_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         tags: Optional["capo_customer_profiles.types.tag_map.TagMap"] = None,
     ) -> "capo_customer_profiles.types.create_event_stream_response.CreateEventStreamResponse":
@@ -1360,11 +1360,11 @@ class AsyncCustomerProfilesClient:
 
     async def create_event_trigger(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         event_trigger_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
         event_trigger_conditions: "capo_customer_profiles.types.event_trigger_conditions.EventTriggerConditions",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         description: Optional[
             "capo_customer_profiles.types.sensitive_text.sensitiveText"
@@ -1468,12 +1468,12 @@ class AsyncCustomerProfilesClient:
 
     async def create_integration_workflow(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         workflow_type: "capo_customer_profiles.types.workflow_type.WorkflowType",
         integration_config: "capo_customer_profiles.types.integration_config.IntegrationConfig",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
         role_arn: "capo_customer_profiles.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         tags: Optional["capo_customer_profiles.types.tag_map.TagMap"] = None,
     ) -> "capo_customer_profiles.types.create_integration_workflow_response.CreateIntegrationWorkflowResponse":
@@ -1544,8 +1544,8 @@ class AsyncCustomerProfilesClient:
 
     async def create_profile(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         account_number: Optional[
             "capo_customer_profiles.types.sensitive_string1_to255.sensitiveString1To255"
@@ -1750,10 +1750,10 @@ class AsyncCustomerProfilesClient:
 
     async def create_recommender(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         recommender_name: "capo_customer_profiles.types.name.name",
         recommender_recipe_name: "capo_customer_profiles.types.recommender_recipe_name.RecommenderRecipeName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         recommender_config: Optional[
             "capo_customer_profiles.types.recommender_config.RecommenderConfig"
@@ -1838,10 +1838,10 @@ class AsyncCustomerProfilesClient:
 
     async def create_recommender_filter(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         recommender_filter_name: "capo_customer_profiles.types.recommender_filter_name.RecommenderFilterName",
         recommender_filter_expression: "capo_customer_profiles.types.recommender_filter_expression.RecommenderFilterExpression",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         recommender_schema_name: Optional[
             "capo_customer_profiles.types.name.name"
@@ -1920,10 +1920,10 @@ class AsyncCustomerProfilesClient:
 
     async def create_recommender_schema(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         recommender_schema_name: "capo_customer_profiles.types.name.name",
         fields: "capo_customer_profiles.types.recommender_schema_fields.RecommenderSchemaFields",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         tags: Optional["capo_customer_profiles.types.tag_map.TagMap"] = None,
     ) -> "capo_customer_profiles.types.create_recommender_schema_response.CreateRecommenderSchemaResponse":
@@ -1980,10 +1980,10 @@ class AsyncCustomerProfilesClient:
 
     async def create_segment_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         segment_definition_name: "capo_customer_profiles.types.name.name",
         display_name: "capo_customer_profiles.types.string1_to255.string1To255",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         description: Optional[
             "capo_customer_profiles.types.sensitive_string1_to4000.sensitiveString1To4000"
@@ -2087,8 +2087,8 @@ class AsyncCustomerProfilesClient:
 
     async def create_segment_estimate(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         segment_query: Optional[
             "capo_customer_profiles.types.segment_group_structure.SegmentGroupStructure"
@@ -2159,10 +2159,10 @@ class AsyncCustomerProfilesClient:
 
     async def create_segment_snapshot(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         segment_definition_name: "capo_customer_profiles.types.name.name",
         data_format: "capo_customer_profiles.types.data_format.DataFormat",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         encryption_key: Optional[
             "capo_customer_profiles.types.encryption_key.encryptionKey"
@@ -2231,11 +2231,11 @@ class AsyncCustomerProfilesClient:
 
     async def create_upload_job(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         display_name: "capo_customer_profiles.types.string1_to255.string1To255",
         fields: "capo_customer_profiles.types.field_map.FieldMap",
         unique_key: "capo_customer_profiles.types.text.text",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         data_expiry: Optional[
             "capo_customer_profiles.types.expiration_days_integer.expirationDaysInteger"
@@ -2308,9 +2308,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_calculated_attribute_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         calculated_attribute_name: "capo_customer_profiles.types.type_name.typeName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_calculated_attribute_definition_response.DeleteCalculatedAttributeDefinitionResponse":
         """<p>Deletes an existing calculated attribute definition. Note that deleting a default calculated attribute is possible, however once deleted, you will be unable to undo that action and will need to recreate it on your own using the CreateCalculatedAttributeDefinition API if you want it back.</p>
@@ -2361,8 +2361,8 @@ class AsyncCustomerProfilesClient:
 
     async def delete_domain(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_domain_response.DeleteDomainResponse":
         """<p>Deletes a specific domain and all of its customer data, such as customer profile attributes and their related objects.</p>
@@ -2411,9 +2411,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_domain_layout(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         layout_definition_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_domain_layout_response.DeleteDomainLayoutResponse":
         """<p>Deletes the layout used to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>
@@ -2464,9 +2464,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_domain_object_type(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_domain_object_type_response.DeleteDomainObjectTypeResponse":
         """<p>Delete a DomainObjectType for the given Domain and ObjectType name.</p>
@@ -2517,9 +2517,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_event_stream(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         event_stream_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_event_stream_response.DeleteEventStreamResponse":
         """<p>Disables and deletes the specified event stream.</p>
@@ -2570,9 +2570,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_event_trigger(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         event_trigger_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_event_trigger_response.DeleteEventTriggerResponse":
         """<p>Disable and deletes the Event Trigger.</p> <note> <p>You cannot delete an Event Trigger with an active Integration associated.</p> </note>
@@ -2623,9 +2623,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_integration(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         uri: "capo_customer_profiles.types.string1_to255.string1To255",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_integration_response.DeleteIntegrationResponse":
         """<p>Removes an integration from a specific domain.</p>
@@ -2676,9 +2676,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_intent_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         intent_domain: "capo_customer_profiles.types.intent_domain.IntentDomain",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_intent_definition_response.DeleteIntentDefinitionResponse":
         """<p>Deletes the intent definition for an intent domain in a domain.</p>
@@ -2729,9 +2729,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_profile(
         self,
+        *,
         profile_id: "capo_customer_profiles.types.uuid.uuid",
         domain_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_profile_response.DeleteProfileResponse":
         """<p>Deletes the standard customer profile and all data pertaining to the profile.</p>
@@ -2782,11 +2782,11 @@ class AsyncCustomerProfilesClient:
 
     async def delete_profile_key(
         self,
+        *,
         profile_id: "capo_customer_profiles.types.uuid.uuid",
         key_name: "capo_customer_profiles.types.name.name",
         values: "capo_customer_profiles.types.request_value_list.requestValueList",
         domain_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_profile_key_response.DeleteProfileKeyResponse":
         """<p>Removes a searchable key from a customer profile.</p>
@@ -2841,11 +2841,11 @@ class AsyncCustomerProfilesClient:
 
     async def delete_profile_object(
         self,
+        *,
         profile_id: "capo_customer_profiles.types.uuid.uuid",
         profile_object_unique_key: "capo_customer_profiles.types.string1_to255.string1To255",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
         domain_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_profile_object_response.DeleteProfileObjectResponse":
         """<p>Removes an object associated with a profile of a given ProfileObjectType.</p>
@@ -2900,9 +2900,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_profile_object_type(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_profile_object_type_response.DeleteProfileObjectTypeResponse":
         """<p>Removes a ProfileObjectType from a specific domain as well as removes all the ProfileObjects of that type. It also disables integrations from this specific ProfileObjectType. In addition, it scrubs all of the fields of the standard profile that were populated from this ProfileObjectType.</p>
@@ -2953,9 +2953,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_recommender(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         recommender_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_recommender_response.DeleteRecommenderResponse":
         """<p>Deletes a recommender.</p>
@@ -3006,9 +3006,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_recommender_filter(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         recommender_filter_name: "capo_customer_profiles.types.recommender_filter_name.RecommenderFilterName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_recommender_filter_response.DeleteRecommenderFilterResponse":
         """<p>Deletes a recommender filter from a domain.</p>
@@ -3059,9 +3059,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_recommender_schema(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         recommender_schema_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_recommender_schema_response.DeleteRecommenderSchemaResponse":
         """<p>Deletes a recommender schema from a domain.</p>
@@ -3112,9 +3112,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_segment_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         segment_definition_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_segment_definition_response.DeleteSegmentDefinitionResponse":
         """<p>Deletes a segment definition from the domain.</p>
@@ -3165,9 +3165,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_segment_subscription(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         segment_definition_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_segment_subscription_response.DeleteSegmentSubscriptionResponse":
         """<p>Deletes a segment subscription for membership events. All active event notifications for this segment are stopped. </p>
@@ -3218,9 +3218,9 @@ class AsyncCustomerProfilesClient:
 
     async def delete_workflow(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         workflow_id: "capo_customer_profiles.types.string1_to255.string1To255",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.delete_workflow_response.DeleteWorkflowResponse":
         """<p>Deletes the specified workflow and all its corresponding resources. This is an async process.</p>
@@ -3271,9 +3271,9 @@ class AsyncCustomerProfilesClient:
 
     async def detect_profile_object_type(
         self,
+        *,
         objects: "capo_customer_profiles.types.objects.Objects",
         domain_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.detect_profile_object_type_response.DetectProfileObjectTypeResponse":
         """<p>The process of detecting profile object type mapping by using given objects.</p>
@@ -3347,8 +3347,8 @@ class AsyncCustomerProfilesClient:
 
     async def disassociate_stream_for_segments(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.disassociate_stream_for_segments_response.DisassociateStreamForSegmentsResponse":
         """<p>Disassociates the Amazon Kinesis data stream configured for segment membership events. All active segment subscriptions delivering events to this stream are eventually stopped. </p>
@@ -3397,10 +3397,10 @@ class AsyncCustomerProfilesClient:
 
     async def get_auto_merging_preview(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         consolidation: "capo_customer_profiles.types.consolidation.Consolidation",
         conflict_resolution: "capo_customer_profiles.types.conflict_resolution.ConflictResolution",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         min_allowed_confidence_score_for_merging: Optional[
             "capo_customer_profiles.types.double0_to1.Double0To1"
@@ -3461,9 +3461,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_calculated_attribute_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         calculated_attribute_name: "capo_customer_profiles.types.type_name.typeName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_calculated_attribute_definition_response.GetCalculatedAttributeDefinitionResponse":
         """<p>Provides more information on a calculated attribute definition for Customer Profiles.</p>
@@ -3526,10 +3526,10 @@ class AsyncCustomerProfilesClient:
 
     async def get_calculated_attribute_for_profile(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         profile_id: "capo_customer_profiles.types.uuid.uuid",
         calculated_attribute_name: "capo_customer_profiles.types.type_name.typeName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_calculated_attribute_for_profile_response.GetCalculatedAttributeForProfileResponse":
         """<p>Retrieve a calculated attribute for a customer profile.</p>
@@ -3582,8 +3582,8 @@ class AsyncCustomerProfilesClient:
 
     async def get_domain(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_domain_response.GetDomainResponse":
         """<p>Returns information about a specific domain.</p>
@@ -3632,9 +3632,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_domain_layout(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         layout_definition_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_domain_layout_response.GetDomainLayoutResponse":
         """<p>Gets the layout to view data for a specific domain. This API can only be invoked from the Amazon Connect admin website.</p>
@@ -3695,9 +3695,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_domain_object_type(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_domain_object_type_response.GetDomainObjectTypeResponse":
         """<p>Return a DomainObjectType for the input Domain and ObjectType names. </p>
@@ -3758,9 +3758,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_domain_replica_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         region: "capo_customer_profiles.types.aws_region.awsRegion",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_domain_replica_definition_response.GetDomainReplicaDefinitionResponse":
         """<p>Returns the replica definition of a domain for the specified replica Region.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>
@@ -3811,9 +3811,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_event_stream(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         event_stream_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> (
         "capo_customer_profiles.types.get_event_stream_response.GetEventStreamResponse"
@@ -3866,9 +3866,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_event_trigger(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         event_trigger_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_event_trigger_response.GetEventTriggerResponse":
         """<p>Get a specific Event Trigger from the domain.</p>
@@ -3929,9 +3929,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_identity_resolution_job(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         job_id: "capo_customer_profiles.types.uuid.uuid",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_identity_resolution_job_response.GetIdentityResolutionJobResponse":
         """<p>Returns information about an Identity Resolution Job in a specific domain. </p> <p>Identity Resolution Jobs are set up using the Amazon Connect admin console. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/use-identity-resolution.html">Use Identity Resolution to consolidate similar profiles</a>.</p>
@@ -3982,9 +3982,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_integration(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         uri: "capo_customer_profiles.types.string1_to255.string1To255",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_integration_response.GetIntegrationResponse":
         """<p>Returns an integration for a domain.</p>
@@ -4035,9 +4035,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_intent_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         intent_domain: "capo_customer_profiles.types.intent_domain.IntentDomain",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_intent_definition_response.GetIntentDefinitionResponse":
         """<p>Returns the intent definition for an intent domain in a domain.</p>
@@ -4088,8 +4088,8 @@ class AsyncCustomerProfilesClient:
 
     async def get_matches(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -4148,10 +4148,10 @@ class AsyncCustomerProfilesClient:
 
     async def get_object_type_attribute_statistics(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
         attribute_name: "capo_customer_profiles.types.string1_to1000.string1To1000",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_object_type_attribute_statistics_response.GetObjectTypeAttributeStatisticsResponse":
         """<p>The GetObjectTypeAttributeValues API delivers statistical insights about attributes within a specific object type, but is exclusively available for domains with data store enabled. This API performs daily calculations to provide statistical information about your attribute values, helping you understand patterns and trends in your data. The statistical calculations are performed once per day, providing a consistent snapshot of your attribute data characteristics.</p> <note> <p>You'll receive null values in two scenarios: </p> <p>During the first period after enabling data vault (unless a calculation cycle occurs, which happens once daily).</p> <p>For attributes that don't contain numeric values. </p> </note>
@@ -4204,10 +4204,10 @@ class AsyncCustomerProfilesClient:
 
     async def get_profile_history_record(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         profile_id: "capo_customer_profiles.types.uuid.uuid",
         id: "capo_customer_profiles.types.uuid.uuid",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_profile_history_record_response.GetProfileHistoryRecordResponse":
         """<p>Returns a history record for a specific profile, for a specific domain.</p>
@@ -4270,9 +4270,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_profile_object_type(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_profile_object_type_response.GetProfileObjectTypeResponse":
         """<p>Returns the object types for a specific domain.</p>
@@ -4333,8 +4333,8 @@ class AsyncCustomerProfilesClient:
 
     async def get_profile_object_type_template(
         self,
-        template_id: "capo_customer_profiles.types.name.name",
         *,
+        template_id: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_profile_object_type_template_response.GetProfileObjectTypeTemplateResponse":
         """<p>Returns the template information for a specific object type.</p> <p>A template is a predefined ProfileObjectType, such as “Salesforce-Account” or “Salesforce-Contact.” When a user sends a ProfileObject, using the PutProfileObject API, with an ObjectTypeName that matches one of the TemplateIds, it uses the mappings from the template.</p>
@@ -4395,10 +4395,10 @@ class AsyncCustomerProfilesClient:
 
     async def get_profile_recommendations(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         profile_id: "capo_customer_profiles.types.uuid.uuid",
         recommender_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         context: Optional[
             "capo_customer_profiles.types.recommender_context.RecommenderContext"
@@ -4516,9 +4516,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_recommender(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         recommender_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         training_metrics_count: Optional[
             "capo_customer_profiles.types.get_recommender_request_training_metrics_count_integer.GetRecommenderRequestTrainingMetricsCountInteger"
@@ -4587,9 +4587,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_recommender_filter(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         recommender_filter_name: "capo_customer_profiles.types.recommender_filter_name.RecommenderFilterName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_recommender_filter_response.GetRecommenderFilterResponse":
         """<p>Retrieves information about a specific recommender filter in a domain.</p>
@@ -4650,9 +4650,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_recommender_schema(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         recommender_schema_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_recommender_schema_response.GetRecommenderSchemaResponse":
         """<p>Retrieves information about a specific recommender schema in a domain.</p>
@@ -4703,9 +4703,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_segment_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         segment_definition_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_segment_definition_response.GetSegmentDefinitionResponse":
         """<p>Gets a segment definition from the domain.</p>
@@ -4766,9 +4766,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_segment_estimate(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         estimate_id: "capo_customer_profiles.types.string1_to255.string1To255",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_segment_estimate_response.GetSegmentEstimateResponse":
         """<p>Gets the result of a segment estimate query.</p>
@@ -4819,10 +4819,10 @@ class AsyncCustomerProfilesClient:
 
     async def get_segment_membership(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         segment_definition_name: "capo_customer_profiles.types.name.name",
         profile_ids: "capo_customer_profiles.types.profile_ids.ProfileIds",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_segment_membership_response.GetSegmentMembershipResponse":
         """<p>Determines if the given profiles are within a segment.</p>
@@ -4885,10 +4885,10 @@ class AsyncCustomerProfilesClient:
 
     async def get_segment_snapshot(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         segment_definition_name: "capo_customer_profiles.types.name.name",
         snapshot_id: "capo_customer_profiles.types.uuid.uuid",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_segment_snapshot_response.GetSegmentSnapshotResponse":
         """<p>Retrieve the latest status of a segment snapshot.</p>
@@ -4941,9 +4941,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_segment_subscription(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         segment_definition_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_segment_subscription_response.GetSegmentSubscriptionResponse":
         """<p>Returns the current subscription configuration, execution schedule, and status for segment membership events. </p>
@@ -4994,11 +4994,11 @@ class AsyncCustomerProfilesClient:
 
     async def get_similar_profiles(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         match_type: "capo_customer_profiles.types.match_type.MatchType",
         search_key: "capo_customer_profiles.types.string1_to255.string1To255",
         search_value: "capo_customer_profiles.types.string1_to255.string1To255",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -5063,11 +5063,11 @@ class AsyncCustomerProfilesClient:
 
     async def iter_get_similar_profiles(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         match_type: "capo_customer_profiles.types.match_type.MatchType",
         search_key: "capo_customer_profiles.types.string1_to255.string1To255",
         search_value: "capo_customer_profiles.types.string1_to255.string1To255",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -5077,13 +5077,13 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.get_similar_profiles(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
                 domain_name=domain_name,
                 match_type=match_type,
                 search_key=search_key,
                 search_value=search_value,
-                config_overrides=config_overrides,
-                next_token=_token,
-                max_results=max_results,
             )
             _page = _resolve_path(_response, ("profile_ids",))
             for _item in _page or []:
@@ -5095,8 +5095,8 @@ class AsyncCustomerProfilesClient:
 
     async def get_stream_for_segments(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_stream_for_segments_response.GetStreamForSegmentsResponse":
         """<p>Returns information about the segment membership event stream configured for a specific domain, including the stream state and associated segments. </p>
@@ -5145,9 +5145,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_upload_job(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         job_id: "capo_customer_profiles.types.uuid.uuid",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_upload_job_response.GetUploadJobResponse":
         """<p>This API retrieves the details of a specific upload job. </p>
@@ -5210,9 +5210,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_upload_job_path(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         job_id: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_upload_job_path_response.GetUploadJobPathResponse":
         """<p>This API retrieves the pre-signed URL and client token for uploading the file associated with the upload job. </p>
@@ -5263,9 +5263,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_workflow(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         workflow_id: "capo_customer_profiles.types.uuid.uuid",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.get_workflow_response.GetWorkflowResponse":
         """<p>Get details of specified workflow.</p>
@@ -5316,9 +5316,9 @@ class AsyncCustomerProfilesClient:
 
     async def get_workflow_steps(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         workflow_id: "capo_customer_profiles.types.uuid.uuid",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -5379,8 +5379,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_account_integrations(
         self,
-        uri: "capo_customer_profiles.types.string1_to255.string1To255",
         *,
+        uri: "capo_customer_profiles.types.string1_to255.string1To255",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -5445,8 +5445,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_calculated_attribute_definitions(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -5517,9 +5517,9 @@ class AsyncCustomerProfilesClient:
 
     async def list_calculated_attributes_for_profile(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         profile_id: "capo_customer_profiles.types.uuid.uuid",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -5580,8 +5580,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_domain_layouts(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -5650,8 +5650,8 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_domain_layouts(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -5661,8 +5661,8 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_domain_layouts(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5676,8 +5676,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_domain_object_types(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size100.maxSize100"
@@ -5746,8 +5746,8 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_domain_object_types(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size100.maxSize100"
@@ -5757,8 +5757,8 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_domain_object_types(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5772,8 +5772,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_domain_replica_definitions(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size100.maxSize100"
@@ -5832,8 +5832,8 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_domain_replica_definitions(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size100.maxSize100"
@@ -5843,8 +5843,8 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_domain_replica_definitions(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5914,8 +5914,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_event_streams(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -5974,8 +5974,8 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_event_streams(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -5985,8 +5985,8 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_event_streams(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -6000,8 +6000,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_event_triggers(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -6070,8 +6070,8 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_event_triggers(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -6081,8 +6081,8 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_event_triggers(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -6096,8 +6096,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_identity_resolution_jobs(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -6156,8 +6156,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_integrations(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -6313,9 +6313,9 @@ class AsyncCustomerProfilesClient:
 
     async def list_object_type_attributes(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -6376,9 +6376,9 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_object_type_attributes(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -6388,11 +6388,11 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_object_type_attributes(
-                domain_name=domain_name,
-                object_type_name=object_type_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                domain_name=domain_name,
+                object_type_name=object_type_name,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -6404,10 +6404,10 @@ class AsyncCustomerProfilesClient:
 
     async def list_object_type_attribute_values(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
         attribute_name: "capo_customer_profiles.types.string1_to1000.string1To1000",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -6482,9 +6482,9 @@ class AsyncCustomerProfilesClient:
 
     async def list_profile_attribute_values(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         attribute_name: "capo_customer_profiles.types.string1_to255.string1To255",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.profile_attribute_values_response.ProfileAttributeValuesResponse":
         """<p>Fetch the possible attribute values given the attribute name.</p>
@@ -6535,9 +6535,9 @@ class AsyncCustomerProfilesClient:
 
     async def list_profile_history_records(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         profile_id: "capo_customer_profiles.types.uuid.uuid",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         object_type_name: Optional[
             "capo_customer_profiles.types.type_name.typeName"
@@ -6616,10 +6616,10 @@ class AsyncCustomerProfilesClient:
 
     async def list_profile_objects(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
         profile_id: "capo_customer_profiles.types.uuid.uuid",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -6698,8 +6698,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_profile_object_types(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -6824,8 +6824,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_recommender_filters(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size100.maxSize100"
@@ -6894,8 +6894,8 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_recommender_filters(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size100.maxSize100"
@@ -6905,8 +6905,8 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_recommender_filters(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -6999,8 +6999,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_recommenders(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.list_recommenders_request_max_results_integer.ListRecommendersRequestMaxResultsInteger"
@@ -7069,8 +7069,8 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_recommenders(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.list_recommenders_request_max_results_integer.ListRecommendersRequestMaxResultsInteger"
@@ -7080,8 +7080,8 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_recommenders(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7095,8 +7095,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_recommender_schemas(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size100.maxSize100"
@@ -7155,8 +7155,8 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_recommender_schemas(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size100.maxSize100"
@@ -7166,8 +7166,8 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_recommender_schemas(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7181,8 +7181,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_rule_based_matches(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -7241,8 +7241,8 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_rule_based_matches(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -7252,10 +7252,10 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_rule_based_matches(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                domain_name=domain_name,
             )
             _page = _resolve_path(_response, ("match_ids",))
             for _item in _page or []:
@@ -7267,8 +7267,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_segment_definitions(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size500.MaxSize500"
@@ -7337,8 +7337,8 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_segment_definitions(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size500.MaxSize500"
@@ -7348,8 +7348,8 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_segment_definitions(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7363,9 +7363,9 @@ class AsyncCustomerProfilesClient:
 
     async def list_segment_subscription_events(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         segment_definition_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size100.maxSize100"
@@ -7426,9 +7426,9 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_segment_subscription_events(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         segment_definition_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size100.maxSize100"
@@ -7438,9 +7438,9 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_segment_subscription_events(
+                config_overrides=config_overrides,
                 domain_name=domain_name,
                 segment_definition_name=segment_definition_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7454,8 +7454,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_customer_profiles.types.tag_arn.TagArn",
         *,
+        resource_arn: "capo_customer_profiles.types.tag_arn.TagArn",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Displays the tags associated with an Amazon Connect Customer Profiles resource. In Connect Customer Profiles, domains, profile object types, and integrations can be tagged.</p>
@@ -7502,8 +7502,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_upload_jobs(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size500.MaxSize500"
@@ -7564,8 +7564,8 @@ class AsyncCustomerProfilesClient:
 
     async def iter_list_upload_jobs(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         max_results: Optional[
             "capo_customer_profiles.types.max_size500.MaxSize500"
@@ -7575,8 +7575,8 @@ class AsyncCustomerProfilesClient:
         _token = next_token
         while True:
             _response = await self.list_upload_jobs(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7590,8 +7590,8 @@ class AsyncCustomerProfilesClient:
 
     async def list_workflows(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         workflow_type: Optional[
             "capo_customer_profiles.types.workflow_type.WorkflowType"
@@ -7672,10 +7672,10 @@ class AsyncCustomerProfilesClient:
 
     async def merge_profiles(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         main_profile_id: "capo_customer_profiles.types.uuid.uuid",
         profile_ids_to_be_merged: "capo_customer_profiles.types.profile_id_to_be_merged_list.ProfileIdToBeMergedList",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         field_source_profile_ids: Optional[
             "capo_customer_profiles.types.field_source_profile_ids.FieldSourceProfileIds"
@@ -7733,10 +7733,10 @@ class AsyncCustomerProfilesClient:
 
     async def put_domain_object_type(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
         fields: "capo_customer_profiles.types.domain_object_type_fields.DomainObjectTypeFields",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         description: Optional[
             "capo_customer_profiles.types.sensitive_string1_to10000.sensitiveString1To10000"
@@ -7828,8 +7828,8 @@ class AsyncCustomerProfilesClient:
 
     async def put_integration(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         uri: Optional["capo_customer_profiles.types.string1_to255.string1To255"] = None,
         object_type_name: Optional[
@@ -7930,10 +7930,10 @@ class AsyncCustomerProfilesClient:
 
     async def put_intent_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         intent_domain: "capo_customer_profiles.types.intent_domain.IntentDomain",
         intents: "capo_customer_profiles.types.intent_config_list.IntentConfigList",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         tags: Optional["capo_customer_profiles.types.tag_map.TagMap"] = None,
     ) -> "capo_customer_profiles.types.put_intent_definition_response.PutIntentDefinitionResponse":
@@ -7990,10 +7990,10 @@ class AsyncCustomerProfilesClient:
 
     async def put_profile_object(
         self,
+        *,
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
         object: "capo_customer_profiles.types.stringified_json.stringifiedJson",
         domain_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.put_profile_object_response.PutProfileObjectResponse":
         """<p>Adds additional objects to customer profiles of a given ObjectType.</p> <p>When adding a specific profile object, like a Contact Record, an inferred profile can get created if it is not mapped to an existing profile. The resulting profile will only have a phone number populated in the standard ProfileObject. Any additional Contact Records with the same phone number will be mapped to the same inferred profile.</p> <p>When a ProfileObject is created and if a ProfileObjectType already exists for the ProfileObject, it will provide data to a standard profile depending on the ProfileObjectType definition.</p> <p>PutProfileObject needs an ObjectType, which can be created using PutProfileObjectType.</p>
@@ -8056,10 +8056,10 @@ class AsyncCustomerProfilesClient:
 
     async def put_profile_object_type(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
         description: "capo_customer_profiles.types.sensitive_text.sensitiveText",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         template_id: Optional["capo_customer_profiles.types.name.name"] = None,
         expiration_days: Optional[
@@ -8189,9 +8189,9 @@ class AsyncCustomerProfilesClient:
 
     async def put_segment_subscription(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         segment_definition_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         schedule_configuration: Optional[
             "capo_customer_profiles.types.schedule_configuration.ScheduleConfiguration"
@@ -8248,10 +8248,10 @@ class AsyncCustomerProfilesClient:
 
     async def search_profiles(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         key_name: "capo_customer_profiles.types.name.name",
         values: "capo_customer_profiles.types.request_value_list.requestValueList",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         next_token: Optional["capo_customer_profiles.types.token.token"] = None,
         max_results: Optional[
@@ -8338,11 +8338,11 @@ class AsyncCustomerProfilesClient:
 
     async def search_recommendations(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         key_name: "capo_customer_profiles.types.name.name",
         key_values: "capo_customer_profiles.types.key_values_list.KeyValuesList",
         recommender: "capo_customer_profiles.types.recommender.Recommender",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         candidate_ids: Optional[
             "capo_customer_profiles.types.candidate_id_list.CandidateIdList"
@@ -8450,9 +8450,9 @@ class AsyncCustomerProfilesClient:
 
     async def start_recommender(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         recommender_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.start_recommender_response.StartRecommenderResponse":
         """<p>Starts a recommender that was previously stopped. Starting a recommender resumes its ability to generate recommendations.</p>
@@ -8503,9 +8503,9 @@ class AsyncCustomerProfilesClient:
 
     async def start_upload_job(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         job_id: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> (
         "capo_customer_profiles.types.start_upload_job_response.StartUploadJobResponse"
@@ -8558,9 +8558,9 @@ class AsyncCustomerProfilesClient:
 
     async def stop_recommender(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         recommender_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> (
         "capo_customer_profiles.types.stop_recommender_response.StopRecommenderResponse"
@@ -8613,9 +8613,9 @@ class AsyncCustomerProfilesClient:
 
     async def stop_upload_job(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         job_id: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.stop_upload_job_response.StopUploadJobResponse":
         """<p>This API stops the processing of an upload job. </p>
@@ -8666,9 +8666,9 @@ class AsyncCustomerProfilesClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_customer_profiles.types.tag_arn.TagArn",
         tags: "capo_customer_profiles.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified Amazon Connect Customer Profiles resource. Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values. In Connect Customer Profiles, domains, profile object types, and integrations can be tagged.</p> <p>Tags don't have any semantic meaning to AWS and are interpreted strictly as strings of characters.</p> <p>You can use the TagResource action with a resource that already has tags. If you specify a new tag key, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a resource.</p>
@@ -8717,9 +8717,9 @@ class AsyncCustomerProfilesClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_customer_profiles.types.tag_arn.TagArn",
         tag_keys: "capo_customer_profiles.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified Amazon Connect Customer Profiles resource. In Connect Customer Profiles, domains, profile object types, and integrations can be tagged.</p>
@@ -8768,9 +8768,9 @@ class AsyncCustomerProfilesClient:
 
     async def update_calculated_attribute_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         calculated_attribute_name: "capo_customer_profiles.types.type_name.typeName",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         display_name: Optional[
             "capo_customer_profiles.types.display_name.displayName"
@@ -8862,8 +8862,8 @@ class AsyncCustomerProfilesClient:
 
     async def update_domain(
         self,
-        domain_name: "capo_customer_profiles.types.name.name",
         *,
+        domain_name: "capo_customer_profiles.types.name.name",
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         default_expiration_days: Optional[
             "capo_customer_profiles.types.expiration_days_integer.expirationDaysInteger"
@@ -8952,9 +8952,9 @@ class AsyncCustomerProfilesClient:
 
     async def update_domain_layout(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         layout_definition_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         description: Optional[
             "capo_customer_profiles.types.sensitive_text.sensitiveText"
@@ -9056,10 +9056,10 @@ class AsyncCustomerProfilesClient:
 
     async def update_domain_replica_definition(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         region: "capo_customer_profiles.types.aws_region.awsRegion",
         dead_letter_queue_url: "capo_customer_profiles.types.sqs_queue_url.sqsQueueUrl",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
     ) -> "capo_customer_profiles.types.update_domain_replica_definition_response.UpdateDomainReplicaDefinitionResponse":
         """<p>Updates the replica definition of a domain for the specified replica Region. Only <code>DeadLetterQueueUrl</code> can be updated. <code>Region</code> and <code>KmsKey</code> cannot be changed.</p> <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call <code>connect:DescribeInstanceAttribute</code> on it.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>
@@ -9112,9 +9112,9 @@ class AsyncCustomerProfilesClient:
 
     async def update_event_trigger(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         event_trigger_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         object_type_name: Optional[
             "capo_customer_profiles.types.type_name.typeName"
@@ -9222,9 +9222,9 @@ class AsyncCustomerProfilesClient:
 
     async def update_profile(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         profile_id: "capo_customer_profiles.types.uuid.uuid",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         additional_information: Optional[
             "capo_customer_profiles.types.sensitive_string0_to1000.sensitiveString0To1000"
@@ -9433,9 +9433,9 @@ class AsyncCustomerProfilesClient:
 
     async def update_recommender(
         self,
+        *,
         domain_name: "capo_customer_profiles.types.name.name",
         recommender_name: "capo_customer_profiles.types.name.name",
-        *,
         config_overrides: Optional[AsyncCustomerProfilesClientConfig] = None,
         description: Optional[
             "capo_customer_profiles.types.sensitive_text.sensitiveText"

@@ -167,8 +167,8 @@ class AsyncFreeTierClient:
 
     async def get_account_activity(
         self,
-        activity_id: "capo_freetier.types.activity_id.ActivityId",
         *,
+        activity_id: "capo_freetier.types.activity_id.ActivityId",
         config_overrides: Optional[AsyncFreeTierClientConfig] = None,
         language_code: Optional[
             "capo_freetier.types.language_code.LanguageCode"
@@ -473,8 +473,8 @@ class AsyncFreeTierClient:
 
     async def upgrade_account_plan(
         self,
-        account_plan_type: "capo_freetier.types.account_plan_type.AccountPlanType",
         *,
+        account_plan_type: "capo_freetier.types.account_plan_type.AccountPlanType",
         config_overrides: Optional[AsyncFreeTierClientConfig] = None,
     ) -> "capo_freetier.types.upgrade_account_plan_response.UpgradeAccountPlanResponse":
         """<p> The account plan type for the Amazon Web Services account. </p>

@@ -44,9 +44,9 @@ class RecoveryPointResource:
 
     def convert_recovery_point_to_snapshot(
         self,
+        *,
         recovery_point_id: str,
         snapshot_name: str,
-        *,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         retention_period: Optional[int] = None,
         tags: Optional["capo_redshift_serverless.types.tag_list.TagList"] = None,
@@ -105,8 +105,8 @@ class RecoveryPointResource:
 
     def get_recovery_point(
         self,
-        recovery_point_id: str,
         *,
+        recovery_point_id: str,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_recovery_point_response.GetRecoveryPointResponse":
         """<p>Returns information about a recovery point.</p>
@@ -221,10 +221,10 @@ class RecoveryPointResource:
 
     def restore_from_recovery_point(
         self,
+        *,
         recovery_point_id: str,
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
-        *,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         maintain_integration: Optional[bool] = None,
     ) -> "capo_redshift_serverless.types.restore_from_recovery_point_response.RestoreFromRecoveryPointResponse":
@@ -289,13 +289,13 @@ class RecoveryPointResource:
 
     def restore_table_from_recovery_point(
         self,
+        *,
         namespace_name: str,
         workgroup_name: str,
         recovery_point_id: str,
         source_database_name: str,
         source_table_name: str,
         new_table_name: str,
-        *,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         source_schema_name: Optional[str] = None,
         target_database_name: Optional[str] = None,
@@ -375,9 +375,9 @@ class AsyncRecoveryPointResource:
 
     async def convert_recovery_point_to_snapshot(
         self,
+        *,
         recovery_point_id: str,
         snapshot_name: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         retention_period: Optional[int] = None,
         tags: Optional["capo_redshift_serverless.types.tag_list.TagList"] = None,
@@ -437,8 +437,8 @@ class AsyncRecoveryPointResource:
 
     async def get_recovery_point(
         self,
-        recovery_point_id: str,
         *,
+        recovery_point_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_recovery_point_response.GetRecoveryPointResponse":
         """<p>Returns information about a recovery point.</p>
@@ -555,10 +555,10 @@ class AsyncRecoveryPointResource:
 
     async def restore_from_recovery_point(
         self,
+        *,
         recovery_point_id: str,
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         maintain_integration: Optional[bool] = None,
     ) -> "capo_redshift_serverless.types.restore_from_recovery_point_response.RestoreFromRecoveryPointResponse":
@@ -624,13 +624,13 @@ class AsyncRecoveryPointResource:
 
     async def restore_table_from_recovery_point(
         self,
+        *,
         namespace_name: str,
         workgroup_name: str,
         recovery_point_id: str,
         source_database_name: str,
         source_table_name: str,
         new_table_name: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         source_schema_name: Optional[str] = None,
         target_database_name: Optional[str] = None,

@@ -172,8 +172,8 @@ class AbuseSignalClient:
 
     def create_abuse_report(
         self,
-        report: "capo_abuse_signal.types.report_data.ReportData",
         *,
+        report: "capo_abuse_signal.types.report_data.ReportData",
         config_overrides: Optional[AbuseSignalClientConfig] = None,
         correlation_id: Optional[
             "capo_abuse_signal.types.correlation_id.CorrelationId"
@@ -251,8 +251,8 @@ class AbuseSignalClient:
 
     def get_abuse_report_status(
         self,
-        report_id: "capo_abuse_signal.types.report_id.ReportId",
         *,
+        report_id: "capo_abuse_signal.types.report_id.ReportId",
         config_overrides: Optional[AbuseSignalClientConfig] = None,
     ) -> "capo_abuse_signal.types.get_abuse_report_status_response.GetAbuseReportStatusResponse":
         """<p>Retrieves the current processing status of a previously submitted abuse report, including the status, submission timestamp, and last-update time.</p> <p>You can poll this operation to track the report's status. <code>PROCESSING</code> confirms that Amazon Web Services received your report and is processing it. <code>COMPLETED</code> means Amazon Web Services finished resolving the report, and the response includes a <code>reasonCode</code>. The time to reach <code>COMPLETED</code> may vary and can take up to several days depending on the scope and complexity of the suspected abuse.</p> <note> <p> <code>COMPLETED</code> is the only terminal status. To wait for a report, use the <code>ReportProcessing</code> waiter, which succeeds when the report reaches <code>PROCESSING</code> or <code>COMPLETED</code>. If you poll this operation yourself, wait 1–5 seconds between calls.</p> </note>
@@ -305,8 +305,8 @@ class AbuseSignalClient:
 
     def wait_until_report_processing(
         self,
-        report_id: "capo_abuse_signal.types.report_id.ReportId",
         *,
+        report_id: "capo_abuse_signal.types.report_id.ReportId",
         max_wait_time: float,
         min_delay: float = 1,
         max_delay: float = 5,
@@ -322,10 +322,10 @@ class AbuseSignalClient:
         passed through PROCESSING.
 
                 Args:
-                    report_id (str): <p>The unique identifier of the abuse report to retrieve status for. This is the <code>reportId</code> that is returned by <a>CreateAbuseReport</a>.</p>
                     max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
                     min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
                     max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+                    report_id (str): <p>The unique identifier of the abuse report to retrieve status for. This is the <code>reportId</code> that is returned by <a>CreateAbuseReport</a>.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -334,7 +334,7 @@ class AbuseSignalClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_abuse_report_status(  # noqa: F841
-                    report_id=report_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, report_id=report_id
                 )
             except ServiceError as e:
                 op_error = e

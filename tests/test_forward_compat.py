@@ -149,7 +149,9 @@ class TestAsyncUnknownUnionVariant:  # unasync: generate
         eventbridgev2 = pytest.importorskip("capo_eventbridgev2")
         reply = cbor_reply({"Name": "source", "Configuration": {"HologramConfiguration": {"X": 1}}})
         async with offline(eventbridgev2.AsyncEventBridgeV2Client, "POST", reply) as client:
-            out = await client.describe_event_source("arn:aws:events:us-east-1:123456789012:event-source/source")
+            out = await client.describe_event_source(
+                event_source_arn="arn:aws:events:us-east-1:123456789012:event-source/source"
+            )
         unknown = {"$unknown": {"name": "HologramConfiguration"}}
         assert out == {"name": "source", "configuration": unknown}
 
@@ -197,7 +199,9 @@ class TestUnknownUnionVariant:  # unasync: generated
         eventbridgev2 = pytest.importorskip("capo_eventbridgev2")
         reply = cbor_reply({"Name": "source", "Configuration": {"HologramConfiguration": {"X": 1}}})
         with offline(eventbridgev2.EventBridgeV2Client, "POST", reply) as client:
-            out = client.describe_event_source("arn:aws:events:us-east-1:123456789012:event-source/source")
+            out = client.describe_event_source(
+                event_source_arn="arn:aws:events:us-east-1:123456789012:event-source/source"
+            )
         unknown = {"$unknown": {"name": "HologramConfiguration"}}
         assert out == {"name": "source", "configuration": unknown}
 
@@ -228,7 +232,9 @@ class TestAsyncUnknownEnumValue:  # unasync: generate
         eventbridgev2 = pytest.importorskip("capo_eventbridgev2")
         reply = cbor_reply({"Name": "source", "State": FUTURE})
         async with offline(eventbridgev2.AsyncEventBridgeV2Client, "POST", reply) as client:
-            out = await client.describe_event_source("arn:aws:events:us-east-1:123456789012:event-source/source")
+            out = await client.describe_event_source(
+                event_source_arn="arn:aws:events:us-east-1:123456789012:event-source/source"
+            )
         assert out == {"name": "source", "state": FUTURE}
 
     async def test_aws_query(self):
@@ -270,7 +276,9 @@ class TestUnknownEnumValue:  # unasync: generated
         eventbridgev2 = pytest.importorskip("capo_eventbridgev2")
         reply = cbor_reply({"Name": "source", "State": FUTURE})
         with offline(eventbridgev2.EventBridgeV2Client, "POST", reply) as client:
-            out = client.describe_event_source("arn:aws:events:us-east-1:123456789012:event-source/source")
+            out = client.describe_event_source(
+                event_source_arn="arn:aws:events:us-east-1:123456789012:event-source/source"
+            )
         assert out == {"name": "source", "state": FUTURE}
 
     def test_aws_query(self):
@@ -389,7 +397,10 @@ class TestAsyncSendNewEnumValue:  # unasync: generate
         cbor2 = pytest.importorskip("cbor2")
         sent: list[Request] = []
         async with offline(eventbridgev2.AsyncEventBridgeV2Client, "POST", cbor_reply({}), sent) as client:
-            await client.update_subscriber("arn:aws:events:us-east-1:123456789012:subscriber/s", state=FUTURE)
+            await client.update_subscriber(
+                subscriber_arn="arn:aws:events:us-east-1:123456789012:subscriber/s",
+                state=FUTURE,
+            )
         assert cbor2.loads(body_of(sent[0]))["State"] == FUTURE
 
     async def test_aws_query(self):
@@ -437,7 +448,10 @@ class TestSendNewEnumValue:  # unasync: generated
         cbor2 = pytest.importorskip("cbor2")
         sent: list[Request] = []
         with offline(eventbridgev2.EventBridgeV2Client, "POST", cbor_reply({}), sent) as client:
-            client.update_subscriber("arn:aws:events:us-east-1:123456789012:subscriber/s", state=FUTURE)
+            client.update_subscriber(
+                subscriber_arn="arn:aws:events:us-east-1:123456789012:subscriber/s",
+                state=FUTURE,
+            )
         assert cbor2.loads(body_of(sent[0]))["State"] == FUTURE
 
     def test_aws_query(self):

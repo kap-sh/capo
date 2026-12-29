@@ -771,10 +771,10 @@ class BedrockClient:
     def create_advanced_prompt_optimization_job(
         self,
         job_name: "capo_bedrock.types.advanced_prompt_optimization_job_name.AdvancedPromptOptimizationJobName",
+        *,
         input_config: "capo_bedrock.types.advanced_prompt_optimization_input_config.AdvancedPromptOptimizationInputConfig",
         output_config: "capo_bedrock.types.advanced_prompt_optimization_output_config.AdvancedPromptOptimizationOutputConfig",
         model_configurations: "capo_bedrock.types.model_configurations.ModelConfigurations",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         job_description: Optional[
             "capo_bedrock.types.advanced_prompt_optimization_job_description.AdvancedPromptOptimizationJobDescription"
@@ -1081,8 +1081,8 @@ class BedrockClient:
 
     def put_use_case_for_model_access(
         self,
-        form_data: "capo_bedrock.types.acknowledgement_form_data_body.AcknowledgementFormDataBody",
         *,
+        form_data: "capo_bedrock.types.acknowledgement_form_data_body.AcknowledgementFormDataBody",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_use_case_for_model_access_response.PutUseCaseForModelAccessResponse":
         """<p>Put usecase for model access.</p>
@@ -1293,8 +1293,8 @@ class BedrockClient:
     def update_automated_reasoning_policy(
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
-        policy_definition: "capo_bedrock.types.automated_reasoning_policy_definition.AutomatedReasoningPolicyDefinition",
         *,
+        policy_definition: "capo_bedrock.types.automated_reasoning_policy_definition.AutomatedReasoningPolicyDefinition",
         config_overrides: Optional[BedrockClientConfig] = None,
         name: Optional[
             "capo_bedrock.types.automated_reasoning_policy_name.AutomatedReasoningPolicyName"
@@ -1591,9 +1591,9 @@ class BedrockClient:
     def create_automated_reasoning_policy_test_case(
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
+        *,
         guard_content: "capo_bedrock.types.automated_reasoning_policy_test_guard_content.AutomatedReasoningPolicyTestGuardContent",
         expected_aggregated_findings_result: "capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         query_content: Optional[
             "capo_bedrock.types.automated_reasoning_policy_test_query_content.AutomatedReasoningPolicyTestQueryContent"
@@ -1679,8 +1679,8 @@ class BedrockClient:
     def create_automated_reasoning_policy_version(
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
-        last_updated_definition_hash: "capo_bedrock.types.automated_reasoning_policy_hash.AutomatedReasoningPolicyHash",
         *,
+        last_updated_definition_hash: "capo_bedrock.types.automated_reasoning_policy_hash.AutomatedReasoningPolicyHash",
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -1758,8 +1758,8 @@ class BedrockClient:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         build_workflow_id: "capo_bedrock.types.automated_reasoning_policy_build_workflow_id.AutomatedReasoningPolicyBuildWorkflowId",
-        last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         *,
+        last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_automated_reasoning_policy_build_workflow_response.DeleteAutomatedReasoningPolicyBuildWorkflowResponse":
         """<p>Deletes an Automated Reasoning policy build workflow and its associated artifacts. This permanently removes the workflow history and any generated assets.</p>
@@ -1816,8 +1816,8 @@ class BedrockClient:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         test_case_id: "capo_bedrock.types.automated_reasoning_policy_test_case_id.AutomatedReasoningPolicyTestCaseId",
-        last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         *,
+        last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_automated_reasoning_policy_test_case_response.DeleteAutomatedReasoningPolicyTestCaseResponse":
         """<p>Deletes an Automated Reasoning policy test. This operation is idempotent; if you delete a test more than once, each call succeeds.</p>
@@ -2062,8 +2062,8 @@ class BedrockClient:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         build_workflow_id: "capo_bedrock.types.automated_reasoning_policy_build_workflow_id.AutomatedReasoningPolicyBuildWorkflowId",
-        asset_type: "capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.AutomatedReasoningPolicyBuildResultAssetType",
         *,
+        asset_type: "capo_bedrock.types.automated_reasoning_policy_build_result_asset_type.AutomatedReasoningPolicyBuildResultAssetType",
         config_overrides: Optional[BedrockClientConfig] = None,
         asset_id: Optional[
             "capo_bedrock.types.automated_reasoning_policy_build_result_asset_id.AutomatedReasoningPolicyBuildResultAssetId"
@@ -2264,8 +2264,8 @@ class BedrockClient:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         build_workflow_id: "capo_bedrock.types.automated_reasoning_policy_build_workflow_id.AutomatedReasoningPolicyBuildWorkflowId",
-        test_case_id: "capo_bedrock.types.automated_reasoning_policy_test_case_id.AutomatedReasoningPolicyTestCaseId",
         *,
+        test_case_id: "capo_bedrock.types.automated_reasoning_policy_test_case_id.AutomatedReasoningPolicyTestCaseId",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.get_automated_reasoning_policy_test_result_response.GetAutomatedReasoningPolicyTestResultResponse":
         """<p>Retrieves the test result for a specific Automated Reasoning policy test. Returns detailed validation findings and execution status.</p>
@@ -2618,9 +2618,9 @@ class BedrockClient:
     def start_automated_reasoning_policy_build_workflow(
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
+        *,
         build_workflow_type: "capo_bedrock.types.automated_reasoning_policy_build_workflow_type.AutomatedReasoningPolicyBuildWorkflowType",
         source_content: "capo_bedrock.types.automated_reasoning_policy_build_workflow_source.AutomatedReasoningPolicyBuildWorkflowSource",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -2763,9 +2763,9 @@ class BedrockClient:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         build_workflow_id: "capo_bedrock.types.automated_reasoning_policy_build_workflow_id.AutomatedReasoningPolicyBuildWorkflowId",
+        *,
         annotations: "capo_bedrock.types.automated_reasoning_policy_annotation_list.AutomatedReasoningPolicyAnnotationList",
         last_updated_annotation_set_hash: "capo_bedrock.types.automated_reasoning_policy_hash.AutomatedReasoningPolicyHash",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.update_automated_reasoning_policy_annotations_response.UpdateAutomatedReasoningPolicyAnnotationsResponse":
         """<p>Updates the annotations for an Automated Reasoning policy build workflow. This allows you to modify extracted rules, variables, and types before finalizing the policy.</p>
@@ -2834,10 +2834,10 @@ class BedrockClient:
         self,
         policy_arn: "capo_bedrock.types.automated_reasoning_policy_arn.AutomatedReasoningPolicyArn",
         test_case_id: "capo_bedrock.types.automated_reasoning_policy_test_case_id.AutomatedReasoningPolicyTestCaseId",
+        *,
         guard_content: "capo_bedrock.types.automated_reasoning_policy_test_guard_content.AutomatedReasoningPolicyTestGuardContent",
         last_updated_at: "capo_bedrock.types.timestamp.Timestamp",
         expected_aggregated_findings_result: "capo_bedrock.types.automated_reasoning_check_result.AutomatedReasoningCheckResult",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         query_content: Optional[
             "capo_bedrock.types.automated_reasoning_policy_test_query_content.AutomatedReasoningPolicyTestQueryContent"
@@ -2926,10 +2926,10 @@ class BedrockClient:
 
     def create_marketplace_model_endpoint(
         self,
-        model_source_identifier: "capo_bedrock.types.model_source_identifier.ModelSourceIdentifier",
-        endpoint_config: "capo_bedrock.types.endpoint_config.EndpointConfig",
         endpoint_name: "capo_bedrock.types.endpoint_name.EndpointName",
         *,
+        model_source_identifier: "capo_bedrock.types.model_source_identifier.ModelSourceIdentifier",
+        endpoint_config: "capo_bedrock.types.endpoint_config.EndpointConfig",
         config_overrides: Optional[BedrockClientConfig] = None,
         accept_eula: Optional["capo_bedrock.types.accept_eula.AcceptEula"] = None,
         client_request_token: Optional[
@@ -3236,8 +3236,8 @@ class BedrockClient:
     def register_marketplace_model_endpoint(
         self,
         endpoint_identifier: "capo_bedrock.types.arn.Arn",
-        model_source_identifier: "capo_bedrock.types.model_source_identifier.ModelSourceIdentifier",
         *,
+        model_source_identifier: "capo_bedrock.types.model_source_identifier.ModelSourceIdentifier",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.register_marketplace_model_endpoint_response.RegisterMarketplaceModelEndpointResponse":
         """<p>Registers an existing Amazon SageMaker endpoint with Amazon Bedrock Marketplace, allowing it to be used with Amazon Bedrock APIs.</p>
@@ -3289,8 +3289,8 @@ class BedrockClient:
     def update_marketplace_model_endpoint(
         self,
         endpoint_arn: "capo_bedrock.types.arn.Arn",
-        endpoint_config: "capo_bedrock.types.endpoint_config.EndpointConfig",
         *,
+        endpoint_config: "capo_bedrock.types.endpoint_config.EndpointConfig",
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -3350,8 +3350,8 @@ class BedrockClient:
     def create_custom_model_deployment(
         self,
         model_deployment_name: "capo_bedrock.types.model_deployment_name.ModelDeploymentName",
-        model_arn: "capo_bedrock.types.custom_model_arn.CustomModelArn",
         *,
+        model_arn: "capo_bedrock.types.custom_model_arn.CustomModelArn",
         config_overrides: Optional[BedrockClientConfig] = None,
         description: Optional[
             "capo_bedrock.types.custom_model_deployment_description.CustomModelDeploymentDescription"
@@ -3651,9 +3651,9 @@ class BedrockClient:
 
     def update_custom_model_deployment(
         self,
-        model_arn: "capo_bedrock.types.custom_model_arn.CustomModelArn",
         custom_model_deployment_identifier: "capo_bedrock.types.custom_model_deployment_identifier.CustomModelDeploymentIdentifier",
         *,
+        model_arn: "capo_bedrock.types.custom_model_arn.CustomModelArn",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.update_custom_model_deployment_response.UpdateCustomModelDeploymentResponse":
         """<p> Updates a custom model deployment with a new custom model. This allows you to deploy updated models without creating new deployment endpoints. </p>
@@ -4078,8 +4078,8 @@ class BedrockClient:
 
     def put_account_data_retention(
         self,
-        mode: "capo_bedrock.types.data_retention_mode.DataRetentionMode",
         *,
+        mode: "capo_bedrock.types.data_retention_mode.DataRetentionMode",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_account_data_retention_response.PutAccountDataRetentionResponse":
         """<p>Sets the account-wide data retention mode for Amazon Bedrock.</p>
@@ -4126,8 +4126,8 @@ class BedrockClient:
 
     def delete_account_data_retention_storage(
         self,
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_account_data_retention_storage_response.DeleteAccountDataRetentionStorageResponse":
         """<p>Deletes your account's retention storage configuration for a model provider. Deleting an absent configuration succeeds. You do not need to participate in the program to delete the configuration. You can delete it even if your account is ineligible or its eligibility is revoked.</p>
@@ -4174,8 +4174,8 @@ class BedrockClient:
 
     def delete_organization_data_retention_storage(
         self,
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_organization_data_retention_storage_response.DeleteOrganizationDataRetentionStorageResponse":
         """<p>Deletes the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Deleting an absent configuration succeeds; no program participation is required to delete.</p>
@@ -4223,8 +4223,8 @@ class BedrockClient:
     def delete_project_data_retention_storage(
         self,
         project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_project_data_retention_storage_response.DeleteProjectDataRetentionStorageResponse":
         """<p>Deletes a project's retention storage configuration for a model provider. Deleting an absent configuration on an active project succeeds. If the project does not exist or your account does not own it, the operation returns <code>ResourceNotFoundException</code>. For an archived project, the operation returns <code>ValidationException</code>. You can read the archived project's stored configuration until Amazon Bedrock purges the project. You do not need to participate in the program to delete the configuration.</p>
@@ -4274,8 +4274,8 @@ class BedrockClient:
 
     def get_account_data_retention_storage(
         self,
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.get_account_data_retention_storage_response.GetAccountDataRetentionStorageResponse":
         """<p>Returns your account's stored retention storage configuration for a model provider. Amazon Bedrock determines whether the configuration applies when processing an inference request. Returns <code>ResourceNotFoundException</code> when no configuration exists.</p>
@@ -4323,8 +4323,8 @@ class BedrockClient:
 
     def get_organization_data_retention_storage(
         self,
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.get_organization_data_retention_storage_response.GetOrganizationDataRetentionStorageResponse":
         """<p>Returns the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Returns ResourceNotFoundException when no configuration exists.</p>
@@ -4373,8 +4373,8 @@ class BedrockClient:
     def get_project_data_retention_storage(
         self,
         project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.get_project_data_retention_storage_response.GetProjectDataRetentionStorageResponse":
         """<p>Returns a project's retention storage configuration for a model provider. Returns ResourceNotFoundException when the project does not exist, is not owned by the calling account, or has no configuration.</p>
@@ -4424,9 +4424,9 @@ class BedrockClient:
 
     def put_account_data_retention_storage(
         self,
+        *,
         model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         storage_destination: "capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         storage_configuration: Optional[
             "capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration"
@@ -4482,9 +4482,9 @@ class BedrockClient:
 
     def put_organization_data_retention_storage(
         self,
+        *,
         model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         storage_destination: "capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         storage_configuration: Optional[
             "capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration"
@@ -4541,9 +4541,9 @@ class BedrockClient:
     def put_project_data_retention_storage(
         self,
         project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
+        *,
         model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         storage_destination: "capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         storage_configuration: Optional[
             "capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration"
@@ -4724,8 +4724,8 @@ class BedrockClient:
 
     def put_enforced_guardrail_configuration(
         self,
-        guardrail_inference_config: "capo_bedrock.types.account_enforced_guardrail_inference_input_configuration.AccountEnforcedGuardrailInferenceInputConfiguration",
         *,
+        guardrail_inference_config: "capo_bedrock.types.account_enforced_guardrail_inference_input_configuration.AccountEnforcedGuardrailInferenceInputConfiguration",
         config_overrides: Optional[BedrockClientConfig] = None,
         config_id: Optional[
             "capo_bedrock.types.account_enforced_guardrail_configuration_id.AccountEnforcedGuardrailConfigurationId"
@@ -4862,11 +4862,11 @@ class BedrockClient:
     def create_evaluation_job(
         self,
         job_name: "capo_bedrock.types.evaluation_job_name.EvaluationJobName",
+        *,
         role_arn: "capo_bedrock.types.role_arn.RoleArn",
         evaluation_config: "capo_bedrock.types.evaluation_config.EvaluationConfig",
         inference_config: "capo_bedrock.types.evaluation_inference_config.EvaluationInferenceConfig",
         output_data_config: "capo_bedrock.types.evaluation_output_data_config.EvaluationOutputDataConfig",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         job_description: Optional[
             "capo_bedrock.types.evaluation_job_description.EvaluationJobDescription"
@@ -5230,9 +5230,9 @@ class BedrockClient:
     def create_guardrail(
         self,
         name: "capo_bedrock.types.guardrail_name.GuardrailName",
+        *,
         blocked_input_messaging: "capo_bedrock.types.guardrail_blocked_messaging.GuardrailBlockedMessaging",
         blocked_outputs_messaging: "capo_bedrock.types.guardrail_blocked_messaging.GuardrailBlockedMessaging",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         description: Optional[
             "capo_bedrock.types.guardrail_description.GuardrailDescription"
@@ -5428,10 +5428,10 @@ class BedrockClient:
     def update_guardrail(
         self,
         guardrail_identifier: "capo_bedrock.types.guardrail_identifier.GuardrailIdentifier",
+        *,
         name: "capo_bedrock.types.guardrail_name.GuardrailName",
         blocked_input_messaging: "capo_bedrock.types.guardrail_blocked_messaging.GuardrailBlockedMessaging",
         blocked_outputs_messaging: "capo_bedrock.types.guardrail_blocked_messaging.GuardrailBlockedMessaging",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         description: Optional[
             "capo_bedrock.types.guardrail_description.GuardrailDescription"
@@ -5782,8 +5782,8 @@ class BedrockClient:
     def create_inference_profile(
         self,
         inference_profile_name: "capo_bedrock.types.inference_profile_name.InferenceProfileName",
-        model_source: "capo_bedrock.types.inference_profile_model_source.InferenceProfileModelSource",
         *,
+        model_source: "capo_bedrock.types.inference_profile_model_source.InferenceProfileModelSource",
         config_overrides: Optional[BedrockClientConfig] = None,
         description: Optional[
             "capo_bedrock.types.inference_profile_description.InferenceProfileDescription"
@@ -6169,8 +6169,8 @@ class BedrockClient:
 
     def put_model_invocation_logging_configuration(
         self,
-        logging_config: "capo_bedrock.types.logging_config.LoggingConfig",
         *,
+        logging_config: "capo_bedrock.types.logging_config.LoggingConfig",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_model_invocation_logging_configuration_response.PutModelInvocationLoggingConfigurationResponse":
         """<p>Set the configuration values for model invocation logging.</p>
@@ -6218,8 +6218,8 @@ class BedrockClient:
     def create_model_copy_job(
         self,
         source_model_arn: "capo_bedrock.types.model_arn.ModelArn",
-        target_model_name: "capo_bedrock.types.custom_model_name.CustomModelName",
         *,
+        target_model_name: "capo_bedrock.types.custom_model_name.CustomModelName",
         config_overrides: Optional[BedrockClientConfig] = None,
         model_kms_key_id: Optional["capo_bedrock.types.kms_key_id.KmsKeyId"] = None,
         target_model_tags: Optional["capo_bedrock.types.tag_list.TagList"] = None,
@@ -6476,10 +6476,10 @@ class BedrockClient:
     def create_model_import_job(
         self,
         job_name: "capo_bedrock.types.job_name.JobName",
+        *,
         imported_model_name: "capo_bedrock.types.imported_model_name.ImportedModelName",
         role_arn: "capo_bedrock.types.role_arn.RoleArn",
         model_data_source: "capo_bedrock.types.model_data_source.ModelDataSource",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         job_tags: Optional["capo_bedrock.types.tag_list.TagList"] = None,
         imported_model_tags: Optional["capo_bedrock.types.tag_list.TagList"] = None,
@@ -6943,11 +6943,11 @@ class BedrockClient:
     def create_model_invocation_job(
         self,
         job_name: "capo_bedrock.types.model_invocation_job_name.ModelInvocationJobName",
+        *,
         role_arn: "capo_bedrock.types.role_arn.RoleArn",
         model_id: "capo_bedrock.types.model_id.ModelId",
         input_data_config: "capo_bedrock.types.model_invocation_job_input_data_config.ModelInvocationJobInputDataConfig",
         output_data_config: "capo_bedrock.types.model_invocation_job_output_data_config.ModelInvocationJobOutputDataConfig",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.model_invocation_idempotency_token.ModelInvocationIdempotencyToken"
@@ -7779,10 +7779,10 @@ class BedrockClient:
     def create_prompt_router(
         self,
         prompt_router_name: "capo_bedrock.types.prompt_router_name.PromptRouterName",
+        *,
         models: "capo_bedrock.types.prompt_router_target_models.PromptRouterTargetModels",
         routing_criteria: "capo_bedrock.types.routing_criteria.RoutingCriteria",
         fallback_model: "capo_bedrock.types.prompt_router_target_model.PromptRouterTargetModel",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -8068,10 +8068,10 @@ class BedrockClient:
 
     def create_provisioned_model_throughput(
         self,
-        model_units: "capo_bedrock.types.positive_integer.PositiveInteger",
         provisioned_model_name: "capo_bedrock.types.provisioned_model_name.ProvisionedModelName",
-        model_id: "capo_bedrock.types.model_identifier.ModelIdentifier",
         *,
+        model_units: "capo_bedrock.types.positive_integer.PositiveInteger",
+        model_id: "capo_bedrock.types.model_identifier.ModelIdentifier",
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -8535,8 +8535,8 @@ class BedrockClient:
     def put_resource_policy(
         self,
         resource_arn: "capo_bedrock.types.resource_policy_resource_arn.ResourcePolicyResourceArn",
-        resource_policy: "capo_bedrock.types.resource_policy_document.ResourcePolicyDocument",
         *,
+        resource_policy: "capo_bedrock.types.resource_policy_document.ResourcePolicyDocument",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_resource_policy_response.PutResourcePolicyResponse":
         """<p>Adds a resource policy for a Bedrock resource.</p>
@@ -8586,9 +8586,9 @@ class BedrockClient:
 
     def create_foundation_model_agreement(
         self,
-        offer_token: "capo_bedrock.types.offer_token.OfferToken",
         model_id: "capo_bedrock.types.bedrock_model_id.BedrockModelId",
         *,
+        offer_token: "capo_bedrock.types.offer_token.OfferToken",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.create_foundation_model_agreement_response.CreateFoundationModelAgreementResponse":
         """<p>Request a model access agreement for the specified model.</p>
@@ -8843,8 +8843,8 @@ class BedrockClient:
     def tag_resource(
         self,
         resource_arn: "capo_bedrock.types.taggable_resources_arn.TaggableResourcesArn",
-        tags: "capo_bedrock.types.tag_list.TagList",
         *,
+        tags: "capo_bedrock.types.tag_list.TagList",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.tag_resource_response.TagResourceResponse":
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
@@ -8896,8 +8896,8 @@ class BedrockClient:
     def untag_resource(
         self,
         resource_arn: "capo_bedrock.types.taggable_resources_arn.TaggableResourcesArn",
-        tag_keys: "capo_bedrock.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_bedrock.types.tag_key_list.TagKeyList",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.untag_resource_response.UntagResourceResponse":
         """<p>Remove one or more tags from a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
@@ -8948,12 +8948,12 @@ class BedrockClient:
     def create_model_customization_job(
         self,
         job_name: "capo_bedrock.types.job_name.JobName",
+        *,
         custom_model_name: "capo_bedrock.types.custom_model_name.CustomModelName",
         role_arn: "capo_bedrock.types.role_arn.RoleArn",
         base_model_identifier: "capo_bedrock.types.base_model_identifier.BaseModelIdentifier",
         training_data_config: "capo_bedrock.types.training_data_config.TrainingDataConfig",
         output_data_config: "capo_bedrock.types.output_data_config.OutputDataConfig",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -9598,8 +9598,8 @@ class BedrockClient:
     def put_trusted_access_program_account_enrollment(
         self,
         program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
-        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         *,
+        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_trusted_access_program_account_enrollment_response.PutTrustedAccessProgramAccountEnrollmentResponse":
         """<p>Sets your account's enrollment preference for a trusted access program. Amazon Bedrock identifies the account from your authenticated request. To enable enrollment, your account needs applicable approval and no applicable revocation, including when you repeat an enabled setting. Otherwise, Amazon Bedrock returns <code>ConflictException</code> and preserves the stored setting. With the required permissions, you can set <code>disabled</code> or <code>inherit</code> even if your account is ineligible or its eligibility is revoked.</p>
@@ -9652,8 +9652,8 @@ class BedrockClient:
     def put_trusted_access_program_organization_enrollment(
         self,
         program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
-        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         *,
+        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_trusted_access_program_organization_enrollment_response.PutTrustedAccessProgramOrganizationEnrollmentResponse":
         """<p>Sets the current organization's enrollment preference for a trusted access program. The organization and payer account are derived from the authenticated context. Every write requires operation permission and management-account or Bedrock-specific delegated-administrator authority. Enabling requires approval and no revocation for the organization, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Account approval alone is insufficient. If you have the required permissions, you can set the enrollment preference to <code>disabled</code> or <code>inherit</code> even if your organization is ineligible or its eligibility is revoked.</p>
@@ -9707,8 +9707,8 @@ class BedrockClient:
         self,
         program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
         project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
-        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         *,
+        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_trusted_access_program_project_enrollment_response.PutTrustedAccessProgramProjectEnrollmentResponse":
         """<p>Sets a named project's enrollment preference for a trusted access program. The project must be active in this Region and owned by the calling account. Enabling requires applicable project, account, or organization approval and no applicable revocation, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Authorized disable and inherit writes are allowed while ineligible or revoked. Archived projects reject all writes with ValidationException.</p>

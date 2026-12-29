@@ -35,9 +35,9 @@ class Listing:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.listing_id.ListingId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         listing_revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_listing_output.GetListingOutput":
@@ -100,9 +100,9 @@ class Listing:
 
     def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.listing_id.ListingId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_listing_output.DeleteListingOutput":
         """<p>Deletes a listing (a record of an asset at a given time).</p>
@@ -159,9 +159,9 @@ class AsyncListing:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.listing_id.ListingId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         listing_revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_listing_output.GetListingOutput":
@@ -225,9 +225,9 @@ class AsyncListing:
 
     async def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.listing_id.ListingId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_listing_output.DeleteListingOutput":
         """<p>Deletes a listing (a record of an asset at a given time).</p>

@@ -373,9 +373,9 @@ class AppSyncClient:
 
     def associate_api(
         self,
+        *,
         domain_name: "capo_appsync.types.domain_name.DomainName",
         api_id: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.associate_api_response.AssociateApiResponse":
         """<p>Maps an endpoint to your custom domain.</p>
@@ -424,9 +424,9 @@ class AppSyncClient:
 
     def associate_merged_graphql_api(
         self,
+        *,
         source_api_identifier: "capo_appsync.types.string.String",
         merged_api_identifier: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         description: Optional["capo_appsync.types.string.String"] = None,
         source_api_association_config: Optional[
@@ -487,9 +487,9 @@ class AppSyncClient:
 
     def associate_source_graphql_api(
         self,
+        *,
         merged_api_identifier: "capo_appsync.types.string.String",
         source_api_identifier: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         description: Optional["capo_appsync.types.string.String"] = None,
         source_api_association_config: Optional[
@@ -550,9 +550,9 @@ class AppSyncClient:
 
     def create_api(
         self,
+        *,
         name: "capo_appsync.types.api_name.ApiName",
         event_config: "capo_appsync.types.event_config.EventConfig",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         owner_contact: Optional["capo_appsync.types.string.String"] = None,
         tags: Optional["capo_appsync.types.tag_map.TagMap"] = None,
@@ -609,11 +609,11 @@ class AppSyncClient:
 
     def create_api_cache(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         ttl: "capo_appsync.types.long.Long",
         api_caching_behavior: "capo_appsync.types.api_caching_behavior.ApiCachingBehavior",
         type: "capo_appsync.types.api_cache_type.ApiCacheType",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         transit_encryption_enabled: Optional[
             "capo_appsync.types.boolean.Boolean"
@@ -685,8 +685,8 @@ class AppSyncClient:
 
     def create_api_key(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
         description: Optional["capo_appsync.types.string.String"] = None,
         expires: Optional["capo_appsync.types.long.Long"] = None,
@@ -744,9 +744,9 @@ class AppSyncClient:
 
     def create_channel_namespace(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         name: "capo_appsync.types.namespace.Namespace",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         subscribe_auth_modes: Optional[
             "capo_appsync.types.auth_modes.AuthModes"
@@ -821,10 +821,10 @@ class AppSyncClient:
 
     def create_data_source(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         name: "capo_appsync.types.resource_name.ResourceName",
         type: "capo_appsync.types.data_source_type.DataSourceType",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         description: Optional["capo_appsync.types.string.String"] = None,
         service_role_arn: Optional["capo_appsync.types.string.String"] = None,
@@ -932,9 +932,9 @@ class AppSyncClient:
 
     def create_domain_name(
         self,
+        *,
         domain_name: "capo_appsync.types.domain_name.DomainName",
         certificate_arn: "capo_appsync.types.certificate_arn.CertificateArn",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         description: Optional["capo_appsync.types.description.Description"] = None,
         tags: Optional["capo_appsync.types.tag_map.TagMap"] = None,
@@ -989,10 +989,10 @@ class AppSyncClient:
 
     def create_function(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         name: "capo_appsync.types.resource_name.ResourceName",
         data_source_name: "capo_appsync.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         description: Optional["capo_appsync.types.string.String"] = None,
         request_mapping_template: Optional[
@@ -1080,9 +1080,9 @@ class AppSyncClient:
 
     def create_graphql_api(
         self,
+        *,
         name: "capo_appsync.types.string.String",
         authentication_type: "capo_appsync.types.authentication_type.AuthenticationType",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         log_config: Optional["capo_appsync.types.log_config.LogConfig"] = None,
         user_pool_config: Optional[
@@ -1217,10 +1217,10 @@ class AppSyncClient:
 
     def create_resolver(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         type_name: "capo_appsync.types.resource_name.ResourceName",
         field_name: "capo_appsync.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         data_source_name: Optional[
             "capo_appsync.types.resource_name.ResourceName"
@@ -1329,10 +1329,10 @@ class AppSyncClient:
 
     def create_type(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         definition: "capo_appsync.types.string.String",
         format: "capo_appsync.types.type_definition_format.TypeDefinitionFormat",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.create_type_response.CreateTypeResponse":
         """<p>Creates a <code>Type</code> object.</p>
@@ -1384,8 +1384,8 @@ class AppSyncClient:
 
     def delete_api(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.delete_api_response.DeleteApiResponse":
         """<p>Deletes an <code>Api</code> object</p>
@@ -1434,8 +1434,8 @@ class AppSyncClient:
 
     def delete_api_cache(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.delete_api_cache_response.DeleteApiCacheResponse":
         """<p>Deletes an <code>ApiCache</code> object.</p>
@@ -1483,9 +1483,9 @@ class AppSyncClient:
 
     def delete_api_key(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         id: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.delete_api_key_response.DeleteApiKeyResponse":
         """<p>Deletes an API key.</p>
@@ -1534,9 +1534,9 @@ class AppSyncClient:
 
     def delete_channel_namespace(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         name: "capo_appsync.types.namespace.Namespace",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.delete_channel_namespace_response.DeleteChannelNamespaceResponse":
         """<p>Deletes a <code>ChannelNamespace</code>.</p>
@@ -1587,9 +1587,9 @@ class AppSyncClient:
 
     def delete_data_source(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         name: "capo_appsync.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.delete_data_source_response.DeleteDataSourceResponse":
         """<p>Deletes a <code>DataSource</code> object.</p>
@@ -1639,8 +1639,8 @@ class AppSyncClient:
 
     def delete_domain_name(
         self,
-        domain_name: "capo_appsync.types.domain_name.DomainName",
         *,
+        domain_name: "capo_appsync.types.domain_name.DomainName",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.delete_domain_name_response.DeleteDomainNameResponse":
         """<p>Deletes a custom <code>DomainName</code> object.</p>
@@ -1688,9 +1688,9 @@ class AppSyncClient:
 
     def delete_function(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         function_id: "capo_appsync.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.delete_function_response.DeleteFunctionResponse":
         """<p>Deletes a <code>Function</code>.</p>
@@ -1740,8 +1740,8 @@ class AppSyncClient:
 
     def delete_graphql_api(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.delete_graphql_api_response.DeleteGraphqlApiResponse":
         """<p>Deletes a <code>GraphqlApi</code> object.</p>
@@ -1790,10 +1790,10 @@ class AppSyncClient:
 
     def delete_resolver(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         type_name: "capo_appsync.types.resource_name.ResourceName",
         field_name: "capo_appsync.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.delete_resolver_response.DeleteResolverResponse":
         """<p>Deletes a <code>Resolver</code> object.</p>
@@ -1845,9 +1845,9 @@ class AppSyncClient:
 
     def delete_type(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         type_name: "capo_appsync.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.delete_type_response.DeleteTypeResponse":
         """<p>Deletes a <code>Type</code> object.</p>
@@ -1897,8 +1897,8 @@ class AppSyncClient:
 
     def disassociate_api(
         self,
-        domain_name: "capo_appsync.types.domain_name.DomainName",
         *,
+        domain_name: "capo_appsync.types.domain_name.DomainName",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.disassociate_api_response.DisassociateApiResponse":
         """<p>Removes an <code>ApiAssociation</code> object from a custom domain.</p>
@@ -1946,9 +1946,9 @@ class AppSyncClient:
 
     def disassociate_merged_graphql_api(
         self,
+        *,
         source_api_identifier: "capo_appsync.types.string.String",
         association_id: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.disassociate_merged_graphql_api_response.DisassociateMergedGraphqlApiResponse":
         """<p>Deletes an association between a Merged API and source API using the source API's identifier and the association ID.</p>
@@ -1998,9 +1998,9 @@ class AppSyncClient:
 
     def disassociate_source_graphql_api(
         self,
+        *,
         merged_api_identifier: "capo_appsync.types.string.String",
         association_id: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.disassociate_source_graphql_api_response.DisassociateSourceGraphqlApiResponse":
         """<p>Deletes an association between a Merged API and source API using the Merged API's identifier and the association ID.</p>
@@ -2050,10 +2050,10 @@ class AppSyncClient:
 
     def evaluate_code(
         self,
+        *,
         runtime: "capo_appsync.types.app_sync_runtime.AppSyncRuntime",
         code: "capo_appsync.types.code.Code",
         context: "capo_appsync.types.context.Context",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         function: Optional["capo_appsync.types.string.String"] = None,
     ) -> "capo_appsync.types.evaluate_code_response.EvaluateCodeResponse":
@@ -2107,9 +2107,9 @@ class AppSyncClient:
 
     def evaluate_mapping_template(
         self,
+        *,
         template: "capo_appsync.types.template.Template",
         context: "capo_appsync.types.context.Context",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.evaluate_mapping_template_response.EvaluateMappingTemplateResponse":
         """<p>Evaluates a given template and returns the response. The mapping template can be a request or response template.</p> <p>Request templates take the incoming request after a GraphQL operation is parsed and convert it into a request configuration for the selected data source operation. Response templates interpret responses from the data source and map it to the shape of the GraphQL field output type.</p> <p>Mapping templates are written in the Apache Velocity Template Language (VTL).</p>
@@ -2157,8 +2157,8 @@ class AppSyncClient:
 
     def flush_api_cache(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.flush_api_cache_response.FlushApiCacheResponse":
         """<p>Flushes an <code>ApiCache</code> object.</p>
@@ -2206,8 +2206,8 @@ class AppSyncClient:
 
     def get_api(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.get_api_response.GetApiResponse":
         """<p>Retrieves an <code>Api</code> object.</p>
@@ -2251,8 +2251,8 @@ class AppSyncClient:
 
     def get_api_association(
         self,
-        domain_name: "capo_appsync.types.domain_name.DomainName",
         *,
+        domain_name: "capo_appsync.types.domain_name.DomainName",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.get_api_association_response.GetApiAssociationResponse":
         """<p>Retrieves an <code>ApiAssociation</code> object.</p>
@@ -2299,8 +2299,8 @@ class AppSyncClient:
 
     def get_api_cache(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.get_api_cache_response.GetApiCacheResponse":
         """<p>Retrieves an <code>ApiCache</code> object.</p>
@@ -2348,9 +2348,9 @@ class AppSyncClient:
 
     def get_channel_namespace(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         name: "capo_appsync.types.namespace.Namespace",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> (
         "capo_appsync.types.get_channel_namespace_response.GetChannelNamespaceResponse"
@@ -2402,9 +2402,9 @@ class AppSyncClient:
 
     def get_data_source(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         name: "capo_appsync.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.get_data_source_response.GetDataSourceResponse":
         """<p>Retrieves a <code>DataSource</code> object.</p>
@@ -2454,8 +2454,8 @@ class AppSyncClient:
 
     def get_data_source_introspection(
         self,
-        introspection_id: "capo_appsync.types.string.String",
         *,
+        introspection_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
         include_models_sdl: Optional["capo_appsync.types.boolean.Boolean"] = None,
         next_token: Optional[
@@ -2515,8 +2515,8 @@ class AppSyncClient:
 
     def get_domain_name(
         self,
-        domain_name: "capo_appsync.types.domain_name.DomainName",
         *,
+        domain_name: "capo_appsync.types.domain_name.DomainName",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.get_domain_name_response.GetDomainNameResponse":
         """<p>Retrieves a custom <code>DomainName</code> object.</p>
@@ -2563,9 +2563,9 @@ class AppSyncClient:
 
     def get_function(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         function_id: "capo_appsync.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.get_function_response.GetFunctionResponse":
         """<p>Get a <code>Function</code>.</p>
@@ -2613,8 +2613,8 @@ class AppSyncClient:
 
     def get_graphql_api(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.get_graphql_api_response.GetGraphqlApiResponse":
         """<p>Retrieves a <code>GraphqlApi</code> object.</p>
@@ -2662,8 +2662,8 @@ class AppSyncClient:
 
     def get_graphql_api_environment_variables(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.get_graphql_api_environment_variables_response.GetGraphqlApiEnvironmentVariablesResponse":
         """<p>Retrieves the list of environmental variable key-value pairs associated with an API by its ID value.</p>
@@ -2711,9 +2711,9 @@ class AppSyncClient:
 
     def get_introspection_schema(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         format: "capo_appsync.types.output_type.OutputType",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         include_directives: Optional[
             "capo_appsync.types.boolean_value.BooleanValue"
@@ -2768,10 +2768,10 @@ class AppSyncClient:
 
     def get_resolver(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         type_name: "capo_appsync.types.resource_name.ResourceName",
         field_name: "capo_appsync.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.get_resolver_response.GetResolverResponse":
         """<p>Retrieves a <code>Resolver</code> object.</p>
@@ -2821,8 +2821,8 @@ class AppSyncClient:
 
     def get_schema_creation_status(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.get_schema_creation_status_response.GetSchemaCreationStatusResponse":
         """<p>Retrieves the current status of a schema creation operation.</p>
@@ -2869,9 +2869,9 @@ class AppSyncClient:
 
     def get_source_api_association(
         self,
+        *,
         merged_api_identifier: "capo_appsync.types.string.String",
         association_id: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.get_source_api_association_response.GetSourceApiAssociationResponse":
         """<p>Retrieves a <code>SourceApiAssociation</code> object.</p>
@@ -2920,10 +2920,10 @@ class AppSyncClient:
 
     def get_type(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         type_name: "capo_appsync.types.resource_name.ResourceName",
         format: "capo_appsync.types.type_definition_format.TypeDefinitionFormat",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.get_type_response.GetTypeResponse":
         """<p>Retrieves a <code>Type</code> object.</p>
@@ -2973,8 +2973,8 @@ class AppSyncClient:
 
     def list_api_keys(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3031,8 +3031,8 @@ class AppSyncClient:
 
     def iter_list_api_keys(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3042,8 +3042,8 @@ class AppSyncClient:
         _token = next_token
         while True:
             _response = self.list_api_keys(
-                api_id=api_id,
                 config_overrides=config_overrides,
+                api_id=api_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3134,8 +3134,8 @@ class AppSyncClient:
 
     def list_channel_namespaces(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3192,8 +3192,8 @@ class AppSyncClient:
 
     def iter_list_channel_namespaces(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3203,8 +3203,8 @@ class AppSyncClient:
         _token = next_token
         while True:
             _response = self.list_channel_namespaces(
-                api_id=api_id,
                 config_overrides=config_overrides,
+                api_id=api_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3218,8 +3218,8 @@ class AppSyncClient:
 
     def list_data_sources(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3276,8 +3276,8 @@ class AppSyncClient:
 
     def iter_list_data_sources(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3287,8 +3287,8 @@ class AppSyncClient:
         _token = next_token
         while True:
             _response = self.list_data_sources(
-                api_id=api_id,
                 config_overrides=config_overrides,
+                api_id=api_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3379,8 +3379,8 @@ class AppSyncClient:
 
     def list_functions(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3437,8 +3437,8 @@ class AppSyncClient:
 
     def iter_list_functions(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3448,8 +3448,8 @@ class AppSyncClient:
         _token = next_token
         while True:
             _response = self.list_functions(
-                api_id=api_id,
                 config_overrides=config_overrides,
+                api_id=api_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3556,9 +3556,9 @@ class AppSyncClient:
 
     def list_resolvers(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         type_name: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3617,9 +3617,9 @@ class AppSyncClient:
 
     def iter_list_resolvers(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         type_name: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3629,9 +3629,9 @@ class AppSyncClient:
         _token = next_token
         while True:
             _response = self.list_resolvers(
+                config_overrides=config_overrides,
                 api_id=api_id,
                 type_name=type_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3645,9 +3645,9 @@ class AppSyncClient:
 
     def list_resolvers_by_function(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         function_id: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3706,9 +3706,9 @@ class AppSyncClient:
 
     def iter_list_resolvers_by_function(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         function_id: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3718,9 +3718,9 @@ class AppSyncClient:
         _token = next_token
         while True:
             _response = self.list_resolvers_by_function(
+                config_overrides=config_overrides,
                 api_id=api_id,
                 function_id=function_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3734,8 +3734,8 @@ class AppSyncClient:
 
     def list_source_api_associations(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3792,8 +3792,8 @@ class AppSyncClient:
 
     def iter_list_source_api_associations(
         self,
-        api_id: "capo_appsync.types.string.String",
         *,
+        api_id: "capo_appsync.types.string.String",
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3803,8 +3803,8 @@ class AppSyncClient:
         _token = next_token
         while True:
             _response = self.list_source_api_associations(
-                api_id=api_id,
                 config_overrides=config_overrides,
+                api_id=api_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3818,8 +3818,8 @@ class AppSyncClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_appsync.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_appsync.types.resource_arn.ResourceArn",
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> (
         "capo_appsync.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -3870,9 +3870,9 @@ class AppSyncClient:
 
     def list_types(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         format: "capo_appsync.types.type_definition_format.TypeDefinitionFormat",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3932,9 +3932,9 @@ class AppSyncClient:
 
     def iter_list_types(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         format: "capo_appsync.types.type_definition_format.TypeDefinitionFormat",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -3944,9 +3944,9 @@ class AppSyncClient:
         _token = next_token
         while True:
             _response = self.list_types(
+                config_overrides=config_overrides,
                 api_id=api_id,
                 format=format,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3960,10 +3960,10 @@ class AppSyncClient:
 
     def list_types_by_association(
         self,
+        *,
         merged_api_identifier: "capo_appsync.types.string.String",
         association_id: "capo_appsync.types.string.String",
         format: "capo_appsync.types.type_definition_format.TypeDefinitionFormat",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -4025,10 +4025,10 @@ class AppSyncClient:
 
     def iter_list_types_by_association(
         self,
+        *,
         merged_api_identifier: "capo_appsync.types.string.String",
         association_id: "capo_appsync.types.string.String",
         format: "capo_appsync.types.type_definition_format.TypeDefinitionFormat",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         next_token: Optional[
             "capo_appsync.types.pagination_token.PaginationToken"
@@ -4038,10 +4038,10 @@ class AppSyncClient:
         _token = next_token
         while True:
             _response = self.list_types_by_association(
+                config_overrides=config_overrides,
                 merged_api_identifier=merged_api_identifier,
                 association_id=association_id,
                 format=format,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4055,9 +4055,9 @@ class AppSyncClient:
 
     def put_graphql_api_environment_variables(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         environment_variables: "capo_appsync.types.environment_variable_map.EnvironmentVariableMap",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.put_graphql_api_environment_variables_response.PutGraphqlApiEnvironmentVariablesResponse":
         """<p>Creates a list of environmental variables in an API by its ID value. </p> <p>When creating an environmental variable, it must follow the constraints below:</p> <ul> <li> <p>Both JavaScript and VTL templates support environmental variables.</p> </li> <li> <p>Environmental variables are not evaluated before function invocation.</p> </li> <li> <p>Environmental variables only support string values.</p> </li> <li> <p>Any defined value in an environmental variable is considered a string literal and not expanded.</p> </li> <li> <p>Variable evaluations should ideally be performed in the function code.</p> </li> </ul> <p>When creating an environmental variable key-value pair, it must follow the additional constraints below:</p> <ul> <li> <p>Keys must begin with a letter.</p> </li> <li> <p>Keys must be at least two characters long.</p> </li> <li> <p>Keys can only contain letters, numbers, and the underscore character (_).</p> </li> <li> <p>Values can be up to 512 characters long.</p> </li> <li> <p>You can configure up to 50 key-value pairs in a GraphQL API.</p> </li> </ul> <p>You can create a list of environmental variables by adding it to the <code>environmentVariables</code> payload as a list in the format <code>{"key1":"value1","key2":"value2", …}</code>. Note that each call of the <code>PutGraphqlApiEnvironmentVariables</code> action will result in the overwriting of the existing environmental variable list of that API. This means the existing environmental variables will be lost. To avoid this, you must include all existing and new environmental variables in the list each time you call this action.</p>
@@ -4158,9 +4158,9 @@ class AppSyncClient:
 
     def start_schema_creation(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         definition: "capo_appsync.types.blob.Blob",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> (
         "capo_appsync.types.start_schema_creation_response.StartSchemaCreationResponse"
@@ -4212,9 +4212,9 @@ class AppSyncClient:
 
     def start_schema_merge(
         self,
+        *,
         association_id: "capo_appsync.types.string.String",
         merged_api_identifier: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.start_schema_merge_response.StartSchemaMergeResponse":
         """<p>Initiates a merge operation. Returns a status that shows the result of the merge operation.</p>
@@ -4264,9 +4264,9 @@ class AppSyncClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_appsync.types.resource_arn.ResourceArn",
         tags: "capo_appsync.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.tag_resource_response.TagResourceResponse":
         """<p>Tags a resource with user-supplied tags.</p>
@@ -4317,9 +4317,9 @@ class AppSyncClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_appsync.types.resource_arn.ResourceArn",
         tag_keys: "capo_appsync.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
     ) -> "capo_appsync.types.untag_resource_response.UntagResourceResponse":
         """<p>Untags a resource.</p>
@@ -4370,10 +4370,10 @@ class AppSyncClient:
 
     def update_api(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         name: "capo_appsync.types.api_name.ApiName",
         event_config: "capo_appsync.types.event_config.EventConfig",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         owner_contact: Optional["capo_appsync.types.string.String"] = None,
     ) -> "capo_appsync.types.update_api_response.UpdateApiResponse":
@@ -4430,11 +4430,11 @@ class AppSyncClient:
 
     def update_api_cache(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         ttl: "capo_appsync.types.long.Long",
         api_caching_behavior: "capo_appsync.types.api_caching_behavior.ApiCachingBehavior",
         type: "capo_appsync.types.api_cache_type.ApiCacheType",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         health_metrics_config: Optional[
             "capo_appsync.types.cache_health_metrics_config.CacheHealthMetricsConfig"
@@ -4494,9 +4494,9 @@ class AppSyncClient:
 
     def update_api_key(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         id: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         description: Optional["capo_appsync.types.string.String"] = None,
         expires: Optional["capo_appsync.types.long.Long"] = None,
@@ -4555,9 +4555,9 @@ class AppSyncClient:
 
     def update_channel_namespace(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         name: "capo_appsync.types.namespace.Namespace",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         subscribe_auth_modes: Optional[
             "capo_appsync.types.auth_modes.AuthModes"
@@ -4628,10 +4628,10 @@ class AppSyncClient:
 
     def update_data_source(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         name: "capo_appsync.types.resource_name.ResourceName",
         type: "capo_appsync.types.data_source_type.DataSourceType",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         description: Optional["capo_appsync.types.string.String"] = None,
         service_role_arn: Optional["capo_appsync.types.string.String"] = None,
@@ -4739,8 +4739,8 @@ class AppSyncClient:
 
     def update_domain_name(
         self,
-        domain_name: "capo_appsync.types.domain_name.DomainName",
         *,
+        domain_name: "capo_appsync.types.domain_name.DomainName",
         config_overrides: Optional[AppSyncClientConfig] = None,
         description: Optional["capo_appsync.types.description.Description"] = None,
     ) -> "capo_appsync.types.update_domain_name_response.UpdateDomainNameResponse":
@@ -4792,11 +4792,11 @@ class AppSyncClient:
 
     def update_function(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         name: "capo_appsync.types.resource_name.ResourceName",
         function_id: "capo_appsync.types.resource_name.ResourceName",
         data_source_name: "capo_appsync.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         description: Optional["capo_appsync.types.string.String"] = None,
         request_mapping_template: Optional[
@@ -4886,10 +4886,10 @@ class AppSyncClient:
 
     def update_graphql_api(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         name: "capo_appsync.types.string.String",
         authentication_type: "capo_appsync.types.authentication_type.AuthenticationType",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         log_config: Optional["capo_appsync.types.log_config.LogConfig"] = None,
         user_pool_config: Optional[
@@ -5010,10 +5010,10 @@ class AppSyncClient:
 
     def update_resolver(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         type_name: "capo_appsync.types.resource_name.ResourceName",
         field_name: "capo_appsync.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         data_source_name: Optional[
             "capo_appsync.types.resource_name.ResourceName"
@@ -5122,9 +5122,9 @@ class AppSyncClient:
 
     def update_source_api_association(
         self,
+        *,
         association_id: "capo_appsync.types.string.String",
         merged_api_identifier: "capo_appsync.types.string.String",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         description: Optional["capo_appsync.types.string.String"] = None,
         source_api_association_config: Optional[
@@ -5184,10 +5184,10 @@ class AppSyncClient:
 
     def update_type(
         self,
+        *,
         api_id: "capo_appsync.types.string.String",
         type_name: "capo_appsync.types.resource_name.ResourceName",
         format: "capo_appsync.types.type_definition_format.TypeDefinitionFormat",
-        *,
         config_overrides: Optional[AppSyncClientConfig] = None,
         definition: Optional["capo_appsync.types.string.String"] = None,
     ) -> "capo_appsync.types.update_type_response.UpdateTypeResponse":

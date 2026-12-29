@@ -250,9 +250,9 @@ class SecurityLakeClient:
 
     def create_data_lake_exception_subscription(
         self,
+        *,
         subscription_protocol: "capo_securitylake.types.subscription_protocol.SubscriptionProtocol",
         notification_endpoint: "capo_securitylake.types.safe_string.SafeString",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         exception_time_to_live: Optional[int] = None,
     ) -> "capo_securitylake.types.create_data_lake_exception_subscription_response.CreateDataLakeExceptionSubscriptionResponse":
@@ -516,8 +516,8 @@ class SecurityLakeClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_securitylake.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_securitylake.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves the tags (keys and values) that are associated with an Amazon Security Lake resource: a subscriber, or the data lake configuration for your Amazon Web Services account in a particular Amazon Web Services Region.</p>
@@ -566,8 +566,8 @@ class SecurityLakeClient:
 
     def register_data_lake_delegated_administrator(
         self,
-        account_id: "capo_securitylake.types.safe_string.SafeString",
         *,
+        account_id: "capo_securitylake.types.safe_string.SafeString",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.register_data_lake_delegated_administrator_response.RegisterDataLakeDelegatedAdministratorResponse":
         """<p>Designates the Amazon Security Lake delegated administrator account for the organization. This API can only be called by the organization management account. The organization management account cannot be the delegated administrator account.</p>
@@ -616,9 +616,9 @@ class SecurityLakeClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_securitylake.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_securitylake.types.tag_list.TagList",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or updates one or more tags that are associated with an Amazon Security Lake resource: a subscriber, or the data lake configuration for your Amazon Web Services account in a particular Amazon Web Services Region. A <i>tag</i> is a label that you can define and associate with Amazon Web Services resources. Each tag consists of a required <i>tag key</i> and an associated <i>tag value</i>. A <i>tag key</i> is a general label that acts as a category for a more specific tag value. A <i>tag value</i> acts as a descriptor for a tag key. Tags can help you identify, categorize, and manage resources in different ways, such as by owner, environment, or other criteria. For more information, see <a href="https://docs.aws.amazon.com/security-lake/latest/userguide/tagging-resources.html">Tagging Amazon Security Lake resources</a> in the <i>Amazon Security Lake User Guide</i>.</p>
@@ -669,9 +669,9 @@ class SecurityLakeClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_securitylake.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_securitylake.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags (keys and values) from an Amazon Security Lake resource: a subscriber, or the data lake configuration for your Amazon Web Services account in a particular Amazon Web Services Region.</p>
@@ -722,9 +722,9 @@ class SecurityLakeClient:
 
     def update_data_lake_exception_subscription(
         self,
+        *,
         subscription_protocol: "capo_securitylake.types.subscription_protocol.SubscriptionProtocol",
         notification_endpoint: "capo_securitylake.types.safe_string.SafeString",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         exception_time_to_live: Optional[int] = None,
     ) -> "capo_securitylake.types.update_data_lake_exception_subscription_response.UpdateDataLakeExceptionSubscriptionResponse":
@@ -779,8 +779,8 @@ class SecurityLakeClient:
 
     def create_aws_log_source(
         self,
-        sources: "capo_securitylake.types.aws_log_source_configuration_list.AwsLogSourceConfigurationList",
         *,
+        sources: "capo_securitylake.types.aws_log_source_configuration_list.AwsLogSourceConfigurationList",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.create_aws_log_source_response.CreateAwsLogSourceResponse":
         """<p>Adds a natively supported Amazon Web Services service as an Amazon Security Lake source. Enables source types for member accounts in required Amazon Web Services Regions, based on the parameters you specify. You can choose any source type in any Region for either accounts that are part of a trusted organization or standalone accounts. Once you add an Amazon Web Services service as a source, Security Lake starts collecting logs and events from it.</p> <p>You can use this API only to enable natively supported Amazon Web Services services as a source. Use <code>CreateCustomLogSource</code> to enable data collection from a custom source.</p>
@@ -829,9 +829,9 @@ class SecurityLakeClient:
 
     def create_custom_log_source(
         self,
+        *,
         source_name: "capo_securitylake.types.custom_log_source_name.CustomLogSourceName",
         configuration: "capo_securitylake.types.custom_log_source_configuration.CustomLogSourceConfiguration",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         source_version: Optional[
             "capo_securitylake.types.custom_log_source_version.CustomLogSourceVersion"
@@ -894,9 +894,9 @@ class SecurityLakeClient:
 
     def create_data_lake(
         self,
+        *,
         configurations: "capo_securitylake.types.data_lake_configuration_list.DataLakeConfigurationList",
         meta_store_manager_role_arn: "capo_securitylake.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         tags: Optional["capo_securitylake.types.tag_list.TagList"] = None,
     ) -> "capo_securitylake.types.create_data_lake_response.CreateDataLakeResponse":
@@ -1004,8 +1004,8 @@ class SecurityLakeClient:
 
     def delete_aws_log_source(
         self,
-        sources: "capo_securitylake.types.aws_log_source_configuration_list.AwsLogSourceConfigurationList",
         *,
+        sources: "capo_securitylake.types.aws_log_source_configuration_list.AwsLogSourceConfigurationList",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.delete_aws_log_source_response.DeleteAwsLogSourceResponse":
         """<p>Removes a natively supported Amazon Web Services service as an Amazon Security Lake source. You can remove a source for one or more Regions. When you remove the source, Security Lake stops collecting data from that source in the specified Regions and accounts, and subscribers can no longer consume new data from the source. However, subscribers can still consume data that Security Lake collected from the source before removal.</p> <p>You can choose any source type in any Amazon Web Services Region for either accounts that are part of a trusted organization or standalone accounts. </p>
@@ -1054,8 +1054,8 @@ class SecurityLakeClient:
 
     def delete_custom_log_source(
         self,
-        source_name: "capo_securitylake.types.custom_log_source_name.CustomLogSourceName",
         *,
+        source_name: "capo_securitylake.types.custom_log_source_name.CustomLogSourceName",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         source_version: Optional[
             "capo_securitylake.types.custom_log_source_version.CustomLogSourceVersion"
@@ -1110,8 +1110,8 @@ class SecurityLakeClient:
 
     def delete_data_lake(
         self,
-        regions: "capo_securitylake.types.region_list.RegionList",
         *,
+        regions: "capo_securitylake.types.region_list.RegionList",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.delete_data_lake_response.DeleteDataLakeResponse":
         """<p>When you disable Amazon Security Lake from your account, Security Lake is disabled in all Amazon Web Services Regions and it stops collecting data from your sources. Also, this API automatically takes steps to remove the account from Security Lake. However, Security Lake retains all of your existing settings and the resources that it created in your Amazon Web Services account in the current Amazon Web Services Region.</p> <p>The <code>DeleteDataLake</code> operation does not delete the data that is stored in your Amazon S3 bucket, which is owned by your Amazon Web Services account. For more information, see the <a href="https://docs.aws.amazon.com/security-lake/latest/userguide/disable-security-lake.html">Amazon Security Lake User Guide</a>.</p>
@@ -1485,8 +1485,8 @@ class SecurityLakeClient:
 
     def update_data_lake(
         self,
-        configurations: "capo_securitylake.types.data_lake_configuration_list.DataLakeConfigurationList",
         *,
+        configurations: "capo_securitylake.types.data_lake_configuration_list.DataLakeConfigurationList",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         meta_store_manager_role_arn: Optional[
             "capo_securitylake.types.role_arn.RoleArn"
@@ -1541,10 +1541,10 @@ class SecurityLakeClient:
 
     def create_subscriber(
         self,
+        *,
         subscriber_identity: "capo_securitylake.types.aws_identity.AwsIdentity",
         subscriber_name: str,
         sources: "capo_securitylake.types.log_source_resource_list.LogSourceResourceList",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         subscriber_description: Optional[
             "capo_securitylake.types.description_string.DescriptionString"
@@ -1613,8 +1613,8 @@ class SecurityLakeClient:
 
     def get_subscriber(
         self,
-        subscriber_id: "capo_securitylake.types.uuid.UUID",
         *,
+        subscriber_id: "capo_securitylake.types.uuid.UUID",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.get_subscriber_response.GetSubscriberResponse":
         """<p>Retrieves the subscription information for the specified subscription ID. You can get information about a specific subscriber.</p>
@@ -1663,8 +1663,8 @@ class SecurityLakeClient:
 
     def update_subscriber(
         self,
-        subscriber_id: "capo_securitylake.types.uuid.UUID",
         *,
+        subscriber_id: "capo_securitylake.types.uuid.UUID",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         subscriber_identity: Optional[
             "capo_securitylake.types.aws_identity.AwsIdentity"
@@ -1737,8 +1737,8 @@ class SecurityLakeClient:
 
     def delete_subscriber(
         self,
-        subscriber_id: "capo_securitylake.types.uuid.UUID",
         *,
+        subscriber_id: "capo_securitylake.types.uuid.UUID",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.delete_subscriber_response.DeleteSubscriberResponse":
         """<p>Deletes the subscription permission and all notification settings for accounts that are already enabled in Amazon Security Lake. When you run <code>DeleteSubscriber</code>, the subscriber will no longer consume data from Security Lake and the subscriber is removed. This operation deletes the subscriber and removes access to data in the current Amazon Web Services Region.</p>
@@ -1863,9 +1863,9 @@ class SecurityLakeClient:
 
     def create_subscriber_notification(
         self,
+        *,
         subscriber_id: "capo_securitylake.types.uuid.UUID",
         configuration: "capo_securitylake.types.notification_configuration.NotificationConfiguration",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.create_subscriber_notification_response.CreateSubscriberNotificationResponse":
         """<p>Notifies the subscriber when new data is written to the data lake for the sources that the subscriber consumes in Security Lake. You can create only one subscriber notification per subscriber.</p>
@@ -1916,8 +1916,8 @@ class SecurityLakeClient:
 
     def delete_subscriber_notification(
         self,
-        subscriber_id: "capo_securitylake.types.uuid.UUID",
         *,
+        subscriber_id: "capo_securitylake.types.uuid.UUID",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.delete_subscriber_notification_response.DeleteSubscriberNotificationResponse":
         """<p>Deletes the specified subscription notification in Amazon Security Lake for the organization you specify.</p>
@@ -1966,9 +1966,9 @@ class SecurityLakeClient:
 
     def update_subscriber_notification(
         self,
+        *,
         subscriber_id: "capo_securitylake.types.uuid.UUID",
         configuration: "capo_securitylake.types.notification_configuration.NotificationConfiguration",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.update_subscriber_notification_response.UpdateSubscriberNotificationResponse":
         """<p>Updates an existing notification method for the subscription (SQS or HTTPs endpoint) or switches the notification subscription endpoint for a subscriber.</p>

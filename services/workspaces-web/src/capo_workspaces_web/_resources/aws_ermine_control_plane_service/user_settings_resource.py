@@ -56,12 +56,12 @@ class UserSettingsResource:
 
     def create(
         self,
+        *,
         copy_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
         paste_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
         download_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
         upload_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
         print_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         tags: Optional["capo_workspaces_web.types.tag_list.TagList"] = None,
         disconnect_timeout_in_minutes: Optional[
@@ -200,8 +200,8 @@ class UserSettingsResource:
 
     def read(
         self,
-        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_user_settings_response.GetUserSettingsResponse":
         """<p>Gets user settings.</p>
@@ -261,8 +261,8 @@ class UserSettingsResource:
 
     def update(
         self,
-        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         copy_allowed: Optional[
             "capo_workspaces_web.types.enabled_type.EnabledType"
@@ -418,8 +418,8 @@ class UserSettingsResource:
 
     def delete(
         self,
-        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_user_settings_response.DeleteUserSettingsResponse":
         """<p>Deletes user settings.</p>
@@ -542,12 +542,12 @@ class AsyncUserSettingsResource:
 
     async def create(
         self,
+        *,
         copy_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
         paste_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
         download_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
         upload_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
         print_allowed: "capo_workspaces_web.types.enabled_type.EnabledType",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         tags: Optional["capo_workspaces_web.types.tag_list.TagList"] = None,
         disconnect_timeout_in_minutes: Optional[
@@ -687,8 +687,8 @@ class AsyncUserSettingsResource:
 
     async def read(
         self,
-        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_user_settings_response.GetUserSettingsResponse":
         """<p>Gets user settings.</p>
@@ -749,8 +749,8 @@ class AsyncUserSettingsResource:
 
     async def update(
         self,
-        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         copy_allowed: Optional[
             "capo_workspaces_web.types.enabled_type.EnabledType"
@@ -907,8 +907,8 @@ class AsyncUserSettingsResource:
 
     async def delete(
         self,
-        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        user_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_user_settings_response.DeleteUserSettingsResponse":
         """<p>Deletes user settings.</p>

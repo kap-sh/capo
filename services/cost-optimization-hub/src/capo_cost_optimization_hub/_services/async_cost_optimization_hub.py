@@ -227,8 +227,8 @@ class AsyncCostOptimizationHubClient:
 
     async def get_recommendation(
         self,
-        recommendation_id: str,
         *,
+        recommendation_id: str,
         config_overrides: Optional[AsyncCostOptimizationHubClientConfig] = None,
     ) -> "capo_cost_optimization_hub.types.get_recommendation_response.GetRecommendationResponse":
         """<p>Returns both the current and recommended resource configuration and the estimated cost impact for a recommendation.</p> <p>The <code>recommendationId</code> is only valid for up to a maximum of 24 hours as recommendations are refreshed daily. To retrieve the <code>recommendationId</code>, use the <code>ListRecommendations</code> API.</p>
@@ -277,9 +277,9 @@ class AsyncCostOptimizationHubClient:
 
     async def list_efficiency_metrics(
         self,
+        *,
         granularity: "capo_cost_optimization_hub.types.granularity_type.GranularityType",
         time_period: "capo_cost_optimization_hub.types.time_period.TimePeriod",
-        *,
         config_overrides: Optional[AsyncCostOptimizationHubClientConfig] = None,
         group_by: Optional[str] = None,
         max_results: Optional[
@@ -347,9 +347,9 @@ class AsyncCostOptimizationHubClient:
 
     async def iter_list_efficiency_metrics(
         self,
+        *,
         granularity: "capo_cost_optimization_hub.types.granularity_type.GranularityType",
         time_period: "capo_cost_optimization_hub.types.time_period.TimePeriod",
-        *,
         config_overrides: Optional[AsyncCostOptimizationHubClientConfig] = None,
         group_by: Optional[str] = None,
         max_results: Optional[
@@ -361,10 +361,10 @@ class AsyncCostOptimizationHubClient:
         _token = next_token
         while True:
             _response = await self.list_efficiency_metrics(
-                granularity=granularity,
-                time_period=time_period,
                 config_overrides=config_overrides,
                 group_by=group_by,
+                granularity=granularity,
+                time_period=time_period,
                 max_results=max_results,
                 order_by=order_by,
                 next_token=_token,
@@ -573,8 +573,8 @@ class AsyncCostOptimizationHubClient:
 
     async def list_recommendation_summaries(
         self,
-        group_by: str,
         *,
+        group_by: str,
         config_overrides: Optional[AsyncCostOptimizationHubClientConfig] = None,
         filter: Optional["capo_cost_optimization_hub.types.filter.Filter"] = None,
         max_results: Optional[
@@ -641,8 +641,8 @@ class AsyncCostOptimizationHubClient:
 
     async def iter_list_recommendation_summaries(
         self,
-        group_by: str,
         *,
+        group_by: str,
         config_overrides: Optional[AsyncCostOptimizationHubClientConfig] = None,
         filter: Optional["capo_cost_optimization_hub.types.filter.Filter"] = None,
         max_results: Optional[
@@ -656,9 +656,9 @@ class AsyncCostOptimizationHubClient:
         _token = next_token
         while True:
             _response = await self.list_recommendation_summaries(
-                group_by=group_by,
                 config_overrides=config_overrides,
                 filter=filter,
+                group_by=group_by,
                 max_results=max_results,
                 metrics=metrics,
                 next_token=_token,
@@ -673,8 +673,8 @@ class AsyncCostOptimizationHubClient:
 
     async def update_enrollment_status(
         self,
-        status: "capo_cost_optimization_hub.types.enrollment_status.EnrollmentStatus",
         *,
+        status: "capo_cost_optimization_hub.types.enrollment_status.EnrollmentStatus",
         config_overrides: Optional[AsyncCostOptimizationHubClientConfig] = None,
         include_member_accounts: Optional[bool] = None,
     ) -> "capo_cost_optimization_hub.types.update_enrollment_status_response.UpdateEnrollmentStatusResponse":

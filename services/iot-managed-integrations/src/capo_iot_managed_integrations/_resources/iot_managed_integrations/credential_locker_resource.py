@@ -120,8 +120,8 @@ class CredentialLockerResource:
 
     def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.credential_locker_id.CredentialLockerId",
         *,
+        identifier: "capo_iot_managed_integrations.types.credential_locker_id.CredentialLockerId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_credential_locker_response.GetCredentialLockerResponse":
         """<p>Get information on an existing credential locker</p>
@@ -180,8 +180,8 @@ class CredentialLockerResource:
 
     def delete(
         self,
-        identifier: "capo_iot_managed_integrations.types.credential_locker_id.CredentialLockerId",
         *,
+        identifier: "capo_iot_managed_integrations.types.credential_locker_id.CredentialLockerId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete a credential locker. </p> <note> <p>This operation can't be undone and any existing device won't be able to use IoT managed integrations.</p> </note>
@@ -375,8 +375,8 @@ class AsyncCredentialLockerResource:
 
     async def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.credential_locker_id.CredentialLockerId",
         *,
+        identifier: "capo_iot_managed_integrations.types.credential_locker_id.CredentialLockerId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_credential_locker_response.GetCredentialLockerResponse":
         """<p>Get information on an existing credential locker</p>
@@ -436,8 +436,8 @@ class AsyncCredentialLockerResource:
 
     async def delete(
         self,
-        identifier: "capo_iot_managed_integrations.types.credential_locker_id.CredentialLockerId",
         *,
+        identifier: "capo_iot_managed_integrations.types.credential_locker_id.CredentialLockerId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete a credential locker. </p> <note> <p>This operation can't be undone and any existing device won't be able to use IoT managed integrations.</p> </note>

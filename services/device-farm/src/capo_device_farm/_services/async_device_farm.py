@@ -369,10 +369,10 @@ class AsyncDeviceFarmClient:
 
     async def create_device_pool(
         self,
+        *,
         project_arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         name: "capo_device_farm.types.name.Name",
         rules: "capo_device_farm.types.rules.Rules",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         description: Optional["capo_device_farm.types.message.Message"] = None,
         max_devices: Optional["capo_device_farm.types.integer.Integer"] = None,
@@ -438,8 +438,8 @@ class AsyncDeviceFarmClient:
 
     async def create_instance_profile(
         self,
-        name: "capo_device_farm.types.name.Name",
         *,
+        name: "capo_device_farm.types.name.Name",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         description: Optional["capo_device_farm.types.message.Message"] = None,
         package_cleanup: Optional["capo_device_farm.types.boolean.Boolean"] = None,
@@ -507,9 +507,9 @@ class AsyncDeviceFarmClient:
 
     async def create_network_profile(
         self,
+        *,
         project_arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         name: "capo_device_farm.types.name.Name",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         description: Optional["capo_device_farm.types.message.Message"] = None,
         type: Optional[
@@ -605,8 +605,8 @@ class AsyncDeviceFarmClient:
 
     async def create_project(
         self,
-        name: "capo_device_farm.types.name.Name",
         *,
+        name: "capo_device_farm.types.name.Name",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         default_job_timeout_minutes: Optional[
             "capo_device_farm.types.job_timeout_minutes.JobTimeoutMinutes"
@@ -677,9 +677,9 @@ class AsyncDeviceFarmClient:
 
     async def create_remote_access_session(
         self,
+        *,
         project_arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         device_arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         app_arn: Optional[
             "capo_device_farm.types.amazon_resource_name.AmazonResourceName"
@@ -777,8 +777,8 @@ class AsyncDeviceFarmClient:
 
     async def create_test_grid_project(
         self,
-        name: "capo_device_farm.types.resource_name.ResourceName",
         *,
+        name: "capo_device_farm.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         description: Optional[
             "capo_device_farm.types.resource_description.ResourceDescription"
@@ -837,9 +837,9 @@ class AsyncDeviceFarmClient:
 
     async def create_test_grid_url(
         self,
+        *,
         project_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         expires_in_seconds: "capo_device_farm.types.test_grid_url_expires_in_seconds_input.TestGridUrlExpiresInSecondsInput",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.create_test_grid_url_result.CreateTestGridUrlResult":
         """<p>Creates a signed, short-term URL that can be passed to a Selenium <code>RemoteWebDriver</code> constructor.</p>
@@ -898,10 +898,10 @@ class AsyncDeviceFarmClient:
 
     async def create_upload(
         self,
+        *,
         project_arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         name: "capo_device_farm.types.name.Name",
         type: "capo_device_farm.types.upload_type.UploadType",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         content_type: Optional[
             "capo_device_farm.types.content_type.ContentType"
@@ -967,10 +967,10 @@ class AsyncDeviceFarmClient:
 
     async def create_vpce_configuration(
         self,
+        *,
         vpce_configuration_name: "capo_device_farm.types.vpce_configuration_name.VPCEConfigurationName",
         vpce_service_name: "capo_device_farm.types.vpce_service_name.VPCEServiceName",
         service_dns_name: "capo_device_farm.types.service_dns_name.ServiceDnsName",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         vpce_configuration_description: Optional[
             "capo_device_farm.types.vpce_configuration_description.VPCEConfigurationDescription"
@@ -1027,8 +1027,8 @@ class AsyncDeviceFarmClient:
 
     async def delete_device_pool(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.delete_device_pool_result.DeleteDevicePoolResult":
         """<p>Deletes a device pool given the pool ARN. Does not allow deletion of curated pools owned by the system.</p>
@@ -1082,8 +1082,8 @@ class AsyncDeviceFarmClient:
 
     async def delete_instance_profile(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.delete_instance_profile_result.DeleteInstanceProfileResult":
         """<p>Deletes a profile that can be applied to one or more private device instances.</p>
@@ -1131,8 +1131,8 @@ class AsyncDeviceFarmClient:
 
     async def delete_network_profile(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.delete_network_profile_result.DeleteNetworkProfileResult":
         """<p>Deletes a network profile.</p>
@@ -1180,8 +1180,8 @@ class AsyncDeviceFarmClient:
 
     async def delete_project(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.delete_project_result.DeleteProjectResult":
         """<p>Deletes an AWS Device Farm project, given the project ARN. You cannot delete a project if it has an active run or session.</p> <important> <p>You cannot undo this operation.</p> </important>
@@ -1235,8 +1235,8 @@ class AsyncDeviceFarmClient:
 
     async def delete_remote_access_session(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.delete_remote_access_session_result.DeleteRemoteAccessSessionResult":
         """<p>Deletes a completed remote access session and its results. You cannot delete a remote access session if it is still active.</p> <important> <p>You cannot undo this operation.</p> </important>
@@ -1290,8 +1290,8 @@ class AsyncDeviceFarmClient:
 
     async def delete_run(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.delete_run_result.DeleteRunResult":
         """<p>Deletes the run, given the run ARN. You cannot delete a run if it is still active.</p> <important> <p>You cannot undo this operation.</p> </important>
@@ -1345,8 +1345,8 @@ class AsyncDeviceFarmClient:
 
     async def delete_test_grid_project(
         self,
-        project_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         *,
+        project_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.delete_test_grid_project_result.DeleteTestGridProjectResult":
         """<p> Deletes a Selenium testing project and all content generated under it. You cannot delete a project if it has active sessions.</p> <important> <p>You cannot undo this operation.</p> </important>
@@ -1394,8 +1394,8 @@ class AsyncDeviceFarmClient:
 
     async def delete_upload(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.delete_upload_result.DeleteUploadResult":
         """<p>Deletes an upload given the upload ARN.</p>
@@ -1449,8 +1449,8 @@ class AsyncDeviceFarmClient:
 
     async def delete_vpce_configuration(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.delete_vpce_configuration_result.DeleteVPCEConfigurationResult":
         """<p>Deletes a configuration for your Amazon Virtual Private Cloud (VPC) endpoint.</p>
@@ -1545,8 +1545,8 @@ class AsyncDeviceFarmClient:
 
     async def get_device(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_device_result.GetDeviceResult":
         """<p>Gets information about a unique device type.</p>
@@ -1600,8 +1600,8 @@ class AsyncDeviceFarmClient:
 
     async def get_device_instance(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_device_instance_result.GetDeviceInstanceResult":
         """<p>Returns information about a device instance that belongs to a private device fleet.</p>
@@ -1649,8 +1649,8 @@ class AsyncDeviceFarmClient:
 
     async def get_device_pool(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_device_pool_result.GetDevicePoolResult":
         """<p>Gets information about a device pool.</p>
@@ -1704,8 +1704,8 @@ class AsyncDeviceFarmClient:
 
     async def get_device_pool_compatibility(
         self,
-        device_pool_arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        device_pool_arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         app_arn: Optional[
             "capo_device_farm.types.amazon_resource_name.AmazonResourceName"
@@ -1787,8 +1787,8 @@ class AsyncDeviceFarmClient:
 
     async def get_instance_profile(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_instance_profile_result.GetInstanceProfileResult":
         """<p>Returns information about the specified instance profile.</p>
@@ -1836,8 +1836,8 @@ class AsyncDeviceFarmClient:
 
     async def get_job(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_job_result.GetJobResult":
         """<p>Gets information about a job.</p>
@@ -1896,8 +1896,8 @@ class AsyncDeviceFarmClient:
 
     async def get_network_profile(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_network_profile_result.GetNetworkProfileResult":
         """<p>Returns information about a network profile.</p>
@@ -2017,8 +2017,8 @@ class AsyncDeviceFarmClient:
 
     async def get_project(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_project_result.GetProjectResult":
         """<p>Gets information about a project.</p>
@@ -2066,8 +2066,8 @@ class AsyncDeviceFarmClient:
 
     async def get_remote_access_session(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_remote_access_session_result.GetRemoteAccessSessionResult":
         """<p>Returns a link to a currently running remote access session.</p>
@@ -2131,8 +2131,8 @@ class AsyncDeviceFarmClient:
 
     async def get_run(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_run_result.GetRunResult":
         """<p>Gets information about a run.</p>
@@ -2185,8 +2185,8 @@ class AsyncDeviceFarmClient:
 
     async def get_suite(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_suite_result.GetSuiteResult":
         """<p>Gets information about a suite.</p>
@@ -2238,8 +2238,8 @@ class AsyncDeviceFarmClient:
 
     async def get_test(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_test_result.GetTestResult":
         """<p>Gets information about a test.</p>
@@ -2291,8 +2291,8 @@ class AsyncDeviceFarmClient:
 
     async def get_test_grid_project(
         self,
-        project_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         *,
+        project_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_test_grid_project_result.GetTestGridProjectResult":
         """<p>Retrieves information about a Selenium testing project.</p>
@@ -2399,8 +2399,8 @@ class AsyncDeviceFarmClient:
 
     async def get_upload(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_upload_result.GetUploadResult":
         """<p>Gets information about an upload.</p>
@@ -2462,8 +2462,8 @@ class AsyncDeviceFarmClient:
 
     async def get_vpce_configuration(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.get_vpce_configuration_result.GetVPCEConfigurationResult":
         """<p>Returns information about the configuration settings for your Amazon Virtual Private Cloud (VPC) endpoint.</p>
@@ -2510,9 +2510,9 @@ class AsyncDeviceFarmClient:
 
     async def install_to_remote_access_session(
         self,
+        *,
         remote_access_session_arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         app_arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.install_to_remote_access_session_result.InstallToRemoteAccessSessionResult":
         """<p>Installs an application to the device in a remote access session. For Android applications, the file must be in .apk format. For iOS applications, the file must be in .ipa format.</p>
@@ -2580,9 +2580,9 @@ class AsyncDeviceFarmClient:
 
     async def list_artifacts(
         self,
+        *,
         arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         type: "capo_device_farm.types.artifact_category.ArtifactCategory",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -2644,9 +2644,9 @@ class AsyncDeviceFarmClient:
 
     async def iter_list_artifacts(
         self,
+        *,
         arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         type: "capo_device_farm.types.artifact_category.ArtifactCategory",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -2655,9 +2655,9 @@ class AsyncDeviceFarmClient:
         _token = next_token
         while True:
             _response = await self.list_artifacts(
+                config_overrides=config_overrides,
                 arn=arn,
                 type=type,
-                config_overrides=config_overrides,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("artifacts",))
@@ -2727,8 +2727,8 @@ class AsyncDeviceFarmClient:
 
     async def list_device_pools(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         type: Optional["capo_device_farm.types.device_pool_type.DevicePoolType"] = None,
         next_token: Optional[
@@ -2792,8 +2792,8 @@ class AsyncDeviceFarmClient:
 
     async def iter_list_device_pools(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         type: Optional["capo_device_farm.types.device_pool_type.DevicePoolType"] = None,
         next_token: Optional[
@@ -2803,8 +2803,8 @@ class AsyncDeviceFarmClient:
         _token = next_token
         while True:
             _response = await self.list_device_pools(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 type=type,
                 next_token=_token,
             )
@@ -2968,8 +2968,8 @@ class AsyncDeviceFarmClient:
 
     async def list_jobs(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -3034,8 +3034,8 @@ class AsyncDeviceFarmClient:
 
     async def iter_list_jobs(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -3044,8 +3044,8 @@ class AsyncDeviceFarmClient:
         _token = next_token
         while True:
             _response = await self.list_jobs(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("jobs",))
@@ -3058,8 +3058,8 @@ class AsyncDeviceFarmClient:
 
     async def list_network_profiles(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         type: Optional[
             "capo_device_farm.types.network_profile_type.NetworkProfileType"
@@ -3412,8 +3412,8 @@ class AsyncDeviceFarmClient:
 
     async def list_remote_access_sessions(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -3483,8 +3483,8 @@ class AsyncDeviceFarmClient:
 
     async def list_runs(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -3543,8 +3543,8 @@ class AsyncDeviceFarmClient:
 
     async def iter_list_runs(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -3553,8 +3553,8 @@ class AsyncDeviceFarmClient:
         _token = next_token
         while True:
             _response = await self.list_runs(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("runs",))
@@ -3567,8 +3567,8 @@ class AsyncDeviceFarmClient:
 
     async def list_samples(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -3628,8 +3628,8 @@ class AsyncDeviceFarmClient:
 
     async def iter_list_samples(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -3638,8 +3638,8 @@ class AsyncDeviceFarmClient:
         _token = next_token
         while True:
             _response = await self.list_samples(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("samples",))
@@ -3652,8 +3652,8 @@ class AsyncDeviceFarmClient:
 
     async def list_suites(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -3713,8 +3713,8 @@ class AsyncDeviceFarmClient:
 
     async def iter_list_suites(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -3723,8 +3723,8 @@ class AsyncDeviceFarmClient:
         _token = next_token
         while True:
             _response = await self.list_suites(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("suites",))
@@ -3737,8 +3737,8 @@ class AsyncDeviceFarmClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         *,
+        resource_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>List the tags for an AWS Device Farm resource.</p>
@@ -3860,8 +3860,8 @@ class AsyncDeviceFarmClient:
 
     async def list_test_grid_session_actions(
         self,
-        session_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         *,
+        session_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         max_result: Optional["capo_device_farm.types.max_page_size.MaxPageSize"] = None,
         next_token: Optional[
@@ -3918,8 +3918,8 @@ class AsyncDeviceFarmClient:
 
     async def iter_list_test_grid_session_actions(
         self,
-        session_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         *,
+        session_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         max_result: Optional["capo_device_farm.types.max_page_size.MaxPageSize"] = None,
         next_token: Optional[
@@ -3929,8 +3929,8 @@ class AsyncDeviceFarmClient:
         _token = next_token
         while True:
             _response = await self.list_test_grid_session_actions(
-                session_arn=session_arn,
                 config_overrides=config_overrides,
+                session_arn=session_arn,
                 max_result=max_result,
                 next_token=_token,
             )
@@ -3942,8 +3942,8 @@ class AsyncDeviceFarmClient:
 
     async def list_test_grid_session_artifacts(
         self,
-        session_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         *,
+        session_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         type: Optional[
             "capo_device_farm.types.test_grid_session_artifact_category.TestGridSessionArtifactCategory"
@@ -4018,8 +4018,8 @@ class AsyncDeviceFarmClient:
 
     async def iter_list_test_grid_session_artifacts(
         self,
-        session_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         *,
+        session_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         type: Optional[
             "capo_device_farm.types.test_grid_session_artifact_category.TestGridSessionArtifactCategory"
@@ -4032,8 +4032,8 @@ class AsyncDeviceFarmClient:
         _token = next_token
         while True:
             _response = await self.list_test_grid_session_artifacts(
-                session_arn=session_arn,
                 config_overrides=config_overrides,
+                session_arn=session_arn,
                 type=type,
                 max_result=max_result,
                 next_token=_token,
@@ -4046,8 +4046,8 @@ class AsyncDeviceFarmClient:
 
     async def list_test_grid_sessions(
         self,
-        project_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         *,
+        project_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         status: Optional[
             "capo_device_farm.types.test_grid_session_status.TestGridSessionStatus"
@@ -4130,8 +4130,8 @@ class AsyncDeviceFarmClient:
 
     async def iter_list_test_grid_sessions(
         self,
-        project_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         *,
+        project_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         status: Optional[
             "capo_device_farm.types.test_grid_session_status.TestGridSessionStatus"
@@ -4152,8 +4152,8 @@ class AsyncDeviceFarmClient:
         _token = next_token
         while True:
             _response = await self.list_test_grid_sessions(
-                project_arn=project_arn,
                 config_overrides=config_overrides,
+                project_arn=project_arn,
                 status=status,
                 creation_time_after=creation_time_after,
                 creation_time_before=creation_time_before,
@@ -4170,8 +4170,8 @@ class AsyncDeviceFarmClient:
 
     async def list_tests(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -4231,8 +4231,8 @@ class AsyncDeviceFarmClient:
 
     async def iter_list_tests(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -4241,8 +4241,8 @@ class AsyncDeviceFarmClient:
         _token = next_token
         while True:
             _response = await self.list_tests(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("tests",))
@@ -4255,8 +4255,8 @@ class AsyncDeviceFarmClient:
 
     async def list_unique_problems(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -4316,8 +4316,8 @@ class AsyncDeviceFarmClient:
 
     async def iter_list_unique_problems(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         next_token: Optional[
             "capo_device_farm.types.pagination_token.PaginationToken"
@@ -4326,8 +4326,8 @@ class AsyncDeviceFarmClient:
         _token = next_token
         while True:
             _response = await self.list_unique_problems(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("unique_problems",))
@@ -4340,8 +4340,8 @@ class AsyncDeviceFarmClient:
 
     async def list_uploads(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         type: Optional["capo_device_farm.types.upload_type.UploadType"] = None,
         next_token: Optional[
@@ -4413,8 +4413,8 @@ class AsyncDeviceFarmClient:
 
     async def iter_list_uploads(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         type: Optional["capo_device_farm.types.upload_type.UploadType"] = None,
         next_token: Optional[
@@ -4424,8 +4424,8 @@ class AsyncDeviceFarmClient:
         _token = next_token
         while True:
             _response = await self.list_uploads(
-                arn=arn,
                 config_overrides=config_overrides,
+                arn=arn,
                 type=type,
                 next_token=_token,
             )
@@ -4492,9 +4492,9 @@ class AsyncDeviceFarmClient:
 
     async def purchase_offering(
         self,
+        *,
         offering_id: "capo_device_farm.types.offering_identifier.OfferingIdentifier",
         quantity: "capo_device_farm.types.integer.Integer",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         offering_promotion_id: Optional[
             "capo_device_farm.types.offering_promotion_identifier.OfferingPromotionIdentifier"
@@ -4551,9 +4551,9 @@ class AsyncDeviceFarmClient:
 
     async def renew_offering(
         self,
+        *,
         offering_id: "capo_device_farm.types.offering_identifier.OfferingIdentifier",
         quantity: "capo_device_farm.types.integer.Integer",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.renew_offering_result.RenewOfferingResult":
         """<p>Explicitly sets the quantity of devices to renew for an offering, starting from the <code>effectiveDate</code> of the next period. The API returns a <code>NotEligible</code> error if the user is not permitted to invoke the operation. If you must be able to invoke this operation, contact <a href="mailto:aws-devicefarm-support@amazon.com">aws-devicefarm-support@amazon.com</a>.</p>
@@ -4604,9 +4604,9 @@ class AsyncDeviceFarmClient:
 
     async def schedule_run(
         self,
+        *,
         project_arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         test: "capo_device_farm.types.schedule_run_test.ScheduleRunTest",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         app_arn: Optional[
             "capo_device_farm.types.amazon_resource_name.AmazonResourceName"
@@ -4705,8 +4705,8 @@ class AsyncDeviceFarmClient:
 
     async def stop_job(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.stop_job_result.StopJobResult":
         """<p>Initiates a stop request for the current job. AWS Device Farm immediately stops the job on the device where tests have not started. You are not billed for this device. On the device where tests have started, setup suite and teardown suite tests run to completion on the device. You are billed for setup, teardown, and any tests that were in progress or already completed.</p>
@@ -4759,8 +4759,8 @@ class AsyncDeviceFarmClient:
 
     async def stop_remote_access_session(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.stop_remote_access_session_result.StopRemoteAccessSessionResult":
         """<p>Ends a specified remote access session.</p>
@@ -4818,8 +4818,8 @@ class AsyncDeviceFarmClient:
 
     async def stop_run(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.stop_run_result.StopRunResult":
         """<p>Initiates a stop request for the current test run. AWS Device Farm immediately stops the run on devices where tests have not started. You are not billed for these devices. On devices where tests have started executing, setup suite and teardown suite tests run to completion on those devices. You are billed for setup, teardown, and any tests that were in progress or already completed.</p>
@@ -4878,9 +4878,9 @@ class AsyncDeviceFarmClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         tags: "capo_device_farm.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.tag_resource_response.TagResourceResponse":
         """<p>Associates the specified tags to a resource with the specified <code>resourceArn</code>. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are also deleted.</p>
@@ -4931,9 +4931,9 @@ class AsyncDeviceFarmClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         tag_keys: "capo_device_farm.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
     ) -> "capo_device_farm.types.untag_resource_response.UntagResourceResponse":
         """<p>Deletes the specified tags from a resource.</p>
@@ -4982,8 +4982,8 @@ class AsyncDeviceFarmClient:
 
     async def update_device_instance(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         profile_arn: Optional[
             "capo_device_farm.types.amazon_resource_name.AmazonResourceName"
@@ -5043,8 +5043,8 @@ class AsyncDeviceFarmClient:
 
     async def update_device_pool(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         name: Optional["capo_device_farm.types.name.Name"] = None,
         description: Optional["capo_device_farm.types.message.Message"] = None,
@@ -5118,8 +5118,8 @@ class AsyncDeviceFarmClient:
 
     async def update_instance_profile(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         name: Optional["capo_device_farm.types.name.Name"] = None,
         description: Optional["capo_device_farm.types.message.Message"] = None,
@@ -5191,8 +5191,8 @@ class AsyncDeviceFarmClient:
 
     async def update_network_profile(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         name: Optional["capo_device_farm.types.name.Name"] = None,
         description: Optional["capo_device_farm.types.message.Message"] = None,
@@ -5290,8 +5290,8 @@ class AsyncDeviceFarmClient:
 
     async def update_project(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         name: Optional["capo_device_farm.types.name.Name"] = None,
         default_job_timeout_minutes: Optional[
@@ -5365,8 +5365,8 @@ class AsyncDeviceFarmClient:
 
     async def update_test_grid_project(
         self,
-        project_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         *,
+        project_arn: "capo_device_farm.types.device_farm_arn.DeviceFarmArn",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         name: Optional["capo_device_farm.types.resource_name.ResourceName"] = None,
         description: Optional[
@@ -5430,8 +5430,8 @@ class AsyncDeviceFarmClient:
 
     async def update_upload(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         name: Optional["capo_device_farm.types.name.Name"] = None,
         content_type: Optional[
@@ -5501,8 +5501,8 @@ class AsyncDeviceFarmClient:
 
     async def update_vpce_configuration(
         self,
-        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_device_farm.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncDeviceFarmClientConfig] = None,
         vpce_configuration_name: Optional[
             "capo_device_farm.types.vpce_configuration_name.VPCEConfigurationName"

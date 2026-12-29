@@ -166,9 +166,9 @@ class AsyncPersonalizeEventsClient:
 
     async def put_action_interactions(
         self,
+        *,
         tracking_id: "capo_personalize_events.types.string_type.StringType",
         action_interactions: "capo_personalize_events.types.action_interactions_list.ActionInteractionsList",
-        *,
         config_overrides: Optional[AsyncPersonalizeEventsClientConfig] = None,
     ) -> None:
         """<p>Records action interaction event data. An <i>action interaction</i> event is an interaction between a user and an <i>action</i>. For example, a user taking an action, such a enrolling in a membership program or downloading your app.</p> <p> For more information about recording action interactions, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/recording-action-interaction-events.html">Recording action interaction events</a>. For more information about actions in an Actions dataset, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/actions-datasets.html">Actions dataset</a>.</p>
@@ -225,9 +225,9 @@ class AsyncPersonalizeEventsClient:
 
     async def put_actions(
         self,
+        *,
         dataset_arn: "capo_personalize_events.types.arn.Arn",
         actions: "capo_personalize_events.types.action_list.ActionList",
-        *,
         config_overrides: Optional[AsyncPersonalizeEventsClientConfig] = None,
     ) -> None:
         """<p>Adds one or more actions to an Actions dataset. For more information see <a href="https://docs.aws.amazon.com/personalize/latest/dg/importing-actions.html">Importing actions individually</a>. </p>
@@ -283,10 +283,10 @@ class AsyncPersonalizeEventsClient:
 
     async def put_events(
         self,
+        *,
         tracking_id: "capo_personalize_events.types.string_type.StringType",
         session_id: "capo_personalize_events.types.string_type.StringType",
         event_list: "capo_personalize_events.types.event_list.EventList",
-        *,
         config_overrides: Optional[AsyncPersonalizeEventsClientConfig] = None,
         user_id: Optional["capo_personalize_events.types.user_id.UserId"] = None,
     ) -> None:
@@ -346,9 +346,9 @@ class AsyncPersonalizeEventsClient:
 
     async def put_items(
         self,
+        *,
         dataset_arn: "capo_personalize_events.types.arn.Arn",
         items: "capo_personalize_events.types.item_list.ItemList",
-        *,
         config_overrides: Optional[AsyncPersonalizeEventsClientConfig] = None,
     ) -> None:
         """<p>Adds one or more items to an Items dataset. For more information see <a href="https://docs.aws.amazon.com/personalize/latest/dg/importing-items.html">Importing items individually</a>. </p>
@@ -404,9 +404,9 @@ class AsyncPersonalizeEventsClient:
 
     async def put_users(
         self,
+        *,
         dataset_arn: "capo_personalize_events.types.arn.Arn",
         users: "capo_personalize_events.types.user_list.UserList",
-        *,
         config_overrides: Optional[AsyncPersonalizeEventsClientConfig] = None,
     ) -> None:
         """<p>Adds one or more users to a Users dataset. For more information see <a href="https://docs.aws.amazon.com/personalize/latest/dg/importing-users.html">Importing users individually</a>.</p>

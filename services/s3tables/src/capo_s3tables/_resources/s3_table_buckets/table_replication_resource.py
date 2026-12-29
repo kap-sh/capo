@@ -39,9 +39,9 @@ class TableReplicationResource:
 
     def delete_table_replication(
         self,
+        *,
         table_arn: "capo_s3tables.types.table_arn.TableARN",
         version_token: str,
-        *,
         config_overrides: Optional[S3TablesClientConfig] = None,
     ) -> None:
         """<p>Deletes the replication configuration for a specific table. After deletion, new updates to this table will no longer be replicated to destination tables, though existing replicated copies will remain in destination buckets.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTableReplication</code> permission to use this operation.</p> </dd> </dl>
@@ -91,8 +91,8 @@ class TableReplicationResource:
 
     def disassociate_table_replication(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[S3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.disassociate_table_replication_response.DisassociateTableReplicationResponse":
         """<p>Disassociates a replica table from replication, making it a standalone writable table. Any in-progress replication to the table stops, and in-flight commits fail without being committed to the table. Disassociating a table from replication is permanent and can't be reversed.</p> <p>You can only disassociate a replica table. If you call this operation on a table that isn't a replica table, including a table that you have already disassociated, the request fails.</p> <p>After you disassociate a table from replication, you can write to the table as you do any other table. <code>GetTable</code> no longer returns <code>managedByService</code> and <code>managedTableInformation</code> for the table, and <code>ListTables</code> no longer returns <code>managedByService</code> for it. On the source table, <code>GetTableReplicationStatus</code> reports a failure for this destination the next time replication to it is attempted.</p> <p>Disassociating a table from replication doesn't change its maintenance configuration. Review the maintenance settings of the table, such as compaction, after you disassociate it.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DisassociateTableReplication</code> permission to use this operation.</p> </dd> </dl>
@@ -142,8 +142,8 @@ class TableReplicationResource:
 
     def get_table_replication(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[S3TablesClientConfig] = None,
     ) -> (
         "capo_s3tables.types.get_table_replication_response.GetTableReplicationResponse"
@@ -195,8 +195,8 @@ class TableReplicationResource:
 
     def get_table_replication_status(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[S3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_replication_status_response.GetTableReplicationStatusResponse":
         """<p>Retrieves the replication status for a table, including the status of replication to each destination. This operation provides visibility into replication health and progress.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableReplicationStatus</code> permission to use this operation.</p> </dd> </dl>
@@ -245,9 +245,9 @@ class TableReplicationResource:
 
     def put_table_replication(
         self,
+        *,
         table_arn: "capo_s3tables.types.table_arn.TableARN",
         configuration: "capo_s3tables.types.table_replication_configuration.TableReplicationConfiguration",
-        *,
         config_overrides: Optional[S3TablesClientConfig] = None,
         version_token: Optional[str] = None,
     ) -> (
@@ -310,9 +310,9 @@ class AsyncTableReplicationResource:
 
     async def delete_table_replication(
         self,
+        *,
         table_arn: "capo_s3tables.types.table_arn.TableARN",
         version_token: str,
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> None:
         """<p>Deletes the replication configuration for a specific table. After deletion, new updates to this table will no longer be replicated to destination tables, though existing replicated copies will remain in destination buckets.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DeleteTableReplication</code> permission to use this operation.</p> </dd> </dl>
@@ -363,8 +363,8 @@ class AsyncTableReplicationResource:
 
     async def disassociate_table_replication(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.disassociate_table_replication_response.DisassociateTableReplicationResponse":
         """<p>Disassociates a replica table from replication, making it a standalone writable table. Any in-progress replication to the table stops, and in-flight commits fail without being committed to the table. Disassociating a table from replication is permanent and can't be reversed.</p> <p>You can only disassociate a replica table. If you call this operation on a table that isn't a replica table, including a table that you have already disassociated, the request fails.</p> <p>After you disassociate a table from replication, you can write to the table as you do any other table. <code>GetTable</code> no longer returns <code>managedByService</code> and <code>managedTableInformation</code> for the table, and <code>ListTables</code> no longer returns <code>managedByService</code> for it. On the source table, <code>GetTableReplicationStatus</code> reports a failure for this destination the next time replication to it is attempted.</p> <p>Disassociating a table from replication doesn't change its maintenance configuration. Review the maintenance settings of the table, such as compaction, after you disassociate it.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DisassociateTableReplication</code> permission to use this operation.</p> </dd> </dl>
@@ -415,8 +415,8 @@ class AsyncTableReplicationResource:
 
     async def get_table_replication(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> (
         "capo_s3tables.types.get_table_replication_response.GetTableReplicationResponse"
@@ -469,8 +469,8 @@ class AsyncTableReplicationResource:
 
     async def get_table_replication_status(
         self,
-        table_arn: "capo_s3tables.types.table_arn.TableARN",
         *,
+        table_arn: "capo_s3tables.types.table_arn.TableARN",
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
     ) -> "capo_s3tables.types.get_table_replication_status_response.GetTableReplicationStatusResponse":
         """<p>Retrieves the replication status for a table, including the status of replication to each destination. This operation provides visibility into replication health and progress.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:GetTableReplicationStatus</code> permission to use this operation.</p> </dd> </dl>
@@ -520,9 +520,9 @@ class AsyncTableReplicationResource:
 
     async def put_table_replication(
         self,
+        *,
         table_arn: "capo_s3tables.types.table_arn.TableARN",
         configuration: "capo_s3tables.types.table_replication_configuration.TableReplicationConfiguration",
-        *,
         config_overrides: Optional[AsyncS3TablesClientConfig] = None,
         version_token: Optional[str] = None,
     ) -> (

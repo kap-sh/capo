@@ -40,9 +40,9 @@ class Index:
 
     def put(
         self,
+        *,
         id: "capo_opensearchserverless.types.collection_id.CollectionId",
         index_name: "capo_opensearchserverless.types.index_name.IndexName",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         index_schema: Optional[
             "capo_opensearchserverless.types.index_schema.IndexSchema"
@@ -97,9 +97,9 @@ class Index:
 
     def read(
         self,
+        *,
         id: "capo_opensearchserverless.types.collection_id.CollectionId",
         index_name: "capo_opensearchserverless.types.index_name.IndexName",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_index_response.GetIndexResponse":
         """<p>Retrieves information about an index in an OpenSearch Serverless collection, including its schema definition. The index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
@@ -147,9 +147,9 @@ class Index:
 
     def update(
         self,
+        *,
         id: "capo_opensearchserverless.types.collection_id.CollectionId",
         index_name: "capo_opensearchserverless.types.index_name.IndexName",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         index_schema: Optional[
             "capo_opensearchserverless.types.index_schema.IndexSchema"
@@ -203,9 +203,9 @@ class Index:
 
     def delete(
         self,
+        *,
         id: "capo_opensearchserverless.types.collection_id.CollectionId",
         index_name: "capo_opensearchserverless.types.index_name.IndexName",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.delete_index_response.DeleteIndexResponse":
         """<p>Deletes an index from an OpenSearch Serverless collection. Be aware that the index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
@@ -258,9 +258,9 @@ class AsyncIndex:
 
     async def put(
         self,
+        *,
         id: "capo_opensearchserverless.types.collection_id.CollectionId",
         index_name: "capo_opensearchserverless.types.index_name.IndexName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         index_schema: Optional[
             "capo_opensearchserverless.types.index_schema.IndexSchema"
@@ -316,9 +316,9 @@ class AsyncIndex:
 
     async def read(
         self,
+        *,
         id: "capo_opensearchserverless.types.collection_id.CollectionId",
         index_name: "capo_opensearchserverless.types.index_name.IndexName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_index_response.GetIndexResponse":
         """<p>Retrieves information about an index in an OpenSearch Serverless collection, including its schema definition. The index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
@@ -367,9 +367,9 @@ class AsyncIndex:
 
     async def update(
         self,
+        *,
         id: "capo_opensearchserverless.types.collection_id.CollectionId",
         index_name: "capo_opensearchserverless.types.index_name.IndexName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         index_schema: Optional[
             "capo_opensearchserverless.types.index_schema.IndexSchema"
@@ -424,9 +424,9 @@ class AsyncIndex:
 
     async def delete(
         self,
+        *,
         id: "capo_opensearchserverless.types.collection_id.CollectionId",
         index_name: "capo_opensearchserverless.types.index_name.IndexName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.delete_index_response.DeleteIndexResponse":
         """<p>Deletes an index from an OpenSearch Serverless collection. Be aware that the index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>

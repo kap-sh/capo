@@ -64,8 +64,8 @@ class App:
 
     def read(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_app_response.GetAppResponse":
         """<p>Retrieves a Gen 3 app.</p>
@@ -110,8 +110,8 @@ class App:
 
     def update(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         source_config: Optional[
             "capo_amplifygen3.types.app_update_source_config_request.AppUpdateSourceConfigRequest"
@@ -179,8 +179,8 @@ class App:
 
     def delete(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_app_response.DeleteAppResponse":
         """<p>Deletes a Gen 3 app.</p>
@@ -280,10 +280,10 @@ class App:
 
     def accept_fork_pull_request_deployment(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         commit_sha: "capo_amplifygen3.types.commit_sha.CommitSha",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         pull_request_number: Optional[
             "capo_amplifygen3.types.pull_request_number.PullRequestNumber"
@@ -341,9 +341,9 @@ class App:
 
     def create_app(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         default_environments_configuration: "capo_amplifygen3.types.default_environments_configuration.DefaultEnvironmentsConfiguration",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         source_config: Optional[
             "capo_amplifygen3.types.app_source_config_request.AppSourceConfigRequest"
@@ -416,8 +416,8 @@ class App:
 
     def delete_backend_from_app(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_backend_from_app_response.DeleteBackendFromAppResponse":
         """<p>Removes the backend from an app. The app remains as a frontend-only app. The request returns after the backend is detached from the app, and the backend and its branches are deleted asynchronously. This permanently deletes the backend's data. If the app has no backend, the request succeeds.</p>
@@ -466,8 +466,8 @@ class App:
 
     def list_deployments_for_app(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -523,8 +523,8 @@ class App:
 
     def resume_backend(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.resume_backend_response.ResumeBackendResponse":
         """<p>Resumes the paused backend of an app by restoring its database from a snapshot. The resume runs asynchronously. Call GetApp until the backend status is READY. You can resume only a backend that is PAUSED or PAUSING. For any other status, the request fails with a ConflictException. The operation isn't idempotent: repeating the request after the backend is RESUMING or READY fails with a ConflictException. A backend that was paused because a database reached its storage limit can't be resumed until the plan covers the size of the database or the database is deleted. A backend that used its plan's monthly allowance can't be resumed until the plan is upgraded or the allowance resets at the start of the next month (UTC). In both cases, the request fails with a ConflictException. If the account already has the maximum number of backends and the resume needs a new backend, the request fails with a ServiceQuotaExceededException.</p>
@@ -579,8 +579,8 @@ class AsyncApp:
 
     async def read(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_app_response.GetAppResponse":
         """<p>Retrieves a Gen 3 app.</p>
@@ -628,8 +628,8 @@ class AsyncApp:
 
     async def update(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
         source_config: Optional[
             "capo_amplifygen3.types.app_update_source_config_request.AppUpdateSourceConfigRequest"
@@ -698,8 +698,8 @@ class AsyncApp:
 
     async def delete(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_app_response.DeleteAppResponse":
         """<p>Deletes a Gen 3 app.</p>
@@ -801,10 +801,10 @@ class AsyncApp:
 
     async def accept_fork_pull_request_deployment(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         environment_name: "capo_amplifygen3.types.environment_name.EnvironmentName",
         commit_sha: "capo_amplifygen3.types.commit_sha.CommitSha",
-        *,
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
         pull_request_number: Optional[
             "capo_amplifygen3.types.pull_request_number.PullRequestNumber"
@@ -863,9 +863,9 @@ class AsyncApp:
 
     async def create_app(
         self,
+        *,
         app_name: "capo_amplifygen3.types.app_name.AppName",
         default_environments_configuration: "capo_amplifygen3.types.default_environments_configuration.DefaultEnvironmentsConfiguration",
-        *,
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
         source_config: Optional[
             "capo_amplifygen3.types.app_source_config_request.AppSourceConfigRequest"
@@ -939,8 +939,8 @@ class AsyncApp:
 
     async def delete_backend_from_app(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_backend_from_app_response.DeleteBackendFromAppResponse":
         """<p>Removes the backend from an app. The app remains as a frontend-only app. The request returns after the backend is detached from the app, and the backend and its branches are deleted asynchronously. This permanently deletes the backend's data. If the app has no backend, the request succeeds.</p>
@@ -990,8 +990,8 @@ class AsyncApp:
 
     async def list_deployments_for_app(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -1048,8 +1048,8 @@ class AsyncApp:
 
     async def resume_backend(
         self,
-        app_name: "capo_amplifygen3.types.app_name.AppName",
         *,
+        app_name: "capo_amplifygen3.types.app_name.AppName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.resume_backend_response.ResumeBackendResponse":
         """<p>Resumes the paused backend of an app by restoring its database from a snapshot. The resume runs asynchronously. Call GetApp until the backend status is READY. You can resume only a backend that is PAUSED or PAUSING. For any other status, the request fails with a ConflictException. The operation isn't idempotent: repeating the request after the backend is RESUMING or READY fails with a ConflictException. A backend that was paused because a database reached its storage limit can't be resumed until the plan covers the size of the database or the database is deleted. A backend that used its plan's monthly allowance can't be resumed until the plan is upgraded or the allowance resets at the start of the next month (UTC). In both cases, the request fails with a ConflictException. If the account already has the maximum number of backends and the resume needs a new backend, the request fails with a ServiceQuotaExceededException.</p>

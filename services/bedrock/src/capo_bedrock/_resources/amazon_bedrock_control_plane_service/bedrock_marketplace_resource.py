@@ -53,10 +53,10 @@ class BedrockMarketplaceResource:
 
     def create_marketplace_model_endpoint(
         self,
-        model_source_identifier: "capo_bedrock.types.model_source_identifier.ModelSourceIdentifier",
-        endpoint_config: "capo_bedrock.types.endpoint_config.EndpointConfig",
         endpoint_name: "capo_bedrock.types.endpoint_name.EndpointName",
         *,
+        model_source_identifier: "capo_bedrock.types.model_source_identifier.ModelSourceIdentifier",
+        endpoint_config: "capo_bedrock.types.endpoint_config.EndpointConfig",
         config_overrides: Optional[BedrockClientConfig] = None,
         accept_eula: Optional["capo_bedrock.types.accept_eula.AcceptEula"] = None,
         client_request_token: Optional[
@@ -335,8 +335,8 @@ class BedrockMarketplaceResource:
     def register_marketplace_model_endpoint(
         self,
         endpoint_identifier: "capo_bedrock.types.arn.Arn",
-        model_source_identifier: "capo_bedrock.types.model_source_identifier.ModelSourceIdentifier",
         *,
+        model_source_identifier: "capo_bedrock.types.model_source_identifier.ModelSourceIdentifier",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.register_marketplace_model_endpoint_response.RegisterMarketplaceModelEndpointResponse":
         """<p>Registers an existing Amazon SageMaker endpoint with Amazon Bedrock Marketplace, allowing it to be used with Amazon Bedrock APIs.</p>
@@ -388,8 +388,8 @@ class BedrockMarketplaceResource:
     def update_marketplace_model_endpoint(
         self,
         endpoint_arn: "capo_bedrock.types.arn.Arn",
-        endpoint_config: "capo_bedrock.types.endpoint_config.EndpointConfig",
         *,
+        endpoint_config: "capo_bedrock.types.endpoint_config.EndpointConfig",
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -453,10 +453,10 @@ class AsyncBedrockMarketplaceResource:
 
     async def create_marketplace_model_endpoint(
         self,
-        model_source_identifier: "capo_bedrock.types.model_source_identifier.ModelSourceIdentifier",
-        endpoint_config: "capo_bedrock.types.endpoint_config.EndpointConfig",
         endpoint_name: "capo_bedrock.types.endpoint_name.EndpointName",
         *,
+        model_source_identifier: "capo_bedrock.types.model_source_identifier.ModelSourceIdentifier",
+        endpoint_config: "capo_bedrock.types.endpoint_config.EndpointConfig",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         accept_eula: Optional["capo_bedrock.types.accept_eula.AcceptEula"] = None,
         client_request_token: Optional[
@@ -740,8 +740,8 @@ class AsyncBedrockMarketplaceResource:
     async def register_marketplace_model_endpoint(
         self,
         endpoint_identifier: "capo_bedrock.types.arn.Arn",
-        model_source_identifier: "capo_bedrock.types.model_source_identifier.ModelSourceIdentifier",
         *,
+        model_source_identifier: "capo_bedrock.types.model_source_identifier.ModelSourceIdentifier",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.register_marketplace_model_endpoint_response.RegisterMarketplaceModelEndpointResponse":
         """<p>Registers an existing Amazon SageMaker endpoint with Amazon Bedrock Marketplace, allowing it to be used with Amazon Bedrock APIs.</p>
@@ -794,8 +794,8 @@ class AsyncBedrockMarketplaceResource:
     async def update_marketplace_model_endpoint(
         self,
         endpoint_arn: "capo_bedrock.types.arn.Arn",
-        endpoint_config: "capo_bedrock.types.endpoint_config.EndpointConfig",
         *,
+        endpoint_config: "capo_bedrock.types.endpoint_config.EndpointConfig",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"

@@ -292,8 +292,8 @@ class EndUserMessagingClient:
 
     def get_agreement(
         self,
-        agreement_name: "capo_endusermessaging.types.agreement_name.AgreementName",
         *,
+        agreement_name: "capo_endusermessaging.types.agreement_name.AgreementName",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         agreement_version: Optional[
             "capo_endusermessaging.types.agreement_version.AgreementVersion"
@@ -356,8 +356,8 @@ class EndUserMessagingClient:
 
     def get_job(
         self,
-        job_id: "capo_endusermessaging.types.job_id.JobId",
         *,
+        job_id: "capo_endusermessaging.types.job_id.JobId",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.job.Job":
         """<p>Retrieves the current state of an asynchronous job, including its status and any resources that it created or updated.</p>
@@ -408,8 +408,8 @@ class EndUserMessagingClient:
 
     def wait_until_job_success(
         self,
-        job_id: "capo_endusermessaging.types.job_id.JobId",
         *,
+        job_id: "capo_endusermessaging.types.job_id.JobId",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -418,10 +418,10 @@ class EndUserMessagingClient:
         """Wait until an async job reaches the SUCCESS terminal state.
 
         Args:
-            job_id (str): <p>The unique identifier of the asynchronous job. Use the GetJob operation to check the status of the job and to retrieve its results.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            job_id (str): <p>The unique identifier of the asynchronous job. Use the GetJob operation to check the status of the job and to retrieve its results.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -430,7 +430,7 @@ class EndUserMessagingClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_job(  # noqa: F841
-                    job_id=job_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, job_id=job_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -662,8 +662,8 @@ class EndUserMessagingClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_endusermessaging.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_endusermessaging.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Retrieves the tags that are associated with a resource.</p>
@@ -716,10 +716,10 @@ class EndUserMessagingClient:
 
     def send_notify_code_verification(
         self,
+        *,
         channel: "capo_endusermessaging.types.notify_channel.NotifyChannel",
         destination_identity: "capo_endusermessaging.types.destination_identity.DestinationIdentity",
         origination_identity: "capo_endusermessaging.types.origination_identity.OriginationIdentity",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         notify_code_configuration: Optional[
             "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn"
@@ -824,9 +824,9 @@ class EndUserMessagingClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_endusermessaging.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_endusermessaging.types.tag_list.TagList",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.tag_resource_output.TagResourceOutput":
         """<p>Adds or overwrites the tags on a resource.</p>
@@ -882,9 +882,9 @@ class EndUserMessagingClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_endusermessaging.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_endusermessaging.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes the specified tags from a resource.</p>
@@ -939,9 +939,9 @@ class EndUserMessagingClient:
 
     def validate_notify_code_verification(
         self,
+        *,
         destination_identity: "capo_endusermessaging.types.destination_identity.DestinationIdentity",
         code: "capo_endusermessaging.types.verification_code.VerificationCode",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         reference_id: Optional[
             "capo_endusermessaging.types.reference_id.ReferenceId"
@@ -1013,8 +1013,8 @@ class EndUserMessagingClient:
 
     def create_agreement_acceptance(
         self,
-        agreement_name: "capo_endusermessaging.types.agreement_name.AgreementName",
         *,
+        agreement_name: "capo_endusermessaging.types.agreement_name.AgreementName",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         tags: Optional["capo_endusermessaging.types.tag_list.TagList"] = None,
     ) -> "capo_endusermessaging.types.create_agreement_acceptance_output.CreateAgreementAcceptanceOutput":
@@ -1077,8 +1077,8 @@ class EndUserMessagingClient:
 
     def get_agreement_acceptance(
         self,
-        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         *,
+        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         include_agreement: Optional[bool] = None,
     ) -> "capo_endusermessaging.types.get_agreement_acceptance_output.GetAgreementAcceptanceOutput":
@@ -1140,8 +1140,8 @@ class EndUserMessagingClient:
 
     def update_agreement_acceptance(
         self,
-        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         *,
+        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         acceptance_status: Optional[
             "capo_endusermessaging.types.acceptance_status.AcceptanceStatus"
@@ -1212,8 +1212,8 @@ class EndUserMessagingClient:
 
     def delete_agreement_acceptance(
         self,
-        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         *,
+        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.delete_agreement_acceptance_output.DeleteAgreementAcceptanceOutput":
         """<p>Deletes an agreement acceptance. A later CreateAgreementAcceptance returns a new ID. You can't delete an agreement acceptance while its status is REVOKED. To withdraw your acceptance but keep the record visible, use UpdateAgreementAcceptance with an acceptanceStatus of WITHDRAWN.</p>
@@ -1357,8 +1357,8 @@ class EndUserMessagingClient:
 
     def create_brand_profile(
         self,
-        brand_profile_name: "capo_endusermessaging.types.brand_profile_name.BrandProfileName",
         *,
+        brand_profile_name: "capo_endusermessaging.types.brand_profile_name.BrandProfileName",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         client_token: Optional[
             "capo_endusermessaging.types.client_token.ClientToken"
@@ -1439,8 +1439,8 @@ class EndUserMessagingClient:
 
     def get_brand_profile(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.get_brand_profile_output.GetBrandProfileOutput":
         """<p>Retrieves the metadata for a brand profile, including its name, status, deletion protection setting, and timestamps. To retrieve the attributes of the profile, use the ListBrandProfileAttributes operation.</p>
@@ -1493,8 +1493,8 @@ class EndUserMessagingClient:
 
     def wait_until_brand_profile_active(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -1503,10 +1503,10 @@ class EndUserMessagingClient:
         """Wait until a brand profile reaches the ACTIVE state.
 
         Args:
-            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            brand_profile_id (str): <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1515,7 +1515,7 @@ class EndUserMessagingClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_brand_profile(  # noqa: F841
-                    brand_profile_id=brand_profile_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, brand_profile_id=brand_profile_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -1559,8 +1559,8 @@ class EndUserMessagingClient:
 
     def update_brand_profile(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         brand_profile_name: Optional[
             "capo_endusermessaging.types.brand_profile_name.BrandProfileName"
@@ -1624,8 +1624,8 @@ class EndUserMessagingClient:
 
     def delete_brand_profile(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.delete_brand_profile_output.DeleteBrandProfileOutput":
         """<p>Deletes a brand profile. This operation also deletes the attributes of the profile and any associated media. The request fails if deletion protection is enabled for the profile.</p>
@@ -1764,9 +1764,9 @@ class EndUserMessagingClient:
 
     def create_brand_profile_attributes(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         attributes: "capo_endusermessaging.types.brand_profile_attribute_input_list.BrandProfileAttributeInputList",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         client_token: Optional[
             "capo_endusermessaging.types.client_token.ClientToken"
@@ -1853,9 +1853,9 @@ class EndUserMessagingClient:
 
     def create_registrations_from_brand_profile(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         registration_types: "capo_endusermessaging.types.registration_type_list.RegistrationTypeList",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         smart_match: Optional[bool] = None,
         client_token: Optional[
@@ -1934,9 +1934,9 @@ class EndUserMessagingClient:
 
     def delete_brand_profile_attribute(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         attribute_name: "capo_endusermessaging.types.brand_profile_attribute_name.BrandProfileAttributeName",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.delete_brand_profile_attribute_output.DeleteBrandProfileAttributeOutput":
         """<p>Deletes a brand profile attribute. If the attribute stores media, this operation also deletes the associated media.</p>
@@ -2015,9 +2015,9 @@ class EndUserMessagingClient:
 
     def get_brand_profile_attribute(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         attribute_name: "capo_endusermessaging.types.brand_profile_attribute_name.BrandProfileAttributeName",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.get_brand_profile_attribute_output.GetBrandProfileAttributeOutput":
         """<p>Retrieves a single brand profile attribute.</p>
@@ -2095,8 +2095,8 @@ class EndUserMessagingClient:
 
     def list_brand_profile_attributes(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         next_token: Optional["capo_endusermessaging.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2171,8 +2171,8 @@ class EndUserMessagingClient:
 
     def iter_list_brand_profile_attributes(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         next_token: Optional["capo_endusermessaging.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2182,8 +2182,8 @@ class EndUserMessagingClient:
         _token = next_token
         while True:
             _response = self.list_brand_profile_attributes(
-                brand_profile_id=brand_profile_id,
                 config_overrides=config_overrides,
+                brand_profile_id=brand_profile_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2197,8 +2197,8 @@ class EndUserMessagingClient:
 
     def list_registrations_from_brand_profile(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         max_results: Optional[
             "capo_endusermessaging.types.max_results.MaxResults"
@@ -2261,8 +2261,8 @@ class EndUserMessagingClient:
 
     def iter_list_registrations_from_brand_profile(
         self,
-        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         *,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         max_results: Optional[
             "capo_endusermessaging.types.max_results.MaxResults"
@@ -2272,8 +2272,8 @@ class EndUserMessagingClient:
         _token = next_token
         while True:
             _response = self.list_registrations_from_brand_profile(
-                brand_profile_id=brand_profile_id,
                 config_overrides=config_overrides,
+                brand_profile_id=brand_profile_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2287,9 +2287,9 @@ class EndUserMessagingClient:
 
     def update_brand_profile_attribute(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         attribute_name: "capo_endusermessaging.types.brand_profile_attribute_name.BrandProfileAttributeName",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         attribute_value: Optional[
             "capo_endusermessaging.types.brand_profile_attribute_value.BrandProfileAttributeValue"
@@ -2390,9 +2390,9 @@ class EndUserMessagingClient:
 
     def update_brand_profile_from_registration(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         registration_id: "capo_endusermessaging.types.registration_id_or_arn.RegistrationIdOrArn",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         smart_match: Optional[bool] = None,
         on_attribute_conflict: Optional[
@@ -2477,9 +2477,9 @@ class EndUserMessagingClient:
 
     def update_registrations_from_brand_profile(
         self,
+        *,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
         registration_ids: "capo_endusermessaging.types.registration_id_list.RegistrationIdList",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         smart_match: Optional[bool] = None,
         on_attribute_conflict: Optional[
@@ -2564,9 +2564,9 @@ class EndUserMessagingClient:
 
     def create_brand_profile_from_registration(
         self,
+        *,
         registration_id: "capo_endusermessaging.types.registration_id_or_arn.RegistrationIdOrArn",
         brand_profile_name: "capo_endusermessaging.types.brand_profile_name.BrandProfileName",
-        *,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         smart_match: Optional[bool] = None,
         tags: Optional["capo_endusermessaging.types.tag_list.TagList"] = None,
@@ -2650,8 +2650,8 @@ class EndUserMessagingClient:
 
     def create_notify_code_configuration(
         self,
-        notify_code_configuration_name: "capo_endusermessaging.types.notify_code_configuration_name.NotifyCodeConfigurationName",
         *,
+        notify_code_configuration_name: "capo_endusermessaging.types.notify_code_configuration_name.NotifyCodeConfigurationName",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         code_configuration_parameters: Optional[
             "capo_endusermessaging.types.code_configuration_parameters.CodeConfigurationParameters"
@@ -2755,8 +2755,8 @@ class EndUserMessagingClient:
 
     def get_notify_code_configuration(
         self,
-        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         *,
+        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.get_notify_code_configuration_output.GetNotifyCodeConfigurationOutput":
         """<p>Retrieves a notify code configuration.</p>
@@ -2821,8 +2821,8 @@ class EndUserMessagingClient:
 
     def update_notify_code_configuration(
         self,
-        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         *,
+        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         notify_code_configuration_name: Optional[
             "capo_endusermessaging.types.notify_code_configuration_name.NotifyCodeConfigurationName"
@@ -2921,8 +2921,8 @@ class EndUserMessagingClient:
 
     def delete_notify_code_configuration(
         self,
-        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         *,
+        notify_code_configuration_id: "capo_endusermessaging.types.notify_code_configuration_id_or_arn.NotifyCodeConfigurationIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.delete_notify_code_configuration_output.DeleteNotifyCodeConfigurationOutput":
         """<p>Deletes a notify code configuration. Verifications that are already in progress are not affected, because they capture the policy at the time that the passcode was sent.</p>

@@ -49,10 +49,10 @@ class TemplateResource:
 
     def create(
         self,
+        *,
         connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         name: "capo_pca_connector_ad.types.template_name.TemplateName",
         definition: "capo_pca_connector_ad.types.template_definition.TemplateDefinition",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -117,8 +117,8 @@ class TemplateResource:
 
     def read(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_template_response.GetTemplateResponse":
         """<p>Retrieves a certificate template that the connector uses to issue certificates from a private CA.</p>
@@ -166,8 +166,8 @@ class TemplateResource:
 
     def update(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         definition: Optional[
             "capo_pca_connector_ad.types.template_definition.TemplateDefinition"
@@ -226,8 +226,8 @@ class TemplateResource:
 
     def delete(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes a template. Certificates issued using the template are still valid until they are revoked or expired.</p>
@@ -274,8 +274,8 @@ class TemplateResource:
 
     def list(
         self,
-        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_ad.types.max_results.MaxResults"
@@ -338,10 +338,10 @@ class AsyncTemplateResource:
 
     async def create(
         self,
+        *,
         connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         name: "capo_pca_connector_ad.types.template_name.TemplateName",
         definition: "capo_pca_connector_ad.types.template_definition.TemplateDefinition",
-        *,
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -407,8 +407,8 @@ class AsyncTemplateResource:
 
     async def read(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_template_response.GetTemplateResponse":
         """<p>Retrieves a certificate template that the connector uses to issue certificates from a private CA.</p>
@@ -457,8 +457,8 @@ class AsyncTemplateResource:
 
     async def update(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
         definition: Optional[
             "capo_pca_connector_ad.types.template_definition.TemplateDefinition"
@@ -518,8 +518,8 @@ class AsyncTemplateResource:
 
     async def delete(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes a template. Certificates issued using the template are still valid until they are revoked or expired.</p>
@@ -567,8 +567,8 @@ class AsyncTemplateResource:
 
     async def list(
         self,
-        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_ad.types.max_results.MaxResults"

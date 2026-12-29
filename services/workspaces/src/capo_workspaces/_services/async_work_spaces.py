@@ -579,8 +579,8 @@ class AsyncWorkSpacesClient:
 
     async def accept_account_link_invitation(
         self,
-        link_id: "capo_workspaces.types.link_id.LinkId",
         *,
+        link_id: "capo_workspaces.types.link_id.LinkId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         client_token: Optional["capo_workspaces.types.client_token.ClientToken"] = None,
     ) -> "capo_workspaces.types.accept_account_link_invitation_result.AcceptAccountLinkInvitationResult":
@@ -645,8 +645,8 @@ class AsyncWorkSpacesClient:
 
     async def associate_account_models(
         self,
-        model_ids: "capo_workspaces.types.account_model_id_list.AccountModelIdList",
         *,
+        model_ids: "capo_workspaces.types.account_model_id_list.AccountModelIdList",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.associate_account_models_result.AssociateAccountModelsResult":
         """<p>Adds models from the supported model catalog to your account's model list. The operation ignores models that are already on the list. You can specify up to 25 models in a request. If a model isn't in the supported model catalog, the operation returns an error. If the request would exceed the maximum number of models on your account's model list, the operation returns <code>ServiceQuotaExceededException</code>.</p>
@@ -714,9 +714,9 @@ class AsyncWorkSpacesClient:
 
     async def associate_agent_enforced_policy(
         self,
+        *,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         policy_id: "capo_workspaces.types.agent_enforced_policy_id.AgentEnforcedPolicyId",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.associate_agent_enforced_policy_result.AssociateAgentEnforcedPolicyResult":
         """<p>Associates an agent-enforced policy with the specified WorkSpace, replacing its current agent-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns <code>PolicyApplyFailedException</code>. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's agent-enforced policy at the same time, the operation returns <code>ConflictException</code>.</p>
@@ -786,9 +786,9 @@ class AsyncWorkSpacesClient:
 
     async def associate_connection_alias(
         self,
+        *,
         alias_id: "capo_workspaces.types.connection_alias_id.ConnectionAliasId",
         resource_id: "capo_workspaces.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.associate_connection_alias_result.AssociateConnectionAliasResult":
         """<p>Associates the specified connection alias with the specified directory to enable cross-Region redirection. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p> <note> <p>Before performing this operation, call <a href="https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeConnectionAliases.html"> DescribeConnectionAliases</a> to make sure that the current state of the connection alias is <code>CREATED</code>.</p> </note>
@@ -852,9 +852,9 @@ class AsyncWorkSpacesClient:
 
     async def associate_ip_groups(
         self,
+        *,
         directory_id: "capo_workspaces.types.directory_id.DirectoryId",
         group_ids: "capo_workspaces.types.ip_group_id_list.IpGroupIdList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.associate_ip_groups_result.AssociateIpGroupsResult":
         """<p>Associates the specified IP access control group with the specified directory.</p>
@@ -918,9 +918,9 @@ class AsyncWorkSpacesClient:
 
     async def associate_workspace_agentic_connectors(
         self,
+        *,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         agentic_connector_ids: "capo_workspaces.types.workspace_agentic_connector_id_list.WorkspaceAgenticConnectorIdList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.associate_workspace_agentic_connectors_result.AssociateWorkspaceAgenticConnectorsResult":
         """<p>Associates agentic connectors with the specified WorkSpace. The operation ignores connectors that are already associated with the WorkSpace. The connectors must be activated for your account. To activate a connector, call <code>UpdateAgenticConnectorActivationStatus</code>. A WorkSpace can have up to 25 connectors. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
@@ -990,9 +990,9 @@ class AsyncWorkSpacesClient:
 
     async def associate_workspace_agentic_contexts(
         self,
+        *,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         agentic_context_ids: "capo_workspaces.types.workspace_agentic_context_id_list.WorkspaceAgenticContextIdList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.associate_workspace_agentic_contexts_result.AssociateWorkspaceAgenticContextsResult":
         """<p>Associates agentic contexts with the specified WorkSpace. The operation ignores contexts that are already associated with the WorkSpace. A WorkSpace can have up to 50 contexts. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
@@ -1062,9 +1062,9 @@ class AsyncWorkSpacesClient:
 
     async def associate_workspace_application(
         self,
+        *,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         application_id: "capo_workspaces.types.work_space_application_id.WorkSpaceApplicationId",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.associate_workspace_application_result.AssociateWorkspaceApplicationResult":
         """<p>Associates the specified application to the specified WorkSpace.</p>
@@ -1132,9 +1132,9 @@ class AsyncWorkSpacesClient:
 
     async def associate_workspace_enforced_policy(
         self,
+        *,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         policy_id: "capo_workspaces.types.workspace_enforced_policy_id.WorkspaceEnforcedPolicyId",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.associate_workspace_enforced_policy_result.AssociateWorkspaceEnforcedPolicyResult":
         """<p>Associates a WorkSpace-enforced policy with the specified WorkSpace, replacing its current WorkSpace-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns <code>PolicyApplyFailedException</code>. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's WorkSpace-enforced policy at the same time, the operation returns <code>ConflictException</code>.</p>
@@ -1204,9 +1204,9 @@ class AsyncWorkSpacesClient:
 
     async def associate_workspace_models(
         self,
+        *,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         model_ids: "capo_workspaces.types.workspace_model_id_list.WorkspaceModelIdList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.associate_workspace_models_result.AssociateWorkspaceModelsResult":
         """<p>Associates models with the specified WorkSpace. The models must be on your account's model list. The operation ignores models that are already associated with the WorkSpace. A WorkSpace can have up to 25 models. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
@@ -1276,9 +1276,9 @@ class AsyncWorkSpacesClient:
 
     async def authorize_ip_rules(
         self,
+        *,
         group_id: "capo_workspaces.types.ip_group_id.IpGroupId",
         user_rules: "capo_workspaces.types.ip_rule_list.IpRuleList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.authorize_ip_rules_result.AuthorizeIpRulesResult":
         """<p>Adds one or more rules to the specified IP access control group.</p> <p>This action gives users permission to access their WorkSpaces from the CIDR address ranges specified in the rules.</p>
@@ -1341,8 +1341,8 @@ class AsyncWorkSpacesClient:
 
     async def batch_get_agent_enforced_policy(
         self,
-        policy_ids: "capo_workspaces.types.agent_enforced_policy_lookup_id_list.AgentEnforcedPolicyLookupIdList",
         *,
+        policy_ids: "capo_workspaces.types.agent_enforced_policy_lookup_id_list.AgentEnforcedPolicyLookupIdList",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.batch_get_agent_enforced_policy_result.BatchGetAgentEnforcedPolicyResult":
         """<p>Describes the specified agent-enforced policies.</p>
@@ -1419,8 +1419,8 @@ class AsyncWorkSpacesClient:
 
     async def batch_get_agentic_connector(
         self,
-        agentic_connector_ids: "capo_workspaces.types.agentic_connector_lookup_id_list.AgenticConnectorLookupIdList",
         *,
+        agentic_connector_ids: "capo_workspaces.types.agentic_connector_lookup_id_list.AgenticConnectorLookupIdList",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.batch_get_agentic_connector_result.BatchGetAgenticConnectorResult":
         """<p>Describes the specified agentic connectors.</p>
@@ -1485,8 +1485,8 @@ class AsyncWorkSpacesClient:
 
     async def batch_get_agentic_context_metadata(
         self,
-        agentic_context_ids: "capo_workspaces.types.agentic_context_lookup_id_list.AgenticContextLookupIdList",
         *,
+        agentic_context_ids: "capo_workspaces.types.agentic_context_lookup_id_list.AgenticContextLookupIdList",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.batch_get_agentic_context_metadata_result.BatchGetAgenticContextMetadataResult":
         """<p>Describes the specified agentic contexts, without their bodies. To get the body of a context, call <code>GetAgenticContext</code>. If you don't have permission to describe any one of the specified contexts, the operation returns <code>AccessDeniedException</code> and no results.</p>
@@ -1551,8 +1551,8 @@ class AsyncWorkSpacesClient:
 
     async def batch_get_agentic_persona_configuration(
         self,
-        agentic_persona_configuration_ids: "capo_workspaces.types.agentic_persona_configuration_lookup_id_list.AgenticPersonaConfigurationLookupIdList",
         *,
+        agentic_persona_configuration_ids: "capo_workspaces.types.agentic_persona_configuration_lookup_id_list.AgenticPersonaConfigurationLookupIdList",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.batch_get_agentic_persona_configuration_result.BatchGetAgenticPersonaConfigurationResult":
         """<p>Describes the specified agentic persona configurations. If you don't have permission to describe any one of the specified persona configurations, the operation returns <code>AccessDeniedException</code> and no results.</p>
@@ -1617,8 +1617,8 @@ class AsyncWorkSpacesClient:
 
     async def batch_get_agent_runtime(
         self,
-        agent_runtime_ids: "capo_workspaces.types.agent_runtime_lookup_id_list.AgentRuntimeLookupIdList",
         *,
+        agent_runtime_ids: "capo_workspaces.types.agent_runtime_lookup_id_list.AgentRuntimeLookupIdList",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.batch_get_agent_runtime_result.BatchGetAgentRuntimeResult":
         """<p>Describes the specified agent runtimes.</p>
@@ -1683,8 +1683,8 @@ class AsyncWorkSpacesClient:
 
     async def batch_get_model(
         self,
-        model_ids: "capo_workspaces.types.model_lookup_id_list.ModelLookupIdList",
         *,
+        model_ids: "capo_workspaces.types.model_lookup_id_list.ModelLookupIdList",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.batch_get_model_result.BatchGetModelResult":
         """<p>Describes the specified models from the supported model catalog.</p>
@@ -1749,8 +1749,8 @@ class AsyncWorkSpacesClient:
 
     async def batch_get_workspace_enforced_policy(
         self,
-        policy_ids: "capo_workspaces.types.workspace_enforced_policy_lookup_id_list.WorkspaceEnforcedPolicyLookupIdList",
         *,
+        policy_ids: "capo_workspaces.types.workspace_enforced_policy_lookup_id_list.WorkspaceEnforcedPolicyLookupIdList",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.batch_get_workspace_enforced_policy_result.BatchGetWorkspaceEnforcedPolicyResult":
         """<p>Describes the specified WorkSpace-enforced policies.</p>
@@ -1827,10 +1827,10 @@ class AsyncWorkSpacesClient:
 
     async def copy_workspace_image(
         self,
+        *,
         name: "capo_workspaces.types.workspace_image_name.WorkspaceImageName",
         source_image_id: "capo_workspaces.types.workspace_image_id.WorkspaceImageId",
         source_region: "capo_workspaces.types.region.Region",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         description: Optional[
             "capo_workspaces.types.workspace_image_description.WorkspaceImageDescription"
@@ -1907,8 +1907,8 @@ class AsyncWorkSpacesClient:
 
     async def create_account_link_invitation(
         self,
-        target_account_id: "capo_workspaces.types.aws_account.AwsAccount",
         *,
+        target_account_id: "capo_workspaces.types.aws_account.AwsAccount",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         client_token: Optional["capo_workspaces.types.client_token.ClientToken"] = None,
     ) -> "capo_workspaces.types.create_account_link_invitation_result.CreateAccountLinkInvitationResult":
@@ -1972,9 +1972,9 @@ class AsyncWorkSpacesClient:
 
     async def create_agent_enforced_policy(
         self,
+        *,
         name: "capo_workspaces.types.enforced_policy_name.EnforcedPolicyName",
         policy_body: "capo_workspaces.types.enforced_policy_body.EnforcedPolicyBody",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         client_token: Optional[
             "capo_workspaces.types.idempotency_token.IdempotencyToken"
@@ -2064,10 +2064,10 @@ class AsyncWorkSpacesClient:
 
     async def create_agentic_context(
         self,
+        *,
         name: "capo_workspaces.types.agentic_context_name.AgenticContextName",
         context_type: "capo_workspaces.types.agentic_context_type.AgenticContextType",
         target_file_path: "capo_workspaces.types.agentic_context_target_file_path.AgenticContextTargetFilePath",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         client_token: Optional[
             "capo_workspaces.types.idempotency_token.IdempotencyToken"
@@ -2176,9 +2176,9 @@ class AsyncWorkSpacesClient:
 
     async def create_agentic_persona_configuration(
         self,
+        *,
         name: "capo_workspaces.types.agentic_persona_configuration_name.AgenticPersonaConfigurationName",
         model_ids: "capo_workspaces.types.agentic_model_id_list.AgenticModelIdList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         client_token: Optional[
             "capo_workspaces.types.idempotency_token.IdempotencyToken"
@@ -2295,10 +2295,10 @@ class AsyncWorkSpacesClient:
 
     async def create_connect_client_add_in(
         self,
+        *,
         resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         name: "capo_workspaces.types.add_in_name.AddInName",
         url: "capo_workspaces.types.add_in_url.AddInUrl",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.create_connect_client_add_in_result.CreateConnectClientAddInResult":
         """<p>Creates a client-add-in for Connect Customer within a directory. You can create only one Connect Customer client add-in within a directory.</p> <p>This client add-in allows WorkSpaces users to seamlessly connect to Connect Customer.</p>
@@ -2363,8 +2363,8 @@ class AsyncWorkSpacesClient:
 
     async def create_connection_alias(
         self,
-        connection_string: "capo_workspaces.types.connection_string.ConnectionString",
         *,
+        connection_string: "capo_workspaces.types.connection_string.ConnectionString",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         tags: Optional["capo_workspaces.types.tag_list.TagList"] = None,
     ) -> "capo_workspaces.types.create_connection_alias_result.CreateConnectionAliasResult":
@@ -2430,8 +2430,8 @@ class AsyncWorkSpacesClient:
 
     async def create_ip_group(
         self,
-        group_name: "capo_workspaces.types.ip_group_name.IpGroupName",
         *,
+        group_name: "capo_workspaces.types.ip_group_name.IpGroupName",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         group_desc: Optional["capo_workspaces.types.ip_group_desc.IpGroupDesc"] = None,
         user_rules: Optional["capo_workspaces.types.ip_rule_list.IpRuleList"] = None,
@@ -2504,9 +2504,9 @@ class AsyncWorkSpacesClient:
 
     async def create_standby_workspaces(
         self,
+        *,
         primary_region: "capo_workspaces.types.region.Region",
         standby_workspaces: "capo_workspaces.types.standby_workspaces_list.StandbyWorkspacesList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.create_standby_workspaces_result.CreateStandbyWorkspacesResult":
         """<p>Creates a standby WorkSpace in a secondary Region.</p>
@@ -2569,9 +2569,9 @@ class AsyncWorkSpacesClient:
 
     async def create_tags(
         self,
+        *,
         resource_id: "capo_workspaces.types.non_empty_string.NonEmptyString",
         tags: "capo_workspaces.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.create_tags_result.CreateTagsResult":
         """<p>Creates the specified tags for the specified WorkSpaces resource.</p>
@@ -2632,10 +2632,10 @@ class AsyncWorkSpacesClient:
 
     async def create_updated_workspace_image(
         self,
+        *,
         name: "capo_workspaces.types.workspace_image_name.WorkspaceImageName",
         description: "capo_workspaces.types.workspace_image_description.WorkspaceImageDescription",
         source_image_id: "capo_workspaces.types.workspace_image_id.WorkspaceImageId",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         tags: Optional["capo_workspaces.types.tag_list.TagList"] = None,
     ) -> "capo_workspaces.types.create_updated_workspace_image_result.CreateUpdatedWorkspaceImageResult":
@@ -2706,12 +2706,12 @@ class AsyncWorkSpacesClient:
 
     async def create_workspace_bundle(
         self,
+        *,
         bundle_name: "capo_workspaces.types.workspace_bundle_name.WorkspaceBundleName",
         bundle_description: "capo_workspaces.types.workspace_bundle_description.WorkspaceBundleDescription",
         image_id: "capo_workspaces.types.workspace_image_id.WorkspaceImageId",
         compute_type: "capo_workspaces.types.compute_type.ComputeType",
         user_storage: "capo_workspaces.types.user_storage.UserStorage",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         root_storage: Optional["capo_workspaces.types.root_storage.RootStorage"] = None,
         tags: Optional["capo_workspaces.types.tag_list.TagList"] = None,
@@ -2786,9 +2786,9 @@ class AsyncWorkSpacesClient:
 
     async def create_workspace_enforced_policy(
         self,
+        *,
         name: "capo_workspaces.types.enforced_policy_name.EnforcedPolicyName",
         policy_body: "capo_workspaces.types.enforced_policy_body.EnforcedPolicyBody",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         client_token: Optional[
             "capo_workspaces.types.idempotency_token.IdempotencyToken"
@@ -2880,10 +2880,10 @@ class AsyncWorkSpacesClient:
 
     async def create_workspace_image(
         self,
+        *,
         name: "capo_workspaces.types.workspace_image_name.WorkspaceImageName",
         description: "capo_workspaces.types.workspace_image_description.WorkspaceImageDescription",
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         tags: Optional["capo_workspaces.types.tag_list.TagList"] = None,
     ) -> (
@@ -2956,8 +2956,8 @@ class AsyncWorkSpacesClient:
 
     async def create_workspaces(
         self,
-        workspaces: "capo_workspaces.types.workspace_request_list.WorkspaceRequestList",
         *,
+        workspaces: "capo_workspaces.types.workspace_request_list.WorkspaceRequestList",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.create_workspaces_result.CreateWorkspacesResult":
         """<p>Creates one or more WorkSpaces.</p> <p>This operation is asynchronous and returns before the WorkSpaces are created.</p> <note> <ul> <li> <p>The <code>MANUAL</code> running mode value is only supported by Amazon WorkSpaces Core. Contact your account team to be allow-listed to use this value. For more information, see <a href="http://aws.amazon.com/workspaces/core/">Amazon WorkSpaces Core</a>.</p> </li> <li> <p>You don't need to specify the <code>PCOIP</code> protocol for Linux bundles because DCV (formerly WSP) is the default protocol for those bundles.</p> </li> <li> <p>User-decoupled WorkSpaces are only supported by Amazon WorkSpaces Core.</p> </li> <li> <p>Review your running mode to ensure you are using one that is optimal for your needs and budget. For more information on switching running modes, see <a href="http://aws.amazon.com/workspaces-family/workspaces/faqs/#:~:text=Can%20I%20switch%20between%20hourly%20and%20monthly%20billing%20on%20WorkSpaces%20Personal%3F"> Can I switch between hourly and monthly billing?</a> </p> </li> </ul> </note>
@@ -3015,12 +3015,12 @@ class AsyncWorkSpacesClient:
 
     async def create_workspaces_pool(
         self,
+        *,
         pool_name: "capo_workspaces.types.workspaces_pool_name.WorkspacesPoolName",
         description: "capo_workspaces.types.update_description.UpdateDescription",
         bundle_id: "capo_workspaces.types.bundle_id.BundleId",
         directory_id: "capo_workspaces.types.directory_id.DirectoryId",
         capacity: "capo_workspaces.types.capacity.Capacity",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         tags: Optional["capo_workspaces.types.tag_list.TagList"] = None,
         application_settings: Optional[
@@ -3114,8 +3114,8 @@ class AsyncWorkSpacesClient:
 
     async def delete_account_link_invitation(
         self,
-        link_id: "capo_workspaces.types.link_id.LinkId",
         *,
+        link_id: "capo_workspaces.types.link_id.LinkId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         client_token: Optional["capo_workspaces.types.client_token.ClientToken"] = None,
     ) -> "capo_workspaces.types.delete_account_link_invitation_result.DeleteAccountLinkInvitationResult":
@@ -3180,8 +3180,8 @@ class AsyncWorkSpacesClient:
 
     async def delete_agent_enforced_policy(
         self,
-        policy_id: "capo_workspaces.types.agent_enforced_policy_id.AgentEnforcedPolicyId",
         *,
+        policy_id: "capo_workspaces.types.agent_enforced_policy_id.AgentEnforcedPolicyId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.delete_agent_enforced_policy_result.DeleteAgentEnforcedPolicyResult":
         """<p>Deletes an agent-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns <code>ValidationException</code>. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies a persona configuration or WorkSpace that uses the policy.</p>
@@ -3248,8 +3248,8 @@ class AsyncWorkSpacesClient:
 
     async def delete_agentic_context(
         self,
-        agentic_context_id: "capo_workspaces.types.agentic_context_id.AgenticContextId",
         *,
+        agentic_context_id: "capo_workspaces.types.agentic_context_id.AgenticContextId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> (
         "capo_workspaces.types.delete_agentic_context_result.DeleteAgenticContextResult"
@@ -3318,8 +3318,8 @@ class AsyncWorkSpacesClient:
 
     async def delete_agentic_persona_configuration(
         self,
-        agentic_persona_configuration_id: "capo_workspaces.types.agentic_persona_configuration_id.AgenticPersonaConfigurationId",
         *,
+        agentic_persona_configuration_id: "capo_workspaces.types.agentic_persona_configuration_id.AgenticPersonaConfigurationId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.delete_agentic_persona_configuration_result.DeleteAgenticPersonaConfigurationResult":
         """<p>Deletes an agentic persona configuration. You can't undo this action. Deleting a persona configuration doesn't affect WorkSpaces that you already created with it. If another request is already deleting the persona configuration, the operation returns <code>ConflictException</code>.</p>
@@ -3386,9 +3386,9 @@ class AsyncWorkSpacesClient:
 
     async def delete_client_branding(
         self,
+        *,
         resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         platforms: "capo_workspaces.types.client_device_type_list.ClientDeviceTypeList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> (
         "capo_workspaces.types.delete_client_branding_result.DeleteClientBrandingResult"
@@ -3451,9 +3451,9 @@ class AsyncWorkSpacesClient:
 
     async def delete_connect_client_add_in(
         self,
+        *,
         add_in_id: "capo_workspaces.types.amazon_uuid.AmazonUuid",
         resource_id: "capo_workspaces.types.directory_id.DirectoryId",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.delete_connect_client_add_in_result.DeleteConnectClientAddInResult":
         """<p>Deletes a client-add-in for Connect Customer that is configured within a directory.</p>
@@ -3514,8 +3514,8 @@ class AsyncWorkSpacesClient:
 
     async def delete_connection_alias(
         self,
-        alias_id: "capo_workspaces.types.connection_alias_id.ConnectionAliasId",
         *,
+        alias_id: "capo_workspaces.types.connection_alias_id.ConnectionAliasId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.delete_connection_alias_result.DeleteConnectionAliasResult":
         """<p>Deletes the specified connection alias. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p> <important> <p> <b>If you will no longer be using a fully qualified domain name (FQDN) as the registration code for your WorkSpaces users, you must take certain precautions to prevent potential security issues.</b> For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html#cross-region-redirection-security-considerations"> Security Considerations if You Stop Using Cross-Region Redirection</a>.</p> </important> <note> <p>To delete a connection alias that has been shared, the shared account must first disassociate the connection alias from any directories it has been associated with. Then you must unshare the connection alias from the account it has been shared with. You can delete a connection alias only after it is no longer shared with any accounts or associated with any directories.</p> </note>
@@ -3577,8 +3577,8 @@ class AsyncWorkSpacesClient:
 
     async def delete_ip_group(
         self,
-        group_id: "capo_workspaces.types.ip_group_id.IpGroupId",
         *,
+        group_id: "capo_workspaces.types.ip_group_id.IpGroupId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.delete_ip_group_result.DeleteIpGroupResult":
         """<p>Deletes the specified IP access control group.</p> <p>You cannot delete an IP access control group that is associated with a directory.</p>
@@ -3638,9 +3638,9 @@ class AsyncWorkSpacesClient:
 
     async def delete_tags(
         self,
+        *,
         resource_id: "capo_workspaces.types.non_empty_string.NonEmptyString",
         tag_keys: "capo_workspaces.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.delete_tags_result.DeleteTagsResult":
         """<p>Deletes the specified tags from the specified WorkSpaces resource.</p>
@@ -3761,8 +3761,8 @@ class AsyncWorkSpacesClient:
 
     async def delete_workspace_enforced_policy(
         self,
-        policy_id: "capo_workspaces.types.workspace_enforced_policy_id.WorkspaceEnforcedPolicyId",
         *,
+        policy_id: "capo_workspaces.types.workspace_enforced_policy_id.WorkspaceEnforcedPolicyId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.delete_workspace_enforced_policy_result.DeleteWorkspaceEnforcedPolicyResult":
         """<p>Deletes a WorkSpace-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns <code>ValidationException</code>. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies a persona configuration or WorkSpace that uses the policy.</p>
@@ -3829,8 +3829,8 @@ class AsyncWorkSpacesClient:
 
     async def delete_workspace_image(
         self,
-        image_id: "capo_workspaces.types.workspace_image_id.WorkspaceImageId",
         *,
+        image_id: "capo_workspaces.types.workspace_image_id.WorkspaceImageId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> (
         "capo_workspaces.types.delete_workspace_image_result.DeleteWorkspaceImageResult"
@@ -3891,8 +3891,8 @@ class AsyncWorkSpacesClient:
 
     async def deploy_workspace_applications(
         self,
-        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         force: Optional["capo_workspaces.types.boolean_object.BooleanObject"] = None,
     ) -> "capo_workspaces.types.deploy_workspace_applications_result.DeployWorkspaceApplicationsResult":
@@ -3958,8 +3958,8 @@ class AsyncWorkSpacesClient:
 
     async def deregister_workspace_directory(
         self,
-        directory_id: "capo_workspaces.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_workspaces.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.deregister_workspace_directory_result.DeregisterWorkspaceDirectoryResult":
         """<p>Deregisters the specified directory. This operation is asynchronous and returns before the WorkSpace directory is deregistered. If any WorkSpaces are registered to this directory, you must remove them before you can deregister the directory.</p> <note> <p>Simple AD and AD Connector are made available to you free of charge to use with WorkSpaces. If there are no WorkSpaces being used with your Simple AD or AD Connector directory for 30 consecutive days, this directory will be automatically deregistered for use with Amazon WorkSpaces, and you will be charged for this directory as per the <a href="http://aws.amazon.com/directoryservice/pricing/">Directory Service pricing terms</a>.</p> <p>To delete empty directories, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/delete-workspaces-directory.html"> Delete the Directory for Your WorkSpaces</a>. If you delete your Simple AD or AD Connector directory, you can always create a new one when you want to start using WorkSpaces again.</p> </note>
@@ -4130,9 +4130,9 @@ class AsyncWorkSpacesClient:
 
     async def describe_application_associations(
         self,
+        *,
         application_id: "capo_workspaces.types.work_space_application_id.WorkSpaceApplicationId",
         associated_resource_types: "capo_workspaces.types.application_associated_resource_type_list.ApplicationAssociatedResourceTypeList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         max_results: Optional["capo_workspaces.types.limit.Limit"] = None,
         next_token: Optional[
@@ -4204,9 +4204,9 @@ class AsyncWorkSpacesClient:
 
     async def iter_describe_application_associations(
         self,
+        *,
         application_id: "capo_workspaces.types.work_space_application_id.WorkSpaceApplicationId",
         associated_resource_types: "capo_workspaces.types.application_associated_resource_type_list.ApplicationAssociatedResourceTypeList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         max_results: Optional["capo_workspaces.types.limit.Limit"] = None,
         next_token: Optional[
@@ -4216,11 +4216,11 @@ class AsyncWorkSpacesClient:
         _token = next_token
         while True:
             _response = await self.describe_application_associations(
-                application_id=application_id,
-                associated_resource_types=associated_resource_types,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                application_id=application_id,
+                associated_resource_types=associated_resource_types,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -4371,9 +4371,9 @@ class AsyncWorkSpacesClient:
 
     async def describe_bundle_associations(
         self,
+        *,
         bundle_id: "capo_workspaces.types.bundle_id.BundleId",
         associated_resource_types: "capo_workspaces.types.bundle_associated_resource_type_list.BundleAssociatedResourceTypeList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.describe_bundle_associations_result.DescribeBundleAssociationsResult":
         """<p>Describes the associations between the applications and the specified bundle.</p>
@@ -4435,8 +4435,8 @@ class AsyncWorkSpacesClient:
 
     async def describe_client_branding(
         self,
-        resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         *,
+        resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.describe_client_branding_result.DescribeClientBrandingResult":
         """<p>Describes the specified client branding. Client branding allows you to customize the log in page of various device types for your users. You can add your company logo, the support email address, support link, link to reset password, and a custom message for users trying to sign in.</p> <note> <p>Only device types that have branding information configured will be shown in the response.</p> </note>
@@ -4495,8 +4495,8 @@ class AsyncWorkSpacesClient:
 
     async def describe_client_properties(
         self,
-        resource_ids: "capo_workspaces.types.resource_id_list.ResourceIdList",
         *,
+        resource_ids: "capo_workspaces.types.resource_id_list.ResourceIdList",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.describe_client_properties_result.DescribeClientPropertiesResult":
         """<p>Retrieves a list that describes one or more specified Amazon WorkSpaces clients.</p>
@@ -4555,8 +4555,8 @@ class AsyncWorkSpacesClient:
 
     async def describe_connect_client_add_ins(
         self,
-        resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         *,
+        resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         next_token: Optional[
             "capo_workspaces.types.pagination_token.PaginationToken"
@@ -4703,8 +4703,8 @@ class AsyncWorkSpacesClient:
 
     async def describe_connection_alias_permissions(
         self,
-        alias_id: "capo_workspaces.types.connection_alias_id.ConnectionAliasId",
         *,
+        alias_id: "capo_workspaces.types.connection_alias_id.ConnectionAliasId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         next_token: Optional[
             "capo_workspaces.types.pagination_token.PaginationToken"
@@ -4774,8 +4774,8 @@ class AsyncWorkSpacesClient:
 
     async def describe_custom_workspace_image_import(
         self,
-        image_id: "capo_workspaces.types.workspace_image_id.WorkspaceImageId",
         *,
+        image_id: "capo_workspaces.types.workspace_image_id.WorkspaceImageId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.describe_custom_workspace_image_import_result.DescribeCustomWorkspaceImageImportResult":
         """<p>Retrieves information about a WorkSpace BYOL image being imported via ImportCustomWorkspaceImage.</p>
@@ -4833,9 +4833,9 @@ class AsyncWorkSpacesClient:
 
     async def describe_image_associations(
         self,
+        *,
         image_id: "capo_workspaces.types.workspace_image_id.WorkspaceImageId",
         associated_resource_types: "capo_workspaces.types.image_associated_resource_type_list.ImageAssociatedResourceTypeList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.describe_image_associations_result.DescribeImageAssociationsResult":
         """<p>Describes the associations between the applications and the specified image.</p>
@@ -4968,8 +4968,8 @@ class AsyncWorkSpacesClient:
 
     async def describe_tags(
         self,
-        resource_id: "capo_workspaces.types.non_empty_string.NonEmptyString",
         *,
+        resource_id: "capo_workspaces.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.describe_tags_result.DescribeTagsResult":
         """<p>Describes the specified tags for the specified WorkSpaces resource.</p>
@@ -5026,9 +5026,9 @@ class AsyncWorkSpacesClient:
 
     async def describe_workspace_associations(
         self,
+        *,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         associated_resource_types: "capo_workspaces.types.work_space_associated_resource_type_list.WorkSpaceAssociatedResourceTypeList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.describe_workspace_associations_result.DescribeWorkspaceAssociationsResult":
         """<p>Describes the associations betweens applications and the specified WorkSpace.</p>
@@ -5306,8 +5306,8 @@ class AsyncWorkSpacesClient:
 
     async def describe_workspace_image_permissions(
         self,
-        image_id: "capo_workspaces.types.workspace_image_id.WorkspaceImageId",
         *,
+        image_id: "capo_workspaces.types.workspace_image_id.WorkspaceImageId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         next_token: Optional[
             "capo_workspaces.types.pagination_token.PaginationToken"
@@ -5643,8 +5643,8 @@ class AsyncWorkSpacesClient:
 
     async def describe_workspace_snapshots(
         self,
-        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.describe_workspace_snapshots_result.DescribeWorkspaceSnapshotsResult":
         """<p>Describes the snapshots for the specified WorkSpace.</p>
@@ -5781,8 +5781,8 @@ class AsyncWorkSpacesClient:
 
     async def describe_workspaces_pool_sessions(
         self,
-        pool_id: "capo_workspaces.types.workspaces_pool_id.WorkspacesPoolId",
         *,
+        pool_id: "capo_workspaces.types.workspaces_pool_id.WorkspacesPoolId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         user_id: Optional[
             "capo_workspaces.types.workspaces_pool_user_id.WorkspacesPoolUserId"
@@ -5857,8 +5857,8 @@ class AsyncWorkSpacesClient:
 
     async def disassociate_account_models(
         self,
-        model_ids: "capo_workspaces.types.account_model_id_list.AccountModelIdList",
         *,
+        model_ids: "capo_workspaces.types.account_model_id_list.AccountModelIdList",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.disassociate_account_models_result.DisassociateAccountModelsResult":
         """<p>Removes models from your account's model list. The operation ignores models that aren't on the list. WorkSpaces and persona configurations that use a removed model continue to reference it in their configuration, but the service blocks requests to the model. Your account must keep at least one model. If the request would remove the last model, the operation returns <code>ValidationException</code>.</p>
@@ -5924,8 +5924,8 @@ class AsyncWorkSpacesClient:
 
     async def disassociate_connection_alias(
         self,
-        alias_id: "capo_workspaces.types.connection_alias_id.ConnectionAliasId",
         *,
+        alias_id: "capo_workspaces.types.connection_alias_id.ConnectionAliasId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.disassociate_connection_alias_result.DisassociateConnectionAliasResult":
         """<p>Disassociates a connection alias from a directory. Disassociating a connection alias disables cross-Region redirection between two directories in different Regions. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p> <note> <p>Before performing this operation, call <a href="https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeConnectionAliases.html"> DescribeConnectionAliases</a> to make sure that the current state of the connection alias is <code>CREATED</code>.</p> </note>
@@ -5986,9 +5986,9 @@ class AsyncWorkSpacesClient:
 
     async def disassociate_ip_groups(
         self,
+        *,
         directory_id: "capo_workspaces.types.directory_id.DirectoryId",
         group_ids: "capo_workspaces.types.ip_group_id_list.IpGroupIdList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> (
         "capo_workspaces.types.disassociate_ip_groups_result.DisassociateIpGroupsResult"
@@ -6053,9 +6053,9 @@ class AsyncWorkSpacesClient:
 
     async def disassociate_workspace_agentic_connectors(
         self,
+        *,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         agentic_connector_ids: "capo_workspaces.types.workspace_agentic_connector_id_list.WorkspaceAgenticConnectorIdList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.disassociate_workspace_agentic_connectors_result.DisassociateWorkspaceAgenticConnectorsResult":
         """<p>Disassociates agentic connectors from the specified WorkSpace. The operation ignores connectors that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>
@@ -6124,9 +6124,9 @@ class AsyncWorkSpacesClient:
 
     async def disassociate_workspace_agentic_contexts(
         self,
+        *,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         agentic_context_ids: "capo_workspaces.types.workspace_agentic_context_id_list.WorkspaceAgenticContextIdList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.disassociate_workspace_agentic_contexts_result.DisassociateWorkspaceAgenticContextsResult":
         """<p>Disassociates agentic contexts from the specified WorkSpace. The operation ignores contexts that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>
@@ -6195,9 +6195,9 @@ class AsyncWorkSpacesClient:
 
     async def disassociate_workspace_application(
         self,
+        *,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         application_id: "capo_workspaces.types.work_space_application_id.WorkSpaceApplicationId",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.disassociate_workspace_application_result.DisassociateWorkspaceApplicationResult":
         """<p>Disassociates the specified application from a WorkSpace.</p>
@@ -6260,9 +6260,9 @@ class AsyncWorkSpacesClient:
 
     async def disassociate_workspace_models(
         self,
+        *,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         model_ids: "capo_workspaces.types.workspace_model_id_list.WorkspaceModelIdList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.disassociate_workspace_models_result.DisassociateWorkspaceModelsResult":
         """<p>Disassociates models from the specified WorkSpace. The operation ignores models that aren't associated with the WorkSpace. A WorkSpace must keep at least one model. If the request would remove the last model, the operation returns <code>ValidationException</code>. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>
@@ -6455,8 +6455,8 @@ class AsyncWorkSpacesClient:
 
     async def get_agentic_context(
         self,
-        agentic_context_id: "capo_workspaces.types.agentic_context_id.AgenticContextId",
         *,
+        agentic_context_id: "capo_workspaces.types.agentic_context_id.AgenticContextId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.get_agentic_context_result.GetAgenticContextResult":
         """<p>Describes an agentic context, including its body.</p>
@@ -6532,8 +6532,8 @@ class AsyncWorkSpacesClient:
 
     async def get_agentic_workspace_configuration(
         self,
-        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.get_agentic_workspace_configuration_result.GetAgenticWorkspaceConfigurationResult":
         """<p>Describes the agentic configuration of the specified WorkSpace, including its models, agent runtime, connectors, contexts, enforced policies, and agent health.</p>
@@ -6599,8 +6599,8 @@ class AsyncWorkSpacesClient:
 
     async def import_client_branding(
         self,
-        resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         *,
+        resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         device_type_windows: Optional[
             "capo_workspaces.types.default_import_client_branding_attributes.DefaultImportClientBrandingAttributes"
@@ -6698,6 +6698,7 @@ class AsyncWorkSpacesClient:
 
     async def import_custom_workspace_image(
         self,
+        *,
         image_name: "capo_workspaces.types.workspace_image_name.WorkspaceImageName",
         image_description: "capo_workspaces.types.workspace_image_description.WorkspaceImageDescription",
         compute_type: "capo_workspaces.types.image_compute_type.ImageComputeType",
@@ -6706,7 +6707,6 @@ class AsyncWorkSpacesClient:
         infrastructure_configuration_arn: "capo_workspaces.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
         platform: "capo_workspaces.types.platform.Platform",
         os_version: "capo_workspaces.types.os_version.OSVersion",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         tags: Optional["capo_workspaces.types.tag_list.TagList"] = None,
         image_validation_mode: Optional[
@@ -6792,11 +6792,11 @@ class AsyncWorkSpacesClient:
 
     async def import_workspace_image(
         self,
+        *,
         ec2_image_id: "capo_workspaces.types.ec2_image_id.Ec2ImageId",
         ingestion_process: "capo_workspaces.types.workspace_image_ingestion_process.WorkspaceImageIngestionProcess",
         image_name: "capo_workspaces.types.workspace_image_name.WorkspaceImageName",
         image_description: "capo_workspaces.types.workspace_image_description.WorkspaceImageDescription",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         tags: Optional["capo_workspaces.types.tag_list.TagList"] = None,
         applications: Optional[
@@ -7488,8 +7488,8 @@ class AsyncWorkSpacesClient:
 
     async def list_available_management_cidr_ranges(
         self,
-        management_cidr_range_constraint: "capo_workspaces.types.management_cidr_range_constraint.ManagementCidrRangeConstraint",
         *,
+        management_cidr_range_constraint: "capo_workspaces.types.management_cidr_range_constraint.ManagementCidrRangeConstraint",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         max_results: Optional[
             "capo_workspaces.types.management_cidr_range_max_results.ManagementCidrRangeMaxResults"
@@ -7761,9 +7761,9 @@ class AsyncWorkSpacesClient:
 
     async def migrate_workspace(
         self,
+        *,
         source_workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         bundle_id: "capo_workspaces.types.bundle_id.BundleId",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.migrate_workspace_result.MigrateWorkspaceResult":
         r"""<p>Migrates a WorkSpace from one operating system or bundle type to another, while retaining the data on the user volume.</p> <p>The migration process recreates the WorkSpace by using a new root volume from the target bundle image and the user volume from the last available snapshot of the original WorkSpace. During migration, the original <code>D:\Users\%USERNAME%</code> user profile folder is renamed to <code>D:\Users\%USERNAME%MMddyyTHHmmss%.NotMigrated</code>. A new <code>D:\Users\%USERNAME%\</code> folder is generated by the new OS. Certain files in the old user profile are moved to the new user profile.</p> <p>For available migration scenarios, details about what happens during migration, and best practices, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/migrate-workspaces.html">Migrate a WorkSpace</a>.</p> <note> <p>If the source WorkSpace has nested virtualization enabled and the target bundle does not support nested virtualization, the migration fails.</p> </note>
@@ -7899,8 +7899,8 @@ class AsyncWorkSpacesClient:
 
     async def modify_certificate_based_auth_properties(
         self,
-        resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         *,
+        resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         certificate_based_auth_properties: Optional[
             "capo_workspaces.types.certificate_based_auth_properties.CertificateBasedAuthProperties"
@@ -7974,9 +7974,9 @@ class AsyncWorkSpacesClient:
 
     async def modify_client_properties(
         self,
+        *,
         resource_id: "capo_workspaces.types.non_empty_string.NonEmptyString",
         client_properties: "capo_workspaces.types.client_properties.ClientProperties",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.modify_client_properties_result.ModifyClientPropertiesResult":
         """<p>Modifies the properties of the specified Amazon WorkSpaces clients.</p>
@@ -8038,9 +8038,9 @@ class AsyncWorkSpacesClient:
 
     async def modify_endpoint_encryption_mode(
         self,
+        *,
         directory_id: "capo_workspaces.types.directory_id.DirectoryId",
         endpoint_encryption_mode: "capo_workspaces.types.endpoint_encryption_mode.EndpointEncryptionMode",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.modify_endpoint_encryption_mode_response.ModifyEndpointEncryptionModeResponse":
         """<p>Modifies the endpoint encryption mode that allows you to configure the specified directory between Standard TLS and FIPS 140-2 validated mode. </p>
@@ -8101,8 +8101,8 @@ class AsyncWorkSpacesClient:
 
     async def modify_saml_properties(
         self,
-        resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         *,
+        resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         saml_properties: Optional[
             "capo_workspaces.types.saml_properties.SamlProperties"
@@ -8176,9 +8176,9 @@ class AsyncWorkSpacesClient:
 
     async def modify_selfservice_permissions(
         self,
+        *,
         resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         selfservice_permissions: "capo_workspaces.types.selfservice_permissions.SelfservicePermissions",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.modify_selfservice_permissions_result.ModifySelfservicePermissionsResult":
         """<p>Modifies the self-service WorkSpace management capabilities for your users. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/enable-user-self-service-workspace-management.html">Enable Self-Service WorkSpace Management Capabilities for Your Users</a>.</p>
@@ -8240,8 +8240,8 @@ class AsyncWorkSpacesClient:
 
     async def modify_streaming_properties(
         self,
-        resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         *,
+        resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         streaming_properties: Optional[
             "capo_workspaces.types.streaming_properties.StreamingProperties"
@@ -8307,9 +8307,9 @@ class AsyncWorkSpacesClient:
 
     async def modify_workspace_access_properties(
         self,
+        *,
         resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         workspace_access_properties: "capo_workspaces.types.workspace_access_properties.WorkspaceAccessProperties",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.modify_workspace_access_properties_result.ModifyWorkspaceAccessPropertiesResult":
         """<p>Specifies which devices and operating systems users can use to access their WorkSpaces. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/update-directory-details.html#control-device-access"> Control Device Access</a>.</p>
@@ -8372,9 +8372,9 @@ class AsyncWorkSpacesClient:
 
     async def modify_workspace_creation_properties(
         self,
+        *,
         resource_id: "capo_workspaces.types.directory_id.DirectoryId",
         workspace_creation_properties: "capo_workspaces.types.workspace_creation_properties.WorkspaceCreationProperties",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.modify_workspace_creation_properties_result.ModifyWorkspaceCreationPropertiesResult":
         """<p>Modify the default properties used to create WorkSpaces.</p>
@@ -8436,8 +8436,8 @@ class AsyncWorkSpacesClient:
 
     async def modify_workspace_properties(
         self,
-        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         workspace_properties: Optional[
             "capo_workspaces.types.workspace_properties.WorkspaceProperties"
@@ -8512,9 +8512,9 @@ class AsyncWorkSpacesClient:
 
     async def modify_workspace_state(
         self,
+        *,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         workspace_state: "capo_workspaces.types.target_workspace_state.TargetWorkspaceState",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> (
         "capo_workspaces.types.modify_workspace_state_result.ModifyWorkspaceStateResult"
@@ -8578,8 +8578,8 @@ class AsyncWorkSpacesClient:
 
     async def reboot_workspaces(
         self,
-        reboot_workspace_requests: "capo_workspaces.types.reboot_workspace_requests.RebootWorkspaceRequests",
         *,
+        reboot_workspace_requests: "capo_workspaces.types.reboot_workspace_requests.RebootWorkspaceRequests",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.reboot_workspaces_result.RebootWorkspacesResult":
         """<p>Reboots the specified WorkSpaces.</p> <p>You cannot reboot a WorkSpace unless its state is <code>AVAILABLE</code>, <code>UNHEALTHY</code>, or <code>REBOOTING</code>. Reboot a WorkSpace in the <code>REBOOTING</code> state only if your WorkSpace has been stuck in the <code>REBOOTING</code> state for over 20 minutes.</p> <p>This operation is asynchronous and returns before the WorkSpaces have rebooted.</p>
@@ -8636,8 +8636,8 @@ class AsyncWorkSpacesClient:
 
     async def rebuild_workspaces(
         self,
-        rebuild_workspace_requests: "capo_workspaces.types.rebuild_workspace_requests.RebuildWorkspaceRequests",
         *,
+        rebuild_workspace_requests: "capo_workspaces.types.rebuild_workspace_requests.RebuildWorkspaceRequests",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.rebuild_workspaces_result.RebuildWorkspacesResult":
         """<p>Rebuilds the specified WorkSpace.</p> <p>You cannot rebuild a WorkSpace unless its state is <code>AVAILABLE</code>, <code>ERROR</code>, <code>UNHEALTHY</code>, <code>STOPPED</code>, or <code>REBOOTING</code>.</p> <p>Rebuilding a WorkSpace is a potentially destructive action that can result in the loss of data. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/reset-workspace.html">Rebuild a WorkSpace</a>.</p> <p>This operation is asynchronous and returns before the WorkSpaces have been completely rebuilt.</p>
@@ -8825,8 +8825,8 @@ class AsyncWorkSpacesClient:
 
     async def reject_account_link_invitation(
         self,
-        link_id: "capo_workspaces.types.link_id.LinkId",
         *,
+        link_id: "capo_workspaces.types.link_id.LinkId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         client_token: Optional["capo_workspaces.types.client_token.ClientToken"] = None,
     ) -> "capo_workspaces.types.reject_account_link_invitation_result.RejectAccountLinkInvitationResult":
@@ -8891,8 +8891,8 @@ class AsyncWorkSpacesClient:
 
     async def restore_workspace(
         self,
-        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         selected_snapshot_timestamp: Optional[
             "capo_workspaces.types.timestamp.Timestamp"
@@ -8958,9 +8958,9 @@ class AsyncWorkSpacesClient:
 
     async def revoke_ip_rules(
         self,
+        *,
         group_id: "capo_workspaces.types.ip_group_id.IpGroupId",
         user_rules: "capo_workspaces.types.ip_revoked_rule_list.IpRevokedRuleList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.revoke_ip_rules_result.RevokeIpRulesResult":
         """<p>Removes one or more rules from the specified IP access control group.</p>
@@ -9091,8 +9091,8 @@ class AsyncWorkSpacesClient:
 
     async def start_workspaces(
         self,
-        start_workspace_requests: "capo_workspaces.types.start_workspace_requests.StartWorkspaceRequests",
         *,
+        start_workspace_requests: "capo_workspaces.types.start_workspace_requests.StartWorkspaceRequests",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.start_workspaces_result.StartWorkspacesResult":
         """<p>Starts the specified WorkSpaces.</p> <p>You cannot start a WorkSpace unless it has a running mode of <code>AutoStop</code> or <code>Manual</code> and a state of <code>STOPPED</code>.</p>
@@ -9148,8 +9148,8 @@ class AsyncWorkSpacesClient:
 
     async def start_workspaces_pool(
         self,
-        pool_id: "capo_workspaces.types.workspaces_pool_id.WorkspacesPoolId",
         *,
+        pool_id: "capo_workspaces.types.workspaces_pool_id.WorkspacesPoolId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.start_workspaces_pool_result.StartWorkspacesPoolResult":
         """<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Starts the specified pool.</p> <p>You cannot start a pool unless it has a running mode of <code>AutoStop</code> and a state of <code>STOPPED</code>.</p>
@@ -9212,8 +9212,8 @@ class AsyncWorkSpacesClient:
 
     async def stop_workspaces(
         self,
-        stop_workspace_requests: "capo_workspaces.types.stop_workspace_requests.StopWorkspaceRequests",
         *,
+        stop_workspace_requests: "capo_workspaces.types.stop_workspace_requests.StopWorkspaceRequests",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.stop_workspaces_result.StopWorkspacesResult":
         """<p>Stops the specified WorkSpaces.</p> <p>You cannot stop a WorkSpace unless it has a running mode of <code>AutoStop</code> or <code>Manual</code> and a state of <code>AVAILABLE</code>, <code>IMPAIRED</code>, <code>UNHEALTHY</code>, or <code>ERROR</code>.</p>
@@ -9269,8 +9269,8 @@ class AsyncWorkSpacesClient:
 
     async def stop_workspaces_pool(
         self,
-        pool_id: "capo_workspaces.types.workspaces_pool_id.WorkspacesPoolId",
         *,
+        pool_id: "capo_workspaces.types.workspaces_pool_id.WorkspacesPoolId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.stop_workspaces_pool_result.StopWorkspacesPoolResult":
         """<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Stops the specified pool.</p> <p>You cannot stop a WorkSpace pool unless it has a running mode of <code>AutoStop</code> and a state of <code>AVAILABLE</code>, <code>IMPAIRED</code>, <code>UNHEALTHY</code>, or <code>ERROR</code>.</p>
@@ -9331,8 +9331,8 @@ class AsyncWorkSpacesClient:
 
     async def terminate_workspaces(
         self,
-        terminate_workspace_requests: "capo_workspaces.types.terminate_workspace_requests.TerminateWorkspaceRequests",
         *,
+        terminate_workspace_requests: "capo_workspaces.types.terminate_workspace_requests.TerminateWorkspaceRequests",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.terminate_workspaces_result.TerminateWorkspacesResult":
         """<p>Terminates the specified WorkSpaces.</p> <important> <p>Terminating a WorkSpace is a permanent action and cannot be undone. The user's data is destroyed. If you need to archive any user data, contact Amazon Web Services Support before terminating the WorkSpace.</p> </important> <p>You can terminate a WorkSpace that is in any state except <code>SUSPENDED</code>.</p> <p>This operation is asynchronous and returns before the WorkSpaces have been completely terminated. After a WorkSpace is terminated, the <code>TERMINATED</code> state is returned only briefly before the WorkSpace directory metadata is cleaned up, so this state is rarely returned. To confirm that a WorkSpace is terminated, check for the WorkSpace ID by using <a href="https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeWorkspaces.html"> DescribeWorkSpaces</a>. If the WorkSpace ID isn't returned, then the WorkSpace has been successfully terminated.</p> <note> <p>Simple AD and AD Connector are made available to you free of charge to use with WorkSpaces. If there are no WorkSpaces being used with your Simple AD or AD Connector directory for 30 consecutive days, this directory will be automatically deregistered for use with Amazon WorkSpaces, and you will be charged for this directory as per the <a href="http://aws.amazon.com/directoryservice/pricing/">Directory Service pricing terms</a>.</p> <p>To delete empty directories, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/delete-workspaces-directory.html"> Delete the Directory for Your WorkSpaces</a>. If you delete your Simple AD or AD Connector directory, you can always create a new one when you want to start using WorkSpaces again.</p> </note>
@@ -9388,8 +9388,8 @@ class AsyncWorkSpacesClient:
 
     async def terminate_workspaces_pool(
         self,
-        pool_id: "capo_workspaces.types.workspaces_pool_id.WorkspacesPoolId",
         *,
+        pool_id: "capo_workspaces.types.workspaces_pool_id.WorkspacesPoolId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.terminate_workspaces_pool_result.TerminateWorkspacesPoolResult":
         """<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Terminates the specified pool.</p>
@@ -9450,8 +9450,8 @@ class AsyncWorkSpacesClient:
 
     async def terminate_workspaces_pool_session(
         self,
-        session_id: "capo_workspaces.types.amazon_uuid.AmazonUuid",
         *,
+        session_id: "capo_workspaces.types.amazon_uuid.AmazonUuid",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.terminate_workspaces_pool_session_result.TerminateWorkspacesPoolSessionResult":
         """<note> <p>End of support notice: On December 31, 2027, Amazon Web Services will end support for Amazon WorkSpaces Pools. After December 31, 2027, you will no longer be able to access the Amazon WorkSpaces Pools console or Amazon WorkSpaces Pools resources. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html">Amazon WorkSpaces Pools end of support</a>. </p> </note> <p>Terminates the pool session.</p>
@@ -9512,9 +9512,9 @@ class AsyncWorkSpacesClient:
 
     async def update_agentic_connector_activation_status(
         self,
+        *,
         agentic_connector_id: "capo_workspaces.types.agentic_connector_id.AgenticConnectorId",
         activation_status: "capo_workspaces.types.agentic_connector_target_activation_status.AgenticConnectorTargetActivationStatus",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.update_agentic_connector_activation_status_result.UpdateAgenticConnectorActivationStatusResult":
         """<p>Activates or deactivates an agentic connector for your account. Your account setup must be <code>READY</code> first. The change is asynchronous. To track it, check the connector's <code>ActivationStatus</code>. You can repeat the same change safely. An account can have up to 25 activated connectors. If activating a connector would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
@@ -9584,9 +9584,9 @@ class AsyncWorkSpacesClient:
 
     async def update_connect_client_add_in(
         self,
+        *,
         add_in_id: "capo_workspaces.types.amazon_uuid.AmazonUuid",
         resource_id: "capo_workspaces.types.directory_id.DirectoryId",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         name: Optional["capo_workspaces.types.add_in_name.AddInName"] = None,
         url: Optional["capo_workspaces.types.add_in_url.AddInUrl"] = None,
@@ -9655,9 +9655,9 @@ class AsyncWorkSpacesClient:
 
     async def update_connection_alias_permission(
         self,
+        *,
         alias_id: "capo_workspaces.types.connection_alias_id.ConnectionAliasId",
         connection_alias_permission: "capo_workspaces.types.connection_alias_permission.ConnectionAliasPermission",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.update_connection_alias_permission_result.UpdateConnectionAliasPermissionResult":
         """<p>Shares or unshares a connection alias with one account by specifying whether that account has permission to associate the connection alias with a directory. If the association permission is granted, the connection alias is shared with that account. If the association permission is revoked, the connection alias is unshared with the account. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html"> Cross-Region Redirection for Amazon WorkSpaces</a>.</p> <note> <ul> <li> <p>Before performing this operation, call <a href="https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeConnectionAliases.html"> DescribeConnectionAliases</a> to make sure that the current state of the connection alias is <code>CREATED</code>.</p> </li> <li> <p>To delete a connection alias that has been shared, the shared account must first disassociate the connection alias from any directories it has been associated with. Then you must unshare the connection alias from the account it has been shared with. You can delete a connection alias only after it is no longer shared with any accounts or associated with any directories.</p> </li> </ul> </note>
@@ -9722,9 +9722,9 @@ class AsyncWorkSpacesClient:
 
     async def update_rules_of_ip_group(
         self,
+        *,
         group_id: "capo_workspaces.types.ip_group_id.IpGroupId",
         user_rules: "capo_workspaces.types.ip_rule_list.IpRuleList",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.update_rules_of_ip_group_result.UpdateRulesOfIpGroupResult":
         """<p>Replaces the current rules of the specified IP access control group with the specified rules.</p>
@@ -9855,10 +9855,10 @@ class AsyncWorkSpacesClient:
 
     async def update_workspace_image_permission(
         self,
+        *,
         image_id: "capo_workspaces.types.workspace_image_id.WorkspaceImageId",
         allow_copy_image: "capo_workspaces.types.boolean_object.BooleanObject",
         shared_account_id: "capo_workspaces.types.aws_account.AwsAccount",
-        *,
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
     ) -> "capo_workspaces.types.update_workspace_image_permission_result.UpdateWorkspaceImagePermissionResult":
         """<p>Shares or unshares an image with one account in the same Amazon Web Services Region by specifying whether that account has permission to copy the image. If the copy image permission is granted, the image is shared with that account. If the copy image permission is revoked, the image is unshared with the account.</p> <p>After an image has been shared, the recipient account can copy the image to other Regions as needed.</p> <p>In the China (Ningxia) Region, you can copy images only within the same Region.</p> <p>In Amazon Web Services GovCloud (US), to copy images to and from other Regions, contact Amazon Web Services Support.</p> <p>For more information about sharing images, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/share-custom-image.html"> Share or Unshare a Custom WorkSpaces Image</a>.</p> <note> <ul> <li> <p>To delete an image that has been shared, you must unshare the image before you delete it.</p> </li> <li> <p>Sharing Bring Your Own License (BYOL) images across Amazon Web Services accounts isn't supported at this time in Amazon Web Services GovCloud (US). To share BYOL images across accounts in Amazon Web Services GovCloud (US), contact Amazon Web Services Support.</p> </li> </ul> </note>
@@ -9923,8 +9923,8 @@ class AsyncWorkSpacesClient:
 
     async def update_workspaces_pool(
         self,
-        pool_id: "capo_workspaces.types.workspaces_pool_id.WorkspacesPoolId",
         *,
+        pool_id: "capo_workspaces.types.workspaces_pool_id.WorkspacesPoolId",
         config_overrides: Optional[AsyncWorkSpacesClientConfig] = None,
         description: Optional[
             "capo_workspaces.types.update_description.UpdateDescription"

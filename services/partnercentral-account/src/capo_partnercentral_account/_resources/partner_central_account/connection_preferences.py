@@ -37,8 +37,8 @@ class ConnectionPreferences:
 
     def read(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_connection_preferences_response.GetConnectionPreferencesResponse":
         """<p>Retrieves the connection preferences for a partner account, including access settings and exclusions.</p>
@@ -85,10 +85,10 @@ class ConnectionPreferences:
 
     def update_connection_preferences(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         revision: "capo_partnercentral_account.types.revision.Revision",
         access_type: "capo_partnercentral_account.types.access_type.AccessType",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         excluded_participant_identifiers: Optional[
             "capo_partnercentral_account.types.participant_identifier_list.ParticipantIdentifierList"
@@ -153,8 +153,8 @@ class AsyncConnectionPreferences:
 
     async def read(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_connection_preferences_response.GetConnectionPreferencesResponse":
         """<p>Retrieves the connection preferences for a partner account, including access settings and exclusions.</p>
@@ -202,10 +202,10 @@ class AsyncConnectionPreferences:
 
     async def update_connection_preferences(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         revision: "capo_partnercentral_account.types.revision.Revision",
         access_type: "capo_partnercentral_account.types.access_type.AccessType",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         excluded_participant_identifiers: Optional[
             "capo_partnercentral_account.types.participant_identifier_list.ParticipantIdentifierList"

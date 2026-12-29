@@ -61,10 +61,10 @@ class Workspace:
 
     def create(
         self,
+        *,
         account_access_type: "capo_grafana.types.account_access_type.AccountAccessType",
         permission_type: "capo_grafana.types.permission_type.PermissionType",
         authentication_providers: "capo_grafana.types.authentication_providers.AuthenticationProviders",
-        *,
         config_overrides: Optional[grafanaClientConfig] = None,
         client_token: Optional["capo_grafana.types.client_token.ClientToken"] = None,
         organization_role_name: Optional[
@@ -229,8 +229,8 @@ class Workspace:
 
     def read(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[grafanaClientConfig] = None,
     ) -> "capo_grafana.types.describe_workspace_response.DescribeWorkspaceResponse":
         """<p>Displays information about one Amazon Managed Grafana workspace.</p>
@@ -288,8 +288,8 @@ class Workspace:
 
     def update(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[grafanaClientConfig] = None,
         account_access_type: Optional[
             "capo_grafana.types.account_access_type.AccountAccessType"
@@ -447,8 +447,8 @@ class Workspace:
 
     def delete(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[grafanaClientConfig] = None,
     ) -> "capo_grafana.types.delete_workspace_response.DeleteWorkspaceResponse":
         """<p>Deletes an Amazon Managed Grafana workspace.</p>
@@ -571,10 +571,10 @@ class AsyncWorkspace:
 
     async def create(
         self,
+        *,
         account_access_type: "capo_grafana.types.account_access_type.AccountAccessType",
         permission_type: "capo_grafana.types.permission_type.PermissionType",
         authentication_providers: "capo_grafana.types.authentication_providers.AuthenticationProviders",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         client_token: Optional["capo_grafana.types.client_token.ClientToken"] = None,
         organization_role_name: Optional[
@@ -740,8 +740,8 @@ class AsyncWorkspace:
 
     async def read(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.describe_workspace_response.DescribeWorkspaceResponse":
         """<p>Displays information about one Amazon Managed Grafana workspace.</p>
@@ -800,8 +800,8 @@ class AsyncWorkspace:
 
     async def update(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         account_access_type: Optional[
             "capo_grafana.types.account_access_type.AccountAccessType"
@@ -960,8 +960,8 @@ class AsyncWorkspace:
 
     async def delete(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.delete_workspace_response.DeleteWorkspaceResponse":
         """<p>Deletes an Amazon Managed Grafana workspace.</p>

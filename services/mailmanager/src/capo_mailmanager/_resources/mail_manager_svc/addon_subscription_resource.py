@@ -45,8 +45,8 @@ class AddonSubscriptionResource:
 
     def create(
         self,
-        addon_name: "capo_mailmanager.types.addon_name.AddonName",
         *,
+        addon_name: "capo_mailmanager.types.addon_name.AddonName",
         config_overrides: Optional[MailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -115,8 +115,8 @@ class AddonSubscriptionResource:
 
     def read(
         self,
-        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         *,
+        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_addon_subscription_response.GetAddonSubscriptionResponse":
         """<p>Gets detailed information about an Add On subscription.</p>
@@ -172,8 +172,8 @@ class AddonSubscriptionResource:
 
     def delete(
         self,
-        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         *,
+        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_addon_subscription_response.DeleteAddonSubscriptionResponse":
         """<p>Deletes an Add On subscription.</p>
@@ -296,8 +296,8 @@ class AsyncAddonSubscriptionResource:
 
     async def create(
         self,
-        addon_name: "capo_mailmanager.types.addon_name.AddonName",
         *,
+        addon_name: "capo_mailmanager.types.addon_name.AddonName",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -368,8 +368,8 @@ class AsyncAddonSubscriptionResource:
 
     async def read(
         self,
-        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         *,
+        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_addon_subscription_response.GetAddonSubscriptionResponse":
         """<p>Gets detailed information about an Add On subscription.</p>
@@ -427,8 +427,8 @@ class AsyncAddonSubscriptionResource:
 
     async def delete(
         self,
-        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         *,
+        addon_subscription_id: "capo_mailmanager.types.addon_subscription_id.AddonSubscriptionId",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_addon_subscription_response.DeleteAddonSubscriptionResponse":
         """<p>Deletes an Add On subscription.</p>

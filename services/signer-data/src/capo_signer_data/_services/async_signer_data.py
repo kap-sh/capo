@@ -159,12 +159,12 @@ class AsyncSignerDataClient:
 
     async def get_revocation_status(
         self,
+        *,
         signature_timestamp: datetime.datetime,
         platform_id: "capo_signer_data.types.platform_id.PlatformId",
         profile_version_arn: "capo_signer_data.types.arn.Arn",
         job_arn: "capo_signer_data.types.arn.Arn",
         certificate_hashes: "capo_signer_data.types.certificate_hashes.CertificateHashes",
-        *,
         config_overrides: Optional[AsyncSignerDataClientConfig] = None,
     ) -> "capo_signer_data.types.get_revocation_status_response.GetRevocationStatusResponse":
         """<p>Retrieves the revocation status for a signed artifact by checking if the signing profile, job, or certificate has been revoked.</p>

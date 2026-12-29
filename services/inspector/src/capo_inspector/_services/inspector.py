@@ -248,9 +248,9 @@ class InspectorClient:
 
     def add_attributes_to_findings(
         self,
+        *,
         finding_arns: "capo_inspector.types.add_remove_attributes_finding_arn_list.AddRemoveAttributesFindingArnList",
         attributes: "capo_inspector.types.user_attribute_list.UserAttributeList",
-        *,
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> "capo_inspector.types.add_attributes_to_findings_response.AddAttributesToFindingsResponse":
         """<p>Assigns attributes (key and value pairs) to the findings that are specified by the ARNs of the findings.</p>
@@ -306,8 +306,8 @@ class InspectorClient:
 
     def create_assessment_target(
         self,
-        assessment_target_name: "capo_inspector.types.assessment_target_name.AssessmentTargetName",
         *,
+        assessment_target_name: "capo_inspector.types.assessment_target_name.AssessmentTargetName",
         config_overrides: Optional[InspectorClientConfig] = None,
         resource_group_arn: Optional["capo_inspector.types.arn.Arn"] = None,
     ) -> "capo_inspector.types.create_assessment_target_response.CreateAssessmentTargetResponse":
@@ -367,11 +367,11 @@ class InspectorClient:
 
     def create_assessment_template(
         self,
+        *,
         assessment_target_arn: "capo_inspector.types.arn.Arn",
         assessment_template_name: "capo_inspector.types.assessment_template_name.AssessmentTemplateName",
         duration_in_seconds: "capo_inspector.types.assessment_run_duration.AssessmentRunDuration",
         rules_package_arns: "capo_inspector.types.assessment_template_rules_package_arn_list.AssessmentTemplateRulesPackageArnList",
-        *,
         config_overrides: Optional[InspectorClientConfig] = None,
         user_attributes_for_findings: Optional[
             "capo_inspector.types.user_attribute_list.UserAttributeList"
@@ -438,8 +438,8 @@ class InspectorClient:
 
     def create_exclusions_preview(
         self,
-        assessment_template_arn: "capo_inspector.types.arn.Arn",
         *,
+        assessment_template_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> "capo_inspector.types.create_exclusions_preview_response.CreateExclusionsPreviewResponse":
         """<p>Starts the generation of an exclusions preview for the specified assessment template. The exclusions preview lists the potential exclusions (ExclusionPreview) that Inspector can detect before it runs the assessment. </p>
@@ -488,8 +488,8 @@ class InspectorClient:
 
     def create_resource_group(
         self,
-        resource_group_tags: "capo_inspector.types.resource_group_tags.ResourceGroupTags",
         *,
+        resource_group_tags: "capo_inspector.types.resource_group_tags.ResourceGroupTags",
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> "capo_inspector.types.create_resource_group_response.CreateResourceGroupResponse":
         """<p>Creates a resource group using the specified set of tags (key and value pairs) that are used to select the EC2 instances to be included in an Amazon Inspector assessment target. The created resource group is then used to create an Amazon Inspector assessment target. For more information, see <a>CreateAssessmentTarget</a>.</p>
@@ -543,8 +543,8 @@ class InspectorClient:
 
     def delete_assessment_run(
         self,
-        assessment_run_arn: "capo_inspector.types.arn.Arn",
         *,
+        assessment_run_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> None:
         """<p>Deletes the assessment run that is specified by the ARN of the assessment run.</p>
@@ -597,8 +597,8 @@ class InspectorClient:
 
     def delete_assessment_target(
         self,
-        assessment_target_arn: "capo_inspector.types.arn.Arn",
         *,
+        assessment_target_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> None:
         """<p>Deletes the assessment target that is specified by the ARN of the assessment target.</p>
@@ -651,8 +651,8 @@ class InspectorClient:
 
     def delete_assessment_template(
         self,
-        assessment_template_arn: "capo_inspector.types.arn.Arn",
         *,
+        assessment_template_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> None:
         """<p>Deletes the assessment template that is specified by the ARN of the assessment template.</p>
@@ -705,8 +705,8 @@ class InspectorClient:
 
     def describe_assessment_runs(
         self,
-        assessment_run_arns: "capo_inspector.types.batch_describe_arn_list.BatchDescribeArnList",
         *,
+        assessment_run_arns: "capo_inspector.types.batch_describe_arn_list.BatchDescribeArnList",
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> "capo_inspector.types.describe_assessment_runs_response.DescribeAssessmentRunsResponse":
         """<p>Describes the assessment runs that are specified by the ARNs of the assessment runs.</p>
@@ -751,8 +751,8 @@ class InspectorClient:
 
     def describe_assessment_targets(
         self,
-        assessment_target_arns: "capo_inspector.types.batch_describe_arn_list.BatchDescribeArnList",
         *,
+        assessment_target_arns: "capo_inspector.types.batch_describe_arn_list.BatchDescribeArnList",
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> "capo_inspector.types.describe_assessment_targets_response.DescribeAssessmentTargetsResponse":
         """<p>Describes the assessment targets that are specified by the ARNs of the assessment targets.</p>
@@ -797,8 +797,8 @@ class InspectorClient:
 
     def describe_assessment_templates(
         self,
-        assessment_template_arns: "capo_inspector.types.batch_describe_arn_list.BatchDescribeArnList",
         *,
+        assessment_template_arns: "capo_inspector.types.batch_describe_arn_list.BatchDescribeArnList",
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> "capo_inspector.types.describe_assessment_templates_response.DescribeAssessmentTemplatesResponse":
         """<p>Describes the assessment templates that are specified by the ARNs of the assessment templates.</p>
@@ -876,8 +876,8 @@ class InspectorClient:
 
     def describe_exclusions(
         self,
-        exclusion_arns: "capo_inspector.types.batch_describe_exclusions_arn_list.BatchDescribeExclusionsArnList",
         *,
+        exclusion_arns: "capo_inspector.types.batch_describe_exclusions_arn_list.BatchDescribeExclusionsArnList",
         config_overrides: Optional[InspectorClientConfig] = None,
         locale: Optional["capo_inspector.types.locale.Locale"] = None,
     ) -> "capo_inspector.types.describe_exclusions_response.DescribeExclusionsResponse":
@@ -926,8 +926,8 @@ class InspectorClient:
 
     def describe_findings(
         self,
-        finding_arns: "capo_inspector.types.batch_describe_arn_list.BatchDescribeArnList",
         *,
+        finding_arns: "capo_inspector.types.batch_describe_arn_list.BatchDescribeArnList",
         config_overrides: Optional[InspectorClientConfig] = None,
         locale: Optional["capo_inspector.types.locale.Locale"] = None,
     ) -> "capo_inspector.types.describe_findings_response.DescribeFindingsResponse":
@@ -976,8 +976,8 @@ class InspectorClient:
 
     def describe_resource_groups(
         self,
-        resource_group_arns: "capo_inspector.types.batch_describe_arn_list.BatchDescribeArnList",
         *,
+        resource_group_arns: "capo_inspector.types.batch_describe_arn_list.BatchDescribeArnList",
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> "capo_inspector.types.describe_resource_groups_response.DescribeResourceGroupsResponse":
         """<p>Describes the resource groups that are specified by the ARNs of the resource groups.</p>
@@ -1022,8 +1022,8 @@ class InspectorClient:
 
     def describe_rules_packages(
         self,
-        rules_package_arns: "capo_inspector.types.batch_describe_arn_list.BatchDescribeArnList",
         *,
+        rules_package_arns: "capo_inspector.types.batch_describe_arn_list.BatchDescribeArnList",
         config_overrides: Optional[InspectorClientConfig] = None,
         locale: Optional["capo_inspector.types.locale.Locale"] = None,
     ) -> "capo_inspector.types.describe_rules_packages_response.DescribeRulesPackagesResponse":
@@ -1078,10 +1078,10 @@ class InspectorClient:
 
     def get_assessment_report(
         self,
+        *,
         assessment_run_arn: "capo_inspector.types.arn.Arn",
         report_file_format: "capo_inspector.types.report_file_format.ReportFileFormat",
         report_type: "capo_inspector.types.report_type.ReportType",
-        *,
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> "capo_inspector.types.get_assessment_report_response.GetAssessmentReportResponse":
         """<p>Produces an assessment report that includes detailed and comprehensive results of a specified assessment run. </p>
@@ -1135,9 +1135,9 @@ class InspectorClient:
 
     def get_exclusions_preview(
         self,
+        *,
         assessment_template_arn: "capo_inspector.types.arn.Arn",
         preview_token: "capo_inspector.types.uuid.UUID",
-        *,
         config_overrides: Optional[InspectorClientConfig] = None,
         next_token: Optional[
             "capo_inspector.types.pagination_token.PaginationToken"
@@ -1202,9 +1202,9 @@ class InspectorClient:
 
     def iter_get_exclusions_preview(
         self,
+        *,
         assessment_template_arn: "capo_inspector.types.arn.Arn",
         preview_token: "capo_inspector.types.uuid.UUID",
-        *,
         config_overrides: Optional[InspectorClientConfig] = None,
         next_token: Optional[
             "capo_inspector.types.pagination_token.PaginationToken"
@@ -1217,9 +1217,9 @@ class InspectorClient:
         _token = next_token
         while True:
             _response = self.get_exclusions_preview(
+                config_overrides=config_overrides,
                 assessment_template_arn=assessment_template_arn,
                 preview_token=preview_token,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 locale=locale,
@@ -1232,8 +1232,8 @@ class InspectorClient:
 
     def get_telemetry_metadata(
         self,
-        assessment_run_arn: "capo_inspector.types.arn.Arn",
         *,
+        assessment_run_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> "capo_inspector.types.get_telemetry_metadata_response.GetTelemetryMetadataResponse":
         """<p>Information about the data that is collected for the specified assessment run.</p>
@@ -1286,8 +1286,8 @@ class InspectorClient:
 
     def list_assessment_run_agents(
         self,
-        assessment_run_arn: "capo_inspector.types.arn.Arn",
         *,
+        assessment_run_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
         filter: Optional["capo_inspector.types.agent_filter.AgentFilter"] = None,
         next_token: Optional[
@@ -1356,8 +1356,8 @@ class InspectorClient:
 
     def iter_list_assessment_run_agents(
         self,
-        assessment_run_arn: "capo_inspector.types.arn.Arn",
         *,
+        assessment_run_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
         filter: Optional["capo_inspector.types.agent_filter.AgentFilter"] = None,
         next_token: Optional[
@@ -1370,8 +1370,8 @@ class InspectorClient:
         _token = next_token
         while True:
             _response = self.list_assessment_run_agents(
-                assessment_run_arn=assessment_run_arn,
                 config_overrides=config_overrides,
+                assessment_run_arn=assessment_run_arn,
                 filter=filter,
                 next_token=_token,
                 max_results=max_results,
@@ -1779,8 +1779,8 @@ class InspectorClient:
 
     def list_exclusions(
         self,
-        assessment_run_arn: "capo_inspector.types.arn.Arn",
         *,
+        assessment_run_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
         next_token: Optional[
             "capo_inspector.types.pagination_token.PaginationToken"
@@ -1839,8 +1839,8 @@ class InspectorClient:
 
     def iter_list_exclusions(
         self,
-        assessment_run_arn: "capo_inspector.types.arn.Arn",
         *,
+        assessment_run_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
         next_token: Optional[
             "capo_inspector.types.pagination_token.PaginationToken"
@@ -1854,8 +1854,8 @@ class InspectorClient:
         _token = next_token
         while True:
             _response = self.list_exclusions(
-                assessment_run_arn=assessment_run_arn,
                 config_overrides=config_overrides,
+                assessment_run_arn=assessment_run_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2054,8 +2054,8 @@ class InspectorClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_inspector.types.arn.Arn",
         *,
+        resource_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> "capo_inspector.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all tags associated with an assessment template.</p>
@@ -2108,8 +2108,8 @@ class InspectorClient:
 
     def preview_agents(
         self,
-        preview_agents_arn: "capo_inspector.types.arn.Arn",
         *,
+        preview_agents_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
         next_token: Optional[
             "capo_inspector.types.pagination_token.PaginationToken"
@@ -2175,8 +2175,8 @@ class InspectorClient:
 
     def iter_preview_agents(
         self,
-        preview_agents_arn: "capo_inspector.types.arn.Arn",
         *,
+        preview_agents_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
         next_token: Optional[
             "capo_inspector.types.pagination_token.PaginationToken"
@@ -2188,8 +2188,8 @@ class InspectorClient:
         _token = next_token
         while True:
             _response = self.preview_agents(
-                preview_agents_arn=preview_agents_arn,
                 config_overrides=config_overrides,
+                preview_agents_arn=preview_agents_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2201,8 +2201,8 @@ class InspectorClient:
 
     def register_cross_account_access_role(
         self,
-        role_arn: "capo_inspector.types.arn.Arn",
         *,
+        role_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> None:
         """<p>Registers the IAM role that grants Amazon Inspector access to AWS Services needed to perform security assessments.</p>
@@ -2254,9 +2254,9 @@ class InspectorClient:
 
     def remove_attributes_from_findings(
         self,
+        *,
         finding_arns: "capo_inspector.types.add_remove_attributes_finding_arn_list.AddRemoveAttributesFindingArnList",
         attribute_keys: "capo_inspector.types.user_attribute_key_list.UserAttributeKeyList",
-        *,
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> "capo_inspector.types.remove_attributes_from_findings_response.RemoveAttributesFromFindingsResponse":
         """<p>Removes entire attributes (key and value pairs) from the findings that are specified by the ARNs of the findings where an attribute with the specified key exists.</p>
@@ -2312,8 +2312,8 @@ class InspectorClient:
 
     def set_tags_for_resource(
         self,
-        resource_arn: "capo_inspector.types.arn.Arn",
         *,
+        resource_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
         tags: Optional["capo_inspector.types.tag_list.TagList"] = None,
     ) -> None:
@@ -2369,8 +2369,8 @@ class InspectorClient:
 
     def start_assessment_run(
         self,
-        assessment_template_arn: "capo_inspector.types.arn.Arn",
         *,
+        assessment_template_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
         assessment_run_name: Optional[
             "capo_inspector.types.assessment_run_name.AssessmentRunName"
@@ -2435,8 +2435,8 @@ class InspectorClient:
 
     def stop_assessment_run(
         self,
-        assessment_run_arn: "capo_inspector.types.arn.Arn",
         *,
+        assessment_run_arn: "capo_inspector.types.arn.Arn",
         config_overrides: Optional[InspectorClientConfig] = None,
         stop_action: Optional["capo_inspector.types.stop_action.StopAction"] = None,
     ) -> None:
@@ -2492,10 +2492,10 @@ class InspectorClient:
 
     def subscribe_to_event(
         self,
+        *,
         resource_arn: "capo_inspector.types.arn.Arn",
         event: "capo_inspector.types.inspector_event.InspectorEvent",
         topic_arn: "capo_inspector.types.arn.Arn",
-        *,
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> None:
         """<p>Enables the process of sending Amazon Simple Notification Service (SNS) notifications about a specified event to a specified SNS topic.</p>
@@ -2552,10 +2552,10 @@ class InspectorClient:
 
     def unsubscribe_from_event(
         self,
+        *,
         resource_arn: "capo_inspector.types.arn.Arn",
         event: "capo_inspector.types.inspector_event.InspectorEvent",
         topic_arn: "capo_inspector.types.arn.Arn",
-        *,
         config_overrides: Optional[InspectorClientConfig] = None,
     ) -> None:
         """<p>Disables the process of sending Amazon Simple Notification Service (SNS) notifications about a specified event to a specified SNS topic.</p>
@@ -2611,9 +2611,9 @@ class InspectorClient:
 
     def update_assessment_target(
         self,
+        *,
         assessment_target_arn: "capo_inspector.types.arn.Arn",
         assessment_target_name: "capo_inspector.types.assessment_target_name.AssessmentTargetName",
-        *,
         config_overrides: Optional[InspectorClientConfig] = None,
         resource_group_arn: Optional["capo_inspector.types.arn.Arn"] = None,
     ) -> None:

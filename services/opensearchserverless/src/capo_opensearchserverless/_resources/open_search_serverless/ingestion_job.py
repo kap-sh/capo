@@ -46,11 +46,11 @@ class IngestionJob:
 
     def create(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_job_name: "capo_opensearchserverless.types.ingestion_job_name.IngestionJobName",
         index_name: "capo_opensearchserverless.types.ingestion_index_name.IngestionIndexName",
         source: "capo_opensearchserverless.types.ingestion_job_source.IngestionJobSource",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         failure_index_name: Optional[
             "capo_opensearchserverless.types.ingestion_index_name.IngestionIndexName"
@@ -121,9 +121,9 @@ class IngestionJob:
 
     def read(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_job_id: "capo_opensearchserverless.types.ingestion_job_id.IngestionJobId",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_ingestion_job_response.GetIngestionJobResponse":
         """<p>Returns information about an ingestion job, including its configuration, status, and processing state.</p>
@@ -171,8 +171,8 @@ class IngestionJob:
 
     def list(
         self,
-        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -226,9 +226,9 @@ class IngestionJob:
 
     def cancel_ingestion_job(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_job_id: "capo_opensearchserverless.types.ingestion_job_id.IngestionJobId",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -289,11 +289,11 @@ class AsyncIngestionJob:
 
     async def create(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_job_name: "capo_opensearchserverless.types.ingestion_job_name.IngestionJobName",
         index_name: "capo_opensearchserverless.types.ingestion_index_name.IngestionIndexName",
         source: "capo_opensearchserverless.types.ingestion_job_source.IngestionJobSource",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         failure_index_name: Optional[
             "capo_opensearchserverless.types.ingestion_index_name.IngestionIndexName"
@@ -365,9 +365,9 @@ class AsyncIngestionJob:
 
     async def read(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_job_id: "capo_opensearchserverless.types.ingestion_job_id.IngestionJobId",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_ingestion_job_response.GetIngestionJobResponse":
         """<p>Returns information about an ingestion job, including its configuration, status, and processing state.</p>
@@ -416,8 +416,8 @@ class AsyncIngestionJob:
 
     async def list(
         self,
-        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -472,9 +472,9 @@ class AsyncIngestionJob:
 
     async def cancel_ingestion_job(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_job_id: "capo_opensearchserverless.types.ingestion_job_id.IngestionJobId",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"

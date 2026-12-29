@@ -779,10 +779,10 @@ class AsyncSSMClient:
 
     async def add_tags_to_resource(
         self,
+        *,
         resource_type: "capo_ssm.types.resource_type_for_tagging.ResourceTypeForTagging",
         resource_id: "capo_ssm.types.resource_id.ResourceId",
         tags: "capo_ssm.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.add_tags_to_resource_result.AddTagsToResourceResult":
         """<p>Adds or overwrites one or more tags for the specified resource. <i>Tags</i> are metadata that you can assign to your automations, documents, managed nodes, maintenance windows, Parameter Store parameters, and patch baselines. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment. Each tag consists of a key and an optional value, both of which you define. For example, you could define a set of tags for your account's managed nodes that helps you track each node's owner and stack level. For example:</p> <ul> <li> <p> <code>Key=Owner,Value=DbAdmin</code> </p> </li> <li> <p> <code>Key=Owner,Value=SysAdmin</code> </p> </li> <li> <p> <code>Key=Owner,Value=Dev</code> </p> </li> <li> <p> <code>Key=Stack,Value=Production</code> </p> </li> <li> <p> <code>Key=Stack,Value=Pre-Production</code> </p> </li> <li> <p> <code>Key=Stack,Value=Test</code> </p> </li> </ul> <p>Most resources can have a maximum of 50 tags. Automations can have a maximum of 5 tags.</p> <p>We recommend that you devise a set of tag keys that meets your needs for each resource type. Using a consistent set of tag keys makes it easier for you to manage your resources. You can search and filter the resources based on the tags you add. Tags don't have any semantic meaning to and are interpreted strictly as a string of characters.</p> <p>For more information about using tags with Amazon Elastic Compute Cloud (Amazon EC2) instances, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html">Tag your Amazon EC2 resources</a> in the <i>Amazon EC2 User Guide</i>.</p>
@@ -835,11 +835,11 @@ class AsyncSSMClient:
 
     async def associate_ops_item_related_item(
         self,
+        *,
         ops_item_id: "capo_ssm.types.ops_item_id.OpsItemId",
         association_type: "capo_ssm.types.ops_item_related_item_association_type.OpsItemRelatedItemAssociationType",
         resource_type: "capo_ssm.types.ops_item_related_item_association_resource_type.OpsItemRelatedItemAssociationResourceType",
         resource_uri: "capo_ssm.types.ops_item_related_item_association_resource_uri.OpsItemRelatedItemAssociationResourceUri",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.associate_ops_item_related_item_response.AssociateOpsItemRelatedItemResponse":
         """<p>Associates a related item to a Systems Manager OpsCenter OpsItem. For example, you can associate an Incident Manager incident or analysis with an OpsItem. Incident Manager and OpsCenter are tools in Amazon Web Services Systems Manager.</p>
@@ -895,8 +895,8 @@ class AsyncSSMClient:
 
     async def cancel_command(
         self,
-        command_id: "capo_ssm.types.command_id.CommandId",
         *,
+        command_id: "capo_ssm.types.command_id.CommandId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         instance_ids: Optional["capo_ssm.types.instance_id_list.InstanceIdList"] = None,
     ) -> "capo_ssm.types.cancel_command_result.CancelCommandResult":
@@ -948,8 +948,8 @@ class AsyncSSMClient:
 
     async def cancel_maintenance_window_execution(
         self,
-        window_execution_id: "capo_ssm.types.maintenance_window_execution_id.MaintenanceWindowExecutionId",
         *,
+        window_execution_id: "capo_ssm.types.maintenance_window_execution_id.MaintenanceWindowExecutionId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.cancel_maintenance_window_execution_result.CancelMaintenanceWindowExecutionResult":
         """<p>Stops a maintenance window execution that is already in progress and cancels any tasks in the window that haven't already starting running. Tasks already in progress will continue to completion.</p>
@@ -995,8 +995,8 @@ class AsyncSSMClient:
 
     async def create_activation(
         self,
-        iam_role: "capo_ssm.types.iam_role.IamRole",
         *,
+        iam_role: "capo_ssm.types.iam_role.IamRole",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         description: Optional[
             "capo_ssm.types.activation_description.ActivationDescription"
@@ -1076,8 +1076,8 @@ class AsyncSSMClient:
 
     async def create_association(
         self,
-        name: "capo_ssm.types.document_arn.DocumentARN",
         *,
+        name: "capo_ssm.types.document_arn.DocumentARN",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         document_version: Optional[
             "capo_ssm.types.document_version.DocumentVersion"
@@ -1268,8 +1268,8 @@ class AsyncSSMClient:
 
     async def create_association_batch(
         self,
-        entries: "capo_ssm.types.create_association_batch_request_entries.CreateAssociationBatchRequestEntries",
         *,
+        entries: "capo_ssm.types.create_association_batch_request_entries.CreateAssociationBatchRequestEntries",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         association_dispatch_assume_role: Optional[
             "capo_ssm.types.association_dispatch_assume_role_arn.AssociationDispatchAssumeRoleArn"
@@ -1356,10 +1356,10 @@ class AsyncSSMClient:
 
     async def create_cloud_connector(
         self,
+        *,
         display_name: "capo_ssm.types.display_name.DisplayName",
         role_arn: "capo_ssm.types.cloud_connector_iam_role_arn.CloudConnectorIamRoleArn",
         configuration: "capo_ssm.types.cloud_connector_configuration.CloudConnectorConfiguration",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         description: Optional[
             "capo_ssm.types.cloud_connector_description.CloudConnectorDescription"
@@ -1426,9 +1426,9 @@ class AsyncSSMClient:
 
     async def create_document(
         self,
+        *,
         content: "capo_ssm.types.document_content.DocumentContent",
         name: "capo_ssm.types.document_name.DocumentName",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         requires: Optional[
             "capo_ssm.types.document_requires_list.DocumentRequiresList"
@@ -1530,12 +1530,12 @@ class AsyncSSMClient:
 
     async def create_maintenance_window(
         self,
+        *,
         name: "capo_ssm.types.maintenance_window_name.MaintenanceWindowName",
         schedule: "capo_ssm.types.maintenance_window_schedule.MaintenanceWindowSchedule",
         duration: "capo_ssm.types.maintenance_window_duration_hours.MaintenanceWindowDurationHours",
         cutoff: "capo_ssm.types.maintenance_window_cutoff.MaintenanceWindowCutoff",
         allow_unassociated_targets: "capo_ssm.types.maintenance_window_allow_unassociated_targets.MaintenanceWindowAllowUnassociatedTargets",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         description: Optional[
             "capo_ssm.types.maintenance_window_description.MaintenanceWindowDescription"
@@ -1641,10 +1641,10 @@ class AsyncSSMClient:
 
     async def create_ops_item(
         self,
+        *,
         description: "capo_ssm.types.ops_item_description.OpsItemDescription",
         source: "capo_ssm.types.ops_item_source.OpsItemSource",
         title: "capo_ssm.types.ops_item_title.OpsItemTitle",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         ops_item_type: Optional["capo_ssm.types.ops_item_type.OpsItemType"] = None,
         operational_data: Optional[
@@ -1757,8 +1757,8 @@ class AsyncSSMClient:
 
     async def create_ops_metadata(
         self,
-        resource_id: "capo_ssm.types.ops_metadata_resource_id.OpsMetadataResourceId",
         *,
+        resource_id: "capo_ssm.types.ops_metadata_resource_id.OpsMetadataResourceId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         metadata: Optional["capo_ssm.types.metadata_map.MetadataMap"] = None,
         tags: Optional["capo_ssm.types.tag_list.TagList"] = None,
@@ -1815,8 +1815,8 @@ class AsyncSSMClient:
 
     async def create_patch_baseline(
         self,
-        name: "capo_ssm.types.baseline_name.BaselineName",
         *,
+        name: "capo_ssm.types.baseline_name.BaselineName",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         operating_system: Optional[
             "capo_ssm.types.operating_system.OperatingSystem"
@@ -1946,8 +1946,8 @@ class AsyncSSMClient:
 
     async def create_resource_data_sync(
         self,
-        sync_name: "capo_ssm.types.resource_data_sync_name.ResourceDataSyncName",
         *,
+        sync_name: "capo_ssm.types.resource_data_sync_name.ResourceDataSyncName",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         s3_destination: Optional[
             "capo_ssm.types.resource_data_sync_s3_destination.ResourceDataSyncS3Destination"
@@ -2013,8 +2013,8 @@ class AsyncSSMClient:
 
     async def delete_activation(
         self,
-        activation_id: "capo_ssm.types.activation_id.ActivationId",
         *,
+        activation_id: "capo_ssm.types.activation_id.ActivationId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.delete_activation_result.DeleteActivationResult":
         """<p>Deletes an activation. You aren't required to delete an activation. If you delete an activation, you can no longer use it to register additional managed nodes. Deleting an activation doesn't de-register managed nodes. You must manually de-register managed nodes.</p>
@@ -2120,8 +2120,8 @@ class AsyncSSMClient:
 
     async def delete_cloud_connector(
         self,
-        cloud_connector_id: "capo_ssm.types.cloud_connector_id.CloudConnectorId",
         *,
+        cloud_connector_id: "capo_ssm.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.delete_cloud_connector_result.DeleteCloudConnectorResult":
         """<p>Deletes a cloud connector.</p>
@@ -2168,8 +2168,8 @@ class AsyncSSMClient:
 
     async def delete_document(
         self,
-        name: "capo_ssm.types.document_name.DocumentName",
         *,
+        name: "capo_ssm.types.document_name.DocumentName",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         document_version: Optional[
             "capo_ssm.types.document_version.DocumentVersion"
@@ -2234,8 +2234,8 @@ class AsyncSSMClient:
 
     async def delete_inventory(
         self,
-        type_name: "capo_ssm.types.inventory_item_type_name.InventoryItemTypeName",
         *,
+        type_name: "capo_ssm.types.inventory_item_type_name.InventoryItemTypeName",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         schema_delete_option: Optional[
             "capo_ssm.types.inventory_schema_delete_option.InventorySchemaDeleteOption"
@@ -2299,8 +2299,8 @@ class AsyncSSMClient:
 
     async def delete_maintenance_window(
         self,
-        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         *,
+        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> (
         "capo_ssm.types.delete_maintenance_window_result.DeleteMaintenanceWindowResult"
@@ -2347,8 +2347,8 @@ class AsyncSSMClient:
 
     async def delete_ops_item(
         self,
-        ops_item_id: "capo_ssm.types.ops_item_id.OpsItemId",
         *,
+        ops_item_id: "capo_ssm.types.ops_item_id.OpsItemId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.delete_ops_item_response.DeleteOpsItemResponse":
         """<p>Delete an OpsItem. You must have permission in Identity and Access Management (IAM) to delete an OpsItem. </p> <important> <p>Note the following important information about this operation.</p> <ul> <li> <p>Deleting an OpsItem is irreversible. You can't restore a deleted OpsItem.</p> </li> <li> <p>This operation uses an <i>eventual consistency model</i>, which means the system can take a few minutes to complete this operation. If you delete an OpsItem and immediately call, for example, <a>GetOpsItem</a>, the deleted OpsItem might still appear in the response. </p> </li> <li> <p>This operation is idempotent. The system doesn't throw an exception if you repeatedly call this operation for the same OpsItem. If the first call is successful, all additional calls return the same successful response as the first call.</p> </li> <li> <p>This operation doesn't support cross-account calls. A delegated administrator or management account can't delete OpsItems in other accounts, even if OpsCenter has been set up for cross-account administration. For more information about cross-account administration, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/OpsCenter-setting-up-cross-account.html">Setting up OpsCenter to centrally manage OpsItems across accounts</a> in the <i>Systems Manager User Guide</i>.</p> </li> </ul> </important>
@@ -2394,8 +2394,8 @@ class AsyncSSMClient:
 
     async def delete_ops_metadata(
         self,
-        ops_metadata_arn: "capo_ssm.types.ops_metadata_arn.OpsMetadataArn",
         *,
+        ops_metadata_arn: "capo_ssm.types.ops_metadata_arn.OpsMetadataArn",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.delete_ops_metadata_result.DeleteOpsMetadataResult":
         """<p>Delete OpsMetadata related to an application.</p>
@@ -2442,8 +2442,8 @@ class AsyncSSMClient:
 
     async def delete_parameter(
         self,
-        name: "capo_ssm.types.ps_parameter_name.PSParameterName",
         *,
+        name: "capo_ssm.types.ps_parameter_name.PSParameterName",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.delete_parameter_result.DeleteParameterResult":
         """<p>Delete a parameter from the system. After deleting a parameter, wait for at least 30 seconds to create a parameter with the same name.</p> <note> <p>This operation is authorized against the <code>ssm:DeleteParameter</code> action. Denying that action alone doesn't restrict <a>DeleteParameters</a>, which is authorized against its own action. For more information, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.html">Restricting access to specific parameters and paths</a> in the <i>Amazon Web Services Systems Manager User Guide</i>.</p> </note>
@@ -2489,8 +2489,8 @@ class AsyncSSMClient:
 
     async def delete_parameters(
         self,
-        names: "capo_ssm.types.parameter_name_list.ParameterNameList",
         *,
+        names: "capo_ssm.types.parameter_name_list.ParameterNameList",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.delete_parameters_result.DeleteParametersResult":
         """<p>Delete a list of parameters. After deleting a parameter, wait for at least 30 seconds to create a parameter with the same name.</p> <important> <p>This operation is authorized against the <code>ssm:DeleteParameters</code> action, not against <code>ssm:DeleteParameter</code>. Denying <code>ssm:DeleteParameter</code> for a parameter doesn't prevent a principal from deleting that parameter with this operation. For more information, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.html">Restricting access to specific parameters and paths</a> in the <i>Amazon Web Services Systems Manager User Guide</i>.</p> </important>
@@ -2535,8 +2535,8 @@ class AsyncSSMClient:
 
     async def delete_patch_baseline(
         self,
-        baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         *,
+        baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.delete_patch_baseline_result.DeletePatchBaselineResult":
         """<p>Deletes a patch baseline.</p>
@@ -2582,8 +2582,8 @@ class AsyncSSMClient:
 
     async def delete_resource_data_sync(
         self,
-        sync_name: "capo_ssm.types.resource_data_sync_name.ResourceDataSyncName",
         *,
+        sync_name: "capo_ssm.types.resource_data_sync_name.ResourceDataSyncName",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         sync_type: Optional[
             "capo_ssm.types.resource_data_sync_type.ResourceDataSyncType"
@@ -2636,10 +2636,10 @@ class AsyncSSMClient:
 
     async def delete_resource_policy(
         self,
+        *,
         resource_arn: "capo_ssm.types.resource_arn_string.ResourceArnString",
         policy_id: "capo_ssm.types.policy_id.PolicyId",
         policy_hash: "capo_ssm.types.policy_hash.PolicyHash",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         deletion_mode: Optional["capo_ssm.types.deletion_mode.DeletionMode"] = None,
     ) -> "capo_ssm.types.delete_resource_policy_response.DeleteResourcePolicyResponse":
@@ -2736,8 +2736,8 @@ class AsyncSSMClient:
 
     async def deregister_managed_instance(
         self,
-        instance_id: "capo_ssm.types.managed_instance_id.ManagedInstanceId",
         *,
+        instance_id: "capo_ssm.types.managed_instance_id.ManagedInstanceId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.deregister_managed_instance_result.DeregisterManagedInstanceResult":
         """<p>Removes the server or virtual machine from the list of registered servers.</p> <p>If you want to reregister an on-premises server, edge device, or VM, you must use a different Activation Code and Activation ID than used to register the machine previously. The Activation Code and Activation ID must not have already been used on the maximum number of activations specified when they were created. For more information, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-manager-deregister-hybrid-nodes.html">Deregistering managed nodes in a hybrid and multicloud environment</a> in the <i>Amazon Web Services Systems Manager User Guide</i>.</p>
@@ -2783,9 +2783,9 @@ class AsyncSSMClient:
 
     async def deregister_patch_baseline_for_patch_group(
         self,
+        *,
         baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         patch_group: "capo_ssm.types.patch_group.PatchGroup",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.deregister_patch_baseline_for_patch_group_result.DeregisterPatchBaselineForPatchGroupResult":
         """<p>Removes a patch group from a patch baseline.</p>
@@ -2833,9 +2833,9 @@ class AsyncSSMClient:
 
     async def deregister_target_from_maintenance_window(
         self,
+        *,
         window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         window_target_id: "capo_ssm.types.maintenance_window_target_id.MaintenanceWindowTargetId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         safe: Optional["capo_ssm.types.boolean.Boolean"] = None,
     ) -> "capo_ssm.types.deregister_target_from_maintenance_window_result.DeregisterTargetFromMaintenanceWindowResult":
@@ -2888,9 +2888,9 @@ class AsyncSSMClient:
 
     async def deregister_task_from_maintenance_window(
         self,
+        *,
         window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         window_task_id: "capo_ssm.types.maintenance_window_task_id.MaintenanceWindowTaskId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.deregister_task_from_maintenance_window_result.DeregisterTaskFromMaintenanceWindowResult":
         """<p>Removes a task from a maintenance window.</p>
@@ -3094,8 +3094,8 @@ class AsyncSSMClient:
 
     async def describe_association_executions(
         self,
-        association_id: "capo_ssm.types.association_id.AssociationId",
         *,
+        association_id: "capo_ssm.types.association_id.AssociationId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.association_execution_filter_list.AssociationExecutionFilterList"
@@ -3156,8 +3156,8 @@ class AsyncSSMClient:
 
     async def iter_describe_association_executions(
         self,
-        association_id: "capo_ssm.types.association_id.AssociationId",
         *,
+        association_id: "capo_ssm.types.association_id.AssociationId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.association_execution_filter_list.AssociationExecutionFilterList"
@@ -3168,8 +3168,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_association_executions(
-                association_id=association_id,
                 config_overrides=config_overrides,
+                association_id=association_id,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -3184,9 +3184,9 @@ class AsyncSSMClient:
 
     async def describe_association_execution_targets(
         self,
+        *,
         association_id: "capo_ssm.types.association_id.AssociationId",
         execution_id: "capo_ssm.types.association_execution_id.AssociationExecutionId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.association_execution_targets_filter_list.AssociationExecutionTargetsFilterList"
@@ -3250,9 +3250,9 @@ class AsyncSSMClient:
 
     async def iter_describe_association_execution_targets(
         self,
+        *,
         association_id: "capo_ssm.types.association_id.AssociationId",
         execution_id: "capo_ssm.types.association_execution_id.AssociationExecutionId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.association_execution_targets_filter_list.AssociationExecutionTargetsFilterList"
@@ -3263,9 +3263,9 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_association_execution_targets(
+                config_overrides=config_overrides,
                 association_id=association_id,
                 execution_id=execution_id,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -3365,8 +3365,8 @@ class AsyncSSMClient:
 
     async def describe_automation_step_executions(
         self,
-        automation_execution_id: "capo_ssm.types.automation_execution_id.AutomationExecutionId",
         *,
+        automation_execution_id: "capo_ssm.types.automation_execution_id.AutomationExecutionId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.step_execution_filter_list.StepExecutionFilterList"
@@ -3433,8 +3433,8 @@ class AsyncSSMClient:
 
     async def iter_describe_automation_step_executions(
         self,
-        automation_execution_id: "capo_ssm.types.automation_execution_id.AutomationExecutionId",
         *,
+        automation_execution_id: "capo_ssm.types.automation_execution_id.AutomationExecutionId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.step_execution_filter_list.StepExecutionFilterList"
@@ -3446,8 +3446,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_automation_step_executions(
-                automation_execution_id=automation_execution_id,
                 config_overrides=config_overrides,
+                automation_execution_id=automation_execution_id,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -3549,8 +3549,8 @@ class AsyncSSMClient:
 
     async def describe_document(
         self,
-        name: "capo_ssm.types.document_arn.DocumentARN",
         *,
+        name: "capo_ssm.types.document_arn.DocumentARN",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         document_version: Optional[
             "capo_ssm.types.document_version.DocumentVersion"
@@ -3609,9 +3609,9 @@ class AsyncSSMClient:
 
     async def describe_document_permission(
         self,
+        *,
         name: "capo_ssm.types.document_name.DocumentName",
         permission_type: "capo_ssm.types.document_permission_type.DocumentPermissionType",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional[
             "capo_ssm.types.document_permission_max_results.DocumentPermissionMaxResults"
@@ -3672,8 +3672,8 @@ class AsyncSSMClient:
 
     async def describe_effective_instance_associations(
         self,
-        instance_id: "capo_ssm.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_ssm.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional[
             "capo_ssm.types.effective_instance_association_max_results.EffectiveInstanceAssociationMaxResults"
@@ -3730,8 +3730,8 @@ class AsyncSSMClient:
 
     async def iter_describe_effective_instance_associations(
         self,
-        instance_id: "capo_ssm.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_ssm.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional[
             "capo_ssm.types.effective_instance_association_max_results.EffectiveInstanceAssociationMaxResults"
@@ -3741,8 +3741,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_effective_instance_associations(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3756,8 +3756,8 @@ class AsyncSSMClient:
 
     async def describe_effective_patches_for_patch_baseline(
         self,
-        baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         *,
+        baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional[
             "capo_ssm.types.patch_baseline_max_results.PatchBaselineMaxResults"
@@ -3816,8 +3816,8 @@ class AsyncSSMClient:
 
     async def iter_describe_effective_patches_for_patch_baseline(
         self,
-        baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         *,
+        baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional[
             "capo_ssm.types.patch_baseline_max_results.PatchBaselineMaxResults"
@@ -3827,8 +3827,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_effective_patches_for_patch_baseline(
-                baseline_id=baseline_id,
                 config_overrides=config_overrides,
+                baseline_id=baseline_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3842,8 +3842,8 @@ class AsyncSSMClient:
 
     async def describe_instance_associations_status(
         self,
-        instance_id: "capo_ssm.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_ssm.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional["capo_ssm.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm.types.next_token.NextToken"] = None,
@@ -3898,8 +3898,8 @@ class AsyncSSMClient:
 
     async def iter_describe_instance_associations_status(
         self,
-        instance_id: "capo_ssm.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_ssm.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional["capo_ssm.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm.types.next_token.NextToken"] = None,
@@ -3907,8 +3907,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_instance_associations_status(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4036,8 +4036,8 @@ class AsyncSSMClient:
 
     async def describe_instance_patches(
         self,
-        instance_id: "capo_ssm.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_ssm.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.patch_orchestrator_filter_list.PatchOrchestratorFilterList"
@@ -4103,8 +4103,8 @@ class AsyncSSMClient:
 
     async def iter_describe_instance_patches(
         self,
-        instance_id: "capo_ssm.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_ssm.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.patch_orchestrator_filter_list.PatchOrchestratorFilterList"
@@ -4117,8 +4117,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_instance_patches(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -4133,8 +4133,8 @@ class AsyncSSMClient:
 
     async def describe_instance_patch_states(
         self,
-        instance_ids: "capo_ssm.types.instance_id_list.InstanceIdList",
         *,
+        instance_ids: "capo_ssm.types.instance_id_list.InstanceIdList",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         next_token: Optional["capo_ssm.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4204,8 +4204,8 @@ class AsyncSSMClient:
 
     async def iter_describe_instance_patch_states(
         self,
-        instance_ids: "capo_ssm.types.instance_id_list.InstanceIdList",
         *,
+        instance_ids: "capo_ssm.types.instance_id_list.InstanceIdList",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         next_token: Optional["capo_ssm.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4215,8 +4215,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_instance_patch_states(
-                instance_ids=instance_ids,
                 config_overrides=config_overrides,
+                instance_ids=instance_ids,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4230,8 +4230,8 @@ class AsyncSSMClient:
 
     async def describe_instance_patch_states_for_patch_group(
         self,
-        patch_group: "capo_ssm.types.patch_group.PatchGroup",
         *,
+        patch_group: "capo_ssm.types.patch_group.PatchGroup",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.instance_patch_state_filter_list.InstancePatchStateFilterList"
@@ -4306,8 +4306,8 @@ class AsyncSSMClient:
 
     async def iter_describe_instance_patch_states_for_patch_group(
         self,
-        patch_group: "capo_ssm.types.patch_group.PatchGroup",
         *,
+        patch_group: "capo_ssm.types.patch_group.PatchGroup",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.instance_patch_state_filter_list.InstancePatchStateFilterList"
@@ -4320,8 +4320,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_instance_patch_states_for_patch_group(
-                patch_group=patch_group,
                 config_overrides=config_overrides,
+                patch_group=patch_group,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -4530,8 +4530,8 @@ class AsyncSSMClient:
 
     async def describe_maintenance_window_executions(
         self,
-        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         *,
+        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.maintenance_window_filter_list.MaintenanceWindowFilterList"
@@ -4592,8 +4592,8 @@ class AsyncSSMClient:
 
     async def iter_describe_maintenance_window_executions(
         self,
-        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         *,
+        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.maintenance_window_filter_list.MaintenanceWindowFilterList"
@@ -4606,8 +4606,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_maintenance_window_executions(
-                window_id=window_id,
                 config_overrides=config_overrides,
+                window_id=window_id,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -4622,9 +4622,9 @@ class AsyncSSMClient:
 
     async def describe_maintenance_window_execution_task_invocations(
         self,
+        *,
         window_execution_id: "capo_ssm.types.maintenance_window_execution_id.MaintenanceWindowExecutionId",
         task_id: "capo_ssm.types.maintenance_window_execution_task_id.MaintenanceWindowExecutionTaskId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.maintenance_window_filter_list.MaintenanceWindowFilterList"
@@ -4701,9 +4701,9 @@ class AsyncSSMClient:
 
     async def iter_describe_maintenance_window_execution_task_invocations(
         self,
+        *,
         window_execution_id: "capo_ssm.types.maintenance_window_execution_id.MaintenanceWindowExecutionId",
         task_id: "capo_ssm.types.maintenance_window_execution_task_id.MaintenanceWindowExecutionTaskId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.maintenance_window_filter_list.MaintenanceWindowFilterList"
@@ -4717,9 +4717,9 @@ class AsyncSSMClient:
         while True:
             _response = (
                 await self.describe_maintenance_window_execution_task_invocations(
+                    config_overrides=config_overrides,
                     window_execution_id=window_execution_id,
                     task_id=task_id,
-                    config_overrides=config_overrides,
                     filters=filters,
                     max_results=max_results,
                     next_token=_token,
@@ -4737,8 +4737,8 @@ class AsyncSSMClient:
 
     async def describe_maintenance_window_execution_tasks(
         self,
-        window_execution_id: "capo_ssm.types.maintenance_window_execution_id.MaintenanceWindowExecutionId",
         *,
+        window_execution_id: "capo_ssm.types.maintenance_window_execution_id.MaintenanceWindowExecutionId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.maintenance_window_filter_list.MaintenanceWindowFilterList"
@@ -4801,8 +4801,8 @@ class AsyncSSMClient:
 
     async def iter_describe_maintenance_window_execution_tasks(
         self,
-        window_execution_id: "capo_ssm.types.maintenance_window_execution_id.MaintenanceWindowExecutionId",
         *,
+        window_execution_id: "capo_ssm.types.maintenance_window_execution_id.MaintenanceWindowExecutionId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.maintenance_window_filter_list.MaintenanceWindowFilterList"
@@ -4815,8 +4815,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_maintenance_window_execution_tasks(
-                window_execution_id=window_execution_id,
                 config_overrides=config_overrides,
+                window_execution_id=window_execution_id,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -5042,9 +5042,9 @@ class AsyncSSMClient:
 
     async def describe_maintenance_windows_for_target(
         self,
+        *,
         targets: "capo_ssm.types.targets.Targets",
         resource_type: "capo_ssm.types.maintenance_window_resource_type.MaintenanceWindowResourceType",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional[
             "capo_ssm.types.maintenance_window_search_max_results.MaintenanceWindowSearchMaxResults"
@@ -5101,9 +5101,9 @@ class AsyncSSMClient:
 
     async def iter_describe_maintenance_windows_for_target(
         self,
+        *,
         targets: "capo_ssm.types.targets.Targets",
         resource_type: "capo_ssm.types.maintenance_window_resource_type.MaintenanceWindowResourceType",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional[
             "capo_ssm.types.maintenance_window_search_max_results.MaintenanceWindowSearchMaxResults"
@@ -5113,9 +5113,9 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_maintenance_windows_for_target(
+                config_overrides=config_overrides,
                 targets=targets,
                 resource_type=resource_type,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5129,8 +5129,8 @@ class AsyncSSMClient:
 
     async def describe_maintenance_window_targets(
         self,
-        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         *,
+        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.maintenance_window_filter_list.MaintenanceWindowFilterList"
@@ -5204,8 +5204,8 @@ class AsyncSSMClient:
 
     async def iter_describe_maintenance_window_targets(
         self,
-        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         *,
+        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.maintenance_window_filter_list.MaintenanceWindowFilterList"
@@ -5218,8 +5218,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_maintenance_window_targets(
-                window_id=window_id,
                 config_overrides=config_overrides,
+                window_id=window_id,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -5234,8 +5234,8 @@ class AsyncSSMClient:
 
     async def describe_maintenance_window_tasks(
         self,
-        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         *,
+        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.maintenance_window_filter_list.MaintenanceWindowFilterList"
@@ -5309,8 +5309,8 @@ class AsyncSSMClient:
 
     async def iter_describe_maintenance_window_tasks(
         self,
-        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         *,
+        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.maintenance_window_filter_list.MaintenanceWindowFilterList"
@@ -5323,8 +5323,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_maintenance_window_tasks(
-                window_id=window_id,
                 config_overrides=config_overrides,
+                window_id=window_id,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -5697,8 +5697,8 @@ class AsyncSSMClient:
 
     async def describe_patch_group_state(
         self,
-        patch_group: "capo_ssm.types.patch_group.PatchGroup",
         *,
+        patch_group: "capo_ssm.types.patch_group.PatchGroup",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> (
         "capo_ssm.types.describe_patch_group_state_result.DescribePatchGroupStateResult"
@@ -5746,9 +5746,9 @@ class AsyncSSMClient:
 
     async def describe_patch_properties(
         self,
+        *,
         operating_system: "capo_ssm.types.operating_system.OperatingSystem",
         property: "capo_ssm.types.patch_property.PatchProperty",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         patch_set: Optional["capo_ssm.types.patch_set.PatchSet"] = None,
         max_results: Optional["capo_ssm.types.max_results.MaxResults"] = None,
@@ -5809,9 +5809,9 @@ class AsyncSSMClient:
 
     async def iter_describe_patch_properties(
         self,
+        *,
         operating_system: "capo_ssm.types.operating_system.OperatingSystem",
         property: "capo_ssm.types.patch_property.PatchProperty",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         patch_set: Optional["capo_ssm.types.patch_set.PatchSet"] = None,
         max_results: Optional["capo_ssm.types.max_results.MaxResults"] = None,
@@ -5820,9 +5820,9 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_patch_properties(
+                config_overrides=config_overrides,
                 operating_system=operating_system,
                 property=property,
-                config_overrides=config_overrides,
                 patch_set=patch_set,
                 max_results=max_results,
                 next_token=_token,
@@ -5837,8 +5837,8 @@ class AsyncSSMClient:
 
     async def describe_sessions(
         self,
-        state: "capo_ssm.types.session_state.SessionState",
         *,
+        state: "capo_ssm.types.session_state.SessionState",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional[
             "capo_ssm.types.session_max_results.SessionMaxResults"
@@ -5901,8 +5901,8 @@ class AsyncSSMClient:
 
     async def iter_describe_sessions(
         self,
-        state: "capo_ssm.types.session_state.SessionState",
         *,
+        state: "capo_ssm.types.session_state.SessionState",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional[
             "capo_ssm.types.session_max_results.SessionMaxResults"
@@ -5915,8 +5915,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.describe_sessions(
-                state=state,
                 config_overrides=config_overrides,
+                state=state,
                 max_results=max_results,
                 next_token=_token,
                 filters=filters,
@@ -5931,9 +5931,9 @@ class AsyncSSMClient:
 
     async def disassociate_ops_item_related_item(
         self,
+        *,
         ops_item_id: "capo_ssm.types.ops_item_id.OpsItemId",
         association_id: "capo_ssm.types.ops_item_related_item_association_id.OpsItemRelatedItemAssociationId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.disassociate_ops_item_related_item_response.DisassociateOpsItemRelatedItemResponse":
         """<p>Deletes the association between an OpsItem and a related item. For example, this API operation can delete an Incident Manager incident from an OpsItem. Incident Manager is a tool in Amazon Web Services Systems Manager.</p>
@@ -5984,8 +5984,8 @@ class AsyncSSMClient:
 
     async def get_access_token(
         self,
-        access_request_id: "capo_ssm.types.access_request_id.AccessRequestId",
         *,
+        access_request_id: "capo_ssm.types.access_request_id.AccessRequestId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.get_access_token_response.GetAccessTokenResponse":
         """<p>Returns a credentials set to be used with just-in-time node access.</p>
@@ -6042,8 +6042,8 @@ class AsyncSSMClient:
 
     async def get_automation_execution(
         self,
-        automation_execution_id: "capo_ssm.types.automation_execution_id.AutomationExecutionId",
         *,
+        automation_execution_id: "capo_ssm.types.automation_execution_id.AutomationExecutionId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.get_automation_execution_result.GetAutomationExecutionResult":
         """<p>Get detailed information about a particular Automation execution.</p>
@@ -6089,8 +6089,8 @@ class AsyncSSMClient:
 
     async def get_calendar_state(
         self,
-        calendar_names: "capo_ssm.types.calendar_name_or_arn_list.CalendarNameOrARNList",
         *,
+        calendar_names: "capo_ssm.types.calendar_name_or_arn_list.CalendarNameOrARNList",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         at_time: Optional["capo_ssm.types.iso8601_string.ISO8601String"] = None,
     ) -> "capo_ssm.types.get_calendar_state_response.GetCalendarStateResponse":
@@ -6142,8 +6142,8 @@ class AsyncSSMClient:
 
     async def get_cloud_connector(
         self,
-        cloud_connector_id: "capo_ssm.types.cloud_connector_id.CloudConnectorId",
         *,
+        cloud_connector_id: "capo_ssm.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.get_cloud_connector_result.GetCloudConnectorResult":
         """<p>Returns detailed information about a cloud connector.</p>
@@ -6189,9 +6189,9 @@ class AsyncSSMClient:
 
     async def get_command_invocation(
         self,
+        *,
         command_id: "capo_ssm.types.command_id.CommandId",
         instance_id: "capo_ssm.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         plugin_name: Optional[
             "capo_ssm.types.command_plugin_name.CommandPluginName"
@@ -6248,9 +6248,9 @@ class AsyncSSMClient:
 
     async def wait_until_command_executed(
         self,
+        *,
         command_id: "capo_ssm.types.command_id.CommandId",
         instance_id: "capo_ssm.types.instance_id.InstanceId",
-        *,
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -6262,11 +6262,11 @@ class AsyncSSMClient:
         """Wait for command_executed.
 
         Args:
-            command_id (str): <p>(Required) The parent command ID of the invocation plugin.</p>
-            instance_id (str): <p>(Required) The ID of the managed node targeted by the command. A <i>managed node</i> can be an Amazon Elastic Compute Cloud (Amazon EC2) instance, edge device, and on-premises server or VM in your hybrid environment that is configured for Amazon Web Services Systems Manager.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            command_id (str): <p>(Required) The parent command ID of the invocation plugin.</p>
+            instance_id (str): <p>(Required) The ID of the managed node targeted by the command. A <i>managed node</i> can be an Amazon Elastic Compute Cloud (Amazon EC2) instance, edge device, and on-premises server or VM in your hybrid environment that is configured for Amazon Web Services Systems Manager.</p>
             plugin_name (str, optional): <p>The name of the step for which you want detailed results. If the document contains only one step, you can omit the name and details for that step. If the document contains more than one step, you must specify the name of the step for which you want to view details. Be sure to specify the name of the step, not the name of a plugin like <code>aws:RunShellScript</code>.</p> <p>To find the <code>PluginName</code>, check the document content and find the name of the step you want details for. Alternatively, use <a>ListCommandInvocations</a> with the <code>CommandId</code> and <code>Details</code> parameters. The <code>PluginName</code> is the <code>Name</code> attribute of the <code>CommandPlugin</code> object in the <code>CommandPlugins</code> list.</p>
         """
         start = time.monotonic()
@@ -6276,9 +6276,9 @@ class AsyncSSMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_command_invocation(  # noqa: F841
+                    config_overrides=config_overrides,
                     command_id=command_id,
                     instance_id=instance_id,
-                    config_overrides=config_overrides,
                     plugin_name=plugin_name,
                 )
             except ServiceError as e:
@@ -6344,8 +6344,8 @@ class AsyncSSMClient:
 
     async def get_connection_status(
         self,
-        target: "capo_ssm.types.session_target.SessionTarget",
         *,
+        target: "capo_ssm.types.session_target.SessionTarget",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.get_connection_status_response.GetConnectionStatusResponse":
         """<p>Retrieves the Session Manager connection status for a managed node to determine whether it is running and ready to receive Session Manager connections.</p>
@@ -6440,9 +6440,9 @@ class AsyncSSMClient:
 
     async def get_deployable_patch_snapshot_for_instance(
         self,
+        *,
         instance_id: "capo_ssm.types.instance_id.InstanceId",
         snapshot_id: "capo_ssm.types.snapshot_id.SnapshotId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         baseline_override: Optional[
             "capo_ssm.types.baseline_override.BaselineOverride"
@@ -6513,8 +6513,8 @@ class AsyncSSMClient:
 
     async def get_document(
         self,
-        name: "capo_ssm.types.document_arn.DocumentARN",
         *,
+        name: "capo_ssm.types.document_arn.DocumentARN",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         version_name: Optional[
             "capo_ssm.types.document_version_name.DocumentVersionName"
@@ -6577,8 +6577,8 @@ class AsyncSSMClient:
 
     async def get_execution_preview(
         self,
-        execution_preview_id: "capo_ssm.types.execution_preview_id.ExecutionPreviewId",
         *,
+        execution_preview_id: "capo_ssm.types.execution_preview_id.ExecutionPreviewId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.get_execution_preview_response.GetExecutionPreviewResponse":
         """<p>Initiates the process of retrieving an existing preview that shows the effects that running a specified Automation runbook would have on the targeted resources.</p>
@@ -6836,8 +6836,8 @@ class AsyncSSMClient:
 
     async def get_maintenance_window(
         self,
-        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         *,
+        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.get_maintenance_window_result.GetMaintenanceWindowResult":
         """<p>Retrieves a maintenance window.</p>
@@ -6891,8 +6891,8 @@ class AsyncSSMClient:
 
     async def get_maintenance_window_execution(
         self,
-        window_execution_id: "capo_ssm.types.maintenance_window_execution_id.MaintenanceWindowExecutionId",
         *,
+        window_execution_id: "capo_ssm.types.maintenance_window_execution_id.MaintenanceWindowExecutionId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.get_maintenance_window_execution_result.GetMaintenanceWindowExecutionResult":
         """<p>Retrieves details about a specific a maintenance window execution.</p>
@@ -6938,9 +6938,9 @@ class AsyncSSMClient:
 
     async def get_maintenance_window_execution_task(
         self,
+        *,
         window_execution_id: "capo_ssm.types.maintenance_window_execution_id.MaintenanceWindowExecutionId",
         task_id: "capo_ssm.types.maintenance_window_execution_task_id.MaintenanceWindowExecutionTaskId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.get_maintenance_window_execution_task_result.GetMaintenanceWindowExecutionTaskResult":
         """<p>Retrieves the details about a specific task run as part of a maintenance window execution.</p>
@@ -7000,10 +7000,10 @@ class AsyncSSMClient:
 
     async def get_maintenance_window_execution_task_invocation(
         self,
+        *,
         window_execution_id: "capo_ssm.types.maintenance_window_execution_id.MaintenanceWindowExecutionId",
         task_id: "capo_ssm.types.maintenance_window_execution_task_id.MaintenanceWindowExecutionTaskId",
         invocation_id: "capo_ssm.types.maintenance_window_execution_task_invocation_id.MaintenanceWindowExecutionTaskInvocationId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.get_maintenance_window_execution_task_invocation_result.GetMaintenanceWindowExecutionTaskInvocationResult":
         """<p>Retrieves information about a specific task running on a specific target.</p>
@@ -7066,9 +7066,9 @@ class AsyncSSMClient:
 
     async def get_maintenance_window_task(
         self,
+        *,
         window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         window_task_id: "capo_ssm.types.maintenance_window_task_id.MaintenanceWindowTaskId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.get_maintenance_window_task_result.GetMaintenanceWindowTaskResult":
         """<p>Retrieves the details of a maintenance window task.</p> <note> <p>For maintenance window tasks without a specified target, you can't supply values for <code>--max-errors</code> and <code>--max-concurrency</code>. Instead, the system inserts a placeholder value of <code>1</code>, which may be reported in the response to this command. These values don't affect the running of your task and can be ignored.</p> </note> <p>To retrieve a list of tasks in a maintenance window, instead use the <a>DescribeMaintenanceWindowTasks</a> command.</p>
@@ -7126,8 +7126,8 @@ class AsyncSSMClient:
 
     async def get_ops_item(
         self,
-        ops_item_id: "capo_ssm.types.ops_item_id.OpsItemId",
         *,
+        ops_item_id: "capo_ssm.types.ops_item_id.OpsItemId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         ops_item_arn: Optional["capo_ssm.types.ops_item_arn.OpsItemArn"] = None,
     ) -> "capo_ssm.types.get_ops_item_response.GetOpsItemResponse":
@@ -7178,8 +7178,8 @@ class AsyncSSMClient:
 
     async def get_ops_metadata(
         self,
-        ops_metadata_arn: "capo_ssm.types.ops_metadata_arn.OpsMetadataArn",
         *,
+        ops_metadata_arn: "capo_ssm.types.ops_metadata_arn.OpsMetadataArn",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional[
             "capo_ssm.types.get_ops_metadata_max_results.GetOpsMetadataMaxResults"
@@ -7349,8 +7349,8 @@ class AsyncSSMClient:
 
     async def get_parameter(
         self,
-        name: "capo_ssm.types.ps_parameter_name.PSParameterName",
         *,
+        name: "capo_ssm.types.ps_parameter_name.PSParameterName",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         with_decryption: Optional["capo_ssm.types.boolean.Boolean"] = None,
     ) -> "capo_ssm.types.get_parameter_result.GetParameterResult":
@@ -7410,8 +7410,8 @@ class AsyncSSMClient:
 
     async def get_parameter_history(
         self,
-        name: "capo_ssm.types.ps_parameter_name.PSParameterName",
         *,
+        name: "capo_ssm.types.ps_parameter_name.PSParameterName",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         with_decryption: Optional["capo_ssm.types.boolean.Boolean"] = None,
         max_results: Optional["capo_ssm.types.max_results.MaxResults"] = None,
@@ -7479,8 +7479,8 @@ class AsyncSSMClient:
 
     async def iter_get_parameter_history(
         self,
-        name: "capo_ssm.types.ps_parameter_name.PSParameterName",
         *,
+        name: "capo_ssm.types.ps_parameter_name.PSParameterName",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         with_decryption: Optional["capo_ssm.types.boolean.Boolean"] = None,
         max_results: Optional["capo_ssm.types.max_results.MaxResults"] = None,
@@ -7489,8 +7489,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.get_parameter_history(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 with_decryption=with_decryption,
                 max_results=max_results,
                 next_token=_token,
@@ -7503,8 +7503,8 @@ class AsyncSSMClient:
 
     async def get_parameters(
         self,
-        names: "capo_ssm.types.parameter_name_list.ParameterNameList",
         *,
+        names: "capo_ssm.types.parameter_name_list.ParameterNameList",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         with_decryption: Optional["capo_ssm.types.boolean.Boolean"] = None,
     ) -> "capo_ssm.types.get_parameters_result.GetParametersResult":
@@ -7562,8 +7562,8 @@ class AsyncSSMClient:
 
     async def get_parameters_by_path(
         self,
-        path: "capo_ssm.types.ps_parameter_name.PSParameterName",
         *,
+        path: "capo_ssm.types.ps_parameter_name.PSParameterName",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         recursive: Optional["capo_ssm.types.boolean.Boolean"] = None,
         parameter_filters: Optional[
@@ -7645,8 +7645,8 @@ class AsyncSSMClient:
 
     async def iter_get_parameters_by_path(
         self,
-        path: "capo_ssm.types.ps_parameter_name.PSParameterName",
         *,
+        path: "capo_ssm.types.ps_parameter_name.PSParameterName",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         recursive: Optional["capo_ssm.types.boolean.Boolean"] = None,
         parameter_filters: Optional[
@@ -7661,8 +7661,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.get_parameters_by_path(
-                path=path,
                 config_overrides=config_overrides,
+                path=path,
                 recursive=recursive,
                 parameter_filters=parameter_filters,
                 with_decryption=with_decryption,
@@ -7677,8 +7677,8 @@ class AsyncSSMClient:
 
     async def get_patch_baseline(
         self,
-        baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         *,
+        baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.get_patch_baseline_result.GetPatchBaselineResult":
         """<p>Retrieves information about a patch baseline.</p>
@@ -7733,8 +7733,8 @@ class AsyncSSMClient:
 
     async def get_patch_baseline_for_patch_group(
         self,
-        patch_group: "capo_ssm.types.patch_group.PatchGroup",
         *,
+        patch_group: "capo_ssm.types.patch_group.PatchGroup",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         operating_system: Optional[
             "capo_ssm.types.operating_system.OperatingSystem"
@@ -7785,8 +7785,8 @@ class AsyncSSMClient:
 
     async def get_resource_policies(
         self,
-        resource_arn: "capo_ssm.types.resource_arn_string.ResourceArnString",
         *,
+        resource_arn: "capo_ssm.types.resource_arn_string.ResourceArnString",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         next_token: Optional["capo_ssm.types.string.String"] = None,
         max_results: Optional[
@@ -7843,8 +7843,8 @@ class AsyncSSMClient:
 
     async def iter_get_resource_policies(
         self,
-        resource_arn: "capo_ssm.types.resource_arn_string.ResourceArnString",
         *,
+        resource_arn: "capo_ssm.types.resource_arn_string.ResourceArnString",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         next_token: Optional["capo_ssm.types.string.String"] = None,
         max_results: Optional[
@@ -7854,8 +7854,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.get_resource_policies(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -7869,8 +7869,8 @@ class AsyncSSMClient:
 
     async def get_service_setting(
         self,
-        setting_id: "capo_ssm.types.service_setting_id.ServiceSettingId",
         *,
+        setting_id: "capo_ssm.types.service_setting_id.ServiceSettingId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.get_service_setting_result.GetServiceSettingResult":
         """<p> <code>ServiceSetting</code> is an account-level setting for an Amazon Web Services service. This setting defines how a user interacts with or uses a service or a feature of a service. For example, if an Amazon Web Services service charges money to the account based on feature or service usage, then the Amazon Web Services service team might create a default setting of <code>false</code>. This means the user can't use this feature unless they change the setting to <code>true</code> and intentionally opt in for a paid feature.</p> <p>Services map a <code>SettingId</code> object to a setting value. Amazon Web Services services teams define the default value for a <code>SettingId</code>. You can't create a new <code>SettingId</code>, but you can overwrite the default value if you have the <code>ssm:UpdateServiceSetting</code> permission for the setting. Use the <a>UpdateServiceSetting</a> API operation to change the default setting. Or use the <a>ResetServiceSetting</a> to change the value back to the original value defined by the Amazon Web Services service team.</p> <p>Query the current service setting for the Amazon Web Services account. </p>
@@ -7916,9 +7916,9 @@ class AsyncSSMClient:
 
     async def label_parameter_version(
         self,
+        *,
         name: "capo_ssm.types.ps_parameter_name.PSParameterName",
         labels: "capo_ssm.types.parameter_label_list.ParameterLabelList",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         parameter_version: Optional[
             "capo_ssm.types.ps_parameter_version.PSParameterVersion"
@@ -8058,8 +8058,8 @@ class AsyncSSMClient:
 
     async def list_association_versions(
         self,
-        association_id: "capo_ssm.types.association_id.AssociationId",
         *,
+        association_id: "capo_ssm.types.association_id.AssociationId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional["capo_ssm.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm.types.next_token.NextToken"] = None,
@@ -8126,8 +8126,8 @@ class AsyncSSMClient:
 
     async def iter_list_association_versions(
         self,
-        association_id: "capo_ssm.types.association_id.AssociationId",
         *,
+        association_id: "capo_ssm.types.association_id.AssociationId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional["capo_ssm.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm.types.next_token.NextToken"] = None,
@@ -8137,8 +8137,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.list_association_versions(
-                association_id=association_id,
                 config_overrides=config_overrides,
+                association_id=association_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -8648,9 +8648,9 @@ class AsyncSSMClient:
 
     async def list_document_metadata_history(
         self,
+        *,
         name: "capo_ssm.types.document_name.DocumentName",
         metadata: "capo_ssm.types.document_metadata_enum.DocumentMetadataEnum",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         document_version: Optional[
             "capo_ssm.types.document_version.DocumentVersion"
@@ -8808,8 +8808,8 @@ class AsyncSSMClient:
 
     async def list_document_versions(
         self,
-        name: "capo_ssm.types.document_arn.DocumentARN",
         *,
+        name: "capo_ssm.types.document_arn.DocumentARN",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional["capo_ssm.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm.types.next_token.NextToken"] = None,
@@ -8864,8 +8864,8 @@ class AsyncSSMClient:
 
     async def iter_list_document_versions(
         self,
-        name: "capo_ssm.types.document_arn.DocumentARN",
         *,
+        name: "capo_ssm.types.document_arn.DocumentARN",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional["capo_ssm.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm.types.next_token.NextToken"] = None,
@@ -8873,8 +8873,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.list_document_versions(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -8888,9 +8888,9 @@ class AsyncSSMClient:
 
     async def list_inventory_entries(
         self,
+        *,
         instance_id: "capo_ssm.types.instance_id.InstanceId",
         type_name: "capo_ssm.types.inventory_item_type_name.InventoryItemTypeName",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         filters: Optional[
             "capo_ssm.types.inventory_filter_list.InventoryFilterList"
@@ -9053,8 +9053,8 @@ class AsyncSSMClient:
 
     async def list_nodes_summary(
         self,
-        aggregators: "capo_ssm.types.node_aggregator_list.NodeAggregatorList",
         *,
+        aggregators: "capo_ssm.types.node_aggregator_list.NodeAggregatorList",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         sync_name: Optional[
             "capo_ssm.types.resource_data_sync_name.ResourceDataSyncName"
@@ -9128,8 +9128,8 @@ class AsyncSSMClient:
 
     async def iter_list_nodes_summary(
         self,
-        aggregators: "capo_ssm.types.node_aggregator_list.NodeAggregatorList",
         *,
+        aggregators: "capo_ssm.types.node_aggregator_list.NodeAggregatorList",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         sync_name: Optional[
             "capo_ssm.types.resource_data_sync_name.ResourceDataSyncName"
@@ -9141,10 +9141,10 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.list_nodes_summary(
-                aggregators=aggregators,
                 config_overrides=config_overrides,
                 sync_name=sync_name,
                 filters=filters,
+                aggregators=aggregators,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -9595,9 +9595,9 @@ class AsyncSSMClient:
 
     async def list_tags_for_resource(
         self,
+        *,
         resource_type: "capo_ssm.types.resource_type_for_tagging.ResourceTypeForTagging",
         resource_id: "capo_ssm.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.list_tags_for_resource_result.ListTagsForResourceResult":
         """<p>Returns a list of the tags assigned to the specified resource.</p> <p>For information about the ID format for each supported resource type, see <a>AddTagsToResource</a>.</p>
@@ -9646,9 +9646,9 @@ class AsyncSSMClient:
 
     async def modify_document_permission(
         self,
+        *,
         name: "capo_ssm.types.document_name.DocumentName",
         permission_type: "capo_ssm.types.document_permission_type.DocumentPermissionType",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         account_ids_to_add: Optional[
             "capo_ssm.types.account_id_list.AccountIdList"
@@ -9717,12 +9717,12 @@ class AsyncSSMClient:
 
     async def put_compliance_items(
         self,
+        *,
         resource_id: "capo_ssm.types.compliance_resource_id.ComplianceResourceId",
         resource_type: "capo_ssm.types.compliance_resource_type.ComplianceResourceType",
         compliance_type: "capo_ssm.types.compliance_type_name.ComplianceTypeName",
         execution_summary: "capo_ssm.types.compliance_execution_summary.ComplianceExecutionSummary",
         items: "capo_ssm.types.compliance_item_entry_list.ComplianceItemEntryList",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         item_content_hash: Optional[
             "capo_ssm.types.compliance_item_content_hash.ComplianceItemContentHash"
@@ -9793,9 +9793,9 @@ class AsyncSSMClient:
 
     async def put_inventory(
         self,
+        *,
         instance_id: "capo_ssm.types.instance_id.InstanceId",
         items: "capo_ssm.types.inventory_item_list.InventoryItemList",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.put_inventory_result.PutInventoryResult":
         """<p>Bulk update custom inventory items on one or more managed nodes. The request adds an inventory item, if it doesn't already exist, or updates an inventory item, if it does exist.</p>
@@ -9853,9 +9853,9 @@ class AsyncSSMClient:
 
     async def put_parameter(
         self,
+        *,
         name: "capo_ssm.types.ps_parameter_name.PSParameterName",
         value: "capo_ssm.types.ps_parameter_value.PSParameterValue",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         description: Optional[
             "capo_ssm.types.parameter_description.ParameterDescription"
@@ -9968,9 +9968,9 @@ class AsyncSSMClient:
 
     async def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_ssm.types.resource_arn_string.ResourceArnString",
         policy: "capo_ssm.types.policy.Policy",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         policy_id: Optional["capo_ssm.types.policy_id.PolicyId"] = None,
         policy_hash: Optional["capo_ssm.types.policy_hash.PolicyHash"] = None,
@@ -10031,8 +10031,8 @@ class AsyncSSMClient:
 
     async def register_default_host_management_configuration(
         self,
-        permission_model: "capo_ssm.types.dhmc_permission_model.DHMCPermissionModel",
         *,
+        permission_model: "capo_ssm.types.dhmc_permission_model.DHMCPermissionModel",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         role_arn: Optional["capo_ssm.types.dhmc_role_arn.DHMCRoleArn"] = None,
         overwrite: Optional["capo_ssm.types.boolean.Boolean"] = None,
@@ -10086,8 +10086,8 @@ class AsyncSSMClient:
 
     async def register_default_patch_baseline(
         self,
-        baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         *,
+        baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.register_default_patch_baseline_result.RegisterDefaultPatchBaselineResult":
         """<p>Defines the default patch baseline for the relevant operating system.</p> <p>To reset the Amazon Web Services-predefined patch baseline as the default, specify the full patch baseline Amazon Resource Name (ARN) as the baseline ID value. For example, for CentOS, specify <code>arn:aws:ssm:us-east-2:733109147000:patchbaseline/pb-0574b43a65ea646ed</code> instead of <code>pb-0574b43a65ea646ed</code>.</p>
@@ -10134,9 +10134,9 @@ class AsyncSSMClient:
 
     async def register_patch_baseline_for_patch_group(
         self,
+        *,
         baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         patch_group: "capo_ssm.types.patch_group.PatchGroup",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.register_patch_baseline_for_patch_group_result.RegisterPatchBaselineForPatchGroupResult":
         """<p>Registers a patch baseline for a patch group.</p>
@@ -10187,10 +10187,10 @@ class AsyncSSMClient:
 
     async def register_target_with_maintenance_window(
         self,
+        *,
         window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         resource_type: "capo_ssm.types.maintenance_window_resource_type.MaintenanceWindowResourceType",
         targets: "capo_ssm.types.targets.Targets",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         owner_information: Optional[
             "capo_ssm.types.owner_information.OwnerInformation"
@@ -10277,10 +10277,10 @@ class AsyncSSMClient:
 
     async def register_task_with_maintenance_window(
         self,
+        *,
         window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         task_arn: "capo_ssm.types.maintenance_window_task_arn.MaintenanceWindowTaskArn",
         task_type: "capo_ssm.types.maintenance_window_task_type.MaintenanceWindowTaskType",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         targets: Optional["capo_ssm.types.targets.Targets"] = None,
         service_role_arn: Optional["capo_ssm.types.service_role.ServiceRole"] = None,
@@ -10414,10 +10414,10 @@ class AsyncSSMClient:
 
     async def remove_tags_from_resource(
         self,
+        *,
         resource_type: "capo_ssm.types.resource_type_for_tagging.ResourceTypeForTagging",
         resource_id: "capo_ssm.types.resource_id.ResourceId",
         tag_keys: "capo_ssm.types.key_list.KeyList",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.remove_tags_from_resource_result.RemoveTagsFromResourceResult":
         """<p>Removes tag keys from the specified resource.</p>
@@ -10469,8 +10469,8 @@ class AsyncSSMClient:
 
     async def reset_service_setting(
         self,
-        setting_id: "capo_ssm.types.service_setting_id.ServiceSettingId",
         *,
+        setting_id: "capo_ssm.types.service_setting_id.ServiceSettingId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.reset_service_setting_result.ResetServiceSettingResult":
         """<p> <code>ServiceSetting</code> is an account-level setting for an Amazon Web Services service. This setting defines how a user interacts with or uses a service or a feature of a service. For example, if an Amazon Web Services service charges money to the account based on feature or service usage, then the Amazon Web Services service team might create a default setting of "false". This means the user can't use this feature unless they change the setting to "true" and intentionally opt in for a paid feature.</p> <p>Services map a <code>SettingId</code> object to a setting value. Amazon Web Services services teams define the default value for a <code>SettingId</code>. You can't create a new <code>SettingId</code>, but you can overwrite the default value if you have the <code>ssm:UpdateServiceSetting</code> permission for the setting. Use the <a>GetServiceSetting</a> API operation to view the current value. Use the <a>UpdateServiceSetting</a> API operation to change the default setting. </p> <p>Reset the service setting for the account to the default value as provisioned by the Amazon Web Services service team. </p>
@@ -10517,8 +10517,8 @@ class AsyncSSMClient:
 
     async def resume_session(
         self,
-        session_id: "capo_ssm.types.session_id.SessionId",
         *,
+        session_id: "capo_ssm.types.session_id.SessionId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.resume_session_response.ResumeSessionResponse":
         """<p>Reconnects a session to a managed node after it has been disconnected. Connections can be resumed for disconnected sessions, but not terminated sessions.</p> <note> <p>This command is primarily for use by client machines to automatically reconnect during intermittent network issues. It isn't intended for any other use.</p> </note>
@@ -10564,9 +10564,9 @@ class AsyncSSMClient:
 
     async def send_automation_signal(
         self,
+        *,
         automation_execution_id: "capo_ssm.types.automation_execution_id.AutomationExecutionId",
         signal_type: "capo_ssm.types.signal_type.SignalType",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         payload: Optional[
             "capo_ssm.types.automation_parameter_map.AutomationParameterMap"
@@ -10622,8 +10622,8 @@ class AsyncSSMClient:
 
     async def send_command(
         self,
-        document_name: "capo_ssm.types.document_arn.DocumentARN",
         *,
+        document_name: "capo_ssm.types.document_arn.DocumentARN",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         instance_ids: Optional["capo_ssm.types.instance_id_list.InstanceIdList"] = None,
         targets: Optional["capo_ssm.types.targets.Targets"] = None,
@@ -10781,9 +10781,9 @@ class AsyncSSMClient:
 
     async def start_access_request(
         self,
+        *,
         reason: "capo_ssm.types.string1to256.String1to256",
         targets: "capo_ssm.types.targets.Targets",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         tags: Optional["capo_ssm.types.tag_list.TagList"] = None,
     ) -> "capo_ssm.types.start_access_request_response.StartAccessRequestResponse":
@@ -10839,8 +10839,8 @@ class AsyncSSMClient:
 
     async def start_associations_once(
         self,
-        association_ids: "capo_ssm.types.association_id_list.AssociationIdList",
         *,
+        association_ids: "capo_ssm.types.association_id_list.AssociationIdList",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.start_associations_once_result.StartAssociationsOnceResult":
         """<p>Runs an association immediately and only one time. This operation can be helpful when troubleshooting associations.</p>
@@ -10886,8 +10886,8 @@ class AsyncSSMClient:
 
     async def start_automation_execution(
         self,
-        document_name: "capo_ssm.types.document_arn.DocumentARN",
         *,
+        document_name: "capo_ssm.types.document_arn.DocumentARN",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         document_version: Optional[
             "capo_ssm.types.document_version.DocumentVersion"
@@ -11006,9 +11006,9 @@ class AsyncSSMClient:
 
     async def start_change_request_execution(
         self,
+        *,
         document_name: "capo_ssm.types.document_arn.DocumentARN",
         runbooks: "capo_ssm.types.runbooks.Runbooks",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         scheduled_time: Optional["capo_ssm.types.date_time.DateTime"] = None,
         document_version: Optional[
@@ -11108,8 +11108,8 @@ class AsyncSSMClient:
 
     async def start_execution_preview(
         self,
-        document_name: "capo_ssm.types.document_name.DocumentName",
         *,
+        document_name: "capo_ssm.types.document_name.DocumentName",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         document_version: Optional[
             "capo_ssm.types.document_version.DocumentVersion"
@@ -11175,8 +11175,8 @@ class AsyncSSMClient:
 
     async def start_session(
         self,
-        target: "capo_ssm.types.session_target.SessionTarget",
         *,
+        target: "capo_ssm.types.session_target.SessionTarget",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         document_name: Optional["capo_ssm.types.document_arn.DocumentARN"] = None,
         reason: Optional["capo_ssm.types.session_reason.SessionReason"] = None,
@@ -11237,8 +11237,8 @@ class AsyncSSMClient:
 
     async def stop_automation_execution(
         self,
-        automation_execution_id: "capo_ssm.types.automation_execution_id.AutomationExecutionId",
         *,
+        automation_execution_id: "capo_ssm.types.automation_execution_id.AutomationExecutionId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         type: Optional["capo_ssm.types.stop_type.StopType"] = None,
     ) -> (
@@ -11291,8 +11291,8 @@ class AsyncSSMClient:
 
     async def terminate_session(
         self,
-        session_id: "capo_ssm.types.session_id.SessionId",
         *,
+        session_id: "capo_ssm.types.session_id.SessionId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.terminate_session_response.TerminateSessionResponse":
         """<p>Permanently ends a session and closes the data connection between the Session Manager client and SSM Agent on the managed node. A terminated session can't be resumed.</p>
@@ -11337,10 +11337,10 @@ class AsyncSSMClient:
 
     async def unlabel_parameter_version(
         self,
+        *,
         name: "capo_ssm.types.ps_parameter_name.PSParameterName",
         parameter_version: "capo_ssm.types.ps_parameter_version.PSParameterVersion",
         labels: "capo_ssm.types.parameter_label_list.ParameterLabelList",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> (
         "capo_ssm.types.unlabel_parameter_version_result.UnlabelParameterVersionResult"
@@ -11394,8 +11394,8 @@ class AsyncSSMClient:
 
     async def update_association(
         self,
-        association_id: "capo_ssm.types.association_id.AssociationId",
         *,
+        association_id: "capo_ssm.types.association_id.AssociationId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         parameters: Optional["capo_ssm.types.parameters.Parameters"] = None,
         document_version: Optional[
@@ -11588,10 +11588,10 @@ class AsyncSSMClient:
 
     async def update_association_status(
         self,
+        *,
         name: "capo_ssm.types.document_arn.DocumentARN",
         instance_id: "capo_ssm.types.instance_id.InstanceId",
         association_status: "capo_ssm.types.association_status.AssociationStatus",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> (
         "capo_ssm.types.update_association_status_result.UpdateAssociationStatusResult"
@@ -11657,8 +11657,8 @@ class AsyncSSMClient:
 
     async def update_cloud_connector(
         self,
-        cloud_connector_id: "capo_ssm.types.cloud_connector_id.CloudConnectorId",
         *,
+        cloud_connector_id: "capo_ssm.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         display_name: Optional["capo_ssm.types.display_name.DisplayName"] = None,
         configuration: Optional[
@@ -11722,9 +11722,9 @@ class AsyncSSMClient:
 
     async def update_document(
         self,
+        *,
         content: "capo_ssm.types.document_content.DocumentContent",
         name: "capo_ssm.types.document_name.DocumentName",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         attachments: Optional[
             "capo_ssm.types.attachments_source_list.AttachmentsSourceList"
@@ -11820,9 +11820,9 @@ class AsyncSSMClient:
 
     async def update_document_default_version(
         self,
+        *,
         name: "capo_ssm.types.document_name.DocumentName",
         document_version: "capo_ssm.types.document_version_number.DocumentVersionNumber",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.update_document_default_version_result.UpdateDocumentDefaultVersionResult":
         """<p>Set the default version of a document. </p> <note> <p>If you change a document version for a State Manager association, Systems Manager immediately runs the association unless you previously specifed the <code>apply-only-at-cron-interval</code> parameter.</p> </note>
@@ -11872,9 +11872,9 @@ class AsyncSSMClient:
 
     async def update_document_metadata(
         self,
+        *,
         name: "capo_ssm.types.document_name.DocumentName",
         document_reviews: "capo_ssm.types.document_reviews.DocumentReviews",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         document_version: Optional[
             "capo_ssm.types.document_version.DocumentVersion"
@@ -11931,8 +11931,8 @@ class AsyncSSMClient:
 
     async def update_maintenance_window(
         self,
-        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         *,
+        window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         name: Optional[
             "capo_ssm.types.maintenance_window_name.MaintenanceWindowName"
@@ -12073,9 +12073,9 @@ class AsyncSSMClient:
 
     async def update_maintenance_window_target(
         self,
+        *,
         window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         window_target_id: "capo_ssm.types.maintenance_window_target_id.MaintenanceWindowTargetId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         targets: Optional["capo_ssm.types.targets.Targets"] = None,
         owner_information: Optional[
@@ -12174,9 +12174,9 @@ class AsyncSSMClient:
 
     async def update_maintenance_window_task(
         self,
+        *,
         window_id: "capo_ssm.types.maintenance_window_id.MaintenanceWindowId",
         window_task_id: "capo_ssm.types.maintenance_window_task_id.MaintenanceWindowTaskId",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         targets: Optional["capo_ssm.types.targets.Targets"] = None,
         task_arn: Optional[
@@ -12325,9 +12325,9 @@ class AsyncSSMClient:
 
     async def update_managed_instance_role(
         self,
+        *,
         instance_id: "capo_ssm.types.managed_instance_id.ManagedInstanceId",
         iam_role: "capo_ssm.types.iam_role.IamRole",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.update_managed_instance_role_result.UpdateManagedInstanceRoleResult":
         """<p>Changes the Identity and Access Management (IAM) role that is assigned to the on-premises server, edge device, or virtual machines (VM). IAM roles are first assigned to these hybrid nodes during the activation process. For more information, see <a>CreateActivation</a>.</p>
@@ -12375,8 +12375,8 @@ class AsyncSSMClient:
 
     async def update_ops_item(
         self,
-        ops_item_id: "capo_ssm.types.ops_item_id.OpsItemId",
         *,
+        ops_item_id: "capo_ssm.types.ops_item_id.OpsItemId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         description: Optional[
             "capo_ssm.types.ops_item_description.OpsItemDescription"
@@ -12497,8 +12497,8 @@ class AsyncSSMClient:
 
     async def update_ops_metadata(
         self,
-        ops_metadata_arn: "capo_ssm.types.ops_metadata_arn.OpsMetadataArn",
         *,
+        ops_metadata_arn: "capo_ssm.types.ops_metadata_arn.OpsMetadataArn",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         metadata_to_update: Optional["capo_ssm.types.metadata_map.MetadataMap"] = None,
         keys_to_delete: Optional[
@@ -12557,8 +12557,8 @@ class AsyncSSMClient:
 
     async def update_patch_baseline(
         self,
-        baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         *,
+        baseline_id: "capo_ssm.types.baseline_id.BaselineId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         name: Optional["capo_ssm.types.baseline_name.BaselineName"] = None,
         global_filters: Optional[
@@ -12691,10 +12691,10 @@ class AsyncSSMClient:
 
     async def update_resource_data_sync(
         self,
+        *,
         sync_name: "capo_ssm.types.resource_data_sync_name.ResourceDataSyncName",
         sync_type: "capo_ssm.types.resource_data_sync_type.ResourceDataSyncType",
         sync_source: "capo_ssm.types.resource_data_sync_source.ResourceDataSyncSource",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.update_resource_data_sync_result.UpdateResourceDataSyncResult":
         """<p>Update a resource data sync. After you create a resource data sync for a Region, you can't change the account options for that sync. For example, if you create a sync in the us-east-2 (Ohio) Region and you choose the <code>Include only the current account</code> option, you can't edit that sync later and choose the <code>Include all accounts from my Organizations configuration</code> option. Instead, you must delete the first resource data sync, and create a new one.</p> <note> <p>This API operation only supports a resource data sync that was created with a SyncFromSource <code>SyncType</code>.</p> </note>
@@ -12746,9 +12746,9 @@ class AsyncSSMClient:
 
     async def update_service_setting(
         self,
+        *,
         setting_id: "capo_ssm.types.service_setting_id.ServiceSettingId",
         setting_value: "capo_ssm.types.service_setting_value.ServiceSettingValue",
-        *,
         config_overrides: Optional[AsyncSSMClientConfig] = None,
     ) -> "capo_ssm.types.update_service_setting_result.UpdateServiceSettingResult":
         """<p> <code>ServiceSetting</code> is an account-level setting for an Amazon Web Services service. This setting defines how a user interacts with or uses a service or a feature of a service. For example, if an Amazon Web Services service charges money to the account based on feature or service usage, then the Amazon Web Services service team might create a default setting of "false". This means the user can't use this feature unless they change the setting to "true" and intentionally opt in for a paid feature.</p> <p>Services map a <code>SettingId</code> object to a setting value. Amazon Web Services services teams define the default value for a <code>SettingId</code>. You can't create a new <code>SettingId</code>, but you can overwrite the default value if you have the <code>ssm:UpdateServiceSetting</code> permission for the setting. Use the <a>GetServiceSetting</a> API operation to view the current value. Or, use the <a>ResetServiceSetting</a> to change the value back to the original value defined by the Amazon Web Services service team.</p> <p>Update the service setting for the account. </p>
@@ -12797,8 +12797,8 @@ class AsyncSSMClient:
 
     async def validate_cloud_connector(
         self,
-        cloud_connector_id: "capo_ssm.types.cloud_connector_id.CloudConnectorId",
         *,
+        cloud_connector_id: "capo_ssm.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional[
             "capo_ssm.types.validate_cloud_connector_max_results.ValidateCloudConnectorMaxResults"
@@ -12854,8 +12854,8 @@ class AsyncSSMClient:
 
     async def iter_validate_cloud_connector(
         self,
-        cloud_connector_id: "capo_ssm.types.cloud_connector_id.CloudConnectorId",
         *,
+        cloud_connector_id: "capo_ssm.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[AsyncSSMClientConfig] = None,
         max_results: Optional[
             "capo_ssm.types.validate_cloud_connector_max_results.ValidateCloudConnectorMaxResults"
@@ -12865,8 +12865,8 @@ class AsyncSSMClient:
         _token = next_token
         while True:
             _response = await self.validate_cloud_connector(
-                cloud_connector_id=cloud_connector_id,
                 config_overrides=config_overrides,
+                cloud_connector_id=cloud_connector_id,
                 max_results=max_results,
                 next_token=_token,
             )

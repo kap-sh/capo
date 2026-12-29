@@ -58,9 +58,9 @@ class Scope:
 
     def create(
         self,
+        *,
         scope_name: "capo_network_security_manager.types.scope_name.ScopeName",
         scope_configuration: "capo_network_security_manager.types.scope_configuration.ScopeConfiguration",
-        *,
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -148,8 +148,8 @@ class Scope:
 
     def read(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_scope_output.GetScopeOutput":
         """<p>Retrieves the details of the specified scope.</p>
@@ -203,10 +203,10 @@ class Scope:
 
     def update(
         self,
+        *,
         scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         scope_description: Optional[
             "capo_network_security_manager.types.description.Description"
@@ -285,8 +285,8 @@ class Scope:
 
     def delete(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified scope.</p>
@@ -406,8 +406,8 @@ class Scope:
 
     def create_scope_snapshot(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -475,8 +475,8 @@ class Scope:
 
     def list_scope_snapshots(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -547,9 +547,9 @@ class AsyncScope:
 
     async def create(
         self,
+        *,
         scope_name: "capo_network_security_manager.types.scope_name.ScopeName",
         scope_configuration: "capo_network_security_manager.types.scope_configuration.ScopeConfiguration",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -638,8 +638,8 @@ class AsyncScope:
 
     async def read(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> "capo_network_security_manager.types.get_scope_output.GetScopeOutput":
         """<p>Retrieves the details of the specified scope.</p>
@@ -694,10 +694,10 @@ class AsyncScope:
 
     async def update(
         self,
+        *,
         scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         scope_description: Optional[
             "capo_network_security_manager.types.description.Description"
@@ -777,8 +777,8 @@ class AsyncScope:
 
     async def delete(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified scope.</p>
@@ -900,8 +900,8 @@ class AsyncScope:
 
     async def create_scope_snapshot(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -970,8 +970,8 @@ class AsyncScope:
 
     async def list_scope_snapshots(
         self,
-        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         *,
+        scope_identifier: "capo_network_security_manager.types.scope_identifier.ScopeIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"

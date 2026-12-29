@@ -51,6 +51,7 @@ class CloudVmClusterResource:
 
     def create(
         self,
+        *,
         cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         cpu_core_count: int,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
@@ -58,7 +59,6 @@ class CloudVmClusterResource:
         hostname: "capo_odb.types.hostname.Hostname",
         ssh_public_keys: "capo_odb.types.string_list.StringList",
         odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
-        *,
         config_overrides: Optional[odbClientConfig] = None,
         exascale_db_storage_vault_id: Optional[
             "capo_odb.types.resource_id_or_arn.ResourceIdOrArn"
@@ -207,8 +207,8 @@ class CloudVmClusterResource:
 
     def read(
         self,
-        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.get_cloud_vm_cluster_output.GetCloudVmClusterOutput":
         """<p>Returns information about the specified VM cluster.</p>
@@ -264,8 +264,8 @@ class CloudVmClusterResource:
 
     def update(
         self,
-        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
         cpu_core_count: Optional[int] = None,
         data_collection_options: Optional[
@@ -354,8 +354,8 @@ class CloudVmClusterResource:
 
     def delete(
         self,
-        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.delete_cloud_vm_cluster_output.DeleteCloudVmClusterOutput":
         """<p>Deletes the specified VM cluster.</p>
@@ -470,9 +470,9 @@ class CloudVmClusterResource:
 
     def associate_virtual_machines_to_cloud_vm_cluster(
         self,
+        *,
         cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         db_servers: "capo_odb.types.string_list.StringList",
-        *,
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.associate_virtual_machines_to_cloud_vm_cluster_output.AssociateVirtualMachinesToCloudVmClusterOutput":
         """<p>Adds virtual machines to the specified VM cluster.</p>
@@ -524,9 +524,9 @@ class CloudVmClusterResource:
 
     def disassociate_virtual_machines_from_cloud_vm_cluster(
         self,
+        *,
         cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         db_servers: "capo_odb.types.string_list.StringList",
-        *,
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.disassociate_virtual_machines_from_cloud_vm_cluster_output.DisassociateVirtualMachinesFromCloudVmClusterOutput":
         """<p>Removes virtual machines from the specified VM cluster.</p>
@@ -583,6 +583,7 @@ class AsyncCloudVmClusterResource:
 
     async def create(
         self,
+        *,
         cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         cpu_core_count: int,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
@@ -590,7 +591,6 @@ class AsyncCloudVmClusterResource:
         hostname: "capo_odb.types.hostname.Hostname",
         ssh_public_keys: "capo_odb.types.string_list.StringList",
         odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         exascale_db_storage_vault_id: Optional[
             "capo_odb.types.resource_id_or_arn.ResourceIdOrArn"
@@ -740,8 +740,8 @@ class AsyncCloudVmClusterResource:
 
     async def read(
         self,
-        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_cloud_vm_cluster_output.GetCloudVmClusterOutput":
         """<p>Returns information about the specified VM cluster.</p>
@@ -798,8 +798,8 @@ class AsyncCloudVmClusterResource:
 
     async def update(
         self,
-        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         cpu_core_count: Optional[int] = None,
         data_collection_options: Optional[
@@ -889,8 +889,8 @@ class AsyncCloudVmClusterResource:
 
     async def delete(
         self,
-        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_cloud_vm_cluster_output.DeleteCloudVmClusterOutput":
         """<p>Deletes the specified VM cluster.</p>
@@ -1007,9 +1007,9 @@ class AsyncCloudVmClusterResource:
 
     async def associate_virtual_machines_to_cloud_vm_cluster(
         self,
+        *,
         cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         db_servers: "capo_odb.types.string_list.StringList",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.associate_virtual_machines_to_cloud_vm_cluster_output.AssociateVirtualMachinesToCloudVmClusterOutput":
         """<p>Adds virtual machines to the specified VM cluster.</p>
@@ -1062,9 +1062,9 @@ class AsyncCloudVmClusterResource:
 
     async def disassociate_virtual_machines_from_cloud_vm_cluster(
         self,
+        *,
         cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         db_servers: "capo_odb.types.string_list.StringList",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.disassociate_virtual_machines_from_cloud_vm_cluster_output.DisassociateVirtualMachinesFromCloudVmClusterOutput":
         """<p>Removes virtual machines from the specified VM cluster.</p>

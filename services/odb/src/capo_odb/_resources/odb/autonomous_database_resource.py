@@ -362,8 +362,8 @@ class AutonomousDatabaseResource:
 
     def read(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.get_autonomous_database_output.GetAutonomousDatabaseOutput":
         """<p>Gets information about a specific Autonomous Database.</p>
@@ -421,8 +421,8 @@ class AutonomousDatabaseResource:
 
     def update(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         admin_password: Optional[
             "capo_odb.types.sensitive_string.SensitiveString"
@@ -709,8 +709,8 @@ class AutonomousDatabaseResource:
 
     def delete(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.delete_autonomous_database_output.DeleteAutonomousDatabaseOutput":
         """<p>Deletes the specified Autonomous Database.</p>
@@ -823,8 +823,8 @@ class AutonomousDatabaseResource:
 
     def create_autonomous_database_wallet(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         wallet_type: Optional["capo_odb.types.wallet_type.WalletType"] = None,
         password: Optional["capo_odb.types.sensitive_string.SensitiveString"] = None,
@@ -924,8 +924,8 @@ class AutonomousDatabaseResource:
 
     def failover_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         peer_db_arn: Optional["capo_odb.types.resource_arn.ResourceArn"] = None,
     ) -> "capo_odb.types.failover_autonomous_database_output.FailoverAutonomousDatabaseOutput":
@@ -978,8 +978,8 @@ class AutonomousDatabaseResource:
 
     def get_autonomous_database_wallet_details(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.get_autonomous_database_wallet_details_output.GetAutonomousDatabaseWalletDetailsOutput":
         """<p>Gets the wallet details for the specified Autonomous Database.</p>
@@ -1027,8 +1027,8 @@ class AutonomousDatabaseResource:
 
     def list_autonomous_database_clones(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1098,8 +1098,8 @@ class AutonomousDatabaseResource:
 
     def list_autonomous_database_peers(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1155,8 +1155,8 @@ class AutonomousDatabaseResource:
 
     def list_autonomous_database_refreshable_clones(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1213,8 +1213,8 @@ class AutonomousDatabaseResource:
 
     def reboot_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         is_online_reboot: Optional[bool] = None,
     ) -> "capo_odb.types.reboot_autonomous_database_output.RebootAutonomousDatabaseOutput":
@@ -1267,9 +1267,9 @@ class AutonomousDatabaseResource:
 
     def restore_autonomous_database(
         self,
+        *,
         autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         timestamp: datetime.datetime,
-        *,
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.restore_autonomous_database_output.RestoreAutonomousDatabaseOutput":
         """<p>Restores the specified Autonomous Database to a point in time.</p>
@@ -1320,8 +1320,8 @@ class AutonomousDatabaseResource:
 
     def shrink_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.shrink_autonomous_database_output.ShrinkAutonomousDatabaseOutput":
         """<p>Shrinks the storage of the specified Autonomous Database to reclaim unused space.</p>
@@ -1370,8 +1370,8 @@ class AutonomousDatabaseResource:
 
     def start_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> (
         "capo_odb.types.start_autonomous_database_output.StartAutonomousDatabaseOutput"
@@ -1422,8 +1422,8 @@ class AutonomousDatabaseResource:
 
     def start_autonomous_database_refresh(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         time_of_refresh_cutoff: Optional[datetime.datetime] = None,
     ) -> "capo_odb.types.start_autonomous_database_refresh_output.StartAutonomousDatabaseRefreshOutput":
@@ -1476,8 +1476,8 @@ class AutonomousDatabaseResource:
 
     def stop_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.stop_autonomous_database_output.StopAutonomousDatabaseOutput":
         """<p>Stops the specified Autonomous Database.</p>
@@ -1526,8 +1526,8 @@ class AutonomousDatabaseResource:
 
     def switchover_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         peer_db_arn: Optional["capo_odb.types.resource_arn.ResourceArn"] = None,
     ) -> "capo_odb.types.switchover_autonomous_database_output.SwitchoverAutonomousDatabaseOutput":
@@ -1854,8 +1854,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def read(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_autonomous_database_output.GetAutonomousDatabaseOutput":
         """<p>Gets information about a specific Autonomous Database.</p>
@@ -1914,8 +1914,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def update(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         admin_password: Optional[
             "capo_odb.types.sensitive_string.SensitiveString"
@@ -2203,8 +2203,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def delete(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_autonomous_database_output.DeleteAutonomousDatabaseOutput":
         """<p>Deletes the specified Autonomous Database.</p>
@@ -2319,8 +2319,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def create_autonomous_database_wallet(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         wallet_type: Optional["capo_odb.types.wallet_type.WalletType"] = None,
         password: Optional["capo_odb.types.sensitive_string.SensitiveString"] = None,
@@ -2421,8 +2421,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def failover_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         peer_db_arn: Optional["capo_odb.types.resource_arn.ResourceArn"] = None,
     ) -> "capo_odb.types.failover_autonomous_database_output.FailoverAutonomousDatabaseOutput":
@@ -2476,8 +2476,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def get_autonomous_database_wallet_details(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_autonomous_database_wallet_details_output.GetAutonomousDatabaseWalletDetailsOutput":
         """<p>Gets the wallet details for the specified Autonomous Database.</p>
@@ -2526,8 +2526,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def list_autonomous_database_clones(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2598,8 +2598,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def list_autonomous_database_peers(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2656,8 +2656,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def list_autonomous_database_refreshable_clones(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2715,8 +2715,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def reboot_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         is_online_reboot: Optional[bool] = None,
     ) -> "capo_odb.types.reboot_autonomous_database_output.RebootAutonomousDatabaseOutput":
@@ -2770,9 +2770,9 @@ class AsyncAutonomousDatabaseResource:
 
     async def restore_autonomous_database(
         self,
+        *,
         autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         timestamp: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.restore_autonomous_database_output.RestoreAutonomousDatabaseOutput":
         """<p>Restores the specified Autonomous Database to a point in time.</p>
@@ -2824,8 +2824,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def shrink_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.shrink_autonomous_database_output.ShrinkAutonomousDatabaseOutput":
         """<p>Shrinks the storage of the specified Autonomous Database to reclaim unused space.</p>
@@ -2875,8 +2875,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def start_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> (
         "capo_odb.types.start_autonomous_database_output.StartAutonomousDatabaseOutput"
@@ -2928,8 +2928,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def start_autonomous_database_refresh(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         time_of_refresh_cutoff: Optional[datetime.datetime] = None,
     ) -> "capo_odb.types.start_autonomous_database_refresh_output.StartAutonomousDatabaseRefreshOutput":
@@ -2983,8 +2983,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def stop_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.stop_autonomous_database_output.StopAutonomousDatabaseOutput":
         """<p>Stops the specified Autonomous Database.</p>
@@ -3034,8 +3034,8 @@ class AsyncAutonomousDatabaseResource:
 
     async def switchover_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         peer_db_arn: Optional["capo_odb.types.resource_arn.ResourceArn"] = None,
     ) -> "capo_odb.types.switchover_autonomous_database_output.SwitchoverAutonomousDatabaseOutput":

@@ -575,8 +575,8 @@ class AsyncLightsailClient:
 
     async def allocate_static_ip(
         self,
-        static_ip_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        static_ip_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.allocate_static_ip_result.AllocateStaticIpResult":
         """<p>Allocates a static IP address.</p>
@@ -628,9 +628,9 @@ class AsyncLightsailClient:
 
     async def attach_certificate_to_distribution(
         self,
+        *,
         distribution_name: "capo_lightsail.types.resource_name.ResourceName",
         certificate_name: "capo_lightsail.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.attach_certificate_to_distribution_result.AttachCertificateToDistributionResult":
         """<p>Attaches an SSL/TLS certificate to your Amazon Lightsail content delivery network (CDN) distribution.</p> <p>After the certificate is attached, your distribution accepts HTTPS traffic for all of the domains that are associated with the certificate.</p> <p>Use the <code>CreateCertificate</code> action to create a certificate that you can attach to your distribution.</p> <important> <p>Only certificates created in the <code>us-east-1</code> Amazon Web Services Region can be attached to Lightsail distributions. Lightsail distributions are global resources that can reference an origin in any Amazon Web Services Region, and distribute its content globally. However, all distributions are located in the <code>us-east-1</code> Region.</p> </important>
@@ -682,10 +682,10 @@ class AsyncLightsailClient:
 
     async def attach_disk(
         self,
+        *,
         disk_name: "capo_lightsail.types.resource_name.ResourceName",
         instance_name: "capo_lightsail.types.resource_name.ResourceName",
         disk_path: "capo_lightsail.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         auto_mounting: Optional["capo_lightsail.types.boolean.boolean"] = None,
     ) -> "capo_lightsail.types.attach_disk_result.AttachDiskResult":
@@ -745,9 +745,9 @@ class AsyncLightsailClient:
 
     async def attach_instances_to_load_balancer(
         self,
+        *,
         load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         instance_names: "capo_lightsail.types.resource_name_list.ResourceNameList",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.attach_instances_to_load_balancer_result.AttachInstancesToLoadBalancerResult":
         """<p>Attaches one or more Lightsail instances to a load balancer.</p> <p>After some time, the instances are attached to the load balancer and the health check status is available.</p> <p>The <code>attach instances to load balancer</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>load balancer name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Lightsail Developer Guide</a>.</p>
@@ -801,9 +801,9 @@ class AsyncLightsailClient:
 
     async def attach_load_balancer_tls_certificate(
         self,
+        *,
         load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         certificate_name: "capo_lightsail.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.attach_load_balancer_tls_certificate_result.AttachLoadBalancerTlsCertificateResult":
         """<p>Attaches a Transport Layer Security (TLS) certificate to your load balancer. TLS is just an updated, more secure version of Secure Socket Layer (SSL).</p> <p>Once you create and validate your certificate, you can attach it to your load balancer. You can also use this API to rotate the certificates on your account. Use the <code>AttachLoadBalancerTlsCertificate</code> action with the non-attached certificate, and it will replace the existing one and become the attached certificate.</p> <p>The <code>AttachLoadBalancerTlsCertificate</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>load balancer name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -857,9 +857,9 @@ class AsyncLightsailClient:
 
     async def attach_static_ip(
         self,
+        *,
         static_ip_name: "capo_lightsail.types.resource_name.ResourceName",
         instance_name: "capo_lightsail.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.attach_static_ip_result.AttachStaticIpResult":
         """<p>Attaches a static IP address to a specific Amazon Lightsail instance.</p>
@@ -913,8 +913,8 @@ class AsyncLightsailClient:
 
     async def check_subdomain_availability(
         self,
-        subdomain_name: "capo_lightsail.types.string.string",
         *,
+        subdomain_name: "capo_lightsail.types.string.string",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         reserve: Optional["capo_lightsail.types.boolean.boolean"] = None,
     ) -> "capo_lightsail.types.check_subdomain_availability_result.CheckSubdomainAvailabilityResult":
@@ -967,9 +967,9 @@ class AsyncLightsailClient:
 
     async def close_instance_public_ports(
         self,
+        *,
         port_info: "capo_lightsail.types.port_info.PortInfo",
         instance_name: "capo_lightsail.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.close_instance_public_ports_result.CloseInstancePublicPortsResult":
         """<p>Closes ports for a specific Amazon Lightsail instance.</p> <p>The <code>CloseInstancePublicPorts</code> action supports tag-based access control via resource tags applied to the resource identified by <code>instanceName</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -1023,9 +1023,9 @@ class AsyncLightsailClient:
 
     async def copy_snapshot(
         self,
+        *,
         target_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         source_region: "capo_lightsail.types.region_name.RegionName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         source_snapshot_name: Optional[
             "capo_lightsail.types.resource_name.ResourceName"
@@ -1101,9 +1101,9 @@ class AsyncLightsailClient:
 
     async def create_bucket(
         self,
+        *,
         bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         bundle_id: "capo_lightsail.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         tags: Optional["capo_lightsail.types.tag_list.TagList"] = None,
         enable_object_versioning: Optional[
@@ -1164,8 +1164,8 @@ class AsyncLightsailClient:
 
     async def create_bucket_access_key(
         self,
-        bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         *,
+        bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.create_bucket_access_key_result.CreateBucketAccessKeyResult":
         """<p>Creates a new access key for the specified Amazon Lightsail bucket. Access keys consist of an access key ID and corresponding secret access key.</p> <p>Access keys grant full programmatic access to the specified bucket and its objects. You can have a maximum of two access keys per bucket. Use the <a href="https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_GetBucketAccessKeys.html">GetBucketAccessKeys</a> action to get a list of current access keys for a specific bucket. For more information about access keys, see <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-creating-bucket-access-keys">Creating access keys for a bucket in Amazon Lightsail</a> in the <i>Amazon Lightsail Developer Guide</i>.</p> <important> <p>The <code>secretAccessKey</code> value is returned only in response to the <code>CreateBucketAccessKey</code> action. You can get a secret access key only when you first create an access key; you cannot get the secret access key later. If you lose the secret access key, you must create a new access key.</p> </important>
@@ -1227,9 +1227,9 @@ class AsyncLightsailClient:
 
     async def create_certificate(
         self,
+        *,
         certificate_name: "capo_lightsail.types.certificate_name.CertificateName",
         domain_name: "capo_lightsail.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         subject_alternative_names: Optional[
             "capo_lightsail.types.subject_alternative_name_list.SubjectAlternativeNameList"
@@ -1291,8 +1291,8 @@ class AsyncLightsailClient:
 
     async def create_cloud_formation_stack(
         self,
-        instances: "capo_lightsail.types.instance_entry_list.InstanceEntryList",
         *,
+        instances: "capo_lightsail.types.instance_entry_list.InstanceEntryList",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.create_cloud_formation_stack_result.CreateCloudFormationStackResult":
         """<p>Creates an AWS CloudFormation stack, which creates a new Amazon EC2 instance from an exported Amazon Lightsail snapshot. This operation results in a CloudFormation stack record that can be used to track the AWS CloudFormation stack created. Use the <code>get cloud formation stack records</code> operation to get a list of the CloudFormation stacks created.</p> <important> <p>Wait until after your new Amazon EC2 instance is created before running the <code>create cloud formation stack</code> operation again with the same export snapshot record.</p> </important>
@@ -1344,9 +1344,9 @@ class AsyncLightsailClient:
 
     async def create_contact_method(
         self,
+        *,
         protocol: "capo_lightsail.types.contact_protocol.ContactProtocol",
         contact_endpoint: "capo_lightsail.types.string_max256.StringMax256",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         tags: Optional["capo_lightsail.types.tag_list.TagList"] = None,
     ) -> "capo_lightsail.types.create_contact_method_result.CreateContactMethodResult":
@@ -1403,10 +1403,10 @@ class AsyncLightsailClient:
 
     async def create_container_service(
         self,
+        *,
         service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         power: "capo_lightsail.types.container_service_power_name.ContainerServicePowerName",
         scale: "capo_lightsail.types.container_service_scale.ContainerServiceScale",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         tags: Optional["capo_lightsail.types.tag_list.TagList"] = None,
         public_domain_names: Optional[
@@ -1482,8 +1482,8 @@ class AsyncLightsailClient:
 
     async def create_container_service_deployment(
         self,
-        service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         *,
+        service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         containers: Optional["capo_lightsail.types.container_map.ContainerMap"] = None,
         public_endpoint: Optional[
@@ -1598,10 +1598,10 @@ class AsyncLightsailClient:
 
     async def create_disk(
         self,
+        *,
         disk_name: "capo_lightsail.types.resource_name.ResourceName",
         availability_zone: "capo_lightsail.types.non_empty_string.NonEmptyString",
         size_in_gb: "capo_lightsail.types.integer.integer",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         tags: Optional["capo_lightsail.types.tag_list.TagList"] = None,
         add_ons: Optional[
@@ -1667,10 +1667,10 @@ class AsyncLightsailClient:
 
     async def create_disk_from_snapshot(
         self,
+        *,
         disk_name: "capo_lightsail.types.resource_name.ResourceName",
         availability_zone: "capo_lightsail.types.non_empty_string.NonEmptyString",
         size_in_gb: "capo_lightsail.types.integer.integer",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         disk_snapshot_name: Optional[
             "capo_lightsail.types.resource_name.ResourceName"
@@ -1758,8 +1758,8 @@ class AsyncLightsailClient:
 
     async def create_disk_snapshot(
         self,
-        disk_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        disk_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         disk_name: Optional["capo_lightsail.types.resource_name.ResourceName"] = None,
         instance_name: Optional[
@@ -1825,11 +1825,11 @@ class AsyncLightsailClient:
 
     async def create_distribution(
         self,
+        *,
         distribution_name: "capo_lightsail.types.resource_name.ResourceName",
         origin: "capo_lightsail.types.input_origin.InputOrigin",
         default_cache_behavior: "capo_lightsail.types.cache_behavior.CacheBehavior",
         bundle_id: "capo_lightsail.types.string.string",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         cache_behavior_settings: Optional[
             "capo_lightsail.types.cache_settings.CacheSettings"
@@ -1949,8 +1949,8 @@ class AsyncLightsailClient:
 
     async def create_domain(
         self,
-        domain_name: "capo_lightsail.types.domain_name.DomainName",
         *,
+        domain_name: "capo_lightsail.types.domain_name.DomainName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         tags: Optional["capo_lightsail.types.tag_list.TagList"] = None,
     ) -> "capo_lightsail.types.create_domain_result.CreateDomainResult":
@@ -2006,9 +2006,9 @@ class AsyncLightsailClient:
 
     async def create_domain_entry(
         self,
+        *,
         domain_name: "capo_lightsail.types.domain_name.DomainName",
         domain_entry: "capo_lightsail.types.domain_entry.DomainEntry",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.create_domain_entry_result.CreateDomainEntryResult":
         """<p>Creates one of the following domain name system (DNS) records in a domain DNS zone: Address (A), canonical name (CNAME), mail exchanger (MX), name server (NS), start of authority (SOA), service locator (SRV), or text (TXT).</p> <p>The <code>create domain entry</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>domain name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -2062,8 +2062,8 @@ class AsyncLightsailClient:
 
     async def create_gui_session_access_details(
         self,
-        resource_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        resource_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.create_gui_session_access_details_result.CreateGUISessionAccessDetailsResult":
         """<p>Creates two URLs that are used to access a virtual computer’s graphical user interface (GUI) session. The primary URL initiates a web-based Amazon DCV session to the virtual computer's application. The secondary URL initiates a web-based Amazon DCV session to the virtual computer's operating session. </p> <p>Use <code>StartGUISession</code> to open the session.</p>
@@ -2125,11 +2125,11 @@ class AsyncLightsailClient:
 
     async def create_instances(
         self,
+        *,
         instance_names: "capo_lightsail.types.string_list.StringList",
         availability_zone: "capo_lightsail.types.string.string",
         blueprint_id: "capo_lightsail.types.non_empty_string.NonEmptyString",
         bundle_id: "capo_lightsail.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         custom_image_name: Optional[
             "capo_lightsail.types.resource_name.ResourceName"
@@ -2219,10 +2219,10 @@ class AsyncLightsailClient:
 
     async def create_instances_from_snapshot(
         self,
+        *,
         instance_names: "capo_lightsail.types.string_list.StringList",
         availability_zone: "capo_lightsail.types.string.string",
         bundle_id: "capo_lightsail.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         attached_disk_mapping: Optional[
             "capo_lightsail.types.attached_disk_map.AttachedDiskMap"
@@ -2332,9 +2332,9 @@ class AsyncLightsailClient:
 
     async def create_instance_snapshot(
         self,
+        *,
         instance_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         instance_name: "capo_lightsail.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         tags: Optional["capo_lightsail.types.tag_list.TagList"] = None,
     ) -> "capo_lightsail.types.create_instance_snapshot_result.CreateInstanceSnapshotResult":
@@ -2392,8 +2392,8 @@ class AsyncLightsailClient:
 
     async def create_key_pair(
         self,
-        key_pair_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        key_pair_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         tags: Optional["capo_lightsail.types.tag_list.TagList"] = None,
     ) -> "capo_lightsail.types.create_key_pair_result.CreateKeyPairResult":
@@ -2457,9 +2457,9 @@ class AsyncLightsailClient:
 
     async def create_load_balancer(
         self,
+        *,
         load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         instance_port: "capo_lightsail.types.port.Port",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         health_check_path: Optional["capo_lightsail.types.string.string"] = None,
         certificate_name: Optional[
@@ -2549,10 +2549,10 @@ class AsyncLightsailClient:
 
     async def create_load_balancer_tls_certificate(
         self,
+        *,
         load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         certificate_name: "capo_lightsail.types.resource_name.ResourceName",
         certificate_domain_name: "capo_lightsail.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         certificate_alternative_names: Optional[
             "capo_lightsail.types.domain_name_list.DomainNameList"
@@ -2618,12 +2618,12 @@ class AsyncLightsailClient:
 
     async def create_relational_database(
         self,
+        *,
         relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         relational_database_blueprint_id: "capo_lightsail.types.string.string",
         relational_database_bundle_id: "capo_lightsail.types.string.string",
         master_database_name: "capo_lightsail.types.string.string",
         master_username: "capo_lightsail.types.string.string",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         availability_zone: Optional["capo_lightsail.types.string.string"] = None,
         master_user_password: Optional[
@@ -2721,8 +2721,8 @@ class AsyncLightsailClient:
 
     async def create_relational_database_from_snapshot(
         self,
-        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         availability_zone: Optional["capo_lightsail.types.string.string"] = None,
         publicly_accessible: Optional["capo_lightsail.types.boolean.boolean"] = None,
@@ -2816,9 +2816,9 @@ class AsyncLightsailClient:
 
     async def create_relational_database_snapshot(
         self,
+        *,
         relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         relational_database_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         tags: Optional["capo_lightsail.types.tag_list.TagList"] = None,
     ) -> "capo_lightsail.types.create_relational_database_snapshot_result.CreateRelationalDatabaseSnapshotResult":
@@ -2876,8 +2876,8 @@ class AsyncLightsailClient:
 
     async def create_subdomain(
         self,
-        subdomain_name: "capo_lightsail.types.string.string",
         *,
+        subdomain_name: "capo_lightsail.types.string.string",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         tags: Optional["capo_lightsail.types.tag_list.TagList"] = None,
     ) -> "capo_lightsail.types.create_subdomain_result.CreateSubdomainResult":
@@ -2931,8 +2931,8 @@ class AsyncLightsailClient:
 
     async def delete_alarm(
         self,
-        alarm_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        alarm_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_alarm_result.DeleteAlarmResult":
         """<p>Deletes an alarm.</p> <p>An alarm is used to monitor a single metric for one of your resources. When a metric condition is met, the alarm can notify you by email, SMS text message, and a banner displayed on the Amazon Lightsail console. For more information, see <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-alarms">Alarms in Amazon Lightsail</a>.</p>
@@ -2983,9 +2983,9 @@ class AsyncLightsailClient:
 
     async def delete_auto_snapshot(
         self,
+        *,
         resource_name: "capo_lightsail.types.resource_name.ResourceName",
         date: "capo_lightsail.types.auto_snapshot_date.AutoSnapshotDate",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_auto_snapshot_result.DeleteAutoSnapshotResult":
         """<p>Deletes an automatic snapshot of an instance or disk. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-configuring-automatic-snapshots">Amazon Lightsail Developer Guide</a>.</p>
@@ -3038,8 +3038,8 @@ class AsyncLightsailClient:
 
     async def delete_bucket(
         self,
-        bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         *,
+        bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         force_delete: Optional["capo_lightsail.types.boolean.boolean"] = None,
     ) -> "capo_lightsail.types.delete_bucket_result.DeleteBucketResult":
@@ -3093,9 +3093,9 @@ class AsyncLightsailClient:
 
     async def delete_bucket_access_key(
         self,
+        *,
         bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         access_key_id: "capo_lightsail.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_bucket_access_key_result.DeleteBucketAccessKeyResult":
         """<p>Deletes an access key for the specified Amazon Lightsail bucket.</p> <p>We recommend that you delete an access key if the secret access key is compromised.</p> <p>For more information about access keys, see <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-creating-bucket-access-keys">Creating access keys for a bucket in Amazon Lightsail</a> in the <i>Amazon Lightsail Developer Guide</i>.</p>
@@ -3147,8 +3147,8 @@ class AsyncLightsailClient:
 
     async def delete_certificate(
         self,
-        certificate_name: "capo_lightsail.types.certificate_name.CertificateName",
         *,
+        certificate_name: "capo_lightsail.types.certificate_name.CertificateName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_certificate_result.DeleteCertificateResult":
         """<p>Deletes an SSL/TLS certificate for your Amazon Lightsail content delivery network (CDN) distribution.</p> <p>Certificates that are currently attached to a distribution cannot be deleted. Use the <code>DetachCertificateFromDistribution</code> action to detach a certificate from a distribution.</p>
@@ -3198,8 +3198,8 @@ class AsyncLightsailClient:
 
     async def delete_contact_method(
         self,
-        protocol: "capo_lightsail.types.contact_protocol.ContactProtocol",
         *,
+        protocol: "capo_lightsail.types.contact_protocol.ContactProtocol",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_contact_method_result.DeleteContactMethodResult":
         """<p>Deletes a contact method.</p> <p>A contact method is used to send you notifications about your Amazon Lightsail resources. You can add one email address and one mobile phone number contact method in each Amazon Web Services Region. However, SMS text messaging is not supported in some Amazon Web Services Regions, and SMS text messages cannot be sent to some countries/regions. For more information, see <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-notifications">Notifications in Amazon Lightsail</a>.</p>
@@ -3250,9 +3250,9 @@ class AsyncLightsailClient:
 
     async def delete_container_image(
         self,
+        *,
         service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         image: "capo_lightsail.types.string.string",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> (
         "capo_lightsail.types.delete_container_image_result.DeleteContainerImageResult"
@@ -3306,8 +3306,8 @@ class AsyncLightsailClient:
 
     async def delete_container_service(
         self,
-        service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         *,
+        service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_container_service_result.DeleteContainerServiceResult":
         """<p>Deletes your Amazon Lightsail container service.</p>
@@ -3357,8 +3357,8 @@ class AsyncLightsailClient:
 
     async def delete_disk(
         self,
-        disk_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        disk_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         force_delete_add_ons: Optional["capo_lightsail.types.boolean.boolean"] = None,
     ) -> "capo_lightsail.types.delete_disk_result.DeleteDiskResult":
@@ -3414,8 +3414,8 @@ class AsyncLightsailClient:
 
     async def delete_disk_snapshot(
         self,
-        disk_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        disk_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_disk_snapshot_result.DeleteDiskSnapshotResult":
         """<p>Deletes the specified disk snapshot.</p> <p>When you make periodic snapshots of a disk, the snapshots are incremental, and only the blocks on the device that have changed since your last snapshot are saved in the new snapshot. When you delete a snapshot, only the data not needed for any other snapshot is removed. So regardless of which prior snapshots have been deleted, all active snapshots will have access to all the information needed to restore the disk.</p> <p>The <code>delete disk snapshot</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>disk snapshot name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -3520,8 +3520,8 @@ class AsyncLightsailClient:
 
     async def delete_domain(
         self,
-        domain_name: "capo_lightsail.types.domain_name.DomainName",
         *,
+        domain_name: "capo_lightsail.types.domain_name.DomainName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_domain_result.DeleteDomainResult":
         """<p>Deletes the specified domain recordset and all of its domain records.</p> <p>The <code>delete domain</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>domain name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -3573,9 +3573,9 @@ class AsyncLightsailClient:
 
     async def delete_domain_entry(
         self,
+        *,
         domain_name: "capo_lightsail.types.domain_name.DomainName",
         domain_entry: "capo_lightsail.types.domain_entry.DomainEntry",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_domain_entry_result.DeleteDomainEntryResult":
         """<p>Deletes a specific domain entry.</p> <p>The <code>delete domain entry</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>domain name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -3629,8 +3629,8 @@ class AsyncLightsailClient:
 
     async def delete_instance(
         self,
-        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         force_delete_add_ons: Optional["capo_lightsail.types.boolean.boolean"] = None,
     ) -> "capo_lightsail.types.delete_instance_result.DeleteInstanceResult":
@@ -3686,8 +3686,8 @@ class AsyncLightsailClient:
 
     async def delete_instance_snapshot(
         self,
-        instance_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        instance_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_instance_snapshot_result.DeleteInstanceSnapshotResult":
         """<p>Deletes a specific snapshot of a virtual private server (or <i>instance</i>).</p> <p>The <code>delete instance snapshot</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>instance snapshot name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -3739,8 +3739,8 @@ class AsyncLightsailClient:
 
     async def delete_key_pair(
         self,
-        key_pair_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        key_pair_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         expected_fingerprint: Optional["capo_lightsail.types.string.string"] = None,
     ) -> "capo_lightsail.types.delete_key_pair_result.DeleteKeyPairResult":
@@ -3796,8 +3796,8 @@ class AsyncLightsailClient:
 
     async def delete_known_host_keys(
         self,
-        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_known_host_keys_result.DeleteKnownHostKeysResult":
         """<p>Deletes the known host key or certificate used by the Amazon Lightsail browser-based SSH or RDP clients to authenticate an instance. This operation enables the Lightsail browser-based SSH or RDP clients to connect to the instance after a host key mismatch.</p> <important> <p>Perform this operation only if you were expecting the host key or certificate mismatch or if you are familiar with the new host key or certificate on the instance. For more information, see <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-troubleshooting-browser-based-ssh-rdp-client-connection">Troubleshooting connection issues when using the Amazon Lightsail browser-based SSH or RDP client</a>.</p> </important>
@@ -3849,8 +3849,8 @@ class AsyncLightsailClient:
 
     async def delete_load_balancer(
         self,
-        load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_load_balancer_result.DeleteLoadBalancerResult":
         """<p>Deletes a Lightsail load balancer and all its associated SSL/TLS certificates. Once the load balancer is deleted, you will need to create a new load balancer, create a new certificate, and verify domain ownership again.</p> <p>The <code>delete load balancer</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>load balancer name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -3902,9 +3902,9 @@ class AsyncLightsailClient:
 
     async def delete_load_balancer_tls_certificate(
         self,
+        *,
         load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         certificate_name: "capo_lightsail.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         force: Optional["capo_lightsail.types.boolean.boolean"] = None,
     ) -> "capo_lightsail.types.delete_load_balancer_tls_certificate_result.DeleteLoadBalancerTlsCertificateResult":
@@ -3962,8 +3962,8 @@ class AsyncLightsailClient:
 
     async def delete_relational_database(
         self,
-        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         skip_final_snapshot: Optional["capo_lightsail.types.boolean.boolean"] = None,
         final_relational_database_snapshot_name: Optional[
@@ -4027,8 +4027,8 @@ class AsyncLightsailClient:
 
     async def delete_relational_database_snapshot(
         self,
-        relational_database_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_relational_database_snapshot_result.DeleteRelationalDatabaseSnapshotResult":
         """<p>Deletes a database snapshot in Amazon Lightsail.</p> <p>The <code>delete relational database snapshot</code> operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -4080,8 +4080,8 @@ class AsyncLightsailClient:
 
     async def delete_subdomain(
         self,
-        subdomain_name: "capo_lightsail.types.string.string",
         *,
+        subdomain_name: "capo_lightsail.types.string.string",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.delete_subdomain_result.DeleteSubdomainResult":
         """<p>Deletes a Lightsail subdomain.</p> <p>The subdomain must be in the <code>UNATTACHED</code> or <code>CREATE_FAILED</code> state. To delete a subdomain that's associated with a resource, first disassociate it by using the <code>UpdateSubdomainAssociation</code> action.</p> <p>When you delete a top-level subdomain that has nested subdomains, the nested subdomains continue to work, and the top-level subdomain changes to the <code>IMPLICIT</code> state.</p> <note> <p>After you delete a subdomain that was associated with a resource, the subdomain isn't available to other accounts for at least 30 days.</p> </note>
@@ -4131,8 +4131,8 @@ class AsyncLightsailClient:
 
     async def detach_certificate_from_distribution(
         self,
-        distribution_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        distribution_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.detach_certificate_from_distribution_result.DetachCertificateFromDistributionResult":
         """<p>Detaches an SSL/TLS certificate from your Amazon Lightsail content delivery network (CDN) distribution.</p> <p>After the certificate is detached, your distribution stops accepting traffic for all of the domains that are associated with the certificate.</p>
@@ -4182,8 +4182,8 @@ class AsyncLightsailClient:
 
     async def detach_disk(
         self,
-        disk_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        disk_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.detach_disk_result.DetachDiskResult":
         """<p>Detaches a stopped block storage disk from a Lightsail instance. Make sure to unmount any file systems on the device within your operating system before stopping the instance and detaching the disk.</p> <p>The <code>detach disk</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>disk name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -4235,9 +4235,9 @@ class AsyncLightsailClient:
 
     async def detach_instances_from_load_balancer(
         self,
+        *,
         load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         instance_names: "capo_lightsail.types.resource_name_list.ResourceNameList",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.detach_instances_from_load_balancer_result.DetachInstancesFromLoadBalancerResult":
         """<p>Detaches the specified instances from a Lightsail load balancer.</p> <p>This operation waits until the instances are no longer needed before they are detached from the load balancer.</p> <p>The <code>detach instances from load balancer</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>load balancer name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -4291,8 +4291,8 @@ class AsyncLightsailClient:
 
     async def detach_static_ip(
         self,
-        static_ip_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        static_ip_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.detach_static_ip_result.DetachStaticIpResult":
         """<p>Detaches a static IP from the Amazon Lightsail instance to which it is attached.</p>
@@ -4344,9 +4344,9 @@ class AsyncLightsailClient:
 
     async def disable_add_on(
         self,
+        *,
         add_on_type: "capo_lightsail.types.add_on_type.AddOnType",
         resource_name: "capo_lightsail.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.disable_add_on_result.DisableAddOnResult":
         """<p>Disables an add-on for an Amazon Lightsail resource. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-configuring-automatic-snapshots">Amazon Lightsail Developer Guide</a>.</p>
@@ -4456,9 +4456,9 @@ class AsyncLightsailClient:
 
     async def enable_add_on(
         self,
+        *,
         resource_name: "capo_lightsail.types.resource_name.ResourceName",
         add_on_request: "capo_lightsail.types.add_on_request.AddOnRequest",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.enable_add_on_result.EnableAddOnResult":
         """<p>Enables or modifies an add-on for an Amazon Lightsail resource. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-configuring-automatic-snapshots">Amazon Lightsail Developer Guide</a>.</p>
@@ -4511,8 +4511,8 @@ class AsyncLightsailClient:
 
     async def export_snapshot(
         self,
-        source_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        source_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.export_snapshot_result.ExportSnapshotResult":
         """<p>Exports an Amazon Lightsail instance or block storage disk snapshot to Amazon Elastic Compute Cloud (Amazon EC2). This operation results in an export snapshot record that can be used with the <code>create cloud formation stack</code> operation to create new Amazon EC2 instances.</p> <p>Exported instance snapshots appear in Amazon EC2 as Amazon Machine Images (AMIs), and the instance system disk appears as an Amazon Elastic Block Store (Amazon EBS) volume. Exported disk snapshots appear in Amazon EC2 as Amazon EBS volumes. Snapshots are exported to the same Amazon Web Services Region in Amazon EC2 as the source Lightsail snapshot.</p> <p></p> <p>The <code>export snapshot</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>source snapshot name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p> <note> <p>Use the <code>get instance snapshots</code> or <code>get disk snapshots</code> operations to get a list of snapshots that you can export to Amazon EC2.</p> </note>
@@ -4679,8 +4679,8 @@ class AsyncLightsailClient:
 
     async def get_auto_snapshots(
         self,
-        resource_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        resource_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_auto_snapshots_result.GetAutoSnapshotsResult":
         """<p>Returns the available automatic snapshots for an instance or disk. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-configuring-automatic-snapshots">Amazon Lightsail Developer Guide</a>.</p>
@@ -4792,8 +4792,8 @@ class AsyncLightsailClient:
 
     async def get_bucket_access_keys(
         self,
-        bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         *,
+        bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_bucket_access_keys_result.GetBucketAccessKeysResult":
         """<p>Returns the existing access key IDs for the specified Amazon Lightsail bucket.</p> <important> <p>This action does not return the secret access key value of an access key. You can get a secret access key only when you create it from the response of the <a href="https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_CreateBucketAccessKey.html">CreateBucketAccessKey</a> action. If you lose the secret access key, you must create a new access key.</p> </important>
@@ -4903,6 +4903,7 @@ class AsyncLightsailClient:
 
     async def get_bucket_metric_data(
         self,
+        *,
         bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         metric_name: "capo_lightsail.types.bucket_metric_name.BucketMetricName",
         start_time: "capo_lightsail.types.iso_date.IsoDate",
@@ -4910,7 +4911,6 @@ class AsyncLightsailClient:
         period: "capo_lightsail.types.metric_period.MetricPeriod",
         statistics: "capo_lightsail.types.metric_statistic_list.MetricStatisticList",
         unit: "capo_lightsail.types.metric_unit.MetricUnit",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_bucket_metric_data_result.GetBucketMetricDataResult":
         """<p>Returns the data points of a specific metric for an Amazon Lightsail bucket.</p> <p>Metrics report the utilization of a bucket. View and collect metric data regularly to monitor the number of objects stored in a bucket (including object versions) and the storage space used by those objects.</p>
@@ -5315,8 +5315,8 @@ class AsyncLightsailClient:
 
     async def get_container_images(
         self,
-        service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         *,
+        service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_container_images_result.GetContainerImagesResult":
         """<p>Returns the container images that are registered to your Amazon Lightsail container service.</p> <note> <p>If you created a deployment on your Lightsail container service that uses container images from a public registry like Docker Hub, those images are not returned as part of this action. Those images are not registered to your Lightsail container service.</p> </note>
@@ -5366,9 +5366,9 @@ class AsyncLightsailClient:
 
     async def get_container_log(
         self,
+        *,
         service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         container_name: "capo_lightsail.types.string.string",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         start_time: Optional["capo_lightsail.types.iso_date.IsoDate"] = None,
         end_time: Optional["capo_lightsail.types.iso_date.IsoDate"] = None,
@@ -5436,8 +5436,8 @@ class AsyncLightsailClient:
 
     async def get_container_service_deployments(
         self,
-        service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         *,
+        service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_container_service_deployments_result.GetContainerServiceDeploymentsResult":
         """<p>Returns the deployments for your Amazon Lightsail container service</p> <p>A deployment specifies the settings, such as the ports and launch command, of containers that are deployed to your container service.</p> <p>The deployments are ordered by version in ascending order. The newest version is listed at the top of the response.</p> <note> <p>A set number of deployments are kept before the oldest one is replaced with the newest one. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/lightsail.html">Amazon Lightsail endpoints and quotas</a> in the <i>Amazon Web Services General Reference</i>.</p> </note>
@@ -5487,13 +5487,13 @@ class AsyncLightsailClient:
 
     async def get_container_service_metric_data(
         self,
+        *,
         service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         metric_name: "capo_lightsail.types.container_service_metric_name.ContainerServiceMetricName",
         start_time: "capo_lightsail.types.iso_date.IsoDate",
         end_time: "capo_lightsail.types.iso_date.IsoDate",
         period: "capo_lightsail.types.metric_period.MetricPeriod",
         statistics: "capo_lightsail.types.metric_statistic_list.MetricStatisticList",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_container_service_metric_data_result.GetContainerServiceMetricDataResult":
         """<p>Returns the data points of a specific metric of your Amazon Lightsail container service.</p> <p>Metrics report the utilization of your resources. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.</p>
@@ -5649,10 +5649,10 @@ class AsyncLightsailClient:
 
     async def get_cost_estimate(
         self,
+        *,
         resource_name: "capo_lightsail.types.resource_name.ResourceName",
         start_time: "capo_lightsail.types.iso_date.IsoDate",
         end_time: "capo_lightsail.types.iso_date.IsoDate",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_cost_estimate_result.GetCostEstimateResult":
         """<p>Retrieves information about the cost estimate for a specified resource. A cost estimate will not generate for a resource that has been deleted.</p>
@@ -5706,8 +5706,8 @@ class AsyncLightsailClient:
 
     async def get_disk(
         self,
-        disk_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        disk_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_disk_result.GetDiskResult":
         """<p>Returns information about a specific block storage disk.</p>
@@ -5812,8 +5812,8 @@ class AsyncLightsailClient:
 
     async def get_disk_snapshot(
         self,
-        disk_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        disk_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_disk_snapshot_result.GetDiskSnapshotResult":
         """<p>Returns information about a specific block storage disk snapshot.</p>
@@ -6014,6 +6014,7 @@ class AsyncLightsailClient:
 
     async def get_distribution_metric_data(
         self,
+        *,
         distribution_name: "capo_lightsail.types.resource_name.ResourceName",
         metric_name: "capo_lightsail.types.distribution_metric_name.DistributionMetricName",
         start_time: "capo_lightsail.types.timestamp.timestamp",
@@ -6021,7 +6022,6 @@ class AsyncLightsailClient:
         period: "capo_lightsail.types.metric_period.MetricPeriod",
         unit: "capo_lightsail.types.metric_unit.MetricUnit",
         statistics: "capo_lightsail.types.metric_statistic_list.MetricStatisticList",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_distribution_metric_data_result.GetDistributionMetricDataResult":
         """<p>Returns the data points of a specific metric for an Amazon Lightsail content delivery network (CDN) distribution.</p> <p>Metrics report the utilization of your resources, and the error counts generated by them. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.</p>
@@ -6140,8 +6140,8 @@ class AsyncLightsailClient:
 
     async def get_domain(
         self,
-        domain_name: "capo_lightsail.types.domain_name.DomainName",
         *,
+        domain_name: "capo_lightsail.types.domain_name.DomainName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_domain_result.GetDomainResult":
         """<p>Returns information about a specific domain recordset.</p>
@@ -6299,8 +6299,8 @@ class AsyncLightsailClient:
 
     async def get_instance(
         self,
-        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         include_health_status: Optional["capo_lightsail.types.boolean.boolean"] = None,
     ) -> "capo_lightsail.types.get_instance_result.GetInstanceResult":
@@ -6356,8 +6356,8 @@ class AsyncLightsailClient:
 
     async def get_instance_access_details(
         self,
-        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         protocol: Optional[
             "capo_lightsail.types.instance_access_protocol.InstanceAccessProtocol"
@@ -6425,6 +6425,7 @@ class AsyncLightsailClient:
 
     async def get_instance_metric_data(
         self,
+        *,
         instance_name: "capo_lightsail.types.resource_name.ResourceName",
         metric_name: "capo_lightsail.types.instance_metric_name.InstanceMetricName",
         period: "capo_lightsail.types.metric_period.MetricPeriod",
@@ -6432,7 +6433,6 @@ class AsyncLightsailClient:
         end_time: "capo_lightsail.types.timestamp.timestamp",
         unit: "capo_lightsail.types.metric_unit.MetricUnit",
         statistics: "capo_lightsail.types.metric_statistic_list.MetricStatisticList",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_instance_metric_data_result.GetInstanceMetricDataResult":
         """<p>Returns the data points for the specified Amazon Lightsail instance metric, given an instance name.</p> <p>Metrics report the utilization of your resources, and the error counts generated by them. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.</p>
@@ -6496,8 +6496,8 @@ class AsyncLightsailClient:
 
     async def get_instance_port_states(
         self,
-        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_instance_port_states_result.GetInstancePortStatesResult":
         """<p>Returns the firewall port states for a specific Amazon Lightsail instance, the IP addresses allowed to connect to the instance through the ports, and the protocol.</p>
@@ -6606,8 +6606,8 @@ class AsyncLightsailClient:
 
     async def get_instance_snapshot(
         self,
-        instance_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        instance_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_instance_snapshot_result.GetInstanceSnapshotResult":
         """<p>Returns information about a specific instance snapshot.</p>
@@ -6714,8 +6714,8 @@ class AsyncLightsailClient:
 
     async def get_instance_state(
         self,
-        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_instance_state_result.GetInstanceStateResult":
         """<p>Returns the state of a specific instance. Works on one instance at a time.</p>
@@ -6767,8 +6767,8 @@ class AsyncLightsailClient:
 
     async def get_key_pair(
         self,
-        key_pair_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        key_pair_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_key_pair_result.GetKeyPairResult":
         """<p>Returns information about a specific key pair.</p>
@@ -6879,8 +6879,8 @@ class AsyncLightsailClient:
 
     async def get_load_balancer(
         self,
-        load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_load_balancer_result.GetLoadBalancerResult":
         """<p>Returns information about the specified Lightsail load balancer.</p>
@@ -6932,6 +6932,7 @@ class AsyncLightsailClient:
 
     async def get_load_balancer_metric_data(
         self,
+        *,
         load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         metric_name: "capo_lightsail.types.load_balancer_metric_name.LoadBalancerMetricName",
         period: "capo_lightsail.types.metric_period.MetricPeriod",
@@ -6939,7 +6940,6 @@ class AsyncLightsailClient:
         end_time: "capo_lightsail.types.timestamp.timestamp",
         unit: "capo_lightsail.types.metric_unit.MetricUnit",
         statistics: "capo_lightsail.types.metric_statistic_list.MetricStatisticList",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_load_balancer_metric_data_result.GetLoadBalancerMetricDataResult":
         """<p>Returns information about health metrics for your Lightsail load balancer.</p> <p>Metrics report the utilization of your resources, and the error counts generated by them. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.</p>
@@ -7056,8 +7056,8 @@ class AsyncLightsailClient:
 
     async def get_load_balancer_tls_certificates(
         self,
-        load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_load_balancer_tls_certificates_result.GetLoadBalancerTlsCertificatesResult":
         """<p>Returns information about the TLS certificates that are associated with the specified Lightsail load balancer.</p> <p>TLS is just an updated, more secure version of Secure Socket Layer (SSL).</p> <p>You can have a maximum of 2 certificates associated with a Lightsail load balancer. One is active and the other is inactive.</p>
@@ -7160,8 +7160,8 @@ class AsyncLightsailClient:
 
     async def get_operation(
         self,
-        operation_id: "capo_lightsail.types.non_empty_string.NonEmptyString",
         *,
+        operation_id: "capo_lightsail.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_operation_result.GetOperationResult":
         """<p>Returns information about a specific operation. Operations include events such as when you create an instance, allocate a static IP, attach a static IP, and so on.</p>
@@ -7266,8 +7266,8 @@ class AsyncLightsailClient:
 
     async def get_operations_for_resource(
         self,
-        resource_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        resource_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         page_token: Optional["capo_lightsail.types.string.string"] = None,
     ) -> "capo_lightsail.types.get_operations_for_resource_result.GetOperationsForResourceResult":
@@ -7428,8 +7428,8 @@ class AsyncLightsailClient:
 
     async def get_relational_database(
         self,
-        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_relational_database_result.GetRelationalDatabaseResult":
         """<p>Returns information about a specific database in Amazon Lightsail.</p>
@@ -7601,8 +7601,8 @@ class AsyncLightsailClient:
 
     async def get_relational_database_events(
         self,
-        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         duration_in_minutes: Optional["capo_lightsail.types.integer.integer"] = None,
         page_token: Optional["capo_lightsail.types.string.string"] = None,
@@ -7662,9 +7662,9 @@ class AsyncLightsailClient:
 
     async def get_relational_database_log_events(
         self,
+        *,
         relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         log_stream_name: "capo_lightsail.types.string.string",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         start_time: Optional["capo_lightsail.types.iso_date.IsoDate"] = None,
         end_time: Optional["capo_lightsail.types.iso_date.IsoDate"] = None,
@@ -7734,8 +7734,8 @@ class AsyncLightsailClient:
 
     async def get_relational_database_log_streams(
         self,
-        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_relational_database_log_streams_result.GetRelationalDatabaseLogStreamsResult":
         """<p>Returns a list of available log streams for a specific database in Amazon Lightsail.</p>
@@ -7787,8 +7787,8 @@ class AsyncLightsailClient:
 
     async def get_relational_database_master_user_password(
         self,
-        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         password_version: Optional[
             "capo_lightsail.types.relational_database_password_version.RelationalDatabasePasswordVersion"
@@ -7858,6 +7858,7 @@ class AsyncLightsailClient:
 
     async def get_relational_database_metric_data(
         self,
+        *,
         relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         metric_name: "capo_lightsail.types.relational_database_metric_name.RelationalDatabaseMetricName",
         period: "capo_lightsail.types.metric_period.MetricPeriod",
@@ -7865,7 +7866,6 @@ class AsyncLightsailClient:
         end_time: "capo_lightsail.types.iso_date.IsoDate",
         unit: "capo_lightsail.types.metric_unit.MetricUnit",
         statistics: "capo_lightsail.types.metric_statistic_list.MetricStatisticList",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_relational_database_metric_data_result.GetRelationalDatabaseMetricDataResult":
         """<p>Returns the data points of the specified metric for a database in Amazon Lightsail.</p> <p>Metrics report the utilization of your resources, and the error counts generated by them. Monitor and collect metric data regularly to maintain the reliability, availability, and performance of your resources.</p>
@@ -7929,8 +7929,8 @@ class AsyncLightsailClient:
 
     async def get_relational_database_parameters(
         self,
-        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         page_token: Optional["capo_lightsail.types.string.string"] = None,
     ) -> "capo_lightsail.types.get_relational_database_parameters_result.GetRelationalDatabaseParametersResult":
@@ -8051,8 +8051,8 @@ class AsyncLightsailClient:
 
     async def get_relational_database_snapshot(
         self,
-        relational_database_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_snapshot_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_relational_database_snapshot_result.GetRelationalDatabaseSnapshotResult":
         """<p>Returns information about a specific database snapshot in Amazon Lightsail.</p>
@@ -8157,8 +8157,8 @@ class AsyncLightsailClient:
 
     async def get_setup_history(
         self,
-        resource_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        resource_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         page_token: Optional[
             "capo_lightsail.types.setup_history_page_token.SetupHistoryPageToken"
@@ -8214,8 +8214,8 @@ class AsyncLightsailClient:
 
     async def get_static_ip(
         self,
-        static_ip_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        static_ip_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.get_static_ip_result.GetStaticIpResult":
         """<p>Returns information about an Amazon Lightsail static IP.</p>
@@ -8374,9 +8374,9 @@ class AsyncLightsailClient:
 
     async def import_key_pair(
         self,
+        *,
         key_pair_name: "capo_lightsail.types.resource_name.ResourceName",
         public_key_base64: "capo_lightsail.types.base64.Base64",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.import_key_pair_result.ImportKeyPairResult":
         """<p>Imports a public SSH key from a specific key pair.</p>
@@ -8475,9 +8475,9 @@ class AsyncLightsailClient:
 
     async def open_instance_public_ports(
         self,
+        *,
         port_info: "capo_lightsail.types.port_info.PortInfo",
         instance_name: "capo_lightsail.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.open_instance_public_ports_result.OpenInstancePublicPortsResult":
         """<p>Opens ports for a specific Amazon Lightsail instance, and specifies the IP addresses allowed to connect to the instance through the ports, and the protocol.</p> <p>The <code>OpenInstancePublicPorts</code> action supports tag-based access control via resource tags applied to the resource identified by <code>instanceName</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -8576,13 +8576,13 @@ class AsyncLightsailClient:
 
     async def put_alarm(
         self,
+        *,
         alarm_name: "capo_lightsail.types.resource_name.ResourceName",
         metric_name: "capo_lightsail.types.metric_name.MetricName",
         monitored_resource_name: "capo_lightsail.types.resource_name.ResourceName",
         comparison_operator: "capo_lightsail.types.comparison_operator.ComparisonOperator",
         threshold: "capo_lightsail.types.double.double",
         evaluation_periods: "capo_lightsail.types.integer.integer",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         datapoints_to_alarm: Optional["capo_lightsail.types.integer.integer"] = None,
         treat_missing_data: Optional[
@@ -8673,9 +8673,9 @@ class AsyncLightsailClient:
 
     async def put_instance_public_ports(
         self,
+        *,
         port_infos: "capo_lightsail.types.port_info_list.PortInfoList",
         instance_name: "capo_lightsail.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.put_instance_public_ports_result.PutInstancePublicPortsResult":
         """<p>Opens ports for a specific Amazon Lightsail instance, and specifies the IP addresses allowed to connect to the instance through the ports, and the protocol. This action also closes all currently open ports that are not included in the request. Include all of the ports and the protocols you want to open in your <code>PutInstancePublicPorts</code>request. Or use the <code>OpenInstancePublicPorts</code> action to open ports without closing currently open ports.</p> <p>The <code>PutInstancePublicPorts</code> action supports tag-based access control via resource tags applied to the resource identified by <code>instanceName</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -8729,8 +8729,8 @@ class AsyncLightsailClient:
 
     async def reboot_instance(
         self,
-        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.reboot_instance_result.RebootInstanceResult":
         """<p>Restarts a specific instance.</p> <p>The <code>reboot instance</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>instance name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -8782,8 +8782,8 @@ class AsyncLightsailClient:
 
     async def reboot_relational_database(
         self,
-        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.reboot_relational_database_result.RebootRelationalDatabaseResult":
         """<p>Restarts a specific database in Amazon Lightsail.</p> <p>The <code>reboot relational database</code> operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -8835,10 +8835,10 @@ class AsyncLightsailClient:
 
     async def register_container_image(
         self,
+        *,
         service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         label: "capo_lightsail.types.container_label.ContainerLabel",
         digest: "capo_lightsail.types.string.string",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.register_container_image_result.RegisterContainerImageResult":
         """<p>Registers a container image to your Amazon Lightsail container service.</p> <note> <p>This action is not required if you install and use the Lightsail Control (lightsailctl) plugin to push container images to your Lightsail container service. For more information, see <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-pushing-container-images">Pushing and managing container images on your Amazon Lightsail container services</a> in the <i>Amazon Lightsail Developer Guide</i>.</p> </note> <important> <p>Amazon Lightsail container services run on the <code>x86_64</code> architecture. You must build a <code>linux/amd64</code> image. This matters most if you build on an <code>arm64</code> machine, such as a Mac with Apple silicon or a Graviton instance. Add the <code>--platform linux/amd64</code> option to your <code>docker build</code> command. Containers built for another platform fail to start, and the deployment fails.</p> </important>
@@ -8892,8 +8892,8 @@ class AsyncLightsailClient:
 
     async def release_static_ip(
         self,
-        static_ip_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        static_ip_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.release_static_ip_result.ReleaseStaticIpResult":
         """<p>Deletes a specific static IP from your account.</p>
@@ -8998,8 +8998,8 @@ class AsyncLightsailClient:
 
     async def send_contact_method_verification(
         self,
-        protocol: "capo_lightsail.types.contact_method_verification_protocol.ContactMethodVerificationProtocol",
         *,
+        protocol: "capo_lightsail.types.contact_method_verification_protocol.ContactMethodVerificationProtocol",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.send_contact_method_verification_result.SendContactMethodVerificationResult":
         """<p>Sends a verification request to an email contact method to ensure it's owned by the requester. SMS contact methods don't need to be verified.</p> <p>A contact method is used to send you notifications about your Amazon Lightsail resources. You can add one email address and one mobile phone number contact method in each Amazon Web Services Region. However, SMS text messaging is not supported in some Amazon Web Services Regions, and SMS text messages cannot be sent to some countries/regions. For more information, see <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-notifications">Notifications in Amazon Lightsail</a>.</p> <p>A verification request is sent to the contact method when you initially create it. Use this action to send another verification request if a previous verification request was deleted, or has expired.</p> <important> <p>Notifications are not sent to an email contact method until after it is verified, and confirmed as valid.</p> </important>
@@ -9050,10 +9050,10 @@ class AsyncLightsailClient:
 
     async def set_ip_address_type(
         self,
+        *,
         resource_type: "capo_lightsail.types.resource_type.ResourceType",
         resource_name: "capo_lightsail.types.resource_name.ResourceName",
         ip_address_type: "capo_lightsail.types.ip_address_type.IpAddressType",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         accept_bundle_update: Optional["capo_lightsail.types.boolean.boolean"] = None,
     ) -> "capo_lightsail.types.set_ip_address_type_result.SetIpAddressTypeResult":
@@ -9113,10 +9113,10 @@ class AsyncLightsailClient:
 
     async def set_resource_access_for_bucket(
         self,
+        *,
         resource_name: "capo_lightsail.types.resource_name.ResourceName",
         bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         access: "capo_lightsail.types.resource_bucket_access.ResourceBucketAccess",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.set_resource_access_for_bucket_result.SetResourceAccessForBucketResult":
         """<p>Sets the Amazon Lightsail resources that can access the specified Lightsail bucket.</p> <p>Lightsail buckets currently support setting access for Lightsail instances in the same Amazon Web Services Region.</p>
@@ -9170,11 +9170,11 @@ class AsyncLightsailClient:
 
     async def setup_instance_https(
         self,
+        *,
         instance_name: "capo_lightsail.types.resource_name.ResourceName",
         email_address: "capo_lightsail.types.email_address.EmailAddress",
         domain_names: "capo_lightsail.types.setup_domain_name_list.SetupDomainNameList",
         certificate_provider: "capo_lightsail.types.certificate_provider.CertificateProvider",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.setup_instance_https_result.SetupInstanceHttpsResult":
         """<p>Creates an SSL/TLS certificate that secures traffic for your website. After the certificate is created, it is installed on the specified Lightsail instance.</p> <p>If you provide more than one domain name in the request, at least one name must be less than or equal to 63 characters in length.</p>
@@ -9240,8 +9240,8 @@ class AsyncLightsailClient:
 
     async def start_gui_session(
         self,
-        resource_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        resource_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.start_gui_session_result.StartGUISessionResult":
         """<p>Initiates a graphical user interface (GUI) session that’s used to access a virtual computer’s operating system and application. The session will be active for 1 hour. Use this action to resume the session after it expires. </p>
@@ -9291,8 +9291,8 @@ class AsyncLightsailClient:
 
     async def start_instance(
         self,
-        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         attribute_updates: Optional[
             "capo_lightsail.types.instance_attribute_updates.InstanceAttributeUpdates"
@@ -9350,8 +9350,8 @@ class AsyncLightsailClient:
 
     async def start_relational_database(
         self,
-        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.start_relational_database_result.StartRelationalDatabaseResult":
         """<p>Starts a specific database from a stopped state in Amazon Lightsail. To restart a database, use the <code>reboot relational database</code> operation.</p> <p>The <code>start relational database</code> operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -9403,8 +9403,8 @@ class AsyncLightsailClient:
 
     async def stop_gui_session(
         self,
-        resource_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        resource_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.stop_gui_session_result.StopGUISessionResult":
         """<p>Terminates a web-based Amazon DCV session that’s used to access a virtual computer’s operating system or application. The session will close and any unsaved data will be lost.</p>
@@ -9454,8 +9454,8 @@ class AsyncLightsailClient:
 
     async def stop_instance(
         self,
-        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         force: Optional["capo_lightsail.types.boolean.boolean"] = None,
     ) -> "capo_lightsail.types.stop_instance_result.StopInstanceResult":
@@ -9511,8 +9511,8 @@ class AsyncLightsailClient:
 
     async def stop_relational_database(
         self,
-        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         relational_database_snapshot_name: Optional[
             "capo_lightsail.types.resource_name.ResourceName"
@@ -9572,9 +9572,9 @@ class AsyncLightsailClient:
 
     async def tag_resource(
         self,
+        *,
         resource_name: "capo_lightsail.types.resource_name.ResourceName",
         tags: "capo_lightsail.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         resource_arn: Optional["capo_lightsail.types.resource_arn.ResourceArn"] = None,
     ) -> "capo_lightsail.types.tag_resource_result.TagResourceResult":
@@ -9632,9 +9632,9 @@ class AsyncLightsailClient:
 
     async def test_alarm(
         self,
+        *,
         alarm_name: "capo_lightsail.types.resource_name.ResourceName",
         state: "capo_lightsail.types.alarm_state.AlarmState",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.test_alarm_result.TestAlarmResult":
         """<p>Tests an alarm by displaying a banner on the Amazon Lightsail console. If a notification trigger is configured for the specified alarm, the test also sends a notification to the notification protocol (<code>Email</code> and/or <code>SMS</code>) configured for the alarm.</p> <p>An alarm is used to monitor a single metric for one of your resources. When a metric condition is met, the alarm can notify you by email, SMS text message, and a banner displayed on the Amazon Lightsail console. For more information, see <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-alarms">Alarms in Amazon Lightsail</a>.</p>
@@ -9732,9 +9732,9 @@ class AsyncLightsailClient:
 
     async def untag_resource(
         self,
+        *,
         resource_name: "capo_lightsail.types.resource_name.ResourceName",
         tag_keys: "capo_lightsail.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         resource_arn: Optional["capo_lightsail.types.resource_arn.ResourceArn"] = None,
     ) -> "capo_lightsail.types.untag_resource_result.UntagResourceResult":
@@ -9792,8 +9792,8 @@ class AsyncLightsailClient:
 
     async def update_bucket(
         self,
-        bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         *,
+        bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         access_rules: Optional["capo_lightsail.types.access_rules.AccessRules"] = None,
         versioning: Optional[
@@ -9871,9 +9871,9 @@ class AsyncLightsailClient:
 
     async def update_bucket_bundle(
         self,
+        *,
         bucket_name: "capo_lightsail.types.bucket_name.BucketName",
         bundle_id: "capo_lightsail.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.update_bucket_bundle_result.UpdateBucketBundleResult":
         """<p>Updates the bundle, or storage plan, of an existing Amazon Lightsail bucket.</p> <p>A bucket bundle specifies the monthly cost, storage space, and data transfer quota for a bucket. You can update a bucket's bundle only one time within a monthly Amazon Web Services billing cycle. To determine if you can update a bucket's bundle, use the <a href="https://docs.aws.amazon.com/lightsail/2016-11-28/api-reference/API_GetBuckets.html">GetBuckets</a> action. The <code>ableToUpdateBundle</code> parameter in the response will indicate whether you can currently update a bucket's bundle.</p> <p>Update a bucket's bundle if it's consistently going over its storage space or data transfer quota, or if a bucket's usage is consistently in the lower range of its storage space or data transfer quota. Due to the unpredictable usage fluctuations that a bucket might experience, we strongly recommend that you update a bucket's bundle only as a long-term strategy, instead of as a short-term, monthly cost-cutting measure. Choose a bucket bundle that will provide the bucket with ample storage space and data transfer for a long time to come.</p>
@@ -9925,8 +9925,8 @@ class AsyncLightsailClient:
 
     async def update_container_service(
         self,
-        service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         *,
+        service_name: "capo_lightsail.types.container_service_name.ContainerServiceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         power: Optional[
             "capo_lightsail.types.container_service_power_name.ContainerServicePowerName"
@@ -10004,8 +10004,8 @@ class AsyncLightsailClient:
 
     async def update_distribution(
         self,
-        distribution_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        distribution_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         origin: Optional["capo_lightsail.types.input_origin.InputOrigin"] = None,
         default_cache_behavior: Optional[
@@ -10182,9 +10182,9 @@ class AsyncLightsailClient:
 
     async def update_domain_entry(
         self,
+        *,
         domain_name: "capo_lightsail.types.domain_name.DomainName",
         domain_entry: "capo_lightsail.types.domain_entry.DomainEntry",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.update_domain_entry_result.UpdateDomainEntryResult":
         """<p>Updates a domain recordset after it is created.</p> <p>The <code>update domain entry</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>domain name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -10238,8 +10238,8 @@ class AsyncLightsailClient:
 
     async def update_instance_metadata_options(
         self,
-        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        instance_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         http_tokens: Optional["capo_lightsail.types.http_tokens.HttpTokens"] = None,
         http_endpoint: Optional[
@@ -10313,10 +10313,10 @@ class AsyncLightsailClient:
 
     async def update_load_balancer_attribute(
         self,
+        *,
         load_balancer_name: "capo_lightsail.types.resource_name.ResourceName",
         attribute_name: "capo_lightsail.types.load_balancer_attribute_name.LoadBalancerAttributeName",
         attribute_value: "capo_lightsail.types.string_max256.StringMax256",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.update_load_balancer_attribute_result.UpdateLoadBalancerAttributeResult":
         """<p>Updates the specified attribute for a load balancer. You can only update one attribute at a time.</p> <p>The <code>update load balancer attribute</code> operation supports tag-based access control via resource tags applied to the resource identified by <code>load balancer name</code>. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -10372,8 +10372,8 @@ class AsyncLightsailClient:
 
     async def update_relational_database(
         self,
-        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         *,
+        relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         master_user_password: Optional[
             "capo_lightsail.types.sensitive_string.SensitiveString"
@@ -10491,9 +10491,9 @@ class AsyncLightsailClient:
 
     async def update_relational_database_parameters(
         self,
+        *,
         relational_database_name: "capo_lightsail.types.resource_name.ResourceName",
         parameters: "capo_lightsail.types.relational_database_parameter_list.RelationalDatabaseParameterList",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
     ) -> "capo_lightsail.types.update_relational_database_parameters_result.UpdateRelationalDatabaseParametersResult":
         """<p>Allows the update of one or more parameters of a database in Amazon Lightsail.</p> <p>Parameter updates don't cause outages; therefore, their application is not subject to the preferred maintenance window. However, there are two ways in which parameter updates are applied: <code>dynamic</code> or <code>pending-reboot</code>. Parameters marked with a <code>dynamic</code> apply type are applied immediately. Parameters marked with a <code>pending-reboot</code> apply type are applied only after the database is rebooted using the <code>reboot relational database</code> operation.</p> <p>The <code>update relational database parameters</code> operation supports tag-based access control via resource tags applied to the resource identified by relationalDatabaseName. For more information, see the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags">Amazon Lightsail Developer Guide</a>.</p>
@@ -10547,9 +10547,9 @@ class AsyncLightsailClient:
 
     async def update_subdomain_association(
         self,
+        *,
         subdomain_name: "capo_lightsail.types.string.string",
         action: "capo_lightsail.types.subdomain_association_action.SubdomainAssociationAction",
-        *,
         config_overrides: Optional[AsyncLightsailClientConfig] = None,
         target_resource_arn: Optional["capo_lightsail.types.string.string"] = None,
     ) -> "capo_lightsail.types.update_subdomain_association_result.UpdateSubdomainAssociationResult":

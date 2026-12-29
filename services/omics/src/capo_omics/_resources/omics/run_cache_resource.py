@@ -47,8 +47,8 @@ class RunCacheResource:
 
     def create(
         self,
-        cache_s3_location: "capo_omics.types.s3_uri_for_bucket_or_object.S3UriForBucketOrObject",
         *,
+        cache_s3_location: "capo_omics.types.s3_uri_for_bucket_or_object.S3UriForBucketOrObject",
         config_overrides: Optional[OmicsClientConfig] = None,
         cache_behavior: Optional[
             "capo_omics.types.cache_behavior.CacheBehavior"
@@ -130,8 +130,8 @@ class RunCacheResource:
 
     def read(
         self,
-        id: "capo_omics.types.run_cache_id.RunCacheId",
         *,
+        id: "capo_omics.types.run_cache_id.RunCacheId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_run_cache_response.GetRunCacheResponse":
         """<p>Retrieves detailed information about the specified run cache using its ID.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-call-caching.html">Call caching for Amazon Web Services HealthOmics runs</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -180,8 +180,8 @@ class RunCacheResource:
 
     def update(
         self,
-        id: "capo_omics.types.run_cache_id.RunCacheId",
         *,
+        id: "capo_omics.types.run_cache_id.RunCacheId",
         config_overrides: Optional[OmicsClientConfig] = None,
         cache_behavior: Optional[
             "capo_omics.types.cache_behavior.CacheBehavior"
@@ -246,8 +246,8 @@ class RunCacheResource:
 
     def delete(
         self,
-        id: "capo_omics.types.run_cache_id.RunCacheId",
         *,
+        id: "capo_omics.types.run_cache_id.RunCacheId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a run cache and returns a response with no body if the operation is successful. This action removes the cache metadata stored in the service account, but does not delete the data in Amazon S3. You can access the cache data in Amazon S3, for inspection or to troubleshoot issues. You can remove old cache data using standard S3 <code>Delete</code> operations. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflow-cache-delete.html">Deleting a run cache</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -357,8 +357,8 @@ class AsyncRunCacheResource:
 
     async def create(
         self,
-        cache_s3_location: "capo_omics.types.s3_uri_for_bucket_or_object.S3UriForBucketOrObject",
         *,
+        cache_s3_location: "capo_omics.types.s3_uri_for_bucket_or_object.S3UriForBucketOrObject",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         cache_behavior: Optional[
             "capo_omics.types.cache_behavior.CacheBehavior"
@@ -441,8 +441,8 @@ class AsyncRunCacheResource:
 
     async def read(
         self,
-        id: "capo_omics.types.run_cache_id.RunCacheId",
         *,
+        id: "capo_omics.types.run_cache_id.RunCacheId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.get_run_cache_response.GetRunCacheResponse":
         """<p>Retrieves detailed information about the specified run cache using its ID.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-call-caching.html">Call caching for Amazon Web Services HealthOmics runs</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -492,8 +492,8 @@ class AsyncRunCacheResource:
 
     async def update(
         self,
-        id: "capo_omics.types.run_cache_id.RunCacheId",
         *,
+        id: "capo_omics.types.run_cache_id.RunCacheId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         cache_behavior: Optional[
             "capo_omics.types.cache_behavior.CacheBehavior"
@@ -559,8 +559,8 @@ class AsyncRunCacheResource:
 
     async def delete(
         self,
-        id: "capo_omics.types.run_cache_id.RunCacheId",
         *,
+        id: "capo_omics.types.run_cache_id.RunCacheId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> None:
         """<p>Deletes a run cache and returns a response with no body if the operation is successful. This action removes the cache metadata stored in the service account, but does not delete the data in Amazon S3. You can access the cache data in Amazon S3, for inspection or to troubleshoot issues. You can remove old cache data using standard S3 <code>Delete</code> operations. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflow-cache-delete.html">Deleting a run cache</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>

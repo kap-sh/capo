@@ -52,8 +52,8 @@ class AccountAssociationResource:
 
     def create(
         self,
-        connector_destination_id: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         *,
+        connector_destination_id: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         client_token: Optional[
             "capo_iot_managed_integrations.types.client_token.ClientToken"
@@ -156,8 +156,8 @@ class AccountAssociationResource:
 
     def read(
         self,
-        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         *,
+        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_account_association_response.GetAccountAssociationResponse":
         """<p>Get an account association for an Amazon Web Services account linked to a customer-managed destination.</p>
@@ -216,8 +216,8 @@ class AccountAssociationResource:
 
     def update(
         self,
-        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         *,
+        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         name: Optional[
             "capo_iot_managed_integrations.types.account_association_name.AccountAssociationName"
@@ -277,8 +277,8 @@ class AccountAssociationResource:
 
     def delete(
         self,
-        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         *,
+        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Remove a third-party account association for an end user.</p> <note> <p>You must first call the <code>DeregisterAccountAssociation</code> to remove the connection between the managed thing and the third-party account before calling the <code>DeleteAccountAssociation</code> API.</p> </note>
@@ -388,8 +388,8 @@ class AccountAssociationResource:
 
     def start_account_association_refresh(
         self,
-        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         *,
+        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.start_account_association_refresh_response.StartAccountAssociationRefreshResponse":
         """<p>Initiates a refresh of an existing account association to update its authorization and connection status.</p>
@@ -456,8 +456,8 @@ class AsyncAccountAssociationResource:
 
     async def create(
         self,
-        connector_destination_id: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         *,
+        connector_destination_id: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         client_token: Optional[
             "capo_iot_managed_integrations.types.client_token.ClientToken"
@@ -561,8 +561,8 @@ class AsyncAccountAssociationResource:
 
     async def read(
         self,
-        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         *,
+        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_account_association_response.GetAccountAssociationResponse":
         """<p>Get an account association for an Amazon Web Services account linked to a customer-managed destination.</p>
@@ -622,8 +622,8 @@ class AsyncAccountAssociationResource:
 
     async def update(
         self,
-        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         *,
+        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         name: Optional[
             "capo_iot_managed_integrations.types.account_association_name.AccountAssociationName"
@@ -684,8 +684,8 @@ class AsyncAccountAssociationResource:
 
     async def delete(
         self,
-        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         *,
+        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Remove a third-party account association for an end user.</p> <note> <p>You must first call the <code>DeregisterAccountAssociation</code> to remove the connection between the managed thing and the third-party account before calling the <code>DeleteAccountAssociation</code> API.</p> </note>
@@ -797,8 +797,8 @@ class AsyncAccountAssociationResource:
 
     async def start_account_association_refresh(
         self,
-        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         *,
+        account_association_id: "capo_iot_managed_integrations.types.account_association_id.AccountAssociationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.start_account_association_refresh_response.StartAccountAssociationRefreshResponse":
         """<p>Initiates a refresh of an existing account association to update its authorization and connection status.</p>

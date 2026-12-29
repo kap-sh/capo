@@ -212,10 +212,10 @@ class AsyncDirectoryServiceDataClient:
 
     async def add_group_member(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         group_name: "capo_directory_service_data.types.group_name.GroupName",
         member_name: "capo_directory_service_data.types.member_name.MemberName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         member_realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         client_token: Optional[
@@ -289,9 +289,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def create_group(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.group_name.GroupName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         group_type: Optional[
             "capo_directory_service_data.types.group_type.GroupType"
@@ -386,9 +386,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def create_user(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.user_name.UserName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         email_address: Optional[
             "capo_directory_service_data.types.email_address.EmailAddress"
@@ -486,9 +486,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def delete_group(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.group_name.GroupName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         client_token: Optional[
             "capo_directory_service_data.types.client_token.ClientToken"
@@ -554,9 +554,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def delete_user(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.user_name.UserName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         client_token: Optional[
             "capo_directory_service_data.types.client_token.ClientToken"
@@ -622,9 +622,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def describe_group(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.group_name.GroupName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         other_attributes: Optional[
@@ -702,9 +702,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def describe_user(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.user_name.UserName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         other_attributes: Optional[
             "capo_directory_service_data.types.ldap_display_name_list.LdapDisplayNameList"
@@ -784,9 +784,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def disable_user(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.user_name.UserName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         client_token: Optional[
             "capo_directory_service_data.types.client_token.ClientToken"
@@ -852,9 +852,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def list_group_members(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.group_name.GroupName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         member_realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
@@ -955,9 +955,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def iter_list_group_members(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.group_name.GroupName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         member_realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
@@ -971,11 +971,11 @@ class AsyncDirectoryServiceDataClient:
         _token = next_token
         while True:
             _response = await self.list_group_members(
-                directory_id=directory_id,
-                sam_account_name=sam_account_name,
                 config_overrides=config_overrides,
+                directory_id=directory_id,
                 realm=realm,
                 member_realm=member_realm,
+                sam_account_name=sam_account_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -989,8 +989,8 @@ class AsyncDirectoryServiceDataClient:
 
     async def list_groups(
         self,
-        directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         next_token: Optional[
@@ -1086,8 +1086,8 @@ class AsyncDirectoryServiceDataClient:
 
     async def iter_list_groups(
         self,
-        directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         next_token: Optional[
@@ -1100,8 +1100,8 @@ class AsyncDirectoryServiceDataClient:
         _token = next_token
         while True:
             _response = await self.list_groups(
-                directory_id=directory_id,
                 config_overrides=config_overrides,
+                directory_id=directory_id,
                 realm=realm,
                 next_token=_token,
                 max_results=max_results,
@@ -1116,9 +1116,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def list_groups_for_member(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.member_name.MemberName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         member_realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
@@ -1219,9 +1219,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def iter_list_groups_for_member(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.member_name.MemberName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         member_realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
@@ -1235,11 +1235,11 @@ class AsyncDirectoryServiceDataClient:
         _token = next_token
         while True:
             _response = await self.list_groups_for_member(
-                directory_id=directory_id,
-                sam_account_name=sam_account_name,
                 config_overrides=config_overrides,
+                directory_id=directory_id,
                 realm=realm,
                 member_realm=member_realm,
+                sam_account_name=sam_account_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1253,8 +1253,8 @@ class AsyncDirectoryServiceDataClient:
 
     async def list_users(
         self,
-        directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         next_token: Optional[
@@ -1348,8 +1348,8 @@ class AsyncDirectoryServiceDataClient:
 
     async def iter_list_users(
         self,
-        directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         next_token: Optional[
@@ -1362,8 +1362,8 @@ class AsyncDirectoryServiceDataClient:
         _token = next_token
         while True:
             _response = await self.list_users(
-                directory_id=directory_id,
                 config_overrides=config_overrides,
+                directory_id=directory_id,
                 realm=realm,
                 next_token=_token,
                 max_results=max_results,
@@ -1378,10 +1378,10 @@ class AsyncDirectoryServiceDataClient:
 
     async def remove_group_member(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         group_name: "capo_directory_service_data.types.group_name.GroupName",
         member_name: "capo_directory_service_data.types.member_name.MemberName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         member_realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         client_token: Optional[
@@ -1453,10 +1453,10 @@ class AsyncDirectoryServiceDataClient:
 
     async def search_groups(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         search_string: "capo_directory_service_data.types.search_string.SearchString",
         search_attributes: "capo_directory_service_data.types.ldap_display_name_list.LdapDisplayNameList",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         next_token: Optional[
@@ -1554,10 +1554,10 @@ class AsyncDirectoryServiceDataClient:
 
     async def iter_search_groups(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         search_string: "capo_directory_service_data.types.search_string.SearchString",
         search_attributes: "capo_directory_service_data.types.ldap_display_name_list.LdapDisplayNameList",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         next_token: Optional[
@@ -1570,10 +1570,10 @@ class AsyncDirectoryServiceDataClient:
         _token = next_token
         while True:
             _response = await self.search_groups(
+                config_overrides=config_overrides,
                 directory_id=directory_id,
                 search_string=search_string,
                 search_attributes=search_attributes,
-                config_overrides=config_overrides,
                 realm=realm,
                 next_token=_token,
                 max_results=max_results,
@@ -1588,10 +1588,10 @@ class AsyncDirectoryServiceDataClient:
 
     async def search_users(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         search_string: "capo_directory_service_data.types.search_string.SearchString",
         search_attributes: "capo_directory_service_data.types.ldap_display_name_list.LdapDisplayNameList",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         next_token: Optional[
@@ -1691,10 +1691,10 @@ class AsyncDirectoryServiceDataClient:
 
     async def iter_search_users(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         search_string: "capo_directory_service_data.types.search_string.SearchString",
         search_attributes: "capo_directory_service_data.types.ldap_display_name_list.LdapDisplayNameList",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         realm: Optional["capo_directory_service_data.types.realm.Realm"] = None,
         next_token: Optional[
@@ -1707,11 +1707,11 @@ class AsyncDirectoryServiceDataClient:
         _token = next_token
         while True:
             _response = await self.search_users(
+                config_overrides=config_overrides,
                 directory_id=directory_id,
+                realm=realm,
                 search_string=search_string,
                 search_attributes=search_attributes,
-                config_overrides=config_overrides,
-                realm=realm,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1725,9 +1725,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def update_group(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.group_name.GroupName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         group_type: Optional[
             "capo_directory_service_data.types.group_type.GroupType"
@@ -1829,9 +1829,9 @@ class AsyncDirectoryServiceDataClient:
 
     async def update_user(
         self,
+        *,
         directory_id: "capo_directory_service_data.types.directory_id.DirectoryId",
         sam_account_name: "capo_directory_service_data.types.user_name.UserName",
-        *,
         config_overrides: Optional[AsyncDirectoryServiceDataClientConfig] = None,
         email_address: Optional[
             "capo_directory_service_data.types.email_address.EmailAddress"

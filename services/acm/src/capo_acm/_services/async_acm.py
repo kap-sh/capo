@@ -336,9 +336,9 @@ class AsyncACMClient:
 
     async def add_tags_to_certificate(
         self,
+        *,
         certificate_arn: "capo_acm.types.arn.Arn",
         tags: "capo_acm.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to an ACM certificate. Tags are labels that you can use to identify and organize your Amazon Web Services resources. Each tag consists of a <code>key</code> and an optional <code>value</code>. You specify the certificate on input by its Amazon Resource Name (ARN). You specify the tag by using a key-value pair. </p> <note> <p>This action applies only to the <code>certificate</code> resource type. For all other ACM resource types, use <a>TagResource</a> instead.</p> </note> <p>You can apply a tag to just one certificate if you want to identify a specific characteristic of that certificate, or you can apply the same tag to multiple certificates if you want to filter for a common relationship among those certificates. Similarly, you can apply the same tag to multiple resources if you want to specify a relationship among those resources. For example, you can add the same tag to an ACM certificate and an Elastic Load Balancing load balancer to indicate that they are both used by the same website. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/tags.html">Tagging ACM certificates</a>. </p> <p>To remove one or more tags, use the <a>RemoveTagsFromCertificate</a> action. To view all of the tags that have been applied to the certificate, use the <a>ListTagsForCertificate</a> action. </p>
@@ -390,10 +390,10 @@ class AsyncACMClient:
 
     async def create_acme_domain_validation(
         self,
+        *,
         acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         domain_name: "capo_acm.types.domain_name.DomainName",
         prevalidation_options: "capo_acm.types.prevalidation_options.PrevalidationOptions",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
         idempotency_token: Optional[str] = None,
         tags: Optional["capo_acm.types.tag_list.TagList"] = None,
@@ -457,9 +457,9 @@ class AsyncACMClient:
 
     async def create_acme_endpoint(
         self,
+        *,
         authorization_behavior: "capo_acm.types.acme_authorization_behavior.AcmeAuthorizationBehavior",
         certificate_authority: "capo_acm.types.certificate_authority.CertificateAuthority",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
         idempotency_token: Optional[str] = None,
         contact: Optional["capo_acm.types.acme_contact.AcmeContact"] = None,
@@ -528,9 +528,9 @@ class AsyncACMClient:
 
     async def create_acme_external_account_binding(
         self,
+        *,
         acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         role_arn: "capo_acm.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
         idempotency_token: Optional[str] = None,
         expiration: Optional["capo_acm.types.expiration.Expiration"] = None,
@@ -596,8 +596,8 @@ class AsyncACMClient:
 
     async def delete_acme_domain_validation(
         self,
-        acme_domain_validation_arn: "capo_acm.types.acme_domain_validation_arn.AcmeDomainValidationArn",
         *,
+        acme_domain_validation_arn: "capo_acm.types.acme_domain_validation_arn.AcmeDomainValidationArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Deletes a domain validation. After deletion, the ACME endpoint can no longer issue certificates for the associated domain.</p>
@@ -644,8 +644,8 @@ class AsyncACMClient:
 
     async def delete_acme_endpoint(
         self,
-        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         *,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Deletes an ACME endpoint. After deletion, the endpoint URL is no longer accessible and ACME clients cannot issue certificates through it. Any existing external account bindings and domain validations associated with the endpoint are also deleted.</p>
@@ -692,8 +692,8 @@ class AsyncACMClient:
 
     async def delete_acme_external_account_binding(
         self,
-        acme_external_account_binding_arn: "capo_acm.types.acme_external_account_binding_arn.AcmeExternalAccountBindingArn",
         *,
+        acme_external_account_binding_arn: "capo_acm.types.acme_external_account_binding_arn.AcmeExternalAccountBindingArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Deletes an external account binding. Previously fetched credentials for this binding will no longer be usable for account registration. A deleted binding cannot be recovered.</p>
@@ -739,8 +739,8 @@ class AsyncACMClient:
 
     async def delete_certificate(
         self,
-        certificate_arn: "capo_acm.types.arn.Arn",
         *,
+        certificate_arn: "capo_acm.types.arn.Arn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Deletes a certificate and its associated private key. If this action succeeds, the certificate is not available for use by Amazon Web Services services integrated with ACM. Deleting a certificate is eventually consistent. The may be a short delay before the certificate no longer appears in the list that can be displayed by calling the <a>ListCertificates</a> action or be retrieved by calling the <a>GetCertificate</a> action.</p> <note> <p>You cannot delete an ACM certificate that is being used by another Amazon Web Services service. To delete a certificate that is in use, you must first remove the certificate association using the console or the CLI for the associated service.</p> <p>Deleting a certificate issued by a private certificate authority (CA) has no effect on the CA. You will continue to be charged for the CA until it is deleted. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/PCADeleteCA.html"> Deleting Your Private CA</a> in the <i>Private Certificate Authority User Guide</i>.</p> <p>You cannot delete a certificate with a <code>CertificateKeyPairOrigin</code> of <code>ACME</code>. ACM automatically deletes these certificates 1 year after they expire.</p> </note> <p>Deleting a certificate issued by a private certificate authority (CA) has no effect on the CA. You will continue to be charged for the CA until it is deleted. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/PCADeleteCA.html">Deleting your private CA</a> in the <i>Amazon Web Services Private Certificate Authority User Guide</i>.</p>
@@ -789,8 +789,8 @@ class AsyncACMClient:
 
     async def delete_member_certificate(
         self,
-        certificate_arn: "capo_acm.types.member_certificate_arn.MemberCertificateArn",
         *,
+        certificate_arn: "capo_acm.types.member_certificate_arn.MemberCertificateArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> (
         "capo_acm.types.delete_member_certificate_output.DeleteMemberCertificateOutput"
@@ -852,8 +852,8 @@ class AsyncACMClient:
 
     async def delete_member_certificate_authority(
         self,
-        certificate_authority_arn: "capo_acm.types.member_certificate_authority_arn.MemberCertificateAuthorityArn",
         *,
+        certificate_authority_arn: "capo_acm.types.member_certificate_authority_arn.MemberCertificateAuthorityArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         permanent_deletion_time_in_days: Optional[int] = None,
     ) -> "capo_acm.types.delete_member_certificate_authority_output.DeleteMemberCertificateAuthorityOutput":
@@ -917,9 +917,9 @@ class AsyncACMClient:
 
     async def describe_acme_account(
         self,
+        *,
         acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         account_url: str,
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.describe_acme_account_response.DescribeAcmeAccountResponse":
         """<p>Returns detailed metadata about the specified ACME account, including its status, public key thumbprint, and associated external account binding.</p>
@@ -980,8 +980,8 @@ class AsyncACMClient:
 
     async def describe_acme_domain_validation(
         self,
-        acme_domain_validation_arn: "capo_acm.types.acme_domain_validation_arn.AcmeDomainValidationArn",
         *,
+        acme_domain_validation_arn: "capo_acm.types.acme_domain_validation_arn.AcmeDomainValidationArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.describe_acme_domain_validation_response.DescribeAcmeDomainValidationResponse":
         """<p>Returns detailed metadata about the specified domain validation, including its status, domain scope, and DNS resource records required for validation.</p>
@@ -1030,8 +1030,8 @@ class AsyncACMClient:
 
     async def wait_until_acme_domain_validation_validated(
         self,
-        acme_domain_validation_arn: "capo_acm.types.acme_domain_validation_arn.AcmeDomainValidationArn",
         *,
+        acme_domain_validation_arn: "capo_acm.types.acme_domain_validation_arn.AcmeDomainValidationArn",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 300,
@@ -1040,10 +1040,10 @@ class AsyncACMClient:
         """Wait until an ACME domain validation reaches a terminal validation state.
 
         Args:
-            acme_domain_validation_arn (str): <p>The Amazon Resource Name (ARN) of the ACME domain validation.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            acme_domain_validation_arn (str): <p>The Amazon Resource Name (ARN) of the ACME domain validation.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1052,8 +1052,8 @@ class AsyncACMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_acme_domain_validation(  # noqa: F841
-                    acme_domain_validation_arn=acme_domain_validation_arn,
                     config_overrides=config_overrides,
+                    acme_domain_validation_arn=acme_domain_validation_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1095,8 +1095,8 @@ class AsyncACMClient:
 
     async def wait_until_acme_domain_validation_deleted(
         self,
-        acme_domain_validation_arn: "capo_acm.types.acme_domain_validation_arn.AcmeDomainValidationArn",
         *,
+        acme_domain_validation_arn: "capo_acm.types.acme_domain_validation_arn.AcmeDomainValidationArn",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 300,
@@ -1105,10 +1105,10 @@ class AsyncACMClient:
         """Wait until an ACME domain validation has been deleted.
 
         Args:
-            acme_domain_validation_arn (str): <p>The Amazon Resource Name (ARN) of the ACME domain validation.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            acme_domain_validation_arn (str): <p>The Amazon Resource Name (ARN) of the ACME domain validation.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1117,8 +1117,8 @@ class AsyncACMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_acme_domain_validation(  # noqa: F841
-                    acme_domain_validation_arn=acme_domain_validation_arn,
                     config_overrides=config_overrides,
+                    acme_domain_validation_arn=acme_domain_validation_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1147,8 +1147,8 @@ class AsyncACMClient:
 
     async def describe_acme_endpoint(
         self,
-        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         *,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.describe_acme_endpoint_response.DescribeAcmeEndpointResponse":
         """<p>Returns detailed metadata about the specified ACME endpoint, including its status, URL, authorization behavior, and certificate authority configuration.</p>
@@ -1197,8 +1197,8 @@ class AsyncACMClient:
 
     async def wait_until_acme_endpoint_active(
         self,
-        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         *,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 300,
@@ -1207,10 +1207,10 @@ class AsyncACMClient:
         """Wait until an ACME endpoint has finished provisioning and is ACTIVE.
 
         Args:
-            acme_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the ACME endpoint.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            acme_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the ACME endpoint.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1219,8 +1219,8 @@ class AsyncACMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_acme_endpoint(  # noqa: F841
-                    acme_endpoint_arn=acme_endpoint_arn,
                     config_overrides=config_overrides,
+                    acme_endpoint_arn=acme_endpoint_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1260,8 +1260,8 @@ class AsyncACMClient:
 
     async def wait_until_acme_endpoint_deleted(
         self,
-        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         *,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 300,
@@ -1270,10 +1270,10 @@ class AsyncACMClient:
         """Wait until an ACME endpoint has been deleted.
 
         Args:
-            acme_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the ACME endpoint.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            acme_endpoint_arn (str): <p>The Amazon Resource Name (ARN) of the ACME endpoint.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1282,8 +1282,8 @@ class AsyncACMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_acme_endpoint(  # noqa: F841
-                    acme_endpoint_arn=acme_endpoint_arn,
                     config_overrides=config_overrides,
+                    acme_endpoint_arn=acme_endpoint_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1310,8 +1310,8 @@ class AsyncACMClient:
 
     async def describe_acme_external_account_binding(
         self,
-        acme_external_account_binding_arn: "capo_acm.types.acme_external_account_binding_arn.AcmeExternalAccountBindingArn",
         *,
+        acme_external_account_binding_arn: "capo_acm.types.acme_external_account_binding_arn.AcmeExternalAccountBindingArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.describe_acme_external_account_binding_response.DescribeAcmeExternalAccountBindingResponse":
         """<p>Returns detailed metadata about the specified external account binding, including the associated IAM role, expiration time, and usage history.</p>
@@ -1360,8 +1360,8 @@ class AsyncACMClient:
 
     async def describe_certificate(
         self,
-        certificate_arn: "capo_acm.types.arn.Arn",
         *,
+        certificate_arn: "capo_acm.types.arn.Arn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.describe_certificate_response.DescribeCertificateResponse":
         """<p>Returns detailed metadata about the specified ACM certificate.</p> <p>If you have just created a certificate using the <code>RequestCertificate</code> action, there is a delay of several seconds before you can retrieve information about it.</p>
@@ -1408,8 +1408,8 @@ class AsyncACMClient:
 
     async def wait_until_certificate_validated(
         self,
-        certificate_arn: "capo_acm.types.arn.Arn",
         *,
+        certificate_arn: "capo_acm.types.arn.Arn",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 120,
@@ -1418,10 +1418,10 @@ class AsyncACMClient:
         """Wait for certificate_validated.
 
         Args:
-            certificate_arn (str): <p>The Amazon Resource Name (ARN) of the ACM certificate. The ARN must have the following form:</p> <p> <code>arn:aws:acm:region:123456789012:certificate/12345678-1234-1234-1234-123456789012</code> </p> <p>For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a>.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            certificate_arn (str): <p>The Amazon Resource Name (ARN) of the ACM certificate. The ARN must have the following form:</p> <p> <code>arn:aws:acm:region:123456789012:certificate/12345678-1234-1234-1234-123456789012</code> </p> <p>For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a>.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1430,7 +1430,7 @@ class AsyncACMClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_certificate(  # noqa: F841
-                    certificate_arn=certificate_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, certificate_arn=certificate_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -1481,9 +1481,9 @@ class AsyncACMClient:
 
     async def export_certificate(
         self,
+        *,
         certificate_arn: "capo_acm.types.arn.Arn",
         passphrase: "capo_acm.types.passphrase_blob.PassphraseBlob",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.export_certificate_response.ExportCertificateResponse":
         """<p>Exports a private certificate issued by a private certificate authority (CA) or a public certificate for use anywhere. The exported file contains the certificate, the certificate chain, and the encrypted private key associated with the public key that is embedded in the certificate. For security, you must assign a passphrase for the private key when exporting it. </p> <p>For information about exporting and formatting a certificate using the ACM console or CLI, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/export-private.html">Export a private certificate</a> and <a href="https://docs.aws.amazon.com/acm/latest/userguide/export-public-certificate">Export a public certificate</a>.</p> <note> <p>ACM public certificates created prior to June 17, 2025 cannot be exported.</p> </note>
@@ -1591,8 +1591,8 @@ class AsyncACMClient:
 
     async def get_acme_external_account_binding_credentials(
         self,
-        acme_external_account_binding_arn: "capo_acm.types.acme_external_account_binding_arn.AcmeExternalAccountBindingArn",
         *,
+        acme_external_account_binding_arn: "capo_acm.types.acme_external_account_binding_arn.AcmeExternalAccountBindingArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.get_acme_external_account_binding_credentials_response.GetAcmeExternalAccountBindingCredentialsResponse":
         """<p>Retrieves the key ID and MAC key credentials for an external account binding. These credentials are used by ACME clients during account registration to bind to the endpoint.</p>
@@ -1653,8 +1653,8 @@ class AsyncACMClient:
 
     async def get_certificate(
         self,
-        certificate_arn: "capo_acm.types.arn.Arn",
         *,
+        certificate_arn: "capo_acm.types.arn.Arn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.get_certificate_response.GetCertificateResponse":
         """<p>Retrieves a certificate and its certificate chain. The certificate may be either a public or private certificate issued using the ACM <code>RequestCertificate</code> action, or a certificate imported into ACM using the <code>ImportCertificate</code> action. The chain consists of the certificate of the issuing CA and the intermediate certificates of any other subordinate CAs. All of the certificates are base64 encoded. You can use <a href="https://wiki.openssl.org/index.php/Command_Line_Utilities">OpenSSL</a> to decode the certificates and inspect individual fields.</p>
@@ -1761,8 +1761,8 @@ class AsyncACMClient:
 
     async def get_inventory_insights(
         self,
-        requested_aggregates: "capo_acm.types.inventory_aggregate_request_list.InventoryAggregateRequestList",
         *,
+        requested_aggregates: "capo_acm.types.inventory_aggregate_request_list.InventoryAggregateRequestList",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.get_inventory_insights_output.GetInventoryInsightsOutput":
         """Returns certificate counts from Certificate inventory for organizations, broken down by the requested aggregates. The certificate inventory is the set of certificates observed in the organization's accounts. An aggregate groups the count by one property, such as Region or key algorithm. Every aggregate except EXPIRY_WINDOW is ranked: it lists groups largest first and omits empty groups. The counts are precomputed, so the response and each aggregate result carry their own UpdatedAt, which can be earlier than the request. For a count under any other filter, use SearchInventory, whose TotalCount is computed at query time. Each aggregate is computed on its own, so one aggregate can be FAILED while the others are COMPLETE. Before the first PutInventoryConfiguration call, and while ProvisioningStatus is ENABLING, the counts might not be computed yet. Until they are, CertificateCount is 0 and UpdatedAt is absent. Ranked aggregates are COMPLETE with an empty Groups list. EXPIRY_WINDOW is FAILED until the first daily EXPIRY_WINDOW computation has run. While Status is DISABLED, retained data is served until retention removes it. The caller must be the organization's management account or its delegated administrator. If the caller's account is not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The message names the unmet condition. GetInventoryInsights does not return ResourceNotFoundException. Before the first PutInventoryConfiguration call, only the management account can call it; a delegated administrator receives AccessDeniedException. A repeated aggregate returns ValidationException. An entry that selects no aggregate, or more than one, also returns ValidationException.
@@ -1832,9 +1832,9 @@ class AsyncACMClient:
 
     async def import_certificate(
         self,
+        *,
         certificate: "capo_acm.types.certificate_body_blob.CertificateBodyBlob",
         private_key: "capo_acm.types.private_key_blob.PrivateKeyBlob",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
         certificate_arn: Optional["capo_acm.types.arn.Arn"] = None,
         certificate_chain: Optional[
@@ -1911,8 +1911,8 @@ class AsyncACMClient:
 
     async def list_acme_accounts(
         self,
-        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         *,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1977,8 +1977,8 @@ class AsyncACMClient:
 
     async def iter_list_acme_accounts(
         self,
-        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         *,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1986,10 +1986,10 @@ class AsyncACMClient:
         _token = next_token
         while True:
             _response = await self.list_acme_accounts(
-                acme_endpoint_arn=acme_endpoint_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                acme_endpoint_arn=acme_endpoint_arn,
             )
             _page = _resolve_path(_response, ("acme_accounts",))
             for _item in _page or []:
@@ -2001,8 +2001,8 @@ class AsyncACMClient:
 
     async def list_acme_domain_validations(
         self,
-        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         *,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2059,8 +2059,8 @@ class AsyncACMClient:
 
     async def iter_list_acme_domain_validations(
         self,
-        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         *,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2068,10 +2068,10 @@ class AsyncACMClient:
         _token = next_token
         while True:
             _response = await self.list_acme_domain_validations(
-                acme_endpoint_arn=acme_endpoint_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                acme_endpoint_arn=acme_endpoint_arn,
             )
             _page = _resolve_path(_response, ("acme_domain_validations",))
             for _item in _page or []:
@@ -2158,8 +2158,8 @@ class AsyncACMClient:
 
     async def list_acme_external_account_bindings(
         self,
-        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         *,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2216,8 +2216,8 @@ class AsyncACMClient:
 
     async def iter_list_acme_external_account_bindings(
         self,
-        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         *,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2225,10 +2225,10 @@ class AsyncACMClient:
         _token = next_token
         while True:
             _response = await self.list_acme_external_account_bindings(
-                acme_endpoint_arn=acme_endpoint_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                acme_endpoint_arn=acme_endpoint_arn,
             )
             _page = _resolve_path(_response, ("external_account_bindings",))
             for _item in _page or []:
@@ -2240,8 +2240,8 @@ class AsyncACMClient:
 
     async def list_certificate_domain_validations(
         self,
-        certificate_arn: "capo_acm.types.certificate_arn.CertificateArn",
         *,
+        certificate_arn: "capo_acm.types.certificate_arn.CertificateArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         next_token: Optional["capo_acm.types.next_token.NextToken"] = None,
         max_items: Optional["capo_acm.types.max_items.MaxItems"] = None,
@@ -2297,8 +2297,8 @@ class AsyncACMClient:
 
     async def iter_list_certificate_domain_validations(
         self,
-        certificate_arn: "capo_acm.types.certificate_arn.CertificateArn",
         *,
+        certificate_arn: "capo_acm.types.certificate_arn.CertificateArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         next_token: Optional["capo_acm.types.next_token.NextToken"] = None,
         max_items: Optional["capo_acm.types.max_items.MaxItems"] = None,
@@ -2306,8 +2306,8 @@ class AsyncACMClient:
         _token = next_token
         while True:
             _response = await self.list_certificate_domain_validations(
-                certificate_arn=certificate_arn,
                 config_overrides=config_overrides,
+                certificate_arn=certificate_arn,
                 next_token=_token,
                 max_items=max_items,
             )
@@ -2442,8 +2442,8 @@ class AsyncACMClient:
 
     async def list_inventory_findings(
         self,
-        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
         *,
+        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         severity: Optional["capo_acm.types.finding_severity.FindingSeverity"] = None,
         max_results: Optional[int] = None,
@@ -2522,8 +2522,8 @@ class AsyncACMClient:
 
     async def iter_list_inventory_findings(
         self,
-        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
         *,
+        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         severity: Optional["capo_acm.types.finding_severity.FindingSeverity"] = None,
         max_results: Optional[int] = None,
@@ -2532,8 +2532,8 @@ class AsyncACMClient:
         _token = next_token
         while True:
             _response = await self.list_inventory_findings(
-                certificate_identifier=certificate_identifier,
                 config_overrides=config_overrides,
+                certificate_identifier=certificate_identifier,
                 severity=severity,
                 max_results=max_results,
                 next_token=_token,
@@ -2548,8 +2548,8 @@ class AsyncACMClient:
 
     async def list_inventory_related_resources(
         self,
-        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
         *,
+        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2616,8 +2616,8 @@ class AsyncACMClient:
 
     async def iter_list_inventory_related_resources(
         self,
-        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
         *,
+        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2625,8 +2625,8 @@ class AsyncACMClient:
         _token = next_token
         while True:
             _response = await self.list_inventory_related_resources(
-                certificate_identifier=certificate_identifier,
                 config_overrides=config_overrides,
+                certificate_identifier=certificate_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2640,8 +2640,8 @@ class AsyncACMClient:
 
     async def list_inventory_usages(
         self,
-        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
         *,
+        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2708,8 +2708,8 @@ class AsyncACMClient:
 
     async def iter_list_inventory_usages(
         self,
-        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
         *,
+        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2717,8 +2717,8 @@ class AsyncACMClient:
         _token = next_token
         while True:
             _response = await self.list_inventory_usages(
-                certificate_identifier=certificate_identifier,
                 config_overrides=config_overrides,
+                certificate_identifier=certificate_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2732,8 +2732,8 @@ class AsyncACMClient:
 
     async def list_tags_for_certificate(
         self,
-        certificate_arn: "capo_acm.types.arn.Arn",
         *,
+        certificate_arn: "capo_acm.types.arn.Arn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.list_tags_for_certificate_response.ListTagsForCertificateResponse":
         """<p>Lists the tags that have been applied to the ACM certificate. Use the certificate's Amazon Resource Name (ARN) to specify the certificate. To add a tag to an ACM certificate, use the <a>AddTagsToCertificate</a> action. To delete a tag, use the <a>RemoveTagsFromCertificate</a> action. </p> <note> <p>This action applies only to the <code>certificate</code> resource type. For all other ACM resource types, use <a>ListTagsForResource</a> instead.</p> </note>
@@ -2780,8 +2780,8 @@ class AsyncACMClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_acm.types.arn.Arn",
         *,
+        resource_arn: "capo_acm.types.arn.Arn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags associated with an ACM resource.</p> <note> <p>Use this action for all ACM resource types except the <code>certificate</code> resource type. For certificate resources, use <a>ListTagsForCertificate</a> instead.</p> </note> <p>To add one or more tags, use the <a>TagResource</a> action. To remove one or more tags, use the <a>UntagResource</a> action.</p>
@@ -2827,8 +2827,8 @@ class AsyncACMClient:
 
     async def put_account_configuration(
         self,
-        idempotency_token: "capo_acm.types.idempotency_token.IdempotencyToken",
         *,
+        idempotency_token: "capo_acm.types.idempotency_token.IdempotencyToken",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         expiry_events: Optional[
             "capo_acm.types.expiry_events_configuration.ExpiryEventsConfiguration"
@@ -2880,10 +2880,10 @@ class AsyncACMClient:
 
     async def put_inventory_configuration(
         self,
+        *,
         regional_scope: "capo_acm.types.regional_scope.RegionalScope",
         account_scope: "capo_acm.types.account_scope.AccountScope",
         status: "capo_acm.types.inventory_status.InventoryStatus",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
         data_retention_days: Optional[int] = None,
         lifecycle_management: Optional[
@@ -2994,9 +2994,9 @@ class AsyncACMClient:
 
     async def remove_tags_from_certificate(
         self,
+        *,
         certificate_arn: "capo_acm.types.arn.Arn",
         tags: "capo_acm.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Remove one or more tags from an ACM certificate. A tag consists of a key-value pair. If you do not specify the value portion of the tag when calling this function, the tag will be removed regardless of value. If you specify a value, the tag is removed only if it is associated with the specified value. </p> <note> <p>This action applies only to the <code>certificate</code> resource type. For all other ACM resource types, use <a>UntagResource</a> instead.</p> </note> <p>To add tags to a certificate, use the <a>AddTagsToCertificate</a> action. To view all of the tags that have been applied to a specific ACM certificate, use the <a>ListTagsForCertificate</a> action. </p>
@@ -3047,8 +3047,8 @@ class AsyncACMClient:
 
     async def renew_certificate(
         self,
-        certificate_arn: "capo_acm.types.arn.Arn",
         *,
+        certificate_arn: "capo_acm.types.arn.Arn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Renews an <a href="https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html">eligible ACM certificate</a>. In order to renew your Amazon Web Services Private CA certificates with ACM, you must first <a href="https://docs.aws.amazon.com/privateca/latest/userguide/assign-permissions.html#PcaPermissions">grant the ACM service principal permission to do so</a>. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html">Testing Managed Renewal</a> in the ACM User Guide.</p>
@@ -3094,8 +3094,8 @@ class AsyncACMClient:
 
     async def renew_member_certificate(
         self,
-        certificate_arn: "capo_acm.types.member_certificate_arn.MemberCertificateArn",
         *,
+        certificate_arn: "capo_acm.types.member_certificate_arn.MemberCertificateArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.renew_member_certificate_output.RenewMemberCertificateOutput":
         """Renews an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization. ACM applies the rules of its RenewCertificate operation, including which certificates it can renew. For details, see RenewCertificate in the AWS Certificate Manager API Reference. The caller must be the organization's management account or its delegated administrator. The operation acts in the member account and Region that the certificate ARN names. It returns AccessDeniedException in these cases, and, except where noted, the message names the unmet condition: - The caller's account is not in an organization, or the organization is not active in AWS Certificate Manager. - The caller is neither the management account nor the delegated administrator. - The certificate is in the caller's own account. Call the ACM operation in that account instead. - The organization has no certificate inventory configuration. - Certificate actions for organizations are turned off. Certificate actions are the operations that act on certificates and certificate authorities in member accounts. Turn them on with LifecycleManagement in PutInventoryConfiguration. - The certificate's Region is outside the RegionalScope of the configuration. - The certificate's account is not an active member of the organization, or is outside the AccountScope of the configuration. - The Regions enabled for the certificate's account are not recorded yet. - AWS Certificate Manager is not authorized to act in the certificate's account, because the account is not in the organization or access setup there has not finished. If member operations are not available in the Region you call, the operation returns AccessDeniedException with the message Unauthorized, before any of the checks above. An ARN that is malformed, does not name an ACM certificate, is in another partition, or names an unknown Region also returns AccessDeniedException with the message Unauthorized. A call outside the organization's home Region returns ResourceNotFoundException, and the message names the home Region. A certificate ARN whose Region is not enabled for its account, or where ACM is not available, returns ValidationException. A certificate ARN that is too long for the operation to act on, even within the length limit of CertificateArn, also returns ValidationException. Errors that ACM returns in the member account are returned as these errors: - ResourceNotFoundException: ACM did not find the certificate. - ConflictException: ACM reports a conflict, such as a certificate state that does not allow the change. - ValidationException: ACM rejects the request, or reports that a quota is reached. - ThrottlingException: ACM throttles the call. Any other error returns InternalServerException.
@@ -3155,8 +3155,8 @@ class AsyncACMClient:
 
     async def request_certificate(
         self,
-        domain_name: "capo_acm.types.domain_name_string.DomainNameString",
         *,
+        domain_name: "capo_acm.types.domain_name_string.DomainNameString",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         validation_method: Optional[
             "capo_acm.types.validation_method.ValidationMethod"
@@ -3267,10 +3267,10 @@ class AsyncACMClient:
 
     async def resend_validation_email(
         self,
+        *,
         certificate_arn: "capo_acm.types.arn.Arn",
         domain: "capo_acm.types.domain_name_string.DomainNameString",
         validation_domain: "capo_acm.types.domain_name_string.DomainNameString",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Resends the email that requests domain ownership validation. The domain owner or an authorized representative must approve the ACM certificate before it can be issued. The certificate can be approved by clicking a link in the mail to navigate to the Amazon certificate approval website and then clicking <b>I Approve</b>. However, the validation email can be blocked by spam filters. Therefore, if you do not receive the original mail, you can request that the mail be resent within 72 hours of requesting the ACM certificate. If more than 72 hours have elapsed since your original request or since your last attempt to resend validation mail, you must request a new certificate. For more information about setting up your contact email addresses, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/setup-email.html">Configure Email for your Domain</a>. </p>
@@ -3321,8 +3321,8 @@ class AsyncACMClient:
 
     async def restore_member_certificate_authority(
         self,
-        certificate_authority_arn: "capo_acm.types.member_certificate_authority_arn.MemberCertificateAuthorityArn",
         *,
+        certificate_authority_arn: "capo_acm.types.member_certificate_authority_arn.MemberCertificateAuthorityArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.restore_member_certificate_authority_output.RestoreMemberCertificateAuthorityOutput":
         """Restores a deleted private certificate authority (CA) in a member account of the caller's organization. AWS Private Certificate Authority (AWS Private CA) applies the rules of its RestoreCertificateAuthority operation, including which CAs can be restored and until when. For details, see RestoreCertificateAuthority in the AWS Private CA API Reference. The caller must be the organization's management account or its delegated administrator, Certificate actions for organizations must be on, and the call must be made in the organization's home Region. For every check and error, see UpdateMemberCertificateAuthority.
@@ -3382,9 +3382,9 @@ class AsyncACMClient:
 
     async def revoke_acme_account(
         self,
+        *,
         acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         account_url: str,
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Revokes an ACME account, preventing it from requesting or revoking certificates. This operation is irreversible.</p>
@@ -3434,8 +3434,8 @@ class AsyncACMClient:
 
     async def revoke_acme_external_account_binding(
         self,
-        acme_external_account_binding_arn: "capo_acm.types.acme_external_account_binding_arn.AcmeExternalAccountBindingArn",
         *,
+        acme_external_account_binding_arn: "capo_acm.types.acme_external_account_binding_arn.AcmeExternalAccountBindingArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Revokes an external account binding, preventing new ACME accounts from being registered using this binding. Existing ACME accounts that were previously registered using the binding are not affected and must be revoked separately.</p>
@@ -3483,9 +3483,9 @@ class AsyncACMClient:
 
     async def revoke_certificate(
         self,
+        *,
         certificate_arn: "capo_acm.types.arn.Arn",
         revocation_reason: "capo_acm.types.revocation_reason.RevocationReason",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.revoke_certificate_response.RevokeCertificateResponse":
         """<p>Revokes a public ACM certificate. You can only revoke certificates that have been previously exported.</p> <important> <p>Once a certificate is revoked, you cannot reuse the certificate. Revoking a certificate is permanent.</p> </important>
@@ -3538,9 +3538,9 @@ class AsyncACMClient:
 
     async def revoke_member_certificate(
         self,
+        *,
         certificate_arn: "capo_acm.types.member_certificate_arn.MemberCertificateArn",
         revocation_reason: "capo_acm.types.acm_revocation_reason.AcmRevocationReason",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> (
         "capo_acm.types.revoke_member_certificate_output.RevokeMemberCertificateOutput"
@@ -3604,10 +3604,10 @@ class AsyncACMClient:
 
     async def revoke_member_issued_certificate(
         self,
+        *,
         certificate_authority_arn: "capo_acm.types.member_certificate_authority_arn.MemberCertificateAuthorityArn",
         certificate_serial: "capo_acm.types.certificate_serial_number.CertificateSerialNumber",
         revocation_reason: "capo_acm.types.private_ca_revocation_reason.PrivateCaRevocationReason",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.revoke_member_issued_certificate_output.RevokeMemberIssuedCertificateOutput":
         """Revokes a certificate that a private certificate authority (CA) in a member account of the caller's organization issued. AWS Private Certificate Authority (AWS Private CA) applies the rules of its RevokeCertificate operation, including which certificates it can revoke. For details, see RevokeCertificate in the AWS Private CA API Reference. The caller must be the organization's management account or its delegated administrator, Certificate actions for organizations must be on, and the call must be made in the organization's home Region. For every check and error, see UpdateMemberCertificateAuthority.
@@ -3891,9 +3891,9 @@ class AsyncACMClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_acm.types.arn.Arn",
         tags: "capo_acm.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to an ACM resource. Tags are labels that you can use to identify and organize your Amazon Web Services resources. Each tag consists of a <code>key</code> and an optional <code>value</code>.</p> <note> <p>Use this action for all ACM resource types except the <code>certificate</code> resource type. For certificate resources, use <a>AddTagsToCertificate</a> instead.</p> </note> <p>To remove one or more tags, use the <a>UntagResource</a> action. To view all of the tags that have been applied to a resource, use the <a>ListTagsForResource</a> action.</p>
@@ -3940,9 +3940,9 @@ class AsyncACMClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_acm.types.arn.Arn",
         tag_keys: "capo_acm.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Removes one or more tags from an ACM resource.</p> <note> <p>Use this action for all ACM resource types except the <code>certificate</code> resource type. For certificate resources, use <a>RemoveTagsFromCertificate</a> instead.</p> </note> <p>To add one or more tags, use the <a>TagResource</a> action. To view all of the tags that have been applied to a resource, use the <a>ListTagsForResource</a> action.</p>
@@ -3988,8 +3988,8 @@ class AsyncACMClient:
 
     async def update_acme_domain_validation(
         self,
-        acme_domain_validation_arn: "capo_acm.types.acme_domain_validation_arn.AcmeDomainValidationArn",
         *,
+        acme_domain_validation_arn: "capo_acm.types.acme_domain_validation_arn.AcmeDomainValidationArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         prevalidation_options: Optional[
             "capo_acm.types.prevalidation_options.PrevalidationOptions"
@@ -4043,8 +4043,8 @@ class AsyncACMClient:
 
     async def update_acme_endpoint(
         self,
-        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         *,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         authorization_behavior: Optional[
             "capo_acm.types.acme_authorization_behavior.AcmeAuthorizationBehavior"
@@ -4108,9 +4108,9 @@ class AsyncACMClient:
 
     async def update_certificate_options(
         self,
+        *,
         certificate_arn: "capo_acm.types.arn.Arn",
         options: "capo_acm.types.certificate_options.CertificateOptions",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> None:
         """<p>Updates certificate options. You can use this operation to change the domain validation method or specify whether to export your certificate. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/email-to-dns-migration.html">Migrate from email to DNS validation</a> and <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html">Certificate Manager Exportable Managed Certificates</a>.</p>
@@ -4160,8 +4160,8 @@ class AsyncACMClient:
 
     async def update_member_certificate_authority(
         self,
-        certificate_authority_arn: "capo_acm.types.member_certificate_authority_arn.MemberCertificateAuthorityArn",
         *,
+        certificate_authority_arn: "capo_acm.types.member_certificate_authority_arn.MemberCertificateAuthorityArn",
         config_overrides: Optional[AsyncACMClientConfig] = None,
         status: Optional[
             "capo_acm.types.private_ca_certificate_authority_status.PrivateCaCertificateAuthorityStatus"
@@ -4233,9 +4233,9 @@ class AsyncACMClient:
 
     async def update_member_certificate_options(
         self,
+        *,
         certificate_arn: "capo_acm.types.member_certificate_arn.MemberCertificateArn",
         options: "capo_acm.types.acm_certificate_options.AcmCertificateOptions",
-        *,
         config_overrides: Optional[AsyncACMClientConfig] = None,
     ) -> "capo_acm.types.update_member_certificate_options_output.UpdateMemberCertificateOptionsOutput":
         """Updates the options of an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization. ACM applies the rules of its UpdateCertificateOptions operation, including which options can change after a certificate is created. For details, see UpdateCertificateOptions in the AWS Certificate Manager API Reference. An option you omit is not sent to ACM, so it is unchanged. A request that sets neither Export nor ValidationMethod returns ValidationException. The caller must be the organization's management account or its delegated administrator, Certificate actions for organizations must be on, and the call must be made in the organization's home Region. For every check and error, see RenewMemberCertificate.

@@ -71,9 +71,9 @@ class AgentResource:
     def create(
         self,
         agent_runtime_name: "capo_bedrock_agentcore_control.types.agent_runtime_name.AgentRuntimeName",
+        *,
         agent_runtime_artifact: "capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact",
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         network_configuration: Optional[
             "capo_bedrock_agentcore_control.types.network_configuration.NetworkConfiguration"
@@ -303,9 +303,9 @@ class AgentResource:
     def update(
         self,
         agent_runtime_id: "capo_bedrock_agentcore_control.types.agent_runtime_id.AgentRuntimeId",
+        *,
         agent_runtime_artifact: "capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact",
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         network_configuration: Optional[
             "capo_bedrock_agentcore_control.types.network_configuration.NetworkConfiguration"
@@ -677,9 +677,9 @@ class AsyncAgentResource:
     async def create(
         self,
         agent_runtime_name: "capo_bedrock_agentcore_control.types.agent_runtime_name.AgentRuntimeName",
+        *,
         agent_runtime_artifact: "capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact",
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         network_configuration: Optional[
             "capo_bedrock_agentcore_control.types.network_configuration.NetworkConfiguration"
@@ -911,9 +911,9 @@ class AsyncAgentResource:
     async def update(
         self,
         agent_runtime_id: "capo_bedrock_agentcore_control.types.agent_runtime_id.AgentRuntimeId",
+        *,
         agent_runtime_artifact: "capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact",
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         network_configuration: Optional[
             "capo_bedrock_agentcore_control.types.network_configuration.NetworkConfiguration"

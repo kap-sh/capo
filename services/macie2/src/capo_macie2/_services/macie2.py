@@ -1134,8 +1134,8 @@ class Macie2Client:
 
     def delete_allow_list(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
         ignore_job_checks: Optional["capo_macie2.types.__string.__string"] = None,
     ) -> "capo_macie2.types.delete_allow_list_response.DeleteAllowListResponse":
@@ -1187,8 +1187,8 @@ class Macie2Client:
 
     def delete_custom_data_identifier(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> "capo_macie2.types.delete_custom_data_identifier_response.DeleteCustomDataIdentifierResponse":
         """<p>Soft deletes a custom data identifier.</p>
@@ -1238,8 +1238,8 @@ class Macie2Client:
 
     def delete_findings_filter(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> (
         "capo_macie2.types.delete_findings_filter_response.DeleteFindingsFilterResponse"
@@ -1344,8 +1344,8 @@ class Macie2Client:
 
     def delete_member(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> "capo_macie2.types.delete_member_response.DeleteMemberResponse":
         """<p>Deletes the association between an Amazon Macie administrator account and an account.</p>
@@ -1486,8 +1486,8 @@ class Macie2Client:
 
     def describe_classification_job(
         self,
-        job_id: "capo_macie2.types.__string.__string",
         *,
+        job_id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> "capo_macie2.types.describe_classification_job_response.DescribeClassificationJobResponse":
         """<p>Retrieves the status and settings for a classification job.</p>
@@ -1760,8 +1760,8 @@ class Macie2Client:
 
     def disassociate_member(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> "capo_macie2.types.disassociate_member_response.DisassociateMemberResponse":
         """<p>Disassociates an Amazon Macie administrator account from a member account.</p>
@@ -1972,8 +1972,8 @@ class Macie2Client:
 
     def get_allow_list(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> "capo_macie2.types.get_allow_list_response.GetAllowListResponse":
         """<p>Retrieves the settings and status of an allow list.</p>
@@ -2155,8 +2155,8 @@ class Macie2Client:
 
     def get_classification_scope(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> "capo_macie2.types.get_classification_scope_response.GetClassificationScopeResponse":
         """<p>Retrieves the classification scope settings for an account.</p>
@@ -2204,8 +2204,8 @@ class Macie2Client:
 
     def get_custom_data_identifier(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> "capo_macie2.types.get_custom_data_identifier_response.GetCustomDataIdentifierResponse":
         """<p>Retrieves the criteria and other settings for a custom data identifier.</p>
@@ -2312,8 +2312,8 @@ class Macie2Client:
 
     def get_findings_filter(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> "capo_macie2.types.get_findings_filter_response.GetFindingsFilterResponse":
         """<p>Retrieves the criteria and other settings for a findings filter.</p>
@@ -2604,8 +2604,8 @@ class Macie2Client:
 
     def get_member(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> "capo_macie2.types.get_member_response.GetMemberResponse":
         """<p>Retrieves information about an account that's associated with an Amazon Macie administrator account.</p>
@@ -2743,8 +2743,8 @@ class Macie2Client:
 
     def get_sensitive_data_occurrences(
         self,
-        finding_id: "capo_macie2.types.__string.__string",
         *,
+        finding_id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> "capo_macie2.types.get_sensitive_data_occurrences_response.GetSensitiveDataOccurrencesResponse":
         """<p>Retrieves occurrences of sensitive data reported by a finding.</p>
@@ -2793,8 +2793,8 @@ class Macie2Client:
 
     def wait_until_finding_revealed(
         self,
-        finding_id: "capo_macie2.types.__string.__string",
         *,
+        finding_id: "capo_macie2.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -2803,10 +2803,10 @@ class Macie2Client:
         """Wait until the sensitive data occurrences are ready.
 
         Args:
-            finding_id (str): <p>The unique identifier for the finding.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            finding_id (str): <p>The unique identifier for the finding.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2815,7 +2815,7 @@ class Macie2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_sensitive_data_occurrences(  # noqa: F841
-                    finding_id=finding_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, finding_id=finding_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -2842,8 +2842,8 @@ class Macie2Client:
 
     def get_sensitive_data_occurrences_availability(
         self,
-        finding_id: "capo_macie2.types.__string.__string",
         *,
+        finding_id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> "capo_macie2.types.get_sensitive_data_occurrences_availability_response.GetSensitiveDataOccurrencesAvailabilityResponse":
         """<p>Checks whether occurrences of sensitive data can be retrieved for a finding.</p>
@@ -2891,8 +2891,8 @@ class Macie2Client:
 
     def get_sensitivity_inspection_template(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> "capo_macie2.types.get_sensitivity_inspection_template_response.GetSensitivityInspectionTemplateResponse":
         """<p>Retrieves the settings for the sensitivity inspection template for an account.</p>
@@ -4206,8 +4206,8 @@ class Macie2Client:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_macie2.types.__string.__string",
         *,
+        resource_arn: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
     ) -> (
         "capo_macie2.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -4460,8 +4460,8 @@ class Macie2Client:
 
     def tag_resource(
         self,
-        resource_arn: "capo_macie2.types.__string.__string",
         *,
+        resource_arn: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
         tags: Optional["capo_macie2.types.tag_map.TagMap"] = None,
     ) -> "capo_macie2.types.tag_resource_response.TagResourceResponse":
@@ -4581,8 +4581,8 @@ class Macie2Client:
 
     def untag_resource(
         self,
-        resource_arn: "capo_macie2.types.__string.__string",
         *,
+        resource_arn: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
         tag_keys: Optional[
             "capo_macie2.types.__list_of__string.__listOf__string"
@@ -4631,8 +4631,8 @@ class Macie2Client:
 
     def update_allow_list(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
         criteria: Optional[
             "capo_macie2.types.allow_list_criteria.AllowListCriteria"
@@ -4756,8 +4756,8 @@ class Macie2Client:
 
     def update_classification_job(
         self,
-        job_id: "capo_macie2.types.__string.__string",
         *,
+        job_id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
         job_status: Optional["capo_macie2.types.job_status.JobStatus"] = None,
     ) -> "capo_macie2.types.update_classification_job_response.UpdateClassificationJobResponse":
@@ -4811,8 +4811,8 @@ class Macie2Client:
 
     def update_classification_scope(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
         s3: Optional[
             "capo_macie2.types.s3_classification_scope_update.S3ClassificationScopeUpdate"
@@ -4866,8 +4866,8 @@ class Macie2Client:
 
     def update_findings_filter(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
         action: Optional[
             "capo_macie2.types.findings_filter_action.FindingsFilterAction"
@@ -5005,8 +5005,8 @@ class Macie2Client:
 
     def update_member_session(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
         status: Optional["capo_macie2.types.macie_status.MacieStatus"] = None,
     ) -> "capo_macie2.types.update_member_session_response.UpdateMemberSessionResponse":
@@ -5279,8 +5279,8 @@ class Macie2Client:
 
     def update_sensitivity_inspection_template(
         self,
-        id: "capo_macie2.types.__string.__string",
         *,
+        id: "capo_macie2.types.__string.__string",
         config_overrides: Optional[Macie2ClientConfig] = None,
         description: Optional["capo_macie2.types.__string.__string"] = None,
         excludes: Optional[

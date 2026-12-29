@@ -235,11 +235,11 @@ class NovaActClient:
 
     def create_act(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
         session_id: "capo_nova_act.types.uuid_string.UuidString",
         task: "capo_nova_act.types.task.Task",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         tool_specs: Optional["capo_nova_act.types.tool_specs.ToolSpecs"] = None,
         client_token: Optional["capo_nova_act.types.client_token.ClientToken"] = None,
@@ -311,8 +311,8 @@ class NovaActClient:
 
     def list_acts(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[NovaActClientConfig] = None,
         workflow_run_id: Optional["capo_nova_act.types.uuid_string.UuidString"] = None,
         session_id: Optional["capo_nova_act.types.uuid_string.UuidString"] = None,
@@ -381,8 +381,8 @@ class NovaActClient:
 
     def iter_list_acts(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[NovaActClientConfig] = None,
         workflow_run_id: Optional["capo_nova_act.types.uuid_string.UuidString"] = None,
         session_id: Optional["capo_nova_act.types.uuid_string.UuidString"] = None,
@@ -393,8 +393,8 @@ class NovaActClient:
         _token = next_token
         while True:
             _response = self.list_acts(
-                workflow_definition_name=workflow_definition_name,
                 config_overrides=config_overrides,
+                workflow_definition_name=workflow_definition_name,
                 workflow_run_id=workflow_run_id,
                 session_id=session_id,
                 max_results=max_results,
@@ -411,12 +411,12 @@ class NovaActClient:
 
     def invoke_act_step(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
         session_id: "capo_nova_act.types.uuid_string.UuidString",
         act_id: "capo_nova_act.types.uuid_string.UuidString",
         call_results: "capo_nova_act.types.call_results.CallResults",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         previous_step_id: Optional["capo_nova_act.types.uuid_string.UuidString"] = None,
     ) -> "capo_nova_act.types.invoke_act_step_response.InvokeActStepResponse":
@@ -497,12 +497,12 @@ class NovaActClient:
 
     def update_act(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
         session_id: "capo_nova_act.types.uuid_string.UuidString",
         act_id: "capo_nova_act.types.uuid_string.UuidString",
         status: "capo_nova_act.types.act_status.ActStatus",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         error: Optional["capo_nova_act.types.act_error.ActError"] = None,
     ) -> "capo_nova_act.types.update_act_response.UpdateActResponse":
@@ -570,8 +570,8 @@ class NovaActClient:
 
     def list_models(
         self,
-        client_compatibility_version: int,
         *,
+        client_compatibility_version: int,
         config_overrides: Optional[NovaActClientConfig] = None,
     ) -> "capo_nova_act.types.list_models_response.ListModelsResponse":
         """<p>Lists all available AI models that can be used for workflow execution, including their status and compatibility information.</p>
@@ -617,9 +617,9 @@ class NovaActClient:
 
     def create_session(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         client_token: Optional["capo_nova_act.types.client_token.ClientToken"] = None,
     ) -> "capo_nova_act.types.create_session_response.CreateSessionResponse":
@@ -676,9 +676,9 @@ class NovaActClient:
 
     def list_sessions(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         max_results: Optional["capo_nova_act.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_nova_act.types.next_token.NextToken"] = None,
@@ -741,9 +741,9 @@ class NovaActClient:
 
     def iter_list_sessions(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         max_results: Optional["capo_nova_act.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_nova_act.types.next_token.NextToken"] = None,
@@ -752,9 +752,9 @@ class NovaActClient:
         _token = next_token
         while True:
             _response = self.list_sessions(
+                config_overrides=config_overrides,
                 workflow_definition_name=workflow_definition_name,
                 workflow_run_id=workflow_run_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 sort_order=sort_order,
@@ -769,8 +769,8 @@ class NovaActClient:
 
     def create_workflow_definition(
         self,
-        name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[NovaActClientConfig] = None,
         description: Optional[
             "capo_nova_act.types.workflow_description.WorkflowDescription"
@@ -848,8 +848,8 @@ class NovaActClient:
 
     def get_workflow_definition(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[NovaActClientConfig] = None,
     ) -> "capo_nova_act.types.get_workflow_definition_response.GetWorkflowDefinitionResponse":
         """<p>Retrieves the details and configuration of a specific workflow definition.</p>
@@ -909,8 +909,8 @@ class NovaActClient:
 
     def delete_workflow_definition(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[NovaActClientConfig] = None,
     ) -> "capo_nova_act.types.delete_workflow_definition_response.DeleteWorkflowDefinitionResponse":
         """<p>Deletes a workflow definition and all associated resources. This operation cannot be undone.</p>
@@ -1039,10 +1039,10 @@ class NovaActClient:
 
     def create_workflow_run(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         model_id: "capo_nova_act.types.model_id.ModelId",
         client_info: "capo_nova_act.types.client_info.ClientInfo",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         client_token: Optional["capo_nova_act.types.client_token.ClientToken"] = None,
         log_group_name: Optional[
@@ -1106,9 +1106,9 @@ class NovaActClient:
 
     def get_workflow_run(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
     ) -> "capo_nova_act.types.get_workflow_run_response.GetWorkflowRunResponse":
         """<p>Retrieves the current state, configuration, and execution details of a workflow run.</p>
@@ -1159,10 +1159,10 @@ class NovaActClient:
 
     def update_workflow_run(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
         status: "capo_nova_act.types.workflow_run_status.WorkflowRunStatus",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
     ) -> "capo_nova_act.types.update_workflow_run_response.UpdateWorkflowRunResponse":
         """<p>Updates the configuration or state of an active workflow run.</p>
@@ -1215,9 +1215,9 @@ class NovaActClient:
 
     def delete_workflow_run(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
     ) -> "capo_nova_act.types.delete_workflow_run_response.DeleteWorkflowRunResponse":
         """<p>Terminates and cleans up a workflow run, stopping all associated acts and sessions.</p>
@@ -1268,8 +1268,8 @@ class NovaActClient:
 
     def list_workflow_runs(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[NovaActClientConfig] = None,
         max_results: Optional["capo_nova_act.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_nova_act.types.next_token.NextToken"] = None,
@@ -1330,8 +1330,8 @@ class NovaActClient:
 
     def iter_list_workflow_runs(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[NovaActClientConfig] = None,
         max_results: Optional["capo_nova_act.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_nova_act.types.next_token.NextToken"] = None,
@@ -1340,8 +1340,8 @@ class NovaActClient:
         _token = next_token
         while True:
             _response = self.list_workflow_runs(
-                workflow_definition_name=workflow_definition_name,
                 config_overrides=config_overrides,
+                workflow_definition_name=workflow_definition_name,
                 max_results=max_results,
                 next_token=_token,
                 sort_order=sort_order,

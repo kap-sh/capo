@@ -48,12 +48,12 @@ class QuantumTaskResource:
 
     def create(
         self,
+        *,
         device_arn: "capo_braket.types.device_arn.DeviceArn",
         shots: int,
         output_s3_bucket: str,
         output_s3_key_prefix: str,
         action: "capo_braket.types.json_value.JsonValue",
-        *,
         config_overrides: Optional[BraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
         device_parameters: Optional["capo_braket.types.json_value.JsonValue"] = None,
@@ -138,8 +138,8 @@ class QuantumTaskResource:
 
     def read(
         self,
-        quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
         *,
+        quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
         config_overrides: Optional[BraketClientConfig] = None,
         additional_attribute_names: Optional[
             "capo_braket.types.quantum_task_additional_attribute_names_list.QuantumTaskAdditionalAttributeNamesList"
@@ -193,8 +193,8 @@ class QuantumTaskResource:
 
     def update(
         self,
-        quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
         *,
+        quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
         config_overrides: Optional[BraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
     ) -> "capo_braket.types.cancel_quantum_task_response.CancelQuantumTaskResponse":
@@ -248,8 +248,8 @@ class QuantumTaskResource:
 
     def list(
         self,
-        filters: "capo_braket.types.search_quantum_tasks_filter_list.SearchQuantumTasksFilterList",
         *,
+        filters: "capo_braket.types.search_quantum_tasks_filter_list.SearchQuantumTasksFilterList",
         config_overrides: Optional[BraketClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -309,12 +309,12 @@ class AsyncQuantumTaskResource:
 
     async def create(
         self,
+        *,
         device_arn: "capo_braket.types.device_arn.DeviceArn",
         shots: int,
         output_s3_bucket: str,
         output_s3_key_prefix: str,
         action: "capo_braket.types.json_value.JsonValue",
-        *,
         config_overrides: Optional[AsyncBraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
         device_parameters: Optional["capo_braket.types.json_value.JsonValue"] = None,
@@ -400,8 +400,8 @@ class AsyncQuantumTaskResource:
 
     async def read(
         self,
-        quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
         *,
+        quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
         config_overrides: Optional[AsyncBraketClientConfig] = None,
         additional_attribute_names: Optional[
             "capo_braket.types.quantum_task_additional_attribute_names_list.QuantumTaskAdditionalAttributeNamesList"
@@ -456,8 +456,8 @@ class AsyncQuantumTaskResource:
 
     async def update(
         self,
-        quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
         *,
+        quantum_task_arn: "capo_braket.types.quantum_task_arn.QuantumTaskArn",
         config_overrides: Optional[AsyncBraketClientConfig] = None,
         client_token: Optional["capo_braket.types.string64.String64"] = None,
     ) -> "capo_braket.types.cancel_quantum_task_response.CancelQuantumTaskResponse":
@@ -512,8 +512,8 @@ class AsyncQuantumTaskResource:
 
     async def list(
         self,
-        filters: "capo_braket.types.search_quantum_tasks_filter_list.SearchQuantumTasksFilterList",
         *,
+        filters: "capo_braket.types.search_quantum_tasks_filter_list.SearchQuantumTasksFilterList",
         config_overrides: Optional[AsyncBraketClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,

@@ -59,8 +59,8 @@ class GatewayTargetResource:
     def create_gateway_target(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
-        target_configuration: "capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration",
         *,
+        target_configuration: "capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         name: Optional[
             "capo_bedrock_agentcore_control.types.target_name.TargetName"
@@ -367,8 +367,8 @@ class GatewayTargetResource:
     def synchronize_gateway_targets(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
-        target_id_list: "capo_bedrock_agentcore_control.types.target_id_list.TargetIdList",
         *,
+        target_id_list: "capo_bedrock_agentcore_control.types.target_id_list.TargetIdList",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.synchronize_gateway_targets_response.SynchronizeGatewayTargetsResponse":
         """<p>Synchronizes the gateway targets by fetching the latest tool definitions from the target endpoints.</p> <p>You cannot synchronize a target that is in a pending authorization state (<code>CREATE_PENDING_AUTH</code>, <code>UPDATE_PENDING_AUTH</code>, or <code>SYNCHRONIZE_PENDING_AUTH</code>). Wait for the authorization to complete or fail before synchronizing.</p> <p>You cannot synchronize a target that has a static tool schema (<code>mcpToolSchema</code>) configured. Remove the static schema through an <code>UpdateGatewayTarget</code> call to enable dynamic tool synchronization.</p>
@@ -432,8 +432,8 @@ class GatewayTargetResource:
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
         target_id: "capo_bedrock_agentcore_control.types.target_id.TargetId",
-        target_configuration: "capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration",
         *,
+        target_configuration: "capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         name: Optional[
             "capo_bedrock_agentcore_control.types.target_name.TargetName"
@@ -553,8 +553,8 @@ class AsyncGatewayTargetResource:
     async def create_gateway_target(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
-        target_configuration: "capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration",
         *,
+        target_configuration: "capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         name: Optional[
             "capo_bedrock_agentcore_control.types.target_name.TargetName"
@@ -865,8 +865,8 @@ class AsyncGatewayTargetResource:
     async def synchronize_gateway_targets(
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
-        target_id_list: "capo_bedrock_agentcore_control.types.target_id_list.TargetIdList",
         *,
+        target_id_list: "capo_bedrock_agentcore_control.types.target_id_list.TargetIdList",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.synchronize_gateway_targets_response.SynchronizeGatewayTargetsResponse":
         """<p>Synchronizes the gateway targets by fetching the latest tool definitions from the target endpoints.</p> <p>You cannot synchronize a target that is in a pending authorization state (<code>CREATE_PENDING_AUTH</code>, <code>UPDATE_PENDING_AUTH</code>, or <code>SYNCHRONIZE_PENDING_AUTH</code>). Wait for the authorization to complete or fail before synchronizing.</p> <p>You cannot synchronize a target that has a static tool schema (<code>mcpToolSchema</code>) configured. Remove the static schema through an <code>UpdateGatewayTarget</code> call to enable dynamic tool synchronization.</p>
@@ -931,8 +931,8 @@ class AsyncGatewayTargetResource:
         self,
         gateway_identifier: "capo_bedrock_agentcore_control.types.gateway_identifier.GatewayIdentifier",
         target_id: "capo_bedrock_agentcore_control.types.target_id.TargetId",
-        target_configuration: "capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration",
         *,
+        target_configuration: "capo_bedrock_agentcore_control.types.target_configuration.TargetConfiguration",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         name: Optional[
             "capo_bedrock_agentcore_control.types.target_name.TargetName"

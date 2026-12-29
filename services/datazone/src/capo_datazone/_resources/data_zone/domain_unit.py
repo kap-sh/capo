@@ -47,10 +47,10 @@ class DomainUnit:
 
     def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.domain_unit_name.DomainUnitName",
         parent_domain_unit_identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.domain_unit_description.DomainUnitDescription"
@@ -136,9 +136,9 @@ class DomainUnit:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_domain_unit_output.GetDomainUnitOutput":
         """<p>Gets the details of the specified domain unit.</p>
@@ -197,9 +197,9 @@ class DomainUnit:
 
     def update(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.domain_unit_description.DomainUnitDescription"
@@ -282,9 +282,9 @@ class DomainUnit:
 
     def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_domain_unit_output.DeleteDomainUnitOutput":
         """<p>Deletes a domain unit.</p>
@@ -336,9 +336,9 @@ class DomainUnit:
 
     def list(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         parent_domain_unit_identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional[
             "capo_datazone.types.max_results_for_list_domains.MaxResultsForListDomains"
@@ -405,10 +405,10 @@ class AsyncDomainUnit:
 
     async def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.domain_unit_name.DomainUnitName",
         parent_domain_unit_identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.domain_unit_description.DomainUnitDescription"
@@ -495,9 +495,9 @@ class AsyncDomainUnit:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_domain_unit_output.GetDomainUnitOutput":
         """<p>Gets the details of the specified domain unit.</p>
@@ -557,9 +557,9 @@ class AsyncDomainUnit:
 
     async def update(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.domain_unit_description.DomainUnitDescription"
@@ -643,9 +643,9 @@ class AsyncDomainUnit:
 
     async def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_domain_unit_output.DeleteDomainUnitOutput":
         """<p>Deletes a domain unit.</p>
@@ -698,9 +698,9 @@ class AsyncDomainUnit:
 
     async def list(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         parent_domain_unit_identifier: "capo_datazone.types.domain_unit_id.DomainUnitId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         max_results: Optional[
             "capo_datazone.types.max_results_for_list_domains.MaxResultsForListDomains"

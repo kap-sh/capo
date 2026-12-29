@@ -56,10 +56,10 @@ class Notebook:
 
     def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
         name: "capo_datazone.types.notebook_name.NotebookName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         type: Optional["capo_datazone.types.notebook_type.NotebookType"] = None,
@@ -154,9 +154,9 @@ class Notebook:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_id.NotebookId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_notebook_output.GetNotebookOutput":
         """<p>Gets the details of a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio.</p>
@@ -215,9 +215,9 @@ class Notebook:
 
     def update(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_id.NotebookId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         status: Optional["capo_datazone.types.notebook_status.NotebookStatus"] = None,
@@ -327,9 +327,9 @@ class Notebook:
 
     def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_id.NotebookId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_notebook_output.DeleteNotebookOutput":
         """<p>Deletes a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio.</p>
@@ -380,9 +380,9 @@ class Notebook:
 
     def list(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
@@ -471,10 +471,10 @@ class AsyncNotebook:
 
     async def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
         name: "capo_datazone.types.notebook_name.NotebookName",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         type: Optional["capo_datazone.types.notebook_type.NotebookType"] = None,
@@ -570,9 +570,9 @@ class AsyncNotebook:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_id.NotebookId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_notebook_output.GetNotebookOutput":
         """<p>Gets the details of a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio.</p>
@@ -632,9 +632,9 @@ class AsyncNotebook:
 
     async def update(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_id.NotebookId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         status: Optional["capo_datazone.types.notebook_status.NotebookStatus"] = None,
@@ -745,9 +745,9 @@ class AsyncNotebook:
 
     async def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.notebook_id.NotebookId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_notebook_output.DeleteNotebookOutput":
         """<p>Deletes a <a href="https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/notebooks.html">notebook</a> in Amazon SageMaker Unified Studio.</p>
@@ -799,9 +799,9 @@ class AsyncNotebook:
 
     async def list(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,

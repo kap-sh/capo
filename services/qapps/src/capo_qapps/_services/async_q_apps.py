@@ -240,9 +240,9 @@ class AsyncQAppsClient:
 
     async def associate_library_item_review(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         library_item_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> None:
         """<p>Associates a rating or review for a library item with the user submitting the request. This increments the rating count for the specified library item.</p>
@@ -299,9 +299,9 @@ class AsyncQAppsClient:
 
     async def associate_q_app_with_user(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         app_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> None:
         """<p>This operation creates a link between the user's identity calling the operation and a specific Q App. This is useful to mark the Q App as a <i>favorite</i> for the user if the user doesn't own the Amazon Q App so they can still run it and see it in their inventory of Q Apps.</p>
@@ -357,9 +357,9 @@ class AsyncQAppsClient:
 
     async def batch_create_category(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         categories: "capo_qapps.types.batch_create_category_input_category_list.BatchCreateCategoryInputCategoryList",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> None:
         """<p>Creates Categories for the Amazon Q Business application environment instance. Web experience users use Categories to tag and filter library items. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qapps-custom-labels.html">Custom labels for Amazon Q Apps</a>.</p>
@@ -415,9 +415,9 @@ class AsyncQAppsClient:
 
     async def batch_delete_category(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         categories: "capo_qapps.types.delete_category_input_list.DeleteCategoryInputList",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> None:
         """<p>Deletes Categories for the Amazon Q Business application environment instance. Web experience users use Categories to tag and filter library items. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qapps-custom-labels.html">Custom labels for Amazon Q Apps</a>.</p>
@@ -473,9 +473,9 @@ class AsyncQAppsClient:
 
     async def batch_update_category(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         categories: "capo_qapps.types.category_list_input.CategoryListInput",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> None:
         """<p>Updates Categories for the Amazon Q Business application environment instance. Web experience users use Categories to tag and filter library items. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qapps-custom-labels.html">Custom labels for Amazon Q Apps</a>.</p>
@@ -531,11 +531,11 @@ class AsyncQAppsClient:
 
     async def create_library_item(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         app_id: "capo_qapps.types.uuid.UUID",
         app_version: "capo_qapps.types.app_version.AppVersion",
         categories: "capo_qapps.types.category_id_list.CategoryIdList",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> "capo_qapps.types.create_library_item_output.CreateLibraryItemOutput":
         """<p>Creates a new library item for an Amazon Q App, allowing it to be discovered and used by other allowed users. </p>
@@ -597,13 +597,13 @@ class AsyncQAppsClient:
 
     async def create_presigned_url(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         card_id: "capo_qapps.types.uuid.UUID",
         app_id: "capo_qapps.types.uuid.UUID",
         file_contents_sha256: str,
         file_name: "capo_qapps.types.filename.Filename",
         scope: "capo_qapps.types.document_scope.DocumentScope",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         session_id: Optional["capo_qapps.types.uuid.UUID"] = None,
     ) -> "capo_qapps.types.create_presigned_url_output.CreatePresignedUrlOutput":
@@ -674,10 +674,10 @@ class AsyncQAppsClient:
 
     async def create_q_app(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         title: "capo_qapps.types.title.Title",
         app_definition: "capo_qapps.types.app_definition_input.AppDefinitionInput",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         description: Optional["capo_qapps.types.description.Description"] = None,
         tags: Optional["capo_qapps.types.tag_map.TagMap"] = None,
@@ -746,9 +746,9 @@ class AsyncQAppsClient:
 
     async def delete_library_item(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         library_item_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> None:
         """<p>Deletes a library item for an Amazon Q App, removing it from the library so it can no longer be discovered or used by other users.</p>
@@ -804,9 +804,9 @@ class AsyncQAppsClient:
 
     async def delete_q_app(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         app_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> None:
         """<p>Deletes an Amazon Q App owned by the user. If the Q App was previously published to the library, it is also removed from the library.</p>
@@ -861,9 +861,9 @@ class AsyncQAppsClient:
 
     async def describe_q_app_permissions(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         app_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> "capo_qapps.types.describe_q_app_permissions_output.DescribeQAppPermissionsOutput":
         """<p> Describes read permissions for a Amazon Q App in Amazon Q Business application environment instance.</p>
@@ -920,9 +920,9 @@ class AsyncQAppsClient:
 
     async def disassociate_library_item_review(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         library_item_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> None:
         """<p>Removes a rating or review previously submitted by the user for a library item.</p>
@@ -979,9 +979,9 @@ class AsyncQAppsClient:
 
     async def disassociate_q_app_from_user(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         app_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> None:
         """<p>Disassociates a Q App from a user removing the user's access to run the Q App.</p>
@@ -1036,9 +1036,9 @@ class AsyncQAppsClient:
 
     async def export_q_app_session_data(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         session_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> (
         "capo_qapps.types.export_q_app_session_data_output.ExportQAppSessionDataOutput"
@@ -1094,9 +1094,9 @@ class AsyncQAppsClient:
 
     async def get_library_item(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         library_item_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         app_id: Optional["capo_qapps.types.uuid.UUID"] = None,
     ) -> "capo_qapps.types.get_library_item_output.GetLibraryItemOutput":
@@ -1157,9 +1157,9 @@ class AsyncQAppsClient:
 
     async def get_q_app(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         app_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         app_version: Optional["capo_qapps.types.app_version.AppVersion"] = None,
     ) -> "capo_qapps.types.get_q_app_output.GetQAppOutput":
@@ -1218,9 +1218,9 @@ class AsyncQAppsClient:
 
     async def get_q_app_session(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         session_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> "capo_qapps.types.get_q_app_session_output.GetQAppSessionOutput":
         """<p>Retrieves the current state and results for an active session of an Amazon Q App.</p>
@@ -1278,9 +1278,9 @@ class AsyncQAppsClient:
 
     async def get_q_app_session_metadata(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         session_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> "capo_qapps.types.get_q_app_session_metadata_output.GetQAppSessionMetadataOutput":
         """<p>Retrieves the current configuration of a Q App session.</p>
@@ -1338,13 +1338,13 @@ class AsyncQAppsClient:
 
     async def import_document(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         card_id: "capo_qapps.types.uuid.UUID",
         app_id: "capo_qapps.types.uuid.UUID",
         file_contents_base64: str,
         file_name: "capo_qapps.types.filename.Filename",
         scope: "capo_qapps.types.document_scope.DocumentScope",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         session_id: Optional["capo_qapps.types.uuid.UUID"] = None,
     ) -> "capo_qapps.types.import_document_output.ImportDocumentOutput":
@@ -1418,8 +1418,8 @@ class AsyncQAppsClient:
 
     async def list_categories(
         self,
-        instance_id: "capo_qapps.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_qapps.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> "capo_qapps.types.list_categories_output.ListCategoriesOutput":
         """<p>Lists the categories of a Amazon Q Business application environment instance. For more information, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qapps-custom-labels.html">Custom labels for Amazon Q Apps</a>.</p>
@@ -1474,8 +1474,8 @@ class AsyncQAppsClient:
 
     async def list_library_items(
         self,
-        instance_id: "capo_qapps.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_qapps.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         limit: Optional["capo_qapps.types.page_limit.PageLimit"] = None,
         next_token: Optional[
@@ -1544,8 +1544,8 @@ class AsyncQAppsClient:
 
     async def iter_list_library_items(
         self,
-        instance_id: "capo_qapps.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_qapps.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         limit: Optional["capo_qapps.types.page_limit.PageLimit"] = None,
         next_token: Optional[
@@ -1556,8 +1556,8 @@ class AsyncQAppsClient:
         _token = next_token
         while True:
             _response = await self.list_library_items(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 limit=limit,
                 next_token=_token,
                 category_id=category_id,
@@ -1572,8 +1572,8 @@ class AsyncQAppsClient:
 
     async def list_q_apps(
         self,
-        instance_id: "capo_qapps.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_qapps.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         limit: Optional["capo_qapps.types.page_limit.PageLimit"] = None,
         next_token: Optional[
@@ -1640,8 +1640,8 @@ class AsyncQAppsClient:
 
     async def iter_list_q_apps(
         self,
-        instance_id: "capo_qapps.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_qapps.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         limit: Optional["capo_qapps.types.page_limit.PageLimit"] = None,
         next_token: Optional[
@@ -1651,8 +1651,8 @@ class AsyncQAppsClient:
         _token = next_token
         while True:
             _response = await self.list_q_apps(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 limit=limit,
                 next_token=_token,
             )
@@ -1666,9 +1666,9 @@ class AsyncQAppsClient:
 
     async def list_q_app_session_data(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         session_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> "capo_qapps.types.list_q_app_session_data_output.ListQAppSessionDataOutput":
         """<p>Lists the collected data of a Q App data collection session.</p>
@@ -1721,8 +1721,8 @@ class AsyncQAppsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_qapps.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_qapps.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> "capo_qapps.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags associated with an Amazon Q Apps resource.</p>
@@ -1776,8 +1776,8 @@ class AsyncQAppsClient:
 
     async def predict_q_app(
         self,
-        instance_id: "capo_qapps.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_qapps.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         options: Optional[
             "capo_qapps.types.predict_q_app_input_options.PredictQAppInputOptions"
@@ -1832,10 +1832,10 @@ class AsyncQAppsClient:
 
     async def start_q_app_session(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         app_id: "capo_qapps.types.uuid.UUID",
         app_version: "capo_qapps.types.app_version.AppVersion",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         initial_values: Optional[
             "capo_qapps.types.card_value_list.CardValueList"
@@ -1909,9 +1909,9 @@ class AsyncQAppsClient:
 
     async def stop_q_app_session(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         session_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> None:
         """<p>Stops an active session for an Amazon Q App.This deletes all data related to the session and makes it invalid for future uses. The results of the session will be persisted as part of the conversation.</p>
@@ -1962,9 +1962,9 @@ class AsyncQAppsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_qapps.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_qapps.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> "capo_qapps.types.tag_resource_response.TagResourceResponse":
         """<p>Associates tags with an Amazon Q Apps resource.</p>
@@ -2021,9 +2021,9 @@ class AsyncQAppsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_qapps.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_qapps.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
     ) -> "capo_qapps.types.untag_resource_response.UntagResourceResponse":
         """<p>Disassociates tags from an Amazon Q Apps resource.</p>
@@ -2079,9 +2079,9 @@ class AsyncQAppsClient:
 
     async def update_library_item(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         library_item_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         status: Optional[
             "capo_qapps.types.library_item_status.LibraryItemStatus"
@@ -2149,9 +2149,9 @@ class AsyncQAppsClient:
 
     async def update_library_item_metadata(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         library_item_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         is_verified: Optional[bool] = None,
     ) -> None:
@@ -2211,9 +2211,9 @@ class AsyncQAppsClient:
 
     async def update_q_app(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         app_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         title: Optional["capo_qapps.types.title.Title"] = None,
         description: Optional["capo_qapps.types.description.Description"] = None,
@@ -2288,9 +2288,9 @@ class AsyncQAppsClient:
 
     async def update_q_app_permissions(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         app_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         grant_permissions: Optional[
             "capo_qapps.types.permissions_input_list.PermissionsInputList"
@@ -2362,9 +2362,9 @@ class AsyncQAppsClient:
 
     async def update_q_app_session(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         session_id: "capo_qapps.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         values: Optional["capo_qapps.types.card_value_list.CardValueList"] = None,
     ) -> "capo_qapps.types.update_q_app_session_output.UpdateQAppSessionOutput":
@@ -2421,10 +2421,10 @@ class AsyncQAppsClient:
 
     async def update_q_app_session_metadata(
         self,
+        *,
         instance_id: "capo_qapps.types.instance_id.InstanceId",
         session_id: "capo_qapps.types.uuid.UUID",
         sharing_configuration: "capo_qapps.types.session_sharing_configuration.SessionSharingConfiguration",
-        *,
         config_overrides: Optional[AsyncQAppsClientConfig] = None,
         session_name: Optional["capo_qapps.types.session_name.SessionName"] = None,
     ) -> "capo_qapps.types.update_q_app_session_metadata_output.UpdateQAppSessionMetadataOutput":

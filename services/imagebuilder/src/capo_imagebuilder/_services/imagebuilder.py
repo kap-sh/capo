@@ -418,8 +418,8 @@ class imagebuilderClient:
 
     def cancel_image_creation(
         self,
-        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         *,
+        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         client_token: Optional[
             "capo_imagebuilder.types.client_token.ClientToken"
@@ -483,8 +483,8 @@ class imagebuilderClient:
 
     def cancel_lifecycle_execution(
         self,
-        lifecycle_execution_id: "capo_imagebuilder.types.lifecycle_execution_id.LifecycleExecutionId",
         *,
+        lifecycle_execution_id: "capo_imagebuilder.types.lifecycle_execution_id.LifecycleExecutionId",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         client_token: Optional[
             "capo_imagebuilder.types.client_token.ClientToken"
@@ -548,10 +548,10 @@ class imagebuilderClient:
 
     def create_component(
         self,
+        *,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         semantic_version: "capo_imagebuilder.types.version_number.VersionNumber",
         platform: "capo_imagebuilder.types.platform.Platform",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -669,12 +669,12 @@ class imagebuilderClient:
 
     def create_container_recipe(
         self,
+        *,
         container_type: "capo_imagebuilder.types.container_type.ContainerType",
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         semantic_version: "capo_imagebuilder.types.wildcard_version_number.WildcardVersionNumber",
         parent_image: "capo_imagebuilder.types.non_empty_string.NonEmptyString",
         target_repository: "capo_imagebuilder.types.target_container_repository.TargetContainerRepository",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -812,9 +812,9 @@ class imagebuilderClient:
 
     def create_distribution_configuration(
         self,
+        *,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         distributions: "capo_imagebuilder.types.distribution_list.DistributionList",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -902,8 +902,8 @@ class imagebuilderClient:
 
     def create_image(
         self,
-        infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
         *,
+        infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         image_recipe_arn: Optional[
             "capo_imagebuilder.types.image_recipe_arn.ImageRecipeArn"
@@ -1030,9 +1030,9 @@ class imagebuilderClient:
 
     def create_image_pipeline(
         self,
+        *,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -1187,10 +1187,10 @@ class imagebuilderClient:
 
     def create_image_recipe(
         self,
+        *,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         semantic_version: "capo_imagebuilder.types.wildcard_version_number.WildcardVersionNumber",
         parent_image: "capo_imagebuilder.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -1318,9 +1318,9 @@ class imagebuilderClient:
 
     def create_infrastructure_configuration(
         self,
+        *,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         instance_profile_name: "capo_imagebuilder.types.instance_profile_name_type.InstanceProfileNameType",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -1477,12 +1477,12 @@ class imagebuilderClient:
 
     def create_lifecycle_policy(
         self,
+        *,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         execution_role: "capo_imagebuilder.types.role_name_or_arn.RoleNameOrArn",
         resource_type: "capo_imagebuilder.types.lifecycle_policy_resource_type.LifecyclePolicyResourceType",
         policy_details: "capo_imagebuilder.types.lifecycle_policy_details.LifecyclePolicyDetails",
         resource_selection: "capo_imagebuilder.types.lifecycle_policy_resource_selection.LifecyclePolicyResourceSelection",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -1581,10 +1581,10 @@ class imagebuilderClient:
 
     def create_workflow(
         self,
+        *,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         semantic_version: "capo_imagebuilder.types.version_number.VersionNumber",
         type: "capo_imagebuilder.types.workflow_type.WorkflowType",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -1692,8 +1692,8 @@ class imagebuilderClient:
 
     def delete_component(
         self,
-        component_build_version_arn: "capo_imagebuilder.types.component_build_version_arn.ComponentBuildVersionArn",
         *,
+        component_build_version_arn: "capo_imagebuilder.types.component_build_version_arn.ComponentBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.delete_component_response.DeleteComponentResponse":
         """<p>Deletes a component build version. The request fails with <code>ResourceDependencyException</code> if an image recipe or container recipe references this component version. It also fails if the component build version is shared with other accounts.</p>
@@ -1749,8 +1749,8 @@ class imagebuilderClient:
 
     def delete_container_recipe(
         self,
-        container_recipe_arn: "capo_imagebuilder.types.container_recipe_arn.ContainerRecipeArn",
         *,
+        container_recipe_arn: "capo_imagebuilder.types.container_recipe_arn.ContainerRecipeArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.delete_container_recipe_response.DeleteContainerRecipeResponse":
         """<p>Deletes a container recipe. The request fails with <code>ResourceDependencyException</code> if the recipe is shared with other accounts, or if an image pipeline references it.</p>
@@ -1806,8 +1806,8 @@ class imagebuilderClient:
 
     def delete_distribution_configuration(
         self,
-        distribution_configuration_arn: "capo_imagebuilder.types.distribution_configuration_arn.DistributionConfigurationArn",
         *,
+        distribution_configuration_arn: "capo_imagebuilder.types.distribution_configuration_arn.DistributionConfigurationArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.delete_distribution_configuration_response.DeleteDistributionConfigurationResponse":
         """<p>Deletes a distribution configuration. You can't delete a configuration that an image pipeline still references. The request fails with <code>ResourceDependencyException</code>. Update or delete the referencing pipelines first.</p>
@@ -1863,8 +1863,8 @@ class imagebuilderClient:
 
     def delete_image(
         self,
-        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         *,
+        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.delete_image_response.DeleteImageResponse":
         """<p>Deletes an Image Builder image resource. This does not delete any EC2 AMIs or ECR container images that are created during the image build process. You must clean those up separately, using the appropriate Amazon EC2 or Amazon ECR console actions, or API or CLI commands.</p> <p>The request fails with <code>ResourceDependencyException</code> if the image is shared with other accounts, or if other resources depend on it. It also fails while the image build is still running. Cancel an in-progress build with <a>CancelImageCreation</a> before you delete the image.</p> <ul> <li> <p>To deregister an EC2 Linux AMI, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/deregister-ami.html">Deregister your Linux AMI</a> in the <i> <i>Amazon EC2 User Guide</i> </i>.</p> </li> <li> <p>To deregister an EC2 Windows AMI, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/deregister-ami.html">Deregister your Windows AMI</a> in the <i> <i>Amazon EC2 Windows Guide</i> </i>.</p> </li> <li> <p>To delete a container image from Amazon ECR, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/delete_image.html">Deleting an image</a> in the <i>Amazon ECR User Guide</i>.</p> </li> </ul>
@@ -1920,8 +1920,8 @@ class imagebuilderClient:
 
     def delete_image_pipeline(
         self,
-        image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
         *,
+        image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.delete_image_pipeline_response.DeleteImagePipelineResponse":
         """<p>Deletes an image pipeline. Images that the pipeline created aren't deleted - remove those separately with <a>DeleteImage</a>. You can delete a pipeline while a build that it started is still running. The build continues independently.</p>
@@ -1977,8 +1977,8 @@ class imagebuilderClient:
 
     def delete_image_recipe(
         self,
-        image_recipe_arn: "capo_imagebuilder.types.image_recipe_arn.ImageRecipeArn",
         *,
+        image_recipe_arn: "capo_imagebuilder.types.image_recipe_arn.ImageRecipeArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> (
         "capo_imagebuilder.types.delete_image_recipe_response.DeleteImageRecipeResponse"
@@ -2036,8 +2036,8 @@ class imagebuilderClient:
 
     def delete_infrastructure_configuration(
         self,
-        infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
         *,
+        infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.delete_infrastructure_configuration_response.DeleteInfrastructureConfigurationResponse":
         """<p>Deletes an infrastructure configuration. You can't delete a configuration that an image pipeline still references. The request fails with <code>ResourceDependencyException</code>. Update or delete the referencing pipelines first.</p>
@@ -2093,8 +2093,8 @@ class imagebuilderClient:
 
     def delete_lifecycle_policy(
         self,
-        lifecycle_policy_arn: "capo_imagebuilder.types.lifecycle_policy_arn.LifecyclePolicyArn",
         *,
+        lifecycle_policy_arn: "capo_imagebuilder.types.lifecycle_policy_arn.LifecyclePolicyArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.delete_lifecycle_policy_response.DeleteLifecyclePolicyResponse":
         """<p>Deletes the specified lifecycle policy resource. Deleting the policy removes its schedule, so no further lifecycle runs occur for that policy. If a lifecycle execution is in progress for the policy, Image Builder cancels it. Deletion doesn't revert actions that the policy already applied to your resources.</p>
@@ -2150,8 +2150,8 @@ class imagebuilderClient:
 
     def delete_workflow(
         self,
-        workflow_build_version_arn: "capo_imagebuilder.types.workflow_build_version_arn.WorkflowBuildVersionArn",
         *,
+        workflow_build_version_arn: "capo_imagebuilder.types.workflow_build_version_arn.WorkflowBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.delete_workflow_response.DeleteWorkflowResponse":
         """<p>Deletes a specific workflow resource. You can't delete a workflow build version while an image pipeline references it. The request fails with <code>ResourceDependencyException</code>.</p>
@@ -2207,10 +2207,10 @@ class imagebuilderClient:
 
     def distribute_image(
         self,
+        *,
         source_image: "capo_imagebuilder.types.non_empty_string.NonEmptyString",
         distribution_configuration_arn: "capo_imagebuilder.types.distribution_configuration_arn.DistributionConfigurationArn",
         execution_role: "capo_imagebuilder.types.role_name_or_arn.RoleNameOrArn",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         tags: Optional["capo_imagebuilder.types.tag_map.TagMap"] = None,
         client_token: Optional[
@@ -2292,8 +2292,8 @@ class imagebuilderClient:
 
     def get_component(
         self,
-        component_build_version_arn: "capo_imagebuilder.types.component_version_arn_or_build_version_arn.ComponentVersionArnOrBuildVersionArn",
         *,
+        component_build_version_arn: "capo_imagebuilder.types.component_version_arn_or_build_version_arn.ComponentVersionArnOrBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_component_response.GetComponentResponse":
         """<p>Retrieves a component object.</p>
@@ -2348,8 +2348,8 @@ class imagebuilderClient:
 
     def get_component_policy(
         self,
-        component_arn: "capo_imagebuilder.types.component_build_version_arn.ComponentBuildVersionArn",
         *,
+        component_arn: "capo_imagebuilder.types.component_build_version_arn.ComponentBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_component_policy_response.GetComponentPolicyResponse":
         """<p>Retrieves a component policy.</p>
@@ -2404,8 +2404,8 @@ class imagebuilderClient:
 
     def get_container_recipe(
         self,
-        container_recipe_arn: "capo_imagebuilder.types.container_recipe_arn.ContainerRecipeArn",
         *,
+        container_recipe_arn: "capo_imagebuilder.types.container_recipe_arn.ContainerRecipeArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_container_recipe_response.GetContainerRecipeResponse":
         """<p>Retrieves a container recipe.</p>
@@ -2460,8 +2460,8 @@ class imagebuilderClient:
 
     def get_container_recipe_policy(
         self,
-        container_recipe_arn: "capo_imagebuilder.types.container_recipe_arn.ContainerRecipeArn",
         *,
+        container_recipe_arn: "capo_imagebuilder.types.container_recipe_arn.ContainerRecipeArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_container_recipe_policy_response.GetContainerRecipePolicyResponse":
         """<p>Retrieves the policy for a container recipe.</p>
@@ -2516,8 +2516,8 @@ class imagebuilderClient:
 
     def get_distribution_configuration(
         self,
-        distribution_configuration_arn: "capo_imagebuilder.types.distribution_configuration_arn.DistributionConfigurationArn",
         *,
+        distribution_configuration_arn: "capo_imagebuilder.types.distribution_configuration_arn.DistributionConfigurationArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_distribution_configuration_response.GetDistributionConfigurationResponse":
         """<p>Retrieves a distribution configuration.</p>
@@ -2572,8 +2572,8 @@ class imagebuilderClient:
 
     def get_image(
         self,
-        image_build_version_arn: "capo_imagebuilder.types.image_version_arn_or_build_version_arn.ImageVersionArnOrBuildVersionArn",
         *,
+        image_build_version_arn: "capo_imagebuilder.types.image_version_arn_or_build_version_arn.ImageVersionArnOrBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_image_response.GetImageResponse":
         """<p>Retrieves an image.</p>
@@ -2628,8 +2628,8 @@ class imagebuilderClient:
 
     def wait_until_image_available(
         self,
-        image_build_version_arn: "capo_imagebuilder.types.image_version_arn_or_build_version_arn.ImageVersionArnOrBuildVersionArn",
         *,
+        image_build_version_arn: "capo_imagebuilder.types.image_version_arn_or_build_version_arn.ImageVersionArnOrBuildVersionArn",
         max_wait_time: float,
         min_delay: float = 60,
         max_delay: float = 120,
@@ -2638,10 +2638,10 @@ class imagebuilderClient:
         """Wait until an image build version reaches the AVAILABLE state, meaning the build completed, including distribution and integration of output resources. The waiter fails if the image reaches the FAILED or CANCELLED state. Specify the full image build version ARN; wildcard version ARNs only resolve to images that are already available.
 
         Args:
-            image_build_version_arn (str): <p>The Amazon Resource Name (ARN) of the image that you want to get. You can specify a full build version ARN, or a version ARN with or without wildcards (<code>x.x.x</code>, <code>1.x.x</code>, or <code>1.0.x</code>). A version or wildcard ARN resolves to the latest matching build version that has reached <code>AVAILABLE</code> status. Builds that were later deprecated, disabled, or deleted don't resolve. To get an image in any other state, such as a failed or in-progress build, specify the full build version ARN.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            image_build_version_arn (str): <p>The Amazon Resource Name (ARN) of the image that you want to get. You can specify a full build version ARN, or a version ARN with or without wildcards (<code>x.x.x</code>, <code>1.x.x</code>, or <code>1.0.x</code>). A version or wildcard ARN resolves to the latest matching build version that has reached <code>AVAILABLE</code> status. Builds that were later deprecated, disabled, or deleted don't resolve. To get an image in any other state, such as a failed or in-progress build, specify the full build version ARN.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2650,8 +2650,8 @@ class imagebuilderClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_image(  # noqa: F841
-                    image_build_version_arn=image_build_version_arn,
                     config_overrides=config_overrides,
+                    image_build_version_arn=image_build_version_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2694,8 +2694,8 @@ class imagebuilderClient:
 
     def get_image_pipeline(
         self,
-        image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
         *,
+        image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_image_pipeline_response.GetImagePipelineResponse":
         """<p>Retrieves an image pipeline.</p>
@@ -2750,8 +2750,8 @@ class imagebuilderClient:
 
     def get_image_policy(
         self,
-        image_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         *,
+        image_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_image_policy_response.GetImagePolicyResponse":
         """<p>Retrieves an image policy.</p>
@@ -2806,8 +2806,8 @@ class imagebuilderClient:
 
     def get_image_recipe(
         self,
-        image_recipe_arn: "capo_imagebuilder.types.image_recipe_arn.ImageRecipeArn",
         *,
+        image_recipe_arn: "capo_imagebuilder.types.image_recipe_arn.ImageRecipeArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_image_recipe_response.GetImageRecipeResponse":
         """<p>Retrieves an image recipe.</p>
@@ -2862,8 +2862,8 @@ class imagebuilderClient:
 
     def get_image_recipe_policy(
         self,
-        image_recipe_arn: "capo_imagebuilder.types.image_recipe_arn.ImageRecipeArn",
         *,
+        image_recipe_arn: "capo_imagebuilder.types.image_recipe_arn.ImageRecipeArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_image_recipe_policy_response.GetImageRecipePolicyResponse":
         """<p>Retrieves an image recipe policy.</p>
@@ -2918,8 +2918,8 @@ class imagebuilderClient:
 
     def get_infrastructure_configuration(
         self,
-        infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
         *,
+        infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_infrastructure_configuration_response.GetInfrastructureConfigurationResponse":
         """<p>Retrieves an infrastructure configuration.</p>
@@ -2974,8 +2974,8 @@ class imagebuilderClient:
 
     def get_lifecycle_execution(
         self,
-        lifecycle_execution_id: "capo_imagebuilder.types.lifecycle_execution_id.LifecycleExecutionId",
         *,
+        lifecycle_execution_id: "capo_imagebuilder.types.lifecycle_execution_id.LifecycleExecutionId",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_lifecycle_execution_response.GetLifecycleExecutionResponse":
         """<p>Retrieves runtime information for a lifecycle execution – a single run of lifecycle actions that a lifecycle policy or a <a>StartResourceStateUpdate</a> request started.</p>
@@ -3030,8 +3030,8 @@ class imagebuilderClient:
 
     def get_lifecycle_policy(
         self,
-        lifecycle_policy_arn: "capo_imagebuilder.types.lifecycle_policy_arn.LifecyclePolicyArn",
         *,
+        lifecycle_policy_arn: "capo_imagebuilder.types.lifecycle_policy_arn.LifecyclePolicyArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_lifecycle_policy_response.GetLifecyclePolicyResponse":
         """<p>Retrieves details for the specified image lifecycle policy.</p>
@@ -3086,9 +3086,9 @@ class imagebuilderClient:
 
     def get_marketplace_resource(
         self,
+        *,
         resource_type: "capo_imagebuilder.types.marketplace_resource_type.MarketplaceResourceType",
         resource_arn: "capo_imagebuilder.types.image_builder_arn.ImageBuilderArn",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         resource_location: Optional[
             "capo_imagebuilder.types.marketplace_resource_location.MarketplaceResourceLocation"
@@ -3145,8 +3145,8 @@ class imagebuilderClient:
 
     def get_workflow(
         self,
-        workflow_build_version_arn: "capo_imagebuilder.types.workflow_version_arn_or_build_version_arn.WorkflowVersionArnOrBuildVersionArn",
         *,
+        workflow_build_version_arn: "capo_imagebuilder.types.workflow_version_arn_or_build_version_arn.WorkflowVersionArnOrBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_workflow_response.GetWorkflowResponse":
         """<p>Retrieves a workflow resource object.</p>
@@ -3201,8 +3201,8 @@ class imagebuilderClient:
 
     def get_workflow_execution(
         self,
-        workflow_execution_id: "capo_imagebuilder.types.workflow_execution_id.WorkflowExecutionId",
         *,
+        workflow_execution_id: "capo_imagebuilder.types.workflow_execution_id.WorkflowExecutionId",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_workflow_execution_response.GetWorkflowExecutionResponse":
         """<p>Retrieves runtime information for a specific runtime instance of the workflow.</p>
@@ -3257,8 +3257,8 @@ class imagebuilderClient:
 
     def get_workflow_step_execution(
         self,
-        step_execution_id: "capo_imagebuilder.types.workflow_step_execution_id.WorkflowStepExecutionId",
         *,
+        step_execution_id: "capo_imagebuilder.types.workflow_step_execution_id.WorkflowStepExecutionId",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.get_workflow_step_execution_response.GetWorkflowStepExecutionResponse":
         """<p>Retrieves runtime information for a specific runtime instance of the workflow step.</p>
@@ -3313,12 +3313,12 @@ class imagebuilderClient:
 
     def import_component(
         self,
+        *,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         semantic_version: "capo_imagebuilder.types.version_number.VersionNumber",
         type: "capo_imagebuilder.types.component_type.ComponentType",
         format: "capo_imagebuilder.types.component_format.ComponentFormat",
         platform: "capo_imagebuilder.types.platform.Platform",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -3424,13 +3424,13 @@ class imagebuilderClient:
 
     def import_disk_image(
         self,
+        *,
         name: "capo_imagebuilder.types.resource_name.ResourceName",
         semantic_version: "capo_imagebuilder.types.version_number.VersionNumber",
         platform: "capo_imagebuilder.types.non_empty_string.NonEmptyString",
         os_version: "capo_imagebuilder.types.os_version.OsVersion",
         infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
         uri: "capo_imagebuilder.types.uri.Uri",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -3535,11 +3535,11 @@ class imagebuilderClient:
 
     def import_vm_image(
         self,
+        *,
         name: "capo_imagebuilder.types.non_empty_string.NonEmptyString",
         semantic_version: "capo_imagebuilder.types.version_number.VersionNumber",
         platform: "capo_imagebuilder.types.platform.Platform",
         vm_import_task_id: "capo_imagebuilder.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -4143,8 +4143,8 @@ class imagebuilderClient:
 
     def list_image_packages(
         self,
-        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         *,
+        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         max_results: Optional[
             "capo_imagebuilder.types.restricted_integer.RestrictedInteger"
@@ -4215,8 +4215,8 @@ class imagebuilderClient:
 
     def iter_list_image_packages(
         self,
-        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         *,
+        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         max_results: Optional[
             "capo_imagebuilder.types.restricted_integer.RestrictedInteger"
@@ -4228,8 +4228,8 @@ class imagebuilderClient:
         _token = next_token
         while True:
             _response = self.list_image_packages(
-                image_build_version_arn=image_build_version_arn,
                 config_overrides=config_overrides,
+                image_build_version_arn=image_build_version_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4243,8 +4243,8 @@ class imagebuilderClient:
 
     def list_image_pipeline_images(
         self,
-        image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
         *,
+        image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         filters: Optional["capo_imagebuilder.types.filter_list.FilterList"] = None,
         max_results: Optional[
@@ -4317,8 +4317,8 @@ class imagebuilderClient:
 
     def iter_list_image_pipeline_images(
         self,
-        image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
         *,
+        image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         filters: Optional["capo_imagebuilder.types.filter_list.FilterList"] = None,
         max_results: Optional[
@@ -4331,8 +4331,8 @@ class imagebuilderClient:
         _token = next_token
         while True:
             _response = self.list_image_pipeline_images(
-                image_pipeline_arn=image_pipeline_arn,
                 config_overrides=config_overrides,
+                image_pipeline_arn=image_pipeline_arn,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -4953,8 +4953,8 @@ class imagebuilderClient:
 
     def list_lifecycle_execution_resources(
         self,
-        lifecycle_execution_id: "capo_imagebuilder.types.lifecycle_execution_id.LifecycleExecutionId",
         *,
+        lifecycle_execution_id: "capo_imagebuilder.types.lifecycle_execution_id.LifecycleExecutionId",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         parent_resource_id: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -5028,8 +5028,8 @@ class imagebuilderClient:
 
     def iter_list_lifecycle_execution_resources(
         self,
-        lifecycle_execution_id: "capo_imagebuilder.types.lifecycle_execution_id.LifecycleExecutionId",
         *,
+        lifecycle_execution_id: "capo_imagebuilder.types.lifecycle_execution_id.LifecycleExecutionId",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         parent_resource_id: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -5044,8 +5044,8 @@ class imagebuilderClient:
         _token = next_token
         while True:
             _response = self.list_lifecycle_execution_resources(
-                lifecycle_execution_id=lifecycle_execution_id,
                 config_overrides=config_overrides,
+                lifecycle_execution_id=lifecycle_execution_id,
                 parent_resource_id=parent_resource_id,
                 max_results=max_results,
                 next_token=_token,
@@ -5060,8 +5060,8 @@ class imagebuilderClient:
 
     def list_lifecycle_executions(
         self,
-        resource_arn: "capo_imagebuilder.types.image_builder_arn.ImageBuilderArn",
         *,
+        resource_arn: "capo_imagebuilder.types.image_builder_arn.ImageBuilderArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         max_results: Optional[
             "capo_imagebuilder.types.restricted_integer.RestrictedInteger"
@@ -5129,8 +5129,8 @@ class imagebuilderClient:
 
     def iter_list_lifecycle_executions(
         self,
-        resource_arn: "capo_imagebuilder.types.image_builder_arn.ImageBuilderArn",
         *,
+        resource_arn: "capo_imagebuilder.types.image_builder_arn.ImageBuilderArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         max_results: Optional[
             "capo_imagebuilder.types.restricted_integer.RestrictedInteger"
@@ -5142,10 +5142,10 @@ class imagebuilderClient:
         _token = next_token
         while True:
             _response = self.list_lifecycle_executions(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                resource_arn=resource_arn,
             )
             _page = _resolve_path(_response, ("lifecycle_executions",))
             for _item in _page or []:
@@ -5254,8 +5254,8 @@ class imagebuilderClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_imagebuilder.types.image_builder_arn.ImageBuilderArn",
         *,
+        resource_arn: "capo_imagebuilder.types.image_builder_arn.ImageBuilderArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns the list of tags for the specified resource.</p>
@@ -5499,8 +5499,8 @@ class imagebuilderClient:
 
     def list_workflow_executions(
         self,
-        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         *,
+        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         max_results: Optional[
             "capo_imagebuilder.types.restricted_integer.RestrictedInteger"
@@ -5568,8 +5568,8 @@ class imagebuilderClient:
 
     def iter_list_workflow_executions(
         self,
-        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         *,
+        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         max_results: Optional[
             "capo_imagebuilder.types.restricted_integer.RestrictedInteger"
@@ -5581,10 +5581,10 @@ class imagebuilderClient:
         _token = next_token
         while True:
             _response = self.list_workflow_executions(
-                image_build_version_arn=image_build_version_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                image_build_version_arn=image_build_version_arn,
             )
             _page = _resolve_path(_response, ("workflow_executions",))
             for _item in _page or []:
@@ -5705,8 +5705,8 @@ class imagebuilderClient:
 
     def list_workflow_step_executions(
         self,
-        workflow_execution_id: "capo_imagebuilder.types.workflow_execution_id.WorkflowExecutionId",
         *,
+        workflow_execution_id: "capo_imagebuilder.types.workflow_execution_id.WorkflowExecutionId",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         max_results: Optional[
             "capo_imagebuilder.types.restricted_integer.RestrictedInteger"
@@ -5774,8 +5774,8 @@ class imagebuilderClient:
 
     def iter_list_workflow_step_executions(
         self,
-        workflow_execution_id: "capo_imagebuilder.types.workflow_execution_id.WorkflowExecutionId",
         *,
+        workflow_execution_id: "capo_imagebuilder.types.workflow_execution_id.WorkflowExecutionId",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         max_results: Optional[
             "capo_imagebuilder.types.restricted_integer.RestrictedInteger"
@@ -5789,10 +5789,10 @@ class imagebuilderClient:
         _token = next_token
         while True:
             _response = self.list_workflow_step_executions(
-                workflow_execution_id=workflow_execution_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                workflow_execution_id=workflow_execution_id,
             )
             _page = _resolve_path(_response, ("steps",))
             for _item in _page or []:
@@ -5804,9 +5804,9 @@ class imagebuilderClient:
 
     def put_component_policy(
         self,
+        *,
         component_arn: "capo_imagebuilder.types.component_build_version_arn.ComponentBuildVersionArn",
         policy: "capo_imagebuilder.types.resource_policy_document.ResourcePolicyDocument",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.put_component_policy_response.PutComponentPolicyResponse":
         """<p>Applies a policy to a component. The preferred way to share resources is with the RAM API <a href="https://docs.aws.amazon.com/ram/latest/APIReference/API_CreateResourceShare.html">CreateResourceShare</a>. If you use the PutComponentPolicy operation instead, you must also call the RAM API <a href="https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html">PromoteResourceShareCreatedFromPolicy</a>. Otherwise, the resource isn't visible to the principals that it's shared with.</p>
@@ -5865,9 +5865,9 @@ class imagebuilderClient:
 
     def put_container_recipe_policy(
         self,
+        *,
         container_recipe_arn: "capo_imagebuilder.types.container_recipe_arn.ContainerRecipeArn",
         policy: "capo_imagebuilder.types.resource_policy_document.ResourcePolicyDocument",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.put_container_recipe_policy_response.PutContainerRecipePolicyResponse":
         """<p>Applies a policy to a container recipe. The preferred way to share resources is with the RAM API <a href="https://docs.aws.amazon.com/ram/latest/APIReference/API_CreateResourceShare.html">CreateResourceShare</a>. If you use the PutContainerRecipePolicy operation instead, you must also call the RAM API <a href="https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html">PromoteResourceShareCreatedFromPolicy</a>. Otherwise, the resource isn't visible to the principals that it's shared with.</p>
@@ -5926,9 +5926,9 @@ class imagebuilderClient:
 
     def put_image_policy(
         self,
+        *,
         image_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         policy: "capo_imagebuilder.types.resource_policy_document.ResourcePolicyDocument",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.put_image_policy_response.PutImagePolicyResponse":
         """<p>Applies a policy to an image. The preferred way to share resources is with the RAM API <a href="https://docs.aws.amazon.com/ram/latest/APIReference/API_CreateResourceShare.html">CreateResourceShare</a>. If you use the PutImagePolicy operation instead, you must also call the RAM API <a href="https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html">PromoteResourceShareCreatedFromPolicy</a>. Otherwise, the resource isn't visible to the principals that it's shared with.</p>
@@ -5987,9 +5987,9 @@ class imagebuilderClient:
 
     def put_image_recipe_policy(
         self,
+        *,
         image_recipe_arn: "capo_imagebuilder.types.image_recipe_arn.ImageRecipeArn",
         policy: "capo_imagebuilder.types.resource_policy_document.ResourcePolicyDocument",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.put_image_recipe_policy_response.PutImageRecipePolicyResponse":
         """<p>Applies a policy to an image recipe. The preferred way to share resources is with the RAM API <a href="https://docs.aws.amazon.com/ram/latest/APIReference/API_CreateResourceShare.html">CreateResourceShare</a>. If you use the PutImageRecipePolicy operation instead, you must also call the RAM API <a href="https://docs.aws.amazon.com/ram/latest/APIReference/API_PromoteResourceShareCreatedFromPolicy.html">PromoteResourceShareCreatedFromPolicy</a>. Otherwise, the resource isn't visible to the principals that it's shared with.</p>
@@ -6048,8 +6048,8 @@ class imagebuilderClient:
 
     def retry_image(
         self,
-        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         *,
+        image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         client_token: Optional[
             "capo_imagebuilder.types.client_token.ClientToken"
@@ -6113,10 +6113,10 @@ class imagebuilderClient:
 
     def send_workflow_step_action(
         self,
+        *,
         step_execution_id: "capo_imagebuilder.types.workflow_step_execution_id.WorkflowStepExecutionId",
         image_build_version_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         action: "capo_imagebuilder.types.workflow_step_action_type.WorkflowStepActionType",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         reason: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -6192,8 +6192,8 @@ class imagebuilderClient:
 
     def start_image_pipeline_execution(
         self,
-        image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
         *,
+        image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
         config_overrides: Optional[imagebuilderClientConfig] = None,
         client_token: Optional[
             "capo_imagebuilder.types.client_token.ClientToken"
@@ -6262,9 +6262,9 @@ class imagebuilderClient:
 
     def start_resource_state_update(
         self,
+        *,
         resource_arn: "capo_imagebuilder.types.image_build_version_arn.ImageBuildVersionArn",
         state: "capo_imagebuilder.types.resource_state.ResourceState",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         execution_role: Optional[
             "capo_imagebuilder.types.role_name_or_arn.RoleNameOrArn"
@@ -6355,9 +6355,9 @@ class imagebuilderClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_imagebuilder.types.image_builder_arn.ImageBuilderArn",
         tags: "capo_imagebuilder.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.tag_resource_response.TagResourceResponse":
         """<p>Adds a tag to a resource.</p>
@@ -6411,9 +6411,9 @@ class imagebuilderClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_imagebuilder.types.image_builder_arn.ImageBuilderArn",
         tag_keys: "capo_imagebuilder.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
     ) -> "capo_imagebuilder.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag from a resource.</p>
@@ -6467,9 +6467,9 @@ class imagebuilderClient:
 
     def update_distribution_configuration(
         self,
+        *,
         distribution_configuration_arn: "capo_imagebuilder.types.distribution_configuration_arn.DistributionConfigurationArn",
         distributions: "capo_imagebuilder.types.distribution_list.DistributionList",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -6542,9 +6542,9 @@ class imagebuilderClient:
 
     def update_image_pipeline(
         self,
+        *,
         image_pipeline_arn: "capo_imagebuilder.types.image_pipeline_arn.ImagePipelineArn",
         infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -6684,9 +6684,9 @@ class imagebuilderClient:
 
     def update_infrastructure_configuration(
         self,
+        *,
         infrastructure_configuration_arn: "capo_imagebuilder.types.infrastructure_configuration_arn.InfrastructureConfigurationArn",
         instance_profile_name: "capo_imagebuilder.types.instance_profile_name_type.InstanceProfileNameType",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"
@@ -6828,12 +6828,12 @@ class imagebuilderClient:
 
     def update_lifecycle_policy(
         self,
+        *,
         lifecycle_policy_arn: "capo_imagebuilder.types.lifecycle_policy_arn.LifecyclePolicyArn",
         execution_role: "capo_imagebuilder.types.role_name_or_arn.RoleNameOrArn",
         resource_type: "capo_imagebuilder.types.lifecycle_policy_resource_type.LifecyclePolicyResourceType",
         policy_details: "capo_imagebuilder.types.lifecycle_policy_details.LifecyclePolicyDetails",
         resource_selection: "capo_imagebuilder.types.lifecycle_policy_resource_selection.LifecyclePolicyResourceSelection",
-        *,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         description: Optional[
             "capo_imagebuilder.types.non_empty_string.NonEmptyString"

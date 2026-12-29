@@ -52,8 +52,8 @@ class ManagedRuntime:
 
     def create(
         self,
-        name: "capo_lambda_core.types.runtime_name.RuntimeName",
         *,
+        name: "capo_lambda_core.types.runtime_name.RuntimeName",
         config_overrides: Optional[LambdaCoreClientConfig] = None,
         tags: Optional["capo_lambda_core.types.tag_map.TagMap"] = None,
         description: Optional[
@@ -129,8 +129,8 @@ class ManagedRuntime:
 
     def read(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[LambdaCoreClientConfig] = None,
     ) -> "capo_lambda_core.types.get_runtime_response.GetRuntimeResponse":
         """Retrieves the configuration and metadata of a runtime.
@@ -183,8 +183,8 @@ class ManagedRuntime:
 
     def update(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[LambdaCoreClientConfig] = None,
         description: Optional[
             "capo_lambda_core.types.runtime_description.RuntimeDescription"
@@ -256,8 +256,8 @@ class ManagedRuntime:
 
     def delete(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[LambdaCoreClientConfig] = None,
         recovery_window_in_days: Optional[int] = None,
     ) -> "capo_lambda_core.types.delete_runtime_response.DeleteRuntimeResponse":
@@ -372,8 +372,8 @@ class ManagedRuntime:
 
     def restore_runtime(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[LambdaCoreClientConfig] = None,
         runtime_version: Optional[
             "capo_lambda_core.types.runtime_version_name.RuntimeVersionName"
@@ -448,8 +448,8 @@ class AsyncManagedRuntime:
 
     async def create(
         self,
-        name: "capo_lambda_core.types.runtime_name.RuntimeName",
         *,
+        name: "capo_lambda_core.types.runtime_name.RuntimeName",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         tags: Optional["capo_lambda_core.types.tag_map.TagMap"] = None,
         description: Optional[
@@ -526,8 +526,8 @@ class AsyncManagedRuntime:
 
     async def read(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
     ) -> "capo_lambda_core.types.get_runtime_response.GetRuntimeResponse":
         """Retrieves the configuration and metadata of a runtime.
@@ -581,8 +581,8 @@ class AsyncManagedRuntime:
 
     async def update(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         description: Optional[
             "capo_lambda_core.types.runtime_description.RuntimeDescription"
@@ -655,8 +655,8 @@ class AsyncManagedRuntime:
 
     async def delete(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         recovery_window_in_days: Optional[int] = None,
     ) -> "capo_lambda_core.types.delete_runtime_response.DeleteRuntimeResponse":
@@ -773,8 +773,8 @@ class AsyncManagedRuntime:
 
     async def restore_runtime(
         self,
-        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         *,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
         config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
         runtime_version: Optional[
             "capo_lambda_core.types.runtime_version_name.RuntimeVersionName"

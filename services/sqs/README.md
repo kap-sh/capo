@@ -130,7 +130,7 @@ async def main():
         orders = [{"order_id": 1001}, {"order_id": 1002}, {"order_id": 1003}]
         response = await sqs.send_message_batch(
             queue_url,
-            [{"id": str(i), "message_body": json.dumps(order)} for i, order in enumerate(orders)],
+            entries=[{"id": str(i), "message_body": json.dumps(order)} for i, order in enumerate(orders)],
         )
         # A batch can fail in part without raising: check each failed entry
         for failure in response["failed"]:
@@ -142,7 +142,7 @@ async def main():
         if messages:
             response = await sqs.delete_message_batch(
                 queue_url,
-                [
+                entries=[
                     {"id": str(i), "receipt_handle": message["receipt_handle"]}
                     for i, message in enumerate(messages)
                     if "receipt_handle" in message
@@ -242,10 +242,10 @@ async def main():
             receipt_handle = message["receipt_handle"]
 
             # Need more time: keep it hidden for another 5 minutes, counted from now
-            await sqs.change_message_visibility(queue_url, receipt_handle, 300)
+            await sqs.change_message_visibility(queue_url, receipt_handle, visibility_timeout=300)
 
             # Give up on it: 0 makes it visible again at once, for another consumer to retry
-            await sqs.change_message_visibility(queue_url, receipt_handle, 0)
+            await sqs.change_message_visibility(queue_url, receipt_handle, visibility_timeout=0)
 ```
 
 ## Use SQS locally with ElasticMQ or LocalStack

@@ -53,11 +53,11 @@ class Deployment:
 
     def create(
         self,
+        *,
         workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         deployment_pattern_name: "capo_launch_wizard.types.deployment_pattern_name.DeploymentPatternName",
         name: "capo_launch_wizard.types.deployment_name.DeploymentName",
         specifications: "capo_launch_wizard.types.deployment_specifications.DeploymentSpecifications",
-        *,
         config_overrides: Optional[LaunchWizardClientConfig] = None,
         dry_run: Optional[bool] = None,
         tags: Optional["capo_launch_wizard.types.tags.Tags"] = None,
@@ -136,8 +136,8 @@ class Deployment:
 
     def read(
         self,
-        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         config_overrides: Optional[LaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.get_deployment_output.GetDeploymentOutput":
         """<p>Returns information about the deployment.</p>
@@ -198,9 +198,9 @@ class Deployment:
 
     def update(
         self,
+        *,
         deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         specifications: "capo_launch_wizard.types.deployment_specifications.DeploymentSpecifications",
-        *,
         config_overrides: Optional[LaunchWizardClientConfig] = None,
         workload_version_name: Optional[
             "capo_launch_wizard.types.workload_version_name.WorkloadVersionName"
@@ -287,8 +287,8 @@ class Deployment:
 
     def delete(
         self,
-        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         config_overrides: Optional[LaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.delete_deployment_output.DeleteDeploymentOutput":
         """<p>Deletes a deployment.</p>
@@ -408,11 +408,11 @@ class AsyncDeployment:
 
     async def create(
         self,
+        *,
         workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         deployment_pattern_name: "capo_launch_wizard.types.deployment_pattern_name.DeploymentPatternName",
         name: "capo_launch_wizard.types.deployment_name.DeploymentName",
         specifications: "capo_launch_wizard.types.deployment_specifications.DeploymentSpecifications",
-        *,
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
         dry_run: Optional[bool] = None,
         tags: Optional["capo_launch_wizard.types.tags.Tags"] = None,
@@ -492,8 +492,8 @@ class AsyncDeployment:
 
     async def read(
         self,
-        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.get_deployment_output.GetDeploymentOutput":
         """<p>Returns information about the deployment.</p>
@@ -555,9 +555,9 @@ class AsyncDeployment:
 
     async def update(
         self,
+        *,
         deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         specifications: "capo_launch_wizard.types.deployment_specifications.DeploymentSpecifications",
-        *,
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
         workload_version_name: Optional[
             "capo_launch_wizard.types.workload_version_name.WorkloadVersionName"
@@ -645,8 +645,8 @@ class AsyncDeployment:
 
     async def delete(
         self,
-        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_launch_wizard.types.deployment_id.DeploymentId",
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.delete_deployment_output.DeleteDeploymentOutput":
         """<p>Deletes a deployment.</p>

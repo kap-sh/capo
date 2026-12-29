@@ -174,8 +174,8 @@ class MarketplaceMeteringClient:
 
     def batch_meter_usage(
         self,
-        usage_records: "capo_marketplace_metering.types.usage_record_list.UsageRecordList",
         *,
+        usage_records: "capo_marketplace_metering.types.usage_record_list.UsageRecordList",
         config_overrides: Optional[MarketplaceMeteringClientConfig] = None,
         product_code: Optional[
             "capo_marketplace_metering.types.product_code.ProductCode"
@@ -236,10 +236,10 @@ class MarketplaceMeteringClient:
 
     def meter_usage(
         self,
+        *,
         product_code: "capo_marketplace_metering.types.product_code.ProductCode",
         timestamp: "capo_marketplace_metering.types.timestamp.Timestamp",
         usage_dimension: "capo_marketplace_metering.types.usage_dimension.UsageDimension",
-        *,
         config_overrides: Optional[MarketplaceMeteringClientConfig] = None,
         usage_quantity: Optional[
             "capo_marketplace_metering.types.usage_quantity.UsageQuantity"
@@ -326,9 +326,9 @@ class MarketplaceMeteringClient:
 
     def register_usage(
         self,
+        *,
         product_code: "capo_marketplace_metering.types.product_code.ProductCode",
         public_key_version: "capo_marketplace_metering.types.version_integer.VersionInteger",
-        *,
         config_overrides: Optional[MarketplaceMeteringClientConfig] = None,
         nonce: Optional["capo_marketplace_metering.types.nonce.Nonce"] = None,
     ) -> "capo_marketplace_metering.types.register_usage_result.RegisterUsageResult":
@@ -385,8 +385,8 @@ class MarketplaceMeteringClient:
 
     def resolve_customer(
         self,
-        registration_token: "capo_marketplace_metering.types.non_empty_string.NonEmptyString",
         *,
+        registration_token: "capo_marketplace_metering.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[MarketplaceMeteringClientConfig] = None,
     ) -> (
         "capo_marketplace_metering.types.resolve_customer_result.ResolveCustomerResult"

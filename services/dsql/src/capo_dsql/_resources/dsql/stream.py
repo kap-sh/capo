@@ -44,11 +44,11 @@ class Stream:
 
     def create(
         self,
+        *,
         cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         target_definition: "capo_dsql.types.target_definition.TargetDefinition",
         ordering: "capo_dsql.types.stream_ordering.StreamOrdering",
         format: "capo_dsql.types.stream_format.StreamFormat",
-        *,
         config_overrides: Optional[DSQLClientConfig] = None,
         tags: Optional["capo_dsql.types.tag_map.TagMap"] = None,
         client_token: Optional["capo_dsql.types.client_token.ClientToken"] = None,
@@ -113,9 +113,9 @@ class Stream:
 
     def read(
         self,
+        *,
         cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         stream_identifier: "capo_dsql.types.stream_id.StreamId",
-        *,
         config_overrides: Optional[DSQLClientConfig] = None,
     ) -> "capo_dsql.types.get_stream_output.GetStreamOutput":
         """<p>Retrieves information about a stream.</p>
@@ -161,9 +161,9 @@ class Stream:
 
     def delete(
         self,
+        *,
         cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         stream_identifier: "capo_dsql.types.stream_id.StreamId",
-        *,
         config_overrides: Optional[DSQLClientConfig] = None,
         client_token: Optional["capo_dsql.types.client_token.ClientToken"] = None,
     ) -> "capo_dsql.types.delete_stream_output.DeleteStreamOutput":
@@ -219,8 +219,8 @@ class Stream:
 
     def list(
         self,
-        cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
         max_results: Optional["capo_dsql.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_dsql.types.next_token.NextToken"] = None,
@@ -279,11 +279,11 @@ class AsyncStream:
 
     async def create(
         self,
+        *,
         cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         target_definition: "capo_dsql.types.target_definition.TargetDefinition",
         ordering: "capo_dsql.types.stream_ordering.StreamOrdering",
         format: "capo_dsql.types.stream_format.StreamFormat",
-        *,
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
         tags: Optional["capo_dsql.types.tag_map.TagMap"] = None,
         client_token: Optional["capo_dsql.types.client_token.ClientToken"] = None,
@@ -349,9 +349,9 @@ class AsyncStream:
 
     async def read(
         self,
+        *,
         cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         stream_identifier: "capo_dsql.types.stream_id.StreamId",
-        *,
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
     ) -> "capo_dsql.types.get_stream_output.GetStreamOutput":
         """<p>Retrieves information about a stream.</p>
@@ -402,9 +402,9 @@ class AsyncStream:
 
     async def delete(
         self,
+        *,
         cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         stream_identifier: "capo_dsql.types.stream_id.StreamId",
-        *,
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
         client_token: Optional["capo_dsql.types.client_token.ClientToken"] = None,
     ) -> "capo_dsql.types.delete_stream_output.DeleteStreamOutput":
@@ -461,8 +461,8 @@ class AsyncStream:
 
     async def list(
         self,
-        cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
         max_results: Optional["capo_dsql.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_dsql.types.next_token.NextToken"] = None,

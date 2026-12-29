@@ -198,8 +198,8 @@ class KinesisVideoArchivedMediaClient:
     @contextmanager
     def get_clip(
         self,
-        clip_fragment_selector: "capo_kinesis_video_archived_media.types.clip_fragment_selector.ClipFragmentSelector",
         *,
+        clip_fragment_selector: "capo_kinesis_video_archived_media.types.clip_fragment_selector.ClipFragmentSelector",
         config_overrides: Optional[KinesisVideoArchivedMediaClientConfig] = None,
         stream_name: Optional[
             "capo_kinesis_video_archived_media.types.stream_name.StreamName"
@@ -474,11 +474,11 @@ class KinesisVideoArchivedMediaClient:
 
     def get_images(
         self,
+        *,
         image_selector_type: "capo_kinesis_video_archived_media.types.image_selector_type.ImageSelectorType",
         start_timestamp: "capo_kinesis_video_archived_media.types.timestamp.Timestamp",
         end_timestamp: "capo_kinesis_video_archived_media.types.timestamp.Timestamp",
         format: "capo_kinesis_video_archived_media.types.format.Format",
-        *,
         config_overrides: Optional[KinesisVideoArchivedMediaClientConfig] = None,
         stream_name: Optional[
             "capo_kinesis_video_archived_media.types.stream_name.StreamName"
@@ -580,11 +580,11 @@ class KinesisVideoArchivedMediaClient:
 
     def iter_get_images(
         self,
+        *,
         image_selector_type: "capo_kinesis_video_archived_media.types.image_selector_type.ImageSelectorType",
         start_timestamp: "capo_kinesis_video_archived_media.types.timestamp.Timestamp",
         end_timestamp: "capo_kinesis_video_archived_media.types.timestamp.Timestamp",
         format: "capo_kinesis_video_archived_media.types.format.Format",
-        *,
         config_overrides: Optional[KinesisVideoArchivedMediaClientConfig] = None,
         stream_name: Optional[
             "capo_kinesis_video_archived_media.types.stream_name.StreamName"
@@ -614,14 +614,14 @@ class KinesisVideoArchivedMediaClient:
         _token = next_token
         while True:
             _response = self.get_images(
-                image_selector_type=image_selector_type,
-                start_timestamp=start_timestamp,
-                end_timestamp=end_timestamp,
-                format=format,
                 config_overrides=config_overrides,
                 stream_name=stream_name,
                 stream_arn=stream_arn,
+                image_selector_type=image_selector_type,
+                start_timestamp=start_timestamp,
+                end_timestamp=end_timestamp,
                 sampling_interval=sampling_interval,
+                format=format,
                 format_config=format_config,
                 width_pixels=width_pixels,
                 height_pixels=height_pixels,
@@ -639,8 +639,8 @@ class KinesisVideoArchivedMediaClient:
     @contextmanager
     def get_media_for_fragment_list(
         self,
-        fragments: "capo_kinesis_video_archived_media.types.fragment_number_list.FragmentNumberList",
         *,
+        fragments: "capo_kinesis_video_archived_media.types.fragment_number_list.FragmentNumberList",
         config_overrides: Optional[KinesisVideoArchivedMediaClientConfig] = None,
         stream_name: Optional[
             "capo_kinesis_video_archived_media.types.stream_name.StreamName"

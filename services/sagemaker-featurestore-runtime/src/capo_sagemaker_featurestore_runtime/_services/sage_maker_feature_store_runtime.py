@@ -299,8 +299,8 @@ class SageMakerFeatureStoreRuntimeClient:
 
     def delete_record(
         self,
-        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         *,
+        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         config_overrides: Optional[SageMakerFeatureStoreRuntimeClientConfig] = None,
         record_identifier_value_as_string: Optional[
             "capo_sagemaker_featurestore_runtime.types.value_as_string.ValueAsString"
@@ -371,8 +371,8 @@ class SageMakerFeatureStoreRuntimeClient:
 
     def get_record(
         self,
-        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         *,
+        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         config_overrides: Optional[SageMakerFeatureStoreRuntimeClientConfig] = None,
         record_identifier_value_as_string: Optional[
             "capo_sagemaker_featurestore_runtime.types.value_as_string.ValueAsString"
@@ -440,8 +440,8 @@ class SageMakerFeatureStoreRuntimeClient:
 
     def list_records(
         self,
-        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         *,
+        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         config_overrides: Optional[SageMakerFeatureStoreRuntimeClientConfig] = None,
         max_results: Optional[
             "capo_sagemaker_featurestore_runtime.types.list_records_max_results.ListRecordsMaxResults"
@@ -512,8 +512,8 @@ class SageMakerFeatureStoreRuntimeClient:
 
     def iter_list_records(
         self,
-        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         *,
+        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         config_overrides: Optional[SageMakerFeatureStoreRuntimeClientConfig] = None,
         max_results: Optional[
             "capo_sagemaker_featurestore_runtime.types.list_records_max_results.ListRecordsMaxResults"
@@ -528,8 +528,8 @@ class SageMakerFeatureStoreRuntimeClient:
         _token = next_token
         while True:
             _response = self.list_records(
-                feature_group_name=feature_group_name,
                 config_overrides=config_overrides,
+                feature_group_name=feature_group_name,
                 max_results=max_results,
                 next_token=_token,
                 include_soft_deleted_records=include_soft_deleted_records,
@@ -544,8 +544,8 @@ class SageMakerFeatureStoreRuntimeClient:
 
     def put_record(
         self,
-        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         *,
+        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         config_overrides: Optional[SageMakerFeatureStoreRuntimeClientConfig] = None,
         record: Optional[
             "capo_sagemaker_featurestore_runtime.types.record.Record"
@@ -608,8 +608,8 @@ class SageMakerFeatureStoreRuntimeClient:
 
     def update_record(
         self,
-        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         *,
+        feature_group_name: "capo_sagemaker_featurestore_runtime.types.feature_group_name_or_arn.FeatureGroupNameOrArn",
         config_overrides: Optional[SageMakerFeatureStoreRuntimeClientConfig] = None,
         record_identifier_value_as_string: Optional[
             "capo_sagemaker_featurestore_runtime.types.value_as_string.ValueAsString"

@@ -417,9 +417,9 @@ class AsyncRoute53Client:
 
     async def activate_key_signing_key(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         name: "capo_route_53.types.signing_key_name.SigningKeyName",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.activate_key_signing_key_response.ActivateKeySigningKeyResponse":
         """<p>Activates a key-signing key (KSK) so that it can be used for signing by DNSSEC. This operation changes the KSK status to <code>ACTIVE</code>.</p>
@@ -471,9 +471,9 @@ class AsyncRoute53Client:
 
     async def associate_vpc_with_hosted_zone(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         vpc: "capo_route_53.types.vpc.VPC",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         comment: Optional[
             "capo_route_53.types.associate_vpc_comment.AssociateVPCComment"
@@ -539,9 +539,9 @@ class AsyncRoute53Client:
 
     async def change_cidr_collection(
         self,
+        *,
         id: "capo_route_53.types.uuid.UUID",
         changes: "capo_route_53.types.cidr_collection_changes.CidrCollectionChanges",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         collection_version: Optional[
             "capo_route_53.types.collection_version.CollectionVersion"
@@ -599,9 +599,9 @@ class AsyncRoute53Client:
 
     async def change_resource_record_sets(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         change_batch: "capo_route_53.types.change_batch.ChangeBatch",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.change_resource_record_sets_response.ChangeResourceRecordSetsResponse":
         """<p>Creates, changes, or deletes a resource record set, which contains authoritative DNS information for a specified domain name or subdomain name. For example, you can use <code>ChangeResourceRecordSets</code> to create a resource record set that routes traffic for test.example.com to a web server that has an IP address of 192.0.2.44.</p> <p> <b>Deleting Resource Record Sets</b> </p> <p>To delete a resource record set, you must specify all the same values that you specified when you created it.</p> <p> <b>Change Batches and Transactional Changes</b> </p> <p>The request body must include a document with a <code>ChangeResourceRecordSetsRequest</code> element. The request body contains a list of change items, known as a change batch. Change batches are considered transactional changes. Route 53 validates the changes in the request and then either makes all or none of the changes in the change batch request. This ensures that DNS routing isn't adversely affected by partial changes to the resource record sets in a hosted zone. </p> <p>For example, suppose a change batch request contains two changes: it deletes the <code>CNAME</code> resource record set for www.example.com and creates an alias resource record set for www.example.com. If validation for both records succeeds, Route 53 deletes the first resource record set and creates the second resource record set in a single operation. If validation for either the <code>DELETE</code> or the <code>CREATE</code> action fails, then the request is canceled, and the original <code>CNAME</code> record continues to exist.</p> <note> <p>If you try to delete the same resource record set more than once in a single change batch, Route 53 returns an <code>InvalidChangeBatch</code> error.</p> </note> <p> <b>Protected Resource Record Sets</b> </p> <p>If a resource record set protection exists for a name and type, Route 53 rejects any change in the change batch that creates, updates, or deletes a resource record set with that name and type. Because change batches are transactional, Route 53 rejects the entire request and returns an <code>InvalidChangeBatch</code> error. Route 53 identifies each protected resource record set in the error message and includes the protection's comment, if any. To make the change, first delete the protection by using <code>DeleteResourceRecordSetProtections</code>. To see which resource record sets are protected, use <code>ListResourceRecordSetProtections</code>.</p> <p> <b>Traffic Flow</b> </p> <p>To create resource record sets for complex routing configurations, use either the traffic flow visual editor in the Route 53 console or the API actions for traffic policies and traffic policy instances. Save the configuration as a traffic policy, then associate the traffic policy with one or more domain names (such as example.com) or subdomain names (such as www.example.com), in the same hosted zone or in multiple hosted zones. You can roll back the updates if the new configuration isn't performing as expected. For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/traffic-flow.html">Using Traffic Flow to Route DNS Traffic</a> in the <i>Amazon Route 53 Developer Guide</i>.</p> <p> <b>Create, Delete, and Upsert</b> </p> <p>Use <code>ChangeResourceRecordsSetsRequest</code> to perform the following actions:</p> <ul> <li> <p> <code>CREATE</code>: Creates a resource record set that has the specified values.</p> </li> <li> <p> <code>DELETE</code>: Deletes an existing resource record set that has the specified values.</p> </li> <li> <p> <code>UPSERT</code>: If a resource set doesn't exist, Route 53 creates it. If a resource set exists Route 53 updates it with the values in the request. </p> </li> </ul> <p> <b>Syntaxes for Creating, Updating, and Deleting Resource Record Sets</b> </p> <p>The syntax for a request depends on the type of resource record set that you want to create, delete, or update, such as weighted, alias, or failover. The XML elements in your request must appear in the order listed in the syntax. </p> <p>For an example for each type of resource record set, see "Examples."</p> <p>Don't refer to the syntax in the "Parameter Syntax" section, which includes all of the elements for every kind of resource record set that you can create, delete, or update by using <code>ChangeResourceRecordSets</code>. </p> <p> <b>Change Propagation to Route 53 DNS Servers</b> </p> <p>When you submit a <code>ChangeResourceRecordSets</code> request, Route 53 propagates your changes to all of the Route 53 authoritative DNS servers managing the hosted zone. While your changes are propagating, <code>GetChange</code> returns a status of <code>PENDING</code>. When propagation is complete, <code>GetChange</code> returns a status of <code>INSYNC</code>. Changes generally propagate to all Route 53 name servers managing the hosted zone within 60 seconds. For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetChange.html">GetChange</a>.</p> <p> <b>Limits on ChangeResourceRecordSets Requests</b> </p> <p>For information about the limits on a <code>ChangeResourceRecordSets</code> request, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html">Limits</a> in the <i>Amazon Route 53 Developer Guide</i>.</p>
@@ -694,9 +694,9 @@ class AsyncRoute53Client:
 
     async def change_tags_for_resource(
         self,
+        *,
         resource_type: "capo_route_53.types.tag_resource_type.TagResourceType",
         resource_id: "capo_route_53.types.tag_resource_id.TagResourceId",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         add_tags: Optional["capo_route_53.types.tag_list.TagList"] = None,
         remove_tag_keys: Optional["capo_route_53.types.tag_key_list.TagKeyList"] = None,
@@ -762,9 +762,9 @@ class AsyncRoute53Client:
 
     async def create_cidr_collection(
         self,
+        *,
         name: "capo_route_53.types.collection_name.CollectionName",
         caller_reference: "capo_route_53.types.cidr_nonce.CidrNonce",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.create_cidr_collection_response.CreateCidrCollectionResponse":
         """<p>Creates a CIDR collection in the current Amazon Web Services account.</p>
@@ -814,9 +814,9 @@ class AsyncRoute53Client:
 
     async def create_health_check(
         self,
+        *,
         caller_reference: "capo_route_53.types.health_check_nonce.HealthCheckNonce",
         health_check_config: "capo_route_53.types.health_check_config.HealthCheckConfig",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.create_health_check_response.CreateHealthCheckResponse":
         """<p>Creates a new health check.</p> <p>For information about adding health checks to resource record sets, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_ResourceRecordSet.html#Route53-Type-ResourceRecordSet-HealthCheckId">HealthCheckId</a> in <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_ChangeResourceRecordSets.html">ChangeResourceRecordSets</a>. </p> <p> <b>ELB Load Balancers</b> </p> <p>If you're registering EC2 instances with an Elastic Load Balancing (ELB) load balancer, do not create Amazon Route 53 health checks for the EC2 instances. When you register an EC2 instance with a load balancer, you configure settings for an ELB health check, which performs a similar function to a Route 53 health check.</p> <p> <b>Private Hosted Zones</b> </p> <p>You can associate health checks with failover resource record sets in a private hosted zone. Note the following:</p> <ul> <li> <p>For a public health check, Route 53 health checkers are outside the VPC. To check the health of an endpoint within a VPC by IP address, you must assign a public IP address to the instance in the VPC.</p> </li> <li> <p>To check the health of an endpoint within a VPC by using a private IP address, use a private endpoint health check (<code>EndpointType</code> of <code>PRIVATE</code>). For more information, see <code>CreateHealthCheckSource</code>.</p> </li> <li> <p>You can configure a health checker to check the health of an external resource that the instance relies on, such as a database server.</p> </li> <li> <p>You can create a CloudWatch metric, associate an alarm with the metric, and then create a health check that is based on the state of the alarm. For example, you might create a CloudWatch metric that checks the status of the Amazon EC2 <code>StatusCheckFailed</code> metric, add an alarm to the metric, and then create a health check that is based on the state of the alarm. For information about creating CloudWatch metrics and alarms by using the CloudWatch console, see the <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html">Amazon CloudWatch User Guide</a>.</p> </li> </ul>
@@ -865,8 +865,8 @@ class AsyncRoute53Client:
 
     async def create_health_check_source(
         self,
-        health_check_source_config: "capo_route_53.types.health_check_source_config.HealthCheckSourceConfig",
         *,
+        health_check_source_config: "capo_route_53.types.health_check_source_config.HealthCheckSourceConfig",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         caller_reference: Optional[
             "capo_route_53.types.health_check_nonce.HealthCheckNonce"
@@ -925,9 +925,9 @@ class AsyncRoute53Client:
 
     async def create_hosted_zone(
         self,
+        *,
         name: "capo_route_53.types.dns_name.DNSName",
         caller_reference: "capo_route_53.types.nonce.Nonce",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         vpc: Optional["capo_route_53.types.vpc.VPC"] = None,
         hosted_zone_config: Optional[
@@ -1010,12 +1010,12 @@ class AsyncRoute53Client:
 
     async def create_key_signing_key(
         self,
+        *,
         caller_reference: "capo_route_53.types.nonce.Nonce",
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         key_management_service_arn: "capo_route_53.types.signing_key_string.SigningKeyString",
         name: "capo_route_53.types.signing_key_name.SigningKeyName",
         status: "capo_route_53.types.signing_key_status.SigningKeyStatus",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.create_key_signing_key_response.CreateKeySigningKeyResponse":
         """<p>Creates a new key-signing key (KSK) associated with a hosted zone. You can only have two KSKs per hosted zone.</p>
@@ -1077,9 +1077,9 @@ class AsyncRoute53Client:
 
     async def create_query_logging_config(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         cloud_watch_logs_log_group_arn: "capo_route_53.types.cloud_watch_logs_log_group_arn.CloudWatchLogsLogGroupArn",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.create_query_logging_config_response.CreateQueryLoggingConfigResponse":
         """<p>Creates a configuration for DNS query logging. After you create a query logging configuration, Amazon Route 53 begins to publish log data to an Amazon CloudWatch Logs log group.</p> <p>DNS query logs contain information about the queries that Route 53 receives for a specified public hosted zone, such as the following:</p> <ul> <li> <p>Route 53 edge location that responded to the DNS query</p> </li> <li> <p>Domain or subdomain that was requested</p> </li> <li> <p>DNS record type, such as A or AAAA</p> </li> <li> <p>DNS response code, such as <code>NoError</code> or <code>ServFail</code> </p> </li> </ul> <dl> <dt>Log Group and Resource Policy</dt> <dd> <p>Before you create a query logging configuration, perform the following operations.</p> <note> <p>If you create a query logging configuration using the Route 53 console, Route 53 performs these operations automatically.</p> </note> <ol> <li> <p>Create a CloudWatch Logs log group, and make note of the ARN, which you specify when you create a query logging configuration. Note the following:</p> <ul> <li> <p>You must create the log group in the us-east-1 region.</p> </li> <li> <p>You must use the same Amazon Web Services account to create the log group and the hosted zone that you want to configure query logging for.</p> </li> <li> <p>When you create log groups for query logging, we recommend that you use a consistent prefix, for example:</p> <p> <code>/aws/route53/<i>hosted zone name</i> </code> </p> <p>In the next step, you'll create a resource policy, which controls access to one or more log groups and the associated Amazon Web Services resources, such as Route 53 hosted zones. There's a limit on the number of resource policies that you can create, so we recommend that you use a consistent prefix so you can use the same resource policy for all the log groups that you create for query logging.</p> </li> </ul> </li> <li> <p>Create a CloudWatch Logs resource policy, and give it the permissions that Route 53 needs to create log streams and to send query logs to log streams. You must create the CloudWatch Logs resource policy in the us-east-1 region. For the value of <code>Resource</code>, specify the ARN for the log group that you created in the previous step. To use the same resource policy for all the CloudWatch Logs log groups that you created for query logging configurations, replace the hosted zone name with <code>*</code>, for example:</p> <p> <code>arn:aws:logs:us-east-1:123412341234:log-group:/aws/route53/*</code> </p> <p>To avoid the confused deputy problem, a security issue where an entity without a permission for an action can coerce a more-privileged entity to perform it, you can optionally limit the permissions that a service has to a resource in a resource-based policy by supplying the following values:</p> <ul> <li> <p>For <code>aws:SourceArn</code>, supply the hosted zone ARN used in creating the query logging configuration. For example, <code>aws:SourceArn: arn:aws:route53:::hostedzone/hosted zone ID</code>.</p> </li> <li> <p>For <code>aws:SourceAccount</code>, supply the account ID for the account that creates the query logging configuration. For example, <code>aws:SourceAccount:111111111111</code>.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html">The confused deputy problem</a> in the <i>Amazon Web Services IAM User Guide</i>.</p> <note> <p>You can't use the CloudWatch console to create or edit a resource policy. You must use the CloudWatch API, one of the Amazon Web Services SDKs, or the CLI.</p> </note> </li> </ol> </dd> <dt>Log Streams and Edge Locations</dt> <dd> <p>When Route 53 finishes creating the configuration for DNS query logging, it does the following:</p> <ul> <li> <p>Creates a log stream for an edge location the first time that the edge location responds to DNS queries for the specified hosted zone. That log stream is used to log all queries that Route 53 responds to for that edge location.</p> </li> <li> <p>Begins to send query logs to the applicable log stream.</p> </li> </ul> <p>The name of each log stream is in the following format:</p> <p> <code> <i>hosted zone ID</i>/<i>edge location code</i> </code> </p> <p>The edge location code is a three-letter code and an arbitrarily assigned number, for example, DFW3. The three-letter code typically corresponds with the International Air Transport Association airport code for an airport near the edge location. (These abbreviations might change in the future.) For a list of edge locations, see "The Route 53 Global Network" on the <a href="http://aws.amazon.com/route53/details/">Route 53 Product Details</a> page.</p> </dd> <dt>Queries That Are Logged</dt> <dd> <p>Query logs contain only the queries that DNS resolvers forward to Route 53. If a DNS resolver has already cached the response to a query (such as the IP address for a load balancer for example.com), the resolver will continue to return the cached response. It doesn't forward another query to Route 53 until the TTL for the corresponding resource record set expires. Depending on how many DNS queries are submitted for a resource record set, and depending on the TTL for that resource record set, query logs might contain information about only one query out of every several thousand queries that are submitted to DNS. For more information about how DNS works, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-dns-service.html">Routing Internet Traffic to Your Website or Web Application</a> in the <i>Amazon Route 53 Developer Guide</i>.</p> </dd> <dt>Log File Format</dt> <dd> <p>For a list of the values in each query log and the format of each value, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logs.html">Logging DNS Queries</a> in the <i>Amazon Route 53 Developer Guide</i>.</p> </dd> <dt>Pricing</dt> <dd> <p>For information about charges for query logs, see <a href="http://aws.amazon.com/cloudwatch/pricing/">Amazon CloudWatch Pricing</a>.</p> </dd> <dt>How to Stop Logging</dt> <dd> <p>If you want Route 53 to stop sending query logs to CloudWatch Logs, delete the query logging configuration. For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteQueryLoggingConfig.html">DeleteQueryLoggingConfig</a>.</p> </dd> </dl>
@@ -1131,9 +1131,9 @@ class AsyncRoute53Client:
 
     async def create_resource_record_set_protections(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         protections: "capo_route_53.types.resource_record_set_protection_config_batch.ResourceRecordSetProtectionConfigBatch",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.create_resource_record_set_protections_response.CreateResourceRecordSetProtectionsResponse":
         """<p>Creates one or more resource record set protections in a hosted zone. A protection applies to every resource record set in the hosted zone that has the specified name and type. While a protection exists, Route 53 rejects any <code>ChangeResourceRecordSets</code> request that creates, updates, or deletes a resource record set with that name and type, and returns an <code>InvalidChangeBatch</code> error. To change a protected resource record set, first delete its protection by using <code>DeleteResourceRecordSetProtections</code>.</p> <p>You can create a protection for a name and type that doesn't have a resource record set yet. In that case, Route 53 also rejects requests to create that resource record set.</p> <p>You can't delete a hosted zone that has protections. To delete the hosted zone, first delete all of its protections by using <code>DeleteResourceRecordSetProtections</code>.</p> <p>The request is atomic. Route 53 either creates all of the protections in the request or none of them. If one or more entries fail, the response is an error that lists the failing entries and the reason that each one failed. Route 53 checks for invalid entries before it checks for existing protections, so if any entry is invalid, the error lists only the invalid entries.</p> <p>The error that Route 53 returns depends on the failures:</p> <ul> <li> <p>If every entry already has a protection, Route 53 returns a <code>ProtectionAlreadyExists</code> error.</p> </li> <li> <p>For any other combination of failures, Route 53 returns an <code>InvalidResourceRecordSetProtectionBatch</code> error.</p> </li> </ul> <p>You can specify up to 100 protections in one request. The number of protections that you can have in a hosted zone is limited by a quota. If the request would exceed that quota, Route 53 returns a <code>LimitsExceeded</code> error.</p>
@@ -1185,8 +1185,8 @@ class AsyncRoute53Client:
 
     async def create_reusable_delegation_set(
         self,
-        caller_reference: "capo_route_53.types.nonce.Nonce",
         *,
+        caller_reference: "capo_route_53.types.nonce.Nonce",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         hosted_zone_id: Optional["capo_route_53.types.resource_id.ResourceId"] = None,
     ) -> "capo_route_53.types.create_reusable_delegation_set_response.CreateReusableDelegationSetResponse":
@@ -1241,9 +1241,9 @@ class AsyncRoute53Client:
 
     async def create_traffic_policy(
         self,
+        *,
         name: "capo_route_53.types.traffic_policy_name.TrafficPolicyName",
         document: "capo_route_53.types.traffic_policy_document.TrafficPolicyDocument",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         comment: Optional[
             "capo_route_53.types.traffic_policy_comment.TrafficPolicyComment"
@@ -1301,12 +1301,12 @@ class AsyncRoute53Client:
 
     async def create_traffic_policy_instance(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         name: "capo_route_53.types.dns_name.DNSName",
         ttl: "capo_route_53.types.ttl.TTL",
         traffic_policy_id: "capo_route_53.types.traffic_policy_id.TrafficPolicyId",
         traffic_policy_version: "capo_route_53.types.traffic_policy_version.TrafficPolicyVersion",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.create_traffic_policy_instance_response.CreateTrafficPolicyInstanceResponse":
         """<p>Creates resource record sets in a specified hosted zone based on the settings in a specified traffic policy version. In addition, <code>CreateTrafficPolicyInstance</code> associates the resource record sets with a specified domain name (such as example.com) or subdomain name (such as www.example.com). Amazon Route 53 responds to DNS queries for the domain or subdomain name by using the resource record sets that <code>CreateTrafficPolicyInstance</code> created.</p> <note> <p>After you submit an <code>CreateTrafficPolicyInstance</code> request, there's a brief delay while Amazon Route 53 creates the resource record sets that are specified in the traffic policy definition. Use <code>GetTrafficPolicyInstance</code> with the <code>id</code> of new traffic policy instance to confirm that the <code>CreateTrafficPolicyInstance</code> request completed successfully. For more information, see the <code>State</code> response element.</p> </note>
@@ -1363,9 +1363,9 @@ class AsyncRoute53Client:
 
     async def create_traffic_policy_version(
         self,
+        *,
         id: "capo_route_53.types.traffic_policy_id.TrafficPolicyId",
         document: "capo_route_53.types.traffic_policy_document.TrafficPolicyDocument",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         comment: Optional[
             "capo_route_53.types.traffic_policy_comment.TrafficPolicyComment"
@@ -1422,9 +1422,9 @@ class AsyncRoute53Client:
 
     async def create_vpc_association_authorization(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         vpc: "capo_route_53.types.vpc.VPC",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.create_vpc_association_authorization_response.CreateVPCAssociationAuthorizationResponse":
         """<p>Authorizes the Amazon Web Services account that created a specified VPC to submit an <code>AssociateVPCWithHostedZone</code> request to associate the VPC with a specified hosted zone that was created by a different account. To submit a <code>CreateVPCAssociationAuthorization</code> request, you must use the account that created the hosted zone. After you authorize the association, use the account that created the VPC to submit an <code>AssociateVPCWithHostedZone</code> request.</p> <note> <p>If you want to associate multiple VPCs that you created by using one account with a hosted zone that you created by using a different account, you must submit one authorization request for each VPC.</p> </note>
@@ -1475,9 +1475,9 @@ class AsyncRoute53Client:
 
     async def deactivate_key_signing_key(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         name: "capo_route_53.types.signing_key_name.SigningKeyName",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.deactivate_key_signing_key_response.DeactivateKeySigningKeyResponse":
         """<p>Deactivates a key-signing key (KSK) so that it will not be used for signing by DNSSEC. This operation changes the KSK status to <code>INACTIVE</code>.</p>
@@ -1530,8 +1530,8 @@ class AsyncRoute53Client:
 
     async def delete_cidr_collection(
         self,
-        id: "capo_route_53.types.uuid.UUID",
         *,
+        id: "capo_route_53.types.uuid.UUID",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.delete_cidr_collection_response.DeleteCidrCollectionResponse":
         """<p>Deletes a CIDR collection in the current Amazon Web Services account. The collection must be empty before it can be deleted.</p>
@@ -1579,8 +1579,8 @@ class AsyncRoute53Client:
 
     async def delete_health_check(
         self,
-        health_check_id: "capo_route_53.types.health_check_id.HealthCheckId",
         *,
+        health_check_id: "capo_route_53.types.health_check_id.HealthCheckId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.delete_health_check_response.DeleteHealthCheckResponse":
         """<p>Deletes a health check.</p> <important> <p>Amazon Route 53 does not prevent you from deleting a health check even if the health check is associated with one or more resource record sets. If you delete a health check and you don't update the associated resource record sets, the future status of the health check can't be predicted and may change. This will affect the routing of DNS queries for your DNS failover configuration. For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-deleting.html#health-checks-deleting.html">Replacing and Deleting Health Checks</a> in the <i>Amazon Route 53 Developer Guide</i>.</p> </important> <p>If you're using Cloud Map and you configured Cloud Map to create a Route 53 health check when you register an instance, you can't use the Route 53 <code>DeleteHealthCheck</code> command to delete the health check. The health check is deleted automatically when you deregister the instance; there can be a delay of several hours before the health check is deleted from Route 53. </p>
@@ -1627,8 +1627,8 @@ class AsyncRoute53Client:
 
     async def delete_health_check_source(
         self,
-        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
         *,
+        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.delete_health_check_source_response.DeleteHealthCheckSourceResponse":
         """<p>Deletes a health check source. Before you delete a health check source, delete or update any health checks that reference it. Otherwise, the request fails with <code>InvalidInput</code>. The request also fails with <code>InvalidInput</code> if the status of the health check source is <code>CREATE_PENDING</code> or <code>CREATE_IN_PROGRESS</code>. Wait until the status is <code>CREATE_COMPLETED</code> or <code>CREATE_FAILED</code>, and then try again.</p> <p>Route 53 deletes a health check source asynchronously, and the initial <code>HealthCheckSourceStatus</code> is <code>DELETE_PENDING</code>. Call <code>GetHealthCheckSource</code> to track progress. After the deletion completes, <code>GetHealthCheckSource</code> returns <code>NoSuchHealthCheckSource</code> and the health check source no longer appears in the results of <code>ListHealthCheckSources</code>. If you delete a health check source that is already deleted, the request fails with <code>NoSuchHealthCheckSource</code>.</p> <p>To use this operation, you must have the <code>route53:DeleteHealthCheckSource</code> permission. You must also have permission to create a service-linked role.</p>
@@ -1675,8 +1675,8 @@ class AsyncRoute53Client:
 
     async def delete_hosted_zone(
         self,
-        id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.delete_hosted_zone_response.DeleteHostedZoneResponse":
         """<p>Deletes a hosted zone.</p> <p>If the hosted zone was created by another service, such as Cloud Map, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DeleteHostedZone.html#delete-public-hosted-zone-created-by-another-service">Deleting Public Hosted Zones That Were Created by Another Service</a> in the <i>Amazon Route 53 Developer Guide</i> for information about how to delete it. (The process is the same for public and private hosted zones that were created by another service.)</p> <p>If you want to keep your domain registration but you want to stop routing internet traffic to your website or web application, we recommend that you delete resource record sets in the hosted zone instead of deleting the hosted zone.</p> <important> <p>If you delete a hosted zone, you can't undelete it. You must create a new hosted zone and update the name servers for your domain registration, which can require up to 48 hours to take effect. (If you delegated responsibility for a subdomain to a hosted zone and you delete the child hosted zone, you must update the name servers in the parent hosted zone.) In addition, if you delete a hosted zone, someone could hijack the domain and route traffic to their own resources using your domain name.</p> </important> <p>If you want to avoid the monthly charge for the hosted zone, you can transfer DNS service for the domain to a free DNS service. When you transfer DNS service, you have to update the name servers for the domain registration. If the domain is registered with Route 53, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_UpdateDomainNameservers.html">UpdateDomainNameservers</a> for information about how to replace Route 53 name servers with name servers for the new DNS service. If the domain is registered with another registrar, use the method provided by the registrar to update name servers for the domain registration. For more information, perform an internet search on "free DNS service."</p> <p>You can delete a hosted zone only if it contains only the default SOA and NS records and has DNSSEC signing disabled. If the hosted zone contains other records or has DNSSEC enabled, you must delete the records and disable DNSSEC before deletion. Attempting to delete a hosted zone with additional records or DNSSEC enabled returns a <code>HostedZoneNotEmpty</code> error. For information about deleting records, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_ChangeResourceRecordSets.html">ChangeResourceRecordSets</a>. </p> <p>You also can't delete a hosted zone that has resource record set protections. To see the protections in a hosted zone, use <code>ListResourceRecordSetProtections</code>. To delete them, use <code>DeleteResourceRecordSetProtections</code>.</p> <p>To verify that the hosted zone has been deleted, do one of the following:</p> <ul> <li> <p>Use the <code>GetHostedZone</code> action to request information about the hosted zone.</p> </li> <li> <p>Use the <code>ListHostedZones</code> action to get a list of the hosted zones associated with the current Amazon Web Services account.</p> </li> </ul>
@@ -1725,9 +1725,9 @@ class AsyncRoute53Client:
 
     async def delete_key_signing_key(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         name: "capo_route_53.types.signing_key_name.SigningKeyName",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.delete_key_signing_key_response.DeleteKeySigningKeyResponse":
         """<p>Deletes a key-signing key (KSK). Before you can delete a KSK, you must deactivate it. The KSK must be deactivated before you can delete it regardless of whether the hosted zone is enabled for DNSSEC signing.</p> <p>You can use <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeactivateKeySigningKey.html">DeactivateKeySigningKey</a> to deactivate the key before you delete it.</p> <p>Use <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetDNSSEC.html">GetDNSSEC</a> to verify that the KSK is in an <code>INACTIVE</code> status.</p>
@@ -1779,8 +1779,8 @@ class AsyncRoute53Client:
 
     async def delete_query_logging_config(
         self,
-        id: "capo_route_53.types.query_logging_config_id.QueryLoggingConfigId",
         *,
+        id: "capo_route_53.types.query_logging_config_id.QueryLoggingConfigId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.delete_query_logging_config_response.DeleteQueryLoggingConfigResponse":
         """<p>Deletes a configuration for DNS query logging. If you delete a configuration, Amazon Route 53 stops sending query logs to CloudWatch Logs. Route 53 doesn't delete any logs that are already in CloudWatch Logs.</p> <p>For more information about DNS query logs, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateQueryLoggingConfig.html">CreateQueryLoggingConfig</a>.</p>
@@ -1827,9 +1827,9 @@ class AsyncRoute53Client:
 
     async def delete_resource_record_set_protections(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         protections: "capo_route_53.types.resource_record_set_protection_key_batch.ResourceRecordSetProtectionKeyBatch",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.delete_resource_record_set_protections_response.DeleteResourceRecordSetProtectionsResponse":
         """<p>Deletes one or more resource record set protections from a hosted zone. After a protection is deleted, you can change the resource record sets that have that name and type by using <code>ChangeResourceRecordSets</code>.</p> <p>The request is atomic. Route 53 either deletes all of the protections in the request or none of them. If one or more entries fail, for example because no protection exists for the specified name and type, Route 53 returns an <code>InvalidResourceRecordSetProtectionBatch</code> error that lists the failing entries and the reason that each one failed.</p> <p>You can specify up to 100 protections in one request.</p>
@@ -1879,8 +1879,8 @@ class AsyncRoute53Client:
 
     async def delete_reusable_delegation_set(
         self,
-        id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.delete_reusable_delegation_set_response.DeleteReusableDelegationSetResponse":
         """<p>Deletes a reusable delegation set.</p> <important> <p>You can delete a reusable delegation set only if it isn't associated with any hosted zones.</p> </important> <p>To verify that the reusable delegation set is not associated with any hosted zones, submit a <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetReusableDelegationSet.html">GetReusableDelegationSet</a> request and specify the ID of the reusable delegation set that you want to delete.</p>
@@ -1928,9 +1928,9 @@ class AsyncRoute53Client:
 
     async def delete_traffic_policy(
         self,
+        *,
         id: "capo_route_53.types.traffic_policy_id.TrafficPolicyId",
         version: "capo_route_53.types.traffic_policy_version.TrafficPolicyVersion",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> (
         "capo_route_53.types.delete_traffic_policy_response.DeleteTrafficPolicyResponse"
@@ -1982,8 +1982,8 @@ class AsyncRoute53Client:
 
     async def delete_traffic_policy_instance(
         self,
-        id: "capo_route_53.types.traffic_policy_instance_id.TrafficPolicyInstanceId",
         *,
+        id: "capo_route_53.types.traffic_policy_instance_id.TrafficPolicyInstanceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.delete_traffic_policy_instance_response.DeleteTrafficPolicyInstanceResponse":
         """<p>Deletes a traffic policy instance and all of the resource record sets that Amazon Route 53 created when you created the instance.</p> <note> <p>In the Route 53 console, traffic policy instances are known as policy records.</p> </note>
@@ -2030,9 +2030,9 @@ class AsyncRoute53Client:
 
     async def delete_vpc_association_authorization(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         vpc: "capo_route_53.types.vpc.VPC",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.delete_vpc_association_authorization_response.DeleteVPCAssociationAuthorizationResponse":
         """<p>Removes authorization to submit an <code>AssociateVPCWithHostedZone</code> request to associate a specified VPC with a hosted zone that was created by a different account. You must use the account that created the hosted zone to submit a <code>DeleteVPCAssociationAuthorization</code> request.</p> <important> <p>Sending this request only prevents the Amazon Web Services account that created the VPC from associating the VPC with the Amazon Route 53 hosted zone in the future. If the VPC is already associated with the hosted zone, <code>DeleteVPCAssociationAuthorization</code> won't disassociate the VPC from the hosted zone. If you want to delete an existing association, use <code>DisassociateVPCFromHostedZone</code>.</p> </important>
@@ -2083,8 +2083,8 @@ class AsyncRoute53Client:
 
     async def disable_hosted_zone_dnssec(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.disable_hosted_zone_dnssec_response.DisableHostedZoneDNSSECResponse":
         """<p>Disables DNSSEC signing in a specific hosted zone. This action does not deactivate any key-signing keys (KSKs) that are active in the hosted zone.</p>
@@ -2136,9 +2136,9 @@ class AsyncRoute53Client:
 
     async def disassociate_vpc_from_hosted_zone(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         vpc: "capo_route_53.types.vpc.VPC",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         comment: Optional[
             "capo_route_53.types.disassociate_vpc_comment.DisassociateVPCComment"
@@ -2195,8 +2195,8 @@ class AsyncRoute53Client:
 
     async def enable_hosted_zone_dnssec(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.enable_hosted_zone_dnssec_response.EnableHostedZoneDNSSECResponse":
         """<p>Enables DNSSEC signing in a specific hosted zone.</p>
@@ -2249,8 +2249,8 @@ class AsyncRoute53Client:
 
     async def get_account_limit(
         self,
-        type: "capo_route_53.types.account_limit_type.AccountLimitType",
         *,
+        type: "capo_route_53.types.account_limit_type.AccountLimitType",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_account_limit_response.GetAccountLimitResponse":
         """<p>Gets the specified limit for the current account, for example, the maximum number of health checks that you can create using the account.</p> <p>For the default limit, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html">Limits</a> in the <i>Amazon Route 53 Developer Guide</i>. To request a higher limit, <a href="https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase&limitType=service-code-route53">open a case</a>.</p> <note> <p>You can also view account limits in Amazon Web Services Trusted Advisor. Sign in to the Amazon Web Services Management Console and open the Trusted Advisor console at <a href="https://console.aws.amazon.com/trustedadvisor">https://console.aws.amazon.com/trustedadvisor/</a>. Then choose <b>Service limits</b> in the navigation pane.</p> </note>
@@ -2295,8 +2295,8 @@ class AsyncRoute53Client:
 
     async def get_change(
         self,
-        id: "capo_route_53.types.change_id.ChangeId",
         *,
+        id: "capo_route_53.types.change_id.ChangeId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_change_response.GetChangeResponse":
         """<p>Returns the current status of a change batch request. The status is one of the following values:</p> <ul> <li> <p> <code>PENDING</code> indicates that the changes in this request have not propagated to all Amazon Route 53 DNS servers managing the hosted zone. This is the initial status of all change batch requests.</p> </li> <li> <p> <code>INSYNC</code> indicates that the changes have propagated to all Route 53 DNS servers managing the hosted zone. </p> </li> </ul>
@@ -2340,8 +2340,8 @@ class AsyncRoute53Client:
 
     async def wait_until_resource_record_sets_changed(
         self,
-        id: "capo_route_53.types.change_id.ChangeId",
         *,
+        id: "capo_route_53.types.change_id.ChangeId",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -2350,10 +2350,10 @@ class AsyncRoute53Client:
         """Wait for resource_record_sets_changed.
 
         Args:
-            id (str): <p>The ID of the change batch request. The value that you specify here is the value that <code>ChangeResourceRecordSets</code> returned in the <code>Id</code> element when you submitted the request.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            id (str): <p>The ID of the change batch request. The value that you specify here is the value that <code>ChangeResourceRecordSets</code> returned in the <code>Id</code> element when you submitted the request.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2362,7 +2362,7 @@ class AsyncRoute53Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_change(  # noqa: F841
-                    id=id, config_overrides=config_overrides
+                    config_overrides=config_overrides, id=id
                 )
             except ServiceError as e:
                 op_error = e
@@ -2426,8 +2426,8 @@ class AsyncRoute53Client:
 
     async def get_dnssec(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_dnssec_response.GetDNSSECResponse":
         """<p>Returns information about DNSSEC for a specific hosted zone, including the key-signing keys (KSKs) in the hosted zone.</p>
@@ -2535,8 +2535,8 @@ class AsyncRoute53Client:
 
     async def get_health_check(
         self,
-        health_check_id: "capo_route_53.types.health_check_id.HealthCheckId",
         *,
+        health_check_id: "capo_route_53.types.health_check_id.HealthCheckId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_health_check_response.GetHealthCheckResponse":
         """<p>Gets information about a specified health check.</p>
@@ -2620,8 +2620,8 @@ class AsyncRoute53Client:
 
     async def get_health_check_last_failure_reason(
         self,
-        health_check_id: "capo_route_53.types.health_check_id.HealthCheckId",
         *,
+        health_check_id: "capo_route_53.types.health_check_id.HealthCheckId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_health_check_last_failure_reason_response.GetHealthCheckLastFailureReasonResponse":
         """<p>Gets the reason that a specified health check failed most recently.</p>
@@ -2667,8 +2667,8 @@ class AsyncRoute53Client:
 
     async def get_health_check_source(
         self,
-        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
         *,
+        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_health_check_source_response.GetHealthCheckSourceResponse":
         """<p>Gets information about a specified health check source, including its status and the virtual private cloud (VPC), subnets, and security groups that it uses.</p>
@@ -2714,8 +2714,8 @@ class AsyncRoute53Client:
 
     async def wait_until_health_check_source_created(
         self,
-        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
         *,
+        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 120,
@@ -2724,10 +2724,10 @@ class AsyncRoute53Client:
         """Wait for health_check_source_created.
 
         Args:
-            health_check_source_id (str): <p>The ID of the health check source that you want to get information about.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            health_check_source_id (str): <p>The ID of the health check source that you want to get information about.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2736,8 +2736,8 @@ class AsyncRoute53Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_health_check_source(  # noqa: F841
-                    health_check_source_id=health_check_source_id,
                     config_overrides=config_overrides,
+                    health_check_source_id=health_check_source_id,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2777,8 +2777,8 @@ class AsyncRoute53Client:
 
     async def wait_until_health_check_source_deleted(
         self,
-        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
         *,
+        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 120,
@@ -2787,10 +2787,10 @@ class AsyncRoute53Client:
         """Wait for health_check_source_deleted.
 
         Args:
-            health_check_source_id (str): <p>The ID of the health check source that you want to get information about.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            health_check_source_id (str): <p>The ID of the health check source that you want to get information about.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2799,8 +2799,8 @@ class AsyncRoute53Client:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_health_check_source(  # noqa: F841
-                    health_check_source_id=health_check_source_id,
                     config_overrides=config_overrides,
+                    health_check_source_id=health_check_source_id,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2840,8 +2840,8 @@ class AsyncRoute53Client:
 
     async def get_health_check_status(
         self,
-        health_check_id: "capo_route_53.types.health_check_id.HealthCheckId",
         *,
+        health_check_id: "capo_route_53.types.health_check_id.HealthCheckId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_health_check_status_response.GetHealthCheckStatusResponse":
         """<p>Gets status of a specified health check. </p> <important> <p>This API is intended for use during development to diagnose behavior. It doesn’t support production use-cases with high query rates that require immediate and actionable responses.</p> </important>
@@ -2887,8 +2887,8 @@ class AsyncRoute53Client:
 
     async def get_hosted_zone(
         self,
-        id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_hosted_zone_response.GetHostedZoneResponse":
         """<p>Gets information about a specified hosted zone including the four name servers assigned to the hosted zone.</p> <p> <code></code> returns the VPCs associated with the specified hosted zone and does not reflect the VPC associations by Route 53 Profiles. To get the associations to a Profile, call the <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53profiles_ListProfileAssociations.html">ListProfileAssociations</a> API.</p>
@@ -2940,9 +2940,9 @@ class AsyncRoute53Client:
 
     async def get_hosted_zone_change_batch(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         change_id: "capo_route_53.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_hosted_zone_change_batch_response.GetHostedZoneChangeBatchResponse":
         """<p>Returns one change batch from the change history of a hosted zone, including every change in the batch. Each resource record set is in the same form that <code>ListResourceRecordSets</code> returns. For example, the name is in lowercase and ends with a dot. For an <code>UPSERT</code> or a <code>DELETE</code>, the response doesn't contain the values that the resource record set had before the change.</p> <p>If the change batch isn't in the hosted zone's retained change history, for example because it's in another hosted zone, it expired, or it's from before <code>RetentionStartsAt</code>, Route 53 returns a <code>NoSuchChange</code> error. If Change History isn't turned on for the hosted zone, Route 53 returns a <code>FeatureNotEnabled</code> error.</p>
@@ -3032,9 +3032,9 @@ class AsyncRoute53Client:
 
     async def get_hosted_zone_limit(
         self,
+        *,
         type: "capo_route_53.types.hosted_zone_limit_type.HostedZoneLimitType",
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> (
         "capo_route_53.types.get_hosted_zone_limit_response.GetHostedZoneLimitResponse"
@@ -3085,8 +3085,8 @@ class AsyncRoute53Client:
 
     async def get_query_logging_config(
         self,
-        id: "capo_route_53.types.query_logging_config_id.QueryLoggingConfigId",
         *,
+        id: "capo_route_53.types.query_logging_config_id.QueryLoggingConfigId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_query_logging_config_response.GetQueryLoggingConfigResponse":
         """<p>Gets information about a specified configuration for DNS query logging.</p> <p>For more information about DNS query logs, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateQueryLoggingConfig.html">CreateQueryLoggingConfig</a> and <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/query-logs.html">Logging DNS Queries</a>.</p>
@@ -3132,8 +3132,8 @@ class AsyncRoute53Client:
 
     async def get_reusable_delegation_set(
         self,
-        id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_reusable_delegation_set_response.GetReusableDelegationSetResponse":
         """<p>Retrieves information about a specified reusable delegation set, including the four name servers that are assigned to the delegation set.</p>
@@ -3180,9 +3180,9 @@ class AsyncRoute53Client:
 
     async def get_reusable_delegation_set_limit(
         self,
+        *,
         type: "capo_route_53.types.reusable_delegation_set_limit_type.ReusableDelegationSetLimitType",
         delegation_set_id: "capo_route_53.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_reusable_delegation_set_limit_response.GetReusableDelegationSetLimitResponse":
         """<p>Gets the maximum number of hosted zones that you can associate with the specified reusable delegation set.</p> <p>For the default limit, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html">Limits</a> in the <i>Amazon Route 53 Developer Guide</i>. To request a higher limit, <a href="https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase&limitType=service-code-route53">open a case</a>.</p>
@@ -3230,9 +3230,9 @@ class AsyncRoute53Client:
 
     async def get_traffic_policy(
         self,
+        *,
         id: "capo_route_53.types.traffic_policy_id.TrafficPolicyId",
         version: "capo_route_53.types.traffic_policy_version.TrafficPolicyVersion",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_traffic_policy_response.GetTrafficPolicyResponse":
         """<p>Gets information about a specific traffic policy version.</p> <p>For information about how of deleting a traffic policy affects the response from <code>GetTrafficPolicy</code>, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteTrafficPolicy.html">DeleteTrafficPolicy</a>. </p>
@@ -3280,8 +3280,8 @@ class AsyncRoute53Client:
 
     async def get_traffic_policy_instance(
         self,
-        id: "capo_route_53.types.traffic_policy_instance_id.TrafficPolicyInstanceId",
         *,
+        id: "capo_route_53.types.traffic_policy_instance_id.TrafficPolicyInstanceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.get_traffic_policy_instance_response.GetTrafficPolicyInstanceResponse":
         """<p>Gets information about a specified traffic policy instance.</p> <note> <p> Use <code>GetTrafficPolicyInstance</code> with the <code>id</code> of new traffic policy instance to confirm that the <code>CreateTrafficPolicyInstance</code> or an <code>UpdateTrafficPolicyInstance</code> request completed successfully. For more information, see the <code>State</code> response element.</p> </note> <note> <p>In the Route 53 console, traffic policy instances are known as policy records.</p> </note>
@@ -3364,8 +3364,8 @@ class AsyncRoute53Client:
 
     async def list_cidr_blocks(
         self,
-        collection_id: "capo_route_53.types.uuid.UUID",
         *,
+        collection_id: "capo_route_53.types.uuid.UUID",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         location_name: Optional[
             "capo_route_53.types.cidr_location_name_default_not_allowed.CidrLocationNameDefaultNotAllowed"
@@ -3428,8 +3428,8 @@ class AsyncRoute53Client:
 
     async def iter_list_cidr_blocks(
         self,
-        collection_id: "capo_route_53.types.uuid.UUID",
         *,
+        collection_id: "capo_route_53.types.uuid.UUID",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         location_name: Optional[
             "capo_route_53.types.cidr_location_name_default_not_allowed.CidrLocationNameDefaultNotAllowed"
@@ -3442,8 +3442,8 @@ class AsyncRoute53Client:
         _token = next_token
         while True:
             _response = await self.list_cidr_blocks(
-                collection_id=collection_id,
                 config_overrides=config_overrides,
+                collection_id=collection_id,
                 location_name=location_name,
                 next_token=_token,
                 max_results=max_results,
@@ -3536,8 +3536,8 @@ class AsyncRoute53Client:
 
     async def list_cidr_locations(
         self,
-        collection_id: "capo_route_53.types.uuid.UUID",
         *,
+        collection_id: "capo_route_53.types.uuid.UUID",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         next_token: Optional[
             "capo_route_53.types.pagination_token.PaginationToken"
@@ -3593,8 +3593,8 @@ class AsyncRoute53Client:
 
     async def iter_list_cidr_locations(
         self,
-        collection_id: "capo_route_53.types.uuid.UUID",
         *,
+        collection_id: "capo_route_53.types.uuid.UUID",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         next_token: Optional[
             "capo_route_53.types.pagination_token.PaginationToken"
@@ -3604,8 +3604,8 @@ class AsyncRoute53Client:
         _token = next_token
         while True:
             _response = await self.list_cidr_locations(
-                collection_id=collection_id,
                 config_overrides=config_overrides,
+                collection_id=collection_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3760,8 +3760,8 @@ class AsyncRoute53Client:
 
     async def list_health_checks_by_source(
         self,
-        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
         *,
+        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         marker: Optional["capo_route_53.types.page_marker.PageMarker"] = None,
         max_items: Optional[int] = None,
@@ -3815,8 +3815,8 @@ class AsyncRoute53Client:
 
     async def iter_list_health_checks_by_source(
         self,
-        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
         *,
+        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         marker: Optional["capo_route_53.types.page_marker.PageMarker"] = None,
         max_items: Optional[int] = None,
@@ -3824,8 +3824,8 @@ class AsyncRoute53Client:
         _token = marker
         while True:
             _response = await self.list_health_checks_by_source(
-                health_check_source_id=health_check_source_id,
                 config_overrides=config_overrides,
+                health_check_source_id=health_check_source_id,
                 marker=_token,
                 max_items=max_items,
             )
@@ -3915,8 +3915,8 @@ class AsyncRoute53Client:
 
     async def list_hosted_zone_change_batches(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         submitted_after: Optional[
             "capo_route_53.types.change_history_time_bound.ChangeHistoryTimeBound"
@@ -3998,8 +3998,8 @@ class AsyncRoute53Client:
 
     async def iter_list_hosted_zone_change_batches(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         submitted_after: Optional[
             "capo_route_53.types.change_history_time_bound.ChangeHistoryTimeBound"
@@ -4021,8 +4021,8 @@ class AsyncRoute53Client:
         _token = next_token
         while True:
             _response = await self.list_hosted_zone_change_batches(
-                hosted_zone_id=hosted_zone_id,
                 config_overrides=config_overrides,
+                hosted_zone_id=hosted_zone_id,
                 submitted_after=submitted_after,
                 submitted_before=submitted_before,
                 start_after_change_id=start_after_change_id,
@@ -4193,9 +4193,9 @@ class AsyncRoute53Client:
 
     async def list_hosted_zones_by_vpc(
         self,
+        *,
         vpc_id: "capo_route_53.types.vpc_id.VPCId",
         vpc_region: "capo_route_53.types.vpc_region.VPCRegion",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         max_items: Optional[int] = None,
         next_token: Optional[
@@ -4253,9 +4253,9 @@ class AsyncRoute53Client:
 
     async def iter_list_hosted_zones_by_vpc(
         self,
+        *,
         vpc_id: "capo_route_53.types.vpc_id.VPCId",
         vpc_region: "capo_route_53.types.vpc_region.VPCRegion",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         max_items: Optional[int] = None,
         next_token: Optional[
@@ -4265,9 +4265,9 @@ class AsyncRoute53Client:
         _token = next_token
         while True:
             _response = await self.list_hosted_zones_by_vpc(
+                config_overrides=config_overrides,
                 vpc_id=vpc_id,
                 vpc_region=vpc_region,
-                config_overrides=config_overrides,
                 max_items=max_items,
                 next_token=_token,
             )
@@ -4365,8 +4365,8 @@ class AsyncRoute53Client:
 
     async def list_resource_record_set_changes(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         record_name: Optional["capo_route_53.types.dns_name.DNSName"] = None,
         record_type: Optional["capo_route_53.types.rr_type.RRType"] = None,
@@ -4450,8 +4450,8 @@ class AsyncRoute53Client:
 
     async def iter_list_resource_record_set_changes(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         record_name: Optional["capo_route_53.types.dns_name.DNSName"] = None,
         record_type: Optional["capo_route_53.types.rr_type.RRType"] = None,
@@ -4472,8 +4472,8 @@ class AsyncRoute53Client:
         _token = next_token
         while True:
             _response = await self.list_resource_record_set_changes(
-                hosted_zone_id=hosted_zone_id,
                 config_overrides=config_overrides,
+                hosted_zone_id=hosted_zone_id,
                 record_name=record_name,
                 record_type=record_type,
                 submitted_after=submitted_after,
@@ -4492,8 +4492,8 @@ class AsyncRoute53Client:
 
     async def list_resource_record_set_protections(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         start_record_name: Optional["capo_route_53.types.dns_name.DNSName"] = None,
         start_record_type: Optional["capo_route_53.types.rr_type.RRType"] = None,
@@ -4558,8 +4558,8 @@ class AsyncRoute53Client:
 
     async def iter_list_resource_record_set_protections(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         start_record_name: Optional["capo_route_53.types.dns_name.DNSName"] = None,
         start_record_type: Optional["capo_route_53.types.rr_type.RRType"] = None,
@@ -4571,8 +4571,8 @@ class AsyncRoute53Client:
         _token = next_token
         while True:
             _response = await self.list_resource_record_set_protections(
-                hosted_zone_id=hosted_zone_id,
                 config_overrides=config_overrides,
+                hosted_zone_id=hosted_zone_id,
                 start_record_name=start_record_name,
                 start_record_type=start_record_type,
                 max_results=max_results,
@@ -4588,8 +4588,8 @@ class AsyncRoute53Client:
 
     async def list_resource_record_sets(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         start_record_name: Optional["capo_route_53.types.dns_name.DNSName"] = None,
         start_record_type: Optional["capo_route_53.types.rr_type.RRType"] = None,
@@ -4703,9 +4703,9 @@ class AsyncRoute53Client:
 
     async def list_tags_for_resource(
         self,
+        *,
         resource_type: "capo_route_53.types.tag_resource_type.TagResourceType",
         resource_id: "capo_route_53.types.tag_resource_id.TagResourceId",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists tags for one health check or hosted zone. </p> <p>For information about using tags for cost allocation, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Using Cost Allocation Tags</a> in the <i>Billing and Cost Management User Guide</i>.</p>
@@ -4757,9 +4757,9 @@ class AsyncRoute53Client:
 
     async def list_tags_for_resources(
         self,
+        *,
         resource_type: "capo_route_53.types.tag_resource_type.TagResourceType",
         resource_ids: "capo_route_53.types.tag_resource_id_list.TagResourceIdList",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.list_tags_for_resources_response.ListTagsForResourcesResponse":
         """<p>Lists tags for up to 10 health checks or hosted zones.</p> <p>For information about using tags for cost allocation, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Using Cost Allocation Tags</a> in the <i>Billing and Cost Management User Guide</i>.</p>
@@ -4934,8 +4934,8 @@ class AsyncRoute53Client:
 
     async def list_traffic_policy_instances_by_hosted_zone(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         traffic_policy_instance_name_marker: Optional[
             "capo_route_53.types.dns_name.DNSName"
@@ -5002,9 +5002,9 @@ class AsyncRoute53Client:
 
     async def list_traffic_policy_instances_by_policy(
         self,
+        *,
         traffic_policy_id: "capo_route_53.types.traffic_policy_id.TrafficPolicyId",
         traffic_policy_version: "capo_route_53.types.traffic_policy_version.TrafficPolicyVersion",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         hosted_zone_id_marker: Optional[
             "capo_route_53.types.resource_id.ResourceId"
@@ -5079,8 +5079,8 @@ class AsyncRoute53Client:
 
     async def list_traffic_policy_versions(
         self,
-        id: "capo_route_53.types.traffic_policy_id.TrafficPolicyId",
         *,
+        id: "capo_route_53.types.traffic_policy_id.TrafficPolicyId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         traffic_policy_version_marker: Optional[
             "capo_route_53.types.traffic_policy_version_marker.TrafficPolicyVersionMarker"
@@ -5136,8 +5136,8 @@ class AsyncRoute53Client:
 
     async def list_vpc_association_authorizations(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         next_token: Optional[
             "capo_route_53.types.pagination_token.PaginationToken"
@@ -5194,10 +5194,10 @@ class AsyncRoute53Client:
 
     async def test_dns_answer(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         record_name: "capo_route_53.types.dns_name.DNSName",
         record_type: "capo_route_53.types.rr_type.RRType",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         resolver_ip: Optional["capo_route_53.types.ip_address.IPAddress"] = None,
         edns0_client_subnet_ip: Optional[
@@ -5263,8 +5263,8 @@ class AsyncRoute53Client:
 
     async def update_health_check(
         self,
-        health_check_id: "capo_route_53.types.health_check_id.HealthCheckId",
         *,
+        health_check_id: "capo_route_53.types.health_check_id.HealthCheckId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         health_check_version: Optional[
             "capo_route_53.types.health_check_version.HealthCheckVersion"
@@ -5403,8 +5403,8 @@ class AsyncRoute53Client:
 
     async def update_hosted_zone_comment(
         self,
-        id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         comment: Optional[
             "capo_route_53.types.resource_description.ResourceDescription"
@@ -5457,8 +5457,8 @@ class AsyncRoute53Client:
 
     async def update_hosted_zone_features(
         self,
-        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         *,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         enable_accelerated_recovery: Optional[
             "capo_route_53.types.accelerated_recovery_enabled.AcceleratedRecoveryEnabled"
@@ -5528,9 +5528,9 @@ class AsyncRoute53Client:
 
     async def update_hosted_zone_tier(
         self,
+        *,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
         hosted_zone_tier: "capo_route_53.types.hosted_zone_tier.HostedZoneTier",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
         dry_run: Optional["capo_route_53.types.dry_run.DryRun"] = None,
     ) -> "capo_route_53.types.update_hosted_zone_tier_response.UpdateHostedZoneTierResponse":
@@ -5583,10 +5583,10 @@ class AsyncRoute53Client:
 
     async def update_traffic_policy_comment(
         self,
+        *,
         id: "capo_route_53.types.traffic_policy_id.TrafficPolicyId",
         version: "capo_route_53.types.traffic_policy_version.TrafficPolicyVersion",
         comment: "capo_route_53.types.traffic_policy_comment.TrafficPolicyComment",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.update_traffic_policy_comment_response.UpdateTrafficPolicyCommentResponse":
         """<p>Updates the comment for a specified traffic policy version.</p>
@@ -5637,11 +5637,11 @@ class AsyncRoute53Client:
 
     async def update_traffic_policy_instance(
         self,
+        *,
         id: "capo_route_53.types.traffic_policy_instance_id.TrafficPolicyInstanceId",
         ttl: "capo_route_53.types.ttl.TTL",
         traffic_policy_id: "capo_route_53.types.traffic_policy_id.TrafficPolicyId",
         traffic_policy_version: "capo_route_53.types.traffic_policy_version.TrafficPolicyVersion",
-        *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.update_traffic_policy_instance_response.UpdateTrafficPolicyInstanceResponse":
         """<note> <p>After you submit a <code>UpdateTrafficPolicyInstance</code> request, there's a brief delay while Route 53 creates the resource record sets that are specified in the traffic policy definition. Use <code>GetTrafficPolicyInstance</code> with the <code>id</code> of updated traffic policy instance confirm that the <code>UpdateTrafficPolicyInstance</code> request completed successfully. For more information, see the <code>State</code> response element.</p> </note> <p>Updates the resource record sets in a specified hosted zone that were created based on the settings in a specified traffic policy version.</p> <p>When you update a traffic policy instance, Amazon Route 53 continues to respond to DNS queries for the root resource record set name (such as example.com) while it replaces one group of resource record sets with another. Route 53 performs the following operations:</p> <ol> <li> <p>Route 53 creates a new group of resource record sets based on the specified traffic policy. This is true regardless of how significant the differences are between the existing resource record sets and the new resource record sets. </p> </li> <li> <p>When all of the new resource record sets have been created, Route 53 starts to respond to DNS queries for the root resource record set name (such as example.com) by using the new resource record sets.</p> </li> <li> <p>Route 53 deletes the old group of resource record sets that are associated with the root resource record set name.</p> </li> </ol>

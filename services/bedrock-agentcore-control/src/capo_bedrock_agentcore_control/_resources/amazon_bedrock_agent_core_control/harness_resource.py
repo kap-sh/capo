@@ -70,8 +70,8 @@ class HarnessResource:
     def create_harness(
         self,
         harness_name: "capo_bedrock_agentcore_control.types.harness_name.HarnessName",
-        execution_role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         *,
+        execution_role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -668,8 +668,8 @@ class AsyncHarnessResource:
     async def create_harness(
         self,
         harness_name: "capo_bedrock_agentcore_control.types.harness_name.HarnessName",
-        execution_role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         *,
+        execution_role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"

@@ -201,8 +201,8 @@ class CognitoSyncClient:
 
     def bulk_publish(
         self,
-        identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         *,
+        identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         config_overrides: Optional[CognitoSyncClientConfig] = None,
     ) -> "capo_cognito_sync.types.bulk_publish_response.BulkPublishResponse":
         """<p>Initiates a bulk publish of all existing datasets for an Identity Pool to the configured stream. Customers are limited to one successful bulk publish per 24 hours. Bulk publish is an asynchronous request, customers can see the status of the request via the GetBulkPublishDetails operation.</p><p>This API can only be called with developer credentials. You cannot call this API with the temporary user credentials provided by Cognito Identity.</p>
@@ -251,10 +251,10 @@ class CognitoSyncClient:
 
     def delete_dataset(
         self,
+        *,
         identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         identity_id: "capo_cognito_sync.types.identity_id.IdentityId",
         dataset_name: "capo_cognito_sync.types.dataset_name.DatasetName",
-        *,
         config_overrides: Optional[CognitoSyncClientConfig] = None,
     ) -> "capo_cognito_sync.types.delete_dataset_response.DeleteDatasetResponse":
         """<p>Deletes the specific dataset. The dataset will be deleted permanently, and the action can't be undone. Datasets that this dataset was merged with will no longer report the merge. Any subsequent operation on this dataset will result in a ResourceNotFoundException.</p> <p>This API can be called with temporary user credentials provided by Cognito Identity or with developer credentials.</p>
@@ -307,10 +307,10 @@ class CognitoSyncClient:
 
     def describe_dataset(
         self,
+        *,
         identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         identity_id: "capo_cognito_sync.types.identity_id.IdentityId",
         dataset_name: "capo_cognito_sync.types.dataset_name.DatasetName",
-        *,
         config_overrides: Optional[CognitoSyncClientConfig] = None,
     ) -> "capo_cognito_sync.types.describe_dataset_response.DescribeDatasetResponse":
         """<p>Gets meta data about a dataset by identity and dataset name. With Amazon Cognito Sync, each identity has access only to its own data. Thus, the credentials used to make this API call need to have access to the identity data.</p> <p>This API can be called with temporary user credentials provided by Cognito Identity or with developer credentials. You should use Cognito Identity credentials to make this API call.</p>
@@ -362,8 +362,8 @@ class CognitoSyncClient:
 
     def describe_identity_pool_usage(
         self,
-        identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         *,
+        identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         config_overrides: Optional[CognitoSyncClientConfig] = None,
     ) -> "capo_cognito_sync.types.describe_identity_pool_usage_response.DescribeIdentityPoolUsageResponse":
         """<p>Gets usage details (for example, data storage) about a particular identity pool.</p> <p>This API can only be called with developer credentials. You cannot call this API with the temporary user credentials provided by Cognito Identity.</p> <examples> <example> <name>DescribeIdentityPoolUsage</name> <description>The following examples have been edited for readability.</description> <request> POST / HTTP/1.1 CONTENT-TYPE: application/json X-AMZN-REQUESTID: 8dc0e749-c8cd-48bd-8520-da6be00d528b X-AMZ-TARGET: com.amazonaws.cognito.sync.model.AWSCognitoSyncService.DescribeIdentityPoolUsage HOST: cognito-sync.us-east-1.amazonaws.com:443 X-AMZ-DATE: 20141111T205737Z AUTHORIZATION: AWS4-HMAC-SHA256 Credential=<credential>, SignedHeaders=content-type;host;x-amz-date;x-amz-target;x-amzn-requestid, Signature=<signature> { "Operation": "com.amazonaws.cognito.sync.model#DescribeIdentityPoolUsage", "Service": "com.amazonaws.cognito.sync.model#AWSCognitoSyncService", "Input": { "IdentityPoolId": "IDENTITY_POOL_ID" } } </request> <response> 1.1 200 OK x-amzn-requestid: 8dc0e749-c8cd-48bd-8520-da6be00d528b content-type: application/json content-length: 271 date: Tue, 11 Nov 2014 20:57:37 GMT { "Output": { "__type": "com.amazonaws.cognito.sync.model#DescribeIdentityPoolUsageResponse", "IdentityPoolUsage": { "DataStorage": 0, "IdentityPoolId": "IDENTITY_POOL_ID", "LastModifiedDate": 1.413231134115E9, "SyncSessionsCount": null } }, "Version": "1.0" } </response> </example> </examples>
@@ -411,9 +411,9 @@ class CognitoSyncClient:
 
     def describe_identity_usage(
         self,
+        *,
         identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         identity_id: "capo_cognito_sync.types.identity_id.IdentityId",
-        *,
         config_overrides: Optional[CognitoSyncClientConfig] = None,
     ) -> "capo_cognito_sync.types.describe_identity_usage_response.DescribeIdentityUsageResponse":
         """<p>Gets usage information for an identity, including number of datasets and data usage.</p> <p>This API can be called with temporary user credentials provided by Cognito Identity or with developer credentials.</p> <examples> <example> <name>DescribeIdentityUsage</name> <description>The following examples have been edited for readability.</description> <request> POST / HTTP/1.1 CONTENT-TYPE: application/json X-AMZN-REQUESTID: 33f9b4e4-a177-4aad-a3bb-6edb7980b283 X-AMZ-TARGET: com.amazonaws.cognito.sync.model.AWSCognitoSyncService.DescribeIdentityUsage HOST: cognito-sync.us-east-1.amazonaws.com:443 X-AMZ-DATE: 20141111T215129Z AUTHORIZATION: AWS4-HMAC-SHA256 Credential=<credential>, SignedHeaders=content-type;host;x-amz-date;x-amz-target;x-amzn-requestid, Signature=<signature> { "Operation": "com.amazonaws.cognito.sync.model#DescribeIdentityUsage", "Service": "com.amazonaws.cognito.sync.model#AWSCognitoSyncService", "Input": { "IdentityPoolId": "IDENTITY_POOL_ID", "IdentityId": "IDENTITY_ID" } } </request> <response> 1.1 200 OK x-amzn-requestid: 33f9b4e4-a177-4aad-a3bb-6edb7980b283 content-type: application/json content-length: 318 date: Tue, 11 Nov 2014 21:51:29 GMT { "Output": { "__type": "com.amazonaws.cognito.sync.model#DescribeIdentityUsageResponse", "IdentityUsage": { "DataStorage": 16, "DatasetCount": 1, "IdentityId": "IDENTITY_ID", "IdentityPoolId": "IDENTITY_POOL_ID", "LastModifiedDate": 1.412974081336E9 } }, "Version": "1.0" } </response> </example> </examples>
@@ -463,8 +463,8 @@ class CognitoSyncClient:
 
     def get_bulk_publish_details(
         self,
-        identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         *,
+        identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         config_overrides: Optional[CognitoSyncClientConfig] = None,
     ) -> "capo_cognito_sync.types.get_bulk_publish_details_response.GetBulkPublishDetailsResponse":
         """<p>Get the status of the last BulkPublish operation for an identity pool.</p><p>This API can only be called with developer credentials. You cannot call this API with the temporary user credentials provided by Cognito Identity.</p>
@@ -511,8 +511,8 @@ class CognitoSyncClient:
 
     def get_cognito_events(
         self,
-        identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         *,
+        identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         config_overrides: Optional[CognitoSyncClientConfig] = None,
     ) -> "capo_cognito_sync.types.get_cognito_events_response.GetCognitoEventsResponse":
         """<p>Gets the events and the corresponding Lambda functions associated with an identity pool.</p><p>This API can only be called with developer credentials. You cannot call this API with the temporary user credentials provided by Cognito Identity.</p>
@@ -560,8 +560,8 @@ class CognitoSyncClient:
 
     def get_identity_pool_configuration(
         self,
-        identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         *,
+        identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         config_overrides: Optional[CognitoSyncClientConfig] = None,
     ) -> "capo_cognito_sync.types.get_identity_pool_configuration_response.GetIdentityPoolConfigurationResponse":
         """<p>Gets the configuration settings of an identity pool.</p><p>This API can only be called with developer credentials. You cannot call this API with the temporary user credentials provided by Cognito Identity.</p> <examples> <example> <name>GetIdentityPoolConfiguration</name> <description>The following examples have been edited for readability.</description> <request> POST / HTTP/1.1 CONTENT-TYPE: application/json X-AMZN-REQUESTID: b1cfdd4b-f620-4fe4-be0f-02024a1d33da X-AMZ-TARGET: com.amazonaws.cognito.sync.model.AWSCognitoSyncService.GetIdentityPoolConfiguration HOST: cognito-sync.us-east-1.amazonaws.com X-AMZ-DATE: 20141004T195722Z AUTHORIZATION: AWS4-HMAC-SHA256 Credential=<credential>, SignedHeaders=content-type;content-length;host;x-amz-date;x-amz-target, Signature=<signature> { "Operation": "com.amazonaws.cognito.sync.model#GetIdentityPoolConfiguration", "Service": "com.amazonaws.cognito.sync.model#AWSCognitoSyncService", "Input": { "IdentityPoolId": "ID_POOL_ID" } } </request> <response> 1.1 200 OK x-amzn-requestid: b1cfdd4b-f620-4fe4-be0f-02024a1d33da date: Sat, 04 Oct 2014 19:57:22 GMT content-type: application/json content-length: 332 { "Output": { "__type": "com.amazonaws.cognito.sync.model#GetIdentityPoolConfigurationResponse", "IdentityPoolId": "ID_POOL_ID", "PushSync": { "ApplicationArns": ["PLATFORMARN1", "PLATFORMARN2"], "RoleArn": "ROLEARN" } }, "Version": "1.0" } </response> </example> </examples>
@@ -609,9 +609,9 @@ class CognitoSyncClient:
 
     def list_datasets(
         self,
+        *,
         identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         identity_id: "capo_cognito_sync.types.identity_id.IdentityId",
-        *,
         config_overrides: Optional[CognitoSyncClientConfig] = None,
         next_token: Optional["capo_cognito_sync.types.string.String"] = None,
         max_results: Optional[
@@ -724,10 +724,10 @@ class CognitoSyncClient:
 
     def list_records(
         self,
+        *,
         identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         identity_id: "capo_cognito_sync.types.identity_id.IdentityId",
         dataset_name: "capo_cognito_sync.types.dataset_name.DatasetName",
-        *,
         config_overrides: Optional[CognitoSyncClientConfig] = None,
         last_sync_count: Optional["capo_cognito_sync.types.long.Long"] = None,
         next_token: Optional["capo_cognito_sync.types.string.String"] = None,
@@ -798,11 +798,11 @@ class CognitoSyncClient:
 
     def register_device(
         self,
+        *,
         identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         identity_id: "capo_cognito_sync.types.identity_id.IdentityId",
         platform: "capo_cognito_sync.types.platform.Platform",
         token: "capo_cognito_sync.types.push_token.PushToken",
-        *,
         config_overrides: Optional[CognitoSyncClientConfig] = None,
     ) -> "capo_cognito_sync.types.register_device_response.RegisterDeviceResponse":
         """<p>Registers a device to receive push sync notifications.</p><p>This API can only be called with temporary credentials provided by Cognito Identity. You cannot call this API with developer credentials.</p> <examples> <example> <name>RegisterDevice</name> <description>The following examples have been edited for readability.</description> <request> POST / HTTP/1.1 CONTENT-TYPE: application/json X-AMZN-REQUESTID: 368f9200-3eca-449e-93b3-7b9c08d8e185 X-AMZ-TARGET: com.amazonaws.cognito.sync.model.AWSCognitoSyncService.RegisterDevice HOST: cognito-sync.us-east-1.amazonaws.com X-AMZ-DATE: 20141004T194643Z X-AMZ-SECURITY-TOKEN: <securitytoken> AUTHORIZATION: AWS4-HMAC-SHA256 Credential=<credential>, SignedHeaders=content-type;content-length;host;x-amz-date;x-amz-target, Signature=<signature> { "Operation": "com.amazonaws.cognito.sync.model#RegisterDevice", "Service": "com.amazonaws.cognito.sync.model#AWSCognitoSyncService", "Input": { "IdentityPoolId": "ID_POOL_ID", "IdentityId": "IDENTITY_ID", "Platform": "GCM", "Token": "PUSH_TOKEN" } } </request> <response> 1.1 200 OK x-amzn-requestid: 368f9200-3eca-449e-93b3-7b9c08d8e185 date: Sat, 04 Oct 2014 19:46:44 GMT content-type: application/json content-length: 145 { "Output": { "__type": "com.amazonaws.cognito.sync.model#RegisterDeviceResponse", "DeviceId": "5cd28fbe-dd83-47ab-9f83-19093a5fb014" }, "Version": "1.0" } </response> </example> </examples>
@@ -857,9 +857,9 @@ class CognitoSyncClient:
 
     def set_cognito_events(
         self,
+        *,
         identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         events: "capo_cognito_sync.types.events.Events",
-        *,
         config_overrides: Optional[CognitoSyncClientConfig] = None,
     ) -> None:
         """<p>Sets the AWS Lambda function for a given event type for an identity pool. This request only updates the key/value pair specified. Other key/values pairs are not updated. To remove a key value pair, pass a empty value for the particular key.</p><p>This API can only be called with developer credentials. You cannot call this API with the temporary user credentials provided by Cognito Identity.</p>
@@ -907,8 +907,8 @@ class CognitoSyncClient:
 
     def set_identity_pool_configuration(
         self,
-        identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         *,
+        identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         config_overrides: Optional[CognitoSyncClientConfig] = None,
         push_sync: Optional["capo_cognito_sync.types.push_sync.PushSync"] = None,
         cognito_streams: Optional[
@@ -967,11 +967,11 @@ class CognitoSyncClient:
 
     def subscribe_to_dataset(
         self,
+        *,
         identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         identity_id: "capo_cognito_sync.types.identity_id.IdentityId",
         dataset_name: "capo_cognito_sync.types.dataset_name.DatasetName",
         device_id: "capo_cognito_sync.types.device_id.DeviceId",
-        *,
         config_overrides: Optional[CognitoSyncClientConfig] = None,
     ) -> "capo_cognito_sync.types.subscribe_to_dataset_response.SubscribeToDatasetResponse":
         """<p>Subscribes to receive notifications when a dataset is modified by another device.</p><p>This API can only be called with temporary credentials provided by Cognito Identity. You cannot call this API with developer credentials.</p> <examples> <example> <name>SubscribeToDataset</name> <description>The following examples have been edited for readability.</description> <request> POST / HTTP/1.1 CONTENT-TYPE: application/json X-AMZN-REQUESTID: 8b9932b7-201d-4418-a960-0a470e11de9f X-AMZ-TARGET: com.amazonaws.cognito.sync.model.AWSCognitoSyncService.SubscribeToDataset HOST: cognito-sync.us-east-1.amazonaws.com X-AMZ-DATE: 20141004T195350Z X-AMZ-SECURITY-TOKEN: <securitytoken> AUTHORIZATION: AWS4-HMAC-SHA256 Credential=<credential>, SignedHeaders=content-type;content-length;host;x-amz-date;x-amz-target, Signature=<signature> { "Operation": "com.amazonaws.cognito.sync.model#SubscribeToDataset", "Service": "com.amazonaws.cognito.sync.model#AWSCognitoSyncService", "Input": { "IdentityPoolId": "ID_POOL_ID", "IdentityId": "IDENTITY_ID", "DatasetName": "Rufus", "DeviceId": "5cd28fbe-dd83-47ab-9f83-19093a5fb014" } } </request> <response> 1.1 200 OK x-amzn-requestid: 8b9932b7-201d-4418-a960-0a470e11de9f date: Sat, 04 Oct 2014 19:53:50 GMT content-type: application/json content-length: 99 { "Output": { "__type": "com.amazonaws.cognito.sync.model#SubscribeToDatasetResponse" }, "Version": "1.0" } </response> </example> </examples>
@@ -1026,11 +1026,11 @@ class CognitoSyncClient:
 
     def unsubscribe_from_dataset(
         self,
+        *,
         identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         identity_id: "capo_cognito_sync.types.identity_id.IdentityId",
         dataset_name: "capo_cognito_sync.types.dataset_name.DatasetName",
         device_id: "capo_cognito_sync.types.device_id.DeviceId",
-        *,
         config_overrides: Optional[CognitoSyncClientConfig] = None,
     ) -> "capo_cognito_sync.types.unsubscribe_from_dataset_response.UnsubscribeFromDatasetResponse":
         """<p>Unsubscribes from receiving notifications when a dataset is modified by another device.</p><p>This API can only be called with temporary credentials provided by Cognito Identity. You cannot call this API with developer credentials.</p> <examples> <example> <name>UnsubscribeFromDataset</name> <description>The following examples have been edited for readability.</description> <request> POST / HTTP/1.1 CONTENT-TYPE: application/json X-AMZ-REQUESTSUPERTRACE: true X-AMZN-REQUESTID: 676896d6-14ca-45b1-8029-6d36b10a077e X-AMZ-TARGET: com.amazonaws.cognito.sync.model.AWSCognitoSyncService.UnsubscribeFromDataset HOST: cognito-sync.us-east-1.amazonaws.com X-AMZ-DATE: 20141004T195446Z X-AMZ-SECURITY-TOKEN: <securitytoken> AUTHORIZATION: AWS4-HMAC-SHA256 Credential=<credential>, SignedHeaders=content-type;content-length;host;x-amz-date;x-amz-target, Signature=<signature> { "Operation": "com.amazonaws.cognito.sync.model#UnsubscribeFromDataset", "Service": "com.amazonaws.cognito.sync.model#AWSCognitoSyncService", "Input": { "IdentityPoolId": "ID_POOL_ID", "IdentityId": "IDENTITY_ID", "DatasetName": "Rufus", "DeviceId": "5cd28fbe-dd83-47ab-9f83-19093a5fb014" } } </request> <response> 1.1 200 OK x-amzn-requestid: 676896d6-14ca-45b1-8029-6d36b10a077e date: Sat, 04 Oct 2014 19:54:46 GMT content-type: application/json content-length: 103 { "Output": { "__type": "com.amazonaws.cognito.sync.model#UnsubscribeFromDatasetResponse" }, "Version": "1.0" } </response> </example> </examples>
@@ -1085,11 +1085,11 @@ class CognitoSyncClient:
 
     def update_records(
         self,
+        *,
         identity_pool_id: "capo_cognito_sync.types.identity_pool_id.IdentityPoolId",
         identity_id: "capo_cognito_sync.types.identity_id.IdentityId",
         dataset_name: "capo_cognito_sync.types.dataset_name.DatasetName",
         sync_session_token: "capo_cognito_sync.types.sync_session_token.SyncSessionToken",
-        *,
         config_overrides: Optional[CognitoSyncClientConfig] = None,
         device_id: Optional["capo_cognito_sync.types.device_id.DeviceId"] = None,
         record_patches: Optional[

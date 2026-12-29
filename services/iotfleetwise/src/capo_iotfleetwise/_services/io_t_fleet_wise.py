@@ -366,8 +366,8 @@ class IoTFleetWiseClient:
 
     def batch_create_vehicle(
         self,
-        vehicles: "capo_iotfleetwise.types.create_vehicle_request_items.createVehicleRequestItems",
         *,
+        vehicles: "capo_iotfleetwise.types.create_vehicle_request_items.createVehicleRequestItems",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.batch_create_vehicle_response.BatchCreateVehicleResponse":
         """<p> Creates a group, or batch, of vehicles. </p> <note> <p> You must specify a decoder manifest and a vehicle model (model manifest) for each vehicle. </p> </note> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/create-vehicles-cli.html">Create multiple vehicles (AWS CLI)</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>. </p>
@@ -415,8 +415,8 @@ class IoTFleetWiseClient:
 
     def batch_update_vehicle(
         self,
-        vehicles: "capo_iotfleetwise.types.update_vehicle_request_items.updateVehicleRequestItems",
         *,
+        vehicles: "capo_iotfleetwise.types.update_vehicle_request_items.updateVehicleRequestItems",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.batch_update_vehicle_response.BatchUpdateVehicleResponse":
         """<p> Updates a group, or batch, of vehicles.</p> <note> <p> You must specify a decoder manifest and a vehicle model (model manifest) for each vehicle. </p> </note> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/update-vehicles-cli.html">Update multiple vehicles (AWS CLI)</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>. </p>
@@ -587,8 +587,8 @@ class IoTFleetWiseClient:
 
     def get_vehicle_status(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -644,8 +644,8 @@ class IoTFleetWiseClient:
 
     def iter_get_vehicle_status(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -653,10 +653,10 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.get_vehicle_status(
-                vehicle_name=vehicle_name,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                vehicle_name=vehicle_name,
             )
             _page = _resolve_path(_response, ("campaigns",))
             for _item in _page or []:
@@ -668,8 +668,8 @@ class IoTFleetWiseClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_iotfleetwise.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_iotfleetwise.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags (metadata) you have assigned to the resource.</p>
@@ -717,8 +717,8 @@ class IoTFleetWiseClient:
 
     def put_encryption_configuration(
         self,
-        encryption_type: "capo_iotfleetwise.types.encryption_type.EncryptionType",
         *,
+        encryption_type: "capo_iotfleetwise.types.encryption_type.EncryptionType",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         kms_key_id: Optional[str] = None,
     ) -> "capo_iotfleetwise.types.put_encryption_configuration_response.PutEncryptionConfigurationResponse":
@@ -771,8 +771,8 @@ class IoTFleetWiseClient:
 
     def put_logging_options(
         self,
-        cloud_watch_log_delivery: "capo_iotfleetwise.types.cloud_watch_log_delivery_options.CloudWatchLogDeliveryOptions",
         *,
+        cloud_watch_log_delivery: "capo_iotfleetwise.types.cloud_watch_log_delivery_options.CloudWatchLogDeliveryOptions",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> (
         "capo_iotfleetwise.types.put_logging_options_response.PutLoggingOptionsResponse"
@@ -880,9 +880,9 @@ class IoTFleetWiseClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_iotfleetwise.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_iotfleetwise.types.tag_list.TagList",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.tag_resource_response.TagResourceResponse":
         """<p>Adds to or modifies the tags of the given resource. Tags are metadata which can be used to manage a resource.</p>
@@ -932,9 +932,9 @@ class IoTFleetWiseClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_iotfleetwise.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_iotfleetwise.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the given tags (metadata) from the resource.</p>
@@ -984,11 +984,11 @@ class IoTFleetWiseClient:
 
     def create_campaign(
         self,
+        *,
         name: "capo_iotfleetwise.types.campaign_name.campaignName",
         signal_catalog_arn: "capo_iotfleetwise.types.arn.arn",
         target_arn: "capo_iotfleetwise.types.arn.arn",
         collection_scheme: "capo_iotfleetwise.types.collection_scheme.CollectionScheme",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         start_time: Optional["capo_iotfleetwise.types.timestamp.timestamp"] = None,
@@ -1128,8 +1128,8 @@ class IoTFleetWiseClient:
 
     def get_campaign(
         self,
-        name: "capo_iotfleetwise.types.campaign_name.campaignName",
         *,
+        name: "capo_iotfleetwise.types.campaign_name.campaignName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_campaign_response.GetCampaignResponse":
         """<p> Retrieves information about a campaign. </p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
@@ -1187,9 +1187,9 @@ class IoTFleetWiseClient:
 
     def update_campaign(
         self,
+        *,
         name: "capo_iotfleetwise.types.campaign_name.campaignName",
         action: "capo_iotfleetwise.types.update_campaign_action.UpdateCampaignAction",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         data_extra_dimensions: Optional[
@@ -1260,8 +1260,8 @@ class IoTFleetWiseClient:
 
     def delete_campaign(
         self,
-        name: "capo_iotfleetwise.types.campaign_name.campaignName",
         *,
+        name: "capo_iotfleetwise.types.campaign_name.campaignName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_campaign_response.DeleteCampaignResponse":
         """<p> Deletes a data collection campaign. Deleting a campaign suspends all data collection and removes it from any vehicles. </p>
@@ -1399,9 +1399,9 @@ class IoTFleetWiseClient:
 
     def create_decoder_manifest(
         self,
+        *,
         name: "capo_iotfleetwise.types.resource_name.resourceName",
         model_manifest_arn: "capo_iotfleetwise.types.arn.arn",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         signal_decoders: Optional[
@@ -1480,8 +1480,8 @@ class IoTFleetWiseClient:
 
     def get_decoder_manifest(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_decoder_manifest_response.GetDecoderManifestResponse":
         """<p> Retrieves information about a created decoder manifest. </p>
@@ -1529,8 +1529,8 @@ class IoTFleetWiseClient:
 
     def update_decoder_manifest(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         signal_decoders_to_add: Optional[
@@ -1631,8 +1631,8 @@ class IoTFleetWiseClient:
 
     def delete_decoder_manifest(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_decoder_manifest_response.DeleteDecoderManifestResponse":
         """<p> Deletes a decoder manifest. You can't delete a decoder manifest if it has vehicles associated with it. </p>
@@ -1770,9 +1770,9 @@ class IoTFleetWiseClient:
 
     def import_decoder_manifest(
         self,
+        *,
         name: "capo_iotfleetwise.types.resource_name.resourceName",
         network_file_definitions: "capo_iotfleetwise.types.network_file_definitions.NetworkFileDefinitions",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.import_decoder_manifest_response.ImportDecoderManifestResponse":
         """<p> Creates a decoder manifest using your existing CAN DBC file from your local device. </p> <p>The CAN signal name must be unique and not repeated across CAN message definitions in a .dbc file. </p>
@@ -1825,8 +1825,8 @@ class IoTFleetWiseClient:
 
     def list_decoder_manifest_network_interfaces(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -1882,8 +1882,8 @@ class IoTFleetWiseClient:
 
     def iter_list_decoder_manifest_network_interfaces(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -1891,8 +1891,8 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.list_decoder_manifest_network_interfaces(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1906,8 +1906,8 @@ class IoTFleetWiseClient:
 
     def list_decoder_manifest_signals(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -1963,8 +1963,8 @@ class IoTFleetWiseClient:
 
     def iter_list_decoder_manifest_signals(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -1972,8 +1972,8 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.list_decoder_manifest_signals(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1987,9 +1987,9 @@ class IoTFleetWiseClient:
 
     def create_fleet(
         self,
+        *,
         fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         signal_catalog_arn: "capo_iotfleetwise.types.arn.arn",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         tags: Optional["capo_iotfleetwise.types.tag_list.TagList"] = None,
@@ -2049,8 +2049,8 @@ class IoTFleetWiseClient:
 
     def get_fleet(
         self,
-        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         *,
+        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_fleet_response.GetFleetResponse":
         """<p> Retrieves information about a fleet. </p>
@@ -2098,8 +2098,8 @@ class IoTFleetWiseClient:
 
     def update_fleet(
         self,
-        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         *,
+        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
     ) -> "capo_iotfleetwise.types.update_fleet_response.UpdateFleetResponse":
@@ -2152,8 +2152,8 @@ class IoTFleetWiseClient:
 
     def delete_fleet(
         self,
-        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         *,
+        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_fleet_response.DeleteFleetResponse":
         """<p> Deletes a fleet. Before you delete a fleet, all vehicles must be dissociated from the fleet. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/delete-fleet-cli.html">Delete a fleet (AWS CLI)</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p>
@@ -2285,8 +2285,8 @@ class IoTFleetWiseClient:
 
     def list_vehicles_in_fleet(
         self,
-        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         *,
+        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -2342,8 +2342,8 @@ class IoTFleetWiseClient:
 
     def iter_list_vehicles_in_fleet(
         self,
-        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         *,
+        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -2351,8 +2351,8 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.list_vehicles_in_fleet(
-                fleet_id=fleet_id,
                 config_overrides=config_overrides,
+                fleet_id=fleet_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2366,10 +2366,10 @@ class IoTFleetWiseClient:
 
     def create_model_manifest(
         self,
+        *,
         name: "capo_iotfleetwise.types.resource_name.resourceName",
         nodes: "capo_iotfleetwise.types.list_of_strings.listOfStrings",
         signal_catalog_arn: "capo_iotfleetwise.types.arn.arn",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         tags: Optional["capo_iotfleetwise.types.tag_list.TagList"] = None,
@@ -2432,8 +2432,8 @@ class IoTFleetWiseClient:
 
     def get_model_manifest(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_model_manifest_response.GetModelManifestResponse":
         """<p> Retrieves information about a vehicle model (model manifest). </p>
@@ -2481,8 +2481,8 @@ class IoTFleetWiseClient:
 
     def update_model_manifest(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         nodes_to_add: Optional["capo_iotfleetwise.types.node_paths.NodePaths"] = None,
@@ -2552,8 +2552,8 @@ class IoTFleetWiseClient:
 
     def delete_model_manifest(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_model_manifest_response.DeleteModelManifestResponse":
         """<p> Deletes a vehicle model (model manifest).</p>
@@ -2693,8 +2693,8 @@ class IoTFleetWiseClient:
 
     def list_model_manifest_nodes(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -2751,8 +2751,8 @@ class IoTFleetWiseClient:
 
     def iter_list_model_manifest_nodes(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -2760,8 +2760,8 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.list_model_manifest_nodes(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2775,8 +2775,8 @@ class IoTFleetWiseClient:
 
     def create_signal_catalog(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         nodes: Optional["capo_iotfleetwise.types.nodes.Nodes"] = None,
@@ -2839,8 +2839,8 @@ class IoTFleetWiseClient:
 
     def get_signal_catalog(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_signal_catalog_response.GetSignalCatalogResponse":
         """<p> Retrieves information about a signal catalog. </p>
@@ -2888,8 +2888,8 @@ class IoTFleetWiseClient:
 
     def update_signal_catalog(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         nodes_to_add: Optional["capo_iotfleetwise.types.nodes.Nodes"] = None,
@@ -2959,8 +2959,8 @@ class IoTFleetWiseClient:
 
     def delete_signal_catalog(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_signal_catalog_response.DeleteSignalCatalogResponse":
         """<p> Deletes a signal catalog. </p>
@@ -3084,8 +3084,8 @@ class IoTFleetWiseClient:
 
     def import_signal_catalog(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         vss: Optional["capo_iotfleetwise.types.formatted_vss.FormattedVss"] = None,
@@ -3148,8 +3148,8 @@ class IoTFleetWiseClient:
 
     def list_signal_catalog_nodes(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -3212,8 +3212,8 @@ class IoTFleetWiseClient:
 
     def iter_list_signal_catalog_nodes(
         self,
-        name: "capo_iotfleetwise.types.resource_name.resourceName",
         *,
+        name: "capo_iotfleetwise.types.resource_name.resourceName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -3224,8 +3224,8 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.list_signal_catalog_nodes(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 next_token=_token,
                 max_results=max_results,
                 signal_node_type=signal_node_type,
@@ -3240,10 +3240,10 @@ class IoTFleetWiseClient:
 
     def create_state_template(
         self,
+        *,
         name: "capo_iotfleetwise.types.resource_name.resourceName",
         signal_catalog_arn: "capo_iotfleetwise.types.arn.arn",
         state_template_properties: "capo_iotfleetwise.types.state_template_properties.StateTemplateProperties",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         data_extra_dimensions: Optional[
@@ -3318,8 +3318,8 @@ class IoTFleetWiseClient:
 
     def get_state_template(
         self,
-        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_state_template_response.GetStateTemplateResponse":
         """<p>Retrieves information about a state template.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
@@ -3367,8 +3367,8 @@ class IoTFleetWiseClient:
 
     def update_state_template(
         self,
-        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         state_template_properties_to_add: Optional[
@@ -3450,8 +3450,8 @@ class IoTFleetWiseClient:
 
     def delete_state_template(
         self,
-        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_state_template_response.DeleteStateTemplateResponse":
         """<p>Deletes a state template.</p>
@@ -3584,10 +3584,10 @@ class IoTFleetWiseClient:
 
     def create_vehicle(
         self,
+        *,
         vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         model_manifest_arn: "capo_iotfleetwise.types.arn.arn",
         decoder_manifest_arn: "capo_iotfleetwise.types.arn.arn",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         attributes: Optional[
             "capo_iotfleetwise.types.attributes_map.attributesMap"
@@ -3663,8 +3663,8 @@ class IoTFleetWiseClient:
 
     def get_vehicle(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_vehicle_response.GetVehicleResponse":
         """<p> Retrieves information about a vehicle. </p>
@@ -3712,8 +3712,8 @@ class IoTFleetWiseClient:
 
     def update_vehicle(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         model_manifest_arn: Optional["capo_iotfleetwise.types.arn.arn"] = None,
         decoder_manifest_arn: Optional["capo_iotfleetwise.types.arn.arn"] = None,
@@ -3801,8 +3801,8 @@ class IoTFleetWiseClient:
 
     def delete_vehicle(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_vehicle_response.DeleteVehicleResponse":
         """<p> Deletes a vehicle and removes it from any campaigns.</p>
@@ -3963,9 +3963,9 @@ class IoTFleetWiseClient:
 
     def associate_vehicle_fleet(
         self,
+        *,
         vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.associate_vehicle_fleet_response.AssociateVehicleFleetResponse":
         """<p> Adds, or associates, a vehicle with a fleet. </p>
@@ -4016,9 +4016,9 @@ class IoTFleetWiseClient:
 
     def disassociate_vehicle_fleet(
         self,
+        *,
         vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.disassociate_vehicle_fleet_response.DisassociateVehicleFleetResponse":
         """<p>Removes, or disassociates, a vehicle from a fleet. Disassociating a vehicle from a fleet doesn't delete the vehicle.</p>
@@ -4068,8 +4068,8 @@ class IoTFleetWiseClient:
 
     def list_fleets_for_vehicle(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -4125,8 +4125,8 @@ class IoTFleetWiseClient:
 
     def iter_list_fleets_for_vehicle(
         self,
-        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         *,
+        vehicle_name: "capo_iotfleetwise.types.vehicle_name.vehicleName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         next_token: Optional["capo_iotfleetwise.types.next_token.nextToken"] = None,
         max_results: Optional["capo_iotfleetwise.types.max_results.maxResults"] = None,
@@ -4134,8 +4134,8 @@ class IoTFleetWiseClient:
         _token = next_token
         while True:
             _response = self.list_fleets_for_vehicle(
-                vehicle_name=vehicle_name,
                 config_overrides=config_overrides,
+                vehicle_name=vehicle_name,
                 next_token=_token,
                 max_results=max_results,
             )

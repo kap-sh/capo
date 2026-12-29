@@ -295,8 +295,8 @@ class RTBFabricClient:
 
     def get_available_module(
         self,
-        module_id: "capo_rtbfabric.types.module_id.ModuleId",
         *,
+        module_id: "capo_rtbfabric.types.module_id.ModuleId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> (
         "capo_rtbfabric.types.get_available_module_response.GetAvailableModuleResponse"
@@ -352,9 +352,9 @@ class RTBFabricClient:
 
     def get_available_module_version(
         self,
+        *,
         module_id: "capo_rtbfabric.types.module_id.ModuleId",
         version: "capo_rtbfabric.types.semantic_version.SemanticVersion",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_available_module_version_response.GetAvailableModuleVersionResponse":
         """<p>Returns an ACTIVE or DEPRECATED version of a module that you can attach. If you can't attach the module, or the version is in another status, the operation returns ResourceNotFoundException, the same as for a missing one.</p>
@@ -502,8 +502,8 @@ class RTBFabricClient:
 
     def list_available_module_versions(
         self,
-        module_id: "capo_rtbfabric.types.module_id.ModuleId",
         *,
+        module_id: "capo_rtbfabric.types.module_id.ModuleId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
         status: Optional[
             "capo_rtbfabric.types.module_version_status.ModuleVersionStatus"
@@ -571,8 +571,8 @@ class RTBFabricClient:
 
     def iter_list_available_module_versions(
         self,
-        module_id: "capo_rtbfabric.types.module_id.ModuleId",
         *,
+        module_id: "capo_rtbfabric.types.module_id.ModuleId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
         status: Optional[
             "capo_rtbfabric.types.module_version_status.ModuleVersionStatus"
@@ -583,8 +583,8 @@ class RTBFabricClient:
         _token = next_token
         while True:
             _response = self.list_available_module_versions(
-                module_id=module_id,
                 config_overrides=config_overrides,
+                module_id=module_id,
                 status=status,
                 max_results=max_results,
                 next_token=_token,
@@ -763,8 +763,8 @@ class RTBFabricClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_rtbfabric.types.rtb_taggable_resource_arn.RtbTaggableResourceArn",
         *,
+        resource_arn: "capo_rtbfabric.types.rtb_taggable_resource_arn.RtbTaggableResourceArn",
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists tags for a resource.</p>
@@ -818,9 +818,9 @@ class RTBFabricClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_rtbfabric.types.rtb_taggable_resource_arn.RtbTaggableResourceArn",
         tags: "capo_rtbfabric.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified resource.</p>
@@ -876,9 +876,9 @@ class RTBFabricClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_rtbfabric.types.rtb_taggable_resource_arn.RtbTaggableResourceArn",
         tag_keys: "capo_rtbfabric.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag or tags from a resource.</p>
@@ -934,10 +934,10 @@ class RTBFabricClient:
 
     def create_link(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         peer_gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         log_settings: "capo_rtbfabric.types.link_log_settings.LinkLogSettings",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         attributes: Optional[
             "capo_rtbfabric.types.link_attributes.LinkAttributes"
@@ -1017,9 +1017,9 @@ class RTBFabricClient:
 
     def get_link(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_link_response.GetLinkResponse":
         """<p>Retrieves information about a link between gateways.</p> <p>Returns detailed information about the link configuration, status, and associated gateways.</p>
@@ -1076,9 +1076,9 @@ class RTBFabricClient:
 
     def wait_until_link_accepted(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -1087,11 +1087,11 @@ class RTBFabricClient:
         """Wait for link_accepted.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
-            link_id (str): <p>The unique identifier of the link.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1100,9 +1100,9 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_link(  # noqa: F841
+                    config_overrides=config_overrides,
                     gateway_id=gateway_id,
                     link_id=link_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1152,9 +1152,9 @@ class RTBFabricClient:
 
     def wait_until_link_active(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -1163,11 +1163,11 @@ class RTBFabricClient:
         """Wait for link_active.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
-            link_id (str): <p>The unique identifier of the link.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1176,9 +1176,9 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_link(  # noqa: F841
+                    config_overrides=config_overrides,
                     gateway_id=gateway_id,
                     link_id=link_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1226,9 +1226,9 @@ class RTBFabricClient:
 
     def wait_until_link_deleted(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -1237,11 +1237,11 @@ class RTBFabricClient:
         """Wait for link_deleted.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
-            link_id (str): <p>The unique identifier of the link.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1250,9 +1250,9 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_link(  # noqa: F841
+                    config_overrides=config_overrides,
                     gateway_id=gateway_id,
                     link_id=link_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1295,9 +1295,9 @@ class RTBFabricClient:
 
     def delete_link(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.delete_link_response.DeleteLinkResponse":
         """<p>Deletes a link between gateways.</p> <p>Permanently removes the connection between gateways. This action cannot be undone.</p>
@@ -1354,8 +1354,8 @@ class RTBFabricClient:
 
     def list_links(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1417,8 +1417,8 @@ class RTBFabricClient:
 
     def iter_list_links(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1426,8 +1426,8 @@ class RTBFabricClient:
         _token = next_token
         while True:
             _response = self.list_links(
-                gateway_id=gateway_id,
                 config_overrides=config_overrides,
+                gateway_id=gateway_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1441,10 +1441,10 @@ class RTBFabricClient:
 
     def accept_link(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
         log_settings: "capo_rtbfabric.types.link_log_settings.LinkLogSettings",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         attributes: Optional[
             "capo_rtbfabric.types.link_attributes.LinkAttributes"
@@ -1515,11 +1515,11 @@ class RTBFabricClient:
 
     def put_link_flows(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
         lock_token: "capo_rtbfabric.types.lock_token.LockToken",
         flows: "capo_rtbfabric.types.flow_list.FlowList",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         client_token: Optional["capo_rtbfabric.types.client_token.ClientToken"] = None,
     ) -> "capo_rtbfabric.types.put_link_flows_response.PutLinkFlowsResponse":
@@ -1593,9 +1593,9 @@ class RTBFabricClient:
 
     def reject_link(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.reject_link_response.RejectLinkResponse":
         """<p>Rejects a link request between gateways.</p> <p>When a requester gateway requests to link with a responder gateway, the responder can use this operation to decline the link request.</p>
@@ -1652,9 +1652,9 @@ class RTBFabricClient:
 
     def update_link(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         log_settings: Optional[
             "capo_rtbfabric.types.link_log_settings.LinkLogSettings"
@@ -1728,10 +1728,10 @@ class RTBFabricClient:
 
     def update_link_module_flow(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
         modules: "capo_rtbfabric.types.module_configuration_list.ModuleConfigurationList",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_rtbfabric.types.update_link_module_flow_response.UpdateLinkModuleFlowResponse":
@@ -1796,11 +1796,11 @@ class RTBFabricClient:
 
     def create_link_routing_rule(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
         priority: "capo_rtbfabric.types.rule_priority.RulePriority",
         conditions: "capo_rtbfabric.types.rule_condition.RuleCondition",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
         tags: Optional["capo_rtbfabric.types.tags_map.TagsMap"] = None,
@@ -1871,10 +1871,10 @@ class RTBFabricClient:
 
     def get_link_routing_rule(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
         rule_id: "capo_rtbfabric.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> (
         "capo_rtbfabric.types.get_link_routing_rule_response.GetLinkRoutingRuleResponse"
@@ -1934,10 +1934,10 @@ class RTBFabricClient:
 
     def wait_until_link_routing_rule_active(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
         rule_id: "capo_rtbfabric.types.rule_id.RuleId",
-        *,
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -1948,12 +1948,12 @@ class RTBFabricClient:
         """Wait for link_routing_rule_active.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
-            link_id (str): <p>The unique identifier of the link.</p>
-            rule_id (str): <p>The unique identifier of the routing rule.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            rule_id (str): <p>The unique identifier of the routing rule.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1962,10 +1962,10 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_link_routing_rule(  # noqa: F841
+                    config_overrides=config_overrides,
                     gateway_id=gateway_id,
                     link_id=link_id,
                     rule_id=rule_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2009,10 +2009,10 @@ class RTBFabricClient:
 
     def wait_until_link_routing_rule_deleted(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
         rule_id: "capo_rtbfabric.types.rule_id.RuleId",
-        *,
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -2021,12 +2021,12 @@ class RTBFabricClient:
         """Wait for link_routing_rule_deleted.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
-            link_id (str): <p>The unique identifier of the link.</p>
-            rule_id (str): <p>The unique identifier of the routing rule.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
+            rule_id (str): <p>The unique identifier of the routing rule.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2035,10 +2035,10 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_link_routing_rule(  # noqa: F841
+                    config_overrides=config_overrides,
                     gateway_id=gateway_id,
                     link_id=link_id,
                     rule_id=rule_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2077,12 +2077,12 @@ class RTBFabricClient:
 
     def update_link_routing_rule(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
         rule_id: "capo_rtbfabric.types.rule_id.RuleId",
         priority: "capo_rtbfabric.types.rule_priority.RulePriority",
         conditions: "capo_rtbfabric.types.rule_condition.RuleCondition",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_rtbfabric.types.update_link_routing_rule_response.UpdateLinkRoutingRuleResponse":
@@ -2150,10 +2150,10 @@ class RTBFabricClient:
 
     def delete_link_routing_rule(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
         rule_id: "capo_rtbfabric.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.delete_link_routing_rule_response.DeleteLinkRoutingRuleResponse":
         """<p>Deletes a routing rule from a link.</p>
@@ -2212,9 +2212,9 @@ class RTBFabricClient:
 
     def list_link_routing_rules(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2278,9 +2278,9 @@ class RTBFabricClient:
 
     def iter_list_link_routing_rules(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2288,9 +2288,9 @@ class RTBFabricClient:
         _token = next_token
         while True:
             _response = self.list_link_routing_rules(
+                config_overrides=config_overrides,
                 gateway_id=gateway_id,
                 link_id=link_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2304,9 +2304,9 @@ class RTBFabricClient:
 
     def get_update(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         update_id: "capo_rtbfabric.types.update_id.UpdateId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_update_response.GetUpdateResponse":
         """<p>Returns ResourceNotFoundException for an updateId past the 90-day retention window, indistinguishable in the response from an id that never existed.</p>
@@ -2370,8 +2370,8 @@ class RTBFabricClient:
 
     def list_updates(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
         link_id: Optional["capo_rtbfabric.types.link_id.LinkId"] = None,
         rule_id: Optional["capo_rtbfabric.types.rule_id.RuleId"] = None,
@@ -2449,8 +2449,8 @@ class RTBFabricClient:
 
     def iter_list_updates(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
         link_id: Optional["capo_rtbfabric.types.link_id.LinkId"] = None,
         rule_id: Optional["capo_rtbfabric.types.rule_id.RuleId"] = None,
@@ -2462,8 +2462,8 @@ class RTBFabricClient:
         _token = next_token
         while True:
             _response = self.list_updates(
-                gateway_id=gateway_id,
                 config_overrides=config_overrides,
+                gateway_id=gateway_id,
                 link_id=link_id,
                 rule_id=rule_id,
                 type=type,
@@ -2481,10 +2481,10 @@ class RTBFabricClient:
 
     def create_requester_gateway(
         self,
+        *,
         vpc_id: "capo_rtbfabric.types.vpc_id.VpcId",
         subnet_ids: "capo_rtbfabric.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_rtbfabric.types.security_group_id_list.SecurityGroupIdList",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
         description: Optional[str] = None,
@@ -2556,8 +2556,8 @@ class RTBFabricClient:
 
     def get_requester_gateway(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_requester_gateway_response.GetRequesterGatewayResponse":
         """<p>Retrieves information about a requester gateway.</p>
@@ -2611,8 +2611,8 @@ class RTBFabricClient:
 
     def wait_until_requester_gateway_active(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -2621,10 +2621,10 @@ class RTBFabricClient:
         """Wait for requester_gateway_active.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2633,7 +2633,7 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_requester_gateway(  # noqa: F841
-                    gateway_id=gateway_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, gateway_id=gateway_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -2677,8 +2677,8 @@ class RTBFabricClient:
 
     def wait_until_requester_gateway_deleted(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -2687,10 +2687,10 @@ class RTBFabricClient:
         """Wait for requester_gateway_deleted.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2699,7 +2699,7 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_requester_gateway(  # noqa: F841
-                    gateway_id=gateway_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, gateway_id=gateway_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -2738,8 +2738,8 @@ class RTBFabricClient:
 
     def delete_requester_gateway(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.delete_requester_gateway_response.DeleteRequesterGatewayResponse":
         """<p>Deletes a requester gateway.</p>
@@ -2794,8 +2794,8 @@ class RTBFabricClient:
 
     def update_requester_gateway(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
         description: Optional[str] = None,
@@ -2859,10 +2859,10 @@ class RTBFabricClient:
 
     def create_outbound_external_link(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         public_endpoint: "capo_rtbfabric.types.url.URL",
         log_settings: "capo_rtbfabric.types.link_log_settings.LinkLogSettings",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
         attributes: Optional[
@@ -2937,9 +2937,9 @@ class RTBFabricClient:
 
     def delete_outbound_external_link(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.delete_outbound_external_link_response.DeleteOutboundExternalLinkResponse":
         """<p>Deletes an outbound external link.</p>
@@ -2996,9 +2996,9 @@ class RTBFabricClient:
 
     def get_outbound_external_link(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_outbound_external_link_response.GetOutboundExternalLinkResponse":
         """<p>Retrieves information about an outbound external link.</p>
@@ -3054,9 +3054,9 @@ class RTBFabricClient:
 
     def wait_until_outbound_external_link_active(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -3065,11 +3065,11 @@ class RTBFabricClient:
         """Wait for outbound_external_link_active.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
-            link_id (str): <p>The unique identifier of the link.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3078,9 +3078,9 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_outbound_external_link(  # noqa: F841
+                    config_overrides=config_overrides,
                     gateway_id=gateway_id,
                     link_id=link_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3138,9 +3138,9 @@ class RTBFabricClient:
 
     def wait_until_outbound_external_link_deleted(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -3149,11 +3149,11 @@ class RTBFabricClient:
         """Wait for outbound_external_link_deleted.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
-            link_id (str): <p>The unique identifier of the link.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3162,9 +3162,9 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_outbound_external_link(  # noqa: F841
+                    config_overrides=config_overrides,
                     gateway_id=gateway_id,
                     link_id=link_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3210,12 +3210,12 @@ class RTBFabricClient:
 
     def create_responder_gateway(
         self,
+        *,
         vpc_id: "capo_rtbfabric.types.vpc_id.VpcId",
         subnet_ids: "capo_rtbfabric.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_rtbfabric.types.security_group_id_list.SecurityGroupIdList",
         port: int,
         protocol: "capo_rtbfabric.types.protocol.Protocol",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         domain_name: Optional["capo_rtbfabric.types.domain_name.DomainName"] = None,
         listener_config: Optional[
@@ -3334,8 +3334,8 @@ class RTBFabricClient:
 
     def get_responder_gateway(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_responder_gateway_response.GetResponderGatewayResponse":
         """<p>Retrieves information about a responder gateway.</p>
@@ -3399,8 +3399,8 @@ class RTBFabricClient:
 
     def wait_until_responder_gateway_active(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -3409,10 +3409,10 @@ class RTBFabricClient:
         """Wait for responder_gateway_active.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3421,7 +3421,7 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_responder_gateway(  # noqa: F841
-                    gateway_id=gateway_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, gateway_id=gateway_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -3465,8 +3465,8 @@ class RTBFabricClient:
 
     def wait_until_responder_gateway_deleted(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -3475,10 +3475,10 @@ class RTBFabricClient:
         """Wait for responder_gateway_deleted.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3487,7 +3487,7 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_responder_gateway(  # noqa: F841
-                    gateway_id=gateway_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, gateway_id=gateway_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -3526,8 +3526,8 @@ class RTBFabricClient:
 
     def delete_responder_gateway(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.delete_responder_gateway_response.DeleteResponderGatewayResponse":
         """<p>Deletes a responder gateway.</p>
@@ -3582,9 +3582,9 @@ class RTBFabricClient:
 
     def associate_certificate(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_rtbfabric.types.associate_certificate_response.AssociateCertificateResponse":
@@ -3647,9 +3647,9 @@ class RTBFabricClient:
 
     def disassociate_certificate(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.disassociate_certificate_response.DisassociateCertificateResponse":
         """<p>Removes a certificate association from a responder gateway.</p>
@@ -3707,9 +3707,9 @@ class RTBFabricClient:
 
     def get_certificate_association(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_certificate_association_response.GetCertificateAssociationResponse":
         """<p>Retrieves the details of a certificate association with a responder gateway.</p>
@@ -3765,9 +3765,9 @@ class RTBFabricClient:
 
     def wait_until_certificate_associated(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        *,
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 120,
@@ -3776,11 +3776,11 @@ class RTBFabricClient:
         """Wait for certificate_associated.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
-            acm_certificate_arn (str): <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            acm_certificate_arn (str): <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3789,9 +3789,9 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_certificate_association(  # noqa: F841
+                    config_overrides=config_overrides,
                     gateway_id=gateway_id,
                     acm_certificate_arn=acm_certificate_arn,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3842,9 +3842,9 @@ class RTBFabricClient:
 
     def wait_until_certificate_disassociated(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
-        *,
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 120,
@@ -3853,11 +3853,11 @@ class RTBFabricClient:
         """Wait for certificate_disassociated.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
-            acm_certificate_arn (str): <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            acm_certificate_arn (str): <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -3866,9 +3866,9 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_certificate_association(  # noqa: F841
+                    config_overrides=config_overrides,
                     gateway_id=gateway_id,
                     acm_certificate_arn=acm_certificate_arn,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -3909,8 +3909,8 @@ class RTBFabricClient:
 
     def list_certificate_associations(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -3972,8 +3972,8 @@ class RTBFabricClient:
 
     def iter_list_certificate_associations(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -3981,8 +3981,8 @@ class RTBFabricClient:
         _token = next_token
         while True:
             _response = self.list_certificate_associations(
-                gateway_id=gateway_id,
                 config_overrides=config_overrides,
+                gateway_id=gateway_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3996,10 +3996,10 @@ class RTBFabricClient:
 
     def update_responder_gateway(
         self,
+        *,
         port: int,
         protocol: "capo_rtbfabric.types.protocol.Protocol",
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         domain_name: Optional["capo_rtbfabric.types.domain_name.DomainName"] = None,
         listener_config: Optional[
@@ -4107,9 +4107,9 @@ class RTBFabricClient:
 
     def create_inbound_external_link(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         log_settings: "capo_rtbfabric.types.link_log_settings.LinkLogSettings",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
         attributes: Optional[
@@ -4182,9 +4182,9 @@ class RTBFabricClient:
 
     def delete_inbound_external_link(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.delete_inbound_external_link_response.DeleteInboundExternalLinkResponse":
         """<p>Deletes an inbound external link.</p>
@@ -4241,9 +4241,9 @@ class RTBFabricClient:
 
     def get_inbound_external_link(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_inbound_external_link_response.GetInboundExternalLinkResponse":
         """<p>Retrieves information about an inbound external link.</p>
@@ -4299,9 +4299,9 @@ class RTBFabricClient:
 
     def wait_until_inbound_external_link_active(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -4310,11 +4310,11 @@ class RTBFabricClient:
         """Wait for inbound_external_link_active.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
-            link_id (str): <p>The unique identifier of the link.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -4323,9 +4323,9 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_inbound_external_link(  # noqa: F841
+                    config_overrides=config_overrides,
                     gateway_id=gateway_id,
                     link_id=link_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -4383,9 +4383,9 @@ class RTBFabricClient:
 
     def wait_until_inbound_external_link_deleted(
         self,
+        *,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         link_id: "capo_rtbfabric.types.link_id.LinkId",
-        *,
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -4394,11 +4394,11 @@ class RTBFabricClient:
         """Wait for inbound_external_link_deleted.
 
         Args:
-            gateway_id (str): <p>The unique identifier of the gateway.</p>
-            link_id (str): <p>The unique identifier of the link.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            gateway_id (str): <p>The unique identifier of the gateway.</p>
+            link_id (str): <p>The unique identifier of the link.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -4407,9 +4407,9 @@ class RTBFabricClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_inbound_external_link(  # noqa: F841
+                    config_overrides=config_overrides,
                     gateway_id=gateway_id,
                     link_id=link_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e

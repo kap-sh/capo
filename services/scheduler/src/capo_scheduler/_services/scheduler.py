@@ -208,8 +208,8 @@ class SchedulerClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_scheduler.types.tag_resource_arn.TagResourceArn",
         *,
+        resource_arn: "capo_scheduler.types.tag_resource_arn.TagResourceArn",
         config_overrides: Optional[SchedulerClientConfig] = None,
     ) -> "capo_scheduler.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists the tags associated with the Scheduler resource.</p>
@@ -256,9 +256,9 @@ class SchedulerClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_scheduler.types.tag_resource_arn.TagResourceArn",
         tags: "capo_scheduler.types.tag_list.TagList",
-        *,
         config_overrides: Optional[SchedulerClientConfig] = None,
     ) -> "capo_scheduler.types.tag_resource_output.TagResourceOutput":
         """<p>Assigns one or more tags (key-value pairs) to the specified EventBridge Scheduler resource. You can only assign tags to schedule groups.</p>
@@ -308,9 +308,9 @@ class SchedulerClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_scheduler.types.tag_resource_arn.TagResourceArn",
         tag_keys: "capo_scheduler.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[SchedulerClientConfig] = None,
     ) -> "capo_scheduler.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes one or more tags from the specified EventBridge Scheduler schedule group.</p>
@@ -360,11 +360,11 @@ class SchedulerClient:
 
     def create_schedule(
         self,
+        *,
         name: "capo_scheduler.types.name.Name",
         schedule_expression: "capo_scheduler.types.schedule_expression.ScheduleExpression",
         target: "capo_scheduler.types.target.Target",
         flexible_time_window: "capo_scheduler.types.flexible_time_window.FlexibleTimeWindow",
-        *,
         config_overrides: Optional[SchedulerClientConfig] = None,
         group_name: Optional[
             "capo_scheduler.types.schedule_group_name.ScheduleGroupName"
@@ -462,8 +462,8 @@ class SchedulerClient:
 
     def get_schedule(
         self,
-        name: "capo_scheduler.types.name.Name",
         *,
+        name: "capo_scheduler.types.name.Name",
         config_overrides: Optional[SchedulerClientConfig] = None,
         group_name: Optional[
             "capo_scheduler.types.schedule_group_name.ScheduleGroupName"
@@ -517,11 +517,11 @@ class SchedulerClient:
 
     def update_schedule(
         self,
+        *,
         name: "capo_scheduler.types.name.Name",
         schedule_expression: "capo_scheduler.types.schedule_expression.ScheduleExpression",
         target: "capo_scheduler.types.target.Target",
         flexible_time_window: "capo_scheduler.types.flexible_time_window.FlexibleTimeWindow",
-        *,
         config_overrides: Optional[SchedulerClientConfig] = None,
         group_name: Optional[
             "capo_scheduler.types.schedule_group_name.ScheduleGroupName"
@@ -619,8 +619,8 @@ class SchedulerClient:
 
     def delete_schedule(
         self,
-        name: "capo_scheduler.types.name.Name",
         *,
+        name: "capo_scheduler.types.name.Name",
         config_overrides: Optional[SchedulerClientConfig] = None,
         group_name: Optional[
             "capo_scheduler.types.schedule_group_name.ScheduleGroupName"
@@ -776,8 +776,8 @@ class SchedulerClient:
 
     def create_schedule_group(
         self,
-        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         *,
+        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         config_overrides: Optional[SchedulerClientConfig] = None,
         tags: Optional["capo_scheduler.types.tag_list.TagList"] = None,
         client_token: Optional["capo_scheduler.types.client_token.ClientToken"] = None,
@@ -834,8 +834,8 @@ class SchedulerClient:
 
     def get_schedule_group(
         self,
-        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         *,
+        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         config_overrides: Optional[SchedulerClientConfig] = None,
     ) -> "capo_scheduler.types.get_schedule_group_output.GetScheduleGroupOutput":
         """<p>Retrieves the specified schedule group.</p>
@@ -882,8 +882,8 @@ class SchedulerClient:
 
     def delete_schedule_group(
         self,
-        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         *,
+        name: "capo_scheduler.types.schedule_group_name.ScheduleGroupName",
         config_overrides: Optional[SchedulerClientConfig] = None,
         client_token: Optional["capo_scheduler.types.client_token.ClientToken"] = None,
     ) -> "capo_scheduler.types.delete_schedule_group_output.DeleteScheduleGroupOutput":

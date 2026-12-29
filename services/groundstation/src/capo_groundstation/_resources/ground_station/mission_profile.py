@@ -51,11 +51,11 @@ class MissionProfile:
 
     def create(
         self,
+        *,
         name: "capo_groundstation.types.safe_name.SafeName",
         minimum_viable_contact_duration_seconds: "capo_groundstation.types.positive_duration_in_seconds.PositiveDurationInSeconds",
         dataflow_edges: "capo_groundstation.types.dataflow_edge_list.DataflowEdgeList",
         tracking_config_arn: "capo_groundstation.types.config_arn.ConfigArn",
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
         contact_pre_pass_duration_seconds: Optional[
             "capo_groundstation.types.duration_in_seconds.DurationInSeconds"
@@ -143,8 +143,8 @@ class MissionProfile:
 
     def read(
         self,
-        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_mission_profile_response.GetMissionProfileResponse":
         """<p>Returns a mission profile.</p>
@@ -190,8 +190,8 @@ class MissionProfile:
 
     def update(
         self,
-        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
         name: Optional["capo_groundstation.types.safe_name.SafeName"] = None,
         contact_pre_pass_duration_seconds: Optional[
@@ -293,8 +293,8 @@ class MissionProfile:
 
     def delete(
         self,
-        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> (
         "capo_groundstation.types.mission_profile_id_response.MissionProfileIdResponse"
@@ -402,11 +402,11 @@ class AsyncMissionProfile:
 
     async def create(
         self,
+        *,
         name: "capo_groundstation.types.safe_name.SafeName",
         minimum_viable_contact_duration_seconds: "capo_groundstation.types.positive_duration_in_seconds.PositiveDurationInSeconds",
         dataflow_edges: "capo_groundstation.types.dataflow_edge_list.DataflowEdgeList",
         tracking_config_arn: "capo_groundstation.types.config_arn.ConfigArn",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         contact_pre_pass_duration_seconds: Optional[
             "capo_groundstation.types.duration_in_seconds.DurationInSeconds"
@@ -495,8 +495,8 @@ class AsyncMissionProfile:
 
     async def read(
         self,
-        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.get_mission_profile_response.GetMissionProfileResponse":
         """<p>Returns a mission profile.</p>
@@ -543,8 +543,8 @@ class AsyncMissionProfile:
 
     async def update(
         self,
-        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         name: Optional["capo_groundstation.types.safe_name.SafeName"] = None,
         contact_pre_pass_duration_seconds: Optional[
@@ -647,8 +647,8 @@ class AsyncMissionProfile:
 
     async def delete(
         self,
-        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        mission_profile_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> (
         "capo_groundstation.types.mission_profile_id_response.MissionProfileIdResponse"

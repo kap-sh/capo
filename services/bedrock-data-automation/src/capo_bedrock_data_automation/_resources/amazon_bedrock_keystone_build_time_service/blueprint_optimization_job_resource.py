@@ -42,11 +42,11 @@ class BlueprintOptimizationJobResource:
 
     def create(
         self,
+        *,
         blueprint: "capo_bedrock_data_automation.types.blueprint_optimization_object.BlueprintOptimizationObject",
         samples: "capo_bedrock_data_automation.types.blueprint_optimization_samples.BlueprintOptimizationSamples",
         output_configuration: "capo_bedrock_data_automation.types.blueprint_optimization_output_configuration.BlueprintOptimizationOutputConfiguration",
         data_automation_profile_arn: "capo_bedrock_data_automation.types.data_automation_profile_arn.DataAutomationProfileArn",
-        *,
         config_overrides: Optional[BedrockDataAutomationClientConfig] = None,
         encryption_configuration: Optional[
             "capo_bedrock_data_automation.types.encryption_configuration.EncryptionConfiguration"
@@ -165,11 +165,11 @@ class AsyncBlueprintOptimizationJobResource:
 
     async def create(
         self,
+        *,
         blueprint: "capo_bedrock_data_automation.types.blueprint_optimization_object.BlueprintOptimizationObject",
         samples: "capo_bedrock_data_automation.types.blueprint_optimization_samples.BlueprintOptimizationSamples",
         output_configuration: "capo_bedrock_data_automation.types.blueprint_optimization_output_configuration.BlueprintOptimizationOutputConfiguration",
         data_automation_profile_arn: "capo_bedrock_data_automation.types.data_automation_profile_arn.DataAutomationProfileArn",
-        *,
         config_overrides: Optional[AsyncBedrockDataAutomationClientConfig] = None,
         encryption_configuration: Optional[
             "capo_bedrock_data_automation.types.encryption_configuration.EncryptionConfiguration"

@@ -44,11 +44,11 @@ class Partnership:
 
     def create(
         self,
+        *,
         profile_id: "capo_b2bi.types.profile_id.ProfileId",
         name: "capo_b2bi.types.partner_name.PartnerName",
         email: "capo_b2bi.types.email.Email",
         capabilities: "capo_b2bi.types.partnership_capabilities.PartnershipCapabilities",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
         phone: Optional["capo_b2bi.types.phone.Phone"] = None,
         capability_options: Optional[
@@ -147,8 +147,8 @@ class Partnership:
 
     def read(
         self,
-        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         *,
+        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_partnership_response.GetPartnershipResponse":
         """<p>Retrieves the details for a partnership, based on the partner and profile IDs specified. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
@@ -209,8 +209,8 @@ class Partnership:
 
     def update(
         self,
-        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         *,
+        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         config_overrides: Optional[b2biClientConfig] = None,
         name: Optional["capo_b2bi.types.partner_name.PartnerName"] = None,
         capabilities: Optional[
@@ -289,8 +289,8 @@ class Partnership:
 
     def delete(
         self,
-        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         *,
+        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified partnership. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
@@ -409,11 +409,11 @@ class AsyncPartnership:
 
     async def create(
         self,
+        *,
         profile_id: "capo_b2bi.types.profile_id.ProfileId",
         name: "capo_b2bi.types.partner_name.PartnerName",
         email: "capo_b2bi.types.email.Email",
         capabilities: "capo_b2bi.types.partnership_capabilities.PartnershipCapabilities",
-        *,
         config_overrides: Optional[Asyncb2biClientConfig] = None,
         phone: Optional["capo_b2bi.types.phone.Phone"] = None,
         capability_options: Optional[
@@ -513,8 +513,8 @@ class AsyncPartnership:
 
     async def read(
         self,
-        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         *,
+        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_partnership_response.GetPartnershipResponse":
         """<p>Retrieves the details for a partnership, based on the partner and profile IDs specified. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
@@ -576,8 +576,8 @@ class AsyncPartnership:
 
     async def update(
         self,
-        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         *,
+        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
         name: Optional["capo_b2bi.types.partner_name.PartnerName"] = None,
         capabilities: Optional[
@@ -657,8 +657,8 @@ class AsyncPartnership:
 
     async def delete(
         self,
-        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         *,
+        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified partnership. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>

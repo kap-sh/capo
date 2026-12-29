@@ -105,8 +105,8 @@ class GroundStationResource:
 
     def list_antennas(
         self,
-        ground_station_id: "capo_groundstation.types.ground_station_name.GroundStationName",
         *,
+        ground_station_id: "capo_groundstation.types.ground_station_name.GroundStationName",
         config_overrides: Optional[GroundStationClientConfig] = None,
         max_results: Optional[
             "capo_groundstation.types.pagination_max_results.PaginationMaxResults"
@@ -163,10 +163,10 @@ class GroundStationResource:
 
     def list_ground_station_reservations(
         self,
+        *,
         ground_station_id: "capo_groundstation.types.ground_station_name.GroundStationName",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
         reservation_types: Optional[
             "capo_groundstation.types.reservation_type_filter_list.ReservationTypeFilterList"
@@ -298,8 +298,8 @@ class AsyncGroundStationResource:
 
     async def list_antennas(
         self,
-        ground_station_id: "capo_groundstation.types.ground_station_name.GroundStationName",
         *,
+        ground_station_id: "capo_groundstation.types.ground_station_name.GroundStationName",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         max_results: Optional[
             "capo_groundstation.types.pagination_max_results.PaginationMaxResults"
@@ -357,10 +357,10 @@ class AsyncGroundStationResource:
 
     async def list_ground_station_reservations(
         self,
+        *,
         ground_station_id: "capo_groundstation.types.ground_station_name.GroundStationName",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         reservation_types: Optional[
             "capo_groundstation.types.reservation_type_filter_list.ReservationTypeFilterList"

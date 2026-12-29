@@ -174,10 +174,10 @@ class RDSDataClient:
 
     def batch_execute_statement(
         self,
+        *,
         resource_arn: "capo_rds_data.types.arn.Arn",
         secret_arn: "capo_rds_data.types.arn.Arn",
         sql: "capo_rds_data.types.sql_statement.SqlStatement",
-        *,
         config_overrides: Optional[RDSDataClientConfig] = None,
         database: Optional["capo_rds_data.types.db_name.DbName"] = None,
         schema: Optional["capo_rds_data.types.db_name.DbName"] = None,
@@ -257,9 +257,9 @@ class RDSDataClient:
 
     def begin_transaction(
         self,
+        *,
         resource_arn: "capo_rds_data.types.arn.Arn",
         secret_arn: "capo_rds_data.types.arn.Arn",
-        *,
         config_overrides: Optional[RDSDataClientConfig] = None,
         database: Optional["capo_rds_data.types.db_name.DbName"] = None,
         schema: Optional["capo_rds_data.types.db_name.DbName"] = None,
@@ -327,10 +327,10 @@ class RDSDataClient:
 
     def commit_transaction(
         self,
+        *,
         resource_arn: "capo_rds_data.types.arn.Arn",
         secret_arn: "capo_rds_data.types.arn.Arn",
         transaction_id: "capo_rds_data.types.id.Id",
-        *,
         config_overrides: Optional[RDSDataClientConfig] = None,
     ) -> "capo_rds_data.types.commit_transaction_response.CommitTransactionResponse":
         """<p>Ends a SQL transaction started with the <code>BeginTransaction</code> operation and commits the changes.</p>
@@ -392,10 +392,10 @@ class RDSDataClient:
 
     def execute_sql(
         self,
+        *,
         db_cluster_or_instance_arn: "capo_rds_data.types.arn.Arn",
         aws_secret_store_arn: "capo_rds_data.types.arn.Arn",
         sql_statements: "capo_rds_data.types.sql_statement.SqlStatement",
-        *,
         config_overrides: Optional[RDSDataClientConfig] = None,
         database: Optional["capo_rds_data.types.db_name.DbName"] = None,
         schema: Optional["capo_rds_data.types.db_name.DbName"] = None,
@@ -455,10 +455,10 @@ class RDSDataClient:
 
     def execute_statement(
         self,
+        *,
         resource_arn: "capo_rds_data.types.arn.Arn",
         secret_arn: "capo_rds_data.types.arn.Arn",
         sql: "capo_rds_data.types.sql_statement.SqlStatement",
-        *,
         config_overrides: Optional[RDSDataClientConfig] = None,
         database: Optional["capo_rds_data.types.db_name.DbName"] = None,
         schema: Optional["capo_rds_data.types.db_name.DbName"] = None,
@@ -559,10 +559,10 @@ class RDSDataClient:
 
     def rollback_transaction(
         self,
+        *,
         resource_arn: "capo_rds_data.types.arn.Arn",
         secret_arn: "capo_rds_data.types.arn.Arn",
         transaction_id: "capo_rds_data.types.id.Id",
-        *,
         config_overrides: Optional[RDSDataClientConfig] = None,
     ) -> (
         "capo_rds_data.types.rollback_transaction_response.RollbackTransactionResponse"

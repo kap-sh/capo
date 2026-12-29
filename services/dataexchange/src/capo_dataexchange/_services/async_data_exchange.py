@@ -258,8 +258,8 @@ class AsyncDataExchangeClient:
 
     async def accept_data_grant(
         self,
-        data_grant_arn: "capo_dataexchange.types.data_grant_arn.DataGrantArn",
         *,
+        data_grant_arn: "capo_dataexchange.types.data_grant_arn.DataGrantArn",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> "capo_dataexchange.types.accept_data_grant_response.AcceptDataGrantResponse":
         """<p>This operation accepts a data grant.</p>
@@ -309,8 +309,8 @@ class AsyncDataExchangeClient:
 
     async def cancel_job(
         self,
-        job_id: "capo_dataexchange.types.id.Id",
         *,
+        job_id: "capo_dataexchange.types.id.Id",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> None:
         """<p>This operation cancels a job. Jobs can be cancelled only when they are in the WAITING state.</p>
@@ -357,11 +357,11 @@ class AsyncDataExchangeClient:
 
     async def create_data_grant(
         self,
+        *,
         name: "capo_dataexchange.types.data_grant_name.DataGrantName",
         grant_distribution_scope: "capo_dataexchange.types.grant_distribution_scope.GrantDistributionScope",
         receiver_principal: "capo_dataexchange.types.receiver_principal.ReceiverPrincipal",
         source_data_set_id: "capo_dataexchange.types.id.Id",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         ends_at: Optional["capo_dataexchange.types.timestamp.Timestamp"] = None,
         description: Optional["capo_dataexchange.types.description.Description"] = None,
@@ -429,10 +429,10 @@ class AsyncDataExchangeClient:
 
     async def create_data_set(
         self,
+        *,
         asset_type: "capo_dataexchange.types.asset_type.AssetType",
         description: "capo_dataexchange.types.description.Description",
         name: "capo_dataexchange.types.name.Name",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         tags: Optional["capo_dataexchange.types.map_of__string.MapOf__string"] = None,
     ) -> "capo_dataexchange.types.create_data_set_response.CreateDataSetResponse":
@@ -489,9 +489,9 @@ class AsyncDataExchangeClient:
 
     async def create_event_action(
         self,
+        *,
         action: "capo_dataexchange.types.action.Action",
         event: "capo_dataexchange.types.event.Event",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         tags: Optional["capo_dataexchange.types.map_of__string.MapOf__string"] = None,
     ) -> (
@@ -548,9 +548,9 @@ class AsyncDataExchangeClient:
 
     async def create_job(
         self,
+        *,
         details: "capo_dataexchange.types.request_details.RequestDetails",
         type: "capo_dataexchange.types.type.Type",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         asset_configuration: Optional[
             "capo_dataexchange.types.asset_configuration.AssetConfiguration"
@@ -608,8 +608,8 @@ class AsyncDataExchangeClient:
 
     async def create_revision(
         self,
-        data_set_id: "capo_dataexchange.types.id.Id",
         *,
+        data_set_id: "capo_dataexchange.types.id.Id",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         comment: Optional[
             "capo_dataexchange.types.__string_min0_max16384.__stringMin0Max16384"
@@ -668,10 +668,10 @@ class AsyncDataExchangeClient:
 
     async def delete_asset(
         self,
+        *,
         asset_id: "capo_dataexchange.types.id.Id",
         data_set_id: "capo_dataexchange.types.id.Id",
         revision_id: "capo_dataexchange.types.id.Id",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> None:
         """<p>This operation deletes an asset.</p>
@@ -723,8 +723,8 @@ class AsyncDataExchangeClient:
 
     async def delete_data_grant(
         self,
-        data_grant_id: "capo_dataexchange.types.data_grant_id.DataGrantId",
         *,
+        data_grant_id: "capo_dataexchange.types.data_grant_id.DataGrantId",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> None:
         """<p>This operation deletes a data grant.</p>
@@ -771,8 +771,8 @@ class AsyncDataExchangeClient:
 
     async def delete_data_set(
         self,
-        data_set_id: "capo_dataexchange.types.id.Id",
         *,
+        data_set_id: "capo_dataexchange.types.id.Id",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> None:
         """<p>This operation deletes a data set.</p>
@@ -820,8 +820,8 @@ class AsyncDataExchangeClient:
 
     async def delete_event_action(
         self,
-        event_action_id: "capo_dataexchange.types.__string.__string",
         *,
+        event_action_id: "capo_dataexchange.types.__string.__string",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> None:
         """<p>This operation deletes the event action.</p>
@@ -867,9 +867,9 @@ class AsyncDataExchangeClient:
 
     async def delete_revision(
         self,
+        *,
         data_set_id: "capo_dataexchange.types.id.Id",
         revision_id: "capo_dataexchange.types.id.Id",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> None:
         """<p>This operation deletes a revision.</p>
@@ -919,10 +919,10 @@ class AsyncDataExchangeClient:
 
     async def get_asset(
         self,
+        *,
         asset_id: "capo_dataexchange.types.id.Id",
         data_set_id: "capo_dataexchange.types.id.Id",
         revision_id: "capo_dataexchange.types.id.Id",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> "capo_dataexchange.types.get_asset_response.GetAssetResponse":
         """<p>This operation returns information about an asset.</p>
@@ -974,8 +974,8 @@ class AsyncDataExchangeClient:
 
     async def get_data_grant(
         self,
-        data_grant_id: "capo_dataexchange.types.data_grant_id.DataGrantId",
         *,
+        data_grant_id: "capo_dataexchange.types.data_grant_id.DataGrantId",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> "capo_dataexchange.types.get_data_grant_response.GetDataGrantResponse":
         """<p>This operation returns information about a data grant.</p>
@@ -1024,8 +1024,8 @@ class AsyncDataExchangeClient:
 
     async def get_data_set(
         self,
-        data_set_id: "capo_dataexchange.types.id.Id",
         *,
+        data_set_id: "capo_dataexchange.types.id.Id",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> "capo_dataexchange.types.get_data_set_response.GetDataSetResponse":
         """<p>This operation returns information about a data set.</p>
@@ -1073,8 +1073,8 @@ class AsyncDataExchangeClient:
 
     async def get_event_action(
         self,
-        event_action_id: "capo_dataexchange.types.__string.__string",
         *,
+        event_action_id: "capo_dataexchange.types.__string.__string",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> "capo_dataexchange.types.get_event_action_response.GetEventActionResponse":
         """<p>This operation retrieves information about an event action.</p>
@@ -1122,8 +1122,8 @@ class AsyncDataExchangeClient:
 
     async def get_job(
         self,
-        job_id: "capo_dataexchange.types.id.Id",
         *,
+        job_id: "capo_dataexchange.types.id.Id",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> "capo_dataexchange.types.get_job_response.GetJobResponse":
         """<p>This operation returns information about a job.</p>
@@ -1171,8 +1171,8 @@ class AsyncDataExchangeClient:
 
     async def get_received_data_grant(
         self,
-        data_grant_arn: "capo_dataexchange.types.data_grant_arn.DataGrantArn",
         *,
+        data_grant_arn: "capo_dataexchange.types.data_grant_arn.DataGrantArn",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> "capo_dataexchange.types.get_received_data_grant_response.GetReceivedDataGrantResponse":
         """<p>This operation returns information about a received data grant.</p>
@@ -1221,9 +1221,9 @@ class AsyncDataExchangeClient:
 
     async def get_revision(
         self,
+        *,
         data_set_id: "capo_dataexchange.types.id.Id",
         revision_id: "capo_dataexchange.types.id.Id",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> "capo_dataexchange.types.get_revision_response.GetRevisionResponse":
         """<p>This operation returns information about a revision.</p>
@@ -1349,8 +1349,8 @@ class AsyncDataExchangeClient:
 
     async def list_data_set_revisions(
         self,
-        data_set_id: "capo_dataexchange.types.id.Id",
         *,
+        data_set_id: "capo_dataexchange.types.id.Id",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         max_results: Optional["capo_dataexchange.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_dataexchange.types.__string.__string"] = None,
@@ -1406,8 +1406,8 @@ class AsyncDataExchangeClient:
 
     async def iter_list_data_set_revisions(
         self,
-        data_set_id: "capo_dataexchange.types.id.Id",
         *,
+        data_set_id: "capo_dataexchange.types.id.Id",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         max_results: Optional["capo_dataexchange.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_dataexchange.types.__string.__string"] = None,
@@ -1415,8 +1415,8 @@ class AsyncDataExchangeClient:
         _token = next_token
         while True:
             _response = await self.list_data_set_revisions(
-                data_set_id=data_set_id,
                 config_overrides=config_overrides,
+                data_set_id=data_set_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1765,9 +1765,9 @@ class AsyncDataExchangeClient:
 
     async def list_revision_assets(
         self,
+        *,
         data_set_id: "capo_dataexchange.types.id.Id",
         revision_id: "capo_dataexchange.types.id.Id",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         max_results: Optional["capo_dataexchange.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_dataexchange.types.__string.__string"] = None,
@@ -1825,9 +1825,9 @@ class AsyncDataExchangeClient:
 
     async def iter_list_revision_assets(
         self,
+        *,
         data_set_id: "capo_dataexchange.types.id.Id",
         revision_id: "capo_dataexchange.types.id.Id",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         max_results: Optional["capo_dataexchange.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_dataexchange.types.__string.__string"] = None,
@@ -1835,11 +1835,11 @@ class AsyncDataExchangeClient:
         _token = next_token
         while True:
             _response = await self.list_revision_assets(
-                data_set_id=data_set_id,
-                revision_id=revision_id,
                 config_overrides=config_overrides,
+                data_set_id=data_set_id,
                 max_results=max_results,
                 next_token=_token,
+                revision_id=revision_id,
             )
             _page = _resolve_path(_response, ("assets",))
             for _item in _page or []:
@@ -1851,8 +1851,8 @@ class AsyncDataExchangeClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_dataexchange.types.__string.__string",
         *,
+        resource_arn: "capo_dataexchange.types.__string.__string",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> "capo_dataexchange.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>This operation lists the tags on the resource.</p>
@@ -1896,10 +1896,10 @@ class AsyncDataExchangeClient:
 
     async def revoke_revision(
         self,
+        *,
         data_set_id: "capo_dataexchange.types.id.Id",
         revision_id: "capo_dataexchange.types.id.Id",
         revocation_comment: "capo_dataexchange.types.__string_min10_max512.__stringMin10Max512",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> "capo_dataexchange.types.revoke_revision_response.RevokeRevisionResponse":
         """<p>This operation revokes subscribers' access to a revision.</p>
@@ -1953,10 +1953,10 @@ class AsyncDataExchangeClient:
 
     async def send_api_asset(
         self,
+        *,
         asset_id: "capo_dataexchange.types.__string.__string",
         data_set_id: "capo_dataexchange.types.__string.__string",
         revision_id: "capo_dataexchange.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         body: Optional["capo_dataexchange.types.__string.__string"] = None,
         query_string_parameters: Optional[
@@ -2033,9 +2033,9 @@ class AsyncDataExchangeClient:
 
     async def send_data_set_notification(
         self,
+        *,
         data_set_id: "capo_dataexchange.types.id.Id",
         type: "capo_dataexchange.types.notification_type.NotificationType",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         scope: Optional["capo_dataexchange.types.scope_details.ScopeDetails"] = None,
         client_token: Optional[
@@ -2110,8 +2110,8 @@ class AsyncDataExchangeClient:
 
     async def start_job(
         self,
-        job_id: "capo_dataexchange.types.id.Id",
         *,
+        job_id: "capo_dataexchange.types.id.Id",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> "capo_dataexchange.types.start_job_response.StartJobResponse":
         """<p>This operation starts a job.</p>
@@ -2161,9 +2161,9 @@ class AsyncDataExchangeClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_dataexchange.types.__string.__string",
         tags: "capo_dataexchange.types.map_of__string.MapOf__string",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> None:
         """<p>This operation tags a resource.</p>
@@ -2207,9 +2207,9 @@ class AsyncDataExchangeClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_dataexchange.types.__string.__string",
         tag_keys: "capo_dataexchange.types.list_of__string.ListOf__string",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> None:
         """<p>This operation removes one or more tags from a resource.</p>
@@ -2253,11 +2253,11 @@ class AsyncDataExchangeClient:
 
     async def update_asset(
         self,
+        *,
         asset_id: "capo_dataexchange.types.id.Id",
         data_set_id: "capo_dataexchange.types.id.Id",
         name: "capo_dataexchange.types.asset_name.AssetName",
         revision_id: "capo_dataexchange.types.id.Id",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
     ) -> "capo_dataexchange.types.update_asset_response.UpdateAssetResponse":
         """<p>This operation updates an asset.</p>
@@ -2313,8 +2313,8 @@ class AsyncDataExchangeClient:
 
     async def update_data_set(
         self,
-        data_set_id: "capo_dataexchange.types.id.Id",
         *,
+        data_set_id: "capo_dataexchange.types.id.Id",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         description: Optional["capo_dataexchange.types.description.Description"] = None,
         name: Optional["capo_dataexchange.types.name.Name"] = None,
@@ -2371,8 +2371,8 @@ class AsyncDataExchangeClient:
 
     async def update_event_action(
         self,
-        event_action_id: "capo_dataexchange.types.__string.__string",
         *,
+        event_action_id: "capo_dataexchange.types.__string.__string",
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         action: Optional["capo_dataexchange.types.action.Action"] = None,
     ) -> (
@@ -2427,9 +2427,9 @@ class AsyncDataExchangeClient:
 
     async def update_revision(
         self,
+        *,
         data_set_id: "capo_dataexchange.types.id.Id",
         revision_id: "capo_dataexchange.types.id.Id",
-        *,
         config_overrides: Optional[AsyncDataExchangeClientConfig] = None,
         comment: Optional[
             "capo_dataexchange.types.__string_min0_max16384.__stringMin0Max16384"

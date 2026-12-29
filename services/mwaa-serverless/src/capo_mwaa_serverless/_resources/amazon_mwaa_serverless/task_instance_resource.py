@@ -36,10 +36,10 @@ class TaskInstanceResource:
 
     def read(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         task_instance_id: "capo_mwaa_serverless.types.id_string.IdString",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[MWAAServerlessClientConfig] = None,
     ) -> (
         "capo_mwaa_serverless.types.get_task_instance_response.GetTaskInstanceResponse"
@@ -94,9 +94,9 @@ class TaskInstanceResource:
 
     def list(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[MWAAServerlessClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -159,10 +159,10 @@ class AsyncTaskInstanceResource:
 
     async def read(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         task_instance_id: "capo_mwaa_serverless.types.id_string.IdString",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
     ) -> (
         "capo_mwaa_serverless.types.get_task_instance_response.GetTaskInstanceResponse"
@@ -218,9 +218,9 @@ class AsyncTaskInstanceResource:
 
     async def list(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,

@@ -244,8 +244,8 @@ class DaemonTaskDefinitionResource:
     def register_daemon_task_definition(
         self,
         family: "capo_ecs.types.string.String",
-        container_definitions: "capo_ecs.types.daemon_container_definition_list.DaemonContainerDefinitionList",
         *,
+        container_definitions: "capo_ecs.types.daemon_container_definition_list.DaemonContainerDefinitionList",
         config_overrides: Optional[ECSClientConfig] = None,
         task_role_arn: Optional["capo_ecs.types.string.String"] = None,
         execution_role_arn: Optional["capo_ecs.types.string.String"] = None,
@@ -558,8 +558,8 @@ class AsyncDaemonTaskDefinitionResource:
     async def register_daemon_task_definition(
         self,
         family: "capo_ecs.types.string.String",
-        container_definitions: "capo_ecs.types.daemon_container_definition_list.DaemonContainerDefinitionList",
         *,
+        container_definitions: "capo_ecs.types.daemon_container_definition_list.DaemonContainerDefinitionList",
         config_overrides: Optional[AsyncECSClientConfig] = None,
         task_role_arn: Optional["capo_ecs.types.string.String"] = None,
         execution_role_arn: Optional["capo_ecs.types.string.String"] = None,

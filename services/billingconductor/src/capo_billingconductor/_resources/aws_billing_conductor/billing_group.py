@@ -60,10 +60,10 @@ class BillingGroup:
 
     def create(
         self,
+        *,
         name: "capo_billingconductor.types.billing_group_name.BillingGroupName",
         account_grouping: "capo_billingconductor.types.account_grouping.AccountGrouping",
         computation_preference: "capo_billingconductor.types.computation_preference.ComputationPreference",
-        *,
         config_overrides: Optional[billingconductorClientConfig] = None,
         client_token: Optional[
             "capo_billingconductor.types.client_token.ClientToken"
@@ -151,8 +151,8 @@ class BillingGroup:
 
     def update(
         self,
-        arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         *,
+        arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         config_overrides: Optional[billingconductorClientConfig] = None,
         name: Optional[
             "capo_billingconductor.types.billing_group_name.BillingGroupName"
@@ -256,8 +256,8 @@ class BillingGroup:
 
     def delete(
         self,
-        arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         *,
+        arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         config_overrides: Optional[billingconductorClientConfig] = None,
     ) -> "capo_billingconductor.types.delete_billing_group_output.DeleteBillingGroupOutput":
         """<p> Deletes a billing group. </p>
@@ -385,9 +385,9 @@ class BillingGroup:
 
     def associate_accounts(
         self,
+        *,
         arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         account_ids: "capo_billingconductor.types.account_id_list.AccountIdList",
-        *,
         config_overrides: Optional[billingconductorClientConfig] = None,
     ) -> (
         "capo_billingconductor.types.associate_accounts_output.AssociateAccountsOutput"
@@ -441,9 +441,9 @@ class BillingGroup:
 
     def disassociate_accounts(
         self,
+        *,
         arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         account_ids: "capo_billingconductor.types.account_id_list.AccountIdList",
-        *,
         config_overrides: Optional[billingconductorClientConfig] = None,
     ) -> "capo_billingconductor.types.disassociate_accounts_output.DisassociateAccountsOutput":
         """<p>Removes the specified list of account IDs from the given billing group. </p>
@@ -499,10 +499,10 @@ class AsyncBillingGroup:
 
     async def create(
         self,
+        *,
         name: "capo_billingconductor.types.billing_group_name.BillingGroupName",
         account_grouping: "capo_billingconductor.types.account_grouping.AccountGrouping",
         computation_preference: "capo_billingconductor.types.computation_preference.ComputationPreference",
-        *,
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         client_token: Optional[
             "capo_billingconductor.types.client_token.ClientToken"
@@ -591,8 +591,8 @@ class AsyncBillingGroup:
 
     async def update(
         self,
-        arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         *,
+        arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         name: Optional[
             "capo_billingconductor.types.billing_group_name.BillingGroupName"
@@ -697,8 +697,8 @@ class AsyncBillingGroup:
 
     async def delete(
         self,
-        arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         *,
+        arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
     ) -> "capo_billingconductor.types.delete_billing_group_output.DeleteBillingGroupOutput":
         """<p> Deletes a billing group. </p>
@@ -828,9 +828,9 @@ class AsyncBillingGroup:
 
     async def associate_accounts(
         self,
+        *,
         arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         account_ids: "capo_billingconductor.types.account_id_list.AccountIdList",
-        *,
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
     ) -> (
         "capo_billingconductor.types.associate_accounts_output.AssociateAccountsOutput"
@@ -885,9 +885,9 @@ class AsyncBillingGroup:
 
     async def disassociate_accounts(
         self,
+        *,
         arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         account_ids: "capo_billingconductor.types.account_id_list.AccountIdList",
-        *,
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
     ) -> "capo_billingconductor.types.disassociate_accounts_output.DisassociateAccountsOutput":
         """<p>Removes the specified list of account IDs from the given billing group. </p>

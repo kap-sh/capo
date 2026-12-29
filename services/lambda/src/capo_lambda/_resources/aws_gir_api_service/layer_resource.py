@@ -47,8 +47,8 @@ class LayerResource:
 
     def put(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         tags: Optional["capo_lambda.types.tags.Tags"] = None,
@@ -103,8 +103,8 @@ class LayerResource:
 
     def read(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_layer_response.GetLayerResponse":
         """<p>Gets information about an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> resource, including its state and description. To get information about a version of the layer, use <a>GetLayerVersion</a>.</p> <p>If the layer name has versions but no layer resource, GetLayer returns <code>ResourceNotFoundException</code>. To get information about those versions, use <a>ListLayerVersions</a> and <a>GetLayerVersion</a>.</p>
@@ -149,8 +149,8 @@ class LayerResource:
 
     def update(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
     ) -> "capo_lambda.types.update_layer_response.UpdateLayerResponse":
@@ -202,8 +202,8 @@ class LayerResource:
 
     def delete(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.delete_layer_response.DeleteLayerResponse":
         """<p>Deletes an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer.</p> <p>The layer enters the <code>Deleting</code> state and might not be deleted immediately. You can't recover a deleted layer. After you delete a layer, it can take several minutes before you can create a layer with the same name. If the layer name has versions but no layer resource, <code>DeleteLayer</code> returns <code>ResourceNotFoundException</code>.</p>
@@ -331,8 +331,8 @@ class AsyncLayerResource:
 
     async def put(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         tags: Optional["capo_lambda.types.tags.Tags"] = None,
@@ -388,8 +388,8 @@ class AsyncLayerResource:
 
     async def read(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_layer_response.GetLayerResponse":
         """<p>Gets information about an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> resource, including its state and description. To get information about a version of the layer, use <a>GetLayerVersion</a>.</p> <p>If the layer name has versions but no layer resource, GetLayer returns <code>ResourceNotFoundException</code>. To get information about those versions, use <a>ListLayerVersions</a> and <a>GetLayerVersion</a>.</p>
@@ -437,8 +437,8 @@ class AsyncLayerResource:
 
     async def update(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
     ) -> "capo_lambda.types.update_layer_response.UpdateLayerResponse":
@@ -491,8 +491,8 @@ class AsyncLayerResource:
 
     async def delete(
         self,
-        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         *,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.delete_layer_response.DeleteLayerResponse":
         """<p>Deletes an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer.</p> <p>The layer enters the <code>Deleting</code> state and might not be deleted immediately. You can't recover a deleted layer. After you delete a layer, it can take several minutes before you can create a layer with the same name. If the layer name has versions but no layer resource, <code>DeleteLayer</code> returns <code>ResourceNotFoundException</code>.</p>

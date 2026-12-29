@@ -151,8 +151,8 @@ class AsyncAppConfigCloudExtensionClient:
         self,
         application: "capo_appconfigcloudextension.types.identifier.Identifier",
         environment: "capo_appconfigcloudextension.types.identifier.Identifier",
-        configuration: "capo_appconfigcloudextension.types.configuration_identifier.ConfigurationIdentifier",
         *,
+        configuration: "capo_appconfigcloudextension.types.configuration_identifier.ConfigurationIdentifier",
         config_overrides: Optional[AsyncAppConfigCloudExtensionClientConfig] = None,
     ) -> "capo_appconfigcloudextension.types.get_configuration_response.GetConfigurationResponse":
         """Returns the latest deployed configuration for an application, environment, and configuration profile, served from the Extension's local cache. The Extension keeps the cache current by polling AWS AppConfig in the background, so repeated calls don't call AWS AppConfig.
@@ -211,9 +211,9 @@ class AsyncAppConfigCloudExtensionClient:
         self,
         application: "capo_appconfigcloudextension.types.identifier.Identifier",
         environment: "capo_appconfigcloudextension.types.identifier.Identifier",
+        *,
         configuration: "capo_appconfigcloudextension.types.configuration_identifier.ConfigurationIdentifier",
         flag: "capo_appconfigcloudextension.types.flag_key.FlagKey",
-        *,
         config_overrides: Optional[AsyncAppConfigCloudExtensionClientConfig] = None,
         context: Optional[
             "capo_appconfigcloudextension.types.request_context.RequestContext"

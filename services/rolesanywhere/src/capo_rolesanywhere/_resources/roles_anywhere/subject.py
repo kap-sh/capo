@@ -37,8 +37,8 @@ class Subject:
 
     def read(
         self,
-        subject_id: "capo_rolesanywhere.types.uuid.Uuid",
         *,
+        subject_id: "capo_rolesanywhere.types.uuid.Uuid",
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.subject_detail_response.SubjectDetailResponse":
         """<p>Gets a <i>subject</i>, which associates a certificate identity with authentication attempts. The subject stores auditing information such as the status of the last authentication attempt, the certificate data used in the attempt, and the last time the associated identity attempted authentication. </p> <p> <b>Required permissions: </b> <code>rolesanywhere:GetSubject</code>. </p>
@@ -140,8 +140,8 @@ class AsyncSubject:
 
     async def read(
         self,
-        subject_id: "capo_rolesanywhere.types.uuid.Uuid",
         *,
+        subject_id: "capo_rolesanywhere.types.uuid.Uuid",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.subject_detail_response.SubjectDetailResponse":
         """<p>Gets a <i>subject</i>, which associates a certificate identity with authentication attempts. The subject stores auditing information such as the status of the last authentication attempt, the certificate data used in the attempt, and the last time the associated identity attempted authentication. </p> <p> <b>Required permissions: </b> <code>rolesanywhere:GetSubject</code>. </p>

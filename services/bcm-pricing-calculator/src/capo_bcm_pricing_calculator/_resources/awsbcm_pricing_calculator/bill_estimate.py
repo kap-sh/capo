@@ -50,9 +50,9 @@ class BillEstimate:
 
     def create(
         self,
+        *,
         bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         name: "capo_bcm_pricing_calculator.types.bill_estimate_name.BillEstimateName",
-        *,
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         client_token: Optional[
             "capo_bcm_pricing_calculator.types.client_token.ClientToken"
@@ -115,8 +115,8 @@ class BillEstimate:
 
     def read(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.get_bill_estimate_response.GetBillEstimateResponse":
         """<p> Retrieves details of a specific bill estimate. </p>
@@ -165,8 +165,8 @@ class BillEstimate:
 
     def update(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         name: Optional[
             "capo_bcm_pricing_calculator.types.bill_estimate_name.BillEstimateName"
@@ -226,8 +226,8 @@ class BillEstimate:
 
     def delete(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.delete_bill_estimate_response.DeleteBillEstimateResponse":
         """<p> Deletes an existing bill estimate. </p>
@@ -356,9 +356,9 @@ class AsyncBillEstimate:
 
     async def create(
         self,
+        *,
         bill_scenario_id: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         name: "capo_bcm_pricing_calculator.types.bill_estimate_name.BillEstimateName",
-        *,
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
         client_token: Optional[
             "capo_bcm_pricing_calculator.types.client_token.ClientToken"
@@ -422,8 +422,8 @@ class AsyncBillEstimate:
 
     async def read(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.get_bill_estimate_response.GetBillEstimateResponse":
         """<p> Retrieves details of a specific bill estimate. </p>
@@ -473,8 +473,8 @@ class AsyncBillEstimate:
 
     async def update(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
         name: Optional[
             "capo_bcm_pricing_calculator.types.bill_estimate_name.BillEstimateName"
@@ -535,8 +535,8 @@ class AsyncBillEstimate:
 
     async def delete(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.delete_bill_estimate_response.DeleteBillEstimateResponse":
         """<p> Deletes an existing bill estimate. </p>

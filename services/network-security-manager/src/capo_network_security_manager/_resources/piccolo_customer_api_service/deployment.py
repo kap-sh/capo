@@ -63,11 +63,11 @@ class Deployment:
 
     def create(
         self,
+        *,
         deployment_name: "capo_network_security_manager.types.deployment_name.DeploymentName",
         deployment_configuration: "capo_network_security_manager.types.deployment_configuration.DeploymentConfiguration",
         associated_policy_list: "capo_network_security_manager.types.policy_reference_list.PolicyReferenceList",
         associated_scope_list: "capo_network_security_manager.types.scope_reference_list.ScopeReferenceList",
-        *,
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -153,8 +153,8 @@ class Deployment:
 
     def read(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
     ) -> (
         "capo_network_security_manager.types.get_deployment_output.GetDeploymentOutput"
@@ -210,10 +210,10 @@ class Deployment:
 
     def update(
         self,
+        *,
         deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         deployment_description: Optional[
             "capo_network_security_manager.types.description.Description"
@@ -304,8 +304,8 @@ class Deployment:
 
     def delete(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified deployment.</p>
@@ -425,8 +425,8 @@ class Deployment:
 
     def create_deployment_snapshot(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -494,8 +494,8 @@ class Deployment:
 
     def list_deployment_snapshots(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -561,8 +561,8 @@ class Deployment:
 
     def list_resource_synchronization_statuses(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
         synchronization_status: Optional[
             "capo_network_security_manager.types.synchronization_status.SynchronizationStatus"
@@ -639,11 +639,11 @@ class AsyncDeployment:
 
     async def create(
         self,
+        *,
         deployment_name: "capo_network_security_manager.types.deployment_name.DeploymentName",
         deployment_configuration: "capo_network_security_manager.types.deployment_configuration.DeploymentConfiguration",
         associated_policy_list: "capo_network_security_manager.types.policy_reference_list.PolicyReferenceList",
         associated_scope_list: "capo_network_security_manager.types.scope_reference_list.ScopeReferenceList",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -730,8 +730,8 @@ class AsyncDeployment:
 
     async def read(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> (
         "capo_network_security_manager.types.get_deployment_output.GetDeploymentOutput"
@@ -788,10 +788,10 @@ class AsyncDeployment:
 
     async def update(
         self,
+        *,
         deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         update_token: "capo_network_security_manager.types.update_token.UpdateToken",
         is_published: "capo_network_security_manager.types.is_published.IsPublished",
-        *,
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         deployment_description: Optional[
             "capo_network_security_manager.types.description.Description"
@@ -883,8 +883,8 @@ class AsyncDeployment:
 
     async def delete(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified deployment.</p>
@@ -1006,8 +1006,8 @@ class AsyncDeployment:
 
     async def create_deployment_snapshot(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         client_token: Optional[
             "capo_network_security_manager.types.idempotency_token.IdempotencyToken"
@@ -1076,8 +1076,8 @@ class AsyncDeployment:
 
     async def list_deployment_snapshots(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         max_results: Optional[
             "capo_network_security_manager.types.max_results.MaxResults"
@@ -1144,8 +1144,8 @@ class AsyncDeployment:
 
     async def list_resource_synchronization_statuses(
         self,
-        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         *,
+        deployment_identifier: "capo_network_security_manager.types.deployment_identifier.DeploymentIdentifier",
         config_overrides: Optional[AsyncNetworkSecurityManagerClientConfig] = None,
         synchronization_status: Optional[
             "capo_network_security_manager.types.synchronization_status.SynchronizationStatus"

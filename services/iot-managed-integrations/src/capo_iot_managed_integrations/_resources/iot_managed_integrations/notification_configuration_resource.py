@@ -47,9 +47,9 @@ class NotificationConfigurationResource:
 
     def create_notification_configuration(
         self,
+        *,
         event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         destination_name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         client_token: Optional[
             "capo_iot_managed_integrations.types.client_token.ClientToken"
@@ -122,8 +122,8 @@ class NotificationConfigurationResource:
 
     def delete_notification_configuration(
         self,
-        event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         *,
+        event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Deletes a notification configuration. </p>
@@ -169,8 +169,8 @@ class NotificationConfigurationResource:
 
     def get_notification_configuration(
         self,
-        event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         *,
+        event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_notification_configuration_response.GetNotificationConfigurationResponse":
         """<p> Get a notification configuration for a specified event type.</p>
@@ -286,9 +286,9 @@ class NotificationConfigurationResource:
 
     def update_notification_configuration(
         self,
+        *,
         event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         destination_name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p> Update a notification configuration.</p>
@@ -341,9 +341,9 @@ class AsyncNotificationConfigurationResource:
 
     async def create_notification_configuration(
         self,
+        *,
         event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         destination_name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         client_token: Optional[
             "capo_iot_managed_integrations.types.client_token.ClientToken"
@@ -417,8 +417,8 @@ class AsyncNotificationConfigurationResource:
 
     async def delete_notification_configuration(
         self,
-        event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         *,
+        event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Deletes a notification configuration. </p>
@@ -465,8 +465,8 @@ class AsyncNotificationConfigurationResource:
 
     async def get_notification_configuration(
         self,
-        event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         *,
+        event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_notification_configuration_response.GetNotificationConfigurationResponse":
         """<p> Get a notification configuration for a specified event type.</p>
@@ -584,9 +584,9 @@ class AsyncNotificationConfigurationResource:
 
     async def update_notification_configuration(
         self,
+        *,
         event_type: "capo_iot_managed_integrations.types.event_type.EventType",
         destination_name: "capo_iot_managed_integrations.types.destination_name.DestinationName",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p> Update a notification configuration.</p>

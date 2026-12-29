@@ -64,9 +64,9 @@ class SnapshotResource:
 
     def create_snapshot(
         self,
+        *,
         namespace_name: str,
         snapshot_name: str,
-        *,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         retention_period: Optional[int] = None,
         tags: Optional["capo_redshift_serverless.types.tag_list.TagList"] = None,
@@ -127,9 +127,9 @@ class SnapshotResource:
 
     def create_snapshot_copy_configuration(
         self,
+        *,
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         destination_region: str,
-        *,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         snapshot_retention_period: Optional[int] = None,
         destination_kms_key_id: Optional[
@@ -190,8 +190,8 @@ class SnapshotResource:
 
     def delete_snapshot(
         self,
-        snapshot_name: str,
         *,
+        snapshot_name: str,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> (
         "capo_redshift_serverless.types.delete_snapshot_response.DeleteSnapshotResponse"
@@ -240,8 +240,8 @@ class SnapshotResource:
 
     def delete_snapshot_copy_configuration(
         self,
-        snapshot_copy_configuration_id: str,
         *,
+        snapshot_copy_configuration_id: str,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_snapshot_copy_configuration_response.DeleteSnapshotCopyConfigurationResponse":
         """<p>Deletes a snapshot copy configuration</p>
@@ -344,8 +344,8 @@ class SnapshotResource:
 
     def get_table_restore_status(
         self,
-        table_restore_request_id: str,
         *,
+        table_restore_request_id: str,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_table_restore_status_response.GetTableRestoreStatusResponse":
         """<p>Returns information about a <code>TableRestoreStatus</code> object.</p>
@@ -583,9 +583,9 @@ class SnapshotResource:
 
     def restore_from_snapshot(
         self,
+        *,
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
-        *,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         snapshot_name: Optional[str] = None,
         snapshot_arn: Optional[str] = None,
@@ -673,13 +673,13 @@ class SnapshotResource:
 
     def restore_table_from_snapshot(
         self,
+        *,
         namespace_name: str,
         workgroup_name: str,
         snapshot_name: str,
         source_database_name: str,
         source_table_name: str,
         new_table_name: str,
-        *,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         source_schema_name: Optional[str] = None,
         target_database_name: Optional[str] = None,
@@ -754,8 +754,8 @@ class SnapshotResource:
 
     def update_snapshot(
         self,
-        snapshot_name: str,
         *,
+        snapshot_name: str,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         retention_period: Optional[int] = None,
     ) -> (
@@ -808,8 +808,8 @@ class SnapshotResource:
 
     def update_snapshot_copy_configuration(
         self,
-        snapshot_copy_configuration_id: str,
         *,
+        snapshot_copy_configuration_id: str,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         snapshot_retention_period: Optional[int] = None,
     ) -> "capo_redshift_serverless.types.update_snapshot_copy_configuration_response.UpdateSnapshotCopyConfigurationResponse":
@@ -866,9 +866,9 @@ class AsyncSnapshotResource:
 
     async def create_snapshot(
         self,
+        *,
         namespace_name: str,
         snapshot_name: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         retention_period: Optional[int] = None,
         tags: Optional["capo_redshift_serverless.types.tag_list.TagList"] = None,
@@ -930,9 +930,9 @@ class AsyncSnapshotResource:
 
     async def create_snapshot_copy_configuration(
         self,
+        *,
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         destination_region: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         snapshot_retention_period: Optional[int] = None,
         destination_kms_key_id: Optional[
@@ -994,8 +994,8 @@ class AsyncSnapshotResource:
 
     async def delete_snapshot(
         self,
-        snapshot_name: str,
         *,
+        snapshot_name: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> (
         "capo_redshift_serverless.types.delete_snapshot_response.DeleteSnapshotResponse"
@@ -1045,8 +1045,8 @@ class AsyncSnapshotResource:
 
     async def delete_snapshot_copy_configuration(
         self,
-        snapshot_copy_configuration_id: str,
         *,
+        snapshot_copy_configuration_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_snapshot_copy_configuration_response.DeleteSnapshotCopyConfigurationResponse":
         """<p>Deletes a snapshot copy configuration</p>
@@ -1151,8 +1151,8 @@ class AsyncSnapshotResource:
 
     async def get_table_restore_status(
         self,
-        table_restore_request_id: str,
         *,
+        table_restore_request_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_table_restore_status_response.GetTableRestoreStatusResponse":
         """<p>Returns information about a <code>TableRestoreStatus</code> object.</p>
@@ -1394,9 +1394,9 @@ class AsyncSnapshotResource:
 
     async def restore_from_snapshot(
         self,
+        *,
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         snapshot_name: Optional[str] = None,
         snapshot_arn: Optional[str] = None,
@@ -1485,13 +1485,13 @@ class AsyncSnapshotResource:
 
     async def restore_table_from_snapshot(
         self,
+        *,
         namespace_name: str,
         workgroup_name: str,
         snapshot_name: str,
         source_database_name: str,
         source_table_name: str,
         new_table_name: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         source_schema_name: Optional[str] = None,
         target_database_name: Optional[str] = None,
@@ -1567,8 +1567,8 @@ class AsyncSnapshotResource:
 
     async def update_snapshot(
         self,
-        snapshot_name: str,
         *,
+        snapshot_name: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         retention_period: Optional[int] = None,
     ) -> (
@@ -1622,8 +1622,8 @@ class AsyncSnapshotResource:
 
     async def update_snapshot_copy_configuration(
         self,
-        snapshot_copy_configuration_id: str,
         *,
+        snapshot_copy_configuration_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         snapshot_retention_period: Optional[int] = None,
     ) -> "capo_redshift_serverless.types.update_snapshot_copy_configuration_response.UpdateSnapshotCopyConfigurationResponse":

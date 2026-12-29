@@ -534,8 +534,8 @@ class CleanRoomsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_cleanrooms.types.cleanrooms_arn.CleanroomsArn",
         *,
+        resource_arn: "capo_cleanrooms.types.cleanrooms_arn.CleanroomsArn",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> (
         "capo_cleanrooms.types.list_tags_for_resource_output.ListTagsForResourceOutput"
@@ -582,9 +582,9 @@ class CleanRoomsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_cleanrooms.types.cleanrooms_arn.CleanroomsArn",
         tags: "capo_cleanrooms.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.tag_resource_output.TagResourceOutput":
         """<p>Tags a resource.</p>
@@ -631,9 +631,9 @@ class CleanRoomsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_cleanrooms.types.cleanrooms_arn.CleanroomsArn",
         tag_keys: "capo_cleanrooms.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes a tag or list of tags from a resource.</p>
@@ -680,11 +680,11 @@ class CleanRoomsClient:
 
     def create_analysis_template(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         name: "capo_cleanrooms.types.table_alias.TableAlias",
         format: "capo_cleanrooms.types.analysis_format.AnalysisFormat",
         source: "capo_cleanrooms.types.analysis_source.AnalysisSource",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -798,9 +798,9 @@ class CleanRoomsClient:
 
     def get_analysis_template(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_template_identifier: "capo_cleanrooms.types.analysis_template_identifier.AnalysisTemplateIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_analysis_template_output.GetAnalysisTemplateOutput":
         """<p>Retrieves an analysis template.</p>
@@ -860,9 +860,9 @@ class CleanRoomsClient:
 
     def update_analysis_template(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_template_identifier: "capo_cleanrooms.types.analysis_template_identifier.AnalysisTemplateIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -930,9 +930,9 @@ class CleanRoomsClient:
 
     def delete_analysis_template(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_template_identifier: "capo_cleanrooms.types.analysis_template_identifier.AnalysisTemplateIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_analysis_template_output.DeleteAnalysisTemplateOutput":
         """<p>Deletes an analysis template.</p>
@@ -982,8 +982,8 @@ class CleanRoomsClient:
 
     def list_analysis_templates(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -1041,8 +1041,8 @@ class CleanRoomsClient:
 
     def iter_list_analysis_templates(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -1052,8 +1052,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_analysis_templates(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
+                membership_identifier=membership_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1067,12 +1067,12 @@ class CleanRoomsClient:
 
     def create_collaboration(
         self,
+        *,
         members: "capo_cleanrooms.types.member_list.MemberList",
         name: "capo_cleanrooms.types.collaboration_name.CollaborationName",
         creator_member_abilities: "capo_cleanrooms.types.member_abilities.MemberAbilities",
         creator_display_name: "capo_cleanrooms.types.display_name.DisplayName",
         query_log_status: "capo_cleanrooms.types.collaboration_query_log_status.CollaborationQueryLogStatus",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.collaboration_description.CollaborationDescription"
@@ -1186,8 +1186,8 @@ class CleanRoomsClient:
 
     def get_collaboration(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_output.GetCollaborationOutput":
         """<p>Returns metadata about a collaboration.</p>
@@ -1234,8 +1234,8 @@ class CleanRoomsClient:
 
     def update_collaboration(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         name: Optional[
             "capo_cleanrooms.types.collaboration_name.CollaborationName"
@@ -1300,8 +1300,8 @@ class CleanRoomsClient:
 
     def delete_collaboration(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_collaboration_output.DeleteCollaborationOutput":
         """<p>Deletes a collaboration. It can only be called by the collaboration owner.</p>
@@ -1436,9 +1436,9 @@ class CleanRoomsClient:
 
     def batch_get_collaboration_analysis_template(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         analysis_template_arns: "capo_cleanrooms.types.analysis_template_arn_list.AnalysisTemplateArnList",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.batch_get_collaboration_analysis_template_output.BatchGetCollaborationAnalysisTemplateOutput":
         """<p>Retrieves multiple analysis templates within a collaboration by their Amazon Resource Names (ARNs).</p>
@@ -1500,9 +1500,9 @@ class CleanRoomsClient:
 
     def batch_get_schema(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         names: "capo_cleanrooms.types.table_alias_list.TableAliasList",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.batch_get_schema_output.BatchGetSchemaOutput":
         """<p>Retrieves multiple schemas by their identifiers.</p>
@@ -1552,9 +1552,9 @@ class CleanRoomsClient:
 
     def batch_get_schema_analysis_rule(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         schema_analysis_rule_requests: "capo_cleanrooms.types.schema_analysis_rule_request_list.SchemaAnalysisRuleRequestList",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.batch_get_schema_analysis_rule_output.BatchGetSchemaAnalysisRuleOutput":
         """<p>Retrieves multiple analysis rule schemas.</p>
@@ -1604,9 +1604,9 @@ class CleanRoomsClient:
 
     def create_collaboration_change_request(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         changes: "capo_cleanrooms.types.change_input_list.ChangeInputList",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.create_collaboration_change_request_output.CreateCollaborationChangeRequestOutput":
         """<p>Creates a new change request to modify an existing collaboration. This enables post-creation modifications to collaborations through a structured API-driven approach.</p>
@@ -1658,9 +1658,9 @@ class CleanRoomsClient:
 
     def delete_member(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         account_id: "capo_cleanrooms.types.account_id.AccountId",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_member_output.DeleteMemberOutput":
         """<p>Removes the specified member from a collaboration. The removed member is placed in the Removed status and can't interact with the collaboration. The removed member's data is inaccessible to active members of the collaboration.</p>
@@ -1711,9 +1711,9 @@ class CleanRoomsClient:
 
     def get_collaboration_analysis_template(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         analysis_template_arn: "capo_cleanrooms.types.analysis_template_arn.AnalysisTemplateArn",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_analysis_template_output.GetCollaborationAnalysisTemplateOutput":
         """<p>Retrieves an analysis template within a collaboration.</p>
@@ -1775,9 +1775,9 @@ class CleanRoomsClient:
 
     def get_collaboration_change_request(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         change_request_identifier: "capo_cleanrooms.types.collaboration_change_request_identifier.CollaborationChangeRequestIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_change_request_output.GetCollaborationChangeRequestOutput":
         """<p>Retrieves detailed information about a specific collaboration change request.</p>
@@ -1827,9 +1827,9 @@ class CleanRoomsClient:
 
     def get_collaboration_configured_audience_model_association(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         configured_audience_model_association_identifier: "capo_cleanrooms.types.configured_audience_model_association_identifier.ConfiguredAudienceModelAssociationIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_configured_audience_model_association_output.GetCollaborationConfiguredAudienceModelAssociationOutput":
         """<p>Retrieves a configured audience model association within a collaboration.</p>
@@ -1880,9 +1880,9 @@ class CleanRoomsClient:
 
     def get_collaboration_id_namespace_association(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         id_namespace_association_identifier: "capo_cleanrooms.types.id_namespace_association_identifier.IdNamespaceAssociationIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_id_namespace_association_output.GetCollaborationIdNamespaceAssociationOutput":
         """<p>Retrieves an ID namespace association from a specific collaboration.</p>
@@ -1932,9 +1932,9 @@ class CleanRoomsClient:
 
     def get_collaboration_privacy_budget_template(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         privacy_budget_template_identifier: "capo_cleanrooms.types.privacy_budget_template_identifier.PrivacyBudgetTemplateIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_collaboration_privacy_budget_template_output.GetCollaborationPrivacyBudgetTemplateOutput":
         """<p>Returns details about a specified privacy budget template.</p>
@@ -1984,9 +1984,9 @@ class CleanRoomsClient:
 
     def get_schema(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         name: "capo_cleanrooms.types.table_alias.TableAlias",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_schema_output.GetSchemaOutput":
         """<p>Retrieves the schema for a relation within a collaboration.</p>
@@ -2036,10 +2036,10 @@ class CleanRoomsClient:
 
     def get_schema_analysis_rule(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         name: "capo_cleanrooms.types.table_alias.TableAlias",
         type: "capo_cleanrooms.types.analysis_rule_type.AnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_schema_analysis_rule_output.GetSchemaAnalysisRuleOutput":
         """<p>Retrieves a schema analysis rule.</p>
@@ -2091,8 +2091,8 @@ class CleanRoomsClient:
 
     def list_collaboration_analysis_templates(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2150,8 +2150,8 @@ class CleanRoomsClient:
 
     def iter_list_collaboration_analysis_templates(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2161,8 +2161,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_analysis_templates(
-                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
+                collaboration_identifier=collaboration_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2178,8 +2178,8 @@ class CleanRoomsClient:
 
     def list_collaboration_change_requests(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         status: Optional[
             "capo_cleanrooms.types.change_request_status.ChangeRequestStatus"
@@ -2243,8 +2243,8 @@ class CleanRoomsClient:
 
     def iter_list_collaboration_change_requests(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         status: Optional[
             "capo_cleanrooms.types.change_request_status.ChangeRequestStatus"
@@ -2257,8 +2257,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_change_requests(
-                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
+                collaboration_identifier=collaboration_identifier,
                 status=status,
                 next_token=_token,
                 max_results=max_results,
@@ -2275,8 +2275,8 @@ class CleanRoomsClient:
 
     def list_collaboration_configured_audience_model_associations(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2335,8 +2335,8 @@ class CleanRoomsClient:
 
     def iter_list_collaboration_configured_audience_model_associations(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2346,8 +2346,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_configured_audience_model_associations(
-                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
+                collaboration_identifier=collaboration_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2364,8 +2364,8 @@ class CleanRoomsClient:
 
     def list_collaboration_id_namespace_associations(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2424,8 +2424,8 @@ class CleanRoomsClient:
 
     def iter_list_collaboration_id_namespace_associations(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2435,8 +2435,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_id_namespace_associations(
-                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
+                collaboration_identifier=collaboration_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2452,9 +2452,9 @@ class CleanRoomsClient:
 
     def list_collaboration_privacy_budgets(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         max_results: Optional["capo_cleanrooms.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2520,9 +2520,9 @@ class CleanRoomsClient:
 
     def iter_list_collaboration_privacy_budgets(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         max_results: Optional["capo_cleanrooms.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2535,9 +2535,9 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_privacy_budgets(
+                config_overrides=config_overrides,
                 collaboration_identifier=collaboration_identifier,
                 privacy_budget_type=privacy_budget_type,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 access_budget_resource_arn=access_budget_resource_arn,
@@ -2554,8 +2554,8 @@ class CleanRoomsClient:
 
     def list_collaboration_privacy_budget_templates(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2614,8 +2614,8 @@ class CleanRoomsClient:
 
     def iter_list_collaboration_privacy_budget_templates(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2625,8 +2625,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_collaboration_privacy_budget_templates(
-                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
+                collaboration_identifier=collaboration_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2642,8 +2642,8 @@ class CleanRoomsClient:
 
     def list_members(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2701,8 +2701,8 @@ class CleanRoomsClient:
 
     def iter_list_members(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -2712,8 +2712,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_members(
-                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
+                collaboration_identifier=collaboration_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2727,8 +2727,8 @@ class CleanRoomsClient:
 
     def list_schemas(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         schema_type: Optional["capo_cleanrooms.types.schema_type.SchemaType"] = None,
         next_token: Optional[
@@ -2790,8 +2790,8 @@ class CleanRoomsClient:
 
     def iter_list_schemas(
         self,
-        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         *,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         schema_type: Optional["capo_cleanrooms.types.schema_type.SchemaType"] = None,
         next_token: Optional[
@@ -2802,8 +2802,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_schemas(
-                collaboration_identifier=collaboration_identifier,
                 config_overrides=config_overrides,
+                collaboration_identifier=collaboration_identifier,
                 schema_type=schema_type,
                 next_token=_token,
                 max_results=max_results,
@@ -2818,10 +2818,10 @@ class CleanRoomsClient:
 
     def update_collaboration_change_request(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         change_request_identifier: "capo_cleanrooms.types.collaboration_change_request_identifier.CollaborationChangeRequestIdentifier",
         action: "capo_cleanrooms.types.change_request_action.ChangeRequestAction",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_collaboration_change_request_output.UpdateCollaborationChangeRequestOutput":
         """<p>Updates an existing collaboration change request. This operation allows approval actions for pending change requests in collaborations (APPROVE, DENY, CANCEL, COMMIT).</p> <p>For change requests without automatic approval, a member in the collaboration can manually APPROVE or DENY a change request. The collaboration owner can manually CANCEL or COMMIT a change request.</p>
@@ -2874,11 +2874,11 @@ class CleanRoomsClient:
 
     def create_configured_audience_model_association(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_audience_model_arn: "capo_cleanrooms.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         configured_audience_model_association_name: "capo_cleanrooms.types.configured_audience_model_association_name.ConfiguredAudienceModelAssociationName",
         manage_resource_policies: bool,
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         tags: Optional["capo_cleanrooms.types.tag_map.TagMap"] = None,
         description: Optional[
@@ -2945,9 +2945,9 @@ class CleanRoomsClient:
 
     def get_configured_audience_model_association(
         self,
+        *,
         configured_audience_model_association_identifier: "capo_cleanrooms.types.configured_audience_model_association_identifier.ConfiguredAudienceModelAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_audience_model_association_output.GetConfiguredAudienceModelAssociationOutput":
         """<p>Returns information about a configured audience model association.</p>
@@ -2997,9 +2997,9 @@ class CleanRoomsClient:
 
     def update_configured_audience_model_association(
         self,
+        *,
         configured_audience_model_association_identifier: "capo_cleanrooms.types.configured_audience_model_association_identifier.ConfiguredAudienceModelAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -3062,9 +3062,9 @@ class CleanRoomsClient:
 
     def delete_configured_audience_model_association(
         self,
+        *,
         configured_audience_model_association_identifier: "capo_cleanrooms.types.configured_audience_model_association_identifier.ConfiguredAudienceModelAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_audience_model_association_output.DeleteConfiguredAudienceModelAssociationOutput":
         """<p>Provides the information necessary to delete a configured audience model association.</p>
@@ -3115,8 +3115,8 @@ class CleanRoomsClient:
 
     def list_configured_audience_model_associations(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -3175,8 +3175,8 @@ class CleanRoomsClient:
 
     def iter_list_configured_audience_model_associations(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -3186,8 +3186,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_configured_audience_model_associations(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
+                membership_identifier=membership_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3203,11 +3203,11 @@ class CleanRoomsClient:
 
     def create_configured_table_association(
         self,
+        *,
         name: "capo_cleanrooms.types.table_alias.TableAlias",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         role_arn: "capo_cleanrooms.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.table_description.TableDescription"
@@ -3273,9 +3273,9 @@ class CleanRoomsClient:
 
     def get_configured_table_association(
         self,
+        *,
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_table_association_output.GetConfiguredTableAssociationOutput":
         """<p>Retrieves a configured table association.</p>
@@ -3325,9 +3325,9 @@ class CleanRoomsClient:
 
     def update_configured_table_association(
         self,
+        *,
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.table_description.TableDescription"
@@ -3388,9 +3388,9 @@ class CleanRoomsClient:
 
     def delete_configured_table_association(
         self,
+        *,
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_table_association_output.DeleteConfiguredTableAssociationOutput":
         """<p>Deletes a configured table association.</p>
@@ -3441,8 +3441,8 @@ class CleanRoomsClient:
 
     def list_configured_table_associations(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -3500,8 +3500,8 @@ class CleanRoomsClient:
 
     def iter_list_configured_table_associations(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -3511,8 +3511,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_configured_table_associations(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
+                membership_identifier=membership_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3528,11 +3528,11 @@ class CleanRoomsClient:
 
     def create_configured_table_association_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.configured_table_association_analysis_rule_policy.ConfiguredTableAssociationAnalysisRulePolicy",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.create_configured_table_association_analysis_rule_output.CreateConfiguredTableAssociationAnalysisRuleOutput":
         """<p> Creates a new analysis rule for an associated configured table.</p>
@@ -3588,10 +3588,10 @@ class CleanRoomsClient:
 
     def delete_configured_table_association_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_table_association_analysis_rule_output.DeleteConfiguredTableAssociationAnalysisRuleOutput":
         """<p>Deletes an analysis rule for a configured table association.</p>
@@ -3645,10 +3645,10 @@ class CleanRoomsClient:
 
     def get_configured_table_association_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_table_association_analysis_rule_output.GetConfiguredTableAssociationAnalysisRuleOutput":
         """<p> Retrieves the analysis rule for a configured table association.</p>
@@ -3701,11 +3701,11 @@ class CleanRoomsClient:
 
     def update_configured_table_association_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.configured_table_association_analysis_rule_policy.ConfiguredTableAssociationAnalysisRulePolicy",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_configured_table_association_analysis_rule_output.UpdateConfiguredTableAssociationAnalysisRuleOutput":
         """<p> Updates the analysis rule for a configured table association.</p>
@@ -3761,11 +3761,11 @@ class CleanRoomsClient:
 
     def create_configured_table(
         self,
+        *,
         name: "capo_cleanrooms.types.display_name.DisplayName",
         table_reference: "capo_cleanrooms.types.table_reference.TableReference",
         allowed_columns: "capo_cleanrooms.types.allowed_column_list.AllowedColumnList",
         analysis_method: "capo_cleanrooms.types.analysis_method.AnalysisMethod",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.table_description.TableDescription"
@@ -3837,8 +3837,8 @@ class CleanRoomsClient:
 
     def get_configured_table(
         self,
-        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         *,
+        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_table_output.GetConfiguredTableOutput":
         """<p>Retrieves a configured table.</p>
@@ -3886,8 +3886,8 @@ class CleanRoomsClient:
 
     def update_configured_table(
         self,
-        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         *,
+        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         name: Optional["capo_cleanrooms.types.display_name.DisplayName"] = None,
         description: Optional[
@@ -3970,8 +3970,8 @@ class CleanRoomsClient:
 
     def delete_configured_table(
         self,
-        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         *,
+        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_table_output.DeleteConfiguredTableOutput":
         """<p>Deletes a configured table.</p>
@@ -4100,10 +4100,10 @@ class CleanRoomsClient:
 
     def create_configured_table_analysis_rule(
         self,
+        *,
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.configured_table_analysis_rule_policy.ConfiguredTableAnalysisRulePolicy",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.create_configured_table_analysis_rule_output.CreateConfiguredTableAnalysisRuleOutput":
         """<p>Creates a new analysis rule for a configured table. Currently, only one analysis rule can be created for a given configured table.</p>
@@ -4157,9 +4157,9 @@ class CleanRoomsClient:
 
     def delete_configured_table_analysis_rule(
         self,
+        *,
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_table_analysis_rule_output.DeleteConfiguredTableAnalysisRuleOutput":
         """<p>Deletes a configured table analysis rule.</p>
@@ -4210,9 +4210,9 @@ class CleanRoomsClient:
 
     def get_configured_table_analysis_rule(
         self,
+        *,
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_table_analysis_rule_output.GetConfiguredTableAnalysisRuleOutput":
         """<p>Retrieves a configured table analysis rule.</p>
@@ -4262,10 +4262,10 @@ class CleanRoomsClient:
 
     def update_configured_table_analysis_rule(
         self,
+        *,
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.configured_table_analysis_rule_policy.ConfiguredTableAnalysisRulePolicy",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_configured_table_analysis_rule_output.UpdateConfiguredTableAnalysisRuleOutput":
         """<p>Updates a configured table analysis rule.</p>
@@ -4319,10 +4319,10 @@ class CleanRoomsClient:
 
     def create_id_mapping_table(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         name: "capo_cleanrooms.types.resource_alias.ResourceAlias",
         input_reference_config: "capo_cleanrooms.types.id_mapping_table_input_reference_config.IdMappingTableInputReferenceConfig",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -4390,9 +4390,9 @@ class CleanRoomsClient:
 
     def get_id_mapping_table(
         self,
+        *,
         id_mapping_table_identifier: "capo_cleanrooms.types.uuid.UUID",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_id_mapping_table_output.GetIdMappingTableOutput":
         """<p>Retrieves an ID mapping table.</p>
@@ -4442,9 +4442,9 @@ class CleanRoomsClient:
 
     def update_id_mapping_table(
         self,
+        *,
         id_mapping_table_identifier: "capo_cleanrooms.types.uuid.UUID",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -4504,9 +4504,9 @@ class CleanRoomsClient:
 
     def delete_id_mapping_table(
         self,
+        *,
         id_mapping_table_identifier: "capo_cleanrooms.types.uuid.UUID",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_id_mapping_table_output.DeleteIdMappingTableOutput":
         """<p>Deletes an ID mapping table.</p>
@@ -4556,8 +4556,8 @@ class CleanRoomsClient:
 
     def list_id_mapping_tables(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -4617,8 +4617,8 @@ class CleanRoomsClient:
 
     def iter_list_id_mapping_tables(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -4630,8 +4630,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_id_mapping_tables(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
+                membership_identifier=membership_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4645,9 +4645,9 @@ class CleanRoomsClient:
 
     def populate_id_mapping_table(
         self,
+        *,
         id_mapping_table_identifier: "capo_cleanrooms.types.uuid.UUID",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         job_type: Optional["capo_cleanrooms.types.job_type.JobType"] = None,
     ) -> "capo_cleanrooms.types.populate_id_mapping_table_output.PopulateIdMappingTableOutput":
@@ -4703,10 +4703,10 @@ class CleanRoomsClient:
 
     def create_id_namespace_association(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         input_reference_config: "capo_cleanrooms.types.id_namespace_association_input_reference_config.IdNamespaceAssociationInputReferenceConfig",
         name: "capo_cleanrooms.types.generic_resource_name.GenericResourceName",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         tags: Optional["capo_cleanrooms.types.tag_map.TagMap"] = None,
         description: Optional[
@@ -4776,9 +4776,9 @@ class CleanRoomsClient:
 
     def get_id_namespace_association(
         self,
+        *,
         id_namespace_association_identifier: "capo_cleanrooms.types.id_namespace_association_identifier.IdNamespaceAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_id_namespace_association_output.GetIdNamespaceAssociationOutput":
         """<p>Retrieves an ID namespace association.</p>
@@ -4828,9 +4828,9 @@ class CleanRoomsClient:
 
     def update_id_namespace_association(
         self,
+        *,
         id_namespace_association_identifier: "capo_cleanrooms.types.id_namespace_association_identifier.IdNamespaceAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         name: Optional[
             "capo_cleanrooms.types.generic_resource_name.GenericResourceName"
@@ -4898,9 +4898,9 @@ class CleanRoomsClient:
 
     def delete_id_namespace_association(
         self,
+        *,
         id_namespace_association_identifier: "capo_cleanrooms.types.id_namespace_association_identifier.IdNamespaceAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_id_namespace_association_output.DeleteIdNamespaceAssociationOutput":
         """<p>Deletes an ID namespace association.</p>
@@ -4950,8 +4950,8 @@ class CleanRoomsClient:
 
     def list_id_namespace_associations(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -5009,8 +5009,8 @@ class CleanRoomsClient:
 
     def iter_list_id_namespace_associations(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -5020,8 +5020,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_id_namespace_associations(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
+                membership_identifier=membership_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5035,10 +5035,10 @@ class CleanRoomsClient:
 
     def create_intermediate_table(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         name: "capo_cleanrooms.types.display_name.DisplayName",
         population_analysis_configuration: "capo_cleanrooms.types.population_analysis_configuration.PopulationAnalysisConfiguration",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -5137,9 +5137,9 @@ class CleanRoomsClient:
 
     def get_intermediate_table(
         self,
+        *,
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> (
         "capo_cleanrooms.types.get_intermediate_table_output.GetIntermediateTableOutput"
@@ -5201,9 +5201,9 @@ class CleanRoomsClient:
 
     def update_intermediate_table(
         self,
+        *,
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -5281,9 +5281,9 @@ class CleanRoomsClient:
 
     def delete_intermediate_table(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_intermediate_table_output.DeleteIntermediateTableOutput":
         """<p>Deletes an intermediate table. The delete is idempotent. Only the intermediate table owner can call this operation.</p>
@@ -5334,8 +5334,8 @@ class CleanRoomsClient:
 
     def list_intermediate_tables(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -5393,8 +5393,8 @@ class CleanRoomsClient:
 
     def iter_list_intermediate_tables(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -5404,8 +5404,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_intermediate_tables(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
+                membership_identifier=membership_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5419,11 +5419,11 @@ class CleanRoomsClient:
 
     def create_intermediate_table_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.intermediate_table_analysis_rule_policy.IntermediateTableAnalysisRulePolicy",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.create_intermediate_table_analysis_rule_output.CreateIntermediateTableAnalysisRuleOutput":
         """<p>Creates an analysis rule for an intermediate table. Only the CUSTOM analysis rule type is supported. Only the intermediate table owner can call this operation.</p>
@@ -5479,10 +5479,10 @@ class CleanRoomsClient:
 
     def delete_intermediate_table_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_intermediate_table_analysis_rule_output.DeleteIntermediateTableAnalysisRuleOutput":
         """<p>Deletes an analysis rule from an intermediate table. After the analysis rule is deleted, the intermediate table becomes unqueryable until a new analysis rule is attached. Only the intermediate table owner can call this operation.</p>
@@ -5535,10 +5535,10 @@ class CleanRoomsClient:
 
     def get_intermediate_table_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_intermediate_table_analysis_rule_output.GetIntermediateTableAnalysisRuleOutput":
         """<p>Retrieves the analysis rule for an intermediate table.</p>
@@ -5590,9 +5590,9 @@ class CleanRoomsClient:
 
     def list_intermediate_table_versions(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -5652,9 +5652,9 @@ class CleanRoomsClient:
 
     def iter_list_intermediate_table_versions(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -5664,9 +5664,9 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_intermediate_table_versions(
+                config_overrides=config_overrides,
                 membership_identifier=membership_identifier,
                 intermediate_table_identifier=intermediate_table_identifier,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5680,9 +5680,9 @@ class CleanRoomsClient:
 
     def populate_intermediate_table(
         self,
+        *,
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         parameters: Optional["capo_cleanrooms.types.parameter_map.ParameterMap"] = None,
         compute_configuration: Optional[
@@ -5760,11 +5760,11 @@ class CleanRoomsClient:
 
     def update_intermediate_table_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.intermediate_table_analysis_rule_policy.IntermediateTableAnalysisRulePolicy",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_intermediate_table_analysis_rule_output.UpdateIntermediateTableAnalysisRuleOutput":
         """<p>Updates the analysis rule policy for an intermediate table. Only the intermediate table owner can call this operation.</p>
@@ -5819,9 +5819,9 @@ class CleanRoomsClient:
 
     def create_membership(
         self,
+        *,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
         query_log_status: "capo_cleanrooms.types.membership_query_log_status.MembershipQueryLogStatus",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         job_log_status: Optional[
             "capo_cleanrooms.types.membership_job_log_status.MembershipJobLogStatus"
@@ -5907,8 +5907,8 @@ class CleanRoomsClient:
 
     def get_membership(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_membership_output.GetMembershipOutput":
         """<p>Retrieves a specified membership for an identifier.</p>
@@ -5956,8 +5956,8 @@ class CleanRoomsClient:
 
     def update_membership(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         query_log_status: Optional[
             "capo_cleanrooms.types.membership_query_log_status.MembershipQueryLogStatus"
@@ -6040,8 +6040,8 @@ class CleanRoomsClient:
 
     def delete_membership(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_membership_output.DeleteMembershipOutput":
         """<p>Deletes a specified membership. All resources under a membership must be deleted.</p>
@@ -6178,9 +6178,9 @@ class CleanRoomsClient:
 
     def disallow_intermediate_table(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_name: "capo_cleanrooms.types.display_name.DisplayName",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         include_descendants: Optional[bool] = None,
     ) -> "capo_cleanrooms.types.disallow_intermediate_table_output.DisallowIntermediateTableOutput":
@@ -6235,9 +6235,9 @@ class CleanRoomsClient:
 
     def get_analysis_log_export(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_log_export_identifier: "capo_cleanrooms.types.analysis_log_export_identifier.AnalysisLogExportIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_analysis_log_export_output.GetAnalysisLogExportOutput":
         """<p>Returns information about an analysis log export, including its current status and, if the export failed, the reason for the failure.</p> <p>Poll this operation until the <code>status</code> is <code>SUCCESS</code> or <code>FAILED</code>. An export can't be canceled after it starts.</p>
@@ -6287,9 +6287,9 @@ class CleanRoomsClient:
 
     def get_protected_job(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         protected_job_identifier: "capo_cleanrooms.types.protected_job_identifier.ProtectedJobIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_protected_job_output.GetProtectedJobOutput":
         """<p>Returns job processing metadata.</p>
@@ -6349,9 +6349,9 @@ class CleanRoomsClient:
 
     def get_protected_query(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         protected_query_identifier: "capo_cleanrooms.types.protected_query_identifier.ProtectedQueryIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_protected_query_output.GetProtectedQueryOutput":
         """<p>Returns query processing metadata.</p>
@@ -6411,8 +6411,8 @@ class CleanRoomsClient:
 
     def list_analysis_log_exports(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         analysis_identifier: Optional["capo_cleanrooms.types.uuid.UUID"] = None,
         status: Optional[
@@ -6480,8 +6480,8 @@ class CleanRoomsClient:
 
     def iter_list_analysis_log_exports(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         analysis_identifier: Optional["capo_cleanrooms.types.uuid.UUID"] = None,
         status: Optional[
@@ -6495,8 +6495,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_analysis_log_exports(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
+                membership_identifier=membership_identifier,
                 analysis_identifier=analysis_identifier,
                 status=status,
                 next_token=_token,
@@ -6512,9 +6512,9 @@ class CleanRoomsClient:
 
     def list_privacy_budgets(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -6580,9 +6580,9 @@ class CleanRoomsClient:
 
     def iter_list_privacy_budgets(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -6595,9 +6595,9 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_privacy_budgets(
+                config_overrides=config_overrides,
                 membership_identifier=membership_identifier,
                 privacy_budget_type=privacy_budget_type,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 access_budget_resource_arn=access_budget_resource_arn,
@@ -6612,8 +6612,8 @@ class CleanRoomsClient:
 
     def list_protected_jobs(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         status: Optional[
             "capo_cleanrooms.types.protected_job_status.ProtectedJobStatus"
@@ -6677,8 +6677,8 @@ class CleanRoomsClient:
 
     def iter_list_protected_jobs(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         status: Optional[
             "capo_cleanrooms.types.protected_job_status.ProtectedJobStatus"
@@ -6691,8 +6691,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_protected_jobs(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
+                membership_identifier=membership_identifier,
                 status=status,
                 next_token=_token,
                 max_results=max_results,
@@ -6707,8 +6707,8 @@ class CleanRoomsClient:
 
     def list_protected_queries(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         status: Optional[
             "capo_cleanrooms.types.protected_query_status.ProtectedQueryStatus"
@@ -6774,8 +6774,8 @@ class CleanRoomsClient:
 
     def iter_list_protected_queries(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         status: Optional[
             "capo_cleanrooms.types.protected_query_status.ProtectedQueryStatus"
@@ -6790,8 +6790,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_protected_queries(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
+                membership_identifier=membership_identifier,
                 status=status,
                 next_token=_token,
                 max_results=max_results,
@@ -6806,9 +6806,9 @@ class CleanRoomsClient:
 
     def preview_privacy_impact(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         parameters: "capo_cleanrooms.types.preview_privacy_impact_parameters_input.PreviewPrivacyImpactParametersInput",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> (
         "capo_cleanrooms.types.preview_privacy_impact_output.PreviewPrivacyImpactOutput"
@@ -6860,11 +6860,11 @@ class CleanRoomsClient:
 
     def start_analysis_log_export(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         analysis_id: "capo_cleanrooms.types.uuid.UUID",
         analysis_type: "capo_cleanrooms.types.log_export_analysis_type.LogExportAnalysisType",
         result_configuration: "capo_cleanrooms.types.analysis_log_export_result_configuration.AnalysisLogExportResultConfiguration",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.start_analysis_log_export_output.StartAnalysisLogExportOutput":
         """<p>Starts an export of the Apache Spark logs for a protected query to an Amazon S3 bucket that you own. Use the exported logs to diagnose a query that failed or that ran more slowly than you expected.</p> <p>Clean Rooms exports a redacted copy of the Spark logs instead of the raw logs. Analyze the exported logs with the tooling of your choice, such as Spark History Server. For details about what the exported logs contain, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs-contents.html</a>.</p> <p>The export runs asynchronously and returns with a <code>status</code> of <code>IN_PROGRESS</code>. Call <code>GetAnalysisLogExport</code> to poll for the final status.</p> <important> <p>To use this operation, you must have the <code>CAN_EXPORT_QUERY_ANALYSIS_LOG</code> ability for your membership. You must also be the query runner or the query payer. Having the ability alone is not sufficient.</p> <p>The query must have reached a terminal state, and it must have reached the execution stage. A query that failed validation or that was canceled before it started produces no Spark logs.</p> <p>Log export isn't supported for queries that use differential privacy, and isn't supported for PySpark jobs.</p> <p>The destination bucket must be in the same Amazon Web Services Region as the collaboration. Cross-Region export isn't supported.</p> </important> <p>For more information, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/export-analysis-logs.html</a>.</p>
@@ -6919,10 +6919,10 @@ class CleanRoomsClient:
 
     def start_protected_job(
         self,
+        *,
         type: "capo_cleanrooms.types.protected_job_type.ProtectedJobType",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         job_parameters: "capo_cleanrooms.types.protected_job_parameters.ProtectedJobParameters",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         result_configuration: Optional[
             "capo_cleanrooms.types.protected_job_result_configuration_input.ProtectedJobResultConfigurationInput"
@@ -7016,10 +7016,10 @@ class CleanRoomsClient:
 
     def start_protected_query(
         self,
+        *,
         type: "capo_cleanrooms.types.protected_query_type.ProtectedQueryType",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         sql_parameters: "capo_cleanrooms.types.protected_query_sql_parameters.ProtectedQuerySQLParameters",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         result_configuration: Optional[
             "capo_cleanrooms.types.protected_query_result_configuration.ProtectedQueryResultConfiguration"
@@ -7113,10 +7113,10 @@ class CleanRoomsClient:
 
     def update_protected_job(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         protected_job_identifier: "capo_cleanrooms.types.protected_job_identifier.ProtectedJobIdentifier",
         target_status: "capo_cleanrooms.types.target_protected_job_status.TargetProtectedJobStatus",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_protected_job_output.UpdateProtectedJobOutput":
         """<p>Updates the processing of a currently running job.</p>
@@ -7179,10 +7179,10 @@ class CleanRoomsClient:
 
     def update_protected_query(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         protected_query_identifier: "capo_cleanrooms.types.protected_query_identifier.ProtectedQueryIdentifier",
         target_status: "capo_cleanrooms.types.target_protected_query_status.TargetProtectedQueryStatus",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> (
         "capo_cleanrooms.types.update_protected_query_output.UpdateProtectedQueryOutput"
@@ -7247,10 +7247,10 @@ class CleanRoomsClient:
 
     def create_privacy_budget_template(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
         parameters: "capo_cleanrooms.types.privacy_budget_template_parameters_input.PrivacyBudgetTemplateParametersInput",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         auto_refresh: Optional[
             "capo_cleanrooms.types.privacy_budget_template_auto_refresh.PrivacyBudgetTemplateAutoRefresh"
@@ -7314,9 +7314,9 @@ class CleanRoomsClient:
 
     def get_privacy_budget_template(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_template_identifier: "capo_cleanrooms.types.privacy_budget_template_identifier.PrivacyBudgetTemplateIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_privacy_budget_template_output.GetPrivacyBudgetTemplateOutput":
         """<p>Returns details for a specified privacy budget template.</p>
@@ -7366,10 +7366,10 @@ class CleanRoomsClient:
 
     def update_privacy_budget_template(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_template_identifier: "capo_cleanrooms.types.privacy_budget_template_identifier.PrivacyBudgetTemplateIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         parameters: Optional[
             "capo_cleanrooms.types.privacy_budget_template_update_parameters.PrivacyBudgetTemplateUpdateParameters"
@@ -7428,9 +7428,9 @@ class CleanRoomsClient:
 
     def delete_privacy_budget_template(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_template_identifier: "capo_cleanrooms.types.privacy_budget_template_identifier.PrivacyBudgetTemplateIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_privacy_budget_template_output.DeletePrivacyBudgetTemplateOutput":
         """<p>Deletes a privacy budget template for a specified collaboration.</p>
@@ -7480,8 +7480,8 @@ class CleanRoomsClient:
 
     def list_privacy_budget_templates(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -7539,8 +7539,8 @@ class CleanRoomsClient:
 
     def iter_list_privacy_budget_templates(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -7550,8 +7550,8 @@ class CleanRoomsClient:
         _token = next_token
         while True:
             _response = self.list_privacy_budget_templates(
-                membership_identifier=membership_identifier,
                 config_overrides=config_overrides,
+                membership_identifier=membership_identifier,
                 next_token=_token,
                 max_results=max_results,
             )

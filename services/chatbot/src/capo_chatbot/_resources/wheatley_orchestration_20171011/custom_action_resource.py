@@ -46,9 +46,9 @@ class CustomActionResource:
 
     def create(
         self,
+        *,
         definition: "capo_chatbot.types.custom_action_definition.CustomActionDefinition",
         action_name: "capo_chatbot.types.custom_action_name.CustomActionName",
-        *,
         config_overrides: Optional[chatbotClientConfig] = None,
         alias_name: Optional[
             "capo_chatbot.types.custom_action_alias_name.CustomActionAliasName"
@@ -129,8 +129,8 @@ class CustomActionResource:
 
     def read(
         self,
-        custom_action_arn: "capo_chatbot.types.custom_action_arn.CustomActionArn",
         *,
+        custom_action_arn: "capo_chatbot.types.custom_action_arn.CustomActionArn",
         config_overrides: Optional[chatbotClientConfig] = None,
     ) -> "capo_chatbot.types.get_custom_action_result.GetCustomActionResult":
         """<p>Returns a custom action.</p>
@@ -182,9 +182,9 @@ class CustomActionResource:
 
     def update(
         self,
+        *,
         custom_action_arn: "capo_chatbot.types.custom_action_arn.CustomActionArn",
         definition: "capo_chatbot.types.custom_action_definition.CustomActionDefinition",
-        *,
         config_overrides: Optional[chatbotClientConfig] = None,
         alias_name: Optional[
             "capo_chatbot.types.custom_action_alias_name.CustomActionAliasName"
@@ -251,8 +251,8 @@ class CustomActionResource:
 
     def delete(
         self,
-        custom_action_arn: "capo_chatbot.types.custom_action_arn.CustomActionArn",
         *,
+        custom_action_arn: "capo_chatbot.types.custom_action_arn.CustomActionArn",
         config_overrides: Optional[chatbotClientConfig] = None,
     ) -> "capo_chatbot.types.delete_custom_action_result.DeleteCustomActionResult":
         """<p>Deletes a custom action.</p>
@@ -365,9 +365,9 @@ class AsyncCustomActionResource:
 
     async def create(
         self,
+        *,
         definition: "capo_chatbot.types.custom_action_definition.CustomActionDefinition",
         action_name: "capo_chatbot.types.custom_action_name.CustomActionName",
-        *,
         config_overrides: Optional[AsyncchatbotClientConfig] = None,
         alias_name: Optional[
             "capo_chatbot.types.custom_action_alias_name.CustomActionAliasName"
@@ -449,8 +449,8 @@ class AsyncCustomActionResource:
 
     async def read(
         self,
-        custom_action_arn: "capo_chatbot.types.custom_action_arn.CustomActionArn",
         *,
+        custom_action_arn: "capo_chatbot.types.custom_action_arn.CustomActionArn",
         config_overrides: Optional[AsyncchatbotClientConfig] = None,
     ) -> "capo_chatbot.types.get_custom_action_result.GetCustomActionResult":
         """<p>Returns a custom action.</p>
@@ -503,9 +503,9 @@ class AsyncCustomActionResource:
 
     async def update(
         self,
+        *,
         custom_action_arn: "capo_chatbot.types.custom_action_arn.CustomActionArn",
         definition: "capo_chatbot.types.custom_action_definition.CustomActionDefinition",
-        *,
         config_overrides: Optional[AsyncchatbotClientConfig] = None,
         alias_name: Optional[
             "capo_chatbot.types.custom_action_alias_name.CustomActionAliasName"
@@ -573,8 +573,8 @@ class AsyncCustomActionResource:
 
     async def delete(
         self,
-        custom_action_arn: "capo_chatbot.types.custom_action_arn.CustomActionArn",
         *,
+        custom_action_arn: "capo_chatbot.types.custom_action_arn.CustomActionArn",
         config_overrides: Optional[AsyncchatbotClientConfig] = None,
     ) -> "capo_chatbot.types.delete_custom_action_result.DeleteCustomActionResult":
         """<p>Deletes a custom action.</p>

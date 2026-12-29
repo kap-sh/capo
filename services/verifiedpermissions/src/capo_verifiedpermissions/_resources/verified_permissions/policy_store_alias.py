@@ -44,9 +44,9 @@ class PolicyStoreAlias:
 
     def put(
         self,
+        *,
         alias_name: "capo_verifiedpermissions.types.alias.Alias",
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
-        *,
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.create_policy_store_alias_output.CreatePolicyStoreAliasOutput":
         """<p>Creates a policy store alias for the specified policy store. A policy store alias is an alternative identifier that you can use to reference a policy store in API operations.</p> <p>This operation is idempotent. If multiple CreatePolicyStoreAlias requests are made where the <code>aliasName</code> and <code>policyStoreId</code> fields are the same between the requests, subsequent requests will be ignored. For each duplicate CreatePolicyStoreAlias request, a Success response will be returned and a new policy store alias will not be created.</p> <note> <p>Verified Permissions is <i> <a href="https://wikipedia.org/wiki/Eventual_consistency">eventually consistent</a> </i>. It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.</p> </note>
@@ -104,8 +104,8 @@ class PolicyStoreAlias:
 
     def read(
         self,
-        alias_name: "capo_verifiedpermissions.types.alias.Alias",
         *,
+        alias_name: "capo_verifiedpermissions.types.alias.Alias",
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.get_policy_store_alias_output.GetPolicyStoreAliasOutput":
         """<p>Retrieves details about the specified policy store alias.</p>
@@ -159,8 +159,8 @@ class PolicyStoreAlias:
 
     def delete(
         self,
-        alias_name: "capo_verifiedpermissions.types.alias.Alias",
         *,
+        alias_name: "capo_verifiedpermissions.types.alias.Alias",
         config_overrides: Optional[VerifiedPermissionsClientConfig] = None,
         deletion_mode: Optional[
             "capo_verifiedpermissions.types.deletion_mode.DeletionMode"
@@ -301,9 +301,9 @@ class AsyncPolicyStoreAlias:
 
     async def put(
         self,
+        *,
         alias_name: "capo_verifiedpermissions.types.alias.Alias",
         policy_store_id: "capo_verifiedpermissions.types.policy_store_id.PolicyStoreId",
-        *,
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.create_policy_store_alias_output.CreatePolicyStoreAliasOutput":
         """<p>Creates a policy store alias for the specified policy store. A policy store alias is an alternative identifier that you can use to reference a policy store in API operations.</p> <p>This operation is idempotent. If multiple CreatePolicyStoreAlias requests are made where the <code>aliasName</code> and <code>policyStoreId</code> fields are the same between the requests, subsequent requests will be ignored. For each duplicate CreatePolicyStoreAlias request, a Success response will be returned and a new policy store alias will not be created.</p> <note> <p>Verified Permissions is <i> <a href="https://wikipedia.org/wiki/Eventual_consistency">eventually consistent</a> </i>. It can take a few seconds for a new or changed element to propagate through the service and be visible in the results of other Verified Permissions operations.</p> </note>
@@ -362,8 +362,8 @@ class AsyncPolicyStoreAlias:
 
     async def read(
         self,
-        alias_name: "capo_verifiedpermissions.types.alias.Alias",
         *,
+        alias_name: "capo_verifiedpermissions.types.alias.Alias",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
     ) -> "capo_verifiedpermissions.types.get_policy_store_alias_output.GetPolicyStoreAliasOutput":
         """<p>Retrieves details about the specified policy store alias.</p>
@@ -418,8 +418,8 @@ class AsyncPolicyStoreAlias:
 
     async def delete(
         self,
-        alias_name: "capo_verifiedpermissions.types.alias.Alias",
         *,
+        alias_name: "capo_verifiedpermissions.types.alias.Alias",
         config_overrides: Optional[AsyncVerifiedPermissionsClientConfig] = None,
         deletion_mode: Optional[
             "capo_verifiedpermissions.types.deletion_mode.DeletionMode"

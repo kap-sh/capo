@@ -50,8 +50,8 @@ class DataRetentionStorageResource:
 
     def delete_account_data_retention_storage(
         self,
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_account_data_retention_storage_response.DeleteAccountDataRetentionStorageResponse":
         """<p>Deletes your account's retention storage configuration for a model provider. Deleting an absent configuration succeeds. You do not need to participate in the program to delete the configuration. You can delete it even if your account is ineligible or its eligibility is revoked.</p>
@@ -98,8 +98,8 @@ class DataRetentionStorageResource:
 
     def delete_organization_data_retention_storage(
         self,
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_organization_data_retention_storage_response.DeleteOrganizationDataRetentionStorageResponse":
         """<p>Deletes the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Deleting an absent configuration succeeds; no program participation is required to delete.</p>
@@ -147,8 +147,8 @@ class DataRetentionStorageResource:
     def delete_project_data_retention_storage(
         self,
         project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_project_data_retention_storage_response.DeleteProjectDataRetentionStorageResponse":
         """<p>Deletes a project's retention storage configuration for a model provider. Deleting an absent configuration on an active project succeeds. If the project does not exist or your account does not own it, the operation returns <code>ResourceNotFoundException</code>. For an archived project, the operation returns <code>ValidationException</code>. You can read the archived project's stored configuration until Amazon Bedrock purges the project. You do not need to participate in the program to delete the configuration.</p>
@@ -198,8 +198,8 @@ class DataRetentionStorageResource:
 
     def get_account_data_retention_storage(
         self,
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.get_account_data_retention_storage_response.GetAccountDataRetentionStorageResponse":
         """<p>Returns your account's stored retention storage configuration for a model provider. Amazon Bedrock determines whether the configuration applies when processing an inference request. Returns <code>ResourceNotFoundException</code> when no configuration exists.</p>
@@ -247,8 +247,8 @@ class DataRetentionStorageResource:
 
     def get_organization_data_retention_storage(
         self,
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.get_organization_data_retention_storage_response.GetOrganizationDataRetentionStorageResponse":
         """<p>Returns the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Returns ResourceNotFoundException when no configuration exists.</p>
@@ -297,8 +297,8 @@ class DataRetentionStorageResource:
     def get_project_data_retention_storage(
         self,
         project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.get_project_data_retention_storage_response.GetProjectDataRetentionStorageResponse":
         """<p>Returns a project's retention storage configuration for a model provider. Returns ResourceNotFoundException when the project does not exist, is not owned by the calling account, or has no configuration.</p>
@@ -348,9 +348,9 @@ class DataRetentionStorageResource:
 
     def put_account_data_retention_storage(
         self,
+        *,
         model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         storage_destination: "capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         storage_configuration: Optional[
             "capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration"
@@ -406,9 +406,9 @@ class DataRetentionStorageResource:
 
     def put_organization_data_retention_storage(
         self,
+        *,
         model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         storage_destination: "capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         storage_configuration: Optional[
             "capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration"
@@ -465,9 +465,9 @@ class DataRetentionStorageResource:
     def put_project_data_retention_storage(
         self,
         project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
+        *,
         model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         storage_destination: "capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         storage_configuration: Optional[
             "capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration"
@@ -531,8 +531,8 @@ class AsyncDataRetentionStorageResource:
 
     async def delete_account_data_retention_storage(
         self,
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_account_data_retention_storage_response.DeleteAccountDataRetentionStorageResponse":
         """<p>Deletes your account's retention storage configuration for a model provider. Deleting an absent configuration succeeds. You do not need to participate in the program to delete the configuration. You can delete it even if your account is ineligible or its eligibility is revoked.</p>
@@ -580,8 +580,8 @@ class AsyncDataRetentionStorageResource:
 
     async def delete_organization_data_retention_storage(
         self,
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_organization_data_retention_storage_response.DeleteOrganizationDataRetentionStorageResponse":
         """<p>Deletes the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Deleting an absent configuration succeeds; no program participation is required to delete.</p>
@@ -630,8 +630,8 @@ class AsyncDataRetentionStorageResource:
     async def delete_project_data_retention_storage(
         self,
         project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.delete_project_data_retention_storage_response.DeleteProjectDataRetentionStorageResponse":
         """<p>Deletes a project's retention storage configuration for a model provider. Deleting an absent configuration on an active project succeeds. If the project does not exist or your account does not own it, the operation returns <code>ResourceNotFoundException</code>. For an archived project, the operation returns <code>ValidationException</code>. You can read the archived project's stored configuration until Amazon Bedrock purges the project. You do not need to participate in the program to delete the configuration.</p>
@@ -682,8 +682,8 @@ class AsyncDataRetentionStorageResource:
 
     async def get_account_data_retention_storage(
         self,
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.get_account_data_retention_storage_response.GetAccountDataRetentionStorageResponse":
         """<p>Returns your account's stored retention storage configuration for a model provider. Amazon Bedrock determines whether the configuration applies when processing an inference request. Returns <code>ResourceNotFoundException</code> when no configuration exists.</p>
@@ -732,8 +732,8 @@ class AsyncDataRetentionStorageResource:
 
     async def get_organization_data_retention_storage(
         self,
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.get_organization_data_retention_storage_response.GetOrganizationDataRetentionStorageResponse":
         """<p>Returns the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Returns ResourceNotFoundException when no configuration exists.</p>
@@ -783,8 +783,8 @@ class AsyncDataRetentionStorageResource:
     async def get_project_data_retention_storage(
         self,
         project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
-        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         *,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.get_project_data_retention_storage_response.GetProjectDataRetentionStorageResponse":
         """<p>Returns a project's retention storage configuration for a model provider. Returns ResourceNotFoundException when the project does not exist, is not owned by the calling account, or has no configuration.</p>
@@ -835,9 +835,9 @@ class AsyncDataRetentionStorageResource:
 
     async def put_account_data_retention_storage(
         self,
+        *,
         model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         storage_destination: "capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         storage_configuration: Optional[
             "capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration"
@@ -894,9 +894,9 @@ class AsyncDataRetentionStorageResource:
 
     async def put_organization_data_retention_storage(
         self,
+        *,
         model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         storage_destination: "capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         storage_configuration: Optional[
             "capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration"
@@ -954,9 +954,9 @@ class AsyncDataRetentionStorageResource:
     async def put_project_data_retention_storage(
         self,
         project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
+        *,
         model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
         storage_destination: "capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         storage_configuration: Optional[
             "capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration"

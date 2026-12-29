@@ -669,10 +669,10 @@ class AsyncIoTSiteWiseClient:
 
     async def associate_assets(
         self,
+        *,
         asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         hierarchy_id: "capo_iotsitewise.types.custom_id.CustomID",
         child_asset_id: "capo_iotsitewise.types.custom_id.CustomID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -732,10 +732,10 @@ class AsyncIoTSiteWiseClient:
 
     async def associate_time_series_to_asset_property(
         self,
+        *,
         alias: "capo_iotsitewise.types.property_alias.PropertyAlias",
         asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         property_id: "capo_iotsitewise.types.custom_id.CustomID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -793,10 +793,10 @@ class AsyncIoTSiteWiseClient:
 
     async def batch_associate_data_segments_to_dataset(
         self,
+        *,
         dataset_id: "capo_iotsitewise.types.id.ID",
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         associate_data_segment_entries: "capo_iotsitewise.types.associate_data_segment_entries.AssociateDataSegmentEntries",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -857,9 +857,9 @@ class AsyncIoTSiteWiseClient:
 
     async def batch_associate_project_assets(
         self,
+        *,
         project_id: "capo_iotsitewise.types.id.ID",
         asset_ids: "capo_iotsitewise.types.i_ds.IDs",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -917,10 +917,10 @@ class AsyncIoTSiteWiseClient:
 
     async def batch_delete_dataset_data_segments(
         self,
+        *,
         dataset_id: "capo_iotsitewise.types.id.ID",
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         delete_data_segment_entries: "capo_iotsitewise.types.delete_data_segment_entries.DeleteDataSegmentEntries",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -980,10 +980,10 @@ class AsyncIoTSiteWiseClient:
 
     async def batch_disassociate_data_segments_from_dataset(
         self,
+        *,
         dataset_id: "capo_iotsitewise.types.id.ID",
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         disassociate_data_segment_entries: "capo_iotsitewise.types.disassociate_data_segment_entries.DisassociateDataSegmentEntries",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -1044,9 +1044,9 @@ class AsyncIoTSiteWiseClient:
 
     async def batch_disassociate_project_assets(
         self,
+        *,
         project_id: "capo_iotsitewise.types.id.ID",
         asset_ids: "capo_iotsitewise.types.i_ds.IDs",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -1103,8 +1103,8 @@ class AsyncIoTSiteWiseClient:
 
     async def batch_get_asset_property_aggregates(
         self,
-        entries: "capo_iotsitewise.types.batch_get_asset_property_aggregates_entries.BatchGetAssetPropertyAggregatesEntries",
         *,
+        entries: "capo_iotsitewise.types.batch_get_asset_property_aggregates_entries.BatchGetAssetPropertyAggregatesEntries",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1162,8 +1162,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_batch_get_asset_property_aggregates(
         self,
-        entries: "capo_iotsitewise.types.batch_get_asset_property_aggregates_entries.BatchGetAssetPropertyAggregatesEntries",
         *,
+        entries: "capo_iotsitewise.types.batch_get_asset_property_aggregates_entries.BatchGetAssetPropertyAggregatesEntries",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1173,8 +1173,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.batch_get_asset_property_aggregates(
-                entries=entries,
                 config_overrides=config_overrides,
+                entries=entries,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1186,8 +1186,8 @@ class AsyncIoTSiteWiseClient:
 
     async def batch_get_asset_property_value(
         self,
-        entries: "capo_iotsitewise.types.batch_get_asset_property_value_entries.BatchGetAssetPropertyValueEntries",
         *,
+        entries: "capo_iotsitewise.types.batch_get_asset_property_value_entries.BatchGetAssetPropertyValueEntries",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
     ) -> "capo_iotsitewise.types.batch_get_asset_property_value_response.BatchGetAssetPropertyValueResponse":
@@ -1239,16 +1239,16 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_batch_get_asset_property_value(
         self,
-        entries: "capo_iotsitewise.types.batch_get_asset_property_value_entries.BatchGetAssetPropertyValueEntries",
         *,
+        entries: "capo_iotsitewise.types.batch_get_asset_property_value_entries.BatchGetAssetPropertyValueEntries",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
     ) -> "AsyncIterator[capo_iotsitewise.types.batch_get_asset_property_value_response.BatchGetAssetPropertyValueResponse]":
         _token = next_token
         while True:
             _response = await self.batch_get_asset_property_value(
-                entries=entries,
                 config_overrides=config_overrides,
+                entries=entries,
                 next_token=_token,
             )
             yield _response
@@ -1259,8 +1259,8 @@ class AsyncIoTSiteWiseClient:
 
     async def batch_get_asset_property_value_history(
         self,
-        entries: "capo_iotsitewise.types.batch_get_asset_property_value_history_entries.BatchGetAssetPropertyValueHistoryEntries",
         *,
+        entries: "capo_iotsitewise.types.batch_get_asset_property_value_history_entries.BatchGetAssetPropertyValueHistoryEntries",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1318,8 +1318,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_batch_get_asset_property_value_history(
         self,
-        entries: "capo_iotsitewise.types.batch_get_asset_property_value_history_entries.BatchGetAssetPropertyValueHistoryEntries",
         *,
+        entries: "capo_iotsitewise.types.batch_get_asset_property_value_history_entries.BatchGetAssetPropertyValueHistoryEntries",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1329,8 +1329,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.batch_get_asset_property_value_history(
-                entries=entries,
                 config_overrides=config_overrides,
+                entries=entries,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1342,8 +1342,8 @@ class AsyncIoTSiteWiseClient:
 
     async def batch_put_asset_property_value(
         self,
-        entries: "capo_iotsitewise.types.put_asset_property_value_entries.PutAssetPropertyValueEntries",
         *,
+        entries: "capo_iotsitewise.types.put_asset_property_value_entries.PutAssetPropertyValueEntries",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         enable_partial_entry_processing: Optional[
             "capo_iotsitewise.types.boolean_value.BooleanValue"
@@ -1400,9 +1400,9 @@ class AsyncIoTSiteWiseClient:
 
     async def cancel_enrichment_job(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         job_id: "capo_iotsitewise.types.id.ID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.cancel_enrichment_job_response.CancelEnrichmentJobResponse":
         """<p>Cancels a running or pending enrichment job. This is an idempotent operation—calling it multiple times with the same jobId is safe and returns the current status.</p> <h2>Behavior</h2> <ul> <li>Jobs in PENDING or RUNNING status transition to CANCELLED</li> <li>Jobs in RUNNING state may not be cancellable once they have progressed to certain processing stages</li> <li>Jobs already in terminal states (COMPLETED, FAILED, TIMED_OUT) cannot be cancelled; the operation returns a ConflictingOperationException</li> <li>Cancelling an already-CANCELLED job is a no-op and returns the current status (idempotent behavior)</li> <li>The API responds immediately after recording the cancellation</li> <li>Cleanup of job resources happens asynchronously in the background</li> </ul> <h2>When to Cancel</h2> <p>Cancel a job when:</p> <ul> <li>The job is taking longer than expected</li> <li>The job was created with incorrect parameters</li> <li>You no longer need the results</li> </ul> <h2>Idempotency</h2> <p>You can safely retry cancellation requests. Calling CancelEnrichmentJob multiple times for the same job returns the current status without error as long as the job is not in a terminal state other than CANCELLED.</p>
@@ -1455,10 +1455,10 @@ class AsyncIoTSiteWiseClient:
 
     async def cancel_pipeline_execution(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
         pipeline_execution_id: "capo_iotsitewise.types.id.ID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         reason: Optional[
             "capo_iotsitewise.types.cancel_pipeline_execution_request_reason_string.CancelPipelineExecutionRequestReasonString"
@@ -1518,9 +1518,9 @@ class AsyncIoTSiteWiseClient:
 
     async def cancel_query(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         query_id: "capo_iotsitewise.types.query_id.QueryId",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.cancel_query_response.CancelQueryResponse":
         """<p>Cancels a running query.</p>
@@ -1572,10 +1572,10 @@ class AsyncIoTSiteWiseClient:
 
     async def create_access_policy(
         self,
+        *,
         access_policy_identity: "capo_iotsitewise.types.identity.Identity",
         access_policy_resource: "capo_iotsitewise.types.resource.Resource",
         access_policy_permission: "capo_iotsitewise.types.permission.Permission",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -1639,10 +1639,10 @@ class AsyncIoTSiteWiseClient:
 
     async def create_application(
         self,
+        *,
         idc_instance_arn: "capo_iotsitewise.types.arn.ARN",
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         name: "capo_iotsitewise.types.application_name.ApplicationName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -1712,9 +1712,9 @@ class AsyncIoTSiteWiseClient:
 
     async def create_asset(
         self,
+        *,
         asset_name: "capo_iotsitewise.types.name.Name",
         asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         asset_id: Optional["capo_iotsitewise.types.id.ID"] = None,
         asset_external_id: Optional[
@@ -1794,8 +1794,8 @@ class AsyncIoTSiteWiseClient:
 
     async def create_asset_model(
         self,
-        asset_model_name: "capo_iotsitewise.types.name.Name",
         *,
+        asset_model_name: "capo_iotsitewise.types.name.Name",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         asset_model_type: Optional[
             "capo_iotsitewise.types.asset_model_type.AssetModelType"
@@ -1897,10 +1897,10 @@ class AsyncIoTSiteWiseClient:
 
     async def create_asset_model_composite_model(
         self,
+        *,
         asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         asset_model_composite_model_name: "capo_iotsitewise.types.name.Name",
         asset_model_composite_model_type: "capo_iotsitewise.types.name.Name",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         asset_model_composite_model_external_id: Optional[
             "capo_iotsitewise.types.external_id.ExternalId"
@@ -2019,11 +2019,11 @@ class AsyncIoTSiteWiseClient:
 
     async def create_bulk_import_job(
         self,
+        *,
         job_name: "capo_iotsitewise.types.bulk_import_job_name.BulkImportJobName",
         job_role_arn: "capo_iotsitewise.types.arn.ARN",
         files: "capo_iotsitewise.types.files.Files",
         error_report_location: "capo_iotsitewise.types.error_report_location.ErrorReportLocation",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         job_configuration: Optional[
             "capo_iotsitewise.types.job_configuration.JobConfiguration"
@@ -2108,10 +2108,10 @@ class AsyncIoTSiteWiseClient:
 
     async def create_computation_model(
         self,
+        *,
         computation_model_name: "capo_iotsitewise.types.restricted_name.RestrictedName",
         computation_model_configuration: "capo_iotsitewise.types.computation_model_configuration.ComputationModelConfiguration",
         computation_model_data_binding: "capo_iotsitewise.types.computation_model_data_binding.ComputationModelDataBinding",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         computation_model_description: Optional[
             "capo_iotsitewise.types.restricted_description.RestrictedDescription"
@@ -2183,10 +2183,10 @@ class AsyncIoTSiteWiseClient:
 
     async def create_dashboard(
         self,
+        *,
         project_id: "capo_iotsitewise.types.id.ID",
         dashboard_name: "capo_iotsitewise.types.name.Name",
         dashboard_definition: "capo_iotsitewise.types.dashboard_definition.DashboardDefinition",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         dashboard_description: Optional[
             "capo_iotsitewise.types.description.Description"
@@ -2256,9 +2256,9 @@ class AsyncIoTSiteWiseClient:
 
     async def create_dataset(
         self,
+        *,
         dataset_name: "capo_iotsitewise.types.restricted_name.RestrictedName",
         dataset_source: "capo_iotsitewise.types.dataset_source.DatasetSource",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         dataset_id: Optional["capo_iotsitewise.types.id.ID"] = None,
         dataset_description: Optional[
@@ -2354,11 +2354,11 @@ class AsyncIoTSiteWiseClient:
 
     async def create_dataset_export_job(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         destination_s3_uri: "capo_iotsitewise.types.s3_uri.S3Uri",
         input: "capo_iotsitewise.types.processing_input.ProcessingInput",
         error_report_location: "capo_iotsitewise.types.export_error_report_location.ExportErrorReportLocation",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -2427,9 +2427,9 @@ class AsyncIoTSiteWiseClient:
 
     async def create_enrichment_job(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         job_configuration: "capo_iotsitewise.types.enrichment_job_configuration.EnrichmentJobConfiguration",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -2489,9 +2489,9 @@ class AsyncIoTSiteWiseClient:
 
     async def create_gateway(
         self,
+        *,
         gateway_name: "capo_iotsitewise.types.gateway_name.GatewayName",
         gateway_platform: "capo_iotsitewise.types.gateway_platform.GatewayPlatform",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         gateway_version: Optional[
             "capo_iotsitewise.types.gateway_version.GatewayVersion"
@@ -2552,10 +2552,10 @@ class AsyncIoTSiteWiseClient:
 
     async def create_pipeline(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
         computations: "capo_iotsitewise.types.compute_node_list.ComputeNodeList",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         description: Optional["capo_iotsitewise.types.description.Description"] = None,
         environment_variables: Optional[
@@ -2649,10 +2649,10 @@ class AsyncIoTSiteWiseClient:
 
     async def create_portal(
         self,
+        *,
         portal_name: "capo_iotsitewise.types.name.Name",
         portal_contact_email: "capo_iotsitewise.types.email.Email",
         role_arn: "capo_iotsitewise.types.iam_arn.IamArn",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         portal_description: Optional[
             "capo_iotsitewise.types.description.Description"
@@ -2760,9 +2760,9 @@ class AsyncIoTSiteWiseClient:
 
     async def create_project(
         self,
+        *,
         portal_id: "capo_iotsitewise.types.id.ID",
         project_name: "capo_iotsitewise.types.name.Name",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         project_description: Optional[
             "capo_iotsitewise.types.description.Description"
@@ -2830,10 +2830,10 @@ class AsyncIoTSiteWiseClient:
 
     async def create_task(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         task_name: "capo_iotsitewise.types.resource_name.ResourceName",
         task_configuration: "capo_iotsitewise.types.task_configuration.TaskConfiguration",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         description: Optional["capo_iotsitewise.types.description.Description"] = None,
         tags: Optional["capo_iotsitewise.types.tag_map.TagMap"] = None,
@@ -2910,9 +2910,9 @@ class AsyncIoTSiteWiseClient:
 
     async def create_workspace(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         encryption_configuration: "capo_iotsitewise.types.workspace_encryption_configuration.WorkspaceEncryptionConfiguration",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         workspace_description: Optional[
             "capo_iotsitewise.types.description.Description"
@@ -2981,8 +2981,8 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_access_policy(
         self,
-        access_policy_id: "capo_iotsitewise.types.id.ID",
         *,
+        access_policy_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -3037,9 +3037,9 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_application(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         id: "capo_iotsitewise.types.application_id.ApplicationId",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes an application by ID</p>
@@ -3091,8 +3091,8 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_asset(
         self,
-        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -3148,8 +3148,8 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_asset_model(
         self,
-        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -3220,9 +3220,9 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_asset_model_composite_model(
         self,
+        *,
         asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         asset_model_composite_model_id: "capo_iotsitewise.types.custom_id.CustomID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -3295,9 +3295,9 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_asset_model_interface_relationship(
         self,
+        *,
         asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         interface_asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -3355,8 +3355,8 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_computation_model(
         self,
-        computation_model_id: "capo_iotsitewise.types.id.ID",
         *,
+        computation_model_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -3412,8 +3412,8 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_dashboard(
         self,
-        dashboard_id: "capo_iotsitewise.types.id.ID",
         *,
+        dashboard_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -3468,8 +3468,8 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_dataset(
         self,
-        dataset_id: "capo_iotsitewise.types.id.ID",
         *,
+        dataset_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         workspace_name: Optional[
             "capo_iotsitewise.types.workspace_name.WorkspaceName"
@@ -3531,8 +3531,8 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_gateway(
         self,
-        gateway_id: "capo_iotsitewise.types.id.ID",
         *,
+        gateway_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> None:
         """<p>Deletes a gateway from IoT SiteWise. When you delete a gateway, some of the gateway's files remain in your gateway's file system.</p>
@@ -3579,9 +3579,9 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_pipeline(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.delete_pipeline_response.DeletePipelineResponse":
         """<p>Deletes a pipeline from the specified workspace. A pipeline cannot be deleted if it has any active executions. Wait for all executions to complete before attempting to delete the pipeline, or use <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_CancelPipelineExecution.html">CancelPipelineExecution</a> to stop a running execution.</p>
@@ -3633,10 +3633,10 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_pipeline_execution_artifacts(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
         pipeline_execution_id: "capo_iotsitewise.types.id.ID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.delete_pipeline_execution_artifacts_response.DeletePipelineExecutionArtifactsResponse":
         """<p>Deletes the retained artifacts of a FAILED pipeline execution before their retention period ends, including the shared storage that its compute nodes used. The pipeline execution remains FAILED, but it can no longer be re-driven once deletion begins. This operation is asynchronous: it returns DELETING while the retained artifacts are being deleted and DELETED once they are deleted. This operation is idempotent: calling it when retained artifacts are already DELETING or DELETED returns success with the current status. Calling it on an execution that is not FAILED returns a conflict error. Use DescribePipelineExecution to check the deletion status.</p>
@@ -3697,8 +3697,8 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_portal(
         self,
-        portal_id: "capo_iotsitewise.types.id.ID",
         *,
+        portal_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -3754,8 +3754,8 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_project(
         self,
-        project_id: "capo_iotsitewise.types.id.ID",
         *,
+        project_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -3810,9 +3810,9 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_task(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         task_name: "capo_iotsitewise.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.delete_task_response.DeleteTaskResponse":
         """<p>Deletes a task from the specified workspace. A task cannot be deleted if it is currently referenced by any existing pipeline. Remove the task from all pipelines before attempting to delete it.</p>
@@ -3933,8 +3933,8 @@ class AsyncIoTSiteWiseClient:
 
     async def delete_workspace(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -3991,8 +3991,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_access_policy(
         self,
-        access_policy_id: "capo_iotsitewise.types.id.ID",
         *,
+        access_policy_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_access_policy_response.DescribeAccessPolicyResponse":
         """<p>Describes an access policy, which specifies an identity's access to an IoT SiteWise Monitor portal or project.</p>
@@ -4040,8 +4040,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_action(
         self,
-        action_id: "capo_iotsitewise.types.id.ID",
         *,
+        action_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_action_response.DescribeActionResponse":
         """<p>Retrieves information about an action.</p>
@@ -4089,9 +4089,9 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_application(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         id: "capo_iotsitewise.types.application_id.ApplicationId",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_application_response.DescribeApplicationResponse":
         """<p>Retrieves Application details based on the ID</p>
@@ -4142,8 +4142,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_asset(
         self,
-        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         exclude_properties: Optional[
             "capo_iotsitewise.types.exclude_properties.ExcludeProperties"
@@ -4197,8 +4197,8 @@ class AsyncIoTSiteWiseClient:
 
     async def wait_until_asset_active(
         self,
-        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -4210,10 +4210,10 @@ class AsyncIoTSiteWiseClient:
         """Wait for asset_active.
 
         Args:
-            asset_id (str): <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            asset_id (str): <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
             exclude_properties (bool, optional): <p> Whether or not to exclude asset properties from the response. </p>
         """
         start = time.monotonic()
@@ -4223,8 +4223,8 @@ class AsyncIoTSiteWiseClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_asset(  # noqa: F841
-                    asset_id=asset_id,
                     config_overrides=config_overrides,
+                    asset_id=asset_id,
                     exclude_properties=exclude_properties,
                 )
             except ServiceError as e:
@@ -4259,8 +4259,8 @@ class AsyncIoTSiteWiseClient:
 
     async def wait_until_asset_not_exists(
         self,
-        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -4272,10 +4272,10 @@ class AsyncIoTSiteWiseClient:
         """Wait for asset_not_exists.
 
         Args:
-            asset_id (str): <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            asset_id (str): <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
             exclude_properties (bool, optional): <p> Whether or not to exclude asset properties from the response. </p>
         """
         start = time.monotonic()
@@ -4285,8 +4285,8 @@ class AsyncIoTSiteWiseClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_asset(  # noqa: F841
-                    asset_id=asset_id,
                     config_overrides=config_overrides,
+                    asset_id=asset_id,
                     exclude_properties=exclude_properties,
                 )
             except ServiceError as e:
@@ -4308,9 +4308,9 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_asset_composite_model(
         self,
+        *,
         asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         asset_composite_model_id: "capo_iotsitewise.types.custom_id.CustomID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_asset_composite_model_response.DescribeAssetCompositeModelResponse":
         """<p>Retrieves information about an asset composite model (also known as an asset component). An <code>AssetCompositeModel</code> is an instance of an <code>AssetModelCompositeModel</code>. If you want to see information about the model this is based on, call <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DescribeAssetModelCompositeModel.html">DescribeAssetModelCompositeModel</a>.</p>
@@ -4360,8 +4360,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_asset_model(
         self,
-        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         exclude_properties: Optional[
             "capo_iotsitewise.types.exclude_properties.ExcludeProperties"
@@ -4421,8 +4421,8 @@ class AsyncIoTSiteWiseClient:
 
     async def wait_until_asset_model_active(
         self,
-        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -4437,10 +4437,10 @@ class AsyncIoTSiteWiseClient:
         """Wait for asset_model_active.
 
         Args:
-            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
             exclude_properties (bool, optional): <p> Whether or not to exclude asset model properties from the response. </p>
             asset_model_version (str, optional): <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
         """
@@ -4451,8 +4451,8 @@ class AsyncIoTSiteWiseClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_asset_model(  # noqa: F841
-                    asset_model_id=asset_model_id,
                     config_overrides=config_overrides,
+                    asset_model_id=asset_model_id,
                     exclude_properties=exclude_properties,
                     asset_model_version=asset_model_version,
                 )
@@ -4488,8 +4488,8 @@ class AsyncIoTSiteWiseClient:
 
     async def wait_until_asset_model_not_exists(
         self,
-        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -4504,10 +4504,10 @@ class AsyncIoTSiteWiseClient:
         """Wait for asset_model_not_exists.
 
         Args:
-            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            asset_model_id (str): <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
             exclude_properties (bool, optional): <p> Whether or not to exclude asset model properties from the response. </p>
             asset_model_version (str, optional): <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
         """
@@ -4518,8 +4518,8 @@ class AsyncIoTSiteWiseClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_asset_model(  # noqa: F841
-                    asset_model_id=asset_model_id,
                     config_overrides=config_overrides,
+                    asset_model_id=asset_model_id,
                     exclude_properties=exclude_properties,
                     asset_model_version=asset_model_version,
                 )
@@ -4542,9 +4542,9 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_asset_model_composite_model(
         self,
+        *,
         asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         asset_model_composite_model_id: "capo_iotsitewise.types.custom_id.CustomID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         asset_model_version: Optional[
             "capo_iotsitewise.types.asset_model_version_filter.AssetModelVersionFilter"
@@ -4600,9 +4600,9 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_asset_model_interface_relationship(
         self,
+        *,
         asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         interface_asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_asset_model_interface_relationship_response.DescribeAssetModelInterfaceRelationshipResponse":
         """<p>Retrieves information about an interface relationship between an asset model and an interface asset model.</p>
@@ -4653,9 +4653,9 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_asset_property(
         self,
+        *,
         asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         property_id: "capo_iotsitewise.types.custom_id.CustomID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_asset_property_response.DescribeAssetPropertyResponse":
         """<p>Retrieves information about an asset property.</p> <note> <p>When you call this operation for an attribute property, this response includes the default attribute value that you define in the asset model. If you update the default value in the model, this operation's response includes the new default value.</p> </note> <p>This operation doesn't return the value of the asset property. To get the value of an asset property, use <a href="https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_GetAssetPropertyValue.html">GetAssetPropertyValue</a>.</p>
@@ -4705,8 +4705,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_bulk_import_job(
         self,
-        job_id: "capo_iotsitewise.types.id.ID",
         *,
+        job_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         workspace_name: Optional[
             "capo_iotsitewise.types.workspace_name.WorkspaceName"
@@ -4760,8 +4760,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_computation_model(
         self,
-        computation_model_id: "capo_iotsitewise.types.id.ID",
         *,
+        computation_model_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         computation_model_version: Optional[
             "capo_iotsitewise.types.computation_model_version_filter.ComputationModelVersionFilter"
@@ -4815,8 +4815,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_computation_model_execution_summary(
         self,
-        computation_model_id: "capo_iotsitewise.types.id.ID",
         *,
+        computation_model_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         resolve_to_resource_type: Optional[
             "capo_iotsitewise.types.resolve_to_resource_type.ResolveToResourceType"
@@ -4875,8 +4875,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_dashboard(
         self,
-        dashboard_id: "capo_iotsitewise.types.id.ID",
         *,
+        dashboard_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_dashboard_response.DescribeDashboardResponse":
         """<p>Retrieves information about a dashboard.</p>
@@ -4924,8 +4924,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_dataset(
         self,
-        dataset_id: "capo_iotsitewise.types.id.ID",
         *,
+        dataset_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         workspace_name: Optional[
             "capo_iotsitewise.types.workspace_name.WorkspaceName"
@@ -4983,9 +4983,9 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_dataset_export_job(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         job_id: "capo_iotsitewise.types.dataset_export_job_id.DatasetExportJobId",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_dataset_export_job_response.DescribeDatasetExportJobResponse":
         """<p>Retrieves information about a dataset export job.</p>
@@ -5077,9 +5077,9 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_enrichment_job(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         job_id: "capo_iotsitewise.types.id.ID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_enrichment_job_response.DescribeEnrichmentJobResponse":
         """<p>Retrieves detailed information about a specific enrichment job, including its current status, configuration, and timestamps.</p> <h2>Use Cases</h2> <ul> <li>Monitor job progress by checking status updates with DescribeEnrichmentJob</li> <li>Retrieve the complete job configuration submitted during creation</li> <li>Debug failed jobs by examining the failureMessage field</li> <li>Track job lifecycle with creation, update, completion, and cancellation timestamps</li> </ul> <h2>Status Monitoring</h2> <p>Jobs progress through statuses: PENDING → RUNNING → terminal state</p> <p>Terminal states:</p> <ul> <li>COMPLETED: Job finished successfully; query IoT SiteWise for semantic search results</li> <li>FAILED: Job encountered an error; check failureMessage for details</li> <li>TIMED_OUT: Job exceeded maximum processing time</li> <li>CANCELLED: Job was cancelled via CancelEnrichmentJob</li> </ul> <h2>Response Fields</h2> <p>The response includes:</p> <ul> <li>Current job status and type</li> <li>Full job configuration as originally submitted</li> <li>Lifecycle timestamps (created, updated, completed, cancelled)</li> <li>Failure details if status is FAILED</li> </ul>
@@ -5132,8 +5132,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_execution(
         self,
-        execution_id: "capo_iotsitewise.types.id.ID",
         *,
+        execution_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_execution_response.DescribeExecutionResponse":
         """<p>Retrieves information about the execution.</p>
@@ -5181,8 +5181,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_gateway(
         self,
-        gateway_id: "capo_iotsitewise.types.id.ID",
         *,
+        gateway_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_gateway_response.DescribeGatewayResponse":
         """<p>Retrieves information about a gateway.</p>
@@ -5230,9 +5230,9 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_gateway_capability_configuration(
         self,
+        *,
         gateway_id: "capo_iotsitewise.types.id.ID",
         capability_namespace: "capo_iotsitewise.types.capability_namespace.CapabilityNamespace",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_gateway_capability_configuration_response.DescribeGatewayCapabilityConfigurationResponse":
         """<p>Each gateway capability defines data sources for a gateway. This is the namespace of the gateway capability.</p> <p>. The namespace follows the format <code>service:capability:version</code>, where:</p> <ul> <li> <p> <code>service</code> - The service providing the capability, or <code>iotsitewise</code>.</p> </li> <li> <p> <code>capability</code> - The specific capability type. Options include: <code>opcuacollector</code> for the OPC UA data source collector, or <code>publisher</code> for data publisher capability.</p> </li> <li> <p> <code>version</code> - The version number of the capability. Option include <code>2</code> for Classic streams, V2 gateways, and <code>3</code> for MQTT-enabled, V3 gateways.</p> </li> </ul> <p>After updating a capability configuration, the sync status becomes <code>OUT_OF_SYNC</code> until the gateway processes the configuration.Use <code>DescribeGatewayCapabilityConfiguration</code> to check the sync status and verify the configuration was applied.</p> <p>A gateway can have multiple capability configurations with different namespaces.</p>
@@ -5333,9 +5333,9 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_pipeline(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         pipeline_version: Optional["capo_iotsitewise.types.version.Version"] = None,
     ) -> "capo_iotsitewise.types.describe_pipeline_response.DescribePipelineResponse":
@@ -5400,10 +5400,10 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_pipeline_execution(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
         pipeline_execution_id: "capo_iotsitewise.types.id.ID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional[
             "capo_iotsitewise.types.pagination_token.PaginationToken"
@@ -5478,10 +5478,10 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_describe_pipeline_execution(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
         pipeline_execution_id: "capo_iotsitewise.types.id.ID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional[
             "capo_iotsitewise.types.pagination_token.PaginationToken"
@@ -5493,10 +5493,10 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.describe_pipeline_execution(
+                config_overrides=config_overrides,
                 workspace_name=workspace_name,
                 pipeline_name=pipeline_name,
                 pipeline_execution_id=pipeline_execution_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5510,8 +5510,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_portal(
         self,
-        portal_id: "capo_iotsitewise.types.id.ID",
         *,
+        portal_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_portal_response.DescribePortalResponse":
         """<p>Retrieves information about a portal.</p>
@@ -5569,8 +5569,8 @@ class AsyncIoTSiteWiseClient:
 
     async def wait_until_portal_active(
         self,
-        portal_id: "capo_iotsitewise.types.id.ID",
         *,
+        portal_id: "capo_iotsitewise.types.id.ID",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -5579,10 +5579,10 @@ class AsyncIoTSiteWiseClient:
         """Wait for portal_active.
 
         Args:
-            portal_id (str): <p>The ID of the portal.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            portal_id (str): <p>The ID of the portal.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5591,7 +5591,7 @@ class AsyncIoTSiteWiseClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_portal(  # noqa: F841
-                    portal_id=portal_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, portal_id=portal_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -5616,8 +5616,8 @@ class AsyncIoTSiteWiseClient:
 
     async def wait_until_portal_not_exists(
         self,
-        portal_id: "capo_iotsitewise.types.id.ID",
         *,
+        portal_id: "capo_iotsitewise.types.id.ID",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -5626,10 +5626,10 @@ class AsyncIoTSiteWiseClient:
         """Wait for portal_not_exists.
 
         Args:
-            portal_id (str): <p>The ID of the portal.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            portal_id (str): <p>The ID of the portal.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -5638,7 +5638,7 @@ class AsyncIoTSiteWiseClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_portal(  # noqa: F841
-                    portal_id=portal_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, portal_id=portal_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -5659,8 +5659,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_project(
         self,
-        project_id: "capo_iotsitewise.types.id.ID",
         *,
+        project_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_project_response.DescribeProjectResponse":
         """<p>Retrieves information about a project.</p>
@@ -5708,9 +5708,9 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_query(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         query_id: "capo_iotsitewise.types.query_id.QueryId",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_query_response.DescribeQueryResponse":
         """<p>Retrieves information about a query, including its status.</p>
@@ -5761,9 +5761,9 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_search(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         search_id: "capo_iotsitewise.types.search_id.SearchId",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_search_response.DescribeSearchResponse":
         """<p>Returns the current status and metadata of a single search, including the query that was submitted, the search type, and — when the search has failed — the reason. Use this to poll a search started with <code>StartSearch</code> until it reaches a terminal status (<code>SUCCEEDED</code> or <code>FAILED</code>).</p>
@@ -5867,9 +5867,9 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_task(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         task_name: "capo_iotsitewise.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         task_version: Optional["capo_iotsitewise.types.version.Version"] = None,
     ) -> "capo_iotsitewise.types.describe_task_response.DescribeTaskResponse":
@@ -5997,8 +5997,8 @@ class AsyncIoTSiteWiseClient:
 
     async def describe_workspace(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.describe_workspace_response.DescribeWorkspaceResponse":
         """<p>Retrieves information about a workspace.</p>
@@ -6047,10 +6047,10 @@ class AsyncIoTSiteWiseClient:
 
     async def disassociate_assets(
         self,
+        *,
         asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         hierarchy_id: "capo_iotsitewise.types.custom_id.CustomID",
         child_asset_id: "capo_iotsitewise.types.custom_id.CustomID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -6108,10 +6108,10 @@ class AsyncIoTSiteWiseClient:
 
     async def disassociate_time_series_from_asset_property(
         self,
+        *,
         alias: "capo_iotsitewise.types.property_alias.PropertyAlias",
         asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         property_id: "capo_iotsitewise.types.custom_id.CustomID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -6170,10 +6170,10 @@ class AsyncIoTSiteWiseClient:
 
     async def execute_action(
         self,
+        *,
         target_resource: "capo_iotsitewise.types.target_resource.TargetResource",
         action_definition_id: "capo_iotsitewise.types.id.ID",
         action_payload: "capo_iotsitewise.types.action_payload.ActionPayload",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -6237,8 +6237,8 @@ class AsyncIoTSiteWiseClient:
 
     async def execute_query(
         self,
-        query_statement: "capo_iotsitewise.types.query_statement.QueryStatement",
         *,
+        query_statement: "capo_iotsitewise.types.query_statement.QueryStatement",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional[
             "capo_iotsitewise.types.execute_query_next_token.ExecuteQueryNextToken"
@@ -6316,8 +6316,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_execute_query(
         self,
-        query_statement: "capo_iotsitewise.types.query_statement.QueryStatement",
         *,
+        query_statement: "capo_iotsitewise.types.query_statement.QueryStatement",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional[
             "capo_iotsitewise.types.execute_query_next_token.ExecuteQueryNextToken"
@@ -6332,8 +6332,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.execute_query(
-                query_statement=query_statement,
                 config_overrides=config_overrides,
+                query_statement=query_statement,
                 next_token=_token,
                 max_results=max_results,
                 client_token=client_token,
@@ -6348,11 +6348,11 @@ class AsyncIoTSiteWiseClient:
 
     async def get_asset_property_aggregates(
         self,
+        *,
         aggregate_types: "capo_iotsitewise.types.aggregate_types.AggregateTypes",
         resolution: "capo_iotsitewise.types.resolution.Resolution",
         start_date: "capo_iotsitewise.types.timestamp.Timestamp",
         end_date: "capo_iotsitewise.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         asset_id: Optional["capo_iotsitewise.types.id.ID"] = None,
         property_id: Optional["capo_iotsitewise.types.id.ID"] = None,
@@ -6441,11 +6441,11 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_get_asset_property_aggregates(
         self,
+        *,
         aggregate_types: "capo_iotsitewise.types.aggregate_types.AggregateTypes",
         resolution: "capo_iotsitewise.types.resolution.Resolution",
         start_date: "capo_iotsitewise.types.timestamp.Timestamp",
         end_date: "capo_iotsitewise.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         asset_id: Optional["capo_iotsitewise.types.id.ID"] = None,
         property_id: Optional["capo_iotsitewise.types.id.ID"] = None,
@@ -6464,15 +6464,15 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.get_asset_property_aggregates(
-                aggregate_types=aggregate_types,
-                resolution=resolution,
-                start_date=start_date,
-                end_date=end_date,
                 config_overrides=config_overrides,
                 asset_id=asset_id,
                 property_id=property_id,
                 property_alias=property_alias,
+                aggregate_types=aggregate_types,
+                resolution=resolution,
                 qualities=qualities,
+                start_date=start_date,
+                end_date=end_date,
                 time_ordering=time_ordering,
                 next_token=_token,
                 max_results=max_results,
@@ -6679,10 +6679,10 @@ class AsyncIoTSiteWiseClient:
 
     async def get_capture_data(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         start_time: "capo_iotsitewise.types.time_in_nanos.TimeInNanos",
         end_time: "capo_iotsitewise.types.time_in_nanos.TimeInNanos",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         time_series_id: Optional[
             "capo_iotsitewise.types.time_series_id.TimeSeriesId"
@@ -6759,12 +6759,12 @@ class AsyncIoTSiteWiseClient:
 
     async def get_interpolated_asset_property_values(
         self,
+        *,
         start_time_in_seconds: "capo_iotsitewise.types.time_in_seconds.TimeInSeconds",
         end_time_in_seconds: "capo_iotsitewise.types.time_in_seconds.TimeInSeconds",
         quality: "capo_iotsitewise.types.quality.Quality",
         interval_in_seconds: "capo_iotsitewise.types.interval_in_seconds.IntervalInSeconds",
         type: "capo_iotsitewise.types.interpolation_type.InterpolationType",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         asset_id: Optional["capo_iotsitewise.types.id.ID"] = None,
         property_id: Optional["capo_iotsitewise.types.id.ID"] = None,
@@ -6863,12 +6863,12 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_get_interpolated_asset_property_values(
         self,
+        *,
         start_time_in_seconds: "capo_iotsitewise.types.time_in_seconds.TimeInSeconds",
         end_time_in_seconds: "capo_iotsitewise.types.time_in_seconds.TimeInSeconds",
         quality: "capo_iotsitewise.types.quality.Quality",
         interval_in_seconds: "capo_iotsitewise.types.interval_in_seconds.IntervalInSeconds",
         type: "capo_iotsitewise.types.interpolation_type.InterpolationType",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         asset_id: Optional["capo_iotsitewise.types.id.ID"] = None,
         property_id: Optional["capo_iotsitewise.types.id.ID"] = None,
@@ -6892,19 +6892,19 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.get_interpolated_asset_property_values(
-                start_time_in_seconds=start_time_in_seconds,
-                end_time_in_seconds=end_time_in_seconds,
-                quality=quality,
-                interval_in_seconds=interval_in_seconds,
-                type=type,
                 config_overrides=config_overrides,
                 asset_id=asset_id,
                 property_id=property_id,
                 property_alias=property_alias,
+                start_time_in_seconds=start_time_in_seconds,
                 start_time_offset_in_nanos=start_time_offset_in_nanos,
+                end_time_in_seconds=end_time_in_seconds,
                 end_time_offset_in_nanos=end_time_offset_in_nanos,
+                quality=quality,
+                interval_in_seconds=interval_in_seconds,
                 next_token=_token,
                 max_results=max_results,
+                type=type,
                 interval_window_in_seconds=interval_window_in_seconds,
             )
             _page = _resolve_path(_response, ("interpolated_asset_property_values",))
@@ -6917,9 +6917,9 @@ class AsyncIoTSiteWiseClient:
 
     async def get_query_results(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         query_id: "capo_iotsitewise.types.query_id.QueryId",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         max_results: Optional[
             "capo_iotsitewise.types.query_max_results.QueryMaxResults"
@@ -6982,9 +6982,9 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_get_query_results(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         query_id: "capo_iotsitewise.types.query_id.QueryId",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         max_results: Optional[
             "capo_iotsitewise.types.query_max_results.QueryMaxResults"
@@ -6996,9 +6996,9 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.get_query_results(
+                config_overrides=config_overrides,
                 workspace_name=workspace_name,
                 query_id=query_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7012,9 +7012,9 @@ class AsyncIoTSiteWiseClient:
 
     async def get_search_results(
         self,
+        *,
         search_id: "capo_iotsitewise.types.search_id.SearchId",
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         max_results: Optional[
             "capo_iotsitewise.types.get_search_results_request_max_results_integer.GetSearchResultsRequestMaxResultsInteger"
@@ -7075,9 +7075,9 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_get_search_results(
         self,
+        *,
         search_id: "capo_iotsitewise.types.search_id.SearchId",
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         max_results: Optional[
             "capo_iotsitewise.types.get_search_results_request_max_results_integer.GetSearchResultsRequestMaxResultsInteger"
@@ -7087,9 +7087,9 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.get_search_results(
+                config_overrides=config_overrides,
                 search_id=search_id,
                 workspace_name=workspace_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -7104,8 +7104,8 @@ class AsyncIoTSiteWiseClient:
     @asynccontextmanager
     async def invoke_assistant(
         self,
-        message: "capo_iotsitewise.types.message_input.MessageInput",
         *,
+        message: "capo_iotsitewise.types.message_input.MessageInput",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         conversation_id: Optional[
             "capo_iotsitewise.types.conversation_id.ConversationId"
@@ -7304,9 +7304,9 @@ class AsyncIoTSiteWiseClient:
 
     async def list_actions(
         self,
+        *,
         target_resource_type: "capo_iotsitewise.types.target_resource_type.TargetResourceType",
         target_resource_id: "capo_iotsitewise.types.id.ID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -7374,9 +7374,9 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_actions(
         self,
+        *,
         target_resource_type: "capo_iotsitewise.types.target_resource_type.TargetResourceType",
         target_resource_id: "capo_iotsitewise.types.id.ID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -7388,9 +7388,9 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_actions(
+                config_overrides=config_overrides,
                 target_resource_type=target_resource_type,
                 target_resource_id=target_resource_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 resolve_to_resource_type=resolve_to_resource_type,
@@ -7482,8 +7482,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_asset_model_composite_models(
         self,
-        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -7545,8 +7545,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_asset_model_composite_models(
         self,
-        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -7557,8 +7557,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_asset_model_composite_models(
-                asset_model_id=asset_model_id,
                 config_overrides=config_overrides,
+                asset_model_id=asset_model_id,
                 next_token=_token,
                 max_results=max_results,
                 asset_model_version=asset_model_version,
@@ -7573,8 +7573,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_asset_model_properties(
         self,
-        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -7642,8 +7642,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_asset_model_properties(
         self,
-        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -7657,8 +7657,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_asset_model_properties(
-                asset_model_id=asset_model_id,
                 config_overrides=config_overrides,
+                asset_model_id=asset_model_id,
                 next_token=_token,
                 max_results=max_results,
                 filter=filter,
@@ -7769,8 +7769,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_asset_properties(
         self,
-        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -7832,8 +7832,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_asset_properties(
         self,
-        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -7844,8 +7844,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_asset_properties(
-                asset_id=asset_id,
                 config_overrides=config_overrides,
+                asset_id=asset_id,
                 next_token=_token,
                 max_results=max_results,
                 filter=filter,
@@ -7860,9 +7860,9 @@ class AsyncIoTSiteWiseClient:
 
     async def list_asset_relationships(
         self,
+        *,
         asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         traversal_type: "capo_iotsitewise.types.traversal_type.TraversalType",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -7920,9 +7920,9 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_asset_relationships(
         self,
+        *,
         asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         traversal_type: "capo_iotsitewise.types.traversal_type.TraversalType",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -7930,9 +7930,9 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_asset_relationships(
+                config_overrides=config_overrides,
                 asset_id=asset_id,
                 traversal_type=traversal_type,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8037,8 +8037,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_associated_assets(
         self,
-        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         hierarchy_id: Optional["capo_iotsitewise.types.custom_id.CustomID"] = None,
         traversal_direction: Optional[
@@ -8104,8 +8104,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_associated_assets(
         self,
-        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         hierarchy_id: Optional["capo_iotsitewise.types.custom_id.CustomID"] = None,
         traversal_direction: Optional[
@@ -8117,8 +8117,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_associated_assets(
-                asset_id=asset_id,
                 config_overrides=config_overrides,
+                asset_id=asset_id,
                 hierarchy_id=hierarchy_id,
                 traversal_direction=traversal_direction,
                 next_token=_token,
@@ -8229,8 +8229,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_composition_relationships(
         self,
-        asset_model_id: "capo_iotsitewise.types.id.ID",
         *,
+        asset_model_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -8286,8 +8286,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_composition_relationships(
         self,
-        asset_model_id: "capo_iotsitewise.types.id.ID",
         *,
+        asset_model_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -8295,8 +8295,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_composition_relationships(
-                asset_model_id=asset_model_id,
                 config_overrides=config_overrides,
+                asset_model_id=asset_model_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8310,8 +8310,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_computation_model_data_binding_usages(
         self,
-        data_binding_value_filter: "capo_iotsitewise.types.data_binding_value_filter.DataBindingValueFilter",
         *,
+        data_binding_value_filter: "capo_iotsitewise.types.data_binding_value_filter.DataBindingValueFilter",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -8366,8 +8366,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_computation_model_data_binding_usages(
         self,
-        data_binding_value_filter: "capo_iotsitewise.types.data_binding_value_filter.DataBindingValueFilter",
         *,
+        data_binding_value_filter: "capo_iotsitewise.types.data_binding_value_filter.DataBindingValueFilter",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -8375,8 +8375,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_computation_model_data_binding_usages(
-                data_binding_value_filter=data_binding_value_filter,
                 config_overrides=config_overrides,
+                data_binding_value_filter=data_binding_value_filter,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8390,8 +8390,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_computation_model_resolve_to_resources(
         self,
-        computation_model_id: "capo_iotsitewise.types.id.ID",
         *,
+        computation_model_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -8447,8 +8447,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_computation_model_resolve_to_resources(
         self,
-        computation_model_id: "capo_iotsitewise.types.id.ID",
         *,
+        computation_model_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -8456,8 +8456,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_computation_model_resolve_to_resources(
-                computation_model_id=computation_model_id,
                 config_overrides=config_overrides,
+                computation_model_id=computation_model_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8557,8 +8557,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_dashboards(
         self,
-        project_id: "capo_iotsitewise.types.id.ID",
         *,
+        project_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -8613,8 +8613,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_dashboards(
         self,
-        project_id: "capo_iotsitewise.types.id.ID",
         *,
+        project_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -8622,8 +8622,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_dashboards(
-                project_id=project_id,
                 config_overrides=config_overrides,
+                project_id=project_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8637,9 +8637,9 @@ class AsyncIoTSiteWiseClient:
 
     async def list_dataset_data_segment_relationships(
         self,
+        *,
         dataset_id: "capo_iotsitewise.types.id.ID",
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
@@ -8697,9 +8697,9 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_dataset_data_segment_relationships(
         self,
+        *,
         dataset_id: "capo_iotsitewise.types.id.ID",
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
@@ -8707,9 +8707,9 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_dataset_data_segment_relationships(
+                config_overrides=config_overrides,
                 dataset_id=dataset_id,
                 workspace_name=workspace_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -8723,9 +8723,9 @@ class AsyncIoTSiteWiseClient:
 
     async def list_dataset_data_segments(
         self,
+        *,
         dataset_id: "capo_iotsitewise.types.id.ID",
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         dataset_version: Optional["capo_iotsitewise.types.version.Version"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -8787,9 +8787,9 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_dataset_data_segments(
         self,
+        *,
         dataset_id: "capo_iotsitewise.types.id.ID",
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         dataset_version: Optional["capo_iotsitewise.types.version.Version"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -8800,9 +8800,9 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_dataset_data_segments(
+                config_overrides=config_overrides,
                 dataset_id=dataset_id,
                 workspace_name=workspace_name,
-                config_overrides=config_overrides,
                 dataset_version=dataset_version,
                 max_results=max_results,
                 next_token=_token,
@@ -8817,8 +8817,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_dataset_export_jobs(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         filter: Optional[
             "capo_iotsitewise.types.dataset_export_job_filter.DatasetExportJobFilter"
@@ -8885,8 +8885,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_dataset_export_jobs(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         filter: Optional[
             "capo_iotsitewise.types.dataset_export_job_filter.DatasetExportJobFilter"
@@ -8901,8 +8901,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_dataset_export_jobs(
-                workspace_name=workspace_name,
                 config_overrides=config_overrides,
+                workspace_name=workspace_name,
                 filter=filter,
                 max_results=max_results,
                 next_token=_token,
@@ -8917,8 +8917,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_datasets(
         self,
-        source_type: "capo_iotsitewise.types.dataset_source_type.DatasetSourceType",
         *,
+        source_type: "capo_iotsitewise.types.dataset_source_type.DatasetSourceType",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         workspace_name: Optional[
             "capo_iotsitewise.types.workspace_name.WorkspaceName"
@@ -8986,8 +8986,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_datasets(
         self,
-        source_type: "capo_iotsitewise.types.dataset_source_type.DatasetSourceType",
         *,
+        source_type: "capo_iotsitewise.types.dataset_source_type.DatasetSourceType",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         workspace_name: Optional[
             "capo_iotsitewise.types.workspace_name.WorkspaceName"
@@ -9001,8 +9001,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_datasets(
-                source_type=source_type,
                 config_overrides=config_overrides,
+                source_type=source_type,
                 workspace_name=workspace_name,
                 dataset_type=dataset_type,
                 next_token=_token,
@@ -9018,8 +9018,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_enrichment_jobs(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         dataset_id: Optional["capo_iotsitewise.types.id.ID"] = None,
         property_alias: Optional[
@@ -9112,8 +9112,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_enrichment_jobs(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         dataset_id: Optional["capo_iotsitewise.types.id.ID"] = None,
         property_alias: Optional[
@@ -9134,8 +9134,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_enrichment_jobs(
-                workspace_name=workspace_name,
                 config_overrides=config_overrides,
+                workspace_name=workspace_name,
                 dataset_id=dataset_id,
                 property_alias=property_alias,
                 time_series_id=time_series_id,
@@ -9156,9 +9156,9 @@ class AsyncIoTSiteWiseClient:
 
     async def list_executions(
         self,
+        *,
         target_resource_type: "capo_iotsitewise.types.target_resource_type.TargetResourceType",
         target_resource_id: "capo_iotsitewise.types.id.ID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         resolve_to_resource_type: Optional[
             "capo_iotsitewise.types.resolve_to_resource_type.ResolveToResourceType"
@@ -9230,9 +9230,9 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_executions(
         self,
+        *,
         target_resource_type: "capo_iotsitewise.types.target_resource_type.TargetResourceType",
         target_resource_id: "capo_iotsitewise.types.id.ID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         resolve_to_resource_type: Optional[
             "capo_iotsitewise.types.resolve_to_resource_type.ResolveToResourceType"
@@ -9245,9 +9245,9 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_executions(
+                config_overrides=config_overrides,
                 target_resource_type=target_resource_type,
                 target_resource_id=target_resource_id,
-                config_overrides=config_overrides,
                 resolve_to_resource_type=resolve_to_resource_type,
                 resolve_to_resource_id=resolve_to_resource_id,
                 next_token=_token,
@@ -9338,8 +9338,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_interface_relationships(
         self,
-        interface_asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        interface_asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -9395,8 +9395,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_interface_relationships(
         self,
-        interface_asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         *,
+        interface_asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -9404,8 +9404,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_interface_relationships(
-                interface_asset_model_id=interface_asset_model_id,
                 config_overrides=config_overrides,
+                interface_asset_model_id=interface_asset_model_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -9419,9 +9419,9 @@ class AsyncIoTSiteWiseClient:
 
     async def list_pipeline_executions(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional[
             "capo_iotsitewise.types.pagination_token.PaginationToken"
@@ -9508,9 +9508,9 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_pipeline_executions(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional[
             "capo_iotsitewise.types.pagination_token.PaginationToken"
@@ -9531,9 +9531,9 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_pipeline_executions(
+                config_overrides=config_overrides,
                 workspace_name=workspace_name,
                 pipeline_name=pipeline_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 state=state,
@@ -9552,8 +9552,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_pipelines(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional[
             "capo_iotsitewise.types.pagination_token.PaginationToken"
@@ -9614,8 +9614,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_pipelines(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional[
             "capo_iotsitewise.types.pagination_token.PaginationToken"
@@ -9627,8 +9627,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_pipelines(
-                workspace_name=workspace_name,
                 config_overrides=config_overrides,
+                workspace_name=workspace_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -9716,8 +9716,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_project_assets(
         self,
-        project_id: "capo_iotsitewise.types.id.ID",
         *,
+        project_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -9774,8 +9774,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_project_assets(
         self,
-        project_id: "capo_iotsitewise.types.id.ID",
         *,
+        project_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -9783,8 +9783,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_project_assets(
-                project_id=project_id,
                 config_overrides=config_overrides,
+                project_id=project_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -9798,8 +9798,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_projects(
         self,
-        portal_id: "capo_iotsitewise.types.id.ID",
         *,
+        portal_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -9854,8 +9854,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_projects(
         self,
-        portal_id: "capo_iotsitewise.types.id.ID",
         *,
+        portal_id: "capo_iotsitewise.types.id.ID",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional["capo_iotsitewise.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iotsitewise.types.max_results.MaxResults"] = None,
@@ -9863,8 +9863,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_projects(
-                portal_id=portal_id,
                 config_overrides=config_overrides,
+                portal_id=portal_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -9878,8 +9878,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_queries(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         filter: Optional["capo_iotsitewise.types.query_filter.QueryFilter"] = None,
         max_results: Optional[
@@ -9944,8 +9944,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_queries(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         filter: Optional["capo_iotsitewise.types.query_filter.QueryFilter"] = None,
         max_results: Optional[
@@ -9958,8 +9958,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_queries(
-                workspace_name=workspace_name,
                 config_overrides=config_overrides,
+                workspace_name=workspace_name,
                 filter=filter,
                 max_results=max_results,
                 next_token=_token,
@@ -9974,8 +9974,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_searches(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         max_results: Optional[
             "capo_iotsitewise.types.list_searches_request_max_results_integer.ListSearchesRequestMaxResultsInteger"
@@ -10050,8 +10050,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_searches(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         max_results: Optional[
             "capo_iotsitewise.types.list_searches_request_max_results_integer.ListSearchesRequestMaxResultsInteger"
@@ -10064,8 +10064,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_searches(
-                workspace_name=workspace_name,
                 config_overrides=config_overrides,
+                workspace_name=workspace_name,
                 max_results=max_results,
                 next_token=_token,
                 list_searches_filters=list_searches_filters,
@@ -10080,8 +10080,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_iotsitewise.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_iotsitewise.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves the list of tags for an IoT SiteWise resource.</p>
@@ -10132,8 +10132,8 @@ class AsyncIoTSiteWiseClient:
 
     async def list_tasks(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional[
             "capo_iotsitewise.types.pagination_token.PaginationToken"
@@ -10194,8 +10194,8 @@ class AsyncIoTSiteWiseClient:
 
     async def iter_list_tasks(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         next_token: Optional[
             "capo_iotsitewise.types.pagination_token.PaginationToken"
@@ -10207,8 +10207,8 @@ class AsyncIoTSiteWiseClient:
         _token = next_token
         while True:
             _response = await self.list_tasks(
-                workspace_name=workspace_name,
                 config_overrides=config_overrides,
+                workspace_name=workspace_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -10408,10 +10408,10 @@ class AsyncIoTSiteWiseClient:
 
     async def put_asset_model_interface_relationship(
         self,
+        *,
         asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         interface_asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         property_mapping_configuration: "capo_iotsitewise.types.property_mapping_configuration.PropertyMappingConfiguration",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -10472,8 +10472,8 @@ class AsyncIoTSiteWiseClient:
 
     async def put_default_encryption_configuration(
         self,
-        encryption_type: "capo_iotsitewise.types.encryption_type.EncryptionType",
         *,
+        encryption_type: "capo_iotsitewise.types.encryption_type.EncryptionType",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         kms_key_id: Optional["capo_iotsitewise.types.kms_key_id.KmsKeyId"] = None,
     ) -> "capo_iotsitewise.types.put_default_encryption_configuration_response.PutDefaultEncryptionConfigurationResponse":
@@ -10527,8 +10527,8 @@ class AsyncIoTSiteWiseClient:
 
     async def put_logging_options(
         self,
-        logging_options: "capo_iotsitewise.types.logging_options.LoggingOptions",
         *,
+        logging_options: "capo_iotsitewise.types.logging_options.LoggingOptions",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         workspace_name: Optional[
             "capo_iotsitewise.types.workspace_name.WorkspaceName"
@@ -10585,8 +10585,8 @@ class AsyncIoTSiteWiseClient:
 
     async def put_storage_configuration(
         self,
-        storage_type: "capo_iotsitewise.types.storage_type.StorageType",
         *,
+        storage_type: "capo_iotsitewise.types.storage_type.StorageType",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         multi_layer_storage: Optional[
             "capo_iotsitewise.types.multi_layer_storage.MultiLayerStorage"
@@ -10672,10 +10672,10 @@ class AsyncIoTSiteWiseClient:
 
     async def redrive_pipeline_execution(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
         pipeline_execution_id: "capo_iotsitewise.types.id.ID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         compute_node_names: Optional[
             "capo_iotsitewise.types.redrive_compute_node_name_list.RedriveComputeNodeNameList"
@@ -10749,9 +10749,9 @@ class AsyncIoTSiteWiseClient:
 
     async def start_pipeline_execution(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         execution_environment_variable_overrides: Optional[
             "capo_iotsitewise.types.execution_environment_variables.ExecutionEnvironmentVariables"
@@ -10849,9 +10849,9 @@ class AsyncIoTSiteWiseClient:
 
     async def start_query(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         query_statement: "capo_iotsitewise.types.query_string.QueryString",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -10917,9 +10917,9 @@ class AsyncIoTSiteWiseClient:
 
     async def start_search(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         query_statement: "capo_iotsitewise.types.search_query_statement.SearchQueryStatement",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -11001,9 +11001,9 @@ class AsyncIoTSiteWiseClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_iotsitewise.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_iotsitewise.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to an IoT SiteWise resource. If a tag already exists for the resource, this operation updates the tag's value.</p>
@@ -11057,9 +11057,9 @@ class AsyncIoTSiteWiseClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_iotsitewise.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_iotsitewise.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag from an IoT SiteWise resource.</p>
@@ -11112,11 +11112,11 @@ class AsyncIoTSiteWiseClient:
 
     async def update_access_policy(
         self,
+        *,
         access_policy_id: "capo_iotsitewise.types.id.ID",
         access_policy_identity: "capo_iotsitewise.types.identity.Identity",
         access_policy_resource: "capo_iotsitewise.types.resource.Resource",
         access_policy_permission: "capo_iotsitewise.types.permission.Permission",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -11177,9 +11177,9 @@ class AsyncIoTSiteWiseClient:
 
     async def update_asset(
         self,
+        *,
         asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         asset_name: "capo_iotsitewise.types.name.Name",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         asset_external_id: Optional[
             "capo_iotsitewise.types.external_id.ExternalId"
@@ -11250,9 +11250,9 @@ class AsyncIoTSiteWiseClient:
 
     async def update_asset_model(
         self,
+        *,
         asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         asset_model_name: "capo_iotsitewise.types.name.Name",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         asset_model_external_id: Optional[
             "capo_iotsitewise.types.external_id.ExternalId"
@@ -11357,10 +11357,10 @@ class AsyncIoTSiteWiseClient:
 
     async def update_asset_model_composite_model(
         self,
+        *,
         asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         asset_model_composite_model_id: "capo_iotsitewise.types.custom_id.CustomID",
         asset_model_composite_model_name: "capo_iotsitewise.types.name.Name",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         asset_model_composite_model_external_id: Optional[
             "capo_iotsitewise.types.external_id.ExternalId"
@@ -11461,9 +11461,9 @@ class AsyncIoTSiteWiseClient:
 
     async def update_asset_property(
         self,
+        *,
         asset_id: "capo_iotsitewise.types.custom_id.CustomID",
         property_id: "capo_iotsitewise.types.custom_id.CustomID",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         property_alias: Optional[
             "capo_iotsitewise.types.property_alias.PropertyAlias"
@@ -11537,11 +11537,11 @@ class AsyncIoTSiteWiseClient:
 
     async def update_computation_model(
         self,
+        *,
         computation_model_id: "capo_iotsitewise.types.id.ID",
         computation_model_name: "capo_iotsitewise.types.restricted_name.RestrictedName",
         computation_model_configuration: "capo_iotsitewise.types.computation_model_configuration.ComputationModelConfiguration",
         computation_model_data_binding: "capo_iotsitewise.types.computation_model_data_binding.ComputationModelDataBinding",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         computation_model_description: Optional[
             "capo_iotsitewise.types.restricted_description.RestrictedDescription"
@@ -11611,10 +11611,10 @@ class AsyncIoTSiteWiseClient:
 
     async def update_dashboard(
         self,
+        *,
         dashboard_id: "capo_iotsitewise.types.id.ID",
         dashboard_name: "capo_iotsitewise.types.name.Name",
         dashboard_definition: "capo_iotsitewise.types.dashboard_definition.DashboardDefinition",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         dashboard_description: Optional[
             "capo_iotsitewise.types.description.Description"
@@ -11679,10 +11679,10 @@ class AsyncIoTSiteWiseClient:
 
     async def update_dataset(
         self,
+        *,
         dataset_id: "capo_iotsitewise.types.id.ID",
         dataset_name: "capo_iotsitewise.types.restricted_name.RestrictedName",
         dataset_source: "capo_iotsitewise.types.dataset_source.DatasetSource",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         workspace_name: Optional[
             "capo_iotsitewise.types.workspace_name.WorkspaceName"
@@ -11766,9 +11766,9 @@ class AsyncIoTSiteWiseClient:
 
     async def update_gateway(
         self,
+        *,
         gateway_id: "capo_iotsitewise.types.id.ID",
         gateway_name: "capo_iotsitewise.types.gateway_name.GatewayName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> None:
         """<p>Updates a gateway's name.</p>
@@ -11817,10 +11817,10 @@ class AsyncIoTSiteWiseClient:
 
     async def update_gateway_capability_configuration(
         self,
+        *,
         gateway_id: "capo_iotsitewise.types.id.ID",
         capability_namespace: "capo_iotsitewise.types.capability_namespace.CapabilityNamespace",
         capability_configuration: "capo_iotsitewise.types.capability_configuration.CapabilityConfiguration",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
     ) -> "capo_iotsitewise.types.update_gateway_capability_configuration_response.UpdateGatewayCapabilityConfigurationResponse":
         """<p>Updates a gateway capability configuration or defines a new capability configuration. Each gateway capability defines data sources for a gateway.</p> <p>Important workflow notes:</p> <p>Each gateway capability defines data sources for a gateway. This is the namespace of the gateway capability.</p> <p>. The namespace follows the format <code>service:capability:version</code>, where:</p> <ul> <li> <p> <code>service</code> - The service providing the capability, or <code>iotsitewise</code>.</p> </li> <li> <p> <code>capability</code> - The specific capability type. Options include: <code>opcuacollector</code> for the OPC UA data source collector, or <code>publisher</code> for data publisher capability.</p> </li> <li> <p> <code>version</code> - The version number of the capability. Option include <code>2</code> for Classic streams, V2 gateways, and <code>3</code> for MQTT-enabled, V3 gateways.</p> </li> </ul> <p>After updating a capability configuration, the sync status becomes <code>OUT_OF_SYNC</code> until the gateway processes the configuration.Use <code>DescribeGatewayCapabilityConfiguration</code> to check the sync status and verify the configuration was applied.</p> <p>A gateway can have multiple capability configurations with different namespaces.</p>
@@ -11874,9 +11874,9 @@ class AsyncIoTSiteWiseClient:
 
     async def update_pipeline(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         description: Optional["capo_iotsitewise.types.description.Description"] = None,
         environment_variables: Optional[
@@ -11963,11 +11963,11 @@ class AsyncIoTSiteWiseClient:
 
     async def update_portal(
         self,
+        *,
         portal_id: "capo_iotsitewise.types.id.ID",
         portal_name: "capo_iotsitewise.types.name.Name",
         portal_contact_email: "capo_iotsitewise.types.email.Email",
         role_arn: "capo_iotsitewise.types.iam_arn.IamArn",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         portal_description: Optional[
             "capo_iotsitewise.types.description.Description"
@@ -12066,9 +12066,9 @@ class AsyncIoTSiteWiseClient:
 
     async def update_project(
         self,
+        *,
         project_id: "capo_iotsitewise.types.id.ID",
         project_name: "capo_iotsitewise.types.name.Name",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         project_description: Optional[
             "capo_iotsitewise.types.description.Description"
@@ -12131,9 +12131,9 @@ class AsyncIoTSiteWiseClient:
 
     async def update_task(
         self,
+        *,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         task_name: "capo_iotsitewise.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         description: Optional["capo_iotsitewise.types.description.Description"] = None,
         task_configuration: Optional[
@@ -12203,8 +12203,8 @@ class AsyncIoTSiteWiseClient:
 
     async def update_workspace(
         self,
-        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         *,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
         config_overrides: Optional[AsyncIoTSiteWiseClientConfig] = None,
         workspace_description: Optional[
             "capo_iotsitewise.types.description.Description"

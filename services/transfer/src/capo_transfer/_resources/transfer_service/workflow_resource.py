@@ -41,8 +41,8 @@ class WorkflowResource:
 
     def create(
         self,
-        steps: "capo_transfer.types.workflow_steps.WorkflowSteps",
         *,
+        steps: "capo_transfer.types.workflow_steps.WorkflowSteps",
         config_overrides: Optional[TransferClientConfig] = None,
         description: Optional[
             "capo_transfer.types.workflow_description.WorkflowDescription"
@@ -265,8 +265,8 @@ class AsyncWorkflowResource:
 
     async def create(
         self,
-        steps: "capo_transfer.types.workflow_steps.WorkflowSteps",
         *,
+        steps: "capo_transfer.types.workflow_steps.WorkflowSteps",
         config_overrides: Optional[AsyncTransferClientConfig] = None,
         description: Optional[
             "capo_transfer.types.workflow_description.WorkflowDescription"

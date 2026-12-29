@@ -45,10 +45,10 @@ class RequesterGateway:
 
     def create(
         self,
+        *,
         vpc_id: "capo_rtbfabric.types.vpc_id.VpcId",
         subnet_ids: "capo_rtbfabric.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_rtbfabric.types.security_group_id_list.SecurityGroupIdList",
-        *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
         description: Optional[str] = None,
@@ -120,8 +120,8 @@ class RequesterGateway:
 
     def read(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_requester_gateway_response.GetRequesterGatewayResponse":
         """<p>Retrieves information about a requester gateway.</p>
@@ -175,8 +175,8 @@ class RequesterGateway:
 
     def delete(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.delete_requester_gateway_response.DeleteRequesterGatewayResponse":
         """<p>Deletes a requester gateway.</p>
@@ -231,8 +231,8 @@ class RequesterGateway:
 
     def update_requester_gateway(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[RTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
         description: Optional[str] = None,
@@ -301,10 +301,10 @@ class AsyncRequesterGateway:
 
     async def create(
         self,
+        *,
         vpc_id: "capo_rtbfabric.types.vpc_id.VpcId",
         subnet_ids: "capo_rtbfabric.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_rtbfabric.types.security_group_id_list.SecurityGroupIdList",
-        *,
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
         description: Optional[str] = None,
@@ -377,8 +377,8 @@ class AsyncRequesterGateway:
 
     async def read(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.get_requester_gateway_response.GetRequesterGatewayResponse":
         """<p>Retrieves information about a requester gateway.</p>
@@ -433,8 +433,8 @@ class AsyncRequesterGateway:
 
     async def delete(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
     ) -> "capo_rtbfabric.types.delete_requester_gateway_response.DeleteRequesterGatewayResponse":
         """<p>Deletes a requester gateway.</p>
@@ -490,8 +490,8 @@ class AsyncRequesterGateway:
 
     async def update_requester_gateway(
         self,
-        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         *,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
         config_overrides: Optional[AsyncRTBFabricClientConfig] = None,
         client_token: Optional[str] = None,
         description: Optional[str] = None,

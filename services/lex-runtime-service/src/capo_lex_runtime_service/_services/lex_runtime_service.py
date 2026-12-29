@@ -181,10 +181,10 @@ class LexRuntimeServiceClient:
 
     def delete_session(
         self,
+        *,
         bot_name: "capo_lex_runtime_service.types.bot_name.BotName",
         bot_alias: "capo_lex_runtime_service.types.bot_alias.BotAlias",
         user_id: "capo_lex_runtime_service.types.user_id.UserId",
-        *,
         config_overrides: Optional[LexRuntimeServiceClientConfig] = None,
     ) -> "capo_lex_runtime_service.types.delete_session_response.DeleteSessionResponse":
         """<p>Removes session information for a specified bot, alias, and user ID. </p>
@@ -236,10 +236,10 @@ class LexRuntimeServiceClient:
 
     def get_session(
         self,
+        *,
         bot_name: "capo_lex_runtime_service.types.bot_name.BotName",
         bot_alias: "capo_lex_runtime_service.types.bot_alias.BotAlias",
         user_id: "capo_lex_runtime_service.types.user_id.UserId",
-        *,
         config_overrides: Optional[LexRuntimeServiceClientConfig] = None,
         checkpoint_label_filter: Optional[
             "capo_lex_runtime_service.types.intent_summary_checkpoint_label.IntentSummaryCheckpointLabel"
@@ -307,12 +307,12 @@ class LexRuntimeServiceClient:
     @contextmanager
     def post_content(
         self,
+        *,
         bot_name: "capo_lex_runtime_service.types.bot_name.BotName",
         bot_alias: "capo_lex_runtime_service.types.bot_alias.BotAlias",
         user_id: "capo_lex_runtime_service.types.user_id.UserId",
         content_type: "capo_lex_runtime_service.types.http_content_type.HttpContentType",
         input_stream: Body[Iterator[bytes]] | Iterator[bytes] | bytes,
-        *,
         config_overrides: Optional[LexRuntimeServiceClientConfig] = None,
         session_attributes: Optional[
             "capo_lex_runtime_service.types.synthesized_json_attributes_string.SynthesizedJsonAttributesString"
@@ -421,11 +421,11 @@ class LexRuntimeServiceClient:
 
     def post_text(
         self,
+        *,
         bot_name: "capo_lex_runtime_service.types.bot_name.BotName",
         bot_alias: "capo_lex_runtime_service.types.bot_alias.BotAlias",
         user_id: "capo_lex_runtime_service.types.user_id.UserId",
         input_text: "capo_lex_runtime_service.types.text.Text",
-        *,
         config_overrides: Optional[LexRuntimeServiceClientConfig] = None,
         session_attributes: Optional[
             "capo_lex_runtime_service.types.string_map.StringMap"
@@ -522,10 +522,10 @@ class LexRuntimeServiceClient:
     @contextmanager
     def put_session(
         self,
+        *,
         bot_name: "capo_lex_runtime_service.types.bot_name.BotName",
         bot_alias: "capo_lex_runtime_service.types.bot_alias.BotAlias",
         user_id: "capo_lex_runtime_service.types.user_id.UserId",
-        *,
         config_overrides: Optional[LexRuntimeServiceClientConfig] = None,
         session_attributes: Optional[
             "capo_lex_runtime_service.types.string_map.StringMap"

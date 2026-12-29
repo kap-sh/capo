@@ -56,8 +56,8 @@ class DeviceDiscoveryResource:
 
     def create(
         self,
-        discovery_type: "capo_iot_managed_integrations.types.discovery_type.DiscoveryType",
         *,
+        discovery_type: "capo_iot_managed_integrations.types.discovery_type.DiscoveryType",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         custom_protocol_detail: Optional[
             "capo_iot_managed_integrations.types.custom_protocol_detail.CustomProtocolDetail"
@@ -184,8 +184,8 @@ class DeviceDiscoveryResource:
 
     def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         *,
+        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_device_discovery_response.GetDeviceDiscoveryResponse":
         """<p> Get the current state of a device discovery.</p>
@@ -315,8 +315,8 @@ class DeviceDiscoveryResource:
 
     def list_discovered_devices(
         self,
-        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         *,
+        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         next_token: Optional[
             "capo_iot_managed_integrations.types.next_token.NextToken"
@@ -393,8 +393,8 @@ class AsyncDeviceDiscoveryResource:
 
     async def create(
         self,
-        discovery_type: "capo_iot_managed_integrations.types.discovery_type.DiscoveryType",
         *,
+        discovery_type: "capo_iot_managed_integrations.types.discovery_type.DiscoveryType",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         custom_protocol_detail: Optional[
             "capo_iot_managed_integrations.types.custom_protocol_detail.CustomProtocolDetail"
@@ -522,8 +522,8 @@ class AsyncDeviceDiscoveryResource:
 
     async def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         *,
+        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_device_discovery_response.GetDeviceDiscoveryResponse":
         """<p> Get the current state of a device discovery.</p>
@@ -655,8 +655,8 @@ class AsyncDeviceDiscoveryResource:
 
     async def list_discovered_devices(
         self,
-        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         *,
+        identifier: "capo_iot_managed_integrations.types.device_discovery_id.DeviceDiscoveryId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         next_token: Optional[
             "capo_iot_managed_integrations.types.next_token.NextToken"

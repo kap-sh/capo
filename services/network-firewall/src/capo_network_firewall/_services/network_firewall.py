@@ -388,8 +388,8 @@ class NetworkFirewallClient:
 
     def accept_network_firewall_transit_gateway_attachment(
         self,
-        transit_gateway_attachment_id: "capo_network_firewall.types.transit_gateway_attachment_id.TransitGatewayAttachmentId",
         *,
+        transit_gateway_attachment_id: "capo_network_firewall.types.transit_gateway_attachment_id.TransitGatewayAttachmentId",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
     ) -> "capo_network_firewall.types.accept_network_firewall_transit_gateway_attachment_response.AcceptNetworkFirewallTransitGatewayAttachmentResponse":
         """<p>Accepts a transit gateway attachment request for Network Firewall. When you accept the attachment request, Network Firewall creates the necessary routing components to enable traffic flow between the transit gateway and firewall endpoints.</p> <p>You must accept a transit gateway attachment to complete the creation of a transit gateway-attached firewall, unless auto-accept is enabled on the transit gateway. After acceptance, use <a>DescribeFirewall</a> to verify the firewall status.</p> <p>To reject an attachment instead of accepting it, use <a>RejectNetworkFirewallTransitGatewayAttachment</a>.</p> <note> <p>It can take several minutes for the attachment acceptance to complete and the firewall to become available.</p> </note>
@@ -448,8 +448,8 @@ class NetworkFirewallClient:
 
     def associate_availability_zones(
         self,
-        availability_zone_mappings: "capo_network_firewall.types.availability_zone_mappings.AvailabilityZoneMappings",
         *,
+        availability_zone_mappings: "capo_network_firewall.types.availability_zone_mappings.AvailabilityZoneMappings",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         update_token: Optional[
             "capo_network_firewall.types.update_token.UpdateToken"
@@ -534,8 +534,8 @@ class NetworkFirewallClient:
 
     def associate_firewall_policy(
         self,
-        firewall_policy_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         *,
+        firewall_policy_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         update_token: Optional[
             "capo_network_firewall.types.update_token.UpdateToken"
@@ -619,8 +619,8 @@ class NetworkFirewallClient:
 
     def associate_subnets(
         self,
-        subnet_mappings: "capo_network_firewall.types.subnet_mappings.SubnetMappings",
         *,
+        subnet_mappings: "capo_network_firewall.types.subnet_mappings.SubnetMappings",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         update_token: Optional[
             "capo_network_firewall.types.update_token.UpdateToken"
@@ -705,10 +705,10 @@ class NetworkFirewallClient:
 
     def create_container_association(
         self,
+        *,
         container_association_name: "capo_network_firewall.types.resource_name.ResourceName",
         type: "capo_network_firewall.types.container_monitoring_type.ContainerMonitoringType",
         container_monitoring_configurations: "capo_network_firewall.types.container_monitoring_configurations.ContainerMonitoringConfigurations",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         description: Optional[
             "capo_network_firewall.types.description.Description"
@@ -781,9 +781,9 @@ class NetworkFirewallClient:
 
     def create_firewall(
         self,
+        *,
         firewall_name: "capo_network_firewall.types.resource_name.ResourceName",
         firewall_policy_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         vpc_id: Optional["capo_network_firewall.types.vpc_id.VpcId"] = None,
         subnet_mappings: Optional[
@@ -947,9 +947,9 @@ class NetworkFirewallClient:
 
     def create_firewall_policy(
         self,
+        *,
         firewall_policy_name: "capo_network_firewall.types.resource_name.ResourceName",
         firewall_policy: "capo_network_firewall.types.firewall_policy.FirewallPolicy",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         description: Optional[
             "capo_network_firewall.types.description.Description"
@@ -1031,9 +1031,9 @@ class NetworkFirewallClient:
 
     def create_firewall_policy_v2(
         self,
+        *,
         firewall_policy_v2_name: "capo_network_firewall.types.resource_name.ResourceName",
         firewall_policy_v2: "capo_network_firewall.types.firewall_policy_v2.FirewallPolicyV2",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         description: Optional[
             "capo_network_firewall.types.description.Description"
@@ -1115,10 +1115,10 @@ class NetworkFirewallClient:
 
     def create_rule_group(
         self,
+        *,
         rule_group_name: "capo_network_firewall.types.resource_name.ResourceName",
         type: "capo_network_firewall.types.rule_group_type.RuleGroupType",
         capacity: "capo_network_firewall.types.rule_capacity.RuleCapacity",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         rule_group: Optional["capo_network_firewall.types.rule_group.RuleGroup"] = None,
         firewall_rule_group: Optional[
@@ -1241,9 +1241,9 @@ class NetworkFirewallClient:
 
     def create_tls_inspection_configuration(
         self,
+        *,
         tls_inspection_configuration_name: "capo_network_firewall.types.resource_name.ResourceName",
         tls_inspection_configuration: "capo_network_firewall.types.tls_inspection_configuration.TLSInspectionConfiguration",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         description: Optional[
             "capo_network_firewall.types.description.Description"
@@ -1319,10 +1319,10 @@ class NetworkFirewallClient:
 
     def create_vpc_endpoint_association(
         self,
+        *,
         firewall_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         vpc_id: "capo_network_firewall.types.vpc_id.VpcId",
         subnet_mapping: "capo_network_firewall.types.subnet_mapping.SubnetMapping",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         description: Optional[
             "capo_network_firewall.types.description.Description"
@@ -1683,8 +1683,8 @@ class NetworkFirewallClient:
 
     def delete_network_firewall_transit_gateway_attachment(
         self,
-        transit_gateway_attachment_id: "capo_network_firewall.types.transit_gateway_attachment_id.TransitGatewayAttachmentId",
         *,
+        transit_gateway_attachment_id: "capo_network_firewall.types.transit_gateway_attachment_id.TransitGatewayAttachmentId",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
     ) -> "capo_network_firewall.types.delete_network_firewall_transit_gateway_attachment_response.DeleteNetworkFirewallTransitGatewayAttachmentResponse":
         """<p>Deletes a transit gateway attachment from a Network Firewall. Either the firewall owner or the transit gateway owner can delete the attachment.</p> <important> <p>After you delete a transit gateway attachment, traffic will no longer flow through the firewall endpoints.</p> </important> <p>After you initiate the delete operation, use <a>DescribeFirewall</a> to monitor the deletion status.</p>
@@ -1743,8 +1743,8 @@ class NetworkFirewallClient:
 
     def delete_proxy(
         self,
-        nat_gateway_id: "capo_network_firewall.types.nat_gateway_id.NatGatewayId",
         *,
+        nat_gateway_id: "capo_network_firewall.types.nat_gateway_id.NatGatewayId",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         proxy_name: Optional[
             "capo_network_firewall.types.resource_name.ResourceName"
@@ -1815,8 +1815,8 @@ class NetworkFirewallClient:
 
     def delete_resource_policy(
         self,
-        resource_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
     ) -> "capo_network_firewall.types.delete_resource_policy_response.DeleteResourcePolicyResponse":
         """<p>Deletes a resource policy that you created in a <a>PutResourcePolicy</a> request. </p>
@@ -2024,8 +2024,8 @@ class NetworkFirewallClient:
 
     def delete_vpc_endpoint_association(
         self,
-        vpc_endpoint_association_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         *,
+        vpc_endpoint_association_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
     ) -> "capo_network_firewall.types.delete_vpc_endpoint_association_response.DeleteVpcEndpointAssociationResponse":
         """<p>Deletes the specified <a>VpcEndpointAssociation</a>.</p> <p>You can check whether an endpoint association is in use by reviewing the route tables for the Availability Zones where you have the endpoint subnet mapping. You can retrieve the subnet mapping by calling <a>DescribeVpcEndpointAssociation</a>. You define and update the route tables through Amazon VPC. As needed, update the route tables for the Availability Zone to remove the firewall endpoint for the association. When the route tables no longer use the firewall endpoint, you can remove the endpoint association safely.</p>
@@ -2493,9 +2493,9 @@ class NetworkFirewallClient:
 
     def describe_flow_operation(
         self,
+        *,
         firewall_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         flow_operation_id: "capo_network_firewall.types.flow_operation_id.FlowOperationId",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         availability_zone: Optional[
             "capo_network_firewall.types.availability_zone.AvailabilityZone"
@@ -2719,8 +2719,8 @@ class NetworkFirewallClient:
 
     def describe_resource_policy(
         self,
-        resource_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
     ) -> "capo_network_firewall.types.describe_resource_policy_response.DescribeResourcePolicyResponse":
         """<p>Retrieves a resource policy that you created in a <a>PutResourcePolicy</a> request. </p>
@@ -3080,8 +3080,8 @@ class NetworkFirewallClient:
 
     def describe_vpc_endpoint_association(
         self,
-        vpc_endpoint_association_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         *,
+        vpc_endpoint_association_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
     ) -> "capo_network_firewall.types.describe_vpc_endpoint_association_response.DescribeVpcEndpointAssociationResponse":
         """<p>Returns the data object for the specified VPC endpoint association. </p>
@@ -3139,8 +3139,8 @@ class NetworkFirewallClient:
 
     def disassociate_availability_zones(
         self,
-        availability_zone_mappings: "capo_network_firewall.types.availability_zone_mappings.AvailabilityZoneMappings",
         *,
+        availability_zone_mappings: "capo_network_firewall.types.availability_zone_mappings.AvailabilityZoneMappings",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         update_token: Optional[
             "capo_network_firewall.types.update_token.UpdateToken"
@@ -3224,8 +3224,8 @@ class NetworkFirewallClient:
 
     def disassociate_subnets(
         self,
-        subnet_ids: "capo_network_firewall.types.az_subnets.AzSubnets",
         *,
+        subnet_ids: "capo_network_firewall.types.az_subnets.AzSubnets",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         update_token: Optional[
             "capo_network_firewall.types.update_token.UpdateToken"
@@ -3303,8 +3303,8 @@ class NetworkFirewallClient:
 
     def get_analysis_report_results(
         self,
-        analysis_report_id: "capo_network_firewall.types.analysis_report_id.AnalysisReportId",
         *,
+        analysis_report_id: "capo_network_firewall.types.analysis_report_id.AnalysisReportId",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         firewall_name: Optional[
             "capo_network_firewall.types.resource_name.ResourceName"
@@ -3386,8 +3386,8 @@ class NetworkFirewallClient:
 
     def iter_get_analysis_report_results(
         self,
-        analysis_report_id: "capo_network_firewall.types.analysis_report_id.AnalysisReportId",
         *,
+        analysis_report_id: "capo_network_firewall.types.analysis_report_id.AnalysisReportId",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         firewall_name: Optional[
             "capo_network_firewall.types.resource_name.ResourceName"
@@ -3405,9 +3405,9 @@ class NetworkFirewallClient:
         _token = next_token
         while True:
             _response = self.get_analysis_report_results(
-                analysis_report_id=analysis_report_id,
                 config_overrides=config_overrides,
                 firewall_name=firewall_name,
+                analysis_report_id=analysis_report_id,
                 firewall_arn=firewall_arn,
                 next_token=_token,
                 max_results=max_results,
@@ -4011,9 +4011,9 @@ class NetworkFirewallClient:
 
     def list_flow_operation_results(
         self,
+        *,
         firewall_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         flow_operation_id: "capo_network_firewall.types.flow_operation_id.FlowOperationId",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         next_token: Optional[
             "capo_network_firewall.types.pagination_token.PaginationToken"
@@ -4109,9 +4109,9 @@ class NetworkFirewallClient:
 
     def iter_list_flow_operation_results(
         self,
+        *,
         firewall_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         flow_operation_id: "capo_network_firewall.types.flow_operation_id.FlowOperationId",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         next_token: Optional[
             "capo_network_firewall.types.pagination_token.PaginationToken"
@@ -4135,9 +4135,9 @@ class NetworkFirewallClient:
         _token = next_token
         while True:
             _response = self.list_flow_operation_results(
+                config_overrides=config_overrides,
                 firewall_arn=firewall_arn,
                 flow_operation_id=flow_operation_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 availability_zone=availability_zone,
@@ -4155,8 +4155,8 @@ class NetworkFirewallClient:
 
     def list_flow_operations(
         self,
-        firewall_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         *,
+        firewall_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         availability_zone: Optional[
             "capo_network_firewall.types.availability_zone.AvailabilityZone"
@@ -4256,8 +4256,8 @@ class NetworkFirewallClient:
 
     def iter_list_flow_operations(
         self,
-        firewall_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         *,
+        firewall_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         availability_zone: Optional[
             "capo_network_firewall.types.availability_zone.AvailabilityZone"
@@ -4284,8 +4284,8 @@ class NetworkFirewallClient:
         _token = next_token
         while True:
             _response = self.list_flow_operations(
-                firewall_arn=firewall_arn,
                 config_overrides=config_overrides,
+                firewall_arn=firewall_arn,
                 availability_zone=availability_zone,
                 availability_zone_id=availability_zone_id,
                 vpc_endpoint_association_arn=vpc_endpoint_association_arn,
@@ -4304,8 +4304,8 @@ class NetworkFirewallClient:
 
     def list_resources_in_context_store(
         self,
-        context_store_id: "capo_network_firewall.types.context_store_id.ContextStoreId",
         *,
+        context_store_id: "capo_network_firewall.types.context_store_id.ContextStoreId",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         filters: Optional[
             "capo_network_firewall.types.context_filters.ContextFilters"
@@ -4381,8 +4381,8 @@ class NetworkFirewallClient:
 
     def iter_list_resources_in_context_store(
         self,
-        context_store_id: "capo_network_firewall.types.context_store_id.ContextStoreId",
         *,
+        context_store_id: "capo_network_firewall.types.context_store_id.ContextStoreId",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         filters: Optional[
             "capo_network_firewall.types.context_filters.ContextFilters"
@@ -4397,8 +4397,8 @@ class NetworkFirewallClient:
         _token = next_token
         while True:
             _response = self.list_resources_in_context_store(
-                context_store_id=context_store_id,
                 config_overrides=config_overrides,
+                context_store_id=context_store_id,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -4545,8 +4545,8 @@ class NetworkFirewallClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         next_token: Optional[
             "capo_network_firewall.types.pagination_token.PaginationToken"
@@ -4616,8 +4616,8 @@ class NetworkFirewallClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         next_token: Optional[
             "capo_network_firewall.types.pagination_token.PaginationToken"
@@ -4629,10 +4629,10 @@ class NetworkFirewallClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                resource_arn=resource_arn,
             )
             _page = _resolve_path(_response, ("tags",))
             for _item in _page or []:
@@ -4838,9 +4838,9 @@ class NetworkFirewallClient:
 
     def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         policy: "capo_network_firewall.types.policy_string.PolicyString",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
     ) -> "capo_network_firewall.types.put_resource_policy_response.PutResourcePolicyResponse":
         """<p>Creates or updates an IAM policy for your rule group, firewall policy, or firewall. Use this to share these resources between accounts. This operation works in conjunction with the Amazon Web Services Resource Access Manager (RAM) service to manage resource sharing for Network Firewall. </p> <p>For information about using sharing with Network Firewall resources, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/sharing.html">Sharing Network Firewall resources</a> in the <i>Network Firewall Developer Guide</i>.</p> <p>Use this operation to create or update a resource policy for your Network Firewall rule group, firewall policy, or firewall. In the resource policy, you specify the accounts that you want to share the Network Firewall resource with and the operations that you want the accounts to be able to perform. </p> <p>When you add an account in the resource policy, you then run the following Resource Access Manager (RAM) operations to access and accept the shared resource. </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/ram/latest/APIReference/API_GetResourceShareInvitations.html">GetResourceShareInvitations</a> - Returns the Amazon Resource Names (ARNs) of the resource share invitations. </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/ram/latest/APIReference/API_AcceptResourceShareInvitation.html">AcceptResourceShareInvitation</a> - Accepts the share invitation for a specified resource share. </p> </li> </ul> <p>For additional information about resource sharing using RAM, see <a href="https://docs.aws.amazon.com/ram/latest/userguide/what-is.html">Resource Access Manager User Guide</a>.</p>
@@ -4901,8 +4901,8 @@ class NetworkFirewallClient:
 
     def reject_network_firewall_transit_gateway_attachment(
         self,
-        transit_gateway_attachment_id: "capo_network_firewall.types.transit_gateway_attachment_id.TransitGatewayAttachmentId",
         *,
+        transit_gateway_attachment_id: "capo_network_firewall.types.transit_gateway_attachment_id.TransitGatewayAttachmentId",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
     ) -> "capo_network_firewall.types.reject_network_firewall_transit_gateway_attachment_response.RejectNetworkFirewallTransitGatewayAttachmentResponse":
         """<p>Rejects a transit gateway attachment request for Network Firewall. When you reject the attachment request, Network Firewall cancels the creation of routing components between the transit gateway and firewall endpoints.</p> <p>Only the transit gateway owner can reject the attachment. After rejection, no traffic will flow through the firewall endpoints for this attachment.</p> <p>Use <a>DescribeFirewall</a> to monitor the rejection status. To accept the attachment instead of rejecting it, use <a>AcceptNetworkFirewallTransitGatewayAttachment</a>.</p> <note> <p>Once rejected, you cannot reverse this action. To establish connectivity, you must create a new transit gateway-attached firewall.</p> </note>
@@ -4961,8 +4961,8 @@ class NetworkFirewallClient:
 
     def start_analysis_report(
         self,
-        analysis_type: "capo_network_firewall.types.enabled_analysis_type.EnabledAnalysisType",
         *,
+        analysis_type: "capo_network_firewall.types.enabled_analysis_type.EnabledAnalysisType",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         firewall_name: Optional[
             "capo_network_firewall.types.resource_name.ResourceName"
@@ -5032,9 +5032,9 @@ class NetworkFirewallClient:
 
     def start_flow_capture(
         self,
+        *,
         firewall_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         flow_filters: "capo_network_firewall.types.flow_filters.FlowFilters",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         availability_zone: Optional[
             "capo_network_firewall.types.availability_zone.AvailabilityZone"
@@ -5124,9 +5124,9 @@ class NetworkFirewallClient:
 
     def start_flow_flush(
         self,
+        *,
         firewall_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         flow_filters: "capo_network_firewall.types.flow_filters.FlowFilters",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         availability_zone: Optional[
             "capo_network_firewall.types.availability_zone.AvailabilityZone"
@@ -5216,9 +5216,9 @@ class NetworkFirewallClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         tags: "capo_network_firewall.types.tag_list.TagList",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
     ) -> "capo_network_firewall.types.tag_resource_response.TagResourceResponse":
         """<p>Adds the specified tags to the specified resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource.</p> <p>You can tag the Amazon Web Services resources that you manage through Network Firewall: firewalls, firewall policies, and rule groups. </p>
@@ -5278,9 +5278,9 @@ class NetworkFirewallClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_network_firewall.types.resource_arn.ResourceArn",
         tag_keys: "capo_network_firewall.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
     ) -> "capo_network_firewall.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the tags with the specified keys from the specified resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource.</p> <p>You can manage tags for the Amazon Web Services resources that you manage through Network Firewall: firewalls, firewall policies, and rule groups. </p>
@@ -5340,8 +5340,8 @@ class NetworkFirewallClient:
 
     def update_availability_zone_change_protection(
         self,
-        availability_zone_change_protection: "capo_network_firewall.types.boolean.Boolean",
         *,
+        availability_zone_change_protection: "capo_network_firewall.types.boolean.Boolean",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         update_token: Optional[
             "capo_network_firewall.types.update_token.UpdateToken"
@@ -5419,10 +5419,10 @@ class NetworkFirewallClient:
 
     def update_container_association(
         self,
+        *,
         type: "capo_network_firewall.types.container_monitoring_type.ContainerMonitoringType",
         container_monitoring_configurations: "capo_network_firewall.types.container_monitoring_configurations.ContainerMonitoringConfigurations",
         update_token: "capo_network_firewall.types.update_token.UpdateToken",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         container_association_name: Optional[
             "capo_network_firewall.types.resource_name.ResourceName"
@@ -5594,8 +5594,8 @@ class NetworkFirewallClient:
 
     def update_firewall_delete_protection(
         self,
-        delete_protection: "capo_network_firewall.types.boolean.Boolean",
         *,
+        delete_protection: "capo_network_firewall.types.boolean.Boolean",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         update_token: Optional[
             "capo_network_firewall.types.update_token.UpdateToken"
@@ -5851,9 +5851,9 @@ class NetworkFirewallClient:
 
     def update_firewall_policy(
         self,
+        *,
         update_token: "capo_network_firewall.types.update_token.UpdateToken",
         firewall_policy: "capo_network_firewall.types.firewall_policy.FirewallPolicy",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         firewall_policy_arn: Optional[
             "capo_network_firewall.types.resource_arn.ResourceArn"
@@ -5943,8 +5943,8 @@ class NetworkFirewallClient:
 
     def update_firewall_policy_change_protection(
         self,
-        firewall_policy_change_protection: "capo_network_firewall.types.boolean.Boolean",
         *,
+        firewall_policy_change_protection: "capo_network_firewall.types.boolean.Boolean",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         update_token: Optional[
             "capo_network_firewall.types.update_token.UpdateToken"
@@ -6028,9 +6028,9 @@ class NetworkFirewallClient:
 
     def update_firewall_policy_v2(
         self,
+        *,
         update_token: "capo_network_firewall.types.update_token.UpdateToken",
         firewall_policy_v2: "capo_network_firewall.types.firewall_policy_v2.FirewallPolicyV2",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         firewall_policy_v2_arn: Optional[
             "capo_network_firewall.types.resource_arn.ResourceArn"
@@ -6289,8 +6289,8 @@ class NetworkFirewallClient:
 
     def update_rule_group(
         self,
-        update_token: "capo_network_firewall.types.update_token.UpdateToken",
         *,
+        update_token: "capo_network_firewall.types.update_token.UpdateToken",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         rule_group_arn: Optional[
             "capo_network_firewall.types.resource_arn.ResourceArn"
@@ -6423,8 +6423,8 @@ class NetworkFirewallClient:
 
     def update_subnet_change_protection(
         self,
-        subnet_change_protection: "capo_network_firewall.types.boolean.Boolean",
         *,
+        subnet_change_protection: "capo_network_firewall.types.boolean.Boolean",
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         update_token: Optional[
             "capo_network_firewall.types.update_token.UpdateToken"
@@ -6502,9 +6502,9 @@ class NetworkFirewallClient:
 
     def update_tls_inspection_configuration(
         self,
+        *,
         tls_inspection_configuration: "capo_network_firewall.types.tls_inspection_configuration.TLSInspectionConfiguration",
         update_token: "capo_network_firewall.types.update_token.UpdateToken",
-        *,
         config_overrides: Optional[NetworkFirewallClientConfig] = None,
         tls_inspection_configuration_arn: Optional[
             "capo_network_firewall.types.resource_arn.ResourceArn"

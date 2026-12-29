@@ -21,10 +21,13 @@ from capo_dynamodb import AsyncDynamoDBClient, marshal_item, unmarshal_item
 async def main():
     async with AsyncDynamoDBClient(region="us-east-1") as dynamodb:
         # Write an item: plain Python values, converted with marshal_item
-        await dynamodb.put_item("users", marshal_item({"id": "u1", "name": "Ada", "age": 36}))
+        await dynamodb.put_item(
+            table_name="users",
+            item=marshal_item({"id": "u1", "name": "Ada", "age": 36}),
+        )
 
         # Read it back by its key, which is converted the same way
-        response = await dynamodb.get_item("users", marshal_item({"id": "u1"}))
+        response = await dynamodb.get_item(table_name="users", key=marshal_item({"id": "u1"}))
         if "item" in response:
             user = unmarshal_item(response["item"])
             print(user["name"], user["age"])
@@ -37,9 +40,9 @@ from capo_dynamodb import DynamoDBClient, marshal_item, unmarshal_item
 def main():
     with DynamoDBClient(region="us-east-1") as dynamodb:
         # The sync client: the same methods, without async and await
-        dynamodb.put_item("users", marshal_item({"id": "u1", "name": "Ada"}))
+        dynamodb.put_item(table_name="users", item=marshal_item({"id": "u1", "name": "Ada"}))
 
-        response = dynamodb.get_item("users", marshal_item({"id": "u1"}))
+        response = dynamodb.get_item(table_name="users", key=marshal_item({"id": "u1"}))
         if "item" in response:
             print(unmarshal_item(response["item"]))
 ```
@@ -91,7 +94,7 @@ async def main():
         # Every order of one customer, however many pages that takes. The values
         # an expression refers to are AttributeValues too
         async for item in dynamodb.iter_query(
-            "orders",
+            table_name="orders",
             key_condition_expression="customer_id = :customer",
             expression_attribute_values=marshal_item({":customer": "c1"}),
         ):
@@ -99,7 +102,7 @@ async def main():
 
         # Their orders since a date, newest first
         async for item in dynamodb.iter_query(
-            "orders",
+            table_name="orders",
             key_condition_expression="customer_id = :customer AND created_at >= :since",
             expression_attribute_values=marshal_item({":customer": "c1", ":since": "2026-01-01"}),
             scan_index_forward=False,
@@ -108,7 +111,7 @@ async def main():
 
         # Every item of the table; the filter drops items after they are read
         async for item in dynamodb.iter_scan(
-            "orders",
+            table_name="orders",
             filter_expression="amount > :min",
             expression_attribute_values=marshal_item({":min": 100}),
         ):
@@ -126,8 +129,8 @@ async def main():
         # Count a visit and add a tag in one request, without reading the item first.
         # ALL_NEW returns the item as it is after the update
         response = await dynamodb.update_item(
-            "users",
-            marshal_item({"id": "u1"}),
+            table_name="users",
+            key=marshal_item({"id": "u1"}),
             update_expression="SET visits = if_not_exists(visits, :zero) + :one ADD tags :tag",
             expression_attribute_values=marshal_item({":zero": 0, ":one": 1, ":tag": {"regular"}}),
             return_values="ALL_NEW",
@@ -147,8 +150,8 @@ async def main():
         # Create the user only if there is none with this id yet
         try:
             await dynamodb.put_item(
-                "users",
-                marshal_item({"id": "u1", "name": "Ada", "version": 1}),
+                table_name="users",
+                item=marshal_item({"id": "u1", "name": "Ada", "version": 1}),
                 condition_expression="attribute_not_exists(id)",
             )
         except ConditionalCheckFailedException:
@@ -158,8 +161,8 @@ async def main():
         # ALL_OLD puts the item as it is now into the error
         try:
             await dynamodb.update_item(
-                "users",
-                marshal_item({"id": "u1"}),
+                table_name="users",
+                key=marshal_item({"id": "u1"}),
                 update_expression="SET #name = :name, version = :next",
                 condition_expression="version = :seen",
                 expression_attribute_names={"#name": "name"},
@@ -191,12 +194,12 @@ async def main():
     ) as dynamodb:
         # A table keyed by id, billed per request
         await dynamodb.create_table(
-            "users",
+            table_name="users",
             attribute_definitions=[{"attribute_name": "id", "attribute_type": "S"}],
             key_schema=[{"attribute_name": "id", "key_type": "HASH"}],
             billing_mode="PAY_PER_REQUEST",
         )
-        await dynamodb.put_item("users", marshal_item({"id": "u1", "name": "Ada"}))
+        await dynamodb.put_item(table_name="users", item=marshal_item({"id": "u1", "name": "Ada"}))
 ```
 
 ## Handle DynamoDB errors
@@ -210,7 +213,7 @@ async def main():
     async with AsyncDynamoDBClient(region="us-east-1") as dynamodb:
         # An error the API describes has its own class
         try:
-            await dynamodb.get_item("no-such-table", marshal_item({"id": "u1"}))
+            await dynamodb.get_item(table_name="no-such-table", key=marshal_item({"id": "u1"}))
         except ResourceNotFoundException as e:
             print(e.code, e.message)
 
@@ -229,7 +232,7 @@ async def main():
     async with AsyncDynamoDBClient(region="us-east-1", retry_max_attempts=5) as dynamodb:
         # Throttling, server errors and network failures are retried. Every call
         # of this client gets five attempts instead of the default three
-        await dynamodb.get_item("users", marshal_item({"id": "u1"}))
+        await dynamodb.get_item(table_name="users", key=marshal_item({"id": "u1"}))
 ```
 
 ```python
@@ -240,8 +243,8 @@ async def main():
     async with AsyncDynamoDBClient(region="us-east-1") as dynamodb:
         # No retries for this call
         await dynamodb.get_item(
-            "users",
-            marshal_item({"id": "u1"}),
+            table_name="users",
+            key=marshal_item({"id": "u1"}),
             config_overrides={"retry_max_attempts": 1},
         )
 ```

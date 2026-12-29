@@ -539,8 +539,8 @@ class AsyncCloudFrontClient:
     async def associate_alias(
         self,
         target_distribution_id: "capo_cloudfront.types.string.string",
-        alias: "capo_cloudfront.types.string.string",
         *,
+        alias: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> None:
         """<note> <p>The <code>AssociateAlias</code> API operation only supports standard distributions. To move domains between distribution tenants and/or standard distributions, we recommend that you use the <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDomainAssociation.html">UpdateDomainAssociation</a> API operation instead.</p> </note> <p>Associates an alias with a CloudFront standard distribution. An alias is commonly known as a custom domain or vanity domain. It can also be called a CNAME or alternate domain name.</p> <p>With this operation, you can move an alias that's already used for a standard distribution to a different standard distribution. This prevents the downtime that could occur if you first remove the alias from one standard distribution and then separately add the alias to another standard distribution.</p> <p>To use this operation, specify the alias and the ID of the target standard distribution.</p> <p>For more information, including how to set up the target standard distribution, prerequisites that you must complete, and other restrictions, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html#alternate-domain-names-move">Moving an alternate domain name to a different standard distribution or distribution tenant</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -590,8 +590,8 @@ class AsyncCloudFrontClient:
     async def associate_distribution_tenant_web_acl(
         self,
         id: "capo_cloudfront.types.string.string",
-        web_acl_arn: "capo_cloudfront.types.string.string",
         *,
+        web_acl_arn: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.associate_distribution_tenant_web_acl_result.AssociateDistributionTenantWebACLResult":
@@ -648,8 +648,8 @@ class AsyncCloudFrontClient:
     async def associate_distribution_web_acl(
         self,
         id: "capo_cloudfront.types.string.string",
-        web_acl_arn: "capo_cloudfront.types.string.string",
         *,
+        web_acl_arn: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.associate_distribution_web_acl_result.AssociateDistributionWebACLResult":
@@ -706,8 +706,8 @@ class AsyncCloudFrontClient:
     async def copy_distribution(
         self,
         primary_distribution_id: "capo_cloudfront.types.string.string",
-        caller_reference: "capo_cloudfront.types.string.string",
         *,
+        caller_reference: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         staging: Optional["capo_cloudfront.types.boolean.boolean"] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
@@ -840,8 +840,8 @@ class AsyncCloudFrontClient:
     async def create_anycast_ip_list(
         self,
         name: "capo_cloudfront.types.anycast_ip_list_name.AnycastIpListName",
-        ip_count: "capo_cloudfront.types.integer.integer",
         *,
+        ip_count: "capo_cloudfront.types.integer.integer",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         tags: Optional["capo_cloudfront.types.tags.Tags"] = None,
         ip_address_type: Optional[
@@ -910,8 +910,8 @@ class AsyncCloudFrontClient:
 
     async def create_cache_policy(
         self,
-        cache_policy_config: "capo_cloudfront.types.cache_policy_config.CachePolicyConfig",
         *,
+        cache_policy_config: "capo_cloudfront.types.cache_policy_config.CachePolicyConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_cache_policy_result.CreateCachePolicyResult":
         """<p>Creates a cache policy.</p> <p>After you create a cache policy, you can attach it to one or more cache behaviors. When it's attached to a cache behavior, the cache policy determines the following:</p> <ul> <li> <p>The values that CloudFront includes in the <i>cache key</i>. These values can include HTTP headers, cookies, and URL query strings. CloudFront uses the cache key to find an object in its cache that it can return to the viewer.</p> </li> <li> <p>The default, minimum, and maximum time to live (TTL) values that you want objects to stay in the CloudFront cache.</p> <important> <p>If your minimum TTL is greater than 0, CloudFront will cache content for at least the duration specified in the cache policy's minimum TTL, even if the <code>Cache-Control: no-cache</code>, <code>no-store</code>, or <code>private</code> directives are present in the origin headers.</p> </important> </li> </ul> <p>The headers, cookies, and query strings that are included in the cache key are also included in requests that CloudFront sends to the origin. CloudFront sends a request when it can't find an object in its cache that matches the request's cache key. If you want to send values to the origin but <i>not</i> include them in the cache key, use <code>OriginRequestPolicy</code>.</p> <p>For more information about cache policies, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html">Controlling the cache key</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -963,8 +963,8 @@ class AsyncCloudFrontClient:
 
     async def create_cloud_front_origin_access_identity(
         self,
-        cloud_front_origin_access_identity_config: "capo_cloudfront.types.cloud_front_origin_access_identity_config.CloudFrontOriginAccessIdentityConfig",
         *,
+        cloud_front_origin_access_identity_config: "capo_cloudfront.types.cloud_front_origin_access_identity_config.CloudFrontOriginAccessIdentityConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_cloud_front_origin_access_identity_result.CreateCloudFrontOriginAccessIdentityResult":
         """<p>Creates a new origin access identity. If you're using Amazon S3 for your origin, you can use an origin access identity to require users to access your content using a CloudFront URL instead of the Amazon S3 URL. For more information about how to use origin access identities, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html">Serving Private Content through CloudFront</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -1014,9 +1014,9 @@ class AsyncCloudFrontClient:
     async def create_connection_function(
         self,
         name: "capo_cloudfront.types.function_name.FunctionName",
+        *,
         connection_function_config: "capo_cloudfront.types.function_config.FunctionConfig",
         connection_function_code: "capo_cloudfront.types.function_blob.FunctionBlob",
-        *,
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         tags: Optional["capo_cloudfront.types.tags.Tags"] = None,
     ) -> "capo_cloudfront.types.create_connection_function_result.CreateConnectionFunctionResult":
@@ -1155,8 +1155,8 @@ class AsyncCloudFrontClient:
 
     async def create_continuous_deployment_policy(
         self,
-        continuous_deployment_policy_config: "capo_cloudfront.types.continuous_deployment_policy_config.ContinuousDeploymentPolicyConfig",
         *,
+        continuous_deployment_policy_config: "capo_cloudfront.types.continuous_deployment_policy_config.ContinuousDeploymentPolicyConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_continuous_deployment_policy_result.CreateContinuousDeploymentPolicyResult":
         """<p>Creates a continuous deployment policy that distributes traffic for a custom domain name to two different CloudFront distributions.</p> <p>To use a continuous deployment policy, first use <code>CopyDistribution</code> to create a staging distribution, then use <code>UpdateDistribution</code> to modify the staging distribution's configuration.</p> <p>After you create and update a staging distribution, you can use a continuous deployment policy to incrementally move traffic to the staging distribution. This workflow enables you to test changes to a distribution's configuration before moving all of your domain's production traffic to the new configuration.</p>
@@ -1206,8 +1206,8 @@ class AsyncCloudFrontClient:
 
     async def create_distribution(
         self,
-        distribution_config: "capo_cloudfront.types.distribution_config.DistributionConfig",
         *,
+        distribution_config: "capo_cloudfront.types.distribution_config.DistributionConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_distribution_result.CreateDistributionResult":
         """<p>Creates a CloudFront distribution.</p>
@@ -1349,8 +1349,8 @@ class AsyncCloudFrontClient:
         self,
         distribution_id: "capo_cloudfront.types.string.string",
         name: "capo_cloudfront.types.string.string",
-        domains: "capo_cloudfront.types.domain_list.DomainList",
         *,
+        domains: "capo_cloudfront.types.domain_list.DomainList",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         tags: Optional["capo_cloudfront.types.tags.Tags"] = None,
         customizations: Optional[
@@ -1439,8 +1439,8 @@ class AsyncCloudFrontClient:
 
     async def create_distribution_with_tags(
         self,
-        distribution_config_with_tags: "capo_cloudfront.types.distribution_config_with_tags.DistributionConfigWithTags",
         *,
+        distribution_config_with_tags: "capo_cloudfront.types.distribution_config_with_tags.DistributionConfigWithTags",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_distribution_with_tags_result.CreateDistributionWithTagsResult":
         """<p>Create a new distribution with tags. This API operation requires the following IAM permissions:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_CreateDistribution.html">CreateDistribution</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_TagResource.html">TagResource</a> </p> </li> </ul>
@@ -1574,8 +1574,8 @@ class AsyncCloudFrontClient:
 
     async def create_field_level_encryption_config(
         self,
-        field_level_encryption_config: "capo_cloudfront.types.field_level_encryption_config.FieldLevelEncryptionConfig",
         *,
+        field_level_encryption_config: "capo_cloudfront.types.field_level_encryption_config.FieldLevelEncryptionConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_field_level_encryption_config_result.CreateFieldLevelEncryptionConfigResult":
         """<p>Create a new field-level encryption configuration.</p>
@@ -1627,8 +1627,8 @@ class AsyncCloudFrontClient:
 
     async def create_field_level_encryption_profile(
         self,
-        field_level_encryption_profile_config: "capo_cloudfront.types.field_level_encryption_profile_config.FieldLevelEncryptionProfileConfig",
         *,
+        field_level_encryption_profile_config: "capo_cloudfront.types.field_level_encryption_profile_config.FieldLevelEncryptionProfileConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_field_level_encryption_profile_result.CreateFieldLevelEncryptionProfileResult":
         """<p>Create a field-level encryption profile.</p>
@@ -1681,9 +1681,9 @@ class AsyncCloudFrontClient:
     async def create_function(
         self,
         name: "capo_cloudfront.types.function_name.FunctionName",
+        *,
         function_config: "capo_cloudfront.types.function_config.FunctionConfig",
         function_code: "capo_cloudfront.types.function_blob.FunctionBlob",
-        *,
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         tags: Optional["capo_cloudfront.types.tags.Tags"] = None,
     ) -> "capo_cloudfront.types.create_function_result.CreateFunctionResult":
@@ -1756,8 +1756,8 @@ class AsyncCloudFrontClient:
     async def create_invalidation(
         self,
         distribution_id: "capo_cloudfront.types.string.string",
-        invalidation_batch: "capo_cloudfront.types.invalidation_batch.InvalidationBatch",
         *,
+        invalidation_batch: "capo_cloudfront.types.invalidation_batch.InvalidationBatch",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_invalidation_result.CreateInvalidationResult":
         """<p>Create a new invalidation. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html">Invalidating files</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -1821,8 +1821,8 @@ class AsyncCloudFrontClient:
     async def create_invalidation_for_distribution_tenant(
         self,
         id: "capo_cloudfront.types.string.string",
-        invalidation_batch: "capo_cloudfront.types.invalidation_batch.InvalidationBatch",
         *,
+        invalidation_batch: "capo_cloudfront.types.invalidation_batch.InvalidationBatch",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_invalidation_for_distribution_tenant_result.CreateInvalidationForDistributionTenantResult":
         """<p>Creates an invalidation for a distribution tenant. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html">Invalidating files</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -1875,8 +1875,8 @@ class AsyncCloudFrontClient:
 
     async def create_key_group(
         self,
-        key_group_config: "capo_cloudfront.types.key_group_config.KeyGroupConfig",
         *,
+        key_group_config: "capo_cloudfront.types.key_group_config.KeyGroupConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_key_group_result.CreateKeyGroupResult":
         """<p>Creates a key group that you can use with <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html">CloudFront signed URLs and signed cookies</a>.</p> <p>To create a key group, you must specify at least one public key for the key group. After you create a key group, you can reference it from one or more cache behaviors. When you reference a key group in a cache behavior, CloudFront requires signed URLs or signed cookies for all requests that match the cache behavior. The URLs or cookies must be signed with a private key whose corresponding public key is in the key group. The signed URL or cookie contains information about which public key CloudFront should use to verify the signature. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html">Serving private content</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -1999,8 +1999,8 @@ class AsyncCloudFrontClient:
     async def create_monitoring_subscription(
         self,
         distribution_id: "capo_cloudfront.types.string.string",
-        monitoring_subscription: "capo_cloudfront.types.monitoring_subscription.MonitoringSubscription",
         *,
+        monitoring_subscription: "capo_cloudfront.types.monitoring_subscription.MonitoringSubscription",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_monitoring_subscription_result.CreateMonitoringSubscriptionResult":
         """<p>Enables or disables additional Amazon CloudWatch metrics for the specified CloudFront distribution. The additional metrics incur an additional cost.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/viewing-cloudfront-metrics.html#monitoring-console.distributions-additional">Viewing additional CloudFront distribution metrics</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -2050,8 +2050,8 @@ class AsyncCloudFrontClient:
 
     async def create_origin_access_control(
         self,
-        origin_access_control_config: "capo_cloudfront.types.origin_access_control_config.OriginAccessControlConfig",
         *,
+        origin_access_control_config: "capo_cloudfront.types.origin_access_control_config.OriginAccessControlConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_origin_access_control_result.CreateOriginAccessControlResult":
         """<p>Creates a new origin access control in CloudFront. After you create an origin access control, you can add it to an origin in a CloudFront distribution so that CloudFront sends authenticated (signed) requests to the origin.</p> <p>This makes it possible to block public access to the origin, allowing viewers (users) to access the origin's content only through CloudFront.</p> <p>For more information about using a CloudFront origin access control, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-origin.html">Restricting access to an Amazon Web Services origin</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -2098,8 +2098,8 @@ class AsyncCloudFrontClient:
 
     async def create_origin_request_policy(
         self,
-        origin_request_policy_config: "capo_cloudfront.types.origin_request_policy_config.OriginRequestPolicyConfig",
         *,
+        origin_request_policy_config: "capo_cloudfront.types.origin_request_policy_config.OriginRequestPolicyConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_origin_request_policy_result.CreateOriginRequestPolicyResult":
         """<p>Creates an origin request policy.</p> <p>After you create an origin request policy, you can attach it to one or more cache behaviors. When it's attached to a cache behavior, the origin request policy determines the values that CloudFront includes in requests that it sends to the origin. Each request that CloudFront sends to the origin includes the following:</p> <ul> <li> <p>The request body and the URL path (without the domain name) from the viewer request.</p> </li> <li> <p>The headers that CloudFront automatically includes in every origin request, including <code>Host</code>, <code>User-Agent</code>, and <code>X-Amz-Cf-Id</code>.</p> </li> <li> <p>All HTTP headers, cookies, and URL query strings that are specified in the cache policy or the origin request policy. These can include items from the viewer request and, in the case of headers, additional ones that are added by CloudFront.</p> </li> </ul> <p>CloudFront sends a request when it can't find a valid object in its cache that matches the request. If you want to send values to the origin and also include them in the cache key, use <code>CachePolicy</code>.</p> <p>For more information about origin request policies, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-origin-requests.html">Controlling origin requests</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -2151,8 +2151,8 @@ class AsyncCloudFrontClient:
 
     async def create_public_key(
         self,
-        public_key_config: "capo_cloudfront.types.public_key_config.PublicKeyConfig",
         *,
+        public_key_config: "capo_cloudfront.types.public_key_config.PublicKeyConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_public_key_result.CreatePublicKeyResult":
         """<p>Uploads a public key to CloudFront that you can use with <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html">signed URLs and signed cookies</a>, or with <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/field-level-encryption.html">field-level encryption</a>.</p>
@@ -2199,11 +2199,11 @@ class AsyncCloudFrontClient:
 
     async def create_realtime_log_config(
         self,
+        name: "capo_cloudfront.types.string.string",
+        *,
         end_points: "capo_cloudfront.types.end_point_list.EndPointList",
         fields: "capo_cloudfront.types.field_list.FieldList",
-        name: "capo_cloudfront.types.string.string",
         sampling_rate: "capo_cloudfront.types.long.long",
-        *,
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_realtime_log_config_result.CreateRealtimeLogConfigResult":
         """<p>Creates a real-time log configuration.</p> <p>After you create a real-time log configuration, you can attach it to one or more cache behaviors to send real-time log data to the specified Amazon Kinesis data stream.</p> <p>For more information about real-time log configurations, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/real-time-logs.html">Real-time logs</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -2257,8 +2257,8 @@ class AsyncCloudFrontClient:
 
     async def create_response_headers_policy(
         self,
-        response_headers_policy_config: "capo_cloudfront.types.response_headers_policy_config.ResponseHeadersPolicyConfig",
         *,
+        response_headers_policy_config: "capo_cloudfront.types.response_headers_policy_config.ResponseHeadersPolicyConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_response_headers_policy_result.CreateResponseHeadersPolicyResult":
         """<p>Creates a response headers policy.</p> <p>A response headers policy contains information about a set of HTTP headers. To create a response headers policy, you provide some metadata about the policy and a set of configurations that specify the headers.</p> <p>After you create a response headers policy, you can use its ID to attach it to one or more cache behaviors in a CloudFront distribution. When it's attached to a cache behavior, the response headers policy affects the HTTP headers that CloudFront includes in HTTP responses to requests that match the cache behavior. CloudFront adds or removes response headers according to the configuration of the response headers policy.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/modifying-response-headers.html">Adding or removing HTTP headers in CloudFront responses</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -2310,8 +2310,8 @@ class AsyncCloudFrontClient:
 
     async def create_streaming_distribution(
         self,
-        streaming_distribution_config: "capo_cloudfront.types.streaming_distribution_config.StreamingDistributionConfig",
         *,
+        streaming_distribution_config: "capo_cloudfront.types.streaming_distribution_config.StreamingDistributionConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_streaming_distribution_result.CreateStreamingDistributionResult":
         """<p>This API is deprecated. Amazon CloudFront is deprecating real-time messaging protocol (RTMP) distributions on December 31, 2020. For more information, <a href="http://forums.aws.amazon.com/ann.jspa?annID=7356">read the announcement</a> on the Amazon CloudFront discussion forum.</p>
@@ -2368,8 +2368,8 @@ class AsyncCloudFrontClient:
 
     async def create_streaming_distribution_with_tags(
         self,
-        streaming_distribution_config_with_tags: "capo_cloudfront.types.streaming_distribution_config_with_tags.StreamingDistributionConfigWithTags",
         *,
+        streaming_distribution_config_with_tags: "capo_cloudfront.types.streaming_distribution_config_with_tags.StreamingDistributionConfigWithTags",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.create_streaming_distribution_with_tags_result.CreateStreamingDistributionWithTagsResult":
         """<p>This API is deprecated. Amazon CloudFront is deprecating real-time messaging protocol (RTMP) distributions on December 31, 2020. For more information, <a href="http://forums.aws.amazon.com/ann.jspa?annID=7356">read the announcement</a> on the Amazon CloudFront discussion forum.</p>
@@ -2428,8 +2428,8 @@ class AsyncCloudFrontClient:
     async def create_trust_store(
         self,
         name: "capo_cloudfront.types.string.string",
-        ca_certificates_bundle_source: "capo_cloudfront.types.ca_certificates_bundle_source.CaCertificatesBundleSource",
         *,
+        ca_certificates_bundle_source: "capo_cloudfront.types.ca_certificates_bundle_source.CaCertificatesBundleSource",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         use_client_certificate_ocsp_endpoint: Optional[
             "capo_cloudfront.types.boolean.boolean"
@@ -2492,8 +2492,8 @@ class AsyncCloudFrontClient:
 
     async def create_vpc_origin(
         self,
-        vpc_origin_endpoint_config: "capo_cloudfront.types.vpc_origin_endpoint_config.VpcOriginEndpointConfig",
         *,
+        vpc_origin_endpoint_config: "capo_cloudfront.types.vpc_origin_endpoint_config.VpcOriginEndpointConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         tags: Optional["capo_cloudfront.types.tags.Tags"] = None,
     ) -> "capo_cloudfront.types.create_vpc_origin_result.CreateVpcOriginResult":
@@ -2554,8 +2554,8 @@ class AsyncCloudFrontClient:
     async def delete_anycast_ip_list(
         self,
         id: "capo_cloudfront.types.string.string",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> None:
         """<p>Deletes an Anycast static IP list.</p>
@@ -2713,8 +2713,8 @@ class AsyncCloudFrontClient:
     async def delete_connection_function(
         self,
         id: "capo_cloudfront.types.resource_id.ResourceId",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> None:
         """<p>Deletes a connection function.</p>
@@ -2766,8 +2766,8 @@ class AsyncCloudFrontClient:
     async def delete_connection_group(
         self,
         id: "capo_cloudfront.types.string.string",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> None:
         """<p>Deletes a connection group.</p>
@@ -2924,8 +2924,8 @@ class AsyncCloudFrontClient:
     async def delete_distribution_tenant(
         self,
         id: "capo_cloudfront.types.string.string",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> None:
         """<p>Deletes a distribution tenant. If you use this API operation to delete a distribution tenant that is currently enabled, the request will fail.</p> <p>To delete a distribution tenant, you must first disable the distribution tenant by using the <code>UpdateDistributionTenant</code> API operation.</p>
@@ -3079,8 +3079,8 @@ class AsyncCloudFrontClient:
     async def delete_function(
         self,
         name: "capo_cloudfront.types.function_name.FunctionName",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> None:
         """<p>Deletes a CloudFront function.</p> <p>You cannot delete a function if it's associated with a cache behavior. First, update your distributions to remove the function association from all cache behaviors, then delete the function.</p> <p>To delete a function, you must provide the function's name and version (<code>ETag</code> value). To get these values, you can use <code>ListFunctions</code> and <code>DescribeFunction</code>.</p>
@@ -3181,8 +3181,8 @@ class AsyncCloudFrontClient:
     async def delete_key_value_store(
         self,
         name: "capo_cloudfront.types.key_value_store_name.KeyValueStoreName",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> None:
         """<p>Specifies the key value store to delete.</p>
@@ -3650,8 +3650,8 @@ class AsyncCloudFrontClient:
     async def delete_trust_store(
         self,
         id: "capo_cloudfront.types.resource_id.ResourceId",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> None:
         """<p>Deletes a trust store.</p>
@@ -3702,8 +3702,8 @@ class AsyncCloudFrontClient:
     async def delete_vpc_origin(
         self,
         id: "capo_cloudfront.types.string.string",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.delete_vpc_origin_result.DeleteVpcOriginResult":
         """<p>Delete an Amazon CloudFront VPC origin.</p>
@@ -6329,8 +6329,8 @@ class AsyncCloudFrontClient:
     async def list_conflicting_aliases(
         self,
         distribution_id: "capo_cloudfront.types.distribution_id_string.distributionIdString",
-        alias: "capo_cloudfront.types.alias_string.aliasString",
         *,
+        alias: "capo_cloudfront.types.alias_string.aliasString",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         marker: Optional["capo_cloudfront.types.string.string"] = None,
         max_items: Optional[
@@ -7694,8 +7694,8 @@ class AsyncCloudFrontClient:
     async def list_domain_conflicts(
         self,
         domain: "capo_cloudfront.types.string.string",
-        domain_control_validation_resource: "capo_cloudfront.types.distribution_resource_id.DistributionResourceId",
         *,
+        domain_control_validation_resource: "capo_cloudfront.types.distribution_resource_id.DistributionResourceId",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         max_items: Optional["capo_cloudfront.types.integer.integer"] = None,
         marker: Optional["capo_cloudfront.types.string.string"] = None,
@@ -7753,8 +7753,8 @@ class AsyncCloudFrontClient:
     async def iter_list_domain_conflicts(
         self,
         domain: "capo_cloudfront.types.string.string",
-        domain_control_validation_resource: "capo_cloudfront.types.distribution_resource_id.DistributionResourceId",
         *,
+        domain_control_validation_resource: "capo_cloudfront.types.distribution_resource_id.DistributionResourceId",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         max_items: Optional["capo_cloudfront.types.integer.integer"] = None,
         marker: Optional["capo_cloudfront.types.string.string"] = None,
@@ -7763,8 +7763,8 @@ class AsyncCloudFrontClient:
         while True:
             _response = await self.list_domain_conflicts(
                 domain=domain,
-                domain_control_validation_resource=domain_control_validation_resource,
                 config_overrides=config_overrides,
+                domain_control_validation_resource=domain_control_validation_resource,
                 max_items=max_items,
                 marker=_token,
             )
@@ -8808,8 +8808,8 @@ class AsyncCloudFrontClient:
     async def publish_connection_function(
         self,
         id: "capo_cloudfront.types.resource_id.ResourceId",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.publish_connection_function_result.PublishConnectionFunctionResult":
         """<p>Publishes a connection function.</p>
@@ -8862,8 +8862,8 @@ class AsyncCloudFrontClient:
     async def publish_function(
         self,
         name: "capo_cloudfront.types.function_name.FunctionName",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.publish_function_result.PublishFunctionResult":
         """<p>Publishes a CloudFront function by copying the function code from the <code>DEVELOPMENT</code> stage to <code>LIVE</code>. This automatically updates all cache behaviors that are using this function to use the newly published copy in the <code>LIVE</code> stage.</p> <p>When a function is published to the <code>LIVE</code> stage, you can attach the function to a distribution's cache behavior, using the function's Amazon Resource Name (ARN).</p> <p>To publish a function, you must provide the function's name and version (<code>ETag</code> value). To get these values, you can use <code>ListFunctions</code> and <code>DescribeFunction</code>.</p>
@@ -8915,8 +8915,8 @@ class AsyncCloudFrontClient:
     async def put_resource_policy(
         self,
         resource_arn: "capo_cloudfront.types.string.string",
-        policy_document: "capo_cloudfront.types.string.string",
         *,
+        policy_document: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.put_resource_policy_result.PutResourcePolicyResult":
         """<p>Creates a resource control policy for a given CloudFront resource.</p>
@@ -8969,8 +8969,8 @@ class AsyncCloudFrontClient:
     async def tag_resource(
         self,
         resource: "capo_cloudfront.types.resource_arn.ResourceARN",
-        tags: "capo_cloudfront.types.tags.Tags",
         *,
+        tags: "capo_cloudfront.types.tags.Tags",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> None:
         """<p>Add tags to a CloudFront resource. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/tagging.html">Tagging a distribution</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -9019,9 +9019,9 @@ class AsyncCloudFrontClient:
     async def test_connection_function(
         self,
         id: "capo_cloudfront.types.resource_id.ResourceId",
+        *,
         if_match: "capo_cloudfront.types.string.string",
         connection_object: "capo_cloudfront.types.function_event_object.FunctionEventObject",
-        *,
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         stage: Optional["capo_cloudfront.types.function_stage.FunctionStage"] = None,
     ) -> "capo_cloudfront.types.test_connection_function_result.TestConnectionFunctionResult":
@@ -9107,9 +9107,9 @@ class AsyncCloudFrontClient:
     async def test_function(
         self,
         name: "capo_cloudfront.types.function_name.FunctionName",
+        *,
         if_match: "capo_cloudfront.types.string.string",
         event_object: "capo_cloudfront.types.function_event_object.FunctionEventObject",
-        *,
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         stage: Optional["capo_cloudfront.types.function_stage.FunctionStage"] = None,
     ) -> "capo_cloudfront.types.test_function_result.TestFunctionResult":
@@ -9184,8 +9184,8 @@ class AsyncCloudFrontClient:
     async def untag_resource(
         self,
         resource: "capo_cloudfront.types.resource_arn.ResourceARN",
-        tag_keys: "capo_cloudfront.types.tag_keys.TagKeys",
         *,
+        tag_keys: "capo_cloudfront.types.tag_keys.TagKeys",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> None:
         """<p>Remove tags from a CloudFront resource. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/tagging.html">Tagging a distribution</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
@@ -9234,8 +9234,8 @@ class AsyncCloudFrontClient:
     async def update_anycast_ip_list(
         self,
         id: "capo_cloudfront.types.string.string",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         ip_address_type: Optional[
             "capo_cloudfront.types.ip_address_type.IpAddressType"
@@ -9301,9 +9301,9 @@ class AsyncCloudFrontClient:
 
     async def update_cache_policy(
         self,
-        cache_policy_config: "capo_cloudfront.types.cache_policy_config.CachePolicyConfig",
         id: "capo_cloudfront.types.string.string",
         *,
+        cache_policy_config: "capo_cloudfront.types.cache_policy_config.CachePolicyConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_cache_policy_result.UpdateCachePolicyResult":
@@ -9364,9 +9364,9 @@ class AsyncCloudFrontClient:
 
     async def update_cloud_front_origin_access_identity(
         self,
-        cloud_front_origin_access_identity_config: "capo_cloudfront.types.cloud_front_origin_access_identity_config.CloudFrontOriginAccessIdentityConfig",
         id: "capo_cloudfront.types.string.string",
         *,
+        cloud_front_origin_access_identity_config: "capo_cloudfront.types.cloud_front_origin_access_identity_config.CloudFrontOriginAccessIdentityConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_cloud_front_origin_access_identity_result.UpdateCloudFrontOriginAccessIdentityResult":
@@ -9425,10 +9425,10 @@ class AsyncCloudFrontClient:
     async def update_connection_function(
         self,
         id: "capo_cloudfront.types.resource_id.ResourceId",
+        *,
         if_match: "capo_cloudfront.types.string.string",
         connection_function_config: "capo_cloudfront.types.function_config.FunctionConfig",
         connection_function_code: "capo_cloudfront.types.function_blob.FunctionBlob",
-        *,
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.update_connection_function_result.UpdateConnectionFunctionResult":
         """<p>Updates a connection function.</p>
@@ -9495,8 +9495,8 @@ class AsyncCloudFrontClient:
     async def update_connection_group(
         self,
         id: "capo_cloudfront.types.string.string",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         ipv6_enabled: Optional["capo_cloudfront.types.boolean.boolean"] = None,
         anycast_ip_list_id: Optional["capo_cloudfront.types.string.string"] = None,
@@ -9568,9 +9568,9 @@ class AsyncCloudFrontClient:
 
     async def update_continuous_deployment_policy(
         self,
-        continuous_deployment_policy_config: "capo_cloudfront.types.continuous_deployment_policy_config.ContinuousDeploymentPolicyConfig",
         id: "capo_cloudfront.types.string.string",
         *,
+        continuous_deployment_policy_config: "capo_cloudfront.types.continuous_deployment_policy_config.ContinuousDeploymentPolicyConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_continuous_deployment_policy_result.UpdateContinuousDeploymentPolicyResult":
@@ -9627,9 +9627,9 @@ class AsyncCloudFrontClient:
 
     async def update_distribution(
         self,
-        distribution_config: "capo_cloudfront.types.distribution_config.DistributionConfig",
         id: "capo_cloudfront.types.string.string",
         *,
+        distribution_config: "capo_cloudfront.types.distribution_config.DistributionConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_distribution_result.UpdateDistributionResult":
@@ -9771,8 +9771,8 @@ class AsyncCloudFrontClient:
     async def update_distribution_tenant(
         self,
         id: "capo_cloudfront.types.string.string",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         distribution_id: Optional["capo_cloudfront.types.string.string"] = None,
         domains: Optional["capo_cloudfront.types.domain_list.DomainList"] = None,
@@ -9994,8 +9994,8 @@ class AsyncCloudFrontClient:
     async def update_domain_association(
         self,
         domain: "capo_cloudfront.types.string.string",
-        target_resource: "capo_cloudfront.types.distribution_resource_id.DistributionResourceId",
         *,
+        target_resource: "capo_cloudfront.types.distribution_resource_id.DistributionResourceId",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_domain_association_result.UpdateDomainAssociationResult":
@@ -10053,9 +10053,9 @@ class AsyncCloudFrontClient:
 
     async def update_field_level_encryption_config(
         self,
-        field_level_encryption_config: "capo_cloudfront.types.field_level_encryption_config.FieldLevelEncryptionConfig",
         id: "capo_cloudfront.types.string.string",
         *,
+        field_level_encryption_config: "capo_cloudfront.types.field_level_encryption_config.FieldLevelEncryptionConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_field_level_encryption_config_result.UpdateFieldLevelEncryptionConfigResult":
@@ -10116,9 +10116,9 @@ class AsyncCloudFrontClient:
 
     async def update_field_level_encryption_profile(
         self,
-        field_level_encryption_profile_config: "capo_cloudfront.types.field_level_encryption_profile_config.FieldLevelEncryptionProfileConfig",
         id: "capo_cloudfront.types.string.string",
         *,
+        field_level_encryption_profile_config: "capo_cloudfront.types.field_level_encryption_profile_config.FieldLevelEncryptionProfileConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_field_level_encryption_profile_result.UpdateFieldLevelEncryptionProfileResult":
@@ -10181,10 +10181,10 @@ class AsyncCloudFrontClient:
     async def update_function(
         self,
         name: "capo_cloudfront.types.function_name.FunctionName",
+        *,
         if_match: "capo_cloudfront.types.string.string",
         function_config: "capo_cloudfront.types.function_config.FunctionConfig",
         function_code: "capo_cloudfront.types.function_blob.FunctionBlob",
-        *,
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.update_function_result.UpdateFunctionResult":
         """<p>Updates a CloudFront function.</p> <p>You can update a function's code or the comment that describes the function. You cannot update a function's name.</p> <p>To update a function, you provide the function's name and version (<code>ETag</code> value) along with the updated function code. To get the name and version, you can use <code>ListFunctions</code> and <code>DescribeFunction</code>.</p>
@@ -10256,9 +10256,9 @@ class AsyncCloudFrontClient:
 
     async def update_key_group(
         self,
-        key_group_config: "capo_cloudfront.types.key_group_config.KeyGroupConfig",
         id: "capo_cloudfront.types.string.string",
         *,
+        key_group_config: "capo_cloudfront.types.key_group_config.KeyGroupConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_key_group_result.UpdateKeyGroupResult":
@@ -10315,9 +10315,9 @@ class AsyncCloudFrontClient:
     async def update_key_value_store(
         self,
         name: "capo_cloudfront.types.key_value_store_name.KeyValueStoreName",
+        *,
         comment: "capo_cloudfront.types.key_value_store_comment.KeyValueStoreComment",
         if_match: "capo_cloudfront.types.string.string",
-        *,
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> (
         "capo_cloudfront.types.update_key_value_store_result.UpdateKeyValueStoreResult"
@@ -10379,9 +10379,9 @@ class AsyncCloudFrontClient:
 
     async def update_origin_access_control(
         self,
-        origin_access_control_config: "capo_cloudfront.types.origin_access_control_config.OriginAccessControlConfig",
         id: "capo_cloudfront.types.string.string",
         *,
+        origin_access_control_config: "capo_cloudfront.types.origin_access_control_config.OriginAccessControlConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_origin_access_control_result.UpdateOriginAccessControlResult":
@@ -10438,9 +10438,9 @@ class AsyncCloudFrontClient:
 
     async def update_origin_request_policy(
         self,
-        origin_request_policy_config: "capo_cloudfront.types.origin_request_policy_config.OriginRequestPolicyConfig",
         id: "capo_cloudfront.types.string.string",
         *,
+        origin_request_policy_config: "capo_cloudfront.types.origin_request_policy_config.OriginRequestPolicyConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_origin_request_policy_result.UpdateOriginRequestPolicyResult":
@@ -10501,9 +10501,9 @@ class AsyncCloudFrontClient:
 
     async def update_public_key(
         self,
-        public_key_config: "capo_cloudfront.types.public_key_config.PublicKeyConfig",
         id: "capo_cloudfront.types.string.string",
         *,
+        public_key_config: "capo_cloudfront.types.public_key_config.PublicKeyConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_public_key_result.UpdatePublicKeyResult":
@@ -10626,9 +10626,9 @@ class AsyncCloudFrontClient:
 
     async def update_response_headers_policy(
         self,
-        response_headers_policy_config: "capo_cloudfront.types.response_headers_policy_config.ResponseHeadersPolicyConfig",
         id: "capo_cloudfront.types.string.string",
         *,
+        response_headers_policy_config: "capo_cloudfront.types.response_headers_policy_config.ResponseHeadersPolicyConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_response_headers_policy_result.UpdateResponseHeadersPolicyResult":
@@ -10689,9 +10689,9 @@ class AsyncCloudFrontClient:
 
     async def update_streaming_distribution(
         self,
-        streaming_distribution_config: "capo_cloudfront.types.streaming_distribution_config.StreamingDistributionConfig",
         id: "capo_cloudfront.types.string.string",
         *,
+        streaming_distribution_config: "capo_cloudfront.types.streaming_distribution_config.StreamingDistributionConfig",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         if_match: Optional["capo_cloudfront.types.string.string"] = None,
     ) -> "capo_cloudfront.types.update_streaming_distribution_result.UpdateStreamingDistributionResult":
@@ -10756,8 +10756,8 @@ class AsyncCloudFrontClient:
     async def update_trust_store(
         self,
         id: "capo_cloudfront.types.resource_id.ResourceId",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
         ca_certificates_bundle_source: Optional[
             "capo_cloudfront.types.ca_certificates_bundle_source.CaCertificatesBundleSource"
@@ -10822,10 +10822,10 @@ class AsyncCloudFrontClient:
 
     async def update_vpc_origin(
         self,
-        vpc_origin_endpoint_config: "capo_cloudfront.types.vpc_origin_endpoint_config.VpcOriginEndpointConfig",
         id: "capo_cloudfront.types.string.string",
-        if_match: "capo_cloudfront.types.string.string",
         *,
+        vpc_origin_endpoint_config: "capo_cloudfront.types.vpc_origin_endpoint_config.VpcOriginEndpointConfig",
+        if_match: "capo_cloudfront.types.string.string",
         config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
     ) -> "capo_cloudfront.types.update_vpc_origin_result.UpdateVpcOriginResult":
         """<p>Update an Amazon CloudFront VPC origin in your account.</p>

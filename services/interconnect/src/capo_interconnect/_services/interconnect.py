@@ -230,9 +230,9 @@ class InterconnectClient:
 
     def accept_connection_proposal(
         self,
-        attach_point: "capo_interconnect.types.attach_point.AttachPoint",
         activation_key: "capo_interconnect.types.activation_key.ActivationKey",
         *,
+        attach_point: "capo_interconnect.types.attach_point.AttachPoint",
         config_overrides: Optional[InterconnectClientConfig] = None,
         description: Optional[
             "capo_interconnect.types.connection_description.ConnectionDescription"
@@ -585,8 +585,8 @@ class InterconnectClient:
 
     def start_partner_availability_search(
         self,
-        address: "capo_interconnect.types.address.Address",
         *,
+        address: "capo_interconnect.types.address.Address",
         config_overrides: Optional[InterconnectClientConfig] = None,
         bandwidth: Optional[
             "capo_interconnect.types.connection_bandwidth.ConnectionBandwidth"
@@ -683,8 +683,8 @@ class InterconnectClient:
     def tag_resource(
         self,
         arn: "capo_interconnect.types.amazon_resource_name.AmazonResourceName",
-        tags: "capo_interconnect.types.tag_map.TagMap",
         *,
+        tags: "capo_interconnect.types.tag_map.TagMap",
         config_overrides: Optional[InterconnectClientConfig] = None,
     ) -> "capo_interconnect.types.tag_resource_response.TagResourceResponse":
         """<p>Add new tags to the specified resource.</p> <p>Currently this only supports <a>Connection</a> resources. </p>
@@ -754,8 +754,8 @@ class InterconnectClient:
     def untag_resource(
         self,
         arn: "capo_interconnect.types.amazon_resource_name.AmazonResourceName",
-        tag_keys: "capo_interconnect.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_interconnect.types.tag_key_list.TagKeyList",
         config_overrides: Optional[InterconnectClientConfig] = None,
     ) -> "capo_interconnect.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from the specified resource.</p> <p>Currently this only supports <a>Connection</a> resources. </p>
@@ -824,10 +824,10 @@ class InterconnectClient:
 
     def create_connection(
         self,
+        *,
         bandwidth: "capo_interconnect.types.connection_bandwidth.ConnectionBandwidth",
         attach_point: "capo_interconnect.types.attach_point.AttachPoint",
         environment_id: "capo_interconnect.types.environment_id.EnvironmentId",
-        *,
         config_overrides: Optional[InterconnectClientConfig] = None,
         description: Optional[
             "capo_interconnect.types.connection_description.ConnectionDescription"

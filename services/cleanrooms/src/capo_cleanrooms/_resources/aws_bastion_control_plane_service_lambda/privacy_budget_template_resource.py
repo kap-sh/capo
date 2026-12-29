@@ -51,10 +51,10 @@ class PrivacyBudgetTemplateResource:
 
     def create(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
         parameters: "capo_cleanrooms.types.privacy_budget_template_parameters_input.PrivacyBudgetTemplateParametersInput",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         auto_refresh: Optional[
             "capo_cleanrooms.types.privacy_budget_template_auto_refresh.PrivacyBudgetTemplateAutoRefresh"
@@ -118,9 +118,9 @@ class PrivacyBudgetTemplateResource:
 
     def read(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_template_identifier: "capo_cleanrooms.types.privacy_budget_template_identifier.PrivacyBudgetTemplateIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_privacy_budget_template_output.GetPrivacyBudgetTemplateOutput":
         """<p>Returns details for a specified privacy budget template.</p>
@@ -170,10 +170,10 @@ class PrivacyBudgetTemplateResource:
 
     def update(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_template_identifier: "capo_cleanrooms.types.privacy_budget_template_identifier.PrivacyBudgetTemplateIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         parameters: Optional[
             "capo_cleanrooms.types.privacy_budget_template_update_parameters.PrivacyBudgetTemplateUpdateParameters"
@@ -232,9 +232,9 @@ class PrivacyBudgetTemplateResource:
 
     def delete(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_template_identifier: "capo_cleanrooms.types.privacy_budget_template_identifier.PrivacyBudgetTemplateIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_privacy_budget_template_output.DeletePrivacyBudgetTemplateOutput":
         """<p>Deletes a privacy budget template for a specified collaboration.</p>
@@ -284,8 +284,8 @@ class PrivacyBudgetTemplateResource:
 
     def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -348,10 +348,10 @@ class AsyncPrivacyBudgetTemplateResource:
 
     async def create(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
         parameters: "capo_cleanrooms.types.privacy_budget_template_parameters_input.PrivacyBudgetTemplateParametersInput",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         auto_refresh: Optional[
             "capo_cleanrooms.types.privacy_budget_template_auto_refresh.PrivacyBudgetTemplateAutoRefresh"
@@ -416,9 +416,9 @@ class AsyncPrivacyBudgetTemplateResource:
 
     async def read(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_template_identifier: "capo_cleanrooms.types.privacy_budget_template_identifier.PrivacyBudgetTemplateIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_privacy_budget_template_output.GetPrivacyBudgetTemplateOutput":
         """<p>Returns details for a specified privacy budget template.</p>
@@ -469,10 +469,10 @@ class AsyncPrivacyBudgetTemplateResource:
 
     async def update(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_template_identifier: "capo_cleanrooms.types.privacy_budget_template_identifier.PrivacyBudgetTemplateIdentifier",
         privacy_budget_type: "capo_cleanrooms.types.privacy_budget_type.PrivacyBudgetType",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         parameters: Optional[
             "capo_cleanrooms.types.privacy_budget_template_update_parameters.PrivacyBudgetTemplateUpdateParameters"
@@ -532,9 +532,9 @@ class AsyncPrivacyBudgetTemplateResource:
 
     async def delete(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         privacy_budget_template_identifier: "capo_cleanrooms.types.privacy_budget_template_identifier.PrivacyBudgetTemplateIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_privacy_budget_template_output.DeletePrivacyBudgetTemplateOutput":
         """<p>Deletes a privacy budget template for a specified collaboration.</p>
@@ -585,8 +585,8 @@ class AsyncPrivacyBudgetTemplateResource:
 
     async def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"

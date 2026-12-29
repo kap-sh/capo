@@ -42,8 +42,8 @@ class NotificationEventResource:
 
     def read(
         self,
-        arn: "capo_notifications.types.notification_event_arn.NotificationEventArn",
         *,
+        arn: "capo_notifications.types.notification_event_arn.NotificationEventArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
         locale: Optional["capo_notifications.types.locale_code.LocaleCode"] = None,
     ) -> "capo_notifications.types.get_notification_event_response.GetNotificationEventResponse":
@@ -186,8 +186,8 @@ class AsyncNotificationEventResource:
 
     async def read(
         self,
-        arn: "capo_notifications.types.notification_event_arn.NotificationEventArn",
         *,
+        arn: "capo_notifications.types.notification_event_arn.NotificationEventArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         locale: Optional["capo_notifications.types.locale_code.LocaleCode"] = None,
     ) -> "capo_notifications.types.get_notification_event_response.GetNotificationEventResponse":

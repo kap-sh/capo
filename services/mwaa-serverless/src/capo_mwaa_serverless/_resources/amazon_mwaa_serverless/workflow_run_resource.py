@@ -44,8 +44,8 @@ class WorkflowRunResource:
 
     def create(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[MWAAServerlessClientConfig] = None,
         client_token: Optional[
             "capo_mwaa_serverless.types.idempotency_token_string.IdempotencyTokenString"
@@ -127,9 +127,9 @@ class WorkflowRunResource:
 
     def read(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[MWAAServerlessClientConfig] = None,
     ) -> "capo_mwaa_serverless.types.get_workflow_run_response.GetWorkflowRunResponse":
         """<p>Retrieves detailed information about a specific workflow run, including its status, execution details, and task instances.</p>
@@ -192,9 +192,9 @@ class WorkflowRunResource:
 
     def update(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[MWAAServerlessClientConfig] = None,
     ) -> (
         "capo_mwaa_serverless.types.stop_workflow_run_response.StopWorkflowRunResponse"
@@ -247,8 +247,8 @@ class WorkflowRunResource:
 
     def list(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[MWAAServerlessClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -315,8 +315,8 @@ class AsyncWorkflowRunResource:
 
     async def create(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         client_token: Optional[
             "capo_mwaa_serverless.types.idempotency_token_string.IdempotencyTokenString"
@@ -399,9 +399,9 @@ class AsyncWorkflowRunResource:
 
     async def read(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
     ) -> "capo_mwaa_serverless.types.get_workflow_run_response.GetWorkflowRunResponse":
         """<p>Retrieves detailed information about a specific workflow run, including its status, execution details, and task instances.</p>
@@ -465,9 +465,9 @@ class AsyncWorkflowRunResource:
 
     async def update(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         run_id: "capo_mwaa_serverless.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
     ) -> (
         "capo_mwaa_serverless.types.stop_workflow_run_response.StopWorkflowRunResponse"
@@ -521,8 +521,8 @@ class AsyncWorkflowRunResource:
 
     async def list(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,

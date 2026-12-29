@@ -51,10 +51,10 @@ class DataLakeDatasetResource:
 
     def put(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
         name: "capo_supplychain.types.data_lake_dataset_name.DataLakeDatasetName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         schema: Optional[
             "capo_supplychain.types.data_lake_dataset_schema.DataLakeDatasetSchema"
@@ -138,10 +138,10 @@ class DataLakeDatasetResource:
 
     def read(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
         name: "capo_supplychain.types.data_lake_dataset_name.DataLakeDatasetName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_data_lake_dataset_response.GetDataLakeDatasetResponse":
         """<p>Enables you to programmatically view an Amazon Web Services Supply Chain data lake dataset. Developers can view the data lake dataset information such as namespace, schema, and so on for a given instance ID, namespace, and dataset name.</p>
@@ -203,10 +203,10 @@ class DataLakeDatasetResource:
 
     def update(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
         name: "capo_supplychain.types.data_lake_dataset_name.DataLakeDatasetName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         description: Optional[
             "capo_supplychain.types.data_lake_dataset_description.DataLakeDatasetDescription"
@@ -274,10 +274,10 @@ class DataLakeDatasetResource:
 
     def delete(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
         name: "capo_supplychain.types.data_lake_dataset_name.DataLakeDatasetName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.delete_data_lake_dataset_response.DeleteDataLakeDatasetResponse":
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain data lake dataset. Developers can delete the existing datasets for a given instance ID, namespace, and instance name.</p>
@@ -339,9 +339,9 @@ class DataLakeDatasetResource:
 
     def list(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         next_token: Optional[
             "capo_supplychain.types.data_lake_dataset_next_token.DataLakeDatasetNextToken"
@@ -418,10 +418,10 @@ class AsyncDataLakeDatasetResource:
 
     async def put(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
         name: "capo_supplychain.types.data_lake_dataset_name.DataLakeDatasetName",
-        *,
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
         schema: Optional[
             "capo_supplychain.types.data_lake_dataset_schema.DataLakeDatasetSchema"
@@ -506,10 +506,10 @@ class AsyncDataLakeDatasetResource:
 
     async def read(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
         name: "capo_supplychain.types.data_lake_dataset_name.DataLakeDatasetName",
-        *,
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_data_lake_dataset_response.GetDataLakeDatasetResponse":
         """<p>Enables you to programmatically view an Amazon Web Services Supply Chain data lake dataset. Developers can view the data lake dataset information such as namespace, schema, and so on for a given instance ID, namespace, and dataset name.</p>
@@ -572,10 +572,10 @@ class AsyncDataLakeDatasetResource:
 
     async def update(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
         name: "capo_supplychain.types.data_lake_dataset_name.DataLakeDatasetName",
-        *,
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
         description: Optional[
             "capo_supplychain.types.data_lake_dataset_description.DataLakeDatasetDescription"
@@ -644,10 +644,10 @@ class AsyncDataLakeDatasetResource:
 
     async def delete(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
         name: "capo_supplychain.types.data_lake_dataset_name.DataLakeDatasetName",
-        *,
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.delete_data_lake_dataset_response.DeleteDataLakeDatasetResponse":
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain data lake dataset. Developers can delete the existing datasets for a given instance ID, namespace, and instance name.</p>
@@ -710,9 +710,9 @@ class AsyncDataLakeDatasetResource:
 
     async def list(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
-        *,
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
         next_token: Optional[
             "capo_supplychain.types.data_lake_dataset_next_token.DataLakeDatasetNextToken"

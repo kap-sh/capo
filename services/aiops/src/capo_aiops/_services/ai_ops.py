@@ -196,7 +196,7 @@ class AIOpsClient:
         return interceptors_, options_
 
     def list_tags_for_resource(
-        self, resource_arn: str, *, config_overrides: Optional[AIOpsClientConfig] = None
+        self, *, resource_arn: str, config_overrides: Optional[AIOpsClientConfig] = None
     ) -> "capo_aiops.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Displays the tags associated with a CloudWatch investigations resource. Currently, investigation groups support tagging.</p>
 
@@ -245,9 +245,9 @@ class AIOpsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_aiops.types.tags.Tags",
-        *,
         config_overrides: Optional[AIOpsClientConfig] = None,
     ) -> "capo_aiops.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified resource.</p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values.</p> <p>Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters.</p> <p>You can associate as many as 50 tags with a resource.</p>
@@ -299,9 +299,9 @@ class AIOpsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_aiops.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AIOpsClientConfig] = None,
     ) -> "capo_aiops.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified resource.</p>
@@ -353,9 +353,9 @@ class AIOpsClient:
 
     def create_investigation_group(
         self,
+        *,
         name: "capo_aiops.types.string_with_pattern_and_length_limits.StringWithPatternAndLengthLimits",
         role_arn: "capo_aiops.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AIOpsClientConfig] = None,
         encryption_configuration: Optional[
             "capo_aiops.types.encryption_configuration.EncryptionConfiguration"
@@ -446,8 +446,8 @@ class AIOpsClient:
 
     def get_investigation_group(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AIOpsClientConfig] = None,
     ) -> "capo_aiops.types.get_investigation_group_response.GetInvestigationGroupResponse":
         """<p>Returns the configuration information for the specified investigation group.</p>
@@ -497,8 +497,8 @@ class AIOpsClient:
 
     def update_investigation_group(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AIOpsClientConfig] = None,
         role_arn: Optional["capo_aiops.types.role_arn.RoleArn"] = None,
         encryption_configuration: Optional[
@@ -582,8 +582,8 @@ class AIOpsClient:
 
     def delete_investigation_group(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AIOpsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified investigation group from your account. You can currently have one investigation group per Region in your account. After you delete an investigation group, you can later create a new investigation group in the same Region.</p>
@@ -735,9 +735,9 @@ class AIOpsClient:
 
     def put_investigation_group_policy(
         self,
+        *,
         identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         policy: "capo_aiops.types.investigation_group_policy_document.InvestigationGroupPolicyDocument",
-        *,
         config_overrides: Optional[AIOpsClientConfig] = None,
     ) -> "capo_aiops.types.put_investigation_group_policy_response.PutInvestigationGroupPolicyResponse":
         """<p>Creates an IAM resource policy and assigns it to the specified investigation group.</p> <p>If you create your investigation group with <code>CreateInvestigationGroup</code> and you want to enable CloudWatch alarms to create investigations and add events to investigations, you must use this operation to create a policy similar to this example.</p> <p> <code> { "Version": "2008-10-17", "Statement": [ { "Effect": "Allow", "Principal": { "Service": "aiops.alarms.cloudwatch.amazonaws.com" }, "Action": [ "aiops:CreateInvestigation", "aiops:CreateInvestigationEvent" ], "Resource": "*", "Condition": { "StringEquals": { "aws:SourceAccount": "account-id" }, "ArnLike": { "aws:SourceArn": "arn:aws:cloudwatch:region:account-id:alarm:*" } } } ] } </code> </p>
@@ -789,8 +789,8 @@ class AIOpsClient:
 
     def get_investigation_group_policy(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AIOpsClientConfig] = None,
     ) -> "capo_aiops.types.get_investigation_group_policy_response.GetInvestigationGroupPolicyResponse":
         r"""<p>Returns the JSON of the IAM resource policy associated with the specified investigation group in a string. For example, <code>{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"aiops.alarms.cloudwatch.amazonaws.com\"},\"Action\":[\"aiops:CreateInvestigation\",\"aiops:CreateInvestigationEvent\"],\"Resource\":\"*\",\"Condition\":{\"StringEquals\":{\"aws:SourceAccount\":\"111122223333\"},\"ArnLike\":{\"aws:SourceArn\":\"arn:aws:cloudwatch:us-east-1:111122223333:alarm:*\"}}}]}</code>.</p>
@@ -840,8 +840,8 @@ class AIOpsClient:
 
     def delete_investigation_group_policy(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AIOpsClientConfig] = None,
     ) -> "capo_aiops.types.delete_investigation_group_policy_output.DeleteInvestigationGroupPolicyOutput":
         """<p>Removes the IAM resource policy from being associated with the investigation group that you specify.</p>

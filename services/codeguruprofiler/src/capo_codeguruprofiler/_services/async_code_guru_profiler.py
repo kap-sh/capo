@@ -321,8 +321,8 @@ class AsyncCodeGuruProfilerClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_codeguruprofiler.types.profiling_group_arn.ProfilingGroupArn",
         *,
+        resource_arn: "capo_codeguruprofiler.types.profiling_group_arn.ProfilingGroupArn",
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
     ) -> "capo_codeguruprofiler.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p> Returns a list of the tags that are assigned to a specified resource. </p>
@@ -369,9 +369,9 @@ class AsyncCodeGuruProfilerClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_codeguruprofiler.types.profiling_group_arn.ProfilingGroupArn",
         tags: "capo_codeguruprofiler.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
     ) -> "capo_codeguruprofiler.types.tag_resource_response.TagResourceResponse":
         """<p> Use to assign one or more tags to a resource. </p>
@@ -420,9 +420,9 @@ class AsyncCodeGuruProfilerClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_codeguruprofiler.types.profiling_group_arn.ProfilingGroupArn",
         tag_keys: "capo_codeguruprofiler.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
     ) -> "capo_codeguruprofiler.types.untag_resource_response.UntagResourceResponse":
         """<p> Use to remove one or more tags from a resource. </p>
@@ -471,8 +471,8 @@ class AsyncCodeGuruProfilerClient:
 
     async def create_profiling_group(
         self,
-        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         *,
+        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         compute_platform: Optional[
             "capo_codeguruprofiler.types.compute_platform.ComputePlatform"
@@ -544,8 +544,8 @@ class AsyncCodeGuruProfilerClient:
 
     async def describe_profiling_group(
         self,
-        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         *,
+        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
     ) -> "capo_codeguruprofiler.types.describe_profiling_group_response.DescribeProfilingGroupResponse":
         """<p> Returns a <a href="https://docs.aws.amazon.com/codeguru/latest/profiler-api/API_ProfilingGroupDescription.html"> <code>ProfilingGroupDescription</code> </a> object that contains information about the requested profiling group. </p>
@@ -593,9 +593,9 @@ class AsyncCodeGuruProfilerClient:
 
     async def update_profiling_group(
         self,
+        *,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         agent_orchestration_config: "capo_codeguruprofiler.types.agent_orchestration_config.AgentOrchestrationConfig",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
     ) -> "capo_codeguruprofiler.types.update_profiling_group_response.UpdateProfilingGroupResponse":
         """<p>Updates a profiling group.</p>
@@ -646,8 +646,8 @@ class AsyncCodeGuruProfilerClient:
 
     async def delete_profiling_group(
         self,
-        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         *,
+        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
     ) -> "capo_codeguruprofiler.types.delete_profiling_group_response.DeleteProfilingGroupResponse":
         """<p>Deletes a profiling group.</p>
@@ -781,9 +781,9 @@ class AsyncCodeGuruProfilerClient:
 
     async def add_notification_channels(
         self,
+        *,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         channels: "capo_codeguruprofiler.types.channels.Channels",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
     ) -> "capo_codeguruprofiler.types.add_notification_channels_response.AddNotificationChannelsResponse":
         """<p>Add up to 2 anomaly notifications channels for a profiling group.</p>
@@ -835,8 +835,8 @@ class AsyncCodeGuruProfilerClient:
 
     async def batch_get_frame_metric_data(
         self,
-        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         *,
+        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         start_time: Optional["capo_codeguruprofiler.types.timestamp.Timestamp"] = None,
         end_time: Optional["capo_codeguruprofiler.types.timestamp.Timestamp"] = None,
@@ -908,8 +908,8 @@ class AsyncCodeGuruProfilerClient:
 
     async def configure_agent(
         self,
-        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         *,
+        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         fleet_instance_id: Optional[
             "capo_codeguruprofiler.types.fleet_instance_id.FleetInstanceId"
@@ -967,8 +967,8 @@ class AsyncCodeGuruProfilerClient:
 
     async def get_notification_configuration(
         self,
-        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         *,
+        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
     ) -> "capo_codeguruprofiler.types.get_notification_configuration_response.GetNotificationConfigurationResponse":
         """<p>Get the current configuration for anomaly notifications for a profiling group.</p>
@@ -1016,8 +1016,8 @@ class AsyncCodeGuruProfilerClient:
 
     async def get_policy(
         self,
-        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         *,
+        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
     ) -> "capo_codeguruprofiler.types.get_policy_response.GetPolicyResponse":
         """<p> Returns the JSON-formatted resource-based policy on a profiling group. </p>
@@ -1064,8 +1064,8 @@ class AsyncCodeGuruProfilerClient:
 
     async def get_profile(
         self,
-        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         *,
+        profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         start_time: Optional["capo_codeguruprofiler.types.timestamp.Timestamp"] = None,
         period: Optional["capo_codeguruprofiler.types.period.Period"] = None,
@@ -1133,10 +1133,10 @@ class AsyncCodeGuruProfilerClient:
 
     async def get_recommendations(
         self,
+        *,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         start_time: "capo_codeguruprofiler.types.timestamp.Timestamp",
         end_time: "capo_codeguruprofiler.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         locale: Optional["capo_codeguruprofiler.types.locale.Locale"] = None,
     ) -> "capo_codeguruprofiler.types.get_recommendations_response.GetRecommendationsResponse":
@@ -1192,10 +1192,10 @@ class AsyncCodeGuruProfilerClient:
 
     async def list_findings_reports(
         self,
+        *,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         start_time: "capo_codeguruprofiler.types.timestamp.Timestamp",
         end_time: "capo_codeguruprofiler.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         next_token: Optional[
             "capo_codeguruprofiler.types.pagination_token.PaginationToken"
@@ -1263,10 +1263,10 @@ class AsyncCodeGuruProfilerClient:
 
     async def iter_list_findings_reports(
         self,
+        *,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         start_time: "capo_codeguruprofiler.types.timestamp.Timestamp",
         end_time: "capo_codeguruprofiler.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         next_token: Optional[
             "capo_codeguruprofiler.types.pagination_token.PaginationToken"
@@ -1279,10 +1279,10 @@ class AsyncCodeGuruProfilerClient:
         _token = next_token
         while True:
             _response = await self.list_findings_reports(
+                config_overrides=config_overrides,
                 profiling_group_name=profiling_group_name,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 daily_reports_only=daily_reports_only,
@@ -1295,11 +1295,11 @@ class AsyncCodeGuruProfilerClient:
 
     async def list_profile_times(
         self,
+        *,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         start_time: "capo_codeguruprofiler.types.timestamp.Timestamp",
         end_time: "capo_codeguruprofiler.types.timestamp.Timestamp",
         period: "capo_codeguruprofiler.types.aggregation_period.AggregationPeriod",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         order_by: Optional["capo_codeguruprofiler.types.order_by.OrderBy"] = None,
         max_results: Optional[
@@ -1369,11 +1369,11 @@ class AsyncCodeGuruProfilerClient:
 
     async def iter_list_profile_times(
         self,
+        *,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         start_time: "capo_codeguruprofiler.types.timestamp.Timestamp",
         end_time: "capo_codeguruprofiler.types.timestamp.Timestamp",
         period: "capo_codeguruprofiler.types.aggregation_period.AggregationPeriod",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         order_by: Optional["capo_codeguruprofiler.types.order_by.OrderBy"] = None,
         max_results: Optional[
@@ -1386,11 +1386,11 @@ class AsyncCodeGuruProfilerClient:
         _token = next_token
         while True:
             _response = await self.list_profile_times(
+                config_overrides=config_overrides,
                 profiling_group_name=profiling_group_name,
                 start_time=start_time,
                 end_time=end_time,
                 period=period,
-                config_overrides=config_overrides,
                 order_by=order_by,
                 max_results=max_results,
                 next_token=_token,
@@ -1405,10 +1405,10 @@ class AsyncCodeGuruProfilerClient:
 
     async def post_agent_profile(
         self,
+        *,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         agent_profile: "capo_codeguruprofiler.types.agent_profile.AgentProfile",
         content_type: str,
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         profile_token: Optional[
             "capo_codeguruprofiler.types.client_token.ClientToken"
@@ -1467,10 +1467,10 @@ class AsyncCodeGuruProfilerClient:
 
     async def put_permission(
         self,
+        *,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         action_group: "capo_codeguruprofiler.types.action_group.ActionGroup",
         principals: "capo_codeguruprofiler.types.principals.Principals",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         revision_id: Optional[
             "capo_codeguruprofiler.types.revision_id.RevisionId"
@@ -1529,9 +1529,9 @@ class AsyncCodeGuruProfilerClient:
 
     async def remove_notification_channel(
         self,
+        *,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         channel_id: "capo_codeguruprofiler.types.channel_id.ChannelId",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
     ) -> "capo_codeguruprofiler.types.remove_notification_channel_response.RemoveNotificationChannelResponse":
         """<p>Remove one anomaly notifications channel for a profiling group.</p>
@@ -1581,10 +1581,10 @@ class AsyncCodeGuruProfilerClient:
 
     async def remove_permission(
         self,
+        *,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         action_group: "capo_codeguruprofiler.types.action_group.ActionGroup",
         revision_id: "capo_codeguruprofiler.types.revision_id.RevisionId",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
     ) -> "capo_codeguruprofiler.types.remove_permission_response.RemovePermissionResponse":
         """<p> Removes permissions from a profiling group's resource-based policy that are provided using an action group. The one supported action group that can be removed is <code>agentPermission</code> which grants <code>ConfigureAgent</code> and <code>PostAgent</code> permissions. For more information, see <a href="https://docs.aws.amazon.com/codeguru/latest/profiler-ug/resource-based-policies.html">Resource-based policies in CodeGuru Profiler</a> in the <i>Amazon CodeGuru Profiler User Guide</i>, <a href="https://docs.aws.amazon.com/codeguru/latest/profiler-api/API_ConfigureAgent.html"> <code>ConfigureAgent</code> </a>, and <a href="https://docs.aws.amazon.com/codeguru/latest/profiler-api/API_PostAgentProfile.html"> <code>PostAgentProfile</code> </a>. </p>
@@ -1637,10 +1637,10 @@ class AsyncCodeGuruProfilerClient:
 
     async def submit_feedback(
         self,
+        *,
         profiling_group_name: "capo_codeguruprofiler.types.profiling_group_name.ProfilingGroupName",
         anomaly_instance_id: "capo_codeguruprofiler.types.anomaly_instance_id.AnomalyInstanceId",
         type: "capo_codeguruprofiler.types.feedback_type.FeedbackType",
-        *,
         config_overrides: Optional[AsyncCodeGuruProfilerClientConfig] = None,
         comment: Optional[str] = None,
     ) -> "capo_codeguruprofiler.types.submit_feedback_response.SubmitFeedbackResponse":

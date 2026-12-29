@@ -43,9 +43,9 @@ class ConfigurationResource:
 
     def put(
         self,
+        *,
         name: "capo_omics.types.configuration_name.ConfigurationName",
         run_configurations: "capo_omics.types.run_configurations.RunConfigurations",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.configuration_description.ConfigurationDescription"
@@ -113,8 +113,8 @@ class ConfigurationResource:
 
     def read(
         self,
-        name: "capo_omics.types.configuration_name.ConfigurationName",
         *,
+        name: "capo_omics.types.configuration_name.ConfigurationName",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_configuration_response.GetConfigurationResponse":
         """<p>Retrieve configuration details for specified name.</p>
@@ -165,8 +165,8 @@ class ConfigurationResource:
 
     def delete(
         self,
-        name: "capo_omics.types.configuration_name.ConfigurationName",
         *,
+        name: "capo_omics.types.configuration_name.ConfigurationName",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> None:
         """<p>Delete an existing configuration.</p>
@@ -278,9 +278,9 @@ class AsyncConfigurationResource:
 
     async def put(
         self,
+        *,
         name: "capo_omics.types.configuration_name.ConfigurationName",
         run_configurations: "capo_omics.types.run_configurations.RunConfigurations",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.configuration_description.ConfigurationDescription"
@@ -349,8 +349,8 @@ class AsyncConfigurationResource:
 
     async def read(
         self,
-        name: "capo_omics.types.configuration_name.ConfigurationName",
         *,
+        name: "capo_omics.types.configuration_name.ConfigurationName",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.get_configuration_response.GetConfigurationResponse":
         """<p>Retrieve configuration details for specified name.</p>
@@ -402,8 +402,8 @@ class AsyncConfigurationResource:
 
     async def delete(
         self,
-        name: "capo_omics.types.configuration_name.ConfigurationName",
         *,
+        name: "capo_omics.types.configuration_name.ConfigurationName",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> None:
         """<p>Delete an existing configuration.</p>

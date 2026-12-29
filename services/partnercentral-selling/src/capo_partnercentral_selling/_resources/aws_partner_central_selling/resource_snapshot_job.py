@@ -51,12 +51,12 @@ class ResourceSnapshotJob:
 
     def create(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -125,9 +125,9 @@ class ResourceSnapshotJob:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_resource_snapshot_job_response.GetResourceSnapshotJobResponse":
         """<p>Use this action to retrieves information about a specific resource snapshot job.</p>
@@ -177,9 +177,9 @@ class ResourceSnapshotJob:
 
     def delete(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted.</p>
@@ -228,8 +228,8 @@ class ResourceSnapshotJob:
 
     def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -305,9 +305,9 @@ class ResourceSnapshotJob:
 
     def start_resource_snapshot_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Starts a resource snapshot job that has been previously created.</p>
@@ -355,9 +355,9 @@ class ResourceSnapshotJob:
 
     def stop_resource_snapshot_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Stops a resource snapshot job. The job must be started prior to being stopped.</p>
@@ -410,12 +410,12 @@ class AsyncResourceSnapshotJob:
 
     async def create(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -485,9 +485,9 @@ class AsyncResourceSnapshotJob:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.get_resource_snapshot_job_response.GetResourceSnapshotJobResponse":
         """<p>Use this action to retrieves information about a specific resource snapshot job.</p>
@@ -538,9 +538,9 @@ class AsyncResourceSnapshotJob:
 
     async def delete(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted.</p>
@@ -590,8 +590,8 @@ class AsyncResourceSnapshotJob:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -668,9 +668,9 @@ class AsyncResourceSnapshotJob:
 
     async def start_resource_snapshot_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Starts a resource snapshot job that has been previously created.</p>
@@ -719,9 +719,9 @@ class AsyncResourceSnapshotJob:
 
     async def stop_resource_snapshot_job(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> None:
         """<p>Stops a resource snapshot job. The job must be started prior to being stopped.</p>

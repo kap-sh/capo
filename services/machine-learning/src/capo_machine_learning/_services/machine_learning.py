@@ -250,10 +250,10 @@ class MachineLearningClient:
 
     def add_tags(
         self,
+        *,
         tags: "capo_machine_learning.types.tag_list.TagList",
         resource_id: "capo_machine_learning.types.entity_id.EntityId",
         resource_type: "capo_machine_learning.types.taggable_resource_type.TaggableResourceType",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.add_tags_output.AddTagsOutput":
         """<p>Adds one or more tags to an object, up to a limit of 10. Each tag consists of a key and an optional value. If you add a tag using a key that is already associated with the ML object, <code>AddTags</code> updates the tag's value.</p>
@@ -305,11 +305,11 @@ class MachineLearningClient:
 
     def create_batch_prediction(
         self,
+        *,
         batch_prediction_id: "capo_machine_learning.types.entity_id.EntityId",
         ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         batch_prediction_data_source_id: "capo_machine_learning.types.entity_id.EntityId",
         output_uri: "capo_machine_learning.types.s3_url.S3Url",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
         batch_prediction_name: Optional[
             "capo_machine_learning.types.entity_name.EntityName"
@@ -367,10 +367,10 @@ class MachineLearningClient:
 
     def create_data_source_from_rds(
         self,
+        *,
         data_source_id: "capo_machine_learning.types.entity_id.EntityId",
         rds_data: "capo_machine_learning.types.rds_data_spec.RDSDataSpec",
         role_arn: "capo_machine_learning.types.role_arn.RoleARN",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
         data_source_name: Optional[
             "capo_machine_learning.types.entity_name.EntityName"
@@ -442,10 +442,10 @@ class MachineLearningClient:
 
     def create_data_source_from_redshift(
         self,
+        *,
         data_source_id: "capo_machine_learning.types.entity_id.EntityId",
         data_spec: "capo_machine_learning.types.redshift_data_spec.RedshiftDataSpec",
         role_arn: "capo_machine_learning.types.role_arn.RoleARN",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
         data_source_name: Optional[
             "capo_machine_learning.types.entity_name.EntityName"
@@ -519,9 +519,9 @@ class MachineLearningClient:
 
     def create_data_source_from_s3(
         self,
+        *,
         data_source_id: "capo_machine_learning.types.entity_id.EntityId",
         data_spec: "capo_machine_learning.types.s3_data_spec.S3DataSpec",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
         data_source_name: Optional[
             "capo_machine_learning.types.entity_name.EntityName"
@@ -581,10 +581,10 @@ class MachineLearningClient:
 
     def create_evaluation(
         self,
+        *,
         evaluation_id: "capo_machine_learning.types.entity_id.EntityId",
         ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         evaluation_data_source_id: "capo_machine_learning.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
         evaluation_name: Optional[
             "capo_machine_learning.types.entity_name.EntityName"
@@ -640,10 +640,10 @@ class MachineLearningClient:
 
     def create_ml_model(
         self,
+        *,
         ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         ml_model_type: "capo_machine_learning.types.ml_model_type.MLModelType",
         training_data_source_id: "capo_machine_learning.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
         ml_model_name: Optional[
             "capo_machine_learning.types.entity_name.EntityName"
@@ -713,8 +713,8 @@ class MachineLearningClient:
 
     def create_realtime_endpoint(
         self,
-        ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         *,
+        ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.create_realtime_endpoint_output.CreateRealtimeEndpointOutput":
         """<p>Creates a real-time endpoint for the <code>MLModel</code>. The endpoint contains the URI of the <code>MLModel</code>; that is, the location to send real-time prediction requests for the specified <code>MLModel</code>.</p>
@@ -760,8 +760,8 @@ class MachineLearningClient:
 
     def delete_batch_prediction(
         self,
-        batch_prediction_id: "capo_machine_learning.types.entity_id.EntityId",
         *,
+        batch_prediction_id: "capo_machine_learning.types.entity_id.EntityId",
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.delete_batch_prediction_output.DeleteBatchPredictionOutput":
         """<p>Assigns the DELETED status to a <code>BatchPrediction</code>, rendering it unusable.</p> <p>After using the <code>DeleteBatchPrediction</code> operation, you can use the <a>GetBatchPrediction</a> operation to verify that the status of the <code>BatchPrediction</code> changed to DELETED.</p> <p> <b>Caution:</b> The result of the <code>DeleteBatchPrediction</code> operation is irreversible.</p>
@@ -807,8 +807,8 @@ class MachineLearningClient:
 
     def delete_data_source(
         self,
-        data_source_id: "capo_machine_learning.types.entity_id.EntityId",
         *,
+        data_source_id: "capo_machine_learning.types.entity_id.EntityId",
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.delete_data_source_output.DeleteDataSourceOutput":
         """<p>Assigns the DELETED status to a <code>DataSource</code>, rendering it unusable.</p> <p>After using the <code>DeleteDataSource</code> operation, you can use the <a>GetDataSource</a> operation to verify that the status of the <code>DataSource</code> changed to DELETED.</p> <p> <b>Caution:</b> The results of the <code>DeleteDataSource</code> operation are irreversible.</p>
@@ -854,8 +854,8 @@ class MachineLearningClient:
 
     def delete_evaluation(
         self,
-        evaluation_id: "capo_machine_learning.types.entity_id.EntityId",
         *,
+        evaluation_id: "capo_machine_learning.types.entity_id.EntityId",
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.delete_evaluation_output.DeleteEvaluationOutput":
         """<p>Assigns the <code>DELETED</code> status to an <code>Evaluation</code>, rendering it unusable.</p> <p>After invoking the <code>DeleteEvaluation</code> operation, you can use the <code>GetEvaluation</code> operation to verify that the status of the <code>Evaluation</code> changed to <code>DELETED</code>.</p> <p> <b>Caution:</b> The results of the <code>DeleteEvaluation</code> operation are irreversible.</p>
@@ -901,8 +901,8 @@ class MachineLearningClient:
 
     def delete_ml_model(
         self,
-        ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         *,
+        ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.delete_ml_model_output.DeleteMLModelOutput":
         """<p>Assigns the <code>DELETED</code> status to an <code>MLModel</code>, rendering it unusable.</p> <p>After using the <code>DeleteMLModel</code> operation, you can use the <code>GetMLModel</code> operation to verify that the status of the <code>MLModel</code> changed to DELETED.</p> <p> <b>Caution:</b> The result of the <code>DeleteMLModel</code> operation is irreversible.</p>
@@ -948,8 +948,8 @@ class MachineLearningClient:
 
     def delete_realtime_endpoint(
         self,
-        ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         *,
+        ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.delete_realtime_endpoint_output.DeleteRealtimeEndpointOutput":
         """<p>Deletes a real time endpoint of an <code>MLModel</code>.</p>
@@ -995,10 +995,10 @@ class MachineLearningClient:
 
     def delete_tags(
         self,
+        *,
         tag_keys: "capo_machine_learning.types.tag_key_list.TagKeyList",
         resource_id: "capo_machine_learning.types.entity_id.EntityId",
         resource_type: "capo_machine_learning.types.taggable_resource_type.TaggableResourceType",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.delete_tags_output.DeleteTagsOutput":
         """<p>Deletes the specified tags associated with an ML object. After this operation is complete, you can't recover deleted tags.</p> <p>If you specify a tag that doesn't exist, Amazon ML ignores it.</p>
@@ -2117,9 +2117,9 @@ class MachineLearningClient:
 
     def describe_tags(
         self,
+        *,
         resource_id: "capo_machine_learning.types.entity_id.EntityId",
         resource_type: "capo_machine_learning.types.taggable_resource_type.TaggableResourceType",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.describe_tags_output.DescribeTagsOutput":
         """<p>Describes one or more of the tags for your Amazon ML object.</p>
@@ -2167,8 +2167,8 @@ class MachineLearningClient:
 
     def get_batch_prediction(
         self,
-        batch_prediction_id: "capo_machine_learning.types.entity_id.EntityId",
         *,
+        batch_prediction_id: "capo_machine_learning.types.entity_id.EntityId",
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.get_batch_prediction_output.GetBatchPredictionOutput":
         """<p>Returns a <code>BatchPrediction</code> that includes detailed metadata, status, and data file information for a <code>Batch Prediction</code> request.</p>
@@ -2214,8 +2214,8 @@ class MachineLearningClient:
 
     def get_data_source(
         self,
-        data_source_id: "capo_machine_learning.types.entity_id.EntityId",
         *,
+        data_source_id: "capo_machine_learning.types.entity_id.EntityId",
         config_overrides: Optional[MachineLearningClientConfig] = None,
         verbose: Optional["capo_machine_learning.types.verbose.Verbose"] = None,
     ) -> "capo_machine_learning.types.get_data_source_output.GetDataSourceOutput":
@@ -2265,8 +2265,8 @@ class MachineLearningClient:
 
     def get_evaluation(
         self,
-        evaluation_id: "capo_machine_learning.types.entity_id.EntityId",
         *,
+        evaluation_id: "capo_machine_learning.types.entity_id.EntityId",
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.get_evaluation_output.GetEvaluationOutput":
         """<p>Returns an <code>Evaluation</code> that includes metadata as well as the current status of the <code>Evaluation</code>.</p>
@@ -2312,8 +2312,8 @@ class MachineLearningClient:
 
     def get_ml_model(
         self,
-        ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         *,
+        ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         config_overrides: Optional[MachineLearningClientConfig] = None,
         verbose: Optional["capo_machine_learning.types.verbose.Verbose"] = None,
     ) -> "capo_machine_learning.types.get_ml_model_output.GetMLModelOutput":
@@ -2363,10 +2363,10 @@ class MachineLearningClient:
 
     def predict(
         self,
+        *,
         ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         record: "capo_machine_learning.types.record.Record",
         predict_endpoint: "capo_machine_learning.types.vip_url.VipURL",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.predict_output.PredictOutput":
         """<p>Generates a prediction for the observation using the specified <code>ML Model</code>.</p> <p> <b>Note:</b> Not all response parameters will be populated. Whether a response parameter is populated depends on the type of model requested.</p>
@@ -2416,9 +2416,9 @@ class MachineLearningClient:
 
     def update_batch_prediction(
         self,
+        *,
         batch_prediction_id: "capo_machine_learning.types.entity_id.EntityId",
         batch_prediction_name: "capo_machine_learning.types.entity_name.EntityName",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.update_batch_prediction_output.UpdateBatchPredictionOutput":
         """<p>Updates the <code>BatchPredictionName</code> of a <code>BatchPrediction</code>.</p> <p>You can use the <code>GetBatchPrediction</code> operation to view the contents of the updated data element.</p>
@@ -2466,9 +2466,9 @@ class MachineLearningClient:
 
     def update_data_source(
         self,
+        *,
         data_source_id: "capo_machine_learning.types.entity_id.EntityId",
         data_source_name: "capo_machine_learning.types.entity_name.EntityName",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.update_data_source_output.UpdateDataSourceOutput":
         """<p>Updates the <code>DataSourceName</code> of a <code>DataSource</code>.</p> <p>You can use the <code>GetDataSource</code> operation to view the contents of the updated data element.</p>
@@ -2516,9 +2516,9 @@ class MachineLearningClient:
 
     def update_evaluation(
         self,
+        *,
         evaluation_id: "capo_machine_learning.types.entity_id.EntityId",
         evaluation_name: "capo_machine_learning.types.entity_name.EntityName",
-        *,
         config_overrides: Optional[MachineLearningClientConfig] = None,
     ) -> "capo_machine_learning.types.update_evaluation_output.UpdateEvaluationOutput":
         """<p>Updates the <code>EvaluationName</code> of an <code>Evaluation</code>.</p> <p>You can use the <code>GetEvaluation</code> operation to view the contents of the updated data element.</p>
@@ -2566,8 +2566,8 @@ class MachineLearningClient:
 
     def update_ml_model(
         self,
-        ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         *,
+        ml_model_id: "capo_machine_learning.types.entity_id.EntityId",
         config_overrides: Optional[MachineLearningClientConfig] = None,
         ml_model_name: Optional[
             "capo_machine_learning.types.entity_name.EntityName"

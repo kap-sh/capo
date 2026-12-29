@@ -144,7 +144,7 @@ async def main():
         before = next(v for v, labels in stages.items() if "AWSPREVIOUS" in labels)
         await secrets_manager.update_secret_version_stage(
             "prod/app/api-key",
-            "AWSCURRENT",
+            version_stage="AWSCURRENT",
             move_to_version_id=before,
             remove_from_version_id=current,
         )

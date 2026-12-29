@@ -170,8 +170,8 @@ class MarketplaceEntitlementServiceClient:
 
     def get_entitlements(
         self,
-        product_code: "capo_marketplace_entitlement_service.types.product_code.ProductCode",
         *,
+        product_code: "capo_marketplace_entitlement_service.types.product_code.ProductCode",
         config_overrides: Optional[MarketplaceEntitlementServiceClientConfig] = None,
         filter: Optional[
             "capo_marketplace_entitlement_service.types.get_entitlement_filters.GetEntitlementFilters"
@@ -246,8 +246,8 @@ class MarketplaceEntitlementServiceClient:
 
     def iter_get_entitlements(
         self,
-        product_code: "capo_marketplace_entitlement_service.types.product_code.ProductCode",
         *,
+        product_code: "capo_marketplace_entitlement_service.types.product_code.ProductCode",
         config_overrides: Optional[MarketplaceEntitlementServiceClientConfig] = None,
         filter: Optional[
             "capo_marketplace_entitlement_service.types.get_entitlement_filters.GetEntitlementFilters"
@@ -262,8 +262,8 @@ class MarketplaceEntitlementServiceClient:
         _token = next_token
         while True:
             _response = self.get_entitlements(
-                product_code=product_code,
                 config_overrides=config_overrides,
+                product_code=product_code,
                 filter=filter,
                 next_token=_token,
                 max_results=max_results,

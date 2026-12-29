@@ -270,9 +270,9 @@ class AccessAnalyzerClient:
 
     def apply_archive_rule(
         self,
+        *,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         rule_name: "capo_accessanalyzer.types.name.Name",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> None:
@@ -325,8 +325,8 @@ class AccessAnalyzerClient:
 
     def cancel_policy_generation(
         self,
-        job_id: "capo_accessanalyzer.types.job_id.JobId",
         *,
+        job_id: "capo_accessanalyzer.types.job_id.JobId",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.cancel_policy_generation_response.CancelPolicyGenerationResponse":
         """<p>Cancels the requested policy generation.</p>
@@ -373,10 +373,10 @@ class AccessAnalyzerClient:
 
     def check_access_not_granted(
         self,
+        *,
         policy_document: "capo_accessanalyzer.types.access_check_policy_document.AccessCheckPolicyDocument",
         access: "capo_accessanalyzer.types.access_list.AccessList",
         policy_type: "capo_accessanalyzer.types.access_check_policy_type.AccessCheckPolicyType",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.check_access_not_granted_response.CheckAccessNotGrantedResponse":
         """<p>Checks whether the specified access isn't allowed by a policy.</p>
@@ -450,10 +450,10 @@ class AccessAnalyzerClient:
 
     def check_no_new_access(
         self,
+        *,
         new_policy_document: "capo_accessanalyzer.types.access_check_policy_document.AccessCheckPolicyDocument",
         existing_policy_document: "capo_accessanalyzer.types.access_check_policy_document.AccessCheckPolicyDocument",
         policy_type: "capo_accessanalyzer.types.access_check_policy_type.AccessCheckPolicyType",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.check_no_new_access_response.CheckNoNewAccessResponse":
         """<p>Checks whether new access is allowed for an updated policy when compared to the existing policy.</p> <p>You can find examples for reference policies and learn how to set up and run a custom policy check for new access in the <a href="https://github.com/aws-samples/iam-access-analyzer-custom-policy-check-samples">IAM Access Analyzer custom policy checks samples</a> repository on GitHub. The reference policies in this repository are meant to be passed to the <code>existingPolicyDocument</code> request parameter.</p>
@@ -518,9 +518,9 @@ class AccessAnalyzerClient:
 
     def check_no_public_access(
         self,
+        *,
         policy_document: "capo_accessanalyzer.types.access_check_policy_document.AccessCheckPolicyDocument",
         resource_type: "capo_accessanalyzer.types.access_check_resource_type.AccessCheckResourceType",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.check_no_public_access_response.CheckNoPublicAccessResponse":
         """<p>Checks whether a resource policy can grant public access to the specified resource type.</p>
@@ -589,9 +589,9 @@ class AccessAnalyzerClient:
 
     def create_access_preview(
         self,
+        *,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         configurations: "capo_accessanalyzer.types.configurations_map.ConfigurationsMap",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_accessanalyzer.types.create_access_preview_response.CreateAccessPreviewResponse":
@@ -648,8 +648,8 @@ class AccessAnalyzerClient:
 
     def create_service_linked_analyzer(
         self,
-        type: "capo_accessanalyzer.types.type.Type",
         *,
+        type: "capo_accessanalyzer.types.type.Type",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         archive_rules: Optional[
             "capo_accessanalyzer.types.inline_archive_rules_list.InlineArchiveRulesList"
@@ -715,9 +715,9 @@ class AccessAnalyzerClient:
 
     def generate_finding_recommendation(
         self,
+        *,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         id: str,
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> None:
         """<p>Creates a recommendation for an unused permissions finding.</p>
@@ -772,9 +772,9 @@ class AccessAnalyzerClient:
 
     def get_access_preview(
         self,
+        *,
         access_preview_id: "capo_accessanalyzer.types.access_preview_id.AccessPreviewId",
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> (
         "capo_accessanalyzer.types.get_access_preview_response.GetAccessPreviewResponse"
@@ -826,9 +826,9 @@ class AccessAnalyzerClient:
 
     def get_analyzed_resource(
         self,
+        *,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         resource_arn: "capo_accessanalyzer.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.get_analyzed_resource_response.GetAnalyzedResourceResponse":
         """<p>Retrieves information about a resource that was analyzed.</p> <note> <p>This action is supported only for external access analyzers.</p> </note>
@@ -878,9 +878,9 @@ class AccessAnalyzerClient:
 
     def get_finding(
         self,
+        *,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         id: "capo_accessanalyzer.types.finding_id.FindingId",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.get_finding_response.GetFindingResponse":
         """<p>Retrieves information about the specified finding. GetFinding and GetFindingV2 both use <code>access-analyzer:GetFinding</code> in the <code>Action</code> element of an IAM policy statement. You must have permission to perform the <code>access-analyzer:GetFinding</code> action.</p> <note> <p>GetFinding is supported only for external access analyzers. You must use GetFindingV2 for internal and unused access analyzers.</p> </note>
@@ -930,9 +930,9 @@ class AccessAnalyzerClient:
 
     def get_finding_recommendation(
         self,
+        *,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         id: str,
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
@@ -1004,9 +1004,9 @@ class AccessAnalyzerClient:
 
     def iter_get_finding_recommendation(
         self,
+        *,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         id: str,
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
@@ -1014,9 +1014,9 @@ class AccessAnalyzerClient:
         _token = next_token
         while True:
             _response = self.get_finding_recommendation(
+                config_overrides=config_overrides,
                 analyzer_arn=analyzer_arn,
                 id=id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1030,8 +1030,8 @@ class AccessAnalyzerClient:
 
     def get_findings_statistics(
         self,
-        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         *,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.get_findings_statistics_response.GetFindingsStatisticsResponse":
         """<p>Retrieves a list of aggregated finding statistics for an external access or unused access analyzer.</p>
@@ -1079,9 +1079,9 @@ class AccessAnalyzerClient:
 
     def get_finding_v2(
         self,
+        *,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         id: "capo_accessanalyzer.types.finding_id.FindingId",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
@@ -1139,9 +1139,9 @@ class AccessAnalyzerClient:
 
     def iter_get_finding_v2(
         self,
+        *,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         id: "capo_accessanalyzer.types.finding_id.FindingId",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
@@ -1149,9 +1149,9 @@ class AccessAnalyzerClient:
         _token = next_token
         while True:
             _response = self.get_finding_v2(
+                config_overrides=config_overrides,
                 analyzer_arn=analyzer_arn,
                 id=id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1165,8 +1165,8 @@ class AccessAnalyzerClient:
 
     def get_generated_policy(
         self,
-        job_id: "capo_accessanalyzer.types.job_id.JobId",
         *,
+        job_id: "capo_accessanalyzer.types.job_id.JobId",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         include_resource_placeholders: Optional[bool] = None,
         include_service_level_template: Optional[bool] = None,
@@ -1221,9 +1221,9 @@ class AccessAnalyzerClient:
 
     def list_access_preview_findings(
         self,
+        *,
         access_preview_id: "capo_accessanalyzer.types.access_preview_id.AccessPreviewId",
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         filter: Optional[
             "capo_accessanalyzer.types.filter_criteria_map.FilterCriteriaMap"
@@ -1288,9 +1288,9 @@ class AccessAnalyzerClient:
 
     def iter_list_access_preview_findings(
         self,
+        *,
         access_preview_id: "capo_accessanalyzer.types.access_preview_id.AccessPreviewId",
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         filter: Optional[
             "capo_accessanalyzer.types.filter_criteria_map.FilterCriteriaMap"
@@ -1301,9 +1301,9 @@ class AccessAnalyzerClient:
         _token = next_token
         while True:
             _response = self.list_access_preview_findings(
+                config_overrides=config_overrides,
                 access_preview_id=access_preview_id,
                 analyzer_arn=analyzer_arn,
-                config_overrides=config_overrides,
                 filter=filter,
                 next_token=_token,
                 max_results=max_results,
@@ -1318,8 +1318,8 @@ class AccessAnalyzerClient:
 
     def list_access_previews(
         self,
-        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         *,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
         max_results: Optional[int] = None,
@@ -1375,8 +1375,8 @@ class AccessAnalyzerClient:
 
     def iter_list_access_previews(
         self,
-        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         *,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
         max_results: Optional[int] = None,
@@ -1384,8 +1384,8 @@ class AccessAnalyzerClient:
         _token = next_token
         while True:
             _response = self.list_access_previews(
-                analyzer_arn=analyzer_arn,
                 config_overrides=config_overrides,
+                analyzer_arn=analyzer_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1399,8 +1399,8 @@ class AccessAnalyzerClient:
 
     def list_analyzed_resources(
         self,
-        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         *,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         resource_type: Optional[
             "capo_accessanalyzer.types.resource_type.ResourceType"
@@ -1462,8 +1462,8 @@ class AccessAnalyzerClient:
 
     def iter_list_analyzed_resources(
         self,
-        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         *,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         resource_type: Optional[
             "capo_accessanalyzer.types.resource_type.ResourceType"
@@ -1474,8 +1474,8 @@ class AccessAnalyzerClient:
         _token = next_token
         while True:
             _response = self.list_analyzed_resources(
-                analyzer_arn=analyzer_arn,
                 config_overrides=config_overrides,
+                analyzer_arn=analyzer_arn,
                 resource_type=resource_type,
                 next_token=_token,
                 max_results=max_results,
@@ -1490,8 +1490,8 @@ class AccessAnalyzerClient:
 
     def list_findings(
         self,
-        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         *,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         filter: Optional[
             "capo_accessanalyzer.types.filter_criteria_map.FilterCriteriaMap"
@@ -1557,8 +1557,8 @@ class AccessAnalyzerClient:
 
     def iter_list_findings(
         self,
-        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         *,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         filter: Optional[
             "capo_accessanalyzer.types.filter_criteria_map.FilterCriteriaMap"
@@ -1570,8 +1570,8 @@ class AccessAnalyzerClient:
         _token = next_token
         while True:
             _response = self.list_findings(
-                analyzer_arn=analyzer_arn,
                 config_overrides=config_overrides,
+                analyzer_arn=analyzer_arn,
                 filter=filter,
                 sort=sort,
                 next_token=_token,
@@ -1587,8 +1587,8 @@ class AccessAnalyzerClient:
 
     def list_findings_v2(
         self,
-        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         *,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         filter: Optional[
             "capo_accessanalyzer.types.filter_criteria_map.FilterCriteriaMap"
@@ -1653,8 +1653,8 @@ class AccessAnalyzerClient:
 
     def iter_list_findings_v2(
         self,
-        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         *,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         filter: Optional[
             "capo_accessanalyzer.types.filter_criteria_map.FilterCriteriaMap"
@@ -1666,8 +1666,8 @@ class AccessAnalyzerClient:
         _token = next_token
         while True:
             _response = self.list_findings_v2(
-                analyzer_arn=analyzer_arn,
                 config_overrides=config_overrides,
+                analyzer_arn=analyzer_arn,
                 filter=filter,
                 max_results=max_results,
                 next_token=_token,
@@ -1767,8 +1767,8 @@ class AccessAnalyzerClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves a list of tags applied to the specified resource.</p>
@@ -1816,8 +1816,8 @@ class AccessAnalyzerClient:
 
     def start_policy_generation(
         self,
-        policy_generation_details: "capo_accessanalyzer.types.policy_generation_details.PolicyGenerationDetails",
         *,
+        policy_generation_details: "capo_accessanalyzer.types.policy_generation_details.PolicyGenerationDetails",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         cloud_trail_details: Optional[
             "capo_accessanalyzer.types.cloud_trail_details.CloudTrailDetails"
@@ -1877,9 +1877,9 @@ class AccessAnalyzerClient:
 
     def start_resource_scan(
         self,
+        *,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         resource_arn: "capo_accessanalyzer.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         resource_owner_account: Optional[str] = None,
     ) -> None:
@@ -1931,9 +1931,9 @@ class AccessAnalyzerClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_accessanalyzer.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.tag_resource_response.TagResourceResponse":
         """<p>Adds a tag to the specified resource.</p>
@@ -1983,9 +1983,9 @@ class AccessAnalyzerClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_accessanalyzer.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag from the specified resource.</p>
@@ -2035,9 +2035,9 @@ class AccessAnalyzerClient:
 
     def update_findings(
         self,
+        *,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
         status: "capo_accessanalyzer.types.finding_status_update.FindingStatusUpdate",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         ids: Optional["capo_accessanalyzer.types.finding_id_list.FindingIdList"] = None,
         resource_arn: Optional[
@@ -2100,9 +2100,9 @@ class AccessAnalyzerClient:
 
     def validate_policy(
         self,
+        *,
         policy_document: "capo_accessanalyzer.types.policy_document.PolicyDocument",
         policy_type: "capo_accessanalyzer.types.policy_type.PolicyType",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         locale: Optional["capo_accessanalyzer.types.locale.Locale"] = None,
         max_results: Optional[int] = None,
@@ -2169,9 +2169,9 @@ class AccessAnalyzerClient:
 
     def iter_validate_policy(
         self,
+        *,
         policy_document: "capo_accessanalyzer.types.policy_document.PolicyDocument",
         policy_type: "capo_accessanalyzer.types.policy_type.PolicyType",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         locale: Optional["capo_accessanalyzer.types.locale.Locale"] = None,
         max_results: Optional[int] = None,
@@ -2183,12 +2183,12 @@ class AccessAnalyzerClient:
         _token = next_token
         while True:
             _response = self.validate_policy(
-                policy_document=policy_document,
-                policy_type=policy_type,
                 config_overrides=config_overrides,
                 locale=locale,
                 max_results=max_results,
                 next_token=_token,
+                policy_document=policy_document,
+                policy_type=policy_type,
                 validate_policy_resource_type=validate_policy_resource_type,
             )
             _page = _resolve_path(_response, ("findings",))
@@ -2201,9 +2201,9 @@ class AccessAnalyzerClient:
 
     def create_analyzer(
         self,
+        *,
         analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         type: "capo_accessanalyzer.types.type.Type",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         archive_rules: Optional[
             "capo_accessanalyzer.types.inline_archive_rules_list.InlineArchiveRulesList"
@@ -2275,8 +2275,8 @@ class AccessAnalyzerClient:
 
     def get_analyzer(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.get_analyzer_response.GetAnalyzerResponse":
         """<p>Retrieves information about the specified analyzer.</p>
@@ -2324,8 +2324,8 @@ class AccessAnalyzerClient:
 
     def update_analyzer(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         configuration: Optional[
             "capo_accessanalyzer.types.analyzer_configuration.AnalyzerConfiguration"
@@ -2379,8 +2379,8 @@ class AccessAnalyzerClient:
 
     def delete_analyzer(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> None:
@@ -2511,8 +2511,8 @@ class AccessAnalyzerClient:
 
     def delete_service_linked_analyzer(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> None:
@@ -2564,10 +2564,10 @@ class AccessAnalyzerClient:
 
     def create_archive_rule(
         self,
+        *,
         analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         rule_name: "capo_accessanalyzer.types.name.Name",
         filter: "capo_accessanalyzer.types.filter_criteria_map.FilterCriteriaMap",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> None:
@@ -2624,9 +2624,9 @@ class AccessAnalyzerClient:
 
     def get_archive_rule(
         self,
+        *,
         analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         rule_name: "capo_accessanalyzer.types.name.Name",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
     ) -> "capo_accessanalyzer.types.get_archive_rule_response.GetArchiveRuleResponse":
         """<p>Retrieves information about an archive rule.</p> <p>To learn about filter keys that you can use to create an archive rule, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-filter-keys.html">IAM Access Analyzer filter keys</a> in the <b>IAM User Guide</b>.</p>
@@ -2676,10 +2676,10 @@ class AccessAnalyzerClient:
 
     def update_archive_rule(
         self,
+        *,
         analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         rule_name: "capo_accessanalyzer.types.name.Name",
         filter: "capo_accessanalyzer.types.filter_criteria_map.FilterCriteriaMap",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> None:
@@ -2734,9 +2734,9 @@ class AccessAnalyzerClient:
 
     def delete_archive_rule(
         self,
+        *,
         analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         rule_name: "capo_accessanalyzer.types.name.Name",
-        *,
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> None:
@@ -2789,8 +2789,8 @@ class AccessAnalyzerClient:
 
     def list_archive_rules(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
         max_results: Optional[int] = None,
@@ -2847,8 +2847,8 @@ class AccessAnalyzerClient:
 
     def iter_list_archive_rules(
         self,
-        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         *,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
         config_overrides: Optional[AccessAnalyzerClientConfig] = None,
         next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
         max_results: Optional[int] = None,
@@ -2856,8 +2856,8 @@ class AccessAnalyzerClient:
         _token = next_token
         while True:
             _response = self.list_archive_rules(
-                analyzer_name=analyzer_name,
                 config_overrides=config_overrides,
+                analyzer_name=analyzer_name,
                 next_token=_token,
                 max_results=max_results,
             )

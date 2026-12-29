@@ -439,10 +439,10 @@ class AsyncLicenseManagerClient:
     async def checkout_borrow_license(
         self,
         license_arn: "capo_license_manager.types.arn.Arn",
+        *,
         entitlements: "capo_license_manager.types.entitlement_data_list.EntitlementDataList",
         digital_signature_method: "capo_license_manager.types.digital_signature_method.DigitalSignatureMethod",
         client_token: "capo_license_manager.types.client_token.ClientToken",
-        *,
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         node_id: Optional["capo_license_manager.types.string.String"] = None,
         checkout_metadata: Optional[
@@ -514,11 +514,11 @@ class AsyncLicenseManagerClient:
     async def checkout_license(
         self,
         product_sku: "capo_license_manager.types.string.String",
+        *,
         checkout_type: "capo_license_manager.types.checkout_type.CheckoutType",
         key_fingerprint: "capo_license_manager.types.string.String",
         entitlements: "capo_license_manager.types.entitlement_data_list.EntitlementDataList",
         client_token: "capo_license_manager.types.client_token.ClientToken",
-        *,
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         beneficiary: Optional["capo_license_manager.types.string.String"] = None,
         node_id: Optional["capo_license_manager.types.string.String"] = None,
@@ -588,13 +588,13 @@ class AsyncLicenseManagerClient:
 
     async def create_grant(
         self,
-        client_token: "capo_license_manager.types.client_token.ClientToken",
         grant_name: "capo_license_manager.types.string.String",
+        *,
+        client_token: "capo_license_manager.types.client_token.ClientToken",
         license_arn: "capo_license_manager.types.arn.Arn",
         principals: "capo_license_manager.types.principal_arn_list.PrincipalArnList",
         home_region: "capo_license_manager.types.string.String",
         allowed_operations: "capo_license_manager.types.allowed_operation_list.AllowedOperationList",
-        *,
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         tags: Optional["capo_license_manager.types.tag_list.TagList"] = None,
         grant_type: Optional["capo_license_manager.types.grant_type.GrantType"] = None,
@@ -667,9 +667,9 @@ class AsyncLicenseManagerClient:
 
     async def create_grant_version(
         self,
-        client_token: "capo_license_manager.types.client_token.ClientToken",
         grant_arn: "capo_license_manager.types.arn.Arn",
         *,
+        client_token: "capo_license_manager.types.client_token.ClientToken",
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         grant_name: Optional["capo_license_manager.types.string.String"] = None,
         allowed_operations: Optional[
@@ -751,6 +751,7 @@ class AsyncLicenseManagerClient:
     async def create_license(
         self,
         license_name: "capo_license_manager.types.string.String",
+        *,
         product_name: "capo_license_manager.types.string.String",
         product_sku: "capo_license_manager.types.string.String",
         issuer: "capo_license_manager.types.issuer.Issuer",
@@ -760,7 +761,6 @@ class AsyncLicenseManagerClient:
         beneficiary: "capo_license_manager.types.string.String",
         consumption_configuration: "capo_license_manager.types.consumption_configuration.ConsumptionConfiguration",
         client_token: "capo_license_manager.types.client_token.ClientToken",
-        *,
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         license_metadata: Optional[
             "capo_license_manager.types.metadata_list.MetadataList"
@@ -840,10 +840,10 @@ class AsyncLicenseManagerClient:
     async def create_license_asset_group(
         self,
         name: "capo_license_manager.types.license_asset_resource_name.LicenseAssetResourceName",
+        *,
         license_asset_group_configurations: "capo_license_manager.types.license_asset_group_configuration_list.LicenseAssetGroupConfigurationList",
         associated_license_asset_ruleset_ar_ns: "capo_license_manager.types.license_asset_ruleset_arn_list.LicenseAssetRulesetArnList",
         client_token: "capo_license_manager.types.string.String",
-        *,
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         description: Optional[
             "capo_license_manager.types.license_asset_resource_description.LicenseAssetResourceDescription"
@@ -916,9 +916,9 @@ class AsyncLicenseManagerClient:
     async def create_license_asset_ruleset(
         self,
         name: "capo_license_manager.types.license_asset_resource_name.LicenseAssetResourceName",
+        *,
         rules: "capo_license_manager.types.license_asset_rule_list.LicenseAssetRuleList",
         client_token: "capo_license_manager.types.string.String",
-        *,
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         description: Optional[
             "capo_license_manager.types.license_asset_resource_description.LicenseAssetResourceDescription"
@@ -983,8 +983,8 @@ class AsyncLicenseManagerClient:
     async def create_license_configuration(
         self,
         name: "capo_license_manager.types.string.String",
-        license_counting_type: "capo_license_manager.types.license_counting_type.LicenseCountingType",
         *,
+        license_counting_type: "capo_license_manager.types.license_counting_type.LicenseCountingType",
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         description: Optional["capo_license_manager.types.string.String"] = None,
         license_count: Optional["capo_license_manager.types.box_long.BoxLong"] = None,
@@ -1077,9 +1077,9 @@ class AsyncLicenseManagerClient:
     async def create_license_conversion_task_for_resource(
         self,
         resource_arn: "capo_license_manager.types.arn.Arn",
+        *,
         source_license_context: "capo_license_manager.types.license_conversion_context.LicenseConversionContext",
         destination_license_context: "capo_license_manager.types.license_conversion_context.LicenseConversionContext",
-        *,
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
     ) -> "capo_license_manager.types.create_license_conversion_task_for_resource_response.CreateLicenseConversionTaskForResourceResponse":
         """<p>Creates a new license conversion task.</p>
@@ -1134,11 +1134,11 @@ class AsyncLicenseManagerClient:
     async def create_license_manager_report_generator(
         self,
         report_generator_name: "capo_license_manager.types.report_generator_name.ReportGeneratorName",
+        *,
         type: "capo_license_manager.types.report_type_list.ReportTypeList",
         report_context: "capo_license_manager.types.report_context.ReportContext",
         report_frequency: "capo_license_manager.types.report_frequency.ReportFrequency",
         client_token: "capo_license_manager.types.client_request_token.ClientRequestToken",
-        *,
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         description: Optional["capo_license_manager.types.string.String"] = None,
         tags: Optional["capo_license_manager.types.tag_list.TagList"] = None,
@@ -1207,6 +1207,7 @@ class AsyncLicenseManagerClient:
     async def create_license_version(
         self,
         license_arn: "capo_license_manager.types.arn.Arn",
+        *,
         license_name: "capo_license_manager.types.string.String",
         product_name: "capo_license_manager.types.string.String",
         issuer: "capo_license_manager.types.issuer.Issuer",
@@ -1216,7 +1217,6 @@ class AsyncLicenseManagerClient:
         consumption_configuration: "capo_license_manager.types.consumption_configuration.ConsumptionConfiguration",
         status: "capo_license_manager.types.license_status.LicenseStatus",
         client_token: "capo_license_manager.types.client_token.ClientToken",
-        *,
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         license_metadata: Optional[
             "capo_license_manager.types.metadata_list.MetadataList"
@@ -1301,8 +1301,8 @@ class AsyncLicenseManagerClient:
     async def create_token(
         self,
         license_arn: "capo_license_manager.types.arn.Arn",
-        client_token: "capo_license_manager.types.client_token.ClientToken",
         *,
+        client_token: "capo_license_manager.types.client_token.ClientToken",
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         role_arns: Optional["capo_license_manager.types.arn_list.ArnList"] = None,
         expiration_in_days: Optional[
@@ -1373,8 +1373,8 @@ class AsyncLicenseManagerClient:
     async def delete_grant(
         self,
         grant_arn: "capo_license_manager.types.arn.Arn",
-        version: "capo_license_manager.types.string.String",
         *,
+        version: "capo_license_manager.types.string.String",
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         status_reason: Optional[
             "capo_license_manager.types.status_reason_message.StatusReasonMessage"
@@ -1434,8 +1434,8 @@ class AsyncLicenseManagerClient:
     async def delete_license(
         self,
         license_arn: "capo_license_manager.types.arn.Arn",
-        source_version: "capo_license_manager.types.string.String",
         *,
+        source_version: "capo_license_manager.types.string.String",
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
     ) -> "capo_license_manager.types.delete_license_response.DeleteLicenseResponse":
         """<p>Deletes the specified license.</p>
@@ -2319,8 +2319,8 @@ class AsyncLicenseManagerClient:
     async def list_assets_for_license_asset_group(
         self,
         license_asset_group_arn: "capo_license_manager.types.string.String",
-        asset_type: "capo_license_manager.types.string.String",
         *,
+        asset_type: "capo_license_manager.types.string.String",
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         max_results: Optional[
             "capo_license_manager.types.box_integer.BoxInteger"
@@ -3701,8 +3701,8 @@ class AsyncLicenseManagerClient:
     async def tag_resource(
         self,
         resource_arn: "capo_license_manager.types.string.String",
-        tags: "capo_license_manager.types.tag_list.TagList",
         *,
+        tags: "capo_license_manager.types.tag_list.TagList",
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
     ) -> "capo_license_manager.types.tag_resource_response.TagResourceResponse":
         """<p>Adds the specified tags to the specified resource. The following resources support tagging in License Manager:</p> <ul> <li> <p>Licenses</p> </li> <li> <p>Grants</p> </li> <li> <p>License configurations</p> </li> <li> <p>Report generators</p> </li> </ul>
@@ -3755,8 +3755,8 @@ class AsyncLicenseManagerClient:
     async def untag_resource(
         self,
         resource_arn: "capo_license_manager.types.string.String",
-        tag_keys: "capo_license_manager.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_license_manager.types.tag_key_list.TagKeyList",
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
     ) -> "capo_license_manager.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags from the specified resource.</p>
@@ -3808,10 +3808,10 @@ class AsyncLicenseManagerClient:
 
     async def update_license_asset_group(
         self,
-        associated_license_asset_ruleset_ar_ns: "capo_license_manager.types.license_asset_ruleset_arn_list.LicenseAssetRulesetArnList",
         license_asset_group_arn: "capo_license_manager.types.arn.Arn",
-        client_token: "capo_license_manager.types.string.String",
         *,
+        associated_license_asset_ruleset_ar_ns: "capo_license_manager.types.license_asset_ruleset_arn_list.LicenseAssetRulesetArnList",
+        client_token: "capo_license_manager.types.string.String",
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         name: Optional[
             "capo_license_manager.types.license_asset_resource_name.LicenseAssetResourceName"
@@ -3897,10 +3897,10 @@ class AsyncLicenseManagerClient:
 
     async def update_license_asset_ruleset(
         self,
-        rules: "capo_license_manager.types.license_asset_rule_list.LicenseAssetRuleList",
         license_asset_ruleset_arn: "capo_license_manager.types.arn.Arn",
-        client_token: "capo_license_manager.types.string.String",
         *,
+        rules: "capo_license_manager.types.license_asset_rule_list.LicenseAssetRuleList",
+        client_token: "capo_license_manager.types.string.String",
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         name: Optional[
             "capo_license_manager.types.license_asset_resource_name.LicenseAssetResourceName"
@@ -4065,12 +4065,12 @@ class AsyncLicenseManagerClient:
     async def update_license_manager_report_generator(
         self,
         license_manager_report_generator_arn: "capo_license_manager.types.string.String",
+        *,
         report_generator_name: "capo_license_manager.types.report_generator_name.ReportGeneratorName",
         type: "capo_license_manager.types.report_type_list.ReportTypeList",
         report_context: "capo_license_manager.types.report_context.ReportContext",
         report_frequency: "capo_license_manager.types.report_frequency.ReportFrequency",
         client_token: "capo_license_manager.types.client_request_token.ClientRequestToken",
-        *,
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         description: Optional["capo_license_manager.types.string.String"] = None,
     ) -> "capo_license_manager.types.update_license_manager_report_generator_response.UpdateLicenseManagerReportGeneratorResponse":

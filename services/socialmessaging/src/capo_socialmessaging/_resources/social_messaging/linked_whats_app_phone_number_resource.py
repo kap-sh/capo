@@ -70,8 +70,8 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def read(
         self,
-        id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[SocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.get_linked_whats_app_business_account_phone_number_output.GetLinkedWhatsAppBusinessAccountPhoneNumberOutput":
         """<p>Retrieve the WABA account id and phone number details of a WhatsApp business account phone number.</p>
@@ -122,9 +122,9 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def delete_whats_app_message_media(
         self,
+        *,
         media_id: "capo_socialmessaging.types.whats_app_media_id.WhatsAppMediaId",
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
-        *,
         config_overrides: Optional[SocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.delete_whats_app_message_media_output.DeleteWhatsAppMessageMediaOutput":
         """<p>Delete a media object from the WhatsApp service. If the object is still in an Amazon S3 bucket you should delete it from there too.</p>
@@ -177,8 +177,8 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def delete_whats_app_username(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[SocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.delete_whats_app_username_output.DeleteWhatsAppUsernameOutput":
         """<p>Deletes the business username of a WhatsApp business phone number. Other businesses can then claim the username.</p> <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
@@ -228,8 +228,8 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def get_whats_app_business_public_key(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[SocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.get_whats_app_business_public_key_output.GetWhatsAppBusinessPublicKeyOutput":
         """<p>Retrieves the business public key for a phone number and its signature status.</p>
@@ -280,8 +280,8 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def get_whats_app_call_permission(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[SocialMessagingClientConfig] = None,
         destination_phone_number: Optional[
             "capo_socialmessaging.types.whats_app_destination_phone_number.WhatsAppDestinationPhoneNumber"
@@ -354,9 +354,9 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def get_whats_app_message_media(
         self,
+        *,
         media_id: "capo_socialmessaging.types.whats_app_media_id.WhatsAppMediaId",
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
-        *,
         config_overrides: Optional[SocialMessagingClientConfig] = None,
         metadata_only: Optional[bool] = None,
         destination_s3_presigned_url: Optional[
@@ -435,8 +435,8 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def list_whats_app_username_suggestions(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[SocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.list_whats_app_username_suggestions_output.ListWhatsAppUsernameSuggestionsOutput":
         """<p>Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp business phone number. A reserved username is more likely to be approved. To adopt one, call <code>UpdateWhatsAppUsername</code>. If a Facebook Page or Instagram account already uses a suggested username, you must link your phone number to that account first.</p> <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
@@ -486,8 +486,8 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def post_whats_app_message_media(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[SocialMessagingClientConfig] = None,
         source_s3_presigned_url: Optional[
             "capo_socialmessaging.types.s3_presigned_url.S3PresignedUrl"
@@ -558,8 +558,8 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def put_whats_app_business_public_key(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[SocialMessagingClientConfig] = None,
         business_public_key: Optional[
             "capo_socialmessaging.types.business_public_key_pem.BusinessPublicKeyPem"
@@ -622,10 +622,10 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def send_whats_app_call_event(
         self,
+        *,
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         meta_api_version: str,
         call_event: "capo_socialmessaging.types.whats_app_call_event_blob.WhatsAppCallEventBlob",
-        *,
         config_overrides: Optional[SocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.send_whats_app_call_event_output.SendWhatsAppCallEventOutput":
         """<p>Sends a WhatsApp calling event, such as connecting or terminating a call, for a business phone number. This operation passes the event through to Meta. To use this operation, the origination phone number must belong to a WhatsApp Business Account that is linked to your Amazon Web Services account.</p>
@@ -691,10 +691,10 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def send_whats_app_message(
         self,
+        *,
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         message: "capo_socialmessaging.types.whats_app_message_blob.WhatsAppMessageBlob",
         meta_api_version: str,
-        *,
         config_overrides: Optional[SocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.send_whats_app_message_output.SendWhatsAppMessageOutput":
         """<p>Send a WhatsApp message. For examples of sending a message using the Amazon Web Services CLI, see <a href="https://docs.aws.amazon.com/social-messaging/latest/userguide/send-message.html">Sending messages</a> in the <i> <i>Amazon Web Services End User Messaging Social User Guide</i> </i>.</p>
@@ -758,9 +758,9 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def update_linked_whats_app_business_account_phone_number(
         self,
+        *,
         id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         call_settings: "capo_socialmessaging.types.whats_app_call_settings.WhatsAppCallSettings",
-        *,
         config_overrides: Optional[SocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.update_linked_whats_app_business_account_phone_number_output.UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput":
         """<p>Updates the calling settings for a linked WhatsApp business phone number, such as whether calling is enabled and the hours during which the business accepts calls.</p>
@@ -814,9 +814,9 @@ class LinkedWhatsAppPhoneNumberResource:
 
     def update_whats_app_username(
         self,
+        *,
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         username: "capo_socialmessaging.types.meta_whats_app_username.MetaWhatsAppUsername",
-        *,
         config_overrides: Optional[SocialMessagingClientConfig] = None,
         transfer_action: Optional[
             "capo_socialmessaging.types.meta_whats_app_username_transfer_action.MetaWhatsAppUsernameTransferAction"
@@ -889,8 +889,8 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def read(
         self,
-        id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.get_linked_whats_app_business_account_phone_number_output.GetLinkedWhatsAppBusinessAccountPhoneNumberOutput":
         """<p>Retrieve the WABA account id and phone number details of a WhatsApp business account phone number.</p>
@@ -942,9 +942,9 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def delete_whats_app_message_media(
         self,
+        *,
         media_id: "capo_socialmessaging.types.whats_app_media_id.WhatsAppMediaId",
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.delete_whats_app_message_media_output.DeleteWhatsAppMessageMediaOutput":
         """<p>Delete a media object from the WhatsApp service. If the object is still in an Amazon S3 bucket you should delete it from there too.</p>
@@ -998,8 +998,8 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def delete_whats_app_username(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.delete_whats_app_username_output.DeleteWhatsAppUsernameOutput":
         """<p>Deletes the business username of a WhatsApp business phone number. Other businesses can then claim the username.</p> <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
@@ -1050,8 +1050,8 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def get_whats_app_business_public_key(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.get_whats_app_business_public_key_output.GetWhatsAppBusinessPublicKeyOutput":
         """<p>Retrieves the business public key for a phone number and its signature status.</p>
@@ -1103,8 +1103,8 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def get_whats_app_call_permission(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         destination_phone_number: Optional[
             "capo_socialmessaging.types.whats_app_destination_phone_number.WhatsAppDestinationPhoneNumber"
@@ -1178,9 +1178,9 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def get_whats_app_message_media(
         self,
+        *,
         media_id: "capo_socialmessaging.types.whats_app_media_id.WhatsAppMediaId",
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         metadata_only: Optional[bool] = None,
         destination_s3_presigned_url: Optional[
@@ -1260,8 +1260,8 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def list_whats_app_username_suggestions(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.list_whats_app_username_suggestions_output.ListWhatsAppUsernameSuggestionsOutput":
         """<p>Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp business phone number. A reserved username is more likely to be approved. To adopt one, call <code>UpdateWhatsAppUsername</code>. If a Facebook Page or Instagram account already uses a suggested username, you must link your phone number to that account first.</p> <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
@@ -1312,8 +1312,8 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def post_whats_app_message_media(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         source_s3_presigned_url: Optional[
             "capo_socialmessaging.types.s3_presigned_url.S3PresignedUrl"
@@ -1385,8 +1385,8 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def put_whats_app_business_public_key(
         self,
-        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         *,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         business_public_key: Optional[
             "capo_socialmessaging.types.business_public_key_pem.BusinessPublicKeyPem"
@@ -1450,10 +1450,10 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def send_whats_app_call_event(
         self,
+        *,
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         meta_api_version: str,
         call_event: "capo_socialmessaging.types.whats_app_call_event_blob.WhatsAppCallEventBlob",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.send_whats_app_call_event_output.SendWhatsAppCallEventOutput":
         """<p>Sends a WhatsApp calling event, such as connecting or terminating a call, for a business phone number. This operation passes the event through to Meta. To use this operation, the origination phone number must belong to a WhatsApp Business Account that is linked to your Amazon Web Services account.</p>
@@ -1520,10 +1520,10 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def send_whats_app_message(
         self,
+        *,
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         message: "capo_socialmessaging.types.whats_app_message_blob.WhatsAppMessageBlob",
         meta_api_version: str,
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.send_whats_app_message_output.SendWhatsAppMessageOutput":
         """<p>Send a WhatsApp message. For examples of sending a message using the Amazon Web Services CLI, see <a href="https://docs.aws.amazon.com/social-messaging/latest/userguide/send-message.html">Sending messages</a> in the <i> <i>Amazon Web Services End User Messaging Social User Guide</i> </i>.</p>
@@ -1588,9 +1588,9 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def update_linked_whats_app_business_account_phone_number(
         self,
+        *,
         id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         call_settings: "capo_socialmessaging.types.whats_app_call_settings.WhatsAppCallSettings",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
     ) -> "capo_socialmessaging.types.update_linked_whats_app_business_account_phone_number_output.UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput":
         """<p>Updates the calling settings for a linked WhatsApp business phone number, such as whether calling is enabled and the hours during which the business accepts calls.</p>
@@ -1645,9 +1645,9 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
 
     async def update_whats_app_username(
         self,
+        *,
         origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
         username: "capo_socialmessaging.types.meta_whats_app_username.MetaWhatsAppUsername",
-        *,
         config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
         transfer_action: Optional[
             "capo_socialmessaging.types.meta_whats_app_username_transfer_action.MetaWhatsAppUsernameTransferAction"

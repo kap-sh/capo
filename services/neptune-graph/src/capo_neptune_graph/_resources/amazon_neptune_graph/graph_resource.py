@@ -61,8 +61,8 @@ class GraphResource:
 
     def create_graph(
         self,
-        graph_name: "capo_neptune_graph.types.graph_name.GraphName",
         *,
+        graph_name: "capo_neptune_graph.types.graph_name.GraphName",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
         public_connectivity: Optional[bool] = None,
@@ -152,9 +152,9 @@ class GraphResource:
 
     def delete_graph(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         skip_snapshot: bool,
-        *,
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.delete_graph_output.DeleteGraphOutput":
         """<p>Deletes the specified graph. Graphs cannot be deleted if delete-protection is enabled.</p>
@@ -204,8 +204,8 @@ class GraphResource:
 
     def get_graph(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_graph_output.GetGraphOutput":
         """<p>Gets information about a specified graph.</p>
@@ -305,9 +305,9 @@ class GraphResource:
 
     def reset_graph(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         skip_snapshot: bool,
-        *,
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.reset_graph_output.ResetGraphOutput":
         """<p>Empties the data from a specified Neptune Analytics graph.</p>
@@ -357,9 +357,9 @@ class GraphResource:
 
     def restore_graph_from_snapshot(
         self,
+        *,
         snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         graph_name: "capo_neptune_graph.types.graph_name.GraphName",
-        *,
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
         provisioned_memory: Optional[
             "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
@@ -440,8 +440,8 @@ class GraphResource:
 
     def start_graph(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.start_graph_output.StartGraphOutput":
         """<p>Starts the specific graph.</p> <note> <p>Graph sessions are started automatically when a query is sent to the graph. While this API is supported for graph sessions, it isn't required.</p> </note>
@@ -489,8 +489,8 @@ class GraphResource:
 
     def stop_graph(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.stop_graph_output.StopGraphOutput":
         """<p>Stops the specific graph.</p> <note> <p>Graph sessions are stopped automatically after a few minutes with no traffic. While this API is supported for graph sessions, it isn't required.</p> </note>
@@ -538,8 +538,8 @@ class GraphResource:
 
     def update_graph(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
         public_connectivity: Optional[bool] = None,
         provisioned_memory: Optional[
@@ -612,8 +612,8 @@ class AsyncGraphResource:
 
     async def create_graph(
         self,
-        graph_name: "capo_neptune_graph.types.graph_name.GraphName",
         *,
+        graph_name: "capo_neptune_graph.types.graph_name.GraphName",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
         public_connectivity: Optional[bool] = None,
@@ -704,9 +704,9 @@ class AsyncGraphResource:
 
     async def delete_graph(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         skip_snapshot: bool,
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.delete_graph_output.DeleteGraphOutput":
         """<p>Deletes the specified graph. Graphs cannot be deleted if delete-protection is enabled.</p>
@@ -757,8 +757,8 @@ class AsyncGraphResource:
 
     async def get_graph(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_graph_output.GetGraphOutput":
         """<p>Gets information about a specified graph.</p>
@@ -860,9 +860,9 @@ class AsyncGraphResource:
 
     async def reset_graph(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         skip_snapshot: bool,
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.reset_graph_output.ResetGraphOutput":
         """<p>Empties the data from a specified Neptune Analytics graph.</p>
@@ -913,9 +913,9 @@ class AsyncGraphResource:
 
     async def restore_graph_from_snapshot(
         self,
+        *,
         snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         graph_name: "capo_neptune_graph.types.graph_name.GraphName",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         provisioned_memory: Optional[
             "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
@@ -997,8 +997,8 @@ class AsyncGraphResource:
 
     async def start_graph(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.start_graph_output.StartGraphOutput":
         """<p>Starts the specific graph.</p> <note> <p>Graph sessions are started automatically when a query is sent to the graph. While this API is supported for graph sessions, it isn't required.</p> </note>
@@ -1047,8 +1047,8 @@ class AsyncGraphResource:
 
     async def stop_graph(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.stop_graph_output.StopGraphOutput":
         """<p>Stops the specific graph.</p> <note> <p>Graph sessions are stopped automatically after a few minutes with no traffic. While this API is supported for graph sessions, it isn't required.</p> </note>
@@ -1097,8 +1097,8 @@ class AsyncGraphResource:
 
     async def update_graph(
         self,
-        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         *,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         public_connectivity: Optional[bool] = None,
         provisioned_memory: Optional[

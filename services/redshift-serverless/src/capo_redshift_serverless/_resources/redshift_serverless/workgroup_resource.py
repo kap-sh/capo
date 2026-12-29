@@ -50,9 +50,9 @@ class WorkgroupResource:
 
     def put(
         self,
+        *,
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
-        *,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         base_capacity: Optional[int] = None,
         enhanced_vpc_routing: Optional[bool] = None,
@@ -170,8 +170,8 @@ class WorkgroupResource:
 
     def read(
         self,
-        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         *,
+        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_workgroup_response.GetWorkgroupResponse":
         """<p>Returns information about a specific workgroup.</p>
@@ -217,8 +217,8 @@ class WorkgroupResource:
 
     def update(
         self,
-        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         *,
+        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         base_capacity: Optional[int] = None,
         enhanced_vpc_routing: Optional[bool] = None,
@@ -329,8 +329,8 @@ class WorkgroupResource:
 
     def delete(
         self,
-        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         *,
+        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_workgroup_response.DeleteWorkgroupResponse":
         """<p>Deletes a workgroup.</p>
@@ -440,9 +440,9 @@ class AsyncWorkgroupResource:
 
     async def put(
         self,
+        *,
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         base_capacity: Optional[int] = None,
         enhanced_vpc_routing: Optional[bool] = None,
@@ -561,8 +561,8 @@ class AsyncWorkgroupResource:
 
     async def read(
         self,
-        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         *,
+        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_workgroup_response.GetWorkgroupResponse":
         """<p>Returns information about a specific workgroup.</p>
@@ -609,8 +609,8 @@ class AsyncWorkgroupResource:
 
     async def update(
         self,
-        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         *,
+        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         base_capacity: Optional[int] = None,
         enhanced_vpc_routing: Optional[bool] = None,
@@ -722,8 +722,8 @@ class AsyncWorkgroupResource:
 
     async def delete(
         self,
-        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         *,
+        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_workgroup_response.DeleteWorkgroupResponse":
         """<p>Deletes a workgroup.</p>

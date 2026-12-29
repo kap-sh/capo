@@ -56,8 +56,8 @@ class MemoryResource:
     def create(
         self,
         name: "capo_bedrock_agentcore_control.types.name.Name",
-        event_expiry_duration: int,
         *,
+        event_expiry_duration: int,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.non_empty_string.NonEmptyString"
@@ -485,8 +485,8 @@ class AsyncMemoryResource:
     async def create(
         self,
         name: "capo_bedrock_agentcore_control.types.name.Name",
-        event_expiry_duration: int,
         *,
+        event_expiry_duration: int,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.non_empty_string.NonEmptyString"

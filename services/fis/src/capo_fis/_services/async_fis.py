@@ -249,11 +249,11 @@ class AsyncfisClient:
 
     async def create_experiment_template(
         self,
+        *,
         description: "capo_fis.types.experiment_template_description.ExperimentTemplateDescription",
         stop_conditions: "capo_fis.types.create_experiment_template_stop_condition_input_list.CreateExperimentTemplateStopConditionInputList",
         actions: "capo_fis.types.create_experiment_template_action_input_map.CreateExperimentTemplateActionInputMap",
         role_arn: "capo_fis.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncfisClientConfig] = None,
         client_token: Optional["capo_fis.types.client_token.ClientToken"] = None,
         targets: Optional[
@@ -340,10 +340,10 @@ class AsyncfisClient:
 
     async def create_target_account_configuration(
         self,
+        *,
         experiment_template_id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         account_id: "capo_fis.types.target_account_id.TargetAccountId",
         role_arn: "capo_fis.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncfisClientConfig] = None,
         client_token: Optional["capo_fis.types.client_token.ClientToken"] = None,
         description: Optional[
@@ -406,8 +406,8 @@ class AsyncfisClient:
 
     async def delete_experiment_template(
         self,
-        id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         *,
+        id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> "capo_fis.types.delete_experiment_template_response.DeleteExperimentTemplateResponse":
         """<p>Deletes the specified experiment template.</p>
@@ -453,9 +453,9 @@ class AsyncfisClient:
 
     async def delete_target_account_configuration(
         self,
+        *,
         experiment_template_id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         account_id: "capo_fis.types.target_account_id.TargetAccountId",
-        *,
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> "capo_fis.types.delete_target_account_configuration_response.DeleteTargetAccountConfigurationResponse":
         """<p>Deletes the specified target account configuration of the experiment template.</p>
@@ -503,8 +503,8 @@ class AsyncfisClient:
 
     async def get_action(
         self,
-        id: "capo_fis.types.action_id.ActionId",
         *,
+        id: "capo_fis.types.action_id.ActionId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> "capo_fis.types.get_action_response.GetActionResponse":
         """<p>Gets information about the specified FIS action.</p>
@@ -548,8 +548,8 @@ class AsyncfisClient:
 
     async def get_experiment(
         self,
-        id: "capo_fis.types.experiment_id.ExperimentId",
         *,
+        id: "capo_fis.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> "capo_fis.types.get_experiment_response.GetExperimentResponse":
         """<p>Gets information about the specified experiment.</p>
@@ -593,9 +593,9 @@ class AsyncfisClient:
 
     async def get_experiment_target_account_configuration(
         self,
+        *,
         experiment_id: "capo_fis.types.experiment_id.ExperimentId",
         account_id: "capo_fis.types.target_account_id.TargetAccountId",
-        *,
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> "capo_fis.types.get_experiment_target_account_configuration_response.GetExperimentTargetAccountConfigurationResponse":
         """<p>Gets information about the specified target account configuration of the experiment.</p>
@@ -644,8 +644,8 @@ class AsyncfisClient:
 
     async def get_experiment_template(
         self,
-        id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         *,
+        id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> (
         "capo_fis.types.get_experiment_template_response.GetExperimentTemplateResponse"
@@ -693,8 +693,8 @@ class AsyncfisClient:
 
     async def get_safety_lever(
         self,
-        id: "capo_fis.types.safety_lever_id.SafetyLeverId",
         *,
+        id: "capo_fis.types.safety_lever_id.SafetyLeverId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> "capo_fis.types.get_safety_lever_response.GetSafetyLeverResponse":
         """<p> Gets information about the specified safety lever. </p>
@@ -739,9 +739,9 @@ class AsyncfisClient:
 
     async def get_target_account_configuration(
         self,
+        *,
         experiment_template_id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         account_id: "capo_fis.types.target_account_id.TargetAccountId",
-        *,
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> "capo_fis.types.get_target_account_configuration_response.GetTargetAccountConfigurationResponse":
         """<p>Gets information about the specified target account configuration of the experiment template.</p>
@@ -789,8 +789,8 @@ class AsyncfisClient:
 
     async def get_target_resource_type(
         self,
-        resource_type: "capo_fis.types.target_resource_type_id.TargetResourceTypeId",
         *,
+        resource_type: "capo_fis.types.target_resource_type_id.TargetResourceTypeId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> (
         "capo_fis.types.get_target_resource_type_response.GetTargetResourceTypeResponse"
@@ -914,8 +914,8 @@ class AsyncfisClient:
 
     async def list_experiment_resolved_targets(
         self,
-        experiment_id: "capo_fis.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_fis.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
         max_results: Optional[
             "capo_fis.types.list_experiment_resolved_targets_max_results.ListExperimentResolvedTargetsMaxResults"
@@ -975,8 +975,8 @@ class AsyncfisClient:
 
     async def iter_list_experiment_resolved_targets(
         self,
-        experiment_id: "capo_fis.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_fis.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
         max_results: Optional[
             "capo_fis.types.list_experiment_resolved_targets_max_results.ListExperimentResolvedTargetsMaxResults"
@@ -987,8 +987,8 @@ class AsyncfisClient:
         _token = next_token
         while True:
             _response = await self.list_experiment_resolved_targets(
-                experiment_id=experiment_id,
                 config_overrides=config_overrides,
+                experiment_id=experiment_id,
                 max_results=max_results,
                 next_token=_token,
                 target_name=target_name,
@@ -1089,8 +1089,8 @@ class AsyncfisClient:
 
     async def list_experiment_target_account_configurations(
         self,
-        experiment_id: "capo_fis.types.experiment_id.ExperimentId",
         *,
+        experiment_id: "capo_fis.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
         next_token: Optional["capo_fis.types.next_token.NextToken"] = None,
     ) -> "capo_fis.types.list_experiment_target_account_configurations_response.ListExperimentTargetAccountConfigurationsResponse":
@@ -1217,8 +1217,8 @@ class AsyncfisClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_fis.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_fis.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> "capo_fis.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for the specified resource.</p>
@@ -1262,8 +1262,8 @@ class AsyncfisClient:
 
     async def list_target_account_configurations(
         self,
-        experiment_template_id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         *,
+        experiment_template_id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
         max_results: Optional[
             "capo_fis.types.list_target_account_configurations_max_results.ListTargetAccountConfigurationsMaxResults"
@@ -1319,8 +1319,8 @@ class AsyncfisClient:
 
     async def iter_list_target_account_configurations(
         self,
-        experiment_template_id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         *,
+        experiment_template_id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
         max_results: Optional[
             "capo_fis.types.list_target_account_configurations_max_results.ListTargetAccountConfigurationsMaxResults"
@@ -1330,8 +1330,8 @@ class AsyncfisClient:
         _token = next_token
         while True:
             _response = await self.list_target_account_configurations(
-                experiment_template_id=experiment_template_id,
                 config_overrides=config_overrides,
+                experiment_template_id=experiment_template_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1421,8 +1421,8 @@ class AsyncfisClient:
 
     async def start_experiment(
         self,
-        experiment_template_id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         *,
+        experiment_template_id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
         client_token: Optional["capo_fis.types.client_token.ClientToken"] = None,
         experiment_options: Optional[
@@ -1485,8 +1485,8 @@ class AsyncfisClient:
 
     async def stop_experiment(
         self,
-        id: "capo_fis.types.experiment_id.ExperimentId",
         *,
+        id: "capo_fis.types.experiment_id.ExperimentId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> "capo_fis.types.stop_experiment_response.StopExperimentResponse":
         """<p>Stops the specified experiment.</p>
@@ -1532,9 +1532,9 @@ class AsyncfisClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_fis.types.resource_arn.ResourceArn",
         tags: "capo_fis.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> "capo_fis.types.tag_resource_response.TagResourceResponse":
         """<p>Applies the specified tags to the specified resource.</p>
@@ -1580,8 +1580,8 @@ class AsyncfisClient:
 
     async def untag_resource(
         self,
-        resource_arn: "capo_fis.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_fis.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncfisClientConfig] = None,
         tag_keys: Optional["capo_fis.types.tag_key_list.TagKeyList"] = None,
     ) -> "capo_fis.types.untag_resource_response.UntagResourceResponse":
@@ -1629,8 +1629,8 @@ class AsyncfisClient:
 
     async def update_experiment_template(
         self,
-        id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         *,
+        id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         config_overrides: Optional[AsyncfisClientConfig] = None,
         description: Optional[
             "capo_fis.types.experiment_template_description.ExperimentTemplateDescription"
@@ -1723,9 +1723,9 @@ class AsyncfisClient:
 
     async def update_safety_lever_state(
         self,
+        *,
         id: "capo_fis.types.safety_lever_id.SafetyLeverId",
         state: "capo_fis.types.update_safety_lever_state_input.UpdateSafetyLeverStateInput",
-        *,
         config_overrides: Optional[AsyncfisClientConfig] = None,
     ) -> "capo_fis.types.update_safety_lever_state_response.UpdateSafetyLeverStateResponse":
         """<p> Updates the specified safety lever state. </p>
@@ -1774,9 +1774,9 @@ class AsyncfisClient:
 
     async def update_target_account_configuration(
         self,
+        *,
         experiment_template_id: "capo_fis.types.experiment_template_id.ExperimentTemplateId",
         account_id: "capo_fis.types.target_account_id.TargetAccountId",
-        *,
         config_overrides: Optional[AsyncfisClientConfig] = None,
         role_arn: Optional["capo_fis.types.role_arn.RoleArn"] = None,
         description: Optional[

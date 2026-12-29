@@ -206,8 +206,8 @@ class SimSpaceWeaverClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_simspaceweaver.types.sim_space_weaver_arn.SimSpaceWeaverArn",
         *,
+        resource_arn: "capo_simspaceweaver.types.sim_space_weaver_arn.SimSpaceWeaverArn",
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
     ) -> "capo_simspaceweaver.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists all tags on a SimSpace Weaver resource.</p>
@@ -252,9 +252,9 @@ class SimSpaceWeaverClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_simspaceweaver.types.sim_space_weaver_arn.SimSpaceWeaverArn",
         tags: "capo_simspaceweaver.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
     ) -> "capo_simspaceweaver.types.tag_resource_output.TagResourceOutput":
         """<p>Adds tags to a SimSpace Weaver resource. For more information about tags, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p>
@@ -302,9 +302,9 @@ class SimSpaceWeaverClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_simspaceweaver.types.sim_space_weaver_arn.SimSpaceWeaverArn",
         tag_keys: "capo_simspaceweaver.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
     ) -> "capo_simspaceweaver.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes tags from a SimSpace Weaver resource. For more information about tags, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p>
@@ -351,9 +351,9 @@ class SimSpaceWeaverClient:
 
     def start_simulation(
         self,
+        *,
         name: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         role_arn: "capo_simspaceweaver.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
         client_token: Optional[
             "capo_simspaceweaver.types.client_token.ClientToken"
@@ -448,8 +448,8 @@ class SimSpaceWeaverClient:
 
     def describe_simulation(
         self,
-        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         *,
+        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
     ) -> (
         "capo_simspaceweaver.types.describe_simulation_output.DescribeSimulationOutput"
@@ -498,8 +498,8 @@ class SimSpaceWeaverClient:
 
     def stop_simulation(
         self,
-        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         *,
+        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
     ) -> "capo_simspaceweaver.types.stop_simulation_output.StopSimulationOutput":
         """<p>Stops the given simulation.</p> <important> <p>You can't restart a simulation after you stop it. If you want to restart a simulation, then you must stop it, delete it, and start a new instance of it.</p> </important>
@@ -547,8 +547,8 @@ class SimSpaceWeaverClient:
 
     def delete_simulation(
         self,
-        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         *,
+        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
     ) -> "capo_simspaceweaver.types.delete_simulation_output.DeleteSimulationOutput":
         """<p>Deletes all SimSpace Weaver resources assigned to the given simulation.</p> <note> <p>Your simulation uses resources in other Amazon Web Services. This API operation doesn't delete resources in other Amazon Web Services.</p> </note>
@@ -675,9 +675,9 @@ class SimSpaceWeaverClient:
 
     def create_snapshot(
         self,
+        *,
         simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         destination: "capo_simspaceweaver.types.s3_destination.S3Destination",
-        *,
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
     ) -> "capo_simspaceweaver.types.create_snapshot_output.CreateSnapshotOutput":
         """<p>Creates a snapshot of the specified simulation. A snapshot is a file that contains simulation state data at a specific time. The state data saved in a snapshot includes entity data from the State Fabric, the simulation configuration specified in the schema, and the clock tick number. You can use the snapshot to initialize a new simulation. For more information about snapshots, see <a href="https://docs.aws.amazon.com/simspaceweaver/latest/userguide/working-with_snapshots.html">Snapshots</a> in the <i>SimSpace Weaver User Guide</i>. </p> <p>You specify a <code>Destination</code> when you create a snapshot. The <code>Destination</code> is the name of an Amazon S3 bucket and an optional <code>ObjectKeyPrefix</code>. The <code>ObjectKeyPrefix</code> is usually the name of a folder in the bucket. SimSpace Weaver creates a <code>snapshot</code> folder inside the <code>Destination</code> and places the snapshot file there.</p> <p>The snapshot file is an Amazon S3 object. It has an object key with the form: <code> <i>object-key-prefix</i>/snapshot/<i>simulation-name</i>-<i>YYMMdd</i>-<i>HHmm</i>-<i>ss</i>.zip</code>, where: </p> <ul> <li> <p> <code> <i>YY</i> </code> is the 2-digit year</p> </li> <li> <p> <code> <i>MM</i> </code> is the 2-digit month</p> </li> <li> <p> <code> <i>dd</i> </code> is the 2-digit day of the month</p> </li> <li> <p> <code> <i>HH</i> </code> is the 2-digit hour (24-hour clock)</p> </li> <li> <p> <code> <i>mm</i> </code> is the 2-digit minutes</p> </li> <li> <p> <code> <i>ss</i> </code> is the 2-digit seconds</p> </li> </ul>
@@ -727,10 +727,10 @@ class SimSpaceWeaverClient:
 
     def delete_app(
         self,
+        *,
         simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         domain: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         app: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
-        *,
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
     ) -> "capo_simspaceweaver.types.delete_app_output.DeleteAppOutput":
         """<p>Deletes the instance of the given custom app.</p>
@@ -782,10 +782,10 @@ class SimSpaceWeaverClient:
 
     def describe_app(
         self,
+        *,
         simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         domain: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         app: "capo_simspaceweaver.types.sim_space_weaver_long_resource_name.SimSpaceWeaverLongResourceName",
-        *,
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
     ) -> "capo_simspaceweaver.types.describe_app_output.DescribeAppOutput":
         """<p>Returns the state of the given custom app.</p>
@@ -836,8 +836,8 @@ class SimSpaceWeaverClient:
 
     def list_apps(
         self,
-        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         *,
+        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
         domain: Optional[
             "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName"
@@ -902,8 +902,8 @@ class SimSpaceWeaverClient:
 
     def iter_list_apps(
         self,
-        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         *,
+        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
         domain: Optional[
             "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName"
@@ -918,8 +918,8 @@ class SimSpaceWeaverClient:
         _token = next_token
         while True:
             _response = self.list_apps(
-                simulation=simulation,
                 config_overrides=config_overrides,
+                simulation=simulation,
                 domain=domain,
                 max_results=max_results,
                 next_token=_token,
@@ -932,10 +932,10 @@ class SimSpaceWeaverClient:
 
     def start_app(
         self,
+        *,
         simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         domain: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         name: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
-        *,
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
         client_token: Optional[
             "capo_simspaceweaver.types.client_token.ClientToken"
@@ -1012,8 +1012,8 @@ class SimSpaceWeaverClient:
 
     def start_clock(
         self,
-        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         *,
+        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
     ) -> "capo_simspaceweaver.types.start_clock_output.StartClockOutput":
         """<p>Starts the simulation clock.</p>
@@ -1061,10 +1061,10 @@ class SimSpaceWeaverClient:
 
     def stop_app(
         self,
+        *,
         simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         domain: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         app: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
-        *,
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
     ) -> "capo_simspaceweaver.types.stop_app_output.StopAppOutput":
         """<p>Stops the given custom app and shuts down all of its allocated compute resources.</p>
@@ -1116,8 +1116,8 @@ class SimSpaceWeaverClient:
 
     def stop_clock(
         self,
-        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         *,
+        simulation: "capo_simspaceweaver.types.sim_space_weaver_resource_name.SimSpaceWeaverResourceName",
         config_overrides: Optional[SimSpaceWeaverClientConfig] = None,
     ) -> "capo_simspaceweaver.types.stop_clock_output.StopClockOutput":
         """<p>Stops the simulation clock.</p>

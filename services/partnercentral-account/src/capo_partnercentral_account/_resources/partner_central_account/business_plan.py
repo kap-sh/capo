@@ -113,10 +113,10 @@ class BusinessPlan:
 
     def create(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         name: "capo_partnercentral_account.types.business_plan_name.BusinessPlanName",
         location: "capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -220,9 +220,9 @@ class BusinessPlan:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_response.GetBusinessPlanResponse":
         """<p>Returns the details of a business plan. To get the plan's items, attachments, and change history, call <code>ListBusinessPlanItems</code>, <code>ListBusinessPlanAttachments</code>, and <code>ListBusinessPlanHistory</code>.</p>
@@ -287,9 +287,9 @@ class BusinessPlan:
 
     def update(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         name: Optional[
             "capo_partnercentral_account.types.business_plan_name.BusinessPlanName"
@@ -392,8 +392,8 @@ class BusinessPlan:
 
     def list(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -487,11 +487,11 @@ class BusinessPlan:
 
     def associate_business_plan(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
         association_resource_identifier: "capo_partnercentral_account.types.association_resource_identifier.AssociationResourceIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.associate_business_plan_response.AssociateBusinessPlanResponse":
         """<p>Links an item in a business plan to an opportunity or a campaign in AWS Partner Central. If the link already exists, the request succeeds without changing anything. You can link items in a plan of any status, and each item can have up to 20 associations.</p>
@@ -550,9 +550,9 @@ class BusinessPlan:
 
     def cancel_business_plan(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -625,10 +625,10 @@ class BusinessPlan:
 
     def cancel_business_plan_submission_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         task_id: "capo_partnercentral_account.types.business_plan_submission_task_id.BusinessPlanSubmissionTaskId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -693,12 +693,12 @@ class BusinessPlan:
 
     def create_business_plan_item(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         type: "capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType",
         name: "capo_partnercentral_account.types.business_plan_item_name.BusinessPlanItemName",
         detail: "capo_partnercentral_account.types.business_plan_item_detail.BusinessPlanItemDetail",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         status: Optional[
             "capo_partnercentral_account.types.business_plan_item_status.BusinessPlanItemStatus"
@@ -837,10 +837,10 @@ class BusinessPlan:
 
     def delete_business_plan_attachment(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         file_name: "capo_partnercentral_account.types.file_name.FileName",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -905,10 +905,10 @@ class BusinessPlan:
 
     def delete_business_plan_item(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.delete_business_plan_item_response.DeleteBusinessPlanItemResponse":
         """<p>Permanently deletes an item from a business plan. The plan must be in <code>DRAFT</code> status.</p> <p>Before you delete an item, remove its child activities, contribution links, and associations.</p> <p>To stop working on an item without deleting it, call <code>UpdateBusinessPlanItem</code> and set its <code>Status</code> to <code>DROPPED</code>.</p>
@@ -966,11 +966,11 @@ class BusinessPlan:
 
     def disassociate_business_plan(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
         association_resource_identifier: "capo_partnercentral_account.types.association_resource_identifier.AssociationResourceIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.disassociate_business_plan_response.DisassociateBusinessPlanResponse":
         """<p>Removes the link between an item in a business plan and an opportunity or a campaign. If the link doesn't exist, the request succeeds without changing anything.</p>
@@ -1029,10 +1029,10 @@ class BusinessPlan:
 
     def get_business_plan_attachment(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         file_name: "capo_partnercentral_account.types.file_name.FileName",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_attachment_response.GetBusinessPlanAttachmentResponse":
         """<p>Returns the details of an attachment in a business plan and a presigned URL that you can use to download the file. You can get an attachment only after its attachment import task succeeds.</p>
@@ -1099,10 +1099,10 @@ class BusinessPlan:
 
     def get_business_plan_attachment_import_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         task_id: "capo_partnercentral_account.types.business_plan_attachment_import_task_id.BusinessPlanAttachmentImportTaskId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_attachment_import_task_response.GetBusinessPlanAttachmentImportTaskResponse":
         """<p>Returns the details of an attachment import task. If the task status is <code>FAILED</code>, <code>ErrorDetailList</code> describes why the file wasn't attached.</p>
@@ -1159,10 +1159,10 @@ class BusinessPlan:
 
     def get_business_plan_item(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_item_response.GetBusinessPlanItemResponse":
         """<p>Returns the details of an item in a business plan, including its <code>Detail</code>. You can get the items of a plan in any status.</p>
@@ -1229,9 +1229,9 @@ class BusinessPlan:
 
     def get_business_plan_item_schema(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_item_schema_response.GetBusinessPlanItemSchemaResponse":
         """<p>Returns the JSON Schema (draft-07) that the items of a business plan must follow. Use the schema to build the <code>Detail</code> of each item. A plan keeps the schema that it was created with.</p>
@@ -1286,10 +1286,10 @@ class BusinessPlan:
 
     def get_business_plan_submission_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         task_id: "capo_partnercentral_account.types.business_plan_submission_task_id.BusinessPlanSubmissionTaskId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_submission_task_response.GetBusinessPlanSubmissionTaskResponse":
         """<p>Returns the details of a submission task. When AWS approves the plan, the task status is <code>SUCCEEDED</code> and the plan status is <code>ACTIVE</code>. When AWS asks for changes, the task status is <code>FAILED</code>, <code>ErrorDetailList</code> contains the reason <code>REWORK_NEEDED</code>, and the plan returns to <code>DRAFT</code> status.</p>
@@ -1346,9 +1346,9 @@ class BusinessPlan:
 
     def list_business_plan_attachment_import_tasks(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -1415,9 +1415,9 @@ class BusinessPlan:
 
     def list_business_plan_attachments(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         plan_item_id: Optional[
             "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId"
@@ -1490,9 +1490,9 @@ class BusinessPlan:
 
     def list_business_plan_history(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -1587,9 +1587,9 @@ class BusinessPlan:
 
     def list_business_plan_submission_tasks(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -1656,10 +1656,10 @@ class BusinessPlan:
 
     def start_business_plan_attachment_import_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         file_url: "capo_partnercentral_account.types.file_url.FileUrl",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         plan_item_id: Optional[
             "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId"
@@ -1743,9 +1743,9 @@ class BusinessPlan:
 
     def start_business_plan_submission_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -1808,11 +1808,11 @@ class BusinessPlan:
 
     def update_business_plan_item(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         name: "capo_partnercentral_account.types.business_plan_item_name.BusinessPlanItemName",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         type: Optional[
             "capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType"
@@ -1953,8 +1953,8 @@ class BusinessPlan:
 
     def list_business_plan_associations(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -2030,8 +2030,8 @@ class BusinessPlan:
 
     def list_business_plan_items(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -2152,10 +2152,10 @@ class AsyncBusinessPlan:
 
     async def create(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         name: "capo_partnercentral_account.types.business_plan_name.BusinessPlanName",
         location: "capo_partnercentral_account.types.business_plan_location.BusinessPlanLocation",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -2260,9 +2260,9 @@ class AsyncBusinessPlan:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_response.GetBusinessPlanResponse":
         """<p>Returns the details of a business plan. To get the plan's items, attachments, and change history, call <code>ListBusinessPlanItems</code>, <code>ListBusinessPlanAttachments</code>, and <code>ListBusinessPlanHistory</code>.</p>
@@ -2328,9 +2328,9 @@ class AsyncBusinessPlan:
 
     async def update(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         name: Optional[
             "capo_partnercentral_account.types.business_plan_name.BusinessPlanName"
@@ -2434,8 +2434,8 @@ class AsyncBusinessPlan:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -2530,11 +2530,11 @@ class AsyncBusinessPlan:
 
     async def associate_business_plan(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
         association_resource_identifier: "capo_partnercentral_account.types.association_resource_identifier.AssociationResourceIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.associate_business_plan_response.AssociateBusinessPlanResponse":
         """<p>Links an item in a business plan to an opportunity or a campaign in AWS Partner Central. If the link already exists, the request succeeds without changing anything. You can link items in a plan of any status, and each item can have up to 20 associations.</p>
@@ -2594,9 +2594,9 @@ class AsyncBusinessPlan:
 
     async def cancel_business_plan(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -2670,10 +2670,10 @@ class AsyncBusinessPlan:
 
     async def cancel_business_plan_submission_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         task_id: "capo_partnercentral_account.types.business_plan_submission_task_id.BusinessPlanSubmissionTaskId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -2739,12 +2739,12 @@ class AsyncBusinessPlan:
 
     async def create_business_plan_item(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         type: "capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType",
         name: "capo_partnercentral_account.types.business_plan_item_name.BusinessPlanItemName",
         detail: "capo_partnercentral_account.types.business_plan_item_detail.BusinessPlanItemDetail",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         status: Optional[
             "capo_partnercentral_account.types.business_plan_item_status.BusinessPlanItemStatus"
@@ -2884,10 +2884,10 @@ class AsyncBusinessPlan:
 
     async def delete_business_plan_attachment(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         file_name: "capo_partnercentral_account.types.file_name.FileName",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -2953,10 +2953,10 @@ class AsyncBusinessPlan:
 
     async def delete_business_plan_item(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.delete_business_plan_item_response.DeleteBusinessPlanItemResponse":
         """<p>Permanently deletes an item from a business plan. The plan must be in <code>DRAFT</code> status.</p> <p>Before you delete an item, remove its child activities, contribution links, and associations.</p> <p>To stop working on an item without deleting it, call <code>UpdateBusinessPlanItem</code> and set its <code>Status</code> to <code>DROPPED</code>.</p>
@@ -3015,11 +3015,11 @@ class AsyncBusinessPlan:
 
     async def disassociate_business_plan(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
         association_resource_identifier: "capo_partnercentral_account.types.association_resource_identifier.AssociationResourceIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.disassociate_business_plan_response.DisassociateBusinessPlanResponse":
         """<p>Removes the link between an item in a business plan and an opportunity or a campaign. If the link doesn't exist, the request succeeds without changing anything.</p>
@@ -3079,10 +3079,10 @@ class AsyncBusinessPlan:
 
     async def get_business_plan_attachment(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         file_name: "capo_partnercentral_account.types.file_name.FileName",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_attachment_response.GetBusinessPlanAttachmentResponse":
         """<p>Returns the details of an attachment in a business plan and a presigned URL that you can use to download the file. You can get an attachment only after its attachment import task succeeds.</p>
@@ -3150,10 +3150,10 @@ class AsyncBusinessPlan:
 
     async def get_business_plan_attachment_import_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         task_id: "capo_partnercentral_account.types.business_plan_attachment_import_task_id.BusinessPlanAttachmentImportTaskId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_attachment_import_task_response.GetBusinessPlanAttachmentImportTaskResponse":
         """<p>Returns the details of an attachment import task. If the task status is <code>FAILED</code>, <code>ErrorDetailList</code> describes why the file wasn't attached.</p>
@@ -3211,10 +3211,10 @@ class AsyncBusinessPlan:
 
     async def get_business_plan_item(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_item_response.GetBusinessPlanItemResponse":
         """<p>Returns the details of an item in a business plan, including its <code>Detail</code>. You can get the items of a plan in any status.</p>
@@ -3282,9 +3282,9 @@ class AsyncBusinessPlan:
 
     async def get_business_plan_item_schema(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_item_schema_response.GetBusinessPlanItemSchemaResponse":
         """<p>Returns the JSON Schema (draft-07) that the items of a business plan must follow. Use the schema to build the <code>Detail</code> of each item. A plan keeps the schema that it was created with.</p>
@@ -3340,10 +3340,10 @@ class AsyncBusinessPlan:
 
     async def get_business_plan_submission_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         task_id: "capo_partnercentral_account.types.business_plan_submission_task_id.BusinessPlanSubmissionTaskId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_business_plan_submission_task_response.GetBusinessPlanSubmissionTaskResponse":
         """<p>Returns the details of a submission task. When AWS approves the plan, the task status is <code>SUCCEEDED</code> and the plan status is <code>ACTIVE</code>. When AWS asks for changes, the task status is <code>FAILED</code>, <code>ErrorDetailList</code> contains the reason <code>REWORK_NEEDED</code>, and the plan returns to <code>DRAFT</code> status.</p>
@@ -3401,9 +3401,9 @@ class AsyncBusinessPlan:
 
     async def list_business_plan_attachment_import_tasks(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -3471,9 +3471,9 @@ class AsyncBusinessPlan:
 
     async def list_business_plan_attachments(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         plan_item_id: Optional[
             "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId"
@@ -3547,9 +3547,9 @@ class AsyncBusinessPlan:
 
     async def list_business_plan_history(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -3645,9 +3645,9 @@ class AsyncBusinessPlan:
 
     async def list_business_plan_submission_tasks(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -3715,10 +3715,10 @@ class AsyncBusinessPlan:
 
     async def start_business_plan_attachment_import_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         file_url: "capo_partnercentral_account.types.file_url.FileUrl",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         plan_item_id: Optional[
             "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId"
@@ -3803,9 +3803,9 @@ class AsyncBusinessPlan:
 
     async def start_business_plan_submission_task(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -3869,11 +3869,11 @@ class AsyncBusinessPlan:
 
     async def update_business_plan_item(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         plan_identifier: "capo_partnercentral_account.types.business_plan_identifier.BusinessPlanIdentifier",
         name: "capo_partnercentral_account.types.business_plan_item_name.BusinessPlanItemName",
         plan_item_id: "capo_partnercentral_account.types.business_plan_item_id.BusinessPlanItemId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         type: Optional[
             "capo_partnercentral_account.types.business_plan_item_type.BusinessPlanItemType"
@@ -4015,8 +4015,8 @@ class AsyncBusinessPlan:
 
     async def list_business_plan_associations(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"
@@ -4093,8 +4093,8 @@ class AsyncBusinessPlan:
 
     async def list_business_plan_items(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_account.types.max_results.MaxResults"

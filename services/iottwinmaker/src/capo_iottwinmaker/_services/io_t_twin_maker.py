@@ -287,9 +287,9 @@ class IoTTwinMakerClient:
 
     def batch_put_property_values(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         entries: "capo_iottwinmaker.types.entries.Entries",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.batch_put_property_values_response.BatchPutPropertyValuesResponse":
         """<p>Sets values for multiple time series properties.</p>
@@ -338,8 +338,8 @@ class IoTTwinMakerClient:
 
     def cancel_metadata_transfer_job(
         self,
-        metadata_transfer_job_id: "capo_iottwinmaker.types.id.Id",
         *,
+        metadata_transfer_job_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.cancel_metadata_transfer_job_response.CancelMetadataTransferJobResponse":
         """<p>Cancels the metadata transfer job.</p>
@@ -388,9 +388,9 @@ class IoTTwinMakerClient:
 
     def create_component_type(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         component_type_id: "capo_iottwinmaker.types.component_type_id.ComponentTypeId",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         is_singleton: Optional["capo_iottwinmaker.types.boolean.Boolean"] = None,
         description: Optional["capo_iottwinmaker.types.description.Description"] = None,
@@ -489,9 +489,9 @@ class IoTTwinMakerClient:
 
     def create_entity(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         entity_name: "capo_iottwinmaker.types.entity_name.EntityName",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         entity_id: Optional["capo_iottwinmaker.types.entity_id.EntityId"] = None,
         description: Optional["capo_iottwinmaker.types.description.Description"] = None,
@@ -572,9 +572,9 @@ class IoTTwinMakerClient:
 
     def create_metadata_transfer_job(
         self,
+        *,
         sources: "capo_iottwinmaker.types.source_configurations.SourceConfigurations",
         destination: "capo_iottwinmaker.types.destination_configuration.DestinationConfiguration",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         metadata_transfer_job_id: Optional["capo_iottwinmaker.types.id.Id"] = None,
         description: Optional["capo_iottwinmaker.types.description.Description"] = None,
@@ -634,10 +634,10 @@ class IoTTwinMakerClient:
 
     def create_scene(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         scene_id: "capo_iottwinmaker.types.id.Id",
         content_location: "capo_iottwinmaker.types.s3_url.S3Url",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         description: Optional["capo_iottwinmaker.types.description.Description"] = None,
         capabilities: Optional[
@@ -710,10 +710,10 @@ class IoTTwinMakerClient:
 
     def create_sync_job(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         sync_source: "capo_iottwinmaker.types.sync_source.SyncSource",
         sync_role: "capo_iottwinmaker.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         tags: Optional["capo_iottwinmaker.types.tag_map.TagMap"] = None,
     ) -> "capo_iottwinmaker.types.create_sync_job_response.CreateSyncJobResponse":
@@ -770,8 +770,8 @@ class IoTTwinMakerClient:
 
     def create_workspace(
         self,
-        workspace_id: "capo_iottwinmaker.types.id.Id",
         *,
+        workspace_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         description: Optional["capo_iottwinmaker.types.description.Description"] = None,
         s3_location: Optional["capo_iottwinmaker.types.s3_location.S3Location"] = None,
@@ -836,9 +836,9 @@ class IoTTwinMakerClient:
 
     def delete_component_type(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         component_type_id: "capo_iottwinmaker.types.component_type_id.ComponentTypeId",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.delete_component_type_response.DeleteComponentTypeResponse":
         """<p>Deletes a component type.</p>
@@ -888,9 +888,9 @@ class IoTTwinMakerClient:
 
     def delete_entity(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         entity_id: "capo_iottwinmaker.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         is_recursive: Optional["capo_iottwinmaker.types.boolean.Boolean"] = None,
     ) -> "capo_iottwinmaker.types.delete_entity_response.DeleteEntityResponse":
@@ -944,9 +944,9 @@ class IoTTwinMakerClient:
 
     def delete_scene(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         scene_id: "capo_iottwinmaker.types.id.Id",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.delete_scene_response.DeleteSceneResponse":
         """<p>Deletes a scene.</p>
@@ -996,9 +996,9 @@ class IoTTwinMakerClient:
 
     def delete_sync_job(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         sync_source: "capo_iottwinmaker.types.sync_source.SyncSource",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.delete_sync_job_response.DeleteSyncJobResponse":
         """<p>Delete the SyncJob.</p>
@@ -1049,8 +1049,8 @@ class IoTTwinMakerClient:
 
     def delete_workspace(
         self,
-        workspace_id: "capo_iottwinmaker.types.id.Id",
         *,
+        workspace_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.delete_workspace_response.DeleteWorkspaceResponse":
         """<p>Deletes a workspace.</p>
@@ -1098,9 +1098,9 @@ class IoTTwinMakerClient:
 
     def execute_query(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         query_statement: "capo_iottwinmaker.types.query_statement.QueryStatement",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         max_results: Optional[
             "capo_iottwinmaker.types.query_service_max_results.QueryServiceMaxResults"
@@ -1161,9 +1161,9 @@ class IoTTwinMakerClient:
 
     def iter_execute_query(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         query_statement: "capo_iottwinmaker.types.query_statement.QueryStatement",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         max_results: Optional[
             "capo_iottwinmaker.types.query_service_max_results.QueryServiceMaxResults"
@@ -1175,9 +1175,9 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.execute_query(
+                config_overrides=config_overrides,
                 workspace_id=workspace_id,
                 query_statement=query_statement,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1189,9 +1189,9 @@ class IoTTwinMakerClient:
 
     def get_component_type(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         component_type_id: "capo_iottwinmaker.types.component_type_id.ComponentTypeId",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.get_component_type_response.GetComponentTypeResponse":
         """<p>Retrieves information about a component type.</p>
@@ -1241,9 +1241,9 @@ class IoTTwinMakerClient:
 
     def get_entity(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         entity_id: "capo_iottwinmaker.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.get_entity_response.GetEntityResponse":
         """<p>Retrieves information about an entity.</p>
@@ -1293,8 +1293,8 @@ class IoTTwinMakerClient:
 
     def get_metadata_transfer_job(
         self,
-        metadata_transfer_job_id: "capo_iottwinmaker.types.id.Id",
         *,
+        metadata_transfer_job_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.get_metadata_transfer_job_response.GetMetadataTransferJobResponse":
         """<p>Gets a nmetadata transfer job.</p>
@@ -1382,9 +1382,9 @@ class IoTTwinMakerClient:
 
     def get_property_value(
         self,
+        *,
         selected_properties: "capo_iottwinmaker.types.selected_property_list.SelectedPropertyList",
         workspace_id: "capo_iottwinmaker.types.id.Id",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         component_name: Optional["capo_iottwinmaker.types.name.Name"] = None,
         component_path: Optional[
@@ -1474,9 +1474,9 @@ class IoTTwinMakerClient:
 
     def iter_get_property_value(
         self,
+        *,
         selected_properties: "capo_iottwinmaker.types.selected_property_list.SelectedPropertyList",
         workspace_id: "capo_iottwinmaker.types.id.Id",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         component_name: Optional["capo_iottwinmaker.types.name.Name"] = None,
         component_path: Optional[
@@ -1496,13 +1496,13 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.get_property_value(
-                selected_properties=selected_properties,
-                workspace_id=workspace_id,
                 config_overrides=config_overrides,
                 component_name=component_name,
                 component_path=component_path,
                 component_type_id=component_type_id,
                 entity_id=entity_id,
+                selected_properties=selected_properties,
+                workspace_id=workspace_id,
                 max_results=max_results,
                 next_token=_token,
                 property_group_name=property_group_name,
@@ -1516,9 +1516,9 @@ class IoTTwinMakerClient:
 
     def get_property_value_history(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         selected_properties: "capo_iottwinmaker.types.selected_property_list.SelectedPropertyList",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         entity_id: Optional["capo_iottwinmaker.types.entity_id.EntityId"] = None,
         component_name: Optional["capo_iottwinmaker.types.name.Name"] = None,
@@ -1632,9 +1632,9 @@ class IoTTwinMakerClient:
 
     def iter_get_property_value_history(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         selected_properties: "capo_iottwinmaker.types.selected_property_list.SelectedPropertyList",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         entity_id: Optional["capo_iottwinmaker.types.entity_id.EntityId"] = None,
         component_name: Optional["capo_iottwinmaker.types.name.Name"] = None,
@@ -1663,13 +1663,13 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.get_property_value_history(
-                workspace_id=workspace_id,
-                selected_properties=selected_properties,
                 config_overrides=config_overrides,
+                workspace_id=workspace_id,
                 entity_id=entity_id,
                 component_name=component_name,
                 component_path=component_path,
                 component_type_id=component_type_id,
+                selected_properties=selected_properties,
                 property_filters=property_filters,
                 start_date_time=start_date_time,
                 end_date_time=end_date_time,
@@ -1688,9 +1688,9 @@ class IoTTwinMakerClient:
 
     def get_scene(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         scene_id: "capo_iottwinmaker.types.id.Id",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.get_scene_response.GetSceneResponse":
         """<p>Retrieves information about a scene.</p>
@@ -1740,8 +1740,8 @@ class IoTTwinMakerClient:
 
     def get_sync_job(
         self,
-        sync_source: "capo_iottwinmaker.types.sync_source.SyncSource",
         *,
+        sync_source: "capo_iottwinmaker.types.sync_source.SyncSource",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         workspace_id: Optional["capo_iottwinmaker.types.id.Id"] = None,
     ) -> "capo_iottwinmaker.types.get_sync_job_response.GetSyncJobResponse":
@@ -1794,8 +1794,8 @@ class IoTTwinMakerClient:
 
     def get_workspace(
         self,
-        workspace_id: "capo_iottwinmaker.types.id_or_arn.IdOrArn",
         *,
+        workspace_id: "capo_iottwinmaker.types.id_or_arn.IdOrArn",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.get_workspace_response.GetWorkspaceResponse":
         """<p>Retrieves information about a workspace.</p>
@@ -1843,9 +1843,9 @@ class IoTTwinMakerClient:
 
     def list_components(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         entity_id: "capo_iottwinmaker.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         component_path: Optional[
             "capo_iottwinmaker.types.component_path.ComponentPath"
@@ -1909,9 +1909,9 @@ class IoTTwinMakerClient:
 
     def iter_list_components(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         entity_id: "capo_iottwinmaker.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         component_path: Optional[
             "capo_iottwinmaker.types.component_path.ComponentPath"
@@ -1922,9 +1922,9 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_components(
+                config_overrides=config_overrides,
                 workspace_id=workspace_id,
                 entity_id=entity_id,
-                config_overrides=config_overrides,
                 component_path=component_path,
                 max_results=max_results,
                 next_token=_token,
@@ -1937,8 +1937,8 @@ class IoTTwinMakerClient:
 
     def list_component_types(
         self,
-        workspace_id: "capo_iottwinmaker.types.id.Id",
         *,
+        workspace_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         filters: Optional[
             "capo_iottwinmaker.types.list_component_types_filters.ListComponentTypesFilters"
@@ -1999,8 +1999,8 @@ class IoTTwinMakerClient:
 
     def iter_list_component_types(
         self,
-        workspace_id: "capo_iottwinmaker.types.id.Id",
         *,
+        workspace_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         filters: Optional[
             "capo_iottwinmaker.types.list_component_types_filters.ListComponentTypesFilters"
@@ -2011,8 +2011,8 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_component_types(
-                workspace_id=workspace_id,
                 config_overrides=config_overrides,
+                workspace_id=workspace_id,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -2025,8 +2025,8 @@ class IoTTwinMakerClient:
 
     def list_entities(
         self,
-        workspace_id: "capo_iottwinmaker.types.id.Id",
         *,
+        workspace_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         filters: Optional[
             "capo_iottwinmaker.types.list_entities_filters.ListEntitiesFilters"
@@ -2087,8 +2087,8 @@ class IoTTwinMakerClient:
 
     def iter_list_entities(
         self,
-        workspace_id: "capo_iottwinmaker.types.id.Id",
         *,
+        workspace_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         filters: Optional[
             "capo_iottwinmaker.types.list_entities_filters.ListEntitiesFilters"
@@ -2101,8 +2101,8 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_entities(
-                workspace_id=workspace_id,
                 config_overrides=config_overrides,
+                workspace_id=workspace_id,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -2115,9 +2115,9 @@ class IoTTwinMakerClient:
 
     def list_metadata_transfer_jobs(
         self,
+        *,
         source_type: "capo_iottwinmaker.types.source_type.SourceType",
         destination_type: "capo_iottwinmaker.types.destination_type.DestinationType",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         filters: Optional[
             "capo_iottwinmaker.types.list_metadata_transfer_jobs_filters.ListMetadataTransferJobsFilters"
@@ -2180,9 +2180,9 @@ class IoTTwinMakerClient:
 
     def iter_list_metadata_transfer_jobs(
         self,
+        *,
         source_type: "capo_iottwinmaker.types.source_type.SourceType",
         destination_type: "capo_iottwinmaker.types.destination_type.DestinationType",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         filters: Optional[
             "capo_iottwinmaker.types.list_metadata_transfer_jobs_filters.ListMetadataTransferJobsFilters"
@@ -2193,9 +2193,9 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_metadata_transfer_jobs(
+                config_overrides=config_overrides,
                 source_type=source_type,
                 destination_type=destination_type,
-                config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -2208,9 +2208,9 @@ class IoTTwinMakerClient:
 
     def list_properties(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         entity_id: "capo_iottwinmaker.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         component_name: Optional["capo_iottwinmaker.types.name.Name"] = None,
         component_path: Optional[
@@ -2278,9 +2278,9 @@ class IoTTwinMakerClient:
 
     def iter_list_properties(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         entity_id: "capo_iottwinmaker.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         component_name: Optional["capo_iottwinmaker.types.name.Name"] = None,
         component_path: Optional[
@@ -2292,11 +2292,11 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_properties(
-                workspace_id=workspace_id,
-                entity_id=entity_id,
                 config_overrides=config_overrides,
+                workspace_id=workspace_id,
                 component_name=component_name,
                 component_path=component_path,
+                entity_id=entity_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2308,8 +2308,8 @@ class IoTTwinMakerClient:
 
     def list_scenes(
         self,
-        workspace_id: "capo_iottwinmaker.types.id.Id",
         *,
+        workspace_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         max_results: Optional["capo_iottwinmaker.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iottwinmaker.types.next_token.NextToken"] = None,
@@ -2364,8 +2364,8 @@ class IoTTwinMakerClient:
 
     def iter_list_scenes(
         self,
-        workspace_id: "capo_iottwinmaker.types.id.Id",
         *,
+        workspace_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         max_results: Optional["capo_iottwinmaker.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iottwinmaker.types.next_token.NextToken"] = None,
@@ -2373,8 +2373,8 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_scenes(
-                workspace_id=workspace_id,
                 config_overrides=config_overrides,
+                workspace_id=workspace_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2386,8 +2386,8 @@ class IoTTwinMakerClient:
 
     def list_sync_jobs(
         self,
-        workspace_id: "capo_iottwinmaker.types.id.Id",
         *,
+        workspace_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         max_results: Optional["capo_iottwinmaker.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iottwinmaker.types.next_token.NextToken"] = None,
@@ -2443,8 +2443,8 @@ class IoTTwinMakerClient:
 
     def iter_list_sync_jobs(
         self,
-        workspace_id: "capo_iottwinmaker.types.id.Id",
         *,
+        workspace_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         max_results: Optional["capo_iottwinmaker.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iottwinmaker.types.next_token.NextToken"] = None,
@@ -2454,8 +2454,8 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_sync_jobs(
-                workspace_id=workspace_id,
                 config_overrides=config_overrides,
+                workspace_id=workspace_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2467,9 +2467,9 @@ class IoTTwinMakerClient:
 
     def list_sync_resources(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         sync_source: "capo_iottwinmaker.types.sync_source.SyncSource",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         filters: Optional[
             "capo_iottwinmaker.types.sync_resource_filters.SyncResourceFilters"
@@ -2535,9 +2535,9 @@ class IoTTwinMakerClient:
 
     def iter_list_sync_resources(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         sync_source: "capo_iottwinmaker.types.sync_source.SyncSource",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         filters: Optional[
             "capo_iottwinmaker.types.sync_resource_filters.SyncResourceFilters"
@@ -2548,9 +2548,9 @@ class IoTTwinMakerClient:
         _token = next_token
         while True:
             _response = self.list_sync_resources(
+                config_overrides=config_overrides,
                 workspace_id=workspace_id,
                 sync_source=sync_source,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -2563,8 +2563,8 @@ class IoTTwinMakerClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_iottwinmaker.types.twin_maker_arn.TwinMakerArn",
         *,
+        resource_arn: "capo_iottwinmaker.types.twin_maker_arn.TwinMakerArn",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         max_results: Optional["capo_iottwinmaker.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iottwinmaker.types.next_token.NextToken"] = None,
@@ -2689,9 +2689,9 @@ class IoTTwinMakerClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_iottwinmaker.types.twin_maker_arn.TwinMakerArn",
         tags: "capo_iottwinmaker.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to a resource.</p>
@@ -2739,9 +2739,9 @@ class IoTTwinMakerClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_iottwinmaker.types.twin_maker_arn.TwinMakerArn",
         tag_keys: "capo_iottwinmaker.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
     ) -> "capo_iottwinmaker.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a resource.</p>
@@ -2788,9 +2788,9 @@ class IoTTwinMakerClient:
 
     def update_component_type(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         component_type_id: "capo_iottwinmaker.types.component_type_id.ComponentTypeId",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         is_singleton: Optional["capo_iottwinmaker.types.boolean.Boolean"] = None,
         description: Optional["capo_iottwinmaker.types.description.Description"] = None,
@@ -2885,9 +2885,9 @@ class IoTTwinMakerClient:
 
     def update_entity(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         entity_id: "capo_iottwinmaker.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         entity_name: Optional["capo_iottwinmaker.types.entity_name.EntityName"] = None,
         description: Optional["capo_iottwinmaker.types.description.Description"] = None,
@@ -2965,8 +2965,8 @@ class IoTTwinMakerClient:
 
     def update_pricing_plan(
         self,
-        pricing_mode: "capo_iottwinmaker.types.pricing_mode.PricingMode",
         *,
+        pricing_mode: "capo_iottwinmaker.types.pricing_mode.PricingMode",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         bundle_names: Optional[
             "capo_iottwinmaker.types.pricing_bundles.PricingBundles"
@@ -3021,9 +3021,9 @@ class IoTTwinMakerClient:
 
     def update_scene(
         self,
+        *,
         workspace_id: "capo_iottwinmaker.types.id.Id",
         scene_id: "capo_iottwinmaker.types.id.Id",
-        *,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         content_location: Optional["capo_iottwinmaker.types.s3_url.S3Url"] = None,
         description: Optional["capo_iottwinmaker.types.description.Description"] = None,
@@ -3093,8 +3093,8 @@ class IoTTwinMakerClient:
 
     def update_workspace(
         self,
-        workspace_id: "capo_iottwinmaker.types.id.Id",
         *,
+        workspace_id: "capo_iottwinmaker.types.id.Id",
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         description: Optional["capo_iottwinmaker.types.description.Description"] = None,
         role: Optional["capo_iottwinmaker.types.role_arn.RoleArn"] = None,

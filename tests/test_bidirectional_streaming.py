@@ -160,7 +160,7 @@ class TestAsyncBidirectionalStream:
         echoes = []
         with anyio.fail_after(TURNS * TURN_TIMEOUT):
             async with send_echo, receive_echo, client:
-                async with client.invoke_model_with_bidirectional_stream(MODEL, conversation()) as out:
+                async with client.invoke_model_with_bidirectional_stream(MODEL, body=conversation()) as out:
                     async for event in out["body"]:
                         match event:
                             case {"chunk": {"bytes": bytes() as echo}}:
@@ -181,7 +181,7 @@ class TestAsyncBidirectionalStream:
         with anyio.fail_after(TURN_TIMEOUT):
             async with client:
                 await client.invoke_model(MODEL, body=b"{}")
-                async with client.invoke_model_with_bidirectional_stream(MODEL, one_turn()) as out:
+                async with client.invoke_model_with_bidirectional_stream(MODEL, body=one_turn()) as out:
                     events = [event async for event in out["body"]]
                 # the pooled HTTP/2 connection to the same host is not reused for it
                 await client.invoke_model(MODEL, body=b"{}")

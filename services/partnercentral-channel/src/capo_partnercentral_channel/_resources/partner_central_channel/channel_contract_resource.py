@@ -50,10 +50,10 @@ class ChannelContractResource:
 
     def create(
         self,
+        *,
         contract_type: "capo_partnercentral_channel.types.channel_contract_type.ChannelContractType",
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         payload: "capo_partnercentral_channel.types.channel_contract_payload.ChannelContractPayload",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_channel.types.client_token.ClientToken"
@@ -133,9 +133,9 @@ class ChannelContractResource:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_contract_identifier.ChannelContractIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.get_channel_contract_response.GetChannelContractResponse":
         """<p>Retrieves details of a specific channel contract.</p>
@@ -203,9 +203,9 @@ class ChannelContractResource:
 
     def list(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         contract_type: "capo_partnercentral_channel.types.channel_contract_type.ChannelContractType",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         statuses: Optional[
             "capo_partnercentral_channel.types.channel_contract_status_filter_list.ChannelContractStatusFilterList"
@@ -311,9 +311,9 @@ class ChannelContractResource:
 
     def cancel_channel_contract(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_contract_identifier.ChannelContractIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
         reason: Optional[
             "capo_partnercentral_channel.types.cancellation_reason.CancellationReason"
@@ -387,10 +387,10 @@ class AsyncChannelContractResource:
 
     async def create(
         self,
+        *,
         contract_type: "capo_partnercentral_channel.types.channel_contract_type.ChannelContractType",
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         payload: "capo_partnercentral_channel.types.channel_contract_payload.ChannelContractPayload",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_channel.types.client_token.ClientToken"
@@ -471,9 +471,9 @@ class AsyncChannelContractResource:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_contract_identifier.ChannelContractIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
     ) -> "capo_partnercentral_channel.types.get_channel_contract_response.GetChannelContractResponse":
         """<p>Retrieves details of a specific channel contract.</p>
@@ -542,9 +542,9 @@ class AsyncChannelContractResource:
 
     async def list(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         contract_type: "capo_partnercentral_channel.types.channel_contract_type.ChannelContractType",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         statuses: Optional[
             "capo_partnercentral_channel.types.channel_contract_status_filter_list.ChannelContractStatusFilterList"
@@ -651,9 +651,9 @@ class AsyncChannelContractResource:
 
     async def cancel_channel_contract(
         self,
+        *,
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         identifier: "capo_partnercentral_channel.types.channel_contract_identifier.ChannelContractIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
         reason: Optional[
             "capo_partnercentral_channel.types.cancellation_reason.CancellationReason"

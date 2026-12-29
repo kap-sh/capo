@@ -51,9 +51,9 @@ class AccessLogSubscription:
 
     def create(
         self,
+        *,
         resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         destination_arn: "capo_vpc_lattice.types.access_log_destination_arn.AccessLogDestinationArn",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -121,8 +121,8 @@ class AccessLogSubscription:
 
     def read(
         self,
-        access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         *,
+        access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_access_log_subscription_response.GetAccessLogSubscriptionResponse":
         """<p>Retrieves information about the specified access log subscription.</p>
@@ -170,9 +170,9 @@ class AccessLogSubscription:
 
     def update(
         self,
+        *,
         access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         destination_arn: "capo_vpc_lattice.types.access_log_destination_arn.AccessLogDestinationArn",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.update_access_log_subscription_response.UpdateAccessLogSubscriptionResponse":
         """<p>Updates the specified access log subscription.</p>
@@ -223,8 +223,8 @@ class AccessLogSubscription:
 
     def delete(
         self,
-        access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         *,
+        access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_access_log_subscription_response.DeleteAccessLogSubscriptionResponse":
         """<p>Deletes the specified access log subscription.</p>
@@ -272,8 +272,8 @@ class AccessLogSubscription:
 
     def list(
         self,
-        resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,
@@ -333,9 +333,9 @@ class AsyncAccessLogSubscription:
 
     async def create(
         self,
+        *,
         resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         destination_arn: "capo_vpc_lattice.types.access_log_destination_arn.AccessLogDestinationArn",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -404,8 +404,8 @@ class AsyncAccessLogSubscription:
 
     async def read(
         self,
-        access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         *,
+        access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_access_log_subscription_response.GetAccessLogSubscriptionResponse":
         """<p>Retrieves information about the specified access log subscription.</p>
@@ -454,9 +454,9 @@ class AsyncAccessLogSubscription:
 
     async def update(
         self,
+        *,
         access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         destination_arn: "capo_vpc_lattice.types.access_log_destination_arn.AccessLogDestinationArn",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.update_access_log_subscription_response.UpdateAccessLogSubscriptionResponse":
         """<p>Updates the specified access log subscription.</p>
@@ -508,8 +508,8 @@ class AsyncAccessLogSubscription:
 
     async def delete(
         self,
-        access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         *,
+        access_log_subscription_identifier: "capo_vpc_lattice.types.access_log_subscription_identifier.AccessLogSubscriptionIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_access_log_subscription_response.DeleteAccessLogSubscriptionResponse":
         """<p>Deletes the specified access log subscription.</p>
@@ -558,8 +558,8 @@ class AsyncAccessLogSubscription:
 
     async def list(
         self,
-        resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_vpc_lattice.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         max_results: Optional["capo_vpc_lattice.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_vpc_lattice.types.next_token.NextToken"] = None,

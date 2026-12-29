@@ -206,8 +206,8 @@ class SnowDeviceManagementClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
     ) -> "capo_snow_device_management.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Returns a list of tags for a managed device or task.</p>
@@ -253,9 +253,9 @@ class SnowDeviceManagementClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_snow_device_management.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
     ) -> None:
         """<p>Adds or replaces tags on a device or task.</p>
@@ -301,9 +301,9 @@ class SnowDeviceManagementClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_snow_device_management.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
     ) -> None:
         """<p>Removes a tag from a device or task.</p>
@@ -349,8 +349,8 @@ class SnowDeviceManagementClient:
 
     def describe_device(
         self,
-        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         *,
+        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
     ) -> (
         "capo_snow_device_management.types.describe_device_output.DescribeDeviceOutput"
@@ -488,9 +488,9 @@ class SnowDeviceManagementClient:
 
     def describe_device_ec2_instances(
         self,
+        *,
         managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         instance_ids: "capo_snow_device_management.types.instance_ids_list.InstanceIdsList",
-        *,
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
     ) -> "capo_snow_device_management.types.describe_device_ec2_output.DescribeDeviceEc2Output":
         """<p>Checks the current state of the Amazon EC2 instances. The output is similar to <code>describeDevice</code>, but the results are sourced from the device cache in the Amazon Web Services Cloud and include a subset of the available fields. </p>
@@ -540,8 +540,8 @@ class SnowDeviceManagementClient:
 
     def list_device_resources(
         self,
-        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         *,
+        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
         type: Optional[str] = None,
         max_results: Optional[
@@ -605,8 +605,8 @@ class SnowDeviceManagementClient:
 
     def iter_list_device_resources(
         self,
-        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         *,
+        managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
         type: Optional[str] = None,
         max_results: Optional[
@@ -619,8 +619,8 @@ class SnowDeviceManagementClient:
         _token = next_token
         while True:
             _response = self.list_device_resources(
-                managed_device_id=managed_device_id,
                 config_overrides=config_overrides,
+                managed_device_id=managed_device_id,
                 type=type,
                 max_results=max_results,
                 next_token=_token,
@@ -635,9 +635,9 @@ class SnowDeviceManagementClient:
 
     def create_task(
         self,
+        *,
         targets: "capo_snow_device_management.types.target_list.TargetList",
         command: "capo_snow_device_management.types.command.Command",
-        *,
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
         description: Optional[
             "capo_snow_device_management.types.task_description_string.TaskDescriptionString"
@@ -705,8 +705,8 @@ class SnowDeviceManagementClient:
 
     def describe_task(
         self,
-        task_id: "capo_snow_device_management.types.task_id.TaskId",
         *,
+        task_id: "capo_snow_device_management.types.task_id.TaskId",
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
     ) -> "capo_snow_device_management.types.describe_task_output.DescribeTaskOutput":
         """<p>Checks the metadata for a given task on a device. </p>
@@ -846,8 +846,8 @@ class SnowDeviceManagementClient:
 
     def cancel_task(
         self,
-        task_id: "capo_snow_device_management.types.task_id.TaskId",
         *,
+        task_id: "capo_snow_device_management.types.task_id.TaskId",
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
     ) -> "capo_snow_device_management.types.cancel_task_output.CancelTaskOutput":
         """<p>Sends a cancel request for a specified task. You can cancel a task only if it's still in a <code>QUEUED</code> state. Tasks that are already running can't be cancelled.</p> <note> <p>A task might still run if it's processed from the queue before the <code>CancelTask</code> operation changes the task's state.</p> </note>
@@ -895,9 +895,9 @@ class SnowDeviceManagementClient:
 
     def describe_execution(
         self,
+        *,
         task_id: "capo_snow_device_management.types.task_id.TaskId",
         managed_device_id: "capo_snow_device_management.types.managed_device_id.ManagedDeviceId",
-        *,
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
     ) -> "capo_snow_device_management.types.describe_execution_output.DescribeExecutionOutput":
         """<p>Checks the status of a remote task running on one or more target devices.</p>
@@ -947,8 +947,8 @@ class SnowDeviceManagementClient:
 
     def list_executions(
         self,
-        task_id: "capo_snow_device_management.types.task_id.TaskId",
         *,
+        task_id: "capo_snow_device_management.types.task_id.TaskId",
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
         state: Optional[
             "capo_snow_device_management.types.execution_state.ExecutionState"
@@ -1016,8 +1016,8 @@ class SnowDeviceManagementClient:
 
     def iter_list_executions(
         self,
-        task_id: "capo_snow_device_management.types.task_id.TaskId",
         *,
+        task_id: "capo_snow_device_management.types.task_id.TaskId",
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
         state: Optional[
             "capo_snow_device_management.types.execution_state.ExecutionState"
@@ -1034,8 +1034,8 @@ class SnowDeviceManagementClient:
         _token = next_token
         while True:
             _response = self.list_executions(
-                task_id=task_id,
                 config_overrides=config_overrides,
+                task_id=task_id,
                 state=state,
                 max_results=max_results,
                 next_token=_token,

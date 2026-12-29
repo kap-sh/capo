@@ -182,8 +182,8 @@ class DynamoDBStreamsClient:
 
     def describe_stream(
         self,
-        stream_arn: "capo_dynamodb_streams.types.stream_arn.StreamArn",
         *,
+        stream_arn: "capo_dynamodb_streams.types.stream_arn.StreamArn",
         config_overrides: Optional[DynamoDBStreamsClientConfig] = None,
         limit: Optional[
             "capo_dynamodb_streams.types.positive_integer_object.PositiveIntegerObject"
@@ -246,8 +246,8 @@ class DynamoDBStreamsClient:
 
     def get_records(
         self,
-        shard_iterator: "capo_dynamodb_streams.types.shard_iterator.ShardIterator",
         *,
+        shard_iterator: "capo_dynamodb_streams.types.shard_iterator.ShardIterator",
         config_overrides: Optional[DynamoDBStreamsClientConfig] = None,
         limit: Optional[
             "capo_dynamodb_streams.types.positive_integer_object.PositiveIntegerObject"
@@ -301,10 +301,10 @@ class DynamoDBStreamsClient:
 
     def get_shard_iterator(
         self,
+        *,
         stream_arn: "capo_dynamodb_streams.types.stream_arn.StreamArn",
         shard_id: "capo_dynamodb_streams.types.shard_id.ShardId",
         shard_iterator_type: "capo_dynamodb_streams.types.shard_iterator_type.ShardIteratorType",
-        *,
         config_overrides: Optional[DynamoDBStreamsClientConfig] = None,
         sequence_number: Optional[
             "capo_dynamodb_streams.types.sequence_number.SequenceNumber"

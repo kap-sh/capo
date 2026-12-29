@@ -58,8 +58,8 @@ class NamespaceResource:
 
     def put(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         admin_username: Optional[
             "capo_redshift_serverless.types.db_user.DbUser"
@@ -193,8 +193,8 @@ class NamespaceResource:
 
     def read(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_namespace_response.GetNamespaceResponse":
         """<p>Returns information about a namespace in Amazon Redshift Serverless.</p>
@@ -252,8 +252,8 @@ class NamespaceResource:
 
     def update(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         admin_user_password: Optional[
             "capo_redshift_serverless.types.db_password.DbPassword"
@@ -403,8 +403,8 @@ class NamespaceResource:
 
     def delete(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         final_snapshot_name: Optional[str] = None,
         final_snapshot_retention_period: Optional[int] = None,
@@ -531,8 +531,8 @@ class NamespaceResource:
 
     def update_lakehouse_configuration(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         lakehouse_registration: Optional[
             "capo_redshift_serverless.types.lakehouse_registration.LakehouseRegistration"
@@ -611,8 +611,8 @@ class AsyncNamespaceResource:
 
     async def put(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         admin_username: Optional[
             "capo_redshift_serverless.types.db_user.DbUser"
@@ -747,8 +747,8 @@ class AsyncNamespaceResource:
 
     async def read(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_namespace_response.GetNamespaceResponse":
         """<p>Returns information about a namespace in Amazon Redshift Serverless.</p>
@@ -807,8 +807,8 @@ class AsyncNamespaceResource:
 
     async def update(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         admin_user_password: Optional[
             "capo_redshift_serverless.types.db_password.DbPassword"
@@ -959,8 +959,8 @@ class AsyncNamespaceResource:
 
     async def delete(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         final_snapshot_name: Optional[str] = None,
         final_snapshot_retention_period: Optional[int] = None,
@@ -1089,8 +1089,8 @@ class AsyncNamespaceResource:
 
     async def update_lakehouse_configuration(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         lakehouse_registration: Optional[
             "capo_redshift_serverless.types.lakehouse_registration.LakehouseRegistration"

@@ -1482,10 +1482,10 @@ class AsyncConnectClient:
 
     async def activate_evaluation_form(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_form_id: "capo_connect.types.resource_id.ResourceId",
         evaluation_form_version: "capo_connect.types.version_number.VersionNumber",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.activate_evaluation_form_response.ActivateEvaluationFormResponse":
         """<p>Activates an evaluation form in the specified Connect Customer instance. After the evaluation form is activated, it is available to start new evaluations based on the form. </p>
@@ -1538,9 +1538,9 @@ class AsyncConnectClient:
 
     async def associate_analytics_data_set(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_set_id: "capo_connect.types.data_set_id.DataSetId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         target_account_id: Optional[
             "capo_connect.types.aws_account_id.AWSAccountId"
@@ -1597,9 +1597,9 @@ class AsyncConnectClient:
 
     async def associate_approved_origin(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         origin: "capo_connect.types.origin.Origin",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -1655,8 +1655,8 @@ class AsyncConnectClient:
 
     async def associate_bot(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         lex_bot: Optional["capo_connect.types.lex_bot.LexBot"] = None,
         lex_v2_bot: Optional["capo_connect.types.lex_v2_bot.LexV2Bot"] = None,
@@ -1717,10 +1717,10 @@ class AsyncConnectClient:
 
     async def associate_contact_with_user(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         user_id: "capo_connect.types.agent_resource_id.AgentResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.associate_contact_with_user_response.AssociateContactWithUserResponse":
         """<p>Associates a queued contact with an agent.</p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>Programmatically assign queued contacts to available users.</p> </li> <li> <p>Leverage the IAM context key <code>connect:PreferredUserArn</code> to restrict contact association to specific preferred user.</p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>Use this API with chat, email, task, and voice contacts. For voice callbacks, this API does not support customer-first mode.</p> </li> <li> <p>This API can be used to offer a contact to an agent even if the agent is currently at maximum concurrency for the channel.</p> </li> <li> <p>Use it to associate contacts with users regardless of their current state, including custom states. Ensure your application logic accounts for user availability before making associations.</p> </li> <li> <p>It honors the IAM context key <code>connect:PreferredUserArn</code> to prevent unauthorized contact associations.</p> </li> <li> <p>It respects the IAM context key <code>connect:PreferredUserArn</code> to enforce authorization controls and prevent unauthorized contact associations. Verify that your IAM policies are properly configured to support your intended use cases.</p> </li> <li> <p>The service quota <i>Queues per routing profile per instance</i> applies to manually assigned queues, too. For more information about this quota, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#connect-quotas">Connect Customer quotas</a> in the <i>Connect Customer Administrator Guide</i>.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
@@ -1774,9 +1774,9 @@ class AsyncConnectClient:
 
     async def associate_default_vocabulary(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         language_code: "capo_connect.types.vocabulary_language_code.VocabularyLanguageCode",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         vocabulary_id: Optional["capo_connect.types.vocabulary_id.VocabularyId"] = None,
     ) -> "capo_connect.types.associate_default_vocabulary_response.AssociateDefaultVocabularyResponse":
@@ -1831,10 +1831,10 @@ class AsyncConnectClient:
 
     async def associate_email_address_alias(
         self,
+        *,
         email_address_id: "capo_connect.types.email_address_id.EmailAddressId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         alias_configuration: "capo_connect.types.alias_configuration.AliasConfiguration",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.associate_email_address_alias_response.AssociateEmailAddressAliasResponse":
@@ -1895,11 +1895,11 @@ class AsyncConnectClient:
 
     async def associate_flow(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         resource_id: "capo_connect.types.arn.ARN",
         flow_id: "capo_connect.types.arn.ARN",
         resource_type: "capo_connect.types.flow_association_resource_type.FlowAssociationResourceType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.associate_flow_response.AssociateFlowResponse":
         """<p>Associates a connect resource to a flow.</p>
@@ -1955,10 +1955,10 @@ class AsyncConnectClient:
 
     async def associate_hours_of_operations(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
         parent_hours_of_operation_configs: "capo_connect.types.parent_hours_of_operation_config_list.ParentHoursOfOperationConfigList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Associates a set of hours of operations with another hours of operation. For more information about inheriting overrides from parent hours of operation, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/hours-of-operation-overrides.html">Hours of operation overrides</a> in the Administrator Guide.</p>
@@ -2011,10 +2011,10 @@ class AsyncConnectClient:
 
     async def associate_instance_storage_config(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         resource_type: "capo_connect.types.instance_storage_resource_type.InstanceStorageResourceType",
         storage_config: "capo_connect.types.instance_storage_config.InstanceStorageConfig",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.associate_instance_storage_config_response.AssociateInstanceStorageConfigResponse":
@@ -2073,9 +2073,9 @@ class AsyncConnectClient:
 
     async def associate_lambda_function(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         function_arn: "capo_connect.types.function_arn.FunctionArn",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -2131,9 +2131,9 @@ class AsyncConnectClient:
 
     async def associate_lex_bot(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         lex_bot: "capo_connect.types.lex_bot.LexBot",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -2189,10 +2189,10 @@ class AsyncConnectClient:
 
     async def associate_phone_number_contact_flow(
         self,
+        *,
         phone_number_id: "capo_connect.types.phone_number_id.PhoneNumberId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_id: "capo_connect.types.contact_flow_id.ContactFlowId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Associates a flow with a phone number claimed to your Connect Customer instance.</p> <important> <p>If the number is claimed to a traffic distribution group, and you are calling this API using an instance in the Amazon Web Services Region where the traffic distribution group was created, you can use either a full phone number ARN or UUID value for the <code>PhoneNumberId</code> URI request parameter. However, if the number is claimed to a traffic distribution group and you are calling this API using an instance in the alternate Amazon Web Services Region associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you will receive a <code>ResourceNotFoundException</code>.</p> </important>
@@ -2243,10 +2243,10 @@ class AsyncConnectClient:
 
     async def associate_queue_email_addresses(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
         email_addresses_config: "capo_connect.types.email_address_config_list.EmailAddressConfigList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -2304,10 +2304,10 @@ class AsyncConnectClient:
 
     async def associate_queue_quick_connects(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
         quick_connect_ids: "capo_connect.types.quick_connects_list.QuickConnectsList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Associates a set of quick connects with a queue.</p>
@@ -2359,9 +2359,9 @@ class AsyncConnectClient:
 
     async def associate_routing_profile_queues(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         queue_configs: Optional[
             "capo_connect.types.routing_profile_queue_config_list.RoutingProfileQueueConfigList"
@@ -2422,9 +2422,9 @@ class AsyncConnectClient:
 
     async def associate_security_key(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         key: "capo_connect.types.pem.PEM",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.associate_security_key_response.AssociateSecurityKeyResponse":
@@ -2482,11 +2482,11 @@ class AsyncConnectClient:
 
     async def associate_security_profiles(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         security_profiles: "capo_connect.types.security_profiles.SecurityProfiles",
         entity_type: "capo_connect.types.entity_type.EntityType",
         entity_arn: "capo_connect.types.entity_arn.EntityArn",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p> Associate security profiles with an Entity in an Amazon Connect instance. </p>
@@ -2541,10 +2541,10 @@ class AsyncConnectClient:
 
     async def associate_traffic_distribution_group_user(
         self,
+        *,
         traffic_distribution_group_id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         user_id: "capo_connect.types.user_id.UserId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.associate_traffic_distribution_group_user_response.AssociateTrafficDistributionGroupUserResponse":
         """<p>Associates an agent with a traffic distribution group. This API can be called only in the Region where the traffic distribution group is created.</p>
@@ -2598,10 +2598,10 @@ class AsyncConnectClient:
 
     async def associate_user_proficiencies(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         user_id: "capo_connect.types.user_id.UserId",
         user_proficiencies: "capo_connect.types.user_proficiency_list.UserProficiencyList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Associates a set of proficiencies with a user.</p>
@@ -2652,10 +2652,10 @@ class AsyncConnectClient:
 
     async def associate_workspace(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
         resource_arns: "capo_connect.types.workspace_resource_arn_list.WorkspaceResourceArnList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.associate_workspace_response.AssociateWorkspaceResponse":
         """<p>Associates a workspace with one or more users or routing profiles, allowing them to access the workspace's configured views and pages.</p>
@@ -2710,9 +2710,9 @@ class AsyncConnectClient:
 
     async def batch_associate_analytics_data_set(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_set_ids: "capo_connect.types.data_set_ids.DataSetIds",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         target_account_id: Optional[
             "capo_connect.types.aws_account_id.AWSAccountId"
@@ -2769,10 +2769,10 @@ class AsyncConnectClient:
 
     async def batch_create_data_table_value(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
         values: "capo_connect.types.data_table_value_list.DataTableValueList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.batch_create_data_table_value_response.BatchCreateDataTableValueResponse":
         """<p>Creates values for attributes in a data table. The value may be a default or it may be associated with a primary value. The value must pass all customer defined validation as well as the default validation for the value type. The operation must conform to Batch Operation API Standards. Although the standard specifies that successful and failed entities are listed separately in the response, authorization fails if any primary values or attributes are unauthorized. The combination of primary values and the attribute name serve as the identifier for the individual item request.</p>
@@ -2829,10 +2829,10 @@ class AsyncConnectClient:
 
     async def batch_delete_data_table_value(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
         values: "capo_connect.types.data_table_delete_value_identifier_list.DataTableDeleteValueIdentifierList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.batch_delete_data_table_value_response.BatchDeleteDataTableValueResponse":
         """<p>Deletes multiple values from a data table. API users may delete values at any time. When deletion is requested from the admin website, a warning is shown alerting the user of the most recent time the attribute and its values were accessed. System managed values are not deletable by customers.</p>
@@ -2887,10 +2887,10 @@ class AsyncConnectClient:
 
     async def batch_describe_data_table_value(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
         values: "capo_connect.types.data_table_value_identifier_list.DataTableValueIdentifierList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.batch_describe_data_table_value_response.BatchDescribeDataTableValueResponse":
         """<p>Retrieves multiple values from a data table without evaluating expressions. Returns the raw stored values along with metadata such as lock versions and modification timestamps. "Describe" is a deprecated term but is allowed to maintain consistency with existing operations.</p>
@@ -2944,9 +2944,9 @@ class AsyncConnectClient:
 
     async def batch_disassociate_analytics_data_set(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_set_ids: "capo_connect.types.data_set_ids.DataSetIds",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         target_account_id: Optional[
             "capo_connect.types.aws_account_id.AWSAccountId"
@@ -3003,10 +3003,10 @@ class AsyncConnectClient:
 
     async def batch_get_attached_file_metadata(
         self,
+        *,
         file_ids: "capo_connect.types.file_id_list.FileIdList",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         associated_resource_arn: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.batch_get_attached_file_metadata_response.BatchGetAttachedFileMetadataResponse":
         """<p>Allows you to retrieve metadata about multiple attached files on an associated resource. Each attached file provided in the input list must be associated with the input AssociatedResourceArn.</p>
@@ -3059,9 +3059,9 @@ class AsyncConnectClient:
 
     async def batch_get_flow_association(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         resource_ids: "capo_connect.types.resource_arn_list_max_limit100.resourceArnListMaxLimit100",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         resource_type: Optional[
             "capo_connect.types.list_flow_association_resource_type.ListFlowAssociationResourceType"
@@ -3119,9 +3119,9 @@ class AsyncConnectClient:
 
     async def batch_put_contact(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_data_request_list: "capo_connect.types.contact_data_request_list.ContactDataRequestList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.batch_put_contact_response.BatchPutContactResponse":
@@ -3178,10 +3178,10 @@ class AsyncConnectClient:
 
     async def batch_update_data_table_value(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
         values: "capo_connect.types.data_table_value_list.DataTableValueList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.batch_update_data_table_value_response.BatchUpdateDataTableValueResponse":
         """<p>Updates multiple data table values using all properties from BatchCreateDataTableValue. System managed values are not modifiable by customers. The operation requires proper lock versions to prevent concurrent modification conflicts.</p>
@@ -3236,8 +3236,8 @@ class AsyncConnectClient:
 
     async def claim_phone_number(
         self,
-        phone_number: "capo_connect.types.phone_number.PhoneNumber",
         *,
+        phone_number: "capo_connect.types.phone_number.PhoneNumber",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         target_arn: Optional["capo_connect.types.arn.ARN"] = None,
         instance_id: Optional["capo_connect.types.instance_id.InstanceId"] = None,
@@ -3310,10 +3310,10 @@ class AsyncConnectClient:
 
     async def complete_attached_file_upload(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         file_id: "capo_connect.types.file_id.FileId",
         associated_resource_arn: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.complete_attached_file_upload_response.CompleteAttachedFileUploadResponse":
         """<p>Allows you to confirm that the attached file has been uploaded using the pre-signed URL provided in the StartAttachedFileUpload API.</p>
@@ -3366,10 +3366,10 @@ class AsyncConnectClient:
 
     async def create_agent_status(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.agent_status_name.AgentStatusName",
         state: "capo_connect.types.agent_status_state.AgentStatusState",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.agent_status_description.AgentStatusDescription"
@@ -3440,10 +3440,10 @@ class AsyncConnectClient:
 
     async def create_analytics_dashboard(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.analytics_dashboard_name.AnalyticsDashboardName",
         status: "capo_connect.types.analytics_dashboard_status.AnalyticsDashboardStatus",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.analytics_dashboard_description.AnalyticsDashboardDescription"
@@ -3556,12 +3556,12 @@ class AsyncConnectClient:
 
     async def create_analytics_widget(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.analytics_widget_name.AnalyticsWidgetName",
         status: "capo_connect.types.analytics_widget_status.AnalyticsWidgetStatus",
         presentation: "capo_connect.types.analytics_widget_presentation.AnalyticsWidgetPresentation",
         metric_configuration: "capo_connect.types.analytics_widget_metric_configuration.AnalyticsWidgetMetricConfiguration",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.analytics_widget_description.AnalyticsWidgetDescription"
@@ -3647,11 +3647,11 @@ class AsyncConnectClient:
 
     async def create_attached_file(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         file_use_case_type: "capo_connect.types.file_use_case_type.FileUseCaseType",
         file_source_uri: "capo_connect.types.file_source_uri.FileSourceUri",
         associated_resource_arn: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
         tags: Optional["capo_connect.types.tag_map.TagMap"] = None,
@@ -3716,10 +3716,10 @@ class AsyncConnectClient:
 
     async def create_auth_code(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         scope: "capo_connect.types.auth_scope.AuthScope",
         session_inactivity_duration_minutes: "capo_connect.types.session_inactivity_duration_minutes.SessionInactivityDurationMinutes",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_session_duration_minutes: Optional[
             "capo_connect.types.max_session_duration_minutes.MaxSessionDurationMinutes"
@@ -3787,10 +3787,10 @@ class AsyncConnectClient:
 
     async def create_contact(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         channel: "capo_connect.types.channel.Channel",
         initiation_method: "capo_connect.types.contact_initiation_method.ContactInitiationMethod",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
         related_contact_id: Optional["capo_connect.types.contact_id.ContactId"] = None,
@@ -3906,11 +3906,11 @@ class AsyncConnectClient:
 
     async def create_contact_flow(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.contact_flow_name.ContactFlowName",
         type: "capo_connect.types.contact_flow_type.ContactFlowType",
         content: "capo_connect.types.contact_flow_content.ContactFlowContent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.contact_flow_description.ContactFlowDescription"
@@ -3984,11 +3984,11 @@ class AsyncConnectClient:
 
     async def create_contact_flow_alias(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_flow_id: "capo_connect.types.arn.ARN",
         contact_flow_version: "capo_connect.types.resource_version.ResourceVersion",
         alias_name: "capo_connect.types.contact_flow_name.ContactFlowName",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.contact_flow_description.ContactFlowDescription"
@@ -4052,10 +4052,10 @@ class AsyncConnectClient:
 
     async def create_contact_flow_module(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.contact_flow_module_name.ContactFlowModuleName",
         content: "capo_connect.types.contact_flow_module_content.ContactFlowModuleContent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.contact_flow_module_description.ContactFlowModuleDescription"
@@ -4142,11 +4142,11 @@ class AsyncConnectClient:
 
     async def create_contact_flow_module_alias(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_flow_module_id: "capo_connect.types.contact_flow_module_id.ContactFlowModuleId",
         contact_flow_module_version: "capo_connect.types.resource_version.ResourceVersion",
         alias_name: "capo_connect.types.contact_flow_module_alias.ContactFlowModuleAlias",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.contact_flow_description.ContactFlowDescription"
@@ -4210,9 +4210,9 @@ class AsyncConnectClient:
 
     async def create_contact_flow_module_version(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_module_id: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.contact_flow_module_description.ContactFlowModuleDescription"
@@ -4277,9 +4277,9 @@ class AsyncConnectClient:
 
     async def create_contact_flow_version(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_id: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.contact_flow_description.ContactFlowDescription"
@@ -4360,12 +4360,12 @@ class AsyncConnectClient:
 
     async def create_data_table(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.data_table_name.DataTableName",
         time_zone: "capo_connect.types.time_zone.TimeZone",
         value_lock_level: "capo_connect.types.data_table_lock_level.DataTableLockLevel",
         status: "capo_connect.types.data_table_status.DataTableStatus",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.data_table_description.DataTableDescription"
@@ -4436,11 +4436,11 @@ class AsyncConnectClient:
 
     async def create_data_table_attribute(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
         name: "capo_connect.types.data_table_name.DataTableName",
         value_type: "capo_connect.types.data_table_attribute_value_type.DataTableAttributeValueType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.data_table_description.DataTableDescription"
@@ -4513,9 +4513,9 @@ class AsyncConnectClient:
 
     async def create_email_address(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         email_address: "capo_connect.types.email_address.EmailAddress",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional["capo_connect.types.description.Description"] = None,
         display_name: Optional[
@@ -4599,10 +4599,10 @@ class AsyncConnectClient:
 
     async def create_evaluation_form(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         title: "capo_connect.types.evaluation_form_title.EvaluationFormTitle",
         items: "capo_connect.types.evaluation_form_items_list.EvaluationFormItemsList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.evaluation_form_description.EvaluationFormDescription"
@@ -4711,10 +4711,10 @@ class AsyncConnectClient:
 
     async def create_extraction_definition(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.extraction_definition_name.ExtractionDefinitionName",
         extraction_configuration: "capo_connect.types.extraction_configuration.ExtractionConfiguration",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
         display: Optional[
@@ -4784,11 +4784,11 @@ class AsyncConnectClient:
 
     async def create_hours_of_operation(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.common_name_length127.CommonNameLength127",
         time_zone: "capo_connect.types.time_zone.TimeZone",
         config: "capo_connect.types.hours_of_operation_config_list.HoursOfOperationConfigList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.hours_of_operation_description.HoursOfOperationDescription"
@@ -4864,13 +4864,13 @@ class AsyncConnectClient:
 
     async def create_hours_of_operation_override(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
         name: "capo_connect.types.common_human_readable_name.CommonHumanReadableName",
         config: "capo_connect.types.hours_of_operation_override_config_list.HoursOfOperationOverrideConfigList",
         effective_from: "capo_connect.types.hours_of_operation_override_year_month_day_date_format.HoursOfOperationOverrideYearMonthDayDateFormat",
         effective_till: "capo_connect.types.hours_of_operation_override_year_month_day_date_format.HoursOfOperationOverrideYearMonthDayDateFormat",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.common_human_readable_description.CommonHumanReadableDescription"
@@ -4947,10 +4947,10 @@ class AsyncConnectClient:
 
     async def create_instance(
         self,
+        *,
         identity_management_type: "capo_connect.types.directory_type.DirectoryType",
         inbound_calls_enabled: "capo_connect.types.inbound_calls_enabled.InboundCallsEnabled",
         outbound_calls_enabled: "capo_connect.types.outbound_calls_enabled.OutboundCallsEnabled",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
         instance_alias: Optional[
@@ -5030,10 +5030,10 @@ class AsyncConnectClient:
 
     async def create_integration_association(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         integration_type: "capo_connect.types.integration_type.IntegrationType",
         integration_arn: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         source_application_url: Optional["capo_connect.types.uri.URI"] = None,
         source_application_name: Optional[
@@ -5104,11 +5104,11 @@ class AsyncConnectClient:
 
     async def create_metric(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.metric_name.MetricName",
         metric_calculation: "capo_connect.types.metric_calculation.MetricCalculation",
         unit: "capo_connect.types.metric_unit.MetricUnit",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         status: Optional["capo_connect.types.metric_status.MetricStatus"] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
@@ -5191,10 +5191,10 @@ class AsyncConnectClient:
 
     async def create_notification(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         recipients: "capo_connect.types.recipient_list.RecipientList",
         content: "capo_connect.types.notification_content.NotificationContent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         expires_at: Optional["capo_connect.types.timestamp.Timestamp"] = None,
         priority: Optional[
@@ -5273,10 +5273,10 @@ class AsyncConnectClient:
 
     async def create_participant(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         participant_details: "capo_connect.types.participant_details_to_add.ParticipantDetailsToAdd",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.create_participant_response.CreateParticipantResponse":
@@ -5335,11 +5335,11 @@ class AsyncConnectClient:
 
     async def create_persistent_contact_association(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         initial_contact_id: "capo_connect.types.contact_id.ContactId",
         rehydration_type: "capo_connect.types.rehydration_type.RehydrationType",
         source_contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.create_persistent_contact_association_response.CreatePersistentContactAssociationResponse":
@@ -5399,9 +5399,9 @@ class AsyncConnectClient:
 
     async def create_predefined_attribute(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.predefined_attribute_name.PredefinedAttributeName",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         values: Optional[
             "capo_connect.types.predefined_attribute_values.PredefinedAttributeValues"
@@ -5470,10 +5470,10 @@ class AsyncConnectClient:
 
     async def create_prompt(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.common_name_length127.CommonNameLength127",
         s3_uri: "capo_connect.types.s3_uri.S3Uri",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.prompt_description.PromptDescription"
@@ -5537,12 +5537,12 @@ class AsyncConnectClient:
 
     async def create_push_notification_registration(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         pinpoint_app_arn: "capo_connect.types.arn.ARN",
         device_token: "capo_connect.types.device_token.DeviceToken",
         device_type: "capo_connect.types.device_type.DeviceType",
         contact_configuration: "capo_connect.types.contact_configuration.ContactConfiguration",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.create_push_notification_registration_response.CreatePushNotificationRegistrationResponse":
@@ -5605,10 +5605,10 @@ class AsyncConnectClient:
 
     async def create_queue(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.common_name_length127.CommonNameLength127",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.queue_description.QueueDescription"
@@ -5703,10 +5703,10 @@ class AsyncConnectClient:
 
     async def create_quick_connect(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.quick_connect_name.QuickConnectName",
         quick_connect_config: "capo_connect.types.quick_connect_config.QuickConnectConfig",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.quick_connect_description.QuickConnectDescription"
@@ -5771,12 +5771,12 @@ class AsyncConnectClient:
 
     async def create_routing_profile(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.routing_profile_name.RoutingProfileName",
         description: "capo_connect.types.routing_profile_description.RoutingProfileDescription",
         default_outbound_queue_id: "capo_connect.types.queue_id.QueueId",
         media_concurrencies: "capo_connect.types.media_concurrencies.MediaConcurrencies",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         queue_configs: Optional[
             "capo_connect.types.routing_profile_queue_config_list.RoutingProfileQueueConfigList"
@@ -5857,13 +5857,13 @@ class AsyncConnectClient:
 
     async def create_rule(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.rule_name.RuleName",
         trigger_event_source: "capo_connect.types.rule_trigger_event_source.RuleTriggerEventSource",
         function: "capo_connect.types.rule_function.RuleFunction",
         actions: "capo_connect.types.rule_actions.RuleActions",
         publish_status: "capo_connect.types.rule_publish_status.RulePublishStatus",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         pre_evaluation_filters: Optional[
             "capo_connect.types.pre_evaluation_filters.PreEvaluationFilters"
@@ -5939,9 +5939,9 @@ class AsyncConnectClient:
 
     async def create_security_profile(
         self,
+        *,
         security_profile_name: "capo_connect.types.create_security_profile_name.CreateSecurityProfileName",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.security_profile_description.SecurityProfileDescription"
@@ -6060,10 +6060,10 @@ class AsyncConnectClient:
 
     async def create_task_template(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.task_template_name.TaskTemplateName",
         fields: "capo_connect.types.task_template_fields.TaskTemplateFields",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.task_template_description.TaskTemplateDescription"
@@ -6164,10 +6164,10 @@ class AsyncConnectClient:
 
     async def create_test_case(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         name: "capo_connect.types.test_case_name.TestCaseName",
         content: "capo_connect.types.test_case_content.TestCaseContent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.test_case_description.TestCaseDescription"
@@ -6282,9 +6282,9 @@ class AsyncConnectClient:
 
     async def create_traffic_distribution_group(
         self,
+        *,
         name: "capo_connect.types.name128.Name128",
         instance_id: "capo_connect.types.acgr_instance_id_or_arn.ACGRInstanceIdOrArn",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.description250.Description250"
@@ -6353,10 +6353,10 @@ class AsyncConnectClient:
 
     async def create_use_case(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         integration_association_id: "capo_connect.types.integration_association_id.IntegrationAssociationId",
         use_case_type: "capo_connect.types.use_case_type.UseCaseType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         tags: Optional["capo_connect.types.tag_map.TagMap"] = None,
     ) -> "capo_connect.types.create_use_case_response.CreateUseCaseResponse":
@@ -6413,11 +6413,11 @@ class AsyncConnectClient:
 
     async def create_user(
         self,
+        *,
         username: "capo_connect.types.agent_username.AgentUsername",
         security_profile_ids: "capo_connect.types.security_profile_ids.SecurityProfileIds",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         password: Optional["capo_connect.types.password.Password"] = None,
         identity_info: Optional[
@@ -6543,9 +6543,9 @@ class AsyncConnectClient:
 
     async def create_user_hierarchy_group(
         self,
+        *,
         name: "capo_connect.types.hierarchy_group_name.HierarchyGroupName",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         parent_group_id: Optional[
             "capo_connect.types.hierarchy_group_id.HierarchyGroupId"
@@ -6608,11 +6608,11 @@ class AsyncConnectClient:
 
     async def create_view(
         self,
+        *,
         instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         status: "capo_connect.types.view_status.ViewStatus",
         content: "capo_connect.types.view_input_content.ViewInputContent",
         name: "capo_connect.types.view_name.ViewName",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional[
             "capo_connect.types.views_client_token.ViewsClientToken"
@@ -6704,9 +6704,9 @@ class AsyncConnectClient:
 
     async def create_view_version(
         self,
+        *,
         instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         view_id: "capo_connect.types.view_id.ViewId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         version_description: Optional[
             "capo_connect.types.view_description.ViewDescription"
@@ -6782,11 +6782,11 @@ class AsyncConnectClient:
 
     async def create_vocabulary(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         vocabulary_name: "capo_connect.types.vocabulary_name.VocabularyName",
         language_code: "capo_connect.types.vocabulary_language_code.VocabularyLanguageCode",
         content: "capo_connect.types.vocabulary_content.VocabularyContent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
         tags: Optional["capo_connect.types.tag_map.TagMap"] = None,
@@ -6852,9 +6852,9 @@ class AsyncConnectClient:
 
     async def create_workspace(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.workspace_name.WorkspaceName",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.workspace_description.WorkspaceDescription"
@@ -6927,11 +6927,11 @@ class AsyncConnectClient:
 
     async def create_workspace_page(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
         resource_arn: "capo_connect.types.arn.ARN",
         page: "capo_connect.types.page.Page",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         slug: Optional["capo_connect.types.slug.Slug"] = None,
         input_data: Optional["capo_connect.types.input_data.InputData"] = None,
@@ -7001,10 +7001,10 @@ class AsyncConnectClient:
 
     async def deactivate_evaluation_form(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_form_id: "capo_connect.types.resource_id.ResourceId",
         evaluation_form_version: "capo_connect.types.version_number.VersionNumber",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.deactivate_evaluation_form_response.DeactivateEvaluationFormResponse":
         """<p>Deactivates an evaluation form in the specified Connect Customer instance. After a form is deactivated, it is no longer available for users to start new evaluations based on the form. </p>
@@ -7057,10 +7057,10 @@ class AsyncConnectClient:
 
     async def delete_all_entity_sessions(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         entity_id: "capo_connect.types.entity_id.EntityId",
         entity_type: "capo_connect.types.session_entity_type.SessionEntityType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_all_entity_sessions_response.DeleteAllEntitySessionsResponse":
         """<p>Deletes all active sessions for the specified entity in the specified Connect Customer instance. The operation supports only the <code>USER</code> entity type, so you can use it to sign out all of a user's active sessions. Use it when you need to end a user's access right away, for example when they leave your organization or you suspect that their credentials are compromised.</p>
@@ -7114,9 +7114,9 @@ class AsyncConnectClient:
 
     async def delete_analytics_dashboard(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         dashboard_id: "capo_connect.types.analytics_dashboard_id.AnalyticsDashboardId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_analytics_dashboard_response.DeleteAnalyticsDashboardResponse":
         """<p>Deletes an analytics dashboard from the specified Connect Customer instance.</p>
@@ -7169,9 +7169,9 @@ class AsyncConnectClient:
 
     async def delete_analytics_widget(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         widget_id: "capo_connect.types.analytics_widget_id.AnalyticsWidgetId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_analytics_widget_response.DeleteAnalyticsWidgetResponse":
         """<p>Deletes an analytics widget from the specified Connect Customer instance. This operation fails with <code>ResourceInUseException</code> if the widget is linked from a dashboard.</p>
@@ -7223,10 +7223,10 @@ class AsyncConnectClient:
 
     async def delete_attached_file(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         file_id: "capo_connect.types.file_id.FileId",
         associated_resource_arn: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_attached_file_response.DeleteAttachedFileResponse":
         """<p>Deletes an attached file along with the underlying S3 Object.</p> <important> <p>The attached file is <b>permanently deleted</b> if S3 bucket versioning is not enabled.</p> </important>
@@ -7279,10 +7279,10 @@ class AsyncConnectClient:
 
     async def delete_contact_data(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         contact_fields: "capo_connect.types.contact_fields.ContactFields",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_contact_data_response.DeleteContactDataResponse":
         """<p>Deletes the specified fields containing personally identifiable information (PII) from a contact in the specified Connect Customer instance. We redact PII (such as customer endpoints, additional email recipients, and the email subject) from the contact and its associated contact trace record (CTR). The contact must be in a terminated state.</p> <important> <p> <b>This deletion is permanent and cannot be undone.</b> Performing this operation permanently deletes the specified PII. There is no retention period; you cannot recover the data after deletion. We remove only the fields that Connect Customer identifies and stores as PII. Any PII that you place in fields outside the scope of this operation remains your responsibility to remove.</p> </important>
@@ -7336,9 +7336,9 @@ class AsyncConnectClient:
 
     async def delete_contact_evaluation(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes a contact evaluation in the specified Connect Customer instance.</p>
@@ -7387,9 +7387,9 @@ class AsyncConnectClient:
 
     async def delete_contact_flow(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_id: "capo_connect.types.contact_flow_id.ContactFlowId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_contact_flow_response.DeleteContactFlowResponse":
         """<p>Deletes a flow for the specified Connect Customer instance.</p>
@@ -7441,10 +7441,10 @@ class AsyncConnectClient:
 
     async def delete_contact_flow_alias(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_flow_id: "capo_connect.types.arn.ARN",
         alias_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_contact_flow_alias_response.DeleteContactFlowAliasResponse":
         """<p>Deletes an alias from a flow without deleting the version that the alias points to.</p>
@@ -7498,9 +7498,9 @@ class AsyncConnectClient:
 
     async def delete_contact_flow_module(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_module_id: "capo_connect.types.contact_flow_module_id.ContactFlowModuleId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_contact_flow_module_response.DeleteContactFlowModuleResponse":
         """<p>Deletes the specified flow module.</p>
@@ -7552,10 +7552,10 @@ class AsyncConnectClient:
 
     async def delete_contact_flow_module_alias(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_flow_module_id: "capo_connect.types.resource_id.ResourceId",
         alias_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_contact_flow_module_alias_response.DeleteContactFlowModuleAliasResponse":
         """<p>Removes an alias reference, breaking the named connection to the underlying module version without affecting the version itself.</p>
@@ -7609,10 +7609,10 @@ class AsyncConnectClient:
 
     async def delete_contact_flow_module_version(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_module_id: "capo_connect.types.arn.ARN",
         contact_flow_module_version: "capo_connect.types.resource_version.ResourceVersion",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_contact_flow_module_version_response.DeleteContactFlowModuleVersionResponse":
         """<p>Removes a specific version of a contact flow module.</p>
@@ -7666,10 +7666,10 @@ class AsyncConnectClient:
 
     async def delete_contact_flow_version(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_id: "capo_connect.types.arn.ARN",
         contact_flow_version: "capo_connect.types.resource_version.ResourceVersion",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_contact_flow_version_response.DeleteContactFlowVersionResponse":
         """<p>Deletes the particular version specified in flow version identifier.</p>
@@ -7723,9 +7723,9 @@ class AsyncConnectClient:
 
     async def delete_data_table(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_data_table_response.DeleteDataTableResponse":
         """<p>Deletes a data table and all associated attributes, versions, audits, and values. Does not update any references to the data table, even from other data tables. This includes dynamic values and conditional validations. System managed data tables are not deletable by customers. API users may delete the table at any time. When deletion is requested from the admin website, a warning is shown alerting the user of the most recent time the table and its values were accessed.</p>
@@ -7778,10 +7778,10 @@ class AsyncConnectClient:
 
     async def delete_data_table_attribute(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
         attribute_name: "capo_connect.types.data_table_name.DataTableName",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_data_table_attribute_response.DeleteDataTableAttributeResponse":
         """<p>Deletes an attribute and all its values from a data table.</p>
@@ -7836,9 +7836,9 @@ class AsyncConnectClient:
 
     async def delete_email_address(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         email_address_id: "capo_connect.types.email_address_id.EmailAddressId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_email_address_response.DeleteEmailAddressResponse":
         """<p>Deletes email address from the specified Connect Customer instance.</p>
@@ -7891,9 +7891,9 @@ class AsyncConnectClient:
 
     async def delete_evaluation_form(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_form_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         evaluation_form_version: Optional[
             "capo_connect.types.version_number.VersionNumber"
@@ -7948,9 +7948,9 @@ class AsyncConnectClient:
 
     async def delete_extraction_definition(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         extraction_definition_id: "capo_connect.types.extraction_definition_id.ExtractionDefinitionId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_extraction_definition_response.DeleteExtractionDefinitionResponse":
         """<p>Deletes an extraction definition from the specified Connect Customer instance.</p>
@@ -8001,9 +8001,9 @@ class AsyncConnectClient:
 
     async def delete_hours_of_operation(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes an hours of operation.</p>
@@ -8052,10 +8052,10 @@ class AsyncConnectClient:
 
     async def delete_hours_of_operation_override(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
         hours_of_operation_override_id: "capo_connect.types.hours_of_operation_override_id.HoursOfOperationOverrideId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes an hours of operation override in a Connect Customer hours of operation resource.</p>
@@ -8106,8 +8106,8 @@ class AsyncConnectClient:
 
     async def delete_instance(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -8157,9 +8157,9 @@ class AsyncConnectClient:
 
     async def delete_integration_association(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         integration_association_id: "capo_connect.types.integration_association_id.IntegrationAssociationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes an Amazon Web Services resource association from a Connect Customer instance. The association must not have any use cases associated with it.</p>
@@ -8207,9 +8207,9 @@ class AsyncConnectClient:
 
     async def delete_metric(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         metric_id: "capo_connect.types.metric_id.MetricId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_metric_response.DeleteMetricResponse":
         """<p>Deletes an existing metric from the specified Connect Customer instance. This operation fails with <code>ResourceConflictException</code> if the metric is currently in use in a dashboard.</p>
@@ -8262,9 +8262,9 @@ class AsyncConnectClient:
 
     async def delete_notification(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         notification_id: "capo_connect.types.notification_id.NotificationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_notification_response.DeleteNotificationResponse":
         """<p>Deletes a notification. Once deleted, the notification is no longer visible to all users and cannot be managed through the Admin Website or APIs.</p>
@@ -8316,9 +8316,9 @@ class AsyncConnectClient:
 
     async def delete_predefined_attribute(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.predefined_attribute_name.PredefinedAttributeName",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes a predefined attribute from the specified Connect Customer instance.</p>
@@ -8368,9 +8368,9 @@ class AsyncConnectClient:
 
     async def delete_prompt(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         prompt_id: "capo_connect.types.prompt_id.PromptId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes a prompt.</p>
@@ -8419,10 +8419,10 @@ class AsyncConnectClient:
 
     async def delete_push_notification_registration(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         registration_id: "capo_connect.types.registration_id.RegistrationId",
         contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_push_notification_registration_response.DeletePushNotificationRegistrationResponse":
         """<p>Deletes registration for a device token and a chat contact.</p>
@@ -8475,9 +8475,9 @@ class AsyncConnectClient:
 
     async def delete_queue(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes a queue.</p>
@@ -8527,9 +8527,9 @@ class AsyncConnectClient:
 
     async def delete_quick_connect(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         quick_connect_id: "capo_connect.types.quick_connect_id.QuickConnectId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes a quick connect. </p> <important> <p>After calling <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteUser.html">DeleteUser</a>, it's important to call <code>DeleteQuickConnect</code> to delete any records related to the deleted users. This will help you:</p> <ul> <li> <p>Avoid dangling resources that impact your service quotas.</p> </li> <li> <p>Remove deleted users so they don't appear to agents as transfer options.</p> </li> <li> <p>Avoid the disruption of other Connect Customer processes, such as instance replication and syncing if you're using <a href="https://docs.aws.amazon.com/connect/latest/adminguide/setup-connect-global-resiliency.html">Connect Customer Global Resiliency</a>. </p> </li> </ul> </important>
@@ -8578,9 +8578,9 @@ class AsyncConnectClient:
 
     async def delete_routing_profile(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes a routing profile.</p>
@@ -8630,9 +8630,9 @@ class AsyncConnectClient:
 
     async def delete_rule(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         rule_id: "capo_connect.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes a rule for the specified Connect Customer instance.</p>
@@ -8681,9 +8681,9 @@ class AsyncConnectClient:
 
     async def delete_security_profile(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         security_profile_id: "capo_connect.types.security_profile_id.SecurityProfileId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes a security profile.</p>
@@ -8734,9 +8734,9 @@ class AsyncConnectClient:
 
     async def delete_session(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         session_id: "capo_connect.types.session_id.SessionId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_session_response.DeleteSessionResponse":
         """<p>Deletes a session for the specified Connect Customer instance.</p>
@@ -8788,9 +8788,9 @@ class AsyncConnectClient:
 
     async def delete_task_template(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         task_template_id: "capo_connect.types.task_template_id.TaskTemplateId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_task_template_response.DeleteTaskTemplateResponse":
         """<p>Deletes the task template.</p>
@@ -8841,9 +8841,9 @@ class AsyncConnectClient:
 
     async def delete_test_case(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         test_case_id: "capo_connect.types.test_case_id.TestCaseId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_test_case_response.DeleteTestCaseResponse":
         """<p>Deletes the test case that has already been created for the specified Amazon Connect instance.</p>
@@ -8895,8 +8895,8 @@ class AsyncConnectClient:
 
     async def delete_traffic_distribution_group(
         self,
-        traffic_distribution_group_id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         *,
+        traffic_distribution_group_id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_traffic_distribution_group_response.DeleteTrafficDistributionGroupResponse":
         """<p>Deletes a traffic distribution group. This API can be called only in the Region where the traffic distribution group is created.</p> <p>For more information about deleting traffic distribution groups, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/delete-traffic-distribution-groups.html">Delete traffic distribution groups</a> in the <i>Connect Customer Administrator Guide</i>.</p>
@@ -8945,10 +8945,10 @@ class AsyncConnectClient:
 
     async def delete_use_case(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         integration_association_id: "capo_connect.types.integration_association_id.IntegrationAssociationId",
         use_case_id: "capo_connect.types.use_case_id.UseCaseId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes a use case from an integration association.</p>
@@ -8998,9 +8998,9 @@ class AsyncConnectClient:
 
     async def delete_user(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         user_id: "capo_connect.types.user_id.UserId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes a user account from the specified Connect Customer instance.</p> <p>For information about what happens to a user's data when their account is deleted, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/delete-users.html">Delete Users from Your Connect Customer Instance</a> in the <i>Connect Customer Administrator Guide</i>.</p> <important> <p>After calling DeleteUser, call <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteQuickConnect.html">DeleteQuickConnect</a> to delete any records related to the deleted users. This will help you:</p> <ul> <li> <p>Avoid dangling resources that impact your service quotas.</p> </li> <li> <p>Remove deleted users so they don't appear to agents as transfer options.</p> </li> <li> <p>Avoid the disruption of other Connect Customer processes, such as instance replication and syncing if you're using <a href="https://docs.aws.amazon.com/connect/latest/adminguide/setup-connect-global-resiliency.html">Connect Customer Global Resiliency</a>. </p> </li> </ul> </important>
@@ -9049,9 +9049,9 @@ class AsyncConnectClient:
 
     async def delete_user_hierarchy_group(
         self,
+        *,
         hierarchy_group_id: "capo_connect.types.hierarchy_group_id.HierarchyGroupId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Deletes an existing user hierarchy group. It must not be associated with any agents or have any active child groups.</p>
@@ -9101,9 +9101,9 @@ class AsyncConnectClient:
 
     async def delete_view(
         self,
+        *,
         instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         view_id: "capo_connect.types.view_id.ViewId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_view_response.DeleteViewResponse":
         """<p>Deletes the view entirely. It deletes the view and all associated qualifiers (versions and aliases).</p>
@@ -9156,10 +9156,10 @@ class AsyncConnectClient:
 
     async def delete_view_version(
         self,
+        *,
         instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         view_id: "capo_connect.types.view_id.ViewId",
         view_version: "capo_connect.types.view_version.ViewVersion",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_view_version_response.DeleteViewVersionResponse":
         """<p>Deletes the particular version specified in <code>ViewVersion</code> identifier.</p>
@@ -9214,9 +9214,9 @@ class AsyncConnectClient:
 
     async def delete_vocabulary(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         vocabulary_id: "capo_connect.types.vocabulary_id.VocabularyId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_vocabulary_response.DeleteVocabularyResponse":
         """<p>Deletes the vocabulary that has the given identifier.</p>
@@ -9268,9 +9268,9 @@ class AsyncConnectClient:
 
     async def delete_workspace(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_workspace_response.DeleteWorkspaceResponse":
         """<p>Deletes a workspace and removes all associated view and resource assignments.</p>
@@ -9322,10 +9322,10 @@ class AsyncConnectClient:
 
     async def delete_workspace_media(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
         media_type: "capo_connect.types.media_type.MediaType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.delete_workspace_media_response.DeleteWorkspaceMediaResponse":
         """<p>Deletes a media asset (such as a logo) from a workspace.</p>
@@ -9378,10 +9378,10 @@ class AsyncConnectClient:
 
     async def delete_workspace_page(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
         page: "capo_connect.types.page.Page",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> (
         "capo_connect.types.delete_workspace_page_response.DeleteWorkspacePageResponse"
@@ -9438,9 +9438,9 @@ class AsyncConnectClient:
 
     async def describe_agent_status(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         agent_status_id: "capo_connect.types.agent_status_id.AgentStatusId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> (
         "capo_connect.types.describe_agent_status_response.DescribeAgentStatusResponse"
@@ -9493,9 +9493,9 @@ class AsyncConnectClient:
 
     async def describe_analytics_dashboard(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         dashboard_id: "capo_connect.types.analytics_dashboard_id.AnalyticsDashboardId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_analytics_dashboard_response.DescribeAnalyticsDashboardResponse":
         """<p>Retrieves the full definition of an analytics dashboard in the specified Connect Customer instance.</p>
@@ -9546,9 +9546,9 @@ class AsyncConnectClient:
 
     async def describe_analytics_widget(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         widget_id: "capo_connect.types.analytics_widget_id.AnalyticsWidgetId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_analytics_widget_response.DescribeAnalyticsWidgetResponse":
         """<p>Retrieves the full definition of an analytics widget in the specified Connect Customer instance.</p>
@@ -9599,9 +9599,9 @@ class AsyncConnectClient:
 
     async def describe_attached_files_configuration(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         attachment_scope: "capo_connect.types.attachment_scope.AttachmentScope",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_attached_files_configuration_response.DescribeAttachedFilesConfigurationResponse":
         """<p>Describes the attached files configuration for the specified Connect Customer instance and attachment scope.</p> <p>If a custom configuration exists for the specified attachment scope, the custom configuration is returned. If no custom configuration exists, the default configuration values for that attachment scope are returned.</p>
@@ -9652,9 +9652,9 @@ class AsyncConnectClient:
 
     async def describe_authentication_profile(
         self,
+        *,
         authentication_profile_id: "capo_connect.types.authentication_profile_id.AuthenticationProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_authentication_profile_response.DescribeAuthenticationProfileResponse":
         """<p>This API is in preview release for Connect Customer and is subject to change. To request access to this API, contact Amazon Web Services Support.</p> <p>Describes the target authentication profile.</p>
@@ -9705,9 +9705,9 @@ class AsyncConnectClient:
 
     async def describe_contact(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_contact_response.DescribeContactResponse":
         """<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Describes the specified contact. </p> <p> <b>Use cases</b> </p> <p>Following are common uses cases for this API:</p> <ul> <li> <p>Retrieve contact information such as the caller's phone number and the specific number the caller dialed to integrate into custom monitoring or custom agent experience solutions.</p> </li> <li> <p>Detect when a customer chat session disconnects due to a network issue on the agent's end. Use the DisconnectReason field in the <a href="https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html#ctr-ContactTraceRecord">ContactTraceRecord</a> to detect this event and then re-queue the chat for followup.</p> </li> <li> <p>Identify after contact work (ACW) duration and call recordings information when a COMPLETED event is received by using the <a href="https://docs.aws.amazon.com/connect/latest/adminguide/contact-events.html">contact event stream</a>. </p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p> <code>SystemEndpoint</code> is not populated for contacts with initiation method of MONITOR, QUEUE_TRANSFER, or CALLBACK</p> </li> <li> <p>Contact information remains available in Connect Customer for 24 months from the <code>InitiationTimestamp</code>, and then it is deleted. Only contact information that is available in Connect Customer is returned by this API.</p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
@@ -9766,9 +9766,9 @@ class AsyncConnectClient:
 
     async def describe_contact_evaluation(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_contact_evaluation_response.DescribeContactEvaluationResponse":
         """<p>Describes a contact evaluation in the specified Connect Customer instance.</p>
@@ -9818,9 +9818,9 @@ class AsyncConnectClient:
 
     async def describe_contact_flow(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_id: "capo_connect.types.contact_flow_id.ContactFlowId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> (
         "capo_connect.types.describe_contact_flow_response.DescribeContactFlowResponse"
@@ -9874,10 +9874,10 @@ class AsyncConnectClient:
 
     async def describe_contact_flow_alias(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_flow_id: "capo_connect.types.arn.ARN",
         alias_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_contact_flow_alias_response.DescribeContactFlowAliasResponse":
         """<p>Returns information about a specific flow alias, including the version that it points to.</p>
@@ -9931,9 +9931,9 @@ class AsyncConnectClient:
 
     async def describe_contact_flow_module(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_module_id: "capo_connect.types.contact_flow_module_id.ContactFlowModuleId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_contact_flow_module_response.DescribeContactFlowModuleResponse":
         """<p>Describes the specified flow module.</p> <p>Use the <code>$SAVED</code> alias in the request to describe the <code>SAVED</code> content of a Flow. For example, <code>arn:aws:.../contact-flow/{id}:$SAVED</code>. After a flow is published, <code>$SAVED</code> needs to be supplied to view saved content that has not been published.</p>
@@ -9985,10 +9985,10 @@ class AsyncConnectClient:
 
     async def describe_contact_flow_module_alias(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_flow_module_id: "capo_connect.types.contact_flow_module_id.ContactFlowModuleId",
         alias_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_contact_flow_module_alias_response.DescribeContactFlowModuleAliasResponse":
         """<p>Retrieves detailed information about a specific alias, including which version it currently points to and its metadata.</p>
@@ -10042,9 +10042,9 @@ class AsyncConnectClient:
 
     async def describe_data_table(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_data_table_response.DescribeDataTableResponse":
         """<p>Returns all properties for a data table except for attributes and values. All properties from CreateDataTable are returned as well as properties for region replication, versioning, and system tables. "Describe" is a deprecated term but is allowed to maintain consistency with existing operations.</p>
@@ -10096,10 +10096,10 @@ class AsyncConnectClient:
 
     async def describe_data_table_attribute(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
         attribute_name: "capo_connect.types.data_table_name.DataTableName",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_data_table_attribute_response.DescribeDataTableAttributeResponse":
         """<p>Returns detailed information for a specific data table attribute including its configuration, validation rules, and metadata. "Describe" is a deprecated term but is allowed to maintain consistency with existing operations.</p>
@@ -10153,9 +10153,9 @@ class AsyncConnectClient:
 
     async def describe_email_address(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         email_address_id: "capo_connect.types.email_address_id.EmailAddressId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_email_address_response.DescribeEmailAddressResponse":
         """<p>Describe email address form the specified Connect Customer instance.</p>
@@ -10217,9 +10217,9 @@ class AsyncConnectClient:
 
     async def describe_evaluation_form(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_form_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         evaluation_form_version: Optional[
             "capo_connect.types.version_number.VersionNumber"
@@ -10275,9 +10275,9 @@ class AsyncConnectClient:
 
     async def describe_extraction_definition(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         extraction_definition_id: "capo_connect.types.extraction_definition_id.ExtractionDefinitionId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_extraction_definition_response.DescribeExtractionDefinitionResponse":
         """<p>Describes an extraction definition in the specified Connect Customer instance.</p>
@@ -10328,9 +10328,9 @@ class AsyncConnectClient:
 
     async def describe_hours_of_operation(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_hours_of_operation_response.DescribeHoursOfOperationResponse":
         """<p>Describes the hours of operation.</p>
@@ -10381,10 +10381,10 @@ class AsyncConnectClient:
 
     async def describe_hours_of_operation_override(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
         hours_of_operation_override_id: "capo_connect.types.hours_of_operation_override_id.HoursOfOperationOverrideId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_hours_of_operation_override_response.DescribeHoursOfOperationOverrideResponse":
         """<p>Describes the hours of operation override.</p>
@@ -10437,8 +10437,8 @@ class AsyncConnectClient:
 
     async def describe_instance(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_instance_response.DescribeInstanceResponse":
         """<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Returns the current state of the specified instance identifier. It tracks the instance while it is being created and returns an error status, if applicable. </p> <p>If an instance is not created successfully, the instance status reason field returns details relevant to the reason. The instance in a failed state is returned only for 24 hours after the CreateInstance API was invoked.</p>
@@ -10495,9 +10495,9 @@ class AsyncConnectClient:
 
     async def describe_instance_attribute(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         attribute_type: "capo_connect.types.instance_attribute_type.InstanceAttributeType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_instance_attribute_response.DescribeInstanceAttributeResponse":
         """<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Describes the specified instance attribute.</p>
@@ -10548,10 +10548,10 @@ class AsyncConnectClient:
 
     async def describe_instance_storage_config(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         association_id: "capo_connect.types.association_id.AssociationId",
         resource_type: "capo_connect.types.instance_storage_resource_type.InstanceStorageResourceType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_instance_storage_config_response.DescribeInstanceStorageConfigResponse":
         """<p>This API is in preview release for Connect Customer and is subject to change.</p> <p>Retrieves the current storage configurations for the specified resource type, association ID, and instance ID.</p>
@@ -10604,9 +10604,9 @@ class AsyncConnectClient:
 
     async def describe_metric(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         metric_id: "capo_connect.types.metric_id.MetricId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_metric_response.DescribeMetricResponse":
         """<p>Retrieves the full definition of an existing metric from the specified Connect Customer instance.</p>
@@ -10658,9 +10658,9 @@ class AsyncConnectClient:
 
     async def describe_notification(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         notification_id: "capo_connect.types.notification_id.NotificationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> (
         "capo_connect.types.describe_notification_response.DescribeNotificationResponse"
@@ -10714,8 +10714,8 @@ class AsyncConnectClient:
 
     async def describe_phone_number(
         self,
-        phone_number_id: "capo_connect.types.phone_number_id.PhoneNumberId",
         *,
+        phone_number_id: "capo_connect.types.phone_number_id.PhoneNumberId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> (
         "capo_connect.types.describe_phone_number_response.DescribePhoneNumberResponse"
@@ -10766,9 +10766,9 @@ class AsyncConnectClient:
 
     async def describe_predefined_attribute(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.predefined_attribute_name.PredefinedAttributeName",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_predefined_attribute_response.DescribePredefinedAttributeResponse":
         """<p>Describes a predefined attribute for the specified Connect Customer instance. A <i>predefined attribute</i> is made up of a name and a value. You can use predefined attributes for:</p> <ul> <li> <p>Routing proficiency (for example, agent certification) that has predefined values (for example, a list of possible certifications). For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/predefined-attributes.html">Create predefined attributes for routing contacts to agents</a>.</p> </li> <li> <p>Contact information that varies between transfers or conferences, such as the name of the business unit handling the contact. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/use-contact-segment-attributes.html">Use contact segment attributes</a>.</p> </li> </ul> <p>For the predefined attributes per instance quota, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#connect-quotas">Connect Customer quotas</a>.</p> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
@@ -10819,9 +10819,9 @@ class AsyncConnectClient:
 
     async def describe_prompt(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         prompt_id: "capo_connect.types.prompt_id.PromptId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_prompt_response.DescribePromptResponse":
         """<p>Describes the prompt.</p>
@@ -10872,9 +10872,9 @@ class AsyncConnectClient:
 
     async def describe_queue(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_queue_response.DescribeQueueResponse":
         """<p>Describes the specified queue.</p>
@@ -10925,9 +10925,9 @@ class AsyncConnectClient:
 
     async def describe_quick_connect(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         quick_connect_id: "capo_connect.types.quick_connect_id.QuickConnectId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_quick_connect_response.DescribeQuickConnectResponse":
         """<p>Describes the quick connect.</p>
@@ -10978,9 +10978,9 @@ class AsyncConnectClient:
 
     async def describe_routing_profile(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_routing_profile_response.DescribeRoutingProfileResponse":
         """<p>Describes the specified routing profile.</p> <note> <p> <code>DescribeRoutingProfile</code> does not populate AssociatedQueueIds in its response. The example Response Syntax shown on this page is incorrect; we are working to update it. <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchRoutingProfiles.html">SearchRoutingProfiles</a> does include AssociatedQueueIds.</p> </note>
@@ -11031,9 +11031,9 @@ class AsyncConnectClient:
 
     async def describe_rule(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         rule_id: "capo_connect.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_rule_response.DescribeRuleResponse":
         """<p>Describes a rule for the specified Connect Customer instance.</p>
@@ -11084,9 +11084,9 @@ class AsyncConnectClient:
 
     async def describe_security_profile(
         self,
+        *,
         security_profile_id: "capo_connect.types.security_profile_id.SecurityProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_security_profile_response.DescribeSecurityProfileResponse":
         """<p>Gets basic information about the security profile.</p> <p>For information about security profiles, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/connect-security-profiles.html">Security Profiles</a> in the <i>Connect Customer Administrator Guide</i>. For a mapping of the API name and user interface name of the security profile permissions, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html">List of security profile permissions</a>. </p>
@@ -11137,9 +11137,9 @@ class AsyncConnectClient:
 
     async def describe_test_case(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         test_case_id: "capo_connect.types.test_case_id.TestCaseId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         status: Optional["capo_connect.types.test_case_status.TestCaseStatus"] = None,
     ) -> "capo_connect.types.describe_test_case_response.DescribeTestCaseResponse":
@@ -11205,8 +11205,8 @@ class AsyncConnectClient:
 
     async def describe_traffic_distribution_group(
         self,
-        traffic_distribution_group_id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         *,
+        traffic_distribution_group_id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_traffic_distribution_group_response.DescribeTrafficDistributionGroupResponse":
         """<p>Gets details and status of a traffic distribution group.</p>
@@ -11255,9 +11255,9 @@ class AsyncConnectClient:
 
     async def describe_user(
         self,
+        *,
         user_id: "capo_connect.types.user_id.UserId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_user_response.DescribeUserResponse":
         """<p>Describes the specified user. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID in the Connect Customer console</a> (it’s the final part of the ARN). The console does not display the user IDs. Instead, list the users and note the IDs provided in the output.</p>
@@ -11316,9 +11316,9 @@ class AsyncConnectClient:
 
     async def describe_user_hierarchy_group(
         self,
+        *,
         hierarchy_group_id: "capo_connect.types.hierarchy_group_id.HierarchyGroupId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_user_hierarchy_group_response.DescribeUserHierarchyGroupResponse":
         """<p>Describes the specified hierarchy group.</p>
@@ -11369,8 +11369,8 @@ class AsyncConnectClient:
 
     async def describe_user_hierarchy_structure(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_user_hierarchy_structure_response.DescribeUserHierarchyStructureResponse":
         """<p>Describes the hierarchy structure of the specified Connect Customer instance.</p>
@@ -11419,9 +11419,9 @@ class AsyncConnectClient:
 
     async def describe_view(
         self,
+        *,
         instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         view_id: "capo_connect.types.view_id.ViewId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_view_response.DescribeViewResponse":
         """<p>Retrieves the view for the specified Connect Customer instance and view identifier.</p> <p>The view identifier can be supplied as a ViewId or ARN.</p> <p> <code>$SAVED</code> needs to be supplied if a view is unpublished.</p> <p>The view identifier can contain an optional qualifier, for example, <code><view-id>:$SAVED</code>, which is either an actual version number or a Connect Customer managed qualifier <code>$SAVED | $LATEST</code>. If it is not supplied, then <code>$LATEST</code> is assumed for customer managed views and an error is returned if there is no published content available. Version 1 is assumed for Amazon Web Services managed views.</p>
@@ -11481,9 +11481,9 @@ class AsyncConnectClient:
 
     async def describe_vocabulary(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         vocabulary_id: "capo_connect.types.vocabulary_id.VocabularyId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_vocabulary_response.DescribeVocabularyResponse":
         """<p>Describes the specified vocabulary.</p>
@@ -11534,9 +11534,9 @@ class AsyncConnectClient:
 
     async def describe_workspace(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.describe_workspace_response.DescribeWorkspaceResponse":
         """<p>Retrieves details about a workspace, including its configuration and metadata.</p>
@@ -11588,9 +11588,9 @@ class AsyncConnectClient:
 
     async def disassociate_analytics_data_set(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_set_id: "capo_connect.types.data_set_id.DataSetId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         target_account_id: Optional[
             "capo_connect.types.aws_account_id.AWSAccountId"
@@ -11645,9 +11645,9 @@ class AsyncConnectClient:
 
     async def disassociate_approved_origin(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         origin: "capo_connect.types.origin.Origin",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -11701,8 +11701,8 @@ class AsyncConnectClient:
 
     async def disassociate_bot(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         lex_bot: Optional["capo_connect.types.lex_bot.LexBot"] = None,
         lex_v2_bot: Optional["capo_connect.types.lex_v2_bot.LexV2Bot"] = None,
@@ -11760,10 +11760,10 @@ class AsyncConnectClient:
 
     async def disassociate_email_address_alias(
         self,
+        *,
         email_address_id: "capo_connect.types.email_address_id.EmailAddressId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         alias_configuration: "capo_connect.types.alias_configuration.AliasConfiguration",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.disassociate_email_address_alias_response.DisassociateEmailAddressAliasResponse":
@@ -11823,10 +11823,10 @@ class AsyncConnectClient:
 
     async def disassociate_flow(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         resource_id: "capo_connect.types.arn.ARN",
         resource_type: "capo_connect.types.flow_association_resource_type.FlowAssociationResourceType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.disassociate_flow_response.DisassociateFlowResponse":
         """<p>Disassociates a connect resource from a flow.</p>
@@ -11880,10 +11880,10 @@ class AsyncConnectClient:
 
     async def disassociate_hours_of_operations(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
         parent_hours_of_operation_ids: "capo_connect.types.parent_hours_of_operation_id_list.ParentHoursOfOperationIdList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Disassociates a set of hours of operations with another hours of operation. For more information about inheriting overrides from parent hours of operation, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/hours-of-operation-overrides.html">Hours of operation overrides</a> in the Administrator Guide.</p>
@@ -11935,10 +11935,10 @@ class AsyncConnectClient:
 
     async def disassociate_instance_storage_config(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         association_id: "capo_connect.types.association_id.AssociationId",
         resource_type: "capo_connect.types.instance_storage_resource_type.InstanceStorageResourceType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -11994,9 +11994,9 @@ class AsyncConnectClient:
 
     async def disassociate_lambda_function(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         function_arn: "capo_connect.types.function_arn.FunctionArn",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -12050,10 +12050,10 @@ class AsyncConnectClient:
 
     async def disassociate_lex_bot(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         bot_name: "capo_connect.types.bot_name.BotName",
         lex_region: "capo_connect.types.lex_region.LexRegion",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -12109,9 +12109,9 @@ class AsyncConnectClient:
 
     async def disassociate_phone_number_contact_flow(
         self,
+        *,
         phone_number_id: "capo_connect.types.phone_number_id.PhoneNumberId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Removes the flow association from a phone number claimed to your Connect Customer instance.</p> <important> <p>If the number is claimed to a traffic distribution group, and you are calling this API using an instance in the Amazon Web Services Region where the traffic distribution group was created, you can use either a full phone number ARN or UUID value for the <code>PhoneNumberId</code> URI request parameter. However, if the number is claimed to a traffic distribution group and you are calling this API using an instance in the alternate Amazon Web Services Region associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you will receive a <code>ResourceNotFoundException</code>.</p> </important>
@@ -12160,10 +12160,10 @@ class AsyncConnectClient:
 
     async def disassociate_queue_email_addresses(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
         email_addresses_id: "capo_connect.types.email_address_id_list.EmailAddressIdList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -12220,10 +12220,10 @@ class AsyncConnectClient:
 
     async def disassociate_queue_quick_connects(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
         quick_connect_ids: "capo_connect.types.quick_connects_list.QuickConnectsList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Disassociates a set of quick connects from a queue.</p>
@@ -12274,9 +12274,9 @@ class AsyncConnectClient:
 
     async def disassociate_routing_profile_queues(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         queue_references: Optional[
             "capo_connect.types.routing_profile_queue_reference_list.RoutingProfileQueueReferenceList"
@@ -12339,9 +12339,9 @@ class AsyncConnectClient:
 
     async def disassociate_security_key(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         association_id: "capo_connect.types.association_id.AssociationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -12395,11 +12395,11 @@ class AsyncConnectClient:
 
     async def disassociate_security_profiles(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         security_profiles: "capo_connect.types.security_profiles.SecurityProfiles",
         entity_type: "capo_connect.types.entity_type.EntityType",
         entity_arn: "capo_connect.types.entity_arn.EntityArn",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p> Disassociates a security profile attached to a Q in Connect AI Agent Entity in an Amazon Connect instance. </p>
@@ -12454,10 +12454,10 @@ class AsyncConnectClient:
 
     async def disassociate_traffic_distribution_group_user(
         self,
+        *,
         traffic_distribution_group_id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         user_id: "capo_connect.types.user_id.UserId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.disassociate_traffic_distribution_group_user_response.DisassociateTrafficDistributionGroupUserResponse":
         """<p>Disassociates an agent from a traffic distribution group. This API can be called only in the Region where the traffic distribution group is created.</p>
@@ -12512,10 +12512,10 @@ class AsyncConnectClient:
 
     async def disassociate_user_proficiencies(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         user_id: "capo_connect.types.user_id.UserId",
         user_proficiencies: "capo_connect.types.user_proficiency_disassociate_list.UserProficiencyDisassociateList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Disassociates a set of proficiencies from a user.</p>
@@ -12566,10 +12566,10 @@ class AsyncConnectClient:
 
     async def disassociate_workspace(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
         resource_arns: "capo_connect.types.workspace_resource_arn_list.WorkspaceResourceArnList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.disassociate_workspace_response.DisassociateWorkspaceResponse":
         """<p>Removes the association between a workspace and one or more users or routing profiles.</p>
@@ -12623,10 +12623,10 @@ class AsyncConnectClient:
 
     async def dismiss_user_contact(
         self,
+        *,
         user_id: "capo_connect.types.user_id.UserId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.dismiss_user_contact_response.DismissUserContactResponse":
         """<p>Dismisses contacts from an agent’s CCP and returns the agent to an available state, which allows the agent to receive a new routed contact. Contacts can only be dismissed if they are in a <code>MISSED</code>, <code>ERROR</code>, <code>ENDED</code>, or <code>REJECTED</code> state in the <a href="https://docs.aws.amazon.com/connect/latest/adminguide/about-contact-states.html">Agent Event Stream</a>.</p>
@@ -12680,10 +12680,10 @@ class AsyncConnectClient:
 
     async def evaluate_data_table_values(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
         values: "capo_connect.types.data_table_value_evaluation_set_list.DataTableValueEvaluationSetList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         time_zone: Optional["capo_connect.types.time_zone.TimeZone"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -12749,10 +12749,10 @@ class AsyncConnectClient:
 
     async def iter_evaluate_data_table_values(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
         values: "capo_connect.types.data_table_value_evaluation_set_list.DataTableValueEvaluationSetList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         time_zone: Optional["capo_connect.types.time_zone.TimeZone"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -12761,10 +12761,10 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.evaluate_data_table_values(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 data_table_id=data_table_id,
                 values=values,
-                config_overrides=config_overrides,
                 time_zone=time_zone,
                 next_token=_token,
                 max_results=max_results,
@@ -12777,10 +12777,10 @@ class AsyncConnectClient:
 
     async def get_attached_file(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         file_id: "capo_connect.types.file_id.FileId",
         associated_resource_arn: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         url_expiry_in_seconds: Optional[
             "capo_connect.types.url_expiry_in_seconds.URLExpiryInSeconds"
@@ -12845,9 +12845,9 @@ class AsyncConnectClient:
 
     async def get_contact_attributes(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         initial_contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.get_contact_attributes_response.GetContactAttributesResponse":
         """<p>Retrieves the contact attributes for the specified contact.</p>
@@ -12896,10 +12896,10 @@ class AsyncConnectClient:
 
     async def get_contact_metrics(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         metrics: "capo_connect.types.contact_metrics.ContactMetrics",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.get_contact_metrics_response.GetContactMetricsResponse":
         """<p>Retrieves contact metric data for a specified contact.</p> <p> <b>Use cases</b> </p> <p>Following are common use cases for position in queue and estimated wait time:</p> <ul> <li> <p>Customer-Facing Wait Time Announcements - Display or announce the estimated wait time and position in queue to customers before or during their queue experience. </p> </li> <li> <p>Callback Offerings - Offer customers a callback option when the estimated wait time or position in queue exceeds a defined threshold. </p> </li> <li> <p>Queue Routing Decisions - Route incoming contacts to less congested queues by comparing estimated wait time and position in queue across multiple queues. </p> </li> <li> <p>Self-Service Deflection - Redirect customers to self-service options like chatbots or FAQs when estimated wait time is high or position in queue is unfavorable. </p> </li> </ul> <p> <b>Important things to know</b> </p> <ul> <li> <p>Metrics are only available while the contact is actively in queue.</p> </li> <li> <p>For more information, see the <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html">Position in queue</a> metric in the <i>Connect Customer Administrator Guide</i>. </p> </li> </ul> <p> <b>Endpoints</b>: See <a href="https://docs.aws.amazon.com/general/latest/gr/connect_region.html">Connect Customer endpoints and quotas</a>.</p>
@@ -12953,8 +12953,8 @@ class AsyncConnectClient:
 
     async def get_cross_region_routing(
         self,
-        instance_id: "capo_connect.types.acgr_instance_id_or_arn.ACGRInstanceIdOrArn",
         *,
+        instance_id: "capo_connect.types.acgr_instance_id_or_arn.ACGRInstanceIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.get_cross_region_routing_response.GetCrossRegionRoutingResponse":
         """<p>Retrieves the current cross-region routing configuration for an Amazon Connect Global Resiliency instance enabled for global routing. This operation returns whether cross-region routing is currently enabled or disabled (isolated) for the instance.</p> <note> <p>This operation is available only for Amazon Connect Global Resiliency instances enabled for global routing.</p> </note>
@@ -13003,10 +13003,10 @@ class AsyncConnectClient:
 
     async def get_current_metric_data(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         filters: "capo_connect.types.filters.Filters",
         current_metrics: "capo_connect.types.current_metrics.CurrentMetrics",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         groupings: Optional["capo_connect.types.groupings.Groupings"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -13077,10 +13077,10 @@ class AsyncConnectClient:
 
     async def iter_get_current_metric_data(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         filters: "capo_connect.types.filters.Filters",
         current_metrics: "capo_connect.types.current_metrics.CurrentMetrics",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         groupings: Optional["capo_connect.types.groupings.Groupings"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -13092,11 +13092,11 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.get_current_metric_data(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 filters=filters,
-                current_metrics=current_metrics,
-                config_overrides=config_overrides,
                 groupings=groupings,
+                current_metrics=current_metrics,
                 next_token=_token,
                 max_results=max_results,
                 sort_criteria=sort_criteria,
@@ -13109,9 +13109,9 @@ class AsyncConnectClient:
 
     async def get_current_user_data(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         filters: "capo_connect.types.user_data_filters.UserDataFilters",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -13170,9 +13170,9 @@ class AsyncConnectClient:
 
     async def iter_get_current_user_data(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         filters: "capo_connect.types.user_data_filters.UserDataFilters",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -13180,9 +13180,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.get_current_user_data(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 filters=filters,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13194,11 +13194,11 @@ class AsyncConnectClient:
 
     async def get_effective_hours_of_operations(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
         from_date: "capo_connect.types.hours_of_operation_override_year_month_day_date_format.HoursOfOperationOverrideYearMonthDayDateFormat",
         to_date: "capo_connect.types.hours_of_operation_override_year_month_day_date_format.HoursOfOperationOverrideYearMonthDayDateFormat",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.get_effective_hours_of_operations_response.GetEffectiveHoursOfOperationsResponse":
         """<p>Get the hours of operations with the effective override applied.</p>
@@ -13253,9 +13253,9 @@ class AsyncConnectClient:
 
     async def get_evaluation_form_validation(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_form_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         evaluation_form_version: Optional[
             "capo_connect.types.version_number.VersionNumber"
@@ -13311,8 +13311,8 @@ class AsyncConnectClient:
 
     async def get_federation_token(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.get_federation_token_response.GetFederationTokenResponse":
         """<p>Supports SAML sign-in for Connect Customer. Retrieves a token for federation. The token is for the Connect Customer user which corresponds to the IAM credentials that were used to invoke this action. </p> <p>For more information about how SAML sign-in works in Connect Customer, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/configure-saml.html ">Configure SAML with IAM for Connect Customer in the <i>Connect Customer Administrator Guide</i>.</a> </p> <note> <p>This API doesn't support root users. If you try to invoke GetFederationToken with root credentials, an error message similar to the following one appears: </p> <p> <code>Provided identity: Principal: .... User: .... cannot be used for federation with Connect Customer</code> </p> </note>
@@ -13373,10 +13373,10 @@ class AsyncConnectClient:
 
     async def get_flow_association(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         resource_id: "capo_connect.types.arn.ARN",
         resource_type: "capo_connect.types.flow_association_resource_type.FlowAssociationResourceType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.get_flow_association_response.GetFlowAssociationResponse":
         """<p>Retrieves the flow associated for a given resource.</p>
@@ -13430,12 +13430,12 @@ class AsyncConnectClient:
 
     async def get_metric_data(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         start_time: "capo_connect.types.timestamp.Timestamp",
         end_time: "capo_connect.types.timestamp.Timestamp",
         filters: "capo_connect.types.filters.Filters",
         historical_metrics: "capo_connect.types.historical_metrics.HistoricalMetrics",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         groupings: Optional["capo_connect.types.groupings.Groupings"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -13504,12 +13504,12 @@ class AsyncConnectClient:
 
     async def iter_get_metric_data(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         start_time: "capo_connect.types.timestamp.Timestamp",
         end_time: "capo_connect.types.timestamp.Timestamp",
         filters: "capo_connect.types.filters.Filters",
         historical_metrics: "capo_connect.types.historical_metrics.HistoricalMetrics",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         groupings: Optional["capo_connect.types.groupings.Groupings"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -13518,13 +13518,13 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.get_metric_data(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 start_time=start_time,
                 end_time=end_time,
                 filters=filters,
-                historical_metrics=historical_metrics,
-                config_overrides=config_overrides,
                 groupings=groupings,
+                historical_metrics=historical_metrics,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13536,12 +13536,12 @@ class AsyncConnectClient:
 
     async def get_metric_data_v2(
         self,
+        *,
         resource_arn: "capo_connect.types.arn.ARN",
         start_time: "capo_connect.types.timestamp.Timestamp",
         end_time: "capo_connect.types.timestamp.Timestamp",
         filters: "capo_connect.types.filters_v2_list.FiltersV2List",
         metrics: "capo_connect.types.metrics_v2.MetricsV2",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         interval: Optional[
             "capo_connect.types.interval_details.IntervalDetails"
@@ -13616,12 +13616,12 @@ class AsyncConnectClient:
 
     async def iter_get_metric_data_v2(
         self,
+        *,
         resource_arn: "capo_connect.types.arn.ARN",
         start_time: "capo_connect.types.timestamp.Timestamp",
         end_time: "capo_connect.types.timestamp.Timestamp",
         filters: "capo_connect.types.filters_v2_list.FiltersV2List",
         metrics: "capo_connect.types.metrics_v2.MetricsV2",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         interval: Optional[
             "capo_connect.types.interval_details.IntervalDetails"
@@ -13633,14 +13633,14 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.get_metric_data_v2(
+                config_overrides=config_overrides,
                 resource_arn=resource_arn,
                 start_time=start_time,
                 end_time=end_time,
-                filters=filters,
-                metrics=metrics,
-                config_overrides=config_overrides,
                 interval=interval,
+                filters=filters,
                 groupings=groupings,
+                metrics=metrics,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -13652,9 +13652,9 @@ class AsyncConnectClient:
 
     async def get_prompt_file(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         prompt_id: "capo_connect.types.prompt_id.PromptId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.get_prompt_file_response.GetPromptFileResponse":
         """<p>Gets the prompt file.</p>
@@ -13705,9 +13705,9 @@ class AsyncConnectClient:
 
     async def get_task_template(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         task_template_id: "capo_connect.types.task_template_id.TaskTemplateId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         snapshot_version: Optional[
             "capo_connect.types.snapshot_version.SnapshotVersion"
@@ -13764,10 +13764,10 @@ class AsyncConnectClient:
 
     async def get_test_case_execution_summary(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         test_case_id: "capo_connect.types.test_case_id.TestCaseId",
         test_case_execution_id: "capo_connect.types.test_case_execution_id.TestCaseExecutionId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.get_test_case_execution_summary_response.GetTestCaseExecutionSummaryResponse":
         """<p>Retrieves an overview of a test execution that includes the status of the execution, start and end time, and observation summary.</p>
@@ -13821,8 +13821,8 @@ class AsyncConnectClient:
 
     async def get_traffic_distribution(
         self,
-        id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         *,
+        id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.get_traffic_distribution_response.GetTrafficDistributionResponse":
         """<p>Retrieves the current traffic distribution for a given traffic distribution group.</p>
@@ -13871,9 +13871,9 @@ class AsyncConnectClient:
 
     async def import_phone_number(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         source_phone_number_arn: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         phone_number_description: Optional[
             "capo_connect.types.phone_number_description.PhoneNumberDescription"
@@ -13940,11 +13940,11 @@ class AsyncConnectClient:
 
     async def import_workspace_media(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
         media_type: "capo_connect.types.media_type.MediaType",
         media_source: "capo_connect.types.media_source.MediaSource",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.import_workspace_media_response.ImportWorkspaceMediaResponse":
         """<p>Imports a media asset (such as a logo) for use in a workspace.</p>
@@ -13999,8 +13999,8 @@ class AsyncConnectClient:
 
     async def list_agent_statuses(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -14063,8 +14063,8 @@ class AsyncConnectClient:
 
     async def iter_list_agent_statuses(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -14075,8 +14075,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_agent_statuses(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 agent_status_types=agent_status_types,
@@ -14091,8 +14091,8 @@ class AsyncConnectClient:
 
     async def list_analytics_dashboards(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         type: Optional[
             "capo_connect.types.analytics_dashboard_type.AnalyticsDashboardType"
@@ -14156,8 +14156,8 @@ class AsyncConnectClient:
 
     async def iter_list_analytics_dashboards(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         type: Optional[
             "capo_connect.types.analytics_dashboard_type.AnalyticsDashboardType"
@@ -14168,8 +14168,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_analytics_dashboards(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 type=type,
                 max_results=max_results,
                 next_token=_token,
@@ -14184,8 +14184,8 @@ class AsyncConnectClient:
 
     async def list_analytics_data_associations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         data_set_id: Optional["capo_connect.types.data_set_id.DataSetId"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -14246,8 +14246,8 @@ class AsyncConnectClient:
 
     async def list_analytics_data_lake_data_sets(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -14304,8 +14304,8 @@ class AsyncConnectClient:
 
     async def list_analytics_widgets(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         type: Optional[
             "capo_connect.types.analytics_widget_type.AnalyticsWidgetType"
@@ -14368,8 +14368,8 @@ class AsyncConnectClient:
 
     async def iter_list_analytics_widgets(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         type: Optional[
             "capo_connect.types.analytics_widget_type.AnalyticsWidgetType"
@@ -14380,8 +14380,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_analytics_widgets(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 type=type,
                 max_results=max_results,
                 next_token=_token,
@@ -14396,8 +14396,8 @@ class AsyncConnectClient:
 
     async def list_approved_origins(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result25.MaxResult25"] = None,
@@ -14456,8 +14456,8 @@ class AsyncConnectClient:
 
     async def iter_list_approved_origins(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result25.MaxResult25"] = None,
@@ -14465,8 +14465,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_approved_origins(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -14480,9 +14480,9 @@ class AsyncConnectClient:
 
     async def list_associated_contacts(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional[
             "capo_connect.types.list_associated_contacts_request_max_results.ListAssociatedContactsRequestMaxResults"
@@ -14543,8 +14543,8 @@ class AsyncConnectClient:
 
     async def list_attached_files_configurations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -14601,8 +14601,8 @@ class AsyncConnectClient:
 
     async def iter_list_attached_files_configurations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -14610,8 +14610,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_attached_files_configurations(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -14625,8 +14625,8 @@ class AsyncConnectClient:
 
     async def list_authentication_profiles(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -14683,8 +14683,8 @@ class AsyncConnectClient:
 
     async def iter_list_authentication_profiles(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -14692,8 +14692,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_authentication_profiles(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -14707,9 +14707,9 @@ class AsyncConnectClient:
 
     async def list_bots(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         lex_version: "capo_connect.types.lex_version.LexVersion",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result25.MaxResult25"] = None,
@@ -14767,9 +14767,9 @@ class AsyncConnectClient:
 
     async def iter_list_bots(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         lex_version: "capo_connect.types.lex_version.LexVersion",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result25.MaxResult25"] = None,
@@ -14777,11 +14777,11 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_bots(
-                instance_id=instance_id,
-                lex_version=lex_version,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
+                lex_version=lex_version,
             )
             _page = _resolve_path(_response, ("lex_bots",))
             for _item in _page or []:
@@ -14793,9 +14793,9 @@ class AsyncConnectClient:
 
     async def list_child_hours_of_operations(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -14854,9 +14854,9 @@ class AsyncConnectClient:
 
     async def iter_list_child_hours_of_operations(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -14864,9 +14864,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_child_hours_of_operations(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 hours_of_operation_id=hours_of_operation_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -14882,9 +14882,9 @@ class AsyncConnectClient:
 
     async def list_contact_evaluations(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
     ) -> "capo_connect.types.list_contact_evaluations_response.ListContactEvaluationsResponse":
@@ -14938,18 +14938,18 @@ class AsyncConnectClient:
 
     async def iter_list_contact_evaluations(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
     ) -> "AsyncIterator[capo_connect.types.evaluation_summary.EvaluationSummary]":
         _token = next_token
         while True:
             _response = await self.list_contact_evaluations(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 contact_id=contact_id,
-                config_overrides=config_overrides,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("evaluation_summary_list",))
@@ -14962,9 +14962,9 @@ class AsyncConnectClient:
 
     async def list_contact_flow_aliases(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_flow_id: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -15024,9 +15024,9 @@ class AsyncConnectClient:
 
     async def iter_list_contact_flow_aliases(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_flow_id: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -15034,9 +15034,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_contact_flow_aliases(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 contact_flow_id=contact_flow_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -15050,9 +15050,9 @@ class AsyncConnectClient:
 
     async def list_contact_flow_module_aliases(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_flow_module_id: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -15112,9 +15112,9 @@ class AsyncConnectClient:
 
     async def iter_list_contact_flow_module_aliases(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_flow_module_id: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -15122,9 +15122,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_contact_flow_module_aliases(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 contact_flow_module_id=contact_flow_module_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -15140,8 +15140,8 @@ class AsyncConnectClient:
 
     async def list_contact_flow_modules(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -15205,8 +15205,8 @@ class AsyncConnectClient:
 
     async def iter_list_contact_flow_modules(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -15217,8 +15217,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_contact_flow_modules(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 contact_flow_module_state=contact_flow_module_state,
@@ -15233,9 +15233,9 @@ class AsyncConnectClient:
 
     async def list_contact_flow_module_versions(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_module_id: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -15295,9 +15295,9 @@ class AsyncConnectClient:
 
     async def iter_list_contact_flow_module_versions(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_module_id: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -15305,9 +15305,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_contact_flow_module_versions(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 contact_flow_module_id=contact_flow_module_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -15323,8 +15323,8 @@ class AsyncConnectClient:
 
     async def list_contact_flows(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         contact_flow_types: Optional[
             "capo_connect.types.contact_flow_types.ContactFlowTypes"
@@ -15387,8 +15387,8 @@ class AsyncConnectClient:
 
     async def iter_list_contact_flows(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         contact_flow_types: Optional[
             "capo_connect.types.contact_flow_types.ContactFlowTypes"
@@ -15399,8 +15399,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_contact_flows(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 contact_flow_types=contact_flow_types,
                 next_token=_token,
                 max_results=max_results,
@@ -15415,9 +15415,9 @@ class AsyncConnectClient:
 
     async def list_contact_flow_versions(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_id: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -15477,9 +15477,9 @@ class AsyncConnectClient:
 
     async def iter_list_contact_flow_versions(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_id: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -15487,9 +15487,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_contact_flow_versions(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 contact_flow_id=contact_flow_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -15503,10 +15503,10 @@ class AsyncConnectClient:
 
     async def list_contact_references(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         reference_types: "capo_connect.types.reference_types.ReferenceTypes",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
     ) -> "capo_connect.types.list_contact_references_response.ListContactReferencesResponse":
@@ -15563,20 +15563,20 @@ class AsyncConnectClient:
 
     async def iter_list_contact_references(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         reference_types: "capo_connect.types.reference_types.ReferenceTypes",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
     ) -> "AsyncIterator[capo_connect.types.reference_summary.ReferenceSummary]":
         _token = next_token
         while True:
             _response = await self.list_contact_references(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 contact_id=contact_id,
                 reference_types=reference_types,
-                config_overrides=config_overrides,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("reference_summary_list",))
@@ -15589,9 +15589,9 @@ class AsyncConnectClient:
 
     async def list_data_table_attributes(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         attribute_ids: Optional["capo_connect.types.attribute_ids.AttributeIds"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -15655,9 +15655,9 @@ class AsyncConnectClient:
 
     async def iter_list_data_table_attributes(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         attribute_ids: Optional["capo_connect.types.attribute_ids.AttributeIds"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -15666,9 +15666,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_data_table_attributes(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 data_table_id=data_table_id,
-                config_overrides=config_overrides,
                 attribute_ids=attribute_ids,
                 next_token=_token,
                 max_results=max_results,
@@ -15683,9 +15683,9 @@ class AsyncConnectClient:
 
     async def list_data_table_primary_values(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         record_ids: Optional["capo_connect.types.record_ids.RecordIds"] = None,
         primary_attribute_values: Optional[
@@ -15755,9 +15755,9 @@ class AsyncConnectClient:
 
     async def iter_list_data_table_primary_values(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         record_ids: Optional["capo_connect.types.record_ids.RecordIds"] = None,
         primary_attribute_values: Optional[
@@ -15769,9 +15769,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_data_table_primary_values(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 data_table_id=data_table_id,
-                config_overrides=config_overrides,
                 record_ids=record_ids,
                 primary_attribute_values=primary_attribute_values,
                 next_token=_token,
@@ -15787,8 +15787,8 @@ class AsyncConnectClient:
 
     async def list_data_tables(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -15846,8 +15846,8 @@ class AsyncConnectClient:
 
     async def iter_list_data_tables(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -15855,8 +15855,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_data_tables(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -15870,9 +15870,9 @@ class AsyncConnectClient:
 
     async def list_data_table_values(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         record_ids: Optional["capo_connect.types.record_ids.RecordIds"] = None,
         primary_attribute_values: Optional[
@@ -15944,9 +15944,9 @@ class AsyncConnectClient:
 
     async def iter_list_data_table_values(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         record_ids: Optional["capo_connect.types.record_ids.RecordIds"] = None,
         primary_attribute_values: Optional[
@@ -15958,9 +15958,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_data_table_values(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 data_table_id=data_table_id,
-                config_overrides=config_overrides,
                 record_ids=record_ids,
                 primary_attribute_values=primary_attribute_values,
                 next_token=_token,
@@ -15976,8 +15976,8 @@ class AsyncConnectClient:
 
     async def list_default_vocabularies(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         language_code: Optional[
             "capo_connect.types.vocabulary_language_code.VocabularyLanguageCode"
@@ -16041,8 +16041,8 @@ class AsyncConnectClient:
 
     async def iter_list_default_vocabularies(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         language_code: Optional[
             "capo_connect.types.vocabulary_language_code.VocabularyLanguageCode"
@@ -16055,8 +16055,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_default_vocabularies(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 language_code=language_code,
                 max_results=max_results,
                 next_token=_token,
@@ -16071,10 +16071,10 @@ class AsyncConnectClient:
 
     async def list_entity_security_profiles(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         entity_type: "capo_connect.types.entity_type.EntityType",
         entity_arn: "capo_connect.types.entity_arn.EntityArn",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -16135,10 +16135,10 @@ class AsyncConnectClient:
 
     async def iter_list_entity_security_profiles(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         entity_type: "capo_connect.types.entity_type.EntityType",
         entity_arn: "capo_connect.types.entity_arn.EntityArn",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -16146,10 +16146,10 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_entity_security_profiles(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 entity_type=entity_type,
                 entity_arn=entity_arn,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -16163,9 +16163,9 @@ class AsyncConnectClient:
 
     async def list_evaluation_form_ai_versions(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_interaction_type: "capo_connect.types.contact_interaction_type.ContactInteractionType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -16223,9 +16223,9 @@ class AsyncConnectClient:
 
     async def iter_list_evaluation_form_ai_versions(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_interaction_type: "capo_connect.types.contact_interaction_type.ContactInteractionType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -16233,9 +16233,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_evaluation_form_ai_versions(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 contact_interaction_type=contact_interaction_type,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -16249,8 +16249,8 @@ class AsyncConnectClient:
 
     async def list_evaluation_forms(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -16308,8 +16308,8 @@ class AsyncConnectClient:
 
     async def iter_list_evaluation_forms(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -16317,8 +16317,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_evaluation_forms(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -16332,9 +16332,9 @@ class AsyncConnectClient:
 
     async def list_evaluation_form_versions(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_form_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -16392,9 +16392,9 @@ class AsyncConnectClient:
 
     async def iter_list_evaluation_form_versions(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_form_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -16402,9 +16402,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_evaluation_form_versions(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 evaluation_form_id=evaluation_form_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -16418,8 +16418,8 @@ class AsyncConnectClient:
 
     async def list_extraction_definitions(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -16476,8 +16476,8 @@ class AsyncConnectClient:
 
     async def iter_list_extraction_definitions(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -16485,8 +16485,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_extraction_definitions(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -16500,8 +16500,8 @@ class AsyncConnectClient:
 
     async def list_flow_associations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         resource_type: Optional[
             "capo_connect.types.list_flow_association_resource_type.ListFlowAssociationResourceType"
@@ -16565,8 +16565,8 @@ class AsyncConnectClient:
 
     async def iter_list_flow_associations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         resource_type: Optional[
             "capo_connect.types.list_flow_association_resource_type.ListFlowAssociationResourceType"
@@ -16577,8 +16577,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_flow_associations(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 resource_type=resource_type,
                 next_token=_token,
                 max_results=max_results,
@@ -16593,9 +16593,9 @@ class AsyncConnectClient:
 
     async def list_hours_of_operation_overrides(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -16654,9 +16654,9 @@ class AsyncConnectClient:
 
     async def iter_list_hours_of_operation_overrides(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -16664,9 +16664,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_hours_of_operation_overrides(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 hours_of_operation_id=hours_of_operation_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -16680,8 +16680,8 @@ class AsyncConnectClient:
 
     async def list_hours_of_operations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -16738,8 +16738,8 @@ class AsyncConnectClient:
 
     async def iter_list_hours_of_operations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -16747,8 +16747,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_hours_of_operations(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -16762,8 +16762,8 @@ class AsyncConnectClient:
 
     async def list_instance_attributes(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result7.MaxResult7"] = None,
@@ -16820,8 +16820,8 @@ class AsyncConnectClient:
 
     async def iter_list_instance_attributes(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result7.MaxResult7"] = None,
@@ -16829,8 +16829,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_instance_attributes(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -16925,9 +16925,9 @@ class AsyncConnectClient:
 
     async def list_instance_storage_configs(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         resource_type: "capo_connect.types.instance_storage_resource_type.InstanceStorageResourceType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result10.MaxResult10"] = None,
@@ -16986,9 +16986,9 @@ class AsyncConnectClient:
 
     async def iter_list_instance_storage_configs(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         resource_type: "capo_connect.types.instance_storage_resource_type.InstanceStorageResourceType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result10.MaxResult10"] = None,
@@ -16996,9 +16996,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_instance_storage_configs(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 resource_type=resource_type,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -17012,8 +17012,8 @@ class AsyncConnectClient:
 
     async def list_integration_associations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         integration_type: Optional[
             "capo_connect.types.integration_type.IntegrationType"
@@ -17079,8 +17079,8 @@ class AsyncConnectClient:
 
     async def iter_list_integration_associations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         integration_type: Optional[
             "capo_connect.types.integration_type.IntegrationType"
@@ -17092,8 +17092,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_integration_associations(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 integration_type=integration_type,
                 next_token=_token,
                 max_results=max_results,
@@ -17109,8 +17109,8 @@ class AsyncConnectClient:
 
     async def list_lambda_functions(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result25.MaxResult25"] = None,
@@ -17169,8 +17169,8 @@ class AsyncConnectClient:
 
     async def iter_list_lambda_functions(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result25.MaxResult25"] = None,
@@ -17178,8 +17178,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_lambda_functions(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -17193,8 +17193,8 @@ class AsyncConnectClient:
 
     async def list_lex_bots(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result25.MaxResult25"] = None,
@@ -17251,8 +17251,8 @@ class AsyncConnectClient:
 
     async def iter_list_lex_bots(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result25.MaxResult25"] = None,
@@ -17260,8 +17260,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_lex_bots(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -17275,8 +17275,8 @@ class AsyncConnectClient:
 
     async def list_metrics(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         type: Optional["capo_connect.types.metric_type.MetricType"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -17338,8 +17338,8 @@ class AsyncConnectClient:
 
     async def iter_list_metrics(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         type: Optional["capo_connect.types.metric_type.MetricType"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -17348,8 +17348,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_metrics(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 type=type,
                 max_results=max_results,
                 next_token=_token,
@@ -17364,8 +17364,8 @@ class AsyncConnectClient:
 
     async def list_notifications(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -17423,8 +17423,8 @@ class AsyncConnectClient:
 
     async def list_phone_numbers(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         phone_number_types: Optional[
             "capo_connect.types.phone_number_types.PhoneNumberTypes"
@@ -17493,8 +17493,8 @@ class AsyncConnectClient:
 
     async def iter_list_phone_numbers(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         phone_number_types: Optional[
             "capo_connect.types.phone_number_types.PhoneNumberTypes"
@@ -17508,8 +17508,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_phone_numbers(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 phone_number_types=phone_number_types,
                 phone_number_country_codes=phone_number_country_codes,
                 next_token=_token,
@@ -17647,8 +17647,8 @@ class AsyncConnectClient:
 
     async def list_predefined_attributes(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -17705,8 +17705,8 @@ class AsyncConnectClient:
 
     async def iter_list_predefined_attributes(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -17714,8 +17714,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_predefined_attributes(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -17729,8 +17729,8 @@ class AsyncConnectClient:
 
     async def list_prompts(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -17787,8 +17787,8 @@ class AsyncConnectClient:
 
     async def iter_list_prompts(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -17796,8 +17796,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_prompts(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -17811,9 +17811,9 @@ class AsyncConnectClient:
 
     async def list_queue_email_addresses(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -17873,9 +17873,9 @@ class AsyncConnectClient:
 
     async def list_queue_quick_connects(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -17934,9 +17934,9 @@ class AsyncConnectClient:
 
     async def iter_list_queue_quick_connects(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -17944,9 +17944,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_queue_quick_connects(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 queue_id=queue_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -17960,8 +17960,8 @@ class AsyncConnectClient:
 
     async def list_queues(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         queue_types: Optional["capo_connect.types.queue_types.QueueTypes"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -18022,8 +18022,8 @@ class AsyncConnectClient:
 
     async def iter_list_queues(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         queue_types: Optional["capo_connect.types.queue_types.QueueTypes"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -18032,8 +18032,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_queues(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 queue_types=queue_types,
                 next_token=_token,
                 max_results=max_results,
@@ -18048,8 +18048,8 @@ class AsyncConnectClient:
 
     async def list_quick_connects(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -18112,8 +18112,8 @@ class AsyncConnectClient:
 
     async def iter_list_quick_connects(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -18124,8 +18124,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_quick_connects(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 quick_connect_types=quick_connect_types,
@@ -18140,11 +18140,11 @@ class AsyncConnectClient:
 
     async def list_realtime_contact_analysis_segments_v2(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         output_type: "capo_connect.types.real_time_contact_analysis_output_type.RealTimeContactAnalysisOutputType",
         segment_types: "capo_connect.types.real_time_contact_analysis_segment_types.RealTimeContactAnalysisSegmentTypes",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional[
@@ -18216,11 +18216,11 @@ class AsyncConnectClient:
 
     async def iter_list_realtime_contact_analysis_segments_v2(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         output_type: "capo_connect.types.real_time_contact_analysis_output_type.RealTimeContactAnalysisOutputType",
         segment_types: "capo_connect.types.real_time_contact_analysis_segment_types.RealTimeContactAnalysisSegmentTypes",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional[
@@ -18233,13 +18233,13 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_realtime_contact_analysis_segments_v2(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 contact_id=contact_id,
-                output_type=output_type,
-                segment_types=segment_types,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                output_type=output_type,
+                segment_types=segment_types,
                 list_filter=list_filter,
             )
             yield _response
@@ -18250,9 +18250,9 @@ class AsyncConnectClient:
 
     async def list_replication_findings(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         resource_type: "capo_connect.types.replication_finding_resource_type.ReplicationFindingResourceType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional[
@@ -18313,9 +18313,9 @@ class AsyncConnectClient:
 
     async def iter_list_replication_findings(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         resource_type: "capo_connect.types.replication_finding_resource_type.ReplicationFindingResourceType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional[
@@ -18325,9 +18325,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_replication_findings(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 resource_type=resource_type,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -18341,9 +18341,9 @@ class AsyncConnectClient:
 
     async def list_routing_profile_manual_assignment_queues(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -18403,9 +18403,9 @@ class AsyncConnectClient:
 
     async def iter_list_routing_profile_manual_assignment_queues(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -18413,9 +18413,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_routing_profile_manual_assignment_queues(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 routing_profile_id=routing_profile_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -18432,9 +18432,9 @@ class AsyncConnectClient:
 
     async def list_routing_profile_queues(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -18493,9 +18493,9 @@ class AsyncConnectClient:
 
     async def iter_list_routing_profile_queues(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -18503,9 +18503,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_routing_profile_queues(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 routing_profile_id=routing_profile_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -18521,8 +18521,8 @@ class AsyncConnectClient:
 
     async def list_routing_profiles(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -18581,8 +18581,8 @@ class AsyncConnectClient:
 
     async def iter_list_routing_profiles(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -18590,8 +18590,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_routing_profiles(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -18605,8 +18605,8 @@ class AsyncConnectClient:
 
     async def list_rules(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         publish_status: Optional[
             "capo_connect.types.rule_publish_status.RulePublishStatus"
@@ -18675,8 +18675,8 @@ class AsyncConnectClient:
 
     async def iter_list_rules(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         publish_status: Optional[
             "capo_connect.types.rule_publish_status.RulePublishStatus"
@@ -18690,8 +18690,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_rules(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 publish_status=publish_status,
                 event_source_name=event_source_name,
                 max_results=max_results,
@@ -18707,8 +18707,8 @@ class AsyncConnectClient:
 
     async def list_security_keys(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result2.MaxResult2"] = None,
@@ -18765,8 +18765,8 @@ class AsyncConnectClient:
 
     async def iter_list_security_keys(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result2.MaxResult2"] = None,
@@ -18774,8 +18774,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_security_keys(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -18789,9 +18789,9 @@ class AsyncConnectClient:
 
     async def list_security_profile_ai_agents(
         self,
+        *,
         security_profile_id: "capo_connect.types.security_profile_id.SecurityProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -18850,9 +18850,9 @@ class AsyncConnectClient:
 
     async def iter_list_security_profile_ai_agents(
         self,
+        *,
         security_profile_id: "capo_connect.types.security_profile_id.SecurityProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -18860,9 +18860,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_security_profile_ai_agents(
+                config_overrides=config_overrides,
                 security_profile_id=security_profile_id,
                 instance_id=instance_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -18876,9 +18876,9 @@ class AsyncConnectClient:
 
     async def list_security_profile_applications(
         self,
+        *,
         security_profile_id: "capo_connect.types.security_profile_id.SecurityProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -18937,9 +18937,9 @@ class AsyncConnectClient:
 
     async def iter_list_security_profile_applications(
         self,
+        *,
         security_profile_id: "capo_connect.types.security_profile_id.SecurityProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -18947,9 +18947,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_security_profile_applications(
+                config_overrides=config_overrides,
                 security_profile_id=security_profile_id,
                 instance_id=instance_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -18963,9 +18963,9 @@ class AsyncConnectClient:
 
     async def list_security_profile_flow_modules(
         self,
+        *,
         security_profile_id: "capo_connect.types.security_profile_id.SecurityProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -19024,9 +19024,9 @@ class AsyncConnectClient:
 
     async def iter_list_security_profile_flow_modules(
         self,
+        *,
         security_profile_id: "capo_connect.types.security_profile_id.SecurityProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -19034,9 +19034,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_security_profile_flow_modules(
+                config_overrides=config_overrides,
                 security_profile_id=security_profile_id,
                 instance_id=instance_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -19050,9 +19050,9 @@ class AsyncConnectClient:
 
     async def list_security_profile_permissions(
         self,
+        *,
         security_profile_id: "capo_connect.types.security_profile_id.SecurityProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -19111,9 +19111,9 @@ class AsyncConnectClient:
 
     async def iter_list_security_profile_permissions(
         self,
+        *,
         security_profile_id: "capo_connect.types.security_profile_id.SecurityProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -19121,9 +19121,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_security_profile_permissions(
+                config_overrides=config_overrides,
                 security_profile_id=security_profile_id,
                 instance_id=instance_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -19137,8 +19137,8 @@ class AsyncConnectClient:
 
     async def list_security_profiles(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -19195,8 +19195,8 @@ class AsyncConnectClient:
 
     async def iter_list_security_profiles(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -19204,8 +19204,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_security_profiles(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -19219,8 +19219,8 @@ class AsyncConnectClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_connect.types.arn.ARN",
         *,
+        resource_arn: "capo_connect.types.arn.ARN",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> (
         "capo_connect.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -19271,8 +19271,8 @@ class AsyncConnectClient:
 
     async def list_task_templates(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -19339,8 +19339,8 @@ class AsyncConnectClient:
 
     async def iter_list_task_templates(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -19354,8 +19354,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_task_templates(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 status=status,
@@ -19371,10 +19371,10 @@ class AsyncConnectClient:
 
     async def list_test_case_execution_records(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         test_case_id: "capo_connect.types.test_case_id.TestCaseId",
         test_case_execution_id: "capo_connect.types.test_case_execution_id.TestCaseExecutionId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         status: Optional[
             "capo_connect.types.test_case_execution_status.TestCaseExecutionStatus"
@@ -19442,8 +19442,8 @@ class AsyncConnectClient:
 
     async def list_test_case_executions(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         test_case_id: Optional["capo_connect.types.test_case_id.TestCaseId"] = None,
         test_case_name: Optional[
@@ -19529,8 +19529,8 @@ class AsyncConnectClient:
 
     async def list_test_cases(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -19588,8 +19588,8 @@ class AsyncConnectClient:
 
     async def iter_list_test_cases(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -19597,8 +19597,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_test_cases(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -19699,8 +19699,8 @@ class AsyncConnectClient:
 
     async def list_traffic_distribution_group_users(
         self,
-        traffic_distribution_group_id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         *,
+        traffic_distribution_group_id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -19757,8 +19757,8 @@ class AsyncConnectClient:
 
     async def iter_list_traffic_distribution_group_users(
         self,
-        traffic_distribution_group_id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         *,
+        traffic_distribution_group_id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
@@ -19766,8 +19766,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_traffic_distribution_group_users(
-                traffic_distribution_group_id=traffic_distribution_group_id,
                 config_overrides=config_overrides,
+                traffic_distribution_group_id=traffic_distribution_group_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -19783,9 +19783,9 @@ class AsyncConnectClient:
 
     async def list_use_cases(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         integration_association_id: "capo_connect.types.integration_association_id.IntegrationAssociationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -19843,9 +19843,9 @@ class AsyncConnectClient:
 
     async def iter_list_use_cases(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         integration_association_id: "capo_connect.types.integration_association_id.IntegrationAssociationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -19853,9 +19853,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_use_cases(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 integration_association_id=integration_association_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -19869,8 +19869,8 @@ class AsyncConnectClient:
 
     async def list_user_hierarchy_groups(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -19927,8 +19927,8 @@ class AsyncConnectClient:
 
     async def iter_list_user_hierarchy_groups(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -19936,8 +19936,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_user_hierarchy_groups(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -19951,9 +19951,9 @@ class AsyncConnectClient:
 
     async def list_user_notifications(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         user_id: "capo_connect.types.user_id.UserId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -20013,9 +20013,9 @@ class AsyncConnectClient:
 
     async def list_user_proficiencies(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         user_id: "capo_connect.types.user_id.UserId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -20074,9 +20074,9 @@ class AsyncConnectClient:
 
     async def iter_list_user_proficiencies(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         user_id: "capo_connect.types.user_id.UserId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -20084,9 +20084,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_user_proficiencies(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 user_id=user_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -20100,8 +20100,8 @@ class AsyncConnectClient:
 
     async def list_users(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -20158,8 +20158,8 @@ class AsyncConnectClient:
 
     async def iter_list_users(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -20167,8 +20167,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_users(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -20182,8 +20182,8 @@ class AsyncConnectClient:
 
     async def list_views(
         self,
-        instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         *,
+        instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         type: Optional["capo_connect.types.view_type.ViewType"] = None,
         next_token: Optional[
@@ -20255,8 +20255,8 @@ class AsyncConnectClient:
 
     async def iter_list_views(
         self,
-        instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         *,
+        instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         type: Optional["capo_connect.types.view_type.ViewType"] = None,
         next_token: Optional[
@@ -20267,8 +20267,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_views(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 type=type,
                 next_token=_token,
                 max_results=max_results,
@@ -20283,9 +20283,9 @@ class AsyncConnectClient:
 
     async def list_view_versions(
         self,
+        *,
         instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         view_id: "capo_connect.types.view_id.ViewId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional[
             "capo_connect.types.views_next_token.ViewsNextToken"
@@ -20357,9 +20357,9 @@ class AsyncConnectClient:
 
     async def iter_list_view_versions(
         self,
+        *,
         instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         view_id: "capo_connect.types.view_id.ViewId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional[
             "capo_connect.types.views_next_token.ViewsNextToken"
@@ -20369,9 +20369,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_view_versions(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 view_id=view_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -20385,9 +20385,9 @@ class AsyncConnectClient:
 
     async def list_workspace_media(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.list_workspace_media_response.ListWorkspaceMediaResponse":
         """<p>Lists media assets (such as logos) associated with a workspace.</p>
@@ -20439,9 +20439,9 @@ class AsyncConnectClient:
 
     async def list_workspace_pages(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -20501,9 +20501,9 @@ class AsyncConnectClient:
 
     async def iter_list_workspace_pages(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -20511,9 +20511,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_workspace_pages(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 workspace_id=workspace_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -20527,8 +20527,8 @@ class AsyncConnectClient:
 
     async def list_workspaces(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -20586,8 +20586,8 @@ class AsyncConnectClient:
 
     async def iter_list_workspaces(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -20595,8 +20595,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.list_workspaces(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -20610,10 +20610,10 @@ class AsyncConnectClient:
 
     async def monitor_contact(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         user_id: "capo_connect.types.agent_resource_id.AgentResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         allowed_monitor_capabilities: Optional[
             "capo_connect.types.allowed_monitor_capabilities.AllowedMonitorCapabilities"
@@ -20679,9 +20679,9 @@ class AsyncConnectClient:
 
     async def pause_contact(
         self,
+        *,
         contact_id: "capo_connect.types.contact_id.ContactId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         contact_flow_id: Optional[
             "capo_connect.types.contact_flow_id.ContactFlowId"
@@ -20741,10 +20741,10 @@ class AsyncConnectClient:
 
     async def put_user_status(
         self,
+        *,
         user_id: "capo_connect.types.user_id.UserId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         agent_status_id: "capo_connect.types.agent_status_id.AgentStatusId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.put_user_status_response.PutUserStatusResponse":
         """<p>Changes the current status of a user or agent in Connect Customer. If the agent is currently handling a contact, this sets the agent's next status.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-agent-status.html">Agent status</a> and <a href="https://docs.aws.amazon.com/connect/latest/adminguide/set-next-status.html">Set your next status</a> in the <i>Connect Customer Administrator Guide</i>.</p>
@@ -20798,8 +20798,8 @@ class AsyncConnectClient:
 
     async def release_phone_number(
         self,
-        phone_number_id: "capo_connect.types.phone_number_id.PhoneNumberId",
         *,
+        phone_number_id: "capo_connect.types.phone_number_id.PhoneNumberId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -20853,9 +20853,9 @@ class AsyncConnectClient:
 
     async def replicate_instance(
         self,
+        *,
         instance_id: "capo_connect.types.acgr_instance_id_or_arn.ACGRInstanceIdOrArn",
         replica_region: "capo_connect.types.aws_region.AwsRegion",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
         replica_alias: Optional[
@@ -20930,9 +20930,9 @@ class AsyncConnectClient:
 
     async def resume_contact(
         self,
+        *,
         contact_id: "capo_connect.types.contact_id.ContactId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         contact_flow_id: Optional[
             "capo_connect.types.contact_flow_id.ContactFlowId"
@@ -20991,10 +20991,10 @@ class AsyncConnectClient:
 
     async def resume_contact_recording(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         initial_contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         contact_recording_type: Optional[
             "capo_connect.types.contact_recording_type.ContactRecordingType"
@@ -21052,8 +21052,8 @@ class AsyncConnectClient:
 
     async def search_agent_statuses(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -21124,8 +21124,8 @@ class AsyncConnectClient:
 
     async def iter_search_agent_statuses(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -21139,8 +21139,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_agent_statuses(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -21156,8 +21156,8 @@ class AsyncConnectClient:
 
     async def search_analytics_dashboards(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -21226,8 +21226,8 @@ class AsyncConnectClient:
 
     async def iter_search_analytics_dashboards(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -21241,8 +21241,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_analytics_dashboards(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -21258,8 +21258,8 @@ class AsyncConnectClient:
 
     async def search_analytics_widgets(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -21328,8 +21328,8 @@ class AsyncConnectClient:
 
     async def iter_search_analytics_widgets(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -21343,8 +21343,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_analytics_widgets(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -21360,9 +21360,9 @@ class AsyncConnectClient:
 
     async def search_available_phone_numbers(
         self,
+        *,
         phone_number_country_code: "capo_connect.types.phone_number_country_code.PhoneNumberCountryCode",
         phone_number_type: "capo_connect.types.phone_number_type.PhoneNumberType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         target_arn: Optional["capo_connect.types.arn.ARN"] = None,
         instance_id: Optional["capo_connect.types.instance_id.InstanceId"] = None,
@@ -21436,9 +21436,9 @@ class AsyncConnectClient:
 
     async def iter_search_available_phone_numbers(
         self,
+        *,
         phone_number_country_code: "capo_connect.types.phone_number_country_code.PhoneNumberCountryCode",
         phone_number_type: "capo_connect.types.phone_number_type.PhoneNumberType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         target_arn: Optional["capo_connect.types.arn.ARN"] = None,
         instance_id: Optional["capo_connect.types.instance_id.InstanceId"] = None,
@@ -21453,11 +21453,11 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_available_phone_numbers(
-                phone_number_country_code=phone_number_country_code,
-                phone_number_type=phone_number_type,
                 config_overrides=config_overrides,
                 target_arn=target_arn,
                 instance_id=instance_id,
+                phone_number_country_code=phone_number_country_code,
+                phone_number_type=phone_number_type,
                 phone_number_prefix=phone_number_prefix,
                 max_results=max_results,
                 next_token=_token,
@@ -21472,8 +21472,8 @@ class AsyncConnectClient:
 
     async def search_contact_evaluations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -21542,8 +21542,8 @@ class AsyncConnectClient:
 
     async def search_contact_flow_modules(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -21612,8 +21612,8 @@ class AsyncConnectClient:
 
     async def iter_search_contact_flow_modules(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -21627,8 +21627,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_contact_flow_modules(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -21644,8 +21644,8 @@ class AsyncConnectClient:
 
     async def search_contact_flows(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -21714,8 +21714,8 @@ class AsyncConnectClient:
 
     async def iter_search_contact_flows(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -21729,8 +21729,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_contact_flows(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -21746,9 +21746,9 @@ class AsyncConnectClient:
 
     async def search_contacts(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         time_range: "capo_connect.types.search_contacts_time_range.SearchContactsTimeRange",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         search_criteria: Optional[
             "capo_connect.types.search_criteria.SearchCriteria"
@@ -21838,9 +21838,9 @@ class AsyncConnectClient:
 
     async def iter_search_contacts(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         time_range: "capo_connect.types.search_contacts_time_range.SearchContactsTimeRange",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         search_criteria: Optional[
             "capo_connect.types.search_criteria.SearchCriteria"
@@ -21856,9 +21856,9 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_contacts(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 time_range=time_range,
-                config_overrides=config_overrides,
                 search_criteria=search_criteria,
                 max_results=max_results,
                 next_token=_token,
@@ -21874,8 +21874,8 @@ class AsyncConnectClient:
 
     async def search_data_tables(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -21944,8 +21944,8 @@ class AsyncConnectClient:
 
     async def iter_search_data_tables(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result1000.MaxResult1000"] = None,
@@ -21959,8 +21959,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_data_tables(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -21976,8 +21976,8 @@ class AsyncConnectClient:
 
     async def search_email_addresses(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
@@ -22057,8 +22057,8 @@ class AsyncConnectClient:
 
     async def search_evaluation_forms(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22127,8 +22127,8 @@ class AsyncConnectClient:
 
     async def search_hours_of_operation_overrides(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22196,8 +22196,8 @@ class AsyncConnectClient:
 
     async def iter_search_hours_of_operation_overrides(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22211,8 +22211,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_hours_of_operation_overrides(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -22228,8 +22228,8 @@ class AsyncConnectClient:
 
     async def search_hours_of_operations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22298,8 +22298,8 @@ class AsyncConnectClient:
 
     async def iter_search_hours_of_operations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22313,8 +22313,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_hours_of_operations(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -22330,8 +22330,8 @@ class AsyncConnectClient:
 
     async def search_metrics(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22401,8 +22401,8 @@ class AsyncConnectClient:
 
     async def iter_search_metrics(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22416,8 +22416,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_metrics(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -22433,8 +22433,8 @@ class AsyncConnectClient:
 
     async def search_notifications(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token.NextToken"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22504,8 +22504,8 @@ class AsyncConnectClient:
 
     async def search_predefined_attributes(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22568,8 +22568,8 @@ class AsyncConnectClient:
 
     async def iter_search_predefined_attributes(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22580,8 +22580,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_predefined_attributes(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_criteria=search_criteria,
@@ -22596,8 +22596,8 @@ class AsyncConnectClient:
 
     async def search_prompts(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22666,8 +22666,8 @@ class AsyncConnectClient:
 
     async def iter_search_prompts(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22681,8 +22681,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_prompts(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -22698,8 +22698,8 @@ class AsyncConnectClient:
 
     async def search_queues(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result500.MaxResult500"] = None,
@@ -22768,8 +22768,8 @@ class AsyncConnectClient:
 
     async def iter_search_queues(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result500.MaxResult500"] = None,
@@ -22783,8 +22783,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_queues(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -22800,8 +22800,8 @@ class AsyncConnectClient:
 
     async def search_quick_connects(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22872,8 +22872,8 @@ class AsyncConnectClient:
 
     async def iter_search_quick_connects(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -22887,8 +22887,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_quick_connects(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -22904,8 +22904,8 @@ class AsyncConnectClient:
 
     async def search_resource_tags(
         self,
-        instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         *,
+        instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         resource_types: Optional[
             "capo_connect.types.resource_type_list.ResourceTypeList"
@@ -22975,8 +22975,8 @@ class AsyncConnectClient:
 
     async def iter_search_resource_tags(
         self,
-        instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         *,
+        instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         resource_types: Optional[
             "capo_connect.types.resource_type_list.ResourceTypeList"
@@ -22990,8 +22990,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_resource_tags(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 resource_types=resource_types,
                 next_token=_token,
                 max_results=max_results,
@@ -23007,8 +23007,8 @@ class AsyncConnectClient:
 
     async def search_routing_profiles(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result500.MaxResult500"] = None,
@@ -23077,8 +23077,8 @@ class AsyncConnectClient:
 
     async def iter_search_routing_profiles(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result500.MaxResult500"] = None,
@@ -23092,8 +23092,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_routing_profiles(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -23109,8 +23109,8 @@ class AsyncConnectClient:
 
     async def search_rules(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result200.MaxResult200"] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
@@ -23186,8 +23186,8 @@ class AsyncConnectClient:
 
     async def iter_search_rules(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result200.MaxResult200"] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
@@ -23201,8 +23201,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_rules(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 max_results=max_results,
                 next_token=_token,
                 search_criteria=search_criteria,
@@ -23218,8 +23218,8 @@ class AsyncConnectClient:
 
     async def search_security_profiles(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -23288,8 +23288,8 @@ class AsyncConnectClient:
 
     async def iter_search_security_profiles(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -23303,8 +23303,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_security_profiles(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_criteria=search_criteria,
@@ -23320,8 +23320,8 @@ class AsyncConnectClient:
 
     async def search_test_cases(
         self,
-        instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         *,
+        instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -23401,8 +23401,8 @@ class AsyncConnectClient:
 
     async def iter_search_test_cases(
         self,
-        instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         *,
+        instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -23416,8 +23416,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_test_cases(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -23433,8 +23433,8 @@ class AsyncConnectClient:
 
     async def search_user_hierarchy_groups(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -23503,8 +23503,8 @@ class AsyncConnectClient:
 
     async def iter_search_user_hierarchy_groups(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -23518,8 +23518,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_user_hierarchy_groups(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -23535,8 +23535,8 @@ class AsyncConnectClient:
 
     async def search_users(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result500.MaxResult500"] = None,
@@ -23612,8 +23612,8 @@ class AsyncConnectClient:
 
     async def iter_search_users(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result500.MaxResult500"] = None,
@@ -23627,8 +23627,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_users(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -23644,8 +23644,8 @@ class AsyncConnectClient:
 
     async def search_views(
         self,
-        instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         *,
+        instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -23723,8 +23723,8 @@ class AsyncConnectClient:
 
     async def iter_search_views(
         self,
-        instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         *,
+        instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
@@ -23738,8 +23738,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_views(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -23755,8 +23755,8 @@ class AsyncConnectClient:
 
     async def search_vocabularies(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional[
@@ -23830,8 +23830,8 @@ class AsyncConnectClient:
 
     async def iter_search_vocabularies(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_results: Optional["capo_connect.types.max_result100.MaxResult100"] = None,
         next_token: Optional[
@@ -23848,8 +23848,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_vocabularies(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 max_results=max_results,
                 next_token=_token,
                 state=state,
@@ -23866,8 +23866,8 @@ class AsyncConnectClient:
 
     async def search_workspace_associations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result500.MaxResult500"] = None,
@@ -23937,8 +23937,8 @@ class AsyncConnectClient:
 
     async def iter_search_workspace_associations(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result500.MaxResult500"] = None,
@@ -23952,8 +23952,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_workspace_associations(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -23969,8 +23969,8 @@ class AsyncConnectClient:
 
     async def search_workspaces(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result500.MaxResult500"] = None,
@@ -24040,8 +24040,8 @@ class AsyncConnectClient:
 
     async def iter_search_workspaces(
         self,
-        instance_id: "capo_connect.types.instance_id.InstanceId",
         *,
+        instance_id: "capo_connect.types.instance_id.InstanceId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         next_token: Optional["capo_connect.types.next_token2500.NextToken2500"] = None,
         max_results: Optional["capo_connect.types.max_result500.MaxResult500"] = None,
@@ -24055,8 +24055,8 @@ class AsyncConnectClient:
         _token = next_token
         while True:
             _response = await self.search_workspaces(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
                 search_filter=search_filter,
@@ -24072,10 +24072,10 @@ class AsyncConnectClient:
 
     async def send_chat_integration_event(
         self,
+        *,
         source_id: "capo_connect.types.source_id.SourceId",
         destination_id: "capo_connect.types.destination_id.DestinationId",
         event: "capo_connect.types.chat_event.ChatEvent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         subtype: Optional["capo_connect.types.subtype.Subtype"] = None,
         new_session_details: Optional[
@@ -24138,12 +24138,12 @@ class AsyncConnectClient:
 
     async def send_outbound_email(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         from_email_address: "capo_connect.types.email_address_info.EmailAddressInfo",
         destination_email_address: "capo_connect.types.email_address_info.EmailAddressInfo",
         email_message: "capo_connect.types.outbound_email_content.OutboundEmailContent",
         traffic_type: "capo_connect.types.traffic_type.TrafficType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         additional_recipients: Optional[
             "capo_connect.types.outbound_additional_recipients.OutboundAdditionalRecipients"
@@ -24229,6 +24229,7 @@ class AsyncConnectClient:
 
     async def send_outbound_web_notification(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         browser_id: "capo_connect.types.web_browser_id.WebBrowserId",
         session_id: "capo_connect.types.web_session_id.WebSessionId",
@@ -24236,7 +24237,6 @@ class AsyncConnectClient:
         source: "capo_connect.types.web_notification_source.WebNotificationSource",
         destination: "capo_connect.types.widget_destination.WidgetDestination",
         content: "capo_connect.types.web_notification_content.WebNotificationContent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.send_outbound_web_notification_response.SendOutboundWebNotificationResponse":
@@ -24302,10 +24302,10 @@ class AsyncConnectClient:
 
     async def start_assistant_contact(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         ai_agent: "capo_connect.types.ai_agent_input.AiAgentInput",
         participant_details: "capo_connect.types.participant_details.ParticipantDetails",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         initial_message: Optional["capo_connect.types.chat_message.ChatMessage"] = None,
         attributes: Optional["capo_connect.types.attributes.Attributes"] = None,
@@ -24383,12 +24383,12 @@ class AsyncConnectClient:
 
     async def start_attached_file_upload(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         file_name: "capo_connect.types.file_name.FileName",
         file_size_in_bytes: "capo_connect.types.file_size_in_bytes.FileSizeInBytes",
         file_use_case_type: "capo_connect.types.file_use_case_type.FileUseCaseType",
         associated_resource_arn: "capo_connect.types.arn.ARN",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
         url_expiry_in_seconds: Optional[
@@ -24465,10 +24465,10 @@ class AsyncConnectClient:
 
     async def start_chat_contact(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_id: "capo_connect.types.contact_flow_id.ContactFlowId",
         participant_details: "capo_connect.types.participant_details.ParticipantDetails",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         attributes: Optional["capo_connect.types.attributes.Attributes"] = None,
         participant_configuration: Optional[
@@ -24604,11 +24604,11 @@ class AsyncConnectClient:
 
     async def start_contact_conversational_analytics_job(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         analytics_modes: "capo_connect.types.analytics_modes.AnalyticsModes",
         analytics_configuration: "capo_connect.types.analytics_configuration.AnalyticsConfiguration",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.start_contact_conversational_analytics_job_response.StartContactConversationalAnalyticsJobResponse":
@@ -24668,10 +24668,10 @@ class AsyncConnectClient:
 
     async def start_contact_evaluation(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         evaluation_form_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         contact_participant: Optional[
             "capo_connect.types.evaluation_contact_participant.EvaluationContactParticipant"
@@ -24812,11 +24812,11 @@ class AsyncConnectClient:
 
     async def start_contact_recording(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         initial_contact_id: "capo_connect.types.contact_id.ContactId",
         voice_recording_configuration: "capo_connect.types.voice_recording_configuration.VoiceRecordingConfiguration",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.start_contact_recording_response.StartContactRecordingResponse":
         """<p>Starts recording the contact: </p> <ul> <li> <p>If the API is called <i>before</i> the agent joins the call, recording starts when the agent joins the call.</p> </li> <li> <p>If the API is called <i>after</i> the agent joins the call, recording starts at the time of the API call.</p> </li> </ul> <p>StartContactRecording is a one-time action. For example, if you use StopContactRecording to stop recording an ongoing call, you can't use StartContactRecording to restart it. For scenarios where the recording has started and you want to suspend and resume it, such as when collecting sensitive information (for example, a credit card number), use SuspendContactRecording and ResumeContactRecording.</p> <p>You can use this API to override the recording behavior configured in the <a href="https://docs.aws.amazon.com/connect/latest/adminguide/set-recording-behavior.html">Set recording behavior</a> block.</p> <p>Only voice recordings are supported at this time.</p>
@@ -24871,10 +24871,10 @@ class AsyncConnectClient:
 
     async def start_contact_streaming(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         chat_streaming_configuration: "capo_connect.types.chat_streaming_configuration.ChatStreamingConfiguration",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.start_contact_streaming_response.StartContactStreamingResponse":
@@ -24932,11 +24932,11 @@ class AsyncConnectClient:
 
     async def start_email_contact(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         from_email_address: "capo_connect.types.email_address_info.EmailAddressInfo",
         destination_email_address: "capo_connect.types.email_address.EmailAddress",
         email_message: "capo_connect.types.inbound_email_content.InboundEmailContent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional["capo_connect.types.description.Description"] = None,
         references: Optional[
@@ -25054,10 +25054,10 @@ class AsyncConnectClient:
 
     async def start_evaluation_form_validation(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_form_id: "capo_connect.types.resource_id.ResourceId",
         evaluation_form_version: "capo_connect.types.version_number.VersionNumber",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.start_evaluation_form_validation_response.StartEvaluationFormValidationResponse":
         """<p>Starts an asynchronous validation process for an evaluation form version in the specified Connect Customer instance. The validation first performs structural checks on the form content (such as verifying required fields, valid scoring configuration, and correct conditional logic), then asynchronously analyzes questions configured for generative AI evaluation against a set of best practices. Use <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_GetEvaluationFormValidation.html">GetEvaluationFormValidation</a> to retrieve the status and results once the validation completes.</p>
@@ -25111,12 +25111,12 @@ class AsyncConnectClient:
 
     async def start_outbound_chat_contact(
         self,
+        *,
         source_endpoint: "capo_connect.types.endpoint.Endpoint",
         destination_endpoint: "capo_connect.types.endpoint.Endpoint",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         segment_attributes: "capo_connect.types.segment_attributes.SegmentAttributes",
         contact_flow_id: "capo_connect.types.contact_flow_id.ContactFlowId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         attributes: Optional["capo_connect.types.attributes.Attributes"] = None,
         chat_duration_in_minutes: Optional[
@@ -25217,11 +25217,11 @@ class AsyncConnectClient:
 
     async def start_outbound_email_contact(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         destination_email_address: "capo_connect.types.email_address_info.EmailAddressInfo",
         email_message: "capo_connect.types.outbound_email_content.OutboundEmailContent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         from_email_address: Optional[
             "capo_connect.types.email_address_info.EmailAddressInfo"
@@ -25305,10 +25305,10 @@ class AsyncConnectClient:
 
     async def start_outbound_voice_contact(
         self,
+        *,
         destination_phone_number: "capo_connect.types.phone_number.PhoneNumber",
         contact_flow_id: "capo_connect.types.contact_flow_id.ContactFlowId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional["capo_connect.types.name.Name"] = None,
         description: Optional["capo_connect.types.description.Description"] = None,
@@ -25436,9 +25436,9 @@ class AsyncConnectClient:
 
     async def start_screen_sharing(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.start_screen_sharing_response.StartScreenSharingResponse":
@@ -25495,9 +25495,9 @@ class AsyncConnectClient:
 
     async def start_task_contact(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.name.Name",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         previous_contact_id: Optional["capo_connect.types.contact_id.ContactId"] = None,
         contact_flow_id: Optional[
@@ -25620,9 +25620,9 @@ class AsyncConnectClient:
 
     async def start_test_case_execution(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         test_case_id: "capo_connect.types.test_case_id.TestCaseId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.start_test_case_execution_response.StartTestCaseExecutionResponse":
@@ -25680,10 +25680,10 @@ class AsyncConnectClient:
 
     async def start_web_rtc_contact(
         self,
+        *,
         contact_flow_id: "capo_connect.types.contact_flow_id.ContactFlowId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         participant_details: "capo_connect.types.participant_details.ParticipantDetails",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         attributes: Optional["capo_connect.types.attributes.Attributes"] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
@@ -25794,9 +25794,9 @@ class AsyncConnectClient:
 
     async def stop_contact(
         self,
+        *,
         contact_id: "capo_connect.types.contact_id.ContactId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         disconnect_reason: Optional[
             "capo_connect.types.disconnect_reason.DisconnectReason"
@@ -25909,10 +25909,10 @@ class AsyncConnectClient:
 
     async def stop_contact_recording(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         initial_contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         contact_recording_type: Optional[
             "capo_connect.types.contact_recording_type.ContactRecordingType"
@@ -25970,10 +25970,10 @@ class AsyncConnectClient:
 
     async def stop_contact_streaming(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         streaming_id: "capo_connect.types.streaming_id.StreamingId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.stop_contact_streaming_response.StopContactStreamingResponse":
         """<p> Ends message streaming on a specified contact. To restart message streaming on that contact, call the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_StartContactStreaming.html">StartContactStreaming</a> API. </p>
@@ -26025,10 +26025,10 @@ class AsyncConnectClient:
 
     async def stop_test_case_execution(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         test_case_execution_id: "capo_connect.types.test_case_execution_id.TestCaseExecutionId",
         test_case_id: "capo_connect.types.test_case_id.TestCaseId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> "capo_connect.types.stop_test_case_execution_response.StopTestCaseExecutionResponse":
@@ -26087,9 +26087,9 @@ class AsyncConnectClient:
 
     async def submit_contact_evaluation(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         answers: Optional[
             "capo_connect.types.evaluation_answers_input_map.EvaluationAnswersInputMap"
@@ -26158,10 +26158,10 @@ class AsyncConnectClient:
 
     async def suspend_contact_recording(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         initial_contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         contact_recording_type: Optional[
             "capo_connect.types.contact_recording_type.ContactRecordingType"
@@ -26219,10 +26219,10 @@ class AsyncConnectClient:
 
     async def tag_contact(
         self,
+        *,
         contact_id: "capo_connect.types.contact_id.ContactId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         tags: "capo_connect.types.contact_tag_map.ContactTagMap",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.tag_contact_response.TagContactResponse":
         """<p>Adds the specified tags to the contact resource. For more information about this API is used, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/granular-billing.html">Set up granular billing for a detailed view of your Connect Customer usage</a>. </p>
@@ -26276,9 +26276,9 @@ class AsyncConnectClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_connect.types.arn.ARN",
         tags: "capo_connect.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Adds the specified tags to the specified resource.</p> <p>Some of the supported resource types are agents, routing profiles, queues, quick connects, flows, agent statuses, hours of operation, phone numbers, security profiles, task templates, and custom metrics. For a complete list, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/tagging.html">Tagging resources in Connect Customer</a>.</p> <p>For sample policies that use tags, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_id-based-policy-examples.html">Connect Customer Identity-Based Policy Examples</a> in the <i>Connect Customer Administrator Guide</i>.</p>
@@ -26327,10 +26327,10 @@ class AsyncConnectClient:
 
     async def transfer_contact(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         contact_flow_id: "capo_connect.types.contact_flow_id.ContactFlowId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         queue_id: Optional["capo_connect.types.queue_id.QueueId"] = None,
         user_id: Optional[
@@ -26400,10 +26400,10 @@ class AsyncConnectClient:
 
     async def untag_contact(
         self,
+        *,
         contact_id: "capo_connect.types.contact_id.ContactId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         tag_keys: "capo_connect.types.contact_tag_keys.ContactTagKeys",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.untag_contact_response.UntagContactResponse":
         """<p>Removes the specified tags from the contact resource. For more information about this API is used, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/granular-billing.html">Set up granular billing for a detailed view of your Connect Customer usage</a>.</p>
@@ -26457,9 +26457,9 @@ class AsyncConnectClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_connect.types.arn.ARN",
         tag_keys: "capo_connect.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tags from the specified resource.</p>
@@ -26508,9 +26508,9 @@ class AsyncConnectClient:
 
     async def update_agent_status(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         agent_status_id: "capo_connect.types.agent_status_id.AgentStatusId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional["capo_connect.types.agent_status_name.AgentStatusName"] = None,
         description: Optional[
@@ -26587,9 +26587,9 @@ class AsyncConnectClient:
 
     async def update_analytics_dashboard_content(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         dashboard_id: "capo_connect.types.analytics_dashboard_id.AnalyticsDashboardId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         data_segments: Optional[
             "capo_connect.types.analytics_data_segment_list.AnalyticsDataSegmentList"
@@ -26678,9 +26678,9 @@ class AsyncConnectClient:
 
     async def update_analytics_dashboard_metadata(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         dashboard_id: "capo_connect.types.analytics_dashboard_id.AnalyticsDashboardId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional[
             "capo_connect.types.analytics_dashboard_name.AnalyticsDashboardName"
@@ -26757,9 +26757,9 @@ class AsyncConnectClient:
 
     async def update_analytics_widget_content(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         widget_id: "capo_connect.types.analytics_widget_id.AnalyticsWidgetId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         presentation: Optional[
             "capo_connect.types.analytics_widget_presentation.AnalyticsWidgetPresentation"
@@ -26835,9 +26835,9 @@ class AsyncConnectClient:
 
     async def update_analytics_widget_metadata(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         widget_id: "capo_connect.types.analytics_widget_id.AnalyticsWidgetId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional[
             "capo_connect.types.analytics_widget_name.AnalyticsWidgetName"
@@ -26907,9 +26907,9 @@ class AsyncConnectClient:
 
     async def update_attached_files_configuration(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         attachment_scope: "capo_connect.types.attachment_scope.AttachmentScope",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         maximum_size_limit_in_bytes: Optional[
             "capo_connect.types.maximum_size_limit_in_bytes.MaximumSizeLimitInBytes"
@@ -26972,9 +26972,9 @@ class AsyncConnectClient:
 
     async def update_authentication_profile(
         self,
+        *,
         authentication_profile_id: "capo_connect.types.authentication_profile_id.AuthenticationProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional[
             "capo_connect.types.authentication_profile_name.AuthenticationProfileName"
@@ -27063,9 +27063,9 @@ class AsyncConnectClient:
 
     async def update_contact(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional["capo_connect.types.name.Name"] = None,
         description: Optional["capo_connect.types.description.Description"] = None,
@@ -27171,10 +27171,10 @@ class AsyncConnectClient:
 
     async def update_contact_attributes(
         self,
+        *,
         initial_contact_id: "capo_connect.types.contact_id.ContactId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         attributes: "capo_connect.types.attributes.Attributes",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.update_contact_attributes_response.UpdateContactAttributesResponse":
         """<p>Creates or updates user-defined contact attributes associated with the specified contact.</p> <p>You can create or update user-defined attributes for both ongoing and completed contacts. For example, while the call is active, you can update the customer's name or the reason the customer called. You can add notes about steps that the agent took during the call that display to the next agent that takes the call. You can also update attributes for a contact using data from your CRM application and save the data with the contact in Connect Customer. You could also flag calls for additional analysis, such as legal review or to identify abusive callers.</p> <p>Contact attributes are available in Connect Customer for 24 months, and are then deleted. For information about contact record retention and the maximum size of the contact record attributes section, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#feature-limits">Feature specifications</a> in the <i>Connect Customer Administrator Guide</i>. </p>
@@ -27227,9 +27227,9 @@ class AsyncConnectClient:
 
     async def update_contact_evaluation(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         answers: Optional[
             "capo_connect.types.evaluation_answers_input_map.EvaluationAnswersInputMap"
@@ -27298,10 +27298,10 @@ class AsyncConnectClient:
 
     async def update_contact_flow_alias(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_flow_id: "capo_connect.types.arn.ARN",
         alias_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional["capo_connect.types.contact_flow_name.ContactFlowName"] = None,
         description: Optional[
@@ -27373,10 +27373,10 @@ class AsyncConnectClient:
 
     async def update_contact_flow_content(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_id: "capo_connect.types.contact_flow_id.ContactFlowId",
         content: "capo_connect.types.contact_flow_content.ContactFlowContent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.update_contact_flow_content_response.UpdateContactFlowContentResponse":
         """<p>Updates the specified flow.</p> <p>You can also create and update flows using the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/flow-language.html">Connect Customer Flow language</a>.</p> <p>Use the <code>$SAVED</code> alias in the request to describe the <code>SAVED</code> content of a Flow. For example, <code>arn:aws:.../contact-flow/{id}:$SAVED</code>. After a flow is published, <code>$SAVED</code> needs to be supplied to view saved content that has not been published.</p>
@@ -27430,9 +27430,9 @@ class AsyncConnectClient:
 
     async def update_contact_flow_metadata(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_id: "capo_connect.types.contact_flow_id.ContactFlowId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional["capo_connect.types.contact_flow_name.ContactFlowName"] = None,
         description: Optional[
@@ -27500,10 +27500,10 @@ class AsyncConnectClient:
 
     async def update_contact_flow_module_alias(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         contact_flow_module_id: "capo_connect.types.contact_flow_module_id.ContactFlowModuleId",
         alias_id: "capo_connect.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional[
             "capo_connect.types.contact_flow_module_name.ContactFlowModuleName"
@@ -27577,9 +27577,9 @@ class AsyncConnectClient:
 
     async def update_contact_flow_module_content(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_module_id: "capo_connect.types.contact_flow_module_id.ContactFlowModuleId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         content: Optional[
             "capo_connect.types.contact_flow_module_content.ContactFlowModuleContent"
@@ -27643,9 +27643,9 @@ class AsyncConnectClient:
 
     async def update_contact_flow_module_metadata(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_module_id: "capo_connect.types.contact_flow_module_id.ContactFlowModuleId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional[
             "capo_connect.types.contact_flow_module_name.ContactFlowModuleName"
@@ -27716,9 +27716,9 @@ class AsyncConnectClient:
 
     async def update_contact_flow_name(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_flow_id: "capo_connect.types.contact_flow_id.ContactFlowId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional["capo_connect.types.contact_flow_name.ContactFlowName"] = None,
         description: Optional[
@@ -27780,9 +27780,9 @@ class AsyncConnectClient:
 
     async def update_contact_routing_data(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         queue_time_adjustment_seconds: Optional[
             "capo_connect.types.queue_time_adjustment_seconds.QueueTimeAdjustmentSeconds"
@@ -27853,10 +27853,10 @@ class AsyncConnectClient:
 
     async def update_contact_schedule(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         scheduled_time: "capo_connect.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.update_contact_schedule_response.UpdateContactScheduleResponse":
         """<p>Updates the scheduled time of a task contact that is already scheduled.</p>
@@ -27910,10 +27910,10 @@ class AsyncConnectClient:
 
     async def update_contact_task_template(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         task_template_id: "capo_connect.types.task_template_id.TaskTemplateId",
         contact_id: "capo_connect.types.contact_id.ContactId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.update_contact_task_template_response.UpdateContactTaskTemplateResponse":
         """<p>Updates the task template association on an existing task contact. You can update the task template on a contact before assignment to support tasks that are created without a template (for example <a href="https://docs.aws.amazon.com/connect/latest/adminguide/connect-rules.html">Rules</a> or <a href="https://docs.aws.amazon.com/connect/latest/adminguide/set-disconnect-flow.html">disconnect flows</a>) or change the agent interaction form to represent the latest task data (for example an initial request that was submitted as a refund gets updated to an account cancellation and requires a new template).</p> <p>This operation can only be used with task contacts that are in progress and not connected to an agent. A task template can be updated a maximum of 5 times per contact.</p> <p>The task's references must be compatible with the fields of the target task template. If the target template has a required field, the task must have a corresponding reference with a matching name and compatible type. The following task template field types map to reference types:</p> <ul> <li> <p> <code>TEXT</code>, <code>TEXT_AREA</code>, <code>BOOLEAN</code>, and <code>SINGLE_SELECT</code> map to references of type <code>STRING</code>.</p> </li> <li> <p> <code>NUMBER</code> maps to references of type <code>NUMBER</code>.</p> </li> <li> <p> <code>DATE_TIME</code> maps to references of type <code>DATE</code>.</p> </li> <li> <p> <code>URL</code> maps to references of type <code>URL</code>.</p> </li> <li> <p> <code>EMAIL</code> maps to references of type <code>EMAIL</code>.</p> </li> </ul> <p>References corresponding to <code>TEXT</code> fields must be fewer than 512 characters. <code>TEXT_AREA</code> fields must be fewer than 4,096 characters. <code>BOOLEAN</code> fields must have a value of <code>true</code> or <code>false</code>.</p> <p>An <code>InvalidRequestException</code> occurs when <code>UpdateContactTaskTemplate</code> is called on a connected or terminated task, when it is called on non-task contacts, and when the task contact already uses the provided task template. A <code>PropertyValidationException</code> occurs when the task's references conflict with the task template's fields, for example if the task is missing a reference that matches a required field, or if the task has a reference that matches a required field's name but not its datatype.</p>
@@ -27968,9 +27968,9 @@ class AsyncConnectClient:
 
     async def update_cross_region_routing(
         self,
+        *,
         instance_id: "capo_connect.types.acgr_instance_id_or_arn.ACGRInstanceIdOrArn",
         isolated_all: "capo_connect.types.boolean.Boolean",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.update_cross_region_routing_response.UpdateCrossRegionRoutingResponse":
         """<p>Updates the cross-region routing configuration for an Amazon Connect Global Resiliency instance enabled for global routing. When invoked with <code>IsolatedAll</code> set to <code>true</code>, this operation disables cross-region routing, meaning contacts originating in one Region will no longer be routed to agents in another Region.</p> <note> <p>This operation is available only for Amazon Connect Global Resiliency instances enabled for global routing. Reporting and contact search continue to operate globally after you use this operation.</p> </note>
@@ -28022,12 +28022,12 @@ class AsyncConnectClient:
 
     async def update_data_table_attribute(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
         attribute_name: "capo_connect.types.data_table_name.DataTableName",
         name: "capo_connect.types.data_table_name.DataTableName",
         value_type: "capo_connect.types.data_table_attribute_value_type.DataTableAttributeValueType",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.data_table_description.DataTableDescription"
@@ -28102,12 +28102,12 @@ class AsyncConnectClient:
 
     async def update_data_table_metadata(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
         name: "capo_connect.types.data_table_name.DataTableName",
         value_lock_level: "capo_connect.types.data_table_lock_level.DataTableLockLevel",
         time_zone: "capo_connect.types.time_zone.TimeZone",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.data_table_description.DataTableDescription"
@@ -28173,12 +28173,12 @@ class AsyncConnectClient:
 
     async def update_data_table_primary_values(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         data_table_id: "capo_connect.types.data_table_id.DataTableId",
         primary_values: "capo_connect.types.primary_values_set.PrimaryValuesSet",
         new_primary_values: "capo_connect.types.primary_values_set.PrimaryValuesSet",
         lock_version: "capo_connect.types.data_table_lock_version.DataTableLockVersion",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.update_data_table_primary_values_response.UpdateDataTablePrimaryValuesResponse":
         """<p>Updates the primary values for a record. This operation affects all existing values that are currently associated to the record and its primary values. Users that have restrictions on attributes and/or primary values are not authorized to use this endpoint. The combination of new primary values must be unique within the table.</p>
@@ -28237,9 +28237,9 @@ class AsyncConnectClient:
 
     async def update_email_address_metadata(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         email_address_id: "capo_connect.types.email_address_id.EmailAddressId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional["capo_connect.types.description.Description"] = None,
         display_name: Optional[
@@ -28316,12 +28316,12 @@ class AsyncConnectClient:
 
     async def update_evaluation_form(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         evaluation_form_id: "capo_connect.types.resource_id.ResourceId",
         evaluation_form_version: "capo_connect.types.version_number.VersionNumber",
         title: "capo_connect.types.evaluation_form_title.EvaluationFormTitle",
         items: "capo_connect.types.evaluation_form_items_list.EvaluationFormItemsList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         create_new_version: Optional[
             "capo_connect.types.boxed_boolean.BoxedBoolean"
@@ -28436,11 +28436,11 @@ class AsyncConnectClient:
 
     async def update_extraction_definition(
         self,
+        *,
         extraction_definition_id: "capo_connect.types.extraction_definition_id.ExtractionDefinitionId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.extraction_definition_name.ExtractionDefinitionName",
         extraction_configuration: "capo_connect.types.extraction_configuration.ExtractionConfiguration",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
         display: Optional[
@@ -28507,9 +28507,9 @@ class AsyncConnectClient:
 
     async def update_hours_of_operation(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional[
             "capo_connect.types.common_name_length127.CommonNameLength127"
@@ -28581,10 +28581,10 @@ class AsyncConnectClient:
 
     async def update_hours_of_operation_override(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
         hours_of_operation_override_id: "capo_connect.types.hours_of_operation_override_id.HoursOfOperationOverrideId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional[
             "capo_connect.types.common_human_readable_name.CommonHumanReadableName"
@@ -28677,10 +28677,10 @@ class AsyncConnectClient:
 
     async def update_instance_attribute(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         attribute_type: "capo_connect.types.instance_attribute_type.InstanceAttributeType",
         value: "capo_connect.types.instance_attribute_value.InstanceAttributeValue",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -28736,11 +28736,11 @@ class AsyncConnectClient:
 
     async def update_instance_storage_config(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         association_id: "capo_connect.types.association_id.AssociationId",
         resource_type: "capo_connect.types.instance_storage_resource_type.InstanceStorageResourceType",
         storage_config: "capo_connect.types.instance_storage_config.InstanceStorageConfig",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         client_token: Optional["capo_connect.types.client_token.ClientToken"] = None,
     ) -> None:
@@ -28797,9 +28797,9 @@ class AsyncConnectClient:
 
     async def update_metric_content(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         metric_id: "capo_connect.types.metric_id.MetricId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         metric_calculation: Optional[
             "capo_connect.types.metric_calculation.MetricCalculation"
@@ -28869,9 +28869,9 @@ class AsyncConnectClient:
 
     async def update_metric_metadata(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         metric_id: "capo_connect.types.metric_id.MetricId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional["capo_connect.types.metric_name.MetricName"] = None,
         description: Optional[
@@ -28934,10 +28934,10 @@ class AsyncConnectClient:
 
     async def update_notification_content(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         notification_id: "capo_connect.types.notification_id.NotificationId",
         content: "capo_connect.types.notification_content.NotificationContent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.update_notification_content_response.UpdateNotificationContentResponse":
         """<p>Updates the localized content of an existing notification. This operation applies to all users for whom the notification was sent.</p>
@@ -28991,10 +28991,10 @@ class AsyncConnectClient:
 
     async def update_outbound_email_contact_message(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         email_message: "capo_connect.types.update_outbound_email_content.UpdateOutboundEmailContent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.update_outbound_email_contact_message_response.UpdateOutboundEmailContactMessageResponse":
         """<p>Updates the draft outbound email message for a contact. Use this operation to save changes to an in-progress outbound email reply before you send it. This operation applies only to contacts with an <code>OUTBOUND</code> or <code>AGENT_REPLY</code> initiation method; it isn't supported for flow-initiated emails.</p>
@@ -29060,9 +29060,9 @@ class AsyncConnectClient:
 
     async def update_participant_authentication(
         self,
+        *,
         state: "capo_connect.types.participant_token.ParticipantToken",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         code: Optional[
             "capo_connect.types.authorization_code.AuthorizationCode"
@@ -29144,10 +29144,10 @@ class AsyncConnectClient:
 
     async def update_participant_role_config(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         contact_id: "capo_connect.types.contact_id.ContactId",
         channel_configuration: "capo_connect.types.update_participant_role_config_channel_info.UpdateParticipantRoleConfigChannelInfo",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.update_participant_role_config_response.UpdateParticipantRoleConfigResponse":
         """<p>Updates timeouts for when human chat participants are to be considered idle, and when agents are automatically disconnected from a chat due to idleness. You can set four timers:</p> <ul> <li> <p>Customer idle timeout</p> </li> <li> <p>Customer auto-disconnect timeout</p> </li> <li> <p>Agent idle timeout</p> </li> <li> <p>Agent auto-disconnect timeout</p> </li> </ul> <p>For more information about how chat timeouts work, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/setup-chat-timeouts.html">Set up chat timeouts for human participants</a>. </p>
@@ -29201,8 +29201,8 @@ class AsyncConnectClient:
 
     async def update_phone_number(
         self,
-        phone_number_id: "capo_connect.types.phone_number_id.PhoneNumberId",
         *,
+        phone_number_id: "capo_connect.types.phone_number_id.PhoneNumberId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         target_arn: Optional["capo_connect.types.arn.ARN"] = None,
         instance_id: Optional["capo_connect.types.instance_id.InstanceId"] = None,
@@ -29266,8 +29266,8 @@ class AsyncConnectClient:
 
     async def update_phone_number_metadata(
         self,
-        phone_number_id: "capo_connect.types.phone_number_id.PhoneNumberId",
         *,
+        phone_number_id: "capo_connect.types.phone_number_id.PhoneNumberId",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         phone_number_description: Optional[
             "capo_connect.types.phone_number_description.PhoneNumberDescription"
@@ -29328,9 +29328,9 @@ class AsyncConnectClient:
 
     async def update_predefined_attribute(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.predefined_attribute_name.PredefinedAttributeName",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         values: Optional[
             "capo_connect.types.predefined_attribute_values.PredefinedAttributeValues"
@@ -29397,9 +29397,9 @@ class AsyncConnectClient:
 
     async def update_prompt(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         prompt_id: "capo_connect.types.prompt_id.PromptId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional[
             "capo_connect.types.common_name_length127.CommonNameLength127"
@@ -29466,10 +29466,10 @@ class AsyncConnectClient:
 
     async def update_queue_hours_of_operation(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
         hours_of_operation_id: "capo_connect.types.hours_of_operation_id.HoursOfOperationId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the hours of operation for the specified queue.</p>
@@ -29520,9 +29520,9 @@ class AsyncConnectClient:
 
     async def update_queue_max_contacts(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         max_contacts: Optional[
             "capo_connect.types.queue_max_contacts.QueueMaxContacts"
@@ -29577,9 +29577,9 @@ class AsyncConnectClient:
 
     async def update_queue_name(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional[
             "capo_connect.types.common_name_length127.CommonNameLength127"
@@ -29641,10 +29641,10 @@ class AsyncConnectClient:
 
     async def update_queue_outbound_caller_config(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
         outbound_caller_config: "capo_connect.types.outbound_caller_config.OutboundCallerConfig",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the outbound caller ID name, number, and outbound whisper flow for a specified queue.</p> <important> <ul> <li> <p>If the phone number is claimed to a traffic distribution group that was created in the same Region as the Connect Customer instance where you are calling this API, then you can use a full phone number ARN or a UUID for <code>OutboundCallerIdNumberId</code>. However, if the phone number is claimed to a traffic distribution group that is in one Region, and you are calling this API from an instance in another Amazon Web Services Region that is associated with the traffic distribution group, you must provide a full phone number ARN. If a UUID is provided in this scenario, you will receive a <code>ResourceNotFoundException</code>.</p> </li> <li> <p>Only use the phone number ARN format that doesn't contain <code>instance</code> in the path, for example, <code>arn:aws:connect:us-east-1:1234567890:phone-number/uuid</code>. This is the same ARN format that is returned when you call the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_ListPhoneNumbersV2.html">ListPhoneNumbersV2</a> API.</p> </li> <li> <p>If you plan to use IAM policies to allow/deny access to this API for phone number resources claimed to a traffic distribution group, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/security_iam_resource-level-policy-examples.html#allow-deny-queue-actions-replica-region">Allow or Deny queue API actions for phone numbers in a replica Region</a>.</p> </li> </ul> </important>
@@ -29695,10 +29695,10 @@ class AsyncConnectClient:
 
     async def update_queue_outbound_email_config(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
         outbound_email_config: "capo_connect.types.outbound_email_config.OutboundEmailConfig",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the outbound email address Id for a specified queue.</p>
@@ -29751,10 +29751,10 @@ class AsyncConnectClient:
 
     async def update_queue_status(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         queue_id: "capo_connect.types.queue_id.QueueId",
         status: "capo_connect.types.queue_status.QueueStatus",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the status of the queue.</p>
@@ -29805,10 +29805,10 @@ class AsyncConnectClient:
 
     async def update_quick_connect_config(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         quick_connect_id: "capo_connect.types.quick_connect_id.QuickConnectId",
         quick_connect_config: "capo_connect.types.quick_connect_config.QuickConnectConfig",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the configuration settings for the specified quick connect.</p>
@@ -29859,9 +29859,9 @@ class AsyncConnectClient:
 
     async def update_quick_connect_name(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         quick_connect_id: "capo_connect.types.quick_connect_id.QuickConnectId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional["capo_connect.types.quick_connect_name.QuickConnectName"] = None,
         description: Optional[
@@ -29920,10 +29920,10 @@ class AsyncConnectClient:
 
     async def update_routing_profile_agent_availability_timer(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
         agent_availability_timer: "capo_connect.types.agent_availability_timer.AgentAvailabilityTimer",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Whether agents with this routing profile will have their routing order calculated based on <i>time since their last inbound contact</i> or <i>longest idle time</i>. </p>
@@ -29975,10 +29975,10 @@ class AsyncConnectClient:
 
     async def update_routing_profile_concurrency(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
         media_concurrencies: "capo_connect.types.media_concurrencies.MediaConcurrencies",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the channels that agents can handle in the Contact Control Panel (CCP) for a routing profile.</p>
@@ -30029,10 +30029,10 @@ class AsyncConnectClient:
 
     async def update_routing_profile_default_outbound_queue(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
         default_outbound_queue_id: "capo_connect.types.queue_id.QueueId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the default outbound queue of a routing profile.</p>
@@ -30084,9 +30084,9 @@ class AsyncConnectClient:
 
     async def update_routing_profile_name(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional[
             "capo_connect.types.routing_profile_name.RoutingProfileName"
@@ -30148,10 +30148,10 @@ class AsyncConnectClient:
 
     async def update_routing_profile_queues(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
         queue_configs: "capo_connect.types.routing_profile_queue_config_list.RoutingProfileQueueConfigList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the properties associated with a set of queues for a routing profile.</p>
@@ -30202,13 +30202,13 @@ class AsyncConnectClient:
 
     async def update_rule(
         self,
+        *,
         rule_id: "capo_connect.types.rule_id.RuleId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
         name: "capo_connect.types.rule_name.RuleName",
         function: "capo_connect.types.rule_function.RuleFunction",
         actions: "capo_connect.types.rule_actions.RuleActions",
         publish_status: "capo_connect.types.rule_publish_status.RulePublishStatus",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         pre_evaluation_filters: Optional[
             "capo_connect.types.pre_evaluation_filters.PreEvaluationFilters"
@@ -30272,9 +30272,9 @@ class AsyncConnectClient:
 
     async def update_security_profile(
         self,
+        *,
         security_profile_id: "capo_connect.types.security_profile_id.SecurityProfileId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         description: Optional[
             "capo_connect.types.security_profile_description.SecurityProfileDescription"
@@ -30385,9 +30385,9 @@ class AsyncConnectClient:
 
     async def update_task_template(
         self,
+        *,
         task_template_id: "capo_connect.types.task_template_id.TaskTemplateId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional["capo_connect.types.task_template_name.TaskTemplateName"] = None,
         description: Optional[
@@ -30491,9 +30491,9 @@ class AsyncConnectClient:
 
     async def update_test_case(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id_or_arn.InstanceIdOrArn",
         test_case_id: "capo_connect.types.test_case_id.TestCaseId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         content: Optional[
             "capo_connect.types.test_case_content.TestCaseContent"
@@ -30605,8 +30605,8 @@ class AsyncConnectClient:
 
     async def update_traffic_distribution(
         self,
-        id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         *,
+        id: "capo_connect.types.traffic_distribution_group_id_or_arn.TrafficDistributionGroupIdOrArn",
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         telephony_config: Optional[
             "capo_connect.types.telephony_config.TelephonyConfig"
@@ -30678,9 +30678,9 @@ class AsyncConnectClient:
 
     async def update_user_config(
         self,
+        *,
         user_id: "capo_connect.types.user_id.UserId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         auto_accept_configs: Optional[
             "capo_connect.types.auto_accept_configs.AutoAcceptConfigs"
@@ -30770,9 +30770,9 @@ class AsyncConnectClient:
 
     async def update_user_hierarchy(
         self,
+        *,
         user_id: "capo_connect.types.user_id.UserId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         hierarchy_group_id: Optional[
             "capo_connect.types.hierarchy_group_id.HierarchyGroupId"
@@ -30827,10 +30827,10 @@ class AsyncConnectClient:
 
     async def update_user_hierarchy_group_name(
         self,
+        *,
         name: "capo_connect.types.hierarchy_group_name.HierarchyGroupName",
         hierarchy_group_id: "capo_connect.types.hierarchy_group_id.HierarchyGroupId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the name of the user hierarchy group. </p>
@@ -30882,9 +30882,9 @@ class AsyncConnectClient:
 
     async def update_user_hierarchy_structure(
         self,
+        *,
         hierarchy_structure: "capo_connect.types.hierarchy_structure_update.HierarchyStructureUpdate",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the user hierarchy structure: add, remove, and rename user hierarchy levels.</p>
@@ -30934,10 +30934,10 @@ class AsyncConnectClient:
 
     async def update_user_identity_info(
         self,
+        *,
         identity_info: "capo_connect.types.user_identity_info.UserIdentityInfo",
         user_id: "capo_connect.types.user_id.UserId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the identity information for the specified user.</p> <important> <p>We strongly recommend limiting who has the ability to invoke <code>UpdateUserIdentityInfo</code>. Someone with that ability can change the login credentials of other users by changing their email address. This poses a security risk to your organization. They can change the email address of a user to the attacker's email address, and then reset the password through email. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-best-practices.html">Best Practices for Security Profiles</a> in the <i>Connect Customer Administrator Guide</i>.</p> </important>
@@ -31000,11 +31000,11 @@ class AsyncConnectClient:
 
     async def update_user_notification_status(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         notification_id: "capo_connect.types.notification_id.NotificationId",
         user_id: "capo_connect.types.user_id.UserId",
         status: "capo_connect.types.notification_status.NotificationStatus",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         last_modified_time: Optional["capo_connect.types.timestamp.Timestamp"] = None,
         last_modified_region: Optional[
@@ -31070,10 +31070,10 @@ class AsyncConnectClient:
 
     async def update_user_phone_config(
         self,
+        *,
         phone_config: "capo_connect.types.user_phone_config.UserPhoneConfig",
         user_id: "capo_connect.types.user_id.UserId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the phone configuration settings for the specified user.</p> <note> <p>We recommend using the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateUserConfig.html">UpdateUserConfig</a> API, which supports additional functionality that is not available in the UpdateUserPhoneConfig API, such as voice enhancement settings and per-channel configuration for auto-accept and After Contact Work (ACW) timeouts. In comparison, the UpdateUserPhoneConfig API will always set the same ACW timeouts to all channels the user handles.</p> </note>
@@ -31134,10 +31134,10 @@ class AsyncConnectClient:
 
     async def update_user_proficiencies(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         user_id: "capo_connect.types.user_id.UserId",
         user_proficiencies: "capo_connect.types.user_proficiency_list.UserProficiencyList",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Updates the properties associated with the proficiencies of a user.</p>
@@ -31188,10 +31188,10 @@ class AsyncConnectClient:
 
     async def update_user_routing_profile(
         self,
+        *,
         routing_profile_id: "capo_connect.types.routing_profile_id.RoutingProfileId",
         user_id: "capo_connect.types.user_id.UserId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Assigns the specified routing profile to the specified user.</p>
@@ -31242,10 +31242,10 @@ class AsyncConnectClient:
 
     async def update_user_security_profiles(
         self,
+        *,
         security_profile_ids: "capo_connect.types.security_profile_ids.SecurityProfileIds",
         user_id: "capo_connect.types.user_id.UserId",
         instance_id: "capo_connect.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> None:
         """<p>Assigns the specified security profiles to the specified user.</p>
@@ -31296,11 +31296,11 @@ class AsyncConnectClient:
 
     async def update_view_content(
         self,
+        *,
         instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         view_id: "capo_connect.types.view_id.ViewId",
         status: "capo_connect.types.view_status.ViewStatus",
         content: "capo_connect.types.view_input_content.ViewInputContent",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.update_view_content_response.UpdateViewContentResponse":
         """<p>Updates the view content of the given view identifier in the specified Connect Customer instance.</p> <p>It performs content validation if <code>Status</code> is set to <code>SAVED</code> and performs full content validation if <code>Status</code> is <code>PUBLISHED</code>. Note that the <code>$SAVED</code> alias' content will always be updated, but the <code>$LATEST</code> alias' content will only be updated if <code>Status</code> is <code>PUBLISHED</code>.</p>
@@ -31380,9 +31380,9 @@ class AsyncConnectClient:
 
     async def update_view_metadata(
         self,
+        *,
         instance_id: "capo_connect.types.views_instance_id.ViewsInstanceId",
         view_id: "capo_connect.types.view_id.ViewId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional["capo_connect.types.view_name.ViewName"] = None,
         description: Optional[
@@ -31456,9 +31456,9 @@ class AsyncConnectClient:
 
     async def update_workspace_metadata(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         name: Optional["capo_connect.types.workspace_name.WorkspaceName"] = None,
         description: Optional[
@@ -31525,10 +31525,10 @@ class AsyncConnectClient:
 
     async def update_workspace_page(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
         page: "capo_connect.types.page.Page",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         new_page: Optional["capo_connect.types.page.Page"] = None,
         resource_arn: Optional["capo_connect.types.arn.ARN"] = None,
@@ -31602,9 +31602,9 @@ class AsyncConnectClient:
 
     async def update_workspace_theme(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
         theme: Optional["capo_connect.types.workspace_theme.WorkspaceTheme"] = None,
     ) -> "capo_connect.types.update_workspace_theme_response.UpdateWorkspaceThemeResponse":
@@ -31660,10 +31660,10 @@ class AsyncConnectClient:
 
     async def update_workspace_visibility(
         self,
+        *,
         instance_id: "capo_connect.types.instance_id.InstanceId",
         workspace_id: "capo_connect.types.workspace_id.WorkspaceId",
         visibility: "capo_connect.types.visibility.Visibility",
-        *,
         config_overrides: Optional[AsyncConnectClientConfig] = None,
     ) -> "capo_connect.types.update_workspace_visibility_response.UpdateWorkspaceVisibilityResponse":
         """<p>Updates the visibility setting of a workspace. The setting controls whether the workspace is available to all users, only to assigned users and routing profiles, to end customers who sign in with a customer profile, or to no one.</p>

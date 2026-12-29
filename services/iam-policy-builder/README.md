@@ -37,7 +37,7 @@ policy = policy_to_json(
 )
 
 with S3Client() as s3:
-    s3.put_bucket_policy("my-bucket", policy)
+    s3.put_bucket_policy("my-bucket", policy=policy)
 ```
 
 As in JSON, a single value does not need a list. `policy_to_json(..., indent=2)` writes the policy over several lines.
@@ -63,7 +63,7 @@ with S3Client() as s3:
             "Resource": ["arn:aws:s3:::my-bucket/*"],
         }
     )
-    s3.put_bucket_policy("my-bucket", policy_to_json(policy))
+    s3.put_bucket_policy("my-bucket", policy=policy_to_json(policy))
 ```
 
 A policy that was read always has lists, even where the JSON has a single value, so there is one shape to handle. IAM returns its policies URL-encoded. `policy_from_json` takes both forms, so there is nothing to decode first.

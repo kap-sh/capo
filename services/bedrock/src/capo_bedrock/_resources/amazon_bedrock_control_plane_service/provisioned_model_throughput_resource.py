@@ -54,10 +54,10 @@ class ProvisionedModelThroughputResource:
 
     def create_provisioned_model_throughput(
         self,
-        model_units: "capo_bedrock.types.positive_integer.PositiveInteger",
         provisioned_model_name: "capo_bedrock.types.provisioned_model_name.ProvisionedModelName",
-        model_id: "capo_bedrock.types.model_identifier.ModelIdentifier",
         *,
+        model_units: "capo_bedrock.types.positive_integer.PositiveInteger",
+        model_id: "capo_bedrock.types.model_identifier.ModelIdentifier",
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -381,10 +381,10 @@ class AsyncProvisionedModelThroughputResource:
 
     async def create_provisioned_model_throughput(
         self,
-        model_units: "capo_bedrock.types.positive_integer.PositiveInteger",
         provisioned_model_name: "capo_bedrock.types.provisioned_model_name.ProvisionedModelName",
-        model_id: "capo_bedrock.types.model_identifier.ModelIdentifier",
         *,
+        model_units: "capo_bedrock.types.positive_integer.PositiveInteger",
+        model_id: "capo_bedrock.types.model_identifier.ModelIdentifier",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"

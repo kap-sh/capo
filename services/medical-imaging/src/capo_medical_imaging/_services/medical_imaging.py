@@ -231,10 +231,10 @@ class MedicalImagingClient:
 
     def copy_image_set(
         self,
+        *,
         datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         source_image_set_id: "capo_medical_imaging.types.image_set_id.ImageSetId",
         copy_image_set_information: "capo_medical_imaging.types.copy_image_set_information.CopyImageSetInformation",
-        *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         force: Optional[bool] = None,
         promote_to_primary: Optional[bool] = None,
@@ -306,9 +306,9 @@ class MedicalImagingClient:
 
     def delete_image_set(
         self,
+        *,
         datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         image_set_id: "capo_medical_imaging.types.image_set_id.ImageSetId",
-        *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
     ) -> "capo_medical_imaging.types.delete_image_set_response.DeleteImageSetResponse":
         """<p>Delete an image set.</p>
@@ -359,9 +359,9 @@ class MedicalImagingClient:
 
     def get_dicom_import_job(
         self,
+        *,
         datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         job_id: "capo_medical_imaging.types.job_id.JobId",
-        *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
     ) -> "capo_medical_imaging.types.get_dicom_import_job_response.GetDICOMImportJobResponse":
         """<p>Get the import job properties to learn more about the job or job progress.</p> <note> <p>The <code>jobStatus</code> refers to the execution of the import job. Therefore, an import job can return a <code>jobStatus</code> as <code>COMPLETED</code> even if validation issues are discovered during the import process. If a <code>jobStatus</code> returns as <code>COMPLETED</code>, we still recommend you review the output manifests written to S3, as they provide details on the success or failure of individual P10 object imports.</p> </note>
@@ -423,10 +423,10 @@ class MedicalImagingClient:
     @contextmanager
     def get_image_frame(
         self,
+        *,
         datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         image_set_id: "capo_medical_imaging.types.image_set_id.ImageSetId",
         image_frame_information: "capo_medical_imaging.types.image_frame_information.ImageFrameInformation",
-        *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
     ) -> "Generator[capo_medical_imaging.types.get_image_frame_response.GetImageFrameResponse]":
         """<p>Get an image frame (pixel data) for an image set.</p>
@@ -493,9 +493,9 @@ class MedicalImagingClient:
 
     def get_image_set(
         self,
+        *,
         datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         image_set_id: "capo_medical_imaging.types.image_set_id.ImageSetId",
-        *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         version_id: Optional[
             "capo_medical_imaging.types.image_set_external_version_id.ImageSetExternalVersionId"
@@ -553,9 +553,9 @@ class MedicalImagingClient:
     @contextmanager
     def get_image_set_metadata(
         self,
+        *,
         datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         image_set_id: "capo_medical_imaging.types.image_set_id.ImageSetId",
-        *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         version_id: Optional[
             "capo_medical_imaging.types.image_set_external_version_id.ImageSetExternalVersionId"
@@ -624,8 +624,8 @@ class MedicalImagingClient:
 
     def list_dicom_import_jobs(
         self,
-        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         job_status: Optional["capo_medical_imaging.types.job_status.JobStatus"] = None,
         next_token: Optional["capo_medical_imaging.types.next_token.NextToken"] = None,
@@ -686,8 +686,8 @@ class MedicalImagingClient:
 
     def iter_list_dicom_import_jobs(
         self,
-        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         job_status: Optional["capo_medical_imaging.types.job_status.JobStatus"] = None,
         next_token: Optional["capo_medical_imaging.types.next_token.NextToken"] = None,
@@ -696,8 +696,8 @@ class MedicalImagingClient:
         _token = next_token
         while True:
             _response = self.list_dicom_import_jobs(
-                datastore_id=datastore_id,
                 config_overrides=config_overrides,
+                datastore_id=datastore_id,
                 job_status=job_status,
                 next_token=_token,
                 max_results=max_results,
@@ -712,9 +712,9 @@ class MedicalImagingClient:
 
     def list_image_set_versions(
         self,
+        *,
         datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         image_set_id: "capo_medical_imaging.types.image_set_id.ImageSetId",
-        *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         next_token: Optional["capo_medical_imaging.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -773,9 +773,9 @@ class MedicalImagingClient:
 
     def iter_list_image_set_versions(
         self,
+        *,
         datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         image_set_id: "capo_medical_imaging.types.image_set_id.ImageSetId",
-        *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         next_token: Optional["capo_medical_imaging.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -783,9 +783,9 @@ class MedicalImagingClient:
         _token = next_token
         while True:
             _response = self.list_image_set_versions(
+                config_overrides=config_overrides,
                 datastore_id=datastore_id,
                 image_set_id=image_set_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -799,8 +799,8 @@ class MedicalImagingClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_medical_imaging.types.arn.Arn",
         *,
+        resource_arn: "capo_medical_imaging.types.arn.Arn",
         config_overrides: Optional[MedicalImagingClientConfig] = None,
     ) -> "capo_medical_imaging.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all tags associated with a medical imaging resource.</p>
@@ -848,8 +848,8 @@ class MedicalImagingClient:
 
     def search_image_sets(
         self,
-        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         search_criteria: Optional[
             "capo_medical_imaging.types.search_criteria.SearchCriteria"
@@ -941,8 +941,8 @@ class MedicalImagingClient:
 
     def iter_search_image_sets(
         self,
-        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         search_criteria: Optional[
             "capo_medical_imaging.types.search_criteria.SearchCriteria"
@@ -953,8 +953,8 @@ class MedicalImagingClient:
         _token = next_token
         while True:
             _response = self.search_image_sets(
-                datastore_id=datastore_id,
                 config_overrides=config_overrides,
+                datastore_id=datastore_id,
                 search_criteria=search_criteria,
                 max_results=max_results,
                 next_token=_token,
@@ -969,11 +969,11 @@ class MedicalImagingClient:
 
     def start_dicom_import_job(
         self,
+        *,
         data_access_role_arn: "capo_medical_imaging.types.role_arn.RoleArn",
         datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         input_s3_uri: "capo_medical_imaging.types.s3_uri.S3Uri",
         output_s3_uri: "capo_medical_imaging.types.s3_uri.S3Uri",
-        *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         job_name: Optional["capo_medical_imaging.types.job_name.JobName"] = None,
         client_token: Optional[
@@ -1062,9 +1062,9 @@ class MedicalImagingClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_medical_imaging.types.arn.Arn",
         tags: "capo_medical_imaging.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
     ) -> "capo_medical_imaging.types.tag_resource_response.TagResourceResponse":
         """<p>Adds a user-specifed key and value tag to a medical imaging resource.</p>
@@ -1114,9 +1114,9 @@ class MedicalImagingClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_medical_imaging.types.arn.Arn",
         tag_keys: "capo_medical_imaging.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
     ) -> "capo_medical_imaging.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a medical imaging resource.</p>
@@ -1166,11 +1166,11 @@ class MedicalImagingClient:
 
     def update_image_set_metadata(
         self,
+        *,
         datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         image_set_id: "capo_medical_imaging.types.image_set_id.ImageSetId",
         latest_version_id: "capo_medical_imaging.types.image_set_external_version_id.ImageSetExternalVersionId",
         update_image_set_metadata_updates: "capo_medical_imaging.types.metadata_updates.MetadataUpdates",
-        *,
         config_overrides: Optional[MedicalImagingClientConfig] = None,
         force: Optional[bool] = None,
         include_study_image_sets: Optional[bool] = None,
@@ -1327,8 +1327,8 @@ class MedicalImagingClient:
 
     def get_datastore(
         self,
-        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         config_overrides: Optional[MedicalImagingClientConfig] = None,
     ) -> "capo_medical_imaging.types.get_datastore_response.GetDatastoreResponse":
         """<p>Get data store properties.</p>
@@ -1376,8 +1376,8 @@ class MedicalImagingClient:
 
     def delete_datastore(
         self,
-        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         config_overrides: Optional[MedicalImagingClientConfig] = None,
     ) -> "capo_medical_imaging.types.delete_datastore_response.DeleteDatastoreResponse":
         """<p>Delete a data store.</p> <note> <p>Before a data store can be deleted, you must first delete all image sets within it.</p> </note>

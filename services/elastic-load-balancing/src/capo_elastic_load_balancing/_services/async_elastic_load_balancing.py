@@ -249,9 +249,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def add_tags(
         self,
+        *,
         load_balancer_names: "capo_elastic_load_balancing.types.load_balancer_names.LoadBalancerNames",
         tags: "capo_elastic_load_balancing.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.add_tags_output.AddTagsOutput":
         """<p>Adds the specified tags to the specified load balancer. Each load balancer can have a maximum of 10 tags.</p> <p>Each tag consists of a key and an optional value. If a tag with the same key is already associated with the load balancer, <code>AddTags</code> updates its value.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/add-remove-tags.html">Tag Your Classic Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
@@ -306,9 +306,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def apply_security_groups_to_load_balancer(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         security_groups: "capo_elastic_load_balancing.types.security_groups.SecurityGroups",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_output.ApplySecurityGroupsToLoadBalancerOutput":
         """<p>Associates one or more security groups with your load balancer in a virtual private cloud (VPC). The specified security groups override the previously associated security groups.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-security-groups.html#elb-vpc-security-groups">Security Groups for Load Balancers in a VPC</a> in the <i>Classic Load Balancers Guide</i>.</p>
@@ -363,9 +363,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def attach_load_balancer_to_subnets(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         subnets: "capo_elastic_load_balancing.types.subnets.Subnets",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.attach_load_balancer_to_subnets_output.AttachLoadBalancerToSubnetsOutput":
         """<p>Adds one or more subnets to the set of configured subnets for the specified load balancer.</p> <p>The load balancer evenly distributes requests across all registered subnets. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-manage-subnets.html">Add or Remove Subnets for Your Load Balancer in a VPC</a> in the <i>Classic Load Balancers Guide</i>.</p>
@@ -421,9 +421,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def configure_health_check(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         health_check: "capo_elastic_load_balancing.types.health_check.HealthCheck",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.configure_health_check_output.ConfigureHealthCheckOutput":
         """<p>Specifies the health check settings to use when evaluating the health state of your EC2 instances.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-healthchecks.html">Configure Health Checks for Your Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
@@ -476,10 +476,10 @@ class AsyncElasticLoadBalancingClient:
 
     async def create_app_cookie_stickiness_policy(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         policy_name: "capo_elastic_load_balancing.types.policy_name.PolicyName",
         cookie_name: "capo_elastic_load_balancing.types.cookie_name.CookieName",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.create_app_cookie_stickiness_policy_output.CreateAppCookieStickinessPolicyOutput":
         """<p>Generates a stickiness policy with sticky session lifetimes that follow that of an application-generated cookie. This policy can be associated only with HTTP/HTTPS listeners.</p> <p>This policy is similar to the policy created by <a>CreateLBCookieStickinessPolicy</a>, except that the lifetime of the special Elastic Load Balancing cookie, <code>AWSELB</code>, follows the lifetime of the application-generated cookie specified in the policy configuration. The load balancer only inserts a new stickiness cookie when the application response includes a new application cookie.</p> <p>If the application cookie is explicitly removed or expires, the session stops being sticky until a new application cookie is issued.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-application">Application-Controlled Session Stickiness</a> in the <i>Classic Load Balancers Guide</i>.</p>
@@ -537,9 +537,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def create_lb_cookie_stickiness_policy(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         policy_name: "capo_elastic_load_balancing.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
         cookie_expiration_period: Optional[
             "capo_elastic_load_balancing.types.cookie_expiration_period.CookieExpirationPeriod"
@@ -601,9 +601,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def create_load_balancer(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         listeners: "capo_elastic_load_balancing.types.listeners.Listeners",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
         availability_zones: Optional[
             "capo_elastic_load_balancing.types.availability_zones.AvailabilityZones"
@@ -709,9 +709,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def create_load_balancer_listeners(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         listeners: "capo_elastic_load_balancing.types.listeners.Listeners",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.create_load_balancer_listener_output.CreateLoadBalancerListenerOutput":
         """<p>Creates one or more listeners for the specified load balancer. If a listener with the specified port does not already exist, it is created; otherwise, the properties of the new listener must match the properties of the existing listener.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-listener-config.html">Listeners for Your Classic Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
@@ -772,10 +772,10 @@ class AsyncElasticLoadBalancingClient:
 
     async def create_load_balancer_policy(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         policy_name: "capo_elastic_load_balancing.types.policy_name.PolicyName",
         policy_type_name: "capo_elastic_load_balancing.types.policy_type_name.PolicyTypeName",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
         policy_attributes: Optional[
             "capo_elastic_load_balancing.types.policy_attributes.PolicyAttributes"
@@ -848,8 +848,8 @@ class AsyncElasticLoadBalancingClient:
 
     async def delete_load_balancer(
         self,
-        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         *,
+        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.delete_access_point_output.DeleteAccessPointOutput":
         """<p>Deletes the specified load balancer.</p> <p>If you are attempting to recreate a load balancer, you must reconfigure all settings. The DNS name associated with a deleted load balancer are no longer usable. The name and associated DNS record of the deleted load balancer no longer exist and traffic sent to any of its IP addresses is no longer delivered to your instances.</p> <p>If the load balancer does not exist or has already been deleted, the call to <code>DeleteLoadBalancer</code> still succeeds.</p>
@@ -899,9 +899,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def delete_load_balancer_listeners(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         load_balancer_ports: "capo_elastic_load_balancing.types.ports.Ports",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.delete_load_balancer_listener_output.DeleteLoadBalancerListenerOutput":
         """<p>Deletes the specified listeners from the specified load balancer.</p>
@@ -954,9 +954,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def delete_load_balancer_policy(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         policy_name: "capo_elastic_load_balancing.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.delete_load_balancer_policy_output.DeleteLoadBalancerPolicyOutput":
         """<p>Deletes the specified policy from the specified load balancer. This policy must not be enabled for any listeners.</p>
@@ -1010,9 +1010,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def deregister_instances_from_load_balancer(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         instances: "capo_elastic_load_balancing.types.instances.Instances",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.deregister_end_points_output.DeregisterEndPointsOutput":
         """<p>Deregisters the specified instances from the specified load balancer. After the instance is deregistered, it no longer receives traffic from the load balancer.</p> <p>You can use <a>DescribeLoadBalancers</a> to verify that the instance is deregistered from the load balancer.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-deregister-register-instances.html">Register or De-Register EC2 Instances</a> in the <i>Classic Load Balancers Guide</i>.</p>
@@ -1117,8 +1117,8 @@ class AsyncElasticLoadBalancingClient:
 
     async def describe_instance_health(
         self,
-        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         *,
+        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
         instances: Optional[
             "capo_elastic_load_balancing.types.instances.Instances"
@@ -1176,8 +1176,8 @@ class AsyncElasticLoadBalancingClient:
 
     async def wait_until_any_instance_in_service(
         self,
-        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         *,
+        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 120,
@@ -1189,10 +1189,10 @@ class AsyncElasticLoadBalancingClient:
         """Wait for any_instance_in_service.
 
         Args:
-            load_balancer_name (str): <p>The name of the load balancer.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            load_balancer_name (str): <p>The name of the load balancer.</p>
             instances (list[capo_elastic_load_balancing.types.instance.Instance], optional): <p>The IDs of the instances.</p>
         """
         start = time.monotonic()
@@ -1202,8 +1202,8 @@ class AsyncElasticLoadBalancingClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_instance_health(  # noqa: F841
-                    load_balancer_name=load_balancer_name,
                     config_overrides=config_overrides,
+                    load_balancer_name=load_balancer_name,
                     instances=instances,
                 )
             except ServiceError as e:
@@ -1229,8 +1229,8 @@ class AsyncElasticLoadBalancingClient:
 
     async def wait_until_instance_deregistered(
         self,
-        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         *,
+        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 120,
@@ -1242,10 +1242,10 @@ class AsyncElasticLoadBalancingClient:
         """Wait for instance_deregistered.
 
         Args:
-            load_balancer_name (str): <p>The name of the load balancer.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            load_balancer_name (str): <p>The name of the load balancer.</p>
             instances (list[capo_elastic_load_balancing.types.instance.Instance], optional): <p>The IDs of the instances.</p>
         """
         start = time.monotonic()
@@ -1255,8 +1255,8 @@ class AsyncElasticLoadBalancingClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_instance_health(  # noqa: F841
-                    load_balancer_name=load_balancer_name,
                     config_overrides=config_overrides,
+                    load_balancer_name=load_balancer_name,
                     instances=instances,
                 )
             except ServiceError as e:
@@ -1284,8 +1284,8 @@ class AsyncElasticLoadBalancingClient:
 
     async def wait_until_instance_in_service(
         self,
-        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         *,
+        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 120,
@@ -1297,10 +1297,10 @@ class AsyncElasticLoadBalancingClient:
         """Wait for instance_in_service.
 
         Args:
-            load_balancer_name (str): <p>The name of the load balancer.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            load_balancer_name (str): <p>The name of the load balancer.</p>
             instances (list[capo_elastic_load_balancing.types.instance.Instance], optional): <p>The IDs of the instances.</p>
         """
         start = time.monotonic()
@@ -1310,8 +1310,8 @@ class AsyncElasticLoadBalancingClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_instance_health(  # noqa: F841
-                    load_balancer_name=load_balancer_name,
                     config_overrides=config_overrides,
+                    load_balancer_name=load_balancer_name,
                     instances=instances,
                 )
             except ServiceError as e:
@@ -1339,8 +1339,8 @@ class AsyncElasticLoadBalancingClient:
 
     async def describe_load_balancer_attributes(
         self,
-        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         *,
+        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.describe_load_balancer_attributes_output.DescribeLoadBalancerAttributesOutput":
         """<p>Describes the attributes for the specified load balancer.</p>
@@ -1600,8 +1600,8 @@ class AsyncElasticLoadBalancingClient:
 
     async def describe_tags(
         self,
-        load_balancer_names: "capo_elastic_load_balancing.types.load_balancer_names_max20.LoadBalancerNamesMax20",
         *,
+        load_balancer_names: "capo_elastic_load_balancing.types.load_balancer_names_max20.LoadBalancerNamesMax20",
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.describe_tags_output.DescribeTagsOutput":
         """<p>Describes the tags associated with the specified load balancers.</p>
@@ -1652,9 +1652,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def detach_load_balancer_from_subnets(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         subnets: "capo_elastic_load_balancing.types.subnets.Subnets",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.detach_load_balancer_from_subnets_output.DetachLoadBalancerFromSubnetsOutput":
         """<p>Removes the specified subnets from the set of configured subnets for the load balancer.</p> <p>After a subnet is removed, all EC2 instances registered with the load balancer in the removed subnet go into the <code>OutOfService</code> state. Then, the load balancer balances the traffic among the remaining routable subnets.</p>
@@ -1708,9 +1708,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def disable_availability_zones_for_load_balancer(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         availability_zones: "capo_elastic_load_balancing.types.availability_zones.AvailabilityZones",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.remove_availability_zones_output.RemoveAvailabilityZonesOutput":
         """<p>Removes the specified Availability Zones from the set of Availability Zones for the specified load balancer in EC2-Classic or a default VPC.</p> <p>For load balancers in a non-default VPC, use <a>DetachLoadBalancerFromSubnets</a>.</p> <p>There must be at least one Availability Zone registered with a load balancer at all times. After an Availability Zone is removed, all instances registered with the load balancer that are in the removed Availability Zone go into the <code>OutOfService</code> state. Then, the load balancer attempts to equally balance the traffic among its remaining Availability Zones.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-disable-az.html">Add or Remove Availability Zones</a> in the <i>Classic Load Balancers Guide</i>.</p>
@@ -1765,9 +1765,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def enable_availability_zones_for_load_balancer(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         availability_zones: "capo_elastic_load_balancing.types.availability_zones.AvailabilityZones",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.add_availability_zones_output.AddAvailabilityZonesOutput":
         """<p>Adds the specified Availability Zones to the set of Availability Zones for the specified load balancer in EC2-Classic or a default VPC.</p> <p>For load balancers in a non-default VPC, use <a>AttachLoadBalancerToSubnets</a>.</p> <p>The load balancer evenly distributes requests across all its registered Availability Zones that contain instances. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-disable-az.html">Add or Remove Availability Zones</a> in the <i>Classic Load Balancers Guide</i>.</p>
@@ -1820,9 +1820,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def modify_load_balancer_attributes(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         load_balancer_attributes: "capo_elastic_load_balancing.types.load_balancer_attributes.LoadBalancerAttributes",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.modify_load_balancer_attributes_output.ModifyLoadBalancerAttributesOutput":
         """<p>Modifies the attributes of the specified load balancer.</p> <p>You can modify the load balancer attributes, such as <code>AccessLogs</code>, <code>ConnectionDraining</code>, and <code>CrossZoneLoadBalancing</code> by either enabling or disabling them. Or, you can modify the load balancer attribute <code>ConnectionSettings</code> by specifying an idle connection timeout value for your load balancer.</p> <p>For more information, see the following in the <i>Classic Load Balancers Guide</i>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-disable-crosszone-lb.html">Cross-Zone Load Balancing</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/config-conn-drain.html">Connection Draining</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/access-log-collection.html">Access Logs</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/config-idle-timeout.html">Idle Connection Timeout</a> </p> </li> </ul>
@@ -1881,9 +1881,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def register_instances_with_load_balancer(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         instances: "capo_elastic_load_balancing.types.instances.Instances",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.register_end_points_output.RegisterEndPointsOutput":
         """<p>Adds the specified instances to the specified load balancer.</p> <p>The instance must be a running instance in the same network as the load balancer (EC2-Classic or the same VPC). If you have EC2-Classic instances and a load balancer in a VPC with ClassicLink enabled, you can link the EC2-Classic instances to that VPC and then register the linked EC2-Classic instances with the load balancer in the VPC.</p> <p>Note that <code>RegisterInstanceWithLoadBalancer</code> completes when the request has been registered. Instance registration takes a little time to complete. To check the state of the registered instances, use <a>DescribeLoadBalancers</a> or <a>DescribeInstanceHealth</a>.</p> <p>After the instance is registered, it starts receiving traffic and requests from the load balancer. Any instance that is not in one of the Availability Zones registered for the load balancer is moved to the <code>OutOfService</code> state. If an Availability Zone is added to the load balancer later, any instances registered with the load balancer move to the <code>InService</code> state.</p> <p>To deregister instances from a load balancer, use <a>DeregisterInstancesFromLoadBalancer</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-deregister-register-instances.html">Register or De-Register EC2 Instances</a> in the <i>Classic Load Balancers Guide</i>.</p>
@@ -1937,9 +1937,9 @@ class AsyncElasticLoadBalancingClient:
 
     async def remove_tags(
         self,
+        *,
         load_balancer_names: "capo_elastic_load_balancing.types.load_balancer_names.LoadBalancerNames",
         tags: "capo_elastic_load_balancing.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.remove_tags_output.RemoveTagsOutput":
         """<p>Removes one or more tags from the specified load balancer.</p>
@@ -1992,10 +1992,10 @@ class AsyncElasticLoadBalancingClient:
 
     async def set_load_balancer_listener_ssl_certificate(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         load_balancer_port: "capo_elastic_load_balancing.types.access_point_port.AccessPointPort",
         ssl_certificate_id: "capo_elastic_load_balancing.types.ssl_certificate_id.SSLCertificateId",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.set_load_balancer_listener_ssl_certificate_output.SetLoadBalancerListenerSSLCertificateOutput":
         """<p>Sets the certificate that terminates the specified listener's SSL connections. The specified certificate replaces any prior certificate that was used on the same load balancer and port.</p> <p>For more information about updating your SSL certificate, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-update-ssl-cert.html">Replace the SSL Certificate for Your Load Balancer</a> in the <i>Classic Load Balancers Guide</i>.</p>
@@ -2054,10 +2054,10 @@ class AsyncElasticLoadBalancingClient:
 
     async def set_load_balancer_policies_for_backend_server(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         instance_port: "capo_elastic_load_balancing.types.end_point_port.EndPointPort",
         policy_names: "capo_elastic_load_balancing.types.policy_names.PolicyNames",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.set_load_balancer_policies_for_backend_server_output.SetLoadBalancerPoliciesForBackendServerOutput":
         """<p>Replaces the set of policies associated with the specified port on which the EC2 instance is listening with a new set of policies. At this time, only the back-end server authentication policy type can be applied to the instance ports; this policy type is composed of multiple public key policies.</p> <p>Each time you use <code>SetLoadBalancerPoliciesForBackendServer</code> to enable the policies, use the <code>PolicyNames</code> parameter to list the policies that you want to enable.</p> <p>You can use <a>DescribeLoadBalancers</a> or <a>DescribeLoadBalancerPolicies</a> to verify that the policy is associated with the EC2 instance.</p> <p>For more information about enabling back-end instance authentication, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-create-https-ssl-load-balancer.html#configure_backendauth_clt">Configure Back-end Instance Authentication</a> in the <i>Classic Load Balancers Guide</i>. For more information about Proxy Protocol, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-proxy-protocol.html">Configure Proxy Protocol Support</a> in the <i>Classic Load Balancers Guide</i>.</p>
@@ -2115,10 +2115,10 @@ class AsyncElasticLoadBalancingClient:
 
     async def set_load_balancer_policies_of_listener(
         self,
+        *,
         load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
         load_balancer_port: "capo_elastic_load_balancing.types.access_point_port.AccessPointPort",
         policy_names: "capo_elastic_load_balancing.types.policy_names.PolicyNames",
-        *,
         config_overrides: Optional[AsyncElasticLoadBalancingClientConfig] = None,
     ) -> "capo_elastic_load_balancing.types.set_load_balancer_policies_of_listener_output.SetLoadBalancerPoliciesOfListenerOutput":
         """<p>Replaces the current set of policies for the specified load balancer port with the specified set of policies.</p> <p>To enable back-end server authentication, use <a>SetLoadBalancerPoliciesForBackendServer</a>.</p> <p>For more information about setting policies, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/ssl-config-update.html">Update the SSL Negotiation Configuration</a>, <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-duration">Duration-Based Session Stickiness</a>, and <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-application">Application-Controlled Session Stickiness</a> in the <i>Classic Load Balancers Guide</i>.</p>

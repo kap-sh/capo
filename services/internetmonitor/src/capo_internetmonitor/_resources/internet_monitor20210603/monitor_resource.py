@@ -65,8 +65,8 @@ class MonitorResource:
 
     def put(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[InternetMonitorClientConfig] = None,
         resources: Optional["capo_internetmonitor.types.set_of_ar_ns.SetOfARNs"] = None,
         client_token: Optional[str] = None,
@@ -154,8 +154,8 @@ class MonitorResource:
 
     def read(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[InternetMonitorClientConfig] = None,
         linked_account_id: Optional[
             "capo_internetmonitor.types.account_id.AccountId"
@@ -208,8 +208,8 @@ class MonitorResource:
 
     def update(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[InternetMonitorClientConfig] = None,
         resources_to_add: Optional[
             "capo_internetmonitor.types.set_of_ar_ns.SetOfARNs"
@@ -307,8 +307,8 @@ class MonitorResource:
 
     def delete(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[InternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.delete_monitor_output.DeleteMonitorOutput":
         """<p>Deletes a monitor in Amazon CloudWatch Internet Monitor. </p>
@@ -417,9 +417,9 @@ class MonitorResource:
 
     def get_query_results(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[InternetMonitorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -479,9 +479,9 @@ class MonitorResource:
 
     def get_query_status(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[InternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.get_query_status_output.GetQueryStatusOutput":
         """<p>Returns the current status of a query for the Amazon CloudWatch Internet Monitor query interface, for a specified query ID and monitor. When you run a query, check the status to make sure that the query has <code>SUCCEEDED</code> before you review the results.</p> <ul> <li> <p> <code>QUEUED</code>: The query is scheduled to run.</p> </li> <li> <p> <code>RUNNING</code>: The query is in progress but not complete.</p> </li> <li> <p> <code>SUCCEEDED</code>: The query completed sucessfully.</p> </li> <li> <p> <code>FAILED</code>: The query failed due to an error.</p> </li> <li> <p> <code>CANCELED</code>: The query was canceled.</p> </li> </ul>
@@ -531,11 +531,11 @@ class MonitorResource:
 
     def start_query(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         query_type: "capo_internetmonitor.types.query_type.QueryType",
-        *,
         config_overrides: Optional[InternetMonitorClientConfig] = None,
         filter_parameters: Optional[
             "capo_internetmonitor.types.filter_parameters.FilterParameters"
@@ -601,9 +601,9 @@ class MonitorResource:
 
     def stop_query(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[InternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.stop_query_output.StopQueryOutput":
         """<p>Stop a query that is progress for a specific monitor.</p>
@@ -658,8 +658,8 @@ class AsyncMonitorResource:
 
     async def put(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         resources: Optional["capo_internetmonitor.types.set_of_ar_ns.SetOfARNs"] = None,
         client_token: Optional[str] = None,
@@ -748,8 +748,8 @@ class AsyncMonitorResource:
 
     async def read(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         linked_account_id: Optional[
             "capo_internetmonitor.types.account_id.AccountId"
@@ -803,8 +803,8 @@ class AsyncMonitorResource:
 
     async def update(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         resources_to_add: Optional[
             "capo_internetmonitor.types.set_of_ar_ns.SetOfARNs"
@@ -903,8 +903,8 @@ class AsyncMonitorResource:
 
     async def delete(
         self,
-        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.delete_monitor_output.DeleteMonitorOutput":
         """<p>Deletes a monitor in Amazon CloudWatch Internet Monitor. </p>
@@ -1015,9 +1015,9 @@ class AsyncMonitorResource:
 
     async def get_query_results(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -1078,9 +1078,9 @@ class AsyncMonitorResource:
 
     async def get_query_status(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.get_query_status_output.GetQueryStatusOutput":
         """<p>Returns the current status of a query for the Amazon CloudWatch Internet Monitor query interface, for a specified query ID and monitor. When you run a query, check the status to make sure that the query has <code>SUCCEEDED</code> before you review the results.</p> <ul> <li> <p> <code>QUEUED</code>: The query is scheduled to run.</p> </li> <li> <p> <code>RUNNING</code>: The query is in progress but not complete.</p> </li> <li> <p> <code>SUCCEEDED</code>: The query completed sucessfully.</p> </li> <li> <p> <code>FAILED</code>: The query failed due to an error.</p> </li> <li> <p> <code>CANCELED</code>: The query was canceled.</p> </li> </ul>
@@ -1131,11 +1131,11 @@ class AsyncMonitorResource:
 
     async def start_query(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         query_type: "capo_internetmonitor.types.query_type.QueryType",
-        *,
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
         filter_parameters: Optional[
             "capo_internetmonitor.types.filter_parameters.FilterParameters"
@@ -1202,9 +1202,9 @@ class AsyncMonitorResource:
 
     async def stop_query(
         self,
+        *,
         monitor_name: "capo_internetmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncInternetMonitorClientConfig] = None,
     ) -> "capo_internetmonitor.types.stop_query_output.StopQueryOutput":
         """<p>Stop a query that is progress for a specific monitor.</p>

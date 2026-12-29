@@ -270,9 +270,9 @@ class b2biClient:
 
     def create_starter_mapping_template(
         self,
+        *,
         mapping_type: "capo_b2bi.types.mapping_type.MappingType",
         template_details: "capo_b2bi.types.template_details.TemplateDetails",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
         output_sample_location: Optional[
             "capo_b2bi.types.s3_location.S3Location"
@@ -332,10 +332,10 @@ class b2biClient:
 
     def generate_mapping(
         self,
+        *,
         input_file_content: "capo_b2bi.types.generate_mapping_input_file_content.GenerateMappingInputFileContent",
         output_file_content: "capo_b2bi.types.generate_mapping_output_file_content.GenerateMappingOutputFileContent",
         mapping_type: "capo_b2bi.types.mapping_type.MappingType",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.generate_mapping_response.GenerateMappingResponse":
         """<p>Takes sample input and output documents and uses Amazon Bedrock to generate a mapping automatically. Depending on the accuracy and other factors, you can then edit the mapping for your needs.</p> <note> <p>Before you can use the AI-assisted feature for Amazon Web Services B2B Data Interchange you must enable models in Amazon Bedrock. For details, see <a href="https://docs.aws.amazon.com/b2bi/latest/userguide/ai-assisted-mapping.html#ai-assist-prereq">AI-assisted template mapping prerequisites</a> in the <i>Amazon Web Services B2B Data Interchange User guide</i>.</p> </note> <p>To generate a mapping, perform the following steps:</p> <ol> <li> <p>Start with an X12 EDI document to use as the input.</p> </li> <li> <p>Call <code>TestMapping</code> using your EDI document.</p> </li> <li> <p>Use the output from the <code>TestMapping</code> operation as either input or output for your GenerateMapping call, along with your sample file.</p> </li> </ol>
@@ -391,9 +391,9 @@ class b2biClient:
 
     def get_transformer_job(
         self,
+        *,
         transformer_job_id: "capo_b2bi.types.transformer_job_id.TransformerJobId",
         transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_transformer_job_response.GetTransformerJobResponse":
         """<p>Returns the details of the transformer run, based on the Transformer job ID.</p> <note> <p>If 30 days have elapsed since your transformer job was started, the system deletes it. So, if you run <code>GetTransformerJob</code> and supply a <code>transformerId</code> and <code>transformerJobId</code> for a job that was started more than 30 days previously, you receive a 404 response.</p> </note>
@@ -448,9 +448,9 @@ class b2biClient:
 
     def wait_until_transformer_job_succeeded(
         self,
+        *,
         transformer_job_id: "capo_b2bi.types.transformer_job_id.TransformerJobId",
         transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
-        *,
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -459,11 +459,11 @@ class b2biClient:
         """Wait for transformer_job_succeeded.
 
         Args:
-            transformer_job_id (str): <p>Specifies the unique, system-generated identifier for a transformer run.</p>
-            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            transformer_job_id (str): <p>Specifies the unique, system-generated identifier for a transformer run.</p>
+            transformer_id (str): <p>Specifies the system-assigned unique identifier for the transformer.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -472,9 +472,9 @@ class b2biClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_transformer_job(  # noqa: F841
+                    config_overrides=config_overrides,
                     transformer_job_id=transformer_job_id,
                     transformer_id=transformer_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -504,8 +504,8 @@ class b2biClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_b2bi.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_b2bi.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify. The resource can be a capability, partnership, profile, or transformer.</p>
@@ -556,10 +556,10 @@ class b2biClient:
 
     def start_transformer_job(
         self,
+        *,
         input_file: "capo_b2bi.types.s3_location.S3Location",
         output_location: "capo_b2bi.types.s3_location.S3Location",
         transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_b2bi.types.start_transformer_job_response.StartTransformerJobResponse":
@@ -622,9 +622,9 @@ class b2biClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_b2bi.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_b2bi.types.tag_list.TagList",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> None:
         """<p>Attaches a key-value pair to a resource, as identified by its Amazon Resource Name (ARN). Resources are capability, partnership, profile, transformers and other entities.</p> <p>There is no response returned from this call.</p>
@@ -676,9 +676,9 @@ class b2biClient:
 
     def test_conversion(
         self,
+        *,
         source: "capo_b2bi.types.conversion_source.ConversionSource",
         target: "capo_b2bi.types.conversion_target.ConversionTarget",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.test_conversion_response.TestConversionResponse":
         """<p>This operation mimics the latter half of a typical Outbound EDI request. It takes an input JSON/XML in the B2Bi shape as input, converts it to an X12 EDI string, and return that string.</p>
@@ -733,10 +733,10 @@ class b2biClient:
 
     def test_mapping(
         self,
+        *,
         input_file_content: "capo_b2bi.types.test_mapping_input_file_content.TestMappingInputFileContent",
         mapping_template: "capo_b2bi.types.mapping_template.MappingTemplate",
         file_format: "capo_b2bi.types.file_format.FileFormat",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.test_mapping_response.TestMappingResponse":
         """<p>Maps the input file according to the provided template file. The API call downloads the file contents from the Amazon S3 location, and passes the contents in as a string, to the <code>inputFileContent</code> parameter.</p>
@@ -793,10 +793,10 @@ class b2biClient:
 
     def test_parsing(
         self,
+        *,
         input_file: "capo_b2bi.types.s3_location.S3Location",
         file_format: "capo_b2bi.types.file_format.FileFormat",
         edi_type: "capo_b2bi.types.edi_type.EdiType",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
         advanced_options: Optional[
             "capo_b2bi.types.advanced_options.AdvancedOptions"
@@ -868,9 +868,9 @@ class b2biClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_b2bi.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_b2bi.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> None:
         """<p>Detaches a key-value pair from the specified resource, as identified by its Amazon Resource Name (ARN). Resources are capability, partnership, profile, transformers and other entities.</p>
@@ -921,10 +921,10 @@ class b2biClient:
 
     def create_capability(
         self,
+        *,
         name: "capo_b2bi.types.capability_name.CapabilityName",
         type: "capo_b2bi.types.capability_type.CapabilityType",
         configuration: "capo_b2bi.types.capability_configuration.CapabilityConfiguration",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
         instructions_documents: Optional[
             "capo_b2bi.types.instructions_documents.InstructionsDocuments"
@@ -998,8 +998,8 @@ class b2biClient:
 
     def get_capability(
         self,
-        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         *,
+        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_capability_response.GetCapabilityResponse":
         """<p>Retrieves the details for the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
@@ -1052,8 +1052,8 @@ class b2biClient:
 
     def update_capability(
         self,
-        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         *,
+        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         config_overrides: Optional[b2biClientConfig] = None,
         name: Optional["capo_b2bi.types.capability_name.CapabilityName"] = None,
         configuration: Optional[
@@ -1124,8 +1124,8 @@ class b2biClient:
 
     def delete_capability(
         self,
-        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         *,
+        capability_id: "capo_b2bi.types.capability_id.CapabilityId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified capability. A trading capability contains the information required to transform incoming EDI documents into JSON or XML outputs.</p>
@@ -1256,11 +1256,11 @@ class b2biClient:
 
     def create_partnership(
         self,
+        *,
         profile_id: "capo_b2bi.types.profile_id.ProfileId",
         name: "capo_b2bi.types.partner_name.PartnerName",
         email: "capo_b2bi.types.email.Email",
         capabilities: "capo_b2bi.types.partnership_capabilities.PartnershipCapabilities",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
         phone: Optional["capo_b2bi.types.phone.Phone"] = None,
         capability_options: Optional[
@@ -1359,8 +1359,8 @@ class b2biClient:
 
     def get_partnership(
         self,
-        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         *,
+        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_partnership_response.GetPartnershipResponse":
         """<p>Retrieves the details for a partnership, based on the partner and profile IDs specified. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
@@ -1421,8 +1421,8 @@ class b2biClient:
 
     def update_partnership(
         self,
-        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         *,
+        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         config_overrides: Optional[b2biClientConfig] = None,
         name: Optional["capo_b2bi.types.partner_name.PartnerName"] = None,
         capabilities: Optional[
@@ -1501,8 +1501,8 @@ class b2biClient:
 
     def delete_partnership(
         self,
-        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         *,
+        partnership_id: "capo_b2bi.types.partnership_id.PartnershipId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified partnership. A partnership represents the connection between you and your trading partner. It ties together a profile and one or more trading capabilities.</p>
@@ -1640,11 +1640,11 @@ class b2biClient:
 
     def create_profile(
         self,
+        *,
         name: "capo_b2bi.types.profile_name.ProfileName",
         phone: "capo_b2bi.types.phone.Phone",
         business_name: "capo_b2bi.types.business_name.BusinessName",
         logging: "capo_b2bi.types.logging.Logging",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
         email: Optional["capo_b2bi.types.email.Email"] = None,
         client_token: Optional[str] = None,
@@ -1737,8 +1737,8 @@ class b2biClient:
 
     def get_profile(
         self,
-        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         *,
+        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_profile_response.GetProfileResponse":
         """<p>Retrieves the details for the profile specified by the profile ID. A profile is the mechanism used to create the concept of a private network.</p>
@@ -1797,8 +1797,8 @@ class b2biClient:
 
     def update_profile(
         self,
-        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         *,
+        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         config_overrides: Optional[b2biClientConfig] = None,
         name: Optional["capo_b2bi.types.profile_name.ProfileName"] = None,
         email: Optional["capo_b2bi.types.email.Email"] = None,
@@ -1888,8 +1888,8 @@ class b2biClient:
 
     def delete_profile(
         self,
-        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         *,
+        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified profile. A profile is the mechanism used to create the concept of a private network.</p>
@@ -2020,8 +2020,8 @@ class b2biClient:
 
     def create_transformer(
         self,
-        name: "capo_b2bi.types.transformer_name.TransformerName",
         *,
+        name: "capo_b2bi.types.transformer_name.TransformerName",
         config_overrides: Optional[b2biClientConfig] = None,
         client_token: Optional[str] = None,
         tags: Optional["capo_b2bi.types.tag_list.TagList"] = None,
@@ -2125,8 +2125,8 @@ class b2biClient:
 
     def get_transformer(
         self,
-        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         *,
+        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_transformer_response.GetTransformerResponse":
         """<p>Retrieves the details for the transformer specified by the transformer ID. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>
@@ -2179,8 +2179,8 @@ class b2biClient:
 
     def update_transformer(
         self,
-        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         *,
+        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         config_overrides: Optional[b2biClientConfig] = None,
         name: Optional["capo_b2bi.types.transformer_name.TransformerName"] = None,
         status: Optional["capo_b2bi.types.transformer_status.TransformerStatus"] = None,
@@ -2283,8 +2283,8 @@ class b2biClient:
 
     def delete_transformer(
         self,
-        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         *,
+        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified transformer. A transformer can take an EDI file as input and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform it into an EDI file.</p>

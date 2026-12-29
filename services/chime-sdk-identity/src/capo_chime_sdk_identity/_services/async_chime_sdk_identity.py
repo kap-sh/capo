@@ -230,8 +230,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def create_app_instance(
         self,
-        name: "capo_chime_sdk_identity.types.non_empty_resource_name.NonEmptyResourceName",
         *,
+        name: "capo_chime_sdk_identity.types.non_empty_resource_name.NonEmptyResourceName",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         metadata: Optional["capo_chime_sdk_identity.types.metadata.Metadata"] = None,
         client_request_token: Optional[
@@ -308,9 +308,9 @@ class AsyncChimeSDKIdentityClient:
 
     async def create_app_instance_admin(
         self,
+        *,
         app_instance_admin_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> "capo_chime_sdk_identity.types.create_app_instance_admin_response.CreateAppInstanceAdminResponse":
         """<p>Promotes an <code>AppInstanceUser</code> or <code>AppInstanceBot</code> to an <code>AppInstanceAdmin</code>. The promoted entity can perform the following actions. </p> <ul> <li> <p> <code>ChannelModerator</code> actions across all channels in the <code>AppInstance</code>.</p> </li> <li> <p> <code>DeleteChannelMessage</code> actions.</p> </li> </ul> <p>Only an <code>AppInstanceUser</code> and <code>AppInstanceBot</code> can be promoted to an <code>AppInstanceAdmin</code> role.</p>
@@ -374,9 +374,9 @@ class AsyncChimeSDKIdentityClient:
 
     async def create_app_instance_bot(
         self,
+        *,
         app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         configuration: "capo_chime_sdk_identity.types.configuration.Configuration",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         name: Optional[
             "capo_chime_sdk_identity.types.resource_name.ResourceName"
@@ -461,10 +461,10 @@ class AsyncChimeSDKIdentityClient:
 
     async def create_app_instance_user(
         self,
+        *,
         app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         app_instance_user_id: "capo_chime_sdk_identity.types.user_id.UserId",
         name: "capo_chime_sdk_identity.types.user_name.UserName",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         metadata: Optional["capo_chime_sdk_identity.types.metadata.Metadata"] = None,
         client_request_token: Optional[
@@ -551,8 +551,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def delete_app_instance(
         self,
-        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> None:
         """<p>Deletes an <code>AppInstance</code> and all associated data asynchronously.</p>
@@ -601,9 +601,9 @@ class AsyncChimeSDKIdentityClient:
 
     async def delete_app_instance_admin(
         self,
+        *,
         app_instance_admin_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> None:
         """<p>Demotes an <code>AppInstanceAdmin</code> to an <code>AppInstanceUser</code> or <code>AppInstanceBot</code>. This action does not delete the user.</p>
@@ -655,8 +655,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def delete_app_instance_bot(
         self,
-        app_instance_bot_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_bot_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> None:
         """<p>Deletes an <code>AppInstanceBot</code>.</p>
@@ -706,8 +706,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def delete_app_instance_user(
         self,
-        app_instance_user_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_user_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> None:
         """<p>Deletes an <code>AppInstanceUser</code>.</p>
@@ -757,9 +757,9 @@ class AsyncChimeSDKIdentityClient:
 
     async def deregister_app_instance_user_endpoint(
         self,
+        *,
         app_instance_user_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         endpoint_id: "capo_chime_sdk_identity.types.string64.String64",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> None:
         """<p>Deregisters an <code>AppInstanceUserEndpoint</code>.</p>
@@ -809,8 +809,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def describe_app_instance(
         self,
-        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> "capo_chime_sdk_identity.types.describe_app_instance_response.DescribeAppInstanceResponse":
         """<p>Returns the full details of an <code>AppInstance</code>.</p>
@@ -870,9 +870,9 @@ class AsyncChimeSDKIdentityClient:
 
     async def describe_app_instance_admin(
         self,
+        *,
         app_instance_admin_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> "capo_chime_sdk_identity.types.describe_app_instance_admin_response.DescribeAppInstanceAdminResponse":
         """<p>Returns the full details of an <code>AppInstanceAdmin</code>.</p>
@@ -934,8 +934,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def describe_app_instance_bot(
         self,
-        app_instance_bot_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_bot_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> "capo_chime_sdk_identity.types.describe_app_instance_bot_response.DescribeAppInstanceBotResponse":
         """<p>The <code>AppInstanceBot's</code> information.</p>
@@ -996,8 +996,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def describe_app_instance_user(
         self,
-        app_instance_user_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_user_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> "capo_chime_sdk_identity.types.describe_app_instance_user_response.DescribeAppInstanceUserResponse":
         """<p>Returns the full details of an <code>AppInstanceUser</code>.</p>
@@ -1057,9 +1057,9 @@ class AsyncChimeSDKIdentityClient:
 
     async def describe_app_instance_user_endpoint(
         self,
+        *,
         app_instance_user_arn: "capo_chime_sdk_identity.types.string1600.String1600",
         endpoint_id: "capo_chime_sdk_identity.types.string64.String64",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> "capo_chime_sdk_identity.types.describe_app_instance_user_endpoint_response.DescribeAppInstanceUserEndpointResponse":
         """<p>Returns the full details of an <code>AppInstanceUserEndpoint</code>.</p>
@@ -1123,8 +1123,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def get_app_instance_retention_settings(
         self,
-        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> "capo_chime_sdk_identity.types.get_app_instance_retention_settings_response.GetAppInstanceRetentionSettingsResponse":
         """<p>Gets the retention settings for an <code>AppInstance</code>.</p>
@@ -1174,8 +1174,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def list_app_instance_admins(
         self,
-        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_identity.types.max_results.MaxResults"
@@ -1261,8 +1261,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def iter_list_app_instance_admins(
         self,
-        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_identity.types.max_results.MaxResults"
@@ -1274,8 +1274,8 @@ class AsyncChimeSDKIdentityClient:
         _token = next_token
         while True:
             _response = await self.list_app_instance_admins(
-                app_instance_arn=app_instance_arn,
                 config_overrides=config_overrides,
+                app_instance_arn=app_instance_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1287,8 +1287,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def list_app_instance_bots(
         self,
-        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_identity.types.max_results.MaxResults"
@@ -1374,8 +1374,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def iter_list_app_instance_bots(
         self,
-        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_identity.types.max_results.MaxResults"
@@ -1387,8 +1387,8 @@ class AsyncChimeSDKIdentityClient:
         _token = next_token
         while True:
             _response = await self.list_app_instance_bots(
-                app_instance_arn=app_instance_arn,
                 config_overrides=config_overrides,
+                app_instance_arn=app_instance_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1506,8 +1506,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def list_app_instance_user_endpoints(
         self,
-        app_instance_user_arn: "capo_chime_sdk_identity.types.sensitive_chime_arn.SensitiveChimeArn",
         *,
+        app_instance_user_arn: "capo_chime_sdk_identity.types.sensitive_chime_arn.SensitiveChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_identity.types.max_results.MaxResults"
@@ -1592,8 +1592,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def iter_list_app_instance_user_endpoints(
         self,
-        app_instance_user_arn: "capo_chime_sdk_identity.types.sensitive_chime_arn.SensitiveChimeArn",
         *,
+        app_instance_user_arn: "capo_chime_sdk_identity.types.sensitive_chime_arn.SensitiveChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_identity.types.max_results.MaxResults"
@@ -1605,8 +1605,8 @@ class AsyncChimeSDKIdentityClient:
         _token = next_token
         while True:
             _response = await self.list_app_instance_user_endpoints(
-                app_instance_user_arn=app_instance_user_arn,
                 config_overrides=config_overrides,
+                app_instance_user_arn=app_instance_user_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1618,8 +1618,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def list_app_instance_users(
         self,
-        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_identity.types.max_results.MaxResults"
@@ -1704,8 +1704,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def iter_list_app_instance_users(
         self,
-        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         max_results: Optional[
             "capo_chime_sdk_identity.types.max_results.MaxResults"
@@ -1717,8 +1717,8 @@ class AsyncChimeSDKIdentityClient:
         _token = next_token
         while True:
             _response = await self.list_app_instance_users(
-                app_instance_arn=app_instance_arn,
                 config_overrides=config_overrides,
+                app_instance_arn=app_instance_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1730,8 +1730,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        resource_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> "capo_chime_sdk_identity.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags applied to an Amazon Chime SDK identity resource.</p>
@@ -1791,9 +1791,9 @@ class AsyncChimeSDKIdentityClient:
 
     async def put_app_instance_retention_settings(
         self,
+        *,
         app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         app_instance_retention_settings: "capo_chime_sdk_identity.types.app_instance_retention_settings.AppInstanceRetentionSettings",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> "capo_chime_sdk_identity.types.put_app_instance_retention_settings_response.PutAppInstanceRetentionSettingsResponse":
         """<p>Sets the amount of time in days that a given <code>AppInstance</code> retains data.</p>
@@ -1845,8 +1845,8 @@ class AsyncChimeSDKIdentityClient:
 
     async def put_app_instance_user_expiration_settings(
         self,
-        app_instance_user_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         *,
+        app_instance_user_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         expiration_settings: Optional[
             "capo_chime_sdk_identity.types.expiration_settings.ExpirationSettings"
@@ -1903,11 +1903,11 @@ class AsyncChimeSDKIdentityClient:
 
     async def register_app_instance_user_endpoint(
         self,
+        *,
         app_instance_user_arn: "capo_chime_sdk_identity.types.sensitive_chime_arn.SensitiveChimeArn",
         type: "capo_chime_sdk_identity.types.app_instance_user_endpoint_type.AppInstanceUserEndpointType",
         resource_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         endpoint_attributes: "capo_chime_sdk_identity.types.endpoint_attributes.EndpointAttributes",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         name: Optional[
             "capo_chime_sdk_identity.types.sensitive_string1600.SensitiveString1600"
@@ -1996,9 +1996,9 @@ class AsyncChimeSDKIdentityClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         tags: "capo_chime_sdk_identity.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> None:
         """<p>Applies the specified tags to the specified Amazon Chime SDK identity resource.</p>
@@ -2059,9 +2059,9 @@ class AsyncChimeSDKIdentityClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         tag_keys: "capo_chime_sdk_identity.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> None:
         """<p>Removes the specified tags from the specified Amazon Chime SDK identity resource.</p>
@@ -2123,10 +2123,10 @@ class AsyncChimeSDKIdentityClient:
 
     async def update_app_instance(
         self,
+        *,
         app_instance_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         name: "capo_chime_sdk_identity.types.non_empty_resource_name.NonEmptyResourceName",
         metadata: "capo_chime_sdk_identity.types.metadata.Metadata",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> "capo_chime_sdk_identity.types.update_app_instance_response.UpdateAppInstanceResponse":
         """<p>Updates <code>AppInstance</code> metadata.</p>
@@ -2191,10 +2191,10 @@ class AsyncChimeSDKIdentityClient:
 
     async def update_app_instance_bot(
         self,
+        *,
         app_instance_bot_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         name: "capo_chime_sdk_identity.types.resource_name.ResourceName",
         metadata: "capo_chime_sdk_identity.types.metadata.Metadata",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         configuration: Optional[
             "capo_chime_sdk_identity.types.configuration.Configuration"
@@ -2266,10 +2266,10 @@ class AsyncChimeSDKIdentityClient:
 
     async def update_app_instance_user(
         self,
+        *,
         app_instance_user_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         name: "capo_chime_sdk_identity.types.user_name.UserName",
         metadata: "capo_chime_sdk_identity.types.metadata.Metadata",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
     ) -> "capo_chime_sdk_identity.types.update_app_instance_user_response.UpdateAppInstanceUserResponse":
         """<p>Updates the details of an <code>AppInstanceUser</code>. You can update names and metadata.</p>
@@ -2335,9 +2335,9 @@ class AsyncChimeSDKIdentityClient:
 
     async def update_app_instance_user_endpoint(
         self,
+        *,
         app_instance_user_arn: "capo_chime_sdk_identity.types.chime_arn.ChimeArn",
         endpoint_id: "capo_chime_sdk_identity.types.string64.String64",
-        *,
         config_overrides: Optional[AsyncChimeSDKIdentityClientConfig] = None,
         name: Optional[
             "capo_chime_sdk_identity.types.sensitive_string1600.SensitiveString1600"

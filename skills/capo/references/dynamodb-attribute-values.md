@@ -33,9 +33,9 @@ from capo_dynamodb import AsyncDynamoDBClient, marshal_item, unmarshal_item
 
 async def write_and_read_user():
     async with AsyncDynamoDBClient(region="us-east-1") as db:
-        await db.put_item("users", marshal_item({"id": "u1", "name": "Ada", "age": 36}))
+        await db.put_item(table_name="users", item=marshal_item({"id": "u1", "name": "Ada", "age": 36}))
         key = marshal_item({"id": "u1"})
-        response = await db.get_item("users", key, consistent_read=True)
+        response = await db.get_item(table_name="users", key=key, consistent_read=True)
         return unmarshal_item(response["item"]) if "item" in response else None
 ```
 
@@ -54,7 +54,7 @@ from capo_dynamodb import AsyncDynamoDBClient, marshal_item, unmarshal_item
 
 async def orders_for_user(db: AsyncDynamoDBClient, user_id: str):
     async for item in db.iter_query(
-        "orders",
+        table_name="orders",
         key_condition_expression="#uid = :uid",
         expression_attribute_names={"#uid": "user_id"},
         expression_attribute_values=marshal_item({":uid": user_id}),

@@ -299,9 +299,9 @@ class InvoicingClient:
     def create_invoice_unit(
         self,
         name: "capo_invoicing.types.invoice_unit_name.InvoiceUnitName",
+        *,
         invoice_receiver: "capo_invoicing.types.account_id_string.AccountIdString",
         rule: "capo_invoicing.types.invoice_unit_rule.InvoiceUnitRule",
-        *,
         config_overrides: Optional[InvoicingClientConfig] = None,
         description: Optional[
             "capo_invoicing.types.description_string.DescriptionString"
@@ -382,6 +382,7 @@ class InvoicingClient:
 
     def create_procurement_portal_preference(
         self,
+        *,
         procurement_portal_name: "capo_invoicing.types.procurement_portal_name.ProcurementPortalName",
         buyer_domain: "capo_invoicing.types.buyer_domain.BuyerDomain",
         buyer_identifier: "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace",
@@ -389,7 +390,6 @@ class InvoicingClient:
         supplier_identifier: "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace",
         einvoice_delivery_enabled: bool,
         purchase_order_retrieval_enabled: bool,
-        *,
         config_overrides: Optional[InvoicingClientConfig] = None,
         einvoice_delivery_email: Optional[
             "capo_invoicing.types.email_string.EmailString"
@@ -660,8 +660,8 @@ class InvoicingClient:
     def get_einvoice_document(
         self,
         einvoice_id: "capo_invoicing.types.einvoice_id_string.EinvoiceIdString",
-        document_format: "capo_invoicing.types.document_format.DocumentFormat",
         *,
+        document_format: "capo_invoicing.types.document_format.DocumentFormat",
         config_overrides: Optional[InvoicingClientConfig] = None,
     ) -> "capo_invoicing.types.get_einvoice_document_response.GetEinvoiceDocumentResponse":
         """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Returns one of your e-invoices as a document in a standard e-invoicing format. You can import the document into procurement or accounts payable systems that accept Universal Business Language (UBL) 2.1 or Commerce eXtensible Markup Language (cXML) 1.2. These systems can then process your Amazon Web Services invoices without manual data entry.</p> <p>You can get only the e-invoices that belong to the Amazon Web Services account that makes the request. If the e-invoice doesn't exist or belongs to another account, you receive a <code>ResourceNotFoundException</code>. E-invoices for billing periods that start before January 1, 2024 (UTC) aren't supported, and you receive a <code>ValidationException</code>.</p>
@@ -915,8 +915,8 @@ class InvoicingClient:
 
     def list_invoice_summaries(
         self,
-        selector: "capo_invoicing.types.invoice_summaries_selector.InvoiceSummariesSelector",
         *,
+        selector: "capo_invoicing.types.invoice_summaries_selector.InvoiceSummariesSelector",
         config_overrides: Optional[InvoicingClientConfig] = None,
         filter: Optional[
             "capo_invoicing.types.invoice_summaries_filter.InvoiceSummariesFilter"
@@ -1002,8 +1002,8 @@ class InvoicingClient:
 
     def iter_list_invoice_summaries(
         self,
-        selector: "capo_invoicing.types.invoice_summaries_selector.InvoiceSummariesSelector",
         *,
+        selector: "capo_invoicing.types.invoice_summaries_selector.InvoiceSummariesSelector",
         config_overrides: Optional[InvoicingClientConfig] = None,
         filter: Optional[
             "capo_invoicing.types.invoice_summaries_filter.InvoiceSummariesFilter"
@@ -1018,8 +1018,8 @@ class InvoicingClient:
         _token = next_token
         while True:
             _response = self.list_invoice_summaries(
-                selector=selector,
                 config_overrides=config_overrides,
+                selector=selector,
                 filter=filter,
                 next_token=_token,
                 max_results=max_results,
@@ -1458,9 +1458,9 @@ class InvoicingClient:
     def put_procurement_portal_preference(
         self,
         procurement_portal_preference_arn: "capo_invoicing.types.procurement_portal_preference_arn_string.ProcurementPortalPreferenceArnString",
+        *,
         einvoice_delivery_enabled: bool,
         purchase_order_retrieval_enabled: bool,
-        *,
         config_overrides: Optional[InvoicingClientConfig] = None,
         selector: Optional[
             "capo_invoicing.types.procurement_portal_preference_selector.ProcurementPortalPreferenceSelector"
@@ -1649,8 +1649,8 @@ class InvoicingClient:
     def tag_resource(
         self,
         resource_arn: "capo_invoicing.types.tagris_arn.TagrisArn",
-        resource_tags: "capo_invoicing.types.resource_tag_list.ResourceTagList",
         *,
+        resource_tags: "capo_invoicing.types.resource_tag_list.ResourceTagList",
         config_overrides: Optional[InvoicingClientConfig] = None,
     ) -> "capo_invoicing.types.tag_resource_response.TagResourceResponse":
         """<p>Adds a tag to a resource. </p>
@@ -1707,8 +1707,8 @@ class InvoicingClient:
     def untag_resource(
         self,
         resource_arn: "capo_invoicing.types.tagris_arn.TagrisArn",
-        resource_tag_keys: "capo_invoicing.types.resource_tag_key_list.ResourceTagKeyList",
         *,
+        resource_tag_keys: "capo_invoicing.types.resource_tag_key_list.ResourceTagKeyList",
         config_overrides: Optional[InvoicingClientConfig] = None,
     ) -> "capo_invoicing.types.untag_resource_response.UntagResourceResponse":
         """<p> Removes a tag from a resource. </p>
@@ -1940,8 +1940,8 @@ class InvoicingClient:
     def verify_procurement_portal_validation(
         self,
         procurement_portal_preference_arn: "capo_invoicing.types.procurement_portal_preference_arn_string.ProcurementPortalPreferenceArnString",
-        code: "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace",
         *,
+        code: "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace",
         config_overrides: Optional[InvoicingClientConfig] = None,
         client_token: Optional[
             "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"

@@ -44,10 +44,10 @@ class UsageLimitResource:
 
     def create_usage_limit(
         self,
+        *,
         resource_arn: str,
         usage_type: "capo_redshift_serverless.types.usage_limit_usage_type.UsageLimitUsageType",
         amount: int,
-        *,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         period: Optional[
             "capo_redshift_serverless.types.usage_limit_period.UsageLimitPeriod"
@@ -111,8 +111,8 @@ class UsageLimitResource:
 
     def delete_usage_limit(
         self,
-        usage_limit_id: str,
         *,
+        usage_limit_id: str,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_usage_limit_response.DeleteUsageLimitResponse":
         """<p>Deletes a usage limit from Amazon Redshift Serverless.</p>
@@ -159,8 +159,8 @@ class UsageLimitResource:
 
     def get_usage_limit(
         self,
-        usage_limit_id: str,
         *,
+        usage_limit_id: str,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> (
         "capo_redshift_serverless.types.get_usage_limit_response.GetUsageLimitResponse"
@@ -274,8 +274,8 @@ class UsageLimitResource:
 
     def update_usage_limit(
         self,
-        usage_limit_id: str,
         *,
+        usage_limit_id: str,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         amount: Optional[int] = None,
         breach_action: Optional[
@@ -337,10 +337,10 @@ class AsyncUsageLimitResource:
 
     async def create_usage_limit(
         self,
+        *,
         resource_arn: str,
         usage_type: "capo_redshift_serverless.types.usage_limit_usage_type.UsageLimitUsageType",
         amount: int,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         period: Optional[
             "capo_redshift_serverless.types.usage_limit_period.UsageLimitPeriod"
@@ -405,8 +405,8 @@ class AsyncUsageLimitResource:
 
     async def delete_usage_limit(
         self,
-        usage_limit_id: str,
         *,
+        usage_limit_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_usage_limit_response.DeleteUsageLimitResponse":
         """<p>Deletes a usage limit from Amazon Redshift Serverless.</p>
@@ -454,8 +454,8 @@ class AsyncUsageLimitResource:
 
     async def get_usage_limit(
         self,
-        usage_limit_id: str,
         *,
+        usage_limit_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> (
         "capo_redshift_serverless.types.get_usage_limit_response.GetUsageLimitResponse"
@@ -571,8 +571,8 @@ class AsyncUsageLimitResource:
 
     async def update_usage_limit(
         self,
-        usage_limit_id: str,
         *,
+        usage_limit_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         amount: Optional[int] = None,
         breach_action: Optional[

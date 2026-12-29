@@ -92,8 +92,8 @@ from capo_dynamodb.errors import ConditionalCheckFailedException
 async with AsyncDynamoDBClient() as dynamodb:
     try:
         await dynamodb.put_item(
-            "users",
-            {"id": {"S": "42"}, "name": {"S": "Vito"}},
+            table_name="users",
+            item={"id": {"S": "42"}, "name": {"S": "Vito"}},
             condition_expression="attribute_not_exists(id)",
             return_values_on_condition_check_failure="ALL_OLD",
         )

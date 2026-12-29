@@ -55,9 +55,9 @@ class DNSView:
 
     def create(
         self,
+        *,
         global_resolver_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         name: "capo_route53globalresolver.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         client_token: Optional[
             "capo_route53globalresolver.types.client_token.ClientToken"
@@ -144,8 +144,8 @@ class DNSView:
 
     def read(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.get_dns_view_output.GetDNSViewOutput":
         """<p>Retrieves information about a DNS view.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -193,8 +193,8 @@ class DNSView:
 
     def update(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         name: Optional[
             "capo_route53globalresolver.types.resource_name.ResourceName"
@@ -274,8 +274,8 @@ class DNSView:
 
     def delete(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.delete_dns_view_output.DeleteDNSViewOutput":
         """<p>Deletes a DNS view. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -324,8 +324,8 @@ class DNSView:
 
     def list(
         self,
-        global_resolver_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        global_resolver_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -381,8 +381,8 @@ class DNSView:
 
     def disable_dns_view(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> (
         "capo_route53globalresolver.types.disable_dns_view_output.DisableDNSViewOutput"
@@ -434,8 +434,8 @@ class DNSView:
 
     def enable_dns_view(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.enable_dns_view_output.EnableDNSViewOutput":
         """<p>Enables a disabled DNS view, allowing it to serve DNS queries again.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -490,9 +490,9 @@ class AsyncDNSView:
 
     async def create(
         self,
+        *,
         global_resolver_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         name: "capo_route53globalresolver.types.resource_name.ResourceName",
-        *,
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         client_token: Optional[
             "capo_route53globalresolver.types.client_token.ClientToken"
@@ -580,8 +580,8 @@ class AsyncDNSView:
 
     async def read(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.get_dns_view_output.GetDNSViewOutput":
         """<p>Retrieves information about a DNS view.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -630,8 +630,8 @@ class AsyncDNSView:
 
     async def update(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         name: Optional[
             "capo_route53globalresolver.types.resource_name.ResourceName"
@@ -712,8 +712,8 @@ class AsyncDNSView:
 
     async def delete(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.delete_dns_view_output.DeleteDNSViewOutput":
         """<p>Deletes a DNS view. This operation cannot be undone.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -763,8 +763,8 @@ class AsyncDNSView:
 
     async def list(
         self,
-        global_resolver_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        global_resolver_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -821,8 +821,8 @@ class AsyncDNSView:
 
     async def disable_dns_view(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> (
         "capo_route53globalresolver.types.disable_dns_view_output.DisableDNSViewOutput"
@@ -875,8 +875,8 @@ class AsyncDNSView:
 
     async def enable_dns_view(
         self,
-        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        dns_view_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.enable_dns_view_output.EnableDNSViewOutput":
         """<p>Enables a disabled DNS view, allowing it to serve DNS queries again.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>

@@ -55,10 +55,10 @@ class PolicyGenerationResource:
     def create(
         self,
         policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
+        *,
         resource: "capo_bedrock_agentcore_control.types.resource.Resource",
         content: "capo_bedrock_agentcore_control.types.content.Content",
         name: "capo_bedrock_agentcore_control.types.policy_generation_name.PolicyGenerationName",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -122,8 +122,8 @@ class PolicyGenerationResource:
     def read(
         self,
         policy_generation_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         *,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.get_policy_generation_response.GetPolicyGenerationResponse":
         """<p>Retrieves information about a policy generation request within the AgentCore Policy system. Policy generation converts natural language descriptions into Dogwood policy statements using AI-powered translation, enabling non-technical users to create policies.</p>
@@ -235,8 +235,8 @@ class PolicyGenerationResource:
     def get_policy_generation_summary(
         self,
         policy_generation_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         *,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.get_policy_generation_summary_response.GetPolicyGenerationSummaryResponse":
         """<p>Retrieves a metadata-only summary of a specific policy generation request without decrypting customer content. This lightweight read operation returns resource identifiers, status, timestamps, and findings, but does not include status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.</p>
@@ -287,8 +287,8 @@ class PolicyGenerationResource:
     def list_policy_generation_assets(
         self,
         policy_generation_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         *,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         next_token: Optional[
             "capo_bedrock_agentcore_control.types.next_token.NextToken"
@@ -417,10 +417,10 @@ class AsyncPolicyGenerationResource:
     async def create(
         self,
         policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
+        *,
         resource: "capo_bedrock_agentcore_control.types.resource.Resource",
         content: "capo_bedrock_agentcore_control.types.content.Content",
         name: "capo_bedrock_agentcore_control.types.policy_generation_name.PolicyGenerationName",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -485,8 +485,8 @@ class AsyncPolicyGenerationResource:
     async def read(
         self,
         policy_generation_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         *,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.get_policy_generation_response.GetPolicyGenerationResponse":
         """<p>Retrieves information about a policy generation request within the AgentCore Policy system. Policy generation converts natural language descriptions into Dogwood policy statements using AI-powered translation, enabling non-technical users to create policies.</p>
@@ -600,8 +600,8 @@ class AsyncPolicyGenerationResource:
     async def get_policy_generation_summary(
         self,
         policy_generation_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         *,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.get_policy_generation_summary_response.GetPolicyGenerationSummaryResponse":
         """<p>Retrieves a metadata-only summary of a specific policy generation request without decrypting customer content. This lightweight read operation returns resource identifiers, status, timestamps, and findings, but does not include status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed.</p>
@@ -653,8 +653,8 @@ class AsyncPolicyGenerationResource:
     async def list_policy_generation_assets(
         self,
         policy_generation_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
-        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         *,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         next_token: Optional[
             "capo_bedrock_agentcore_control.types.next_token.NextToken"

@@ -538,8 +538,8 @@ class CloudWatchLogsClient:
 
     def associate_kms_key(
         self,
-        kms_key_id: "capo_cloudwatch_logs.types.kms_key_id.KmsKeyId",
         *,
+        kms_key_id: "capo_cloudwatch_logs.types.kms_key_id.KmsKeyId",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         log_group_name: Optional[
             "capo_cloudwatch_logs.types.log_group_name.LogGroupName"
@@ -596,9 +596,9 @@ class CloudWatchLogsClient:
 
     def associate_source_to_s3_table_integration(
         self,
+        *,
         integration_arn: "capo_cloudwatch_logs.types.arn.Arn",
         data_source: "capo_cloudwatch_logs.types.data_source.DataSource",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.associate_source_to_s3_table_integration_response.AssociateSourceToS3TableIntegrationResponse":
         """<p>Associates a data source with an S3 Table Integration for query access in the 'logs' namespace. This enables querying log data using analytics engines that support Iceberg such as Amazon Athena, Amazon Redshift, and Apache Spark.</p>
@@ -648,8 +648,8 @@ class CloudWatchLogsClient:
 
     def cancel_export_task(
         self,
-        task_id: "capo_cloudwatch_logs.types.export_task_id.ExportTaskId",
         *,
+        task_id: "capo_cloudwatch_logs.types.export_task_id.ExportTaskId",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Cancels the specified export task.</p> <p>The task must be in the <code>PENDING</code> or <code>RUNNING</code> state.</p>
@@ -694,8 +694,8 @@ class CloudWatchLogsClient:
 
     def cancel_import_task(
         self,
-        import_id: "capo_cloudwatch_logs.types.import_id.ImportId",
         *,
+        import_id: "capo_cloudwatch_logs.types.import_id.ImportId",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.cancel_import_task_response.CancelImportTaskResponse":
         """<p>Cancels an active import task and stops importing data from the CloudTrail Lake Event Data Store.</p>
@@ -743,9 +743,9 @@ class CloudWatchLogsClient:
 
     def create_delivery(
         self,
+        *,
         delivery_source_name: "capo_cloudwatch_logs.types.delivery_source_name.DeliverySourceName",
         delivery_destination_arn: "capo_cloudwatch_logs.types.arn.Arn",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         record_fields: Optional[
             "capo_cloudwatch_logs.types.record_fields.RecordFields"
@@ -819,11 +819,11 @@ class CloudWatchLogsClient:
 
     def create_export_task(
         self,
+        *,
         log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         from_: "capo_cloudwatch_logs.types.timestamp.Timestamp",
         to: "capo_cloudwatch_logs.types.timestamp.Timestamp",
         destination: "capo_cloudwatch_logs.types.export_destination_bucket.ExportDestinationBucket",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         task_name: Optional[
             "capo_cloudwatch_logs.types.export_task_name.ExportTaskName"
@@ -896,9 +896,9 @@ class CloudWatchLogsClient:
 
     def create_import_task(
         self,
+        *,
         import_source_arn: "capo_cloudwatch_logs.types.arn.Arn",
         import_role_arn: "capo_cloudwatch_logs.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         import_filter: Optional[
             "capo_cloudwatch_logs.types.import_filter.ImportFilter"
@@ -956,8 +956,8 @@ class CloudWatchLogsClient:
 
     def create_log_anomaly_detector(
         self,
-        log_group_arn_list: "capo_cloudwatch_logs.types.log_group_arn_list.LogGroupArnList",
         *,
+        log_group_arn_list: "capo_cloudwatch_logs.types.log_group_arn_list.LogGroupArnList",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         detector_name: Optional[
             "capo_cloudwatch_logs.types.detector_name.DetectorName"
@@ -1039,8 +1039,8 @@ class CloudWatchLogsClient:
 
     def create_log_group(
         self,
-        log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         *,
+        log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         kms_key_id: Optional["capo_cloudwatch_logs.types.kms_key_id.KmsKeyId"] = None,
         tags: Optional["capo_cloudwatch_logs.types.tags.Tags"] = None,
@@ -1106,9 +1106,9 @@ class CloudWatchLogsClient:
 
     def create_log_stream(
         self,
+        *,
         log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         log_stream_name: "capo_cloudwatch_logs.types.log_stream_name.LogStreamName",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Creates a log stream for the specified log group. A log stream is a sequence of log events that originate from a single source, such as an application instance or a resource that is being monitored.</p> <p>There is no limit on the number of log streams that you can create for a log group. There is a limit of 50 TPS on <code>CreateLogStream</code> operations, after which transactions are throttled.</p> <p>You must use the following guidelines when naming a log stream:</p> <ul> <li> <p>Log stream names must be unique within the log group.</p> </li> <li> <p>Log stream names can be between 1 and 512 characters long.</p> </li> <li> <p>Don't use ':' (colon) or '*' (asterisk) characters.</p> </li> </ul>
@@ -1155,8 +1155,8 @@ class CloudWatchLogsClient:
 
     def create_lookup_table(
         self,
-        lookup_table_name: "capo_cloudwatch_logs.types.lookup_table_name.LookupTableName",
         *,
+        lookup_table_name: "capo_cloudwatch_logs.types.lookup_table_name.LookupTableName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         description: Optional[
             "capo_cloudwatch_logs.types.lookup_table_description.LookupTableDescription"
@@ -1227,12 +1227,12 @@ class CloudWatchLogsClient:
 
     def create_scheduled_query(
         self,
+        *,
         name: "capo_cloudwatch_logs.types.scheduled_query_name.ScheduledQueryName",
         query_language: "capo_cloudwatch_logs.types.query_language.QueryLanguage",
         query_string: "capo_cloudwatch_logs.types.query_string.QueryString",
         schedule_expression: "capo_cloudwatch_logs.types.schedule_expression.ScheduleExpression",
         execution_role_arn: "capo_cloudwatch_logs.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         description: Optional[
             "capo_cloudwatch_logs.types.scheduled_query_description.ScheduledQueryDescription"
@@ -1348,9 +1348,9 @@ class CloudWatchLogsClient:
 
     def delete_account_policy(
         self,
+        *,
         policy_name: "capo_cloudwatch_logs.types.policy_name.PolicyName",
         policy_type: "capo_cloudwatch_logs.types.policy_type.PolicyType",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         dry_run: Optional["capo_cloudwatch_logs.types.dry_run.DryRun"] = None,
     ) -> "capo_cloudwatch_logs.types.delete_account_policy_response.DeleteAccountPolicyResponse":
@@ -1403,8 +1403,8 @@ class CloudWatchLogsClient:
 
     def delete_data_protection_policy(
         self,
-        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         *,
+        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes the data protection policy from the specified log group. </p> <p>For more information about data protection policies, see <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDataProtectionPolicy.html">PutDataProtectionPolicy</a>.</p>
@@ -1449,8 +1449,8 @@ class CloudWatchLogsClient:
 
     def delete_delivery(
         self,
-        id: "capo_cloudwatch_logs.types.delivery_id.DeliveryId",
         *,
+        id: "capo_cloudwatch_logs.types.delivery_id.DeliveryId",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes a <i>delivery</i>. A delivery is a connection between a logical <i>delivery source</i> and a logical <i>delivery destination</i>. Deleting a delivery only deletes the connection between the delivery source and delivery destination. It does not delete the delivery destination or the delivery source.</p>
@@ -1497,8 +1497,8 @@ class CloudWatchLogsClient:
 
     def delete_delivery_destination(
         self,
-        name: "capo_cloudwatch_logs.types.delivery_destination_name.DeliveryDestinationName",
         *,
+        name: "capo_cloudwatch_logs.types.delivery_destination_name.DeliveryDestinationName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes a <i>delivery destination</i>. A delivery is a connection between a logical <i>delivery source</i> and a logical <i>delivery destination</i>.</p> <p>You can't delete a delivery destination if any current deliveries are associated with it. To find whether any deliveries are associated with this delivery destination, use the <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DescribeDeliveries.html">DescribeDeliveries</a> operation and check the <code>deliveryDestinationArn</code> field in the results.</p>
@@ -1545,8 +1545,8 @@ class CloudWatchLogsClient:
 
     def delete_delivery_destination_policy(
         self,
-        delivery_destination_name: "capo_cloudwatch_logs.types.delivery_destination_name.DeliveryDestinationName",
         *,
+        delivery_destination_name: "capo_cloudwatch_logs.types.delivery_destination_name.DeliveryDestinationName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes a delivery destination policy. For more information about these policies, see <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestinationPolicy.html">PutDeliveryDestinationPolicy</a>.</p>
@@ -1591,8 +1591,8 @@ class CloudWatchLogsClient:
 
     def delete_delivery_source(
         self,
-        name: "capo_cloudwatch_logs.types.delivery_source_name.DeliverySourceName",
         *,
+        name: "capo_cloudwatch_logs.types.delivery_source_name.DeliverySourceName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes a <i>delivery source</i>. A delivery is a connection between a logical <i>delivery source</i> and a logical <i>delivery destination</i>.</p> <p>You can't delete a delivery source if any current deliveries are associated with it. To find whether any deliveries are associated with this delivery source, use the <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DescribeDeliveries.html">DescribeDeliveries</a> operation and check the <code>deliverySourceName</code> field in the results.</p>
@@ -1639,8 +1639,8 @@ class CloudWatchLogsClient:
 
     def delete_destination(
         self,
-        destination_name: "capo_cloudwatch_logs.types.destination_name.DestinationName",
         *,
+        destination_name: "capo_cloudwatch_logs.types.destination_name.DestinationName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified destination, and eventually disables all the subscription filters that publish to it. This operation does not delete the physical resource encapsulated by the destination.</p>
@@ -1685,8 +1685,8 @@ class CloudWatchLogsClient:
 
     def delete_index_policy(
         self,
-        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         *,
+        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.delete_index_policy_response.DeleteIndexPolicyResponse":
         """<p>Deletes a log-group level field index policy that was applied to a single log group. The indexing of the log events that happened before you delete the policy will still be used for as many as 30 days to improve CloudWatch Logs Insights queries.</p> <p>If the deleted policy included facet configurations, those facets will no longer be available for interactive exploration in the CloudWatch Logs Insights console for this log group. However, facet data is retained for up to 30 days.</p> <p>You can't use this operation to delete an account-level index policy. Instead, use <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DeleteAccountPolicy.html">DeleteAccountPolicy</a>.</p> <p>If you delete a log-group level field index policy and there is an account-level field index policy, in a few minutes the log group begins using that account-wide policy to index new incoming log events. This operation only affects log group-level policies, including any facet configurations, and preserves any data source-based account policies that may apply to the log group.</p>
@@ -1734,8 +1734,8 @@ class CloudWatchLogsClient:
 
     def delete_integration(
         self,
-        integration_name: "capo_cloudwatch_logs.types.integration_name.IntegrationName",
         *,
+        integration_name: "capo_cloudwatch_logs.types.integration_name.IntegrationName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         force: Optional["capo_cloudwatch_logs.types.force.Force"] = None,
     ) -> "capo_cloudwatch_logs.types.delete_integration_response.DeleteIntegrationResponse":
@@ -1786,8 +1786,8 @@ class CloudWatchLogsClient:
 
     def delete_log_anomaly_detector(
         self,
-        anomaly_detector_arn: "capo_cloudwatch_logs.types.anomaly_detector_arn.AnomalyDetectorArn",
         *,
+        anomaly_detector_arn: "capo_cloudwatch_logs.types.anomaly_detector_arn.AnomalyDetectorArn",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified CloudWatch Logs anomaly detector.</p>
@@ -1832,8 +1832,8 @@ class CloudWatchLogsClient:
 
     def delete_log_group(
         self,
-        log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         *,
+        log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified log group and permanently deletes all the archived log events associated with the log group.</p>
@@ -1879,9 +1879,9 @@ class CloudWatchLogsClient:
 
     def delete_log_stream(
         self,
+        *,
         log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         log_stream_name: "capo_cloudwatch_logs.types.log_stream_name.LogStreamName",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified log stream and permanently deletes all the archived log events associated with the log stream.</p>
@@ -1929,8 +1929,8 @@ class CloudWatchLogsClient:
 
     def delete_lookup_table(
         self,
-        lookup_table_arn: "capo_cloudwatch_logs.types.arn.Arn",
         *,
+        lookup_table_arn: "capo_cloudwatch_logs.types.arn.Arn",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes a lookup table permanently. This operation cannot be undone.</p> <p>Queries that reference a deleted table will return an error. Before deleting a lookup table, review any saved queries or dashboards that may reference it.</p>
@@ -1975,9 +1975,9 @@ class CloudWatchLogsClient:
 
     def delete_metric_filter(
         self,
+        *,
         log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         filter_name: "capo_cloudwatch_logs.types.filter_name.FilterName",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified metric filter.</p>
@@ -2024,8 +2024,8 @@ class CloudWatchLogsClient:
 
     def delete_query_definition(
         self,
-        query_definition_id: "capo_cloudwatch_logs.types.query_id.QueryId",
         *,
+        query_definition_id: "capo_cloudwatch_logs.types.query_id.QueryId",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.delete_query_definition_response.DeleteQueryDefinitionResponse":
         """<p>Deletes a saved CloudWatch Logs Insights query definition. A query definition contains details about a saved CloudWatch Logs Insights query.</p> <p>Each <code>DeleteQueryDefinition</code> operation can delete one query definition.</p> <p>You must have the <code>logs:DeleteQueryDefinition</code> permission to be able to perform this operation.</p>
@@ -2129,8 +2129,8 @@ class CloudWatchLogsClient:
 
     def delete_retention_policy(
         self,
-        log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         *,
+        log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified retention policy.</p> <p>Log events do not expire if they belong to log groups without a retention policy.</p> <p>If an account-level retention policy applies to this log group, the log group uses the retention period from that policy. For more information about account-level retention policies, see <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutAccountPolicy.html">PutAccountPolicy</a>.</p>
@@ -2175,8 +2175,8 @@ class CloudWatchLogsClient:
 
     def delete_scheduled_query(
         self,
-        identifier: "capo_cloudwatch_logs.types.scheduled_query_identifier.ScheduledQueryIdentifier",
         *,
+        identifier: "capo_cloudwatch_logs.types.scheduled_query_identifier.ScheduledQueryIdentifier",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.delete_scheduled_query_response.DeleteScheduledQueryResponse":
         """<p>Deletes a scheduled query and stops all future executions. This operation also removes any configured actions and associated resources.</p>
@@ -2224,9 +2224,9 @@ class CloudWatchLogsClient:
 
     def delete_subscription_filter(
         self,
+        *,
         log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         filter_name: "capo_cloudwatch_logs.types.filter_name.FilterName",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified subscription filter.</p>
@@ -2273,8 +2273,8 @@ class CloudWatchLogsClient:
 
     def delete_syslog_configuration(
         self,
-        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         *,
+        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         vpc_endpoint_id: Optional[
             "capo_cloudwatch_logs.types.vpc_endpoint_id.VpcEndpointId"
@@ -2328,8 +2328,8 @@ class CloudWatchLogsClient:
 
     def delete_transformer(
         self,
-        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         *,
+        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Deletes the log transformer for the specified log group. As soon as you do this, the transformation of incoming log events according to that transformer stops. If this account has an account-level transformer that applies to this log group, the log group begins using that account-level transformer when this log-group level transformer is deleted.</p> <p>After you delete a transformer, be sure to edit any metric filters or subscription filters that relied on the transformed versions of the log events.</p>
@@ -2375,8 +2375,8 @@ class CloudWatchLogsClient:
 
     def describe_account_policies(
         self,
-        policy_type: "capo_cloudwatch_logs.types.policy_type.PolicyType",
         *,
+        policy_type: "capo_cloudwatch_logs.types.policy_type.PolicyType",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         policy_name: Optional[
             "capo_cloudwatch_logs.types.policy_name.PolicyName"
@@ -2961,8 +2961,8 @@ class CloudWatchLogsClient:
 
     def describe_field_indexes(
         self,
-        log_group_identifiers: "capo_cloudwatch_logs.types.describe_field_indexes_log_group_identifiers.DescribeFieldIndexesLogGroupIdentifiers",
         *,
+        log_group_identifiers: "capo_cloudwatch_logs.types.describe_field_indexes_log_group_identifiers.DescribeFieldIndexesLogGroupIdentifiers",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         index_categories: Optional[
             "capo_cloudwatch_logs.types.index_categories.IndexCategories"
@@ -3019,8 +3019,8 @@ class CloudWatchLogsClient:
 
     def describe_import_task_batches(
         self,
-        import_id: "capo_cloudwatch_logs.types.import_id.ImportId",
         *,
+        import_id: "capo_cloudwatch_logs.types.import_id.ImportId",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         batch_import_status: Optional[
             "capo_cloudwatch_logs.types.import_status_list.ImportStatusList"
@@ -3153,8 +3153,8 @@ class CloudWatchLogsClient:
 
     def describe_index_policies(
         self,
-        log_group_identifiers: "capo_cloudwatch_logs.types.describe_index_policies_log_group_identifiers.DescribeIndexPoliciesLogGroupIdentifiers",
         *,
+        log_group_identifiers: "capo_cloudwatch_logs.types.describe_index_policies_log_group_identifiers.DescribeIndexPoliciesLogGroupIdentifiers",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         next_token: Optional["capo_cloudwatch_logs.types.next_token.NextToken"] = None,
     ) -> "capo_cloudwatch_logs.types.describe_index_policies_response.DescribeIndexPoliciesResponse":
@@ -3829,8 +3829,8 @@ class CloudWatchLogsClient:
 
     def describe_subscription_filters(
         self,
-        log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         *,
+        log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         filter_name_prefix: Optional[
             "capo_cloudwatch_logs.types.filter_name.FilterName"
@@ -3892,8 +3892,8 @@ class CloudWatchLogsClient:
 
     def iter_describe_subscription_filters(
         self,
-        log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         *,
+        log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         filter_name_prefix: Optional[
             "capo_cloudwatch_logs.types.filter_name.FilterName"
@@ -3906,8 +3906,8 @@ class CloudWatchLogsClient:
         _token = next_token
         while True:
             _response = self.describe_subscription_filters(
-                log_group_name=log_group_name,
                 config_overrides=config_overrides,
+                log_group_name=log_group_name,
                 filter_name_prefix=filter_name_prefix,
                 next_token=_token,
                 limit=limit,
@@ -3976,8 +3976,8 @@ class CloudWatchLogsClient:
 
     def disassociate_source_from_s3_table_integration(
         self,
-        identifier: "capo_cloudwatch_logs.types.s3_table_integration_source_identifier.S3TableIntegrationSourceIdentifier",
         *,
+        identifier: "capo_cloudwatch_logs.types.s3_table_integration_source_identifier.S3TableIntegrationSourceIdentifier",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.disassociate_source_from_s3_table_integration_response.DisassociateSourceFromS3TableIntegrationResponse":
         """<p>Disassociates a data source from an S3 Table Integration, removing query access and deleting all associated data from the integration.</p>
@@ -4187,8 +4187,8 @@ class CloudWatchLogsClient:
 
     def get_data_protection_policy(
         self,
-        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         *,
+        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.get_data_protection_policy_response.GetDataProtectionPolicyResponse":
         """<p>Returns information about a log group data protection policy.</p>
@@ -4235,8 +4235,8 @@ class CloudWatchLogsClient:
 
     def get_delivery(
         self,
-        id: "capo_cloudwatch_logs.types.delivery_id.DeliveryId",
         *,
+        id: "capo_cloudwatch_logs.types.delivery_id.DeliveryId",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.get_delivery_response.GetDeliveryResponse":
         """<p>Returns complete information about one logical <i>delivery</i>. A delivery is a connection between a <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html"> <i>delivery source</i> </a> and a <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html"> <i>delivery destination</i> </a>.</p> <p>A delivery source represents an Amazon Web Services resource that sends logs to an logs delivery destination. The destination can be CloudWatch Logs, Amazon S3, or Firehose. Only some Amazon Web Services services support being configured as a delivery source. These services are listed in <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AWS-logs-and-resource-policy.html">Enable logging from Amazon Web Services services.</a> </p> <p>You need to specify the delivery <code>id</code> in this operation. You can find the IDs of the deliveries in your account with the <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DescribeDeliveries.html">DescribeDeliveries</a> operation.</p>
@@ -4284,8 +4284,8 @@ class CloudWatchLogsClient:
 
     def get_delivery_destination(
         self,
-        name: "capo_cloudwatch_logs.types.delivery_destination_name.DeliveryDestinationName",
         *,
+        name: "capo_cloudwatch_logs.types.delivery_destination_name.DeliveryDestinationName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.get_delivery_destination_response.GetDeliveryDestinationResponse":
         """<p>Retrieves complete information about one delivery destination.</p>
@@ -4333,8 +4333,8 @@ class CloudWatchLogsClient:
 
     def get_delivery_destination_policy(
         self,
-        delivery_destination_name: "capo_cloudwatch_logs.types.delivery_destination_name.DeliveryDestinationName",
         *,
+        delivery_destination_name: "capo_cloudwatch_logs.types.delivery_destination_name.DeliveryDestinationName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.get_delivery_destination_policy_response.GetDeliveryDestinationPolicyResponse":
         """<p>Retrieves the delivery destination policy assigned to the delivery destination that you specify. For more information about delivery destinations and their policies, see <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestinationPolicy.html">PutDeliveryDestinationPolicy</a>.</p>
@@ -4380,8 +4380,8 @@ class CloudWatchLogsClient:
 
     def get_delivery_source(
         self,
-        name: "capo_cloudwatch_logs.types.delivery_source_name.DeliverySourceName",
         *,
+        name: "capo_cloudwatch_logs.types.delivery_source_name.DeliverySourceName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.get_delivery_source_response.GetDeliverySourceResponse":
         """<p>Retrieves complete information about one delivery source.</p>
@@ -4429,8 +4429,8 @@ class CloudWatchLogsClient:
 
     def get_integration(
         self,
-        integration_name: "capo_cloudwatch_logs.types.integration_name.IntegrationName",
         *,
+        integration_name: "capo_cloudwatch_logs.types.integration_name.IntegrationName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.get_integration_response.GetIntegrationResponse":
         """<p>Returns information about one integration between CloudWatch Logs and OpenSearch Service. </p>
@@ -4476,8 +4476,8 @@ class CloudWatchLogsClient:
 
     def get_log_anomaly_detector(
         self,
-        anomaly_detector_arn: "capo_cloudwatch_logs.types.anomaly_detector_arn.AnomalyDetectorArn",
         *,
+        anomaly_detector_arn: "capo_cloudwatch_logs.types.anomaly_detector_arn.AnomalyDetectorArn",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.get_log_anomaly_detector_response.GetLogAnomalyDetectorResponse":
         """<p>Retrieves information about the log anomaly detector that you specify. The KMS key ARN detected is valid.</p>
@@ -4524,8 +4524,8 @@ class CloudWatchLogsClient:
 
     def get_log_events(
         self,
-        log_stream_name: "capo_cloudwatch_logs.types.log_stream_name.LogStreamName",
         *,
+        log_stream_name: "capo_cloudwatch_logs.types.log_stream_name.LogStreamName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         log_group_name: Optional[
             "capo_cloudwatch_logs.types.log_group_name.LogGroupName"
@@ -4609,8 +4609,8 @@ class CloudWatchLogsClient:
 
     def iter_get_log_events(
         self,
-        log_stream_name: "capo_cloudwatch_logs.types.log_stream_name.LogStreamName",
         *,
+        log_stream_name: "capo_cloudwatch_logs.types.log_stream_name.LogStreamName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         log_group_name: Optional[
             "capo_cloudwatch_logs.types.log_group_name.LogGroupName"
@@ -4630,10 +4630,10 @@ class CloudWatchLogsClient:
         _token = next_token
         while True:
             _response = self.get_log_events(
-                log_stream_name=log_stream_name,
                 config_overrides=config_overrides,
                 log_group_name=log_group_name,
                 log_group_identifier=log_group_identifier,
+                log_stream_name=log_stream_name,
                 start_time=start_time,
                 end_time=end_time,
                 next_token=_token,
@@ -4651,9 +4651,9 @@ class CloudWatchLogsClient:
 
     def get_log_fields(
         self,
+        *,
         data_source_name: "capo_cloudwatch_logs.types.data_source_name.DataSourceName",
         data_source_type: "capo_cloudwatch_logs.types.data_source_type.DataSourceType",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.get_log_fields_response.GetLogFieldsResponse":
         """<p>Discovers available fields for a specific data source and type. The response includes any field modifications introduced through pipelines, such as new fields or changed field types. </p>
@@ -4762,8 +4762,8 @@ class CloudWatchLogsClient:
 
     def get_log_object(
         self,
-        log_object_pointer: "capo_cloudwatch_logs.types.log_object_pointer.LogObjectPointer",
         *,
+        log_object_pointer: "capo_cloudwatch_logs.types.log_object_pointer.LogObjectPointer",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         unmask: Optional["capo_cloudwatch_logs.types.unmask.Unmask"] = None,
     ) -> "capo_cloudwatch_logs.types.get_log_object_response.GetLogObjectResponse":
@@ -4825,8 +4825,8 @@ class CloudWatchLogsClient:
 
     def get_log_record(
         self,
-        log_record_pointer: "capo_cloudwatch_logs.types.log_record_pointer.LogRecordPointer",
         *,
+        log_record_pointer: "capo_cloudwatch_logs.types.log_record_pointer.LogRecordPointer",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         unmask: Optional["capo_cloudwatch_logs.types.unmask.Unmask"] = None,
     ) -> "capo_cloudwatch_logs.types.get_log_record_response.GetLogRecordResponse":
@@ -4877,8 +4877,8 @@ class CloudWatchLogsClient:
 
     def get_lookup_table(
         self,
-        lookup_table_arn: "capo_cloudwatch_logs.types.arn.Arn",
         *,
+        lookup_table_arn: "capo_cloudwatch_logs.types.arn.Arn",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.get_lookup_table_response.GetLookupTableResponse":
         """<p>Retrieves the full content of a lookup table, including the CSV data.</p>
@@ -4925,8 +4925,8 @@ class CloudWatchLogsClient:
 
     def get_query_results(
         self,
-        query_id: "capo_cloudwatch_logs.types.query_id.QueryId",
         *,
+        query_id: "capo_cloudwatch_logs.types.query_id.QueryId",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         next_token: Optional[
             "capo_cloudwatch_logs.types.get_query_results_next_token.GetQueryResultsNextToken"
@@ -4986,8 +4986,8 @@ class CloudWatchLogsClient:
 
     def get_scheduled_query(
         self,
-        identifier: "capo_cloudwatch_logs.types.scheduled_query_identifier.ScheduledQueryIdentifier",
         *,
+        identifier: "capo_cloudwatch_logs.types.scheduled_query_identifier.ScheduledQueryIdentifier",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.get_scheduled_query_response.GetScheduledQueryResponse":
         """<p>Retrieves details about a specific scheduled query, including its configuration, execution status, and metadata.</p>
@@ -5035,10 +5035,10 @@ class CloudWatchLogsClient:
 
     def get_scheduled_query_history(
         self,
+        *,
         identifier: "capo_cloudwatch_logs.types.scheduled_query_identifier.ScheduledQueryIdentifier",
         start_time: "capo_cloudwatch_logs.types.timestamp.Timestamp",
         end_time: "capo_cloudwatch_logs.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         execution_statuses: Optional[
             "capo_cloudwatch_logs.types.execution_status_list.ExecutionStatusList"
@@ -5105,10 +5105,10 @@ class CloudWatchLogsClient:
 
     def iter_get_scheduled_query_history(
         self,
+        *,
         identifier: "capo_cloudwatch_logs.types.scheduled_query_identifier.ScheduledQueryIdentifier",
         start_time: "capo_cloudwatch_logs.types.timestamp.Timestamp",
         end_time: "capo_cloudwatch_logs.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         execution_statuses: Optional[
             "capo_cloudwatch_logs.types.execution_status_list.ExecutionStatusList"
@@ -5121,10 +5121,10 @@ class CloudWatchLogsClient:
         _token = next_token
         while True:
             _response = self.get_scheduled_query_history(
+                config_overrides=config_overrides,
                 identifier=identifier,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 execution_statuses=execution_statuses,
                 max_results=max_results,
                 next_token=_token,
@@ -5180,8 +5180,8 @@ class CloudWatchLogsClient:
 
     def get_transformer(
         self,
-        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         *,
+        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.get_transformer_response.GetTransformerResponse":
         """<p>Returns the information about the log transformer associated with this log group.</p> <p>This operation returns data only for transformers created at the log group level. To get information for an account-level transformer, use <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DescribeAccountPolicies.html">DescribeAccountPolicies</a>.</p>
@@ -5228,8 +5228,8 @@ class CloudWatchLogsClient:
 
     def list_aggregate_log_group_summaries(
         self,
-        group_by: "capo_cloudwatch_logs.types.list_aggregate_log_group_summaries_group_by.ListAggregateLogGroupSummariesGroupBy",
         *,
+        group_by: "capo_cloudwatch_logs.types.list_aggregate_log_group_summaries_group_by.ListAggregateLogGroupSummariesGroupBy",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         account_identifiers: Optional[
             "capo_cloudwatch_logs.types.account_ids.AccountIds"
@@ -5314,8 +5314,8 @@ class CloudWatchLogsClient:
 
     def iter_list_aggregate_log_group_summaries(
         self,
-        group_by: "capo_cloudwatch_logs.types.list_aggregate_log_group_summaries_group_by.ListAggregateLogGroupSummariesGroupBy",
         *,
+        group_by: "capo_cloudwatch_logs.types.list_aggregate_log_group_summaries_group_by.ListAggregateLogGroupSummariesGroupBy",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         account_identifiers: Optional[
             "capo_cloudwatch_logs.types.account_ids.AccountIds"
@@ -5340,13 +5340,13 @@ class CloudWatchLogsClient:
         _token = next_token
         while True:
             _response = self.list_aggregate_log_group_summaries(
-                group_by=group_by,
                 config_overrides=config_overrides,
                 account_identifiers=account_identifiers,
                 include_linked_accounts=include_linked_accounts,
                 log_group_class=log_group_class,
                 log_group_name_pattern=log_group_name_pattern,
                 data_sources=data_sources,
+                group_by=group_by,
                 next_token=_token,
                 limit=limit,
             )
@@ -5697,8 +5697,8 @@ class CloudWatchLogsClient:
 
     def list_log_groups_for_query(
         self,
-        query_id: "capo_cloudwatch_logs.types.query_id.QueryId",
         *,
+        query_id: "capo_cloudwatch_logs.types.query_id.QueryId",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         next_token: Optional["capo_cloudwatch_logs.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -5754,8 +5754,8 @@ class CloudWatchLogsClient:
 
     def iter_list_log_groups_for_query(
         self,
-        query_id: "capo_cloudwatch_logs.types.query_id.QueryId",
         *,
+        query_id: "capo_cloudwatch_logs.types.query_id.QueryId",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         next_token: Optional["capo_cloudwatch_logs.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -5765,8 +5765,8 @@ class CloudWatchLogsClient:
         _token = next_token
         while True:
             _response = self.list_log_groups_for_query(
-                query_id=query_id,
                 config_overrides=config_overrides,
+                query_id=query_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5877,8 +5877,8 @@ class CloudWatchLogsClient:
 
     def list_sources_for_s3_table_integration(
         self,
-        integration_arn: "capo_cloudwatch_logs.types.arn.Arn",
         *,
+        integration_arn: "capo_cloudwatch_logs.types.arn.Arn",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         max_results: Optional[
             "capo_cloudwatch_logs.types.list_sources_for_s3_table_integration_max_results.ListSourcesForS3TableIntegrationMaxResults"
@@ -5935,8 +5935,8 @@ class CloudWatchLogsClient:
 
     def iter_list_sources_for_s3_table_integration(
         self,
-        integration_arn: "capo_cloudwatch_logs.types.arn.Arn",
         *,
+        integration_arn: "capo_cloudwatch_logs.types.arn.Arn",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         max_results: Optional[
             "capo_cloudwatch_logs.types.list_sources_for_s3_table_integration_max_results.ListSourcesForS3TableIntegrationMaxResults"
@@ -5946,8 +5946,8 @@ class CloudWatchLogsClient:
         _token = next_token
         while True:
             _response = self.list_sources_for_s3_table_integration(
-                integration_arn=integration_arn,
                 config_overrides=config_overrides,
+                integration_arn=integration_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -6029,8 +6029,8 @@ class CloudWatchLogsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_cloudwatch_logs.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_cloudwatch_logs.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Displays the tags associated with a CloudWatch Logs resource. Currently, log groups and destinations support tagging.</p>
@@ -6076,8 +6076,8 @@ class CloudWatchLogsClient:
 
     def list_tags_log_group(
         self,
-        log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         *,
+        log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.list_tags_log_group_response.ListTagsLogGroupResponse":
         """<important> <p>The ListTagsLogGroup operation is on the path to deprecation. We recommend that you use <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html">ListTagsForResource</a> instead.</p> </important> <p>Lists the tags for the specified log group.</p>
@@ -6122,10 +6122,10 @@ class CloudWatchLogsClient:
 
     def put_account_policy(
         self,
+        *,
         policy_name: "capo_cloudwatch_logs.types.policy_name.PolicyName",
         policy_document: "capo_cloudwatch_logs.types.account_policy_document.AccountPolicyDocument",
         policy_type: "capo_cloudwatch_logs.types.policy_type.PolicyType",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         scope: Optional["capo_cloudwatch_logs.types.scope.Scope"] = None,
         selection_criteria: Optional[
@@ -6192,9 +6192,9 @@ class CloudWatchLogsClient:
 
     def put_bearer_token_authentication(
         self,
+        *,
         log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         bearer_token_authentication_enabled: "capo_cloudwatch_logs.types.bearer_token_authentication_enabled.BearerTokenAuthenticationEnabled",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         r"""<p>Enables or disables bearer token authentication for the specified log group. When enabled on a log group, bearer token authentication is enabled on operations until it is explicitly disabled.</p> <p>For information about the parameters that are common to all actions, see <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/CommonParameters.html">Common Parameters</a>.</p>
@@ -6243,9 +6243,9 @@ class CloudWatchLogsClient:
 
     def put_data_protection_policy(
         self,
+        *,
         log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         policy_document: "capo_cloudwatch_logs.types.data_protection_policy_document.DataProtectionPolicyDocument",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.put_data_protection_policy_response.PutDataProtectionPolicyResponse":
         """<p>Creates a data protection policy for the specified log group. A data protection policy can help safeguard sensitive data that's ingested by the log group by auditing and masking the sensitive log data.</p> <important> <p>Sensitive data is detected and masked when it is ingested into the log group. When you set a data protection policy, log events ingested into the log group before that time are not masked.</p> </important> <p>By default, when a user views a log event that includes masked data, the sensitive data is replaced by asterisks. A user who has the <code>logs:Unmask</code> permission can use a <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetLogEvents.html">GetLogEvents</a> or <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_FilterLogEvents.html">FilterLogEvents</a> operation with the <code>unmask</code> parameter set to <code>true</code> to view the unmasked log events. Users with the <code>logs:Unmask</code> can also view unmasked data in the CloudWatch Logs console by running a CloudWatch Logs Insights query with the <code>unmask</code> query command.</p> <p>For more information, including a list of types of data that can be audited and masked, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html">Protect sensitive log data with masking</a>.</p> <p>The <code>PutDataProtectionPolicy</code> operation applies to only the specified log group. You can also use <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutAccountPolicy.html">PutAccountPolicy</a> to create an account-level data protection policy that applies to all log groups in the account, including both existing log groups and log groups that are created level. If a log group has its own data protection policy and the account also has an account-level data protection policy, then the two policies are cumulative. Any sensitive term specified in either policy is masked.</p>
@@ -6295,8 +6295,8 @@ class CloudWatchLogsClient:
 
     def put_delivery_destination(
         self,
-        name: "capo_cloudwatch_logs.types.delivery_destination_name.DeliveryDestinationName",
         *,
+        name: "capo_cloudwatch_logs.types.delivery_destination_name.DeliveryDestinationName",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         output_format: Optional[
             "capo_cloudwatch_logs.types.output_format.OutputFormat"
@@ -6373,9 +6373,9 @@ class CloudWatchLogsClient:
 
     def put_delivery_destination_policy(
         self,
+        *,
         delivery_destination_name: "capo_cloudwatch_logs.types.delivery_destination_name.DeliveryDestinationName",
         delivery_destination_policy: "capo_cloudwatch_logs.types.delivery_destination_policy.DeliveryDestinationPolicy",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.put_delivery_destination_policy_response.PutDeliveryDestinationPolicyResponse":
         """<p>Creates and assigns an IAM policy that grants permissions to CloudWatch Logs to deliver logs cross-account to a specified destination in this account. To configure the delivery of logs from an Amazon Web Services service in another account to a logs delivery destination in the current account, you must do the following:</p> <ul> <li> <p>Create a delivery source, which is a logical object that represents the resource that is actually sending the logs. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliverySource.html">PutDeliverySource</a>.</p> </li> <li> <p>Create a <i>delivery destination</i>, which is a logical object that represents the actual delivery destination. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDeliveryDestination.html">PutDeliveryDestination</a>.</p> </li> <li> <p>Use this operation in the destination account to assign an IAM policy to the destination. This policy allows delivery to that destination. </p> </li> <li> <p>Create a <i>delivery</i> by pairing exactly one delivery source and one delivery destination. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateDelivery.html">CreateDelivery</a>.</p> </li> </ul> <p>Only some Amazon Web Services services support being configured as a delivery source. These services are listed as <b>Supported [V2 Permissions]</b> in the table at <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AWS-logs-and-resource-policy.html">Enabling logging from Amazon Web Services services.</a> </p> <p>The contents of the policy must include two statements. One statement enables general logs delivery, and the other allows delivery to the chosen destination. See the examples for the needed policies.</p>
@@ -6424,10 +6424,10 @@ class CloudWatchLogsClient:
 
     def put_delivery_source(
         self,
+        *,
         name: "capo_cloudwatch_logs.types.delivery_source_name.DeliverySourceName",
         resource_arn: "capo_cloudwatch_logs.types.arn.Arn",
         log_type: "capo_cloudwatch_logs.types.log_type.LogType",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         tags: Optional["capo_cloudwatch_logs.types.tags.Tags"] = None,
         delivery_source_configuration: Optional[
@@ -6490,10 +6490,10 @@ class CloudWatchLogsClient:
 
     def put_destination(
         self,
+        *,
         destination_name: "capo_cloudwatch_logs.types.destination_name.DestinationName",
         target_arn: "capo_cloudwatch_logs.types.target_arn.TargetArn",
         role_arn: "capo_cloudwatch_logs.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         tags: Optional["capo_cloudwatch_logs.types.tags.Tags"] = None,
     ) -> "capo_cloudwatch_logs.types.put_destination_response.PutDestinationResponse":
@@ -6547,9 +6547,9 @@ class CloudWatchLogsClient:
 
     def put_destination_policy(
         self,
+        *,
         destination_name: "capo_cloudwatch_logs.types.destination_name.DestinationName",
         access_policy: "capo_cloudwatch_logs.types.access_policy.AccessPolicy",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         force_update: Optional[
             "capo_cloudwatch_logs.types.force_update.ForceUpdate"
@@ -6601,9 +6601,9 @@ class CloudWatchLogsClient:
 
     def put_index_policy(
         self,
+        *,
         log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         policy_document: "capo_cloudwatch_logs.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.put_index_policy_response.PutIndexPolicyResponse":
         """<p>Creates or updates a <i>field index policy</i> for the specified log group. Only log groups in the Standard log class support field index policies. For more information about log classes, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html">Log classes</a>.</p> <p>You can use field index policies to create <i>field indexes</i> on fields found in log events in the log group. Creating field indexes speeds up and lowers the costs for CloudWatch Logs Insights queries that reference those field indexes, because these queries attempt to skip the processing of log events that are known to not match the indexed field. Good fields to index are fields that you often need to query for and fields or values that match only a small fraction of the total log events. Common examples of indexes include request ID, session ID, userID, and instance IDs. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Field-Indexing.html">Create field indexes to improve query performance and reduce costs</a>.</p> <p>You can configure indexed fields as <i>facets</i> to enable interactive exploration and filtering of your logs in the CloudWatch Logs Insights console. Facets allow you to view value distributions and counts for indexed fields without running queries. When you create a field index, you can optionally set it as a facet to enable this interactive analysis capability. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Facets.html">Use facets to group and explore logs</a>.</p> <p>To find the fields that are in your log group events, use the <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetLogGroupFields.html">GetLogGroupFields</a> operation.</p> <p>For example, suppose you have created a field index for <code>requestId</code>. Then, any CloudWatch Logs Insights query on that log group that includes <code>requestId = <i>value</i> </code> or <code>requestId IN [<i>value</i>, <i>value</i>, ...]</code> will process fewer log events to reduce costs, and have improved performance.</p> <p>CloudWatch Logs provides default field indexes for all log groups in the Standard log class. Default field indexes are automatically available for the following fields: </p> <ul> <li> <p> <code>@logStream</code> </p> </li> <li> <p> <code>@aws.region</code> </p> </li> <li> <p> <code>@aws.account</code> </p> </li> <li> <p> <code>@source.log</code> </p> </li> <li> <p> <code>traceId</code> </p> </li> </ul> <p>Default field indexes are in addition to any custom field indexes you define within your policy. Default field indexes are not counted towards your field index quota. </p> <p>Each index policy has the following quotas and restrictions:</p> <ul> <li> <p>As many as 20 fields can be included in the policy.</p> </li> <li> <p>Each field name can include as many as 100 characters.</p> </li> </ul> <p>Matches of log events to the names of indexed fields are case-sensitive. For example, a field index of <code>RequestId</code> won't match a log event containing <code>requestId</code>.</p> <p>Log group-level field index policies created with <code>PutIndexPolicy</code> override account-level field index policies created with <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutAccountPolicy.html">PutAccountPolicy</a> that apply to log groups. If you use <code>PutIndexPolicy</code> to create a field index policy for a log group, that log group uses only that policy for log group-level indexing, including any facet configurations. The log group ignores any account-wide field index policy that applies to log groups, but data source-based account policies may still apply.</p>
@@ -6653,10 +6653,10 @@ class CloudWatchLogsClient:
 
     def put_integration(
         self,
+        *,
         integration_name: "capo_cloudwatch_logs.types.integration_name.IntegrationName",
         resource_config: "capo_cloudwatch_logs.types.resource_config.ResourceConfig",
         integration_type: "capo_cloudwatch_logs.types.integration_type.IntegrationType",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.put_integration_response.PutIntegrationResponse":
         """<p>Creates an integration between CloudWatch Logs and another service in this account. Currently, only integrations with OpenSearch Service are supported, and currently you can have only one integration in your account.</p> <p>Integrating with OpenSearch Service makes it possible for you to create curated vended logs dashboards, powered by OpenSearch Service analytics. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-OpenSearch-Dashboards.html">Vended log dashboards powered by Amazon OpenSearch Service</a>.</p> <p>You can use this operation only to create a new integration. You can't modify an existing integration.</p>
@@ -6707,10 +6707,10 @@ class CloudWatchLogsClient:
 
     def put_log_events(
         self,
+        *,
         log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         log_stream_name: "capo_cloudwatch_logs.types.log_stream_name.LogStreamName",
         log_events: "capo_cloudwatch_logs.types.input_log_events.InputLogEvents",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         sequence_token: Optional[
             "capo_cloudwatch_logs.types.sequence_token.SequenceToken"
@@ -6773,9 +6773,9 @@ class CloudWatchLogsClient:
 
     def put_log_group_deletion_protection(
         self,
+        *,
         log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         deletion_protection_enabled: "capo_cloudwatch_logs.types.deletion_protection_enabled.DeletionProtectionEnabled",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         r"""<p>Enables or disables deletion protection for the specified log group. When enabled on a log group, deletion protection blocks all deletion operations until it is explicitly disabled.</p> <p>For information about the parameters that are common to all actions, see <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/CommonParameters.html">Common Parameters</a>.</p>
@@ -6824,11 +6824,11 @@ class CloudWatchLogsClient:
 
     def put_metric_filter(
         self,
+        *,
         log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         filter_name: "capo_cloudwatch_logs.types.filter_name.FilterName",
         filter_pattern: "capo_cloudwatch_logs.types.filter_pattern.FilterPattern",
         metric_transformations: "capo_cloudwatch_logs.types.metric_transformations.MetricTransformations",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         apply_on_transformed_logs: Optional[
             "capo_cloudwatch_logs.types.apply_on_transformed_logs.ApplyOnTransformedLogs"
@@ -6899,9 +6899,9 @@ class CloudWatchLogsClient:
 
     def put_query_definition(
         self,
+        *,
         name: "capo_cloudwatch_logs.types.query_definition_name.QueryDefinitionName",
         query_string: "capo_cloudwatch_logs.types.query_definition_string.QueryDefinitionString",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         query_language: Optional[
             "capo_cloudwatch_logs.types.query_language.QueryLanguage"
@@ -7048,9 +7048,9 @@ class CloudWatchLogsClient:
 
     def put_retention_policy(
         self,
+        *,
         log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         retention_in_days: "capo_cloudwatch_logs.types.days.Days",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Sets the retention of the specified log group. With a retention policy, you can configure the number of days for which to retain log events in the specified log group.</p> <p>Account-level retention policies created with <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutAccountPolicy.html">PutAccountPolicy</a> override the retention that you set with <code>PutRetentionPolicy</code>. If an account-level retention policy applies to the log group, this operation succeeds and CloudWatch Logs saves the retention period that you specify, but the retention period from the account-level policy continues to determine when log events in the log group expire. <code>DescribeLogGroups</code> returns the retention period from the policy in <code>retentionInDays</code> and the name of the policy in <code>retentionPolicyName</code>. The retention period that you set with this operation takes effect if the account-level policy no longer applies to the log group.</p> <note> <p>CloudWatch Logs doesn't immediately delete log events when they reach their retention setting. It typically takes up to 72 hours after that before log events are deleted, but in rare situations might take longer.</p> <p>To illustrate, imagine that you change a log group to have a longer retention setting when it contains log events that are past the expiration date, but haven't been deleted. Those log events will take up to 72 hours to be deleted after the new retention date is reached. To make sure that log data is deleted permanently, keep a log group at its lower retention setting until 72 hours after the previous retention period ends. Alternatively, wait to change the retention setting until you confirm that the earlier log events are deleted. </p> <p>When log events reach their retention setting they are marked for deletion. After they are marked for deletion, they do not add to your archival storage costs anymore, even if they are not actually deleted until later. These log events marked for deletion are also not included when you use an API to retrieve the <code>storedBytes</code> value to see how many bytes a log group is storing.</p> </note>
@@ -7096,8 +7096,8 @@ class CloudWatchLogsClient:
 
     def put_storage_tier_policy(
         self,
-        storage_tier: "capo_cloudwatch_logs.types.storage_tier.StorageTier",
         *,
+        storage_tier: "capo_cloudwatch_logs.types.storage_tier.StorageTier",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.put_storage_tier_policy_response.PutStorageTierPolicyResponse":
         """<p>Sets the storage tier policy for the account. When you set the storage tier to <code>INTELLIGENT_TIERING</code>, the service automatically moves log data to the most cost-effective storage tier based on access frequency.</p>
@@ -7145,10 +7145,10 @@ class CloudWatchLogsClient:
 
     def put_subscription_filter(
         self,
+        *,
         log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         filter_name: "capo_cloudwatch_logs.types.filter_name.FilterName",
         filter_pattern: "capo_cloudwatch_logs.types.filter_pattern.FilterPattern",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         destination_arn: Optional[
             "capo_cloudwatch_logs.types.destination_arn.DestinationArn"
@@ -7241,8 +7241,8 @@ class CloudWatchLogsClient:
 
     def put_syslog_configuration(
         self,
-        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         *,
+        log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         vpc_endpoint_id: Optional[
             "capo_cloudwatch_logs.types.vpc_endpoint_id.VpcEndpointId"
@@ -7296,9 +7296,9 @@ class CloudWatchLogsClient:
 
     def put_transformer(
         self,
+        *,
         log_group_identifier: "capo_cloudwatch_logs.types.log_group_identifier.LogGroupIdentifier",
         transformer_config: "capo_cloudwatch_logs.types.processors.Processors",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Creates or updates a <i>log transformer</i> for a single log group. You use log transformers to transform log events into a different format, making them easier for you to process and analyze. You can also transform logs from different sources into standardized formats that contains relevant, source-specific information.</p> <p>After you have created a transformer, CloudWatch Logs performs the transformations at the time of log ingestion. You can then refer to the transformed versions of the logs during operations such as querying with CloudWatch Logs Insights or creating metric filters or subscription filers.</p> <p>You can also use a transformer to copy metadata from metadata keys into the log events themselves. This metadata can include log group name, log stream name, account ID and Region.</p> <p>A transformer for a log group is a series of processors, where each processor applies one type of transformation to the log events ingested into this log group. The processors work one after another, in the order that you list them, like a pipeline. For more information about the available processors to use in a transformer, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html"> Processors that you can use</a>.</p> <p>Having log events in standardized format enables visibility across your applications for your log analysis, reporting, and alarming needs. CloudWatch Logs provides transformation for common log types with out-of-the-box transformation templates for major Amazon Web Services log sources such as VPC flow logs, Lambda, and Amazon RDS. You can use pre-built transformation templates or create custom transformation policies.</p> <p>You can create transformers only for the log groups in the Standard log class.</p> <p>You can also set up a transformer at the account level. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutAccountPolicy.html">PutAccountPolicy</a>. If there is both a log-group level transformer created with <code>PutTransformer</code> and an account-level transformer that could apply to the same log group, the log group uses only the log-group level transformer. It ignores the account-level transformer.</p>
@@ -7347,8 +7347,8 @@ class CloudWatchLogsClient:
 
     def start_live_tail(
         self,
-        log_group_identifiers: "capo_cloudwatch_logs.types.start_live_tail_log_group_identifiers.StartLiveTailLogGroupIdentifiers",
         *,
+        log_group_identifiers: "capo_cloudwatch_logs.types.start_live_tail_log_group_identifiers.StartLiveTailLogGroupIdentifiers",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         log_stream_names: Optional[
             "capo_cloudwatch_logs.types.input_log_stream_names.InputLogStreamNames"
@@ -7424,10 +7424,10 @@ class CloudWatchLogsClient:
 
     def start_query(
         self,
+        *,
         start_time: "capo_cloudwatch_logs.types.timestamp.Timestamp",
         end_time: "capo_cloudwatch_logs.types.timestamp.Timestamp",
         query_string: "capo_cloudwatch_logs.types.query_string.QueryString",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         query_language: Optional[
             "capo_cloudwatch_logs.types.query_language.QueryLanguage"
@@ -7509,8 +7509,8 @@ class CloudWatchLogsClient:
 
     def stop_query(
         self,
-        query_id: "capo_cloudwatch_logs.types.query_id.QueryId",
         *,
+        query_id: "capo_cloudwatch_logs.types.query_id.QueryId",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.stop_query_response.StopQueryResponse":
         """<p>Stops a CloudWatch Logs Insights query that is in progress. If the query has already ended, the operation returns an error indicating that the specified query is not running.</p> <p>This operation can be used to cancel both interactive queries and individual scheduled query executions. When used with scheduled queries, <code>StopQuery</code> cancels only the specific execution identified by the query ID, not the scheduled query configuration itself.</p>
@@ -7556,9 +7556,9 @@ class CloudWatchLogsClient:
 
     def tag_log_group(
         self,
+        *,
         log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         tags: "capo_cloudwatch_logs.types.tags.Tags",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<important> <p>The TagLogGroup operation is on the path to deprecation. We recommend that you use <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_TagResource.html">TagResource</a> instead.</p> </important> <p>Adds or updates the specified tags for the specified log group.</p> <p>To list the tags for a log group, use <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html">ListTagsForResource</a>. To remove tags, use <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_UntagResource.html">UntagResource</a>.</p> <p>For more information about tags, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html#log-group-tagging">Tag Log Groups in Amazon CloudWatch Logs</a> in the <i>Amazon CloudWatch Logs User Guide</i>.</p> <p>CloudWatch Logs doesn't support IAM policies that prevent users from assigning specified tags to log groups using the <code>aws:Resource/<i>key-name</i> </code> or <code>aws:TagKeys</code> condition keys. For more information about using tags to control access, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html">Controlling access to Amazon Web Services resources using tags</a>.</p>
@@ -7603,9 +7603,9 @@ class CloudWatchLogsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_cloudwatch_logs.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_cloudwatch_logs.types.tags.Tags",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Assigns one or more tags (key-value pairs) to the specified CloudWatch Logs resource. Currently, the only CloudWatch Logs resources that can be tagged are log groups and destinations. </p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values.</p> <p>Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters.</p> <p>You can use the <code>TagResource</code> action with a resource that already has tags. If you specify a new tag key for the alarm, this tag is appended to the list of tags associated with the alarm. If you specify a tag key that is already associated with the alarm, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a CloudWatch Logs resource.</p>
@@ -7652,9 +7652,9 @@ class CloudWatchLogsClient:
 
     def test_metric_filter(
         self,
+        *,
         filter_pattern: "capo_cloudwatch_logs.types.filter_pattern.FilterPattern",
         log_event_messages: "capo_cloudwatch_logs.types.test_event_messages.TestEventMessages",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.test_metric_filter_response.TestMetricFilterResponse":
         """<p>Tests the filter pattern of a metric filter against a sample of log event messages. You can use this operation to validate the correctness of a metric filter pattern.</p>
@@ -7700,9 +7700,9 @@ class CloudWatchLogsClient:
 
     def test_transformer(
         self,
+        *,
         transformer_config: "capo_cloudwatch_logs.types.processors.Processors",
         log_event_messages: "capo_cloudwatch_logs.types.test_event_messages.TestEventMessages",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> "capo_cloudwatch_logs.types.test_transformer_response.TestTransformerResponse":
         """<p>Use this operation to test a log transformer. You enter the transformer configuration and a set of log events to test with. The operation responds with an array that includes the original log events and the transformed versions.</p>
@@ -7750,9 +7750,9 @@ class CloudWatchLogsClient:
 
     def untag_log_group(
         self,
+        *,
         log_group_name: "capo_cloudwatch_logs.types.log_group_name.LogGroupName",
         tags: "capo_cloudwatch_logs.types.tag_list.TagList",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<important> <p>The UntagLogGroup operation is on the path to deprecation. We recommend that you use <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_UntagResource.html">UntagResource</a> instead.</p> </important> <p>Removes the specified tags from the specified log group.</p> <p>To list the tags for a log group, use <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html">ListTagsForResource</a>. To add tags, use <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_TagResource.html">TagResource</a>.</p> <p>When using IAM policies to control tag management for CloudWatch Logs log groups, the condition keys <code>aws:Resource/key-name</code> and <code>aws:TagKeys</code> cannot be used to restrict which tags users can assign. </p>
@@ -7796,9 +7796,9 @@ class CloudWatchLogsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_cloudwatch_logs.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_cloudwatch_logs.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
     ) -> None:
         """<p>Removes one or more tags from the specified resource.</p>
@@ -7844,8 +7844,8 @@ class CloudWatchLogsClient:
 
     def update_anomaly(
         self,
-        anomaly_detector_arn: "capo_cloudwatch_logs.types.anomaly_detector_arn.AnomalyDetectorArn",
         *,
+        anomaly_detector_arn: "capo_cloudwatch_logs.types.anomaly_detector_arn.AnomalyDetectorArn",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         anomaly_id: Optional["capo_cloudwatch_logs.types.anomaly_id.AnomalyId"] = None,
         pattern_id: Optional["capo_cloudwatch_logs.types.pattern_id.PatternId"] = None,
@@ -7914,8 +7914,8 @@ class CloudWatchLogsClient:
 
     def update_delivery_configuration(
         self,
-        id: "capo_cloudwatch_logs.types.delivery_id.DeliveryId",
         *,
+        id: "capo_cloudwatch_logs.types.delivery_id.DeliveryId",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         record_fields: Optional[
             "capo_cloudwatch_logs.types.record_fields.RecordFields"
@@ -7982,9 +7982,9 @@ class CloudWatchLogsClient:
 
     def update_log_anomaly_detector(
         self,
+        *,
         anomaly_detector_arn: "capo_cloudwatch_logs.types.anomaly_detector_arn.AnomalyDetectorArn",
         enabled: "capo_cloudwatch_logs.types.boolean.Boolean",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         evaluation_frequency: Optional[
             "capo_cloudwatch_logs.types.evaluation_frequency.EvaluationFrequency"
@@ -8048,8 +8048,8 @@ class CloudWatchLogsClient:
 
     def update_lookup_table(
         self,
-        lookup_table_arn: "capo_cloudwatch_logs.types.arn.Arn",
         *,
+        lookup_table_arn: "capo_cloudwatch_logs.types.arn.Arn",
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         description: Optional[
             "capo_cloudwatch_logs.types.lookup_table_description.LookupTableDescription"
@@ -8115,12 +8115,12 @@ class CloudWatchLogsClient:
 
     def update_scheduled_query(
         self,
+        *,
         identifier: "capo_cloudwatch_logs.types.scheduled_query_identifier.ScheduledQueryIdentifier",
         query_language: "capo_cloudwatch_logs.types.query_language.QueryLanguage",
         query_string: "capo_cloudwatch_logs.types.query_string.QueryString",
         schedule_expression: "capo_cloudwatch_logs.types.schedule_expression.ScheduleExpression",
         execution_role_arn: "capo_cloudwatch_logs.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[CloudWatchLogsClientConfig] = None,
         description: Optional[
             "capo_cloudwatch_logs.types.scheduled_query_description.ScheduledQueryDescription"

@@ -217,8 +217,8 @@ class ELBProxyClient:
 
     def list_proxy_versions(
         self,
-        type: "capo_elb_proxy.types.proxy_type.ProxyType",
         *,
+        type: "capo_elb_proxy.types.proxy_type.ProxyType",
         config_overrides: Optional[ELBProxyClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_elb_proxy.types.next_token.NextToken"] = None,
@@ -278,8 +278,8 @@ class ELBProxyClient:
 
     def iter_list_proxy_versions(
         self,
-        type: "capo_elb_proxy.types.proxy_type.ProxyType",
         *,
+        type: "capo_elb_proxy.types.proxy_type.ProxyType",
         config_overrides: Optional[ELBProxyClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_elb_proxy.types.next_token.NextToken"] = None,
@@ -287,8 +287,8 @@ class ELBProxyClient:
         _token = next_token
         while True:
             _response = self.list_proxy_versions(
-                type=type,
                 config_overrides=config_overrides,
+                type=type,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -302,8 +302,8 @@ class ELBProxyClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_elb_proxy.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_elb_proxy.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """Lists the tags for the specified resource.
@@ -356,9 +356,9 @@ class ELBProxyClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_elb_proxy.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_elb_proxy.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.tag_resource_output.TagResourceOutput":
         """Adds the specified tags to the specified resource.
@@ -415,9 +415,9 @@ class ELBProxyClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_elb_proxy.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_elb_proxy.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.untag_resource_output.UntagResourceOutput":
         """Removes the specified tags from the specified resource.
@@ -473,13 +473,13 @@ class ELBProxyClient:
 
     def create_proxy(
         self,
+        *,
         name: "capo_elb_proxy.types.proxy_name.ProxyName",
         type: "capo_elb_proxy.types.proxy_type.ProxyType",
         proxy_version: "capo_elb_proxy.types.proxy_version.ProxyVersion",
         role_arn: "capo_elb_proxy.types.iam_role_arn.IamRoleArn",
         configuration: "capo_elb_proxy.types.proxy_configuration.ProxyConfiguration",
         network_configuration: "capo_elb_proxy.types.proxy_network_user_configuration.ProxyNetworkUserConfiguration",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
         attributes: Optional[
             "capo_elb_proxy.types.proxy_attribute_list.ProxyAttributeList"
@@ -574,8 +574,8 @@ class ELBProxyClient:
 
     def get_proxy(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.get_proxy_response.GetProxyResponse":
         """Retrieves information about the specified proxy.
@@ -628,8 +628,8 @@ class ELBProxyClient:
 
     def wait_until_proxy_active(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 600,
@@ -638,10 +638,10 @@ class ELBProxyClient:
         """Wait for proxy_active.
 
         Args:
-            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
         """
         start = time.monotonic()
         attempt = 0
@@ -650,7 +650,7 @@ class ELBProxyClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_proxy(  # noqa: F841
-                    proxy_identifier=proxy_identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, proxy_identifier=proxy_identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -691,8 +691,8 @@ class ELBProxyClient:
 
     def wait_until_proxy_deleted(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 600,
@@ -701,10 +701,10 @@ class ELBProxyClient:
         """Wait for proxy_deleted.
 
         Args:
-            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
         """
         start = time.monotonic()
         attempt = 0
@@ -713,7 +713,7 @@ class ELBProxyClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_proxy(  # noqa: F841
-                    proxy_identifier=proxy_identifier, config_overrides=config_overrides
+                    config_overrides=config_overrides, proxy_identifier=proxy_identifier
                 )
             except ServiceError as e:
                 op_error = e
@@ -734,8 +734,8 @@ class ELBProxyClient:
 
     def delete_proxy(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.delete_proxy_response.DeleteProxyResponse":
         """Deletes a proxy.
@@ -867,9 +867,9 @@ class ELBProxyClient:
 
     def associate_certificate(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         certificate_identifier: "capo_elb_proxy.types.certificate_identifier.CertificateIdentifier",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.associate_certificate_response.AssociateCertificateResponse":
         """Associates an ACM certificate with the specified Proxy.
@@ -927,9 +927,9 @@ class ELBProxyClient:
 
     def disassociate_certificate(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         certificate_identifier: "capo_elb_proxy.types.certificate_identifier.CertificateIdentifier",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.disassociate_certificate_response.DisassociateCertificateResponse":
         """Disassociates an ACM certificate from the specified proxy.
@@ -986,8 +986,8 @@ class ELBProxyClient:
 
     def get_proxy_attributes(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> (
         "capo_elb_proxy.types.get_proxy_attributes_response.GetProxyAttributesResponse"
@@ -1042,8 +1042,8 @@ class ELBProxyClient:
 
     def get_proxy_configuration_contents(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
         include_config_file: Optional[bool] = None,
         include_config_archive: Optional[bool] = None,
@@ -1117,9 +1117,9 @@ class ELBProxyClient:
 
     def get_proxy_update(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         update_identifier: "capo_elb_proxy.types.proxy_update_identifier.ProxyUpdateIdentifier",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.get_proxy_update_response.GetProxyUpdateResponse":
         """Retrieves information about the specified proxy update.
@@ -1175,9 +1175,9 @@ class ELBProxyClient:
 
     def wait_until_proxy_update_complete(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         update_identifier: "capo_elb_proxy.types.proxy_update_identifier.ProxyUpdateIdentifier",
-        *,
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -1186,11 +1186,11 @@ class ELBProxyClient:
         """Wait for proxy_update_complete.
 
         Args:
-            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
-            update_identifier (str): The ID of the update.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            proxy_identifier (str): The Amazon Resource Name (ARN) of the proxy.
+            update_identifier (str): The ID of the update.
         """
         start = time.monotonic()
         attempt = 0
@@ -1199,9 +1199,9 @@ class ELBProxyClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_proxy_update(  # noqa: F841
+                    config_overrides=config_overrides,
                     proxy_identifier=proxy_identifier,
                     update_identifier=update_identifier,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1262,8 +1262,8 @@ class ELBProxyClient:
 
     def list_certificate_associations(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_elb_proxy.types.next_token.NextToken"] = None,
@@ -1325,8 +1325,8 @@ class ELBProxyClient:
 
     def iter_list_certificate_associations(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_elb_proxy.types.next_token.NextToken"] = None,
@@ -1336,8 +1336,8 @@ class ELBProxyClient:
         _token = next_token
         while True:
             _response = self.list_certificate_associations(
-                proxy_identifier=proxy_identifier,
                 config_overrides=config_overrides,
+                proxy_identifier=proxy_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1351,8 +1351,8 @@ class ELBProxyClient:
 
     def list_proxy_updates(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_elb_proxy.types.next_token.NextToken"] = None,
@@ -1414,8 +1414,8 @@ class ELBProxyClient:
 
     def iter_list_proxy_updates(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_elb_proxy.types.next_token.NextToken"] = None,
@@ -1423,8 +1423,8 @@ class ELBProxyClient:
         _token = next_token
         while True:
             _response = self.list_proxy_updates(
-                proxy_identifier=proxy_identifier,
                 config_overrides=config_overrides,
+                proxy_identifier=proxy_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1438,9 +1438,9 @@ class ELBProxyClient:
 
     def update_proxy_attributes(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         attributes: "capo_elb_proxy.types.proxy_attribute_list.ProxyAttributeList",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.update_proxy_attributes_response.UpdateProxyAttributesResponse":
         """Updates the attributes for the specified proxy.
@@ -1507,8 +1507,8 @@ class ELBProxyClient:
 
     def update_proxy_configuration(
         self,
-        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         *,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         config_overrides: Optional[ELBProxyClientConfig] = None,
         configuration_file: Optional[
             "capo_elb_proxy.types.configuration_file.ConfigurationFile"
@@ -1599,9 +1599,9 @@ class ELBProxyClient:
 
     def update_proxy_network_configuration(
         self,
+        *,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
         vpc_configuration: "capo_elb_proxy.types.update_proxy_vpc_configuration.UpdateProxyVpcConfiguration",
-        *,
         config_overrides: Optional[ELBProxyClientConfig] = None,
     ) -> "capo_elb_proxy.types.update_proxy_network_configuration_response.UpdateProxyNetworkConfigurationResponse":
         """Updates the network configuration for the specified proxy.

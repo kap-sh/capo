@@ -49,11 +49,11 @@ class ConsentPortal:
 
     def create(
         self,
+        name: "capo_bedrock_agentcore_control.types.consent_portal_name_type.ConsentPortalNameType",
+        *,
         execution_role_arn: "capo_bedrock_agentcore_control.types.execution_role_arn_type.ExecutionRoleArnType",
         idp_config: "capo_bedrock_agentcore_control.types.consent_portal_idp_config.ConsentPortalIdpConfig",
-        name: "capo_bedrock_agentcore_control.types.consent_portal_name_type.ConsentPortalNameType",
         sources: "capo_bedrock_agentcore_control.types.consent_portal_sources.ConsentPortalSources",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.consent_portal_description_type.ConsentPortalDescriptionType"
@@ -348,11 +348,11 @@ class AsyncConsentPortal:
 
     async def create(
         self,
+        name: "capo_bedrock_agentcore_control.types.consent_portal_name_type.ConsentPortalNameType",
+        *,
         execution_role_arn: "capo_bedrock_agentcore_control.types.execution_role_arn_type.ExecutionRoleArnType",
         idp_config: "capo_bedrock_agentcore_control.types.consent_portal_idp_config.ConsentPortalIdpConfig",
-        name: "capo_bedrock_agentcore_control.types.consent_portal_name_type.ConsentPortalNameType",
         sources: "capo_bedrock_agentcore_control.types.consent_portal_sources.ConsentPortalSources",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.consent_portal_description_type.ConsentPortalDescriptionType"

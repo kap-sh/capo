@@ -49,8 +49,8 @@ class LandingZoneResource:
 
     def create(
         self,
-        version: "capo_controltower.types.landing_zone_version.LandingZoneVersion",
         *,
+        version: "capo_controltower.types.landing_zone_version.LandingZoneVersion",
         config_overrides: Optional[ControlTowerClientConfig] = None,
         remediation_types: Optional[
             "capo_controltower.types.remediation_types.RemediationTypes"
@@ -112,8 +112,8 @@ class LandingZoneResource:
 
     def read(
         self,
-        landing_zone_identifier: str,
         *,
+        landing_zone_identifier: str,
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_landing_zone_output.GetLandingZoneOutput":
         """<p>Returns details about the landing zone. Displays a message in case of error.</p>
@@ -161,9 +161,9 @@ class LandingZoneResource:
 
     def update(
         self,
+        *,
         version: "capo_controltower.types.landing_zone_version.LandingZoneVersion",
         landing_zone_identifier: str,
-        *,
         config_overrides: Optional[ControlTowerClientConfig] = None,
         remediation_types: Optional[
             "capo_controltower.types.remediation_types.RemediationTypes"
@@ -224,8 +224,8 @@ class LandingZoneResource:
 
     def delete(
         self,
-        landing_zone_identifier: str,
         *,
+        landing_zone_identifier: str,
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.delete_landing_zone_output.DeleteLandingZoneOutput":
         """<p>Decommissions a landing zone. This API call starts an asynchronous operation that deletes Amazon Web Services Control Tower resources deployed in accounts managed by Amazon Web Services Control Tower.</p> <p>Decommissioning a landing zone is a process with significant consequences, and it cannot be undone. We strongly recommend that you perform this decommissioning process only if you intend to stop using your landing zone.</p>
@@ -328,8 +328,8 @@ class LandingZoneResource:
 
     def reset_landing_zone(
         self,
-        landing_zone_identifier: str,
         *,
+        landing_zone_identifier: str,
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.reset_landing_zone_output.ResetLandingZoneOutput":
         """<p>This API call resets a landing zone. It starts an asynchronous operation that resets the landing zone to the parameters specified in the original configuration, which you specified in the manifest file. Nothing in the manifest file's original landing zone configuration is changed during the reset process, by default. This API is not the same as a rollback of a landing zone version, which is not a supported operation.</p>
@@ -383,8 +383,8 @@ class AsyncLandingZoneResource:
 
     async def create(
         self,
-        version: "capo_controltower.types.landing_zone_version.LandingZoneVersion",
         *,
+        version: "capo_controltower.types.landing_zone_version.LandingZoneVersion",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
         remediation_types: Optional[
             "capo_controltower.types.remediation_types.RemediationTypes"
@@ -447,8 +447,8 @@ class AsyncLandingZoneResource:
 
     async def read(
         self,
-        landing_zone_identifier: str,
         *,
+        landing_zone_identifier: str,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_landing_zone_output.GetLandingZoneOutput":
         """<p>Returns details about the landing zone. Displays a message in case of error.</p>
@@ -497,9 +497,9 @@ class AsyncLandingZoneResource:
 
     async def update(
         self,
+        *,
         version: "capo_controltower.types.landing_zone_version.LandingZoneVersion",
         landing_zone_identifier: str,
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
         remediation_types: Optional[
             "capo_controltower.types.remediation_types.RemediationTypes"
@@ -561,8 +561,8 @@ class AsyncLandingZoneResource:
 
     async def delete(
         self,
-        landing_zone_identifier: str,
         *,
+        landing_zone_identifier: str,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.delete_landing_zone_output.DeleteLandingZoneOutput":
         """<p>Decommissions a landing zone. This API call starts an asynchronous operation that deletes Amazon Web Services Control Tower resources deployed in accounts managed by Amazon Web Services Control Tower.</p> <p>Decommissioning a landing zone is a process with significant consequences, and it cannot be undone. We strongly recommend that you perform this decommissioning process only if you intend to stop using your landing zone.</p>
@@ -667,8 +667,8 @@ class AsyncLandingZoneResource:
 
     async def reset_landing_zone(
         self,
-        landing_zone_identifier: str,
         *,
+        landing_zone_identifier: str,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.reset_landing_zone_output.ResetLandingZoneOutput":
         """<p>This API call resets a landing zone. It starts an asynchronous operation that resets the landing zone to the parameters specified in the original configuration, which you specified in the manifest file. Nothing in the manifest file's original landing zone configuration is changed during the reset process, by default. This API is not the same as a rollback of a landing zone version, which is not a supported operation.</p>

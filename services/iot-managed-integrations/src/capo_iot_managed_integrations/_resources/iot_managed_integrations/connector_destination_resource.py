@@ -52,9 +52,9 @@ class ConnectorDestinationResource:
 
     def create(
         self,
+        *,
         cloud_connector_id: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         auth_config: "capo_iot_managed_integrations.types.auth_config.AuthConfig",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         name: Optional[
             "capo_iot_managed_integrations.types.connector_destination_name.ConnectorDestinationName"
@@ -137,8 +137,8 @@ class ConnectorDestinationResource:
 
     def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_connector_destination_response.GetConnectorDestinationResponse":
         """<p>Get connector destination details linked to a cloud-to-cloud (C2C) connector.</p>
@@ -186,8 +186,8 @@ class ConnectorDestinationResource:
 
     def update(
         self,
-        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         description: Optional[
             "capo_iot_managed_integrations.types.connector_destination_description.ConnectorDestinationDescription"
@@ -263,8 +263,8 @@ class ConnectorDestinationResource:
 
     def delete(
         self,
-        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete a connector destination linked to a cloud-to-cloud (C2C) connector.</p> <note> <p>Deletion can't be done if the account association has used this connector destination.</p> </note>
@@ -377,9 +377,9 @@ class AsyncConnectorDestinationResource:
 
     async def create(
         self,
+        *,
         cloud_connector_id: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         auth_config: "capo_iot_managed_integrations.types.auth_config.AuthConfig",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         name: Optional[
             "capo_iot_managed_integrations.types.connector_destination_name.ConnectorDestinationName"
@@ -463,8 +463,8 @@ class AsyncConnectorDestinationResource:
 
     async def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_connector_destination_response.GetConnectorDestinationResponse":
         """<p>Get connector destination details linked to a cloud-to-cloud (C2C) connector.</p>
@@ -513,8 +513,8 @@ class AsyncConnectorDestinationResource:
 
     async def update(
         self,
-        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         description: Optional[
             "capo_iot_managed_integrations.types.connector_destination_description.ConnectorDestinationDescription"
@@ -591,8 +591,8 @@ class AsyncConnectorDestinationResource:
 
     async def delete(
         self,
-        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         *,
+        identifier: "capo_iot_managed_integrations.types.connector_destination_id.ConnectorDestinationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete a connector destination linked to a cloud-to-cloud (C2C) connector.</p> <note> <p>Deletion can't be done if the account association has used this connector destination.</p> </note>

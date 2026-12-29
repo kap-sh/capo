@@ -1445,8 +1445,8 @@ class SecurityHubClient:
 
     def cancel_export_job_v2(
         self,
-        export_job_id: "capo_securityhub.types.export_job_id.ExportJobId",
         *,
+        export_job_id: "capo_securityhub.types.export_job_id.ExportJobId",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> (
         "capo_securityhub.types.cancel_export_job_v2_response.CancelExportJobV2Response"
@@ -2594,8 +2594,8 @@ class SecurityHubClient:
 
     def delete_action_target(
         self,
-        action_target_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        action_target_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.delete_action_target_response.DeleteActionTargetResponse":
         """<p>Deletes a custom action target from Security Hub CSPM.</p> <p>Deleting a custom action target does not affect any findings or insights that were already sent to Amazon CloudWatch Events using the custom action.</p>
@@ -2648,8 +2648,8 @@ class SecurityHubClient:
 
     def delete_aggregator_v2(
         self,
-        aggregator_v2_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        aggregator_v2_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.delete_aggregator_v2_response.DeleteAggregatorV2Response":
         """<p>Deletes the Aggregator V2.</p>
@@ -2698,8 +2698,8 @@ class SecurityHubClient:
 
     def delete_automation_rule_v2(
         self,
-        identifier: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        identifier: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.delete_automation_rule_v2_response.DeleteAutomationRuleV2Response":
         """<p>Deletes a V2 automation rule.</p>
@@ -2748,8 +2748,8 @@ class SecurityHubClient:
 
     def delete_configuration_policy(
         self,
-        identifier: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        identifier: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.delete_configuration_policy_response.DeleteConfigurationPolicyResponse":
         """<p> Deletes a configuration policy. Only the Security Hub CSPM delegated administrator can invoke this operation from the home Region. For the deletion to succeed, you must first disassociate a configuration policy from target accounts, organizational units, or the root by invoking the <code>StartConfigurationPolicyDisassociation</code> operation. </p>
@@ -2805,8 +2805,8 @@ class SecurityHubClient:
 
     def delete_connector(
         self,
-        connector_id: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        connector_id: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.delete_connector_response.DeleteConnectorResponse":
         """<p>Deletes a CSPM connector. When you delete a connector, Security Hub CSPM stops ingesting findings and resource data from the connected cloud provider environment.</p>
@@ -2862,8 +2862,8 @@ class SecurityHubClient:
 
     def delete_connector_v2(
         self,
-        connector_id: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        connector_id: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> (
         "capo_securityhub.types.delete_connector_v2_response.DeleteConnectorV2Response"
@@ -2914,8 +2914,8 @@ class SecurityHubClient:
 
     def delete_finding_aggregator(
         self,
-        finding_aggregator_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        finding_aggregator_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.delete_finding_aggregator_response.DeleteFindingAggregatorResponse":
         """<note> <p>The <i>aggregation Region</i> is now called the <i>home Region</i>.</p> </note> <p>Deletes a finding aggregator. When you delete the finding aggregator, you stop cross-Region aggregation. Finding replication stops occurring from the linked Regions to the home Region.</p> <p>When you stop cross-Region aggregation, findings that were already replicated and sent to the home Region are still visible from the home Region. However, new findings and finding updates are no longer replicated and sent to the home Region. </p>
@@ -2970,8 +2970,8 @@ class SecurityHubClient:
 
     def delete_insight(
         self,
-        insight_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        insight_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.delete_insight_response.DeleteInsightResponse":
         """<p>Deletes the insight specified by the <code>InsightArn</code>.</p>
@@ -3139,8 +3139,8 @@ class SecurityHubClient:
 
     def delete_provider_deployment(
         self,
-        deployment_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         *,
+        deployment_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         client_token: Optional[
             "capo_securityhub.types.client_token.ClientToken"
@@ -3202,8 +3202,8 @@ class SecurityHubClient:
 
     def delete_provider_tenant(
         self,
-        tenant_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         *,
+        tenant_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         client_token: Optional[
             "capo_securityhub.types.client_token.ClientToken"
@@ -3756,8 +3756,8 @@ class SecurityHubClient:
 
     def describe_standards_controls(
         self,
-        standards_subscription_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        standards_subscription_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
@@ -3812,8 +3812,8 @@ class SecurityHubClient:
 
     def iter_describe_standards_controls(
         self,
-        standards_subscription_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        standards_subscription_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
@@ -3821,8 +3821,8 @@ class SecurityHubClient:
         _token = next_token
         while True:
             _response = self.describe_standards_controls(
-                standards_subscription_arn=standards_subscription_arn,
                 config_overrides=config_overrides,
+                standards_subscription_arn=standards_subscription_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3836,8 +3836,8 @@ class SecurityHubClient:
 
     def disable_import_findings_for_product(
         self,
-        product_subscription_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        product_subscription_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.disable_import_findings_for_product_response.DisableImportFindingsForProductResponse":
         """<p>Disables the integration of the specified product with Security Hub CSPM. After the integration is disabled, findings from that product are no longer sent to Security Hub CSPM.</p>
@@ -4001,8 +4001,8 @@ class SecurityHubClient:
 
     def disable_security_hub_feature_v2(
         self,
-        feature_name: "capo_securityhub.types.feature_name.FeatureName",
         *,
+        feature_name: "capo_securityhub.types.feature_name.FeatureName",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.disable_security_hub_feature_v2_response.DisableSecurityHubFeatureV2Response":
         """<p>Disables an opt-in feature for the calling account in the current Amazon Web Services Region. The operation is idempotent. If the feature is already disabled, no changes are made. You cannot disable a feature that is managed by an organization policy.</p>
@@ -4425,8 +4425,8 @@ class SecurityHubClient:
 
     def enable_security_hub_feature_v2(
         self,
-        feature_name: "capo_securityhub.types.feature_name.FeatureName",
         *,
+        feature_name: "capo_securityhub.types.feature_name.FeatureName",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.enable_security_hub_feature_v2_response.EnableSecurityHubFeatureV2Response":
         """<p>Enables an opt-in feature for the calling account in the current Amazon Web Services Region. The service must be enabled before you can enable a feature. The operation is idempotent. If the feature is already enabled, no changes are made. You cannot enable a feature that is managed by an organization policy.</p>
@@ -4529,8 +4529,8 @@ class SecurityHubClient:
 
     def generate_recommended_policy_v2(
         self,
-        metadata_uid: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        metadata_uid: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.generate_recommended_policy_v2_response.GenerateRecommendedPolicyV2Response":
         """<p>Begins the recommended policy generation to remediate a Security Hub finding. <code>GenerateRecommendedPolicyV2</code> only supports findings for unused permissions.</p> <p>If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an <code>AccessDeniedException</code>.</p>
@@ -4620,8 +4620,8 @@ class SecurityHubClient:
 
     def get_aggregator_v2(
         self,
-        aggregator_v2_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        aggregator_v2_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.get_aggregator_v2_response.GetAggregatorV2Response":
         """<p>Returns the configuration of the specified Aggregator V2.</p>
@@ -4670,8 +4670,8 @@ class SecurityHubClient:
 
     def get_automation_rule_v2(
         self,
-        identifier: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        identifier: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.get_automation_rule_v2_response.GetAutomationRuleV2Response":
         """<p>Returns an automation rule for the V2 service.</p>
@@ -4720,8 +4720,8 @@ class SecurityHubClient:
 
     def get_configuration_policy(
         self,
-        identifier: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        identifier: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.get_configuration_policy_response.GetConfigurationPolicyResponse":
         """<p> Provides information about a configuration policy. Only the Security Hub CSPM delegated administrator can invoke this operation from the home Region. </p>
@@ -4832,8 +4832,8 @@ class SecurityHubClient:
 
     def get_connector(
         self,
-        connector_id: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        connector_id: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.get_connector_response.GetConnectorResponse":
         """<p>Retrieves details for a CSPM connector based on the connector ID.</p>
@@ -4889,8 +4889,8 @@ class SecurityHubClient:
 
     def get_connector_v2(
         self,
-        connector_id: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        connector_id: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.get_connector_v2_response.GetConnectorV2Response":
         """<p>Grants permission to retrieve details for a connectorV2 based on connector id.</p>
@@ -5041,8 +5041,8 @@ class SecurityHubClient:
 
     def get_export_job_v2(
         self,
-        export_job_id: "capo_securityhub.types.export_job_id.ExportJobId",
         *,
+        export_job_id: "capo_securityhub.types.export_job_id.ExportJobId",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.get_export_job_v2_response.GetExportJobV2Response":
         """<p>Returns the details of a single findings export job, including its current <code>Status</code>, the <code>Destination</code> it writes to, the <code>OutputConfiguration</code> it was started with, and its <code>StartedAt</code> and <code>EndedAt</code> timestamps. Use this operation to poll an export job that you started with <code>StartExportJobV2</code> until it reaches a terminal state (<code>SUCCEEDED</code>, <code>FAILED</code>, or <code>CANCELLED</code>).</p> <p>If the job failed, the response includes a <code>FailureCode</code> and <code>FailureMessage</code> that describe the reason. Input values such as <code>Scopes</code> and <code>Filters</code> are echoed back as they were submitted, with relative date ranges returned unresolved. If no export job matches the <code>ExportJobId</code> that you provide, this operation returns a <code>ResourceNotFoundException</code>.</p>
@@ -5100,8 +5100,8 @@ class SecurityHubClient:
 
     def get_finding_aggregator(
         self,
-        finding_aggregator_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        finding_aggregator_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.get_finding_aggregator_response.GetFindingAggregatorResponse":
         """<note> <p>The <i>aggregation Region</i> is now called the <i>home Region</i>.</p> </note> <p>Returns the current configuration in the calling account for cross-Region aggregation. A finding aggregator is a resource that establishes the home Region and any linked Regions.</p>
@@ -5619,8 +5619,8 @@ class SecurityHubClient:
 
     def get_insight_results(
         self,
-        insight_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        insight_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> (
         "capo_securityhub.types.get_insight_results_response.GetInsightResultsResponse"
@@ -5903,8 +5903,8 @@ class SecurityHubClient:
 
     def get_provider_deployment(
         self,
-        deployment_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         *,
+        deployment_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.get_provider_deployment_response.GetProviderDeploymentResponse":
         """<p>Returns the details of a provider deployment, including its status. Only the Security Hub delegated administrator account that owns the deployment can call this operation. For the meaning of each status, see <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status">Deployment statuses</a> in the <i>Security Hub User Guide</i>.</p>
@@ -5958,8 +5958,8 @@ class SecurityHubClient:
 
     def get_provider_tenant(
         self,
-        tenant_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         *,
+        tenant_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> (
         "capo_securityhub.types.get_provider_tenant_response.GetProviderTenantResponse"
@@ -6026,8 +6026,8 @@ class SecurityHubClient:
 
     def get_recommended_policy_v2(
         self,
-        metadata_uid: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        metadata_uid: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
@@ -6084,8 +6084,8 @@ class SecurityHubClient:
 
     def iter_get_recommended_policy_v2(
         self,
-        metadata_uid: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        metadata_uid: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         next_token: Optional["capo_securityhub.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityhub.types.max_results.MaxResults"] = None,
@@ -6093,8 +6093,8 @@ class SecurityHubClient:
         _token = next_token
         while True:
             _response = self.get_recommended_policy_v2(
-                metadata_uid=metadata_uid,
                 config_overrides=config_overrides,
+                metadata_uid=metadata_uid,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8518,8 +8518,8 @@ class SecurityHubClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_securityhub.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_securityhub.types.resource_arn.ResourceArn",
         config_overrides: Optional[SecurityHubClientConfig] = None,
     ) -> "capo_securityhub.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags associated with a resource.</p>
@@ -8571,8 +8571,8 @@ class SecurityHubClient:
 
     def put_provider_parameters(
         self,
-        message_id: "capo_securityhub.types.message_id.MessageId",
         *,
+        message_id: "capo_securityhub.types.message_id.MessageId",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         customer_account_id: Optional[
             "capo_securityhub.types.customer_account_id.CustomerAccountId"
@@ -8936,8 +8936,8 @@ class SecurityHubClient:
 
     def start_provider_deployment(
         self,
-        deployment_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         *,
+        deployment_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         client_token: Optional[
             "capo_securityhub.types.client_token.ClientToken"
@@ -8999,8 +8999,8 @@ class SecurityHubClient:
 
     def tag_resource(
         self,
-        resource_arn: "capo_securityhub.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_securityhub.types.resource_arn.ResourceArn",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         tags: Optional["capo_securityhub.types.tag_map.TagMap"] = None,
     ) -> "capo_securityhub.types.tag_resource_response.TagResourceResponse":
@@ -9056,8 +9056,8 @@ class SecurityHubClient:
 
     def untag_resource(
         self,
-        resource_arn: "capo_securityhub.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_securityhub.types.resource_arn.ResourceArn",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         tag_keys: Optional["capo_securityhub.types.tag_key_list.TagKeyList"] = None,
     ) -> "capo_securityhub.types.untag_resource_response.UntagResourceResponse":
@@ -9113,8 +9113,8 @@ class SecurityHubClient:
 
     def update_action_target(
         self,
-        action_target_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        action_target_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         name: Optional["capo_securityhub.types.non_empty_string.NonEmptyString"] = None,
         description: Optional[
@@ -9177,8 +9177,8 @@ class SecurityHubClient:
 
     def update_aggregator_v2(
         self,
-        aggregator_v2_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        aggregator_v2_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         region_linking_mode: Optional[
             "capo_securityhub.types.non_empty_string.NonEmptyString"
@@ -9239,8 +9239,8 @@ class SecurityHubClient:
 
     def update_automation_rule_v2(
         self,
-        identifier: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        identifier: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         rule_status: Optional[
             "capo_securityhub.types.rule_status_v2.RuleStatusV2"
@@ -9323,8 +9323,8 @@ class SecurityHubClient:
 
     def update_configuration_policy(
         self,
-        identifier: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        identifier: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         name: Optional["capo_securityhub.types.non_empty_string.NonEmptyString"] = None,
         description: Optional[
@@ -9400,8 +9400,8 @@ class SecurityHubClient:
 
     def update_connector(
         self,
-        connector_id: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        connector_id: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         description: Optional[
             "capo_securityhub.types.non_empty_string.NonEmptyString"
@@ -9469,8 +9469,8 @@ class SecurityHubClient:
 
     def update_connector_v2(
         self,
-        connector_id: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        connector_id: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         description: Optional[
             "capo_securityhub.types.non_empty_string.NonEmptyString"
@@ -9662,8 +9662,8 @@ class SecurityHubClient:
 
     def update_insight(
         self,
-        insight_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        insight_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         name: Optional["capo_securityhub.types.non_empty_string.NonEmptyString"] = None,
         filters: Optional[
@@ -9801,8 +9801,8 @@ class SecurityHubClient:
 
     def update_provider_deployment(
         self,
-        deployment_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         *,
+        deployment_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         deployment_targets: Optional[
             "capo_securityhub.types.deployment_targets.DeploymentTargets"
@@ -9900,8 +9900,8 @@ class SecurityHubClient:
 
     def update_provider_tenant(
         self,
-        tenant_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         *,
+        tenant_id: "capo_securityhub.types.auto_deployment_resource_id.AutoDeploymentResourceId",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         kms_encryption_key_id: Optional[
             "capo_securityhub.types.kms_encryption_key_id.KmsEncryptionKeyId"
@@ -10170,8 +10170,8 @@ class SecurityHubClient:
 
     def update_standards_control(
         self,
-        standards_control_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         *,
+        standards_control_arn: "capo_securityhub.types.non_empty_string.NonEmptyString",
         config_overrides: Optional[SecurityHubClientConfig] = None,
         control_status: Optional[
             "capo_securityhub.types.control_status.ControlStatus"

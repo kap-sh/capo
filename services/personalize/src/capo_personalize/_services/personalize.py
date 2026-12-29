@@ -342,12 +342,12 @@ class PersonalizeClient:
 
     def create_batch_inference_job(
         self,
+        *,
         job_name: "capo_personalize.types.name.Name",
         solution_version_arn: "capo_personalize.types.arn.Arn",
         job_input: "capo_personalize.types.batch_inference_job_input.BatchInferenceJobInput",
         job_output: "capo_personalize.types.batch_inference_job_output.BatchInferenceJobOutput",
         role_arn: "capo_personalize.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
         filter_arn: Optional["capo_personalize.types.arn.Arn"] = None,
         num_results: Optional[
@@ -446,12 +446,12 @@ class PersonalizeClient:
 
     def create_batch_segment_job(
         self,
+        *,
         job_name: "capo_personalize.types.name.Name",
         solution_version_arn: "capo_personalize.types.arn.Arn",
         job_input: "capo_personalize.types.batch_segment_job_input.BatchSegmentJobInput",
         job_output: "capo_personalize.types.batch_segment_job_output.BatchSegmentJobOutput",
         role_arn: "capo_personalize.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
         filter_arn: Optional["capo_personalize.types.arn.Arn"] = None,
         num_results: Optional[
@@ -532,9 +532,9 @@ class PersonalizeClient:
 
     def create_campaign(
         self,
+        *,
         name: "capo_personalize.types.name.Name",
         solution_version_arn: "capo_personalize.types.arn.Arn",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
         min_provisioned_tps: Optional[
             "capo_personalize.types.transactions_per_second.TransactionsPerSecond"
@@ -611,11 +611,11 @@ class PersonalizeClient:
 
     def create_data_deletion_job(
         self,
+        *,
         job_name: "capo_personalize.types.name.Name",
         dataset_group_arn: "capo_personalize.types.arn.Arn",
         data_source: "capo_personalize.types.data_source.DataSource",
         role_arn: "capo_personalize.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
         tags: Optional["capo_personalize.types.tags.Tags"] = None,
     ) -> "capo_personalize.types.create_data_deletion_job_response.CreateDataDeletionJobResponse":
@@ -684,11 +684,11 @@ class PersonalizeClient:
 
     def create_dataset(
         self,
+        *,
         name: "capo_personalize.types.name.Name",
         schema_arn: "capo_personalize.types.arn.Arn",
         dataset_group_arn: "capo_personalize.types.arn.Arn",
         dataset_type: "capo_personalize.types.dataset_type.DatasetType",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
         tags: Optional["capo_personalize.types.tags.Tags"] = None,
     ) -> "capo_personalize.types.create_dataset_response.CreateDatasetResponse":
@@ -757,11 +757,11 @@ class PersonalizeClient:
 
     def create_dataset_export_job(
         self,
+        *,
         job_name: "capo_personalize.types.name.Name",
         dataset_arn: "capo_personalize.types.arn.Arn",
         role_arn: "capo_personalize.types.role_arn.RoleArn",
         job_output: "capo_personalize.types.dataset_export_job_output.DatasetExportJobOutput",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
         ingestion_mode: Optional[
             "capo_personalize.types.ingestion_mode.IngestionMode"
@@ -836,8 +836,8 @@ class PersonalizeClient:
 
     def create_dataset_group(
         self,
-        name: "capo_personalize.types.name.Name",
         *,
+        name: "capo_personalize.types.name.Name",
         config_overrides: Optional[PersonalizeClientConfig] = None,
         role_arn: Optional["capo_personalize.types.role_arn.RoleArn"] = None,
         kms_key_arn: Optional["capo_personalize.types.kms_key_arn.KmsKeyArn"] = None,
@@ -910,10 +910,10 @@ class PersonalizeClient:
 
     def create_dataset_import_job(
         self,
+        *,
         job_name: "capo_personalize.types.name.Name",
         dataset_arn: "capo_personalize.types.arn.Arn",
         data_source: "capo_personalize.types.data_source.DataSource",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
         role_arn: Optional["capo_personalize.types.role_arn.RoleArn"] = None,
         tags: Optional["capo_personalize.types.tags.Tags"] = None,
@@ -996,9 +996,9 @@ class PersonalizeClient:
 
     def create_event_tracker(
         self,
+        *,
         name: "capo_personalize.types.name.Name",
         dataset_group_arn: "capo_personalize.types.arn.Arn",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
         tags: Optional["capo_personalize.types.tags.Tags"] = None,
     ) -> "capo_personalize.types.create_event_tracker_response.CreateEventTrackerResponse":
@@ -1063,10 +1063,10 @@ class PersonalizeClient:
 
     def create_filter(
         self,
+        *,
         name: "capo_personalize.types.name.Name",
         dataset_group_arn: "capo_personalize.types.arn.Arn",
         filter_expression: "capo_personalize.types.filter_expression.FilterExpression",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
         tags: Optional["capo_personalize.types.tags.Tags"] = None,
     ) -> "capo_personalize.types.create_filter_response.CreateFilterResponse":
@@ -1130,11 +1130,11 @@ class PersonalizeClient:
 
     def create_metric_attribution(
         self,
+        *,
         name: "capo_personalize.types.name.Name",
         dataset_group_arn: "capo_personalize.types.arn.Arn",
         metrics: "capo_personalize.types.metric_attributes.MetricAttributes",
         metrics_output_config: "capo_personalize.types.metric_attribution_output.MetricAttributionOutput",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.create_metric_attribution_response.CreateMetricAttributionResponse":
         """<p>Creates a metric attribution. A metric attribution creates reports on the data that you import into Amazon Personalize. Depending on how you imported the data, you can view reports in Amazon CloudWatch or Amazon S3. For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/measuring-recommendation-impact.html">Measuring impact of recommendations</a>.</p>
@@ -1188,10 +1188,10 @@ class PersonalizeClient:
 
     def create_recommender(
         self,
+        *,
         name: "capo_personalize.types.name.Name",
         dataset_group_arn: "capo_personalize.types.arn.Arn",
         recipe_arn: "capo_personalize.types.arn.Arn",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
         recommender_config: Optional[
             "capo_personalize.types.recommender_config.RecommenderConfig"
@@ -1264,9 +1264,9 @@ class PersonalizeClient:
 
     def create_schema(
         self,
+        *,
         name: "capo_personalize.types.name.Name",
         schema: "capo_personalize.types.avro_schema.AvroSchema",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
         domain: Optional["capo_personalize.types.domain.Domain"] = None,
     ) -> "capo_personalize.types.create_schema_response.CreateSchemaResponse":
@@ -1318,9 +1318,9 @@ class PersonalizeClient:
 
     def create_solution(
         self,
+        *,
         name: "capo_personalize.types.name.Name",
         dataset_group_arn: "capo_personalize.types.arn.Arn",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
         perform_hpo: Optional["capo_personalize.types.boolean.Boolean"] = None,
         perform_auto_ml: Optional[
@@ -1421,8 +1421,8 @@ class PersonalizeClient:
 
     def create_solution_version(
         self,
-        solution_arn: "capo_personalize.types.arn.Arn",
         *,
+        solution_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
         name: Optional["capo_personalize.types.name.Name"] = None,
         training_mode: Optional[
@@ -1497,8 +1497,8 @@ class PersonalizeClient:
 
     def delete_campaign(
         self,
-        campaign_arn: "capo_personalize.types.arn.Arn",
         *,
+        campaign_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> None:
         """<p>Removes a campaign by deleting the solution deployment. The solution that the campaign is based on is not deleted and can be redeployed when needed. A deleted campaign can no longer be specified in a <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_RS_GetRecommendations.html">GetRecommendations</a> request. For information on creating campaigns, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateCampaign.html">CreateCampaign</a>.</p>
@@ -1542,8 +1542,8 @@ class PersonalizeClient:
 
     def delete_dataset(
         self,
-        dataset_arn: "capo_personalize.types.arn.Arn",
         *,
+        dataset_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> None:
         """<p>Deletes a dataset. You can't delete a dataset if an associated <code>DatasetImportJob</code> or <code>SolutionVersion</code> is in the CREATE PENDING or IN PROGRESS state. For more information about deleting datasets, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/delete-dataset.html">Deleting a dataset</a>. </p>
@@ -1587,8 +1587,8 @@ class PersonalizeClient:
 
     def delete_dataset_group(
         self,
-        dataset_group_arn: "capo_personalize.types.arn.Arn",
         *,
+        dataset_group_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> None:
         """<p>Deletes a dataset group. Before you delete a dataset group, you must delete the following:</p> <ul> <li> <p>All associated event trackers.</p> </li> <li> <p>All associated solutions.</p> </li> <li> <p>All datasets in the dataset group.</p> </li> </ul>
@@ -1632,8 +1632,8 @@ class PersonalizeClient:
 
     def delete_event_tracker(
         self,
-        event_tracker_arn: "capo_personalize.types.arn.Arn",
         *,
+        event_tracker_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> None:
         """<p>Deletes the event tracker. Does not delete the dataset from the dataset group. For more information on event trackers, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateEventTracker.html">CreateEventTracker</a>.</p>
@@ -1677,8 +1677,8 @@ class PersonalizeClient:
 
     def delete_filter(
         self,
-        filter_arn: "capo_personalize.types.arn.Arn",
         *,
+        filter_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> None:
         """<p>Deletes a filter.</p>
@@ -1722,8 +1722,8 @@ class PersonalizeClient:
 
     def delete_metric_attribution(
         self,
-        metric_attribution_arn: "capo_personalize.types.arn.Arn",
         *,
+        metric_attribution_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> None:
         """<p>Deletes a metric attribution.</p>
@@ -1767,8 +1767,8 @@ class PersonalizeClient:
 
     def delete_recommender(
         self,
-        recommender_arn: "capo_personalize.types.arn.Arn",
         *,
+        recommender_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> None:
         """<p>Deactivates and removes a recommender. A deleted recommender can no longer be specified in a <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_RS_GetRecommendations.html">GetRecommendations</a> request.</p>
@@ -1812,8 +1812,8 @@ class PersonalizeClient:
 
     def delete_schema(
         self,
-        schema_arn: "capo_personalize.types.arn.Arn",
         *,
+        schema_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> None:
         """<p>Deletes a schema. Before deleting a schema, you must delete all datasets referencing the schema. For more information on schemas, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSchema.html">CreateSchema</a>.</p>
@@ -1857,8 +1857,8 @@ class PersonalizeClient:
 
     def delete_solution(
         self,
-        solution_arn: "capo_personalize.types.arn.Arn",
         *,
+        solution_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> None:
         """<p>Deletes all versions of a solution and the <code>Solution</code> object itself. Before deleting a solution, you must delete all campaigns based on the solution. To determine what campaigns are using the solution, call <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_ListCampaigns.html">ListCampaigns</a> and supply the Amazon Resource Name (ARN) of the solution. You can't delete a solution if an associated <code>SolutionVersion</code> is in the CREATE PENDING or IN PROGRESS state. For more information on solutions, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html">CreateSolution</a>.</p>
@@ -1902,8 +1902,8 @@ class PersonalizeClient:
 
     def describe_algorithm(
         self,
-        algorithm_arn: "capo_personalize.types.arn.Arn",
         *,
+        algorithm_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_algorithm_response.DescribeAlgorithmResponse":
         """<p>Describes the given algorithm.</p>
@@ -1948,8 +1948,8 @@ class PersonalizeClient:
 
     def describe_batch_inference_job(
         self,
-        batch_inference_job_arn: "capo_personalize.types.arn.Arn",
         *,
+        batch_inference_job_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_batch_inference_job_response.DescribeBatchInferenceJobResponse":
         """<p>Gets the properties of a batch inference job including name, Amazon Resource Name (ARN), status, input and output configurations, and the ARN of the solution version used to generate the recommendations.</p>
@@ -1994,8 +1994,8 @@ class PersonalizeClient:
 
     def describe_batch_segment_job(
         self,
-        batch_segment_job_arn: "capo_personalize.types.arn.Arn",
         *,
+        batch_segment_job_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_batch_segment_job_response.DescribeBatchSegmentJobResponse":
         """<p>Gets the properties of a batch segment job including name, Amazon Resource Name (ARN), status, input and output configurations, and the ARN of the solution version used to generate segments.</p>
@@ -2040,8 +2040,8 @@ class PersonalizeClient:
 
     def describe_campaign(
         self,
-        campaign_arn: "capo_personalize.types.arn.Arn",
         *,
+        campaign_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_campaign_response.DescribeCampaignResponse":
         """<p>Describes the given campaign, including its status.</p> <p>A campaign can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> </li> <li> <p>DELETE PENDING > DELETE IN_PROGRESS</p> </li> </ul> <p>When the <code>status</code> is <code>CREATE FAILED</code>, the response includes the <code>failureReason</code> key, which describes why.</p> <p>For more information on campaigns, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateCampaign.html">CreateCampaign</a>.</p>
@@ -2086,8 +2086,8 @@ class PersonalizeClient:
 
     def describe_data_deletion_job(
         self,
-        data_deletion_job_arn: "capo_personalize.types.arn.Arn",
         *,
+        data_deletion_job_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_data_deletion_job_response.DescribeDataDeletionJobResponse":
         """<p>Describes the data deletion job created by <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDataDeletionJob.html">CreateDataDeletionJob</a>, including the job status.</p>
@@ -2132,8 +2132,8 @@ class PersonalizeClient:
 
     def describe_dataset(
         self,
-        dataset_arn: "capo_personalize.types.arn.Arn",
         *,
+        dataset_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_dataset_response.DescribeDatasetResponse":
         """<p>Describes the given dataset. For more information on datasets, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDataset.html">CreateDataset</a>.</p>
@@ -2178,8 +2178,8 @@ class PersonalizeClient:
 
     def describe_dataset_export_job(
         self,
-        dataset_export_job_arn: "capo_personalize.types.arn.Arn",
         *,
+        dataset_export_job_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_dataset_export_job_response.DescribeDatasetExportJobResponse":
         """<p>Describes the dataset export job created by <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDatasetExportJob.html">CreateDatasetExportJob</a>, including the export job status.</p>
@@ -2224,8 +2224,8 @@ class PersonalizeClient:
 
     def describe_dataset_group(
         self,
-        dataset_group_arn: "capo_personalize.types.arn.Arn",
         *,
+        dataset_group_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_dataset_group_response.DescribeDatasetGroupResponse":
         """<p>Describes the given dataset group. For more information on dataset groups, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDatasetGroup.html">CreateDatasetGroup</a>.</p>
@@ -2270,8 +2270,8 @@ class PersonalizeClient:
 
     def describe_dataset_import_job(
         self,
-        dataset_import_job_arn: "capo_personalize.types.arn.Arn",
         *,
+        dataset_import_job_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_dataset_import_job_response.DescribeDatasetImportJobResponse":
         """<p>Describes the dataset import job created by <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateDatasetImportJob.html">CreateDatasetImportJob</a>, including the import job status.</p>
@@ -2316,8 +2316,8 @@ class PersonalizeClient:
 
     def describe_event_tracker(
         self,
-        event_tracker_arn: "capo_personalize.types.arn.Arn",
         *,
+        event_tracker_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_event_tracker_response.DescribeEventTrackerResponse":
         """<p>Describes an event tracker. The response includes the <code>trackingId</code> and <code>status</code> of the event tracker. For more information on event trackers, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateEventTracker.html">CreateEventTracker</a>.</p>
@@ -2362,8 +2362,8 @@ class PersonalizeClient:
 
     def describe_feature_transformation(
         self,
-        feature_transformation_arn: "capo_personalize.types.arn.Arn",
         *,
+        feature_transformation_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_feature_transformation_response.DescribeFeatureTransformationResponse":
         """<p>Describes the given feature transformation.</p>
@@ -2408,8 +2408,8 @@ class PersonalizeClient:
 
     def describe_filter(
         self,
-        filter_arn: "capo_personalize.types.arn.Arn",
         *,
+        filter_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_filter_response.DescribeFilterResponse":
         """<p>Describes a filter's properties.</p>
@@ -2464,8 +2464,8 @@ class PersonalizeClient:
 
     def describe_metric_attribution(
         self,
-        metric_attribution_arn: "capo_personalize.types.arn.Arn",
         *,
+        metric_attribution_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_metric_attribution_response.DescribeMetricAttributionResponse":
         """<p>Describes a metric attribution.</p>
@@ -2510,8 +2510,8 @@ class PersonalizeClient:
 
     def describe_recipe(
         self,
-        recipe_arn: "capo_personalize.types.arn.Arn",
         *,
+        recipe_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_recipe_response.DescribeRecipeResponse":
         """<p>Describes a recipe.</p> <p>A recipe contains three items:</p> <ul> <li> <p>An algorithm that trains a model.</p> </li> <li> <p>Hyperparameters that govern the training.</p> </li> <li> <p>Feature transformation information for modifying the input data before training.</p> </li> </ul> <p>Amazon Personalize provides a set of predefined recipes. You specify a recipe when you create a solution with the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html">CreateSolution</a> API. <code>CreateSolution</code> trains a model by using the algorithm in the specified recipe and a training dataset. The solution, when deployed as a campaign, can provide recommendations using the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_RS_GetRecommendations.html">GetRecommendations</a> API.</p>
@@ -2556,8 +2556,8 @@ class PersonalizeClient:
 
     def describe_recommender(
         self,
-        recommender_arn: "capo_personalize.types.arn.Arn",
         *,
+        recommender_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_recommender_response.DescribeRecommenderResponse":
         """<p>Describes the given recommender, including its status.</p> <p>A recommender can be in one of the following states:</p> <ul> <li> <p>CREATE PENDING > CREATE IN_PROGRESS > ACTIVE -or- CREATE FAILED</p> </li> <li> <p>STOP PENDING > STOP IN_PROGRESS > INACTIVE > START PENDING > START IN_PROGRESS > ACTIVE</p> </li> <li> <p>DELETE PENDING > DELETE IN_PROGRESS</p> </li> </ul> <p>When the <code>status</code> is <code>CREATE FAILED</code>, the response includes the <code>failureReason</code> key, which describes why.</p> <p>The <code>modelMetrics</code> key is null when the recommender is being created or deleted.</p> <p>For more information on recommenders, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateRecommender.html">CreateRecommender</a>.</p>
@@ -2602,8 +2602,8 @@ class PersonalizeClient:
 
     def describe_schema(
         self,
-        schema_arn: "capo_personalize.types.arn.Arn",
         *,
+        schema_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_schema_response.DescribeSchemaResponse":
         """<p>Describes a schema. For more information on schemas, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSchema.html">CreateSchema</a>.</p>
@@ -2648,8 +2648,8 @@ class PersonalizeClient:
 
     def describe_solution(
         self,
-        solution_arn: "capo_personalize.types.arn.Arn",
         *,
+        solution_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_solution_response.DescribeSolutionResponse":
         """<p>Describes a solution. For more information on solutions, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html">CreateSolution</a>.</p>
@@ -2694,8 +2694,8 @@ class PersonalizeClient:
 
     def describe_solution_version(
         self,
-        solution_version_arn: "capo_personalize.types.arn.Arn",
         *,
+        solution_version_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.describe_solution_version_response.DescribeSolutionVersionResponse":
         """<p>Describes a specific version of a solution. For more information on solutions, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_CreateSolution.html">CreateSolution</a> </p>
@@ -2740,8 +2740,8 @@ class PersonalizeClient:
 
     def get_solution_metrics(
         self,
-        solution_version_arn: "capo_personalize.types.arn.Arn",
         *,
+        solution_version_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.get_solution_metrics_response.GetSolutionMetricsResponse":
         """<p>Gets the metrics for the specified solution version.</p>
@@ -4090,8 +4090,8 @@ class PersonalizeClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_personalize.types.arn.Arn",
         *,
+        resource_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Get a list of <a href="https://docs.aws.amazon.com/personalize/latest/dg/tagging-resources.html">tags</a> attached to a resource.</p>
@@ -4149,8 +4149,8 @@ class PersonalizeClient:
 
     def start_recommender(
         self,
-        recommender_arn: "capo_personalize.types.arn.Arn",
         *,
+        recommender_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.start_recommender_response.StartRecommenderResponse":
         """<p>Starts a recommender that is INACTIVE. Starting a recommender does not create any new models, but resumes billing and automatic retraining for the recommender.</p>
@@ -4196,8 +4196,8 @@ class PersonalizeClient:
 
     def stop_recommender(
         self,
-        recommender_arn: "capo_personalize.types.arn.Arn",
         *,
+        recommender_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.stop_recommender_response.StopRecommenderResponse":
         """<p>Stops a recommender that is ACTIVE. Stopping a recommender halts billing and automatic retraining for the recommender.</p>
@@ -4243,8 +4243,8 @@ class PersonalizeClient:
 
     def stop_solution_version_creation(
         self,
-        solution_version_arn: "capo_personalize.types.arn.Arn",
         *,
+        solution_version_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> None:
         """<p>Stops creating a solution version that is in a state of CREATE_PENDING or CREATE IN_PROGRESS. </p> <p>Depending on the current state of the solution version, the solution version state changes as follows:</p> <ul> <li> <p>CREATE_PENDING > CREATE_STOPPED</p> <p>or</p> </li> <li> <p>CREATE_IN_PROGRESS > CREATE_STOPPING > CREATE_STOPPED</p> </li> </ul> <p>You are billed for all of the training completed up until you stop the solution version creation. You cannot resume creating a solution version once it has been stopped.</p>
@@ -4288,9 +4288,9 @@ class PersonalizeClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_personalize.types.arn.Arn",
         tags: "capo_personalize.types.tags.Tags",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.tag_resource_response.TagResourceResponse":
         """<p>Add a list of tags to a resource.</p>
@@ -4348,9 +4348,9 @@ class PersonalizeClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_personalize.types.arn.Arn",
         tag_keys: "capo_personalize.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags that are attached to a resource. For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/tags-remove.html">Removing tags from Amazon Personalize resources</a>.</p>
@@ -4409,8 +4409,8 @@ class PersonalizeClient:
 
     def update_campaign(
         self,
-        campaign_arn: "capo_personalize.types.arn.Arn",
         *,
+        campaign_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
         solution_version_arn: Optional["capo_personalize.types.arn.Arn"] = None,
         min_provisioned_tps: Optional[
@@ -4472,9 +4472,9 @@ class PersonalizeClient:
 
     def update_dataset(
         self,
+        *,
         dataset_arn: "capo_personalize.types.arn.Arn",
         schema_arn: "capo_personalize.types.arn.Arn",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.update_dataset_response.UpdateDatasetResponse":
         """<p>Update a dataset to replace its schema with a new or existing one. For more information, see <a href="https://docs.aws.amazon.com/personalize/latest/dg/updating-dataset-schema.html">Replacing a dataset's schema</a>. </p>
@@ -4588,9 +4588,9 @@ class PersonalizeClient:
 
     def update_recommender(
         self,
+        *,
         recommender_arn: "capo_personalize.types.arn.Arn",
         recommender_config: "capo_personalize.types.recommender_config.RecommenderConfig",
-        *,
         config_overrides: Optional[PersonalizeClientConfig] = None,
     ) -> "capo_personalize.types.update_recommender_response.UpdateRecommenderResponse":
         """<p>Updates the recommender to modify the recommender configuration. If you update the recommender to modify the columns used in training, Amazon Personalize automatically starts a full retraining of the models backing your recommender. While the update completes, you can still get recommendations from the recommender. The recommender uses the previous configuration until the update completes. To track the status of this update, use the <code>latestRecommenderUpdate</code> returned in the <a href="https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeRecommender.html">DescribeRecommender</a> operation. </p>
@@ -4638,8 +4638,8 @@ class PersonalizeClient:
 
     def update_solution(
         self,
-        solution_arn: "capo_personalize.types.arn.Arn",
         *,
+        solution_arn: "capo_personalize.types.arn.Arn",
         config_overrides: Optional[PersonalizeClientConfig] = None,
         perform_auto_training: Optional[
             "capo_personalize.types.perform_auto_training.PerformAutoTraining"

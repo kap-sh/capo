@@ -145,9 +145,9 @@ class MpaConfigurationResource:
 
     def put_mpa_configuration(
         self,
+        *,
         mpa_approval_team_arn: "capo_account.types.mpa_approval_team_arn.MpaApprovalTeamArn",
         protected_actions_version: "capo_account.types.protected_actions_version.ProtectedActionsVersion",
-        *,
         config_overrides: Optional[AccountClientConfig] = None,
         client_token: Optional[str] = None,
         requester_comment: Optional[
@@ -334,9 +334,9 @@ class AsyncMpaConfigurationResource:
 
     async def put_mpa_configuration(
         self,
+        *,
         mpa_approval_team_arn: "capo_account.types.mpa_approval_team_arn.MpaApprovalTeamArn",
         protected_actions_version: "capo_account.types.protected_actions_version.ProtectedActionsVersion",
-        *,
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         client_token: Optional[str] = None,
         requester_comment: Optional[

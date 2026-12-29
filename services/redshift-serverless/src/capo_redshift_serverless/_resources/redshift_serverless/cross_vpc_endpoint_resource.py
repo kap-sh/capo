@@ -43,10 +43,10 @@ class CrossVpcEndpointResource:
 
     def create_endpoint_access(
         self,
+        *,
         endpoint_name: str,
         subnet_ids: "capo_redshift_serverless.types.subnet_id_list.SubnetIdList",
         workgroup_name: str,
-        *,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         vpc_security_group_ids: Optional[
             "capo_redshift_serverless.types.vpc_security_group_id_list.VpcSecurityGroupIdList"
@@ -111,8 +111,8 @@ class CrossVpcEndpointResource:
 
     def delete_endpoint_access(
         self,
-        endpoint_name: str,
         *,
+        endpoint_name: str,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_endpoint_access_response.DeleteEndpointAccessResponse":
         """<p>Deletes an Amazon Redshift Serverless managed VPC endpoint.</p>
@@ -159,8 +159,8 @@ class CrossVpcEndpointResource:
 
     def get_endpoint_access(
         self,
-        endpoint_name: str,
         *,
+        endpoint_name: str,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_endpoint_access_response.GetEndpointAccessResponse":
         """<p>Returns information, such as the name, about a VPC endpoint.</p>
@@ -273,8 +273,8 @@ class CrossVpcEndpointResource:
 
     def update_endpoint_access(
         self,
-        endpoint_name: str,
         *,
+        endpoint_name: str,
         config_overrides: Optional[RedshiftServerlessClientConfig] = None,
         vpc_security_group_ids: Optional[
             "capo_redshift_serverless.types.vpc_security_group_id_list.VpcSecurityGroupIdList"
@@ -333,10 +333,10 @@ class AsyncCrossVpcEndpointResource:
 
     async def create_endpoint_access(
         self,
+        *,
         endpoint_name: str,
         subnet_ids: "capo_redshift_serverless.types.subnet_id_list.SubnetIdList",
         workgroup_name: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         vpc_security_group_ids: Optional[
             "capo_redshift_serverless.types.vpc_security_group_id_list.VpcSecurityGroupIdList"
@@ -402,8 +402,8 @@ class AsyncCrossVpcEndpointResource:
 
     async def delete_endpoint_access(
         self,
-        endpoint_name: str,
         *,
+        endpoint_name: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_endpoint_access_response.DeleteEndpointAccessResponse":
         """<p>Deletes an Amazon Redshift Serverless managed VPC endpoint.</p>
@@ -451,8 +451,8 @@ class AsyncCrossVpcEndpointResource:
 
     async def get_endpoint_access(
         self,
-        endpoint_name: str,
         *,
+        endpoint_name: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_endpoint_access_response.GetEndpointAccessResponse":
         """<p>Returns information, such as the name, about a VPC endpoint.</p>
@@ -567,8 +567,8 @@ class AsyncCrossVpcEndpointResource:
 
     async def update_endpoint_access(
         self,
-        endpoint_name: str,
         *,
+        endpoint_name: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         vpc_security_group_ids: Optional[
             "capo_redshift_serverless.types.vpc_security_group_id_list.VpcSecurityGroupIdList"

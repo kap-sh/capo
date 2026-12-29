@@ -46,9 +46,9 @@ class ApiKeyResource:
 
     def put(
         self,
+        *,
         key_name: "capo_location.types.resource_name.ResourceName",
         restrictions: "capo_location.types.api_key_restrictions.ApiKeyRestrictions",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         description: Optional[
             "capo_location.types.resource_description.ResourceDescription"
@@ -134,8 +134,8 @@ class ApiKeyResource:
 
     def read(
         self,
-        key_name: "capo_location.types.resource_name.ResourceName",
         *,
+        key_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.describe_key_response.DescribeKeyResponse":
         """<p>Retrieves the API key resource details.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/using-apikeys.html">Use API keys to authenticate</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
@@ -191,8 +191,8 @@ class ApiKeyResource:
 
     def update(
         self,
-        key_name: "capo_location.types.resource_name.ResourceName",
         *,
+        key_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         description: Optional[
             "capo_location.types.resource_description.ResourceDescription"
@@ -281,8 +281,8 @@ class ApiKeyResource:
 
     def delete(
         self,
-        key_name: "capo_location.types.resource_name.ResourceName",
         *,
+        key_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[LocationClientConfig] = None,
         force_delete: Optional[bool] = None,
     ) -> "capo_location.types.delete_key_response.DeleteKeyResponse":
@@ -402,9 +402,9 @@ class AsyncApiKeyResource:
 
     async def put(
         self,
+        *,
         key_name: "capo_location.types.resource_name.ResourceName",
         restrictions: "capo_location.types.api_key_restrictions.ApiKeyRestrictions",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         description: Optional[
             "capo_location.types.resource_description.ResourceDescription"
@@ -491,8 +491,8 @@ class AsyncApiKeyResource:
 
     async def read(
         self,
-        key_name: "capo_location.types.resource_name.ResourceName",
         *,
+        key_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.describe_key_response.DescribeKeyResponse":
         """<p>Retrieves the API key resource details.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/using-apikeys.html">Use API keys to authenticate</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
@@ -549,8 +549,8 @@ class AsyncApiKeyResource:
 
     async def update(
         self,
-        key_name: "capo_location.types.resource_name.ResourceName",
         *,
+        key_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         description: Optional[
             "capo_location.types.resource_description.ResourceDescription"
@@ -640,8 +640,8 @@ class AsyncApiKeyResource:
 
     async def delete(
         self,
-        key_name: "capo_location.types.resource_name.ResourceName",
         *,
+        key_name: "capo_location.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         force_delete: Optional[bool] = None,
     ) -> "capo_location.types.delete_key_response.DeleteKeyResponse":

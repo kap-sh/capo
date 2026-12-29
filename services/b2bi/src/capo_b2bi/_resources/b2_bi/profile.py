@@ -43,11 +43,11 @@ class Profile:
 
     def create(
         self,
+        *,
         name: "capo_b2bi.types.profile_name.ProfileName",
         phone: "capo_b2bi.types.phone.Phone",
         business_name: "capo_b2bi.types.business_name.BusinessName",
         logging: "capo_b2bi.types.logging.Logging",
-        *,
         config_overrides: Optional[b2biClientConfig] = None,
         email: Optional["capo_b2bi.types.email.Email"] = None,
         client_token: Optional[str] = None,
@@ -140,8 +140,8 @@ class Profile:
 
     def read(
         self,
-        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         *,
+        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_profile_response.GetProfileResponse":
         """<p>Retrieves the details for the profile specified by the profile ID. A profile is the mechanism used to create the concept of a private network.</p>
@@ -200,8 +200,8 @@ class Profile:
 
     def update(
         self,
-        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         *,
+        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         config_overrides: Optional[b2biClientConfig] = None,
         name: Optional["capo_b2bi.types.profile_name.ProfileName"] = None,
         email: Optional["capo_b2bi.types.email.Email"] = None,
@@ -291,8 +291,8 @@ class Profile:
 
     def delete(
         self,
-        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         *,
+        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         config_overrides: Optional[b2biClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified profile. A profile is the mechanism used to create the concept of a private network.</p>
@@ -406,11 +406,11 @@ class AsyncProfile:
 
     async def create(
         self,
+        *,
         name: "capo_b2bi.types.profile_name.ProfileName",
         phone: "capo_b2bi.types.phone.Phone",
         business_name: "capo_b2bi.types.business_name.BusinessName",
         logging: "capo_b2bi.types.logging.Logging",
-        *,
         config_overrides: Optional[Asyncb2biClientConfig] = None,
         email: Optional["capo_b2bi.types.email.Email"] = None,
         client_token: Optional[str] = None,
@@ -504,8 +504,8 @@ class AsyncProfile:
 
     async def read(
         self,
-        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         *,
+        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
     ) -> "capo_b2bi.types.get_profile_response.GetProfileResponse":
         """<p>Retrieves the details for the profile specified by the profile ID. A profile is the mechanism used to create the concept of a private network.</p>
@@ -567,8 +567,8 @@ class AsyncProfile:
 
     async def update(
         self,
-        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         *,
+        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
         name: Optional["capo_b2bi.types.profile_name.ProfileName"] = None,
         email: Optional["capo_b2bi.types.email.Email"] = None,
@@ -659,8 +659,8 @@ class AsyncProfile:
 
     async def delete(
         self,
-        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         *,
+        profile_id: "capo_b2bi.types.profile_id.ProfileId",
         config_overrides: Optional[Asyncb2biClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified profile. A profile is the mechanism used to create the concept of a private network.</p>

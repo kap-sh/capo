@@ -50,9 +50,9 @@ class StreamGroupResource:
 
     def create(
         self,
+        *,
         description: "capo_gameliftstreams.types.description.Description",
         stream_class: "capo_gameliftstreams.types.stream_class.StreamClass",
-        *,
         config_overrides: Optional[GameLiftStreamsClientConfig] = None,
         default_application_identifier: Optional[
             "capo_gameliftstreams.types.identifier.Identifier"
@@ -129,8 +129,8 @@ class StreamGroupResource:
 
     def read(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[GameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.get_stream_group_output.GetStreamGroupOutput":
         """<p>Retrieves properties for a Amazon GameLift Streams stream group resource. Specify the ID of the stream group that you want to retrieve. If the operation is successful, it returns properties for the requested stream group.</p>
@@ -178,8 +178,8 @@ class StreamGroupResource:
 
     def update(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[GameLiftStreamsClientConfig] = None,
         location_configurations: Optional[
             "capo_gameliftstreams.types.location_configurations.LocationConfigurations"
@@ -249,8 +249,8 @@ class StreamGroupResource:
 
     def delete(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[GameLiftStreamsClientConfig] = None,
     ) -> None:
         """<p>Permanently deletes all compute resources and information related to a stream group. To delete a stream group, specify the unique stream group identifier. During the deletion process, the stream group's status is <code>DELETING</code>. This operation stops streams in progress and prevents new streams from starting. As a best practice, before deleting the stream group, call <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_ListStreamSessions.html">ListStreamSessions</a> to check for streams in progress and take action to stop them. When you delete a stream group, any application associations referring to that stream group are automatically removed.</p>
@@ -356,9 +356,9 @@ class AsyncStreamGroupResource:
 
     async def create(
         self,
+        *,
         description: "capo_gameliftstreams.types.description.Description",
         stream_class: "capo_gameliftstreams.types.stream_class.StreamClass",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         default_application_identifier: Optional[
             "capo_gameliftstreams.types.identifier.Identifier"
@@ -436,8 +436,8 @@ class AsyncStreamGroupResource:
 
     async def read(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.get_stream_group_output.GetStreamGroupOutput":
         """<p>Retrieves properties for a Amazon GameLift Streams stream group resource. Specify the ID of the stream group that you want to retrieve. If the operation is successful, it returns properties for the requested stream group.</p>
@@ -486,8 +486,8 @@ class AsyncStreamGroupResource:
 
     async def update(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         location_configurations: Optional[
             "capo_gameliftstreams.types.location_configurations.LocationConfigurations"
@@ -558,8 +558,8 @@ class AsyncStreamGroupResource:
 
     async def delete(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> None:
         """<p>Permanently deletes all compute resources and information related to a stream group. To delete a stream group, specify the unique stream group identifier. During the deletion process, the stream group's status is <code>DELETING</code>. This operation stops streams in progress and prevents new streams from starting. As a best practice, before deleting the stream group, call <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_ListStreamSessions.html">ListStreamSessions</a> to check for streams in progress and take action to stop them. When you delete a stream group, any application associations referring to that stream group are automatically removed.</p>

@@ -54,8 +54,8 @@ class Application:
 
     def create(
         self,
-        identity_source: "capo_account_access.types.identity_source.IdentitySource",
         *,
+        identity_source: "capo_account_access.types.identity_source.IdentitySource",
         config_overrides: Optional[AccountAccessClientConfig] = None,
         tags: Optional["capo_account_access.types.tags_map.TagsMap"] = None,
     ) -> "capo_account_access.types.create_application_response.CreateApplicationResponse":
@@ -108,8 +108,8 @@ class Application:
 
     def read(
         self,
-        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         config_overrides: Optional[AccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.get_application_response.GetApplicationResponse":
         """<p>Retrieves details about an account access manager application, including its status, identity source, and tags.</p>
@@ -157,8 +157,8 @@ class Application:
 
     def delete(
         self,
-        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         config_overrides: Optional[AccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes an account access manager application. This operation is idempotent; deleting an application that has already been deleted does not return an error.</p>
@@ -261,9 +261,9 @@ class Application:
 
     def create_entitlement(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         entitlement: "capo_account_access.types.entitlement.Entitlement",
-        *,
         config_overrides: Optional[AccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.create_entitlement_response.CreateEntitlementResponse":
         """<p>Creates an entitlement (assignment) in account access manager. An entitlement (assignment) grants a principal (IAM Identity Center user or group) permission to assume a specified IAM role in an Amazon Web Services account. This operation is idempotent.</p>
@@ -315,9 +315,9 @@ class Application:
 
     def delete_entitlement(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         entitlement_id: str,
-        *,
         config_overrides: Optional[AccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.delete_entitlement_response.DeleteEntitlementResponse":
         """<p>Deletes an entitlement from an account access manager application. This operation is idempotent; deleting an entitlement that has already been deleted does not return an error.</p>
@@ -368,9 +368,9 @@ class Application:
 
     def get_entitlement(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         entitlement_id: str,
-        *,
         config_overrides: Optional[AccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.get_entitlement_response.GetEntitlementResponse":
         """<p>Retrieves details about a specific entitlement for an account access manager application, including the principal, IAM role, and target account.</p>
@@ -420,9 +420,9 @@ class Application:
 
     def list_entitlements(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         filter: "capo_account_access.types.entitlement_filter.EntitlementFilter",
-        *,
         config_overrides: Optional[AccountAccessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -487,8 +487,8 @@ class AsyncApplication:
 
     async def create(
         self,
-        identity_source: "capo_account_access.types.identity_source.IdentitySource",
         *,
+        identity_source: "capo_account_access.types.identity_source.IdentitySource",
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
         tags: Optional["capo_account_access.types.tags_map.TagsMap"] = None,
     ) -> "capo_account_access.types.create_application_response.CreateApplicationResponse":
@@ -542,8 +542,8 @@ class AsyncApplication:
 
     async def read(
         self,
-        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.get_application_response.GetApplicationResponse":
         """<p>Retrieves details about an account access manager application, including its status, identity source, and tags.</p>
@@ -592,8 +592,8 @@ class AsyncApplication:
 
     async def delete(
         self,
-        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes an account access manager application. This operation is idempotent; deleting an application that has already been deleted does not return an error.</p>
@@ -698,9 +698,9 @@ class AsyncApplication:
 
     async def create_entitlement(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         entitlement: "capo_account_access.types.entitlement.Entitlement",
-        *,
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.create_entitlement_response.CreateEntitlementResponse":
         """<p>Creates an entitlement (assignment) in account access manager. An entitlement (assignment) grants a principal (IAM Identity Center user or group) permission to assume a specified IAM role in an Amazon Web Services account. This operation is idempotent.</p>
@@ -753,9 +753,9 @@ class AsyncApplication:
 
     async def delete_entitlement(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         entitlement_id: str,
-        *,
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.delete_entitlement_response.DeleteEntitlementResponse":
         """<p>Deletes an entitlement from an account access manager application. This operation is idempotent; deleting an entitlement that has already been deleted does not return an error.</p>
@@ -807,9 +807,9 @@ class AsyncApplication:
 
     async def get_entitlement(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         entitlement_id: str,
-        *,
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.get_entitlement_response.GetEntitlementResponse":
         """<p>Retrieves details about a specific entitlement for an account access manager application, including the principal, IAM role, and target account.</p>
@@ -860,9 +860,9 @@ class AsyncApplication:
 
     async def list_entitlements(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         filter: "capo_account_access.types.entitlement_filter.EntitlementFilter",
-        *,
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,

@@ -50,8 +50,8 @@ class InferenceResource:
         self,
         agent_id: "capo_bedrock_agent_runtime.types.agent_id.AgentId",
         agent_alias_id: "capo_bedrock_agent_runtime.types.agent_alias_id.AgentAliasId",
-        session_id: "capo_bedrock_agent_runtime.types.session_id.SessionId",
         *,
+        session_id: "capo_bedrock_agent_runtime.types.session_id.SessionId",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         session_state: Optional[
             "capo_bedrock_agent_runtime.types.session_state.SessionState"
@@ -194,8 +194,8 @@ class AsyncInferenceResource:
         self,
         agent_id: "capo_bedrock_agent_runtime.types.agent_id.AgentId",
         agent_alias_id: "capo_bedrock_agent_runtime.types.agent_alias_id.AgentAliasId",
-        session_id: "capo_bedrock_agent_runtime.types.session_id.SessionId",
         *,
+        session_id: "capo_bedrock_agent_runtime.types.session_id.SessionId",
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
         session_state: Optional[
             "capo_bedrock_agent_runtime.types.session_state.SessionState"

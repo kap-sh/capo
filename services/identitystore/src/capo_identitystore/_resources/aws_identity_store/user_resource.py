@@ -60,8 +60,8 @@ class UserResource:
 
     def create(
         self,
-        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         *,
+        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         config_overrides: Optional[identitystoreClientConfig] = None,
         user_name: Optional["capo_identitystore.types.user_name.UserName"] = None,
         name: Optional["capo_identitystore.types.name.Name"] = None,
@@ -212,9 +212,9 @@ class UserResource:
 
     def read(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         user_id: "capo_identitystore.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[identitystoreClientConfig] = None,
         extensions: Optional[
             "capo_identitystore.types.extension_names.ExtensionNames"
@@ -280,10 +280,10 @@ class UserResource:
 
     def update(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         user_id: "capo_identitystore.types.resource_id.ResourceId",
         operations: "capo_identitystore.types.attribute_operations.AttributeOperations",
-        *,
         config_overrides: Optional[identitystoreClientConfig] = None,
         revision: Optional[
             "capo_identitystore.types.resource_revision.ResourceRevision"
@@ -343,9 +343,9 @@ class UserResource:
 
     def delete(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         user_id: "capo_identitystore.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[identitystoreClientConfig] = None,
         revision: Optional[
             "capo_identitystore.types.resource_revision.ResourceRevision"
@@ -402,8 +402,8 @@ class UserResource:
 
     def list(
         self,
-        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         *,
+        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         config_overrides: Optional[identitystoreClientConfig] = None,
         extensions: Optional[
             "capo_identitystore.types.extension_names.ExtensionNames"
@@ -486,9 +486,9 @@ class UserResource:
 
     def get_user_id(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         alternate_identifier: "capo_identitystore.types.alternate_identifier.AlternateIdentifier",
-        *,
         config_overrides: Optional[identitystoreClientConfig] = None,
     ) -> "capo_identitystore.types.get_user_id_response.GetUserIdResponse":
         """<p>Retrieves the <code>UserId</code> in an identity store.</p> <note> <p>If you have access to a member account, you can use this API operation from the member account. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html#limiting-access-from-member-accounts">Limiting access to the identity store from member accounts</a> in the <i> IAM Identity Center User Guide</i>.</p> </note>
@@ -550,8 +550,8 @@ class AsyncUserResource:
 
     async def create(
         self,
-        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         *,
+        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
         user_name: Optional["capo_identitystore.types.user_name.UserName"] = None,
         name: Optional["capo_identitystore.types.name.Name"] = None,
@@ -703,9 +703,9 @@ class AsyncUserResource:
 
     async def read(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         user_id: "capo_identitystore.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
         extensions: Optional[
             "capo_identitystore.types.extension_names.ExtensionNames"
@@ -772,10 +772,10 @@ class AsyncUserResource:
 
     async def update(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         user_id: "capo_identitystore.types.resource_id.ResourceId",
         operations: "capo_identitystore.types.attribute_operations.AttributeOperations",
-        *,
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
         revision: Optional[
             "capo_identitystore.types.resource_revision.ResourceRevision"
@@ -836,9 +836,9 @@ class AsyncUserResource:
 
     async def delete(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         user_id: "capo_identitystore.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
         revision: Optional[
             "capo_identitystore.types.resource_revision.ResourceRevision"
@@ -896,8 +896,8 @@ class AsyncUserResource:
 
     async def list(
         self,
-        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         *,
+        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
         extensions: Optional[
             "capo_identitystore.types.extension_names.ExtensionNames"
@@ -981,9 +981,9 @@ class AsyncUserResource:
 
     async def get_user_id(
         self,
+        *,
         identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         alternate_identifier: "capo_identitystore.types.alternate_identifier.AlternateIdentifier",
-        *,
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
     ) -> "capo_identitystore.types.get_user_id_response.GetUserIdResponse":
         """<p>Retrieves the <code>UserId</code> in an identity store.</p> <note> <p>If you have access to a member account, you can use this API operation from the member account. For more information, see <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html#limiting-access-from-member-accounts">Limiting access to the identity store from member accounts</a> in the <i> IAM Identity Center User Guide</i>.</p> </note>

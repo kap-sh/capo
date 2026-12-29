@@ -46,9 +46,9 @@ class CertificateResource:
 
     def create(
         self,
-        usage: "capo_transfer.types.certificate_usage_type.CertificateUsageType",
         certificate: "capo_transfer.types.certificate_body_type.CertificateBodyType",
         *,
+        usage: "capo_transfer.types.certificate_usage_type.CertificateUsageType",
         config_overrides: Optional[TransferClientConfig] = None,
         certificate_chain: Optional[
             "capo_transfer.types.certificate_chain_type.CertificateChainType"
@@ -360,9 +360,9 @@ class AsyncCertificateResource:
 
     async def create(
         self,
-        usage: "capo_transfer.types.certificate_usage_type.CertificateUsageType",
         certificate: "capo_transfer.types.certificate_body_type.CertificateBodyType",
         *,
+        usage: "capo_transfer.types.certificate_usage_type.CertificateUsageType",
         config_overrides: Optional[AsyncTransferClientConfig] = None,
         certificate_chain: Optional[
             "capo_transfer.types.certificate_chain_type.CertificateChainType"

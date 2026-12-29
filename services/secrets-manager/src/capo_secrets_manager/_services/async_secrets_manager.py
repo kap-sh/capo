@@ -249,8 +249,8 @@ class AsyncSecretsManagerClient:
     async def associate_cross_account_replica(
         self,
         secret_id: "capo_secrets_manager.types.secret_id_type.SecretIdType",
-        cross_account_replica_arn: "capo_secrets_manager.types.secret_arn_type.SecretARNType",
         *,
+        cross_account_replica_arn: "capo_secrets_manager.types.secret_arn_type.SecretARNType",
         config_overrides: Optional[AsyncSecretsManagerClientConfig] = None,
         replica_restriction: Optional[
             "capo_secrets_manager.types.replica_restriction_type.ReplicaRestrictionType"
@@ -798,8 +798,8 @@ class AsyncSecretsManagerClient:
     async def disassociate_cross_account_replica(
         self,
         secret_id: "capo_secrets_manager.types.secret_id_type.SecretIdType",
-        cross_account_replica_arn: "capo_secrets_manager.types.secret_arn_type.SecretARNType",
         *,
+        cross_account_replica_arn: "capo_secrets_manager.types.secret_arn_type.SecretARNType",
         config_overrides: Optional[AsyncSecretsManagerClientConfig] = None,
     ) -> "capo_secrets_manager.types.disassociate_cross_account_replica_response.DisassociateCrossAccountReplicaResponse":
         """<p>Removes the link between a primary secret in your account and a cross-account replica secret, and stops replication to the replica secret. Call this operation on the primary secret. This action removes the replica association created by <a>AssociateCrossAccountReplica</a>.</p> <p>Disassociating the replica from the primary does not delete the replica secret or convert the replica secret to a standalone secret. The replica secret remains in the other account and its replication status changes to <code>Detached</code>. Secrets Manager no longer sends updates from the primary secret to the replica secret after disassociation. To convert a detached replica into a standalone secret, call <a>StopReplicationToReplica</a> on the replica secret.</p> <p>You must disassociate a cross-account replica before you call <a>DeleteSecret</a> for the primary secret. The <a>DeleteSecret</a> call fails if any replicas are still associated with the primary secret.</p> <p>Secrets Manager generates a CloudTrail log entry when you call this action. Do not include sensitive information in request parameters because it might be logged. For more information, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html">Logging Secrets Manager events with CloudTrail</a>.</p> <p> <b>Required permissions: </b> <code>secretsmanager:DisassociateCrossAccountReplica</code>. For more information, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions"> IAM policy actions for Secrets Manager</a> and <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html">Authentication and access control in Secrets Manager</a>. </p>
@@ -1427,8 +1427,8 @@ class AsyncSecretsManagerClient:
     async def put_resource_policy(
         self,
         secret_id: "capo_secrets_manager.types.secret_id_type.SecretIdType",
-        resource_policy: "capo_secrets_manager.types.non_empty_resource_policy_type.NonEmptyResourcePolicyType",
         *,
+        resource_policy: "capo_secrets_manager.types.non_empty_resource_policy_type.NonEmptyResourcePolicyType",
         config_overrides: Optional[AsyncSecretsManagerClientConfig] = None,
         policy_name: Optional[
             "capo_secrets_manager.types.resource_policy_name_type.ResourcePolicyNameType"
@@ -1599,8 +1599,8 @@ class AsyncSecretsManagerClient:
     async def remove_regions_from_replication(
         self,
         secret_id: "capo_secrets_manager.types.secret_id_type.SecretIdType",
-        remove_replica_regions: "capo_secrets_manager.types.remove_replica_region_list_type.RemoveReplicaRegionListType",
         *,
+        remove_replica_regions: "capo_secrets_manager.types.remove_replica_region_list_type.RemoveReplicaRegionListType",
         config_overrides: Optional[AsyncSecretsManagerClientConfig] = None,
     ) -> "capo_secrets_manager.types.remove_regions_from_replication_response.RemoveRegionsFromReplicationResponse":
         """<p>For a secret that is replicated to other Regions, deletes the secret replicas from the Regions you specify.</p> <p>Secrets Manager generates a CloudTrail log entry when you call this action. Do not include sensitive information in request parameters because it might be logged. For more information, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html">Logging Secrets Manager events with CloudTrail</a>.</p> <p> <b>Required permissions: </b> <code>secretsmanager:RemoveRegionsFromReplication</code>. For more information, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions"> IAM policy actions for Secrets Manager</a> and <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html">Authentication and access control in Secrets Manager</a>. </p>
@@ -1651,8 +1651,8 @@ class AsyncSecretsManagerClient:
     async def replicate_secret_to_regions(
         self,
         secret_id: "capo_secrets_manager.types.secret_id_type.SecretIdType",
-        add_replica_regions: "capo_secrets_manager.types.add_replica_region_list_type.AddReplicaRegionListType",
         *,
+        add_replica_regions: "capo_secrets_manager.types.add_replica_region_list_type.AddReplicaRegionListType",
         config_overrides: Optional[AsyncSecretsManagerClientConfig] = None,
         force_overwrite_replica_secret: Optional[
             "capo_secrets_manager.types.boolean_type.BooleanType"
@@ -1925,8 +1925,8 @@ class AsyncSecretsManagerClient:
     async def tag_resource(
         self,
         secret_id: "capo_secrets_manager.types.secret_id_type.SecretIdType",
-        tags: "capo_secrets_manager.types.tag_list_type.TagListType",
         *,
+        tags: "capo_secrets_manager.types.tag_list_type.TagListType",
         config_overrides: Optional[AsyncSecretsManagerClientConfig] = None,
     ) -> None:
         """<p>Attaches tags to a secret. Tags consist of a key name and a value. Tags are part of the secret's metadata. They are not associated with specific versions of the secret. This operation appends tags to the existing list of tags.</p> <p>For tag quotas and naming restrictions, see <a href="https://docs.aws.amazon.com/general/latest/gr/arg.html#taged-reference-quotas">Service quotas for Tagging</a> in the <i>Amazon Web Services General Reference guide</i>.</p> <important> <p>If you use tags as part of your security strategy, then adding or removing a tag can change permissions. If successfully completing this operation would result in you losing your permissions for this secret, then the operation is blocked and returns an Access Denied error.</p> </important> <p>Secrets Manager generates a CloudTrail log entry when you call this action. Do not include sensitive information in request parameters because it might be logged. For more information, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html">Logging Secrets Manager events with CloudTrail</a>.</p> <p> <b>Required permissions: </b> <code>secretsmanager:TagResource</code>. For more information, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions"> IAM policy actions for Secrets Manager</a> and <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html">Authentication and access control in Secrets Manager</a>. </p>
@@ -1981,8 +1981,8 @@ class AsyncSecretsManagerClient:
     async def untag_resource(
         self,
         secret_id: "capo_secrets_manager.types.secret_id_type.SecretIdType",
-        tag_keys: "capo_secrets_manager.types.tag_key_list_type.TagKeyListType",
         *,
+        tag_keys: "capo_secrets_manager.types.tag_key_list_type.TagKeyListType",
         config_overrides: Optional[AsyncSecretsManagerClientConfig] = None,
     ) -> None:
         """<p>Removes specific tags from a secret.</p> <p>This operation is idempotent. If a requested tag is not attached to the secret, no error is returned and the secret metadata is unchanged.</p> <important> <p>If you use tags as part of your security strategy, then removing a tag can change permissions. If successfully completing this operation would result in you losing your permissions for this secret, then the operation is blocked and returns an Access Denied error.</p> </important> <p>Secrets Manager generates a CloudTrail log entry when you call this action. Do not include sensitive information in request parameters because it might be logged. For more information, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html">Logging Secrets Manager events with CloudTrail</a>.</p> <p> <b>Required permissions: </b> <code>secretsmanager:UntagResource</code>. For more information, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions"> IAM policy actions for Secrets Manager</a> and <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html">Authentication and access control in Secrets Manager</a>. </p>
@@ -2153,8 +2153,8 @@ class AsyncSecretsManagerClient:
     async def update_secret_version_stage(
         self,
         secret_id: "capo_secrets_manager.types.secret_id_type.SecretIdType",
-        version_stage: "capo_secrets_manager.types.secret_version_stage_type.SecretVersionStageType",
         *,
+        version_stage: "capo_secrets_manager.types.secret_version_stage_type.SecretVersionStageType",
         config_overrides: Optional[AsyncSecretsManagerClientConfig] = None,
         remove_from_version_id: Optional[
             "capo_secrets_manager.types.secret_version_id_type.SecretVersionIdType"

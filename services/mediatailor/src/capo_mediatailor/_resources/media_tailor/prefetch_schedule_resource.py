@@ -48,9 +48,9 @@ class PrefetchScheduleResource:
 
     def put(
         self,
+        *,
         name: "capo_mediatailor.types.__string.__string",
         playback_configuration_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         consumption: Optional[
             "capo_mediatailor.types.prefetch_consumption.PrefetchConsumption"
@@ -131,9 +131,9 @@ class PrefetchScheduleResource:
 
     def read(
         self,
+        *,
         name: "capo_mediatailor.types.__string.__string",
         playback_configuration_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.get_prefetch_schedule_response.GetPrefetchScheduleResponse":
         """<p>Retrieves a prefetch schedule for a playback configuration. A prefetch schedule allows you to tell MediaTailor to fetch and prepare certain ads before an ad break happens. For more information about ad prefetching, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/prefetching-ads.html">Using ad prefetching</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -178,9 +178,9 @@ class PrefetchScheduleResource:
 
     def delete(
         self,
+        *,
         name: "capo_mediatailor.types.__string.__string",
         playback_configuration_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_prefetch_schedule_response.DeletePrefetchScheduleResponse":
         """<p>Deletes a prefetch schedule for a specific playback configuration. If you call <code>DeletePrefetchSchedule</code> on an expired prefetch schedule, MediaTailor returns an HTTP 404 status code. For more information about ad prefetching, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/prefetching-ads.html">Using ad prefetching</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -225,8 +225,8 @@ class PrefetchScheduleResource:
 
     def list(
         self,
-        playback_configuration_name: "capo_mediatailor.types.__string.__string",
         *,
+        playback_configuration_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         max_results: Optional[
             "capo_mediatailor.types.__integer_min1_max100.__integerMin1Max100"
@@ -294,9 +294,9 @@ class AsyncPrefetchScheduleResource:
 
     async def put(
         self,
+        *,
         name: "capo_mediatailor.types.__string.__string",
         playback_configuration_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         consumption: Optional[
             "capo_mediatailor.types.prefetch_consumption.PrefetchConsumption"
@@ -378,9 +378,9 @@ class AsyncPrefetchScheduleResource:
 
     async def read(
         self,
+        *,
         name: "capo_mediatailor.types.__string.__string",
         playback_configuration_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.get_prefetch_schedule_response.GetPrefetchScheduleResponse":
         """<p>Retrieves a prefetch schedule for a playback configuration. A prefetch schedule allows you to tell MediaTailor to fetch and prepare certain ads before an ad break happens. For more information about ad prefetching, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/prefetching-ads.html">Using ad prefetching</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -426,9 +426,9 @@ class AsyncPrefetchScheduleResource:
 
     async def delete(
         self,
+        *,
         name: "capo_mediatailor.types.__string.__string",
         playback_configuration_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_prefetch_schedule_response.DeletePrefetchScheduleResponse":
         """<p>Deletes a prefetch schedule for a specific playback configuration. If you call <code>DeletePrefetchSchedule</code> on an expired prefetch schedule, MediaTailor returns an HTTP 404 status code. For more information about ad prefetching, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/prefetching-ads.html">Using ad prefetching</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -474,8 +474,8 @@ class AsyncPrefetchScheduleResource:
 
     async def list(
         self,
-        playback_configuration_name: "capo_mediatailor.types.__string.__string",
         *,
+        playback_configuration_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         max_results: Optional[
             "capo_mediatailor.types.__integer_min1_max100.__integerMin1Max100"

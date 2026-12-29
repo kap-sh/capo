@@ -74,10 +74,10 @@ class RegistryRecordResource:
 
     def create(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         name: "capo_agent_registry_control.types.registry_record_name.RegistryRecordName",
         record_type: "capo_agent_registry_control.types.record_type.RecordType",
-        *,
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
         display_name: Optional[
             "capo_agent_registry_control.types.registry_record_display_name.RegistryRecordDisplayName"
@@ -207,9 +207,9 @@ class RegistryRecordResource:
 
     def read(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.get_registry_record_response.GetRegistryRecordResponse":
         """<p>Retrieves the details of a registry record. The response describes the record's latest revision, including a revision that isn't approved yet. For a skill record, the operation also returns the skill package in <code>artifact</code> and the source that the registry last synchronized the skill from in <code>synchronizedSource</code>.</p>
@@ -270,9 +270,9 @@ class RegistryRecordResource:
 
     def update(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
         name: Optional[
             "capo_agent_registry_control.types.registry_record_name.RegistryRecordName"
@@ -408,9 +408,9 @@ class RegistryRecordResource:
 
     def delete(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.delete_registry_record_response.DeleteRegistryRecordResponse":
         """<p>Deletes a registry record</p>
@@ -461,8 +461,8 @@ class RegistryRecordResource:
 
     def list(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
         max_results: Optional[
             "capo_agent_registry_control.types.max_results.MaxResults"
@@ -539,10 +539,10 @@ class RegistryRecordResource:
 
     def quarantine_registered_workload(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
         reason: "capo_agent_registry_control.types.quarantine_action_reason.QuarantineActionReason",
-        *,
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.quarantine_registered_workload_response.QuarantineRegisteredWorkloadResponse":
         """<p>Quarantines the workload that a registry record describes. The service denies invocations of the workload and stops its active sessions. The operation is asynchronous, so call <code>GetRegistryRecord</code> to check the quarantine status.</p>
@@ -618,9 +618,9 @@ class RegistryRecordResource:
 
     def submit_registry_record_for_approval(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.submit_registry_record_for_approval_response.SubmitRegistryRecordForApprovalResponse":
         """<p>Submits a DRAFT registry record for approval, moving it into the registry's approval workflow. Depending on the registry's approval configuration, the record is either auto-approved or set to PENDING_APPROVAL for a curator to approve or reject.</p>
@@ -671,9 +671,9 @@ class RegistryRecordResource:
 
     def unquarantine_registered_workload(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.unquarantine_registered_workload_response.UnquarantineRegisteredWorkloadResponse":
         """<p>Lifts the quarantine on the workload that a registry record describes. You can call this operation from any registry that has auto-detection enabled and whose auto-detected record comes from the quarantined workload. This operation is asynchronous. Call <code>GetRegistryRecord</code> to confirm that the record no longer has a quarantine status.</p>
@@ -724,11 +724,11 @@ class RegistryRecordResource:
 
     def update_registry_record_status(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
         status: "capo_agent_registry_control.types.registry_record_status.RegistryRecordStatus",
         status_reason: str,
-        *,
         config_overrides: Optional[AgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.update_registry_record_status_response.UpdateRegistryRecordStatusResponse":
         """<p>Updates the status of a registry record as part of the registry's curation workflow, for example to approve or reject a record that is pending approval, or to deprecate an approved record so that it is no longer discoverable</p>
@@ -788,10 +788,10 @@ class AsyncRegistryRecordResource:
 
     async def create(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         name: "capo_agent_registry_control.types.registry_record_name.RegistryRecordName",
         record_type: "capo_agent_registry_control.types.record_type.RecordType",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         display_name: Optional[
             "capo_agent_registry_control.types.registry_record_display_name.RegistryRecordDisplayName"
@@ -922,9 +922,9 @@ class AsyncRegistryRecordResource:
 
     async def read(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.get_registry_record_response.GetRegistryRecordResponse":
         """<p>Retrieves the details of a registry record. The response describes the record's latest revision, including a revision that isn't approved yet. For a skill record, the operation also returns the skill package in <code>artifact</code> and the source that the registry last synchronized the skill from in <code>synchronizedSource</code>.</p>
@@ -986,9 +986,9 @@ class AsyncRegistryRecordResource:
 
     async def update(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         name: Optional[
             "capo_agent_registry_control.types.registry_record_name.RegistryRecordName"
@@ -1125,9 +1125,9 @@ class AsyncRegistryRecordResource:
 
     async def delete(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.delete_registry_record_response.DeleteRegistryRecordResponse":
         """<p>Deletes a registry record</p>
@@ -1179,8 +1179,8 @@ class AsyncRegistryRecordResource:
 
     async def list(
         self,
-        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         max_results: Optional[
             "capo_agent_registry_control.types.max_results.MaxResults"
@@ -1258,10 +1258,10 @@ class AsyncRegistryRecordResource:
 
     async def quarantine_registered_workload(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
         reason: "capo_agent_registry_control.types.quarantine_action_reason.QuarantineActionReason",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.quarantine_registered_workload_response.QuarantineRegisteredWorkloadResponse":
         """<p>Quarantines the workload that a registry record describes. The service denies invocations of the workload and stops its active sessions. The operation is asynchronous, so call <code>GetRegistryRecord</code> to check the quarantine status.</p>
@@ -1338,9 +1338,9 @@ class AsyncRegistryRecordResource:
 
     async def submit_registry_record_for_approval(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.submit_registry_record_for_approval_response.SubmitRegistryRecordForApprovalResponse":
         """<p>Submits a DRAFT registry record for approval, moving it into the registry's approval workflow. Depending on the registry's approval configuration, the record is either auto-approved or set to PENDING_APPROVAL for a curator to approve or reject.</p>
@@ -1392,9 +1392,9 @@ class AsyncRegistryRecordResource:
 
     async def unquarantine_registered_workload(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.unquarantine_registered_workload_response.UnquarantineRegisteredWorkloadResponse":
         """<p>Lifts the quarantine on the workload that a registry record describes. You can call this operation from any registry that has auto-detection enabled and whose auto-detected record comes from the quarantined workload. This operation is asynchronous. Call <code>GetRegistryRecord</code> to confirm that the record no longer has a quarantine status.</p>
@@ -1446,11 +1446,11 @@ class AsyncRegistryRecordResource:
 
     async def update_registry_record_status(
         self,
+        *,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
         status: "capo_agent_registry_control.types.registry_record_status.RegistryRecordStatus",
         status_reason: str,
-        *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.update_registry_record_status_response.UpdateRegistryRecordStatusResponse":
         """<p>Updates the status of a registry record as part of the registry's curation workflow, for example to approve or reject a record that is pending approval, or to deprecate an approved record so that it is no longer discoverable</p>

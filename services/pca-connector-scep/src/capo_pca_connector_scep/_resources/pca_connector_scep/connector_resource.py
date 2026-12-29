@@ -48,8 +48,8 @@ class ConnectorResource:
 
     def create(
         self,
-        certificate_authority_arn: "capo_pca_connector_scep.types.certificate_authority_arn.CertificateAuthorityArn",
         *,
+        certificate_authority_arn: "capo_pca_connector_scep.types.certificate_authority_arn.CertificateAuthorityArn",
         config_overrides: Optional[PcaConnectorScepClientConfig] = None,
         mobile_device_management: Optional[
             "capo_pca_connector_scep.types.mobile_device_management.MobileDeviceManagement"
@@ -122,8 +122,8 @@ class ConnectorResource:
 
     def read(
         self,
-        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         config_overrides: Optional[PcaConnectorScepClientConfig] = None,
     ) -> "capo_pca_connector_scep.types.get_connector_response.GetConnectorResponse":
         """<p>Retrieves details about the specified <a href="https://docs.aws.amazon.com/pca-connector-scep/latest/APIReference/API_Connector.html">Connector</a>. Calling this action returns important details about the connector, such as the public SCEP URL where your clients can request certificates.</p>
@@ -171,8 +171,8 @@ class ConnectorResource:
 
     def delete(
         self,
-        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         config_overrides: Optional[PcaConnectorScepClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified <a href="https://docs.aws.amazon.com/pca-connector-scep/latest/APIReference/API_Connector.html">Connector</a>. This operation also deletes any challenges associated with the connector.</p>
@@ -282,8 +282,8 @@ class AsyncConnectorResource:
 
     async def create(
         self,
-        certificate_authority_arn: "capo_pca_connector_scep.types.certificate_authority_arn.CertificateAuthorityArn",
         *,
+        certificate_authority_arn: "capo_pca_connector_scep.types.certificate_authority_arn.CertificateAuthorityArn",
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
         mobile_device_management: Optional[
             "capo_pca_connector_scep.types.mobile_device_management.MobileDeviceManagement"
@@ -357,8 +357,8 @@ class AsyncConnectorResource:
 
     async def read(
         self,
-        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
     ) -> "capo_pca_connector_scep.types.get_connector_response.GetConnectorResponse":
         """<p>Retrieves details about the specified <a href="https://docs.aws.amazon.com/pca-connector-scep/latest/APIReference/API_Connector.html">Connector</a>. Calling this action returns important details about the connector, such as the public SCEP URL where your clients can request certificates.</p>
@@ -407,8 +407,8 @@ class AsyncConnectorResource:
 
     async def delete(
         self,
-        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified <a href="https://docs.aws.amazon.com/pca-connector-scep/latest/APIReference/API_Connector.html">Connector</a>. This operation also deletes any challenges associated with the connector.</p>

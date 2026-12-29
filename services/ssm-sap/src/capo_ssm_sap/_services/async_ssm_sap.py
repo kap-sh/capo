@@ -242,8 +242,8 @@ class AsyncSsmSapClient:
 
     async def delete_resource_permission(
         self,
-        resource_arn: "capo_ssm_sap.types.arn.Arn",
         *,
+        resource_arn: "capo_ssm_sap.types.arn.Arn",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         action_type: Optional[
             "capo_ssm_sap.types.permission_action_type.PermissionActionType"
@@ -300,8 +300,8 @@ class AsyncSsmSapClient:
 
     async def deregister_application(
         self,
-        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         *,
+        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
     ) -> "capo_ssm_sap.types.deregister_application_output.DeregisterApplicationOutput":
         """<p>Deregister an SAP application with AWS Systems Manager for SAP. This action does not aﬀect the existing setup of your SAP workloads on Amazon EC2.</p>
@@ -407,9 +407,9 @@ class AsyncSsmSapClient:
 
     async def get_component(
         self,
+        *,
         application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         component_id: "capo_ssm_sap.types.component_id.ComponentId",
-        *,
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
     ) -> "capo_ssm_sap.types.get_component_output.GetComponentOutput":
         """<p>Gets the component of an application registered with AWS Systems Manager for SAP.</p>
@@ -458,8 +458,8 @@ class AsyncSsmSapClient:
 
     async def get_configuration_check_operation(
         self,
-        operation_id: "capo_ssm_sap.types.operation_id.OperationId",
         *,
+        operation_id: "capo_ssm_sap.types.operation_id.OperationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
     ) -> "capo_ssm_sap.types.get_configuration_check_operation_output.GetConfigurationCheckOperationOutput":
         """<p>Gets the details of a configuration check operation by specifying the operation ID.</p>
@@ -574,8 +574,8 @@ class AsyncSsmSapClient:
 
     async def get_operation(
         self,
-        operation_id: "capo_ssm_sap.types.operation_id.OperationId",
         *,
+        operation_id: "capo_ssm_sap.types.operation_id.OperationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
     ) -> "capo_ssm_sap.types.get_operation_output.GetOperationOutput":
         """<p>Gets the details of an operation by specifying the operation ID.</p>
@@ -621,8 +621,8 @@ class AsyncSsmSapClient:
 
     async def get_resource_permission(
         self,
-        resource_arn: "capo_ssm_sap.types.arn.Arn",
         *,
+        resource_arn: "capo_ssm_sap.types.arn.Arn",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         action_type: Optional[
             "capo_ssm_sap.types.permission_action_type.PermissionActionType"
@@ -915,8 +915,8 @@ class AsyncSsmSapClient:
 
     async def list_configuration_check_operations(
         self,
-        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         *,
+        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         list_mode: Optional[
             "capo_ssm_sap.types.configuration_check_operation_listing_mode.ConfigurationCheckOperationListingMode"
@@ -981,8 +981,8 @@ class AsyncSsmSapClient:
 
     async def iter_list_configuration_check_operations(
         self,
-        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         *,
+        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         list_mode: Optional[
             "capo_ssm_sap.types.configuration_check_operation_listing_mode.ConfigurationCheckOperationListingMode"
@@ -994,8 +994,8 @@ class AsyncSsmSapClient:
         _token = next_token
         while True:
             _response = await self.list_configuration_check_operations(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 list_mode=list_mode,
                 max_results=max_results,
                 next_token=_token,
@@ -1101,8 +1101,8 @@ class AsyncSsmSapClient:
 
     async def list_operation_events(
         self,
-        operation_id: "capo_ssm_sap.types.operation_id.OperationId",
         *,
+        operation_id: "capo_ssm_sap.types.operation_id.OperationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         max_results: Optional["capo_ssm_sap.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm_sap.types.next_token.NextToken"] = None,
@@ -1160,8 +1160,8 @@ class AsyncSsmSapClient:
 
     async def iter_list_operation_events(
         self,
-        operation_id: "capo_ssm_sap.types.operation_id.OperationId",
         *,
+        operation_id: "capo_ssm_sap.types.operation_id.OperationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         max_results: Optional["capo_ssm_sap.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm_sap.types.next_token.NextToken"] = None,
@@ -1170,8 +1170,8 @@ class AsyncSsmSapClient:
         _token = next_token
         while True:
             _response = await self.list_operation_events(
-                operation_id=operation_id,
                 config_overrides=config_overrides,
+                operation_id=operation_id,
                 max_results=max_results,
                 next_token=_token,
                 filters=filters,
@@ -1186,8 +1186,8 @@ class AsyncSsmSapClient:
 
     async def list_operations(
         self,
-        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         *,
+        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         max_results: Optional["capo_ssm_sap.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm_sap.types.next_token.NextToken"] = None,
@@ -1245,8 +1245,8 @@ class AsyncSsmSapClient:
 
     async def iter_list_operations(
         self,
-        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         *,
+        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         max_results: Optional["capo_ssm_sap.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm_sap.types.next_token.NextToken"] = None,
@@ -1255,8 +1255,8 @@ class AsyncSsmSapClient:
         _token = next_token
         while True:
             _response = await self.list_operations(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 max_results=max_results,
                 next_token=_token,
                 filters=filters,
@@ -1271,8 +1271,8 @@ class AsyncSsmSapClient:
 
     async def list_sub_check_results(
         self,
-        operation_id: "capo_ssm_sap.types.operation_id.OperationId",
         *,
+        operation_id: "capo_ssm_sap.types.operation_id.OperationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         max_results: Optional["capo_ssm_sap.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm_sap.types.next_token.NextToken"] = None,
@@ -1326,8 +1326,8 @@ class AsyncSsmSapClient:
 
     async def iter_list_sub_check_results(
         self,
-        operation_id: "capo_ssm_sap.types.operation_id.OperationId",
         *,
+        operation_id: "capo_ssm_sap.types.operation_id.OperationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         max_results: Optional["capo_ssm_sap.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm_sap.types.next_token.NextToken"] = None,
@@ -1335,8 +1335,8 @@ class AsyncSsmSapClient:
         _token = next_token
         while True:
             _response = await self.list_sub_check_results(
-                operation_id=operation_id,
                 config_overrides=config_overrides,
+                operation_id=operation_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1350,8 +1350,8 @@ class AsyncSsmSapClient:
 
     async def list_sub_check_rule_results(
         self,
-        sub_check_result_id: "capo_ssm_sap.types.sub_check_result_id.SubCheckResultId",
         *,
+        sub_check_result_id: "capo_ssm_sap.types.sub_check_result_id.SubCheckResultId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         max_results: Optional["capo_ssm_sap.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm_sap.types.next_token.NextToken"] = None,
@@ -1405,8 +1405,8 @@ class AsyncSsmSapClient:
 
     async def iter_list_sub_check_rule_results(
         self,
-        sub_check_result_id: "capo_ssm_sap.types.sub_check_result_id.SubCheckResultId",
         *,
+        sub_check_result_id: "capo_ssm_sap.types.sub_check_result_id.SubCheckResultId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         max_results: Optional["capo_ssm_sap.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_ssm_sap.types.next_token.NextToken"] = None,
@@ -1414,8 +1414,8 @@ class AsyncSsmSapClient:
         _token = next_token
         while True:
             _response = await self.list_sub_check_rule_results(
-                sub_check_result_id=sub_check_result_id,
                 config_overrides=config_overrides,
+                sub_check_result_id=sub_check_result_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1429,8 +1429,8 @@ class AsyncSsmSapClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_ssm_sap.types.ssm_sap_arn.SsmSapArn",
         *,
+        resource_arn: "capo_ssm_sap.types.ssm_sap_arn.SsmSapArn",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
     ) -> (
         "capo_ssm_sap.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -1479,10 +1479,10 @@ class AsyncSsmSapClient:
 
     async def put_resource_permission(
         self,
+        *,
         action_type: "capo_ssm_sap.types.permission_action_type.PermissionActionType",
         source_resource_arn: "capo_ssm_sap.types.arn.Arn",
         resource_arn: "capo_ssm_sap.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
     ) -> (
         "capo_ssm_sap.types.put_resource_permission_output.PutResourcePermissionOutput"
@@ -1535,10 +1535,10 @@ class AsyncSsmSapClient:
 
     async def register_application(
         self,
+        *,
         application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         application_type: "capo_ssm_sap.types.application_type.ApplicationType",
         instances: "capo_ssm_sap.types.instance_list.InstanceList",
-        *,
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         sap_instance_number: Optional[
             "capo_ssm_sap.types.sap_instance_number.SAPInstanceNumber"
@@ -1630,8 +1630,8 @@ class AsyncSsmSapClient:
 
     async def start_application(
         self,
-        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         *,
+        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
     ) -> "capo_ssm_sap.types.start_application_output.StartApplicationOutput":
         """<p>Request is an operation which starts an application.</p> <p>Parameter <code>ApplicationId</code> is required.</p>
@@ -1679,8 +1679,8 @@ class AsyncSsmSapClient:
 
     async def start_application_refresh(
         self,
-        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         *,
+        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
     ) -> "capo_ssm_sap.types.start_application_refresh_output.StartApplicationRefreshOutput":
         """<p>Refreshes a registered application.</p>
@@ -1729,8 +1729,8 @@ class AsyncSsmSapClient:
 
     async def start_configuration_checks(
         self,
-        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         *,
+        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         configuration_check_ids: Optional[
             "capo_ssm_sap.types.configuration_check_type_list.ConfigurationCheckTypeList"
@@ -1784,8 +1784,8 @@ class AsyncSsmSapClient:
 
     async def stop_application(
         self,
-        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         *,
+        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         stop_connected_entity: Optional[
             "capo_ssm_sap.types.connected_entity_type.ConnectedEntityType"
@@ -1843,9 +1843,9 @@ class AsyncSsmSapClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_ssm_sap.types.ssm_sap_arn.SsmSapArn",
         tags: "capo_ssm_sap.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
     ) -> "capo_ssm_sap.types.tag_resource_response.TagResourceResponse":
         """<p>Creates tag for a resource by specifying the ARN.</p>
@@ -1894,9 +1894,9 @@ class AsyncSsmSapClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_ssm_sap.types.ssm_sap_arn.SsmSapArn",
         tag_keys: "capo_ssm_sap.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
     ) -> "capo_ssm_sap.types.untag_resource_response.UntagResourceResponse":
         """<p>Delete the tags for a resource.</p>
@@ -1945,8 +1945,8 @@ class AsyncSsmSapClient:
 
     async def update_application_settings(
         self,
-        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         *,
+        application_id: "capo_ssm_sap.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         credentials_to_add_or_update: Optional[
             "capo_ssm_sap.types.application_credential_list.ApplicationCredentialList"

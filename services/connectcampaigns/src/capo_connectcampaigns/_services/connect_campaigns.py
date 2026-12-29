@@ -205,11 +205,11 @@ class ConnectCampaignsClient:
 
     def create_campaign(
         self,
+        *,
         name: "capo_connectcampaigns.types.campaign_name.CampaignName",
         connect_instance_id: "capo_connectcampaigns.types.instance_id.InstanceId",
         dialer_config: "capo_connectcampaigns.types.dialer_config.DialerConfig",
         outbound_call_config: "capo_connectcampaigns.types.outbound_call_config.OutboundCallConfig",
-        *,
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
         tags: Optional["capo_connectcampaigns.types.tag_map.TagMap"] = None,
     ) -> "capo_connectcampaigns.types.create_campaign_response.CreateCampaignResponse":
@@ -262,8 +262,8 @@ class ConnectCampaignsClient:
 
     def delete_campaign(
         self,
-        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> None:
         """Deletes a campaign from the specified Amazon Connect account.
@@ -305,8 +305,8 @@ class ConnectCampaignsClient:
 
     def delete_connect_instance_config(
         self,
-        connect_instance_id: "capo_connectcampaigns.types.instance_id.InstanceId",
         *,
+        connect_instance_id: "capo_connectcampaigns.types.instance_id.InstanceId",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> None:
         """Deletes a connect instance config from the specified AWS account.
@@ -350,8 +350,8 @@ class ConnectCampaignsClient:
 
     def delete_instance_onboarding_job(
         self,
-        connect_instance_id: "capo_connectcampaigns.types.instance_id.InstanceId",
         *,
+        connect_instance_id: "capo_connectcampaigns.types.instance_id.InstanceId",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> None:
         """Delete the Connect Campaigns onboarding job for the specified Amazon Connect instance.
@@ -394,8 +394,8 @@ class ConnectCampaignsClient:
 
     def describe_campaign(
         self,
-        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> "capo_connectcampaigns.types.describe_campaign_response.DescribeCampaignResponse":
         """Describes the specific campaign.
@@ -439,8 +439,8 @@ class ConnectCampaignsClient:
 
     def get_campaign_state(
         self,
-        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> "capo_connectcampaigns.types.get_campaign_state_response.GetCampaignStateResponse":
         """Get state of a campaign for the specified Amazon Connect account.
@@ -485,8 +485,8 @@ class ConnectCampaignsClient:
 
     def get_campaign_state_batch(
         self,
-        campaign_ids: "capo_connectcampaigns.types.campaign_id_list.CampaignIdList",
         *,
+        campaign_ids: "capo_connectcampaigns.types.campaign_id_list.CampaignIdList",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> "capo_connectcampaigns.types.get_campaign_state_batch_response.GetCampaignStateBatchResponse":
         """Get state of campaigns for the specified Amazon Connect account.
@@ -530,8 +530,8 @@ class ConnectCampaignsClient:
 
     def get_connect_instance_config(
         self,
-        connect_instance_id: "capo_connectcampaigns.types.instance_id.InstanceId",
         *,
+        connect_instance_id: "capo_connectcampaigns.types.instance_id.InstanceId",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> "capo_connectcampaigns.types.get_connect_instance_config_response.GetConnectInstanceConfigResponse":
         """Get the specific Connect instance config.
@@ -575,8 +575,8 @@ class ConnectCampaignsClient:
 
     def get_instance_onboarding_job_status(
         self,
-        connect_instance_id: "capo_connectcampaigns.types.instance_id.InstanceId",
         *,
+        connect_instance_id: "capo_connectcampaigns.types.instance_id.InstanceId",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> "capo_connectcampaigns.types.get_instance_onboarding_job_status_response.GetInstanceOnboardingJobStatusResponse":
         """Get the specific instance onboarding job status.
@@ -702,8 +702,8 @@ class ConnectCampaignsClient:
 
     def list_tags_for_resource(
         self,
-        arn: "capo_connectcampaigns.types.arn.Arn",
         *,
+        arn: "capo_connectcampaigns.types.arn.Arn",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> "capo_connectcampaigns.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """List tags for a resource.
@@ -748,8 +748,8 @@ class ConnectCampaignsClient:
 
     def pause_campaign(
         self,
-        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> None:
         """Pauses a campaign for the specified Amazon Connect account.
@@ -794,9 +794,9 @@ class ConnectCampaignsClient:
 
     def put_dial_request_batch(
         self,
+        *,
         id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         dial_requests: "capo_connectcampaigns.types.dial_request_list.DialRequestList",
-        *,
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> "capo_connectcampaigns.types.put_dial_request_batch_response.PutDialRequestBatchResponse":
         """Creates dials requests for the specified campaign Amazon Connect account. This API is idempotent.
@@ -854,8 +854,8 @@ class ConnectCampaignsClient:
 
     def resume_campaign(
         self,
-        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> None:
         """Stops a campaign for the specified Amazon Connect account.
@@ -900,8 +900,8 @@ class ConnectCampaignsClient:
 
     def start_campaign(
         self,
-        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> None:
         """Starts a campaign for the specified Amazon Connect account.
@@ -946,9 +946,9 @@ class ConnectCampaignsClient:
 
     def start_instance_onboarding_job(
         self,
+        *,
         connect_instance_id: "capo_connectcampaigns.types.instance_id.InstanceId",
         encryption_config: "capo_connectcampaigns.types.encryption_config.EncryptionConfig",
-        *,
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> "capo_connectcampaigns.types.start_instance_onboarding_job_response.StartInstanceOnboardingJobResponse":
         """Onboard the specific Amazon Connect instance to Connect Campaigns.
@@ -995,8 +995,8 @@ class ConnectCampaignsClient:
 
     def stop_campaign(
         self,
-        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> None:
         """Stops a campaign for the specified Amazon Connect account.
@@ -1041,9 +1041,9 @@ class ConnectCampaignsClient:
 
     def tag_resource(
         self,
+        *,
         arn: "capo_connectcampaigns.types.arn.Arn",
         tags: "capo_connectcampaigns.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> None:
         """Tag a resource.
@@ -1087,9 +1087,9 @@ class ConnectCampaignsClient:
 
     def untag_resource(
         self,
+        *,
         arn: "capo_connectcampaigns.types.arn.Arn",
         tag_keys: "capo_connectcampaigns.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> None:
         """Untag a resource.
@@ -1133,9 +1133,9 @@ class ConnectCampaignsClient:
 
     def update_campaign_dialer_config(
         self,
+        *,
         id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         dialer_config: "capo_connectcampaigns.types.dialer_config.DialerConfig",
-        *,
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> None:
         """Updates the dialer config of a campaign. This API is idempotent.
@@ -1179,9 +1179,9 @@ class ConnectCampaignsClient:
 
     def update_campaign_name(
         self,
+        *,
         id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         name: "capo_connectcampaigns.types.campaign_name.CampaignName",
-        *,
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
     ) -> None:
         """Updates the name of a campaign. This API is idempotent.
@@ -1225,8 +1225,8 @@ class ConnectCampaignsClient:
 
     def update_campaign_outbound_call_config(
         self,
-        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         *,
+        id: "capo_connectcampaigns.types.campaign_id.CampaignId",
         config_overrides: Optional[ConnectCampaignsClientConfig] = None,
         connect_contact_flow_id: Optional[
             "capo_connectcampaigns.types.contact_flow_id.ContactFlowId"

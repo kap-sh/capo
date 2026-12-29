@@ -60,10 +60,10 @@ class ModelImportResource:
     def create_model_import_job(
         self,
         job_name: "capo_bedrock.types.job_name.JobName",
+        *,
         imported_model_name: "capo_bedrock.types.imported_model_name.ImportedModelName",
         role_arn: "capo_bedrock.types.role_arn.RoleArn",
         model_data_source: "capo_bedrock.types.model_data_source.ModelDataSource",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         job_tags: Optional["capo_bedrock.types.tag_list.TagList"] = None,
         imported_model_tags: Optional["capo_bedrock.types.tag_list.TagList"] = None,
@@ -458,10 +458,10 @@ class AsyncModelImportResource:
     async def create_model_import_job(
         self,
         job_name: "capo_bedrock.types.job_name.JobName",
+        *,
         imported_model_name: "capo_bedrock.types.imported_model_name.ImportedModelName",
         role_arn: "capo_bedrock.types.role_arn.RoleArn",
         model_data_source: "capo_bedrock.types.model_data_source.ModelDataSource",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         job_tags: Optional["capo_bedrock.types.tag_list.TagList"] = None,
         imported_model_tags: Optional["capo_bedrock.types.tag_list.TagList"] = None,

@@ -335,9 +335,9 @@ class KinesisClient:
 
     def acknowledge_dead_letter_queue_records(
         self,
+        *,
         queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         entries: "capo_kinesis.types.acknowledge_dead_letter_queue_records_request_entry_list.AcknowledgeDeadLetterQueueRecordsRequestEntryList",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
     ) -> "capo_kinesis.types.acknowledge_dead_letter_queue_records_output.AcknowledgeDeadLetterQueueRecordsOutput":
         """<p>Acknowledges up to 10 dead-letter records in the specified queue, so the queue doesn't return them again. The result for each entry is reported individually in the response.</p> <p>Acknowledging a record does not affect the record in the data stream. That record remains available to stream consumers and to other queues on the same stream for the rest of its retention period.</p> <p>Because the request can result in a combination of successful and unsuccessful entries, check the <code>Failed</code> list even when the call returns an HTTP status code of <code>200</code>.</p>
@@ -387,9 +387,9 @@ class KinesisClient:
 
     def acknowledge_queue_records(
         self,
+        *,
         queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         entries: "capo_kinesis.types.acknowledge_queue_records_request_entry_list.AcknowledgeQueueRecordsRequestEntryList",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
     ) -> "capo_kinesis.types.acknowledge_queue_records_output.AcknowledgeQueueRecordsOutput":
         """<p>Acknowledges up to 10 records from the specified queue. After a record is acknowledged, the queue does not deliver it again. The result for each entry is reported individually in the response.</p> <p>Acknowledging a record does not affect the record in the data stream. That record remains available to stream consumers and to other queues on the same stream for the rest of its retention period.</p> <p>Because the request can result in a combination of successful and unsuccessful entries, check the <code>Failed</code> list even when the call returns an HTTP status code of <code>200</code>.</p> <p>On rare occasions, you can receive a record again after you acknowledge it. Design your queue consumer to be idempotent, so that processing the same record more than once is safe.</p>
@@ -439,8 +439,8 @@ class KinesisClient:
 
     def add_tags_to_stream(
         self,
-        tags: "capo_kinesis.types.tag_map.TagMap",
         *,
+        tags: "capo_kinesis.types.tag_map.TagMap",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
@@ -498,10 +498,10 @@ class KinesisClient:
 
     def create_channel(
         self,
+        *,
         channel_name: "capo_kinesis.types.channel_name.ChannelName",
         service_execution_role_arn: "capo_kinesis.types.role_arn.RoleARN",
         stream_configuration_list: "capo_kinesis.types.channel_stream_configuration_list.ChannelStreamConfigurationList",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         s3_destination_configuration: Optional[
             "capo_kinesis.types.s3_destination_configuration.S3DestinationConfiguration"
@@ -590,9 +590,9 @@ class KinesisClient:
 
     def create_queue(
         self,
+        *,
         queue_name: "capo_kinesis.types.queue_name.QueueName",
         stream_configuration_list: "capo_kinesis.types.queue_stream_configuration_list.QueueStreamConfigurationList",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         queue_attributes: Optional[
             "capo_kinesis.types.queue_attributes.QueueAttributes"
@@ -654,8 +654,8 @@ class KinesisClient:
 
     def create_stream(
         self,
-        stream_name: "capo_kinesis.types.stream_name.StreamName",
         *,
+        stream_name: "capo_kinesis.types.stream_name.StreamName",
         config_overrides: Optional[KinesisClientConfig] = None,
         shard_count: Optional[
             "capo_kinesis.types.positive_integer_object.PositiveIntegerObject"
@@ -734,8 +734,8 @@ class KinesisClient:
 
     def decrease_stream_retention_period(
         self,
-        retention_period_hours: "capo_kinesis.types.retention_period_hours.RetentionPeriodHours",
         *,
+        retention_period_hours: "capo_kinesis.types.retention_period_hours.RetentionPeriodHours",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
@@ -793,8 +793,8 @@ class KinesisClient:
 
     def delete_channel(
         self,
-        channel_arn: "capo_kinesis.types.channel_arn.ChannelARN",
         *,
+        channel_arn: "capo_kinesis.types.channel_arn.ChannelARN",
         config_overrides: Optional[KinesisClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified channel. Deleting a channel stops delivery from the source stream to the destination. Data already delivered to the destination is not deleted.</p> <p>A stream cannot be deleted while it has active channels. Use <a>ListChannels</a> with a stream filter to find the channels attached to a stream before deleting it.</p> <p>This operation has a call limit of 5 transactions per second (TPS) for each Amazon Web Services account. Exceeding 5 TPS results in a <code>LimitExceededException</code>.</p>
@@ -840,8 +840,8 @@ class KinesisClient:
 
     def delete_queue(
         self,
-        queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         *,
+        queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         config_overrides: Optional[KinesisClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified queue. Records that are in flight when you delete the queue are not delivered again, and receipt handles issued by the queue stop being valid.</p> <p>Deleting a queue does not delete the data stream the queue was created on, and does not delete any records in that stream. Those records remain available to stream consumers and to other queues on the same stream for the rest of their retention period.</p> <p> <code>DeleteQueue</code> is an asynchronous operation. Upon receiving a <code>DeleteQueue</code> request, Amazon Kinesis Data Streams sets the <code>QueueStatus</code> to <code>DELETING</code>. The queue is deleted when the operation completes. A queue in the <code>DELETING</code> state does not deliver records.</p> <p>You must delete every queue on a data stream before you can delete the stream, or switch it from on-demand to provisioned capacity mode.</p>
@@ -888,8 +888,8 @@ class KinesisClient:
 
     def delete_resource_policy(
         self,
-        resource_arn: "capo_kinesis.types.resource_arn.ResourceARN",
         *,
+        resource_arn: "capo_kinesis.types.resource_arn.ResourceARN",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_id: Optional["capo_kinesis.types.stream_id.StreamId"] = None,
     ) -> None:
@@ -1096,8 +1096,8 @@ class KinesisClient:
 
     def describe_channel(
         self,
-        channel_arn: "capo_kinesis.types.channel_arn.ChannelARN",
         *,
+        channel_arn: "capo_kinesis.types.channel_arn.ChannelARN",
         config_overrides: Optional[KinesisClientConfig] = None,
     ) -> "capo_kinesis.types.describe_channel_output.DescribeChannelOutput":
         """<p>Describes the specified channel, including its configuration and current status.</p> <p>Use this operation to verify that a channel reached the <code>ACTIVE</code> state after creation, or to diagnose a channel in the <code>FAILED</code> state by reading the <code>ChannelStatusReason</code>.</p> <p>This operation has a call limit of 5 transactions per second (TPS) for each Amazon Web Services account. Exceeding 5 TPS results in a <code>LimitExceededException</code>.</p>
@@ -1145,8 +1145,8 @@ class KinesisClient:
 
     def wait_until_channel_active(
         self,
-        channel_arn: "capo_kinesis.types.channel_arn.ChannelARN",
         *,
+        channel_arn: "capo_kinesis.types.channel_arn.ChannelARN",
         max_wait_time: float,
         min_delay: float = 10,
         max_delay: float = 120,
@@ -1155,10 +1155,10 @@ class KinesisClient:
         """Wait for channel_active.
 
         Args:
-            channel_arn (str): <p>The Amazon Resource Name (ARN) of the channel to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            channel_arn (str): <p>The Amazon Resource Name (ARN) of the channel to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1167,7 +1167,7 @@ class KinesisClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_channel(  # noqa: F841
-                    channel_arn=channel_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, channel_arn=channel_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -1259,8 +1259,8 @@ class KinesisClient:
 
     def describe_queue(
         self,
-        queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         *,
+        queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         config_overrides: Optional[KinesisClientConfig] = None,
     ) -> "capo_kinesis.types.describe_queue_output.DescribeQueueOutput":
         """<p>Returns a description of the specified queue, including its status, the data stream it delivers records from, and its configuration attributes.</p>
@@ -1618,8 +1618,8 @@ class KinesisClient:
 
     def disable_enhanced_monitoring(
         self,
-        shard_level_metrics: "capo_kinesis.types.metrics_name_list.MetricsNameList",
         *,
+        shard_level_metrics: "capo_kinesis.types.metrics_name_list.MetricsNameList",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
@@ -1679,8 +1679,8 @@ class KinesisClient:
 
     def enable_enhanced_monitoring(
         self,
-        shard_level_metrics: "capo_kinesis.types.metrics_name_list.MetricsNameList",
         *,
+        shard_level_metrics: "capo_kinesis.types.metrics_name_list.MetricsNameList",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
@@ -1740,8 +1740,8 @@ class KinesisClient:
 
     def get_records(
         self,
-        shard_iterator: "capo_kinesis.types.shard_iterator.ShardIterator",
         *,
+        shard_iterator: "capo_kinesis.types.shard_iterator.ShardIterator",
         config_overrides: Optional[KinesisClientConfig] = None,
         limit: Optional[
             "capo_kinesis.types.get_records_input_limit.GetRecordsInputLimit"
@@ -1815,8 +1815,8 @@ class KinesisClient:
 
     def get_resource_policy(
         self,
-        resource_arn: "capo_kinesis.types.resource_arn.ResourceARN",
         *,
+        resource_arn: "capo_kinesis.types.resource_arn.ResourceARN",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_id: Optional["capo_kinesis.types.stream_id.StreamId"] = None,
     ) -> "capo_kinesis.types.get_resource_policy_output.GetResourcePolicyOutput":
@@ -1870,9 +1870,9 @@ class KinesisClient:
 
     def get_shard_iterator(
         self,
+        *,
         shard_id: "capo_kinesis.types.shard_id.ShardId",
         shard_iterator_type: "capo_kinesis.types.shard_iterator_type.ShardIteratorType",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         starting_sequence_number: Optional[
@@ -1949,8 +1949,8 @@ class KinesisClient:
 
     def increase_stream_retention_period(
         self,
-        retention_period_hours: "capo_kinesis.types.retention_period_hours.RetentionPeriodHours",
         *,
+        retention_period_hours: "capo_kinesis.types.retention_period_hours.RetentionPeriodHours",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
@@ -2271,8 +2271,8 @@ class KinesisClient:
 
     def list_stream_consumers(
         self,
-        stream_arn: "capo_kinesis.types.stream_arn.StreamARN",
         *,
+        stream_arn: "capo_kinesis.types.stream_arn.StreamARN",
         config_overrides: Optional[KinesisClientConfig] = None,
         next_token: Optional["capo_kinesis.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2340,8 +2340,8 @@ class KinesisClient:
 
     def iter_list_stream_consumers(
         self,
-        stream_arn: "capo_kinesis.types.stream_arn.StreamARN",
         *,
+        stream_arn: "capo_kinesis.types.stream_arn.StreamARN",
         config_overrides: Optional[KinesisClientConfig] = None,
         next_token: Optional["capo_kinesis.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2355,8 +2355,8 @@ class KinesisClient:
         _token = next_token
         while True:
             _response = self.list_stream_consumers(
-                stream_arn=stream_arn,
                 config_overrides=config_overrides,
+                stream_arn=stream_arn,
                 next_token=_token,
                 max_results=max_results,
                 stream_creation_timestamp=stream_creation_timestamp,
@@ -2455,8 +2455,8 @@ class KinesisClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_kinesis.types.resource_arn.ResourceARN",
         *,
+        resource_arn: "capo_kinesis.types.resource_arn.ResourceARN",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_id: Optional["capo_kinesis.types.stream_id.StreamId"] = None,
     ) -> "capo_kinesis.types.list_tags_for_resource_output.ListTagsForResourceOutput":
@@ -2576,9 +2576,9 @@ class KinesisClient:
 
     def merge_shards(
         self,
+        *,
         shard_to_merge: "capo_kinesis.types.shard_id.ShardId",
         adjacent_shard_to_merge: "capo_kinesis.types.shard_id.ShardId",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
@@ -2639,8 +2639,8 @@ class KinesisClient:
 
     def put_record(
         self,
-        data: "capo_kinesis.types.data.Data",
         *,
+        data: "capo_kinesis.types.data.Data",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         partition_key: Optional["capo_kinesis.types.partition_key.PartitionKey"] = None,
@@ -2721,8 +2721,8 @@ class KinesisClient:
 
     def put_records(
         self,
-        records: "capo_kinesis.types.put_records_request_entry_list.PutRecordsRequestEntryList",
         *,
+        records: "capo_kinesis.types.put_records_request_entry_list.PutRecordsRequestEntryList",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
@@ -2793,9 +2793,9 @@ class KinesisClient:
 
     def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_kinesis.types.resource_arn.ResourceARN",
         policy: "capo_kinesis.types.policy.Policy",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_id: Optional["capo_kinesis.types.stream_id.StreamId"] = None,
     ) -> None:
@@ -2849,8 +2849,8 @@ class KinesisClient:
 
     def receive_dead_letter_queue_records(
         self,
-        queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         *,
+        queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         config_overrides: Optional[KinesisClientConfig] = None,
         limit: Optional[
             "capo_kinesis.types.receive_queue_records_input_limit.ReceiveQueueRecordsInputLimit"
@@ -2922,8 +2922,8 @@ class KinesisClient:
 
     def receive_queue_records(
         self,
-        queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         *,
+        queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         config_overrides: Optional[KinesisClientConfig] = None,
         limit: Optional[
             "capo_kinesis.types.receive_queue_records_input_limit.ReceiveQueueRecordsInputLimit"
@@ -2995,9 +2995,9 @@ class KinesisClient:
 
     def register_stream_consumer(
         self,
+        *,
         stream_arn: "capo_kinesis.types.stream_arn.StreamARN",
         consumer_name: "capo_kinesis.types.consumer_name.ConsumerName",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_id: Optional["capo_kinesis.types.stream_id.StreamId"] = None,
         tags: Optional["capo_kinesis.types.tag_map.TagMap"] = None,
@@ -3054,8 +3054,8 @@ class KinesisClient:
 
     def remove_tags_from_stream(
         self,
-        tag_keys: "capo_kinesis.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_kinesis.types.tag_key_list.TagKeyList",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
@@ -3113,9 +3113,9 @@ class KinesisClient:
 
     def restore_dead_letter_queue_records(
         self,
+        *,
         queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         entries: "capo_kinesis.types.restore_dead_letter_queue_records_request_entry_list.RestoreDeadLetterQueueRecordsRequestEntryList",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
     ) -> "capo_kinesis.types.restore_dead_letter_queue_records_output.RestoreDeadLetterQueueRecordsOutput":
         """<p>Restores up to 10 dead-letter records in the specified queue. Restoring a record clears its dead-letter state and resets its receive count, so <a>ReceiveQueueRecords</a> can return it again, up to <code>MaxReceiveCount</code> times before it becomes a dead-letter record again. The result for each entry is reported individually in the response.</p> <p>Restore records after you have corrected the condition that prevented your queue consumer from processing them.</p> <p>Because the request can result in a combination of successful and unsuccessful entries, check the <code>Failed</code> list even when the call returns an HTTP status code of <code>200</code>.</p>
@@ -3165,9 +3165,9 @@ class KinesisClient:
 
     def split_shard(
         self,
+        *,
         shard_to_split: "capo_kinesis.types.shard_id.ShardId",
         new_starting_hash_key: "capo_kinesis.types.hash_key.HashKey",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
@@ -3228,9 +3228,9 @@ class KinesisClient:
 
     def start_stream_encryption(
         self,
+        *,
         encryption_type: "capo_kinesis.types.encryption_type.EncryptionType",
         key_id: "capo_kinesis.types.key_id.KeyId",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
@@ -3296,9 +3296,9 @@ class KinesisClient:
 
     def stop_stream_encryption(
         self,
+        *,
         encryption_type: "capo_kinesis.types.encryption_type.EncryptionType",
         key_id: "capo_kinesis.types.key_id.KeyId",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
@@ -3358,10 +3358,10 @@ class KinesisClient:
 
     def subscribe_to_shard(
         self,
+        *,
         consumer_arn: "capo_kinesis.types.consumer_arn.ConsumerARN",
         shard_id: "capo_kinesis.types.shard_id.ShardId",
         starting_position: "capo_kinesis.types.starting_position.StartingPosition",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_id: Optional["capo_kinesis.types.stream_id.StreamId"] = None,
         dry_run: Optional["capo_kinesis.types.boolean_object.BooleanObject"] = None,
@@ -3430,9 +3430,9 @@ class KinesisClient:
 
     def tag_resource(
         self,
+        *,
         tags: "capo_kinesis.types.tag_map.TagMap",
         resource_arn: "capo_kinesis.types.resource_arn.ResourceARN",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_id: Optional["capo_kinesis.types.stream_id.StreamId"] = None,
     ) -> None:
@@ -3486,9 +3486,9 @@ class KinesisClient:
 
     def untag_resource(
         self,
+        *,
         tag_keys: "capo_kinesis.types.tag_key_list.TagKeyList",
         resource_arn: "capo_kinesis.types.resource_arn.ResourceARN",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_id: Optional["capo_kinesis.types.stream_id.StreamId"] = None,
     ) -> None:
@@ -3542,8 +3542,8 @@ class KinesisClient:
 
     def update_account_settings(
         self,
-        minimum_throughput_billing_commitment: "capo_kinesis.types.minimum_throughput_billing_commitment_input.MinimumThroughputBillingCommitmentInput",
         *,
+        minimum_throughput_billing_commitment: "capo_kinesis.types.minimum_throughput_billing_commitment_input.MinimumThroughputBillingCommitmentInput",
         config_overrides: Optional[KinesisClientConfig] = None,
     ) -> (
         "capo_kinesis.types.update_account_settings_output.UpdateAccountSettingsOutput"
@@ -3591,8 +3591,8 @@ class KinesisClient:
 
     def update_channel(
         self,
-        channel_arn: "capo_kinesis.types.channel_arn.ChannelARN",
         *,
+        channel_arn: "capo_kinesis.types.channel_arn.ChannelARN",
         config_overrides: Optional[KinesisClientConfig] = None,
         s3_destination_configuration: Optional[
             "capo_kinesis.types.s3_destination_update_input.S3DestinationUpdateInput"
@@ -3661,9 +3661,9 @@ class KinesisClient:
 
     def update_dead_letter_queue_records_visibility(
         self,
+        *,
         queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         entries: "capo_kinesis.types.update_dead_letter_queue_records_visibility_request_entry_list.UpdateDeadLetterQueueRecordsVisibilityRequestEntryList",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
     ) -> "capo_kinesis.types.update_dead_letter_queue_records_visibility_output.UpdateDeadLetterQueueRecordsVisibilityOutput":
         """<p>Changes the visibility timeout of up to 10 dead-letter records that you have received from the specified queue but not yet acknowledged. The result for each entry is reported individually in the response.</p> <p>Because the request can result in a combination of successful and unsuccessful entries, check the <code>Failed</code> list even when the call returns an HTTP status code of <code>200</code>.</p>
@@ -3713,8 +3713,8 @@ class KinesisClient:
 
     def update_max_record_size(
         self,
-        max_record_size_in_ki_b: "capo_kinesis.types.max_record_size_in_ki_b.MaxRecordSizeInKiB",
         *,
+        max_record_size_in_ki_b: "capo_kinesis.types.max_record_size_in_ki_b.MaxRecordSizeInKiB",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
         stream_id: Optional["capo_kinesis.types.stream_id.StreamId"] = None,
@@ -3769,9 +3769,9 @@ class KinesisClient:
 
     def update_queue(
         self,
+        *,
         queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         queue_attributes: "capo_kinesis.types.queue_attributes.QueueAttributes",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
     ) -> "capo_kinesis.types.update_queue_output.UpdateQueueOutput":
         """<p>Updates the configuration attributes of the specified queue. You can change the queue's visibility timeout, its dead-letter handling configuration, or both.</p> <p>A new visibility timeout applies to records received after the update completes. Records that are already in flight keep the visibility timeout they were received with. To change the visibility timeout of a record that is already in flight, use <a>UpdateQueueRecordsVisibility</a>.</p> <p> <code>UpdateQueue</code> is an asynchronous operation. Upon receiving an <code>UpdateQueue</code> request, Amazon Kinesis Data Streams sets the <code>QueueStatus</code> to <code>UPDATING</code>, and sets it back to <code>ACTIVE</code> when the update is complete. You can continue to receive and acknowledge records while the queue is <code>UPDATING</code>.</p> <p>You can't change the data stream or the starting position of a queue after you create it. To read from a different stream or position, create a new queue.</p>
@@ -3823,9 +3823,9 @@ class KinesisClient:
 
     def update_queue_records_visibility(
         self,
+        *,
         queue_arn: "capo_kinesis.types.queue_arn.QueueARN",
         entries: "capo_kinesis.types.update_queue_records_visibility_request_entry_list.UpdateQueueRecordsVisibilityRequestEntryList",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
     ) -> "capo_kinesis.types.update_queue_records_visibility_output.UpdateQueueRecordsVisibilityOutput":
         """<p>Changes the visibility timeout of up to 10 records that you have received from the specified queue but not yet acknowledged. The result for each entry is reported individually in the response.</p> <p>Extend the visibility timeout of a record when your queue consumer needs more time to finish processing it, so the record does not become visible and get redelivered while it is still being processed. Set the visibility timeout to <code>0</code> to make a record visible in the queue immediately, so that it can be received again without waiting for its current timeout to expire.</p> <p>Because the request can result in a combination of successful and unsuccessful entries, check the <code>Failed</code> list even when the call returns an HTTP status code of <code>200</code>.</p>
@@ -3875,9 +3875,9 @@ class KinesisClient:
 
     def update_shard_count(
         self,
+        *,
         target_shard_count: "capo_kinesis.types.positive_integer_object.PositiveIntegerObject",
         scaling_type: "capo_kinesis.types.scaling_type.ScalingType",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
@@ -3940,9 +3940,9 @@ class KinesisClient:
 
     def update_stream_mode(
         self,
+        *,
         stream_arn: "capo_kinesis.types.stream_arn.StreamARN",
         stream_mode_details: "capo_kinesis.types.stream_mode_details.StreamModeDetails",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_id: Optional["capo_kinesis.types.stream_id.StreamId"] = None,
         warm_throughput_mi_bps: Optional[
@@ -4000,9 +4000,9 @@ class KinesisClient:
 
     def update_stream_record_distribution_strategy(
         self,
+        *,
         stream_arn: "capo_kinesis.types.stream_arn.StreamARN",
         record_distribution_strategy: "capo_kinesis.types.record_distribution_strategy.RecordDistributionStrategy",
-        *,
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_id: Optional["capo_kinesis.types.stream_id.StreamId"] = None,
     ) -> None:
@@ -4055,8 +4055,8 @@ class KinesisClient:
 
     def update_stream_warm_throughput(
         self,
-        warm_throughput_mi_bps: "capo_kinesis.types.natural_integer_object.NaturalIntegerObject",
         *,
+        warm_throughput_mi_bps: "capo_kinesis.types.natural_integer_object.NaturalIntegerObject",
         config_overrides: Optional[KinesisClientConfig] = None,
         stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
         stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,

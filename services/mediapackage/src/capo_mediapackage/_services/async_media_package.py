@@ -209,8 +209,8 @@ class AsyncMediaPackageClient:
 
     async def configure_logs(
         self,
-        id: "capo_mediapackage.types.__string.__string",
         *,
+        id: "capo_mediapackage.types.__string.__string",
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
         egress_access_logs: Optional[
             "capo_mediapackage.types.egress_access_logs.EgressAccessLogs"
@@ -527,8 +527,8 @@ class AsyncMediaPackageClient:
 
     async def delete_channel(
         self,
-        id: "capo_mediapackage.types.__string.__string",
         *,
+        id: "capo_mediapackage.types.__string.__string",
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
     ) -> "capo_mediapackage.types.delete_channel_response.DeleteChannelResponse":
         """Deletes an existing Channel.
@@ -578,8 +578,8 @@ class AsyncMediaPackageClient:
 
     async def delete_origin_endpoint(
         self,
-        id: "capo_mediapackage.types.__string.__string",
         *,
+        id: "capo_mediapackage.types.__string.__string",
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
     ) -> "capo_mediapackage.types.delete_origin_endpoint_response.DeleteOriginEndpointResponse":
         """Deletes an existing OriginEndpoint.
@@ -629,8 +629,8 @@ class AsyncMediaPackageClient:
 
     async def describe_channel(
         self,
-        id: "capo_mediapackage.types.__string.__string",
         *,
+        id: "capo_mediapackage.types.__string.__string",
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
     ) -> "capo_mediapackage.types.describe_channel_response.DescribeChannelResponse":
         """Gets details about a Channel.
@@ -690,8 +690,8 @@ class AsyncMediaPackageClient:
 
     async def describe_harvest_job(
         self,
-        id: "capo_mediapackage.types.__string.__string",
         *,
+        id: "capo_mediapackage.types.__string.__string",
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
     ) -> "capo_mediapackage.types.describe_harvest_job_response.DescribeHarvestJobResponse":
         """Gets details about an existing HarvestJob.
@@ -741,8 +741,8 @@ class AsyncMediaPackageClient:
 
     async def describe_origin_endpoint(
         self,
-        id: "capo_mediapackage.types.__string.__string",
         *,
+        id: "capo_mediapackage.types.__string.__string",
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
     ) -> "capo_mediapackage.types.describe_origin_endpoint_response.DescribeOriginEndpointResponse":
         """Gets details about an existing OriginEndpoint.
@@ -1055,8 +1055,8 @@ class AsyncMediaPackageClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_mediapackage.types.__string.__string",
         *,
+        resource_arn: "capo_mediapackage.types.__string.__string",
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
     ) -> "capo_mediapackage.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         async def _handler(
@@ -1091,8 +1091,8 @@ class AsyncMediaPackageClient:
 
     async def rotate_channel_credentials(
         self,
-        id: "capo_mediapackage.types.__string.__string",
         *,
+        id: "capo_mediapackage.types.__string.__string",
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
     ) -> "capo_mediapackage.types.rotate_channel_credentials_response.RotateChannelCredentialsResponse":
         """Changes the Channel's first IngestEndpoint's username and password. WARNING - This API is deprecated. Please use RotateIngestEndpointCredentials instead
@@ -1152,9 +1152,9 @@ class AsyncMediaPackageClient:
 
     async def rotate_ingest_endpoint_credentials(
         self,
+        *,
         id: "capo_mediapackage.types.__string.__string",
         ingest_endpoint_id: "capo_mediapackage.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
     ) -> "capo_mediapackage.types.rotate_ingest_endpoint_credentials_response.RotateIngestEndpointCredentialsResponse":
         """Rotate the IngestEndpoint's username and password, as specified by the IngestEndpoint's id.
@@ -1218,8 +1218,8 @@ class AsyncMediaPackageClient:
 
     async def tag_resource(
         self,
-        resource_arn: "capo_mediapackage.types.__string.__string",
         *,
+        resource_arn: "capo_mediapackage.types.__string.__string",
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
         tags: Optional[
             "capo_mediapackage.types.__map_of__string.__mapOf__string"
@@ -1257,8 +1257,8 @@ class AsyncMediaPackageClient:
 
     async def untag_resource(
         self,
-        resource_arn: "capo_mediapackage.types.__string.__string",
         *,
+        resource_arn: "capo_mediapackage.types.__string.__string",
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
         tag_keys: Optional[
             "capo_mediapackage.types.__list_of__string.__listOf__string"
@@ -1305,8 +1305,8 @@ class AsyncMediaPackageClient:
 
     async def update_channel(
         self,
-        id: "capo_mediapackage.types.__string.__string",
         *,
+        id: "capo_mediapackage.types.__string.__string",
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
         description: Optional["capo_mediapackage.types.__string.__string"] = None,
     ) -> "capo_mediapackage.types.update_channel_response.UpdateChannelResponse":
@@ -1370,8 +1370,8 @@ class AsyncMediaPackageClient:
 
     async def update_origin_endpoint(
         self,
-        id: "capo_mediapackage.types.__string.__string",
         *,
+        id: "capo_mediapackage.types.__string.__string",
         config_overrides: Optional[AsyncMediaPackageClientConfig] = None,
         authorization: Optional[
             "capo_mediapackage.types.authorization.Authorization"

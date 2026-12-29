@@ -473,8 +473,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def batch_get_effective_lifecycle_policy(
         self,
-        resource_identifiers: "capo_opensearchserverless.types.lifecycle_policy_resource_identifiers.LifecyclePolicyResourceIdentifiers",
         *,
+        resource_identifiers: "capo_opensearchserverless.types.lifecycle_policy_resource_identifiers.LifecyclePolicyResourceIdentifiers",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.batch_get_effective_lifecycle_policy_response.BatchGetEffectiveLifecyclePolicyResponse":
         """<p>Returns a list of successful and failed retrievals for the OpenSearch Serverless indexes. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-list">Viewing data lifecycle policies</a>.</p>
@@ -520,8 +520,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def batch_get_lifecycle_policy(
         self,
-        identifiers: "capo_opensearchserverless.types.lifecycle_policy_identifiers.LifecyclePolicyIdentifiers",
         *,
+        identifiers: "capo_opensearchserverless.types.lifecycle_policy_identifiers.LifecyclePolicyIdentifiers",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.batch_get_lifecycle_policy_response.BatchGetLifecyclePolicyResponse":
         """<p>Returns one or more configured OpenSearch Serverless lifecycle policies. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-lifecycle.html#serverless-lifecycle-list">Viewing data lifecycle policies</a>.</p>
@@ -567,8 +567,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def batch_get_vpc_endpoint(
         self,
-        ids: "capo_opensearchserverless.types.vpc_endpoint_ids.VpcEndpointIds",
         *,
+        ids: "capo_opensearchserverless.types.vpc_endpoint_ids.VpcEndpointIds",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.batch_get_vpc_endpoint_response.BatchGetVpcEndpointResponse":
         """<p>Returns attributes for one or more VPC endpoints associated with the current account. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vpc.html">Access Amazon OpenSearch Serverless using an interface endpoint</a>.</p>
@@ -614,10 +614,10 @@ class AsyncOpenSearchServerlessClient:
 
     async def create_lifecycle_policy(
         self,
+        *,
         type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy: "capo_opensearchserverless.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -682,10 +682,10 @@ class AsyncOpenSearchServerlessClient:
 
     async def create_security_policy(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy: "capo_opensearchserverless.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -831,8 +831,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_opensearchserverless.types.arn.Arn",
         *,
+        resource_arn: "capo_opensearchserverless.types.arn.Arn",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns the tags for an OpenSearch Serverless resource. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/tag-collection.html">Tagging Amazon OpenSearch Serverless collections</a>.</p>
@@ -879,9 +879,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_opensearchserverless.types.arn.Arn",
         tags: "capo_opensearchserverless.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.tag_resource_response.TagResourceResponse":
         """<p>Associates tags with an OpenSearch Serverless resource. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/tag-collection.html">Tagging Amazon OpenSearch Serverless collections</a>.</p>
@@ -932,9 +932,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_opensearchserverless.types.arn.Arn",
         tag_keys: "capo_opensearchserverless.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> (
         "capo_opensearchserverless.types.untag_resource_response.UntagResourceResponse"
@@ -1033,8 +1033,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def update_vpc_endpoint(
         self,
-        id: "capo_opensearchserverless.types.vpc_endpoint_id.VpcEndpointId",
         *,
+        id: "capo_opensearchserverless.types.vpc_endpoint_id.VpcEndpointId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         add_subnet_ids: Optional[
             "capo_opensearchserverless.types.subnet_ids.SubnetIds"
@@ -1112,10 +1112,10 @@ class AsyncOpenSearchServerlessClient:
 
     async def create_access_policy(
         self,
+        *,
         type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy: "capo_opensearchserverless.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -1180,9 +1180,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def get_access_policy(
         self,
+        *,
         type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_access_policy_response.GetAccessPolicyResponse":
         """<p>Returns an OpenSearch Serverless access policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html">Data access control for Amazon OpenSearch Serverless</a>.</p>
@@ -1231,10 +1231,10 @@ class AsyncOpenSearchServerlessClient:
 
     async def update_access_policy(
         self,
+        *,
         type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy_version: "capo_opensearchserverless.types.policy_version.PolicyVersion",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -1305,9 +1305,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def delete_access_policy(
         self,
+        *,
         type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -1364,8 +1364,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def list_access_policies(
         self,
-        type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         *,
+        type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         resource: Optional[
             "capo_opensearchserverless.types.resource_filter.ResourceFilter"
@@ -1425,8 +1425,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def iter_list_access_policies(
         self,
-        type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         *,
+        type: "capo_opensearchserverless.types.access_policy_type.AccessPolicyType",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         resource: Optional[
             "capo_opensearchserverless.types.resource_filter.ResourceFilter"
@@ -1437,8 +1437,8 @@ class AsyncOpenSearchServerlessClient:
         _token = next_token
         while True:
             _response = await self.list_access_policies(
-                type=type,
                 config_overrides=config_overrides,
+                type=type,
                 resource=resource,
                 next_token=_token,
                 max_results=max_results,
@@ -1451,8 +1451,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def create_collection(
         self,
-        name: "capo_opensearchserverless.types.collection_name.CollectionName",
         *,
+        name: "capo_opensearchserverless.types.collection_name.CollectionName",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         type: Optional[
             "capo_opensearchserverless.types.collection_type.CollectionType"
@@ -1552,8 +1552,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def update_collection(
         self,
-        id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[str] = None,
         vector_options: Optional[
@@ -1628,8 +1628,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def delete_collection(
         self,
-        id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -1765,9 +1765,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def create_collection_group(
         self,
+        *,
         name: "capo_opensearchserverless.types.collection_group_name.CollectionGroupName",
         standby_replicas: "capo_opensearchserverless.types.standby_replicas.StandbyReplicas",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[str] = None,
         tags: Optional["capo_opensearchserverless.types.tags.Tags"] = None,
@@ -1844,8 +1844,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def update_collection_group(
         self,
-        id: "capo_opensearchserverless.types.collection_group_id.CollectionGroupId",
         *,
+        id: "capo_opensearchserverless.types.collection_group_id.CollectionGroupId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[str] = None,
         capacity_limits: Optional[
@@ -1910,8 +1910,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def delete_collection_group(
         self,
-        id: "capo_opensearchserverless.types.collection_group_id.CollectionGroupId",
         *,
+        id: "capo_opensearchserverless.types.collection_group_id.CollectionGroupId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -2037,9 +2037,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def create_index(
         self,
+        *,
         id: "capo_opensearchserverless.types.collection_id.CollectionId",
         index_name: "capo_opensearchserverless.types.index_name.IndexName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         index_schema: Optional[
             "capo_opensearchserverless.types.index_schema.IndexSchema"
@@ -2095,9 +2095,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def get_index(
         self,
+        *,
         id: "capo_opensearchserverless.types.collection_id.CollectionId",
         index_name: "capo_opensearchserverless.types.index_name.IndexName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_index_response.GetIndexResponse":
         """<p>Retrieves information about an index in an OpenSearch Serverless collection, including its schema definition. The index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
@@ -2146,9 +2146,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def update_index(
         self,
+        *,
         id: "capo_opensearchserverless.types.collection_id.CollectionId",
         index_name: "capo_opensearchserverless.types.index_name.IndexName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         index_schema: Optional[
             "capo_opensearchserverless.types.index_schema.IndexSchema"
@@ -2203,9 +2203,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def delete_index(
         self,
+        *,
         id: "capo_opensearchserverless.types.collection_id.CollectionId",
         index_name: "capo_opensearchserverless.types.index_name.IndexName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.delete_index_response.DeleteIndexResponse":
         """<p>Deletes an index from an OpenSearch Serverless collection. Be aware that the index might be configured to conduct automatic semantic enrichment ingestion and search. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment">About automatic semantic enrichment</a>.</p>
@@ -2254,11 +2254,11 @@ class AsyncOpenSearchServerlessClient:
 
     async def create_ingestion_job(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_job_name: "capo_opensearchserverless.types.ingestion_job_name.IngestionJobName",
         index_name: "capo_opensearchserverless.types.ingestion_index_name.IngestionIndexName",
         source: "capo_opensearchserverless.types.ingestion_job_source.IngestionJobSource",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         failure_index_name: Optional[
             "capo_opensearchserverless.types.ingestion_index_name.IngestionIndexName"
@@ -2330,9 +2330,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def get_ingestion_job(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_job_id: "capo_opensearchserverless.types.ingestion_job_id.IngestionJobId",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_ingestion_job_response.GetIngestionJobResponse":
         """<p>Returns information about an ingestion job, including its configuration, status, and processing state.</p>
@@ -2381,8 +2381,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def list_ingestion_jobs(
         self,
-        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2437,8 +2437,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def iter_list_ingestion_jobs(
         self,
-        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2446,8 +2446,8 @@ class AsyncOpenSearchServerlessClient:
         _token = next_token
         while True:
             _response = await self.list_ingestion_jobs(
-                collection_id=collection_id,
                 config_overrides=config_overrides,
+                collection_id=collection_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2461,9 +2461,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def cancel_ingestion_job(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_job_id: "capo_opensearchserverless.types.ingestion_job_id.IngestionJobId",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -2520,12 +2520,12 @@ class AsyncOpenSearchServerlessClient:
 
     async def create_ingestion_stream(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_stream_name: "capo_opensearchserverless.types.ingestion_stream_name.IngestionStreamName",
         index_name: "capo_opensearchserverless.types.ingestion_index_name.IngestionIndexName",
         source: "capo_opensearchserverless.types.ingestion_stream_source.IngestionStreamSource",
         role_arn: "capo_opensearchserverless.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         failure_index_name: Optional[
             "capo_opensearchserverless.types.ingestion_index_name.IngestionIndexName"
@@ -2599,9 +2599,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def get_ingestion_stream(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_stream_id: "capo_opensearchserverless.types.ingestion_stream_id.IngestionStreamId",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_ingestion_stream_response.GetIngestionStreamResponse":
         """<p>Returns information about an ingestion stream, including its configuration, status, and processing state.</p>
@@ -2650,9 +2650,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def delete_ingestion_stream(
         self,
+        *,
         collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         ingestion_stream_id: "capo_opensearchserverless.types.ingestion_stream_id.IngestionStreamId",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -2709,8 +2709,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def list_ingestion_streams(
         self,
-        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2765,8 +2765,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def iter_list_ingestion_streams(
         self,
-        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        collection_id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -2774,8 +2774,8 @@ class AsyncOpenSearchServerlessClient:
         _token = next_token
         while True:
             _response = await self.list_ingestion_streams(
-                collection_id=collection_id,
                 config_overrides=config_overrides,
+                collection_id=collection_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2789,10 +2789,10 @@ class AsyncOpenSearchServerlessClient:
 
     async def update_lifecycle_policy(
         self,
+        *,
         type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy_version: "capo_opensearchserverless.types.policy_version.PolicyVersion",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -2864,9 +2864,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def delete_lifecycle_policy(
         self,
+        *,
         type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -2923,8 +2923,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def list_lifecycle_policies(
         self,
-        type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         *,
+        type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         resources: Optional[
             "capo_opensearchserverless.types.lifecycle_resource_filter.LifecycleResourceFilter"
@@ -2984,8 +2984,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def iter_list_lifecycle_policies(
         self,
-        type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         *,
+        type: "capo_opensearchserverless.types.lifecycle_policy_type.LifecyclePolicyType",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         resources: Optional[
             "capo_opensearchserverless.types.lifecycle_resource_filter.LifecycleResourceFilter"
@@ -2996,8 +2996,8 @@ class AsyncOpenSearchServerlessClient:
         _token = next_token
         while True:
             _response = await self.list_lifecycle_policies(
-                type=type,
                 config_overrides=config_overrides,
+                type=type,
                 resources=resources,
                 next_token=_token,
                 max_results=max_results,
@@ -3010,9 +3010,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def create_security_config(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_config_type.SecurityConfigType",
         name: "capo_opensearchserverless.types.config_name.ConfigName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.config_description.ConfigDescription"
@@ -3093,8 +3093,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def get_security_config(
         self,
-        id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         *,
+        id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_security_config_response.GetSecurityConfigResponse":
         """<p>Returns information about an OpenSearch Serverless security configuration. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-saml.html">SAML authentication for Amazon OpenSearch Serverless</a>.</p>
@@ -3141,9 +3141,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def update_security_config(
         self,
+        *,
         id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         config_version: "capo_opensearchserverless.types.policy_version.PolicyVersion",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.config_description.ConfigDescription"
@@ -3226,8 +3226,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def delete_security_config(
         self,
-        id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         *,
+        id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -3282,8 +3282,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def list_security_configs(
         self,
-        type: "capo_opensearchserverless.types.security_config_type.SecurityConfigType",
         *,
+        type: "capo_opensearchserverless.types.security_config_type.SecurityConfigType",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -3337,8 +3337,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def iter_list_security_configs(
         self,
-        type: "capo_opensearchserverless.types.security_config_type.SecurityConfigType",
         *,
+        type: "capo_opensearchserverless.types.security_config_type.SecurityConfigType",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -3346,8 +3346,8 @@ class AsyncOpenSearchServerlessClient:
         _token = next_token
         while True:
             _response = await self.list_security_configs(
-                type=type,
                 config_overrides=config_overrides,
+                type=type,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3359,9 +3359,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def get_security_policy(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_security_policy_response.GetSecurityPolicyResponse":
         """<p>Returns information about a configured OpenSearch Serverless security policy. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-network.html">Network access for Amazon OpenSearch Serverless</a> and <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html">Encryption at rest for Amazon OpenSearch Serverless</a>.</p>
@@ -3410,10 +3410,10 @@ class AsyncOpenSearchServerlessClient:
 
     async def update_security_policy(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
         policy_version: "capo_opensearchserverless.types.policy_version.PolicyVersion",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.policy_description.PolicyDescription"
@@ -3485,9 +3485,9 @@ class AsyncOpenSearchServerlessClient:
 
     async def delete_security_policy(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         name: "capo_opensearchserverless.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -3544,8 +3544,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def list_security_policies(
         self,
-        type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         *,
+        type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         resource: Optional[
             "capo_opensearchserverless.types.resource_filter.ResourceFilter"
@@ -3605,8 +3605,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def iter_list_security_policies(
         self,
-        type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         *,
+        type: "capo_opensearchserverless.types.security_policy_type.SecurityPolicyType",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         resource: Optional[
             "capo_opensearchserverless.types.resource_filter.ResourceFilter"
@@ -3617,8 +3617,8 @@ class AsyncOpenSearchServerlessClient:
         _token = next_token
         while True:
             _response = await self.list_security_policies(
-                type=type,
                 config_overrides=config_overrides,
+                type=type,
                 resource=resource,
                 next_token=_token,
                 max_results=max_results,
@@ -3631,10 +3631,10 @@ class AsyncOpenSearchServerlessClient:
 
     async def create_vpc_endpoint(
         self,
+        *,
         name: "capo_opensearchserverless.types.vpc_endpoint_name.VpcEndpointName",
         vpc_id: "capo_opensearchserverless.types.vpc_id.VpcId",
         subnet_ids: "capo_opensearchserverless.types.subnet_ids.SubnetIds",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         security_group_ids: Optional[
             "capo_opensearchserverless.types.security_group_ids.SecurityGroupIds"
@@ -3699,8 +3699,8 @@ class AsyncOpenSearchServerlessClient:
 
     async def delete_vpc_endpoint(
         self,
-        id: "capo_opensearchserverless.types.vpc_endpoint_id.VpcEndpointId",
         *,
+        id: "capo_opensearchserverless.types.vpc_endpoint_id.VpcEndpointId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"

@@ -371,10 +371,10 @@ class DevOpsAgentClient:
 
     def create_asset(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_type: "capo_devops_agent.types.asset_type.AssetType",
         content: "capo_devops_agent.types.asset_content.AssetContent",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         metadata: Optional[object] = None,
         client_token: Optional[str] = None,
@@ -439,11 +439,11 @@ class DevOpsAgentClient:
 
     def create_asset_file(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_id: "capo_devops_agent.types.resource_id.ResourceId",
         path: "capo_devops_agent.types.asset_file_path.AssetFilePath",
         content: "capo_devops_agent.types.asset_file_body.AssetFileBody",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         metadata: Optional[object] = None,
         client_token: Optional[str] = None,
@@ -510,11 +510,11 @@ class DevOpsAgentClient:
 
     def create_backlog_task(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         task_type: "capo_devops_agent.types.task_type.TaskType",
         title: "capo_devops_agent.types.backlog_task_title.BacklogTaskTitle",
         priority: "capo_devops_agent.types.priority.Priority",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         reference: Optional[
             "capo_devops_agent.types.reference_input.ReferenceInput"
@@ -591,8 +591,8 @@ class DevOpsAgentClient:
 
     def create_chat(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         user_id: Optional["capo_devops_agent.types.resource_id.ResourceId"] = None,
         user_type: Optional["capo_devops_agent.types.user_type.UserType"] = None,
@@ -652,11 +652,11 @@ class DevOpsAgentClient:
 
     def create_trigger(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         type: "capo_devops_agent.types.trigger_type.TriggerType",
         condition: "capo_devops_agent.types.trigger_condition.TriggerCondition",
         action: "capo_devops_agent.types.trigger_action.TriggerAction",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         status: Optional["capo_devops_agent.types.trigger_status.TriggerStatus"] = None,
         client_token: Optional[str] = None,
@@ -723,9 +723,9 @@ class DevOpsAgentClient:
 
     def delete_asset(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.delete_asset_response.DeleteAssetResponse":
         """<p>Deletes an asset and all its files from the specified agent space</p>
@@ -779,10 +779,10 @@ class DevOpsAgentClient:
 
     def delete_asset_file(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_id: "capo_devops_agent.types.resource_id.ResourceId",
         path: "capo_devops_agent.types.asset_file_path.AssetFilePath",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.delete_asset_file_response.DeleteAssetFileResponse":
         """<p>Deletes a file from an asset</p>
@@ -838,9 +838,9 @@ class DevOpsAgentClient:
 
     def delete_trigger(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         trigger_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.delete_trigger_response.DeleteTriggerResponse":
         """<p>Deletes a Trigger from the specified agent space</p>
@@ -939,9 +939,9 @@ class DevOpsAgentClient:
 
     def get_asset(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         asset_version: Optional[int] = None,
     ) -> "capo_devops_agent.types.get_asset_response.GetAssetResponse":
@@ -999,9 +999,9 @@ class DevOpsAgentClient:
 
     def get_asset_content(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         asset_version: Optional[int] = None,
     ) -> "capo_devops_agent.types.get_asset_content_response.GetAssetContentResponse":
@@ -1059,10 +1059,10 @@ class DevOpsAgentClient:
 
     def get_asset_file(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_id: "capo_devops_agent.types.resource_id.ResourceId",
         path: "capo_devops_agent.types.asset_file_path.AssetFilePath",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         asset_version: Optional[int] = None,
     ) -> "capo_devops_agent.types.get_asset_file_response.GetAssetFileResponse":
@@ -1122,9 +1122,9 @@ class DevOpsAgentClient:
 
     def get_backlog_task(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         task_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.get_backlog_task_response.GetBacklogTaskResponse":
         """<p>Gets a backlog task for the specified agent space and task id</p>
@@ -1178,9 +1178,9 @@ class DevOpsAgentClient:
 
     def get_chat(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         execution_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.get_chat_response.GetChatResponse":
         """<p>Retrieves the details of a chat execution, including its execution ID, summary, timestamps, and archive status.</p>
@@ -1234,9 +1234,9 @@ class DevOpsAgentClient:
 
     def get_recommendation(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         recommendation_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         recommendation_version: Optional[int] = None,
     ) -> (
@@ -1296,9 +1296,9 @@ class DevOpsAgentClient:
 
     def get_trigger(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         trigger_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.get_trigger_response.GetTriggerResponse":
         """<p>Gets a Trigger from the specified agent space</p>
@@ -1352,9 +1352,9 @@ class DevOpsAgentClient:
 
     def list_asset_files(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         asset_version: Optional[int] = None,
         next_token: Optional["capo_devops_agent.types.next_token.NextToken"] = None,
@@ -1420,9 +1420,9 @@ class DevOpsAgentClient:
 
     def iter_list_asset_files(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         asset_version: Optional[int] = None,
         next_token: Optional["capo_devops_agent.types.next_token.NextToken"] = None,
@@ -1431,9 +1431,9 @@ class DevOpsAgentClient:
         _token = next_token
         while True:
             _response = self.list_asset_files(
+                config_overrides=config_overrides,
                 agent_space_id=agent_space_id,
                 asset_id=asset_id,
-                config_overrides=config_overrides,
                 asset_version=asset_version,
                 next_token=_token,
                 max_results=max_results,
@@ -1448,8 +1448,8 @@ class DevOpsAgentClient:
 
     def list_assets(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         asset_type: Optional["capo_devops_agent.types.asset_type.AssetType"] = None,
         updated_after: Optional[datetime.datetime] = None,
@@ -1521,8 +1521,8 @@ class DevOpsAgentClient:
 
     def iter_list_assets(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         asset_type: Optional["capo_devops_agent.types.asset_type.AssetType"] = None,
         updated_after: Optional[datetime.datetime] = None,
@@ -1533,8 +1533,8 @@ class DevOpsAgentClient:
         _token = next_token
         while True:
             _response = self.list_assets(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
+                agent_space_id=agent_space_id,
                 asset_type=asset_type,
                 updated_after=updated_after,
                 updated_before=updated_before,
@@ -1630,9 +1630,9 @@ class DevOpsAgentClient:
 
     def list_asset_versions(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_devops_agent.types.next_token.NextToken"] = None,
@@ -1696,9 +1696,9 @@ class DevOpsAgentClient:
 
     def iter_list_asset_versions(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_devops_agent.types.next_token.NextToken"] = None,
@@ -1708,9 +1708,9 @@ class DevOpsAgentClient:
         _token = next_token
         while True:
             _response = self.list_asset_versions(
+                config_overrides=config_overrides,
                 agent_space_id=agent_space_id,
                 asset_id=asset_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1724,8 +1724,8 @@ class DevOpsAgentClient:
 
     def list_backlog_tasks(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         filter: Optional["capo_devops_agent.types.task_filter.TaskFilter"] = None,
         limit: Optional[int] = None,
@@ -1799,8 +1799,8 @@ class DevOpsAgentClient:
 
     def iter_list_backlog_tasks(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         filter: Optional["capo_devops_agent.types.task_filter.TaskFilter"] = None,
         limit: Optional[int] = None,
@@ -1813,8 +1813,8 @@ class DevOpsAgentClient:
         _token = next_token
         while True:
             _response = self.list_backlog_tasks(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
+                agent_space_id=agent_space_id,
                 filter=filter,
                 limit=limit,
                 next_token=_token,
@@ -1831,8 +1831,8 @@ class DevOpsAgentClient:
 
     def list_chats(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         user_id: Optional["capo_devops_agent.types.resource_id.ResourceId"] = None,
         max_results: Optional[int] = None,
@@ -1902,9 +1902,9 @@ class DevOpsAgentClient:
 
     def list_executions(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         task_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         limit: Optional[int] = None,
         next_token: Optional["capo_devops_agent.types.next_token.NextToken"] = None,
@@ -1966,9 +1966,9 @@ class DevOpsAgentClient:
 
     def iter_list_executions(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         task_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         limit: Optional[int] = None,
         next_token: Optional["capo_devops_agent.types.next_token.NextToken"] = None,
@@ -1976,9 +1976,9 @@ class DevOpsAgentClient:
         _token = next_token
         while True:
             _response = self.list_executions(
+                config_overrides=config_overrides,
                 agent_space_id=agent_space_id,
                 task_id=task_id,
-                config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
             )
@@ -1992,8 +1992,8 @@ class DevOpsAgentClient:
 
     def list_goals(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         status: Optional["capo_devops_agent.types.goal_status.GoalStatus"] = None,
         goal_type: Optional["capo_devops_agent.types.goal_type.GoalType"] = None,
@@ -2061,8 +2061,8 @@ class DevOpsAgentClient:
 
     def iter_list_goals(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         status: Optional["capo_devops_agent.types.goal_status.GoalStatus"] = None,
         goal_type: Optional["capo_devops_agent.types.goal_type.GoalType"] = None,
@@ -2072,8 +2072,8 @@ class DevOpsAgentClient:
         _token = next_token
         while True:
             _response = self.list_goals(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
+                agent_space_id=agent_space_id,
                 status=status,
                 goal_type=goal_type,
                 limit=limit,
@@ -2089,9 +2089,9 @@ class DevOpsAgentClient:
 
     def list_journal_records(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         execution_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         limit: Optional[int] = None,
         next_token: Optional["capo_devops_agent.types.next_token.NextToken"] = None,
@@ -2161,9 +2161,9 @@ class DevOpsAgentClient:
 
     def iter_list_journal_records(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         execution_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         limit: Optional[int] = None,
         next_token: Optional["capo_devops_agent.types.next_token.NextToken"] = None,
@@ -2173,9 +2173,9 @@ class DevOpsAgentClient:
         _token = next_token
         while True:
             _response = self.list_journal_records(
+                config_overrides=config_overrides,
                 agent_space_id=agent_space_id,
                 execution_id=execution_id,
-                config_overrides=config_overrides,
                 limit=limit,
                 next_token=_token,
                 record_type=record_type,
@@ -2191,9 +2191,9 @@ class DevOpsAgentClient:
 
     def list_pending_messages(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         execution_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.list_pending_messages_response.ListPendingMessagesResponse":
         """<p>List pending messages for a specific execution.</p>
@@ -2246,8 +2246,8 @@ class DevOpsAgentClient:
 
     def list_recommendations(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         task_id: Optional["capo_devops_agent.types.resource_id.ResourceId"] = None,
         goal_id: Optional["capo_devops_agent.types.resource_id.ResourceId"] = None,
@@ -2327,8 +2327,8 @@ class DevOpsAgentClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists tags for the specified AWS Ops Agent resource.</p>
@@ -2380,8 +2380,8 @@ class DevOpsAgentClient:
 
     def list_triggers(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         status: Optional["capo_devops_agent.types.trigger_status.TriggerStatus"] = None,
         next_token: Optional["capo_devops_agent.types.next_token.NextToken"] = None,
@@ -2445,8 +2445,8 @@ class DevOpsAgentClient:
 
     def iter_list_triggers(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         status: Optional["capo_devops_agent.types.trigger_status.TriggerStatus"] = None,
         next_token: Optional["capo_devops_agent.types.next_token.NextToken"] = None,
@@ -2455,8 +2455,8 @@ class DevOpsAgentClient:
         _token = next_token
         while True:
             _response = self.list_triggers(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
+                agent_space_id=agent_space_id,
                 status=status,
                 next_token=_token,
                 max_results=max_results,
@@ -2472,10 +2472,10 @@ class DevOpsAgentClient:
     @contextmanager
     def send_message(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         execution_id: "capo_devops_agent.types.chat_execution_id.ChatExecutionId",
         content: "capo_devops_agent.types.message_content.MessageContent",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         context: Optional[
             "capo_devops_agent.types.send_message_context.SendMessageContext"
@@ -2562,9 +2562,9 @@ class DevOpsAgentClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_devops_agent.types.tags.Tags",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or overwrites tags for the specified AWS Ops Agent resource.</p>
@@ -2618,9 +2618,9 @@ class DevOpsAgentClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_devops_agent.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from the specified AWS Ops Agent resource.</p>
@@ -2674,10 +2674,10 @@ class DevOpsAgentClient:
 
     def update_approval_action(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         approval_id: "capo_devops_agent.types.approval_id.ApprovalId",
         action: "capo_devops_agent.types.approval_action_type.ApprovalActionType",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         final_pattern: Optional[
             "capo_devops_agent.types.approval_pattern.ApprovalPattern"
@@ -2753,9 +2753,9 @@ class DevOpsAgentClient:
 
     def update_asset(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         metadata: Optional[object] = None,
         content: Optional["capo_devops_agent.types.asset_content.AssetContent"] = None,
@@ -2822,10 +2822,10 @@ class DevOpsAgentClient:
 
     def update_asset_file(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         asset_id: "capo_devops_agent.types.resource_id.ResourceId",
         path: "capo_devops_agent.types.asset_file_path.AssetFilePath",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         content: Optional[
             "capo_devops_agent.types.asset_file_body.AssetFileBody"
@@ -2896,9 +2896,9 @@ class DevOpsAgentClient:
 
     def update_backlog_task(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         task_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         task_status: Optional["capo_devops_agent.types.task_status.TaskStatus"] = None,
         client_token: Optional[str] = None,
@@ -2963,9 +2963,9 @@ class DevOpsAgentClient:
 
     def update_chat(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         execution_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         summary: Optional[str] = None,
         archive_status: Optional[
@@ -3034,9 +3034,9 @@ class DevOpsAgentClient:
 
     def update_goal(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         goal_id: str,
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         evaluation_schedule: Optional[
             "capo_devops_agent.types.goal_schedule_input.GoalScheduleInput"
@@ -3101,9 +3101,9 @@ class DevOpsAgentClient:
 
     def update_recommendation(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         recommendation_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         status: Optional[
             "capo_devops_agent.types.recommendation_status.RecommendationStatus"
@@ -3172,9 +3172,9 @@ class DevOpsAgentClient:
 
     def update_trigger(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_identifier.AgentSpaceIdentifier",
         trigger_id: "capo_devops_agent.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         status: Optional["capo_devops_agent.types.trigger_status.TriggerStatus"] = None,
         client_token: Optional[str] = None,
@@ -3237,8 +3237,8 @@ class DevOpsAgentClient:
 
     def create_agent_space(
         self,
-        name: "capo_devops_agent.types.agent_space_name.AgentSpaceName",
         *,
+        name: "capo_devops_agent.types.agent_space_name.AgentSpaceName",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         description: Optional["capo_devops_agent.types.description.Description"] = None,
         locale: Optional["capo_devops_agent.types.locale.Locale"] = None,
@@ -3346,8 +3346,8 @@ class DevOpsAgentClient:
 
     def get_agent_space(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         included_data: Optional[
             "capo_devops_agent.types.included_data.IncludedData"
@@ -3415,8 +3415,8 @@ class DevOpsAgentClient:
 
     def update_agent_space(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         name: Optional[
             "capo_devops_agent.types.agent_space_name.AgentSpaceName"
@@ -3517,8 +3517,8 @@ class DevOpsAgentClient:
 
     def delete_agent_space(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.delete_agent_space_output.DeleteAgentSpaceOutput":
         """<p>Deletes an AgentSpace. This operation is idempotent and returns a 204 No Content response on success.</p>
@@ -3570,8 +3570,8 @@ class DevOpsAgentClient:
 
     def disable_operator_app(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         auth_flow: Optional["capo_devops_agent.types.auth_flow.AuthFlow"] = None,
     ) -> None:
@@ -3626,10 +3626,10 @@ class DevOpsAgentClient:
 
     def enable_operator_app(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         auth_flow: "capo_devops_agent.types.auth_flow.AuthFlow",
         operator_app_role_arn: "capo_devops_agent.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         idc_instance_arn: Optional[str] = None,
         issuer_url: Optional[str] = None,
@@ -3720,8 +3720,8 @@ class DevOpsAgentClient:
 
     def get_operator_app(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.get_operator_app_output.GetOperatorAppOutput":
         """<p>Get the full auth configuration of operator including any enabled auth flow</p>
@@ -3773,8 +3773,8 @@ class DevOpsAgentClient:
 
     def update_operator_app_idp_config(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         idp_client_secret: Optional[
             "capo_devops_agent.types.idp_client_secret.IdpClientSecret"
@@ -3941,10 +3941,10 @@ class DevOpsAgentClient:
 
     def associate_service(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         service_id: "capo_devops_agent.types.service_id.ServiceId",
         configuration: "capo_devops_agent.types.service_configuration.ServiceConfiguration",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         capabilities: Optional[
             "capo_devops_agent.types.association_capabilities.AssociationCapabilities"
@@ -4035,9 +4035,9 @@ class DevOpsAgentClient:
 
     def get_association(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         association_id: "capo_devops_agent.types.association_id.AssociationId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.get_association_output.GetAssociationOutput":
         """<p>Retrieves given associations configured for a specific AgentSpace.</p>
@@ -4101,10 +4101,10 @@ class DevOpsAgentClient:
 
     def update_association(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         association_id: "capo_devops_agent.types.association_id.AssociationId",
         configuration: "capo_devops_agent.types.service_configuration.ServiceConfiguration",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         capabilities: Optional[
             "capo_devops_agent.types.association_capabilities.AssociationCapabilities"
@@ -4195,9 +4195,9 @@ class DevOpsAgentClient:
 
     def disassociate_service(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         association_id: "capo_devops_agent.types.association_id.AssociationId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> (
         "capo_devops_agent.types.disassociate_service_output.DisassociateServiceOutput"
@@ -4253,9 +4253,9 @@ class DevOpsAgentClient:
 
     def list_webhooks(
         self,
+        *,
         agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         association_id: "capo_devops_agent.types.association_id.AssociationId",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.list_webhooks_output.ListWebhooksOutput":
         """<p>List all webhooks for given Association</p>
@@ -4309,8 +4309,8 @@ class DevOpsAgentClient:
 
     def list_associations(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_devops_agent.types.next_token.NextToken"] = None,
@@ -4384,8 +4384,8 @@ class DevOpsAgentClient:
 
     def iter_list_associations(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_devops_agent.types.next_token.NextToken"] = None,
@@ -4394,8 +4394,8 @@ class DevOpsAgentClient:
         _token = next_token
         while True:
             _response = self.list_associations(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
+                agent_space_id=agent_space_id,
                 max_results=max_results,
                 next_token=_token,
                 filter_service_types=filter_service_types,
@@ -4410,8 +4410,8 @@ class DevOpsAgentClient:
 
     def validate_aws_associations(
         self,
-        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_devops_agent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.validate_aws_associations_output.ValidateAwsAssociationsOutput":
         """<p>Validates an aws association and set status and returns a 204 No Content response on success.</p>
@@ -4463,9 +4463,9 @@ class DevOpsAgentClient:
 
     def create_private_connection(
         self,
+        *,
         name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         mode: "capo_devops_agent.types.private_connection_mode.PrivateConnectionMode",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         tags: Optional["capo_devops_agent.types.tags.Tags"] = None,
     ) -> "capo_devops_agent.types.create_private_connection_output.CreatePrivateConnectionOutput":
@@ -4523,8 +4523,8 @@ class DevOpsAgentClient:
 
     def describe_private_connection(
         self,
-        name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         *,
+        name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.describe_private_connection_output.DescribePrivateConnectionOutput":
         """<p>Retrieves details of an existing Private Connection.</p>
@@ -4576,8 +4576,8 @@ class DevOpsAgentClient:
 
     def delete_private_connection(
         self,
-        name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         *,
+        name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.delete_private_connection_output.DeletePrivateConnectionOutput":
         """<p>Deletes a Private Connection. The deletion is asynchronous and returns DELETE_IN_PROGRESS status.</p>
@@ -4674,9 +4674,9 @@ class DevOpsAgentClient:
 
     def update_private_connection_certificate(
         self,
+        *,
         name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         certificate: "capo_devops_agent.types.certificate_string.CertificateString",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.update_private_connection_certificate_output.UpdatePrivateConnectionCertificateOutput":
         """<p>Updates the certificate associated with a Private Connection.</p>
@@ -4730,9 +4730,9 @@ class DevOpsAgentClient:
 
     def register_service(
         self,
+        *,
         service: "capo_devops_agent.types.post_register_service_supported_service.PostRegisterServiceSupportedService",
         service_details: "capo_devops_agent.types.service_details.ServiceDetails",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         kms_key_arn: Optional["capo_devops_agent.types.kms_key_arn.KmsKeyArn"] = None,
         private_connection_name: Optional[
@@ -4831,8 +4831,8 @@ class DevOpsAgentClient:
 
     def get_service(
         self,
-        service_id: "capo_devops_agent.types.service_id.ServiceId",
         *,
+        service_id: "capo_devops_agent.types.service_id.ServiceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.get_service_output.GetServiceOutput":
         """<p>Retrieves given service by it's unique identifier</p>
@@ -4892,8 +4892,8 @@ class DevOpsAgentClient:
 
     def deregister_service(
         self,
-        service_id: "capo_devops_agent.types.service_id.ServiceId",
         *,
+        service_id: "capo_devops_agent.types.service_id.ServiceId",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.deregister_service_output.DeregisterServiceOutput":
         """<p>Deregister a service</p>

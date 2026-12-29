@@ -40,8 +40,8 @@ class ControlOperationResource:
 
     def read(
         self,
-        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         *,
+        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> (
         "capo_controltower.types.get_control_operation_output.GetControlOperationOutput"
@@ -158,8 +158,8 @@ class AsyncControlOperationResource:
 
     async def read(
         self,
-        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         *,
+        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> (
         "capo_controltower.types.get_control_operation_output.GetControlOperationOutput"

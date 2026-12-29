@@ -265,8 +265,8 @@ class AsyncFMSClient:
 
     async def associate_admin_account(
         self,
-        admin_account: "capo_fms.types.aws_account_id.AWSAccountId",
         *,
+        admin_account: "capo_fms.types.aws_account_id.AWSAccountId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> None:
         """<p>Sets a Firewall Manager default administrator account. The Firewall Manager default administrator account can manage third-party firewalls and has full administrative scope that allows administration of all policy types, accounts, organizational units, and Regions. This account must be a member account of the organization in Organizations whose resources you want to protect.</p> <p>For information about working with Firewall Manager administrator accounts, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/fms-administrators.html">Managing Firewall Manager administrators</a> in the <i>Firewall Manager Developer Guide</i>.</p>
@@ -325,8 +325,8 @@ class AsyncFMSClient:
 
     async def associate_third_party_firewall(
         self,
-        third_party_firewall: "capo_fms.types.third_party_firewall.ThirdPartyFirewall",
         *,
+        third_party_firewall: "capo_fms.types.third_party_firewall.ThirdPartyFirewall",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.associate_third_party_firewall_response.AssociateThirdPartyFirewallResponse":
         """<p>Sets the Firewall Manager policy administrator as a tenant administrator of a third-party firewall service. A tenant is an instance of the third-party firewall service that's associated with your Amazon Web Services customer account.</p>
@@ -386,9 +386,9 @@ class AsyncFMSClient:
 
     async def batch_associate_resource(
         self,
+        *,
         resource_set_identifier: "capo_fms.types.identifier.Identifier",
         items: "capo_fms.types.identifier_list.IdentifierList",
-        *,
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.batch_associate_resource_response.BatchAssociateResourceResponse":
         """<p>Associate resources to a Firewall Manager resource set.</p>
@@ -451,9 +451,9 @@ class AsyncFMSClient:
 
     async def batch_disassociate_resource(
         self,
+        *,
         resource_set_identifier: "capo_fms.types.identifier.Identifier",
         items: "capo_fms.types.identifier_list.IdentifierList",
-        *,
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.batch_disassociate_resource_response.BatchDisassociateResourceResponse":
         """<p>Disassociates resources from a Firewall Manager resource set.</p>
@@ -515,8 +515,8 @@ class AsyncFMSClient:
 
     async def delete_apps_list(
         self,
-        list_id: "capo_fms.types.list_id.ListId",
         *,
+        list_id: "capo_fms.types.list_id.ListId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> None:
         """<p>Permanently deletes an Firewall Manager applications list.</p>
@@ -623,8 +623,8 @@ class AsyncFMSClient:
 
     async def delete_policy(
         self,
-        policy_id: "capo_fms.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_fms.types.policy_id.PolicyId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         delete_all_policy_resources: Optional["capo_fms.types.boolean.Boolean"] = None,
     ) -> None:
@@ -687,8 +687,8 @@ class AsyncFMSClient:
 
     async def delete_protocols_list(
         self,
-        list_id: "capo_fms.types.list_id.ListId",
         *,
+        list_id: "capo_fms.types.list_id.ListId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> None:
         """<p>Permanently deletes an Firewall Manager protocols list.</p>
@@ -745,8 +745,8 @@ class AsyncFMSClient:
 
     async def delete_resource_set(
         self,
-        identifier: "capo_fms.types.base62_id.Base62Id",
         *,
+        identifier: "capo_fms.types.base62_id.Base62Id",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified <a>ResourceSet</a>.</p>
@@ -854,8 +854,8 @@ class AsyncFMSClient:
 
     async def disassociate_third_party_firewall(
         self,
-        third_party_firewall: "capo_fms.types.third_party_firewall.ThirdPartyFirewall",
         *,
+        third_party_firewall: "capo_fms.types.third_party_firewall.ThirdPartyFirewall",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.disassociate_third_party_firewall_response.DisassociateThirdPartyFirewallResponse":
         """<p>Disassociates a Firewall Manager policy administrator from a third-party firewall tenant. When you call <code>DisassociateThirdPartyFirewall</code>, the third-party firewall vendor deletes all of the firewalls that are associated with the account.</p>
@@ -967,8 +967,8 @@ class AsyncFMSClient:
 
     async def get_admin_scope(
         self,
-        admin_account: "capo_fms.types.aws_account_id.AWSAccountId",
         *,
+        admin_account: "capo_fms.types.aws_account_id.AWSAccountId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.get_admin_scope_response.GetAdminScopeResponse":
         """<p>Returns information about the specified account's administrative scope. The administrative scope defines the resources that an Firewall Manager administrator can manage.</p>
@@ -1029,8 +1029,8 @@ class AsyncFMSClient:
 
     async def get_apps_list(
         self,
-        list_id: "capo_fms.types.list_id.ListId",
         *,
+        list_id: "capo_fms.types.list_id.ListId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         default_list: Optional["capo_fms.types.boolean.Boolean"] = None,
     ) -> "capo_fms.types.get_apps_list_response.GetAppsListResponse":
@@ -1093,9 +1093,9 @@ class AsyncFMSClient:
 
     async def get_compliance_detail(
         self,
+        *,
         policy_id: "capo_fms.types.policy_id.PolicyId",
         member_account: "capo_fms.types.aws_account_id.AWSAccountId",
-        *,
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.get_compliance_detail_response.GetComplianceDetailResponse":
         """<p>Returns detailed compliance information about the specified member account. Details include resources that are in and out of compliance with the specified policy. </p> <p>The reasons for resources being considered compliant depend on the Firewall Manager policy type. </p>
@@ -1209,8 +1209,8 @@ class AsyncFMSClient:
 
     async def get_policy(
         self,
-        policy_id: "capo_fms.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_fms.types.policy_id.PolicyId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.get_policy_response.GetPolicyResponse":
         """<p>Returns information about the specified Firewall Manager policy.</p>
@@ -1270,8 +1270,8 @@ class AsyncFMSClient:
 
     async def get_protection_status(
         self,
-        policy_id: "capo_fms.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_fms.types.policy_id.PolicyId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         member_account_id: Optional[
             "capo_fms.types.aws_account_id.AWSAccountId"
@@ -1354,8 +1354,8 @@ class AsyncFMSClient:
 
     async def get_protocols_list(
         self,
-        list_id: "capo_fms.types.list_id.ListId",
         *,
+        list_id: "capo_fms.types.list_id.ListId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         default_list: Optional["capo_fms.types.boolean.Boolean"] = None,
     ) -> "capo_fms.types.get_protocols_list_response.GetProtocolsListResponse":
@@ -1418,8 +1418,8 @@ class AsyncFMSClient:
 
     async def get_resource_set(
         self,
-        identifier: "capo_fms.types.base62_id.Base62Id",
         *,
+        identifier: "capo_fms.types.base62_id.Base62Id",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.get_resource_set_response.GetResourceSetResponse":
         """<p>Gets information about a specific resource set.</p>
@@ -1479,8 +1479,8 @@ class AsyncFMSClient:
 
     async def get_third_party_firewall_association_status(
         self,
-        third_party_firewall: "capo_fms.types.third_party_firewall.ThirdPartyFirewall",
         *,
+        third_party_firewall: "capo_fms.types.third_party_firewall.ThirdPartyFirewall",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.get_third_party_firewall_association_status_response.GetThirdPartyFirewallAssociationStatusResponse":
         """<p>The onboarding status of a Firewall Manager admin account to third-party firewall vendor tenant.</p>
@@ -1540,11 +1540,11 @@ class AsyncFMSClient:
 
     async def get_violation_details(
         self,
+        *,
         policy_id: "capo_fms.types.policy_id.PolicyId",
         member_account: "capo_fms.types.aws_account_id.AWSAccountId",
         resource_id: "capo_fms.types.resource_id.ResourceId",
         resource_type: "capo_fms.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.get_violation_details_response.GetViolationDetailsResponse":
         """<p>Retrieves violations for a resource based on the specified Firewall Manager policy and Amazon Web Services account.</p>
@@ -1790,8 +1790,8 @@ class AsyncFMSClient:
 
     async def list_apps_lists(
         self,
-        max_results: "capo_fms.types.pagination_max_results.PaginationMaxResults",
         *,
+        max_results: "capo_fms.types.pagination_max_results.PaginationMaxResults",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         default_lists: Optional["capo_fms.types.boolean.Boolean"] = None,
         next_token: Optional["capo_fms.types.pagination_token.PaginationToken"] = None,
@@ -1859,8 +1859,8 @@ class AsyncFMSClient:
 
     async def iter_list_apps_lists(
         self,
-        max_results: "capo_fms.types.pagination_max_results.PaginationMaxResults",
         *,
+        max_results: "capo_fms.types.pagination_max_results.PaginationMaxResults",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         default_lists: Optional["capo_fms.types.boolean.Boolean"] = None,
         next_token: Optional["capo_fms.types.pagination_token.PaginationToken"] = None,
@@ -1868,10 +1868,10 @@ class AsyncFMSClient:
         _token = next_token
         while True:
             _response = await self.list_apps_lists(
-                max_results=max_results,
                 config_overrides=config_overrides,
                 default_lists=default_lists,
                 next_token=_token,
+                max_results=max_results,
             )
             _page = _resolve_path(_response, ("apps_lists",))
             for _item in _page or []:
@@ -1883,8 +1883,8 @@ class AsyncFMSClient:
 
     async def list_compliance_status(
         self,
-        policy_id: "capo_fms.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_fms.types.policy_id.PolicyId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         next_token: Optional["capo_fms.types.pagination_token.PaginationToken"] = None,
         max_results: Optional[
@@ -1952,8 +1952,8 @@ class AsyncFMSClient:
 
     async def iter_list_compliance_status(
         self,
-        policy_id: "capo_fms.types.policy_id.PolicyId",
         *,
+        policy_id: "capo_fms.types.policy_id.PolicyId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         next_token: Optional["capo_fms.types.pagination_token.PaginationToken"] = None,
         max_results: Optional[
@@ -1965,8 +1965,8 @@ class AsyncFMSClient:
         _token = next_token
         while True:
             _response = await self.list_compliance_status(
-                policy_id=policy_id,
                 config_overrides=config_overrides,
+                policy_id=policy_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1980,9 +1980,9 @@ class AsyncFMSClient:
 
     async def list_discovered_resources(
         self,
+        *,
         member_account_ids: "capo_fms.types.aws_account_id_list.AWSAccountIdList",
         resource_type: "capo_fms.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         max_results: Optional[
             "capo_fms.types.pagination_max_results.PaginationMaxResults"
@@ -2233,8 +2233,8 @@ class AsyncFMSClient:
 
     async def list_protocols_lists(
         self,
-        max_results: "capo_fms.types.pagination_max_results.PaginationMaxResults",
         *,
+        max_results: "capo_fms.types.pagination_max_results.PaginationMaxResults",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         default_lists: Optional["capo_fms.types.boolean.Boolean"] = None,
         next_token: Optional["capo_fms.types.pagination_token.PaginationToken"] = None,
@@ -2301,8 +2301,8 @@ class AsyncFMSClient:
 
     async def iter_list_protocols_lists(
         self,
-        max_results: "capo_fms.types.pagination_max_results.PaginationMaxResults",
         *,
+        max_results: "capo_fms.types.pagination_max_results.PaginationMaxResults",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         default_lists: Optional["capo_fms.types.boolean.Boolean"] = None,
         next_token: Optional["capo_fms.types.pagination_token.PaginationToken"] = None,
@@ -2310,10 +2310,10 @@ class AsyncFMSClient:
         _token = next_token
         while True:
             _response = await self.list_protocols_lists(
-                max_results=max_results,
                 config_overrides=config_overrides,
                 default_lists=default_lists,
                 next_token=_token,
+                max_results=max_results,
             )
             _page = _resolve_path(_response, ("protocols_lists",))
             for _item in _page or []:
@@ -2325,8 +2325,8 @@ class AsyncFMSClient:
 
     async def list_resource_set_resources(
         self,
-        identifier: "capo_fms.types.resource_id.ResourceId",
         *,
+        identifier: "capo_fms.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         max_results: Optional[
             "capo_fms.types.pagination_max_results.PaginationMaxResults"
@@ -2462,8 +2462,8 @@ class AsyncFMSClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_fms.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_fms.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves the list of tags for the specified Amazon Web Services resource. </p>
@@ -2523,9 +2523,9 @@ class AsyncFMSClient:
 
     async def list_third_party_firewall_firewall_policies(
         self,
+        *,
         third_party_firewall: "capo_fms.types.third_party_firewall.ThirdPartyFirewall",
         max_results: "capo_fms.types.pagination_max_results.PaginationMaxResults",
-        *,
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         next_token: Optional["capo_fms.types.pagination_token.PaginationToken"] = None,
     ) -> "capo_fms.types.list_third_party_firewall_firewall_policies_response.ListThirdPartyFirewallFirewallPoliciesResponse":
@@ -2591,19 +2591,19 @@ class AsyncFMSClient:
 
     async def iter_list_third_party_firewall_firewall_policies(
         self,
+        *,
         third_party_firewall: "capo_fms.types.third_party_firewall.ThirdPartyFirewall",
         max_results: "capo_fms.types.pagination_max_results.PaginationMaxResults",
-        *,
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         next_token: Optional["capo_fms.types.pagination_token.PaginationToken"] = None,
     ) -> "AsyncIterator[capo_fms.types.third_party_firewall_firewall_policy.ThirdPartyFirewallFirewallPolicy]":
         _token = next_token
         while True:
             _response = await self.list_third_party_firewall_firewall_policies(
-                third_party_firewall=third_party_firewall,
-                max_results=max_results,
                 config_overrides=config_overrides,
+                third_party_firewall=third_party_firewall,
                 next_token=_token,
+                max_results=max_results,
             )
             _page = _resolve_path(
                 _response, ("third_party_firewall_firewall_policies",)
@@ -2617,8 +2617,8 @@ class AsyncFMSClient:
 
     async def put_admin_account(
         self,
-        admin_account: "capo_fms.types.aws_account_id.AWSAccountId",
         *,
+        admin_account: "capo_fms.types.aws_account_id.AWSAccountId",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         admin_scope: Optional["capo_fms.types.admin_scope.AdminScope"] = None,
     ) -> None:
@@ -2680,8 +2680,8 @@ class AsyncFMSClient:
 
     async def put_apps_list(
         self,
-        apps_list: "capo_fms.types.apps_list_data.AppsListData",
         *,
+        apps_list: "capo_fms.types.apps_list_data.AppsListData",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         tag_list: Optional["capo_fms.types.tag_list.TagList"] = None,
     ) -> "capo_fms.types.put_apps_list_response.PutAppsListResponse":
@@ -2746,9 +2746,9 @@ class AsyncFMSClient:
 
     async def put_notification_channel(
         self,
+        *,
         sns_topic_arn: "capo_fms.types.resource_arn.ResourceArn",
         sns_role_name: "capo_fms.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> None:
         """<p>Designates the IAM role and Amazon Simple Notification Service (SNS) topic that Firewall Manager uses to record SNS logs.</p> <p>To perform this action outside of the console, you must first configure the SNS topic's access policy to allow the <code>SnsRoleName</code> to publish SNS logs. If the <code>SnsRoleName</code> provided is a role other than the <code>AWSServiceRoleForFMS</code> service-linked role, this role must have a trust relationship configured to allow the Firewall Manager service principal <code>fms.amazonaws.com</code> to assume this role. For information about configuring an SNS access policy, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/fms-security_iam_service-with-iam.html#fms-security_iam_service-with-iam-roles-service">Service roles for Firewall Manager</a> in the <i>Firewall Manager Developer Guide</i>.</p>
@@ -2807,8 +2807,8 @@ class AsyncFMSClient:
 
     async def put_policy(
         self,
-        policy: "capo_fms.types.policy.Policy",
         *,
+        policy: "capo_fms.types.policy.Policy",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         tag_list: Optional["capo_fms.types.tag_list.TagList"] = None,
     ) -> "capo_fms.types.put_policy_response.PutPolicyResponse":
@@ -2872,8 +2872,8 @@ class AsyncFMSClient:
 
     async def put_protocols_list(
         self,
-        protocols_list: "capo_fms.types.protocols_list_data.ProtocolsListData",
         *,
+        protocols_list: "capo_fms.types.protocols_list_data.ProtocolsListData",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         tag_list: Optional["capo_fms.types.tag_list.TagList"] = None,
     ) -> "capo_fms.types.put_protocols_list_response.PutProtocolsListResponse":
@@ -2938,8 +2938,8 @@ class AsyncFMSClient:
 
     async def put_resource_set(
         self,
-        resource_set: "capo_fms.types.resource_set.ResourceSet",
         *,
+        resource_set: "capo_fms.types.resource_set.ResourceSet",
         config_overrides: Optional[AsyncFMSClientConfig] = None,
         tag_list: Optional["capo_fms.types.tag_list.TagList"] = None,
     ) -> "capo_fms.types.put_resource_set_response.PutResourceSetResponse":
@@ -3003,9 +3003,9 @@ class AsyncFMSClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_fms.types.resource_arn.ResourceArn",
         tag_list: "capo_fms.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.tag_resource_response.TagResourceResponse":
         """<p>Adds one or more tags to an Amazon Web Services resource.</p>
@@ -3068,9 +3068,9 @@ class AsyncFMSClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_fms.types.resource_arn.ResourceArn",
         tag_keys: "capo_fms.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncFMSClientConfig] = None,
     ) -> "capo_fms.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from an Amazon Web Services resource.</p>

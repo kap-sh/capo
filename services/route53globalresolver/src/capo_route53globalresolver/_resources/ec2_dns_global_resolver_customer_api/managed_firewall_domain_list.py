@@ -37,8 +37,8 @@ class ManagedFirewallDomainList:
 
     def read(
         self,
-        managed_firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        managed_firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.get_managed_firewall_domain_list_output.GetManagedFirewallDomainListOutput":
         """<p>Retrieves information about an Amazon Web Services-managed firewall domain list. Managed domain lists contain domains associated with malicious activity, content categories, or specific threats.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -86,8 +86,8 @@ class ManagedFirewallDomainList:
 
     def list(
         self,
-        managed_firewall_domain_list_type: str,
         *,
+        managed_firewall_domain_list_type: str,
         config_overrides: Optional[Route53GlobalResolverClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -147,8 +147,8 @@ class AsyncManagedFirewallDomainList:
 
     async def read(
         self,
-        managed_firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         *,
+        managed_firewall_domain_list_id: "capo_route53globalresolver.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
     ) -> "capo_route53globalresolver.types.get_managed_firewall_domain_list_output.GetManagedFirewallDomainListOutput":
         """<p>Retrieves information about an Amazon Web Services-managed firewall domain list. Managed domain lists contain domains associated with malicious activity, content categories, or specific threats.</p> <important> <p>Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify <code>--region us-east-2</code> on Amazon Web Services CLI commands.</p> </important>
@@ -197,8 +197,8 @@ class AsyncManagedFirewallDomainList:
 
     async def list(
         self,
-        managed_firewall_domain_list_type: str,
         *,
+        managed_firewall_domain_list_type: str,
         config_overrides: Optional[AsyncRoute53GlobalResolverClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,

@@ -52,8 +52,8 @@ class Ephemeris:
 
     def create(
         self,
-        name: "capo_groundstation.types.safe_name.SafeName",
         *,
+        name: "capo_groundstation.types.safe_name.SafeName",
         config_overrides: Optional[GroundStationClientConfig] = None,
         satellite_id: Optional["capo_groundstation.types.uuid.Uuid"] = None,
         enabled: Optional[bool] = None,
@@ -131,8 +131,8 @@ class Ephemeris:
 
     def read(
         self,
-        ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> (
         "capo_groundstation.types.describe_ephemeris_response.DescribeEphemerisResponse"
@@ -180,9 +180,9 @@ class Ephemeris:
 
     def update(
         self,
+        *,
         ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         enabled: bool,
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
         name: Optional["capo_groundstation.types.safe_name.SafeName"] = None,
         priority: Optional[
@@ -240,8 +240,8 @@ class Ephemeris:
 
     def delete(
         self,
-        ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.ephemeris_id_response.EphemerisIdResponse":
         """<p>Delete an ephemeris.</p>
@@ -288,9 +288,9 @@ class Ephemeris:
 
     def list(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
         satellite_id: Optional["capo_groundstation.types.uuid.Uuid"] = None,
         ephemeris_type: Optional[
@@ -371,8 +371,8 @@ class AsyncEphemeris:
 
     async def create(
         self,
-        name: "capo_groundstation.types.safe_name.SafeName",
         *,
+        name: "capo_groundstation.types.safe_name.SafeName",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         satellite_id: Optional["capo_groundstation.types.uuid.Uuid"] = None,
         enabled: Optional[bool] = None,
@@ -451,8 +451,8 @@ class AsyncEphemeris:
 
     async def read(
         self,
-        ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> (
         "capo_groundstation.types.describe_ephemeris_response.DescribeEphemerisResponse"
@@ -501,9 +501,9 @@ class AsyncEphemeris:
 
     async def update(
         self,
+        *,
         ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         enabled: bool,
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         name: Optional["capo_groundstation.types.safe_name.SafeName"] = None,
         priority: Optional[
@@ -562,8 +562,8 @@ class AsyncEphemeris:
 
     async def delete(
         self,
-        ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        ephemeris_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.ephemeris_id_response.EphemerisIdResponse":
         """<p>Delete an ephemeris.</p>
@@ -611,9 +611,9 @@ class AsyncEphemeris:
 
     async def list(
         self,
+        *,
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         satellite_id: Optional["capo_groundstation.types.uuid.Uuid"] = None,
         ephemeris_type: Optional[

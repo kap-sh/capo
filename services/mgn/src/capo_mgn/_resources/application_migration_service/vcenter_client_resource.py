@@ -32,8 +32,8 @@ class VcenterClientResource:
 
     def delete(
         self,
-        vcenter_client_id: "capo_mgn.types.vcenter_client_id.VcenterClientID",
         *,
+        vcenter_client_id: "capo_mgn.types.vcenter_client_id.VcenterClientID",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> None:
         """<p>Deletes a given vCenter client by ID.</p>
@@ -143,8 +143,8 @@ class AsyncVcenterClientResource:
 
     async def delete(
         self,
-        vcenter_client_id: "capo_mgn.types.vcenter_client_id.VcenterClientID",
         *,
+        vcenter_client_id: "capo_mgn.types.vcenter_client_id.VcenterClientID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
     ) -> None:
         """<p>Deletes a given vCenter client by ID.</p>

@@ -167,9 +167,9 @@ class PricingPlanManagerClient:
 
     def approve_paid_subscription(
         self,
+        *,
         arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         if_match: str,
-        *,
         config_overrides: Optional[PricingPlanManagerClientConfig] = None,
         client_token: Optional[
             "capo_pricing_plan_manager.types.idempotency_token.IdempotencyToken"
@@ -232,10 +232,10 @@ class PricingPlanManagerClient:
 
     def associate_resources_to_subscription(
         self,
+        *,
         arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         resource_arns: "capo_pricing_plan_manager.types.resource_arns.ResourceArns",
         if_match: str,
-        *,
         config_overrides: Optional[PricingPlanManagerClientConfig] = None,
         client_token: Optional[
             "capo_pricing_plan_manager.types.idempotency_token.IdempotencyToken"
@@ -300,9 +300,9 @@ class PricingPlanManagerClient:
 
     def cancel_subscription(
         self,
+        *,
         arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         if_match: str,
-        *,
         config_overrides: Optional[PricingPlanManagerClientConfig] = None,
         client_token: Optional[
             "capo_pricing_plan_manager.types.idempotency_token.IdempotencyToken"
@@ -365,9 +365,9 @@ class PricingPlanManagerClient:
 
     def cancel_subscription_change(
         self,
+        *,
         arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         if_match: str,
-        *,
         config_overrides: Optional[PricingPlanManagerClientConfig] = None,
         client_token: Optional[
             "capo_pricing_plan_manager.types.idempotency_token.IdempotencyToken"
@@ -430,10 +430,10 @@ class PricingPlanManagerClient:
 
     def create_subscription(
         self,
+        *,
         plan_family: str,
         plan_tier: str,
         resource_arns: "capo_pricing_plan_manager.types.resource_arns.ResourceArns",
-        *,
         config_overrides: Optional[PricingPlanManagerClientConfig] = None,
         usage_level: Optional[str] = None,
         approval_mode: Optional[
@@ -512,10 +512,10 @@ class PricingPlanManagerClient:
 
     def disassociate_resources_from_subscription(
         self,
+        *,
         arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         resource_arns: "capo_pricing_plan_manager.types.resource_arns.ResourceArns",
         if_match: str,
-        *,
         config_overrides: Optional[PricingPlanManagerClientConfig] = None,
         client_token: Optional[
             "capo_pricing_plan_manager.types.idempotency_token.IdempotencyToken"
@@ -580,8 +580,8 @@ class PricingPlanManagerClient:
 
     def get_subscription(
         self,
-        arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         *,
+        arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         config_overrides: Optional[PricingPlanManagerClientConfig] = None,
     ) -> (
         "capo_pricing_plan_manager.types.get_subscription_output.GetSubscriptionOutput"
@@ -710,10 +710,10 @@ class PricingPlanManagerClient:
 
     def update_subscription(
         self,
+        *,
         arn: "capo_pricing_plan_manager.types.subscription_arn.SubscriptionArn",
         plan_tier: str,
         if_match: str,
-        *,
         config_overrides: Optional[PricingPlanManagerClientConfig] = None,
         usage_level: Optional[str] = None,
         client_token: Optional[

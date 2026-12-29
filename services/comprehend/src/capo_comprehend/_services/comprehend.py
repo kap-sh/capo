@@ -401,8 +401,8 @@ class ComprehendClient:
 
     def batch_detect_dominant_language(
         self,
-        text_list: "capo_comprehend.types.customer_input_string_list.CustomerInputStringList",
         *,
+        text_list: "capo_comprehend.types.customer_input_string_list.CustomerInputStringList",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.batch_detect_dominant_language_response.BatchDetectDominantLanguageResponse":
         """<p>Determines the dominant language of the input text for a batch of documents. For a list of languages that Amazon Comprehend can detect, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/how-languages.html">Amazon Comprehend Supported Languages</a>. </p>
@@ -470,9 +470,9 @@ class ComprehendClient:
 
     def batch_detect_entities(
         self,
+        *,
         text_list: "capo_comprehend.types.customer_input_string_list.CustomerInputStringList",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.batch_detect_entities_response.BatchDetectEntitiesResponse":
         """<p>Inspects the text of a batch of documents for named entities and returns information about them. For more information about named entities, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/how-entities.html">Entities</a> in the Comprehend Developer Guide. </p>
@@ -543,9 +543,9 @@ class ComprehendClient:
 
     def batch_detect_key_phrases(
         self,
+        *,
         text_list: "capo_comprehend.types.customer_input_string_list.CustomerInputStringList",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.batch_detect_key_phrases_response.BatchDetectKeyPhrasesResponse":
         """<p>Detects the key noun phrases found in a batch of documents.</p>
@@ -618,9 +618,9 @@ class ComprehendClient:
 
     def batch_detect_sentiment(
         self,
+        *,
         text_list: "capo_comprehend.types.customer_input_string_list.CustomerInputStringList",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.batch_detect_sentiment_response.BatchDetectSentimentResponse":
         """<p>Inspects a batch of documents and returns an inference of the prevailing sentiment, <code>POSITIVE</code>, <code>NEUTRAL</code>, <code>MIXED</code>, or <code>NEGATIVE</code>, in each one.</p>
@@ -693,9 +693,9 @@ class ComprehendClient:
 
     def batch_detect_syntax(
         self,
+        *,
         text_list: "capo_comprehend.types.customer_input_string_list.CustomerInputStringList",
         language_code: "capo_comprehend.types.syntax_language_code.SyntaxLanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.batch_detect_syntax_response.BatchDetectSyntaxResponse":
         """<p>Inspects the text of a batch of documents for the syntax and part of speech of the words in the document and returns information about them. For more information, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/how-syntax.html">Syntax</a> in the Comprehend Developer Guide. </p>
@@ -766,9 +766,9 @@ class ComprehendClient:
 
     def batch_detect_targeted_sentiment(
         self,
+        *,
         text_list: "capo_comprehend.types.customer_input_string_list.CustomerInputStringList",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.batch_detect_targeted_sentiment_response.BatchDetectTargetedSentimentResponse":
         """<p>Inspects a batch of documents and returns a sentiment analysis for each entity identified in the documents.</p> <p>For more information about targeted sentiment, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/how-targeted-sentiment.html">Targeted sentiment</a> in the <i>Amazon Comprehend Developer Guide</i>.</p>
@@ -841,8 +841,8 @@ class ComprehendClient:
 
     def classify_document(
         self,
-        endpoint_arn: "capo_comprehend.types.document_classifier_endpoint_arn.DocumentClassifierEndpointArn",
         *,
+        endpoint_arn: "capo_comprehend.types.document_classifier_endpoint_arn.DocumentClassifierEndpointArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
         text: Optional[
             "capo_comprehend.types.customer_input_string.CustomerInputString"
@@ -928,9 +928,9 @@ class ComprehendClient:
 
     def contains_pii_entities(
         self,
+        *,
         text: "capo_comprehend.types.string.String",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.contains_pii_entities_response.ContainsPiiEntitiesResponse":
         """<p>Analyzes input text for the presence of personally identifiable information (PII) and returns the labels of identified PII entity types such as name, address, bank account number, or phone number.</p>
@@ -990,10 +990,10 @@ class ComprehendClient:
 
     def create_dataset(
         self,
+        *,
         flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         dataset_name: "capo_comprehend.types.comprehend_arn_name.ComprehendArnName",
         input_data_config: "capo_comprehend.types.dataset_input_data_config.DatasetInputDataConfig",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         dataset_type: Optional["capo_comprehend.types.dataset_type.DatasetType"] = None,
         description: Optional["capo_comprehend.types.description.Description"] = None,
@@ -1077,11 +1077,11 @@ class ComprehendClient:
 
     def create_document_classifier(
         self,
+        *,
         document_classifier_name: "capo_comprehend.types.comprehend_arn_name.ComprehendArnName",
         data_access_role_arn: "capo_comprehend.types.iam_role_arn.IamRoleArn",
         input_data_config: "capo_comprehend.types.document_classifier_input_data_config.DocumentClassifierInputDataConfig",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         version_name: Optional["capo_comprehend.types.version_name.VersionName"] = None,
         tags: Optional["capo_comprehend.types.tag_list.TagList"] = None,
@@ -1192,9 +1192,9 @@ class ComprehendClient:
 
     def create_endpoint(
         self,
+        *,
         endpoint_name: "capo_comprehend.types.comprehend_endpoint_name.ComprehendEndpointName",
         desired_inference_units: "capo_comprehend.types.inference_units_integer.InferenceUnitsInteger",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         model_arn: Optional[
             "capo_comprehend.types.comprehend_model_arn.ComprehendModelArn"
@@ -1287,11 +1287,11 @@ class ComprehendClient:
 
     def create_entity_recognizer(
         self,
+        *,
         recognizer_name: "capo_comprehend.types.comprehend_arn_name.ComprehendArnName",
         data_access_role_arn: "capo_comprehend.types.iam_role_arn.IamRoleArn",
         input_data_config: "capo_comprehend.types.entity_recognizer_input_data_config.EntityRecognizerInputDataConfig",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         version_name: Optional["capo_comprehend.types.version_name.VersionName"] = None,
         tags: Optional["capo_comprehend.types.tag_list.TagList"] = None,
@@ -1390,10 +1390,10 @@ class ComprehendClient:
 
     def create_flywheel(
         self,
+        *,
         flywheel_name: "capo_comprehend.types.comprehend_arn_name.ComprehendArnName",
         data_access_role_arn: "capo_comprehend.types.iam_role_arn.IamRoleArn",
         data_lake_s3_uri: "capo_comprehend.types.flywheel_s3_uri.FlywheelS3Uri",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         active_model_arn: Optional[
             "capo_comprehend.types.comprehend_model_arn.ComprehendModelArn"
@@ -1492,8 +1492,8 @@ class ComprehendClient:
 
     def delete_document_classifier(
         self,
-        document_classifier_arn: "capo_comprehend.types.document_classifier_arn.DocumentClassifierArn",
         *,
+        document_classifier_arn: "capo_comprehend.types.document_classifier_arn.DocumentClassifierArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.delete_document_classifier_response.DeleteDocumentClassifierResponse":
         """<p>Deletes a previously created document classifier</p> <p>Only those classifiers that are in terminated states (IN_ERROR, TRAINED) will be deleted. If an active inference job is using the model, a <code>ResourceInUseException</code> will be returned.</p> <p>This is an asynchronous action that puts the classifier into a DELETING state, and it is then removed by a background job. Once removed, the classifier disappears from your account and is no longer available for use. </p>
@@ -1553,8 +1553,8 @@ class ComprehendClient:
 
     def delete_endpoint(
         self,
-        endpoint_arn: "capo_comprehend.types.comprehend_endpoint_arn.ComprehendEndpointArn",
         *,
+        endpoint_arn: "capo_comprehend.types.comprehend_endpoint_arn.ComprehendEndpointArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.delete_endpoint_response.DeleteEndpointResponse":
         """<p>Deletes a model-specific endpoint for a previously-trained custom model. All endpoints must be deleted in order for the model to be deleted. For information about endpoints, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html">Managing endpoints</a>.</p>
@@ -1613,8 +1613,8 @@ class ComprehendClient:
 
     def delete_entity_recognizer(
         self,
-        entity_recognizer_arn: "capo_comprehend.types.entity_recognizer_arn.EntityRecognizerArn",
         *,
+        entity_recognizer_arn: "capo_comprehend.types.entity_recognizer_arn.EntityRecognizerArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.delete_entity_recognizer_response.DeleteEntityRecognizerResponse":
         """<p>Deletes an entity recognizer.</p> <p>Only those recognizers that are in terminated states (IN_ERROR, TRAINED) will be deleted. If an active inference job is using the model, a <code>ResourceInUseException</code> will be returned.</p> <p>This is an asynchronous action that puts the recognizer into a DELETING state, and it is then removed by a background job. Once removed, the recognizer disappears from your account and is no longer available for use. </p>
@@ -1674,8 +1674,8 @@ class ComprehendClient:
 
     def delete_flywheel(
         self,
-        flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         *,
+        flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.delete_flywheel_response.DeleteFlywheelResponse":
         """<p>Deletes a flywheel. When you delete the flywheel, Amazon Comprehend does not delete the data lake or the model associated with the flywheel.</p> <p>For more information about flywheels, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html"> Flywheel overview</a> in the <i>Amazon Comprehend Developer Guide</i>.</p>
@@ -1735,8 +1735,8 @@ class ComprehendClient:
 
     def delete_resource_policy(
         self,
-        resource_arn: "capo_comprehend.types.comprehend_model_arn.ComprehendModelArn",
         *,
+        resource_arn: "capo_comprehend.types.comprehend_model_arn.ComprehendModelArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
         policy_revision_id: Optional[
             "capo_comprehend.types.policy_revision_id.PolicyRevisionId"
@@ -1799,8 +1799,8 @@ class ComprehendClient:
 
     def describe_dataset(
         self,
-        dataset_arn: "capo_comprehend.types.comprehend_dataset_arn.ComprehendDatasetArn",
         *,
+        dataset_arn: "capo_comprehend.types.comprehend_dataset_arn.ComprehendDatasetArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_dataset_response.DescribeDatasetResponse":
         """<p>Returns information about the dataset that you specify. For more information about datasets, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html"> Flywheel overview</a> in the <i>Amazon Comprehend Developer Guide</i>.</p>
@@ -1858,8 +1858,8 @@ class ComprehendClient:
 
     def describe_document_classification_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_document_classification_job_response.DescribeDocumentClassificationJobResponse":
         """<p>Gets the properties associated with a document classification job. Use this operation to get the status of a classification job.</p>
@@ -1917,8 +1917,8 @@ class ComprehendClient:
 
     def describe_document_classifier(
         self,
-        document_classifier_arn: "capo_comprehend.types.document_classifier_arn.DocumentClassifierArn",
         *,
+        document_classifier_arn: "capo_comprehend.types.document_classifier_arn.DocumentClassifierArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_document_classifier_response.DescribeDocumentClassifierResponse":
         """<p>Gets the properties associated with a document classifier.</p>
@@ -1988,8 +1988,8 @@ class ComprehendClient:
 
     def describe_dominant_language_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_dominant_language_detection_job_response.DescribeDominantLanguageDetectionJobResponse":
         """<p>Gets the properties associated with a dominant language detection job. Use this operation to get the status of a detection job.</p>
@@ -2047,8 +2047,8 @@ class ComprehendClient:
 
     def describe_endpoint(
         self,
-        endpoint_arn: "capo_comprehend.types.comprehend_endpoint_arn.ComprehendEndpointArn",
         *,
+        endpoint_arn: "capo_comprehend.types.comprehend_endpoint_arn.ComprehendEndpointArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_endpoint_response.DescribeEndpointResponse":
         """<p>Gets the properties associated with a specific endpoint. Use this operation to get the status of an endpoint. For information about endpoints, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html">Managing endpoints</a>.</p>
@@ -2106,8 +2106,8 @@ class ComprehendClient:
 
     def describe_entities_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_entities_detection_job_response.DescribeEntitiesDetectionJobResponse":
         """<p>Gets the properties associated with an entities detection job. Use this operation to get the status of a detection job.</p>
@@ -2165,8 +2165,8 @@ class ComprehendClient:
 
     def describe_entity_recognizer(
         self,
-        entity_recognizer_arn: "capo_comprehend.types.entity_recognizer_arn.EntityRecognizerArn",
         *,
+        entity_recognizer_arn: "capo_comprehend.types.entity_recognizer_arn.EntityRecognizerArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_entity_recognizer_response.DescribeEntityRecognizerResponse":
         """<p>Provides details about an entity recognizer including status, S3 buckets containing training data, recognizer metadata, metrics, and so on.</p>
@@ -2234,8 +2234,8 @@ class ComprehendClient:
 
     def describe_events_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_events_detection_job_response.DescribeEventsDetectionJobResponse":
         """<p>Gets the status and details of an events detection job.</p>
@@ -2293,8 +2293,8 @@ class ComprehendClient:
 
     def describe_flywheel(
         self,
-        flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         *,
+        flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_flywheel_response.DescribeFlywheelResponse":
         """<p>Provides configuration information about the flywheel. For more information about flywheels, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html"> Flywheel overview</a> in the <i>Amazon Comprehend Developer Guide</i>.</p>
@@ -2352,9 +2352,9 @@ class ComprehendClient:
 
     def describe_flywheel_iteration(
         self,
+        *,
         flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         flywheel_iteration_id: "capo_comprehend.types.flywheel_iteration_id.FlywheelIterationId",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_flywheel_iteration_response.DescribeFlywheelIterationResponse":
         """<p>Retrieve the configuration properties of a flywheel iteration. For more information about flywheels, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html"> Flywheel overview</a> in the <i>Amazon Comprehend Developer Guide</i>.</p>
@@ -2414,8 +2414,8 @@ class ComprehendClient:
 
     def describe_key_phrases_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_key_phrases_detection_job_response.DescribeKeyPhrasesDetectionJobResponse":
         """<p>Gets the properties associated with a key phrases detection job. Use this operation to get the status of a detection job.</p>
@@ -2473,8 +2473,8 @@ class ComprehendClient:
 
     def describe_pii_entities_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_pii_entities_detection_job_response.DescribePiiEntitiesDetectionJobResponse":
         """<p>Gets the properties associated with a PII entities detection job. For example, you can use this operation to get the job status.</p>
@@ -2532,8 +2532,8 @@ class ComprehendClient:
 
     def describe_resource_policy(
         self,
-        resource_arn: "capo_comprehend.types.comprehend_model_arn.ComprehendModelArn",
         *,
+        resource_arn: "capo_comprehend.types.comprehend_model_arn.ComprehendModelArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_resource_policy_response.DescribeResourcePolicyResponse":
         """<p>Gets the details of a resource-based policy that is attached to a custom model, including the JSON body of the policy.</p>
@@ -2590,8 +2590,8 @@ class ComprehendClient:
 
     def describe_sentiment_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_sentiment_detection_job_response.DescribeSentimentDetectionJobResponse":
         """<p>Gets the properties associated with a sentiment detection job. Use this operation to get the status of a detection job.</p>
@@ -2649,8 +2649,8 @@ class ComprehendClient:
 
     def describe_targeted_sentiment_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_targeted_sentiment_detection_job_response.DescribeTargetedSentimentDetectionJobResponse":
         """<p>Gets the properties associated with a targeted sentiment detection job. Use this operation to get the status of the job.</p>
@@ -2708,8 +2708,8 @@ class ComprehendClient:
 
     def describe_topics_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.describe_topics_detection_job_response.DescribeTopicsDetectionJobResponse":
         """<p>Gets the properties associated with a topic detection job. Use this operation to get the status of a detection job.</p>
@@ -2767,8 +2767,8 @@ class ComprehendClient:
 
     def detect_dominant_language(
         self,
-        text: "capo_comprehend.types.customer_input_string.CustomerInputString",
         *,
+        text: "capo_comprehend.types.customer_input_string.CustomerInputString",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.detect_dominant_language_response.DetectDominantLanguageResponse":
         """<p>Determines the dominant language of the input text. For a list of languages that Amazon Comprehend can detect, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/how-languages.html">Amazon Comprehend Supported Languages</a>. </p>
@@ -2933,9 +2933,9 @@ class ComprehendClient:
 
     def detect_key_phrases(
         self,
+        *,
         text: "capo_comprehend.types.customer_input_string.CustomerInputString",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.detect_key_phrases_response.DetectKeyPhrasesResponse":
         """<p>Detects the key noun phrases found in the text. </p>
@@ -3005,9 +3005,9 @@ class ComprehendClient:
 
     def detect_pii_entities(
         self,
+        *,
         text: "capo_comprehend.types.string.String",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.detect_pii_entities_response.DetectPiiEntitiesResponse":
         """<p>Inspects the input text for entities that contain personally identifiable information (PII) and returns information about them.</p>
@@ -3067,9 +3067,9 @@ class ComprehendClient:
 
     def detect_sentiment(
         self,
+        *,
         text: "capo_comprehend.types.customer_input_string.CustomerInputString",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.detect_sentiment_response.DetectSentimentResponse":
         """<p>Inspects text and returns an inference of the prevailing sentiment (<code>POSITIVE</code>, <code>NEUTRAL</code>, <code>MIXED</code>, or <code>NEGATIVE</code>). </p>
@@ -3139,9 +3139,9 @@ class ComprehendClient:
 
     def detect_syntax(
         self,
+        *,
         text: "capo_comprehend.types.customer_input_string.CustomerInputString",
         language_code: "capo_comprehend.types.syntax_language_code.SyntaxLanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.detect_syntax_response.DetectSyntaxResponse":
         """<p>Inspects text for syntax and the part of speech of words in the document. For more information, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/how-syntax.html">Syntax</a> in the Comprehend Developer Guide. </p>
@@ -3209,9 +3209,9 @@ class ComprehendClient:
 
     def detect_targeted_sentiment(
         self,
+        *,
         text: "capo_comprehend.types.customer_input_string.CustomerInputString",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.detect_targeted_sentiment_response.DetectTargetedSentimentResponse":
         """<p>Inspects the input text and returns a sentiment analysis for each entity identified in the text.</p> <p>For more information about targeted sentiment, see <a href="https://docs.aws.amazon.com/comprehend/latest/dg/how-targeted-sentiment.html">Targeted sentiment</a> in the <i>Amazon Comprehend Developer Guide</i>.</p>
@@ -3281,9 +3281,9 @@ class ComprehendClient:
 
     def detect_toxic_content(
         self,
+        *,
         text_segments: "capo_comprehend.types.list_of_text_segments.ListOfTextSegments",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> (
         "capo_comprehend.types.detect_toxic_content_response.DetectToxicContentResponse"
@@ -3355,8 +3355,8 @@ class ComprehendClient:
 
     def import_model(
         self,
-        source_model_arn: "capo_comprehend.types.comprehend_model_arn.ComprehendModelArn",
         *,
+        source_model_arn: "capo_comprehend.types.comprehend_model_arn.ComprehendModelArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
         model_name: Optional[
             "capo_comprehend.types.comprehend_arn_name.ComprehendArnName"
@@ -4417,8 +4417,8 @@ class ComprehendClient:
 
     def list_flywheel_iteration_history(
         self,
-        flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         *,
+        flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
         filter: Optional[
             "capo_comprehend.types.flywheel_iteration_filter.FlywheelIterationFilter"
@@ -4493,8 +4493,8 @@ class ComprehendClient:
 
     def iter_list_flywheel_iteration_history(
         self,
-        flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         *,
+        flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
         filter: Optional[
             "capo_comprehend.types.flywheel_iteration_filter.FlywheelIterationFilter"
@@ -4507,8 +4507,8 @@ class ComprehendClient:
         _token = next_token
         while True:
             _response = self.list_flywheel_iteration_history(
-                flywheel_arn=flywheel_arn,
                 config_overrides=config_overrides,
+                flywheel_arn=flywheel_arn,
                 filter=filter,
                 next_token=_token,
                 max_results=max_results,
@@ -4911,8 +4911,8 @@ class ComprehendClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_comprehend.types.comprehend_arn.ComprehendArn",
         *,
+        resource_arn: "capo_comprehend.types.comprehend_arn.ComprehendArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all tags associated with a given Amazon Comprehend resource. </p>
@@ -5163,9 +5163,9 @@ class ComprehendClient:
 
     def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_comprehend.types.comprehend_model_arn.ComprehendModelArn",
         resource_policy: "capo_comprehend.types.policy.Policy",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         policy_revision_id: Optional[
             "capo_comprehend.types.policy_revision_id.PolicyRevisionId"
@@ -5230,10 +5230,10 @@ class ComprehendClient:
 
     def start_document_classification_job(
         self,
+        *,
         input_data_config: "capo_comprehend.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehend.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehend.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         job_name: Optional["capo_comprehend.types.job_name.JobName"] = None,
         document_classifier_arn: Optional[
@@ -5334,10 +5334,10 @@ class ComprehendClient:
 
     def start_dominant_language_detection_job(
         self,
+        *,
         input_data_config: "capo_comprehend.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehend.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehend.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         job_name: Optional["capo_comprehend.types.job_name.JobName"] = None,
         client_request_token: Optional[
@@ -5424,11 +5424,11 @@ class ComprehendClient:
 
     def start_entities_detection_job(
         self,
+        *,
         input_data_config: "capo_comprehend.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehend.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehend.types.iam_role_arn.IamRoleArn",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         job_name: Optional["capo_comprehend.types.job_name.JobName"] = None,
         entity_recognizer_arn: Optional[
@@ -5531,12 +5531,12 @@ class ComprehendClient:
 
     def start_events_detection_job(
         self,
+        *,
         input_data_config: "capo_comprehend.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehend.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehend.types.iam_role_arn.IamRoleArn",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
         target_event_types: "capo_comprehend.types.target_event_types.TargetEventTypes",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         job_name: Optional["capo_comprehend.types.job_name.JobName"] = None,
         client_request_token: Optional[
@@ -5619,8 +5619,8 @@ class ComprehendClient:
 
     def start_flywheel_iteration(
         self,
-        flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         *,
+        flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
         client_request_token: Optional[
             "capo_comprehend.types.client_request_token_string.ClientRequestTokenString"
@@ -5685,11 +5685,11 @@ class ComprehendClient:
 
     def start_key_phrases_detection_job(
         self,
+        *,
         input_data_config: "capo_comprehend.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehend.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehend.types.iam_role_arn.IamRoleArn",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         job_name: Optional["capo_comprehend.types.job_name.JobName"] = None,
         client_request_token: Optional[
@@ -5778,12 +5778,12 @@ class ComprehendClient:
 
     def start_pii_entities_detection_job(
         self,
+        *,
         input_data_config: "capo_comprehend.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehend.types.output_data_config.OutputDataConfig",
         mode: "capo_comprehend.types.pii_entities_detection_mode.PiiEntitiesDetectionMode",
         data_access_role_arn: "capo_comprehend.types.iam_role_arn.IamRoleArn",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         redaction_config: Optional[
             "capo_comprehend.types.redaction_config.RedactionConfig"
@@ -5872,11 +5872,11 @@ class ComprehendClient:
 
     def start_sentiment_detection_job(
         self,
+        *,
         input_data_config: "capo_comprehend.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehend.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehend.types.iam_role_arn.IamRoleArn",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         job_name: Optional["capo_comprehend.types.job_name.JobName"] = None,
         client_request_token: Optional[
@@ -5965,11 +5965,11 @@ class ComprehendClient:
 
     def start_targeted_sentiment_detection_job(
         self,
+        *,
         input_data_config: "capo_comprehend.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehend.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehend.types.iam_role_arn.IamRoleArn",
         language_code: "capo_comprehend.types.language_code.LanguageCode",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         job_name: Optional["capo_comprehend.types.job_name.JobName"] = None,
         client_request_token: Optional[
@@ -6056,10 +6056,10 @@ class ComprehendClient:
 
     def start_topics_detection_job(
         self,
+        *,
         input_data_config: "capo_comprehend.types.input_data_config.InputDataConfig",
         output_data_config: "capo_comprehend.types.output_data_config.OutputDataConfig",
         data_access_role_arn: "capo_comprehend.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
         job_name: Optional["capo_comprehend.types.job_name.JobName"] = None,
         number_of_topics: Optional[
@@ -6152,8 +6152,8 @@ class ComprehendClient:
 
     def stop_dominant_language_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.stop_dominant_language_detection_job_response.StopDominantLanguageDetectionJobResponse":
         """<p>Stops a dominant language detection job in progress.</p> <p>If the job state is <code>IN_PROGRESS</code> the job is marked for termination and put into the <code>STOP_REQUESTED</code> state. If the job completes before it can be stopped, it is put into the <code>COMPLETED</code> state; otherwise the job is stopped and put into the <code>STOPPED</code> state.</p> <p>If the job is in the <code>COMPLETED</code> or <code>FAILED</code> state when you call the <code>StopDominantLanguageDetectionJob</code> operation, the operation returns a 400 Internal Request Exception. </p> <p>When a job is stopped, any documents already processed are written to the output location.</p>
@@ -6210,8 +6210,8 @@ class ComprehendClient:
 
     def stop_entities_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.stop_entities_detection_job_response.StopEntitiesDetectionJobResponse":
         """<p>Stops an entities detection job in progress.</p> <p>If the job state is <code>IN_PROGRESS</code> the job is marked for termination and put into the <code>STOP_REQUESTED</code> state. If the job completes before it can be stopped, it is put into the <code>COMPLETED</code> state; otherwise the job is stopped and put into the <code>STOPPED</code> state.</p> <p>If the job is in the <code>COMPLETED</code> or <code>FAILED</code> state when you call the <code>StopDominantLanguageDetectionJob</code> operation, the operation returns a 400 Internal Request Exception. </p> <p>When a job is stopped, any documents already processed are written to the output location.</p>
@@ -6268,8 +6268,8 @@ class ComprehendClient:
 
     def stop_events_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.stop_events_detection_job_response.StopEventsDetectionJobResponse":
         """<p>Stops an events detection job in progress.</p>
@@ -6326,8 +6326,8 @@ class ComprehendClient:
 
     def stop_key_phrases_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.stop_key_phrases_detection_job_response.StopKeyPhrasesDetectionJobResponse":
         """<p>Stops a key phrases detection job in progress.</p> <p>If the job state is <code>IN_PROGRESS</code> the job is marked for termination and put into the <code>STOP_REQUESTED</code> state. If the job completes before it can be stopped, it is put into the <code>COMPLETED</code> state; otherwise the job is stopped and put into the <code>STOPPED</code> state.</p> <p>If the job is in the <code>COMPLETED</code> or <code>FAILED</code> state when you call the <code>StopDominantLanguageDetectionJob</code> operation, the operation returns a 400 Internal Request Exception. </p> <p>When a job is stopped, any documents already processed are written to the output location.</p>
@@ -6384,8 +6384,8 @@ class ComprehendClient:
 
     def stop_pii_entities_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.stop_pii_entities_detection_job_response.StopPiiEntitiesDetectionJobResponse":
         """<p>Stops a PII entities detection job in progress.</p>
@@ -6442,8 +6442,8 @@ class ComprehendClient:
 
     def stop_sentiment_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.stop_sentiment_detection_job_response.StopSentimentDetectionJobResponse":
         """<p>Stops a sentiment detection job in progress.</p> <p>If the job state is <code>IN_PROGRESS</code>, the job is marked for termination and put into the <code>STOP_REQUESTED</code> state. If the job completes before it can be stopped, it is put into the <code>COMPLETED</code> state; otherwise the job is be stopped and put into the <code>STOPPED</code> state.</p> <p>If the job is in the <code>COMPLETED</code> or <code>FAILED</code> state when you call the <code>StopDominantLanguageDetectionJob</code> operation, the operation returns a 400 Internal Request Exception. </p> <p>When a job is stopped, any documents already processed are written to the output location.</p>
@@ -6500,8 +6500,8 @@ class ComprehendClient:
 
     def stop_targeted_sentiment_detection_job(
         self,
-        job_id: "capo_comprehend.types.job_id.JobId",
         *,
+        job_id: "capo_comprehend.types.job_id.JobId",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.stop_targeted_sentiment_detection_job_response.StopTargetedSentimentDetectionJobResponse":
         """<p>Stops a targeted sentiment detection job in progress.</p> <p>If the job state is <code>IN_PROGRESS</code>, the job is marked for termination and put into the <code>STOP_REQUESTED</code> state. If the job completes before it can be stopped, it is put into the <code>COMPLETED</code> state; otherwise the job is be stopped and put into the <code>STOPPED</code> state.</p> <p>If the job is in the <code>COMPLETED</code> or <code>FAILED</code> state when you call the <code>StopDominantLanguageDetectionJob</code> operation, the operation returns a 400 Internal Request Exception. </p> <p>When a job is stopped, any documents already processed are written to the output location.</p>
@@ -6558,8 +6558,8 @@ class ComprehendClient:
 
     def stop_training_document_classifier(
         self,
-        document_classifier_arn: "capo_comprehend.types.document_classifier_arn.DocumentClassifierArn",
         *,
+        document_classifier_arn: "capo_comprehend.types.document_classifier_arn.DocumentClassifierArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.stop_training_document_classifier_response.StopTrainingDocumentClassifierResponse":
         """<p>Stops a document classifier training job while in progress.</p> <p>If the training job state is <code>TRAINING</code>, the job is marked for termination and put into the <code>STOP_REQUESTED</code> state. If the training job completes before it can be stopped, it is put into the <code>TRAINED</code>; otherwise the training job is stopped and put into the <code>STOPPED</code> state and the service sends back an HTTP 200 response with an empty HTTP body. </p>
@@ -6617,8 +6617,8 @@ class ComprehendClient:
 
     def stop_training_entity_recognizer(
         self,
-        entity_recognizer_arn: "capo_comprehend.types.entity_recognizer_arn.EntityRecognizerArn",
         *,
+        entity_recognizer_arn: "capo_comprehend.types.entity_recognizer_arn.EntityRecognizerArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.stop_training_entity_recognizer_response.StopTrainingEntityRecognizerResponse":
         """<p>Stops an entity recognizer training job while in progress.</p> <p>If the training job state is <code>TRAINING</code>, the job is marked for termination and put into the <code>STOP_REQUESTED</code> state. If the training job completes before it can be stopped, it is put into the <code>TRAINED</code>; otherwise the training job is stopped and putted into the <code>STOPPED</code> state and the service sends back an HTTP 200 response with an empty HTTP body.</p>
@@ -6676,9 +6676,9 @@ class ComprehendClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_comprehend.types.comprehend_arn.ComprehendArn",
         tags: "capo_comprehend.types.tag_list.TagList",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.tag_resource_response.TagResourceResponse":
         """<p>Associates a specific tag with an Amazon Comprehend resource. A tag is a key-value pair that adds as a metadata to a resource used by Amazon Comprehend. For example, a tag with "Sales" as the key might be added to a resource to indicate its use by the sales department. </p>
@@ -6739,9 +6739,9 @@ class ComprehendClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_comprehend.types.comprehend_arn.ComprehendArn",
         tag_keys: "capo_comprehend.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ComprehendClientConfig] = None,
     ) -> "capo_comprehend.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a specific tag associated with an Amazon Comprehend resource. </p>
@@ -6802,8 +6802,8 @@ class ComprehendClient:
 
     def update_endpoint(
         self,
-        endpoint_arn: "capo_comprehend.types.comprehend_endpoint_arn.ComprehendEndpointArn",
         *,
+        endpoint_arn: "capo_comprehend.types.comprehend_endpoint_arn.ComprehendEndpointArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
         desired_model_arn: Optional[
             "capo_comprehend.types.comprehend_model_arn.ComprehendModelArn"
@@ -6888,8 +6888,8 @@ class ComprehendClient:
 
     def update_flywheel(
         self,
-        flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         *,
+        flywheel_arn: "capo_comprehend.types.comprehend_flywheel_arn.ComprehendFlywheelArn",
         config_overrides: Optional[ComprehendClientConfig] = None,
         active_model_arn: Optional[
             "capo_comprehend.types.comprehend_model_arn.ComprehendModelArn"

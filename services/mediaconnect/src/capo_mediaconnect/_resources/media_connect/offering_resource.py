@@ -38,8 +38,8 @@ class OfferingResource:
 
     def read(
         self,
-        offering_arn: "capo_mediaconnect.types.offering_arn.OfferingArn",
         *,
+        offering_arn: "capo_mediaconnect.types.offering_arn.OfferingArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_offering_response.DescribeOfferingResponse":
         """<p> Displays the details of an offering. The response includes the offering description, duration, outbound bandwidth, price, and Amazon Resource Name (ARN).</p>
@@ -144,8 +144,8 @@ class AsyncOfferingResource:
 
     async def read(
         self,
-        offering_arn: "capo_mediaconnect.types.offering_arn.OfferingArn",
         *,
+        offering_arn: "capo_mediaconnect.types.offering_arn.OfferingArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_offering_response.DescribeOfferingResponse":
         """<p> Displays the details of an offering. The response includes the offering description, duration, outbound bandwidth, price, and Amazon Resource Name (ARN).</p>

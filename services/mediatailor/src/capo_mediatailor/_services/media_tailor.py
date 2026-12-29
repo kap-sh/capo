@@ -340,9 +340,9 @@ class MediaTailorClient:
 
     def configure_logs_for_playback_configuration(
         self,
+        *,
         percent_enabled: "capo_mediatailor.types.__integer.__integer",
         playback_configuration_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         enabled_logging_strategies: Optional[
             "capo_mediatailor.types.__list_of_logging_strategies.__listOfLoggingStrategies"
@@ -407,8 +407,8 @@ class MediaTailorClient:
 
     def list_alerts(
         self,
-        resource_arn: "capo_mediatailor.types.__string.__string",
         *,
+        resource_arn: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mediatailor.types.__string.__string"] = None,
@@ -459,8 +459,8 @@ class MediaTailorClient:
 
     def iter_list_alerts(
         self,
-        resource_arn: "capo_mediatailor.types.__string.__string",
         *,
+        resource_arn: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mediatailor.types.__string.__string"] = None,
@@ -468,10 +468,10 @@ class MediaTailorClient:
         _token = next_token
         while True:
             _response = self.list_alerts(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                resource_arn=resource_arn,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -483,8 +483,8 @@ class MediaTailorClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_mediatailor.types.__string.__string",
         *,
+        resource_arn: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>A list of tags that are associated with this resource. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
@@ -528,9 +528,9 @@ class MediaTailorClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_mediatailor.types.__string.__string",
         tags: "capo_mediatailor.types.__map_of__string.__mapOf__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> None:
         """<p>The resource to tag. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
@@ -574,9 +574,9 @@ class MediaTailorClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_mediatailor.types.__string.__string",
         tag_keys: "capo_mediatailor.types.__list_of__string.__listOf__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> None:
         """<p>The resource to untag.</p>
@@ -620,10 +620,10 @@ class MediaTailorClient:
 
     def create_channel(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         outputs: "capo_mediatailor.types.request_outputs.RequestOutputs",
         playback_mode: "capo_mediatailor.types.playback_mode.PlaybackMode",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         filler_slate: Optional[
             "capo_mediatailor.types.slate_source.SlateSource"
@@ -696,8 +696,8 @@ class MediaTailorClient:
 
     def describe_channel(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.describe_channel_response.DescribeChannelResponse":
         """<p>Describes a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -740,9 +740,9 @@ class MediaTailorClient:
 
     def update_channel(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         outputs: "capo_mediatailor.types.request_outputs.RequestOutputs",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         filler_slate: Optional[
             "capo_mediatailor.types.slate_source.SlateSource"
@@ -803,8 +803,8 @@ class MediaTailorClient:
 
     def delete_channel(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_channel_response.DeleteChannelResponse":
         """<p>Deletes a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -917,9 +917,9 @@ class MediaTailorClient:
 
     def configure_logs_for_channel(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         log_types: "capo_mediatailor.types.log_types.LogTypes",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.configure_logs_for_channel_response.ConfigureLogsForChannelResponse":
         """<p>Configures Amazon CloudWatch log settings for a channel.</p>
@@ -964,8 +964,8 @@ class MediaTailorClient:
 
     def get_channel_schedule(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         duration_minutes: Optional["capo_mediatailor.types.__string.__string"] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
@@ -1024,8 +1024,8 @@ class MediaTailorClient:
 
     def iter_get_channel_schedule(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         duration_minutes: Optional["capo_mediatailor.types.__string.__string"] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
@@ -1035,8 +1035,8 @@ class MediaTailorClient:
         _token = next_token
         while True:
             _response = self.get_channel_schedule(
-                channel_name=channel_name,
                 config_overrides=config_overrides,
+                channel_name=channel_name,
                 duration_minutes=duration_minutes,
                 max_results=max_results,
                 next_token=_token,
@@ -1052,8 +1052,8 @@ class MediaTailorClient:
 
     def start_channel(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.start_channel_response.StartChannelResponse":
         """<p>Starts a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -1096,8 +1096,8 @@ class MediaTailorClient:
 
     def stop_channel(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.stop_channel_response.StopChannelResponse":
         """<p>Stops a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -1140,9 +1140,9 @@ class MediaTailorClient:
 
     def put_channel_policy(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         policy: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.put_channel_policy_response.PutChannelPolicyResponse":
         """<p>Creates an IAM policy for the channel. IAM policies are used to control access to your channel.</p>
@@ -1187,8 +1187,8 @@ class MediaTailorClient:
 
     def get_channel_policy(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.get_channel_policy_response.GetChannelPolicyResponse":
         """<p>Returns the channel's IAM policy. IAM policies are used to control access to your channel.</p>
@@ -1231,8 +1231,8 @@ class MediaTailorClient:
 
     def delete_channel_policy(
         self,
-        channel_name: "capo_mediatailor.types.__string.__string",
         *,
+        channel_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_channel_policy_response.DeleteChannelPolicyResponse":
         """<p>The channel policy to delete.</p>
@@ -1275,11 +1275,11 @@ class MediaTailorClient:
 
     def create_program(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         program_name: "capo_mediatailor.types.__string.__string",
         schedule_configuration: "capo_mediatailor.types.schedule_configuration.ScheduleConfiguration",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         ad_breaks: Optional[
             "capo_mediatailor.types.__list_of_ad_break.__listOfAdBreak"
@@ -1360,9 +1360,9 @@ class MediaTailorClient:
 
     def describe_program(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         program_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.describe_program_response.DescribeProgramResponse":
         """<p>Describes a program within a channel. For information about programs, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-programs.html">Working with programs</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -1407,10 +1407,10 @@ class MediaTailorClient:
 
     def update_program(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         program_name: "capo_mediatailor.types.__string.__string",
         schedule_configuration: "capo_mediatailor.types.update_program_schedule_configuration.UpdateProgramScheduleConfiguration",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         ad_breaks: Optional[
             "capo_mediatailor.types.__list_of_ad_break.__listOfAdBreak"
@@ -1475,9 +1475,9 @@ class MediaTailorClient:
 
     def delete_program(
         self,
+        *,
         channel_name: "capo_mediatailor.types.__string.__string",
         program_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_program_response.DeleteProgramResponse":
         """<p>Deletes a program within a channel. For information about programs, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-programs.html">Working with programs</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -1522,9 +1522,9 @@ class MediaTailorClient:
 
     def put_function(
         self,
+        *,
         function_id: "capo_mediatailor.types.__string.__string",
         function_type: "capo_mediatailor.types.function_type.FunctionType",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         description: Optional["capo_mediatailor.types.__string.__string"] = None,
         http_request_configuration: Optional[
@@ -1635,8 +1635,8 @@ class MediaTailorClient:
 
     def get_function(
         self,
-        function_id: "capo_mediatailor.types.__string.__string",
         *,
+        function_id: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.get_function_response.GetFunctionResponse":
         """<p>Retrieves the configuration and metadata for a function. For more information about functions, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions.html">Working with functions</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -1679,8 +1679,8 @@ class MediaTailorClient:
 
     def delete_function(
         self,
-        function_id: "capo_mediatailor.types.__string.__string",
         *,
+        function_id: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_function_response.DeleteFunctionResponse":
         """<p>Deletes a function. MediaTailor prevents deletion of a function that is still referenced by a playback configuration or by another function. Remove all references before deleting. For more information about functions, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions.html">Working with functions</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -1793,10 +1793,10 @@ class MediaTailorClient:
 
     def create_live_source(
         self,
+        *,
         http_package_configurations: "capo_mediatailor.types.http_package_configurations.HttpPackageConfigurations",
         live_source_name: "capo_mediatailor.types.__string.__string",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         tags: Optional[
             "capo_mediatailor.types.__map_of__string.__mapOf__string"
@@ -1849,9 +1849,9 @@ class MediaTailorClient:
 
     def describe_live_source(
         self,
+        *,
         live_source_name: "capo_mediatailor.types.__string.__string",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.describe_live_source_response.DescribeLiveSourceResponse":
         """<p>The live source to describe.</p>
@@ -1896,10 +1896,10 @@ class MediaTailorClient:
 
     def update_live_source(
         self,
+        *,
         http_package_configurations: "capo_mediatailor.types.http_package_configurations.HttpPackageConfigurations",
         live_source_name: "capo_mediatailor.types.__string.__string",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.update_live_source_response.UpdateLiveSourceResponse":
         """<p>Updates a live source's configuration.</p>
@@ -1946,9 +1946,9 @@ class MediaTailorClient:
 
     def delete_live_source(
         self,
+        *,
         live_source_name: "capo_mediatailor.types.__string.__string",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_live_source_response.DeleteLiveSourceResponse":
         """<p>The live source to delete.</p>
@@ -1993,8 +1993,8 @@ class MediaTailorClient:
 
     def list_live_sources(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mediatailor.types.__string.__string"] = None,
@@ -2045,8 +2045,8 @@ class MediaTailorClient:
 
     def iter_list_live_sources(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mediatailor.types.__string.__string"] = None,
@@ -2054,10 +2054,10 @@ class MediaTailorClient:
         _token = next_token
         while True:
             _response = self.list_live_sources(
-                source_location_name=source_location_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                source_location_name=source_location_name,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -2069,8 +2069,8 @@ class MediaTailorClient:
 
     def put_playback_configuration(
         self,
-        name: "capo_mediatailor.types.__string.__string",
         *,
+        name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         ad_decision_server_url: Optional[
             "capo_mediatailor.types.__string.__string"
@@ -2241,8 +2241,8 @@ class MediaTailorClient:
 
     def get_playback_configuration(
         self,
-        name: "capo_mediatailor.types.__string.__string",
         *,
+        name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.get_playback_configuration_response.GetPlaybackConfigurationResponse":
         """<p>Retrieves a playback configuration. For information about MediaTailor configurations, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/configurations.html">Working with configurations in AWS Elemental MediaTailor</a>.</p>
@@ -2285,8 +2285,8 @@ class MediaTailorClient:
 
     def delete_playback_configuration(
         self,
-        name: "capo_mediatailor.types.__string.__string",
         *,
+        name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_playback_configuration_response.DeletePlaybackConfigurationResponse":
         """<p>Deletes a playback configuration. For information about MediaTailor configurations, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/configurations.html">Working with configurations in AWS Elemental MediaTailor</a>.</p>
@@ -2401,9 +2401,9 @@ class MediaTailorClient:
 
     def create_prefetch_schedule(
         self,
+        *,
         name: "capo_mediatailor.types.__string.__string",
         playback_configuration_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         consumption: Optional[
             "capo_mediatailor.types.prefetch_consumption.PrefetchConsumption"
@@ -2484,9 +2484,9 @@ class MediaTailorClient:
 
     def get_prefetch_schedule(
         self,
+        *,
         name: "capo_mediatailor.types.__string.__string",
         playback_configuration_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.get_prefetch_schedule_response.GetPrefetchScheduleResponse":
         """<p>Retrieves a prefetch schedule for a playback configuration. A prefetch schedule allows you to tell MediaTailor to fetch and prepare certain ads before an ad break happens. For more information about ad prefetching, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/prefetching-ads.html">Using ad prefetching</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -2531,9 +2531,9 @@ class MediaTailorClient:
 
     def delete_prefetch_schedule(
         self,
+        *,
         name: "capo_mediatailor.types.__string.__string",
         playback_configuration_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_prefetch_schedule_response.DeletePrefetchScheduleResponse":
         """<p>Deletes a prefetch schedule for a specific playback configuration. If you call <code>DeletePrefetchSchedule</code> on an expired prefetch schedule, MediaTailor returns an HTTP 404 status code. For more information about ad prefetching, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/prefetching-ads.html">Using ad prefetching</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -2578,8 +2578,8 @@ class MediaTailorClient:
 
     def list_prefetch_schedules(
         self,
-        playback_configuration_name: "capo_mediatailor.types.__string.__string",
         *,
+        playback_configuration_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         max_results: Optional[
             "capo_mediatailor.types.__integer_min1_max100.__integerMin1Max100"
@@ -2642,8 +2642,8 @@ class MediaTailorClient:
 
     def iter_list_prefetch_schedules(
         self,
-        playback_configuration_name: "capo_mediatailor.types.__string.__string",
         *,
+        playback_configuration_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         max_results: Optional[
             "capo_mediatailor.types.__integer_min1_max100.__integerMin1Max100"
@@ -2657,10 +2657,10 @@ class MediaTailorClient:
         _token = next_token
         while True:
             _response = self.list_prefetch_schedules(
-                playback_configuration_name=playback_configuration_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                playback_configuration_name=playback_configuration_name,
                 schedule_type=schedule_type,
                 stream_id=stream_id,
             )
@@ -2674,9 +2674,9 @@ class MediaTailorClient:
 
     def create_source_location(
         self,
+        *,
         http_configuration: "capo_mediatailor.types.http_configuration.HttpConfiguration",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         access_configuration: Optional[
             "capo_mediatailor.types.access_configuration.AccessConfiguration"
@@ -2747,8 +2747,8 @@ class MediaTailorClient:
 
     def describe_source_location(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.describe_source_location_response.DescribeSourceLocationResponse":
         """<p>Describes a source location. A source location is a container for sources. For more information about source locations, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-source-locations.html">Working with source locations</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -2791,9 +2791,9 @@ class MediaTailorClient:
 
     def update_source_location(
         self,
+        *,
         http_configuration: "capo_mediatailor.types.http_configuration.HttpConfiguration",
         source_location_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         access_configuration: Optional[
             "capo_mediatailor.types.access_configuration.AccessConfiguration"
@@ -2858,8 +2858,8 @@ class MediaTailorClient:
 
     def delete_source_location(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_source_location_response.DeleteSourceLocationResponse":
         """<p>Deletes a source location. A source location is a container for sources. For more information about source locations, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-source-locations.html">Working with source locations</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -2972,10 +2972,10 @@ class MediaTailorClient:
 
     def create_vod_source(
         self,
+        *,
         http_package_configurations: "capo_mediatailor.types.http_package_configurations.HttpPackageConfigurations",
         source_location_name: "capo_mediatailor.types.__string.__string",
         vod_source_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         tags: Optional[
             "capo_mediatailor.types.__map_of__string.__mapOf__string"
@@ -3028,9 +3028,9 @@ class MediaTailorClient:
 
     def describe_vod_source(
         self,
+        *,
         source_location_name: "capo_mediatailor.types.__string.__string",
         vod_source_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> (
         "capo_mediatailor.types.describe_vod_source_response.DescribeVodSourceResponse"
@@ -3077,10 +3077,10 @@ class MediaTailorClient:
 
     def update_vod_source(
         self,
+        *,
         http_package_configurations: "capo_mediatailor.types.http_package_configurations.HttpPackageConfigurations",
         source_location_name: "capo_mediatailor.types.__string.__string",
         vod_source_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.update_vod_source_response.UpdateVodSourceResponse":
         """<p>Updates a VOD source's configuration.</p>
@@ -3127,9 +3127,9 @@ class MediaTailorClient:
 
     def delete_vod_source(
         self,
+        *,
         source_location_name: "capo_mediatailor.types.__string.__string",
         vod_source_name: "capo_mediatailor.types.__string.__string",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_vod_source_response.DeleteVodSourceResponse":
         """<p>The video on demand (VOD) source to delete.</p>
@@ -3174,8 +3174,8 @@ class MediaTailorClient:
 
     def list_vod_sources(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mediatailor.types.__string.__string"] = None,
@@ -3226,8 +3226,8 @@ class MediaTailorClient:
 
     def iter_list_vod_sources(
         self,
-        source_location_name: "capo_mediatailor.types.__string.__string",
         *,
+        source_location_name: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
         max_results: Optional["capo_mediatailor.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mediatailor.types.__string.__string"] = None,
@@ -3235,10 +3235,10 @@ class MediaTailorClient:
         _token = next_token
         while True:
             _response = self.list_vod_sources(
-                source_location_name=source_location_name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                source_location_name=source_location_name,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:

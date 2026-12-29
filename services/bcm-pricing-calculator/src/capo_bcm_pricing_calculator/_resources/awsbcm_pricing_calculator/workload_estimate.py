@@ -51,8 +51,8 @@ class WorkloadEstimate:
 
     def create(
         self,
-        name: "capo_bcm_pricing_calculator.types.workload_estimate_name.WorkloadEstimateName",
         *,
+        name: "capo_bcm_pricing_calculator.types.workload_estimate_name.WorkloadEstimateName",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         client_token: Optional[
             "capo_bcm_pricing_calculator.types.client_token.ClientToken"
@@ -119,8 +119,8 @@ class WorkloadEstimate:
 
     def read(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.get_workload_estimate_response.GetWorkloadEstimateResponse":
         """<p> Retrieves details of a specific workload estimate. </p>
@@ -169,8 +169,8 @@ class WorkloadEstimate:
 
     def update(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         name: Optional[
             "capo_bcm_pricing_calculator.types.workload_estimate_name.WorkloadEstimateName"
@@ -230,8 +230,8 @@ class WorkloadEstimate:
 
     def delete(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.delete_workload_estimate_response.DeleteWorkloadEstimateResponse":
         """<p> Deletes an existing workload estimate. </p>
@@ -359,8 +359,8 @@ class AsyncWorkloadEstimate:
 
     async def create(
         self,
-        name: "capo_bcm_pricing_calculator.types.workload_estimate_name.WorkloadEstimateName",
         *,
+        name: "capo_bcm_pricing_calculator.types.workload_estimate_name.WorkloadEstimateName",
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
         client_token: Optional[
             "capo_bcm_pricing_calculator.types.client_token.ClientToken"
@@ -428,8 +428,8 @@ class AsyncWorkloadEstimate:
 
     async def read(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.get_workload_estimate_response.GetWorkloadEstimateResponse":
         """<p> Retrieves details of a specific workload estimate. </p>
@@ -479,8 +479,8 @@ class AsyncWorkloadEstimate:
 
     async def update(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
         name: Optional[
             "capo_bcm_pricing_calculator.types.workload_estimate_name.WorkloadEstimateName"
@@ -541,8 +541,8 @@ class AsyncWorkloadEstimate:
 
     async def delete(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.delete_workload_estimate_response.DeleteWorkloadEstimateResponse":
         """<p> Deletes an existing workload estimate. </p>

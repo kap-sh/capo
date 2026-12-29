@@ -39,8 +39,8 @@ class Workload:
 
     def read(
         self,
-        workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         *,
+        workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         config_overrides: Optional[LaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.get_workload_output.GetWorkloadOutput":
         """<p>Returns information about a workload.</p>
@@ -153,8 +153,8 @@ class AsyncWorkload:
 
     async def read(
         self,
-        workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         *,
+        workload_name: "capo_launch_wizard.types.workload_name.WorkloadName",
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
     ) -> "capo_launch_wizard.types.get_workload_output.GetWorkloadOutput":
         """<p>Returns information about a workload.</p>

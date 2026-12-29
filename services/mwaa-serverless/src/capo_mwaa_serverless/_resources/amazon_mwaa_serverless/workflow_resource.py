@@ -57,10 +57,10 @@ class WorkflowResource:
 
     def create(
         self,
+        *,
         name: "capo_mwaa_serverless.types.name_string.NameString",
         definition_s3_location: "capo_mwaa_serverless.types.definition_s3_location.DefinitionS3Location",
         role_arn: "capo_mwaa_serverless.types.role_arn.RoleARN",
-        *,
         config_overrides: Optional[MWAAServerlessClientConfig] = None,
         client_token: Optional[
             "capo_mwaa_serverless.types.idempotency_token_string.IdempotencyTokenString"
@@ -187,8 +187,8 @@ class WorkflowResource:
 
     def read(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[MWAAServerlessClientConfig] = None,
         workflow_version: Optional[
             "capo_mwaa_serverless.types.workflow_version.WorkflowVersion"
@@ -253,10 +253,10 @@ class WorkflowResource:
 
     def update(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         definition_s3_location: "capo_mwaa_serverless.types.definition_s3_location.DefinitionS3Location",
         role_arn: "capo_mwaa_serverless.types.role_arn.RoleARN",
-        *,
         config_overrides: Optional[MWAAServerlessClientConfig] = None,
         code: Optional["capo_mwaa_serverless.types.code.Code"] = None,
         description: Optional[
@@ -367,8 +367,8 @@ class WorkflowResource:
 
     def delete(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[MWAAServerlessClientConfig] = None,
         workflow_version: Optional[
             "capo_mwaa_serverless.types.workflow_version.WorkflowVersion"
@@ -481,10 +481,10 @@ class AsyncWorkflowResource:
 
     async def create(
         self,
+        *,
         name: "capo_mwaa_serverless.types.name_string.NameString",
         definition_s3_location: "capo_mwaa_serverless.types.definition_s3_location.DefinitionS3Location",
         role_arn: "capo_mwaa_serverless.types.role_arn.RoleARN",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         client_token: Optional[
             "capo_mwaa_serverless.types.idempotency_token_string.IdempotencyTokenString"
@@ -612,8 +612,8 @@ class AsyncWorkflowResource:
 
     async def read(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         workflow_version: Optional[
             "capo_mwaa_serverless.types.workflow_version.WorkflowVersion"
@@ -679,10 +679,10 @@ class AsyncWorkflowResource:
 
     async def update(
         self,
+        *,
         workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         definition_s3_location: "capo_mwaa_serverless.types.definition_s3_location.DefinitionS3Location",
         role_arn: "capo_mwaa_serverless.types.role_arn.RoleARN",
-        *,
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         code: Optional["capo_mwaa_serverless.types.code.Code"] = None,
         description: Optional[
@@ -794,8 +794,8 @@ class AsyncWorkflowResource:
 
     async def delete(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         workflow_version: Optional[
             "capo_mwaa_serverless.types.workflow_version.WorkflowVersion"

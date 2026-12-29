@@ -254,8 +254,8 @@ class IotDeviceAdvisorClient:
 
     def delete_suite_definition(
         self,
-        suite_definition_id: "capo_iotdeviceadvisor.types.uuid.UUID",
         *,
+        suite_definition_id: "capo_iotdeviceadvisor.types.uuid.UUID",
         config_overrides: Optional[IotDeviceAdvisorClientConfig] = None,
     ) -> "capo_iotdeviceadvisor.types.delete_suite_definition_response.DeleteSuiteDefinitionResponse":
         """<p>Deletes a Device Advisor test suite.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">DeleteSuiteDefinition</a> action.</p>
@@ -367,8 +367,8 @@ class IotDeviceAdvisorClient:
 
     def get_suite_definition(
         self,
-        suite_definition_id: "capo_iotdeviceadvisor.types.uuid.UUID",
         *,
+        suite_definition_id: "capo_iotdeviceadvisor.types.uuid.UUID",
         config_overrides: Optional[IotDeviceAdvisorClientConfig] = None,
         suite_definition_version: Optional[
             "capo_iotdeviceadvisor.types.suite_definition_version.SuiteDefinitionVersion"
@@ -420,9 +420,9 @@ class IotDeviceAdvisorClient:
 
     def get_suite_run(
         self,
+        *,
         suite_definition_id: "capo_iotdeviceadvisor.types.uuid.UUID",
         suite_run_id: "capo_iotdeviceadvisor.types.uuid.UUID",
-        *,
         config_overrides: Optional[IotDeviceAdvisorClientConfig] = None,
     ) -> "capo_iotdeviceadvisor.types.get_suite_run_response.GetSuiteRunResponse":
         """<p>Gets information about a Device Advisor test suite run.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetSuiteRun</a> action.</p>
@@ -470,9 +470,9 @@ class IotDeviceAdvisorClient:
 
     def get_suite_run_report(
         self,
+        *,
         suite_definition_id: "capo_iotdeviceadvisor.types.uuid.UUID",
         suite_run_id: "capo_iotdeviceadvisor.types.uuid.UUID",
-        *,
         config_overrides: Optional[IotDeviceAdvisorClientConfig] = None,
     ) -> "capo_iotdeviceadvisor.types.get_suite_run_report_response.GetSuiteRunReportResponse":
         """<p>Gets a report download link for a successful Device Advisor qualifying test suite run.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetSuiteRunReport</a> action.</p>
@@ -684,8 +684,8 @@ class IotDeviceAdvisorClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_iotdeviceadvisor.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_iotdeviceadvisor.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[IotDeviceAdvisorClientConfig] = None,
     ) -> "capo_iotdeviceadvisor.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags attached to an IoT Device Advisor resource.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">ListTagsForResource</a> action.</p>
@@ -731,8 +731,8 @@ class IotDeviceAdvisorClient:
 
     def start_suite_run(
         self,
-        suite_definition_id: "capo_iotdeviceadvisor.types.uuid.UUID",
         *,
+        suite_definition_id: "capo_iotdeviceadvisor.types.uuid.UUID",
         config_overrides: Optional[IotDeviceAdvisorClientConfig] = None,
         suite_definition_version: Optional[
             "capo_iotdeviceadvisor.types.suite_definition_version.SuiteDefinitionVersion"
@@ -794,9 +794,9 @@ class IotDeviceAdvisorClient:
 
     def stop_suite_run(
         self,
+        *,
         suite_definition_id: "capo_iotdeviceadvisor.types.uuid.UUID",
         suite_run_id: "capo_iotdeviceadvisor.types.uuid.UUID",
-        *,
         config_overrides: Optional[IotDeviceAdvisorClientConfig] = None,
     ) -> "capo_iotdeviceadvisor.types.stop_suite_run_response.StopSuiteRunResponse":
         """<p>Stops a Device Advisor test suite run that is currently running.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">StopSuiteRun</a> action.</p>
@@ -844,8 +844,8 @@ class IotDeviceAdvisorClient:
 
     def tag_resource(
         self,
-        resource_arn: "capo_iotdeviceadvisor.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_iotdeviceadvisor.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[IotDeviceAdvisorClientConfig] = None,
         tags: Optional["capo_iotdeviceadvisor.types.tag_map.TagMap"] = None,
     ) -> "capo_iotdeviceadvisor.types.tag_resource_response.TagResourceResponse":
@@ -895,8 +895,8 @@ class IotDeviceAdvisorClient:
 
     def untag_resource(
         self,
-        resource_arn: "capo_iotdeviceadvisor.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_iotdeviceadvisor.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[IotDeviceAdvisorClientConfig] = None,
         tag_keys: Optional[
             "capo_iotdeviceadvisor.types.tag_key_list.TagKeyList"
@@ -948,8 +948,8 @@ class IotDeviceAdvisorClient:
 
     def update_suite_definition(
         self,
-        suite_definition_id: "capo_iotdeviceadvisor.types.uuid.UUID",
         *,
+        suite_definition_id: "capo_iotdeviceadvisor.types.uuid.UUID",
         config_overrides: Optional[IotDeviceAdvisorClientConfig] = None,
         suite_definition_configuration: Optional[
             "capo_iotdeviceadvisor.types.suite_definition_configuration.SuiteDefinitionConfiguration"

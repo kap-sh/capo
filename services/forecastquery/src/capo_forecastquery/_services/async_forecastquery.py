@@ -162,9 +162,9 @@ class AsyncforecastqueryClient:
 
     async def query_forecast(
         self,
+        *,
         forecast_arn: "capo_forecastquery.types.arn.Arn",
         filters: "capo_forecastquery.types.filters.Filters",
-        *,
         config_overrides: Optional[AsyncforecastqueryClientConfig] = None,
         start_date: Optional["capo_forecastquery.types.date_time.DateTime"] = None,
         end_date: Optional["capo_forecastquery.types.date_time.DateTime"] = None,
@@ -227,9 +227,9 @@ class AsyncforecastqueryClient:
 
     async def query_what_if_forecast(
         self,
+        *,
         what_if_forecast_arn: "capo_forecastquery.types.long_arn.LongArn",
         filters: "capo_forecastquery.types.filters.Filters",
-        *,
         config_overrides: Optional[AsyncforecastqueryClientConfig] = None,
         start_date: Optional["capo_forecastquery.types.date_time.DateTime"] = None,
         end_date: Optional["capo_forecastquery.types.date_time.DateTime"] = None,

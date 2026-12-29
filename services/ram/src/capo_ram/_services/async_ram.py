@@ -258,8 +258,8 @@ class AsyncRAMClient:
 
     async def accept_resource_share_invitation(
         self,
-        resource_share_invitation_arn: "capo_ram.types.string.String",
         *,
+        resource_share_invitation_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         client_token: Optional["capo_ram.types.string.String"] = None,
     ) -> "capo_ram.types.accept_resource_share_invitation_response.AcceptResourceShareInvitationResponse":
@@ -317,8 +317,8 @@ class AsyncRAMClient:
 
     async def associate_resource_share(
         self,
-        resource_share_arn: "capo_ram.types.string.String",
         *,
+        resource_share_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         resource_arns: Optional[
             "capo_ram.types.resource_arn_list.ResourceArnList"
@@ -395,9 +395,9 @@ class AsyncRAMClient:
 
     async def associate_resource_share_permission(
         self,
+        *,
         resource_share_arn: "capo_ram.types.string.String",
         permission_arn: "capo_ram.types.string.String",
-        *,
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         permission_template_parameters: Optional[
             "capo_ram.types.permission_template_parameter_input_list.PermissionTemplateParameterInputList"
@@ -468,10 +468,10 @@ class AsyncRAMClient:
 
     async def create_permission(
         self,
+        *,
         name: "capo_ram.types.permission_name.PermissionName",
         resource_type: "capo_ram.types.string.String",
         policy_template: "capo_ram.types.policy.Policy",
-        *,
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         permission_template_parameters: Optional[
             "capo_ram.types.permission_template_parameter_declaration_list.PermissionTemplateParameterDeclarationList"
@@ -543,9 +543,9 @@ class AsyncRAMClient:
 
     async def create_permission_version(
         self,
+        *,
         permission_arn: "capo_ram.types.string.String",
         policy_template: "capo_ram.types.policy.Policy",
-        *,
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         permission_template_parameters: Optional[
             "capo_ram.types.permission_template_parameter_declaration_list.PermissionTemplateParameterDeclarationList"
@@ -612,8 +612,8 @@ class AsyncRAMClient:
 
     async def create_resource_share(
         self,
-        name: "capo_ram.types.string.String",
         *,
+        name: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         resource_arns: Optional[
             "capo_ram.types.resource_arn_list.ResourceArnList"
@@ -718,8 +718,8 @@ class AsyncRAMClient:
 
     async def delete_permission(
         self,
-        permission_arn: "capo_ram.types.string.String",
         *,
+        permission_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         client_token: Optional["capo_ram.types.string.String"] = None,
     ) -> "capo_ram.types.delete_permission_response.DeletePermissionResponse":
@@ -774,9 +774,9 @@ class AsyncRAMClient:
 
     async def delete_permission_version(
         self,
+        *,
         permission_arn: "capo_ram.types.string.String",
         permission_version: "capo_ram.types.integer.Integer",
-        *,
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         client_token: Optional["capo_ram.types.string.String"] = None,
     ) -> "capo_ram.types.delete_permission_version_response.DeletePermissionVersionResponse":
@@ -834,8 +834,8 @@ class AsyncRAMClient:
 
     async def delete_resource_share(
         self,
-        resource_share_arn: "capo_ram.types.string.String",
         *,
+        resource_share_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         client_token: Optional["capo_ram.types.string.String"] = None,
     ) -> "capo_ram.types.delete_resource_share_response.DeleteResourceShareResponse":
@@ -893,8 +893,8 @@ class AsyncRAMClient:
 
     async def disassociate_resource_share(
         self,
-        resource_share_arn: "capo_ram.types.string.String",
         *,
+        resource_share_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         resource_arns: Optional[
             "capo_ram.types.resource_arn_list.ResourceArnList"
@@ -971,9 +971,9 @@ class AsyncRAMClient:
 
     async def disassociate_resource_share_permission(
         self,
+        *,
         resource_share_arn: "capo_ram.types.string.String",
         permission_arn: "capo_ram.types.string.String",
-        *,
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         client_token: Optional["capo_ram.types.string.String"] = None,
     ) -> "capo_ram.types.disassociate_resource_share_permission_response.DisassociateResourceSharePermissionResponse":
@@ -1071,8 +1071,8 @@ class AsyncRAMClient:
 
     async def get_permission(
         self,
-        permission_arn: "capo_ram.types.string.String",
         *,
+        permission_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         permission_version: Optional["capo_ram.types.integer.Integer"] = None,
         permission_template_parameters: Optional[
@@ -1132,8 +1132,8 @@ class AsyncRAMClient:
 
     async def get_resource_policies(
         self,
-        resource_arns: "capo_ram.types.resource_arn_list.ResourceArnList",
         *,
+        resource_arns: "capo_ram.types.resource_arn_list.ResourceArnList",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         principal: Optional["capo_ram.types.string.String"] = None,
         next_token: Optional["capo_ram.types.string.String"] = None,
@@ -1195,8 +1195,8 @@ class AsyncRAMClient:
 
     async def iter_get_resource_policies(
         self,
-        resource_arns: "capo_ram.types.resource_arn_list.ResourceArnList",
         *,
+        resource_arns: "capo_ram.types.resource_arn_list.ResourceArnList",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         principal: Optional["capo_ram.types.string.String"] = None,
         next_token: Optional["capo_ram.types.string.String"] = None,
@@ -1205,8 +1205,8 @@ class AsyncRAMClient:
         _token = next_token
         while True:
             _response = await self.get_resource_policies(
-                resource_arns=resource_arns,
                 config_overrides=config_overrides,
+                resource_arns=resource_arns,
                 principal=principal,
                 next_token=_token,
                 max_results=max_results,
@@ -1219,8 +1219,8 @@ class AsyncRAMClient:
 
     async def get_resource_share_associations(
         self,
-        association_type: "capo_ram.types.resource_share_association_type.ResourceShareAssociationType",
         *,
+        association_type: "capo_ram.types.resource_share_association_type.ResourceShareAssociationType",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         resource_share_arns: Optional[
             "capo_ram.types.resource_share_arn_list.ResourceShareArnList"
@@ -1299,8 +1299,8 @@ class AsyncRAMClient:
 
     async def iter_get_resource_share_associations(
         self,
-        association_type: "capo_ram.types.resource_share_association_type.ResourceShareAssociationType",
         *,
+        association_type: "capo_ram.types.resource_share_association_type.ResourceShareAssociationType",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         resource_share_arns: Optional[
             "capo_ram.types.resource_share_arn_list.ResourceShareArnList"
@@ -1316,8 +1316,8 @@ class AsyncRAMClient:
         _token = next_token
         while True:
             _response = await self.get_resource_share_associations(
-                association_type=association_type,
                 config_overrides=config_overrides,
+                association_type=association_type,
                 resource_share_arns=resource_share_arns,
                 resource_arn=resource_arn,
                 principal=principal,
@@ -1430,8 +1430,8 @@ class AsyncRAMClient:
 
     async def get_resource_shares(
         self,
-        resource_owner: "capo_ram.types.resource_owner.ResourceOwner",
         *,
+        resource_owner: "capo_ram.types.resource_owner.ResourceOwner",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         resource_share_arns: Optional[
             "capo_ram.types.resource_share_arn_list.ResourceShareArnList"
@@ -1517,8 +1517,8 @@ class AsyncRAMClient:
 
     async def iter_get_resource_shares(
         self,
-        resource_owner: "capo_ram.types.resource_owner.ResourceOwner",
         *,
+        resource_owner: "capo_ram.types.resource_owner.ResourceOwner",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         resource_share_arns: Optional[
             "capo_ram.types.resource_share_arn_list.ResourceShareArnList"
@@ -1536,10 +1536,10 @@ class AsyncRAMClient:
         _token = next_token
         while True:
             _response = await self.get_resource_shares(
-                resource_owner=resource_owner,
                 config_overrides=config_overrides,
                 resource_share_arns=resource_share_arns,
                 resource_share_status=resource_share_status,
+                resource_owner=resource_owner,
                 name=name,
                 tag_filters=tag_filters,
                 next_token=_token,
@@ -1555,8 +1555,8 @@ class AsyncRAMClient:
 
     async def list_pending_invitation_resources(
         self,
-        resource_share_invitation_arn: "capo_ram.types.string.String",
         *,
+        resource_share_invitation_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         next_token: Optional["capo_ram.types.string.String"] = None,
         max_results: Optional["capo_ram.types.max_results.MaxResults"] = None,
@@ -1623,8 +1623,8 @@ class AsyncRAMClient:
 
     async def iter_list_pending_invitation_resources(
         self,
-        resource_share_invitation_arn: "capo_ram.types.string.String",
         *,
+        resource_share_invitation_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         next_token: Optional["capo_ram.types.string.String"] = None,
         max_results: Optional["capo_ram.types.max_results.MaxResults"] = None,
@@ -1635,8 +1635,8 @@ class AsyncRAMClient:
         _token = next_token
         while True:
             _response = await self.list_pending_invitation_resources(
-                resource_share_invitation_arn=resource_share_invitation_arn,
                 config_overrides=config_overrides,
+                resource_share_invitation_arn=resource_share_invitation_arn,
                 next_token=_token,
                 max_results=max_results,
                 resource_region_scope=resource_region_scope,
@@ -1885,8 +1885,8 @@ class AsyncRAMClient:
 
     async def list_permission_versions(
         self,
-        permission_arn: "capo_ram.types.string.String",
         *,
+        permission_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         next_token: Optional["capo_ram.types.string.String"] = None,
         max_results: Optional["capo_ram.types.max_results.MaxResults"] = None,
@@ -1945,8 +1945,8 @@ class AsyncRAMClient:
 
     async def iter_list_permission_versions(
         self,
-        permission_arn: "capo_ram.types.string.String",
         *,
+        permission_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         next_token: Optional["capo_ram.types.string.String"] = None,
         max_results: Optional["capo_ram.types.max_results.MaxResults"] = None,
@@ -1954,8 +1954,8 @@ class AsyncRAMClient:
         _token = next_token
         while True:
             _response = await self.list_permission_versions(
-                permission_arn=permission_arn,
                 config_overrides=config_overrides,
+                permission_arn=permission_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1967,8 +1967,8 @@ class AsyncRAMClient:
 
     async def list_principals(
         self,
-        resource_owner: "capo_ram.types.resource_owner.ResourceOwner",
         *,
+        resource_owner: "capo_ram.types.resource_owner.ResourceOwner",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         resource_arn: Optional["capo_ram.types.string.String"] = None,
         principals: Optional[
@@ -2046,8 +2046,8 @@ class AsyncRAMClient:
 
     async def iter_list_principals(
         self,
-        resource_owner: "capo_ram.types.resource_owner.ResourceOwner",
         *,
+        resource_owner: "capo_ram.types.resource_owner.ResourceOwner",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         resource_arn: Optional["capo_ram.types.string.String"] = None,
         principals: Optional[
@@ -2065,8 +2065,8 @@ class AsyncRAMClient:
         _token = next_token
         while True:
             _response = await self.list_principals(
-                resource_owner=resource_owner,
                 config_overrides=config_overrides,
+                resource_owner=resource_owner,
                 resource_arn=resource_arn,
                 principals=principals,
                 resource_type=resource_type,
@@ -2175,8 +2175,8 @@ class AsyncRAMClient:
 
     async def list_resources(
         self,
-        resource_owner: "capo_ram.types.resource_owner.ResourceOwner",
         *,
+        resource_owner: "capo_ram.types.resource_owner.ResourceOwner",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         principal: Optional["capo_ram.types.string.String"] = None,
         resource_type: Optional["capo_ram.types.string.String"] = None,
@@ -2261,8 +2261,8 @@ class AsyncRAMClient:
 
     async def iter_list_resources(
         self,
-        resource_owner: "capo_ram.types.resource_owner.ResourceOwner",
         *,
+        resource_owner: "capo_ram.types.resource_owner.ResourceOwner",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         principal: Optional["capo_ram.types.string.String"] = None,
         resource_type: Optional["capo_ram.types.string.String"] = None,
@@ -2281,8 +2281,8 @@ class AsyncRAMClient:
         _token = next_token
         while True:
             _response = await self.list_resources(
-                resource_owner=resource_owner,
                 config_overrides=config_overrides,
+                resource_owner=resource_owner,
                 principal=principal,
                 resource_type=resource_type,
                 resource_arns=resource_arns,
@@ -2299,8 +2299,8 @@ class AsyncRAMClient:
 
     async def list_resource_share_permissions(
         self,
-        resource_share_arn: "capo_ram.types.string.String",
         *,
+        resource_share_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         next_token: Optional["capo_ram.types.string.String"] = None,
         max_results: Optional["capo_ram.types.max_results.MaxResults"] = None,
@@ -2359,8 +2359,8 @@ class AsyncRAMClient:
 
     async def iter_list_resource_share_permissions(
         self,
-        resource_share_arn: "capo_ram.types.string.String",
         *,
+        resource_share_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         next_token: Optional["capo_ram.types.string.String"] = None,
         max_results: Optional["capo_ram.types.max_results.MaxResults"] = None,
@@ -2368,8 +2368,8 @@ class AsyncRAMClient:
         _token = next_token
         while True:
             _response = await self.list_resource_share_permissions(
-                resource_share_arn=resource_share_arn,
                 config_overrides=config_overrides,
+                resource_share_arn=resource_share_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2573,9 +2573,9 @@ class AsyncRAMClient:
 
     async def promote_permission_created_from_policy(
         self,
+        *,
         permission_arn: "capo_ram.types.string.String",
         name: "capo_ram.types.string.String",
-        *,
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         client_token: Optional["capo_ram.types.string.String"] = None,
     ) -> "capo_ram.types.promote_permission_created_from_policy_response.PromotePermissionCreatedFromPolicyResponse":
@@ -2633,8 +2633,8 @@ class AsyncRAMClient:
 
     async def promote_resource_share_created_from_policy(
         self,
-        resource_share_arn: "capo_ram.types.string.String",
         *,
+        resource_share_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
     ) -> "capo_ram.types.promote_resource_share_created_from_policy_response.PromoteResourceShareCreatedFromPolicyResponse":
         """<p>When you attach a resource-based policy to a resource, RAM automatically creates a resource share of <code>featureSet</code>=<code>CREATED_FROM_POLICY</code> with a managed permission that has the same IAM permissions as the original resource-based policy. However, this type of managed permission is visible to only the resource share owner, and the associated resource share can't be modified by using RAM.</p> <p>This operation promotes the resource share to a <code>STANDARD</code> resource share that is fully manageable in RAM. When you promote a resource share, you can then manage the resource share in RAM and it becomes visible to all of the principals you shared it with.</p> <important> <p>Before you perform this operation, you should first run <a>PromotePermissionCreatedFromPolicy</a>to ensure that you have an appropriate customer managed permission that can be associated with this resource share after its is promoted. If this operation can't find a managed permission that exactly matches the existing <code>CREATED_FROM_POLICY</code> permission, then this operation fails.</p> </important>
@@ -2688,8 +2688,8 @@ class AsyncRAMClient:
 
     async def reject_resource_share_invitation(
         self,
-        resource_share_invitation_arn: "capo_ram.types.string.String",
         *,
+        resource_share_invitation_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         client_token: Optional["capo_ram.types.string.String"] = None,
     ) -> "capo_ram.types.reject_resource_share_invitation_response.RejectResourceShareInvitationResponse":
@@ -2747,9 +2747,9 @@ class AsyncRAMClient:
 
     async def replace_permission_associations(
         self,
+        *,
         from_permission_arn: "capo_ram.types.string.String",
         to_permission_arn: "capo_ram.types.string.String",
-        *,
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         from_permission_version: Optional["capo_ram.types.integer.Integer"] = None,
         permission_template_parameters: Optional[
@@ -2817,9 +2817,9 @@ class AsyncRAMClient:
 
     async def set_default_permission_version(
         self,
+        *,
         permission_arn: "capo_ram.types.string.String",
         permission_version: "capo_ram.types.integer.Integer",
-        *,
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         client_token: Optional["capo_ram.types.string.String"] = None,
     ) -> "capo_ram.types.set_default_permission_version_response.SetDefaultPermissionVersionResponse":
@@ -2876,8 +2876,8 @@ class AsyncRAMClient:
 
     async def tag_resource(
         self,
-        tags: "capo_ram.types.tag_list.TagList",
         *,
+        tags: "capo_ram.types.tag_list.TagList",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         resource_share_arn: Optional["capo_ram.types.string.String"] = None,
         resource_arn: Optional["capo_ram.types.string.String"] = None,
@@ -2935,8 +2935,8 @@ class AsyncRAMClient:
 
     async def untag_resource(
         self,
-        tag_keys: "capo_ram.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_ram.types.tag_key_list.TagKeyList",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         resource_share_arn: Optional["capo_ram.types.string.String"] = None,
         resource_arn: Optional["capo_ram.types.string.String"] = None,
@@ -2993,9 +2993,9 @@ class AsyncRAMClient:
 
     async def update_permission(
         self,
+        *,
         permission_arn: "capo_ram.types.string.String",
         status: "capo_ram.types.update_permission_status.UpdatePermissionStatus",
-        *,
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         client_token: Optional["capo_ram.types.string.String"] = None,
     ) -> "capo_ram.types.update_permission_response.UpdatePermissionResponse":
@@ -3060,8 +3060,8 @@ class AsyncRAMClient:
 
     async def update_resource_share(
         self,
-        resource_share_arn: "capo_ram.types.string.String",
         *,
+        resource_share_arn: "capo_ram.types.string.String",
         config_overrides: Optional[AsyncRAMClientConfig] = None,
         name: Optional["capo_ram.types.string.String"] = None,
         allow_external_principals: Optional["capo_ram.types.boolean.Boolean"] = None,

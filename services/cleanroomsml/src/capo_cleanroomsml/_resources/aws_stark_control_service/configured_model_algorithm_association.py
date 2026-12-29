@@ -50,10 +50,10 @@ class ConfiguredModelAlgorithmAssociation:
 
     def create(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         name: "capo_cleanroomsml.types.name_string.NameString",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -123,9 +123,9 @@ class ConfiguredModelAlgorithmAssociation:
 
     def read(
         self,
+        *,
         configured_model_algorithm_association_arn: "capo_cleanroomsml.types.configured_model_algorithm_association_arn.ConfiguredModelAlgorithmAssociationArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_configured_model_algorithm_association_response.GetConfiguredModelAlgorithmAssociationResponse":
         """<p>Returns information about a configured model algorithm association.</p>
@@ -174,9 +174,9 @@ class ConfiguredModelAlgorithmAssociation:
 
     def delete(
         self,
+        *,
         configured_model_algorithm_association_arn: "capo_cleanroomsml.types.configured_model_algorithm_association_arn.ConfiguredModelAlgorithmAssociationArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes a configured model algorithm association.</p>
@@ -225,8 +225,8 @@ class ConfiguredModelAlgorithmAssociation:
 
     def list(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -281,9 +281,9 @@ class ConfiguredModelAlgorithmAssociation:
 
     def get_collaboration_configured_model_algorithm_association(
         self,
+        *,
         configured_model_algorithm_association_arn: "capo_cleanroomsml.types.configured_model_algorithm_association_arn.ConfiguredModelAlgorithmAssociationArn",
         collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_collaboration_configured_model_algorithm_association_response.GetCollaborationConfiguredModelAlgorithmAssociationResponse":
         """<p>Returns information about the configured model algorithm association in a collaboration.</p>
@@ -338,10 +338,10 @@ class AsyncConfiguredModelAlgorithmAssociation:
 
     async def create(
         self,
+        *,
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         name: "capo_cleanroomsml.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -412,9 +412,9 @@ class AsyncConfiguredModelAlgorithmAssociation:
 
     async def read(
         self,
+        *,
         configured_model_algorithm_association_arn: "capo_cleanroomsml.types.configured_model_algorithm_association_arn.ConfiguredModelAlgorithmAssociationArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_configured_model_algorithm_association_response.GetConfiguredModelAlgorithmAssociationResponse":
         """<p>Returns information about a configured model algorithm association.</p>
@@ -464,9 +464,9 @@ class AsyncConfiguredModelAlgorithmAssociation:
 
     async def delete(
         self,
+        *,
         configured_model_algorithm_association_arn: "capo_cleanroomsml.types.configured_model_algorithm_association_arn.ConfiguredModelAlgorithmAssociationArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes a configured model algorithm association.</p>
@@ -516,8 +516,8 @@ class AsyncConfiguredModelAlgorithmAssociation:
 
     async def list(
         self,
-        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         *,
+        membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         next_token: Optional["capo_cleanroomsml.types.next_token.NextToken"] = None,
         max_results: Optional["capo_cleanroomsml.types.max_results.MaxResults"] = None,
@@ -573,9 +573,9 @@ class AsyncConfiguredModelAlgorithmAssociation:
 
     async def get_collaboration_configured_model_algorithm_association(
         self,
+        *,
         configured_model_algorithm_association_arn: "capo_cleanroomsml.types.configured_model_algorithm_association_arn.ConfiguredModelAlgorithmAssociationArn",
         collaboration_identifier: "capo_cleanroomsml.types.uuid.UUID",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_collaboration_configured_model_algorithm_association_response.GetCollaborationConfiguredModelAlgorithmAssociationResponse":
         """<p>Returns information about the configured model algorithm association in a collaboration.</p>

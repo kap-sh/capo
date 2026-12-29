@@ -38,8 +38,8 @@ class Permission:
 
     def read(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[grafanaClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -109,9 +109,9 @@ class Permission:
 
     def update(
         self,
+        *,
         update_instruction_batch: "capo_grafana.types.update_instruction_batch.UpdateInstructionBatch",
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[grafanaClientConfig] = None,
     ) -> "capo_grafana.types.update_permissions_response.UpdatePermissionsResponse":
         """<p>Updates which users in a workspace have the Grafana <code>Admin</code> or <code>Editor</code> roles.</p>
@@ -166,8 +166,8 @@ class AsyncPermission:
 
     async def read(
         self,
-        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -238,9 +238,9 @@ class AsyncPermission:
 
     async def update(
         self,
+        *,
         update_instruction_batch: "capo_grafana.types.update_instruction_batch.UpdateInstructionBatch",
         workspace_id: "capo_grafana.types.workspace_id.WorkspaceId",
-        *,
         config_overrides: Optional[AsyncgrafanaClientConfig] = None,
     ) -> "capo_grafana.types.update_permissions_response.UpdatePermissionsResponse":
         """<p>Updates which users in a workspace have the Grafana <code>Admin</code> or <code>Editor</code> roles.</p>

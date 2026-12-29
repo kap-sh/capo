@@ -208,10 +208,10 @@ class WorkspacesInstancesClient:
 
     def associate_volume(
         self,
+        *,
         workspace_instance_id: "capo_workspaces_instances.types.workspace_instance_id.WorkspaceInstanceId",
         volume_id: "capo_workspaces_instances.types.volume_id.VolumeId",
         device: "capo_workspaces_instances.types.device_name.DeviceName",
-        *,
         config_overrides: Optional[WorkspacesInstancesClientConfig] = None,
     ) -> "capo_workspaces_instances.types.associate_volume_response.AssociateVolumeResponse":
         """<p>Attaches a volume to a WorkSpace Instance.</p>
@@ -275,8 +275,8 @@ class WorkspacesInstancesClient:
 
     def create_volume(
         self,
-        availability_zone: "capo_workspaces_instances.types.string64.String64",
         *,
+        availability_zone: "capo_workspaces_instances.types.string64.String64",
         config_overrides: Optional[WorkspacesInstancesClientConfig] = None,
         client_token: Optional[
             "capo_workspaces_instances.types.client_token.ClientToken"
@@ -401,8 +401,8 @@ class WorkspacesInstancesClient:
 
     def create_workspace_instance(
         self,
-        managed_instance: "capo_workspaces_instances.types.managed_instance_request.ManagedInstanceRequest",
         *,
+        managed_instance: "capo_workspaces_instances.types.managed_instance_request.ManagedInstanceRequest",
         config_overrides: Optional[WorkspacesInstancesClientConfig] = None,
         client_token: Optional[
             "capo_workspaces_instances.types.client_token.ClientToken"
@@ -489,8 +489,8 @@ class WorkspacesInstancesClient:
 
     def delete_volume(
         self,
-        volume_id: "capo_workspaces_instances.types.volume_id.VolumeId",
         *,
+        volume_id: "capo_workspaces_instances.types.volume_id.VolumeId",
         config_overrides: Optional[WorkspacesInstancesClientConfig] = None,
     ) -> "capo_workspaces_instances.types.delete_volume_response.DeleteVolumeResponse":
         """<p>Deletes a specified volume.</p>
@@ -550,8 +550,8 @@ class WorkspacesInstancesClient:
 
     def delete_workspace_instance(
         self,
-        workspace_instance_id: "capo_workspaces_instances.types.workspace_instance_id.WorkspaceInstanceId",
         *,
+        workspace_instance_id: "capo_workspaces_instances.types.workspace_instance_id.WorkspaceInstanceId",
         config_overrides: Optional[WorkspacesInstancesClientConfig] = None,
     ) -> "capo_workspaces_instances.types.delete_workspace_instance_response.DeleteWorkspaceInstanceResponse":
         """<p>Deletes the specified WorkSpace</p> <important> <p>Usage of this API will result in deletion of the resource in question.</p> </important>
@@ -611,9 +611,9 @@ class WorkspacesInstancesClient:
 
     def disassociate_volume(
         self,
+        *,
         workspace_instance_id: "capo_workspaces_instances.types.workspace_instance_id.WorkspaceInstanceId",
         volume_id: "capo_workspaces_instances.types.volume_id.VolumeId",
-        *,
         config_overrides: Optional[WorkspacesInstancesClientConfig] = None,
         device: Optional[
             "capo_workspaces_instances.types.device_name.DeviceName"
@@ -687,8 +687,8 @@ class WorkspacesInstancesClient:
 
     def get_workspace_instance(
         self,
-        workspace_instance_id: "capo_workspaces_instances.types.workspace_instance_id.WorkspaceInstanceId",
         *,
+        workspace_instance_id: "capo_workspaces_instances.types.workspace_instance_id.WorkspaceInstanceId",
         config_overrides: Optional[WorkspacesInstancesClientConfig] = None,
     ) -> "capo_workspaces_instances.types.get_workspace_instance_response.GetWorkspaceInstanceResponse":
         """<p>Retrieves detailed information about a specific WorkSpace Instance.</p>
@@ -993,8 +993,8 @@ class WorkspacesInstancesClient:
 
     def list_tags_for_resource(
         self,
-        workspace_instance_id: "capo_workspaces_instances.types.workspace_instance_id.WorkspaceInstanceId",
         *,
+        workspace_instance_id: "capo_workspaces_instances.types.workspace_instance_id.WorkspaceInstanceId",
         config_overrides: Optional[WorkspacesInstancesClientConfig] = None,
     ) -> "capo_workspaces_instances.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves tags for a WorkSpace Instance.</p>
@@ -1181,8 +1181,8 @@ class WorkspacesInstancesClient:
 
     def modify_volume(
         self,
-        volume_id: "capo_workspaces_instances.types.volume_id.VolumeId",
         *,
+        volume_id: "capo_workspaces_instances.types.volume_id.VolumeId",
         config_overrides: Optional[WorkspacesInstancesClientConfig] = None,
         size_in_gb: Optional[
             "capo_workspaces_instances.types.volume_size_in_gb.VolumeSizeInGB"
@@ -1287,9 +1287,9 @@ class WorkspacesInstancesClient:
 
     def tag_resource(
         self,
+        *,
         workspace_instance_id: "capo_workspaces_instances.types.workspace_instance_id.WorkspaceInstanceId",
         tags: "capo_workspaces_instances.types.tag_list.TagList",
-        *,
         config_overrides: Optional[WorkspacesInstancesClientConfig] = None,
     ) -> "capo_workspaces_instances.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to a WorkSpace Instance.</p>
@@ -1350,9 +1350,9 @@ class WorkspacesInstancesClient:
 
     def untag_resource(
         self,
+        *,
         workspace_instance_id: "capo_workspaces_instances.types.workspace_instance_id.WorkspaceInstanceId",
         tag_keys: "capo_workspaces_instances.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[WorkspacesInstancesClientConfig] = None,
     ) -> (
         "capo_workspaces_instances.types.untag_resource_response.UntagResourceResponse"

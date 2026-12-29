@@ -442,8 +442,8 @@ class GuardDutyClient:
 
     def accept_administrator_invitation(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         administrator_id: Optional["capo_guardduty.types.string.String"] = None,
         invitation_id: Optional["capo_guardduty.types.string.String"] = None,
@@ -496,8 +496,8 @@ class GuardDutyClient:
 
     def accept_invitation(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         master_id: Optional["capo_guardduty.types.string.String"] = None,
         invitation_id: Optional["capo_guardduty.types.string.String"] = None,
@@ -550,8 +550,8 @@ class GuardDutyClient:
 
     def archive_findings(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         finding_ids: Optional["capo_guardduty.types.finding_ids.FindingIds"] = None,
     ) -> "capo_guardduty.types.archive_findings_response.ArchiveFindingsResponse":
@@ -806,8 +806,8 @@ class GuardDutyClient:
 
     def create_filter(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         name: Optional["capo_guardduty.types.filter_name.FilterName"] = None,
         description: Optional[
@@ -885,8 +885,8 @@ class GuardDutyClient:
 
     def create_investigation(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         trigger_prompt: Optional[
             "capo_guardduty.types.trigger_prompt.TriggerPrompt"
@@ -945,8 +945,8 @@ class GuardDutyClient:
 
     def create_ip_set(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         name: Optional["capo_guardduty.types.name.Name"] = None,
         format: Optional["capo_guardduty.types.ip_set_format.IpSetFormat"] = None,
@@ -1092,8 +1092,8 @@ class GuardDutyClient:
 
     def create_members(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         account_details: Optional[
             "capo_guardduty.types.account_details.AccountDetails"
@@ -1152,8 +1152,8 @@ class GuardDutyClient:
 
     def create_publishing_destination(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         destination_type: Optional[
             "capo_guardduty.types.destination_type.DestinationType"
@@ -1219,8 +1219,8 @@ class GuardDutyClient:
 
     def create_sample_findings(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         finding_types: Optional[
             "capo_guardduty.types.finding_types.FindingTypes"
@@ -1271,8 +1271,8 @@ class GuardDutyClient:
 
     def create_threat_entity_set(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         name: Optional["capo_guardduty.types.name.Name"] = None,
         format: Optional[
@@ -1350,8 +1350,8 @@ class GuardDutyClient:
 
     def create_threat_intel_set(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         name: Optional["capo_guardduty.types.name.Name"] = None,
         format: Optional[
@@ -1430,8 +1430,8 @@ class GuardDutyClient:
 
     def create_trusted_entity_set(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         name: Optional["capo_guardduty.types.name.Name"] = None,
         format: Optional[
@@ -1555,9 +1555,9 @@ class GuardDutyClient:
 
     def delete_custom_detection_rule_association(
         self,
+        *,
         rule_id: "capo_guardduty.types.rule_id.RuleId",
         association_id: "capo_guardduty.types.association_id.AssociationId",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.delete_custom_detection_rule_association_response.DeleteCustomDetectionRuleAssociationResponse":
         """<p>Disables a custom detection rule by deleting its association. This operation is idempotent.</p>
@@ -1606,8 +1606,8 @@ class GuardDutyClient:
 
     def delete_custom_detection_rule_org_configuration(
         self,
-        rule_id: "capo_guardduty.types.rule_id.RuleId",
         *,
+        rule_id: "capo_guardduty.types.rule_id.RuleId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         mode: Optional["capo_guardduty.types.association_mode.AssociationMode"] = None,
     ) -> "capo_guardduty.types.delete_custom_detection_rule_org_configuration_response.DeleteCustomDetectionRuleOrgConfigurationResponse":
@@ -1660,8 +1660,8 @@ class GuardDutyClient:
 
     def delete_detector(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.delete_detector_response.DeleteDetectorResponse":
         """<p>Deletes an Amazon GuardDuty detector that is specified by the detector ID.</p>
@@ -1706,9 +1706,9 @@ class GuardDutyClient:
 
     def delete_filter(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         filter_name: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.delete_filter_response.DeleteFilterResponse":
         """<p>Deletes the filter specified by the filter name.</p>
@@ -1801,9 +1801,9 @@ class GuardDutyClient:
 
     def delete_ip_set(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         ip_set_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.delete_ip_set_response.DeleteIPSetResponse":
         """<p>Deletes the IPSet specified by the <code>ipSetId</code>. IPSets are called trusted IP lists in the console user interface.</p>
@@ -1850,8 +1850,8 @@ class GuardDutyClient:
 
     def delete_malware_protection_plan(
         self,
-        malware_protection_plan_id: "capo_guardduty.types.string.String",
         *,
+        malware_protection_plan_id: "capo_guardduty.types.string.String",
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> None:
         """<p>Deletes the Malware Protection plan ID associated with the Malware Protection plan resource. Use this API only when you no longer want to protect the resource associated with this Malware Protection plan ID.</p>
@@ -1896,8 +1896,8 @@ class GuardDutyClient:
 
     def delete_members(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         account_ids: Optional["capo_guardduty.types.account_ids.AccountIds"] = None,
     ) -> "capo_guardduty.types.delete_members_response.DeleteMembersResponse":
@@ -1946,9 +1946,9 @@ class GuardDutyClient:
 
     def delete_publishing_destination(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         destination_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.delete_publishing_destination_response.DeletePublishingDestinationResponse":
         """<p>Deletes the publishing definition with the specified <code>destinationId</code>.</p>
@@ -1995,9 +1995,9 @@ class GuardDutyClient:
 
     def delete_threat_entity_set(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         threat_entity_set_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.delete_threat_entity_set_response.DeleteThreatEntitySetResponse":
         """<p>Deletes the threat entity set that is associated with the specified <code>threatEntitySetId</code>.</p>
@@ -2044,9 +2044,9 @@ class GuardDutyClient:
 
     def delete_threat_intel_set(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         threat_intel_set_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.delete_threat_intel_set_response.DeleteThreatIntelSetResponse":
         """<p>Deletes the ThreatIntelSet specified by the ThreatIntelSet ID.</p>
@@ -2093,9 +2093,9 @@ class GuardDutyClient:
 
     def delete_trusted_entity_set(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         trusted_entity_set_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.delete_trusted_entity_set_response.DeleteTrustedEntitySetResponse":
         """<p>Deletes the trusted entity set that is associated with the specified <code>trustedEntitySetId</code>.</p>
@@ -2142,8 +2142,8 @@ class GuardDutyClient:
 
     def describe_malware_scans(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
         max_results: Optional[
@@ -2210,8 +2210,8 @@ class GuardDutyClient:
 
     def iter_describe_malware_scans(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
         max_results: Optional[
@@ -2227,8 +2227,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.describe_malware_scans(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 next_token=_token,
                 max_results=max_results,
                 filter_criteria=filter_criteria,
@@ -2244,8 +2244,8 @@ class GuardDutyClient:
 
     def describe_organization_configuration(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -2298,8 +2298,8 @@ class GuardDutyClient:
 
     def iter_describe_organization_configuration(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -2307,8 +2307,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.describe_organization_configuration(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2320,9 +2320,9 @@ class GuardDutyClient:
 
     def describe_publishing_destination(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         destination_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.describe_publishing_destination_response.DescribePublishingDestinationResponse":
         """<p>Returns information about the publishing destination specified by the provided <code>destinationId</code>.</p>
@@ -2415,8 +2415,8 @@ class GuardDutyClient:
 
     def disassociate_from_administrator_account(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.disassociate_from_administrator_account_response.DisassociateFromAdministratorAccountResponse":
         """<p>Disassociates the current GuardDuty member account from its administrator account.</p> <p>When you disassociate an invited member from a GuardDuty delegated administrator, the member account details obtained from the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_CreateMembers.html">CreateMembers</a> API, including the associated email addresses, are retained. This is done so that the delegated administrator can invoke the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_InviteMembers.html">InviteMembers</a> API without the need to invoke the CreateMembers API again. To remove the details associated with a member account, the delegated administrator must invoke the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_DeleteMembers.html">DeleteMembers</a> API. </p> <p>With <code>autoEnableOrganizationMembers</code> configuration for your organization set to <code>ALL</code>, you'll receive an error if you attempt to disable GuardDuty in a member account.</p>
@@ -2461,8 +2461,8 @@ class GuardDutyClient:
 
     def disassociate_from_master_account(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.disassociate_from_master_account_response.DisassociateFromMasterAccountResponse":
         """<p>Disassociates the current GuardDuty member account from its administrator account.</p> <p>When you disassociate an invited member from a GuardDuty delegated administrator, the member account details obtained from the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_CreateMembers.html">CreateMembers</a> API, including the associated email addresses, are retained. This is done so that the delegated administrator can invoke the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_InviteMembers.html">InviteMembers</a> API without the need to invoke the CreateMembers API again. To remove the details associated with a member account, the delegated administrator must invoke the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_DeleteMembers.html">DeleteMembers</a> API.</p>
@@ -2507,8 +2507,8 @@ class GuardDutyClient:
 
     def disassociate_members(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         account_ids: Optional["capo_guardduty.types.account_ids.AccountIds"] = None,
     ) -> (
@@ -2605,8 +2605,8 @@ class GuardDutyClient:
 
     def get_administrator_account(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_administrator_account_response.GetAdministratorAccountResponse":
         """<p>Provides the details of the GuardDuty administrator account associated with the current GuardDuty member account.</p> <p>Based on the type of account that runs this API, the following list shows how the API behavior varies:</p> <ul> <li> <p>When the GuardDuty administrator account runs this API, it will return success (<code>HTTP 200</code>) but no content.</p> </li> <li> <p>When a member account runs this API, it will return the details of the GuardDuty administrator account that is associated with this calling member account.</p> </li> <li> <p>When an individual account (not associated with an organization) runs this API, it will return success (<code>HTTP 200</code>) but no content.</p> </li> </ul>
@@ -2651,8 +2651,8 @@ class GuardDutyClient:
 
     def get_coverage_statistics(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         filter_criteria: Optional[
             "capo_guardduty.types.coverage_filter_criteria.CoverageFilterCriteria"
@@ -2709,8 +2709,8 @@ class GuardDutyClient:
 
     def get_custom_detection_rule(
         self,
-        rule_id: "capo_guardduty.types.rule_id.RuleId",
         *,
+        rule_id: "capo_guardduty.types.rule_id.RuleId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_custom_detection_rule_response.GetCustomDetectionRuleResponse":
         """<p>Returns details for a custom detection rule in GuardDuty, including its detection logic.</p>
@@ -2757,9 +2757,9 @@ class GuardDutyClient:
 
     def get_custom_detection_rule_association(
         self,
+        *,
         rule_id: "capo_guardduty.types.rule_id.RuleId",
         association_id: "capo_guardduty.types.association_id.AssociationId",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_custom_detection_rule_association_response.GetCustomDetectionRuleAssociationResponse":
         """<p>Returns details for a custom detection rule association.</p>
@@ -2808,8 +2808,8 @@ class GuardDutyClient:
 
     def get_custom_detection_rule_org_configuration(
         self,
-        rule_id: "capo_guardduty.types.rule_id.RuleId",
         *,
+        rule_id: "capo_guardduty.types.rule_id.RuleId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         mode: Optional["capo_guardduty.types.association_mode.AssociationMode"] = None,
     ) -> "capo_guardduty.types.get_custom_detection_rule_org_configuration_response.GetCustomDetectionRuleOrgConfigurationResponse":
@@ -2860,8 +2860,8 @@ class GuardDutyClient:
 
     def get_detector(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_detector_response.GetDetectorResponse":
         """<p>Retrieves a GuardDuty detector specified by the detectorId.</p> <p>There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see <a href="https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_regions.html">Regions and endpoints</a>.</p>
@@ -2906,9 +2906,9 @@ class GuardDutyClient:
 
     def get_filter(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         filter_name: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_filter_response.GetFilterResponse":
         """<p>Returns the details of the filter specified by the filter name.</p>
@@ -2955,8 +2955,8 @@ class GuardDutyClient:
 
     def get_findings(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         finding_ids: Optional["capo_guardduty.types.finding_ids.FindingIds"] = None,
         sort_criteria: Optional[
@@ -3019,8 +3019,8 @@ class GuardDutyClient:
 
     def get_findings_statistics(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         finding_statistic_types: Optional[
             "capo_guardduty.types.finding_statistic_types.FindingStatisticTypes"
@@ -3091,9 +3091,9 @@ class GuardDutyClient:
 
     def get_investigation(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         investigation_id: "capo_guardduty.types.investigation_id.InvestigationId",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
         summary_format: Optional[
             "capo_guardduty.types.summary_format.SummaryFormat"
@@ -3186,9 +3186,9 @@ class GuardDutyClient:
 
     def get_ip_set(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         ip_set_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_ip_set_response.GetIPSetResponse":
         """<p>Retrieves the IPSet specified by the <code>ipSetId</code>.</p>
@@ -3235,8 +3235,8 @@ class GuardDutyClient:
 
     def get_malware_protection_plan(
         self,
-        malware_protection_plan_id: "capo_guardduty.types.string.String",
         *,
+        malware_protection_plan_id: "capo_guardduty.types.string.String",
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_malware_protection_plan_response.GetMalwareProtectionPlanResponse":
         """<p>Retrieves the Malware Protection plan details associated with a Malware Protection plan ID.</p>
@@ -3283,8 +3283,8 @@ class GuardDutyClient:
 
     def get_malware_scan(
         self,
-        scan_id: "capo_guardduty.types.string.String",
         *,
+        scan_id: "capo_guardduty.types.string.String",
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_malware_scan_response.GetMalwareScanResponse":
         """<p>Retrieves the detailed information for a specific malware scan. Each member account can view the malware scan details for their own account. An administrator can view malware scan details for all accounts in the organization.</p> <p>There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see <a href="https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_regions.html">Regions and endpoints</a>.</p>
@@ -3330,8 +3330,8 @@ class GuardDutyClient:
 
     def get_malware_scan_settings(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_malware_scan_settings_response.GetMalwareScanSettingsResponse":
         """<p>Returns the details of the malware scan settings.</p> <p>There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see <a href="https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_regions.html">Regions and endpoints</a>.</p>
@@ -3376,8 +3376,8 @@ class GuardDutyClient:
 
     def get_master_account(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_master_account_response.GetMasterAccountResponse":
         """<p>Provides the details for the GuardDuty administrator account associated with the current GuardDuty member account.</p>
@@ -3422,8 +3422,8 @@ class GuardDutyClient:
 
     def get_member_detectors(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         account_ids: Optional["capo_guardduty.types.account_ids.AccountIds"] = None,
     ) -> (
@@ -3474,8 +3474,8 @@ class GuardDutyClient:
 
     def get_members(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         account_ids: Optional["capo_guardduty.types.account_ids.AccountIds"] = None,
     ) -> "capo_guardduty.types.get_members_response.GetMembersResponse":
@@ -3569,9 +3569,9 @@ class GuardDutyClient:
 
     def get_remaining_free_trial_days(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         account_ids: "capo_guardduty.types.account_ids.AccountIds",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_remaining_free_trial_days_response.GetRemainingFreeTrialDaysResponse":
         """<p>Provides the number of days left for each data source used in the free trial period.</p>
@@ -3618,9 +3618,9 @@ class GuardDutyClient:
 
     def get_threat_entity_set(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         threat_entity_set_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> (
         "capo_guardduty.types.get_threat_entity_set_response.GetThreatEntitySetResponse"
@@ -3669,9 +3669,9 @@ class GuardDutyClient:
 
     def get_threat_intel_set(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         threat_intel_set_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_threat_intel_set_response.GetThreatIntelSetResponse":
         """<p>Retrieves the ThreatIntelSet that is specified by the ThreatIntelSet ID.</p>
@@ -3718,9 +3718,9 @@ class GuardDutyClient:
 
     def get_trusted_entity_set(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         trusted_entity_set_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.get_trusted_entity_set_response.GetTrustedEntitySetResponse":
         """<p>Retrieves the trusted entity set associated with the specified <code>trustedEntitySetId</code>.</p>
@@ -3767,8 +3767,8 @@ class GuardDutyClient:
 
     def get_usage_statistics(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         usage_statistic_type: Optional[
             "capo_guardduty.types.usage_statistic_type.UsageStatisticType"
@@ -3839,8 +3839,8 @@ class GuardDutyClient:
 
     def iter_get_usage_statistics(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         usage_statistic_type: Optional[
             "capo_guardduty.types.usage_statistic_type.UsageStatisticType"
@@ -3855,8 +3855,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.get_usage_statistics(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 usage_statistic_type=usage_statistic_type,
                 usage_criteria=usage_criteria,
                 unit=unit,
@@ -3871,8 +3871,8 @@ class GuardDutyClient:
 
     def invite_members(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         account_ids: Optional["capo_guardduty.types.account_ids.AccountIds"] = None,
         disable_email_notification: Optional[
@@ -3931,8 +3931,8 @@ class GuardDutyClient:
 
     def list_coverage(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
@@ -3997,8 +3997,8 @@ class GuardDutyClient:
 
     def iter_list_coverage(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
@@ -4012,8 +4012,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.list_coverage(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 next_token=_token,
                 max_results=max_results,
                 filter_criteria=filter_criteria,
@@ -4365,8 +4365,8 @@ class GuardDutyClient:
 
     def list_filters(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -4419,8 +4419,8 @@ class GuardDutyClient:
 
     def iter_list_filters(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -4428,8 +4428,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.list_filters(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4443,8 +4443,8 @@ class GuardDutyClient:
 
     def list_findings(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         finding_criteria: Optional[
             "capo_guardduty.types.finding_criteria.FindingCriteria"
@@ -4509,8 +4509,8 @@ class GuardDutyClient:
 
     def iter_list_findings(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         finding_criteria: Optional[
             "capo_guardduty.types.finding_criteria.FindingCriteria"
@@ -4524,8 +4524,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.list_findings(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 finding_criteria=finding_criteria,
                 sort_criteria=sort_criteria,
                 max_results=max_results,
@@ -4541,8 +4541,8 @@ class GuardDutyClient:
 
     def list_investigation_records(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         investigation_id: Optional[
             "capo_guardduty.types.investigation_id.InvestigationId"
@@ -4617,8 +4617,8 @@ class GuardDutyClient:
 
     def iter_list_investigation_records(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         investigation_id: Optional[
             "capo_guardduty.types.investigation_id.InvestigationId"
@@ -4630,8 +4630,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.list_investigation_records(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 investigation_id=investigation_id,
                 record_types=record_types,
                 max_results=max_results,
@@ -4647,8 +4647,8 @@ class GuardDutyClient:
 
     def list_investigations(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         filter_criteria: Optional[
             "capo_guardduty.types.investigation_filter_criteria.InvestigationFilterCriteria"
@@ -4714,8 +4714,8 @@ class GuardDutyClient:
 
     def iter_list_investigations(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         filter_criteria: Optional[
             "capo_guardduty.types.investigation_filter_criteria.InvestigationFilterCriteria"
@@ -4729,8 +4729,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.list_investigations(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 filter_criteria=filter_criteria,
                 sort_criteria=sort_criteria,
                 max_results=max_results,
@@ -4818,8 +4818,8 @@ class GuardDutyClient:
 
     def list_ip_sets(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -4872,8 +4872,8 @@ class GuardDutyClient:
 
     def iter_list_ip_sets(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -4881,8 +4881,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.list_ip_sets(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5035,8 +5035,8 @@ class GuardDutyClient:
 
     def list_members(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -5101,8 +5101,8 @@ class GuardDutyClient:
 
     def iter_list_members(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -5111,8 +5111,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.list_members(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 max_results=max_results,
                 next_token=_token,
                 only_associated=only_associated,
@@ -5199,8 +5199,8 @@ class GuardDutyClient:
 
     def list_publishing_destinations(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -5253,8 +5253,8 @@ class GuardDutyClient:
 
     def iter_list_publishing_destinations(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -5262,8 +5262,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.list_publishing_destinations(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5275,8 +5275,8 @@ class GuardDutyClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_guardduty.types.guard_duty_arn.GuardDutyArn",
         *,
+        resource_arn: "capo_guardduty.types.guard_duty_arn.GuardDutyArn",
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists tags for a resource. Tagging is currently supported for detectors, finding filters, IP sets, threat intel sets, and publishing destination, with a limit of 50 tags per resource. When invoked, this operation returns all assigned tags for a given resource.</p>
@@ -5322,8 +5322,8 @@ class GuardDutyClient:
 
     def list_threat_entity_sets(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -5376,8 +5376,8 @@ class GuardDutyClient:
 
     def iter_list_threat_entity_sets(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -5385,8 +5385,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.list_threat_entity_sets(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5400,8 +5400,8 @@ class GuardDutyClient:
 
     def list_threat_intel_sets(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -5454,8 +5454,8 @@ class GuardDutyClient:
 
     def iter_list_threat_intel_sets(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -5463,8 +5463,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.list_threat_intel_sets(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5478,8 +5478,8 @@ class GuardDutyClient:
 
     def list_trusted_entity_sets(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -5532,8 +5532,8 @@ class GuardDutyClient:
 
     def iter_list_trusted_entity_sets(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         max_results: Optional["capo_guardduty.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_guardduty.types.string.String"] = None,
@@ -5541,8 +5541,8 @@ class GuardDutyClient:
         _token = next_token
         while True:
             _response = self.list_trusted_entity_sets(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
+                detector_id=detector_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5663,8 +5663,8 @@ class GuardDutyClient:
 
     def start_monitoring_members(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         account_ids: Optional["capo_guardduty.types.account_ids.AccountIds"] = None,
     ) -> "capo_guardduty.types.start_monitoring_members_response.StartMonitoringMembersResponse":
@@ -5713,8 +5713,8 @@ class GuardDutyClient:
 
     def stop_monitoring_members(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         account_ids: Optional["capo_guardduty.types.account_ids.AccountIds"] = None,
     ) -> "capo_guardduty.types.stop_monitoring_members_response.StopMonitoringMembersResponse":
@@ -5763,9 +5763,9 @@ class GuardDutyClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_guardduty.types.guard_duty_arn.GuardDutyArn",
         tags: "capo_guardduty.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
     ) -> "capo_guardduty.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to a resource.</p>
@@ -5813,8 +5813,8 @@ class GuardDutyClient:
 
     def unarchive_findings(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         finding_ids: Optional["capo_guardduty.types.finding_ids.FindingIds"] = None,
     ) -> "capo_guardduty.types.unarchive_findings_response.UnarchiveFindingsResponse":
@@ -5863,8 +5863,8 @@ class GuardDutyClient:
 
     def untag_resource(
         self,
-        resource_arn: "capo_guardduty.types.guard_duty_arn.GuardDutyArn",
         *,
+        resource_arn: "capo_guardduty.types.guard_duty_arn.GuardDutyArn",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         tag_keys: Optional["capo_guardduty.types.tag_key_list.TagKeyList"] = None,
     ) -> "capo_guardduty.types.untag_resource_response.UntagResourceResponse":
@@ -5914,9 +5914,9 @@ class GuardDutyClient:
 
     def update_custom_detection_rule_association(
         self,
+        *,
         rule_id: "capo_guardduty.types.rule_id.RuleId",
         association_id: "capo_guardduty.types.association_id.AssociationId",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
         mode: Optional["capo_guardduty.types.association_mode.AssociationMode"] = None,
     ) -> "capo_guardduty.types.update_custom_detection_rule_association_response.UpdateCustomDetectionRuleAssociationResponse":
@@ -5970,8 +5970,8 @@ class GuardDutyClient:
 
     def update_custom_detection_rule_org_configuration(
         self,
-        rule_id: "capo_guardduty.types.rule_id.RuleId",
         *,
+        rule_id: "capo_guardduty.types.rule_id.RuleId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         mode: Optional["capo_guardduty.types.association_mode.AssociationMode"] = None,
         include_account_ids: Optional[
@@ -6036,8 +6036,8 @@ class GuardDutyClient:
 
     def update_detector(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         enable: Optional["capo_guardduty.types.boolean.Boolean"] = None,
         finding_publishing_frequency: Optional[
@@ -6104,9 +6104,9 @@ class GuardDutyClient:
 
     def update_filter(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         filter_name: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
         description: Optional[
             "capo_guardduty.types.filter_description.FilterDescription"
@@ -6173,8 +6173,8 @@ class GuardDutyClient:
 
     def update_findings_feedback(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         finding_ids: Optional["capo_guardduty.types.finding_ids.FindingIds"] = None,
         feedback: Optional["capo_guardduty.types.feedback.Feedback"] = None,
@@ -6245,9 +6245,9 @@ class GuardDutyClient:
 
     def update_ip_set(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         ip_set_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
         name: Optional["capo_guardduty.types.name.Name"] = None,
         location: Optional["capo_guardduty.types.location.Location"] = None,
@@ -6313,8 +6313,8 @@ class GuardDutyClient:
 
     def update_malware_protection_plan(
         self,
-        malware_protection_plan_id: "capo_guardduty.types.string.String",
         *,
+        malware_protection_plan_id: "capo_guardduty.types.string.String",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         role: Optional["capo_guardduty.types.string.String"] = None,
         actions: Optional[
@@ -6375,8 +6375,8 @@ class GuardDutyClient:
 
     def update_malware_scan_settings(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         scan_resource_criteria: Optional[
             "capo_guardduty.types.scan_resource_criteria.ScanResourceCriteria"
@@ -6433,8 +6433,8 @@ class GuardDutyClient:
 
     def update_member_detectors(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         account_ids: Optional["capo_guardduty.types.account_ids.AccountIds"] = None,
         data_sources: Optional[
@@ -6495,8 +6495,8 @@ class GuardDutyClient:
 
     def update_organization_configuration(
         self,
-        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         *,
+        detector_id: "capo_guardduty.types.detector_id.DetectorId",
         config_overrides: Optional[GuardDutyClientConfig] = None,
         auto_enable: Optional["capo_guardduty.types.boolean.Boolean"] = None,
         data_sources: Optional[
@@ -6565,9 +6565,9 @@ class GuardDutyClient:
 
     def update_publishing_destination(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         destination_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
         destination_properties: Optional[
             "capo_guardduty.types.destination_properties.DestinationProperties"
@@ -6620,9 +6620,9 @@ class GuardDutyClient:
 
     def update_threat_entity_set(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         threat_entity_set_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
         name: Optional["capo_guardduty.types.name.Name"] = None,
         location: Optional["capo_guardduty.types.location.Location"] = None,
@@ -6687,9 +6687,9 @@ class GuardDutyClient:
 
     def update_threat_intel_set(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         threat_intel_set_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
         name: Optional["capo_guardduty.types.name.Name"] = None,
         location: Optional["capo_guardduty.types.location.Location"] = None,
@@ -6755,9 +6755,9 @@ class GuardDutyClient:
 
     def update_trusted_entity_set(
         self,
+        *,
         detector_id: "capo_guardduty.types.detector_id.DetectorId",
         trusted_entity_set_id: "capo_guardduty.types.string.String",
-        *,
         config_overrides: Optional[GuardDutyClientConfig] = None,
         name: Optional["capo_guardduty.types.name.Name"] = None,
         location: Optional["capo_guardduty.types.location.Location"] = None,

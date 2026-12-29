@@ -49,8 +49,8 @@ class Collection:
 
     def create(
         self,
-        name: "capo_opensearchserverless.types.collection_name.CollectionName",
         *,
+        name: "capo_opensearchserverless.types.collection_name.CollectionName",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         type: Optional[
             "capo_opensearchserverless.types.collection_type.CollectionType"
@@ -149,8 +149,8 @@ class Collection:
 
     def update(
         self,
-        id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         description: Optional[str] = None,
         vector_options: Optional[
@@ -224,8 +224,8 @@ class Collection:
 
     def delete(
         self,
-        id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -340,8 +340,8 @@ class AsyncCollection:
 
     async def create(
         self,
-        name: "capo_opensearchserverless.types.collection_name.CollectionName",
         *,
+        name: "capo_opensearchserverless.types.collection_name.CollectionName",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         type: Optional[
             "capo_opensearchserverless.types.collection_type.CollectionType"
@@ -441,8 +441,8 @@ class AsyncCollection:
 
     async def update(
         self,
-        id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[str] = None,
         vector_options: Optional[
@@ -517,8 +517,8 @@ class AsyncCollection:
 
     async def delete(
         self,
-        id: "capo_opensearchserverless.types.collection_id.CollectionId",
         *,
+        id: "capo_opensearchserverless.types.collection_id.CollectionId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"

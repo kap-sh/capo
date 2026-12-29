@@ -222,11 +222,11 @@ class signerClient:
 
     def add_profile_permission(
         self,
+        *,
         profile_name: "capo_signer.types.profile_name.ProfileName",
         action: "capo_signer.types.string.String",
         principal: "capo_signer.types.string.String",
         statement_id: "capo_signer.types.string.String",
-        *,
         config_overrides: Optional[signerClientConfig] = None,
         profile_version: Optional[
             "capo_signer.types.profile_version.ProfileVersion"
@@ -294,8 +294,8 @@ class signerClient:
 
     def cancel_signing_profile(
         self,
-        profile_name: "capo_signer.types.profile_name.ProfileName",
         *,
+        profile_name: "capo_signer.types.profile_name.ProfileName",
         config_overrides: Optional[signerClientConfig] = None,
     ) -> None:
         """<p>Changes the state of an <code>ACTIVE</code> signing profile to <code>CANCELED</code>. A canceled profile is still viewable with the <code>ListSigningProfiles</code> operation, but it cannot perform new signing jobs. See <a href="https://docs.aws.amazon.com/signer/latest/developerguide/retention.html">Data Retention</a> for more information on scheduled deletion of a canceled signing profile.</p>
@@ -340,8 +340,8 @@ class signerClient:
 
     def describe_signing_job(
         self,
-        job_id: "capo_signer.types.job_id.JobId",
         *,
+        job_id: "capo_signer.types.job_id.JobId",
         config_overrides: Optional[signerClientConfig] = None,
     ) -> "capo_signer.types.describe_signing_job_response.DescribeSigningJobResponse":
         """<p>Returns information about a specific code signing job. You specify the job by using the <code>jobId</code> value that is returned by the <a>StartSigningJob</a> operation. </p>
@@ -388,8 +388,8 @@ class signerClient:
 
     def wait_until_successful_signing_job(
         self,
-        job_id: "capo_signer.types.job_id.JobId",
         *,
+        job_id: "capo_signer.types.job_id.JobId",
         max_wait_time: float,
         min_delay: float = 20,
         max_delay: float = 120,
@@ -398,10 +398,10 @@ class signerClient:
         """Wait for successful_signing_job.
 
         Args:
-            job_id (str): <p>The ID of the signing job on input.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            job_id (str): <p>The ID of the signing job on input.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -410,7 +410,7 @@ class signerClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_signing_job(  # noqa: F841
-                    job_id=job_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, job_id=job_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -445,12 +445,12 @@ class signerClient:
 
     def get_revocation_status(
         self,
+        *,
         signature_timestamp: "capo_signer.types.timestamp.Timestamp",
         platform_id: "capo_signer.types.platform_id.PlatformId",
         profile_version_arn: "capo_signer.types.arn.Arn",
         job_arn: "capo_signer.types.arn.Arn",
         certificate_hashes: "capo_signer.types.certificate_hashes.CertificateHashes",
-        *,
         config_overrides: Optional[signerClientConfig] = None,
     ) -> "capo_signer.types.get_revocation_status_response.GetRevocationStatusResponse":
         r"""<p>Retrieves the revocation status of one or more of the signing profile, signing job, and signing certificate.</p>
@@ -505,8 +505,8 @@ class signerClient:
 
     def get_signing_platform(
         self,
-        platform_id: "capo_signer.types.platform_id.PlatformId",
         *,
+        platform_id: "capo_signer.types.platform_id.PlatformId",
         config_overrides: Optional[signerClientConfig] = None,
     ) -> "capo_signer.types.get_signing_platform_response.GetSigningPlatformResponse":
         """<p>Returns information on a specific signing platform.</p>
@@ -553,8 +553,8 @@ class signerClient:
 
     def get_signing_profile(
         self,
-        profile_name: "capo_signer.types.profile_name.ProfileName",
         *,
+        profile_name: "capo_signer.types.profile_name.ProfileName",
         config_overrides: Optional[signerClientConfig] = None,
         profile_owner: Optional["capo_signer.types.account_id.AccountId"] = None,
     ) -> "capo_signer.types.get_signing_profile_response.GetSigningProfileResponse":
@@ -605,8 +605,8 @@ class signerClient:
 
     def list_profile_permissions(
         self,
-        profile_name: "capo_signer.types.profile_name.ProfileName",
         *,
+        profile_name: "capo_signer.types.profile_name.ProfileName",
         config_overrides: Optional[signerClientConfig] = None,
         next_token: Optional["capo_signer.types.string.String"] = None,
     ) -> "capo_signer.types.list_profile_permissions_response.ListProfilePermissionsResponse":
@@ -963,8 +963,8 @@ class signerClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_signer.types.string.String",
         *,
+        resource_arn: "capo_signer.types.string.String",
         config_overrides: Optional[signerClientConfig] = None,
     ) -> (
         "capo_signer.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -1013,9 +1013,9 @@ class signerClient:
 
     def put_signing_profile(
         self,
+        *,
         profile_name: "capo_signer.types.profile_name.ProfileName",
         platform_id: "capo_signer.types.platform_id.PlatformId",
-        *,
         config_overrides: Optional[signerClientConfig] = None,
         signing_material: Optional[
             "capo_signer.types.signing_material.SigningMaterial"
@@ -1093,10 +1093,10 @@ class signerClient:
 
     def remove_profile_permission(
         self,
+        *,
         profile_name: "capo_signer.types.profile_name.ProfileName",
         revision_id: "capo_signer.types.string.String",
         statement_id: "capo_signer.types.string.String",
-        *,
         config_overrides: Optional[signerClientConfig] = None,
     ) -> "capo_signer.types.remove_profile_permission_response.RemoveProfilePermissionResponse":
         """<p>Removes cross-account permissions from a signing profile.</p>
@@ -1149,9 +1149,9 @@ class signerClient:
 
     def revoke_signature(
         self,
+        *,
         job_id: "capo_signer.types.job_id.JobId",
         reason: "capo_signer.types.revocation_reason_string.RevocationReasonString",
-        *,
         config_overrides: Optional[signerClientConfig] = None,
         job_owner: Optional["capo_signer.types.account_id.AccountId"] = None,
     ) -> None:
@@ -1203,11 +1203,11 @@ class signerClient:
 
     def revoke_signing_profile(
         self,
+        *,
         profile_name: "capo_signer.types.profile_name.ProfileName",
         profile_version: "capo_signer.types.profile_version.ProfileVersion",
         reason: "capo_signer.types.revocation_reason_string.RevocationReasonString",
         effective_time: "capo_signer.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[signerClientConfig] = None,
     ) -> None:
         """<p>Changes the state of a signing profile to <code>REVOKED</code>. This indicates that signatures generated using the signing profile after an effective start date are no longer valid. A revoked profile is still viewable with the <code>ListSigningProfiles</code> operation, but it cannot perform new signing jobs. See <a href="https://docs.aws.amazon.com/signer/latest/developerguide/retention.html">Data Retention</a> for more information on scheduled deletion of a revoked signing profile. </p>
@@ -1259,10 +1259,10 @@ class signerClient:
 
     def sign_payload(
         self,
+        *,
         profile_name: "capo_signer.types.profile_name.ProfileName",
         payload: "capo_signer.types.payload.Payload",
         payload_format: "capo_signer.types.string.String",
-        *,
         config_overrides: Optional[signerClientConfig] = None,
         profile_owner: Optional["capo_signer.types.account_id.AccountId"] = None,
     ) -> "capo_signer.types.sign_payload_response.SignPayloadResponse":
@@ -1318,10 +1318,10 @@ class signerClient:
 
     def start_signing_job(
         self,
+        *,
         source: "capo_signer.types.source.Source",
         destination: "capo_signer.types.destination.Destination",
         profile_name: "capo_signer.types.profile_name.ProfileName",
-        *,
         config_overrides: Optional[signerClientConfig] = None,
         client_request_token: Optional[
             "capo_signer.types.client_request_token.ClientRequestToken"
@@ -1385,9 +1385,9 @@ class signerClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_signer.types.string.String",
         tags: "capo_signer.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[signerClientConfig] = None,
     ) -> "capo_signer.types.tag_resource_response.TagResourceResponse":
         """<p>Adds one or more tags to a signing profile. Tags are labels that you can use to identify and organize your AWS resources. Each tag consists of a key and an optional value. To specify the signing profile, use its Amazon Resource Name (ARN). To specify the tag, use a key-value pair.</p>
@@ -1436,9 +1436,9 @@ class signerClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_signer.types.string.String",
         tag_keys: "capo_signer.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[signerClientConfig] = None,
     ) -> "capo_signer.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from a signing profile. To remove the tags, specify a list of tag keys.</p>

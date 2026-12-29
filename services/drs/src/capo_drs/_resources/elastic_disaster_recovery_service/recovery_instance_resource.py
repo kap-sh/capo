@@ -120,8 +120,8 @@ class RecoveryInstanceResource:
 
     def delete_recovery_instance(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> None:
         """<p>Deletes a single Recovery Instance by ID. This deletes the Recovery Instance resource from Elastic Disaster Recovery. The Recovery Instance must be disconnected first in order to delete it.</p>
@@ -167,8 +167,8 @@ class RecoveryInstanceResource:
 
     def disconnect_recovery_instance(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> None:
         """<p>Disconnect a Recovery Instance from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Recovery Instance will be terminated / deleted within 90 minutes. If the agent on the Recovery Instance has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the Recovery Instance will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.</p>
@@ -215,8 +215,8 @@ class RecoveryInstanceResource:
 
     def get_failback_replication_configuration(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.get_failback_replication_configuration_response.GetFailbackReplicationConfigurationResponse":
         """<p>Lists all Failback ReplicationConfigurations, filtered by Recovery Instance ID.</p>
@@ -263,8 +263,8 @@ class RecoveryInstanceResource:
 
     def reverse_replication(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.reverse_replication_response.ReverseReplicationResponse":
         """<p>Start replication to origin / target region - applies only to protected instances that originated in EC2. For recovery instances on target region - starts replication back to origin region. For failback instances on origin region - starts replication to target region to re-protect them. </p>
@@ -314,8 +314,8 @@ class RecoveryInstanceResource:
 
     def stop_failback(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> None:
         """<p>Stops the failback process for a specified Recovery Instance. This changes the Failback State of the Recovery Instance back to FAILBACK_NOT_STARTED.</p>
@@ -360,8 +360,8 @@ class RecoveryInstanceResource:
 
     def update_failback_replication_configuration(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[drsClientConfig] = None,
         name: Optional["capo_drs.types.bounded_string.BoundedString"] = None,
         bandwidth_throttling: Optional[
@@ -427,8 +427,8 @@ class RecoveryInstanceResource:
 
     def start_failback_launch(
         self,
-        recovery_instance_i_ds: "capo_drs.types.start_failback_request_recovery_instance_i_ds.StartFailbackRequestRecoveryInstanceIDs",
         *,
+        recovery_instance_i_ds: "capo_drs.types.start_failback_request_recovery_instance_i_ds.StartFailbackRequestRecoveryInstanceIDs",
         config_overrides: Optional[drsClientConfig] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,
     ) -> "capo_drs.types.start_failback_launch_response.StartFailbackLaunchResponse":
@@ -502,8 +502,8 @@ class RecoveryInstanceResource:
 
     def terminate_recovery_instances(
         self,
-        recovery_instance_i_ds: "capo_drs.types.recovery_instances_for_termination_request.RecoveryInstancesForTerminationRequest",
         *,
+        recovery_instance_i_ds: "capo_drs.types.recovery_instances_for_termination_request.RecoveryInstancesForTerminationRequest",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.terminate_recovery_instances_response.TerminateRecoveryInstancesResponse":
         """<p>Initiates a Job for terminating the EC2 resources associated with the specified Recovery Instances, and then will delete the Recovery Instances from the Elastic Disaster Recovery service.</p>
@@ -641,8 +641,8 @@ class AsyncRecoveryInstanceResource:
 
     async def delete_recovery_instance(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> None:
         """<p>Deletes a single Recovery Instance by ID. This deletes the Recovery Instance resource from Elastic Disaster Recovery. The Recovery Instance must be disconnected first in order to delete it.</p>
@@ -689,8 +689,8 @@ class AsyncRecoveryInstanceResource:
 
     async def disconnect_recovery_instance(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> None:
         """<p>Disconnect a Recovery Instance from Elastic Disaster Recovery. Data replication is stopped immediately. All AWS resources created by Elastic Disaster Recovery for enabling the replication of the Recovery Instance will be terminated / deleted within 90 minutes. If the agent on the Recovery Instance has not been prevented from communicating with the Elastic Disaster Recovery service, then it will receive a command to uninstall itself (within approximately 10 minutes). The following properties of the Recovery Instance will be changed immediately: dataReplicationInfo.dataReplicationState will be set to DISCONNECTED; The totalStorageBytes property for each of dataReplicationInfo.replicatedDisks will be set to zero; dataReplicationInfo.lagDuration and dataReplicationInfo.lagDuration will be nullified.</p>
@@ -738,8 +738,8 @@ class AsyncRecoveryInstanceResource:
 
     async def get_failback_replication_configuration(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.get_failback_replication_configuration_response.GetFailbackReplicationConfigurationResponse":
         """<p>Lists all Failback ReplicationConfigurations, filtered by Recovery Instance ID.</p>
@@ -787,8 +787,8 @@ class AsyncRecoveryInstanceResource:
 
     async def reverse_replication(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.reverse_replication_response.ReverseReplicationResponse":
         """<p>Start replication to origin / target region - applies only to protected instances that originated in EC2. For recovery instances on target region - starts replication back to origin region. For failback instances on origin region - starts replication to target region to re-protect them. </p>
@@ -839,8 +839,8 @@ class AsyncRecoveryInstanceResource:
 
     async def stop_failback(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> None:
         """<p>Stops the failback process for a specified Recovery Instance. This changes the Failback State of the Recovery Instance back to FAILBACK_NOT_STARTED.</p>
@@ -886,8 +886,8 @@ class AsyncRecoveryInstanceResource:
 
     async def update_failback_replication_configuration(
         self,
-        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         *,
+        recovery_instance_id: "capo_drs.types.recovery_instance_id.RecoveryInstanceID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         name: Optional["capo_drs.types.bounded_string.BoundedString"] = None,
         bandwidth_throttling: Optional[
@@ -954,8 +954,8 @@ class AsyncRecoveryInstanceResource:
 
     async def start_failback_launch(
         self,
-        recovery_instance_i_ds: "capo_drs.types.start_failback_request_recovery_instance_i_ds.StartFailbackRequestRecoveryInstanceIDs",
         *,
+        recovery_instance_i_ds: "capo_drs.types.start_failback_request_recovery_instance_i_ds.StartFailbackRequestRecoveryInstanceIDs",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         tags: Optional["capo_drs.types.tags_map.TagsMap"] = None,
     ) -> "capo_drs.types.start_failback_launch_response.StartFailbackLaunchResponse":
@@ -1030,8 +1030,8 @@ class AsyncRecoveryInstanceResource:
 
     async def terminate_recovery_instances(
         self,
-        recovery_instance_i_ds: "capo_drs.types.recovery_instances_for_termination_request.RecoveryInstancesForTerminationRequest",
         *,
+        recovery_instance_i_ds: "capo_drs.types.recovery_instances_for_termination_request.RecoveryInstancesForTerminationRequest",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.terminate_recovery_instances_response.TerminateRecoveryInstancesResponse":
         """<p>Initiates a Job for terminating the EC2 resources associated with the specified Recovery Instances, and then will delete the Recovery Instances from the Elastic Disaster Recovery service.</p>

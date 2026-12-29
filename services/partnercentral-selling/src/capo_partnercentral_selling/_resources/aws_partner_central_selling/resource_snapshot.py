@@ -49,12 +49,12 @@ class ResourceSnapshot:
 
     def create_resource_snapshot(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -119,12 +119,12 @@ class ResourceSnapshot:
 
     def get_resource_snapshot(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         revision: Optional[
             "capo_partnercentral_selling.types.resource_snapshot_revision.ResourceSnapshotRevision"
@@ -196,8 +196,8 @@ class ResourceSnapshot:
 
     def list_engagement_resource_associations(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -302,9 +302,9 @@ class ResourceSnapshot:
 
     def list_resource_snapshots(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -418,12 +418,12 @@ class AsyncResourceSnapshot:
 
     async def create_resource_snapshot(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_selling.types.client_token.ClientToken"
@@ -489,12 +489,12 @@ class AsyncResourceSnapshot:
 
     async def get_resource_snapshot(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
         resource_type: "capo_partnercentral_selling.types.resource_type.ResourceType",
         resource_identifier: "capo_partnercentral_selling.types.resource_identifier.ResourceIdentifier",
         resource_snapshot_template_identifier: "capo_partnercentral_selling.types.resource_template_name.ResourceTemplateName",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         revision: Optional[
             "capo_partnercentral_selling.types.resource_snapshot_revision.ResourceSnapshotRevision"
@@ -567,8 +567,8 @@ class AsyncResourceSnapshot:
 
     async def list_engagement_resource_associations(
         self,
-        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         *,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"
@@ -674,9 +674,9 @@ class AsyncResourceSnapshot:
 
     async def list_resource_snapshots(
         self,
+        *,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
         engagement_identifier: "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_selling.types.page_size.PageSize"

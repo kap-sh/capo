@@ -47,9 +47,9 @@ class FleetResource:
 
     def put(
         self,
+        *,
         fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         signal_catalog_arn: "capo_iotfleetwise.types.arn.arn",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         tags: Optional["capo_iotfleetwise.types.tag_list.TagList"] = None,
@@ -109,8 +109,8 @@ class FleetResource:
 
     def read(
         self,
-        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         *,
+        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_fleet_response.GetFleetResponse":
         """<p> Retrieves information about a fleet. </p>
@@ -158,8 +158,8 @@ class FleetResource:
 
     def update(
         self,
-        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         *,
+        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
     ) -> "capo_iotfleetwise.types.update_fleet_response.UpdateFleetResponse":
@@ -212,8 +212,8 @@ class FleetResource:
 
     def delete(
         self,
-        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         *,
+        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_fleet_response.DeleteFleetResponse":
         """<p> Deletes a fleet. Before you delete a fleet, all vehicles must be dissociated from the fleet. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/delete-fleet-cli.html">Delete a fleet (AWS CLI)</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p>
@@ -324,9 +324,9 @@ class AsyncFleetResource:
 
     async def put(
         self,
+        *,
         fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         signal_catalog_arn: "capo_iotfleetwise.types.arn.arn",
-        *,
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         tags: Optional["capo_iotfleetwise.types.tag_list.TagList"] = None,
@@ -387,8 +387,8 @@ class AsyncFleetResource:
 
     async def read(
         self,
-        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         *,
+        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_fleet_response.GetFleetResponse":
         """<p> Retrieves information about a fleet. </p>
@@ -437,8 +437,8 @@ class AsyncFleetResource:
 
     async def update(
         self,
-        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         *,
+        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
     ) -> "capo_iotfleetwise.types.update_fleet_response.UpdateFleetResponse":
@@ -492,8 +492,8 @@ class AsyncFleetResource:
 
     async def delete(
         self,
-        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         *,
+        fleet_id: "capo_iotfleetwise.types.fleet_id.fleetId",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_fleet_response.DeleteFleetResponse":
         """<p> Deletes a fleet. Before you delete a fleet, all vehicles must be dissociated from the fleet. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/delete-fleet-cli.html">Delete a fleet (AWS CLI)</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p>

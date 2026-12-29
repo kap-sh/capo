@@ -42,9 +42,9 @@ class DataSourceRun:
 
     def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         data_source_identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_datazone.types.start_data_source_run_output.StartDataSourceRunOutput":
@@ -102,9 +102,9 @@ class DataSourceRun:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_run_id.DataSourceRunId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_data_source_run_output.GetDataSourceRunOutput":
         """<p>Gets an Amazon DataZone data source run.</p>
@@ -157,9 +157,9 @@ class DataSourceRun:
 
     def list(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         data_source_identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.data_source_run_status.DataSourceRunStatus"
@@ -233,9 +233,9 @@ class AsyncDataSourceRun:
 
     async def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         data_source_identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_datazone.types.start_data_source_run_output.StartDataSourceRunOutput":
@@ -294,9 +294,9 @@ class AsyncDataSourceRun:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_source_run_id.DataSourceRunId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.get_data_source_run_output.GetDataSourceRunOutput":
         """<p>Gets an Amazon DataZone data source run.</p>
@@ -350,9 +350,9 @@ class AsyncDataSourceRun:
 
     async def list(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         data_source_identifier: "capo_datazone.types.data_source_id.DataSourceId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.data_source_run_status.DataSourceRunStatus"

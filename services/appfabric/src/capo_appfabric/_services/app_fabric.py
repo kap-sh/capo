@@ -230,9 +230,9 @@ class AppFabricClient:
 
     def batch_get_user_access_tasks(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         task_id_list: "capo_appfabric.types.task_id_list.TaskIdList",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.batch_get_user_access_tasks_response.BatchGetUserAccessTasksResponse":
         """<p>Gets user access details in a batch request.</p> <p>This action polls data from the tasks that are kicked off by the <code>StartUserAccessTasks</code> action.</p>
@@ -292,9 +292,9 @@ class AppFabricClient:
 
     def connect_app_authorization(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         app_authorization_identifier: "capo_appfabric.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
         auth_request: Optional["capo_appfabric.types.auth_request.AuthRequest"] = None,
     ) -> "capo_appfabric.types.connect_app_authorization_response.ConnectAppAuthorizationResponse":
@@ -360,12 +360,12 @@ class AppFabricClient:
 
     def create_app_authorization(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         app: "capo_appfabric.types.string255.String255",
         credential: "capo_appfabric.types.credential.Credential",
         tenant: "capo_appfabric.types.tenant.Tenant",
         auth_type: "capo_appfabric.types.auth_type.AuthType",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
         client_token: Optional["capo_appfabric.types.uuid.UUID"] = None,
         tags: Optional["capo_appfabric.types.tag_list.TagList"] = None,
@@ -505,11 +505,11 @@ class AppFabricClient:
 
     def create_ingestion(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         app: "capo_appfabric.types.string255.String255",
         tenant_id: "capo_appfabric.types.tenant_identifier.TenantIdentifier",
         ingestion_type: "capo_appfabric.types.ingestion_type.IngestionType",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
         client_token: Optional["capo_appfabric.types.uuid.UUID"] = None,
         tags: Optional["capo_appfabric.types.tag_list.TagList"] = None,
@@ -573,11 +573,11 @@ class AppFabricClient:
 
     def create_ingestion_destination(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         ingestion_identifier: "capo_appfabric.types.identifier.Identifier",
         processing_configuration: "capo_appfabric.types.processing_configuration.ProcessingConfiguration",
         destination_configuration: "capo_appfabric.types.destination_configuration.DestinationConfiguration",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
         client_token: Optional["capo_appfabric.types.uuid.UUID"] = None,
         tags: Optional["capo_appfabric.types.tag_list.TagList"] = None,
@@ -641,9 +641,9 @@ class AppFabricClient:
 
     def delete_app_authorization(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         app_authorization_identifier: "capo_appfabric.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.delete_app_authorization_response.DeleteAppAuthorizationResponse":
         """<p>Deletes an app authorization. You must delete the associated ingestion before you can delete an app authorization.</p>
@@ -693,8 +693,8 @@ class AppFabricClient:
 
     def delete_app_bundle(
         self,
-        app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         *,
+        app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.delete_app_bundle_response.DeleteAppBundleResponse":
         """<p>Deletes an app bundle. You must delete all associated app authorizations before you can delete an app bundle.</p>
@@ -742,9 +742,9 @@ class AppFabricClient:
 
     def delete_ingestion(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         ingestion_identifier: "capo_appfabric.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.delete_ingestion_response.DeleteIngestionResponse":
         """<p>Deletes an ingestion. You must stop (disable) the ingestion and you must delete all associated ingestion destinations before you can delete an app ingestion.</p>
@@ -794,10 +794,10 @@ class AppFabricClient:
 
     def delete_ingestion_destination(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         ingestion_identifier: "capo_appfabric.types.identifier.Identifier",
         ingestion_destination_identifier: "capo_appfabric.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.delete_ingestion_destination_response.DeleteIngestionDestinationResponse":
         """<p>Deletes an ingestion destination.</p> <p>This deletes the association between an ingestion and it's destination. It doesn't delete previously ingested data or the storage destination, such as the Amazon S3 bucket where the data is delivered. If the ingestion destination is deleted while the associated ingestion is enabled, the ingestion will fail and is eventually disabled.</p>
@@ -849,9 +849,9 @@ class AppFabricClient:
 
     def get_app_authorization(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         app_authorization_identifier: "capo_appfabric.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.get_app_authorization_response.GetAppAuthorizationResponse":
         """<p>Returns information about an app authorization.</p>
@@ -901,8 +901,8 @@ class AppFabricClient:
 
     def get_app_bundle(
         self,
-        app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         *,
+        app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.get_app_bundle_response.GetAppBundleResponse":
         """<p>Returns information about an app bundle.</p>
@@ -950,9 +950,9 @@ class AppFabricClient:
 
     def get_ingestion(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         ingestion_identifier: "capo_appfabric.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.get_ingestion_response.GetIngestionResponse":
         """<p>Returns information about an ingestion.</p>
@@ -1002,10 +1002,10 @@ class AppFabricClient:
 
     def get_ingestion_destination(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         ingestion_identifier: "capo_appfabric.types.identifier.Identifier",
         ingestion_destination_identifier: "capo_appfabric.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.get_ingestion_destination_response.GetIngestionDestinationResponse":
         """<p>Returns information about an ingestion destination.</p>
@@ -1057,8 +1057,8 @@ class AppFabricClient:
 
     def list_app_authorizations(
         self,
-        app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         *,
+        app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         config_overrides: Optional[AppFabricClientConfig] = None,
         max_results: Optional["capo_appfabric.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_appfabric.types.string2048.String2048"] = None,
@@ -1114,8 +1114,8 @@ class AppFabricClient:
 
     def iter_list_app_authorizations(
         self,
-        app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         *,
+        app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         config_overrides: Optional[AppFabricClientConfig] = None,
         max_results: Optional["capo_appfabric.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_appfabric.types.string2048.String2048"] = None,
@@ -1123,8 +1123,8 @@ class AppFabricClient:
         _token = next_token
         while True:
             _response = self.list_app_authorizations(
-                app_bundle_identifier=app_bundle_identifier,
                 config_overrides=config_overrides,
+                app_bundle_identifier=app_bundle_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1212,9 +1212,9 @@ class AppFabricClient:
 
     def list_ingestion_destinations(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         ingestion_identifier: "capo_appfabric.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
         max_results: Optional["capo_appfabric.types.max_results.MaxResults"] = None,
         next_token: Optional[str] = None,
@@ -1272,9 +1272,9 @@ class AppFabricClient:
 
     def iter_list_ingestion_destinations(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         ingestion_identifier: "capo_appfabric.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
         max_results: Optional["capo_appfabric.types.max_results.MaxResults"] = None,
         next_token: Optional[str] = None,
@@ -1282,9 +1282,9 @@ class AppFabricClient:
         _token = next_token
         while True:
             _response = self.list_ingestion_destinations(
+                config_overrides=config_overrides,
                 app_bundle_identifier=app_bundle_identifier,
                 ingestion_identifier=ingestion_identifier,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1298,8 +1298,8 @@ class AppFabricClient:
 
     def list_ingestions(
         self,
-        app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         *,
+        app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         config_overrides: Optional[AppFabricClientConfig] = None,
         max_results: Optional["capo_appfabric.types.max_results.MaxResults"] = None,
         next_token: Optional[str] = None,
@@ -1355,8 +1355,8 @@ class AppFabricClient:
 
     def iter_list_ingestions(
         self,
-        app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         *,
+        app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         config_overrides: Optional[AppFabricClientConfig] = None,
         max_results: Optional["capo_appfabric.types.max_results.MaxResults"] = None,
         next_token: Optional[str] = None,
@@ -1364,8 +1364,8 @@ class AppFabricClient:
         _token = next_token
         while True:
             _response = self.list_ingestions(
-                app_bundle_identifier=app_bundle_identifier,
                 config_overrides=config_overrides,
+                app_bundle_identifier=app_bundle_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1379,8 +1379,8 @@ class AppFabricClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_appfabric.types.arn.Arn",
         *,
+        resource_arn: "capo_appfabric.types.arn.Arn",
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags for a resource.</p>
@@ -1428,9 +1428,9 @@ class AppFabricClient:
 
     def start_ingestion(
         self,
+        *,
         ingestion_identifier: "capo_appfabric.types.identifier.Identifier",
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.start_ingestion_response.StartIngestionResponse":
         """<p>Starts (enables) an ingestion, which collects data from an application.</p>
@@ -1481,9 +1481,9 @@ class AppFabricClient:
 
     def start_user_access_tasks(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         email: "capo_appfabric.types.email.Email",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.start_user_access_tasks_response.StartUserAccessTasksResponse":
         """<p>Starts the tasks to search user access status for a specific email address.</p> <p>The tasks are stopped when the user access status data is found. The tasks are terminated when the API calls to the application time out.</p>
@@ -1545,9 +1545,9 @@ class AppFabricClient:
 
     def stop_ingestion(
         self,
+        *,
         ingestion_identifier: "capo_appfabric.types.identifier.Identifier",
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.stop_ingestion_response.StopIngestionResponse":
         """<p>Stops (disables) an ingestion.</p>
@@ -1598,9 +1598,9 @@ class AppFabricClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_appfabric.types.arn.Arn",
         tags: "capo_appfabric.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified resource.</p>
@@ -1650,9 +1650,9 @@ class AppFabricClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_appfabric.types.arn.Arn",
         tag_keys: "capo_appfabric.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag or tags from a resource.</p>
@@ -1702,9 +1702,9 @@ class AppFabricClient:
 
     def update_app_authorization(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         app_authorization_identifier: "capo_appfabric.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
         credential: Optional["capo_appfabric.types.credential.Credential"] = None,
         tenant: Optional["capo_appfabric.types.tenant.Tenant"] = None,
@@ -1774,11 +1774,11 @@ class AppFabricClient:
 
     def update_ingestion_destination(
         self,
+        *,
         app_bundle_identifier: "capo_appfabric.types.identifier.Identifier",
         ingestion_identifier: "capo_appfabric.types.identifier.Identifier",
         ingestion_destination_identifier: "capo_appfabric.types.identifier.Identifier",
         destination_configuration: "capo_appfabric.types.destination_configuration.DestinationConfiguration",
-        *,
         config_overrides: Optional[AppFabricClientConfig] = None,
     ) -> "capo_appfabric.types.update_ingestion_destination_response.UpdateIngestionDestinationResponse":
         """<p>Updates an ingestion destination, which specifies how an application's ingested data is processed by Amazon Web Services AppFabric and where it's delivered.</p>

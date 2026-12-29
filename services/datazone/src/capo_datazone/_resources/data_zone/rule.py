@@ -55,13 +55,13 @@ class Rule:
 
     def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.rule_name.RuleName",
         target: "capo_datazone.types.rule_target.RuleTarget",
         action: "capo_datazone.types.rule_action.RuleAction",
         scope: "capo_datazone.types.rule_scope.RuleScope",
         detail: "capo_datazone.types.rule_detail.RuleDetail",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
@@ -148,9 +148,9 @@ class Rule:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_rule_output.GetRuleOutput":
@@ -210,9 +210,9 @@ class Rule:
 
     def update(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         name: Optional["capo_datazone.types.rule_name.RuleName"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -302,9 +302,9 @@ class Rule:
 
     def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_rule_output.DeleteRuleOutput":
         """<p>Deletes a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
@@ -356,10 +356,10 @@ class Rule:
 
     def list(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         target_type: "capo_datazone.types.rule_target_type.RuleTargetType",
         target_identifier: str,
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         rule_type: Optional["capo_datazone.types.rule_type.RuleType"] = None,
         action: Optional["capo_datazone.types.rule_action.RuleAction"] = None,
@@ -459,13 +459,13 @@ class AsyncRule:
 
     async def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.rule_name.RuleName",
         target: "capo_datazone.types.rule_target.RuleTarget",
         action: "capo_datazone.types.rule_action.RuleAction",
         scope: "capo_datazone.types.rule_scope.RuleScope",
         detail: "capo_datazone.types.rule_detail.RuleDetail",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
@@ -553,9 +553,9 @@ class AsyncRule:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_rule_output.GetRuleOutput":
@@ -618,9 +618,9 @@ class AsyncRule:
 
     async def update(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         name: Optional["capo_datazone.types.rule_name.RuleName"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -711,9 +711,9 @@ class AsyncRule:
 
     async def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.rule_id.RuleId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_rule_output.DeleteRuleOutput":
         """<p>Deletes a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards.</p>
@@ -766,10 +766,10 @@ class AsyncRule:
 
     async def list(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         target_type: "capo_datazone.types.rule_target_type.RuleTargetType",
         target_identifier: str,
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         rule_type: Optional["capo_datazone.types.rule_type.RuleType"] = None,
         action: Optional["capo_datazone.types.rule_action.RuleAction"] = None,

@@ -45,8 +45,8 @@ class ServiceTemplateResource:
 
     def put(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         display_name: Optional["capo_proton.types.display_name.DisplayName"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -140,8 +140,8 @@ class ServiceTemplateResource:
 
     def read(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_template_output.GetServiceTemplateOutput":
         """<p>Get detailed data for a service template.</p>
@@ -199,8 +199,8 @@ class ServiceTemplateResource:
 
     def update(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         display_name: Optional["capo_proton.types.display_name.DisplayName"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -280,8 +280,8 @@ class ServiceTemplateResource:
 
     def delete(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_service_template_output.DeleteServiceTemplateOutput":
         """<p>If no other major or minor versions of the service template exist, delete the service template.</p>
@@ -409,8 +409,8 @@ class AsyncServiceTemplateResource:
 
     async def put(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         display_name: Optional["capo_proton.types.display_name.DisplayName"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -505,8 +505,8 @@ class AsyncServiceTemplateResource:
 
     async def read(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_template_output.GetServiceTemplateOutput":
         """<p>Get detailed data for a service template.</p>
@@ -565,8 +565,8 @@ class AsyncServiceTemplateResource:
 
     async def update(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         display_name: Optional["capo_proton.types.display_name.DisplayName"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -647,8 +647,8 @@ class AsyncServiceTemplateResource:
 
     async def delete(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_service_template_output.DeleteServiceTemplateOutput":
         """<p>If no other major or minor versions of the service template exist, delete the service template.</p>

@@ -51,9 +51,9 @@ class CloudConnectorResource:
 
     def create(
         self,
+        *,
         name: "capo_iot_managed_integrations.types.display_name.DisplayName",
         endpoint_config: "capo_iot_managed_integrations.types.endpoint_config.EndpointConfig",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         description: Optional[
             "capo_iot_managed_integrations.types.cloud_connector_description.CloudConnectorDescription"
@@ -133,8 +133,8 @@ class CloudConnectorResource:
 
     def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         *,
+        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_cloud_connector_response.GetCloudConnectorResponse":
         """<p>Get configuration details for a cloud connector.</p>
@@ -193,8 +193,8 @@ class CloudConnectorResource:
 
     def update(
         self,
-        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         *,
+        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         name: Optional[
             "capo_iot_managed_integrations.types.display_name.DisplayName"
@@ -261,8 +261,8 @@ class CloudConnectorResource:
 
     def delete(
         self,
-        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         *,
+        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete a cloud connector.</p>
@@ -390,9 +390,9 @@ class AsyncCloudConnectorResource:
 
     async def create(
         self,
+        *,
         name: "capo_iot_managed_integrations.types.display_name.DisplayName",
         endpoint_config: "capo_iot_managed_integrations.types.endpoint_config.EndpointConfig",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         description: Optional[
             "capo_iot_managed_integrations.types.cloud_connector_description.CloudConnectorDescription"
@@ -473,8 +473,8 @@ class AsyncCloudConnectorResource:
 
     async def read(
         self,
-        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         *,
+        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_cloud_connector_response.GetCloudConnectorResponse":
         """<p>Get configuration details for a cloud connector.</p>
@@ -534,8 +534,8 @@ class AsyncCloudConnectorResource:
 
     async def update(
         self,
-        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         *,
+        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         name: Optional[
             "capo_iot_managed_integrations.types.display_name.DisplayName"
@@ -603,8 +603,8 @@ class AsyncCloudConnectorResource:
 
     async def delete(
         self,
-        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         *,
+        identifier: "capo_iot_managed_integrations.types.cloud_connector_id.CloudConnectorId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete a cloud connector.</p>

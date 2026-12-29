@@ -64,9 +64,9 @@ class JobRunResource:
 
     def create(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         execution_role_arn: "capo_emr_serverless.types.iam_role_arn.IAMRoleArn",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         client_token: Optional[
             "capo_emr_serverless.types.client_token.ClientToken"
@@ -178,9 +178,9 @@ class JobRunResource:
 
     def read(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         attempt: Optional[
             "capo_emr_serverless.types.attempt_number.AttemptNumber"
@@ -244,9 +244,9 @@ class JobRunResource:
 
     def delete(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         shutdown_grace_period_in_seconds: Optional[
             "capo_emr_serverless.types.shutdown_grace_period_in_seconds.ShutdownGracePeriodInSeconds"
@@ -302,8 +302,8 @@ class JobRunResource:
 
     def list(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         next_token: Optional["capo_emr_serverless.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -374,9 +374,9 @@ class JobRunResource:
 
     def get_dashboard_for_job_run(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         attempt: Optional[
             "capo_emr_serverless.types.attempt_number.AttemptNumber"
@@ -434,9 +434,9 @@ class JobRunResource:
 
     def list_job_run_attempts(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         next_token: Optional["capo_emr_serverless.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -497,9 +497,9 @@ class AsyncJobRunResource:
 
     async def create(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         execution_role_arn: "capo_emr_serverless.types.iam_role_arn.IAMRoleArn",
-        *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         client_token: Optional[
             "capo_emr_serverless.types.client_token.ClientToken"
@@ -612,9 +612,9 @@ class AsyncJobRunResource:
 
     async def read(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         attempt: Optional[
             "capo_emr_serverless.types.attempt_number.AttemptNumber"
@@ -679,9 +679,9 @@ class AsyncJobRunResource:
 
     async def delete(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         shutdown_grace_period_in_seconds: Optional[
             "capo_emr_serverless.types.shutdown_grace_period_in_seconds.ShutdownGracePeriodInSeconds"
@@ -738,8 +738,8 @@ class AsyncJobRunResource:
 
     async def list(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         next_token: Optional["capo_emr_serverless.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,
@@ -811,9 +811,9 @@ class AsyncJobRunResource:
 
     async def get_dashboard_for_job_run(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         attempt: Optional[
             "capo_emr_serverless.types.attempt_number.AttemptNumber"
@@ -872,9 +872,9 @@ class AsyncJobRunResource:
 
     async def list_job_run_attempts(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         job_run_id: "capo_emr_serverless.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         next_token: Optional["capo_emr_serverless.types.next_token.NextToken"] = None,
         max_results: Optional[int] = None,

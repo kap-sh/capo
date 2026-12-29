@@ -233,9 +233,9 @@ class syntheticsClient:
 
     def associate_resource(
         self,
+        *,
         group_identifier: "capo_synthetics.types.group_identifier.GroupIdentifier",
         resource_arn: "capo_synthetics.types.canary_arn.CanaryArn",
-        *,
         config_overrides: Optional[syntheticsClientConfig] = None,
     ) -> "capo_synthetics.types.associate_resource_response.AssociateResourceResponse":
         """<p>Associates a canary with a group. Using groups can help you with managing and automating your canaries, and you can also view aggregated run results and statistics for all canaries in a group. </p> <p>You must run this operation in the Region where the canary exists.</p>
@@ -285,13 +285,13 @@ class syntheticsClient:
 
     def create_canary(
         self,
+        *,
         name: "capo_synthetics.types.canary_name.CanaryName",
         code: "capo_synthetics.types.canary_code_input.CanaryCodeInput",
         artifact_s3_location: "capo_synthetics.types.string.String",
         execution_role_arn: "capo_synthetics.types.role_arn.RoleArn",
         schedule: "capo_synthetics.types.canary_schedule_input.CanaryScheduleInput",
         runtime_version: "capo_synthetics.types.string.String",
-        *,
         config_overrides: Optional[syntheticsClientConfig] = None,
         run_config: Optional[
             "capo_synthetics.types.canary_run_config_input.CanaryRunConfigInput"
@@ -413,8 +413,8 @@ class syntheticsClient:
 
     def create_group(
         self,
-        name: "capo_synthetics.types.group_name.GroupName",
         *,
+        name: "capo_synthetics.types.group_name.GroupName",
         config_overrides: Optional[syntheticsClientConfig] = None,
         tags: Optional["capo_synthetics.types.tag_map.TagMap"] = None,
     ) -> "capo_synthetics.types.create_group_response.CreateGroupResponse":
@@ -465,8 +465,8 @@ class syntheticsClient:
 
     def delete_canary(
         self,
-        name: "capo_synthetics.types.canary_name.CanaryName",
         *,
+        name: "capo_synthetics.types.canary_name.CanaryName",
         config_overrides: Optional[syntheticsClientConfig] = None,
         delete_lambda: Optional["capo_synthetics.types.boolean.boolean"] = None,
     ) -> "capo_synthetics.types.delete_canary_response.DeleteCanaryResponse":
@@ -517,8 +517,8 @@ class syntheticsClient:
 
     def delete_group(
         self,
-        group_identifier: "capo_synthetics.types.group_identifier.GroupIdentifier",
         *,
+        group_identifier: "capo_synthetics.types.group_identifier.GroupIdentifier",
         config_overrides: Optional[syntheticsClientConfig] = None,
     ) -> "capo_synthetics.types.delete_group_response.DeleteGroupResponse":
         """<p>Deletes a group. The group doesn't need to be empty to be deleted. If there are canaries in the group, they are not deleted when you delete the group. </p> <p>Groups are a global resource that appear in all Regions, but the request to delete a group must be made from its home Region. You can find the home Region of a group within its ARN.</p>
@@ -805,9 +805,9 @@ class syntheticsClient:
 
     def disassociate_resource(
         self,
+        *,
         group_identifier: "capo_synthetics.types.group_identifier.GroupIdentifier",
         resource_arn: "capo_synthetics.types.canary_arn.CanaryArn",
-        *,
         config_overrides: Optional[syntheticsClientConfig] = None,
     ) -> "capo_synthetics.types.disassociate_resource_response.DisassociateResourceResponse":
         """<p>Removes a canary from a group. You must run this operation in the Region where the canary exists.</p>
@@ -856,8 +856,8 @@ class syntheticsClient:
 
     def get_canary(
         self,
-        name: "capo_synthetics.types.canary_name.CanaryName",
         *,
+        name: "capo_synthetics.types.canary_name.CanaryName",
         config_overrides: Optional[syntheticsClientConfig] = None,
         dry_run_id: Optional["capo_synthetics.types.uuid.UUID"] = None,
     ) -> "capo_synthetics.types.get_canary_response.GetCanaryResponse":
@@ -906,8 +906,8 @@ class syntheticsClient:
 
     def get_canary_runs(
         self,
-        name: "capo_synthetics.types.canary_name.CanaryName",
         *,
+        name: "capo_synthetics.types.canary_name.CanaryName",
         config_overrides: Optional[syntheticsClientConfig] = None,
         next_token: Optional["capo_synthetics.types.token.Token"] = None,
         max_results: Optional["capo_synthetics.types.max_size100.MaxSize100"] = None,
@@ -969,8 +969,8 @@ class syntheticsClient:
 
     def iter_get_canary_runs(
         self,
-        name: "capo_synthetics.types.canary_name.CanaryName",
         *,
+        name: "capo_synthetics.types.canary_name.CanaryName",
         config_overrides: Optional[syntheticsClientConfig] = None,
         next_token: Optional["capo_synthetics.types.token.Token"] = None,
         max_results: Optional["capo_synthetics.types.max_size100.MaxSize100"] = None,
@@ -982,8 +982,8 @@ class syntheticsClient:
         _token = next_token
         while True:
             _response = self.get_canary_runs(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 next_token=_token,
                 max_results=max_results,
                 dry_run_id=dry_run_id,
@@ -997,8 +997,8 @@ class syntheticsClient:
 
     def get_group(
         self,
-        group_identifier: "capo_synthetics.types.group_identifier.GroupIdentifier",
         *,
+        group_identifier: "capo_synthetics.types.group_identifier.GroupIdentifier",
         config_overrides: Optional[syntheticsClientConfig] = None,
     ) -> "capo_synthetics.types.get_group_response.GetGroupResponse":
         """<p>Returns information about one group. Groups are a global resource, so you can use this operation from any Region.</p>
@@ -1045,8 +1045,8 @@ class syntheticsClient:
 
     def list_associated_groups(
         self,
-        resource_arn: "capo_synthetics.types.canary_arn.CanaryArn",
         *,
+        resource_arn: "capo_synthetics.types.canary_arn.CanaryArn",
         config_overrides: Optional[syntheticsClientConfig] = None,
         next_token: Optional[
             "capo_synthetics.types.pagination_token.PaginationToken"
@@ -1104,8 +1104,8 @@ class syntheticsClient:
 
     def iter_list_associated_groups(
         self,
-        resource_arn: "capo_synthetics.types.canary_arn.CanaryArn",
         *,
+        resource_arn: "capo_synthetics.types.canary_arn.CanaryArn",
         config_overrides: Optional[syntheticsClientConfig] = None,
         next_token: Optional[
             "capo_synthetics.types.pagination_token.PaginationToken"
@@ -1117,10 +1117,10 @@ class syntheticsClient:
         _token = next_token
         while True:
             _response = self.list_associated_groups(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                resource_arn=resource_arn,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -1130,8 +1130,8 @@ class syntheticsClient:
 
     def list_group_resources(
         self,
-        group_identifier: "capo_synthetics.types.group_identifier.GroupIdentifier",
         *,
+        group_identifier: "capo_synthetics.types.group_identifier.GroupIdentifier",
         config_overrides: Optional[syntheticsClientConfig] = None,
         next_token: Optional[
             "capo_synthetics.types.pagination_token.PaginationToken"
@@ -1192,8 +1192,8 @@ class syntheticsClient:
 
     def iter_list_group_resources(
         self,
-        group_identifier: "capo_synthetics.types.group_identifier.GroupIdentifier",
         *,
+        group_identifier: "capo_synthetics.types.group_identifier.GroupIdentifier",
         config_overrides: Optional[syntheticsClientConfig] = None,
         next_token: Optional[
             "capo_synthetics.types.pagination_token.PaginationToken"
@@ -1205,10 +1205,10 @@ class syntheticsClient:
         _token = next_token
         while True:
             _response = self.list_group_resources(
-                group_identifier=group_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                group_identifier=group_identifier,
             )
             yield _response
             _next_token = _resolve_path(_response, ("next_token",))
@@ -1296,8 +1296,8 @@ class syntheticsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_synthetics.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_synthetics.types.resource_arn.ResourceArn",
         config_overrides: Optional[syntheticsClientConfig] = None,
     ) -> "capo_synthetics.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Displays the tags associated with a canary or group.</p>
@@ -1345,8 +1345,8 @@ class syntheticsClient:
 
     def start_canary(
         self,
-        name: "capo_synthetics.types.canary_name.CanaryName",
         *,
+        name: "capo_synthetics.types.canary_name.CanaryName",
         config_overrides: Optional[syntheticsClientConfig] = None,
     ) -> "capo_synthetics.types.start_canary_response.StartCanaryResponse":
         """<p>Use this operation to run a canary that has already been created. The frequency of the canary runs is determined by the value of the canary's <code>Schedule</code>. To see a canary's schedule, use <a href="https://docs.aws.amazon.com/AmazonSynthetics/latest/APIReference/API_GetCanary.html">GetCanary</a>.</p>
@@ -1393,8 +1393,8 @@ class syntheticsClient:
 
     def start_canary_dry_run(
         self,
-        name: "capo_synthetics.types.canary_name.CanaryName",
         *,
+        name: "capo_synthetics.types.canary_name.CanaryName",
         config_overrides: Optional[syntheticsClientConfig] = None,
         code: Optional[
             "capo_synthetics.types.canary_code_input.CanaryCodeInput"
@@ -1515,8 +1515,8 @@ class syntheticsClient:
 
     def stop_canary(
         self,
-        name: "capo_synthetics.types.canary_name.CanaryName",
         *,
+        name: "capo_synthetics.types.canary_name.CanaryName",
         config_overrides: Optional[syntheticsClientConfig] = None,
     ) -> "capo_synthetics.types.stop_canary_response.StopCanaryResponse":
         """<p>Stops the canary to prevent all future runs. If the canary is currently running,the run that is in progress completes on its own, publishes metrics, and uploads artifacts, but it is not recorded in Synthetics as a completed run.</p> <p>You can use <code>StartCanary</code> to start it running again with the canary’s current schedule at any point in the future. </p>
@@ -1563,9 +1563,9 @@ class syntheticsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_synthetics.types.resource_arn.ResourceArn",
         tags: "capo_synthetics.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[syntheticsClientConfig] = None,
     ) -> "capo_synthetics.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified canary or group. </p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions, by granting a user permission to access or change only resources with certain tag values.</p> <p>Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters.</p> <p>You can use the <code>TagResource</code> action with a resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a canary or group.</p>
@@ -1615,9 +1615,9 @@ class syntheticsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_synthetics.types.resource_arn.ResourceArn",
         tag_keys: "capo_synthetics.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[syntheticsClientConfig] = None,
     ) -> "capo_synthetics.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified resource.</p>
@@ -1667,8 +1667,8 @@ class syntheticsClient:
 
     def update_canary(
         self,
-        name: "capo_synthetics.types.canary_name.CanaryName",
         *,
+        name: "capo_synthetics.types.canary_name.CanaryName",
         config_overrides: Optional[syntheticsClientConfig] = None,
         code: Optional[
             "capo_synthetics.types.canary_code_input.CanaryCodeInput"

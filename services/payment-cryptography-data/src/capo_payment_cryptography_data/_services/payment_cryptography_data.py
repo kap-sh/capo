@@ -224,10 +224,10 @@ class PaymentCryptographyDataClient:
 
     def decrypt_data(
         self,
+        *,
         key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         cipher_text: "capo_payment_cryptography_data.types.cipher_text_type.CipherTextType",
         decryption_attributes: "capo_payment_cryptography_data.types.encryption_decryption_attributes.EncryptionDecryptionAttributes",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
         wrapped_key: Optional[
             "capo_payment_cryptography_data.types.wrapped_key.WrappedKey"
@@ -306,10 +306,10 @@ class PaymentCryptographyDataClient:
 
     def encrypt_data(
         self,
+        *,
         key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         plain_text: "capo_payment_cryptography_data.types.plain_text_type.PlainTextType",
         encryption_attributes: "capo_payment_cryptography_data.types.encryption_decryption_attributes.EncryptionDecryptionAttributes",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
         wrapped_key: Optional[
             "capo_payment_cryptography_data.types.wrapped_key.WrappedKey"
@@ -388,10 +388,10 @@ class PaymentCryptographyDataClient:
 
     def generate_as2805_kek_validation(
         self,
+        *,
         key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         kek_validation_type: "capo_payment_cryptography_data.types.as2805_kek_validation_type.As2805KekValidationType",
         random_key_send_variant_mask: "capo_payment_cryptography_data.types.random_key_send_variant_mask.RandomKeySendVariantMask",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
     ) -> "capo_payment_cryptography_data.types.generate_as2805_kek_validation_output.GenerateAs2805KekValidationOutput":
         """<p>Generates a <code>KekValidationRequest</code> or a <code>KekValidationResponse</code> for node-to-node initialization between payment processing nodes using <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/as2805.html">Australian Standard 2805 (AS2805)</a>.</p> <p>During node-to-node initialization, both communicating nodes must validate that they possess the correct Key Encrypting Keys (KEKs) before proceeding with session key exchange. In AS2805, the sending KEK (KEKs) of one node corresponds to the receiving KEK (KEKr) of its partner node. Each node uses its KEK to encrypt and decrypt session keys exchanged between the nodes. A KEK can be created or imported into Amazon Web Services Payment Cryptography using either the <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html">CreateKey</a> or <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html">ImportKey</a> operations.</p> <p>To use <code>GenerateAs2805KekValidation</code> to generate a KEK validation request, set <code>KekValidationType</code> to <code>KekValidationRequest</code>. This operation returns both <code>RandomKeySend</code> (KRs) and <code>RandomKeyReceive</code> (KRr) as response values. The partnering node receives the KRs, uses its KEKr to decrypt it, and generates a KRr which is an inverted value of KRs. The node receiving the KRr validates it against its own KRr generated during KEK validation request outside of Amazon Web Services Payment Cryptography.</p> <p>You can also use this operation to generate a KEK validation response, by setting <code>KekValidationType</code> to <code>KekValidationResponse</code> and providing the incoming KRs. This operation then calculates a KRr. To learn more about more about node-to-node initialization, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/as2805.kekvalidation.html">Validation of KEK</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p> <p>For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>. </p> <p> <b>Cross-account use</b>: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p>
@@ -466,11 +466,11 @@ class PaymentCryptographyDataClient:
 
     def generate_auth_request_cryptogram(
         self,
+        *,
         key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         transaction_data: "capo_payment_cryptography_data.types.transaction_data_type.TransactionDataType",
         major_key_derivation_mode: "capo_payment_cryptography_data.types.major_key_derivation_mode.MajorKeyDerivationMode",
         session_key_derivation_attributes: "capo_payment_cryptography_data.types.session_key_derivation.SessionKeyDerivation",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
     ) -> "capo_payment_cryptography_data.types.generate_auth_request_cryptogram_output.GenerateAuthRequestCryptogramOutput":
         """<p>Generates an Authorization Request Cryptogram (ARQC) for an EMV chip payment card authorization. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/data-operations.generateauthrequestcryptogram.html">Generate auth request cryptogram</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p> <p>ARQC generation uses an Issuer Master Key (IMK) for application cryptograms (TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS) to derive a session key, which is then used to generate the cryptogram from the provided transaction data (when applicable). To use this operation, you must first create or import an IMK-AC key by calling <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html">CreateKey</a> or <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html">ImportKey</a>. The <code>KeyModesOfUse</code> should be set to <code>DeriveKey</code> for the IMK-AC encryption key.</p> <important> <p>This operation is intended for development and testing scenarios only. It is not recommended to use this operation as a substitute for card-based cryptogram generation in production payment flows.</p> </important> <p>For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>. </p> <p> <b>Cross-account use</b>: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>VerifyAuthRequestCryptogram</a> </p> </li> </ul>
@@ -547,10 +547,10 @@ class PaymentCryptographyDataClient:
 
     def generate_card_validation_data(
         self,
+        *,
         key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         primary_account_number: "capo_payment_cryptography_data.types.primary_account_number_type.PrimaryAccountNumberType",
         generation_attributes: "capo_payment_cryptography_data.types.card_generation_attributes.CardGenerationAttributes",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
         validation_data_length: Optional[
             "capo_payment_cryptography_data.types.integer_range_between3_and5_type.IntegerRangeBetween3And5Type"
@@ -631,10 +631,10 @@ class PaymentCryptographyDataClient:
 
     def generate_mac(
         self,
+        *,
         key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         message_data: "capo_payment_cryptography_data.types.message_data_type.MessageDataType",
         generation_attributes: "capo_payment_cryptography_data.types.mac_attributes.MacAttributes",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
         mac_length: Optional[
             "capo_payment_cryptography_data.types.integer_range_between4_and32.IntegerRangeBetween4And32"
@@ -713,6 +713,7 @@ class PaymentCryptographyDataClient:
 
     def generate_mac_emv_pin_change(
         self,
+        *,
         new_pin_pek_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         new_encrypted_pin_block: "capo_payment_cryptography_data.types.pin_block_length_equals16.PinBlockLengthEquals16",
         pin_block_format: "capo_payment_cryptography_data.types.pin_block_format_for_emv_pin_change.PinBlockFormatForEmvPinChange",
@@ -720,7 +721,6 @@ class PaymentCryptographyDataClient:
         secure_messaging_confidentiality_key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         message_data: "capo_payment_cryptography_data.types.command_message_data_type.CommandMessageDataType",
         derivation_method_attributes: "capo_payment_cryptography_data.types.derivation_method_attributes.DerivationMethodAttributes",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
     ) -> "capo_payment_cryptography_data.types.generate_mac_emv_pin_change_output.GenerateMacEmvPinChangeOutput":
         """<p>Generates an issuer script mac for EMV payment cards that use offline PINs as the cardholder verification method (CVM).</p> <p>This operation generates an authenticated issuer script response by appending the incoming message data (APDU command) with the target encrypted PIN block in ISO2 format. The command structure and method to send the issuer script update to the card is not defined by this operation and is typically determined by the applicable payment card scheme.</p> <p>The primary inputs to this operation include the incoming new encrypted pinblock, PIN encryption key (PEK), issuer master key (IMK), primary account number (PAN), and the payment card derivation method.</p> <p>The operation uses two issuer master keys - secure messaging for confidentiality (IMK-SMC) and secure messaging for integrity (IMK-SMI). The SMC key is used to internally derive a key to secure the pin, while SMI key is used to internally derive a key to authenticate the script reponse as per the <a href="https://www.emvco.com/specifications/">EMV 4.4 - Book 2 - Security and Key Management</a> specification. </p> <p>This operation supports Amex, EMV2000, EMVCommon, Mastercard and Visa derivation methods, each requiring specific input parameters. Users must follow the specific derivation method and input parameters defined by the respective payment card scheme.</p> <note> <p>Use <a>GenerateMac</a> operation when sending a script update to an EMV card that does not involve PIN change. When assigning IAM permissions, it is important to understand that <a>EncryptData</a> using EMV keys and <a>GenerateMac</a> perform similar functions to this command.</p> </note> <p> <b>Cross-account use</b>: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>EncryptData</a> </p> </li> <li> <p> <a>GenerateMac</a> </p> </li> </ul>
@@ -803,11 +803,11 @@ class PaymentCryptographyDataClient:
 
     def generate_pin_data(
         self,
+        *,
         generation_key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         encryption_key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         generation_attributes: "capo_payment_cryptography_data.types.pin_generation_attributes.PinGenerationAttributes",
         pin_block_format: "capo_payment_cryptography_data.types.pin_block_format_for_pin_data.PinBlockFormatForPinData",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
         pin_data_length: Optional[
             "capo_payment_cryptography_data.types.integer_range_between4_and12.IntegerRangeBetween4And12"
@@ -901,12 +901,12 @@ class PaymentCryptographyDataClient:
 
     def re_encrypt_data(
         self,
+        *,
         incoming_key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         outgoing_key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         cipher_text: "capo_payment_cryptography_data.types.cipher_text_type.CipherTextType",
         incoming_encryption_attributes: "capo_payment_cryptography_data.types.re_encryption_attributes.ReEncryptionAttributes",
         outgoing_encryption_attributes: "capo_payment_cryptography_data.types.re_encryption_attributes.ReEncryptionAttributes",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
         incoming_wrapped_key: Optional[
             "capo_payment_cryptography_data.types.wrapped_key.WrappedKey"
@@ -997,9 +997,9 @@ class PaymentCryptographyDataClient:
 
     def translate_key_material(
         self,
+        *,
         incoming_key_material: "capo_payment_cryptography_data.types.incoming_key_material.IncomingKeyMaterial",
         outgoing_key_material: "capo_payment_cryptography_data.types.outgoing_key_material.OutgoingKeyMaterial",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
         key_check_value_algorithm: Optional[
             "capo_payment_cryptography_data.types.key_check_value_algorithm.KeyCheckValueAlgorithm"
@@ -1078,12 +1078,12 @@ class PaymentCryptographyDataClient:
 
     def translate_pin_data(
         self,
+        *,
         incoming_key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         outgoing_key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         incoming_translation_attributes: "capo_payment_cryptography_data.types.translation_iso_formats.TranslationIsoFormats",
         outgoing_translation_attributes: "capo_payment_cryptography_data.types.translation_iso_formats.TranslationIsoFormats",
         encrypted_pin_block: "capo_payment_cryptography_data.types.hex_even_length_between16_and32.HexEvenLengthBetween16And32",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
         incoming_dukpt_attributes: Optional[
             "capo_payment_cryptography_data.types.dukpt_derivation_attributes.DukptDerivationAttributes"
@@ -1204,12 +1204,12 @@ class PaymentCryptographyDataClient:
 
     def verify_auth_request_cryptogram(
         self,
+        *,
         key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         transaction_data: "capo_payment_cryptography_data.types.transaction_data_type.TransactionDataType",
         auth_request_cryptogram: "capo_payment_cryptography_data.types.auth_request_cryptogram_type.AuthRequestCryptogramType",
         major_key_derivation_mode: "capo_payment_cryptography_data.types.major_key_derivation_mode.MajorKeyDerivationMode",
         session_key_derivation_attributes: "capo_payment_cryptography_data.types.session_key_derivation.SessionKeyDerivation",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
         auth_response_attributes: Optional[
             "capo_payment_cryptography_data.types.cryptogram_auth_response.CryptogramAuthResponse"
@@ -1295,11 +1295,11 @@ class PaymentCryptographyDataClient:
 
     def verify_card_validation_data(
         self,
+        *,
         key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         primary_account_number: "capo_payment_cryptography_data.types.primary_account_number_type.PrimaryAccountNumberType",
         verification_attributes: "capo_payment_cryptography_data.types.card_verification_attributes.CardVerificationAttributes",
         validation_data: "capo_payment_cryptography_data.types.validation_data_type.ValidationDataType",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
     ) -> "capo_payment_cryptography_data.types.verify_card_validation_data_output.VerifyCardValidationDataOutput":
         """<p>Verifies card-related validation data using algorithms such as Card Verification Values (CVV/CVV2), Dynamic Card Verification Values (dCVV/dCVV2) and Card Security Codes (CSC). For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-card-data.html">Verify card data</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p> <p>This operation validates the CVV or CSC codes that is printed on a payment credit or debit card during card payment transaction. The input values are typically provided as part of an inbound transaction to an issuer or supporting platform partner. Amazon Web Services Payment Cryptography uses CVV or CSC, PAN (Primary Account Number) and expiration date of the card to check its validity during transaction processing. In this operation, the CVK (Card Verification Key) encryption key for use with card data verification is same as the one in used for <a>GenerateCardValidationData</a>. </p> <p>For information about valid keys for this operation, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html">Understanding key attributes</a> and <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/crypto-ops-validkeys-ops.html">Key types for specific data operations</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>. </p> <p> <b>Cross-account use</b>: This operation supports cross-account use when the key has a resource-based policy that grants access. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html">Resource-based policies</a>.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a>GenerateCardValidationData</a> </p> </li> <li> <p> <a>VerifyAuthRequestCryptogram</a> </p> </li> <li> <p> <a>VerifyPinData</a> </p> </li> </ul>
@@ -1364,11 +1364,11 @@ class PaymentCryptographyDataClient:
 
     def verify_mac(
         self,
+        *,
         key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         message_data: "capo_payment_cryptography_data.types.message_data_type.MessageDataType",
         mac: "capo_payment_cryptography_data.types.mac_type.MacType",
         verification_attributes: "capo_payment_cryptography_data.types.mac_attributes.MacAttributes",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
         mac_length: Optional[
             "capo_payment_cryptography_data.types.integer_range_between4_and32.IntegerRangeBetween4And32"
@@ -1440,12 +1440,12 @@ class PaymentCryptographyDataClient:
 
     def verify_pin_data(
         self,
+        *,
         verification_key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         encryption_key_identifier: "capo_payment_cryptography_data.types.key_arn_or_key_alias_type.KeyArnOrKeyAliasType",
         verification_attributes: "capo_payment_cryptography_data.types.pin_verification_attributes.PinVerificationAttributes",
         encrypted_pin_block: "capo_payment_cryptography_data.types.encrypted_pin_block_type.EncryptedPinBlockType",
         pin_block_format: "capo_payment_cryptography_data.types.pin_block_format_for_pin_data.PinBlockFormatForPinData",
-        *,
         config_overrides: Optional[PaymentCryptographyDataClientConfig] = None,
         primary_account_number: Optional[
             "capo_payment_cryptography_data.types.primary_account_number_type.PrimaryAccountNumberType"

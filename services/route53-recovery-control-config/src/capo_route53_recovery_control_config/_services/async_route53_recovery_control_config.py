@@ -534,8 +534,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def delete_cluster(
         self,
-        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -587,8 +587,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def delete_control_panel(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -640,8 +640,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def delete_routing_control(
         self,
-        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -693,8 +693,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def delete_safety_rule(
         self,
-        safety_rule_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        safety_rule_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -743,8 +743,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def describe_cluster(
         self,
-        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -796,8 +796,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def wait_until_cluster_created(
         self,
-        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -808,10 +808,10 @@ class AsyncRoute53RecoveryControlConfigClient:
         """Wait until a cluster is created
 
         Args:
-            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -820,7 +820,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_cluster(  # noqa: F841
-                    cluster_arn=cluster_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, cluster_arn=cluster_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -849,8 +849,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def wait_until_cluster_deleted(
         self,
-        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -861,10 +861,10 @@ class AsyncRoute53RecoveryControlConfigClient:
         """Wait for a cluster to be deleted
 
         Args:
-            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            cluster_arn (str): <p>The Amazon Resource Name (ARN) of the cluster.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -873,7 +873,7 @@ class AsyncRoute53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_cluster(  # noqa: F841
-                    cluster_arn=cluster_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, cluster_arn=cluster_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -902,8 +902,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def describe_control_panel(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -955,8 +955,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def wait_until_control_panel_created(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -967,10 +967,10 @@ class AsyncRoute53RecoveryControlConfigClient:
         """Wait until a control panel is created
 
         Args:
-            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -979,8 +979,8 @@ class AsyncRoute53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_control_panel(  # noqa: F841
-                    control_panel_arn=control_panel_arn,
                     config_overrides=config_overrides,
+                    control_panel_arn=control_panel_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1013,8 +1013,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def wait_until_control_panel_deleted(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -1025,10 +1025,10 @@ class AsyncRoute53RecoveryControlConfigClient:
         """Wait until a control panel is deleted
 
         Args:
-            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            control_panel_arn (str): <p>The Amazon Resource Name (ARN) of the control panel.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1037,8 +1037,8 @@ class AsyncRoute53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_control_panel(  # noqa: F841
-                    control_panel_arn=control_panel_arn,
                     config_overrides=config_overrides,
+                    control_panel_arn=control_panel_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1067,8 +1067,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def describe_routing_control(
         self,
-        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -1120,8 +1120,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def wait_until_routing_control_created(
         self,
-        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -1132,10 +1132,10 @@ class AsyncRoute53RecoveryControlConfigClient:
         """Wait until a routing control is created
 
         Args:
-            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1144,8 +1144,8 @@ class AsyncRoute53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_routing_control(  # noqa: F841
-                    routing_control_arn=routing_control_arn,
                     config_overrides=config_overrides,
+                    routing_control_arn=routing_control_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1178,8 +1178,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def wait_until_routing_control_deleted(
         self,
-        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -1190,10 +1190,10 @@ class AsyncRoute53RecoveryControlConfigClient:
         """Wait for a routing control to be deleted
 
         Args:
-            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            routing_control_arn (str): <p>The Amazon Resource Name (ARN) of the routing control.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1202,8 +1202,8 @@ class AsyncRoute53RecoveryControlConfigClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.describe_routing_control(  # noqa: F841
-                    routing_control_arn=routing_control_arn,
                     config_overrides=config_overrides,
+                    routing_control_arn=routing_control_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1232,8 +1232,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def describe_safety_rule(
         self,
-        safety_rule_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        safety_rule_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -1281,8 +1281,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def get_resource_policy(
         self,
-        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -1330,8 +1330,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def list_associated_route53_health_checks(
         self,
-        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -1392,8 +1392,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def iter_list_associated_route53_health_checks(
         self,
-        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -1407,10 +1407,10 @@ class AsyncRoute53RecoveryControlConfigClient:
         _token = next_token
         while True:
             _response = await self.list_associated_route53_health_checks(
-                routing_control_arn=routing_control_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                routing_control_arn=routing_control_arn,
             )
             _page = _resolve_path(_response, ("health_check_ids",))
             for _item in _page or []:
@@ -1608,8 +1608,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def list_routing_controls(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -1672,8 +1672,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def iter_list_routing_controls(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -1687,8 +1687,8 @@ class AsyncRoute53RecoveryControlConfigClient:
         _token = next_token
         while True:
             _response = await self.list_routing_controls(
-                control_panel_arn=control_panel_arn,
                 config_overrides=config_overrides,
+                control_panel_arn=control_panel_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1702,8 +1702,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def list_safety_rules(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -1766,8 +1766,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def iter_list_safety_rules(
         self,
-        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -1781,8 +1781,8 @@ class AsyncRoute53RecoveryControlConfigClient:
         _token = next_token
         while True:
             _response = await self.list_safety_rules(
-                control_panel_arn=control_panel_arn,
                 config_overrides=config_overrides,
+                control_panel_arn=control_panel_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1796,8 +1796,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -1846,8 +1846,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def tag_resource(
         self,
-        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,
@@ -1902,8 +1902,8 @@ class AsyncRoute53RecoveryControlConfigClient:
 
     async def untag_resource(
         self,
-        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         *,
+        resource_arn: "capo_route53_recovery_control_config.types.__string.__string",
         config_overrides: Optional[
             AsyncRoute53RecoveryControlConfigClientConfig
         ] = None,

@@ -477,11 +477,11 @@ class AsyncSecurityAgentClient:
 
     async def add_artifact(
         self,
+        *,
         agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         artifact_content: bytes,
         artifact_type: "capo_securityagent.types.artifact_type.ArtifactType",
         file_name: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.add_artifact_output.AddArtifactOutput":
         """<p>Uploads an artifact to an agent space. Artifacts provide additional context for security testing, such as architecture diagrams, API specifications, or configuration files.</p>
@@ -536,9 +536,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_create_security_requirements(
         self,
+        *,
         pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         security_requirements: "capo_securityagent.types.create_security_requirement_entry_list.CreateSecurityRequirementEntryList",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_create_security_requirements_output.BatchCreateSecurityRequirementsOutput":
         """<p>Batch creates security requirements in a customer managed pack.</p>
@@ -591,9 +591,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_delete_code_reviews(
         self,
+        *,
         code_review_ids: "capo_securityagent.types.code_review_id_list.CodeReviewIdList",
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_delete_code_reviews_output.BatchDeleteCodeReviewsOutput":
         """<p>Deletes one or more code reviews from an agent space.</p>
@@ -639,9 +639,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_delete_pentests(
         self,
+        *,
         pentest_ids: "capo_securityagent.types.pentest_id_list.PentestIdList",
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_delete_pentests_output.BatchDeletePentestsOutput":
         """<p>Deletes one or more pentests from an agent space.</p>
@@ -699,9 +699,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_delete_security_requirements(
         self,
+        *,
         pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         security_requirement_names: "capo_securityagent.types.security_requirement_name_list.SecurityRequirementNameList",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_delete_security_requirements_output.BatchDeleteSecurityRequirementsOutput":
         """<p>Batch deletes security requirements from a customer managed pack.</p>
@@ -753,9 +753,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_delete_threat_models(
         self,
+        *,
         threat_model_ids: "capo_securityagent.types.threat_model_id_list.ThreatModelIdList",
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_delete_threat_models_output.BatchDeleteThreatModelsOutput":
         """<p>Deletes one or more threat models from an agent space.</p>
@@ -801,9 +801,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_disassociate_finding_issue(
         self,
+        *,
         agent_space_id: str,
         finding_ids: "capo_securityagent.types.finding_id_list.FindingIdList",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         pentest_job_id: Optional[str] = None,
         code_review_job_id: Optional[str] = None,
@@ -864,10 +864,10 @@ class AsyncSecurityAgentClient:
 
     async def batch_export_findings(
         self,
+        *,
         agent_space_id: str,
         issue_destination: "capo_securityagent.types.issue_destination.IssueDestination",
         finding_ids: "capo_securityagent.types.finding_id_list.FindingIdList",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         pentest_job_id: Optional[str] = None,
         code_review_job_id: Optional[str] = None,
@@ -930,9 +930,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_artifact_metadata(
         self,
+        *,
         agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         artifact_ids: "capo_securityagent.types.artifact_ids.ArtifactIds",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_artifact_metadata_output.BatchGetArtifactMetadataOutput":
         """<p>Retrieves metadata for one or more artifacts in an agent space.</p>
@@ -983,9 +983,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_code_review_jobs(
         self,
+        *,
         code_review_job_ids: "capo_securityagent.types.code_review_job_id_list.CodeReviewJobIdList",
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_code_review_jobs_output.BatchGetCodeReviewJobsOutput":
         """<p>Retrieves information about one or more code review jobs in an agent space.</p>
@@ -1031,9 +1031,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_code_review_job_tasks(
         self,
+        *,
         agent_space_id: str,
         code_review_job_task_ids: "capo_securityagent.types.task_id_list.TaskIdList",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_code_review_job_tasks_output.BatchGetCodeReviewJobTasksOutput":
         """<p>Retrieves information about one or more tasks within a code review job.</p>
@@ -1079,9 +1079,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_code_reviews(
         self,
+        *,
         code_review_ids: "capo_securityagent.types.code_review_id_list.CodeReviewIdList",
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_code_reviews_output.BatchGetCodeReviewsOutput":
         """<p>Retrieves information about one or more code reviews in an agent space.</p>
@@ -1139,9 +1139,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_findings(
         self,
+        *,
         finding_ids: "capo_securityagent.types.finding_id_list.FindingIdList",
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_findings_output.BatchGetFindingsOutput":
         """<p>Retrieves information about one or more security findings in an agent space.</p>
@@ -1187,9 +1187,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_pentest_jobs(
         self,
+        *,
         pentest_job_ids: "capo_securityagent.types.pentest_job_id_list.PentestJobIdList",
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_pentest_jobs_output.BatchGetPentestJobsOutput":
         """<p>Retrieves information about one or more pentest jobs in an agent space.</p>
@@ -1247,9 +1247,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_pentest_job_tasks(
         self,
+        *,
         agent_space_id: str,
         task_ids: "capo_securityagent.types.task_id_list.TaskIdList",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_pentest_job_tasks_output.BatchGetPentestJobTasksOutput":
         """<p>Retrieves information about one or more tasks within a pentest job.</p>
@@ -1295,9 +1295,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_pentests(
         self,
+        *,
         pentest_ids: "capo_securityagent.types.pentest_id_list.PentestIdList",
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_pentests_output.BatchGetPentestsOutput":
         """<p>Retrieves information about one or more pentests in an agent space.</p>
@@ -1353,9 +1353,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_security_requirements(
         self,
+        *,
         pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         security_requirement_names: "capo_securityagent.types.security_requirement_name_list.SecurityRequirementNameList",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_security_requirements_output.BatchGetSecurityRequirementsOutput":
         """<p>Batch retrieves security requirements from a pack.</p>
@@ -1406,9 +1406,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_threat_model_jobs(
         self,
+        *,
         threat_model_job_ids: "capo_securityagent.types.threat_model_job_id_list.ThreatModelJobIdList",
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_threat_model_jobs_output.BatchGetThreatModelJobsOutput":
         """<p>Retrieves information about one or more threat model jobs in an agent space.</p>
@@ -1454,9 +1454,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_threat_model_job_tasks(
         self,
+        *,
         agent_space_id: str,
         threat_model_job_task_ids: "capo_securityagent.types.task_id_list.TaskIdList",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_threat_model_job_tasks_output.BatchGetThreatModelJobTasksOutput":
         """<p>Retrieves information about one or more tasks within a threat model job.</p>
@@ -1502,9 +1502,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_threat_models(
         self,
+        *,
         threat_model_ids: "capo_securityagent.types.threat_model_id_list.ThreatModelIdList",
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_threat_models_output.BatchGetThreatModelsOutput":
         """<p>Retrieves information about one or more threat models in an agent space.</p>
@@ -1560,9 +1560,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_threats(
         self,
+        *,
         threat_ids: "capo_securityagent.types.threat_id_list.ThreatIdList",
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_threats_output.BatchGetThreatsOutput":
         """<p>Retrieves information about one or more threats.</p>
@@ -1608,9 +1608,9 @@ class AsyncSecurityAgentClient:
 
     async def batch_update_security_requirements(
         self,
+        *,
         pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         security_requirements: "capo_securityagent.types.update_security_requirement_entry_list.UpdateSecurityRequirementEntryList",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_update_security_requirements_output.BatchUpdateSecurityRequirementsOutput":
         """<p>Batch updates security requirements within a customer managed pack.</p>
@@ -1662,10 +1662,10 @@ class AsyncSecurityAgentClient:
 
     async def create_code_review(
         self,
+        *,
         title: str,
         agent_space_id: str,
         assets: "capo_securityagent.types.assets.Assets",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         service_role: Optional[
             "capo_securityagent.types.service_role.ServiceRole"
@@ -1776,11 +1776,11 @@ class AsyncSecurityAgentClient:
 
     async def create_membership(
         self,
+        *,
         application_id: "capo_securityagent.types.application_id.ApplicationId",
         agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         membership_id: "capo_securityagent.types.membership_id.MembershipId",
         member_type: "capo_securityagent.types.membership_type.MembershipType",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         config: Optional[
             "capo_securityagent.types.membership_config.MembershipConfig"
@@ -1836,9 +1836,9 @@ class AsyncSecurityAgentClient:
 
     async def create_pentest(
         self,
+        *,
         title: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         assets: Optional["capo_securityagent.types.assets.Assets"] = None,
         exclude_risk_types: Optional[
@@ -1982,9 +1982,9 @@ class AsyncSecurityAgentClient:
 
     async def create_threat(
         self,
+        *,
         agent_space_id: str,
         threat_job_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         title: Optional[str] = None,
         statement: Optional[str] = None,
@@ -2098,10 +2098,10 @@ class AsyncSecurityAgentClient:
 
     async def create_threat_model(
         self,
+        *,
         title: str,
         agent_space_id: str,
         service_role: "capo_securityagent.types.service_role.ServiceRole",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         description: Optional[str] = None,
         assets: Optional["capo_securityagent.types.assets.Assets"] = None,
@@ -2198,9 +2198,9 @@ class AsyncSecurityAgentClient:
 
     async def delete_artifact(
         self,
+        *,
         agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         artifact_id: "capo_securityagent.types.artifact_id.ArtifactId",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_artifact_output.DeleteArtifactOutput":
         """<p>Deletes an artifact from an agent space.</p>
@@ -2251,10 +2251,10 @@ class AsyncSecurityAgentClient:
 
     async def delete_membership(
         self,
+        *,
         application_id: "capo_securityagent.types.application_id.ApplicationId",
         agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         membership_id: "capo_securityagent.types.membership_id.MembershipId",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         member_type: Optional[
             "capo_securityagent.types.membership_type.MembershipType"
@@ -2308,9 +2308,9 @@ class AsyncSecurityAgentClient:
 
     async def get_artifact(
         self,
+        *,
         agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         artifact_id: "capo_securityagent.types.artifact_id.ArtifactId",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.get_artifact_output.GetArtifactOutput":
         """<p>Retrieves an artifact from an agent space.</p>
@@ -2361,9 +2361,9 @@ class AsyncSecurityAgentClient:
 
     async def import_security_requirements(
         self,
+        *,
         pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         input: "capo_securityagent.types.import_source.ImportSource",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.import_security_requirements_output.ImportSecurityRequirementsOutput":
         """<p>Imports security requirements from uploaded documents into a customer managed security requirement pack. The import process asynchronously extracts and generates structured security requirements from the provided source files.</p>
@@ -2426,8 +2426,8 @@ class AsyncSecurityAgentClient:
 
     async def initiate_provider_registration(
         self,
-        provider: "capo_securityagent.types.provider.Provider",
         *,
+        provider: "capo_securityagent.types.provider.Provider",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         target_url: Optional["capo_securityagent.types.target_url.TargetUrl"] = None,
         organization_name: Optional[str] = None,
@@ -2507,10 +2507,10 @@ class AsyncSecurityAgentClient:
 
     async def list_actor_messages(
         self,
+        *,
         agent_space_id: str,
         pentest_id: str,
         actor_identifier: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -2576,10 +2576,10 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_actor_messages(
         self,
+        *,
         agent_space_id: str,
         pentest_id: str,
         actor_identifier: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -2587,12 +2587,12 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_actor_messages(
-                agent_space_id=agent_space_id,
-                pentest_id=pentest_id,
-                actor_identifier=actor_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                agent_space_id=agent_space_id,
+                pentest_id=pentest_id,
+                actor_identifier=actor_identifier,
             )
             _page = _resolve_path(_response, ("messages",))
             for _item in _page or []:
@@ -2604,8 +2604,8 @@ class AsyncSecurityAgentClient:
 
     async def list_artifacts(
         self,
-        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
@@ -2662,8 +2662,8 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_artifacts(
         self,
-        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
@@ -2671,8 +2671,8 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_artifacts(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
+                agent_space_id=agent_space_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2686,9 +2686,9 @@ class AsyncSecurityAgentClient:
 
     async def list_code_review_jobs_for_code_review(
         self,
+        *,
         code_review_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -2742,9 +2742,9 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_code_review_jobs_for_code_review(
         self,
+        *,
         code_review_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -2752,10 +2752,10 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_code_review_jobs_for_code_review(
-                code_review_id=code_review_id,
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
+                code_review_id=code_review_id,
+                agent_space_id=agent_space_id,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("code_review_job_summaries",))
@@ -2768,8 +2768,8 @@ class AsyncSecurityAgentClient:
 
     async def list_code_review_job_tasks(
         self,
-        agent_space_id: str,
         *,
+        agent_space_id: str,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         code_review_job_id: Optional[str] = None,
@@ -2833,8 +2833,8 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_code_review_job_tasks(
         self,
-        agent_space_id: str,
         *,
+        agent_space_id: str,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         code_review_job_id: Optional[str] = None,
@@ -2845,8 +2845,8 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_code_review_job_tasks(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
+                agent_space_id=agent_space_id,
                 max_results=max_results,
                 code_review_job_id=code_review_job_id,
                 step_name=step_name,
@@ -2863,8 +2863,8 @@ class AsyncSecurityAgentClient:
 
     async def list_code_reviews(
         self,
-        agent_space_id: str,
         *,
+        agent_space_id: str,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -2916,8 +2916,8 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_code_reviews(
         self,
-        agent_space_id: str,
         *,
+        agent_space_id: str,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -2927,10 +2927,10 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_code_reviews(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                agent_space_id=agent_space_id,
             )
             _page = _resolve_path(_response, ("code_review_summaries",))
             for _item in _page or []:
@@ -2942,9 +2942,9 @@ class AsyncSecurityAgentClient:
 
     async def list_discovered_endpoints(
         self,
+        *,
         pentest_job_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         prefix: Optional[str] = None,
@@ -3002,9 +3002,9 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_discovered_endpoints(
         self,
+        *,
         pentest_job_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         prefix: Optional[str] = None,
@@ -3015,10 +3015,10 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_discovered_endpoints(
-                pentest_job_id=pentest_job_id,
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
+                pentest_job_id=pentest_job_id,
+                agent_space_id=agent_space_id,
                 prefix=prefix,
                 next_token=_token,
             )
@@ -3032,8 +3032,8 @@ class AsyncSecurityAgentClient:
 
     async def list_findings(
         self,
-        agent_space_id: str,
         *,
+        agent_space_id: str,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         pentest_job_id: Optional[str] = None,
@@ -3117,8 +3117,8 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_findings(
         self,
-        agent_space_id: str,
         *,
+        agent_space_id: str,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         pentest_job_id: Optional[str] = None,
@@ -3137,11 +3137,11 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_findings(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 pentest_job_id=pentest_job_id,
                 code_review_job_id=code_review_job_id,
+                agent_space_id=agent_space_id,
                 next_token=_token,
                 risk_type=risk_type,
                 risk_level=risk_level,
@@ -3159,8 +3159,8 @@ class AsyncSecurityAgentClient:
 
     async def list_integrated_resources(
         self,
-        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         integration_id: Optional[
             "capo_securityagent.types.integration_id.IntegrationId"
@@ -3229,8 +3229,8 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_integrated_resources(
         self,
-        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         integration_id: Optional[
             "capo_securityagent.types.integration_id.IntegrationId"
@@ -3244,8 +3244,8 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_integrated_resources(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
+                agent_space_id=agent_space_id,
                 integration_id=integration_id,
                 resource_type=resource_type,
                 next_token=_token,
@@ -3261,9 +3261,9 @@ class AsyncSecurityAgentClient:
 
     async def list_memberships(
         self,
+        *,
         application_id: "capo_securityagent.types.application_id.ApplicationId",
         agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         member_type: Optional[
             "capo_securityagent.types.membership_type_filter.MembershipTypeFilter"
@@ -3323,9 +3323,9 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_memberships(
         self,
+        *,
         application_id: "capo_securityagent.types.application_id.ApplicationId",
         agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         member_type: Optional[
             "capo_securityagent.types.membership_type_filter.MembershipTypeFilter"
@@ -3336,9 +3336,9 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_memberships(
+                config_overrides=config_overrides,
                 application_id=application_id,
                 agent_space_id=agent_space_id,
-                config_overrides=config_overrides,
                 member_type=member_type,
                 max_results=max_results,
                 next_token=_token,
@@ -3353,9 +3353,9 @@ class AsyncSecurityAgentClient:
 
     async def list_pentest_jobs_for_pentest(
         self,
+        *,
         pentest_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -3413,9 +3413,9 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_pentest_jobs_for_pentest(
         self,
+        *,
         pentest_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -3426,10 +3426,10 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_pentest_jobs_for_pentest(
-                pentest_id=pentest_id,
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
+                pentest_id=pentest_id,
+                agent_space_id=agent_space_id,
                 next_token=_token,
                 job_type=job_type,
             )
@@ -3443,8 +3443,8 @@ class AsyncSecurityAgentClient:
 
     async def list_pentest_job_tasks(
         self,
-        agent_space_id: str,
         *,
+        agent_space_id: str,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         pentest_job_id: Optional[str] = None,
@@ -3508,8 +3508,8 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_pentest_job_tasks(
         self,
-        agent_space_id: str,
         *,
+        agent_space_id: str,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         pentest_job_id: Optional[str] = None,
@@ -3520,8 +3520,8 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_pentest_job_tasks(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
+                agent_space_id=agent_space_id,
                 max_results=max_results,
                 pentest_job_id=pentest_job_id,
                 step_name=step_name,
@@ -3538,8 +3538,8 @@ class AsyncSecurityAgentClient:
 
     async def list_pentests(
         self,
-        agent_space_id: str,
         *,
+        agent_space_id: str,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -3591,8 +3591,8 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_pentests(
         self,
-        agent_space_id: str,
         *,
+        agent_space_id: str,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -3600,10 +3600,10 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_pentests(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                agent_space_id=agent_space_id,
             )
             _page = _resolve_path(_response, ("pentest_summaries",))
             for _item in _page or []:
@@ -3615,8 +3615,8 @@ class AsyncSecurityAgentClient:
 
     async def list_security_requirements(
         self,
-        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         *,
+        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
@@ -3673,8 +3673,8 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_security_requirements(
         self,
-        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         *,
+        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
@@ -3682,8 +3682,8 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_security_requirements(
-                pack_id=pack_id,
                 config_overrides=config_overrides,
+                pack_id=pack_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3697,8 +3697,8 @@ class AsyncSecurityAgentClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_securityagent.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_securityagent.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Returns the tags associated with the specified resource.</p>
@@ -3742,9 +3742,9 @@ class AsyncSecurityAgentClient:
 
     async def list_threat_model_jobs(
         self,
+        *,
         threat_model_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -3798,9 +3798,9 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_threat_model_jobs(
         self,
+        *,
         threat_model_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -3808,10 +3808,10 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_threat_model_jobs(
-                threat_model_id=threat_model_id,
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
+                threat_model_id=threat_model_id,
+                agent_space_id=agent_space_id,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("threat_model_job_summaries",))
@@ -3824,9 +3824,9 @@ class AsyncSecurityAgentClient:
 
     async def list_threat_model_job_tasks(
         self,
+        *,
         agent_space_id: str,
         threat_model_job_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -3880,9 +3880,9 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_threat_model_job_tasks(
         self,
+        *,
         agent_space_id: str,
         threat_model_job_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -3890,10 +3890,10 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_threat_model_job_tasks(
-                agent_space_id=agent_space_id,
-                threat_model_job_id=threat_model_job_id,
                 config_overrides=config_overrides,
+                agent_space_id=agent_space_id,
                 max_results=max_results,
+                threat_model_job_id=threat_model_job_id,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("threat_model_job_task_summaries",))
@@ -3906,8 +3906,8 @@ class AsyncSecurityAgentClient:
 
     async def list_threat_models(
         self,
-        agent_space_id: str,
         *,
+        agent_space_id: str,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -3959,8 +3959,8 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_threat_models(
         self,
-        agent_space_id: str,
         *,
+        agent_space_id: str,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
@@ -3968,10 +3968,10 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_threat_models(
-                agent_space_id=agent_space_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                agent_space_id=agent_space_id,
             )
             _page = _resolve_path(_response, ("threat_model_summaries",))
             for _item in _page or []:
@@ -3983,9 +3983,9 @@ class AsyncSecurityAgentClient:
 
     async def list_threats(
         self,
+        *,
         threat_job_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
@@ -4039,9 +4039,9 @@ class AsyncSecurityAgentClient:
 
     async def iter_list_threats(
         self,
+        *,
         threat_job_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         next_token: Optional["capo_securityagent.types.next_token.NextToken"] = None,
         max_results: Optional["capo_securityagent.types.max_results.MaxResults"] = None,
@@ -4049,9 +4049,9 @@ class AsyncSecurityAgentClient:
         _token = next_token
         while True:
             _response = await self.list_threats(
+                config_overrides=config_overrides,
                 threat_job_id=threat_job_id,
                 agent_space_id=agent_space_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4146,9 +4146,9 @@ class AsyncSecurityAgentClient:
 
     async def start_code_remediation(
         self,
+        *,
         agent_space_id: str,
         finding_ids: "capo_securityagent.types.finding_id_list.FindingIdList",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         pentest_job_id: Optional[str] = None,
         code_review_job_id: Optional[str] = None,
@@ -4202,9 +4202,9 @@ class AsyncSecurityAgentClient:
 
     async def start_code_review_job(
         self,
+        *,
         agent_space_id: str,
         code_review_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         diff_source: Optional["capo_securityagent.types.diff_source.DiffSource"] = None,
     ) -> (
@@ -4256,9 +4256,9 @@ class AsyncSecurityAgentClient:
 
     async def start_pentest_job(
         self,
+        *,
         agent_space_id: str,
         pentest_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         job_type: Optional["capo_securityagent.types.job_type.JobType"] = None,
         selected_finding_ids: Optional[
@@ -4320,9 +4320,9 @@ class AsyncSecurityAgentClient:
 
     async def start_threat_model_job(
         self,
+        *,
         agent_space_id: str,
         threat_model_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.start_threat_model_job_output.StartThreatModelJobOutput":
         """<p>Starts a new threat model job for a threat model configuration.</p>
@@ -4368,9 +4368,9 @@ class AsyncSecurityAgentClient:
 
     async def stop_code_review_job(
         self,
+        *,
         agent_space_id: str,
         code_review_job_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.stop_code_review_job_output.StopCodeReviewJobOutput":
         """<p>Stops a running code review job. The job transitions to a stopping state and then to stopped after cleanup completes.</p>
@@ -4416,9 +4416,9 @@ class AsyncSecurityAgentClient:
 
     async def stop_pentest_job(
         self,
+        *,
         agent_space_id: str,
         pentest_job_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         pause: Optional[bool] = None,
     ) -> "capo_securityagent.types.stop_pentest_job_output.StopPentestJobOutput":
@@ -4468,9 +4468,9 @@ class AsyncSecurityAgentClient:
 
     async def stop_threat_model_job(
         self,
+        *,
         agent_space_id: str,
         threat_model_job_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> (
         "capo_securityagent.types.stop_threat_model_job_output.StopThreatModelJobOutput"
@@ -4518,9 +4518,9 @@ class AsyncSecurityAgentClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_securityagent.types.resource_arn.ResourceArn",
         tags: "capo_securityagent.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.tag_resource_output.TagResourceOutput":
         """<p>Adds tags to a resource.</p>
@@ -4566,9 +4566,9 @@ class AsyncSecurityAgentClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_securityagent.types.resource_arn.ResourceArn",
         tag_keys: "capo_securityagent.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes tags from a resource.</p>
@@ -4614,9 +4614,9 @@ class AsyncSecurityAgentClient:
 
     async def update_code_review(
         self,
+        *,
         code_review_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         title: Optional[str] = None,
         assets: Optional["capo_securityagent.types.assets.Assets"] = None,
@@ -4733,9 +4733,9 @@ class AsyncSecurityAgentClient:
 
     async def update_finding(
         self,
+        *,
         finding_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         name: Optional[str] = None,
         description: Optional[str] = None,
@@ -4819,10 +4819,10 @@ class AsyncSecurityAgentClient:
 
     async def update_integrated_resources(
         self,
+        *,
         agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         items: "capo_securityagent.types.integrated_resource_input_item_list.IntegratedResourceInputItemList",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.update_integrated_resources_output.UpdateIntegratedResourcesOutput":
         """<p>Updates the integrated resources for an agent space, including their capabilities.</p>
@@ -4876,9 +4876,9 @@ class AsyncSecurityAgentClient:
 
     async def update_pentest(
         self,
+        *,
         pentest_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         title: Optional[str] = None,
         assets: Optional["capo_securityagent.types.assets.Assets"] = None,
@@ -5026,9 +5026,9 @@ class AsyncSecurityAgentClient:
 
     async def update_threat(
         self,
+        *,
         threat_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         title: Optional[str] = None,
         status: Optional["capo_securityagent.types.threat_status.ThreatStatus"] = None,
@@ -5140,9 +5140,9 @@ class AsyncSecurityAgentClient:
 
     async def update_threat_model(
         self,
+        *,
         threat_model_id: str,
         agent_space_id: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         title: Optional[str] = None,
         description: Optional[str] = None,
@@ -5247,8 +5247,8 @@ class AsyncSecurityAgentClient:
 
     async def verify_target_domain(
         self,
-        target_domain_id: "capo_securityagent.types.target_domain_id.TargetDomainId",
         *,
+        target_domain_id: "capo_securityagent.types.target_domain_id.TargetDomainId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> (
         "capo_securityagent.types.verify_target_domain_output.VerifyTargetDomainOutput"
@@ -5294,8 +5294,8 @@ class AsyncSecurityAgentClient:
 
     async def create_agent_space(
         self,
-        name: "capo_securityagent.types.agent_name.AgentName",
         *,
+        name: "capo_securityagent.types.agent_name.AgentName",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         description: Optional[str] = None,
         aws_resources: Optional[
@@ -5369,8 +5369,8 @@ class AsyncSecurityAgentClient:
 
     async def update_agent_space(
         self,
-        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         name: Optional["capo_securityagent.types.agent_name.AgentName"] = None,
         description: Optional[str] = None,
@@ -5440,8 +5440,8 @@ class AsyncSecurityAgentClient:
 
     async def delete_agent_space(
         self,
-        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         *,
+        agent_space_id: "capo_securityagent.types.agent_space_id.AgentSpaceId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_agent_space_output.DeleteAgentSpaceOutput":
         """<p>Deletes an agent space and all of its associated resources, including pentests, findings, and artifacts.</p>
@@ -5558,8 +5558,8 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_agent_spaces(
         self,
-        agent_space_ids: "capo_securityagent.types.agent_space_id_list.AgentSpaceIdList",
         *,
+        agent_space_ids: "capo_securityagent.types.agent_space_id_list.AgentSpaceIdList",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_agent_spaces_output.BatchGetAgentSpacesOutput":
         """<p>Retrieves information about one or more agent spaces.</p>
@@ -5666,8 +5666,8 @@ class AsyncSecurityAgentClient:
 
     async def get_application(
         self,
-        application_id: "capo_securityagent.types.application_id.ApplicationId",
         *,
+        application_id: "capo_securityagent.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.get_application_response.GetApplicationResponse":
         """<p>Retrieves information about an application.</p>
@@ -5711,8 +5711,8 @@ class AsyncSecurityAgentClient:
 
     async def update_application(
         self,
-        application_id: "capo_securityagent.types.application_id.ApplicationId",
         *,
+        application_id: "capo_securityagent.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         role_arn: Optional["capo_securityagent.types.role_arn.RoleArn"] = None,
         default_kms_key_id: Optional[
@@ -5768,8 +5768,8 @@ class AsyncSecurityAgentClient:
 
     async def delete_application(
         self,
-        application_id: "capo_securityagent.types.application_id.ApplicationId",
         *,
+        application_id: "capo_securityagent.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> None:
         """<p>Deletes an application and its associated configuration, including IAM Identity Center settings.</p>
@@ -5884,10 +5884,10 @@ class AsyncSecurityAgentClient:
 
     async def create_integration(
         self,
+        *,
         provider: "capo_securityagent.types.provider.Provider",
         input: "capo_securityagent.types.provider_input.ProviderInput",
         integration_display_name: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         kms_key_id: Optional["capo_securityagent.types.kms_key_id.KmsKeyId"] = None,
         tags: Optional["capo_securityagent.types.tag_map.TagMap"] = None,
@@ -5965,8 +5965,8 @@ class AsyncSecurityAgentClient:
 
     async def get_integration(
         self,
-        integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         *,
+        integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.get_integration_output.GetIntegrationOutput":
         """<p>Retrieves information about an integration.</p>
@@ -6015,9 +6015,9 @@ class AsyncSecurityAgentClient:
 
     async def update_integration(
         self,
+        *,
         integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         webhook_action: "capo_securityagent.types.webhook_action.WebhookAction",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.update_integration_output.UpdateIntegrationOutput":
         """<p>Creates an integration's webhook, or rotates the HMAC signing secret of an existing one. The secret is returned only once, in this response, and cannot be retrieved again.</p>
@@ -6079,8 +6079,8 @@ class AsyncSecurityAgentClient:
 
     async def delete_integration(
         self,
-        integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         *,
+        integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_integration_output.DeleteIntegrationOutput":
         """<p>Deletes an integration with a third-party provider.</p>
@@ -6218,8 +6218,8 @@ class AsyncSecurityAgentClient:
 
     async def describe_private_connection(
         self,
-        private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         *,
+        private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.describe_private_connection_output.DescribePrivateConnectionOutput":
         """<p>Retrieves the details of a private connection.</p>
@@ -6268,8 +6268,8 @@ class AsyncSecurityAgentClient:
 
     async def delete_private_connection(
         self,
-        private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         *,
+        private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_private_connection_output.DeletePrivateConnectionOutput":
         """<p>Deletes a private connection.</p>
@@ -6394,9 +6394,9 @@ class AsyncSecurityAgentClient:
 
     async def create_private_connection(
         self,
+        *,
         private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         mode: "capo_securityagent.types.private_connection_mode.PrivateConnectionMode",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         tags: Optional["capo_securityagent.types.tag_map.TagMap"] = None,
     ) -> "capo_securityagent.types.create_private_connection_output.CreatePrivateConnectionOutput":
@@ -6462,9 +6462,9 @@ class AsyncSecurityAgentClient:
 
     async def update_private_connection_certificate(
         self,
+        *,
         private_connection_name: "capo_securityagent.types.private_connection_name.PrivateConnectionName",
         certificate: "capo_securityagent.types.certificate_chain.CertificateChain",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.update_private_connection_certificate_output.UpdatePrivateConnectionCertificateOutput":
         """<p>Updates the certificate associated with a private connection. Certificates can be added or replaced but not removed.</p>
@@ -6528,8 +6528,8 @@ class AsyncSecurityAgentClient:
 
     async def create_security_requirement_pack(
         self,
-        name: "capo_securityagent.types.security_requirement_pack_name.SecurityRequirementPackName",
         *,
+        name: "capo_securityagent.types.security_requirement_pack_name.SecurityRequirementPackName",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         description: Optional[str] = None,
         status: Optional[
@@ -6597,8 +6597,8 @@ class AsyncSecurityAgentClient:
 
     async def get_security_requirement_pack(
         self,
-        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         *,
+        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.get_security_requirement_pack_output.GetSecurityRequirementPackOutput":
         """<p>Retrieves information about a security requirement pack.</p>
@@ -6647,8 +6647,8 @@ class AsyncSecurityAgentClient:
 
     async def update_security_requirement_pack(
         self,
-        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         *,
+        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         name: Optional[
             "capo_securityagent.types.security_requirement_pack_name.SecurityRequirementPackName"
@@ -6714,8 +6714,8 @@ class AsyncSecurityAgentClient:
 
     async def delete_security_requirement_pack(
         self,
-        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         *,
+        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_security_requirement_pack_output.DeleteSecurityRequirementPackOutput":
         """<p>Deletes a customer managed security requirement pack and all its associated security requirements.</p>
@@ -6850,9 +6850,9 @@ class AsyncSecurityAgentClient:
 
     async def create_target_domain(
         self,
+        *,
         target_domain_name: str,
         verification_method: "capo_securityagent.types.domain_verification_method.DomainVerificationMethod",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         tags: Optional["capo_securityagent.types.tag_map.TagMap"] = None,
     ) -> (
@@ -6904,9 +6904,9 @@ class AsyncSecurityAgentClient:
 
     async def update_target_domain(
         self,
+        *,
         target_domain_id: "capo_securityagent.types.target_domain_id.TargetDomainId",
         verification_method: "capo_securityagent.types.domain_verification_method.DomainVerificationMethod",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> (
         "capo_securityagent.types.update_target_domain_output.UpdateTargetDomainOutput"
@@ -6954,8 +6954,8 @@ class AsyncSecurityAgentClient:
 
     async def delete_target_domain(
         self,
-        target_domain_id: "capo_securityagent.types.target_domain_id.TargetDomainId",
         *,
+        target_domain_id: "capo_securityagent.types.target_domain_id.TargetDomainId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> (
         "capo_securityagent.types.delete_target_domain_output.DeleteTargetDomainOutput"
@@ -7072,8 +7072,8 @@ class AsyncSecurityAgentClient:
 
     async def batch_get_target_domains(
         self,
-        target_domain_ids: "capo_securityagent.types.target_domain_id_list.TargetDomainIdList",
         *,
+        target_domain_ids: "capo_securityagent.types.target_domain_id_list.TargetDomainIdList",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.batch_get_target_domains_output.BatchGetTargetDomainsOutput":
         """<p>Retrieves information about one or more target domains.</p>

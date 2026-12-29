@@ -49,8 +49,8 @@ class CodeSigningConfigResource:
 
     def create(
         self,
-        allowed_publishers: "capo_lambda.types.allowed_publishers.AllowedPublishers",
         *,
+        allowed_publishers: "capo_lambda.types.allowed_publishers.AllowedPublishers",
         config_overrides: Optional[LambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         code_signing_policies: Optional[
@@ -159,8 +159,8 @@ class CodeSigningConfigResource:
 
     def delete_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.delete_code_signing_config_response.DeleteCodeSigningConfigResponse":
         """<p>Deletes the code signing configuration. You can delete the code signing configuration only if no function is using it. </p>
@@ -207,8 +207,8 @@ class CodeSigningConfigResource:
 
     def get_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_code_signing_config_response.GetCodeSigningConfigResponse":
         """<p>Returns information about the specified code signing configuration.</p>
@@ -254,8 +254,8 @@ class CodeSigningConfigResource:
 
     def list_functions_by_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,
@@ -309,8 +309,8 @@ class CodeSigningConfigResource:
 
     def update_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[LambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         allowed_publishers: Optional[
@@ -377,8 +377,8 @@ class AsyncCodeSigningConfigResource:
 
     async def create(
         self,
-        allowed_publishers: "capo_lambda.types.allowed_publishers.AllowedPublishers",
         *,
+        allowed_publishers: "capo_lambda.types.allowed_publishers.AllowedPublishers",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         code_signing_policies: Optional[
@@ -489,8 +489,8 @@ class AsyncCodeSigningConfigResource:
 
     async def delete_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.delete_code_signing_config_response.DeleteCodeSigningConfigResponse":
         """<p>Deletes the code signing configuration. You can delete the code signing configuration only if no function is using it. </p>
@@ -538,8 +538,8 @@ class AsyncCodeSigningConfigResource:
 
     async def get_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_code_signing_config_response.GetCodeSigningConfigResponse":
         """<p>Returns information about the specified code signing configuration.</p>
@@ -586,8 +586,8 @@ class AsyncCodeSigningConfigResource:
 
     async def list_functions_by_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,
@@ -642,8 +642,8 @@ class AsyncCodeSigningConfigResource:
 
     async def update_code_signing_config(
         self,
-        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         *,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
         allowed_publishers: Optional[

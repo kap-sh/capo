@@ -49,9 +49,9 @@ class EnabledControlResource:
 
     def create(
         self,
+        *,
         control_identifier: "capo_controltower.types.control_identifier.ControlIdentifier",
         target_identifier: "capo_controltower.types.target_identifier.TargetIdentifier",
-        *,
         config_overrides: Optional[ControlTowerClientConfig] = None,
         tags: Optional["capo_controltower.types.tag_map.TagMap"] = None,
         parameters: Optional[
@@ -113,8 +113,8 @@ class EnabledControlResource:
 
     def read(
         self,
-        enabled_control_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_control_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_enabled_control_output.GetEnabledControlOutput":
         """<p>Retrieves details about an enabled control. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
@@ -162,9 +162,9 @@ class EnabledControlResource:
 
     def update(
         self,
+        *,
         parameters: "capo_controltower.types.enabled_control_parameters.EnabledControlParameters",
         enabled_control_identifier: "capo_controltower.types.arn.Arn",
-        *,
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.update_enabled_control_output.UpdateEnabledControlOutput":
         """<p> Updates the configuration of an already enabled control.</p> <p>If the enabled control shows an <code>EnablementStatus</code> of SUCCEEDED, supply parameters that are different from the currently configured parameters. Otherwise, Amazon Web Services Control Tower will not accept the request.</p> <p>If the enabled control shows an <code>EnablementStatus</code> of FAILED, Amazon Web Services Control Tower updates the control to match any valid parameters that you supply.</p> <p>If the <code>DriftSummary</code> status for the control shows as <code>DRIFTED</code>, you cannot call this API. Instead, you can update the control by calling the <code>ResetEnabledControl</code> API. Alternatively, you can call <code>DisableControl</code> and then call <code>EnableControl</code> again. Also, you can run an extending governance operation to repair drift. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>. </p>
@@ -287,8 +287,8 @@ class EnabledControlResource:
 
     def reset_enabled_control(
         self,
-        enabled_control_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_control_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> (
         "capo_controltower.types.reset_enabled_control_output.ResetEnabledControlOutput"
@@ -345,9 +345,9 @@ class AsyncEnabledControlResource:
 
     async def create(
         self,
+        *,
         control_identifier: "capo_controltower.types.control_identifier.ControlIdentifier",
         target_identifier: "capo_controltower.types.target_identifier.TargetIdentifier",
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
         tags: Optional["capo_controltower.types.tag_map.TagMap"] = None,
         parameters: Optional[
@@ -410,8 +410,8 @@ class AsyncEnabledControlResource:
 
     async def read(
         self,
-        enabled_control_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_control_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_enabled_control_output.GetEnabledControlOutput":
         """<p>Retrieves details about an enabled control. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
@@ -460,9 +460,9 @@ class AsyncEnabledControlResource:
 
     async def update(
         self,
+        *,
         parameters: "capo_controltower.types.enabled_control_parameters.EnabledControlParameters",
         enabled_control_identifier: "capo_controltower.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.update_enabled_control_output.UpdateEnabledControlOutput":
         """<p> Updates the configuration of an already enabled control.</p> <p>If the enabled control shows an <code>EnablementStatus</code> of SUCCEEDED, supply parameters that are different from the currently configured parameters. Otherwise, Amazon Web Services Control Tower will not accept the request.</p> <p>If the enabled control shows an <code>EnablementStatus</code> of FAILED, Amazon Web Services Control Tower updates the control to match any valid parameters that you supply.</p> <p>If the <code>DriftSummary</code> status for the control shows as <code>DRIFTED</code>, you cannot call this API. Instead, you can update the control by calling the <code>ResetEnabledControl</code> API. Alternatively, you can call <code>DisableControl</code> and then call <code>EnableControl</code> again. Also, you can run an extending governance operation to repair drift. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>. </p>
@@ -587,8 +587,8 @@ class AsyncEnabledControlResource:
 
     async def reset_enabled_control(
         self,
-        enabled_control_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_control_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> (
         "capo_controltower.types.reset_enabled_control_output.ResetEnabledControlOutput"

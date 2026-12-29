@@ -183,11 +183,11 @@ class AsyncLexRuntimeV2Client:
 
     async def delete_session(
         self,
+        *,
         bot_id: "capo_lex_runtime_v2.types.bot_identifier.BotIdentifier",
         bot_alias_id: "capo_lex_runtime_v2.types.bot_alias_identifier.BotAliasIdentifier",
         locale_id: "capo_lex_runtime_v2.types.locale_id.LocaleId",
         session_id: "capo_lex_runtime_v2.types.session_id.SessionId",
-        *,
         config_overrides: Optional[AsyncLexRuntimeV2ClientConfig] = None,
     ) -> "capo_lex_runtime_v2.types.delete_session_response.DeleteSessionResponse":
         """<p>Removes session information for a specified bot, alias, and user ID. </p> <p>You can use this operation to restart a conversation with a bot. When you remove a session, the entire history of the session is removed so that you can start again.</p> <p>You don't need to delete a session. Sessions have a time limit and will expire. Set the session time limit when you create the bot. The default is 5 minutes, but you can specify anything between 1 minute and 24 hours.</p> <p>If you specify a bot or alias ID that doesn't exist, you receive a <code>BadRequestException.</code> </p> <p>If the locale doesn't exist in the bot, or if the locale hasn't been enables for the alias, you receive a <code>BadRequestException</code>.</p>
@@ -243,11 +243,11 @@ class AsyncLexRuntimeV2Client:
 
     async def get_session(
         self,
+        *,
         bot_id: "capo_lex_runtime_v2.types.bot_identifier.BotIdentifier",
         bot_alias_id: "capo_lex_runtime_v2.types.bot_alias_identifier.BotAliasIdentifier",
         locale_id: "capo_lex_runtime_v2.types.locale_id.LocaleId",
         session_id: "capo_lex_runtime_v2.types.session_id.SessionId",
-        *,
         config_overrides: Optional[AsyncLexRuntimeV2ClientConfig] = None,
     ) -> "capo_lex_runtime_v2.types.get_session_response.GetSessionResponse":
         """<p>Returns session information for a specified bot, alias, and user.</p> <p>For example, you can use this operation to retrieve session information for a user that has left a long-running session in use.</p> <p>If the bot, alias, or session identifier doesn't exist, Amazon Lex V2 returns a <code>BadRequestException</code>. If the locale doesn't exist or is not enabled for the alias, you receive a <code>BadRequestException</code>.</p>
@@ -313,12 +313,12 @@ class AsyncLexRuntimeV2Client:
     @asynccontextmanager
     async def put_session(
         self,
+        *,
         bot_id: "capo_lex_runtime_v2.types.bot_identifier.BotIdentifier",
         bot_alias_id: "capo_lex_runtime_v2.types.bot_alias_identifier.BotAliasIdentifier",
         locale_id: "capo_lex_runtime_v2.types.locale_id.LocaleId",
         session_id: "capo_lex_runtime_v2.types.session_id.SessionId",
         session_state: "capo_lex_runtime_v2.types.session_state.SessionState",
-        *,
         config_overrides: Optional[AsyncLexRuntimeV2ClientConfig] = None,
         messages: Optional["capo_lex_runtime_v2.types.messages.Messages"] = None,
         request_attributes: Optional[
@@ -417,12 +417,12 @@ class AsyncLexRuntimeV2Client:
 
     async def recognize_text(
         self,
+        *,
         bot_id: "capo_lex_runtime_v2.types.bot_identifier.BotIdentifier",
         bot_alias_id: "capo_lex_runtime_v2.types.bot_alias_identifier.BotAliasIdentifier",
         locale_id: "capo_lex_runtime_v2.types.locale_id.LocaleId",
         session_id: "capo_lex_runtime_v2.types.session_id.SessionId",
         text: "capo_lex_runtime_v2.types.text.Text",
-        *,
         config_overrides: Optional[AsyncLexRuntimeV2ClientConfig] = None,
         session_state: Optional[
             "capo_lex_runtime_v2.types.session_state.SessionState"
@@ -518,12 +518,12 @@ class AsyncLexRuntimeV2Client:
     @asynccontextmanager
     async def recognize_utterance(
         self,
+        *,
         bot_id: "capo_lex_runtime_v2.types.bot_identifier.BotIdentifier",
         bot_alias_id: "capo_lex_runtime_v2.types.bot_alias_identifier.BotAliasIdentifier",
         locale_id: "capo_lex_runtime_v2.types.locale_id.LocaleId",
         session_id: "capo_lex_runtime_v2.types.session_id.SessionId",
         request_content_type: "capo_lex_runtime_v2.types.non_empty_string.NonEmptyString",
-        *,
         config_overrides: Optional[AsyncLexRuntimeV2ClientConfig] = None,
         session_state: Optional[
             "capo_lex_runtime_v2.types.sensitive_non_empty_string.SensitiveNonEmptyString"
@@ -637,12 +637,12 @@ class AsyncLexRuntimeV2Client:
     @asynccontextmanager
     async def start_conversation(
         self,
+        *,
         bot_id: "capo_lex_runtime_v2.types.bot_identifier.BotIdentifier",
         bot_alias_id: "capo_lex_runtime_v2.types.bot_alias_identifier.BotAliasIdentifier",
         locale_id: "capo_lex_runtime_v2.types.locale_id.LocaleId",
         session_id: "capo_lex_runtime_v2.types.session_id.SessionId",
         request_event_stream: "AsyncIterator[capo_lex_runtime_v2.types.start_conversation_request_event_stream._StartConversationRequestEventStream] | capo_lex_runtime_v2.types.start_conversation_request_event_stream._StartConversationRequestEventStream",
-        *,
         config_overrides: Optional[AsyncLexRuntimeV2ClientConfig] = None,
         conversation_mode: Optional[
             "capo_lex_runtime_v2.types.conversation_mode.ConversationMode"

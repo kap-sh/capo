@@ -49,11 +49,11 @@ class ClusterResource:
 
     def create(
         self,
+        *,
         cluster_name: "capo_pcs.types.cluster_name.ClusterName",
         scheduler: "capo_pcs.types.scheduler_request.SchedulerRequest",
         size: "capo_pcs.types.size.Size",
         networking: "capo_pcs.types.networking_request.NetworkingRequest",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
         slurm_configuration: Optional[
             "capo_pcs.types.cluster_slurm_configuration_request.ClusterSlurmConfigurationRequest"
@@ -123,8 +123,8 @@ class ClusterResource:
 
     def update(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[PCSClientConfig] = None,
         client_token: Optional["capo_pcs.types.sb_client_token.SBClientToken"] = None,
         slurm_configuration: Optional[
@@ -190,8 +190,8 @@ class ClusterResource:
 
     def delete_cluster(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[PCSClientConfig] = None,
         client_token: Optional["capo_pcs.types.sb_client_token.SBClientToken"] = None,
     ) -> "capo_pcs.types.delete_cluster_response.DeleteClusterResponse":
@@ -245,8 +245,8 @@ class ClusterResource:
 
     def get_cluster(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[PCSClientConfig] = None,
     ) -> "capo_pcs.types.get_cluster_response.GetClusterResponse":
         """<p>Returns detailed information about a running cluster in your account. This API action provides networking information, endpoint information for communication with the scheduler, and provisioning status.</p>
@@ -295,9 +295,9 @@ class ClusterResource:
 
     def register_compute_node_group_instance(
         self,
+        *,
         cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         bootstrap_id: "capo_pcs.types.bootstrap_id.BootstrapId",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
     ) -> "capo_pcs.types.register_compute_node_group_instance_response.RegisterComputeNodeGroupInstanceResponse":
         """<important> <p>This API action isn't intended for you to use.</p> </important> <p>PCS uses this API action to register the compute nodes it launches in your account.</p>
@@ -415,11 +415,11 @@ class AsyncClusterResource:
 
     async def create(
         self,
+        *,
         cluster_name: "capo_pcs.types.cluster_name.ClusterName",
         scheduler: "capo_pcs.types.scheduler_request.SchedulerRequest",
         size: "capo_pcs.types.size.Size",
         networking: "capo_pcs.types.networking_request.NetworkingRequest",
-        *,
         config_overrides: Optional[AsyncPCSClientConfig] = None,
         slurm_configuration: Optional[
             "capo_pcs.types.cluster_slurm_configuration_request.ClusterSlurmConfigurationRequest"
@@ -490,8 +490,8 @@ class AsyncClusterResource:
 
     async def update(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[AsyncPCSClientConfig] = None,
         client_token: Optional["capo_pcs.types.sb_client_token.SBClientToken"] = None,
         slurm_configuration: Optional[
@@ -558,8 +558,8 @@ class AsyncClusterResource:
 
     async def delete_cluster(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[AsyncPCSClientConfig] = None,
         client_token: Optional["capo_pcs.types.sb_client_token.SBClientToken"] = None,
     ) -> "capo_pcs.types.delete_cluster_response.DeleteClusterResponse":
@@ -614,8 +614,8 @@ class AsyncClusterResource:
 
     async def get_cluster(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[AsyncPCSClientConfig] = None,
     ) -> "capo_pcs.types.get_cluster_response.GetClusterResponse":
         """<p>Returns detailed information about a running cluster in your account. This API action provides networking information, endpoint information for communication with the scheduler, and provisioning status.</p>
@@ -665,9 +665,9 @@ class AsyncClusterResource:
 
     async def register_compute_node_group_instance(
         self,
+        *,
         cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         bootstrap_id: "capo_pcs.types.bootstrap_id.BootstrapId",
-        *,
         config_overrides: Optional[AsyncPCSClientConfig] = None,
     ) -> "capo_pcs.types.register_compute_node_group_instance_response.RegisterComputeNodeGroupInstanceResponse":
         """<important> <p>This API action isn't intended for you to use.</p> </important> <p>PCS uses this API action to register the compute nodes it launches in your account.</p>

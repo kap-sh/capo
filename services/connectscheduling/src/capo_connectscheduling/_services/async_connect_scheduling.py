@@ -176,10 +176,10 @@ class AsyncConnectSchedulingClient:
 
     async def approve_time_off(
         self,
+        *,
         instance_id: "capo_connectscheduling.types.instance_id_or_arn.InstanceIdOrArn",
         user_id: "capo_connectscheduling.types.user_id_or_arn.UserIdOrArn",
         time_off_id: "capo_connectscheduling.types.time_off_id.TimeOffId",
-        *,
         config_overrides: Optional[AsyncConnectSchedulingClientConfig] = None,
         description: Optional[
             "capo_connectscheduling.types.description.Description"
@@ -265,10 +265,10 @@ class AsyncConnectSchedulingClient:
 
     async def cancel_time_off(
         self,
+        *,
         instance_id: "capo_connectscheduling.types.instance_id_or_arn.InstanceIdOrArn",
         user_id: "capo_connectscheduling.types.user_id_or_arn.UserIdOrArn",
         time_off_id: "capo_connectscheduling.types.time_off_id.TimeOffId",
-        *,
         config_overrides: Optional[AsyncConnectSchedulingClientConfig] = None,
         description: Optional[
             "capo_connectscheduling.types.description.Description"
@@ -346,13 +346,13 @@ class AsyncConnectSchedulingClient:
 
     async def create_time_off(
         self,
+        *,
         instance_id: "capo_connectscheduling.types.instance_id_or_arn.InstanceIdOrArn",
         user_id: "capo_connectscheduling.types.user_id_or_arn.UserIdOrArn",
         shift_activity_id: "capo_connectscheduling.types.shift_activity_id_or_arn.ShiftActivityIdOrArn",
         start_at: datetime.datetime,
         end_at: datetime.datetime,
         approval_type: "capo_connectscheduling.types.approval_type.ApprovalType",
-        *,
         config_overrides: Optional[AsyncConnectSchedulingClientConfig] = None,
         description: Optional[
             "capo_connectscheduling.types.description.Description"
@@ -450,10 +450,10 @@ class AsyncConnectSchedulingClient:
 
     async def get_time_off(
         self,
+        *,
         instance_id: "capo_connectscheduling.types.instance_id_or_arn.InstanceIdOrArn",
         user_id: "capo_connectscheduling.types.user_id_or_arn.UserIdOrArn",
         time_off_id: "capo_connectscheduling.types.time_off_id.TimeOffId",
-        *,
         config_overrides: Optional[AsyncConnectSchedulingClientConfig] = None,
     ) -> "capo_connectscheduling.types.get_time_off_response.GetTimeOffResponse":
         """<p>Returns a time off request, including its current status and validation results.</p>
@@ -522,11 +522,11 @@ class AsyncConnectSchedulingClient:
 
     async def put_time_off_balance(
         self,
+        *,
         instance_id: "capo_connectscheduling.types.instance_id_or_arn.InstanceIdOrArn",
         user_id: "capo_connectscheduling.types.user_id_or_arn.UserIdOrArn",
         shift_activity_id: "capo_connectscheduling.types.shift_activity_id_or_arn.ShiftActivityIdOrArn",
         balance: "capo_connectscheduling.types.duration.Duration",
-        *,
         config_overrides: Optional[AsyncConnectSchedulingClientConfig] = None,
     ) -> "capo_connectscheduling.types.put_time_off_balance_response.PutTimeOffBalanceResponse":
         """<p>Sets the time off balance for one user and shift activity. The value replaces the existing balance rather than adjusting it, so you can safely retry the call. This operation can't remove a balance. To remove one, upload a blank balance in the Connect Customer admin website. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/upload-timeoff-balance.html">Import an agent's time off balance</a> in the <i>Connect Customer Administrator Guide</i>.</p>
@@ -588,10 +588,10 @@ class AsyncConnectSchedulingClient:
 
     async def reject_time_off(
         self,
+        *,
         instance_id: "capo_connectscheduling.types.instance_id_or_arn.InstanceIdOrArn",
         user_id: "capo_connectscheduling.types.user_id_or_arn.UserIdOrArn",
         time_off_id: "capo_connectscheduling.types.time_off_id.TimeOffId",
-        *,
         config_overrides: Optional[AsyncConnectSchedulingClientConfig] = None,
         description: Optional[
             "capo_connectscheduling.types.description.Description"

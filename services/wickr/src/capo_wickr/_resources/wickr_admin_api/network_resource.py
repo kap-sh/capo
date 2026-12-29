@@ -46,9 +46,9 @@ class NetworkResource:
 
     def create(
         self,
+        *,
         network_name: "capo_wickr.types.generic_string.GenericString",
         access_level: "capo_wickr.types.access_level.AccessLevel",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         enable_premium_free_trial: Optional[bool] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
@@ -138,8 +138,8 @@ class NetworkResource:
 
     def read(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
     ) -> "capo_wickr.types.get_network_response.GetNetworkResponse":
         """<p>Retrieves detailed information about a specific Wickr network, including its configuration, access level, and status.</p>
@@ -197,9 +197,9 @@ class NetworkResource:
 
     def update(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         network_name: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[WickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
         encryption_key_arn: Optional[
@@ -281,8 +281,8 @@ class NetworkResource:
 
     def delete(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[WickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
     ) -> "capo_wickr.types.delete_network_response.DeleteNetworkResponse":
@@ -430,9 +430,9 @@ class AsyncNetworkResource:
 
     async def create(
         self,
+        *,
         network_name: "capo_wickr.types.generic_string.GenericString",
         access_level: "capo_wickr.types.access_level.AccessLevel",
-        *,
         config_overrides: Optional[AsyncWickrClientConfig] = None,
         enable_premium_free_trial: Optional[bool] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
@@ -523,8 +523,8 @@ class AsyncNetworkResource:
 
     async def read(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[AsyncWickrClientConfig] = None,
     ) -> "capo_wickr.types.get_network_response.GetNetworkResponse":
         """<p>Retrieves detailed information about a specific Wickr network, including its configuration, access level, and status.</p>
@@ -583,9 +583,9 @@ class AsyncNetworkResource:
 
     async def update(
         self,
+        *,
         network_id: "capo_wickr.types.network_id.NetworkId",
         network_name: "capo_wickr.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[AsyncWickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
         encryption_key_arn: Optional[
@@ -668,8 +668,8 @@ class AsyncNetworkResource:
 
     async def delete(
         self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
         *,
+        network_id: "capo_wickr.types.network_id.NetworkId",
         config_overrides: Optional[AsyncWickrClientConfig] = None,
         client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
     ) -> "capo_wickr.types.delete_network_response.DeleteNetworkResponse":

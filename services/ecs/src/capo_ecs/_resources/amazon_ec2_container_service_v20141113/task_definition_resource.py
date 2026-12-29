@@ -191,8 +191,8 @@ class TaskDefinitionResource:
     def register_task_definition(
         self,
         family: "capo_ecs.types.string.String",
-        container_definitions: "capo_ecs.types.container_definitions.ContainerDefinitions",
         *,
+        container_definitions: "capo_ecs.types.container_definitions.ContainerDefinitions",
         config_overrides: Optional[ECSClientConfig] = None,
         task_role_arn: Optional["capo_ecs.types.string.String"] = None,
         execution_role_arn: Optional["capo_ecs.types.string.String"] = None,
@@ -505,8 +505,8 @@ class AsyncTaskDefinitionResource:
     async def register_task_definition(
         self,
         family: "capo_ecs.types.string.String",
-        container_definitions: "capo_ecs.types.container_definitions.ContainerDefinitions",
         *,
+        container_definitions: "capo_ecs.types.container_definitions.ContainerDefinitions",
         config_overrides: Optional[AsyncECSClientConfig] = None,
         task_role_arn: Optional["capo_ecs.types.string.String"] = None,
         execution_role_arn: Optional["capo_ecs.types.string.String"] = None,

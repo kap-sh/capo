@@ -350,10 +350,10 @@ class DirectConnectClient:
 
     def accept_direct_connect_gateway_association_proposal(
         self,
-        direct_connect_gateway_id: "capo_direct_connect.types.direct_connect_gateway_id.DirectConnectGatewayId",
         proposal_id: "capo_direct_connect.types.direct_connect_gateway_association_proposal_id.DirectConnectGatewayAssociationProposalId",
-        associated_gateway_owner_account: "capo_direct_connect.types.owner_account.OwnerAccount",
         *,
+        direct_connect_gateway_id: "capo_direct_connect.types.direct_connect_gateway_id.DirectConnectGatewayId",
+        associated_gateway_owner_account: "capo_direct_connect.types.owner_account.OwnerAccount",
         config_overrides: Optional[DirectConnectClientConfig] = None,
         override_allowed_prefixes_to_direct_connect_gateway: Optional[
             "capo_direct_connect.types.route_filter_prefix_list.RouteFilterPrefixList"
@@ -422,12 +422,12 @@ class DirectConnectClient:
 
     def allocate_connection_on_interconnect(
         self,
-        bandwidth: "capo_direct_connect.types.bandwidth.Bandwidth",
         connection_name: "capo_direct_connect.types.connection_name.ConnectionName",
+        *,
+        bandwidth: "capo_direct_connect.types.bandwidth.Bandwidth",
         owner_account: "capo_direct_connect.types.owner_account.OwnerAccount",
         interconnect_id: "capo_direct_connect.types.interconnect_id.InterconnectId",
         vlan: "capo_direct_connect.types.vlan.VLAN",
-        *,
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.connection.Connection":
         """<note> <p>Deprecated. Use <a>AllocateHostedConnection</a> instead.</p> </note> <p>Creates a hosted connection on an interconnect.</p> <p>Allocates a VLAN number and a specified amount of bandwidth for use by a hosted connection on the specified interconnect.</p> <note> <p>Intended for use by Direct Connect Partners only.</p> </note>
@@ -490,11 +490,11 @@ class DirectConnectClient:
     def allocate_hosted_connection(
         self,
         connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
+        *,
         owner_account: "capo_direct_connect.types.owner_account.OwnerAccount",
         bandwidth: "capo_direct_connect.types.bandwidth.Bandwidth",
         connection_name: "capo_direct_connect.types.connection_name.ConnectionName",
         vlan: "capo_direct_connect.types.vlan.VLAN",
-        *,
         config_overrides: Optional[DirectConnectClientConfig] = None,
         tags: Optional["capo_direct_connect.types.tag_list.TagList"] = None,
     ) -> "capo_direct_connect.types.connection.Connection":
@@ -563,9 +563,9 @@ class DirectConnectClient:
     def allocate_private_virtual_interface(
         self,
         connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
+        *,
         owner_account: "capo_direct_connect.types.owner_account.OwnerAccount",
         new_private_virtual_interface_allocation: "capo_direct_connect.types.new_private_virtual_interface_allocation.NewPrivateVirtualInterfaceAllocation",
-        *,
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.virtual_interface.VirtualInterface":
         """<p>Provisions a private virtual interface to be owned by the specified Amazon Web Services account.</p> <p>Virtual interfaces created using this action must be confirmed by the owner using <a>ConfirmPrivateVirtualInterface</a>. Until then, the virtual interface is in the <code>Confirming</code> state and is not available to handle traffic.</p>
@@ -629,9 +629,9 @@ class DirectConnectClient:
     def allocate_public_virtual_interface(
         self,
         connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
+        *,
         owner_account: "capo_direct_connect.types.owner_account.OwnerAccount",
         new_public_virtual_interface_allocation: "capo_direct_connect.types.new_public_virtual_interface_allocation.NewPublicVirtualInterfaceAllocation",
-        *,
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.virtual_interface.VirtualInterface":
         """<p>Provisions a public virtual interface to be owned by the specified Amazon Web Services account.</p> <p>The owner of a connection calls this function to provision a public virtual interface to be owned by the specified Amazon Web Services account.</p> <p>Virtual interfaces created using this function must be confirmed by the owner using <a>ConfirmPublicVirtualInterface</a>. Until this step has been completed, the virtual interface is in the <code>confirming</code> state and is not available to handle traffic.</p> <p>When creating an IPv6 public virtual interface, omit the Amazon address and customer address. IPv6 addresses are automatically assigned from the Amazon pool of IPv6 addresses; you cannot specify custom IPv6 addresses.</p>
@@ -695,9 +695,9 @@ class DirectConnectClient:
     def allocate_transit_virtual_interface(
         self,
         connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
+        *,
         owner_account: "capo_direct_connect.types.owner_account.OwnerAccount",
         new_transit_virtual_interface_allocation: "capo_direct_connect.types.new_transit_virtual_interface_allocation.NewTransitVirtualInterfaceAllocation",
-        *,
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.allocate_transit_virtual_interface_result.AllocateTransitVirtualInterfaceResult":
         """<p>Provisions a transit virtual interface to be owned by the specified Amazon Web Services account. Use this type of interface to connect a transit gateway to your Direct Connect gateway.</p> <p>The owner of a connection provisions a transit virtual interface to be owned by the specified Amazon Web Services account.</p> <p>After you create a transit virtual interface, it must be confirmed by the owner using <a>ConfirmTransitVirtualInterface</a>. Until this step has been completed, the transit virtual interface is in the <code>requested</code> state and is not available to handle traffic.</p>
@@ -887,8 +887,8 @@ class DirectConnectClient:
     def associate_hosted_connection(
         self,
         connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
-        parent_connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
         *,
+        parent_connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.connection.Connection":
         """<p>Associates a hosted connection and its virtual interfaces with a link aggregation group (LAG) or interconnect. If the target interconnect or LAG has an existing hosted connection with a conflicting VLAN number or IP address, the operation fails. This action temporarily interrupts the hosted connection's connectivity to Amazon Web Services as it is being migrated.</p> <note> <p>Intended for use by Direct Connect Partners only.</p> </note>
@@ -1014,8 +1014,8 @@ class DirectConnectClient:
     def associate_virtual_interface(
         self,
         virtual_interface_id: "capo_direct_connect.types.virtual_interface_id.VirtualInterfaceId",
-        connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
         *,
+        connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.virtual_interface.VirtualInterface":
         """<p>Associates a virtual interface with a specified link aggregation group (LAG) or connection. Connectivity to Amazon Web Services is temporarily interrupted as the virtual interface is being migrated. If the target connection or LAG has an associated virtual interface with a conflicting VLAN number or a conflicting IP address, the operation fails.</p> <p>Virtual interfaces associated with a hosted connection cannot be associated with a LAG; hosted connections must be migrated along with their virtual interfaces using <a>AssociateHostedConnection</a>.</p> <p>To reassociate a virtual interface to a new connection or LAG, the requester must own either the virtual interface itself or the connection to which the virtual interface is currently associated. Additionally, the requester must own the connection or LAG for the association.</p>
@@ -1316,8 +1316,8 @@ class DirectConnectClient:
     def confirm_transit_virtual_interface(
         self,
         virtual_interface_id: "capo_direct_connect.types.virtual_interface_id.VirtualInterfaceId",
-        direct_connect_gateway_id: "capo_direct_connect.types.direct_connect_gateway_id.DirectConnectGatewayId",
         *,
+        direct_connect_gateway_id: "capo_direct_connect.types.direct_connect_gateway_id.DirectConnectGatewayId",
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.confirm_transit_virtual_interface_response.ConfirmTransitVirtualInterfaceResponse":
         """<p>Accepts ownership of a transit virtual interface created by another Amazon Web Services account.</p> <p> After the owner of the transit virtual interface makes this call, the specified transit virtual interface is created and made available to handle traffic.</p>
@@ -1440,10 +1440,10 @@ class DirectConnectClient:
 
     def create_connection(
         self,
-        location: "capo_direct_connect.types.location_code.LocationCode",
-        bandwidth: "capo_direct_connect.types.bandwidth.Bandwidth",
         connection_name: "capo_direct_connect.types.connection_name.ConnectionName",
         *,
+        location: "capo_direct_connect.types.location_code.LocationCode",
+        bandwidth: "capo_direct_connect.types.bandwidth.Bandwidth",
         config_overrides: Optional[DirectConnectClientConfig] = None,
         lag_id: Optional["capo_direct_connect.types.lag_id.LagId"] = None,
         tags: Optional["capo_direct_connect.types.tag_list.TagList"] = None,
@@ -1672,9 +1672,9 @@ class DirectConnectClient:
     def create_direct_connect_gateway_association_proposal(
         self,
         direct_connect_gateway_id: "capo_direct_connect.types.direct_connect_gateway_id.DirectConnectGatewayId",
+        *,
         direct_connect_gateway_owner_account: "capo_direct_connect.types.owner_account.OwnerAccount",
         gateway_id: "capo_direct_connect.types.gateway_id_to_associate.GatewayIdToAssociate",
-        *,
         config_overrides: Optional[DirectConnectClientConfig] = None,
         add_allowed_prefixes_to_direct_connect_gateway: Optional[
             "capo_direct_connect.types.route_filter_prefix_list.RouteFilterPrefixList"
@@ -1752,9 +1752,9 @@ class DirectConnectClient:
     def create_interconnect(
         self,
         interconnect_name: "capo_direct_connect.types.interconnect_name.InterconnectName",
+        *,
         bandwidth: "capo_direct_connect.types.bandwidth.Bandwidth",
         location: "capo_direct_connect.types.location_code.LocationCode",
-        *,
         config_overrides: Optional[DirectConnectClientConfig] = None,
         lag_id: Optional["capo_direct_connect.types.lag_id.LagId"] = None,
         tags: Optional["capo_direct_connect.types.tag_list.TagList"] = None,
@@ -1834,11 +1834,11 @@ class DirectConnectClient:
 
     def create_lag(
         self,
+        lag_name: "capo_direct_connect.types.lag_name.LagName",
+        *,
         number_of_connections: "capo_direct_connect.types.count.Count",
         location: "capo_direct_connect.types.location_code.LocationCode",
         connections_bandwidth: "capo_direct_connect.types.bandwidth.Bandwidth",
-        lag_name: "capo_direct_connect.types.lag_name.LagName",
-        *,
         config_overrides: Optional[DirectConnectClientConfig] = None,
         connection_id: Optional[
             "capo_direct_connect.types.connection_id.ConnectionId"
@@ -1935,8 +1935,8 @@ class DirectConnectClient:
     def create_private_virtual_interface(
         self,
         connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
-        new_private_virtual_interface: "capo_direct_connect.types.new_private_virtual_interface.NewPrivateVirtualInterface",
         *,
+        new_private_virtual_interface: "capo_direct_connect.types.new_private_virtual_interface.NewPrivateVirtualInterface",
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.virtual_interface.VirtualInterface":
         """<p>Creates a private virtual interface. A virtual interface is the VLAN that transports Direct Connect traffic. A private virtual interface can be connected to either a Direct Connect gateway or a Virtual Private Gateway (VGW). Connecting the private virtual interface to a Direct Connect gateway enables the possibility for connecting to multiple VPCs, including VPCs in different Amazon Web Services Regions. Connecting the private virtual interface to a VGW only provides access to a single VPC within the same Region.</p> <p>Setting the MTU of a virtual interface to 8500 (jumbo frames) can cause an update to the underlying physical connection if it wasn't updated to support jumbo frames. Updating the connection disrupts network connectivity for all virtual interfaces associated with the connection for up to 30 seconds. To check whether your connection supports jumbo frames, call <a>DescribeConnections</a>. To check whether your virtual interface supports jumbo frames, call <a>DescribeVirtualInterfaces</a>.</p>
@@ -1998,8 +1998,8 @@ class DirectConnectClient:
     def create_public_virtual_interface(
         self,
         connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
-        new_public_virtual_interface: "capo_direct_connect.types.new_public_virtual_interface.NewPublicVirtualInterface",
         *,
+        new_public_virtual_interface: "capo_direct_connect.types.new_public_virtual_interface.NewPublicVirtualInterface",
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.virtual_interface.VirtualInterface":
         """<p>Creates a public virtual interface. A virtual interface is the VLAN that transports Direct Connect traffic. A public virtual interface supports sending traffic to public services of Amazon Web Services such as Amazon S3.</p> <p>When creating an IPv6 public virtual interface (<code>addressFamily</code> is <code>ipv6</code>), leave the <code>customer</code> and <code>amazon</code> address fields blank to use auto-assigned IPv6 space. Custom IPv6 addresses are not supported.</p>
@@ -2061,8 +2061,8 @@ class DirectConnectClient:
     def create_resiliency_group(
         self,
         resiliency_group_name: "capo_direct_connect.types.resiliency_group_name.ResiliencyGroupName",
-        intended_resiliency_model: "capo_direct_connect.types.resiliency_model.ResiliencyModel",
         *,
+        intended_resiliency_model: "capo_direct_connect.types.resiliency_model.ResiliencyModel",
         config_overrides: Optional[DirectConnectClientConfig] = None,
         client_token: Optional[
             "capo_direct_connect.types.idempotency_token.IdempotencyToken"
@@ -2134,8 +2134,8 @@ class DirectConnectClient:
     def create_transit_virtual_interface(
         self,
         connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
-        new_transit_virtual_interface: "capo_direct_connect.types.new_transit_virtual_interface.NewTransitVirtualInterface",
         *,
+        new_transit_virtual_interface: "capo_direct_connect.types.new_transit_virtual_interface.NewTransitVirtualInterface",
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.create_transit_virtual_interface_result.CreateTransitVirtualInterfaceResult":
         """<p>Creates a transit virtual interface. A transit virtual interface should be used to access one or more transit gateways associated with Direct Connect gateways. A transit virtual interface enables the connection of multiple VPCs attached to a transit gateway to a Direct Connect gateway.</p> <important> <p>If you associate your transit gateway with one or more Direct Connect gateways, the Autonomous System Number (ASN) used by the transit gateway and the Direct Connect gateway must be different. For example, if you use the default ASN 64512 for both your the transit gateway and Direct Connect gateway, the association request fails.</p> </important> <p>A jumbo MTU value must be either 1500 or 8500. No other values will be accepted. Setting the MTU of a virtual interface to 8500 (jumbo frames) can cause an update to the underlying physical connection if it wasn't updated to support jumbo frames. Updating the connection disrupts network connectivity for all virtual interfaces associated with the connection for up to 30 seconds. To check whether your connection supports jumbo frames, call <a>DescribeConnections</a>. To check whether your virtual interface supports jumbo frames, call <a>DescribeVirtualInterfaces</a>.</p>
@@ -4060,8 +4060,8 @@ class DirectConnectClient:
     def disassociate_mac_sec_key(
         self,
         connection_id: "capo_direct_connect.types.connection_id.ConnectionId",
-        secret_arn: "capo_direct_connect.types.secret_arn.SecretARN",
         *,
+        secret_arn: "capo_direct_connect.types.secret_arn.SecretARN",
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.disassociate_mac_sec_key_response.DisassociateMacSecKeyResponse":
         """<p>Removes the association between a MAC Security (MACsec) security key and a Direct Connect connection.</p>
@@ -4603,8 +4603,8 @@ class DirectConnectClient:
     def tag_resource(
         self,
         resource_arn: "capo_direct_connect.types.resource_arn.ResourceArn",
-        tags: "capo_direct_connect.types.tag_list.TagList",
         *,
+        tags: "capo_direct_connect.types.tag_list.TagList",
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.tag_resource_response.TagResourceResponse":
         """<p>Adds the specified tags to the specified Direct Connect resource. Each resource can have a maximum of 50 tags.</p> <p>Each tag consists of a key and an optional value. If a tag with the same key is already associated with the resource, this action updates its value.</p>
@@ -4665,8 +4665,8 @@ class DirectConnectClient:
     def untag_resource(
         self,
         resource_arn: "capo_direct_connect.types.resource_arn.ResourceArn",
-        tag_keys: "capo_direct_connect.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_direct_connect.types.tag_key_list.TagKeyList",
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified Direct Connect resource.</p>
@@ -4792,8 +4792,8 @@ class DirectConnectClient:
     def update_connections_billing_mode(
         self,
         connection_ids: "capo_direct_connect.types.connection_id_list.ConnectionIdList",
-        billing_mode: "capo_direct_connect.types.request_billing_mode.RequestBillingMode",
         *,
+        billing_mode: "capo_direct_connect.types.request_billing_mode.RequestBillingMode",
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.update_connections_billing_mode_response.UpdateConnectionsBillingModeResponse":
         """<p>Updates the billing mode for the specified Direct Connect connections. You can update the billing mode for up to 200 connections in a single request.</p>
@@ -4852,8 +4852,8 @@ class DirectConnectClient:
     def update_direct_connect_gateway(
         self,
         direct_connect_gateway_id: "capo_direct_connect.types.direct_connect_gateway_id.DirectConnectGatewayId",
-        new_direct_connect_gateway_name: "capo_direct_connect.types.direct_connect_gateway_name.DirectConnectGatewayName",
         *,
+        new_direct_connect_gateway_name: "capo_direct_connect.types.direct_connect_gateway_name.DirectConnectGatewayName",
         config_overrides: Optional[DirectConnectClientConfig] = None,
     ) -> "capo_direct_connect.types.update_direct_connect_gateway_response.UpdateDirectConnectGatewayResponse":
         """<p>Updates the name of a current Direct Connect gateway.</p>
@@ -5056,8 +5056,8 @@ class DirectConnectClient:
     def update_resiliency_group(
         self,
         resiliency_group_id: "capo_direct_connect.types.resiliency_group_id.ResiliencyGroupId",
-        resiliency_group_name: "capo_direct_connect.types.resiliency_group_name.ResiliencyGroupName",
         *,
+        resiliency_group_name: "capo_direct_connect.types.resiliency_group_name.ResiliencyGroupName",
         config_overrides: Optional[DirectConnectClientConfig] = None,
         client_token: Optional[
             "capo_direct_connect.types.idempotency_token.IdempotencyToken"

@@ -48,6 +48,7 @@ class ReplicationConfigurationTemplateResource:
 
     def create(
         self,
+        *,
         staging_area_subnet_id: "capo_mgn.types.subnet_id.SubnetID",
         associate_default_security_group: bool,
         replication_servers_security_groups_i_ds: "capo_mgn.types.replication_servers_security_groups_i_ds.ReplicationServersSecurityGroupsIDs",
@@ -59,7 +60,6 @@ class ReplicationConfigurationTemplateResource:
         data_plane_routing: "capo_mgn.types.replication_configuration_data_plane_routing.ReplicationConfigurationDataPlaneRouting",
         create_public_ip: bool,
         staging_area_tags: "capo_mgn.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         ebs_encryption_key_arn: Optional["capo_mgn.types.arn.ARN"] = None,
         use_fips_endpoint: Optional[bool] = None,
@@ -182,8 +182,8 @@ class ReplicationConfigurationTemplateResource:
 
     def update(
         self,
-        replication_configuration_template_id: "capo_mgn.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         *,
+        replication_configuration_template_id: "capo_mgn.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         config_overrides: Optional[mgnClientConfig] = None,
         arn: Optional["capo_mgn.types.arn.ARN"] = None,
         staging_area_subnet_id: Optional["capo_mgn.types.subnet_id.SubnetID"] = None,
@@ -351,8 +351,8 @@ class ReplicationConfigurationTemplateResource:
 
     def delete(
         self,
-        replication_configuration_template_id: "capo_mgn.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         *,
+        replication_configuration_template_id: "capo_mgn.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         config_overrides: Optional[mgnClientConfig] = None,
     ) -> "capo_mgn.types.delete_replication_configuration_template_response.DeleteReplicationConfigurationTemplateResponse":
         """<p>Deletes a single Replication Configuration Template by ID</p>
@@ -475,6 +475,7 @@ class AsyncReplicationConfigurationTemplateResource:
 
     async def create(
         self,
+        *,
         staging_area_subnet_id: "capo_mgn.types.subnet_id.SubnetID",
         associate_default_security_group: bool,
         replication_servers_security_groups_i_ds: "capo_mgn.types.replication_servers_security_groups_i_ds.ReplicationServersSecurityGroupsIDs",
@@ -486,7 +487,6 @@ class AsyncReplicationConfigurationTemplateResource:
         data_plane_routing: "capo_mgn.types.replication_configuration_data_plane_routing.ReplicationConfigurationDataPlaneRouting",
         create_public_ip: bool,
         staging_area_tags: "capo_mgn.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         ebs_encryption_key_arn: Optional["capo_mgn.types.arn.ARN"] = None,
         use_fips_endpoint: Optional[bool] = None,
@@ -610,8 +610,8 @@ class AsyncReplicationConfigurationTemplateResource:
 
     async def update(
         self,
-        replication_configuration_template_id: "capo_mgn.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         *,
+        replication_configuration_template_id: "capo_mgn.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         arn: Optional["capo_mgn.types.arn.ARN"] = None,
         staging_area_subnet_id: Optional["capo_mgn.types.subnet_id.SubnetID"] = None,
@@ -780,8 +780,8 @@ class AsyncReplicationConfigurationTemplateResource:
 
     async def delete(
         self,
-        replication_configuration_template_id: "capo_mgn.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         *,
+        replication_configuration_template_id: "capo_mgn.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
     ) -> "capo_mgn.types.delete_replication_configuration_template_response.DeleteReplicationConfigurationTemplateResponse":
         """<p>Deletes a single Replication Configuration Template by ID</p>

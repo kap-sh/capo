@@ -405,8 +405,8 @@ class Dataset:
     def add_dataset_examples(
         self,
         dataset_id: "capo_bedrock_agentcore_control.types.dataset_id.DatasetId",
-        source: "capo_bedrock_agentcore_control.types.data_source_type.DataSourceType",
         *,
+        source: "capo_bedrock_agentcore_control.types.data_source_type.DataSourceType",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -534,8 +534,8 @@ class Dataset:
     def delete_dataset_examples(
         self,
         dataset_id: "capo_bedrock_agentcore_control.types.dataset_id.DatasetId",
-        example_ids: "capo_bedrock_agentcore_control.types.example_id_list.ExampleIdList",
         *,
+        example_ids: "capo_bedrock_agentcore_control.types.example_id_list.ExampleIdList",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -737,8 +737,8 @@ class Dataset:
     def update_dataset_examples(
         self,
         dataset_id: "capo_bedrock_agentcore_control.types.dataset_id.DatasetId",
-        examples: "capo_bedrock_agentcore_control.types.dataset_example_list.DatasetExampleList",
         *,
+        examples: "capo_bedrock_agentcore_control.types.dataset_example_list.DatasetExampleList",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -1152,8 +1152,8 @@ class AsyncDataset:
     async def add_dataset_examples(
         self,
         dataset_id: "capo_bedrock_agentcore_control.types.dataset_id.DatasetId",
-        source: "capo_bedrock_agentcore_control.types.data_source_type.DataSourceType",
         *,
+        source: "capo_bedrock_agentcore_control.types.data_source_type.DataSourceType",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -1283,8 +1283,8 @@ class AsyncDataset:
     async def delete_dataset_examples(
         self,
         dataset_id: "capo_bedrock_agentcore_control.types.dataset_id.DatasetId",
-        example_ids: "capo_bedrock_agentcore_control.types.example_id_list.ExampleIdList",
         *,
+        example_ids: "capo_bedrock_agentcore_control.types.example_id_list.ExampleIdList",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -1489,8 +1489,8 @@ class AsyncDataset:
     async def update_dataset_examples(
         self,
         dataset_id: "capo_bedrock_agentcore_control.types.dataset_id.DatasetId",
-        examples: "capo_bedrock_agentcore_control.types.dataset_example_list.DatasetExampleList",
         *,
+        examples: "capo_bedrock_agentcore_control.types.dataset_example_list.DatasetExampleList",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"

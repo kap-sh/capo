@@ -53,9 +53,9 @@ class SessionLoggerResource:
 
     def create(
         self,
+        *,
         event_filter: "capo_workspaces_web.types.event_filter.EventFilter",
         log_configuration: "capo_workspaces_web.types.log_configuration.LogConfiguration",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         display_name: Optional[
             "capo_workspaces_web.types.display_name_safe.DisplayNameSafe"
@@ -155,8 +155,8 @@ class SessionLoggerResource:
 
     def read(
         self,
-        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> (
         "capo_workspaces_web.types.get_session_logger_response.GetSessionLoggerResponse"
@@ -228,8 +228,8 @@ class SessionLoggerResource:
 
     def update(
         self,
-        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         event_filter: Optional[
             "capo_workspaces_web.types.event_filter.EventFilter"
@@ -328,8 +328,8 @@ class SessionLoggerResource:
 
     def delete(
         self,
-        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_session_logger_response.DeleteSessionLoggerResponse":
         """<p>Deletes a session logger resource.</p>
@@ -464,9 +464,9 @@ class AsyncSessionLoggerResource:
 
     async def create(
         self,
+        *,
         event_filter: "capo_workspaces_web.types.event_filter.EventFilter",
         log_configuration: "capo_workspaces_web.types.log_configuration.LogConfiguration",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         display_name: Optional[
             "capo_workspaces_web.types.display_name_safe.DisplayNameSafe"
@@ -567,8 +567,8 @@ class AsyncSessionLoggerResource:
 
     async def read(
         self,
-        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> (
         "capo_workspaces_web.types.get_session_logger_response.GetSessionLoggerResponse"
@@ -641,8 +641,8 @@ class AsyncSessionLoggerResource:
 
     async def update(
         self,
-        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         event_filter: Optional[
             "capo_workspaces_web.types.event_filter.EventFilter"
@@ -742,8 +742,8 @@ class AsyncSessionLoggerResource:
 
     async def delete(
         self,
-        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        session_logger_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_session_logger_response.DeleteSessionLoggerResponse":
         """<p>Deletes a session logger resource.</p>

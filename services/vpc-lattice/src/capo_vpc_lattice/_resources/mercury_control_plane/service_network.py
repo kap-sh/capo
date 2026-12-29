@@ -51,8 +51,8 @@ class ServiceNetwork:
 
     def create(
         self,
-        name: "capo_vpc_lattice.types.service_network_name.ServiceNetworkName",
         *,
+        name: "capo_vpc_lattice.types.service_network_name.ServiceNetworkName",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -123,8 +123,8 @@ class ServiceNetwork:
 
     def read(
         self,
-        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         *,
+        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> (
         "capo_vpc_lattice.types.get_service_network_response.GetServiceNetworkResponse"
@@ -174,9 +174,9 @@ class ServiceNetwork:
 
     def update(
         self,
+        *,
         service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         auth_type: "capo_vpc_lattice.types.auth_type.AuthType",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.update_service_network_response.UpdateServiceNetworkResponse":
         """<p>Updates the specified service network.</p>
@@ -227,8 +227,8 @@ class ServiceNetwork:
 
     def delete(
         self,
-        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         *,
+        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_network_response.DeleteServiceNetworkResponse":
         """<p>Deletes a service network. You can only delete the service network if there are no services, VPCs, resource configurations, or service network endpoints associated with it. Only the owner of a service network endpoint can remove it from the service network, by deleting the endpoint. If you delete a service network, all resources related to the service network, such as the resource policy, auth policy, and access log subscriptions, are also deleted. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-networks.html#delete-service-network">Delete a service network</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>
@@ -334,8 +334,8 @@ class AsyncServiceNetwork:
 
     async def create(
         self,
-        name: "capo_vpc_lattice.types.service_network_name.ServiceNetworkName",
         *,
+        name: "capo_vpc_lattice.types.service_network_name.ServiceNetworkName",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         client_token: Optional[
             "capo_vpc_lattice.types.client_token.ClientToken"
@@ -407,8 +407,8 @@ class AsyncServiceNetwork:
 
     async def read(
         self,
-        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         *,
+        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> (
         "capo_vpc_lattice.types.get_service_network_response.GetServiceNetworkResponse"
@@ -459,9 +459,9 @@ class AsyncServiceNetwork:
 
     async def update(
         self,
+        *,
         service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         auth_type: "capo_vpc_lattice.types.auth_type.AuthType",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.update_service_network_response.UpdateServiceNetworkResponse":
         """<p>Updates the specified service network.</p>
@@ -513,8 +513,8 @@ class AsyncServiceNetwork:
 
     async def delete(
         self,
-        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         *,
+        service_network_identifier: "capo_vpc_lattice.types.service_network_identifier.ServiceNetworkIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_service_network_response.DeleteServiceNetworkResponse":
         """<p>Deletes a service network. You can only delete the service network if there are no services, VPCs, resource configurations, or service network endpoints associated with it. Only the owner of a service network endpoint can remove it from the service network, by deleting the endpoint. If you delete a service network, all resources related to the service network, such as the resource policy, auth policy, and access log subscriptions, are also deleted. For more information, see <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/service-networks.html#delete-service-network">Delete a service network</a> in the <i>Amazon VPC Lattice User Guide</i>.</p>

@@ -54,11 +54,11 @@ class VectorEnrichmentJob:
 
     def create(
         self,
+        *,
         name: str,
         input_config: "capo_sagemaker_geospatial.types.vector_enrichment_job_input_config.VectorEnrichmentJobInputConfig",
         job_config: "capo_sagemaker_geospatial.types.vector_enrichment_job_config.VectorEnrichmentJobConfig",
         execution_role_arn: "capo_sagemaker_geospatial.types.execution_role_arn.ExecutionRoleArn",
-        *,
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
         client_token: Optional[str] = None,
         kms_key_id: Optional["capo_sagemaker_geospatial.types.kms_key.KmsKey"] = None,
@@ -127,8 +127,8 @@ class VectorEnrichmentJob:
 
     def read(
         self,
-        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.get_vector_enrichment_job_output.GetVectorEnrichmentJobOutput":
         """<p>Retrieves details of a Vector Enrichment Job for a given job Amazon Resource Name (ARN).</p>
@@ -176,8 +176,8 @@ class VectorEnrichmentJob:
 
     def delete(
         self,
-        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.delete_vector_enrichment_job_output.DeleteVectorEnrichmentJobOutput":
         """<p>Use this operation to delete a Vector Enrichment job.</p>
@@ -318,10 +318,10 @@ class VectorEnrichmentJob:
 
     def export_vector_enrichment_job(
         self,
+        *,
         arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         execution_role_arn: "capo_sagemaker_geospatial.types.execution_role_arn.ExecutionRoleArn",
         output_config: "capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config.ExportVectorEnrichmentJobOutputConfig",
-        *,
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_sagemaker_geospatial.types.export_vector_enrichment_job_output.ExportVectorEnrichmentJobOutput":
@@ -380,8 +380,8 @@ class VectorEnrichmentJob:
 
     def stop_vector_enrichment_job(
         self,
-        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.stop_vector_enrichment_job_output.StopVectorEnrichmentJobOutput":
         """<p>Stops the Vector Enrichment job for a given job ARN.</p>
@@ -435,11 +435,11 @@ class AsyncVectorEnrichmentJob:
 
     async def create(
         self,
+        *,
         name: str,
         input_config: "capo_sagemaker_geospatial.types.vector_enrichment_job_input_config.VectorEnrichmentJobInputConfig",
         job_config: "capo_sagemaker_geospatial.types.vector_enrichment_job_config.VectorEnrichmentJobConfig",
         execution_role_arn: "capo_sagemaker_geospatial.types.execution_role_arn.ExecutionRoleArn",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         client_token: Optional[str] = None,
         kms_key_id: Optional["capo_sagemaker_geospatial.types.kms_key.KmsKey"] = None,
@@ -509,8 +509,8 @@ class AsyncVectorEnrichmentJob:
 
     async def read(
         self,
-        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.get_vector_enrichment_job_output.GetVectorEnrichmentJobOutput":
         """<p>Retrieves details of a Vector Enrichment Job for a given job Amazon Resource Name (ARN).</p>
@@ -559,8 +559,8 @@ class AsyncVectorEnrichmentJob:
 
     async def delete(
         self,
-        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.delete_vector_enrichment_job_output.DeleteVectorEnrichmentJobOutput":
         """<p>Use this operation to delete a Vector Enrichment job.</p>
@@ -703,10 +703,10 @@ class AsyncVectorEnrichmentJob:
 
     async def export_vector_enrichment_job(
         self,
+        *,
         arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         execution_role_arn: "capo_sagemaker_geospatial.types.execution_role_arn.ExecutionRoleArn",
         output_config: "capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config.ExportVectorEnrichmentJobOutputConfig",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_sagemaker_geospatial.types.export_vector_enrichment_job_output.ExportVectorEnrichmentJobOutput":
@@ -766,8 +766,8 @@ class AsyncVectorEnrichmentJob:
 
     async def stop_vector_enrichment_job(
         self,
-        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.vector_enrichment_job_arn.VectorEnrichmentJobArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.stop_vector_enrichment_job_output.StopVectorEnrichmentJobOutput":
         """<p>Stops the Vector Enrichment job for a given job ARN.</p>

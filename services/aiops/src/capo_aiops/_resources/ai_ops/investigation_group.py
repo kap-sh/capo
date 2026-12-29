@@ -48,9 +48,9 @@ class InvestigationGroup:
 
     def create(
         self,
+        *,
         name: "capo_aiops.types.string_with_pattern_and_length_limits.StringWithPatternAndLengthLimits",
         role_arn: "capo_aiops.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AIOpsClientConfig] = None,
         encryption_configuration: Optional[
             "capo_aiops.types.encryption_configuration.EncryptionConfiguration"
@@ -141,8 +141,8 @@ class InvestigationGroup:
 
     def read(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AIOpsClientConfig] = None,
     ) -> "capo_aiops.types.get_investigation_group_response.GetInvestigationGroupResponse":
         """<p>Returns the configuration information for the specified investigation group.</p>
@@ -192,8 +192,8 @@ class InvestigationGroup:
 
     def update(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AIOpsClientConfig] = None,
         role_arn: Optional["capo_aiops.types.role_arn.RoleArn"] = None,
         encryption_configuration: Optional[
@@ -277,8 +277,8 @@ class InvestigationGroup:
 
     def delete(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AIOpsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified investigation group from your account. You can currently have one investigation group per Region in your account. After you delete an investigation group, you can later create a new investigation group in the same Region.</p>
@@ -411,9 +411,9 @@ class AsyncInvestigationGroup:
 
     async def create(
         self,
+        *,
         name: "capo_aiops.types.string_with_pattern_and_length_limits.StringWithPatternAndLengthLimits",
         role_arn: "capo_aiops.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncAIOpsClientConfig] = None,
         encryption_configuration: Optional[
             "capo_aiops.types.encryption_configuration.EncryptionConfiguration"
@@ -505,8 +505,8 @@ class AsyncInvestigationGroup:
 
     async def read(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AsyncAIOpsClientConfig] = None,
     ) -> "capo_aiops.types.get_investigation_group_response.GetInvestigationGroupResponse":
         """<p>Returns the configuration information for the specified investigation group.</p>
@@ -557,8 +557,8 @@ class AsyncInvestigationGroup:
 
     async def update(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AsyncAIOpsClientConfig] = None,
         role_arn: Optional["capo_aiops.types.role_arn.RoleArn"] = None,
         encryption_configuration: Optional[
@@ -643,8 +643,8 @@ class AsyncInvestigationGroup:
 
     async def delete(
         self,
-        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         *,
+        identifier: "capo_aiops.types.investigation_group_identifier.InvestigationGroupIdentifier",
         config_overrides: Optional[AsyncAIOpsClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified investigation group from your account. You can currently have one investigation group per Region in your account. After you delete an investigation group, you can later create a new investigation group in the same Region.</p>

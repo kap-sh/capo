@@ -53,8 +53,8 @@ class Domain:
 
     def create(
         self,
-        name: "capo_connectcases.types.domain_name.DomainName",
         *,
+        name: "capo_connectcases.types.domain_name.DomainName",
         config_overrides: Optional[ConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.create_domain_response.CreateDomainResponse":
         """<p>Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Connect Customer instance can be associated with only one Cases domain.</p> <important> <p>This will not associate your connect instance to Cases domain. Instead, use the Connect Customer <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateIntegrationAssociation.html">CreateIntegrationAssociation</a> API. You need specific IAM permissions to successfully associate the Cases domain. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/required-permissions-iam-cases.html#onboard-cases-iam">Onboard to Cases</a>.</p> </important>
@@ -103,8 +103,8 @@ class Domain:
 
     def read(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[ConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.get_domain_response.GetDomainResponse":
         """<p>Returns information about a specific domain if it exists. </p>
@@ -152,8 +152,8 @@ class Domain:
 
     def delete(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[ConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.delete_domain_response.DeleteDomainResponse":
         """<p>Deletes a Cases domain.</p> <note> <p>After deleting your domain you must disassociate the deleted domain from your Connect Customer instance with another API call before being able to use Cases again with this Connect Customer instance. See <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteIntegrationAssociation.html">DeleteIntegrationAssociation</a>.</p> </note>
@@ -254,8 +254,8 @@ class Domain:
 
     def get_case_event_configuration(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[ConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.get_case_event_configuration_response.GetCaseEventConfigurationResponse":
         """<p>Returns the case event publishing configuration.</p>
@@ -303,9 +303,9 @@ class Domain:
 
     def put_case_event_configuration(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         event_bridge: "capo_connectcases.types.event_bridge_configuration.EventBridgeConfiguration",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.put_case_event_configuration_response.PutCaseEventConfigurationResponse":
         """<p>Adds case event publishing configuration. For a complete list of fields you can add to the event message, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-fields.html">Create case fields</a> in the <i>Connect Customer Administrator Guide</i>.</p>
@@ -356,8 +356,8 @@ class Domain:
 
     def search_all_related_items(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -453,8 +453,8 @@ class AsyncDomain:
 
     async def create(
         self,
-        name: "capo_connectcases.types.domain_name.DomainName",
         *,
+        name: "capo_connectcases.types.domain_name.DomainName",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.create_domain_response.CreateDomainResponse":
         """<p>Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Connect Customer instance can be associated with only one Cases domain.</p> <important> <p>This will not associate your connect instance to Cases domain. Instead, use the Connect Customer <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateIntegrationAssociation.html">CreateIntegrationAssociation</a> API. You need specific IAM permissions to successfully associate the Cases domain. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/required-permissions-iam-cases.html#onboard-cases-iam">Onboard to Cases</a>.</p> </important>
@@ -504,8 +504,8 @@ class AsyncDomain:
 
     async def read(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.get_domain_response.GetDomainResponse":
         """<p>Returns information about a specific domain if it exists. </p>
@@ -554,8 +554,8 @@ class AsyncDomain:
 
     async def delete(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.delete_domain_response.DeleteDomainResponse":
         """<p>Deletes a Cases domain.</p> <note> <p>After deleting your domain you must disassociate the deleted domain from your Connect Customer instance with another API call before being able to use Cases again with this Connect Customer instance. See <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteIntegrationAssociation.html">DeleteIntegrationAssociation</a>.</p> </note>
@@ -658,8 +658,8 @@ class AsyncDomain:
 
     async def get_case_event_configuration(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.get_case_event_configuration_response.GetCaseEventConfigurationResponse":
         """<p>Returns the case event publishing configuration.</p>
@@ -708,9 +708,9 @@ class AsyncDomain:
 
     async def put_case_event_configuration(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         event_bridge: "capo_connectcases.types.event_bridge_configuration.EventBridgeConfiguration",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.put_case_event_configuration_response.PutCaseEventConfigurationResponse":
         """<p>Adds case event publishing configuration. For a complete list of fields you can add to the event message, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/case-fields.html">Create case fields</a> in the <i>Connect Customer Administrator Guide</i>.</p>
@@ -762,8 +762,8 @@ class AsyncDomain:
 
     async def search_all_related_items(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,

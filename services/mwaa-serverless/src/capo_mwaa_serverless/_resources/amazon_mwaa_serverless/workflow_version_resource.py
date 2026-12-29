@@ -33,8 +33,8 @@ class WorkflowVersionResource:
 
     def list(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[MWAAServerlessClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -95,8 +95,8 @@ class AsyncWorkflowVersionResource:
 
     async def list(
         self,
-        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         *,
+        workflow_arn: "capo_mwaa_serverless.types.workflow_arn.WorkflowArn",
         config_overrides: Optional[AsyncMWAAServerlessClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,

@@ -50,9 +50,9 @@ class SecurityConfig:
 
     def create(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_config_type.SecurityConfigType",
         name: "capo_opensearchserverless.types.config_name.ConfigName",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.config_description.ConfigDescription"
@@ -132,8 +132,8 @@ class SecurityConfig:
 
     def read(
         self,
-        id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         *,
+        id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_security_config_response.GetSecurityConfigResponse":
         """<p>Returns information about an OpenSearch Serverless security configuration. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-saml.html">SAML authentication for Amazon OpenSearch Serverless</a>.</p>
@@ -179,9 +179,9 @@ class SecurityConfig:
 
     def update(
         self,
+        *,
         id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         config_version: "capo_opensearchserverless.types.policy_version.PolicyVersion",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.config_description.ConfigDescription"
@@ -263,8 +263,8 @@ class SecurityConfig:
 
     def delete(
         self,
-        id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         *,
+        id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -318,8 +318,8 @@ class SecurityConfig:
 
     def list(
         self,
-        type: "capo_opensearchserverless.types.security_config_type.SecurityConfigType",
         *,
+        type: "capo_opensearchserverless.types.security_config_type.SecurityConfigType",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -377,9 +377,9 @@ class AsyncSecurityConfig:
 
     async def create(
         self,
+        *,
         type: "capo_opensearchserverless.types.security_config_type.SecurityConfigType",
         name: "capo_opensearchserverless.types.config_name.ConfigName",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.config_description.ConfigDescription"
@@ -460,8 +460,8 @@ class AsyncSecurityConfig:
 
     async def read(
         self,
-        id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         *,
+        id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
     ) -> "capo_opensearchserverless.types.get_security_config_response.GetSecurityConfigResponse":
         """<p>Returns information about an OpenSearch Serverless security configuration. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-saml.html">SAML authentication for Amazon OpenSearch Serverless</a>.</p>
@@ -508,9 +508,9 @@ class AsyncSecurityConfig:
 
     async def update(
         self,
+        *,
         id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         config_version: "capo_opensearchserverless.types.policy_version.PolicyVersion",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[
             "capo_opensearchserverless.types.config_description.ConfigDescription"
@@ -593,8 +593,8 @@ class AsyncSecurityConfig:
 
     async def delete(
         self,
-        id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         *,
+        id: "capo_opensearchserverless.types.security_config_id.SecurityConfigId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -649,8 +649,8 @@ class AsyncSecurityConfig:
 
     async def list(
         self,
-        type: "capo_opensearchserverless.types.security_config_type.SecurityConfigType",
         *,
+        type: "capo_opensearchserverless.types.security_config_type.SecurityConfigType",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,

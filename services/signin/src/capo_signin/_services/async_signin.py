@@ -220,8 +220,8 @@ class AsyncSigninClient:
 
     async def batch_revoke_sessions(
         self,
-        session_arns: "capo_signin.types.session_arn_list.SessionArnList",
         *,
+        session_arns: "capo_signin.types.session_arn_list.SessionArnList",
         config_overrides: Optional[AsyncSigninClientConfig] = None,
         principal_arn: Optional[
             "capo_signin.types.principal_arn_filter.PrincipalArnFilter"
@@ -294,9 +294,9 @@ class AsyncSigninClient:
 
     async def create_bearer_token(
         self,
+        *,
         grant_type: "capo_signin.types.client_credentials_grant_type.ClientCredentialsGrantType",
         resource: "capo_signin.types.resource.Resource",
-        *,
         config_overrides: Optional[AsyncSigninClientConfig] = None,
         duration_seconds: Optional[
             "capo_signin.types.token_duration.TokenDuration"
@@ -362,8 +362,8 @@ class AsyncSigninClient:
 
     async def create_o_auth2_token(
         self,
-        token_input: "capo_signin.types.create_o_auth2_token_request_body.CreateOAuth2TokenRequestBody",
         *,
+        token_input: "capo_signin.types.create_o_auth2_token_request_body.CreateOAuth2TokenRequestBody",
         config_overrides: Optional[AsyncSigninClientConfig] = None,
     ) -> "capo_signin.types.create_o_auth2_token_response.CreateOAuth2TokenResponse":
         """Exchanges an authorization code or refresh token for an OAuth 2.0 access token and refresh token.
@@ -434,9 +434,9 @@ class AsyncSigninClient:
 
     async def create_o_auth2_token_with_iam(
         self,
+        *,
         grant_type: "capo_signin.types.client_credentials_grant_type.ClientCredentialsGrantType",
         resource: "capo_signin.types.resource.Resource",
-        *,
         config_overrides: Optional[AsyncSigninClientConfig] = None,
     ) -> "capo_signin.types.create_o_auth2_token_with_iam_response.CreateOAuth2TokenWithIAMResponse":
         """Exchanges client credentials for an OAuth 2.0 access token scoped to a resource, which you can use to access AWS services from applications.
@@ -496,8 +496,8 @@ class AsyncSigninClient:
 
     async def create_o_auth2_token_with_token_exchange(
         self,
-        grant_type: "capo_signin.types.token_exchange_grant_type.TokenExchangeGrantType",
         *,
+        grant_type: "capo_signin.types.token_exchange_grant_type.TokenExchangeGrantType",
         config_overrides: Optional[AsyncSigninClientConfig] = None,
         subject_token: Optional["capo_signin.types.subject_token.SubjectToken"] = None,
         subject_token_type: Optional[
@@ -649,8 +649,8 @@ class AsyncSigninClient:
 
     async def delete_resource_permission_statement(
         self,
-        statement_id: "capo_signin.types.statement_id.StatementId",
         *,
+        statement_id: "capo_signin.types.statement_id.StatementId",
         config_overrides: Optional[AsyncSigninClientConfig] = None,
         client_token: Optional["capo_signin.types.client_token.ClientToken"] = None,
     ) -> "capo_signin.types.delete_resource_permission_statement_output.DeleteResourcePermissionStatementOutput":
@@ -795,8 +795,8 @@ class AsyncSigninClient:
 
     async def get_session(
         self,
-        session_arn: "capo_signin.types.session_arn.SessionArn",
         *,
+        session_arn: "capo_signin.types.session_arn.SessionArn",
         config_overrides: Optional[AsyncSigninClientConfig] = None,
         principal_arn: Optional[
             "capo_signin.types.principal_arn_filter.PrincipalArnFilter"
@@ -861,8 +861,8 @@ class AsyncSigninClient:
 
     async def introspect_o_auth2_token_with_iam(
         self,
-        token: "capo_signin.types.introspection_token.IntrospectionToken",
         *,
+        token: "capo_signin.types.introspection_token.IntrospectionToken",
         config_overrides: Optional[AsyncSigninClientConfig] = None,
         token_type_hint: Optional[
             "capo_signin.types.token_type_hint.TokenTypeHint"
@@ -1268,8 +1268,8 @@ class AsyncSigninClient:
 
     async def revoke_o_auth2_token_with_iam(
         self,
-        token: "capo_signin.types.revocation_token.RevocationToken",
         *,
+        token: "capo_signin.types.revocation_token.RevocationToken",
         config_overrides: Optional[AsyncSigninClientConfig] = None,
     ) -> "capo_signin.types.revoke_o_auth2_token_with_iam_response.RevokeOAuth2TokenWithIAMResponse":
         """Revokes an OAuth 2.0 refresh token and its associated token chain.

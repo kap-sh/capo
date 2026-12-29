@@ -41,8 +41,8 @@ class RasterDataCollection:
 
     def read(
         self,
-        arn: "capo_sagemaker_geospatial.types.data_collection_arn.DataCollectionArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.data_collection_arn.DataCollectionArn",
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.get_raster_data_collection_output.GetRasterDataCollectionOutput":
         """<p>Use this operation to get details of a specific raster data collection.</p>
@@ -168,9 +168,9 @@ class RasterDataCollection:
 
     def search_raster_data_collection(
         self,
+        *,
         arn: "capo_sagemaker_geospatial.types.data_collection_arn.DataCollectionArn",
         raster_data_collection_query: "capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input.RasterDataCollectionQueryWithBandFilterInput",
-        *,
         config_overrides: Optional[SageMakerGeospatialClientConfig] = None,
         next_token: Optional[
             "capo_sagemaker_geospatial.types.next_token.NextToken"
@@ -254,8 +254,8 @@ class AsyncRasterDataCollection:
 
     async def read(
         self,
-        arn: "capo_sagemaker_geospatial.types.data_collection_arn.DataCollectionArn",
         *,
+        arn: "capo_sagemaker_geospatial.types.data_collection_arn.DataCollectionArn",
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
     ) -> "capo_sagemaker_geospatial.types.get_raster_data_collection_output.GetRasterDataCollectionOutput":
         """<p>Use this operation to get details of a specific raster data collection.</p>
@@ -383,9 +383,9 @@ class AsyncRasterDataCollection:
 
     async def search_raster_data_collection(
         self,
+        *,
         arn: "capo_sagemaker_geospatial.types.data_collection_arn.DataCollectionArn",
         raster_data_collection_query: "capo_sagemaker_geospatial.types.raster_data_collection_query_with_band_filter_input.RasterDataCollectionQueryWithBandFilterInput",
-        *,
         config_overrides: Optional[AsyncSageMakerGeospatialClientConfig] = None,
         next_token: Optional[
             "capo_sagemaker_geospatial.types.next_token.NextToken"

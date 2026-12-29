@@ -236,8 +236,8 @@ class AsyncAppflowClient:
 
     async def cancel_flow_executions(
         self,
-        flow_name: "capo_appflow.types.flow_name.FlowName",
         *,
+        flow_name: "capo_appflow.types.flow_name.FlowName",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         execution_ids: Optional["capo_appflow.types.execution_ids.ExecutionIds"] = None,
     ) -> "capo_appflow.types.cancel_flow_executions_response.CancelFlowExecutionsResponse":
@@ -290,11 +290,11 @@ class AsyncAppflowClient:
 
     async def create_connector_profile(
         self,
+        *,
         connector_profile_name: "capo_appflow.types.connector_profile_name.ConnectorProfileName",
         connector_type: "capo_appflow.types.connector_type.ConnectorType",
         connection_mode: "capo_appflow.types.connection_mode.ConnectionMode",
         connector_profile_config: "capo_appflow.types.connector_profile_config.ConnectorProfileConfig",
-        *,
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         kms_arn: Optional["capo_appflow.types.kms_arn.KMSArn"] = None,
         connector_label: Optional[
@@ -374,12 +374,12 @@ class AsyncAppflowClient:
 
     async def create_flow(
         self,
+        *,
         flow_name: "capo_appflow.types.flow_name.FlowName",
         trigger_config: "capo_appflow.types.trigger_config.TriggerConfig",
         source_flow_config: "capo_appflow.types.source_flow_config.SourceFlowConfig",
         destination_flow_config_list: "capo_appflow.types.destination_flow_config_list.DestinationFlowConfigList",
         tasks: "capo_appflow.types.tasks.Tasks",
-        *,
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         description: Optional[
             "capo_appflow.types.flow_description.FlowDescription"
@@ -464,8 +464,8 @@ class AsyncAppflowClient:
 
     async def delete_connector_profile(
         self,
-        connector_profile_name: "capo_appflow.types.connector_profile_name.ConnectorProfileName",
         *,
+        connector_profile_name: "capo_appflow.types.connector_profile_name.ConnectorProfileName",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         force_delete: Optional["capo_appflow.types.boolean.Boolean"] = None,
     ) -> "capo_appflow.types.delete_connector_profile_response.DeleteConnectorProfileResponse":
@@ -516,8 +516,8 @@ class AsyncAppflowClient:
 
     async def delete_flow(
         self,
-        flow_name: "capo_appflow.types.flow_name.FlowName",
         *,
+        flow_name: "capo_appflow.types.flow_name.FlowName",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         force_delete: Optional["capo_appflow.types.boolean.Boolean"] = None,
     ) -> "capo_appflow.types.delete_flow_response.DeleteFlowResponse":
@@ -568,8 +568,8 @@ class AsyncAppflowClient:
 
     async def describe_connector(
         self,
-        connector_type: "capo_appflow.types.connector_type.ConnectorType",
         *,
+        connector_type: "capo_appflow.types.connector_type.ConnectorType",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         connector_label: Optional[
             "capo_appflow.types.connector_label.ConnectorLabel"
@@ -622,8 +622,8 @@ class AsyncAppflowClient:
 
     async def describe_connector_entity(
         self,
-        connector_entity_name: "capo_appflow.types.entity_name.EntityName",
         *,
+        connector_entity_name: "capo_appflow.types.entity_name.EntityName",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         connector_type: Optional[
             "capo_appflow.types.connector_type.ConnectorType"
@@ -870,8 +870,8 @@ class AsyncAppflowClient:
 
     async def describe_flow(
         self,
-        flow_name: "capo_appflow.types.flow_name.FlowName",
         *,
+        flow_name: "capo_appflow.types.flow_name.FlowName",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
     ) -> "capo_appflow.types.describe_flow_response.DescribeFlowResponse":
         """<p> Provides a description of the specified flow. </p>
@@ -917,8 +917,8 @@ class AsyncAppflowClient:
 
     async def describe_flow_execution_records(
         self,
-        flow_name: "capo_appflow.types.flow_name.FlowName",
         *,
+        flow_name: "capo_appflow.types.flow_name.FlowName",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         max_results: Optional["capo_appflow.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_appflow.types.next_token.NextToken"] = None,
@@ -973,8 +973,8 @@ class AsyncAppflowClient:
 
     async def iter_describe_flow_execution_records(
         self,
-        flow_name: "capo_appflow.types.flow_name.FlowName",
         *,
+        flow_name: "capo_appflow.types.flow_name.FlowName",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         max_results: Optional["capo_appflow.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_appflow.types.next_token.NextToken"] = None,
@@ -982,8 +982,8 @@ class AsyncAppflowClient:
         _token = next_token
         while True:
             _response = await self.describe_flow_execution_records(
-                flow_name=flow_name,
                 config_overrides=config_overrides,
+                flow_name=flow_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1213,8 +1213,8 @@ class AsyncAppflowClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_appflow.types.arn.ARN",
         *,
+        resource_arn: "capo_appflow.types.arn.ARN",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
     ) -> (
         "capo_appflow.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -1411,8 +1411,8 @@ class AsyncAppflowClient:
 
     async def start_flow(
         self,
-        flow_name: "capo_appflow.types.flow_name.FlowName",
         *,
+        flow_name: "capo_appflow.types.flow_name.FlowName",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         client_token: Optional["capo_appflow.types.client_token.ClientToken"] = None,
     ) -> "capo_appflow.types.start_flow_response.StartFlowResponse":
@@ -1465,8 +1465,8 @@ class AsyncAppflowClient:
 
     async def stop_flow(
         self,
-        flow_name: "capo_appflow.types.flow_name.FlowName",
         *,
+        flow_name: "capo_appflow.types.flow_name.FlowName",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
     ) -> "capo_appflow.types.stop_flow_response.StopFlowResponse":
         """<p> Deactivates the existing flow. For on-demand flows, this operation returns an <code>unsupportedOperationException</code> error message. For schedule and event-triggered flows, this operation deactivates the flow. </p>
@@ -1514,9 +1514,9 @@ class AsyncAppflowClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_appflow.types.arn.ARN",
         tags: "capo_appflow.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
     ) -> "capo_appflow.types.tag_resource_response.TagResourceResponse":
         """<p> Applies a tag to the specified flow. </p>
@@ -1565,8 +1565,8 @@ class AsyncAppflowClient:
 
     async def unregister_connector(
         self,
-        connector_label: "capo_appflow.types.connector_label.ConnectorLabel",
         *,
+        connector_label: "capo_appflow.types.connector_label.ConnectorLabel",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         force_delete: Optional["capo_appflow.types.boolean.Boolean"] = None,
     ) -> "capo_appflow.types.unregister_connector_response.UnregisterConnectorResponse":
@@ -1617,9 +1617,9 @@ class AsyncAppflowClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_appflow.types.arn.ARN",
         tag_keys: "capo_appflow.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
     ) -> "capo_appflow.types.untag_resource_response.UntagResourceResponse":
         """<p> Removes a tag from the specified flow. </p>
@@ -1668,10 +1668,10 @@ class AsyncAppflowClient:
 
     async def update_connector_profile(
         self,
+        *,
         connector_profile_name: "capo_appflow.types.connector_profile_name.ConnectorProfileName",
         connection_mode: "capo_appflow.types.connection_mode.ConnectionMode",
         connector_profile_config: "capo_appflow.types.connector_profile_config.ConnectorProfileConfig",
-        *,
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         client_token: Optional["capo_appflow.types.client_token.ClientToken"] = None,
     ) -> "capo_appflow.types.update_connector_profile_response.UpdateConnectorProfileResponse":
@@ -1739,8 +1739,8 @@ class AsyncAppflowClient:
 
     async def update_connector_registration(
         self,
-        connector_label: "capo_appflow.types.connector_label.ConnectorLabel",
         *,
+        connector_label: "capo_appflow.types.connector_label.ConnectorLabel",
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         description: Optional["capo_appflow.types.description.Description"] = None,
         connector_provisioning_config: Optional[
@@ -1807,12 +1807,12 @@ class AsyncAppflowClient:
 
     async def update_flow(
         self,
+        *,
         flow_name: "capo_appflow.types.flow_name.FlowName",
         trigger_config: "capo_appflow.types.trigger_config.TriggerConfig",
         source_flow_config: "capo_appflow.types.source_flow_config.SourceFlowConfig",
         destination_flow_config_list: "capo_appflow.types.destination_flow_config_list.DestinationFlowConfigList",
         tasks: "capo_appflow.types.tasks.Tasks",
-        *,
         config_overrides: Optional[AsyncAppflowClientConfig] = None,
         description: Optional[
             "capo_appflow.types.flow_description.FlowDescription"

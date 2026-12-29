@@ -47,10 +47,10 @@ class TrainingDataset:
 
     def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         role_arn: "capo_cleanroomsml.types.iam_role_arn.IamRoleArn",
         training_data: "capo_cleanroomsml.types.dataset_list.DatasetList",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         tags: Optional["capo_cleanroomsml.types.tag_map.TagMap"] = None,
         description: Optional[
@@ -111,8 +111,8 @@ class TrainingDataset:
 
     def read(
         self,
-        training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
         *,
+        training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_training_dataset_response.GetTrainingDatasetResponse":
         """<p>Returns information about a training dataset.</p>
@@ -159,8 +159,8 @@ class TrainingDataset:
 
     def delete(
         self,
-        training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
         *,
+        training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Specifies a training dataset that you want to delete. You can't delete a training dataset if there are any audience models that depend on the training dataset. In Clean Rooms ML, the <code>TrainingDataset</code> is metadata that points to a Glue table, which is read only during <code>AudienceModel</code> creation. This action deletes the metadata.</p>
@@ -262,10 +262,10 @@ class AsyncTrainingDataset:
 
     async def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         role_arn: "capo_cleanroomsml.types.iam_role_arn.IamRoleArn",
         training_data: "capo_cleanroomsml.types.dataset_list.DatasetList",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         tags: Optional["capo_cleanroomsml.types.tag_map.TagMap"] = None,
         description: Optional[
@@ -327,8 +327,8 @@ class AsyncTrainingDataset:
 
     async def read(
         self,
-        training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
         *,
+        training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_training_dataset_response.GetTrainingDatasetResponse":
         """<p>Returns information about a training dataset.</p>
@@ -376,8 +376,8 @@ class AsyncTrainingDataset:
 
     async def delete(
         self,
-        training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
         *,
+        training_dataset_arn: "capo_cleanroomsml.types.training_dataset_arn.TrainingDatasetArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Specifies a training dataset that you want to delete. You can't delete a training dataset if there are any audience models that depend on the training dataset. In Clean Rooms ML, the <code>TrainingDataset</code> is metadata that points to a Glue table, which is read only during <code>AudienceModel</code> creation. This action deletes the metadata.</p>

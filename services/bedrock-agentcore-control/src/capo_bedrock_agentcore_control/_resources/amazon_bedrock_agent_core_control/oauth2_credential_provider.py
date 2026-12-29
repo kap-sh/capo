@@ -47,9 +47,9 @@ class Oauth2CredentialProvider:
     def put(
         self,
         name: "capo_bedrock_agentcore_control.types.credential_provider_name.CredentialProviderName",
+        *,
         credential_provider_vendor: "capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType",
         oauth2_provider_config_input: "capo_bedrock_agentcore_control.types.oauth2_provider_config_input.Oauth2ProviderConfigInput",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         tags: Optional["capo_bedrock_agentcore_control.types.tags_map.TagsMap"] = None,
     ) -> "capo_bedrock_agentcore_control.types.create_oauth2_credential_provider_response.CreateOauth2CredentialProviderResponse":
@@ -198,9 +198,9 @@ class Oauth2CredentialProvider:
     def update(
         self,
         name: "capo_bedrock_agentcore_control.types.credential_provider_name.CredentialProviderName",
+        *,
         credential_provider_vendor: "capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType",
         oauth2_provider_config_input: "capo_bedrock_agentcore_control.types.oauth2_provider_config_input.Oauth2ProviderConfigInput",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_oauth2_credential_provider_response.UpdateOauth2CredentialProviderResponse":
         """<p>Updates an existing OAuth2 credential provider.</p>
@@ -391,9 +391,9 @@ class AsyncOauth2CredentialProvider:
     async def put(
         self,
         name: "capo_bedrock_agentcore_control.types.credential_provider_name.CredentialProviderName",
+        *,
         credential_provider_vendor: "capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType",
         oauth2_provider_config_input: "capo_bedrock_agentcore_control.types.oauth2_provider_config_input.Oauth2ProviderConfigInput",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         tags: Optional["capo_bedrock_agentcore_control.types.tags_map.TagsMap"] = None,
     ) -> "capo_bedrock_agentcore_control.types.create_oauth2_credential_provider_response.CreateOauth2CredentialProviderResponse":
@@ -544,9 +544,9 @@ class AsyncOauth2CredentialProvider:
     async def update(
         self,
         name: "capo_bedrock_agentcore_control.types.credential_provider_name.CredentialProviderName",
+        *,
         credential_provider_vendor: "capo_bedrock_agentcore_control.types.credential_provider_vendor_type.CredentialProviderVendorType",
         oauth2_provider_config_input: "capo_bedrock_agentcore_control.types.oauth2_provider_config_input.Oauth2ProviderConfigInput",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_oauth2_credential_provider_response.UpdateOauth2CredentialProviderResponse":
         """<p>Updates an existing OAuth2 credential provider.</p>

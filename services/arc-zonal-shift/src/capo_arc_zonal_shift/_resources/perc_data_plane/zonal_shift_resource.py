@@ -39,8 +39,8 @@ class ZonalShiftResource:
 
     def cancel_practice_run(
         self,
-        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         *,
+        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         config_overrides: Optional[ARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.cancel_practice_run_response.CancelPracticeRunResponse":
         """<p>Cancel an in-progress practice run zonal shift in Amazon Application Recovery Controller.</p>
@@ -89,8 +89,8 @@ class ZonalShiftResource:
 
     def cancel_zonal_shift(
         self,
-        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         *,
+        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         config_overrides: Optional[ARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.zonal_shift.ZonalShift":
         """<p>Cancel a zonal shift in Amazon Application Recovery Controller. To cancel the zonal shift, specify the zonal shift ID.</p> <p>A zonal shift can be one that you've started for a resource in your Amazon Web Services account in an Amazon Web Services Region, or it can be a zonal shift started by a practice run with zonal autoshift. </p>
@@ -137,8 +137,8 @@ class ZonalShiftResource:
 
     def update_zonal_shift(
         self,
-        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         *,
+        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         config_overrides: Optional[ARCZonalShiftClientConfig] = None,
         comment: Optional[
             "capo_arc_zonal_shift.types.zonal_shift_comment.ZonalShiftComment"
@@ -200,8 +200,8 @@ class AsyncZonalShiftResource:
 
     async def cancel_practice_run(
         self,
-        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         *,
+        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.cancel_practice_run_response.CancelPracticeRunResponse":
         """<p>Cancel an in-progress practice run zonal shift in Amazon Application Recovery Controller.</p>
@@ -251,8 +251,8 @@ class AsyncZonalShiftResource:
 
     async def cancel_zonal_shift(
         self,
-        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         *,
+        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.zonal_shift.ZonalShift":
         """<p>Cancel a zonal shift in Amazon Application Recovery Controller. To cancel the zonal shift, specify the zonal shift ID.</p> <p>A zonal shift can be one that you've started for a resource in your Amazon Web Services account in an Amazon Web Services Region, or it can be a zonal shift started by a practice run with zonal autoshift. </p>
@@ -302,8 +302,8 @@ class AsyncZonalShiftResource:
 
     async def update_zonal_shift(
         self,
-        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         *,
+        zonal_shift_id: "capo_arc_zonal_shift.types.zonal_shift_id.ZonalShiftId",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
         comment: Optional[
             "capo_arc_zonal_shift.types.zonal_shift_comment.ZonalShiftComment"

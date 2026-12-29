@@ -52,8 +52,8 @@ class Profile:
 
     def create(
         self,
-        name: "capo_cloudextensions.types.name.Name",
         *,
+        name: "capo_cloudextensions.types.name.Name",
         config_overrides: Optional[CloudExtensionsClientConfig] = None,
         client_token: Optional[
             "capo_cloudextensions.types.client_token.ClientToken"
@@ -147,8 +147,8 @@ class Profile:
 
     def read(
         self,
-        identifier: "capo_cloudextensions.types.identifier.Identifier",
         *,
+        identifier: "capo_cloudextensions.types.identifier.Identifier",
         config_overrides: Optional[CloudExtensionsClientConfig] = None,
     ) -> "capo_cloudextensions.types.get_profile_output.GetProfileOutput":
         """Retrieves a profile by its identifier (id or name).
@@ -206,8 +206,8 @@ class Profile:
 
     def update(
         self,
-        identifier: "capo_cloudextensions.types.identifier.Identifier",
         *,
+        identifier: "capo_cloudextensions.types.identifier.Identifier",
         config_overrides: Optional[CloudExtensionsClientConfig] = None,
         name: Optional["capo_cloudextensions.types.name.Name"] = None,
         description: Optional[
@@ -295,8 +295,8 @@ class Profile:
 
     def delete(
         self,
-        identifier: "capo_cloudextensions.types.identifier.Identifier",
         *,
+        identifier: "capo_cloudextensions.types.identifier.Identifier",
         config_overrides: Optional[CloudExtensionsClientConfig] = None,
     ) -> None:
         """Deletes a profile and its profile entries.
@@ -406,8 +406,8 @@ class AsyncProfile:
 
     async def create(
         self,
-        name: "capo_cloudextensions.types.name.Name",
         *,
+        name: "capo_cloudextensions.types.name.Name",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         client_token: Optional[
             "capo_cloudextensions.types.client_token.ClientToken"
@@ -502,8 +502,8 @@ class AsyncProfile:
 
     async def read(
         self,
-        identifier: "capo_cloudextensions.types.identifier.Identifier",
         *,
+        identifier: "capo_cloudextensions.types.identifier.Identifier",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
     ) -> "capo_cloudextensions.types.get_profile_output.GetProfileOutput":
         """Retrieves a profile by its identifier (id or name).
@@ -562,8 +562,8 @@ class AsyncProfile:
 
     async def update(
         self,
-        identifier: "capo_cloudextensions.types.identifier.Identifier",
         *,
+        identifier: "capo_cloudextensions.types.identifier.Identifier",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         name: Optional["capo_cloudextensions.types.name.Name"] = None,
         description: Optional[
@@ -652,8 +652,8 @@ class AsyncProfile:
 
     async def delete(
         self,
-        identifier: "capo_cloudextensions.types.identifier.Identifier",
         *,
+        identifier: "capo_cloudextensions.types.identifier.Identifier",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
     ) -> None:
         """Deletes a profile and its profile entries.

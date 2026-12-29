@@ -32,10 +32,10 @@ class ServicePipelineResource:
 
     def update(
         self,
+        *,
         service_name: "capo_proton.types.resource_name.ResourceName",
         spec: "capo_proton.types.spec_contents.SpecContents",
         deployment_type: "capo_proton.types.deployment_update_type.DeploymentUpdateType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         template_major_version: Optional[
             "capo_proton.types.template_version_part.TemplateVersionPart"
@@ -128,10 +128,10 @@ class AsyncServicePipelineResource:
 
     async def update(
         self,
+        *,
         service_name: "capo_proton.types.resource_name.ResourceName",
         spec: "capo_proton.types.spec_contents.SpecContents",
         deployment_type: "capo_proton.types.deployment_update_type.DeploymentUpdateType",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         template_major_version: Optional[
             "capo_proton.types.template_version_part.TemplateVersionPart"

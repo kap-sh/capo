@@ -273,9 +273,9 @@ class ComputeOptimizerClient:
 
     def delete_recommendation_preferences(
         self,
+        *,
         resource_type: "capo_compute_optimizer.types.resource_type.ResourceType",
         recommendation_preference_names: "capo_compute_optimizer.types.recommendation_preference_names.RecommendationPreferenceNames",
-        *,
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         scope: Optional["capo_compute_optimizer.types.scope.Scope"] = None,
     ) -> "capo_compute_optimizer.types.delete_recommendation_preferences_response.DeleteRecommendationPreferencesResponse":
@@ -452,8 +452,8 @@ class ComputeOptimizerClient:
 
     def export_auto_scaling_group_recommendations(
         self,
-        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         *,
+        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         account_ids: Optional[
             "capo_compute_optimizer.types.account_ids.AccountIds"
@@ -549,8 +549,8 @@ class ComputeOptimizerClient:
 
     def export_ebs_volume_recommendations(
         self,
-        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         *,
+        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         account_ids: Optional[
             "capo_compute_optimizer.types.account_ids.AccountIds"
@@ -639,8 +639,8 @@ class ComputeOptimizerClient:
 
     def export_ec2_instance_recommendations(
         self,
-        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         *,
+        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         account_ids: Optional[
             "capo_compute_optimizer.types.account_ids.AccountIds"
@@ -736,8 +736,8 @@ class ComputeOptimizerClient:
 
     def export_ecs_service_recommendations(
         self,
-        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         *,
+        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         account_ids: Optional[
             "capo_compute_optimizer.types.account_ids.AccountIds"
@@ -828,8 +828,8 @@ class ComputeOptimizerClient:
 
     def export_idle_recommendations(
         self,
-        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         *,
+        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         account_ids: Optional[
             "capo_compute_optimizer.types.account_ids.AccountIds"
@@ -920,8 +920,8 @@ class ComputeOptimizerClient:
 
     def export_lambda_function_recommendations(
         self,
-        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         *,
+        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         account_ids: Optional[
             "capo_compute_optimizer.types.account_ids.AccountIds"
@@ -1012,8 +1012,8 @@ class ComputeOptimizerClient:
 
     def export_license_recommendations(
         self,
-        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         *,
+        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         account_ids: Optional[
             "capo_compute_optimizer.types.account_ids.AccountIds"
@@ -1104,8 +1104,8 @@ class ComputeOptimizerClient:
 
     def export_rds_database_recommendations(
         self,
-        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         *,
+        s3_destination_config: "capo_compute_optimizer.types.s3_destination_config.S3DestinationConfig",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         account_ids: Optional[
             "capo_compute_optimizer.types.account_ids.AccountIds"
@@ -1474,12 +1474,12 @@ class ComputeOptimizerClient:
 
     def get_ec2_recommendation_projected_metrics(
         self,
+        *,
         instance_arn: "capo_compute_optimizer.types.instance_arn.InstanceArn",
         stat: "capo_compute_optimizer.types.metric_statistic.MetricStatistic",
         period: "capo_compute_optimizer.types.period.Period",
         start_time: "capo_compute_optimizer.types.timestamp.Timestamp",
         end_time: "capo_compute_optimizer.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         recommendation_preferences: Optional[
             "capo_compute_optimizer.types.recommendation_preferences.RecommendationPreferences"
@@ -1555,12 +1555,12 @@ class ComputeOptimizerClient:
 
     def get_ecs_service_recommendation_projected_metrics(
         self,
+        *,
         service_arn: "capo_compute_optimizer.types.service_arn.ServiceArn",
         stat: "capo_compute_optimizer.types.metric_statistic.MetricStatistic",
         period: "capo_compute_optimizer.types.period.Period",
         start_time: "capo_compute_optimizer.types.timestamp.Timestamp",
         end_time: "capo_compute_optimizer.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
     ) -> "capo_compute_optimizer.types.get_ecs_service_recommendation_projected_metrics_response.GetECSServiceRecommendationProjectedMetricsResponse":
         """<p> Returns the projected metrics of Amazon ECS service recommendations. </p>
@@ -1720,8 +1720,8 @@ class ComputeOptimizerClient:
 
     def get_effective_recommendation_preferences(
         self,
-        resource_arn: "capo_compute_optimizer.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_compute_optimizer.types.resource_arn.ResourceArn",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
     ) -> "capo_compute_optimizer.types.get_effective_recommendation_preferences_response.GetEffectiveRecommendationPreferencesResponse":
         """<p>Returns the recommendation preferences that are in effect for a given resource, such as enhanced infrastructure metrics. Considers all applicable preferences that you might have set at the resource, account, and organization level.</p> <p>When you create a recommendation preference, you can set its status to <code>Active</code> or <code>Inactive</code>. Use this action to view the recommendation preferences that are in effect, or <code>Active</code>.</p>
@@ -2250,12 +2250,12 @@ class ComputeOptimizerClient:
 
     def get_rds_database_recommendation_projected_metrics(
         self,
+        *,
         resource_arn: "capo_compute_optimizer.types.resource_arn.ResourceArn",
         stat: "capo_compute_optimizer.types.metric_statistic.MetricStatistic",
         period: "capo_compute_optimizer.types.period.Period",
         start_time: "capo_compute_optimizer.types.timestamp.Timestamp",
         end_time: "capo_compute_optimizer.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         recommendation_preferences: Optional[
             "capo_compute_optimizer.types.recommendation_preferences.RecommendationPreferences"
@@ -2425,8 +2425,8 @@ class ComputeOptimizerClient:
 
     def get_recommendation_preferences(
         self,
-        resource_type: "capo_compute_optimizer.types.resource_type.ResourceType",
         *,
+        resource_type: "capo_compute_optimizer.types.resource_type.ResourceType",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         scope: Optional["capo_compute_optimizer.types.scope.Scope"] = None,
         next_token: Optional[
@@ -2504,8 +2504,8 @@ class ComputeOptimizerClient:
 
     def iter_get_recommendation_preferences(
         self,
-        resource_type: "capo_compute_optimizer.types.resource_type.ResourceType",
         *,
+        resource_type: "capo_compute_optimizer.types.resource_type.ResourceType",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         scope: Optional["capo_compute_optimizer.types.scope.Scope"] = None,
         next_token: Optional[
@@ -2518,8 +2518,8 @@ class ComputeOptimizerClient:
         _token = next_token
         while True:
             _response = self.get_recommendation_preferences(
-                resource_type=resource_type,
                 config_overrides=config_overrides,
+                resource_type=resource_type,
                 scope=scope,
                 next_token=_token,
                 max_results=max_results,
@@ -2640,8 +2640,8 @@ class ComputeOptimizerClient:
 
     def put_recommendation_preferences(
         self,
-        resource_type: "capo_compute_optimizer.types.resource_type.ResourceType",
         *,
+        resource_type: "capo_compute_optimizer.types.resource_type.ResourceType",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         scope: Optional["capo_compute_optimizer.types.scope.Scope"] = None,
         enhanced_infrastructure_metrics: Optional[
@@ -2749,8 +2749,8 @@ class ComputeOptimizerClient:
 
     def update_enrollment_status(
         self,
-        status: "capo_compute_optimizer.types.status.Status",
         *,
+        status: "capo_compute_optimizer.types.status.Status",
         config_overrides: Optional[ComputeOptimizerClientConfig] = None,
         include_member_accounts: Optional[
             "capo_compute_optimizer.types.include_member_accounts.IncludeMemberAccounts"

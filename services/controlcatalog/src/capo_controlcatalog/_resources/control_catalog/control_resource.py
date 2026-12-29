@@ -40,8 +40,8 @@ class ControlResource:
 
     def read(
         self,
-        control_arn: "capo_controlcatalog.types.control_arn.ControlArn",
         *,
+        control_arn: "capo_controlcatalog.types.control_arn.ControlArn",
         config_overrides: Optional[ControlCatalogClientConfig] = None,
     ) -> "capo_controlcatalog.types.get_control_response.GetControlResponse":
         r"""<p>Returns details about a specific control, most notably a list of Amazon Web Services Regions where this control is supported. Input a value for the <i>ControlArn</i> parameter, in ARN form. <code>GetControl</code> accepts <i>controltower</i> or <i>controlcatalog</i> control ARNs as input. Returns a <i>controlcatalog</i> ARN format.</p> <p>In the API response, controls that have the value <code>GLOBAL</code> in the <code>Scope</code> field do not show the <code>DeployableRegions</code> field, because it does not apply. Controls that have the value <code>REGIONAL</code> in the <code>Scope</code> field return a value for the <code>DeployableRegions</code> field, as shown in the example.</p>
@@ -156,8 +156,8 @@ class AsyncControlResource:
 
     async def read(
         self,
-        control_arn: "capo_controlcatalog.types.control_arn.ControlArn",
         *,
+        control_arn: "capo_controlcatalog.types.control_arn.ControlArn",
         config_overrides: Optional[AsyncControlCatalogClientConfig] = None,
     ) -> "capo_controlcatalog.types.get_control_response.GetControlResponse":
         r"""<p>Returns details about a specific control, most notably a list of Amazon Web Services Regions where this control is supported. Input a value for the <i>ControlArn</i> parameter, in ARN form. <code>GetControl</code> accepts <i>controltower</i> or <i>controlcatalog</i> control ARNs as input. Returns a <i>controlcatalog</i> ARN format.</p> <p>In the API response, controls that have the value <code>GLOBAL</code> in the <code>Scope</code> field do not show the <code>DeployableRegions</code> field, because it does not apply. Controls that have the value <code>REGIONAL</code> in the <code>Scope</code> field return a value for the <code>DeployableRegions</code> field, as shown in the example.</p>

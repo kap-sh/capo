@@ -56,13 +56,13 @@ class ConnectionInvitation:
 
     def create(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         connection_type: "capo_partnercentral_account.types.connection_type.ConnectionType",
         email: "capo_partnercentral_account.types.email.Email",
         message: "capo_partnercentral_account.types.unicode_string_including_new_line.UnicodeStringIncludingNewLine",
         name: "capo_partnercentral_account.types.sensitive_unicode_string.SensitiveUnicodeString",
         receiver_identifier: "capo_partnercentral_account.types.participant_identifier.ParticipantIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -152,9 +152,9 @@ class ConnectionInvitation:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_connection_invitation_response.GetConnectionInvitationResponse":
         """<p>Retrieves detailed information about a specific connection invitation.</p>
@@ -214,8 +214,8 @@ class ConnectionInvitation:
 
     def list(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         next_token: Optional[
             "capo_partnercentral_account.types.next_token.NextToken"
@@ -298,9 +298,9 @@ class ConnectionInvitation:
 
     def accept_connection_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -371,9 +371,9 @@ class ConnectionInvitation:
 
     def cancel_connection_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -443,9 +443,9 @@ class ConnectionInvitation:
 
     def reject_connection_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -524,13 +524,13 @@ class AsyncConnectionInvitation:
 
     async def create(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         connection_type: "capo_partnercentral_account.types.connection_type.ConnectionType",
         email: "capo_partnercentral_account.types.email.Email",
         message: "capo_partnercentral_account.types.unicode_string_including_new_line.UnicodeStringIncludingNewLine",
         name: "capo_partnercentral_account.types.sensitive_unicode_string.SensitiveUnicodeString",
         receiver_identifier: "capo_partnercentral_account.types.participant_identifier.ParticipantIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -621,9 +621,9 @@ class AsyncConnectionInvitation:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_connection_invitation_response.GetConnectionInvitationResponse":
         """<p>Retrieves detailed information about a specific connection invitation.</p>
@@ -684,8 +684,8 @@ class AsyncConnectionInvitation:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         next_token: Optional[
             "capo_partnercentral_account.types.next_token.NextToken"
@@ -769,9 +769,9 @@ class AsyncConnectionInvitation:
 
     async def accept_connection_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -843,9 +843,9 @@ class AsyncConnectionInvitation:
 
     async def cancel_connection_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -916,9 +916,9 @@ class AsyncConnectionInvitation:
 
     async def reject_connection_invitation(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_invitation_id.ConnectionInvitationId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"

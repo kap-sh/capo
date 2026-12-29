@@ -143,8 +143,8 @@ class BrowserSettingsResource:
 
     def read(
         self,
-        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_browser_settings_response.GetBrowserSettingsResponse":
         """<p>Gets browser settings.</p>
@@ -202,8 +202,8 @@ class BrowserSettingsResource:
 
     def update(
         self,
-        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         browser_policy: Optional[
             "capo_workspaces_web.types.browser_policy.BrowserPolicy"
@@ -293,8 +293,8 @@ class BrowserSettingsResource:
 
     def delete(
         self,
-        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_browser_settings_response.DeleteBrowserSettingsResponse":
         """<p>Deletes browser settings.</p>
@@ -496,8 +496,8 @@ class AsyncBrowserSettingsResource:
 
     async def read(
         self,
-        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_browser_settings_response.GetBrowserSettingsResponse":
         """<p>Gets browser settings.</p>
@@ -556,8 +556,8 @@ class AsyncBrowserSettingsResource:
 
     async def update(
         self,
-        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         browser_policy: Optional[
             "capo_workspaces_web.types.browser_policy.BrowserPolicy"
@@ -648,8 +648,8 @@ class AsyncBrowserSettingsResource:
 
     async def delete(
         self,
-        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        browser_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_browser_settings_response.DeleteBrowserSettingsResponse":
         """<p>Deletes browser settings.</p>

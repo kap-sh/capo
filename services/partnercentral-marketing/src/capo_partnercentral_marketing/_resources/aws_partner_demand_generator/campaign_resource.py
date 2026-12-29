@@ -88,10 +88,10 @@ class CampaignResource:
 
     def create(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         name: "capo_partnercentral_marketing.types.campaign_name.CampaignName",
         campaign_template_id: "capo_partnercentral_marketing.types.campaign_template_id.CampaignTemplateId",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
         sender_email: Optional[
             "capo_partnercentral_marketing.types.sender_email.SenderEmail"
@@ -237,9 +237,9 @@ class CampaignResource:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
     ) -> (
         "capo_partnercentral_marketing.types.get_campaign_response.GetCampaignResponse"
@@ -306,9 +306,9 @@ class CampaignResource:
 
     def update(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
         name: Optional[
             "capo_partnercentral_marketing.types.campaign_name.CampaignName"
@@ -459,9 +459,9 @@ class CampaignResource:
 
     def delete(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
     ) -> None:
         """Permanently deletes a campaign, its assets and their stored files. A hard delete with no undo: the campaign leaves ListCampaigns and every read of it returns ResourceNotFoundException. Its tags are removed with it. Refused with ConflictException while the campaign has a live asset (`CAMPAIGN_HAS_ACTIVE_ASSETS`), because deleting the record would orphan what the delivery platform still serves or sends: deactivate those assets first. Also refused while an activation task is running (`CAMPAIGN_ACTIVATION_IN_PROGRESS`). A completed campaign can be deleted. Idempotent in effect: deleting a campaign that is already gone returns ResourceNotFoundException, and nothing is left behind by a retry.
@@ -515,8 +515,8 @@ class CampaignResource:
 
     def list(
         self,
-        catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
         campaign_identifiers: Optional[
             "capo_partnercentral_marketing.types.campaign_identifier_list.CampaignIdentifierList"
@@ -610,10 +610,10 @@ class CampaignResource:
 
     def batch_create_campaign_asset(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         entries: "capo_partnercentral_marketing.types.batch_create_campaign_asset_entries.BatchCreateCampaignAssetEntries",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
     ) -> "capo_partnercentral_marketing.types.batch_create_campaign_asset_response.BatchCreateCampaignAssetResponse":
         """Instantiates one or more of the campaign template's blueprints as assets of this campaign. The only asset-create operation: DG-038 deleted the singular CreateCampaignAsset, and AWS Batch Operations makes exposing a singular alongside a batch optional ("which MAY actually be exposed in addition"). It also replaced kit instantiation -- CreateCampaign creates zero assets, so this is the only path by which an asset comes into existence. Errors here are whole-request only, and nothing is written when one is thrown. Per-entry failures ride in the response's `Errors` list with a 200. ServiceQuotaExceededException is deliberately absent: a campaign holds at most one asset per blueprint (I-15), so the ceiling is the size of the bound kit and a request of unique valid entries cannot exceed it.
@@ -674,10 +674,10 @@ class CampaignResource:
 
     def deactivate_campaign_asset(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         campaign_asset_identifier: "capo_partnercentral_marketing.types.campaign_asset_id.CampaignAssetId",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
     ) -> "capo_partnercentral_marketing.types.deactivate_campaign_asset_response.DeactivateCampaignAssetResponse":
         """Stops a live campaign asset: an email's scheduled send is withdrawn, a social post is removed before it publishes. On a completed campaign, it also removes a published document, banner or landing page. Synchronous, and safe to repeat. Does not delete the asset record, so a stopped email or social post can be started again. Not every asset can be stopped, and the reasons differ in kind. An email that has begun sending **cannot** be recalled: the send is gone. A document, a banner or a landing page is **refused** with `ASSET_NOT_DEACTIVATABLE` until the campaign has completed (the UTC date is after its `EndOn`). Until then the partner fixes one in place by updating it and activating it again, which keeps its URL, so every email that already linked to it keeps working. Once the campaign has completed, the removal is permanent, because a completed campaign can't activate anything again: - A document's published PDF is deleted. Its URL stops serving within about a minute (the CDN revalidates), and `PublicUrl` is no longer returned. Anything that linked to it, such as a landing page's download button or a sent email, reaches an error page. The export still contains the document. - A banner's or landing page's published object is taken down at the delivery platform, and the images the partner put on it are deleted. A landing page stops capturing leads, and its `PublicUrl` is no longer returned. A partner site that embedded a banner shows nothing there. The platform's own CDN can keep serving a copy a visitor already cached, which collects nothing. A landing page and a document it links to can be removed in either order.
@@ -730,10 +730,10 @@ class CampaignResource:
 
     def delete_campaign_asset(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         campaign_asset_identifier: "capo_partnercentral_marketing.types.campaign_asset_id.CampaignAssetId",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
     ) -> None:
         """Permanently deletes a campaign asset.
@@ -789,10 +789,10 @@ class CampaignResource:
 
     def get_campaign_asset(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         campaign_asset_identifier: "capo_partnercentral_marketing.types.campaign_asset_id.CampaignAssetId",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
     ) -> "capo_partnercentral_marketing.types.get_campaign_asset_response.GetCampaignAssetResponse":
         """Retrieves an asset by its identifier.
@@ -859,9 +859,9 @@ class CampaignResource:
 
     def get_campaign_asset_activation_task(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
     ) -> "capo_partnercentral_marketing.types.get_campaign_asset_activation_task_response.GetCampaignAssetActivationTaskResponse":
         """Reads a campaign's current activation task. Keyed on the **campaign**, with no task identifier, because a campaign has at most one activation task: runs are serialised, so there is no collection to address into. The caller always holds the task id anyway, because Start returned it — the id is a correlation value, not an address. Returns the campaign's most recent task. A new task overwrites the previous one, so this is not a history: the durable per-asset record is on the assets themselves. Returns ResourceNotFoundException when the campaign has never had a task, or when its last one has expired.
@@ -916,10 +916,10 @@ class CampaignResource:
 
     def get_campaign_asset_export_task(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         campaign_asset_export_task_identifier: "capo_partnercentral_marketing.types.campaign_asset_export_task_id.CampaignAssetExportTaskId",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
     ) -> "capo_partnercentral_marketing.types.get_campaign_asset_export_task_response.GetCampaignAssetExportTaskResponse":
         """Retrieves a campaign asset export task by its identifier, reporting its status and, when the task is COMPLETED, a freshly minted short-lived presigned URL for downloading the ZIP archive. The download URL is minted on each call and is valid for at most 15 minutes; clients should download promptly rather than caching it. When the task has FAILED, FailureReason explains why. Poll this operation (roughly every 2-5 seconds) until the task reaches a terminal state.
@@ -971,9 +971,9 @@ class CampaignResource:
 
     def list_campaign_assets(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_marketing.types.max_results.MaxResults"
@@ -1040,10 +1040,10 @@ class CampaignResource:
 
     def start_campaign_asset_activation_task(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         campaign_asset_identifiers: "capo_partnercentral_marketing.types.campaign_asset_identifiers.CampaignAssetIdentifiers",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_marketing.types.client_token.ClientToken"
@@ -1114,9 +1114,9 @@ class CampaignResource:
 
     def start_campaign_asset_export_task(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_marketing.types.client_token.ClientToken"
@@ -1173,10 +1173,10 @@ class CampaignResource:
 
     def update_campaign_asset(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         campaign_asset_identifier: "capo_partnercentral_marketing.types.campaign_asset_id.CampaignAssetId",
-        *,
         config_overrides: Optional[PartnerCentralMarketingClientConfig] = None,
         field_values: Optional[
             "capo_partnercentral_marketing.types.field_value_input_list.FieldValueInputList"
@@ -1301,10 +1301,10 @@ class AsyncCampaignResource:
 
     async def create(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         name: "capo_partnercentral_marketing.types.campaign_name.CampaignName",
         campaign_template_id: "capo_partnercentral_marketing.types.campaign_template_id.CampaignTemplateId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
         sender_email: Optional[
             "capo_partnercentral_marketing.types.sender_email.SenderEmail"
@@ -1451,9 +1451,9 @@ class AsyncCampaignResource:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
     ) -> (
         "capo_partnercentral_marketing.types.get_campaign_response.GetCampaignResponse"
@@ -1521,9 +1521,9 @@ class AsyncCampaignResource:
 
     async def update(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
         name: Optional[
             "capo_partnercentral_marketing.types.campaign_name.CampaignName"
@@ -1675,9 +1675,9 @@ class AsyncCampaignResource:
 
     async def delete(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
     ) -> None:
         """Permanently deletes a campaign, its assets and their stored files. A hard delete with no undo: the campaign leaves ListCampaigns and every read of it returns ResourceNotFoundException. Its tags are removed with it. Refused with ConflictException while the campaign has a live asset (`CAMPAIGN_HAS_ACTIVE_ASSETS`), because deleting the record would orphan what the delivery platform still serves or sends: deactivate those assets first. Also refused while an activation task is running (`CAMPAIGN_ACTIVATION_IN_PROGRESS`). A completed campaign can be deleted. Idempotent in effect: deleting a campaign that is already gone returns ResourceNotFoundException, and nothing is left behind by a retry.
@@ -1732,8 +1732,8 @@ class AsyncCampaignResource:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
         campaign_identifiers: Optional[
             "capo_partnercentral_marketing.types.campaign_identifier_list.CampaignIdentifierList"
@@ -1828,10 +1828,10 @@ class AsyncCampaignResource:
 
     async def batch_create_campaign_asset(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         entries: "capo_partnercentral_marketing.types.batch_create_campaign_asset_entries.BatchCreateCampaignAssetEntries",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
     ) -> "capo_partnercentral_marketing.types.batch_create_campaign_asset_response.BatchCreateCampaignAssetResponse":
         """Instantiates one or more of the campaign template's blueprints as assets of this campaign. The only asset-create operation: DG-038 deleted the singular CreateCampaignAsset, and AWS Batch Operations makes exposing a singular alongside a batch optional ("which MAY actually be exposed in addition"). It also replaced kit instantiation -- CreateCampaign creates zero assets, so this is the only path by which an asset comes into existence. Errors here are whole-request only, and nothing is written when one is thrown. Per-entry failures ride in the response's `Errors` list with a 200. ServiceQuotaExceededException is deliberately absent: a campaign holds at most one asset per blueprint (I-15), so the ceiling is the size of the bound kit and a request of unique valid entries cannot exceed it.
@@ -1893,10 +1893,10 @@ class AsyncCampaignResource:
 
     async def deactivate_campaign_asset(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         campaign_asset_identifier: "capo_partnercentral_marketing.types.campaign_asset_id.CampaignAssetId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
     ) -> "capo_partnercentral_marketing.types.deactivate_campaign_asset_response.DeactivateCampaignAssetResponse":
         """Stops a live campaign asset: an email's scheduled send is withdrawn, a social post is removed before it publishes. On a completed campaign, it also removes a published document, banner or landing page. Synchronous, and safe to repeat. Does not delete the asset record, so a stopped email or social post can be started again. Not every asset can be stopped, and the reasons differ in kind. An email that has begun sending **cannot** be recalled: the send is gone. A document, a banner or a landing page is **refused** with `ASSET_NOT_DEACTIVATABLE` until the campaign has completed (the UTC date is after its `EndOn`). Until then the partner fixes one in place by updating it and activating it again, which keeps its URL, so every email that already linked to it keeps working. Once the campaign has completed, the removal is permanent, because a completed campaign can't activate anything again: - A document's published PDF is deleted. Its URL stops serving within about a minute (the CDN revalidates), and `PublicUrl` is no longer returned. Anything that linked to it, such as a landing page's download button or a sent email, reaches an error page. The export still contains the document. - A banner's or landing page's published object is taken down at the delivery platform, and the images the partner put on it are deleted. A landing page stops capturing leads, and its `PublicUrl` is no longer returned. A partner site that embedded a banner shows nothing there. The platform's own CDN can keep serving a copy a visitor already cached, which collects nothing. A landing page and a document it links to can be removed in either order.
@@ -1950,10 +1950,10 @@ class AsyncCampaignResource:
 
     async def delete_campaign_asset(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         campaign_asset_identifier: "capo_partnercentral_marketing.types.campaign_asset_id.CampaignAssetId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
     ) -> None:
         """Permanently deletes a campaign asset.
@@ -2010,10 +2010,10 @@ class AsyncCampaignResource:
 
     async def get_campaign_asset(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         campaign_asset_identifier: "capo_partnercentral_marketing.types.campaign_asset_id.CampaignAssetId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
     ) -> "capo_partnercentral_marketing.types.get_campaign_asset_response.GetCampaignAssetResponse":
         """Retrieves an asset by its identifier.
@@ -2081,9 +2081,9 @@ class AsyncCampaignResource:
 
     async def get_campaign_asset_activation_task(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
     ) -> "capo_partnercentral_marketing.types.get_campaign_asset_activation_task_response.GetCampaignAssetActivationTaskResponse":
         """Reads a campaign's current activation task. Keyed on the **campaign**, with no task identifier, because a campaign has at most one activation task: runs are serialised, so there is no collection to address into. The caller always holds the task id anyway, because Start returned it — the id is a correlation value, not an address. Returns the campaign's most recent task. A new task overwrites the previous one, so this is not a history: the durable per-asset record is on the assets themselves. Returns ResourceNotFoundException when the campaign has never had a task, or when its last one has expired.
@@ -2139,10 +2139,10 @@ class AsyncCampaignResource:
 
     async def get_campaign_asset_export_task(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         campaign_asset_export_task_identifier: "capo_partnercentral_marketing.types.campaign_asset_export_task_id.CampaignAssetExportTaskId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
     ) -> "capo_partnercentral_marketing.types.get_campaign_asset_export_task_response.GetCampaignAssetExportTaskResponse":
         """Retrieves a campaign asset export task by its identifier, reporting its status and, when the task is COMPLETED, a freshly minted short-lived presigned URL for downloading the ZIP archive. The download URL is minted on each call and is valid for at most 15 minutes; clients should download promptly rather than caching it. When the task has FAILED, FailureReason explains why. Poll this operation (roughly every 2-5 seconds) until the task reaches a terminal state.
@@ -2195,9 +2195,9 @@ class AsyncCampaignResource:
 
     async def list_campaign_assets(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
         max_results: Optional[
             "capo_partnercentral_marketing.types.max_results.MaxResults"
@@ -2265,10 +2265,10 @@ class AsyncCampaignResource:
 
     async def start_campaign_asset_activation_task(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         campaign_asset_identifiers: "capo_partnercentral_marketing.types.campaign_asset_identifiers.CampaignAssetIdentifiers",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_marketing.types.client_token.ClientToken"
@@ -2340,9 +2340,9 @@ class AsyncCampaignResource:
 
     async def start_campaign_asset_export_task(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_marketing.types.client_token.ClientToken"
@@ -2400,10 +2400,10 @@ class AsyncCampaignResource:
 
     async def update_campaign_asset(
         self,
+        *,
         catalog: "capo_partnercentral_marketing.types.catalog.Catalog",
         campaign_identifier: "capo_partnercentral_marketing.types.campaign_identifier.CampaignIdentifier",
         campaign_asset_identifier: "capo_partnercentral_marketing.types.campaign_asset_id.CampaignAssetId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralMarketingClientConfig] = None,
         field_values: Optional[
             "capo_partnercentral_marketing.types.field_value_input_list.FieldValueInputList"

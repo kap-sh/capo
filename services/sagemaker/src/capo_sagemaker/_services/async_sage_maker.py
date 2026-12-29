@@ -2207,8 +2207,8 @@ class AsyncSageMakerClient:
 
     async def batch_add_cluster_nodes(
         self,
-        cluster_name: "capo_sagemaker.types.cluster_name_or_arn.ClusterNameOrArn",
         *,
+        cluster_name: "capo_sagemaker.types.cluster_name_or_arn.ClusterNameOrArn",
         config_overrides: Optional[AsyncSageMakerClientConfig] = None,
         client_token: Optional["capo_sagemaker.types.string.String"] = None,
         nodes_to_add: Optional[
@@ -31787,9 +31787,9 @@ class AsyncSageMakerClient:
 
     async def start_cluster_health_check(
         self,
+        *,
         cluster_name: "capo_sagemaker.types.cluster_name_or_arn.ClusterNameOrArn",
         deep_health_check_configurations: "capo_sagemaker.types.deep_health_check_configurations.DeepHealthCheckConfigurations",
-        *,
         config_overrides: Optional[AsyncSageMakerClientConfig] = None,
     ) -> "capo_sagemaker.types.start_cluster_health_check_response.StartClusterHealthCheckResponse":
         """<p>Start deep health checks for a SageMaker HyperPod cluster. You can use <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeClusterNode.html">DescribeClusterNode</a> API to track progress of the deep health checks. The unhealthy nodes will be automatically rebooted or replaced. Please see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-eks-resiliency-node-labels.html"> Resilience-related Kubernetes labels by SageMaker HyperPod</a> for details.</p>

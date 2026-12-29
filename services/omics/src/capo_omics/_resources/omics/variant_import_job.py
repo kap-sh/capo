@@ -45,10 +45,10 @@ class VariantImportJob:
 
     def create(
         self,
+        *,
         destination_name: "capo_omics.types.store_name.StoreName",
         role_arn: "capo_omics.types.arn.Arn",
         items: "capo_omics.types.variant_import_item_sources.VariantImportItemSources",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         run_left_normalization: Optional[
             "capo_omics.types.run_left_normalization.RunLeftNormalization"
@@ -113,8 +113,8 @@ class VariantImportJob:
 
     def read(
         self,
-        job_id: "capo_omics.types.resource_id.ResourceId",
         *,
+        job_id: "capo_omics.types.resource_id.ResourceId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_variant_import_response.GetVariantImportResponse":
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Gets information about a variant import job.</p>
@@ -162,8 +162,8 @@ class VariantImportJob:
 
     def delete(
         self,
-        job_id: "capo_omics.types.resource_id.ResourceId",
         *,
+        job_id: "capo_omics.types.resource_id.ResourceId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.cancel_variant_import_response.CancelVariantImportResponse":
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Cancels a variant import job.</p>
@@ -279,10 +279,10 @@ class AsyncVariantImportJob:
 
     async def create(
         self,
+        *,
         destination_name: "capo_omics.types.store_name.StoreName",
         role_arn: "capo_omics.types.arn.Arn",
         items: "capo_omics.types.variant_import_item_sources.VariantImportItemSources",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         run_left_normalization: Optional[
             "capo_omics.types.run_left_normalization.RunLeftNormalization"
@@ -348,8 +348,8 @@ class AsyncVariantImportJob:
 
     async def read(
         self,
-        job_id: "capo_omics.types.resource_id.ResourceId",
         *,
+        job_id: "capo_omics.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.get_variant_import_response.GetVariantImportResponse":
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Gets information about a variant import job.</p>
@@ -398,8 +398,8 @@ class AsyncVariantImportJob:
 
     async def delete(
         self,
-        job_id: "capo_omics.types.resource_id.ResourceId",
         *,
+        job_id: "capo_omics.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.cancel_variant_import_response.CancelVariantImportResponse":
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Cancels a variant import job.</p>

@@ -59,9 +59,9 @@ class DbBackupResource:
 
     def create(
         self,
+        *,
         name: "capo_timestream_influxdb.types.db_backup_name.DbBackupName",
         db_resource_id: "capo_timestream_influxdb.types.db_resource_id.DbResourceId",
-        *,
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
         retention_days: Optional[
             "capo_timestream_influxdb.types.retention_days.RetentionDays"
@@ -125,8 +125,8 @@ class DbBackupResource:
 
     def read(
         self,
-        identifier: "capo_timestream_influxdb.types.db_backup_id.DbBackupId",
         *,
+        identifier: "capo_timestream_influxdb.types.db_backup_id.DbBackupId",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
     ) -> "capo_timestream_influxdb.types.get_db_backup_output.GetDbBackupOutput":
         """<p>Returns information about a specific Timestream for InfluxDB backup.</p>
@@ -174,8 +174,8 @@ class DbBackupResource:
 
     def delete(
         self,
-        identifier: "capo_timestream_influxdb.types.db_backup_id.DbBackupId",
         *,
+        identifier: "capo_timestream_influxdb.types.db_backup_id.DbBackupId",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
     ) -> "capo_timestream_influxdb.types.delete_db_backup_output.DeleteDbBackupOutput":
         """<p>Deletes a Timestream for InfluxDB backup.</p>
@@ -287,9 +287,9 @@ class DbBackupResource:
 
     def restore_from_db_backup(
         self,
+        *,
         name: "capo_timestream_influxdb.types.db_resource_name.DbResourceName",
         db_backup_id: "capo_timestream_influxdb.types.db_backup_id.DbBackupId",
-        *,
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
         restore_to_time: Optional[datetime.datetime] = None,
         restore_mode: Optional[
@@ -418,9 +418,9 @@ class AsyncDbBackupResource:
 
     async def create(
         self,
+        *,
         name: "capo_timestream_influxdb.types.db_backup_name.DbBackupName",
         db_resource_id: "capo_timestream_influxdb.types.db_resource_id.DbResourceId",
-        *,
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
         retention_days: Optional[
             "capo_timestream_influxdb.types.retention_days.RetentionDays"
@@ -485,8 +485,8 @@ class AsyncDbBackupResource:
 
     async def read(
         self,
-        identifier: "capo_timestream_influxdb.types.db_backup_id.DbBackupId",
         *,
+        identifier: "capo_timestream_influxdb.types.db_backup_id.DbBackupId",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
     ) -> "capo_timestream_influxdb.types.get_db_backup_output.GetDbBackupOutput":
         """<p>Returns information about a specific Timestream for InfluxDB backup.</p>
@@ -535,8 +535,8 @@ class AsyncDbBackupResource:
 
     async def delete(
         self,
-        identifier: "capo_timestream_influxdb.types.db_backup_id.DbBackupId",
         *,
+        identifier: "capo_timestream_influxdb.types.db_backup_id.DbBackupId",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
     ) -> "capo_timestream_influxdb.types.delete_db_backup_output.DeleteDbBackupOutput":
         """<p>Deletes a Timestream for InfluxDB backup.</p>
@@ -650,9 +650,9 @@ class AsyncDbBackupResource:
 
     async def restore_from_db_backup(
         self,
+        *,
         name: "capo_timestream_influxdb.types.db_resource_name.DbResourceName",
         db_backup_id: "capo_timestream_influxdb.types.db_backup_id.DbBackupId",
-        *,
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
         restore_to_time: Optional[datetime.datetime] = None,
         restore_mode: Optional[

@@ -36,8 +36,8 @@ class DataflowEndpointGroupV2:
 
     def create(
         self,
-        endpoints: "capo_groundstation.types.create_endpoint_details_list.CreateEndpointDetailsList",
         *,
+        endpoints: "capo_groundstation.types.create_endpoint_details_list.CreateEndpointDetailsList",
         config_overrides: Optional[GroundStationClientConfig] = None,
         contact_pre_pass_duration_seconds: Optional[
             "capo_groundstation.types.dataflow_endpoint_group_duration_in_seconds.DataflowEndpointGroupDurationInSeconds"
@@ -109,8 +109,8 @@ class AsyncDataflowEndpointGroupV2:
 
     async def create(
         self,
-        endpoints: "capo_groundstation.types.create_endpoint_details_list.CreateEndpointDetailsList",
         *,
+        endpoints: "capo_groundstation.types.create_endpoint_details_list.CreateEndpointDetailsList",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         contact_pre_pass_duration_seconds: Optional[
             "capo_groundstation.types.dataflow_endpoint_group_duration_in_seconds.DataflowEndpointGroupDurationInSeconds"

@@ -179,9 +179,9 @@ class AsyncPartnerCentralAnalyticsClient:
 
     async def list_tags_for_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_analytics.types.data_subscription_identifier.DataSubscriptionIdentifier",
         catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
     ) -> "capo_partnercentral_analytics.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """Lists the tags on a data subscription owned by the calling account.
@@ -238,10 +238,10 @@ class AsyncPartnerCentralAnalyticsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_analytics.types.data_subscription_identifier.DataSubscriptionIdentifier",
         catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         tags: "capo_partnercentral_analytics.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
     ) -> "capo_partnercentral_analytics.types.tag_resource_output.TagResourceOutput":
         """Adds or overwrites tags on a data subscription owned by the calling account.
@@ -300,10 +300,10 @@ class AsyncPartnerCentralAnalyticsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_analytics.types.data_subscription_identifier.DataSubscriptionIdentifier",
         catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         tag_keys: "capo_partnercentral_analytics.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
     ) -> (
         "capo_partnercentral_analytics.types.untag_resource_output.UntagResourceOutput"
@@ -364,12 +364,12 @@ class AsyncPartnerCentralAnalyticsClient:
 
     async def create_data_subscription(
         self,
+        *,
         catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         dataset_name: "capo_partnercentral_analytics.types.dataset_name.DatasetName",
         delivery_method: "capo_partnercentral_analytics.types.delivery_method.DeliveryMethod",
         s3_arn: "capo_partnercentral_analytics.types.s3_bucket_arn.S3BucketArn",
         kms_key_arn: "capo_partnercentral_analytics.types.kms_key_arn.KmsKeyArn",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_analytics.types.client_token.ClientToken"
@@ -450,9 +450,9 @@ class AsyncPartnerCentralAnalyticsClient:
 
     async def get_data_subscription(
         self,
+        *,
         catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         data_subscription_identifier: "capo_partnercentral_analytics.types.data_subscription_identifier.DataSubscriptionIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
     ) -> "capo_partnercentral_analytics.types.get_data_subscription_output.GetDataSubscriptionOutput":
         """Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
@@ -509,9 +509,9 @@ class AsyncPartnerCentralAnalyticsClient:
 
     async def delete_data_subscription(
         self,
+        *,
         catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         data_subscription_identifier: "capo_partnercentral_analytics.types.data_subscription_identifier.DataSubscriptionIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
     ) -> "capo_partnercentral_analytics.types.delete_data_subscription_output.DeleteDataSubscriptionOutput":
         """Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.
@@ -568,8 +568,8 @@ class AsyncPartnerCentralAnalyticsClient:
 
     async def list_data_subscriptions(
         self,
-        catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -633,8 +633,8 @@ class AsyncPartnerCentralAnalyticsClient:
 
     async def iter_list_data_subscriptions(
         self,
-        catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -644,8 +644,8 @@ class AsyncPartnerCentralAnalyticsClient:
         _token = next_token
         while True:
             _response = await self.list_data_subscriptions(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 max_results=max_results,
                 next_token=_token,
             )

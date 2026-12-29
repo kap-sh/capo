@@ -293,8 +293,8 @@ class WisdomClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_wisdom.types.arn.Arn",
         *,
+        resource_arn: "capo_wisdom.types.arn.Arn",
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> (
         "capo_wisdom.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -340,9 +340,9 @@ class WisdomClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_wisdom.types.arn.Arn",
         tags: "capo_wisdom.types.tags.Tags",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.tag_resource_response.TagResourceResponse":
         """<p>Adds the specified tags to the specified resource.</p>
@@ -389,9 +389,9 @@ class WisdomClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_wisdom.types.arn.Arn",
         tag_keys: "capo_wisdom.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags from the specified resource.</p>
@@ -437,9 +437,9 @@ class WisdomClient:
 
     def create_assistant(
         self,
+        *,
         name: "capo_wisdom.types.name.Name",
         type: "capo_wisdom.types.assistant_type.AssistantType",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         client_token: Optional["capo_wisdom.types.client_token.ClientToken"] = None,
         description: Optional["capo_wisdom.types.description.Description"] = None,
@@ -509,8 +509,8 @@ class WisdomClient:
 
     def get_assistant(
         self,
-        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_assistant_response.GetAssistantResponse":
         """<p>Retrieves information about an assistant.</p>
@@ -556,8 +556,8 @@ class WisdomClient:
 
     def delete_assistant(
         self,
-        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.delete_assistant_response.DeleteAssistantResponse":
         """<p>Deletes an assistant.</p>
@@ -675,9 +675,9 @@ class WisdomClient:
 
     def get_recommendations(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
         wait_time_seconds: Optional[
@@ -745,10 +745,10 @@ class WisdomClient:
 
     def notify_recommendations_received(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         recommendation_ids: "capo_wisdom.types.recommendation_id_list.RecommendationIdList",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.notify_recommendations_received_response.NotifyRecommendationsReceivedResponse":
         """<p>Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with <a href="https://docs.aws.amazon.com/wisdom/latest/APIReference/API_GetRecommendations.html">GetRecommendations</a> and a <code>waitTimeSeconds</code> input for long-polling behavior and avoiding duplicate recommendations.</p>
@@ -798,9 +798,9 @@ class WisdomClient:
 
     def query_assistant(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         query_text: "capo_wisdom.types.query_text.QueryText",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -876,9 +876,9 @@ class WisdomClient:
 
     def iter_query_assistant(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         query_text: "capo_wisdom.types.query_text.QueryText",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -886,9 +886,9 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.query_assistant(
+                config_overrides=config_overrides,
                 assistant_id=assistant_id,
                 query_text=query_text,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -902,9 +902,9 @@ class WisdomClient:
 
     def search_sessions(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_wisdom.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -960,9 +960,9 @@ class WisdomClient:
 
     def iter_search_sessions(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_wisdom.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -970,11 +970,11 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.search_sessions(
-                assistant_id=assistant_id,
-                search_expression=search_expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                assistant_id=assistant_id,
+                search_expression=search_expression,
             )
             _page = _resolve_path(_response, ("session_summaries",))
             for _item in _page or []:
@@ -986,10 +986,10 @@ class WisdomClient:
 
     def create_assistant_association(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         association_type: "capo_wisdom.types.association_type.AssociationType",
         association: "capo_wisdom.types.assistant_association_input_data.AssistantAssociationInputData",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         client_token: Optional["capo_wisdom.types.client_token.ClientToken"] = None,
         tags: Optional["capo_wisdom.types.tags.Tags"] = None,
@@ -1050,9 +1050,9 @@ class WisdomClient:
 
     def get_assistant_association(
         self,
+        *,
         assistant_association_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_assistant_association_response.GetAssistantAssociationResponse":
         """<p>Retrieves information about an assistant association.</p>
@@ -1100,9 +1100,9 @@ class WisdomClient:
 
     def delete_assistant_association(
         self,
+        *,
         assistant_association_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.delete_assistant_association_response.DeleteAssistantAssociationResponse":
         """<p>Deletes an assistant association.</p>
@@ -1150,8 +1150,8 @@ class WisdomClient:
 
     def list_assistant_associations(
         self,
-        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -1205,8 +1205,8 @@ class WisdomClient:
 
     def iter_list_assistant_associations(
         self,
-        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -1214,10 +1214,10 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.list_assistant_associations(
-                assistant_id=assistant_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                assistant_id=assistant_id,
             )
             _page = _resolve_path(_response, ("assistant_association_summaries",))
             for _item in _page or []:
@@ -1229,9 +1229,9 @@ class WisdomClient:
 
     def create_session(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         name: "capo_wisdom.types.name.Name",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         client_token: Optional["capo_wisdom.types.client_token.ClientToken"] = None,
         description: Optional["capo_wisdom.types.description.Description"] = None,
@@ -1292,9 +1292,9 @@ class WisdomClient:
 
     def get_session(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_session_response.GetSessionResponse":
         """<p>Retrieves information for a specified session.</p>
@@ -1342,9 +1342,9 @@ class WisdomClient:
 
     def create_knowledge_base(
         self,
+        *,
         name: "capo_wisdom.types.name.Name",
         knowledge_base_type: "capo_wisdom.types.knowledge_base_type.KnowledgeBaseType",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         client_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -1428,8 +1428,8 @@ class WisdomClient:
 
     def get_knowledge_base(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_knowledge_base_response.GetKnowledgeBaseResponse":
         """<p>Retrieves information about the knowledge base.</p>
@@ -1475,8 +1475,8 @@ class WisdomClient:
 
     def delete_knowledge_base(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.delete_knowledge_base_response.DeleteKnowledgeBaseResponse":
         """<p>Deletes the knowledge base.</p> <note> <p>When you use this API to delete an external knowledge base such as Salesforce or ServiceNow, you must also delete the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/Welcome.html">Amazon AppIntegrations</a> DataIntegration. This is because you can't reuse the DataIntegration after it's been associated with an external knowledge base. However, you can delete and recreate it. See <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_DeleteDataIntegration.html">DeleteDataIntegration</a> and <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a> in the <i>Amazon AppIntegrations API Reference</i>.</p> </note>
@@ -1599,9 +1599,9 @@ class WisdomClient:
 
     def delete_import_job(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         import_job_id: "capo_wisdom.types.uuid.Uuid",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.delete_import_job_response.DeleteImportJobResponse":
         """<p>Deletes the quick response import job.</p>
@@ -1650,9 +1650,9 @@ class WisdomClient:
 
     def get_import_job(
         self,
+        *,
         import_job_id: "capo_wisdom.types.uuid.Uuid",
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_import_job_response.GetImportJobResponse":
         """<p>Retrieves the started import job.</p>
@@ -1708,8 +1708,8 @@ class WisdomClient:
 
     def list_import_jobs(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -1764,8 +1764,8 @@ class WisdomClient:
 
     def iter_list_import_jobs(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -1775,10 +1775,10 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.list_import_jobs(
-                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                knowledge_base_id=knowledge_base_id,
             )
             _page = _resolve_path(_response, ("import_job_summaries",))
             for _item in _page or []:
@@ -1790,8 +1790,8 @@ class WisdomClient:
 
     def remove_knowledge_base_template_uri(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.remove_knowledge_base_template_uri_response.RemoveKnowledgeBaseTemplateUriResponse":
         """<p>Removes a URI template from a knowledge base.</p>
@@ -1837,9 +1837,9 @@ class WisdomClient:
 
     def search_content(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_wisdom.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -1895,9 +1895,9 @@ class WisdomClient:
 
     def iter_search_content(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_wisdom.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -1905,11 +1905,11 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.search_content(
-                knowledge_base_id=knowledge_base_id,
-                search_expression=search_expression,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                knowledge_base_id=knowledge_base_id,
+                search_expression=search_expression,
             )
             _page = _resolve_path(_response, ("content_summaries",))
             for _item in _page or []:
@@ -1921,9 +1921,9 @@ class WisdomClient:
 
     def search_quick_responses(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_wisdom.types.quick_response_search_expression.QuickResponseSearchExpression",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -2013,9 +2013,9 @@ class WisdomClient:
 
     def iter_search_quick_responses(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_wisdom.types.quick_response_search_expression.QuickResponseSearchExpression",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -2028,9 +2028,9 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.search_quick_responses(
+                config_overrides=config_overrides,
                 knowledge_base_id=knowledge_base_id,
                 search_expression=search_expression,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 attributes=attributes,
@@ -2045,9 +2045,9 @@ class WisdomClient:
 
     def start_content_upload(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         content_type: "capo_wisdom.types.content_type.ContentType",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         presigned_url_time_to_live: Optional[
             "capo_wisdom.types.time_to_live.TimeToLive"
@@ -2111,10 +2111,10 @@ class WisdomClient:
 
     def start_import_job(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         import_job_type: "capo_wisdom.types.import_job_type.ImportJobType",
         upload_id: "capo_wisdom.types.upload_id.UploadId",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         client_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -2191,9 +2191,9 @@ class WisdomClient:
 
     def update_knowledge_base_template_uri(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         template_uri: "capo_wisdom.types.uri.Uri",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.update_knowledge_base_template_uri_response.UpdateKnowledgeBaseTemplateUriResponse":
         """<p>Updates the template URI of a knowledge base. This is only supported for knowledge bases of type EXTERNAL. Include a single variable in <code>${variable}</code> format; this interpolated by Wisdom using ingested content. For example, if you ingest a Salesforce article, it has an <code>Id</code> value, and you can set the template URI to <code>https://myInstanceName.lightning.force.com/lightning/r/Knowledge__kav/*${Id}*/view</code>. </p>
@@ -2241,10 +2241,10 @@ class WisdomClient:
 
     def create_content(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         name: "capo_wisdom.types.name.Name",
         upload_id: "capo_wisdom.types.upload_id.UploadId",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         title: Optional["capo_wisdom.types.content_title.ContentTitle"] = None,
         override_link_out_uri: Optional["capo_wisdom.types.uri.Uri"] = None,
@@ -2327,9 +2327,9 @@ class WisdomClient:
 
     def get_content(
         self,
+        *,
         content_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_content_response.GetContentResponse":
         """<p>Retrieves content, including a pre-signed URL to download the content.</p>
@@ -2385,9 +2385,9 @@ class WisdomClient:
 
     def update_content(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         content_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         revision_id: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -2470,9 +2470,9 @@ class WisdomClient:
 
     def delete_content(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         content_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.delete_content_response.DeleteContentResponse":
         """<p>Deletes the content.</p>
@@ -2520,8 +2520,8 @@ class WisdomClient:
 
     def list_contents(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -2575,8 +2575,8 @@ class WisdomClient:
 
     def iter_list_contents(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -2584,10 +2584,10 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.list_contents(
-                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                knowledge_base_id=knowledge_base_id,
             )
             _page = _resolve_path(_response, ("content_summaries",))
             for _item in _page or []:
@@ -2599,9 +2599,9 @@ class WisdomClient:
 
     def get_content_summary(
         self,
+        *,
         content_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_content_summary_response.GetContentSummaryResponse":
         """<p>Retrieves summary information about the content.</p>
@@ -2649,10 +2649,10 @@ class WisdomClient:
 
     def create_quick_response(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         name: "capo_wisdom.types.quick_response_name.QuickResponseName",
         content: "capo_wisdom.types.quick_response_data_provider.QuickResponseDataProvider",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         content_type: Optional[
             "capo_wisdom.types.quick_response_type.QuickResponseType"
@@ -2772,9 +2772,9 @@ class WisdomClient:
 
     def get_quick_response(
         self,
+        *,
         quick_response_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_quick_response_response.GetQuickResponseResponse":
         """<p>Retrieves the quick response.</p>
@@ -2832,9 +2832,9 @@ class WisdomClient:
 
     def update_quick_response(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         quick_response_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         name: Optional[
             "capo_wisdom.types.quick_response_name.QuickResponseName"
@@ -2965,9 +2965,9 @@ class WisdomClient:
 
     def delete_quick_response(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         quick_response_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.delete_quick_response_response.DeleteQuickResponseResponse":
         """<p>Deletes a quick response.</p>
@@ -3015,8 +3015,8 @@ class WisdomClient:
 
     def list_quick_responses(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -3082,8 +3082,8 @@ class WisdomClient:
 
     def iter_list_quick_responses(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -3093,10 +3093,10 @@ class WisdomClient:
         _token = next_token
         while True:
             _response = self.list_quick_responses(
-                knowledge_base_id=knowledge_base_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                knowledge_base_id=knowledge_base_id,
             )
             _page = _resolve_path(_response, ("quick_response_summaries",))
             for _item in _page or []:

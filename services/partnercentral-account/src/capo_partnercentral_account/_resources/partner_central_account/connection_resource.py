@@ -45,9 +45,9 @@ class ConnectionResource:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_id.ConnectionId",
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_connection_response.GetConnectionResponse":
         """<p>Retrieves detailed information about a specific connection between partners.</p>
@@ -107,8 +107,8 @@ class ConnectionResource:
 
     def list(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         next_token: Optional[
             "capo_partnercentral_account.types.next_token.NextToken"
@@ -179,11 +179,11 @@ class ConnectionResource:
 
     def cancel_connection(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_id.ConnectionId",
         connection_type: "capo_partnercentral_account.types.connection_type.ConnectionType",
         reason: str,
-        *,
         config_overrides: Optional[PartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"
@@ -260,9 +260,9 @@ class AsyncConnectionResource:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_id.ConnectionId",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
     ) -> "capo_partnercentral_account.types.get_connection_response.GetConnectionResponse":
         """<p>Retrieves detailed information about a specific connection between partners.</p>
@@ -323,8 +323,8 @@ class AsyncConnectionResource:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_account.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         next_token: Optional[
             "capo_partnercentral_account.types.next_token.NextToken"
@@ -396,11 +396,11 @@ class AsyncConnectionResource:
 
     async def cancel_connection(
         self,
+        *,
         catalog: "capo_partnercentral_account.types.catalog.Catalog",
         identifier: "capo_partnercentral_account.types.connection_id.ConnectionId",
         connection_type: "capo_partnercentral_account.types.connection_type.ConnectionType",
         reason: str,
-        *,
         config_overrides: Optional[AsyncPartnerCentralAccountClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_account.types.client_token.ClientToken"

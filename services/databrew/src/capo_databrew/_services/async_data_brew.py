@@ -295,9 +295,9 @@ class AsyncDataBrewClient:
 
     async def batch_delete_recipe_version(
         self,
+        *,
         name: "capo_databrew.types.recipe_name.RecipeName",
         recipe_versions: "capo_databrew.types.recipe_version_list.RecipeVersionList",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.batch_delete_recipe_version_response.BatchDeleteRecipeVersionResponse":
         """<p>Deletes one or more versions of a recipe at a time.</p> <p>The entire request will be rejected if:</p> <ul> <li> <p>The recipe does not exist.</p> </li> <li> <p>There is an invalid version identifier in the list of versions.</p> </li> <li> <p>The version list is empty.</p> </li> <li> <p>The version list size exceeds 50.</p> </li> <li> <p>The version list contains duplicate entries.</p> </li> </ul> <p>The request will complete successfully, but with partial failures, if:</p> <ul> <li> <p>A version does not exist.</p> </li> <li> <p>A version is being used by a job.</p> </li> <li> <p>You specify <code>LATEST_WORKING</code>, but it's being used by a project.</p> </li> <li> <p>The version fails to be deleted.</p> </li> </ul> <p>The <code>LATEST_WORKING</code> version will only be deleted if the recipe has no other versions. If you try to delete <code>LATEST_WORKING</code> while other versions exist (or if they can't be deleted), then <code>LATEST_WORKING</code> will be listed as partial failure in the response.</p>
@@ -346,9 +346,9 @@ class AsyncDataBrewClient:
 
     async def create_dataset(
         self,
+        *,
         name: "capo_databrew.types.dataset_name.DatasetName",
         input: "capo_databrew.types.input.Input",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         format: Optional["capo_databrew.types.input_format.InputFormat"] = None,
         format_options: Optional[
@@ -414,11 +414,11 @@ class AsyncDataBrewClient:
 
     async def create_profile_job(
         self,
+        *,
         dataset_name: "capo_databrew.types.dataset_name.DatasetName",
         name: "capo_databrew.types.job_name.JobName",
         output_location: "capo_databrew.types.s3_location.S3Location",
         role_arn: "capo_databrew.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         encryption_key_arn: Optional[
             "capo_databrew.types.encryption_key_arn.EncryptionKeyArn"
@@ -522,11 +522,11 @@ class AsyncDataBrewClient:
 
     async def create_project(
         self,
+        *,
         dataset_name: "capo_databrew.types.dataset_name.DatasetName",
         name: "capo_databrew.types.project_name.ProjectName",
         recipe_name: "capo_databrew.types.recipe_name.RecipeName",
         role_arn: "capo_databrew.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         sample: Optional["capo_databrew.types.sample.Sample"] = None,
         tags: Optional["capo_databrew.types.tag_map.TagMap"] = None,
@@ -587,9 +587,9 @@ class AsyncDataBrewClient:
 
     async def create_recipe(
         self,
+        *,
         name: "capo_databrew.types.recipe_name.RecipeName",
         steps: "capo_databrew.types.recipe_step_list.RecipeStepList",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         description: Optional[
             "capo_databrew.types.recipe_description.RecipeDescription"
@@ -648,9 +648,9 @@ class AsyncDataBrewClient:
 
     async def create_recipe_job(
         self,
+        *,
         name: "capo_databrew.types.job_name.JobName",
         role_arn: "capo_databrew.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         dataset_name: Optional["capo_databrew.types.dataset_name.DatasetName"] = None,
         encryption_key_arn: Optional[
@@ -764,10 +764,10 @@ class AsyncDataBrewClient:
 
     async def create_ruleset(
         self,
+        *,
         name: "capo_databrew.types.ruleset_name.RulesetName",
         target_arn: "capo_databrew.types.arn.Arn",
         rules: "capo_databrew.types.rule_list.RuleList",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         description: Optional[
             "capo_databrew.types.ruleset_description.RulesetDescription"
@@ -828,9 +828,9 @@ class AsyncDataBrewClient:
 
     async def create_schedule(
         self,
+        *,
         cron_expression: "capo_databrew.types.cron_expression.CronExpression",
         name: "capo_databrew.types.schedule_name.ScheduleName",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         job_names: Optional["capo_databrew.types.job_name_list.JobNameList"] = None,
         tags: Optional["capo_databrew.types.tag_map.TagMap"] = None,
@@ -887,8 +887,8 @@ class AsyncDataBrewClient:
 
     async def delete_dataset(
         self,
-        name: "capo_databrew.types.dataset_name.DatasetName",
         *,
+        name: "capo_databrew.types.dataset_name.DatasetName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.delete_dataset_response.DeleteDatasetResponse":
         """<p>Deletes a dataset from DataBrew.</p>
@@ -935,8 +935,8 @@ class AsyncDataBrewClient:
 
     async def delete_job(
         self,
-        name: "capo_databrew.types.job_name.JobName",
         *,
+        name: "capo_databrew.types.job_name.JobName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.delete_job_response.DeleteJobResponse":
         """<p>Deletes the specified DataBrew job.</p>
@@ -981,8 +981,8 @@ class AsyncDataBrewClient:
 
     async def delete_project(
         self,
-        name: "capo_databrew.types.project_name.ProjectName",
         *,
+        name: "capo_databrew.types.project_name.ProjectName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.delete_project_response.DeleteProjectResponse":
         """<p>Deletes an existing DataBrew project.</p>
@@ -1029,9 +1029,9 @@ class AsyncDataBrewClient:
 
     async def delete_recipe_version(
         self,
+        *,
         name: "capo_databrew.types.recipe_name.RecipeName",
         recipe_version: "capo_databrew.types.recipe_version.RecipeVersion",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> (
         "capo_databrew.types.delete_recipe_version_response.DeleteRecipeVersionResponse"
@@ -1082,8 +1082,8 @@ class AsyncDataBrewClient:
 
     async def delete_ruleset(
         self,
-        name: "capo_databrew.types.ruleset_name.RulesetName",
         *,
+        name: "capo_databrew.types.ruleset_name.RulesetName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.delete_ruleset_response.DeleteRulesetResponse":
         """<p>Deletes a ruleset.</p>
@@ -1130,8 +1130,8 @@ class AsyncDataBrewClient:
 
     async def delete_schedule(
         self,
-        name: "capo_databrew.types.schedule_name.ScheduleName",
         *,
+        name: "capo_databrew.types.schedule_name.ScheduleName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.delete_schedule_response.DeleteScheduleResponse":
         """<p>Deletes the specified DataBrew schedule.</p>
@@ -1177,8 +1177,8 @@ class AsyncDataBrewClient:
 
     async def describe_dataset(
         self,
-        name: "capo_databrew.types.dataset_name.DatasetName",
         *,
+        name: "capo_databrew.types.dataset_name.DatasetName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.describe_dataset_response.DescribeDatasetResponse":
         """<p>Returns the definition of a specific DataBrew dataset.</p>
@@ -1224,8 +1224,8 @@ class AsyncDataBrewClient:
 
     async def describe_job(
         self,
-        name: "capo_databrew.types.job_name.JobName",
         *,
+        name: "capo_databrew.types.job_name.JobName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.describe_job_response.DescribeJobResponse":
         """<p>Returns the definition of a specific DataBrew job.</p>
@@ -1271,9 +1271,9 @@ class AsyncDataBrewClient:
 
     async def describe_job_run(
         self,
+        *,
         name: "capo_databrew.types.job_name.JobName",
         run_id: "capo_databrew.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.describe_job_run_response.DescribeJobRunResponse":
         """<p>Represents one run of a DataBrew job.</p>
@@ -1321,8 +1321,8 @@ class AsyncDataBrewClient:
 
     async def describe_project(
         self,
-        name: "capo_databrew.types.project_name.ProjectName",
         *,
+        name: "capo_databrew.types.project_name.ProjectName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.describe_project_response.DescribeProjectResponse":
         """<p>Returns the definition of a specific DataBrew project.</p>
@@ -1368,8 +1368,8 @@ class AsyncDataBrewClient:
 
     async def describe_recipe(
         self,
-        name: "capo_databrew.types.recipe_name.RecipeName",
         *,
+        name: "capo_databrew.types.recipe_name.RecipeName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         recipe_version: Optional[
             "capo_databrew.types.recipe_version.RecipeVersion"
@@ -1421,8 +1421,8 @@ class AsyncDataBrewClient:
 
     async def describe_ruleset(
         self,
-        name: "capo_databrew.types.ruleset_name.RulesetName",
         *,
+        name: "capo_databrew.types.ruleset_name.RulesetName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.describe_ruleset_response.DescribeRulesetResponse":
         """<p>Retrieves detailed information about the ruleset.</p>
@@ -1468,8 +1468,8 @@ class AsyncDataBrewClient:
 
     async def describe_schedule(
         self,
-        name: "capo_databrew.types.schedule_name.ScheduleName",
         *,
+        name: "capo_databrew.types.schedule_name.ScheduleName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.describe_schedule_response.DescribeScheduleResponse":
         """<p>Returns the definition of a specific DataBrew schedule.</p>
@@ -1591,8 +1591,8 @@ class AsyncDataBrewClient:
 
     async def list_job_runs(
         self,
-        name: "capo_databrew.types.job_name.JobName",
         *,
+        name: "capo_databrew.types.job_name.JobName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         max_results: Optional[
             "capo_databrew.types.max_results100.MaxResults100"
@@ -1648,8 +1648,8 @@ class AsyncDataBrewClient:
 
     async def iter_list_job_runs(
         self,
-        name: "capo_databrew.types.job_name.JobName",
         *,
+        name: "capo_databrew.types.job_name.JobName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         max_results: Optional[
             "capo_databrew.types.max_results100.MaxResults100"
@@ -1659,8 +1659,8 @@ class AsyncDataBrewClient:
         _token = next_token
         while True:
             _response = await self.list_job_runs(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1924,8 +1924,8 @@ class AsyncDataBrewClient:
 
     async def list_recipe_versions(
         self,
-        name: "capo_databrew.types.recipe_name.RecipeName",
         *,
+        name: "capo_databrew.types.recipe_name.RecipeName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         max_results: Optional[
             "capo_databrew.types.max_results100.MaxResults100"
@@ -1980,8 +1980,8 @@ class AsyncDataBrewClient:
 
     async def iter_list_recipe_versions(
         self,
-        name: "capo_databrew.types.recipe_name.RecipeName",
         *,
+        name: "capo_databrew.types.recipe_name.RecipeName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         max_results: Optional[
             "capo_databrew.types.max_results100.MaxResults100"
@@ -1991,10 +1991,10 @@ class AsyncDataBrewClient:
         _token = next_token
         while True:
             _response = await self.list_recipe_versions(
-                name=name,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                name=name,
             )
             _page = _resolve_path(_response, ("recipes",))
             for _item in _page or []:
@@ -2171,8 +2171,8 @@ class AsyncDataBrewClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_databrew.types.arn.Arn",
         *,
+        resource_arn: "capo_databrew.types.arn.Arn",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all the tags for a DataBrew resource. </p>
@@ -2219,8 +2219,8 @@ class AsyncDataBrewClient:
 
     async def publish_recipe(
         self,
-        name: "capo_databrew.types.recipe_name.RecipeName",
         *,
+        name: "capo_databrew.types.recipe_name.RecipeName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         description: Optional[
             "capo_databrew.types.recipe_description.RecipeDescription"
@@ -2273,8 +2273,8 @@ class AsyncDataBrewClient:
 
     async def send_project_session_action(
         self,
-        name: "capo_databrew.types.project_name.ProjectName",
         *,
+        name: "capo_databrew.types.project_name.ProjectName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         preview: Optional["capo_databrew.types.preview.Preview"] = None,
         recipe_step: Optional["capo_databrew.types.recipe_step.RecipeStep"] = None,
@@ -2351,8 +2351,8 @@ class AsyncDataBrewClient:
 
     async def start_job_run(
         self,
-        name: "capo_databrew.types.job_name.JobName",
         *,
+        name: "capo_databrew.types.job_name.JobName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.start_job_run_response.StartJobRunResponse":
         """<p>Runs a DataBrew job.</p>
@@ -2400,8 +2400,8 @@ class AsyncDataBrewClient:
 
     async def start_project_session(
         self,
-        name: "capo_databrew.types.project_name.ProjectName",
         *,
+        name: "capo_databrew.types.project_name.ProjectName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         assume_control: Optional[
             "capo_databrew.types.assume_control.AssumeControl"
@@ -2467,9 +2467,9 @@ class AsyncDataBrewClient:
 
     async def stop_job_run(
         self,
+        *,
         name: "capo_databrew.types.job_name.JobName",
         run_id: "capo_databrew.types.job_run_id.JobRunId",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.stop_job_run_response.StopJobRunResponse":
         """<p>Stops a particular run of a job.</p>
@@ -2517,9 +2517,9 @@ class AsyncDataBrewClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_databrew.types.arn.Arn",
         tags: "capo_databrew.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.tag_resource_response.TagResourceResponse":
         """<p>Adds metadata tags to a DataBrew resource, such as a dataset, project, recipe, job, or schedule.</p>
@@ -2568,9 +2568,9 @@ class AsyncDataBrewClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_databrew.types.arn.Arn",
         tag_keys: "capo_databrew.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
     ) -> "capo_databrew.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes metadata tags from a DataBrew resource.</p>
@@ -2619,9 +2619,9 @@ class AsyncDataBrewClient:
 
     async def update_dataset(
         self,
+        *,
         name: "capo_databrew.types.dataset_name.DatasetName",
         input: "capo_databrew.types.input.Input",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         format: Optional["capo_databrew.types.input_format.InputFormat"] = None,
         format_options: Optional[
@@ -2682,10 +2682,10 @@ class AsyncDataBrewClient:
 
     async def update_profile_job(
         self,
+        *,
         name: "capo_databrew.types.job_name.JobName",
         output_location: "capo_databrew.types.s3_location.S3Location",
         role_arn: "capo_databrew.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         configuration: Optional[
             "capo_databrew.types.profile_configuration.ProfileConfiguration"
@@ -2781,9 +2781,9 @@ class AsyncDataBrewClient:
 
     async def update_project(
         self,
+        *,
         role_arn: "capo_databrew.types.arn.Arn",
         name: "capo_databrew.types.project_name.ProjectName",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         sample: Optional["capo_databrew.types.sample.Sample"] = None,
     ) -> "capo_databrew.types.update_project_response.UpdateProjectResponse":
@@ -2834,8 +2834,8 @@ class AsyncDataBrewClient:
 
     async def update_recipe(
         self,
-        name: "capo_databrew.types.recipe_name.RecipeName",
         *,
+        name: "capo_databrew.types.recipe_name.RecipeName",
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         description: Optional[
             "capo_databrew.types.recipe_description.RecipeDescription"
@@ -2891,9 +2891,9 @@ class AsyncDataBrewClient:
 
     async def update_recipe_job(
         self,
+        *,
         name: "capo_databrew.types.job_name.JobName",
         role_arn: "capo_databrew.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         encryption_key_arn: Optional[
             "capo_databrew.types.encryption_key_arn.EncryptionKeyArn"
@@ -2988,9 +2988,9 @@ class AsyncDataBrewClient:
 
     async def update_ruleset(
         self,
+        *,
         name: "capo_databrew.types.ruleset_name.RulesetName",
         rules: "capo_databrew.types.rule_list.RuleList",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         description: Optional[
             "capo_databrew.types.ruleset_description.RulesetDescription"
@@ -3044,9 +3044,9 @@ class AsyncDataBrewClient:
 
     async def update_schedule(
         self,
+        *,
         cron_expression: "capo_databrew.types.cron_expression.CronExpression",
         name: "capo_databrew.types.schedule_name.ScheduleName",
-        *,
         config_overrides: Optional[AsyncDataBrewClientConfig] = None,
         job_names: Optional["capo_databrew.types.job_name_list.JobNameList"] = None,
     ) -> "capo_databrew.types.update_schedule_response.UpdateScheduleResponse":

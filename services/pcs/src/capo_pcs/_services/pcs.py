@@ -244,8 +244,8 @@ class PCSClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_pcs.types.arn.Arn",
         *,
+        resource_arn: "capo_pcs.types.arn.Arn",
         config_overrides: Optional[PCSClientConfig] = None,
     ) -> "capo_pcs.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of all tags on an PCS resource.</p>
@@ -289,9 +289,9 @@ class PCSClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_pcs.types.arn.Arn",
         tags: "capo_pcs.types.request_tag_map.RequestTagMap",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
     ) -> "capo_pcs.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or edits tags on an PCS resource. Each tag consists of a tag key and a tag value. The tag key and tag value are case-sensitive strings. The tag value can be an empty (null) string. To add a tag, specify a new tag key and a tag value. To edit a tag, specify an existing tag key and a new tag value.</p>
@@ -338,9 +338,9 @@ class PCSClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_pcs.types.arn.Arn",
         tag_keys: "capo_pcs.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
     ) -> "capo_pcs.types.untag_resource_response.UntagResourceResponse":
         """<p>Deletes tags from an PCS resource. To delete a tag, specify the tag key and the Amazon Resource Name (ARN) of the PCS resource.</p>
@@ -386,11 +386,11 @@ class PCSClient:
 
     def create_cluster(
         self,
+        *,
         cluster_name: "capo_pcs.types.cluster_name.ClusterName",
         scheduler: "capo_pcs.types.scheduler_request.SchedulerRequest",
         size: "capo_pcs.types.size.Size",
         networking: "capo_pcs.types.networking_request.NetworkingRequest",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
         slurm_configuration: Optional[
             "capo_pcs.types.cluster_slurm_configuration_request.ClusterSlurmConfigurationRequest"
@@ -460,8 +460,8 @@ class PCSClient:
 
     def update_cluster(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[PCSClientConfig] = None,
         client_token: Optional["capo_pcs.types.sb_client_token.SBClientToken"] = None,
         slurm_configuration: Optional[
@@ -527,8 +527,8 @@ class PCSClient:
 
     def delete_cluster(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[PCSClientConfig] = None,
         client_token: Optional["capo_pcs.types.sb_client_token.SBClientToken"] = None,
     ) -> "capo_pcs.types.delete_cluster_response.DeleteClusterResponse":
@@ -582,8 +582,8 @@ class PCSClient:
 
     def get_cluster(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[PCSClientConfig] = None,
     ) -> "capo_pcs.types.get_cluster_response.GetClusterResponse":
         """<p>Returns detailed information about a running cluster in your account. This API action provides networking information, endpoint information for communication with the scheduler, and provisioning status.</p>
@@ -632,9 +632,9 @@ class PCSClient:
 
     def register_compute_node_group_instance(
         self,
+        *,
         cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         bootstrap_id: "capo_pcs.types.bootstrap_id.BootstrapId",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
     ) -> "capo_pcs.types.register_compute_node_group_instance_response.RegisterComputeNodeGroupInstanceResponse":
         """<important> <p>This API action isn't intended for you to use.</p> </important> <p>PCS uses this API action to register the compute nodes it launches in your account.</p>
@@ -769,13 +769,13 @@ class PCSClient:
 
     def create_compute_node_group(
         self,
+        *,
         cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         compute_node_group_name: "capo_pcs.types.compute_node_group_name.ComputeNodeGroupName",
         subnet_ids: "capo_pcs.types.string_list.StringList",
         iam_instance_profile_arn: "capo_pcs.types.instance_profile_arn.InstanceProfileArn",
         scaling_configuration: "capo_pcs.types.scaling_configuration_request.ScalingConfigurationRequest",
         instance_configs: "capo_pcs.types.instance_list.InstanceList",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
         ami_id: Optional["capo_pcs.types.ami_id.AmiId"] = None,
         security_group_ids: Optional[
@@ -897,9 +897,9 @@ class PCSClient:
 
     def update_compute_node_group(
         self,
+        *,
         cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         compute_node_group_identifier: "capo_pcs.types.compute_node_group_identifier.ComputeNodeGroupIdentifier",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
         ami_id: Optional["capo_pcs.types.ami_id_or_empty.AmiIdOrEmpty"] = None,
         security_group_ids: Optional[
@@ -1027,9 +1027,9 @@ class PCSClient:
 
     def delete_compute_node_group(
         self,
+        *,
         cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         compute_node_group_identifier: "capo_pcs.types.compute_node_group_identifier.ComputeNodeGroupIdentifier",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
         client_token: Optional["capo_pcs.types.sb_client_token.SBClientToken"] = None,
     ) -> "capo_pcs.types.delete_compute_node_group_response.DeleteComputeNodeGroupResponse":
@@ -1085,9 +1085,9 @@ class PCSClient:
 
     def get_compute_node_group(
         self,
+        *,
         cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         compute_node_group_identifier: "capo_pcs.types.compute_node_group_identifier.ComputeNodeGroupIdentifier",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
     ) -> "capo_pcs.types.get_compute_node_group_response.GetComputeNodeGroupResponse":
         """<p>Returns detailed information about a compute node group. This API action provides networking information, EC2 instance type, compute node group status, and scheduler (such as Slurm) configuration.</p>
@@ -1138,8 +1138,8 @@ class PCSClient:
 
     def list_compute_node_groups(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[PCSClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional["capo_pcs.types.max_results.MaxResults"] = None,
@@ -1198,8 +1198,8 @@ class PCSClient:
 
     def iter_list_compute_node_groups(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[PCSClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional["capo_pcs.types.max_results.MaxResults"] = None,
@@ -1207,8 +1207,8 @@ class PCSClient:
         _token = next_token
         while True:
             _response = self.list_compute_node_groups(
-                cluster_identifier=cluster_identifier,
                 config_overrides=config_overrides,
+                cluster_identifier=cluster_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1222,9 +1222,9 @@ class PCSClient:
 
     def create_queue(
         self,
+        *,
         cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         queue_name: "capo_pcs.types.queue_name.QueueName",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
         compute_node_group_configurations: Optional[
             "capo_pcs.types.compute_node_group_configuration_list.ComputeNodeGroupConfigurationList"
@@ -1299,9 +1299,9 @@ class PCSClient:
 
     def update_queue(
         self,
+        *,
         cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         queue_identifier: "capo_pcs.types.queue_identifier.QueueIdentifier",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
         compute_node_group_configurations: Optional[
             "capo_pcs.types.compute_node_group_configuration_list.ComputeNodeGroupConfigurationList"
@@ -1372,9 +1372,9 @@ class PCSClient:
 
     def delete_queue(
         self,
+        *,
         cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         queue_identifier: "capo_pcs.types.queue_identifier.QueueIdentifier",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
         client_token: Optional["capo_pcs.types.sb_client_token.SBClientToken"] = None,
     ) -> "capo_pcs.types.delete_queue_response.DeleteQueueResponse":
@@ -1430,9 +1430,9 @@ class PCSClient:
 
     def get_queue(
         self,
+        *,
         cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         queue_identifier: "capo_pcs.types.queue_identifier.QueueIdentifier",
-        *,
         config_overrides: Optional[PCSClientConfig] = None,
     ) -> "capo_pcs.types.get_queue_response.GetQueueResponse":
         """<p>Returns detailed information about a queue. The information includes the compute node groups that the queue uses to schedule jobs.</p>
@@ -1481,8 +1481,8 @@ class PCSClient:
 
     def list_queues(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[PCSClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional["capo_pcs.types.max_results.MaxResults"] = None,
@@ -1539,8 +1539,8 @@ class PCSClient:
 
     def iter_list_queues(
         self,
-        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         *,
+        cluster_identifier: "capo_pcs.types.cluster_identifier.ClusterIdentifier",
         config_overrides: Optional[PCSClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional["capo_pcs.types.max_results.MaxResults"] = None,
@@ -1548,8 +1548,8 @@ class PCSClient:
         _token = next_token
         while True:
             _response = self.list_queues(
-                cluster_identifier=cluster_identifier,
                 config_overrides=config_overrides,
+                cluster_identifier=cluster_identifier,
                 next_token=_token,
                 max_results=max_results,
             )

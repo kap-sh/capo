@@ -45,8 +45,8 @@ class Mesh:
 
     def put(
         self,
-        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         *,
+        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         config_overrides: Optional[AppMeshClientConfig] = None,
         spec: Optional["capo_app_mesh.types.mesh_spec.MeshSpec"] = None,
         tags: Optional["capo_app_mesh.types.tag_list.TagList"] = None,
@@ -110,8 +110,8 @@ class Mesh:
 
     def read(
         self,
-        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         *,
+        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         config_overrides: Optional[AppMeshClientConfig] = None,
         mesh_owner: Optional["capo_app_mesh.types.account_id.AccountId"] = None,
     ) -> "capo_app_mesh.types.describe_mesh_output.DescribeMeshOutput":
@@ -164,8 +164,8 @@ class Mesh:
 
     def update(
         self,
-        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         *,
+        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         config_overrides: Optional[AppMeshClientConfig] = None,
         spec: Optional["capo_app_mesh.types.mesh_spec.MeshSpec"] = None,
         client_token: Optional[str] = None,
@@ -224,8 +224,8 @@ class Mesh:
 
     def delete(
         self,
-        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         *,
+        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         config_overrides: Optional[AppMeshClientConfig] = None,
     ) -> "capo_app_mesh.types.delete_mesh_output.DeleteMeshOutput":
         """<p>Deletes an existing service mesh.</p> <p>You must delete all resources (virtual services, routes, virtual routers, and virtual nodes) in the service mesh before you can delete the mesh itself.</p>
@@ -334,8 +334,8 @@ class AsyncMesh:
 
     async def put(
         self,
-        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         *,
+        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncAppMeshClientConfig] = None,
         spec: Optional["capo_app_mesh.types.mesh_spec.MeshSpec"] = None,
         tags: Optional["capo_app_mesh.types.tag_list.TagList"] = None,
@@ -400,8 +400,8 @@ class AsyncMesh:
 
     async def read(
         self,
-        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         *,
+        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncAppMeshClientConfig] = None,
         mesh_owner: Optional["capo_app_mesh.types.account_id.AccountId"] = None,
     ) -> "capo_app_mesh.types.describe_mesh_output.DescribeMeshOutput":
@@ -455,8 +455,8 @@ class AsyncMesh:
 
     async def update(
         self,
-        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         *,
+        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncAppMeshClientConfig] = None,
         spec: Optional["capo_app_mesh.types.mesh_spec.MeshSpec"] = None,
         client_token: Optional[str] = None,
@@ -516,8 +516,8 @@ class AsyncMesh:
 
     async def delete(
         self,
-        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         *,
+        mesh_name: "capo_app_mesh.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncAppMeshClientConfig] = None,
     ) -> "capo_app_mesh.types.delete_mesh_output.DeleteMeshOutput":
         """<p>Deletes an existing service mesh.</p> <p>You must delete all resources (virtual services, routes, virtual routers, and virtual nodes) in the service mesh before you can delete the mesh itself.</p>

@@ -47,10 +47,10 @@ class DataProduct:
 
     def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.data_product_name.DataProductName",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.data_product_description.DataProductDescription"
@@ -157,9 +157,9 @@ class DataProduct:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_product_id.DataProductId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_data_product_output.GetDataProductOutput":
@@ -222,9 +222,9 @@ class DataProduct:
 
     def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_product_id.DataProductId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_data_product_output.DeleteDataProductOutput":
         """<p>Deletes a data product in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The data product must exist and not be deleted or archived. </p> </li> <li> <p>The user must have delete permissions for the data product.</p> </li> <li> <p>Domain and project must be active.</p> </li> </ul>
@@ -276,10 +276,10 @@ class DataProduct:
 
     def create_data_product_revision(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_product_id.DataProductId",
         name: "capo_datazone.types.data_product_name.DataProductName",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.data_product_description.DataProductDescription"
@@ -392,10 +392,10 @@ class AsyncDataProduct:
 
     async def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         name: "capo_datazone.types.data_product_name.DataProductName",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.data_product_description.DataProductDescription"
@@ -503,9 +503,9 @@ class AsyncDataProduct:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_product_id.DataProductId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_data_product_output.GetDataProductOutput":
@@ -569,9 +569,9 @@ class AsyncDataProduct:
 
     async def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_product_id.DataProductId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_data_product_output.DeleteDataProductOutput":
         """<p>Deletes a data product in Amazon DataZone.</p> <p>Prerequisites:</p> <ul> <li> <p>The data product must exist and not be deleted or archived. </p> </li> <li> <p>The user must have delete permissions for the data product.</p> </li> <li> <p>Domain and project must be active.</p> </li> </ul>
@@ -624,10 +624,10 @@ class AsyncDataProduct:
 
     async def create_data_product_revision(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.data_product_id.DataProductId",
         name: "capo_datazone.types.data_product_name.DataProductName",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         description: Optional[
             "capo_datazone.types.data_product_description.DataProductDescription"

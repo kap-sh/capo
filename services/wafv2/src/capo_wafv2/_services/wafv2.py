@@ -345,9 +345,9 @@ class WAFV2Client:
 
     def associate_web_acl(
         self,
+        *,
         web_acl_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.associate_web_acl_response.AssociateWebACLResponse":
         """<p>Associates a web ACL with a resource, to protect the resource. </p> <p>Use this for all resource types except for Amazon CloudFront distributions. For Amazon CloudFront, call <code>UpdateDistribution</code> for the distribution and provide the Amazon Resource Name (ARN) of the web ACL in the web ACL ID. For information, see <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDistribution.html">UpdateDistribution</a> in the <i>Amazon CloudFront Developer Guide</i>. </p> <p> <b>Required permissions for customer-managed IAM policies</b> </p> <p>This call requires permissions that are specific to the protected resource type. For details, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/security_iam_service-with-iam.html#security_iam_action-AssociateWebACL">Permissions for AssociateWebACL</a> in the <i>WAF Developer Guide</i>. </p> <p> <b>Temporary inconsistencies during updates</b> </p> <p>When you create or change a web ACL or other WAF resources, the changes take a small amount of time to propagate to all areas where the resources are stored. The propagation time can be from a few seconds to a number of minutes. </p> <p>The following are examples of the temporary inconsistencies that you might notice during change propagation: </p> <ul> <li> <p>After you create a web ACL, if you try to associate it with a resource, you might get an exception indicating that the web ACL is unavailable. </p> </li> <li> <p>After you add a rule group to a web ACL, the new rule group rules might be in effect in one area where the web ACL is used and not in another.</p> </li> <li> <p>After you change a rule action setting, you might see the old action in some places and the new action in others. </p> </li> <li> <p>After you add an IP address to an IP set that is in use in a blocking rule, the new address might be blocked in one area while still allowed in another.</p> </li> </ul>
@@ -399,9 +399,9 @@ class WAFV2Client:
 
     def check_capacity(
         self,
+        *,
         scope: "capo_wafv2.types.scope.Scope",
         rules: "capo_wafv2.types.rules.Rules",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.check_capacity_response.CheckCapacityResponse":
         """<p>Returns the web ACL capacity unit (WCU) requirements for a specified scope and set of rules. You can use this to check the capacity requirements for the rules you want to use in a <a>RuleGroup</a> or <a>WebACL</a>. </p> <p>WAF uses WCUs to calculate and control the operating resources that are used to run your rules, rule groups, and web ACLs. WAF calculates capacity differently for each rule type, to reflect the relative cost of each rule. Simple rules that cost little to run use fewer WCUs than more complex rules that use more processing power. Rule group capacity is fixed at creation, which helps users plan their web ACL WCU usage when they use a rule group. For more information, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/aws-waf-capacity-units.html">WAF web ACL capacity units (WCU)</a> in the <i>WAF Developer Guide</i>. </p>
@@ -455,9 +455,9 @@ class WAFV2Client:
 
     def create_api_key(
         self,
+        *,
         scope: "capo_wafv2.types.scope.Scope",
         token_domains: "capo_wafv2.types.api_key_token_domains.APIKeyTokenDomains",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.create_api_key_response.CreateAPIKeyResponse":
         """<p>Creates an API key that contains a set of token domains.</p> <p>API keys are required for the integration of the CAPTCHA API in your JavaScript client applications. The API lets you customize the placement and characteristics of the CAPTCHA puzzle for your end users. For more information about the CAPTCHA JavaScript integration, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-application-integration.html">WAF client application integration</a> in the <i>WAF Developer Guide</i>.</p> <p>You can use a single key for up to 5 domains. After you generate a key, you can copy it for use in your JavaScript integration. </p>
@@ -506,11 +506,11 @@ class WAFV2Client:
 
     def create_ip_set(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         ip_address_version: "capo_wafv2.types.ip_address_version.IPAddressVersion",
         addresses: "capo_wafv2.types.ip_addresses.IPAddresses",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         description: Optional[
             "capo_wafv2.types.entity_description.EntityDescription"
@@ -577,10 +577,10 @@ class WAFV2Client:
 
     def create_regex_pattern_set(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         regular_expression_list: "capo_wafv2.types.regular_expression_list.RegularExpressionList",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         description: Optional[
             "capo_wafv2.types.entity_description.EntityDescription"
@@ -645,11 +645,11 @@ class WAFV2Client:
 
     def create_rule_group(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         capacity: "capo_wafv2.types.capacity_unit.CapacityUnit",
         visibility_config: "capo_wafv2.types.visibility_config.VisibilityConfig",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         description: Optional[
             "capo_wafv2.types.entity_description.EntityDescription"
@@ -735,11 +735,11 @@ class WAFV2Client:
 
     def create_web_acl(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         default_action: "capo_wafv2.types.default_action.DefaultAction",
         visibility_config: "capo_wafv2.types.visibility_config.VisibilityConfig",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         description: Optional[
             "capo_wafv2.types.entity_description.EntityDescription"
@@ -876,9 +876,9 @@ class WAFV2Client:
 
     def delete_api_key(
         self,
+        *,
         scope: "capo_wafv2.types.scope.Scope",
         api_key: "capo_wafv2.types.api_key.APIKey",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.delete_api_key_response.DeleteAPIKeyResponse":
         """<p>Deletes the specified API key. </p> <p>After you delete a key, it can take up to 24 hours for WAF to disallow use of the key in all regions. </p>
@@ -928,9 +928,9 @@ class WAFV2Client:
 
     def delete_firewall_manager_rule_groups(
         self,
+        *,
         web_acl_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         web_acl_lock_token: "capo_wafv2.types.lock_token.LockToken",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.delete_firewall_manager_rule_groups_response.DeleteFirewallManagerRuleGroupsResponse":
         """<p>Deletes all rule groups that are managed by Firewall Manager from the specified <a>WebACL</a>. </p> <p>You can only use this if <code>ManagedByFirewallManager</code> and <code>RetrofittedByFirewallManager</code> are both false in the web ACL. </p>
@@ -980,11 +980,11 @@ class WAFV2Client:
 
     def delete_ip_set(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
         lock_token: "capo_wafv2.types.lock_token.LockToken",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.delete_ip_set_response.DeleteIPSetResponse":
         """<p>Deletes the specified <a>IPSet</a>. </p>
@@ -1041,8 +1041,8 @@ class WAFV2Client:
 
     def delete_logging_configuration(
         self,
-        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         log_type: Optional["capo_wafv2.types.log_type.LogType"] = None,
         log_scope: Optional["capo_wafv2.types.log_scope.LogScope"] = None,
@@ -1098,8 +1098,8 @@ class WAFV2Client:
 
     def delete_permission_policy(
         self,
-        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.delete_permission_policy_response.DeletePermissionPolicyResponse":
         """<p>Permanently deletes an IAM policy from the specified rule group.</p> <p>You must be the owner of the rule group to perform this operation.</p>
@@ -1145,11 +1145,11 @@ class WAFV2Client:
 
     def delete_regex_pattern_set(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
         lock_token: "capo_wafv2.types.lock_token.LockToken",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.delete_regex_pattern_set_response.DeleteRegexPatternSetResponse":
         """<p>Deletes the specified <a>RegexPatternSet</a>.</p>
@@ -1206,11 +1206,11 @@ class WAFV2Client:
 
     def delete_rule_group(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
         lock_token: "capo_wafv2.types.lock_token.LockToken",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.delete_rule_group_response.DeleteRuleGroupResponse":
         """<p>Deletes the specified <a>RuleGroup</a>.</p>
@@ -1267,11 +1267,11 @@ class WAFV2Client:
 
     def delete_web_acl(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
         lock_token: "capo_wafv2.types.lock_token.LockToken",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.delete_web_acl_response.DeleteWebACLResponse":
         """<p>Deletes the specified <a>WebACL</a>. </p> <p>You can only use this if <code>ManagedByFirewallManager</code> is false in the web ACL. </p> <note> <p>Before deleting any web ACL, first disassociate it from all resources.</p> <ul> <li> <p>To retrieve a list of the resources that are associated with a web ACL, use the following calls:</p> <ul> <li> <p>For Amazon CloudFront distributions, use the CloudFront call <code>ListDistributionsByWebACLId</code>. For information, see <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ListDistributionsByWebACLId.html">ListDistributionsByWebACLId</a> in the <i>Amazon CloudFront API Reference</i>. </p> </li> <li> <p>For all other resources, call <a>ListResourcesForWebACL</a>.</p> </li> </ul> </li> <li> <p>To disassociate a resource from a web ACL, use the following calls:</p> <ul> <li> <p>For Amazon CloudFront distributions, provide an empty web ACL ID in the CloudFront call <code>UpdateDistribution</code>. For information, see <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDistribution.html">UpdateDistribution</a> in the <i>Amazon CloudFront API Reference</i>. </p> </li> <li> <p>For all other resources, call <a>DisassociateWebACL</a>.</p> </li> </ul> </li> </ul> </note>
@@ -1328,8 +1328,8 @@ class WAFV2Client:
 
     def describe_all_managed_products(
         self,
-        scope: "capo_wafv2.types.scope.Scope",
         *,
+        scope: "capo_wafv2.types.scope.Scope",
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.describe_all_managed_products_response.DescribeAllManagedProductsResponse":
         """<p>Provides high-level information for the Amazon Web Services Managed Rules rule groups and Amazon Web Services Marketplace managed rule groups. </p>
@@ -1375,9 +1375,9 @@ class WAFV2Client:
 
     def describe_managed_products_by_vendor(
         self,
+        *,
         vendor_name: "capo_wafv2.types.vendor_name.VendorName",
         scope: "capo_wafv2.types.scope.Scope",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.describe_managed_products_by_vendor_response.DescribeManagedProductsByVendorResponse":
         """<p>Provides high-level information for the managed rule groups owned by a specific vendor. </p>
@@ -1425,10 +1425,10 @@ class WAFV2Client:
 
     def describe_managed_rule_group(
         self,
+        *,
         vendor_name: "capo_wafv2.types.vendor_name.VendorName",
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         version_name: Optional[
             "capo_wafv2.types.version_key_string.VersionKeyString"
@@ -1487,8 +1487,8 @@ class WAFV2Client:
 
     def disassociate_web_acl(
         self,
-        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.disassociate_web_acl_response.DisassociateWebACLResponse":
         """<p>Disassociates the specified resource from its web ACL association, if it has one. </p> <p>Use this for all resource types except for Amazon CloudFront distributions. For Amazon CloudFront, call <code>UpdateDistribution</code> for the distribution and provide an empty web ACL ID. For information, see <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_UpdateDistribution.html">UpdateDistribution</a> in the <i>Amazon CloudFront API Reference</i>. </p> <p> <b>Required permissions for customer-managed IAM policies</b> </p> <p>This call requires permissions that are specific to the protected resource type. For details, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/security_iam_service-with-iam.html#security_iam_action-DisassociateWebACL">Permissions for DisassociateWebACL</a> in the <i>WAF Developer Guide</i>.</p>
@@ -1535,9 +1535,9 @@ class WAFV2Client:
 
     def generate_mobile_sdk_release_url(
         self,
+        *,
         platform: "capo_wafv2.types.platform.Platform",
         release_version: "capo_wafv2.types.version_key_string.VersionKeyString",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.generate_mobile_sdk_release_url_response.GenerateMobileSdkReleaseUrlResponse":
         """<p>Generates a presigned download URL for the specified release of the mobile SDK.</p> <p>The mobile SDK is not generally available. Customers who have access to the mobile SDK can use it to establish and manage WAF tokens for use in HTTP(S) requests from a mobile device to WAF. For more information, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-application-integration.html">WAF client application integration</a> in the <i>WAF Developer Guide</i>.</p>
@@ -1586,9 +1586,9 @@ class WAFV2Client:
 
     def get_decrypted_api_key(
         self,
+        *,
         scope: "capo_wafv2.types.scope.Scope",
         api_key: "capo_wafv2.types.api_key.APIKey",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.get_decrypted_api_key_response.GetDecryptedAPIKeyResponse":
         """<p>Returns your API key in decrypted form. Use this to check the token domains that you have defined for the key. </p> <p>API keys are required for the integration of the CAPTCHA API in your JavaScript client applications. The API lets you customize the placement and characteristics of the CAPTCHA puzzle for your end users. For more information about the CAPTCHA JavaScript integration, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-application-integration.html">WAF client application integration</a> in the <i>WAF Developer Guide</i>.</p>
@@ -1638,10 +1638,10 @@ class WAFV2Client:
 
     def get_event(
         self,
+        *,
         scope: "capo_wafv2.types.scope.Scope",
         event_id: "capo_wafv2.types.entity_id.EntityId",
         web_acl_arn: "capo_wafv2.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.get_event_response.GetEventResponse":
         """<p>Retrieves the details of the specified event for the specified web ACL, including the event actors that are associated with the event and the event timeline. Currently, this operation supports API Security Amazon Web Services Managed Rules.</p>
@@ -1690,9 +1690,9 @@ class WAFV2Client:
 
     def get_event_actor(
         self,
+        *,
         scope: "capo_wafv2.types.scope.Scope",
         event_actor_id: "capo_wafv2.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.get_event_actor_response.GetEventActorResponse":
         """<p>Retrieves the details of the specified event actor. An event actor is a client that is associated with one or more events. The details include the latest observed attributes of the event actor, the events that it's associated with, and the history of changes to its attributes. Currently, this operation supports API Security Amazon Web Services Managed Rules.</p>
@@ -1741,10 +1741,10 @@ class WAFV2Client:
 
     def get_ip_set(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.get_ip_set_response.GetIPSetResponse":
         """<p>Retrieves the specified <a>IPSet</a>.</p>
@@ -1793,8 +1793,8 @@ class WAFV2Client:
 
     def get_logging_configuration(
         self,
-        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         log_type: Optional["capo_wafv2.types.log_type.LogType"] = None,
         log_scope: Optional["capo_wafv2.types.log_scope.LogScope"] = None,
@@ -1849,10 +1849,10 @@ class WAFV2Client:
 
     def get_managed_rule_set(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.get_managed_rule_set_response.GetManagedRuleSetResponse":
         """<p>Retrieves the specified managed rule set. </p> <note> <p>This is intended for use only by vendors of managed rule sets. Vendors are Amazon Web Services and Amazon Web Services Marketplace sellers. </p> <p>Vendors, you can use the managed rule set APIs to provide controlled rollout of your versioned managed rule group offerings for your customers. The APIs are <code>ListManagedRuleSets</code>, <code>GetManagedRuleSet</code>, <code>PutManagedRuleSetVersions</code>, and <code>UpdateManagedRuleSetVersionExpiryDate</code>.</p> </note>
@@ -1903,9 +1903,9 @@ class WAFV2Client:
 
     def get_mobile_sdk_release(
         self,
+        *,
         platform: "capo_wafv2.types.platform.Platform",
         release_version: "capo_wafv2.types.version_key_string.VersionKeyString",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.get_mobile_sdk_release_response.GetMobileSdkReleaseResponse":
         """<p>Retrieves information for the specified mobile SDK release, including release notes and tags.</p> <p>The mobile SDK is not generally available. Customers who have access to the mobile SDK can use it to establish and manage WAF tokens for use in HTTP(S) requests from a mobile device to WAF. For more information, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-application-integration.html">WAF client application integration</a> in the <i>WAF Developer Guide</i>.</p>
@@ -1954,8 +1954,8 @@ class WAFV2Client:
 
     def get_permission_policy(
         self,
-        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.get_permission_policy_response.GetPermissionPolicyResponse":
         """<p>Returns the IAM policy that is attached to the specified rule group.</p> <p>You must be the owner of the rule group to perform this operation.</p>
@@ -2001,11 +2001,11 @@ class WAFV2Client:
 
     def get_rate_based_statement_managed_keys(
         self,
+        *,
         scope: "capo_wafv2.types.scope.Scope",
         web_acl_name: "capo_wafv2.types.entity_name.EntityName",
         web_acl_id: "capo_wafv2.types.entity_id.EntityId",
         rule_name: "capo_wafv2.types.entity_name.EntityName",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         rule_group_rule_name: Optional[
             "capo_wafv2.types.entity_name.EntityName"
@@ -2065,10 +2065,10 @@ class WAFV2Client:
 
     def get_regex_pattern_set(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.get_regex_pattern_set_response.GetRegexPatternSetResponse":
         """<p>Retrieves the specified <a>RegexPatternSet</a>.</p>
@@ -2119,11 +2119,11 @@ class WAFV2Client:
 
     def get_revenue_statistics(
         self,
+        *,
         statistic_type: "capo_wafv2.types.ranking_statistic_type.RankingStatisticType",
         time_window: "capo_wafv2.types.time_window.TimeWindow",
         scope: "capo_wafv2.types.scope.Scope",
         currency: "capo_wafv2.types.currency.Currency",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         group_by: Optional["capo_wafv2.types.group_by_type.GroupByType"] = None,
         filters: Optional[
@@ -2206,10 +2206,10 @@ class WAFV2Client:
 
     def get_revenue_statistics_summary(
         self,
+        *,
         time_window: "capo_wafv2.types.time_window.TimeWindow",
         scope: "capo_wafv2.types.scope.Scope",
         currency: "capo_wafv2.types.currency.Currency",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         filters: Optional[
             "capo_wafv2.types.monetization_filter_list.MonetizationFilterList"
@@ -2266,12 +2266,12 @@ class WAFV2Client:
 
     def get_revenue_statistics_time_series(
         self,
+        *,
         statistic_type: "capo_wafv2.types.time_series_statistic_type.TimeSeriesStatisticType",
         time_window: "capo_wafv2.types.time_window.TimeWindow",
         scope: "capo_wafv2.types.scope.Scope",
         interval: "capo_wafv2.types.interval_type.IntervalType",
         currency: "capo_wafv2.types.currency.Currency",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         group_by: Optional["capo_wafv2.types.group_by_type.GroupByType"] = None,
         filters: Optional[
@@ -2404,12 +2404,12 @@ class WAFV2Client:
 
     def get_sampled_requests(
         self,
+        *,
         web_acl_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         rule_metric_name: "capo_wafv2.types.metric_name.MetricName",
         scope: "capo_wafv2.types.scope.Scope",
         time_window: "capo_wafv2.types.time_window.TimeWindow",
         max_items: "capo_wafv2.types.list_max_items.ListMaxItems",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.get_sampled_requests_response.GetSampledRequestsResponse":
         """<p>Gets detailed information about a specified number of requests--a sample--that WAF randomly selects from among the first 5,000 requests that your Amazon Web Services resource received during a time range that you choose. You can specify a sample size of up to 500 requests, and you can specify any time range in the previous three hours.</p> <p> <code>GetSampledRequests</code> returns a time range, which is usually the time range that you specified. However, if your resource (such as a CloudFront distribution) received 5,000 requests before the specified time range elapsed, <code>GetSampledRequests</code> returns an updated time range. This new time range indicates the actual period during which WAF selected the requests in the sample.</p>
@@ -2463,12 +2463,12 @@ class WAFV2Client:
 
     def get_top_path_statistics_by_traffic(
         self,
+        *,
         web_acl_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         scope: "capo_wafv2.types.scope.Scope",
         time_window: "capo_wafv2.types.time_window.TimeWindow",
         limit: "capo_wafv2.types.path_statistics_limit.PathStatisticsLimit",
         number_of_top_traffic_bots_per_path: "capo_wafv2.types.number_of_top_traffic_bots_per_path.NumberOfTopTrafficBotsPerPath",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         uri_path_prefix: Optional[
             "capo_wafv2.types.uri_path_prefix_string.UriPathPrefixString"
@@ -2608,8 +2608,8 @@ class WAFV2Client:
 
     def get_web_acl_for_resource(
         self,
-        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.get_web_acl_for_resource_response.GetWebACLForResourceResponse":
         """<p>Retrieves the <a>WebACL</a> for the specified resource. </p> <p>This call uses <code>GetWebACL</code>, to verify that your account has permission to access the retrieved web ACL. If you get an error that indicates that your account isn't authorized to perform <code>wafv2:GetWebACL</code> on the resource, that error won't be included in your CloudTrail event history. </p> <p>For Amazon CloudFront, don't use this call. Instead, call the CloudFront action <code>GetDistributionConfig</code>. For information, see <a href="https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_GetDistributionConfig.html">GetDistributionConfig</a> in the <i>Amazon CloudFront API Reference</i>. </p> <p> <b>Required permissions for customer-managed IAM policies</b> </p> <p>This call requires permissions that are specific to the protected resource type. For details, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/security_iam_service-with-iam.html#security_iam_action-GetWebACLForResource">Permissions for GetWebACLForResource</a> in the <i>WAF Developer Guide</i>.</p>
@@ -2657,8 +2657,8 @@ class WAFV2Client:
 
     def list_api_keys(
         self,
-        scope: "capo_wafv2.types.scope.Scope",
         *,
+        scope: "capo_wafv2.types.scope.Scope",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         next_marker: Optional["capo_wafv2.types.next_marker.NextMarker"] = None,
         limit: Optional["capo_wafv2.types.pagination_limit.PaginationLimit"] = None,
@@ -2713,8 +2713,8 @@ class WAFV2Client:
 
     def list_available_managed_rule_groups(
         self,
-        scope: "capo_wafv2.types.scope.Scope",
         *,
+        scope: "capo_wafv2.types.scope.Scope",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         next_marker: Optional["capo_wafv2.types.next_marker.NextMarker"] = None,
         limit: Optional["capo_wafv2.types.pagination_limit.PaginationLimit"] = None,
@@ -2768,10 +2768,10 @@ class WAFV2Client:
 
     def list_available_managed_rule_group_versions(
         self,
+        *,
         vendor_name: "capo_wafv2.types.vendor_name.VendorName",
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         next_marker: Optional["capo_wafv2.types.next_marker.NextMarker"] = None,
         limit: Optional["capo_wafv2.types.pagination_limit.PaginationLimit"] = None,
@@ -2830,9 +2830,9 @@ class WAFV2Client:
 
     def list_event_actors(
         self,
+        *,
         scope: "capo_wafv2.types.scope.Scope",
         time_window: "capo_wafv2.types.time_window.TimeWindow",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         sort_by: Optional[
             "capo_wafv2.types.event_actor_sort_by.EventActorSortBy"
@@ -2896,8 +2896,8 @@ class WAFV2Client:
 
     def list_events(
         self,
-        scope: "capo_wafv2.types.scope.Scope",
         *,
+        scope: "capo_wafv2.types.scope.Scope",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         time_window: Optional["capo_wafv2.types.time_window.TimeWindow"] = None,
         filters: Optional["capo_wafv2.types.event_filter_list.EventFilterList"] = None,
@@ -2983,9 +2983,9 @@ class WAFV2Client:
 
     def list_events_by_web_acl(
         self,
+        *,
         scope: "capo_wafv2.types.scope.Scope",
         web_acl_arn: "capo_wafv2.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         time_window: Optional["capo_wafv2.types.time_window.TimeWindow"] = None,
         filters: Optional["capo_wafv2.types.event_filter_list.EventFilterList"] = None,
@@ -3074,8 +3074,8 @@ class WAFV2Client:
 
     def list_ip_sets(
         self,
-        scope: "capo_wafv2.types.scope.Scope",
         *,
+        scope: "capo_wafv2.types.scope.Scope",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         next_marker: Optional["capo_wafv2.types.next_marker.NextMarker"] = None,
         limit: Optional["capo_wafv2.types.pagination_limit.PaginationLimit"] = None,
@@ -3129,8 +3129,8 @@ class WAFV2Client:
 
     def list_logging_configurations(
         self,
-        scope: "capo_wafv2.types.scope.Scope",
         *,
+        scope: "capo_wafv2.types.scope.Scope",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         next_marker: Optional["capo_wafv2.types.next_marker.NextMarker"] = None,
         limit: Optional["capo_wafv2.types.pagination_limit.PaginationLimit"] = None,
@@ -3188,8 +3188,8 @@ class WAFV2Client:
 
     def list_managed_rule_sets(
         self,
-        scope: "capo_wafv2.types.scope.Scope",
         *,
+        scope: "capo_wafv2.types.scope.Scope",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         next_marker: Optional["capo_wafv2.types.next_marker.NextMarker"] = None,
         limit: Optional["capo_wafv2.types.pagination_limit.PaginationLimit"] = None,
@@ -3243,8 +3243,8 @@ class WAFV2Client:
 
     def list_mobile_sdk_releases(
         self,
-        platform: "capo_wafv2.types.platform.Platform",
         *,
+        platform: "capo_wafv2.types.platform.Platform",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         next_marker: Optional["capo_wafv2.types.next_marker.NextMarker"] = None,
         limit: Optional["capo_wafv2.types.pagination_limit.PaginationLimit"] = None,
@@ -3298,8 +3298,8 @@ class WAFV2Client:
 
     def list_regex_pattern_sets(
         self,
-        scope: "capo_wafv2.types.scope.Scope",
         *,
+        scope: "capo_wafv2.types.scope.Scope",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         next_marker: Optional["capo_wafv2.types.next_marker.NextMarker"] = None,
         limit: Optional["capo_wafv2.types.pagination_limit.PaginationLimit"] = None,
@@ -3355,8 +3355,8 @@ class WAFV2Client:
 
     def list_resources_for_web_acl(
         self,
-        web_acl_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         *,
+        web_acl_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         resource_type: Optional["capo_wafv2.types.resource_type.ResourceType"] = None,
     ) -> "capo_wafv2.types.list_resources_for_web_acl_response.ListResourcesForWebACLResponse":
@@ -3407,8 +3407,8 @@ class WAFV2Client:
 
     def list_rule_groups(
         self,
-        scope: "capo_wafv2.types.scope.Scope",
         *,
+        scope: "capo_wafv2.types.scope.Scope",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         next_marker: Optional["capo_wafv2.types.next_marker.NextMarker"] = None,
         limit: Optional["capo_wafv2.types.pagination_limit.PaginationLimit"] = None,
@@ -3462,10 +3462,10 @@ class WAFV2Client:
 
     def list_settlement_records(
         self,
+        *,
         time_window: "capo_wafv2.types.time_window.TimeWindow",
         scope: "capo_wafv2.types.scope.Scope",
         currency: "capo_wafv2.types.currency.Currency",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         filters: Optional[
             "capo_wafv2.types.monetization_filter_list.MonetizationFilterList"
@@ -3542,8 +3542,8 @@ class WAFV2Client:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         next_marker: Optional["capo_wafv2.types.next_marker.NextMarker"] = None,
         limit: Optional["capo_wafv2.types.pagination_limit.PaginationLimit"] = None,
@@ -3600,8 +3600,8 @@ class WAFV2Client:
 
     def list_web_ac_ls(
         self,
-        scope: "capo_wafv2.types.scope.Scope",
         *,
+        scope: "capo_wafv2.types.scope.Scope",
         config_overrides: Optional[WAFV2ClientConfig] = None,
         next_marker: Optional["capo_wafv2.types.next_marker.NextMarker"] = None,
         limit: Optional["capo_wafv2.types.pagination_limit.PaginationLimit"] = None,
@@ -3655,8 +3655,8 @@ class WAFV2Client:
 
     def put_logging_configuration(
         self,
-        logging_configuration: "capo_wafv2.types.logging_configuration.LoggingConfiguration",
         *,
+        logging_configuration: "capo_wafv2.types.logging_configuration.LoggingConfiguration",
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.put_logging_configuration_response.PutLoggingConfigurationResponse":
         """<p>Enables the specified <a>LoggingConfiguration</a>, to start logging from a web ACL, according to the configuration provided. </p> <p>If you configure data protection for the web ACL, the protection applies to the data that WAF sends to the logs. </p> <note> <p>This operation completely replaces any mutable specifications that you already have for a logging configuration with the ones that you provide to this call. </p> <p>To modify an existing logging configuration, do the following: </p> <ol> <li> <p>Retrieve it by calling <a>GetLoggingConfiguration</a> </p> </li> <li> <p>Update its settings as needed</p> </li> <li> <p>Provide the complete logging configuration specification to this call</p> </li> </ol> </note> <note> <p>You can define one logging destination per web ACL.</p> </note> <p>You can access information about the traffic that WAF inspects using the following steps:</p> <ol> <li> <p>Create your logging destination. You can use an Amazon CloudWatch Logs log group, an Amazon Simple Storage Service (Amazon S3) bucket, or an Amazon Kinesis Data Firehose. </p> <p>The name that you give the destination must start with <code>aws-waf-logs-</code>. Depending on the type of destination, you might need to configure additional settings or permissions. </p> <p>For configuration requirements and pricing information for each destination type, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/logging.html">Logging web ACL traffic</a> in the <i>WAF Developer Guide</i>.</p> </li> <li> <p>Associate your logging destination to your web ACL using a <code>PutLoggingConfiguration</code> request.</p> </li> </ol> <p>When you successfully enable logging using a <code>PutLoggingConfiguration</code> request, WAF creates an additional role or policy that is required to write logs to the logging destination. For an Amazon CloudWatch Logs log group, WAF creates a resource policy on the log group. For an Amazon S3 bucket, WAF creates a bucket policy. For an Amazon Kinesis Data Firehose, WAF creates a service-linked role.</p> <p>For additional information about web ACL logging, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/logging.html">Logging web ACL traffic information</a> in the <i>WAF Developer Guide</i>.</p>
@@ -3708,11 +3708,11 @@ class WAFV2Client:
 
     def put_managed_rule_set_versions(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
         lock_token: "capo_wafv2.types.lock_token.LockToken",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         recommended_version: Optional[
             "capo_wafv2.types.version_key_string.VersionKeyString"
@@ -3778,9 +3778,9 @@ class WAFV2Client:
 
     def put_permission_policy(
         self,
+        *,
         resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         policy: "capo_wafv2.types.policy_string.PolicyString",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.put_permission_policy_response.PutPermissionPolicyResponse":
         """<p>Use this to share a rule group with other accounts.</p> <p>This action attaches an IAM policy to the specified resource. You must be the owner of the rule group to perform this operation.</p> <p>This action is subject to the following restrictions:</p> <ul> <li> <p>You can attach only one policy with each <code>PutPermissionPolicy</code> request.</p> </li> <li> <p>The ARN in the request must be a valid WAF <a>RuleGroup</a> ARN and the rule group must exist in the same Region.</p> </li> <li> <p>The user making the request must be the owner of the rule group.</p> </li> </ul> <p>If a rule group has been shared with your account, you can access it through the call <code>GetRuleGroup</code>, and you can reference it in <code>CreateWebACL</code> and <code>UpdateWebACL</code>. Rule groups that are shared with you don't appear in your WAF console rule groups listing. </p>
@@ -3829,9 +3829,9 @@ class WAFV2Client:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         tags: "capo_wafv2.types.tag_list.TagList",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.tag_resource_response.TagResourceResponse":
         """<p>Associates tags with the specified Amazon Web Services resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource.</p> <p>You can tag the Amazon Web Services resources that you manage through WAF: web ACLs, rule groups, IP sets, and regex pattern sets. You can't manage or view tags through the WAF console. </p>
@@ -3883,9 +3883,9 @@ class WAFV2Client:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_wafv2.types.resource_arn.ResourceArn",
         tag_keys: "capo_wafv2.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.untag_resource_response.UntagResourceResponse":
         """<p>Disassociates tags from an Amazon Web Services resource. Tags are key:value pairs that you can associate with Amazon Web Services resources. For example, the tag key might be "customer" and the tag value might be "companyA." You can specify one or more tags to add to each container. You can add up to 50 tags to each Amazon Web Services resource.</p>
@@ -3936,12 +3936,12 @@ class WAFV2Client:
 
     def update_ip_set(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
         addresses: "capo_wafv2.types.ip_addresses.IPAddresses",
         lock_token: "capo_wafv2.types.lock_token.LockToken",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         description: Optional[
             "capo_wafv2.types.entity_description.EntityDescription"
@@ -4005,13 +4005,13 @@ class WAFV2Client:
 
     def update_managed_rule_set_version_expiry_date(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
         lock_token: "capo_wafv2.types.lock_token.LockToken",
         version_to_expire: "capo_wafv2.types.version_key_string.VersionKeyString",
         expiry_timestamp: "capo_wafv2.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
     ) -> "capo_wafv2.types.update_managed_rule_set_version_expiry_date_response.UpdateManagedRuleSetVersionExpiryDateResponse":
         """<p>Updates the expiration information for your managed rule set. Use this to initiate the expiration of a managed rule group version. After you initiate expiration for a version, WAF excludes it from the response to <a>ListAvailableManagedRuleGroupVersions</a> for the managed rule group. </p> <note> <p>This is intended for use only by vendors of managed rule sets. Vendors are Amazon Web Services and Amazon Web Services Marketplace sellers. </p> <p>Vendors, you can use the managed rule set APIs to provide controlled rollout of your versioned managed rule group offerings for your customers. The APIs are <code>ListManagedRuleSets</code>, <code>GetManagedRuleSet</code>, <code>PutManagedRuleSetVersions</code>, and <code>UpdateManagedRuleSetVersionExpiryDate</code>.</p> </note>
@@ -4069,12 +4069,12 @@ class WAFV2Client:
 
     def update_regex_pattern_set(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
         regular_expression_list: "capo_wafv2.types.regular_expression_list.RegularExpressionList",
         lock_token: "capo_wafv2.types.lock_token.LockToken",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         description: Optional[
             "capo_wafv2.types.entity_description.EntityDescription"
@@ -4138,12 +4138,12 @@ class WAFV2Client:
 
     def update_rule_group(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
         visibility_config: "capo_wafv2.types.visibility_config.VisibilityConfig",
         lock_token: "capo_wafv2.types.lock_token.LockToken",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         description: Optional[
             "capo_wafv2.types.entity_description.EntityDescription"
@@ -4226,13 +4226,13 @@ class WAFV2Client:
 
     def update_web_acl(
         self,
+        *,
         name: "capo_wafv2.types.entity_name.EntityName",
         scope: "capo_wafv2.types.scope.Scope",
         id: "capo_wafv2.types.entity_id.EntityId",
         default_action: "capo_wafv2.types.default_action.DefaultAction",
         visibility_config: "capo_wafv2.types.visibility_config.VisibilityConfig",
         lock_token: "capo_wafv2.types.lock_token.LockToken",
-        *,
         config_overrides: Optional[WAFV2ClientConfig] = None,
         description: Optional[
             "capo_wafv2.types.entity_description.EntityDescription"

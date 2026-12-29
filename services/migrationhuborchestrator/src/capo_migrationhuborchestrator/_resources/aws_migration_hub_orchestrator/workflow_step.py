@@ -58,11 +58,11 @@ class WorkflowStep:
 
     def create(
         self,
+        *,
         name: "capo_migrationhuborchestrator.types.migration_workflow_name.MigrationWorkflowName",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_action_type: "capo_migrationhuborchestrator.types.step_action_type.StepActionType",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         description: Optional[
             "capo_migrationhuborchestrator.types.migration_workflow_description.MigrationWorkflowDescription"
@@ -153,10 +153,10 @@ class WorkflowStep:
 
     def read(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_workflow_step_response.GetWorkflowStepResponse":
         """<p>Get a step in the migration workflow.</p>
@@ -207,10 +207,10 @@ class WorkflowStep:
 
     def update(
         self,
+        *,
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         name: Optional["capo_migrationhuborchestrator.types.step_name.StepName"] = None,
         description: Optional[
@@ -315,10 +315,10 @@ class WorkflowStep:
 
     def delete(
         self,
+        *,
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.delete_workflow_step_response.DeleteWorkflowStepResponse":
         """<p>Delete a step in a migration workflow. Pause the workflow to delete a running step.</p>
@@ -370,9 +370,9 @@ class WorkflowStep:
 
     def list(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         next_token: Optional[
             "capo_migrationhuborchestrator.types.next_token.NextToken"
@@ -433,10 +433,10 @@ class WorkflowStep:
 
     def retry_workflow_step(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.retry_workflow_step_response.RetryWorkflowStepResponse":
         """<p>Retry a failed step in a migration workflow.</p>
@@ -492,11 +492,11 @@ class AsyncWorkflowStep:
 
     async def create(
         self,
+        *,
         name: "capo_migrationhuborchestrator.types.migration_workflow_name.MigrationWorkflowName",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_action_type: "capo_migrationhuborchestrator.types.step_action_type.StepActionType",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         description: Optional[
             "capo_migrationhuborchestrator.types.migration_workflow_description.MigrationWorkflowDescription"
@@ -588,10 +588,10 @@ class AsyncWorkflowStep:
 
     async def read(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_workflow_step_response.GetWorkflowStepResponse":
         """<p>Get a step in the migration workflow.</p>
@@ -643,10 +643,10 @@ class AsyncWorkflowStep:
 
     async def update(
         self,
+        *,
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         name: Optional["capo_migrationhuborchestrator.types.step_name.StepName"] = None,
         description: Optional[
@@ -752,10 +752,10 @@ class AsyncWorkflowStep:
 
     async def delete(
         self,
+        *,
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.delete_workflow_step_response.DeleteWorkflowStepResponse":
         """<p>Delete a step in a migration workflow. Pause the workflow to delete a running step.</p>
@@ -808,9 +808,9 @@ class AsyncWorkflowStep:
 
     async def list(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         next_token: Optional[
             "capo_migrationhuborchestrator.types.next_token.NextToken"
@@ -872,10 +872,10 @@ class AsyncWorkflowStep:
 
     async def retry_workflow_step(
         self,
+        *,
         workflow_id: "capo_migrationhuborchestrator.types.migration_workflow_id.MigrationWorkflowId",
         step_group_id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
         id: "capo_migrationhuborchestrator.types.step_id.StepId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.retry_workflow_step_response.RetryWorkflowStepResponse":
         """<p>Retry a failed step in a migration workflow.</p>

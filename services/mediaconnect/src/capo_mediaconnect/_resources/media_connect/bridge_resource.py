@@ -155,8 +155,8 @@ class BridgeResource:
 
     def read(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_bridge_response.DescribeBridgeResponse":
         """<p> Displays the details of a bridge.</p>
@@ -206,8 +206,8 @@ class BridgeResource:
 
     def update(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         egress_gateway_bridge: Optional[
             "capo_mediaconnect.types.update_egress_gateway_bridge_request.UpdateEgressGatewayBridgeRequest"
@@ -275,8 +275,8 @@ class BridgeResource:
 
     def delete(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_bridge_response.DeleteBridgeResponse":
         """<p> Deletes a bridge. Before you can delete a bridge, you must stop the bridge.</p>
@@ -383,8 +383,8 @@ class BridgeResource:
 
     def add_bridge_outputs(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         outputs: Optional[
             "capo_mediaconnect.types.__list_of_add_bridge_output_request.__listOfAddBridgeOutputRequest"
@@ -440,8 +440,8 @@ class BridgeResource:
 
     def add_bridge_sources(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         sources: Optional[
             "capo_mediaconnect.types.__list_of_add_bridge_source_request.__listOfAddBridgeSourceRequest"
@@ -497,9 +497,9 @@ class BridgeResource:
 
     def remove_bridge_output(
         self,
+        *,
         bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         output_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_bridge_output_response.RemoveBridgeOutputResponse":
         """<p> Removes an output from a bridge.</p>
@@ -551,9 +551,9 @@ class BridgeResource:
 
     def remove_bridge_source(
         self,
+        *,
         bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         source_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_bridge_source_response.RemoveBridgeSourceResponse":
         """<p> Removes a source from a bridge.</p>
@@ -605,9 +605,9 @@ class BridgeResource:
 
     def update_bridge_output(
         self,
+        *,
         bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         output_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         network_output: Optional[
             "capo_mediaconnect.types.update_bridge_network_output_request.UpdateBridgeNetworkOutputRequest"
@@ -665,9 +665,9 @@ class BridgeResource:
 
     def update_bridge_source(
         self,
+        *,
         bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         source_name: str,
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
         flow_source: Optional[
             "capo_mediaconnect.types.update_bridge_flow_source_request.UpdateBridgeFlowSourceRequest"
@@ -731,8 +731,8 @@ class BridgeResource:
 
     def update_bridge_state(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         desired_state: Optional[
             "capo_mediaconnect.types.desired_state.DesiredState"
@@ -881,8 +881,8 @@ class AsyncBridgeResource:
 
     async def read(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.describe_bridge_response.DescribeBridgeResponse":
         """<p> Displays the details of a bridge.</p>
@@ -933,8 +933,8 @@ class AsyncBridgeResource:
 
     async def update(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         egress_gateway_bridge: Optional[
             "capo_mediaconnect.types.update_egress_gateway_bridge_request.UpdateEgressGatewayBridgeRequest"
@@ -1003,8 +1003,8 @@ class AsyncBridgeResource:
 
     async def delete(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.delete_bridge_response.DeleteBridgeResponse":
         """<p> Deletes a bridge. Before you can delete a bridge, you must stop the bridge.</p>
@@ -1113,8 +1113,8 @@ class AsyncBridgeResource:
 
     async def add_bridge_outputs(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         outputs: Optional[
             "capo_mediaconnect.types.__list_of_add_bridge_output_request.__listOfAddBridgeOutputRequest"
@@ -1171,8 +1171,8 @@ class AsyncBridgeResource:
 
     async def add_bridge_sources(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         sources: Optional[
             "capo_mediaconnect.types.__list_of_add_bridge_source_request.__listOfAddBridgeSourceRequest"
@@ -1229,9 +1229,9 @@ class AsyncBridgeResource:
 
     async def remove_bridge_output(
         self,
+        *,
         bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         output_name: str,
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_bridge_output_response.RemoveBridgeOutputResponse":
         """<p> Removes an output from a bridge.</p>
@@ -1284,9 +1284,9 @@ class AsyncBridgeResource:
 
     async def remove_bridge_source(
         self,
+        *,
         bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         source_name: str,
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.remove_bridge_source_response.RemoveBridgeSourceResponse":
         """<p> Removes a source from a bridge.</p>
@@ -1339,9 +1339,9 @@ class AsyncBridgeResource:
 
     async def update_bridge_output(
         self,
+        *,
         bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         output_name: str,
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         network_output: Optional[
             "capo_mediaconnect.types.update_bridge_network_output_request.UpdateBridgeNetworkOutputRequest"
@@ -1400,9 +1400,9 @@ class AsyncBridgeResource:
 
     async def update_bridge_source(
         self,
+        *,
         bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         source_name: str,
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         flow_source: Optional[
             "capo_mediaconnect.types.update_bridge_flow_source_request.UpdateBridgeFlowSourceRequest"
@@ -1467,8 +1467,8 @@ class AsyncBridgeResource:
 
     async def update_bridge_state(
         self,
-        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         *,
+        bridge_arn: "capo_mediaconnect.types.bridge_arn.BridgeArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         desired_state: Optional[
             "capo_mediaconnect.types.desired_state.DesiredState"

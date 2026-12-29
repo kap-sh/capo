@@ -50,11 +50,11 @@ class EnvironmentResource:
 
     def put(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         spec: "capo_proton.types.spec_contents.SpecContents",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         template_minor_version: Optional[
             "capo_proton.types.template_version_part.TemplateVersionPart"
@@ -169,8 +169,8 @@ class EnvironmentResource:
 
     def read(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_environment_output.GetEnvironmentOutput":
         """<p>Get detailed data for an environment.</p>
@@ -226,9 +226,9 @@ class EnvironmentResource:
 
     def update(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         deployment_type: "capo_proton.types.deployment_update_type.DeploymentUpdateType",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         spec: Optional["capo_proton.types.spec_contents.SpecContents"] = None,
@@ -344,8 +344,8 @@ class EnvironmentResource:
 
     def delete(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_environment_output.DeleteEnvironmentOutput":
         """<p>Delete an environment.</p>
@@ -476,11 +476,11 @@ class AsyncEnvironmentResource:
 
     async def put(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         template_name: "capo_proton.types.resource_name.ResourceName",
         template_major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         spec: "capo_proton.types.spec_contents.SpecContents",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         template_minor_version: Optional[
             "capo_proton.types.template_version_part.TemplateVersionPart"
@@ -596,8 +596,8 @@ class AsyncEnvironmentResource:
 
     async def read(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.get_environment_output.GetEnvironmentOutput":
         """<p>Get detailed data for an environment.</p>
@@ -654,9 +654,9 @@ class AsyncEnvironmentResource:
 
     async def update(
         self,
+        *,
         name: "capo_proton.types.resource_name.ResourceName",
         deployment_type: "capo_proton.types.deployment_update_type.DeploymentUpdateType",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         spec: Optional["capo_proton.types.spec_contents.SpecContents"] = None,
@@ -773,8 +773,8 @@ class AsyncEnvironmentResource:
 
     async def delete(
         self,
-        name: "capo_proton.types.resource_name.ResourceName",
         *,
+        name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_environment_output.DeleteEnvironmentOutput":
         """<p>Delete an environment.</p>

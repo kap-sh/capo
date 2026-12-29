@@ -169,9 +169,9 @@ class MigrationHubConfigClient:
 
     def create_home_region_control(
         self,
+        *,
         home_region: "capo_migrationhub_config.types.home_region.HomeRegion",
         target: "capo_migrationhub_config.types.target.Target",
-        *,
         config_overrides: Optional[MigrationHubConfigClientConfig] = None,
         dry_run: Optional["capo_migrationhub_config.types.dry_run.DryRun"] = None,
     ) -> "capo_migrationhub_config.types.create_home_region_control_result.CreateHomeRegionControlResult":
@@ -226,8 +226,8 @@ class MigrationHubConfigClient:
 
     def delete_home_region_control(
         self,
-        control_id: "capo_migrationhub_config.types.control_id.ControlId",
         *,
+        control_id: "capo_migrationhub_config.types.control_id.ControlId",
         config_overrides: Optional[MigrationHubConfigClientConfig] = None,
     ) -> "capo_migrationhub_config.types.delete_home_region_control_result.DeleteHomeRegionControlResult":
         """<p>This operation deletes the home region configuration for the calling account. The operation does not delete discovery or migration tracking data in the home region.</p>

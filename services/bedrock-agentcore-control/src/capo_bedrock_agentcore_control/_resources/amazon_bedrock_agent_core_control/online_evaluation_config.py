@@ -57,11 +57,11 @@ class OnlineEvaluationConfig:
     def create(
         self,
         online_evaluation_config_name: "capo_bedrock_agentcore_control.types.evaluation_config_name.EvaluationConfigName",
+        *,
         rule: "capo_bedrock_agentcore_control.types.rule.Rule",
         data_source_config: "capo_bedrock_agentcore_control.types.data_source_config.DataSourceConfig",
         evaluation_execution_role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         enable_on_create: bool,
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -470,11 +470,11 @@ class AsyncOnlineEvaluationConfig:
     async def create(
         self,
         online_evaluation_config_name: "capo_bedrock_agentcore_control.types.evaluation_config_name.EvaluationConfigName",
+        *,
         rule: "capo_bedrock_agentcore_control.types.rule.Rule",
         data_source_config: "capo_bedrock_agentcore_control.types.data_source_config.DataSourceConfig",
         evaluation_execution_role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
         enable_on_create: bool,
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"

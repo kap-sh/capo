@@ -283,8 +283,8 @@ class AsyncXRayClient:
 
     async def batch_get_traces(
         self,
-        trace_ids: "capo_xray.types.trace_id_list.TraceIdList",
         *,
+        trace_ids: "capo_xray.types.trace_id_list.TraceIdList",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         next_token: Optional["capo_xray.types.string.String"] = None,
     ) -> "capo_xray.types.batch_get_traces_result.BatchGetTracesResult":
@@ -334,16 +334,16 @@ class AsyncXRayClient:
 
     async def iter_batch_get_traces(
         self,
-        trace_ids: "capo_xray.types.trace_id_list.TraceIdList",
         *,
+        trace_ids: "capo_xray.types.trace_id_list.TraceIdList",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         next_token: Optional["capo_xray.types.string.String"] = None,
     ) -> "AsyncIterator[capo_xray.types.trace.Trace]":
         _token = next_token
         while True:
             _response = await self.batch_get_traces(
-                trace_ids=trace_ids,
                 config_overrides=config_overrides,
+                trace_ids=trace_ids,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("traces",))
@@ -356,8 +356,8 @@ class AsyncXRayClient:
 
     async def cancel_trace_retrieval(
         self,
-        retrieval_token: "capo_xray.types.retrieval_token.RetrievalToken",
         *,
+        retrieval_token: "capo_xray.types.retrieval_token.RetrievalToken",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
     ) -> "capo_xray.types.cancel_trace_retrieval_result.CancelTraceRetrievalResult":
         """<p> Cancels an ongoing trace retrieval job initiated by <code>StartTraceRetrieval</code> using the provided <code>RetrievalToken</code>. A successful cancellation will return an HTTP 200 response. </p>
@@ -404,8 +404,8 @@ class AsyncXRayClient:
 
     async def create_group(
         self,
-        group_name: "capo_xray.types.group_name.GroupName",
         *,
+        group_name: "capo_xray.types.group_name.GroupName",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         filter_expression: Optional[
             "capo_xray.types.filter_expression.FilterExpression"
@@ -467,8 +467,8 @@ class AsyncXRayClient:
 
     async def create_sampling_rule(
         self,
-        sampling_rule: "capo_xray.types.sampling_rule.SamplingRule",
         *,
+        sampling_rule: "capo_xray.types.sampling_rule.SamplingRule",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         tags: Optional["capo_xray.types.tag_list.TagList"] = None,
     ) -> "capo_xray.types.create_sampling_rule_result.CreateSamplingRuleResult":
@@ -570,8 +570,8 @@ class AsyncXRayClient:
 
     async def delete_resource_policy(
         self,
-        policy_name: "capo_xray.types.policy_name.PolicyName",
         *,
+        policy_name: "capo_xray.types.policy_name.PolicyName",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         policy_revision_id: Optional[
             "capo_xray.types.policy_revision_id.PolicyRevisionId"
@@ -881,8 +881,8 @@ class AsyncXRayClient:
 
     async def get_insight(
         self,
-        insight_id: "capo_xray.types.insight_id.InsightId",
         *,
+        insight_id: "capo_xray.types.insight_id.InsightId",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
     ) -> "capo_xray.types.get_insight_result.GetInsightResult":
         """<p>Retrieves the summary information of an insight. This includes impact to clients and root cause services, the top anomalous services, the category, the state of the insight, and the start and end time of the insight.</p>
@@ -928,8 +928,8 @@ class AsyncXRayClient:
 
     async def get_insight_events(
         self,
-        insight_id: "capo_xray.types.insight_id.InsightId",
         *,
+        insight_id: "capo_xray.types.insight_id.InsightId",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         max_results: Optional[
             "capo_xray.types.get_insight_events_max_results.GetInsightEventsMaxResults"
@@ -985,8 +985,8 @@ class AsyncXRayClient:
 
     async def iter_get_insight_events(
         self,
-        insight_id: "capo_xray.types.insight_id.InsightId",
         *,
+        insight_id: "capo_xray.types.insight_id.InsightId",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         max_results: Optional[
             "capo_xray.types.get_insight_events_max_results.GetInsightEventsMaxResults"
@@ -996,8 +996,8 @@ class AsyncXRayClient:
         _token = next_token
         while True:
             _response = await self.get_insight_events(
-                insight_id=insight_id,
                 config_overrides=config_overrides,
+                insight_id=insight_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1009,10 +1009,10 @@ class AsyncXRayClient:
 
     async def get_insight_impact_graph(
         self,
+        *,
         insight_id: "capo_xray.types.insight_id.InsightId",
         start_time: "capo_xray.types.timestamp.Timestamp",
         end_time: "capo_xray.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         next_token: Optional["capo_xray.types.token.Token"] = None,
     ) -> "capo_xray.types.get_insight_impact_graph_result.GetInsightImpactGraphResult":
@@ -1066,9 +1066,9 @@ class AsyncXRayClient:
 
     async def get_insight_summaries(
         self,
+        *,
         start_time: "capo_xray.types.timestamp.Timestamp",
         end_time: "capo_xray.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         states: Optional["capo_xray.types.insight_state_list.InsightStateList"] = None,
         group_arn: Optional["capo_xray.types.group_arn.GroupARN"] = None,
@@ -1138,9 +1138,9 @@ class AsyncXRayClient:
 
     async def iter_get_insight_summaries(
         self,
+        *,
         start_time: "capo_xray.types.timestamp.Timestamp",
         end_time: "capo_xray.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         states: Optional["capo_xray.types.insight_state_list.InsightStateList"] = None,
         group_arn: Optional["capo_xray.types.group_arn.GroupARN"] = None,
@@ -1153,12 +1153,12 @@ class AsyncXRayClient:
         _token = next_token
         while True:
             _response = await self.get_insight_summaries(
-                start_time=start_time,
-                end_time=end_time,
                 config_overrides=config_overrides,
                 states=states,
                 group_arn=group_arn,
                 group_name=group_name,
+                start_time=start_time,
+                end_time=end_time,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1170,8 +1170,8 @@ class AsyncXRayClient:
 
     async def get_retrieved_traces_graph(
         self,
-        retrieval_token: "capo_xray.types.retrieval_token.RetrievalToken",
         *,
+        retrieval_token: "capo_xray.types.retrieval_token.RetrievalToken",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         next_token: Optional["capo_xray.types.string.String"] = None,
     ) -> "capo_xray.types.get_retrieved_traces_graph_result.GetRetrievedTracesGraphResult":
@@ -1356,8 +1356,8 @@ class AsyncXRayClient:
 
     async def get_sampling_targets(
         self,
-        sampling_statistics_documents: "capo_xray.types.sampling_statistics_document_list.SamplingStatisticsDocumentList",
         *,
+        sampling_statistics_documents: "capo_xray.types.sampling_statistics_document_list.SamplingStatisticsDocumentList",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         sampling_boost_statistics_documents: Optional[
             "capo_xray.types.sampling_boost_statistics_document_list.SamplingBoostStatisticsDocumentList"
@@ -1411,9 +1411,9 @@ class AsyncXRayClient:
 
     async def get_service_graph(
         self,
+        *,
         start_time: "capo_xray.types.timestamp.Timestamp",
         end_time: "capo_xray.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         group_name: Optional["capo_xray.types.group_name.GroupName"] = None,
         group_arn: Optional["capo_xray.types.group_arn.GroupARN"] = None,
@@ -1473,9 +1473,9 @@ class AsyncXRayClient:
 
     async def iter_get_service_graph(
         self,
+        *,
         start_time: "capo_xray.types.timestamp.Timestamp",
         end_time: "capo_xray.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         group_name: Optional["capo_xray.types.group_name.GroupName"] = None,
         group_arn: Optional["capo_xray.types.group_arn.GroupARN"] = None,
@@ -1484,9 +1484,9 @@ class AsyncXRayClient:
         _token = next_token
         while True:
             _response = await self.get_service_graph(
+                config_overrides=config_overrides,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 group_name=group_name,
                 group_arn=group_arn,
                 next_token=_token,
@@ -1501,9 +1501,9 @@ class AsyncXRayClient:
 
     async def get_time_series_service_statistics(
         self,
+        *,
         start_time: "capo_xray.types.timestamp.Timestamp",
         end_time: "capo_xray.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         group_name: Optional["capo_xray.types.group_name.GroupName"] = None,
         group_arn: Optional["capo_xray.types.group_arn.GroupARN"] = None,
@@ -1579,9 +1579,9 @@ class AsyncXRayClient:
 
     async def iter_get_time_series_service_statistics(
         self,
+        *,
         start_time: "capo_xray.types.timestamp.Timestamp",
         end_time: "capo_xray.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         group_name: Optional["capo_xray.types.group_name.GroupName"] = None,
         group_arn: Optional["capo_xray.types.group_arn.GroupARN"] = None,
@@ -1597,9 +1597,9 @@ class AsyncXRayClient:
         _token = next_token
         while True:
             _response = await self.get_time_series_service_statistics(
+                config_overrides=config_overrides,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 group_name=group_name,
                 group_arn=group_arn,
                 entity_selector_expression=entity_selector_expression,
@@ -1617,8 +1617,8 @@ class AsyncXRayClient:
 
     async def get_trace_graph(
         self,
-        trace_ids: "capo_xray.types.trace_id_list.TraceIdList",
         *,
+        trace_ids: "capo_xray.types.trace_id_list.TraceIdList",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         next_token: Optional["capo_xray.types.string.String"] = None,
     ) -> "capo_xray.types.get_trace_graph_result.GetTraceGraphResult":
@@ -1668,16 +1668,16 @@ class AsyncXRayClient:
 
     async def iter_get_trace_graph(
         self,
-        trace_ids: "capo_xray.types.trace_id_list.TraceIdList",
         *,
+        trace_ids: "capo_xray.types.trace_id_list.TraceIdList",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         next_token: Optional["capo_xray.types.string.String"] = None,
     ) -> "AsyncIterator[capo_xray.types.service.Service]":
         _token = next_token
         while True:
             _response = await self.get_trace_graph(
-                trace_ids=trace_ids,
                 config_overrides=config_overrides,
+                trace_ids=trace_ids,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("services",))
@@ -1729,9 +1729,9 @@ class AsyncXRayClient:
 
     async def get_trace_summaries(
         self,
+        *,
         start_time: "capo_xray.types.timestamp.Timestamp",
         end_time: "capo_xray.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         time_range_type: Optional[
             "capo_xray.types.time_range_type.TimeRangeType"
@@ -1805,9 +1805,9 @@ class AsyncXRayClient:
 
     async def iter_get_trace_summaries(
         self,
+        *,
         start_time: "capo_xray.types.timestamp.Timestamp",
         end_time: "capo_xray.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         time_range_type: Optional[
             "capo_xray.types.time_range_type.TimeRangeType"
@@ -1824,9 +1824,9 @@ class AsyncXRayClient:
         _token = next_token
         while True:
             _response = await self.get_trace_summaries(
+                config_overrides=config_overrides,
                 start_time=start_time,
                 end_time=end_time,
-                config_overrides=config_overrides,
                 time_range_type=time_range_type,
                 sampling=sampling,
                 sampling_strategy=sampling_strategy,
@@ -1914,8 +1914,8 @@ class AsyncXRayClient:
 
     async def list_retrieved_traces(
         self,
-        retrieval_token: "capo_xray.types.retrieval_token.RetrievalToken",
         *,
+        retrieval_token: "capo_xray.types.retrieval_token.RetrievalToken",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         trace_format: Optional[
             "capo_xray.types.trace_format_type.TraceFormatType"
@@ -1972,8 +1972,8 @@ class AsyncXRayClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_xray.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_xray.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         next_token: Optional["capo_xray.types.string.String"] = None,
     ) -> "capo_xray.types.list_tags_for_resource_response.ListTagsForResourceResponse":
@@ -2024,16 +2024,16 @@ class AsyncXRayClient:
 
     async def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_xray.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_xray.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         next_token: Optional["capo_xray.types.string.String"] = None,
     ) -> "AsyncIterator[capo_xray.types.tag.Tag]":
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("tags",))
@@ -2046,8 +2046,8 @@ class AsyncXRayClient:
 
     async def put_encryption_config(
         self,
-        type: "capo_xray.types.encryption_type.EncryptionType",
         *,
+        type: "capo_xray.types.encryption_type.EncryptionType",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         key_id: Optional["capo_xray.types.encryption_key_id.EncryptionKeyId"] = None,
     ) -> "capo_xray.types.put_encryption_config_result.PutEncryptionConfigResult":
@@ -2097,9 +2097,9 @@ class AsyncXRayClient:
 
     async def put_resource_policy(
         self,
+        *,
         policy_name: "capo_xray.types.policy_name.PolicyName",
         policy_document: "capo_xray.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         policy_revision_id: Optional[
             "capo_xray.types.policy_revision_id.PolicyRevisionId"
@@ -2161,8 +2161,8 @@ class AsyncXRayClient:
 
     async def put_telemetry_records(
         self,
-        telemetry_records: "capo_xray.types.telemetry_record_list.TelemetryRecordList",
         *,
+        telemetry_records: "capo_xray.types.telemetry_record_list.TelemetryRecordList",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
         ec2_instance_id: Optional[
             "capo_xray.types.ec2_instance_id.EC2InstanceId"
@@ -2222,8 +2222,8 @@ class AsyncXRayClient:
 
     async def put_trace_segments(
         self,
-        trace_segment_documents: "capo_xray.types.trace_segment_document_list.TraceSegmentDocumentList",
         *,
+        trace_segment_documents: "capo_xray.types.trace_segment_document_list.TraceSegmentDocumentList",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
     ) -> "capo_xray.types.put_trace_segments_result.PutTraceSegmentsResult":
         """<p>Uploads segment documents to Amazon Web Services X-Ray. A segment document can be a completed segment, an in-progress segment, or an array of subsegments.</p> <p>Segments must include the following fields. For the full segment document schema, see <a href="https://docs.aws.amazon.com/xray/latest/devguide/aws-xray-interface-api.html#xray-api-segmentdocuments.html">Amazon Web Services X-Ray Segment Documents</a> in the <i>Amazon Web Services X-Ray Developer Guide</i>.</p> <p class="title"> <b>Required segment document fields</b> </p> <ul> <li> <p> <code>name</code> - The name of the service that handled the request.</p> </li> <li> <p> <code>id</code> - A 64-bit identifier for the segment, unique among segments in the same trace, in 16 hexadecimal digits.</p> </li> <li> <p> <code>trace_id</code> - A unique identifier that connects all segments and subsegments originating from a single client request.</p> </li> <li> <p> <code>start_time</code> - Time the segment or subsegment was created, in floating point seconds in epoch time, accurate to milliseconds. For example, <code>1480615200.010</code> or <code>1.480615200010E9</code>.</p> </li> <li> <p> <code>end_time</code> - Time the segment or subsegment was closed. For example, <code>1480615200.090</code> or <code>1.480615200090E9</code>. Specify either an <code>end_time</code> or <code>in_progress</code>.</p> </li> <li> <p> <code>in_progress</code> - Set to <code>true</code> instead of specifying an <code>end_time</code> to record that a segment has been started, but is not complete. Send an in-progress segment when your application receives a request that will take a long time to serve, to trace that the request was received. When the response is sent, send the complete segment to overwrite the in-progress segment.</p> </li> </ul> <p>A <code>trace_id</code> consists of three numbers separated by hyphens. For example, 1-58406520-a006649127e371903a2de979. For trace IDs created by an X-Ray SDK, or by Amazon Web Services services integrated with X-Ray, a trace ID includes:</p> <p class="title"> <b>Trace ID Format</b> </p> <ul> <li> <p>The version number, for instance, <code>1</code>.</p> </li> <li> <p>The time of the original request, in Unix epoch time, in 8 hexadecimal digits. For example, 10:00AM December 2nd, 2016 PST in epoch time is <code>1480615200</code> seconds, or <code>58406520</code> in hexadecimal.</p> </li> <li> <p>A 96-bit identifier for the trace, globally unique, in 24 hexadecimal digits.</p> </li> </ul> <note> <p>Trace IDs created via OpenTelemetry have a different format based on the <a href="https://www.w3.org/TR/trace-context/">W3C Trace Context specification</a>. A W3C trace ID must be formatted in the X-Ray trace ID format when sending to X-Ray. For example, a W3C trace ID <code>4efaaf4d1e8720b39541901950019ee5</code> should be formatted as <code>1-4efaaf4d-1e8720b39541901950019ee5</code> when sending to X-Ray. While X-Ray trace IDs include the original request timestamp in Unix epoch time, this is not required or validated. </p> </note>
@@ -2269,10 +2269,10 @@ class AsyncXRayClient:
 
     async def start_trace_retrieval(
         self,
+        *,
         trace_ids: "capo_xray.types.trace_id_list_for_retrieval.TraceIdListForRetrieval",
         start_time: "capo_xray.types.timestamp.Timestamp",
         end_time: "capo_xray.types.timestamp.Timestamp",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
     ) -> "capo_xray.types.start_trace_retrieval_result.StartTraceRetrievalResult":
         """<p> Initiates a trace retrieval process using the specified time range and for the given trace IDs in the Transaction Search generated CloudWatch log group. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html">Transaction Search</a>. </p> <p>API returns a <code>RetrievalToken</code>, which can be used with <code>ListRetrievedTraces</code> or <code>GetRetrievedTracesGraph</code> to fetch results. Retrievals will time out after 60 minutes. To execute long time ranges, consider segmenting into multiple retrievals.</p> <p>If you are using <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html">CloudWatch cross-account observability</a>, you can use this operation in a monitoring account to retrieve data from a linked source account, as long as both accounts have transaction search enabled.</p> <p>For retrieving data from X-Ray directly as opposed to the Transaction-Search Log group, see <a href="https://docs.aws.amazon.com/xray/latest/api/API_BatchGetTraces.html">BatchGetTraces</a>.</p>
@@ -2323,9 +2323,9 @@ class AsyncXRayClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_xray.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_xray.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
     ) -> "capo_xray.types.tag_resource_response.TagResourceResponse":
         """<p>Applies tags to an existing Amazon Web Services X-Ray group or sampling rule.</p>
@@ -2375,9 +2375,9 @@ class AsyncXRayClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_xray.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_xray.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
     ) -> "capo_xray.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from an Amazon Web Services X-Ray group or sampling rule. You cannot edit or delete system tags (those with an <code>aws:</code> prefix).</p>
@@ -2489,9 +2489,9 @@ class AsyncXRayClient:
 
     async def update_indexing_rule(
         self,
+        *,
         name: "capo_xray.types.string.String",
         rule: "capo_xray.types.indexing_rule_value_update.IndexingRuleValueUpdate",
-        *,
         config_overrides: Optional[AsyncXRayClientConfig] = None,
     ) -> "capo_xray.types.update_indexing_rule_result.UpdateIndexingRuleResult":
         """<p> Modifies an indexing rule’s configuration. </p> <p>Indexing rules are used for determining the sampling rate for spans indexed from CloudWatch Logs. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Transaction-Search.html">Transaction Search</a>.</p>
@@ -2540,8 +2540,8 @@ class AsyncXRayClient:
 
     async def update_sampling_rule(
         self,
-        sampling_rule_update: "capo_xray.types.sampling_rule_update.SamplingRuleUpdate",
         *,
+        sampling_rule_update: "capo_xray.types.sampling_rule_update.SamplingRuleUpdate",
         config_overrides: Optional[AsyncXRayClientConfig] = None,
     ) -> "capo_xray.types.update_sampling_rule_result.UpdateSamplingRuleResult":
         """<p>Modifies a sampling rule's configuration.</p>

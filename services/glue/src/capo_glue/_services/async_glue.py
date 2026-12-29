@@ -1126,9 +1126,9 @@ class AsyncGlueClient:
 
     async def associate_glossary_terms(
         self,
+        *,
         asset_identifier: "capo_glue.types.asset_id.AssetId",
         glossary_term_identifiers: "capo_glue.types.glossary_term_id_list.GlossaryTermIdList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         iterable_form_name: Optional[
             "capo_glue.types.iterable_form_name.IterableFormName"
@@ -1197,10 +1197,10 @@ class AsyncGlueClient:
 
     async def batch_create_partition(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         partition_input_list: "capo_glue.types.partition_input_list.PartitionInputList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -1262,8 +1262,8 @@ class AsyncGlueClient:
 
     async def batch_delete_connection(
         self,
-        connection_name_list: "capo_glue.types.delete_connection_name_list.DeleteConnectionNameList",
         *,
+        connection_name_list: "capo_glue.types.delete_connection_name_list.DeleteConnectionNameList",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -1317,10 +1317,10 @@ class AsyncGlueClient:
 
     async def batch_delete_partition(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         partitions_to_delete: "capo_glue.types.batch_delete_partition_value_list.BatchDeletePartitionValueList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -1379,9 +1379,9 @@ class AsyncGlueClient:
 
     async def batch_delete_table(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         tables_to_delete: "capo_glue.types.batch_delete_table_name_list.BatchDeleteTableNameList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -1446,10 +1446,10 @@ class AsyncGlueClient:
 
     async def batch_delete_table_version(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         version_ids: "capo_glue.types.batch_delete_table_version_list.BatchDeleteTableVersionList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -1507,8 +1507,8 @@ class AsyncGlueClient:
 
     async def batch_get_blueprints(
         self,
-        names: "capo_glue.types.batch_get_blueprint_names.BatchGetBlueprintNames",
         *,
+        names: "capo_glue.types.batch_get_blueprint_names.BatchGetBlueprintNames",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         include_blueprint: Optional[
             "capo_glue.types.nullable_boolean.NullableBoolean"
@@ -1567,8 +1567,8 @@ class AsyncGlueClient:
 
     async def batch_get_crawlers(
         self,
-        crawler_names: "capo_glue.types.crawler_name_list.CrawlerNameList",
         *,
+        crawler_names: "capo_glue.types.crawler_name_list.CrawlerNameList",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.batch_get_crawlers_response.BatchGetCrawlersResponse":
         """<p>Returns a list of resource metadata for a given list of crawler names. After calling the <code>ListCrawlers</code> operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags.</p>
@@ -1614,8 +1614,8 @@ class AsyncGlueClient:
 
     async def batch_get_custom_entity_types(
         self,
-        names: "capo_glue.types.custom_entity_type_names.CustomEntityTypeNames",
         *,
+        names: "capo_glue.types.custom_entity_type_names.CustomEntityTypeNames",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.batch_get_custom_entity_types_response.BatchGetCustomEntityTypesResponse":
         """<p>Retrieves the details for the custom patterns specified by a list of names.</p>
@@ -1662,8 +1662,8 @@ class AsyncGlueClient:
 
     async def batch_get_data_quality_result(
         self,
-        result_ids: "capo_glue.types.data_quality_result_ids.DataQualityResultIds",
         *,
+        result_ids: "capo_glue.types.data_quality_result_ids.DataQualityResultIds",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.batch_get_data_quality_result_response.BatchGetDataQualityResultResponse":
         """<p>Retrieves a list of data quality results for the specified result IDs.</p>
@@ -1722,8 +1722,8 @@ class AsyncGlueClient:
 
     async def batch_get_data_quality_result_v2(
         self,
-        result_ids: "capo_glue.types.data_quality_result_v2_id_list.DataQualityResultV2IdList",
         *,
+        result_ids: "capo_glue.types.data_quality_result_v2_id_list.DataQualityResultV2IdList",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.batch_get_data_quality_result_v2_response.BatchGetDataQualityResultV2Response":
         """<p>Retrieves a list of data quality results for the specified result IDs. You can specify up to 100 result IDs in a single request.</p>
@@ -1782,8 +1782,8 @@ class AsyncGlueClient:
 
     async def batch_get_data_quality_ruleset_evaluation_run(
         self,
-        run_ids: "capo_glue.types.data_quality_ruleset_evaluation_run_id_list.DataQualityRulesetEvaluationRunIdList",
         *,
+        run_ids: "capo_glue.types.data_quality_ruleset_evaluation_run_id_list.DataQualityRulesetEvaluationRunIdList",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.batch_get_data_quality_ruleset_evaluation_run_response.BatchGetDataQualityRulesetEvaluationRunResponse":
         """<p>Retrieves the details of multiple evaluation runs in a single request.</p>
@@ -1831,8 +1831,8 @@ class AsyncGlueClient:
 
     async def batch_get_dev_endpoints(
         self,
-        dev_endpoint_names: "capo_glue.types.dev_endpoint_names.DevEndpointNames",
         *,
+        dev_endpoint_names: "capo_glue.types.dev_endpoint_names.DevEndpointNames",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> (
         "capo_glue.types.batch_get_dev_endpoints_response.BatchGetDevEndpointsResponse"
@@ -1882,10 +1882,10 @@ class AsyncGlueClient:
 
     async def batch_get_iterable_forms(
         self,
+        *,
         asset_identifier: "capo_glue.types.asset_id.AssetId",
         iterable_form_name: "capo_glue.types.iterable_form_name.IterableFormName",
         item_identifiers: "capo_glue.types.item_identifier_list.ItemIdentifierList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.batch_get_iterable_forms_response.BatchGetIterableFormsResponse":
         """<p>Retrieves multiple items from an iterable form on an asset in Glue Data Catalog in a single request.</p>
@@ -1938,8 +1938,8 @@ class AsyncGlueClient:
 
     async def batch_get_jobs(
         self,
-        job_names: "capo_glue.types.job_name_list.JobNameList",
         *,
+        job_names: "capo_glue.types.job_name_list.JobNameList",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.batch_get_jobs_response.BatchGetJobsResponse":
         """<p>Returns a list of resource metadata for a given list of job names. After calling the <code>ListJobs</code> operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags. </p>
@@ -1994,10 +1994,10 @@ class AsyncGlueClient:
 
     async def batch_get_partition(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         partitions_to_get: "capo_glue.types.batch_get_partition_value_list.BatchGetPartitionValueList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -2067,8 +2067,8 @@ class AsyncGlueClient:
 
     async def batch_get_table_optimizer(
         self,
-        entries: "capo_glue.types.batch_get_table_optimizer_entries.BatchGetTableOptimizerEntries",
         *,
+        entries: "capo_glue.types.batch_get_table_optimizer_entries.BatchGetTableOptimizerEntries",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.batch_get_table_optimizer_response.BatchGetTableOptimizerResponse":
         """<p>Returns the configuration for the specified table optimizers.</p>
@@ -2117,8 +2117,8 @@ class AsyncGlueClient:
 
     async def batch_get_triggers(
         self,
-        trigger_names: "capo_glue.types.trigger_name_list.TriggerNameList",
         *,
+        trigger_names: "capo_glue.types.trigger_name_list.TriggerNameList",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.batch_get_triggers_response.BatchGetTriggersResponse":
         """<p>Returns a list of resource metadata for a given list of trigger names. After calling the <code>ListTriggers</code> operation, you can call this operation to access the data to which you have been granted permissions. This operation supports all IAM permissions, including permission conditions that uses tags.</p>
@@ -2165,8 +2165,8 @@ class AsyncGlueClient:
 
     async def batch_get_workflows(
         self,
-        names: "capo_glue.types.workflow_names.WorkflowNames",
         *,
+        names: "capo_glue.types.workflow_names.WorkflowNames",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         include_graph: Optional[
             "capo_glue.types.nullable_boolean.NullableBoolean"
@@ -2219,8 +2219,8 @@ class AsyncGlueClient:
 
     async def batch_put_data_quality_statistic_annotation(
         self,
-        inclusion_annotations: "capo_glue.types.inclusion_annotation_list.InclusionAnnotationList",
         *,
+        inclusion_annotations: "capo_glue.types.inclusion_annotation_list.InclusionAnnotationList",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         client_token: Optional["capo_glue.types.hash_string.HashString"] = None,
     ) -> "capo_glue.types.batch_put_data_quality_statistic_annotation_response.BatchPutDataQualityStatisticAnnotationResponse":
@@ -2272,9 +2272,9 @@ class AsyncGlueClient:
 
     async def batch_stop_job_run(
         self,
+        *,
         job_name: "capo_glue.types.name_string.NameString",
         job_run_ids: "capo_glue.types.batch_stop_job_run_job_run_id_list.BatchStopJobRunJobRunIdList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.batch_stop_job_run_response.BatchStopJobRunResponse":
         """<p>Stops one or more job runs for a specified job definition.</p>
@@ -2323,10 +2323,10 @@ class AsyncGlueClient:
 
     async def batch_update_partition(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         entries: "capo_glue.types.batch_update_partition_request_entry_list.BatchUpdatePartitionRequestEntryList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -2386,8 +2386,8 @@ class AsyncGlueClient:
 
     async def cancel_data_quality_rule_recommendation_run(
         self,
-        run_id: "capo_glue.types.hash_string.HashString",
         *,
+        run_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.cancel_data_quality_rule_recommendation_run_response.CancelDataQualityRuleRecommendationRunResponse":
         """<p>Cancels the specified recommendation run that was being used to generate rules.</p>
@@ -2435,8 +2435,8 @@ class AsyncGlueClient:
 
     async def cancel_data_quality_ruleset_evaluation_run(
         self,
-        run_id: "capo_glue.types.hash_string.HashString",
         *,
+        run_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.cancel_data_quality_ruleset_evaluation_run_response.CancelDataQualityRulesetEvaluationRunResponse":
         """<p>Cancels a run where a ruleset is being evaluated against a data source.</p>
@@ -2484,9 +2484,9 @@ class AsyncGlueClient:
 
     async def cancel_ml_task_run(
         self,
+        *,
         transform_id: "capo_glue.types.hash_string.HashString",
         task_run_id: "capo_glue.types.hash_string.HashString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.cancel_ml_task_run_response.CancelMLTaskRunResponse":
         """<p>Cancels (stops) a task run. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can cancel a machine learning task run at any time by calling <code>CancelMLTaskRun</code> with a task run's parent transform's <code>TransformID</code> and the task run's <code>TaskRunId</code>. </p>
@@ -2536,9 +2536,9 @@ class AsyncGlueClient:
 
     async def cancel_statement(
         self,
+        *,
         session_id: "capo_glue.types.name_string.NameString",
         id: "capo_glue.types.integer_value.IntegerValue",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         request_origin: Optional[
             "capo_glue.types.orchestration_name_string.OrchestrationNameString"
@@ -2596,9 +2596,9 @@ class AsyncGlueClient:
 
     async def check_schema_version_validity(
         self,
+        *,
         data_format: "capo_glue.types.data_format.DataFormat",
         schema_definition: "capo_glue.types.schema_definition_string.SchemaDefinitionString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.check_schema_version_validity_response.CheckSchemaVersionValidityResponse":
         """<p>Validates the supplied schema. This call has no side effects, it simply validates using the supplied schema using <code>DataFormat</code> as the format. Since it does not take a schema set name, no compatibility checks are performed.</p>
@@ -2647,9 +2647,9 @@ class AsyncGlueClient:
 
     async def create_blueprint(
         self,
+        *,
         name: "capo_glue.types.orchestration_name_string.OrchestrationNameString",
         blueprint_location: "capo_glue.types.orchestration_s3_location.OrchestrationS3Location",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.generic512_char_string.Generic512CharString"
@@ -2710,9 +2710,9 @@ class AsyncGlueClient:
 
     async def create_catalog(
         self,
+        *,
         name: "capo_glue.types.catalog_name_string.CatalogNameString",
         catalog_input: "capo_glue.types.catalog_input.CatalogInput",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         tags: Optional["capo_glue.types.tags_map.TagsMap"] = None,
     ) -> "capo_glue.types.create_catalog_response.CreateCatalogResponse":
@@ -2841,10 +2841,10 @@ class AsyncGlueClient:
 
     async def create_column_statistics_task_settings(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         role: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         schedule: Optional["capo_glue.types.cron_expression.CronExpression"] = None,
         column_name_list: Optional[
@@ -2931,8 +2931,8 @@ class AsyncGlueClient:
 
     async def create_connection(
         self,
-        connection_input: "capo_glue.types.connection_input.ConnectionInput",
         *,
+        connection_input: "capo_glue.types.connection_input.ConnectionInput",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -2999,10 +2999,10 @@ class AsyncGlueClient:
 
     async def create_crawler(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         role: "capo_glue.types.role.Role",
         targets: "capo_glue.types.crawler_targets.CrawlerTargets",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         database_name: Optional["capo_glue.types.database_name.DatabaseName"] = None,
         description: Optional[
@@ -3122,9 +3122,9 @@ class AsyncGlueClient:
 
     async def create_custom_entity_type(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         regex_string: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         context_words: Optional["capo_glue.types.context_words.ContextWords"] = None,
         tags: Optional["capo_glue.types.tags_map.TagsMap"] = None,
@@ -3185,8 +3185,8 @@ class AsyncGlueClient:
 
     async def create_database(
         self,
-        database_input: "capo_glue.types.database_input.DatabaseInput",
         *,
+        database_input: "capo_glue.types.database_input.DatabaseInput",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -3250,11 +3250,11 @@ class AsyncGlueClient:
 
     async def create_data_quality_evaluation_config(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         level: "capo_glue.types.data_quality_evaluation_config_level.DataQualityEvaluationConfigLevel",
         data_source: "capo_glue.types.data_quality_evaluation_config_data_source.DataQualityEvaluationConfigDataSource",
         role: "capo_glue.types.role_string.RoleString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         ruleset_name: Optional["capo_glue.types.name_string.NameString"] = None,
         managed_ruleset_name: Optional[
@@ -3375,9 +3375,9 @@ class AsyncGlueClient:
 
     async def create_data_quality_ruleset(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         ruleset: "capo_glue.types.data_quality_ruleset_string.DataQualityRulesetString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.description_string.DescriptionString"
@@ -3456,9 +3456,9 @@ class AsyncGlueClient:
 
     async def create_dev_endpoint(
         self,
+        *,
         endpoint_name: "capo_glue.types.generic_string.GenericString",
         role_arn: "capo_glue.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         security_group_ids: Optional["capo_glue.types.string_list.StringList"] = None,
         subnet_id: Optional["capo_glue.types.generic_string.GenericString"] = None,
@@ -3574,8 +3574,8 @@ class AsyncGlueClient:
 
     async def create_glossary(
         self,
-        name: "capo_glue.types.glossary_name.GlossaryName",
         *,
+        name: "capo_glue.types.glossary_name.GlossaryName",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.metadata_description.MetadataDescription"
@@ -3636,9 +3636,9 @@ class AsyncGlueClient:
 
     async def create_glossary_term(
         self,
+        *,
         glossary_identifier: "capo_glue.types.glossary_id.GlossaryId",
         name: "capo_glue.types.glossary_term_name.GlossaryTermName",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         short_description: Optional[
             "capo_glue.types.glossary_term_short_description.GlossaryTermShortDescription"
@@ -3708,8 +3708,8 @@ class AsyncGlueClient:
 
     async def create_glue_identity_center_configuration(
         self,
-        instance_arn: "capo_glue.types.identity_center_instance_arn.IdentityCenterInstanceArn",
         *,
+        instance_arn: "capo_glue.types.identity_center_instance_arn.IdentityCenterInstanceArn",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         scopes: Optional[
             "capo_glue.types.identity_center_scopes_list.IdentityCenterScopesList"
@@ -3773,10 +3773,10 @@ class AsyncGlueClient:
 
     async def create_integration(
         self,
+        *,
         integration_name: "capo_glue.types.string128.String128",
         source_arn: "capo_glue.types.string512.String512",
         target_arn: "capo_glue.types.string512.String512",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.integration_description.IntegrationDescription"
@@ -3868,8 +3868,8 @@ class AsyncGlueClient:
 
     async def create_integration_resource_property(
         self,
-        resource_arn: "capo_glue.types.string512.String512",
         *,
+        resource_arn: "capo_glue.types.string512.String512",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         source_processing_properties: Optional[
             "capo_glue.types.source_processing_properties.SourceProcessingProperties"
@@ -3939,9 +3939,9 @@ class AsyncGlueClient:
 
     async def create_integration_table_properties(
         self,
+        *,
         resource_arn: "capo_glue.types.string512.String512",
         table_name: "capo_glue.types.string128.String128",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         source_table_config: Optional[
             "capo_glue.types.source_table_config.SourceTableConfig"
@@ -4006,10 +4006,10 @@ class AsyncGlueClient:
 
     async def create_job(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         role: "capo_glue.types.role_string.RoleString",
         command: "capo_glue.types.job_command.JobCommand",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         job_mode: Optional["capo_glue.types.job_mode.JobMode"] = None,
         job_run_queuing_enabled: Optional[
@@ -4187,11 +4187,11 @@ class AsyncGlueClient:
 
     async def create_ml_transform(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         input_record_tables: "capo_glue.types.glue_tables.GlueTables",
         parameters: "capo_glue.types.transform_parameters.TransformParameters",
         role: "capo_glue.types.role_string.RoleString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.description_string.DescriptionString"
@@ -4294,10 +4294,10 @@ class AsyncGlueClient:
 
     async def create_partition(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         partition_input: "capo_glue.types.partition_input.PartitionInput",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -4358,10 +4358,10 @@ class AsyncGlueClient:
 
     async def create_partition_index(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         partition_index: "capo_glue.types.partition_index.PartitionIndex",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -4422,8 +4422,8 @@ class AsyncGlueClient:
 
     async def create_registry(
         self,
-        registry_name: "capo_glue.types.schema_registry_name_string.SchemaRegistryNameString",
         *,
+        registry_name: "capo_glue.types.schema_registry_name_string.SchemaRegistryNameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.description_string.DescriptionString"
@@ -4483,9 +4483,9 @@ class AsyncGlueClient:
 
     async def create_schema(
         self,
+        *,
         schema_name: "capo_glue.types.schema_registry_name_string.SchemaRegistryNameString",
         data_format: "capo_glue.types.data_format.DataFormat",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         registry_id: Optional["capo_glue.types.registry_id.RegistryId"] = None,
         compatibility: Optional["capo_glue.types.compatibility.Compatibility"] = None,
@@ -4618,9 +4618,9 @@ class AsyncGlueClient:
 
     async def create_security_configuration(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         encryption_configuration: "capo_glue.types.encryption_configuration.EncryptionConfiguration",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.create_security_configuration_response.CreateSecurityConfigurationResponse":
         """<p>Creates a new security configuration. A security configuration is a set of security properties that can be used by Glue. You can use a security configuration to encrypt data at rest. For information about using security configurations in Glue, see <a href="https://docs.aws.amazon.com/glue/latest/dg/encryption-security-configuration.html">Encrypting Data Written by Crawlers, Jobs, and Development Endpoints</a>.</p>
@@ -4671,10 +4671,10 @@ class AsyncGlueClient:
 
     async def create_session(
         self,
+        *,
         id: "capo_glue.types.name_string.NameString",
         role: "capo_glue.types.orchestration_role_arn.OrchestrationRoleArn",
         command: "capo_glue.types.session_command.SessionCommand",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.description_string.DescriptionString"
@@ -4797,8 +4797,8 @@ class AsyncGlueClient:
 
     async def create_table(
         self,
-        database_name: "capo_glue.types.name_string.NameString",
         *,
+        database_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -4885,12 +4885,12 @@ class AsyncGlueClient:
 
     async def create_table_optimizer(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         type: "capo_glue.types.table_optimizer_type.TableOptimizerType",
         table_optimizer_configuration: "capo_glue.types.table_optimizer_configuration.TableOptimizerConfiguration",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.create_table_optimizer_response.CreateTableOptimizerResponse":
         """<p>Creates a new table optimizer for a specific function. </p>
@@ -4949,10 +4949,10 @@ class AsyncGlueClient:
 
     async def create_trigger(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         type: "capo_glue.types.trigger_type.TriggerType",
         actions: "capo_glue.types.action_list.ActionList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         workflow_name: Optional["capo_glue.types.name_string.NameString"] = None,
         schedule: Optional["capo_glue.types.generic_string.GenericString"] = None,
@@ -5042,9 +5042,9 @@ class AsyncGlueClient:
 
     async def create_usage_profile(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         configuration: "capo_glue.types.profile_configuration.ProfileConfiguration",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.description_string.DescriptionString"
@@ -5106,9 +5106,9 @@ class AsyncGlueClient:
 
     async def create_user_defined_function(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         function_input: "capo_glue.types.user_defined_function_input.UserDefinedFunctionInput",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -5167,8 +5167,8 @@ class AsyncGlueClient:
 
     async def create_workflow(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.workflow_description_string.WorkflowDescriptionString"
@@ -5240,8 +5240,8 @@ class AsyncGlueClient:
 
     async def delete_asset(
         self,
-        identifier: "capo_glue.types.asset_id.AssetId",
         *,
+        identifier: "capo_glue.types.asset_id.AssetId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_asset_response.DeleteAssetResponse":
         """<p>Deletes an asset from Glue Data Catalog.</p>
@@ -5290,9 +5290,9 @@ class AsyncGlueClient:
 
     async def delete_attachment(
         self,
+        *,
         asset_identifier: "capo_glue.types.asset_id.AssetId",
         attachment_name: "capo_glue.types.attachment_name.AttachmentName",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         iterable_form_name: Optional[
             "capo_glue.types.iterable_form_name.IterableFormName"
@@ -5356,8 +5356,8 @@ class AsyncGlueClient:
 
     async def delete_blueprint(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_blueprint_response.DeleteBlueprintResponse":
         """<p>Deletes an existing blueprint.</p>
@@ -5404,8 +5404,8 @@ class AsyncGlueClient:
 
     async def delete_catalog(
         self,
-        catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         *,
+        catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_catalog_response.DeleteCatalogResponse":
         """<p>Removes the specified catalog from the Glue Data Catalog.</p> <p>After completing this operation, you no longer have access to the databases, tables (and all table versions and partitions that might belong to the tables) and the user-defined functions in the deleted catalog. Glue deletes these "orphaned" resources asynchronously in a timely manner, at the discretion of the service.</p> <p>To ensure the immediate deletion of all related resources before calling the <code>DeleteCatalog</code> operation, use <code>DeleteTableVersion</code> (or <code>BatchDeleteTableVersion</code>), <code>DeletePartition</code> (or <code>BatchDeletePartition</code>), <code>DeleteTable</code> (or <code>BatchDeleteTable</code>), <code>DeleteUserDefinedFunction</code> and <code>DeleteDatabase</code> to delete any resources that belong to the catalog.</p>
@@ -5457,8 +5457,8 @@ class AsyncGlueClient:
 
     async def delete_classifier(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_classifier_response.DeleteClassifierResponse":
         """<p>Removes a classifier from the Data Catalog.</p>
@@ -5504,11 +5504,11 @@ class AsyncGlueClient:
 
     async def delete_column_statistics_for_partition(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         partition_values: "capo_glue.types.value_string_list.ValueStringList",
         column_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -5569,10 +5569,10 @@ class AsyncGlueClient:
 
     async def delete_column_statistics_for_table(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         column_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -5631,9 +5631,9 @@ class AsyncGlueClient:
 
     async def delete_column_statistics_task_settings(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -5688,8 +5688,8 @@ class AsyncGlueClient:
 
     async def delete_connection(
         self,
-        connection_name: "capo_glue.types.name_string.NameString",
         *,
+        connection_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -5741,8 +5741,8 @@ class AsyncGlueClient:
 
     async def delete_connection_type(
         self,
-        connection_type: "capo_glue.types.name_string.NameString",
         *,
+        connection_type: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_connection_type_response.DeleteConnectionTypeResponse":
         """<p>Deletes a custom connection type in Glue.</p> <p>The connection type must exist and be registered before it can be deleted. This operation supports cleanup of connection type resources and helps maintain proper lifecycle management of custom connection types.</p>
@@ -5792,8 +5792,8 @@ class AsyncGlueClient:
 
     async def delete_crawler(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_crawler_response.DeleteCrawlerResponse":
         """<p>Removes a specified crawler from the Glue Data Catalog, unless the crawler state is <code>RUNNING</code>.</p>
@@ -5841,8 +5841,8 @@ class AsyncGlueClient:
 
     async def delete_custom_entity_type(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_custom_entity_type_response.DeleteCustomEntityTypeResponse":
         """<p>Deletes a custom pattern by specifying its name.</p>
@@ -5891,8 +5891,8 @@ class AsyncGlueClient:
 
     async def delete_database(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -5949,8 +5949,8 @@ class AsyncGlueClient:
 
     async def delete_data_quality_evaluation_config(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_data_quality_evaluation_config_response.DeleteDataQualityEvaluationConfigResponse":
         """<p>Deletes a data quality evaluation configuration.</p>
@@ -5999,8 +5999,8 @@ class AsyncGlueClient:
 
     async def delete_data_quality_ruleset(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_data_quality_ruleset_response.DeleteDataQualityRulesetResponse":
         """<p>Deletes a data quality ruleset.</p>
@@ -6048,8 +6048,8 @@ class AsyncGlueClient:
 
     async def delete_dev_endpoint(
         self,
-        endpoint_name: "capo_glue.types.generic_string.GenericString",
         *,
+        endpoint_name: "capo_glue.types.generic_string.GenericString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_dev_endpoint_response.DeleteDevEndpointResponse":
         """<p>Deletes a specified development endpoint.</p>
@@ -6097,8 +6097,8 @@ class AsyncGlueClient:
 
     async def delete_form_type(
         self,
-        identifier: "capo_glue.types.form_type_id.FormTypeId",
         *,
+        identifier: "capo_glue.types.form_type_id.FormTypeId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_form_type_response.DeleteFormTypeResponse":
         """<p>Deletes a form type from Glue Data Catalog. A form type cannot be deleted if it is still referenced by an asset type.</p>
@@ -6148,8 +6148,8 @@ class AsyncGlueClient:
 
     async def delete_glossary(
         self,
-        identifier: "capo_glue.types.glossary_id.GlossaryId",
         *,
+        identifier: "capo_glue.types.glossary_id.GlossaryId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_glossary_response.DeleteGlossaryResponse":
         """<p>Deletes a business glossary from Glue Data Catalog. A glossary cannot be deleted if it still contains glossary terms.</p>
@@ -6199,8 +6199,8 @@ class AsyncGlueClient:
 
     async def delete_glossary_term(
         self,
-        identifier: "capo_glue.types.glossary_term_id.GlossaryTermId",
         *,
+        identifier: "capo_glue.types.glossary_term_id.GlossaryTermId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_glossary_term_response.DeleteGlossaryTermResponse":
         """<p>Deletes a glossary term from Glue Data Catalog.</p>
@@ -6293,8 +6293,8 @@ class AsyncGlueClient:
 
     async def delete_integration(
         self,
-        integration_identifier: "capo_glue.types.string128.String128",
         *,
+        integration_identifier: "capo_glue.types.string128.String128",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_integration_response.DeleteIntegrationResponse":
         """<p>Deletes the specified Zero-ETL integration.</p>
@@ -6349,8 +6349,8 @@ class AsyncGlueClient:
 
     async def delete_integration_resource_property(
         self,
-        resource_arn: "capo_glue.types.string512.String512",
         *,
+        resource_arn: "capo_glue.types.string512.String512",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_integration_resource_property_response.DeleteIntegrationResourcePropertyResponse":
         """<p>This API is used for deleting the <code>ResourceProperty</code> of the Glue connection (for the source) or Glue database ARN (for the target).</p>
@@ -6401,9 +6401,9 @@ class AsyncGlueClient:
 
     async def delete_integration_table_properties(
         self,
+        *,
         resource_arn: "capo_glue.types.string512.String512",
         table_name: "capo_glue.types.string128.String128",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_integration_table_properties_response.DeleteIntegrationTablePropertiesResponse":
         """<p>Deletes the table properties that have been created for the tables that need to be replicated.</p>
@@ -6456,8 +6456,8 @@ class AsyncGlueClient:
 
     async def delete_job(
         self,
-        job_name: "capo_glue.types.name_string.NameString",
         *,
+        job_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_job_response.DeleteJobResponse":
         """<p>Deletes a specified job definition. If the job definition is not found, no exception is thrown.</p>
@@ -6504,8 +6504,8 @@ class AsyncGlueClient:
 
     async def delete_ml_transform(
         self,
-        transform_id: "capo_glue.types.hash_string.HashString",
         *,
+        transform_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_ml_transform_response.DeleteMLTransformResponse":
         """<p>Deletes an Glue machine learning transform. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue. If you no longer need a transform, you can delete it by calling <code>DeleteMLTransforms</code>. However, any Glue jobs that still reference the deleted transform will no longer succeed.</p>
@@ -6553,10 +6553,10 @@ class AsyncGlueClient:
 
     async def delete_partition(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         partition_values: "capo_glue.types.value_string_list.ValueStringList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -6614,10 +6614,10 @@ class AsyncGlueClient:
 
     async def delete_partition_index(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         index_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -6677,8 +6677,8 @@ class AsyncGlueClient:
 
     async def delete_registry(
         self,
-        registry_id: "capo_glue.types.registry_id.RegistryId",
         *,
+        registry_id: "capo_glue.types.registry_id.RegistryId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_registry_response.DeleteRegistryResponse":
         """<p>Delete the entire registry including schema and all of its versions. To get the status of the delete operation, you can call the <code>GetRegistry</code> API after the asynchronous call. Deleting a registry will deactivate all online operations for the registry such as the <code>UpdateRegistry</code>, <code>CreateSchema</code>, <code>UpdateSchema</code>, and <code>RegisterSchemaVersion</code> APIs. </p>
@@ -6784,8 +6784,8 @@ class AsyncGlueClient:
 
     async def delete_schema(
         self,
-        schema_id: "capo_glue.types.schema_id.SchemaId",
         *,
+        schema_id: "capo_glue.types.schema_id.SchemaId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_schema_response.DeleteSchemaResponse":
         """<p>Deletes the entire schema set, including the schema set and all of its versions. To get the status of the delete operation, you can call <code>GetSchema</code> API after the asynchronous call. Deleting a registry will deactivate all online operations for the schema, such as the <code>GetSchemaByDefinition</code>, and <code>RegisterSchemaVersion</code> APIs.</p>
@@ -6833,9 +6833,9 @@ class AsyncGlueClient:
 
     async def delete_schema_versions(
         self,
+        *,
         schema_id: "capo_glue.types.schema_id.SchemaId",
         versions: "capo_glue.types.versions_string.VersionsString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_schema_versions_response.DeleteSchemaVersionsResponse":
         """<p>Remove versions from the specified schema. A version number or range may be supplied. If the compatibility mode forbids deleting of a version that is necessary, such as BACKWARDS_FULL, an error is returned. Calling the <code>GetSchemaVersions</code> API after this call will list the status of the deleted versions.</p> <p>When the range of version numbers contain check pointed version, the API will return a 409 conflict and will not proceed with the deletion. You have to remove the checkpoint first using the <code>DeleteSchemaCheckpoint</code> API before using this API.</p> <p>You cannot use the <code>DeleteSchemaVersions</code> API to delete the first schema version in the schema set. The first schema version can only be deleted by the <code>DeleteSchema</code> API. This operation will also delete the attached <code>SchemaVersionMetadata</code> under the schema versions. Hard deletes will be enforced on the database.</p> <p>If the compatibility mode forbids deleting of a version that is necessary, such as BACKWARDS_FULL, an error is returned.</p>
@@ -6885,8 +6885,8 @@ class AsyncGlueClient:
 
     async def delete_security_configuration(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_security_configuration_response.DeleteSecurityConfigurationResponse":
         """<p>Deletes a specified security configuration.</p>
@@ -6934,8 +6934,8 @@ class AsyncGlueClient:
 
     async def delete_session(
         self,
-        id: "capo_glue.types.name_string.NameString",
         *,
+        id: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         request_origin: Optional[
             "capo_glue.types.orchestration_name_string.OrchestrationNameString"
@@ -6989,9 +6989,9 @@ class AsyncGlueClient:
 
     async def delete_table(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -7057,11 +7057,11 @@ class AsyncGlueClient:
 
     async def delete_table_optimizer(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         type: "capo_glue.types.table_optimizer_type.TableOptimizerType",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_table_optimizer_response.DeleteTableOptimizerResponse":
         """<p>Deletes an optimizer and all associated metadata for a table. The optimization will no longer be performed on the table.</p>
@@ -7116,10 +7116,10 @@ class AsyncGlueClient:
 
     async def delete_table_version(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         version_id: "capo_glue.types.version_string.VersionString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -7177,8 +7177,8 @@ class AsyncGlueClient:
 
     async def delete_trigger(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_trigger_response.DeleteTriggerResponse":
         """<p>Deletes a specified trigger. If the trigger is not found, no exception is thrown.</p>
@@ -7226,8 +7226,8 @@ class AsyncGlueClient:
 
     async def delete_usage_profile(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_usage_profile_response.DeleteUsageProfileResponse":
         """<p>Deletes the Glue specified usage profile.</p>
@@ -7275,9 +7275,9 @@ class AsyncGlueClient:
 
     async def delete_user_defined_function(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         function_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -7333,8 +7333,8 @@ class AsyncGlueClient:
 
     async def delete_workflow(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.delete_workflow_response.DeleteWorkflowResponse":
         """<p>Deletes a workflow.</p>
@@ -7382,8 +7382,8 @@ class AsyncGlueClient:
 
     async def describe_connection_type(
         self,
-        connection_type: "capo_glue.types.name_string.NameString",
         *,
+        connection_type: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.describe_connection_type_response.DescribeConnectionTypeResponse":
         """<p>The <code>DescribeConnectionType</code> API provides full details of the supported options for a given connection type in Glue. The response includes authentication configuration details that show supported authentication types and properties, and RestConfiguration for custom REST-based connection types registered via <code>RegisterConnectionType</code>.</p> <p>See also: <code>ListConnectionTypes</code>, <code>RegisterConnectionType</code>, <code>DeleteConnectionType</code> </p>
@@ -7431,9 +7431,9 @@ class AsyncGlueClient:
 
     async def describe_entity(
         self,
+        *,
         connection_name: "capo_glue.types.name_string.NameString",
         entity_name: "capo_glue.types.entity_name.EntityName",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -7502,9 +7502,9 @@ class AsyncGlueClient:
 
     async def iter_describe_entity(
         self,
+        *,
         connection_name: "capo_glue.types.name_string.NameString",
         entity_name: "capo_glue.types.entity_name.EntityName",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -7517,10 +7517,10 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.describe_entity(
-                connection_name=connection_name,
-                entity_name=entity_name,
                 config_overrides=config_overrides,
+                connection_name=connection_name,
                 catalog_id=catalog_id,
+                entity_name=entity_name,
                 next_token=_token,
                 data_store_api_version=data_store_api_version,
             )
@@ -7670,9 +7670,9 @@ class AsyncGlueClient:
 
     async def disassociate_glossary_terms(
         self,
+        *,
         asset_identifier: "capo_glue.types.asset_id.AssetId",
         glossary_term_identifiers: "capo_glue.types.glossary_term_id_list.GlossaryTermIdList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         iterable_form_name: Optional[
             "capo_glue.types.iterable_form_name.IterableFormName"
@@ -7741,8 +7741,8 @@ class AsyncGlueClient:
 
     async def get_asset(
         self,
-        identifier: "capo_glue.types.asset_id.AssetId",
         *,
+        identifier: "capo_glue.types.asset_id.AssetId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_asset_output.GetAssetOutput":
         """<p>Retrieves the metadata for an asset in Glue Data Catalog, including its forms, additional attachments, and associated glossary terms.</p>
@@ -7789,8 +7789,8 @@ class AsyncGlueClient:
 
     async def get_asset_type(
         self,
-        identifier: "capo_glue.types.asset_type_id.AssetTypeId",
         *,
+        identifier: "capo_glue.types.asset_type_id.AssetTypeId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_asset_type_response.GetAssetTypeResponse":
         """<p>Retrieves an asset type in Glue Data Catalog by its identifier.</p>
@@ -7839,8 +7839,8 @@ class AsyncGlueClient:
 
     async def get_blueprint(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         include_blueprint: Optional[
             "capo_glue.types.nullable_boolean.NullableBoolean"
@@ -7900,9 +7900,9 @@ class AsyncGlueClient:
 
     async def get_blueprint_run(
         self,
+        *,
         blueprint_name: "capo_glue.types.orchestration_name_string.OrchestrationNameString",
         run_id: "capo_glue.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_blueprint_run_response.GetBlueprintRunResponse":
         """<p>Retrieves the details of a blueprint run.</p>
@@ -7951,8 +7951,8 @@ class AsyncGlueClient:
 
     async def get_blueprint_runs(
         self,
-        blueprint_name: "capo_glue.types.name_string.NameString",
         *,
+        blueprint_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         next_token: Optional["capo_glue.types.generic_string.GenericString"] = None,
         max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
@@ -8008,8 +8008,8 @@ class AsyncGlueClient:
 
     async def iter_get_blueprint_runs(
         self,
-        blueprint_name: "capo_glue.types.name_string.NameString",
         *,
+        blueprint_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         next_token: Optional["capo_glue.types.generic_string.GenericString"] = None,
         max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
@@ -8017,8 +8017,8 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.get_blueprint_runs(
-                blueprint_name=blueprint_name,
                 config_overrides=config_overrides,
+                blueprint_name=blueprint_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -8030,8 +8030,8 @@ class AsyncGlueClient:
 
     async def get_catalog(
         self,
-        catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         *,
+        catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_catalog_response.GetCatalogResponse":
         """<p>The name of the Catalog to retrieve. This should be all lowercase.</p>
@@ -8251,8 +8251,8 @@ class AsyncGlueClient:
 
     async def get_classifier(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_classifier_response.GetClassifierResponse":
         """<p>Retrieve a classifier by name.</p>
@@ -8370,11 +8370,11 @@ class AsyncGlueClient:
 
     async def get_column_statistics_for_partition(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         partition_values: "capo_glue.types.value_string_list.ValueStringList",
         column_names: "capo_glue.types.get_column_names_list.GetColumnNamesList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -8435,10 +8435,10 @@ class AsyncGlueClient:
 
     async def get_column_statistics_for_table(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         column_names: "capo_glue.types.get_column_names_list.GetColumnNamesList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -8497,8 +8497,8 @@ class AsyncGlueClient:
 
     async def get_column_statistics_task_run(
         self,
-        column_statistics_task_run_id: "capo_glue.types.hash_string.HashString",
         *,
+        column_statistics_task_run_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_column_statistics_task_run_response.GetColumnStatisticsTaskRunResponse":
         """<p>Get the associated metadata/information for a task run, given a task run ID.</p>
@@ -8545,9 +8545,9 @@ class AsyncGlueClient:
 
     async def get_column_statistics_task_runs(
         self,
+        *,
         database_name: "capo_glue.types.database_name.DatabaseName",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
         next_token: Optional["capo_glue.types.token.Token"] = None,
@@ -8608,9 +8608,9 @@ class AsyncGlueClient:
 
     async def iter_get_column_statistics_task_runs(
         self,
+        *,
         database_name: "capo_glue.types.database_name.DatabaseName",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
         next_token: Optional["capo_glue.types.token.Token"] = None,
@@ -8621,9 +8621,9 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.get_column_statistics_task_runs(
+                config_overrides=config_overrides,
                 database_name=database_name,
                 table_name=table_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
                 catalog_id=catalog_id,
@@ -8636,9 +8636,9 @@ class AsyncGlueClient:
 
     async def get_column_statistics_task_settings(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -8693,8 +8693,8 @@ class AsyncGlueClient:
 
     async def get_connection(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -8861,8 +8861,8 @@ class AsyncGlueClient:
 
     async def get_crawler(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_crawler_response.GetCrawlerResponse":
         """<p>Retrieves metadata for a specified crawler.</p>
@@ -9056,8 +9056,8 @@ class AsyncGlueClient:
 
     async def get_custom_entity_type(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_custom_entity_type_response.GetCustomEntityTypeResponse":
         """<p>Retrieves the details of a custom pattern by specifying its name.</p>
@@ -9106,9 +9106,9 @@ class AsyncGlueClient:
 
     async def get_dashboard_url(
         self,
+        *,
         resource_id: "capo_glue.types.name_string.NameString",
         resource_type: "capo_glue.types.glue_resource_type.GlueResourceType",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         request_origin: Optional[
             "capo_glue.types.orchestration_name_string.OrchestrationNameString"
@@ -9173,8 +9173,8 @@ class AsyncGlueClient:
 
     async def get_database(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -9479,8 +9479,8 @@ class AsyncGlueClient:
 
     async def get_data_quality_evaluation_config(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_data_quality_evaluation_config_response.GetDataQualityEvaluationConfigResponse":
         """<p>Retrieves a data quality evaluation configuration.</p>
@@ -9529,8 +9529,8 @@ class AsyncGlueClient:
 
     async def get_data_quality_model(
         self,
-        profile_id: "capo_glue.types.hash_string.HashString",
         *,
+        profile_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         statistic_id: Optional["capo_glue.types.hash_string.HashString"] = None,
     ) -> "capo_glue.types.get_data_quality_model_response.GetDataQualityModelResponse":
@@ -9582,9 +9582,9 @@ class AsyncGlueClient:
 
     async def get_data_quality_model_result(
         self,
+        *,
         statistic_id: "capo_glue.types.hash_string.HashString",
         profile_id: "capo_glue.types.hash_string.HashString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_data_quality_model_result_response.GetDataQualityModelResultResponse":
         """<p>Retrieve a statistic's predictions for a given Profile ID.</p>
@@ -9634,8 +9634,8 @@ class AsyncGlueClient:
 
     async def get_data_quality_result(
         self,
-        result_id: "capo_glue.types.hash_string.HashString",
         *,
+        result_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> (
         "capo_glue.types.get_data_quality_result_response.GetDataQualityResultResponse"
@@ -9695,8 +9695,8 @@ class AsyncGlueClient:
 
     async def get_data_quality_result_v2(
         self,
-        result_id: "capo_glue.types.hash_string.HashString",
         *,
+        result_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_data_quality_result_v2_response.GetDataQualityResultV2Response":
         """<p>Retrieves the result of a data quality rule evaluation published from any supported data platform.</p>
@@ -9754,8 +9754,8 @@ class AsyncGlueClient:
 
     async def get_data_quality_rule_recommendation_run(
         self,
-        run_id: "capo_glue.types.hash_string.HashString",
         *,
+        run_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_data_quality_rule_recommendation_run_response.GetDataQualityRuleRecommendationRunResponse":
         """<p>Gets the specified recommendation run that was used to generate rules.</p>
@@ -9803,8 +9803,8 @@ class AsyncGlueClient:
 
     async def get_data_quality_ruleset(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_data_quality_ruleset_response.GetDataQualityRulesetResponse":
         """<p>Returns an existing ruleset by identifier or name.</p>
@@ -9852,8 +9852,8 @@ class AsyncGlueClient:
 
     async def get_data_quality_ruleset_evaluation_run(
         self,
-        run_id: "capo_glue.types.hash_string.HashString",
         *,
+        run_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_data_quality_ruleset_evaluation_run_response.GetDataQualityRulesetEvaluationRunResponse":
         """<p>Retrieves a specific run where a ruleset is evaluated against a data source.</p>
@@ -9901,8 +9901,8 @@ class AsyncGlueClient:
 
     async def get_dev_endpoint(
         self,
-        endpoint_name: "capo_glue.types.generic_string.GenericString",
         *,
+        endpoint_name: "capo_glue.types.generic_string.GenericString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_dev_endpoint_response.GetDevEndpointResponse":
         """<p>Retrieves information about a specified development endpoint.</p> <note> <p>When you create a development endpoint in a virtual private cloud (VPC), Glue returns only a private IP address, and the public IP address field is not populated. When you create a non-VPC development endpoint, Glue returns only a public IP address.</p> </note>
@@ -10023,9 +10023,9 @@ class AsyncGlueClient:
 
     async def get_entity_records(
         self,
+        *,
         entity_name: "capo_glue.types.entity_name.EntityName",
         limit: "capo_glue.types.limit.Limit",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         connection_name: Optional["capo_glue.types.name_string.NameString"] = None,
         catalog_id: Optional[
@@ -10128,8 +10128,8 @@ class AsyncGlueClient:
 
     async def get_form_type(
         self,
-        identifier: "capo_glue.types.form_type_id.FormTypeId",
         *,
+        identifier: "capo_glue.types.form_type_id.FormTypeId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_form_type_response.GetFormTypeResponse":
         """<p>Retrieves a form type in Glue Data Catalog by its identifier.</p>
@@ -10178,8 +10178,8 @@ class AsyncGlueClient:
 
     async def get_glossary(
         self,
-        identifier: "capo_glue.types.glossary_id.GlossaryId",
         *,
+        identifier: "capo_glue.types.glossary_id.GlossaryId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_glossary_response.GetGlossaryResponse":
         """<p>Retrieves a business glossary in Glue Data Catalog by its identifier.</p>
@@ -10228,8 +10228,8 @@ class AsyncGlueClient:
 
     async def get_glossary_term(
         self,
-        identifier: "capo_glue.types.glossary_term_id.GlossaryTermId",
         *,
+        identifier: "capo_glue.types.glossary_term_id.GlossaryTermId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_glossary_term_response.GetGlossaryTermResponse":
         """<p>Retrieves a glossary term in Glue Data Catalog by its identifier.</p>
@@ -10321,8 +10321,8 @@ class AsyncGlueClient:
 
     async def get_integration_resource_property(
         self,
-        resource_arn: "capo_glue.types.string512.String512",
         *,
+        resource_arn: "capo_glue.types.string512.String512",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_integration_resource_property_response.GetIntegrationResourcePropertyResponse":
         """<p>This API is used for fetching the <code>ResourceProperty</code> of the Glue connection (for the source) or Glue database ARN (for the target)</p>
@@ -10373,9 +10373,9 @@ class AsyncGlueClient:
 
     async def get_integration_table_properties(
         self,
+        *,
         resource_arn: "capo_glue.types.string512.String512",
         table_name: "capo_glue.types.string128.String128",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_integration_table_properties_response.GetIntegrationTablePropertiesResponse":
         """<p>This API is used to retrieve optional override properties for the tables that need to be replicated. These properties can include properties for filtering and partition for source and target tables.</p>
@@ -10428,8 +10428,8 @@ class AsyncGlueClient:
 
     async def get_job(
         self,
-        job_name: "capo_glue.types.name_string.NameString",
         *,
+        job_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_job_response.GetJobResponse":
         """<p>Retrieves an existing job definition.</p>
@@ -10480,8 +10480,8 @@ class AsyncGlueClient:
 
     async def get_job_bookmark(
         self,
-        job_name: "capo_glue.types.job_name.JobName",
         *,
+        job_name: "capo_glue.types.job_name.JobName",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         run_id: Optional["capo_glue.types.run_id.RunId"] = None,
     ) -> "capo_glue.types.get_job_bookmark_response.GetJobBookmarkResponse":
@@ -10534,9 +10534,9 @@ class AsyncGlueClient:
 
     async def get_job_run(
         self,
+        *,
         job_name: "capo_glue.types.name_string.NameString",
         run_id: "capo_glue.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         predecessors_included: Optional[
             "capo_glue.types.boolean_value.BooleanValue"
@@ -10592,8 +10592,8 @@ class AsyncGlueClient:
 
     async def get_job_runs(
         self,
-        job_name: "capo_glue.types.name_string.NameString",
         *,
+        job_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         next_token: Optional["capo_glue.types.generic_string.GenericString"] = None,
         max_results: Optional[
@@ -10651,8 +10651,8 @@ class AsyncGlueClient:
 
     async def iter_get_job_runs(
         self,
-        job_name: "capo_glue.types.name_string.NameString",
         *,
+        job_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         next_token: Optional["capo_glue.types.generic_string.GenericString"] = None,
         max_results: Optional[
@@ -10662,8 +10662,8 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.get_job_runs(
-                job_name=job_name,
                 config_overrides=config_overrides,
+                job_name=job_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -10759,9 +10759,9 @@ class AsyncGlueClient:
 
     async def get_job_upgrade_analysis(
         self,
+        *,
         analysis_id: "capo_glue.types.id.Id",
         job_name: "capo_glue.types.name.Name",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_job_upgrade_analysis_response.GetJobUpgradeAnalysisResponse":
         """<p>Retrieves the current status and results of an upgrade analysis.</p>
@@ -10812,8 +10812,8 @@ class AsyncGlueClient:
 
     async def get_lineage_node(
         self,
-        identifier: "capo_glue.types.lineage_node_identifier.LineageNodeIdentifier",
         *,
+        identifier: "capo_glue.types.lineage_node_identifier.LineageNodeIdentifier",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_lineage_node_response.GetLineageNodeResponse":
         """<p>Retrieves a lineage node from the Glue Data Catalog, with the nodes immediately upstream and downstream of it. A node represents one dataset or one run in the lineage graph.</p>
@@ -10862,8 +10862,8 @@ class AsyncGlueClient:
 
     async def get_mapping(
         self,
-        source: "capo_glue.types.catalog_entry.CatalogEntry",
         *,
+        source: "capo_glue.types.catalog_entry.CatalogEntry",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         sinks: Optional["capo_glue.types.catalog_entries.CatalogEntries"] = None,
         location: Optional["capo_glue.types.location.Location"] = None,
@@ -10919,9 +10919,9 @@ class AsyncGlueClient:
 
     async def get_materialized_view_refresh_task_run(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         materialized_view_refresh_task_run_id: "capo_glue.types.uui_dv4.UUIDv4",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_materialized_view_refresh_task_run_response.GetMaterializedViewRefreshTaskRunResponse":
         """<p>Get the associated metadata/information for a task run, given a task run ID.</p>
@@ -10971,9 +10971,9 @@ class AsyncGlueClient:
 
     async def get_ml_task_run(
         self,
+        *,
         transform_id: "capo_glue.types.hash_string.HashString",
         task_run_id: "capo_glue.types.hash_string.HashString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_ml_task_run_response.GetMLTaskRunResponse":
         """<p>Gets details for a specific task run on a machine learning transform. Machine learning task runs are asynchronous tasks that Glue runs on your behalf as part of various machine learning workflows. You can check the stats of any task run by calling <code>GetMLTaskRun</code> with the <code>TaskRunID</code> and its parent transform's <code>TransformID</code>.</p>
@@ -11023,8 +11023,8 @@ class AsyncGlueClient:
 
     async def get_ml_task_runs(
         self,
-        transform_id: "capo_glue.types.hash_string.HashString",
         *,
+        transform_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         next_token: Optional["capo_glue.types.pagination_token.PaginationToken"] = None,
         max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
@@ -11092,8 +11092,8 @@ class AsyncGlueClient:
 
     async def iter_get_ml_task_runs(
         self,
-        transform_id: "capo_glue.types.hash_string.HashString",
         *,
+        transform_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         next_token: Optional["capo_glue.types.pagination_token.PaginationToken"] = None,
         max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
@@ -11109,8 +11109,8 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.get_ml_task_runs(
-                transform_id=transform_id,
                 config_overrides=config_overrides,
+                transform_id=transform_id,
                 next_token=_token,
                 max_results=max_results,
                 filter=filter,
@@ -11124,8 +11124,8 @@ class AsyncGlueClient:
 
     async def get_ml_transform(
         self,
-        transform_id: "capo_glue.types.hash_string.HashString",
         *,
+        transform_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_ml_transform_response.GetMLTransformResponse":
         """<p>Gets an Glue machine learning transform artifact and all its corresponding metadata. Machine learning transforms are a special type of transform that use machine learning to learn the details of the transformation to be performed by learning from examples provided by humans. These transformations are then saved by Glue. You can retrieve their metadata by calling <code>GetMLTransform</code>.</p>
@@ -11266,10 +11266,10 @@ class AsyncGlueClient:
 
     async def get_partition(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         partition_values: "capo_glue.types.value_string_list.ValueStringList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -11333,9 +11333,9 @@ class AsyncGlueClient:
 
     async def get_partition_indexes(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -11396,9 +11396,9 @@ class AsyncGlueClient:
 
     async def iter_get_partition_indexes(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -11408,10 +11408,10 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.get_partition_indexes(
-                database_name=database_name,
-                table_name=table_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
+                database_name=database_name,
+                table_name=table_name,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("partition_index_descriptor_list",))
@@ -11424,9 +11424,9 @@ class AsyncGlueClient:
 
     async def get_partitions(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -11522,9 +11522,9 @@ class AsyncGlueClient:
 
     async def iter_get_partitions(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -11545,10 +11545,10 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.get_partitions(
-                database_name=database_name,
-                table_name=table_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
+                database_name=database_name,
+                table_name=table_name,
                 expression=expression,
                 next_token=_token,
                 segment=segment,
@@ -11566,9 +11566,9 @@ class AsyncGlueClient:
 
     async def get_plan(
         self,
+        *,
         mapping: "capo_glue.types.mapping_list.MappingList",
         source: "capo_glue.types.catalog_entry.CatalogEntry",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         sinks: Optional["capo_glue.types.catalog_entries.CatalogEntries"] = None,
         location: Optional["capo_glue.types.location.Location"] = None,
@@ -11635,8 +11635,8 @@ class AsyncGlueClient:
 
     async def get_registry(
         self,
-        registry_id: "capo_glue.types.registry_id.RegistryId",
         *,
+        registry_id: "capo_glue.types.registry_id.RegistryId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_registry_response.GetRegistryResponse":
         """<p>Describes the specified registry in detail.</p>
@@ -11810,8 +11810,8 @@ class AsyncGlueClient:
 
     async def get_schema(
         self,
-        schema_id: "capo_glue.types.schema_id.SchemaId",
         *,
+        schema_id: "capo_glue.types.schema_id.SchemaId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_schema_response.GetSchemaResponse":
         """<p>Describes the specified schema in detail.</p>
@@ -11859,9 +11859,9 @@ class AsyncGlueClient:
 
     async def get_schema_by_definition(
         self,
+        *,
         schema_id: "capo_glue.types.schema_id.SchemaId",
         schema_definition: "capo_glue.types.schema_definition_string.SchemaDefinitionString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_schema_by_definition_response.GetSchemaByDefinitionResponse":
         """<p>Retrieves a schema by the <code>SchemaDefinition</code>. The schema definition is sent to the Schema Registry, canonicalized, and hashed. If the hash is matched within the scope of the <code>SchemaName</code> or ARN (or the default registry, if none is supplied), that schema’s metadata is returned. Otherwise, a 404 or NotFound error is returned. Schema versions in <code>Deleted</code> statuses will not be included in the results.</p>
@@ -11972,11 +11972,11 @@ class AsyncGlueClient:
 
     async def get_schema_versions_diff(
         self,
+        *,
         schema_id: "capo_glue.types.schema_id.SchemaId",
         first_schema_version_number: "capo_glue.types.schema_version_number.SchemaVersionNumber",
         second_schema_version_number: "capo_glue.types.schema_version_number.SchemaVersionNumber",
         schema_diff_type: "capo_glue.types.schema_diff_type.SchemaDiffType",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_schema_versions_diff_response.GetSchemaVersionsDiffResponse":
         """<p>Fetches the schema version difference in the specified difference type between two stored schema versions in the Schema Registry.</p> <p>This API allows you to compare two schema versions between two schema definitions under the same schema.</p>
@@ -12030,8 +12030,8 @@ class AsyncGlueClient:
 
     async def get_security_configuration(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_security_configuration_response.GetSecurityConfigurationResponse":
         """<p>Retrieves a specified security configuration.</p>
@@ -12154,8 +12154,8 @@ class AsyncGlueClient:
 
     async def get_session(
         self,
-        id: "capo_glue.types.name_string.NameString",
         *,
+        id: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         request_origin: Optional[
             "capo_glue.types.orchestration_name_string.OrchestrationNameString"
@@ -12208,8 +12208,8 @@ class AsyncGlueClient:
 
     async def get_session_endpoint(
         self,
-        session_id: "capo_glue.types.name_string.NameString",
         *,
+        session_id: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_session_endpoint_response.GetSessionEndpointResponse":
         """<p>Returns the Spark Connect endpoint URL and authentication token for an interactive session.</p>
@@ -12270,9 +12270,9 @@ class AsyncGlueClient:
 
     async def get_statement(
         self,
+        *,
         session_id: "capo_glue.types.name_string.NameString",
         id: "capo_glue.types.integer_value.IntegerValue",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         request_origin: Optional[
             "capo_glue.types.orchestration_name_string.OrchestrationNameString"
@@ -12330,9 +12330,9 @@ class AsyncGlueClient:
 
     async def get_system_logs_for_job_run(
         self,
+        *,
         job_name: "capo_glue.types.name_string.NameString",
         run_id: "capo_glue.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_system_logs_for_job_run_response.GetSystemLogsForJobRunResponse":
         """<p>Retrieves the system logs for a job run.</p>
@@ -12383,8 +12383,8 @@ class AsyncGlueClient:
 
     async def get_system_logs_for_session(
         self,
-        id: "capo_glue.types.name_string.NameString",
         *,
+        id: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_system_logs_for_session_response.GetSystemLogsForSessionResponse":
         """<p>Retrieves the system logs for an interactive session.</p>
@@ -12432,8 +12432,8 @@ class AsyncGlueClient:
 
     async def get_system_table(
         self,
-        system_table_type: "capo_glue.types.system_table_type.SystemTableType",
         *,
+        system_table_type: "capo_glue.types.system_table_type.SystemTableType",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_system_table_response.GetSystemTableResponse":
         """<p>Retrieves the status and configuration of a single Glue system table for the account in the current Region.</p>
@@ -12482,9 +12482,9 @@ class AsyncGlueClient:
 
     async def get_table(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -12570,11 +12570,11 @@ class AsyncGlueClient:
 
     async def get_table_optimizer(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         type: "capo_glue.types.table_optimizer_type.TableOptimizerType",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_table_optimizer_response.GetTableOptimizerResponse":
         """<p>Returns the configuration of all optimizers associated with a specified table.</p>
@@ -12629,8 +12629,8 @@ class AsyncGlueClient:
 
     async def get_tables(
         self,
-        database_name: "capo_glue.types.name_string.NameString",
         *,
+        database_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -12733,8 +12733,8 @@ class AsyncGlueClient:
 
     async def iter_get_tables(
         self,
-        database_name: "capo_glue.types.name_string.NameString",
         *,
+        database_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -12762,9 +12762,9 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.get_tables(
-                database_name=database_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
+                database_name=database_name,
                 expression=expression,
                 next_token=_token,
                 max_results=max_results,
@@ -12783,9 +12783,9 @@ class AsyncGlueClient:
 
     async def get_table_version(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -12849,9 +12849,9 @@ class AsyncGlueClient:
 
     async def get_table_versions(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -12921,9 +12921,9 @@ class AsyncGlueClient:
 
     async def iter_get_table_versions(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -12937,10 +12937,10 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.get_table_versions(
-                database_name=database_name,
-                table_name=table_name,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
+                database_name=database_name,
+                table_name=table_name,
                 next_token=_token,
                 max_results=max_results,
                 audit_context=audit_context,
@@ -12953,8 +12953,8 @@ class AsyncGlueClient:
 
     async def get_tags(
         self,
-        resource_arn: "capo_glue.types.glue_resource_arn.GlueResourceArn",
         *,
+        resource_arn: "capo_glue.types.glue_resource_arn.GlueResourceArn",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_tags_response.GetTagsResponse":
         """<p>Retrieves a list of tags associated with a resource.</p>
@@ -13002,8 +13002,8 @@ class AsyncGlueClient:
 
     async def get_trigger(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_trigger_response.GetTriggerResponse":
         """<p>Retrieves the definition of a trigger.</p>
@@ -13134,12 +13134,12 @@ class AsyncGlueClient:
 
     async def get_unfiltered_partition_metadata(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         partition_values: "capo_glue.types.value_string_list.ValueStringList",
         supported_permission_types: "capo_glue.types.permission_type_list.PermissionTypeList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         region: Optional["capo_glue.types.value_string.ValueString"] = None,
         audit_context: Optional["capo_glue.types.audit_context.AuditContext"] = None,
@@ -13213,11 +13213,11 @@ class AsyncGlueClient:
 
     async def get_unfiltered_partitions_metadata(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         supported_permission_types: "capo_glue.types.permission_type_list.PermissionTypeList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         region: Optional["capo_glue.types.value_string.ValueString"] = None,
         expression: Optional["capo_glue.types.predicate_string.PredicateString"] = None,
@@ -13305,11 +13305,11 @@ class AsyncGlueClient:
 
     async def iter_get_unfiltered_partitions_metadata(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         supported_permission_types: "capo_glue.types.permission_type_list.PermissionTypeList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         region: Optional["capo_glue.types.value_string.ValueString"] = None,
         expression: Optional["capo_glue.types.predicate_string.PredicateString"] = None,
@@ -13324,14 +13324,14 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.get_unfiltered_partitions_metadata(
+                config_overrides=config_overrides,
+                region=region,
                 catalog_id=catalog_id,
                 database_name=database_name,
                 table_name=table_name,
-                supported_permission_types=supported_permission_types,
-                config_overrides=config_overrides,
-                region=region,
                 expression=expression,
                 audit_context=audit_context,
+                supported_permission_types=supported_permission_types,
                 next_token=_token,
                 segment=segment,
                 max_results=max_results,
@@ -13345,11 +13345,11 @@ class AsyncGlueClient:
 
     async def get_unfiltered_table_metadata(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         database_name: "capo_glue.types.name_string.NameString",
         name: "capo_glue.types.name_string.NameString",
         supported_permission_types: "capo_glue.types.permission_type_list.PermissionTypeList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         region: Optional["capo_glue.types.value_string.ValueString"] = None,
         audit_context: Optional["capo_glue.types.audit_context.AuditContext"] = None,
@@ -13439,8 +13439,8 @@ class AsyncGlueClient:
 
     async def get_usage_profile(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_usage_profile_response.GetUsageProfileResponse":
         """<p>Retrieves information about the specified Glue usage profile.</p>
@@ -13489,9 +13489,9 @@ class AsyncGlueClient:
 
     async def get_user_defined_function(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         function_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -13548,8 +13548,8 @@ class AsyncGlueClient:
 
     async def get_user_defined_functions(
         self,
-        pattern: "capo_glue.types.name_string.NameString",
         *,
+        pattern: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -13622,8 +13622,8 @@ class AsyncGlueClient:
 
     async def iter_get_user_defined_functions(
         self,
-        pattern: "capo_glue.types.name_string.NameString",
         *,
+        pattern: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -13638,10 +13638,10 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.get_user_defined_functions(
-                pattern=pattern,
                 config_overrides=config_overrides,
                 catalog_id=catalog_id,
                 database_name=database_name,
+                pattern=pattern,
                 function_type=function_type,
                 next_token=_token,
                 max_results=max_results,
@@ -13654,8 +13654,8 @@ class AsyncGlueClient:
 
     async def get_workflow(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         include_graph: Optional[
             "capo_glue.types.nullable_boolean.NullableBoolean"
@@ -13707,9 +13707,9 @@ class AsyncGlueClient:
 
     async def get_workflow_run(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         run_id: "capo_glue.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         include_graph: Optional[
             "capo_glue.types.nullable_boolean.NullableBoolean"
@@ -13765,9 +13765,9 @@ class AsyncGlueClient:
 
     async def get_workflow_run_properties(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         run_id: "capo_glue.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.get_workflow_run_properties_response.GetWorkflowRunPropertiesResponse":
         """<p>Retrieves the workflow run properties which were set during the run.</p>
@@ -13817,8 +13817,8 @@ class AsyncGlueClient:
 
     async def get_workflow_runs(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         include_graph: Optional[
             "capo_glue.types.nullable_boolean.NullableBoolean"
@@ -13880,8 +13880,8 @@ class AsyncGlueClient:
 
     async def iter_get_workflow_runs(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         include_graph: Optional[
             "capo_glue.types.nullable_boolean.NullableBoolean"
@@ -13892,8 +13892,8 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.get_workflow_runs(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 include_graph=include_graph,
                 next_token=_token,
                 max_results=max_results,
@@ -14339,8 +14339,8 @@ class AsyncGlueClient:
 
     async def list_crawls(
         self,
-        crawler_name: "capo_glue.types.name_string.NameString",
         *,
+        crawler_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
         filters: Optional["capo_glue.types.crawls_filter_list.CrawlsFilterList"] = None,
@@ -15475,8 +15475,8 @@ class AsyncGlueClient:
 
     async def list_glossary_terms(
         self,
-        glossary_identifier: "capo_glue.types.glossary_id.GlossaryId",
         *,
+        glossary_identifier: "capo_glue.types.glossary_id.GlossaryId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         max_results: Optional[
             "capo_glue.types.glossary_term_max_results.GlossaryTermMaxResults"
@@ -15534,8 +15534,8 @@ class AsyncGlueClient:
 
     async def iter_list_glossary_terms(
         self,
-        glossary_identifier: "capo_glue.types.glossary_id.GlossaryId",
         *,
+        glossary_identifier: "capo_glue.types.glossary_id.GlossaryId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         max_results: Optional[
             "capo_glue.types.glossary_term_max_results.GlossaryTermMaxResults"
@@ -15545,8 +15545,8 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.list_glossary_terms(
-                glossary_identifier=glossary_identifier,
                 config_overrides=config_overrides,
+                glossary_identifier=glossary_identifier,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -15688,9 +15688,9 @@ class AsyncGlueClient:
 
     async def list_iterable_forms(
         self,
+        *,
         asset_identifier: "capo_glue.types.asset_id.AssetId",
         iterable_form_name: "capo_glue.types.iterable_form_name.IterableFormName",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
         next_token: Optional["capo_glue.types.token.Token"] = None,
@@ -15749,9 +15749,9 @@ class AsyncGlueClient:
 
     async def iter_list_iterable_forms(
         self,
+        *,
         asset_identifier: "capo_glue.types.asset_id.AssetId",
         iterable_form_name: "capo_glue.types.iterable_form_name.IterableFormName",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
         next_token: Optional["capo_glue.types.token.Token"] = None,
@@ -15759,9 +15759,9 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.list_iterable_forms(
+                config_overrides=config_overrides,
                 asset_identifier=asset_identifier,
                 iterable_form_name=iterable_form_name,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -15856,8 +15856,8 @@ class AsyncGlueClient:
 
     async def list_materialized_view_refresh_task_runs(
         self,
-        catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         *,
+        catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         database_name: Optional["capo_glue.types.name_string.NameString"] = None,
         table_name: Optional["capo_glue.types.name_string.NameString"] = None,
@@ -15920,8 +15920,8 @@ class AsyncGlueClient:
 
     async def iter_list_materialized_view_refresh_task_runs(
         self,
-        catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         *,
+        catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         database_name: Optional["capo_glue.types.name_string.NameString"] = None,
         table_name: Optional["capo_glue.types.name_string.NameString"] = None,
@@ -15931,8 +15931,8 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.list_materialized_view_refresh_task_runs(
-                catalog_id=catalog_id,
                 config_overrides=config_overrides,
+                catalog_id=catalog_id,
                 database_name=database_name,
                 table_name=table_name,
                 max_results=max_results,
@@ -16218,8 +16218,8 @@ class AsyncGlueClient:
 
     async def list_schema_versions(
         self,
-        schema_id: "capo_glue.types.schema_id.SchemaId",
         *,
+        schema_id: "capo_glue.types.schema_id.SchemaId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         max_results: Optional[
             "capo_glue.types.max_results_number.MaxResultsNumber"
@@ -16279,8 +16279,8 @@ class AsyncGlueClient:
 
     async def iter_list_schema_versions(
         self,
-        schema_id: "capo_glue.types.schema_id.SchemaId",
         *,
+        schema_id: "capo_glue.types.schema_id.SchemaId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         max_results: Optional[
             "capo_glue.types.max_results_number.MaxResultsNumber"
@@ -16294,8 +16294,8 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.list_schema_versions(
-                schema_id=schema_id,
                 config_overrides=config_overrides,
+                schema_id=schema_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -16402,8 +16402,8 @@ class AsyncGlueClient:
 
     async def list_statements(
         self,
-        session_id: "capo_glue.types.name_string.NameString",
         *,
+        session_id: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         request_origin: Optional[
             "capo_glue.types.orchestration_name_string.OrchestrationNameString"
@@ -16465,11 +16465,11 @@ class AsyncGlueClient:
 
     async def list_table_optimizer_runs(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         type: "capo_glue.types.table_optimizer_type.TableOptimizerType",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         max_results: Optional[
             "capo_glue.types.max_list_table_optimizer_runs_token_results.MaxListTableOptimizerRunsTokenResults"
@@ -16537,11 +16537,11 @@ class AsyncGlueClient:
 
     async def iter_list_table_optimizer_runs(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         type: "capo_glue.types.table_optimizer_type.TableOptimizerType",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         max_results: Optional[
             "capo_glue.types.max_list_table_optimizer_runs_token_results.MaxListTableOptimizerRunsTokenResults"
@@ -16553,11 +16553,11 @@ class AsyncGlueClient:
         _token = next_token
         while True:
             _response = await self.list_table_optimizer_runs(
+                config_overrides=config_overrides,
                 catalog_id=catalog_id,
                 database_name=database_name,
                 table_name=table_name,
                 type=type,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -16825,8 +16825,8 @@ class AsyncGlueClient:
 
     async def modify_integration(
         self,
-        integration_identifier: "capo_glue.types.string128.String128",
         *,
+        integration_identifier: "capo_glue.types.string128.String128",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.integration_description.IntegrationDescription"
@@ -16901,8 +16901,8 @@ class AsyncGlueClient:
 
     async def post_lineage_event(
         self,
-        event: "capo_glue.types.lineage_event.LineageEvent",
         *,
+        event: "capo_glue.types.lineage_event.LineageEvent",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.post_lineage_event_response.PostLineageEventResponse":
         """<p>Publishes a lineage event to the Glue Data Catalog. The event describes a run and the datasets that it reads and writes. Glue uses the event to build the lineage graph that you retrieve with <code>GetLineageNode</code>.</p>
@@ -16960,11 +16960,11 @@ class AsyncGlueClient:
 
     async def publish_data_quality_result_v2(
         self,
+        *,
         dimensions: "capo_glue.types.publish_data_quality_result_dimensions.PublishDataQualityResultDimensions",
         score: "capo_glue.types.generic_bounded_double.GenericBoundedDouble",
         rule_results: "capo_glue.types.data_quality_rule_results.DataQualityRuleResults",
         evaluation_context: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         tags: Optional[
             "capo_glue.types.publish_data_quality_result_tags.PublishDataQualityResultTags"
@@ -17106,10 +17106,10 @@ class AsyncGlueClient:
 
     async def put_asset(
         self,
+        *,
         identifier: "capo_glue.types.asset_id.AssetId",
         name: "capo_glue.types.asset_name.AssetName",
         forms: "capo_glue.types.asset_form_input_map.AssetFormInputMap",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         asset_type_identifier: Optional[
             "capo_glue.types.asset_type_id.AssetTypeId"
@@ -17180,10 +17180,10 @@ class AsyncGlueClient:
 
     async def put_attachment(
         self,
+        *,
         asset_identifier: "capo_glue.types.asset_id.AssetId",
         attachment_name: "capo_glue.types.attachment_name.AttachmentName",
         content: "capo_glue.types.form_content.FormContent",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         iterable_form_name: Optional[
             "capo_glue.types.iterable_form_name.IterableFormName"
@@ -17312,8 +17312,8 @@ class AsyncGlueClient:
 
     async def put_data_catalog_encryption_settings(
         self,
-        data_catalog_encryption_settings: "capo_glue.types.data_catalog_encryption_settings.DataCatalogEncryptionSettings",
         *,
+        data_catalog_encryption_settings: "capo_glue.types.data_catalog_encryption_settings.DataCatalogEncryptionSettings",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -17437,9 +17437,9 @@ class AsyncGlueClient:
 
     async def put_data_quality_profile_annotation(
         self,
+        *,
         profile_id: "capo_glue.types.hash_string.HashString",
         inclusion_annotation: "capo_glue.types.inclusion_annotation_value.InclusionAnnotationValue",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.put_data_quality_profile_annotation_response.PutDataQualityProfileAnnotationResponse":
         """<p>Annotate all datapoints for a Profile.</p>
@@ -17488,9 +17488,9 @@ class AsyncGlueClient:
 
     async def put_form_type(
         self,
+        *,
         name: "capo_glue.types.form_type_name.FormTypeName",
         schema: "capo_glue.types.form_type_schema.FormTypeSchema",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         client_token: Optional["capo_glue.types.hash_string.HashString"] = None,
     ) -> "capo_glue.types.put_form_type_response.PutFormTypeResponse":
@@ -17546,8 +17546,8 @@ class AsyncGlueClient:
 
     async def put_resource_policy(
         self,
-        policy_in_json: "capo_glue.types.policy_json_string.PolicyJsonString",
         *,
+        policy_in_json: "capo_glue.types.policy_json_string.PolicyJsonString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         resource_arn: Optional[
             "capo_glue.types.glue_resource_arn.GlueResourceArn"
@@ -17620,8 +17620,8 @@ class AsyncGlueClient:
 
     async def put_schema_version_metadata(
         self,
-        metadata_key_value: "capo_glue.types.metadata_key_value_pair.MetadataKeyValuePair",
         *,
+        metadata_key_value: "capo_glue.types.metadata_key_value_pair.MetadataKeyValuePair",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         schema_id: Optional["capo_glue.types.schema_id.SchemaId"] = None,
         schema_version_number: Optional[
@@ -17686,10 +17686,10 @@ class AsyncGlueClient:
 
     async def put_workflow_run_properties(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         run_id: "capo_glue.types.id_string.IdString",
         run_properties: "capo_glue.types.workflow_run_properties.WorkflowRunProperties",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.put_workflow_run_properties_response.PutWorkflowRunPropertiesResponse":
         """<p>Puts the specified workflow run properties for the given workflow run. If a property already exists for the specified run, then it overrides the value otherwise adds the property to existing properties.</p>
@@ -17820,12 +17820,12 @@ class AsyncGlueClient:
 
     async def register_connection_type(
         self,
+        *,
         connection_type: "capo_glue.types.name_string.NameString",
         integration_type: "capo_glue.types.integration_type.IntegrationType",
         connection_properties: "capo_glue.types.connection_properties_configuration.ConnectionPropertiesConfiguration",
         connector_authentication_configuration: "capo_glue.types.connector_authentication_configuration.ConnectorAuthenticationConfiguration",
         rest_configuration: "capo_glue.types.rest_configuration.RestConfiguration",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional["capo_glue.types.description.Description"] = None,
         tags: Optional["capo_glue.types.tags_map.TagsMap"] = None,
@@ -17891,9 +17891,9 @@ class AsyncGlueClient:
 
     async def register_schema_version(
         self,
+        *,
         schema_id: "capo_glue.types.schema_id.SchemaId",
         schema_definition: "capo_glue.types.schema_definition_string.SchemaDefinitionString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> (
         "capo_glue.types.register_schema_version_response.RegisterSchemaVersionResponse"
@@ -17947,8 +17947,8 @@ class AsyncGlueClient:
 
     async def remove_schema_version_metadata(
         self,
-        metadata_key_value: "capo_glue.types.metadata_key_value_pair.MetadataKeyValuePair",
         *,
+        metadata_key_value: "capo_glue.types.metadata_key_value_pair.MetadataKeyValuePair",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         schema_id: Optional["capo_glue.types.schema_id.SchemaId"] = None,
         schema_version_number: Optional[
@@ -18011,8 +18011,8 @@ class AsyncGlueClient:
 
     async def reset_job_bookmark(
         self,
-        job_name: "capo_glue.types.job_name.JobName",
         *,
+        job_name: "capo_glue.types.job_name.JobName",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         run_id: Optional["capo_glue.types.run_id.RunId"] = None,
     ) -> "capo_glue.types.reset_job_bookmark_response.ResetJobBookmarkResponse":
@@ -18064,10 +18064,10 @@ class AsyncGlueClient:
 
     async def resume_workflow_run(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         run_id: "capo_glue.types.id_string.IdString",
         node_ids: "capo_glue.types.node_id_list.NodeIdList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.resume_workflow_run_response.ResumeWorkflowRunResponse":
         """<p>Restarts selected nodes of a previous partially completed workflow run and resumes the workflow run. The selected nodes and all nodes that are downstream from the selected nodes are run.</p>
@@ -18121,9 +18121,9 @@ class AsyncGlueClient:
 
     async def run_statement(
         self,
+        *,
         session_id: "capo_glue.types.name_string.NameString",
         code: "capo_glue.types.orchestration_statement_code_string.OrchestrationStatementCodeString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         request_origin: Optional[
             "capo_glue.types.orchestration_name_string.OrchestrationNameString"
@@ -18414,9 +18414,9 @@ class AsyncGlueClient:
 
     async def start_blueprint_run(
         self,
+        *,
         blueprint_name: "capo_glue.types.orchestration_name_string.OrchestrationNameString",
         role_arn: "capo_glue.types.orchestration_iam_role_arn.OrchestrationIAMRoleArn",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         parameters: Optional[
             "capo_glue.types.blueprint_parameters.BlueprintParameters"
@@ -18474,10 +18474,10 @@ class AsyncGlueClient:
 
     async def start_column_statistics_task_run(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         role: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         column_name_list: Optional[
             "capo_glue.types.column_name_list.ColumnNameList"
@@ -18555,9 +18555,9 @@ class AsyncGlueClient:
 
     async def start_column_statistics_task_run_schedule(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -18613,8 +18613,8 @@ class AsyncGlueClient:
 
     async def start_crawler(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.start_crawler_response.StartCrawlerResponse":
         """<p>Starts a crawl using the specified crawler, regardless of what is scheduled. If the crawler is already running, returns a <a href="https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-exceptions.html#aws-glue-api-exceptions-CrawlerRunningException">CrawlerRunningException</a>.</p>
@@ -18661,8 +18661,8 @@ class AsyncGlueClient:
 
     async def start_crawler_schedule(
         self,
-        crawler_name: "capo_glue.types.name_string.NameString",
         *,
+        crawler_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.start_crawler_schedule_response.StartCrawlerScheduleResponse":
         """<p>Changes the schedule state of the specified crawler to <code>SCHEDULED</code>, unless the crawler is already running or the schedule state is already <code>SCHEDULED</code>.</p>
@@ -18711,9 +18711,9 @@ class AsyncGlueClient:
 
     async def start_data_quality_rule_recommendation_run(
         self,
+        *,
         data_source: "capo_glue.types.data_source.DataSource",
         role: "capo_glue.types.role_string.RoleString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         number_of_workers: Optional[
             "capo_glue.types.nullable_integer.NullableInteger"
@@ -18801,10 +18801,10 @@ class AsyncGlueClient:
 
     async def start_data_quality_ruleset_evaluation_run(
         self,
+        *,
         data_source: "capo_glue.types.data_source.DataSource",
         role: "capo_glue.types.role_string.RoleString",
         ruleset_names: "capo_glue.types.ruleset_names.RulesetNames",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         number_of_workers: Optional[
             "capo_glue.types.nullable_integer.NullableInteger"
@@ -18883,9 +18883,9 @@ class AsyncGlueClient:
 
     async def start_export_labels_task_run(
         self,
+        *,
         transform_id: "capo_glue.types.hash_string.HashString",
         output_s3_path: "capo_glue.types.uri_string.UriString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.start_export_labels_task_run_response.StartExportLabelsTaskRunResponse":
         """<p>Begins an asynchronous task to export all labeled data for a particular transform. This task is the only label-related API call that is not part of the typical active learning workflow. You typically use <code>StartExportLabelsTaskRun</code> when you want to work with all of your existing labels at the same time, such as when you want to remove or change labels that were previously submitted as truth. This API operation accepts the <code>TransformId</code> whose labels you want to export and an Amazon Simple Storage Service (Amazon S3) path to export the labels to. The operation returns a <code>TaskRunId</code>. You can check on the status of your task run by calling the <code>GetMLTaskRun</code> API.</p>
@@ -18935,9 +18935,9 @@ class AsyncGlueClient:
 
     async def start_import_labels_task_run(
         self,
+        *,
         transform_id: "capo_glue.types.hash_string.HashString",
         input_s3_path: "capo_glue.types.uri_string.UriString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         replace_all_labels: Optional[
             "capo_glue.types.replace_boolean.ReplaceBoolean"
@@ -18994,8 +18994,8 @@ class AsyncGlueClient:
 
     async def start_job_run(
         self,
-        job_name: "capo_glue.types.name_string.NameString",
         *,
+        job_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         job_run_queuing_enabled: Optional[
             "capo_glue.types.nullable_boolean.NullableBoolean"
@@ -19107,8 +19107,8 @@ class AsyncGlueClient:
 
     async def start_job_upgrade_analysis(
         self,
-        job_name: "capo_glue.types.name.Name",
         *,
+        job_name: "capo_glue.types.name.Name",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         analysis_id: Optional["capo_glue.types.id.Id"] = None,
         upgrade_consent: Optional[
@@ -19169,10 +19169,10 @@ class AsyncGlueClient:
 
     async def start_materialized_view_refresh_task_run(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         full_refresh: Optional[
             "capo_glue.types.nullable_boolean.NullableBoolean"
@@ -19232,8 +19232,8 @@ class AsyncGlueClient:
 
     async def start_ml_evaluation_task_run(
         self,
-        transform_id: "capo_glue.types.hash_string.HashString",
         *,
+        transform_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.start_ml_evaluation_task_run_response.StartMLEvaluationTaskRunResponse":
         """<p>Starts a task to estimate the quality of the transform. </p> <p>When you provide label sets as examples of truth, Glue machine learning uses some of those examples to learn from them. The rest of the labels are used as a test to estimate quality.</p> <p>Returns a unique identifier for the run. You can call <code>GetMLTaskRun</code> to get more information about the stats of the <code>EvaluationTaskRun</code>.</p>
@@ -19283,9 +19283,9 @@ class AsyncGlueClient:
 
     async def start_ml_labeling_set_generation_task_run(
         self,
+        *,
         transform_id: "capo_glue.types.hash_string.HashString",
         output_s3_path: "capo_glue.types.uri_string.UriString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.start_ml_labeling_set_generation_task_run_response.StartMLLabelingSetGenerationTaskRunResponse":
         """<p>Starts the active learning workflow for your machine learning transform to improve the transform's quality by generating label sets and adding labels.</p> <p>When the <code>StartMLLabelingSetGenerationTaskRun</code> finishes, Glue will have generated a "labeling set" or a set of questions for humans to answer.</p> <p>In the case of the <code>FindMatches</code> transform, these questions are of the form, “What is the correct way to group these rows together into groups composed entirely of matching records?” </p> <p>After the labeling process is finished, you can upload your labels with a call to <code>StartImportLabelsTaskRun</code>. After <code>StartImportLabelsTaskRun</code> finishes, all future runs of the machine learning transform will use the new and improved labels and perform a higher-quality transformation.</p> <p>Note: The role used to write the generated labeling set to the <code>OutputS3Path</code> is the role associated with the Machine Learning Transform, specified in the <code>CreateMLTransform</code> API.</p>
@@ -19336,8 +19336,8 @@ class AsyncGlueClient:
 
     async def start_trigger(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.start_trigger_response.StartTriggerResponse":
         """<p>Starts an existing trigger. See <a href="https://docs.aws.amazon.com/glue/latest/dg/trigger-job.html">Triggering Jobs</a> for information about how different types of trigger are started.</p>
@@ -19387,8 +19387,8 @@ class AsyncGlueClient:
 
     async def start_workflow_run(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         run_properties: Optional[
             "capo_glue.types.workflow_run_properties.WorkflowRunProperties"
@@ -19444,9 +19444,9 @@ class AsyncGlueClient:
 
     async def stop_column_statistics_task_run(
         self,
+        *,
         database_name: "capo_glue.types.database_name.DatabaseName",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -19502,9 +19502,9 @@ class AsyncGlueClient:
 
     async def stop_column_statistics_task_run_schedule(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -19559,8 +19559,8 @@ class AsyncGlueClient:
 
     async def stop_crawler(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.stop_crawler_response.StopCrawlerResponse":
         """<p>If the specified crawler is running, stops the crawl.</p>
@@ -19606,8 +19606,8 @@ class AsyncGlueClient:
 
     async def stop_crawler_schedule(
         self,
-        crawler_name: "capo_glue.types.name_string.NameString",
         *,
+        crawler_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.stop_crawler_schedule_response.StopCrawlerScheduleResponse":
         """<p>Sets the schedule state of the specified crawler to <code>NOT_SCHEDULED</code>, but does not stop the crawler if it is already running.</p>
@@ -19655,9 +19655,9 @@ class AsyncGlueClient:
 
     async def stop_job_upgrade_analysis(
         self,
+        *,
         job_name: "capo_glue.types.name.Name",
         analysis_id: "capo_glue.types.id.Id",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.stop_job_upgrade_analysis_response.StopJobUpgradeAnalysisResponse":
         """<p>Stops an in-progress upgrade analysis.</p>
@@ -19709,10 +19709,10 @@ class AsyncGlueClient:
 
     async def stop_materialized_view_refresh_task_run(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.stop_materialized_view_refresh_task_run_response.StopMaterializedViewRefreshTaskRunResponse":
         """<p>Stops a materialized view refresh task run for a specified materialized view.</p>
@@ -19765,8 +19765,8 @@ class AsyncGlueClient:
 
     async def stop_session(
         self,
-        id: "capo_glue.types.name_string.NameString",
         *,
+        id: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         request_origin: Optional[
             "capo_glue.types.orchestration_name_string.OrchestrationNameString"
@@ -19820,8 +19820,8 @@ class AsyncGlueClient:
 
     async def stop_trigger(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.stop_trigger_response.StopTriggerResponse":
         """<p>Stops a specified trigger.</p>
@@ -19868,9 +19868,9 @@ class AsyncGlueClient:
 
     async def stop_workflow_run(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         run_id: "capo_glue.types.id_string.IdString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.stop_workflow_run_response.StopWorkflowRunResponse":
         """<p>Stops the execution of the specified workflow run.</p>
@@ -19921,9 +19921,9 @@ class AsyncGlueClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_glue.types.glue_resource_arn.GlueResourceArn",
         tags_to_add: "capo_glue.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to a resource. A tag is a label you can assign to an Amazon Web Services resource. In Glue, you can tag only certain resources. For information about what resources you can tag, see <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-tags.html">Amazon Web Services Tags in Glue</a>.</p>
@@ -20047,9 +20047,9 @@ class AsyncGlueClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_glue.types.glue_resource_arn.GlueResourceArn",
         tags_to_remove: "capo_glue.types.tag_keys_list.TagKeysList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a resource.</p>
@@ -20099,8 +20099,8 @@ class AsyncGlueClient:
 
     async def update_asset(
         self,
-        identifier: "capo_glue.types.asset_id.AssetId",
         *,
+        identifier: "capo_glue.types.asset_id.AssetId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         name: Optional["capo_glue.types.asset_name.AssetName"] = None,
         description: Optional[
@@ -20165,9 +20165,9 @@ class AsyncGlueClient:
 
     async def update_blueprint(
         self,
+        *,
         name: "capo_glue.types.orchestration_name_string.OrchestrationNameString",
         blueprint_location: "capo_glue.types.orchestration_s3_location.OrchestrationS3Location",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.generic512_char_string.Generic512CharString"
@@ -20225,9 +20225,9 @@ class AsyncGlueClient:
 
     async def update_catalog(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         catalog_input: "capo_glue.types.catalog_input.CatalogInput",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.update_catalog_response.UpdateCatalogResponse":
         """<p>Updates an existing catalog's properties in the Glue Data Catalog.</p>
@@ -20350,11 +20350,11 @@ class AsyncGlueClient:
 
     async def update_column_statistics_for_partition(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         partition_values: "capo_glue.types.value_string_list.ValueStringList",
         column_statistics_list: "capo_glue.types.update_column_statistics_list.UpdateColumnStatisticsList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -20415,10 +20415,10 @@ class AsyncGlueClient:
 
     async def update_column_statistics_for_table(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         column_statistics_list: "capo_glue.types.update_column_statistics_list.UpdateColumnStatisticsList",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -20477,9 +20477,9 @@ class AsyncGlueClient:
 
     async def update_column_statistics_task_settings(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         role: Optional["capo_glue.types.name_string.NameString"] = None,
         schedule: Optional["capo_glue.types.cron_expression.CronExpression"] = None,
@@ -20562,9 +20562,9 @@ class AsyncGlueClient:
 
     async def update_connection(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         connection_input: "capo_glue.types.connection_input.ConnectionInput",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -20628,8 +20628,8 @@ class AsyncGlueClient:
 
     async def update_crawler(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         role: Optional["capo_glue.types.role.Role"] = None,
         database_name: Optional["capo_glue.types.database_name.DatabaseName"] = None,
@@ -20750,8 +20750,8 @@ class AsyncGlueClient:
 
     async def update_crawler_schedule(
         self,
-        crawler_name: "capo_glue.types.name_string.NameString",
         *,
+        crawler_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         schedule: Optional["capo_glue.types.cron_expression.CronExpression"] = None,
     ) -> (
@@ -20806,9 +20806,9 @@ class AsyncGlueClient:
 
     async def update_database(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         database_input: "capo_glue.types.database_input.DatabaseInput",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -20869,8 +20869,8 @@ class AsyncGlueClient:
 
     async def update_data_quality_evaluation_config(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         data_source: Optional[
             "capo_glue.types.data_quality_evaluation_config_data_source.DataQualityEvaluationConfigDataSource"
@@ -20986,8 +20986,8 @@ class AsyncGlueClient:
 
     async def update_data_quality_ruleset(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.description_string.DescriptionString"
@@ -21050,8 +21050,8 @@ class AsyncGlueClient:
 
     async def update_dev_endpoint(
         self,
-        endpoint_name: "capo_glue.types.generic_string.GenericString",
         *,
+        endpoint_name: "capo_glue.types.generic_string.GenericString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         public_key: Optional["capo_glue.types.generic_string.GenericString"] = None,
         add_public_keys: Optional[
@@ -21136,8 +21136,8 @@ class AsyncGlueClient:
 
     async def update_glossary(
         self,
-        identifier: "capo_glue.types.glossary_id.GlossaryId",
         *,
+        identifier: "capo_glue.types.glossary_id.GlossaryId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         name: Optional["capo_glue.types.glossary_name.GlossaryName"] = None,
         description: Optional[
@@ -21203,8 +21203,8 @@ class AsyncGlueClient:
 
     async def update_glossary_term(
         self,
-        identifier: "capo_glue.types.glossary_term_id.GlossaryTermId",
         *,
+        identifier: "capo_glue.types.glossary_term_id.GlossaryTermId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         name: Optional["capo_glue.types.glossary_term_name.GlossaryTermName"] = None,
         short_description: Optional[
@@ -21337,8 +21337,8 @@ class AsyncGlueClient:
 
     async def update_integration_resource_property(
         self,
-        resource_arn: "capo_glue.types.string512.String512",
         *,
+        resource_arn: "capo_glue.types.string512.String512",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         source_processing_properties: Optional[
             "capo_glue.types.source_processing_properties.SourceProcessingProperties"
@@ -21401,9 +21401,9 @@ class AsyncGlueClient:
 
     async def update_integration_table_properties(
         self,
+        *,
         resource_arn: "capo_glue.types.string512.String512",
         table_name: "capo_glue.types.string128.String128",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         source_table_config: Optional[
             "capo_glue.types.source_table_config.SourceTableConfig"
@@ -21468,9 +21468,9 @@ class AsyncGlueClient:
 
     async def update_job(
         self,
+        *,
         job_name: "capo_glue.types.name_string.NameString",
         job_update: "capo_glue.types.job_update.JobUpdate",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.update_job_response.UpdateJobResponse":
         """<p>Updates an existing job definition. The previous job definition is completely overwritten by this information.</p>
@@ -21618,8 +21618,8 @@ class AsyncGlueClient:
 
     async def update_ml_transform(
         self,
-        transform_id: "capo_glue.types.hash_string.HashString",
         *,
+        transform_id: "capo_glue.types.hash_string.HashString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         name: Optional["capo_glue.types.name_string.NameString"] = None,
         description: Optional[
@@ -21718,11 +21718,11 @@ class AsyncGlueClient:
 
     async def update_partition(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         partition_value_list: "capo_glue.types.bounded_partition_value_list.BoundedPartitionValueList",
         partition_input: "capo_glue.types.partition_input.PartitionInput",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -21783,9 +21783,9 @@ class AsyncGlueClient:
 
     async def update_registry(
         self,
+        *,
         registry_id: "capo_glue.types.registry_id.RegistryId",
         description: "capo_glue.types.description_string.DescriptionString",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.update_registry_response.UpdateRegistryResponse":
         """<p>Updates an existing registry which is used to hold a collection of schemas. The updated properties relate to the registry, and do not modify any of the schemas within the registry. </p>
@@ -21836,8 +21836,8 @@ class AsyncGlueClient:
 
     async def update_schema(
         self,
-        schema_id: "capo_glue.types.schema_id.SchemaId",
         *,
+        schema_id: "capo_glue.types.schema_id.SchemaId",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         schema_version_number: Optional[
             "capo_glue.types.schema_version_number.SchemaVersionNumber"
@@ -21992,9 +21992,9 @@ class AsyncGlueClient:
 
     async def update_system_table(
         self,
+        *,
         system_table_type: "capo_glue.types.system_table_type.SystemTableType",
         action: "capo_glue.types.table_action.TableAction",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         encryption_configuration: Optional[
             "capo_glue.types.system_table_encryption_configuration.SystemTableEncryptionConfiguration"
@@ -22060,8 +22060,8 @@ class AsyncGlueClient:
 
     async def update_table(
         self,
-        database_name: "capo_glue.types.name_string.NameString",
         *,
+        database_name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -22162,12 +22162,12 @@ class AsyncGlueClient:
 
     async def update_table_optimizer(
         self,
+        *,
         catalog_id: "capo_glue.types.catalog_id_string.CatalogIdString",
         database_name: "capo_glue.types.name_string.NameString",
         table_name: "capo_glue.types.name_string.NameString",
         type: "capo_glue.types.table_optimizer_type.TableOptimizerType",
         table_optimizer_configuration: "capo_glue.types.table_optimizer_configuration.TableOptimizerConfiguration",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.update_table_optimizer_response.UpdateTableOptimizerResponse":
         """<p>Updates the configuration for an existing table optimizer.</p>
@@ -22226,9 +22226,9 @@ class AsyncGlueClient:
 
     async def update_trigger(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         trigger_update: "capo_glue.types.trigger_update.TriggerUpdate",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
     ) -> "capo_glue.types.update_trigger_response.UpdateTriggerResponse":
         """<p>Updates a trigger definition.</p> <p>Job arguments may be logged. Do not pass plaintext secrets as arguments. Retrieve secrets from a Glue Connection, Amazon Web Services Secrets Manager or other secret management mechanism if you intend to keep them within the Job.</p>
@@ -22279,9 +22279,9 @@ class AsyncGlueClient:
 
     async def update_usage_profile(
         self,
+        *,
         name: "capo_glue.types.name_string.NameString",
         configuration: "capo_glue.types.profile_configuration.ProfileConfiguration",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.description_string.DescriptionString"
@@ -22339,10 +22339,10 @@ class AsyncGlueClient:
 
     async def update_user_defined_function(
         self,
+        *,
         database_name: "capo_glue.types.name_string.NameString",
         function_name: "capo_glue.types.name_string.NameString",
         function_input: "capo_glue.types.user_defined_function_input.UserDefinedFunctionInput",
-        *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         catalog_id: Optional[
             "capo_glue.types.catalog_id_string.CatalogIdString"
@@ -22401,8 +22401,8 @@ class AsyncGlueClient:
 
     async def update_workflow(
         self,
-        name: "capo_glue.types.name_string.NameString",
         *,
+        name: "capo_glue.types.name_string.NameString",
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         description: Optional[
             "capo_glue.types.workflow_description_string.WorkflowDescriptionString"

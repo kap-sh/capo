@@ -142,10 +142,10 @@ class AsyncAccountAccessRuntimeClient:
 
     async def get_role_credentials(
         self,
+        *,
         tenant_id: "capo_account_access_runtime.types.tenant_id.TenantId",
         role_arn: str,
         access_type: "capo_account_access_runtime.types.access_type.AccessType",
-        *,
         config_overrides: Optional[AsyncAccountAccessRuntimeClientConfig] = None,
         session_name: Optional[
             "capo_account_access_runtime.types.session_name.SessionName"
@@ -218,8 +218,8 @@ class AsyncAccountAccessRuntimeClient:
 
     async def list_roles(
         self,
-        tenant_id: "capo_account_access_runtime.types.tenant_id.TenantId",
         *,
+        tenant_id: "capo_account_access_runtime.types.tenant_id.TenantId",
         config_overrides: Optional[AsyncAccountAccessRuntimeClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_account_access_runtime.types.token.Token"] = None,
@@ -275,8 +275,8 @@ class AsyncAccountAccessRuntimeClient:
 
     async def iter_list_roles(
         self,
-        tenant_id: "capo_account_access_runtime.types.tenant_id.TenantId",
         *,
+        tenant_id: "capo_account_access_runtime.types.tenant_id.TenantId",
         config_overrides: Optional[AsyncAccountAccessRuntimeClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_account_access_runtime.types.token.Token"] = None,
@@ -286,8 +286,8 @@ class AsyncAccountAccessRuntimeClient:
         _token = next_token
         while True:
             _response = await self.list_roles(
-                tenant_id=tenant_id,
                 config_overrides=config_overrides,
+                tenant_id=tenant_id,
                 max_results=max_results,
                 next_token=_token,
             )

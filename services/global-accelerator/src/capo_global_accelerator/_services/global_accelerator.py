@@ -300,9 +300,9 @@ class GlobalAcceleratorClient:
 
     def add_custom_routing_endpoints(
         self,
+        *,
         endpoint_configurations: "capo_global_accelerator.types.custom_routing_endpoint_configurations.CustomRoutingEndpointConfigurations",
         endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.add_custom_routing_endpoints_response.AddCustomRoutingEndpointsResponse":
         """<p>Associate a virtual private cloud (VPC) subnet endpoint with your custom routing accelerator.</p> <p>The listener port range must be large enough to support the number of IP addresses that can be specified in your subnet. The number of ports required is: subnet size times the number of ports per destination EC2 instances. For example, a subnet defined as /24 requires a listener port range of at least 255 ports. </p> <p>Note: You must have enough remaining listener ports available to map to the subnet ports, or the call will fail with a LimitExceededException.</p> <p>By default, all destinations in a subnet in a custom routing accelerator cannot receive traffic. To enable all destinations to receive traffic, or to specify individual port mappings that can receive traffic, see the <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/API_AllowCustomRoutingTraffic.html"> AllowCustomRoutingTraffic</a> operation.</p>
@@ -354,9 +354,9 @@ class GlobalAcceleratorClient:
 
     def add_endpoints(
         self,
+        *,
         endpoint_configurations: "capo_global_accelerator.types.endpoint_configurations.EndpointConfigurations",
         endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.add_endpoints_response.AddEndpointsResponse":
         """<p>Add endpoints to an endpoint group. The <code>AddEndpoints</code> API operation is the recommended option for adding endpoints. The alternative options are to add endpoints when you create an endpoint group (with the <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/API_CreateEndpointGroup.html">CreateEndpointGroup</a> API) or when you update an endpoint group (with the <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/API_UpdateEndpointGroup.html">UpdateEndpointGroup</a> API). </p> <p>There are two advantages to using <code>AddEndpoints</code> to add endpoints in Global Accelerator:</p> <ul> <li> <p>It's faster, because Global Accelerator only has to resolve the new endpoints that you're adding, rather than resolving new and existing endpoints.</p> </li> <li> <p>It's more convenient, because you don't need to specify the current endpoints that are already in the endpoint group, in addition to the new endpoints that you want to add.</p> </li> </ul> <p>For information about endpoint types and requirements for endpoints that you can add to Global Accelerator, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoints.html"> Endpoints for standard accelerators</a> in the <i>Global Accelerator Developer Guide</i>.</p>
@@ -407,8 +407,8 @@ class GlobalAcceleratorClient:
 
     def advertise_byoip_cidr(
         self,
-        cidr: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        cidr: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.advertise_byoip_cidr_response.AdvertiseByoipCidrResponse":
         """<p>Advertises an IPv4 address range that is provisioned for use with your Amazon Web Services resources through bring your own IP addresses (BYOIP). It can take a few minutes before traffic to the specified addresses starts routing to Amazon Web Services because of propagation delays. </p> <p>To stop advertising the BYOIP address range, use <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/WithdrawByoipCidr.html"> WithdrawByoipCidr</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the <i>Global Accelerator Developer Guide</i>.</p>
@@ -456,9 +456,9 @@ class GlobalAcceleratorClient:
 
     def allow_custom_routing_traffic(
         self,
+        *,
         endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
         endpoint_id: "capo_global_accelerator.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         destination_addresses: Optional[
             "capo_global_accelerator.types.destination_addresses.DestinationAddresses"
@@ -522,8 +522,8 @@ class GlobalAcceleratorClient:
 
     def create_accelerator(
         self,
-        name: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        name: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         ip_address_type: Optional[
             "capo_global_accelerator.types.ip_address_type.IpAddressType"
@@ -600,8 +600,8 @@ class GlobalAcceleratorClient:
 
     def create_cross_account_attachment(
         self,
-        name: "capo_global_accelerator.types.attachment_name.AttachmentName",
         *,
+        name: "capo_global_accelerator.types.attachment_name.AttachmentName",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         principals: Optional[
             "capo_global_accelerator.types.principals.Principals"
@@ -670,8 +670,8 @@ class GlobalAcceleratorClient:
 
     def create_custom_routing_accelerator(
         self,
-        name: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        name: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         ip_address_type: Optional[
             "capo_global_accelerator.types.ip_address_type.IpAddressType"
@@ -748,10 +748,10 @@ class GlobalAcceleratorClient:
 
     def create_custom_routing_endpoint_group(
         self,
+        *,
         listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         endpoint_group_region: "capo_global_accelerator.types.generic_string.GenericString",
         destination_configurations: "capo_global_accelerator.types.custom_routing_destination_configurations.CustomRoutingDestinationConfigurations",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         idempotency_token: Optional[
             "capo_global_accelerator.types.idempotency_token.IdempotencyToken"
@@ -813,9 +813,9 @@ class GlobalAcceleratorClient:
 
     def create_custom_routing_listener(
         self,
+        *,
         accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         port_ranges: "capo_global_accelerator.types.port_ranges.PortRanges",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         idempotency_token: Optional[
             "capo_global_accelerator.types.idempotency_token.IdempotencyToken"
@@ -872,9 +872,9 @@ class GlobalAcceleratorClient:
 
     def create_endpoint_group(
         self,
+        *,
         listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         endpoint_group_region: "capo_global_accelerator.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         endpoint_configurations: Optional[
             "capo_global_accelerator.types.endpoint_configurations.EndpointConfigurations"
@@ -981,10 +981,10 @@ class GlobalAcceleratorClient:
 
     def create_listener(
         self,
+        *,
         accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         port_ranges: "capo_global_accelerator.types.port_ranges.PortRanges",
         protocol: "capo_global_accelerator.types.protocol.Protocol",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         client_affinity: Optional[
             "capo_global_accelerator.types.client_affinity.ClientAffinity"
@@ -1051,8 +1051,8 @@ class GlobalAcceleratorClient:
 
     def delete_accelerator(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> None:
         """<p>Delete an accelerator. Before you can delete an accelerator, you must disable it and remove all dependent resources (listeners and endpoint groups). To disable the accelerator, update the accelerator to set <code>Enabled</code> to false.</p> <important> <p>When you create an accelerator, by default, Global Accelerator provides you with a set of two static IP addresses. Alternatively, you can bring your own IP address ranges to Global Accelerator and assign IP addresses from those ranges. </p> <p>The IP addresses are assigned to your accelerator for as long as it exists, even if you disable the accelerator and it no longer accepts or routes traffic. However, when you <i>delete</i> an accelerator, you lose the static IP addresses that are assigned to the accelerator, so you can no longer route traffic by using them. As a best practice, ensure that you have permissions in place to avoid inadvertently deleting accelerators. You can use IAM policies with Global Accelerator to limit the users who have permissions to delete an accelerator. For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/auth-and-access-control.html">Identity and access management</a> in the <i>Global Accelerator Developer Guide</i>.</p> </important>
@@ -1099,8 +1099,8 @@ class GlobalAcceleratorClient:
 
     def delete_cross_account_attachment(
         self,
-        attachment_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        attachment_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> None:
         """<p>Delete a cross-account attachment. When you delete an attachment, Global Accelerator revokes the permission to use the resources in the attachment from all principals in the list of principals. Global Accelerator revokes the permission for specific resources.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html"> Working with cross-account attachments and resources in Global Accelerator</a> in the <i> Global Accelerator Developer Guide</i>.</p>
@@ -1146,8 +1146,8 @@ class GlobalAcceleratorClient:
 
     def delete_custom_routing_accelerator(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> None:
         """<p>Delete a custom routing accelerator. Before you can delete an accelerator, you must disable it and remove all dependent resources (listeners and endpoint groups). To disable the accelerator, update the accelerator to set <code>Enabled</code> to false.</p> <important> <p>When you create a custom routing accelerator, by default, Global Accelerator provides you with a set of two static IP addresses. </p> <p>The IP addresses are assigned to your accelerator for as long as it exists, even if you disable the accelerator and it no longer accepts or routes traffic. However, when you <i>delete</i> an accelerator, you lose the static IP addresses that are assigned to the accelerator, so you can no longer route traffic by using them. As a best practice, ensure that you have permissions in place to avoid inadvertently deleting accelerators. You can use IAM policies with Global Accelerator to limit the users who have permissions to delete an accelerator. For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/auth-and-access-control.html">Identity and access management</a> in the <i>Global Accelerator Developer Guide</i>.</p> </important>
@@ -1194,8 +1194,8 @@ class GlobalAcceleratorClient:
 
     def delete_custom_routing_endpoint_group(
         self,
-        endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> None:
         """<p>Delete an endpoint group from a listener for a custom routing accelerator.</p>
@@ -1239,8 +1239,8 @@ class GlobalAcceleratorClient:
 
     def delete_custom_routing_listener(
         self,
-        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> None:
         """<p>Delete a listener for a custom routing accelerator.</p>
@@ -1285,8 +1285,8 @@ class GlobalAcceleratorClient:
 
     def delete_endpoint_group(
         self,
-        endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> None:
         """<p>Delete an endpoint group from a listener.</p>
@@ -1330,8 +1330,8 @@ class GlobalAcceleratorClient:
 
     def delete_listener(
         self,
-        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> None:
         """<p>Delete a listener from an accelerator.</p>
@@ -1376,9 +1376,9 @@ class GlobalAcceleratorClient:
 
     def deny_custom_routing_traffic(
         self,
+        *,
         endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
         endpoint_id: "capo_global_accelerator.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         destination_addresses: Optional[
             "capo_global_accelerator.types.destination_addresses.DestinationAddresses"
@@ -1442,8 +1442,8 @@ class GlobalAcceleratorClient:
 
     def deprovision_byoip_cidr(
         self,
-        cidr: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        cidr: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.deprovision_byoip_cidr_response.DeprovisionByoipCidrResponse":
         """<p>Releases the specified address range that you provisioned to use with your Amazon Web Services resources through bring your own IP addresses (BYOIP) and deletes the corresponding address pool. </p> <p>Before you can release an address range, you must stop advertising it by using <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/WithdrawByoipCidr.html">WithdrawByoipCidr</a> and you must not have any accelerators that are using static IP addresses allocated from its address range. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the <i>Global Accelerator Developer Guide</i>.</p>
@@ -1491,8 +1491,8 @@ class GlobalAcceleratorClient:
 
     def describe_accelerator(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.describe_accelerator_response.DescribeAcceleratorResponse":
         """<p>Describe an accelerator. </p>
@@ -1538,8 +1538,8 @@ class GlobalAcceleratorClient:
 
     def describe_accelerator_attributes(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.describe_accelerator_attributes_response.DescribeAcceleratorAttributesResponse":
         """<p>Describe the attributes of an accelerator. </p>
@@ -1585,8 +1585,8 @@ class GlobalAcceleratorClient:
 
     def describe_cross_account_attachment(
         self,
-        attachment_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        attachment_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.describe_cross_account_attachment_response.DescribeCrossAccountAttachmentResponse":
         """<p>Gets configuration information about a cross-account attachment.</p>
@@ -1633,8 +1633,8 @@ class GlobalAcceleratorClient:
 
     def describe_custom_routing_accelerator(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.describe_custom_routing_accelerator_response.DescribeCustomRoutingAcceleratorResponse":
         """<p>Describe a custom routing accelerator. </p>
@@ -1680,8 +1680,8 @@ class GlobalAcceleratorClient:
 
     def describe_custom_routing_accelerator_attributes(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.describe_custom_routing_accelerator_attributes_response.DescribeCustomRoutingAcceleratorAttributesResponse":
         """<p>Describe the attributes of a custom routing accelerator. </p>
@@ -1728,8 +1728,8 @@ class GlobalAcceleratorClient:
 
     def describe_custom_routing_endpoint_group(
         self,
-        endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.describe_custom_routing_endpoint_group_response.DescribeCustomRoutingEndpointGroupResponse":
         """<p>Describe an endpoint group for a custom routing accelerator. </p>
@@ -1775,8 +1775,8 @@ class GlobalAcceleratorClient:
 
     def describe_custom_routing_listener(
         self,
-        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.describe_custom_routing_listener_response.DescribeCustomRoutingListenerResponse":
         """<p>The description of a listener for a custom routing accelerator.</p>
@@ -1822,8 +1822,8 @@ class GlobalAcceleratorClient:
 
     def describe_endpoint_group(
         self,
-        endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.describe_endpoint_group_response.DescribeEndpointGroupResponse":
         """<p>Describe an endpoint group. </p>
@@ -1869,8 +1869,8 @@ class GlobalAcceleratorClient:
 
     def describe_listener(
         self,
-        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.describe_listener_response.DescribeListenerResponse":
         """<p>Describe a listener. </p>
@@ -2201,8 +2201,8 @@ class GlobalAcceleratorClient:
 
     def list_cross_account_resources(
         self,
-        resource_owner_aws_account_id: "capo_global_accelerator.types.aws_account_id.AwsAccountId",
         *,
+        resource_owner_aws_account_id: "capo_global_accelerator.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         accelerator_arn: Optional[
             "capo_global_accelerator.types.generic_string.GenericString"
@@ -2268,8 +2268,8 @@ class GlobalAcceleratorClient:
 
     def iter_list_cross_account_resources(
         self,
-        resource_owner_aws_account_id: "capo_global_accelerator.types.aws_account_id.AwsAccountId",
         *,
+        resource_owner_aws_account_id: "capo_global_accelerator.types.aws_account_id.AwsAccountId",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         accelerator_arn: Optional[
             "capo_global_accelerator.types.generic_string.GenericString"
@@ -2284,9 +2284,9 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_cross_account_resources(
-                resource_owner_aws_account_id=resource_owner_aws_account_id,
                 config_overrides=config_overrides,
                 accelerator_arn=accelerator_arn,
+                resource_owner_aws_account_id=resource_owner_aws_account_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2381,8 +2381,8 @@ class GlobalAcceleratorClient:
 
     def list_custom_routing_endpoint_groups(
         self,
-        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         max_results: Optional[
             "capo_global_accelerator.types.max_results.MaxResults"
@@ -2441,8 +2441,8 @@ class GlobalAcceleratorClient:
 
     def iter_list_custom_routing_endpoint_groups(
         self,
-        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         max_results: Optional[
             "capo_global_accelerator.types.max_results.MaxResults"
@@ -2454,8 +2454,8 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_custom_routing_endpoint_groups(
-                listener_arn=listener_arn,
                 config_overrides=config_overrides,
+                listener_arn=listener_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2469,8 +2469,8 @@ class GlobalAcceleratorClient:
 
     def list_custom_routing_listeners(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         max_results: Optional[
             "capo_global_accelerator.types.max_results.MaxResults"
@@ -2529,8 +2529,8 @@ class GlobalAcceleratorClient:
 
     def iter_list_custom_routing_listeners(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         max_results: Optional[
             "capo_global_accelerator.types.max_results.MaxResults"
@@ -2542,8 +2542,8 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_custom_routing_listeners(
-                accelerator_arn=accelerator_arn,
                 config_overrides=config_overrides,
+                accelerator_arn=accelerator_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2557,8 +2557,8 @@ class GlobalAcceleratorClient:
 
     def list_custom_routing_port_mappings(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         endpoint_group_arn: Optional[
             "capo_global_accelerator.types.generic_string.GenericString"
@@ -2624,8 +2624,8 @@ class GlobalAcceleratorClient:
 
     def iter_list_custom_routing_port_mappings(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         endpoint_group_arn: Optional[
             "capo_global_accelerator.types.generic_string.GenericString"
@@ -2640,8 +2640,8 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_custom_routing_port_mappings(
-                accelerator_arn=accelerator_arn,
                 config_overrides=config_overrides,
+                accelerator_arn=accelerator_arn,
                 endpoint_group_arn=endpoint_group_arn,
                 max_results=max_results,
                 next_token=_token,
@@ -2656,9 +2656,9 @@ class GlobalAcceleratorClient:
 
     def list_custom_routing_port_mappings_by_destination(
         self,
+        *,
         endpoint_id: "capo_global_accelerator.types.generic_string.GenericString",
         destination_address: "capo_global_accelerator.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         max_results: Optional[
             "capo_global_accelerator.types.port_mappings_max_results.PortMappingsMaxResults"
@@ -2720,9 +2720,9 @@ class GlobalAcceleratorClient:
 
     def iter_list_custom_routing_port_mappings_by_destination(
         self,
+        *,
         endpoint_id: "capo_global_accelerator.types.generic_string.GenericString",
         destination_address: "capo_global_accelerator.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         max_results: Optional[
             "capo_global_accelerator.types.port_mappings_max_results.PortMappingsMaxResults"
@@ -2734,9 +2734,9 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_custom_routing_port_mappings_by_destination(
+                config_overrides=config_overrides,
                 endpoint_id=endpoint_id,
                 destination_address=destination_address,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2750,8 +2750,8 @@ class GlobalAcceleratorClient:
 
     def list_endpoint_groups(
         self,
-        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         max_results: Optional[
             "capo_global_accelerator.types.max_results.MaxResults"
@@ -2810,8 +2810,8 @@ class GlobalAcceleratorClient:
 
     def iter_list_endpoint_groups(
         self,
-        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         max_results: Optional[
             "capo_global_accelerator.types.max_results.MaxResults"
@@ -2823,8 +2823,8 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_endpoint_groups(
-                listener_arn=listener_arn,
                 config_overrides=config_overrides,
+                listener_arn=listener_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2838,8 +2838,8 @@ class GlobalAcceleratorClient:
 
     def list_listeners(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         max_results: Optional[
             "capo_global_accelerator.types.max_results.MaxResults"
@@ -2898,8 +2898,8 @@ class GlobalAcceleratorClient:
 
     def iter_list_listeners(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         max_results: Optional[
             "capo_global_accelerator.types.max_results.MaxResults"
@@ -2911,8 +2911,8 @@ class GlobalAcceleratorClient:
         _token = next_token
         while True:
             _response = self.list_listeners(
-                accelerator_arn=accelerator_arn,
                 config_overrides=config_overrides,
+                accelerator_arn=accelerator_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2926,8 +2926,8 @@ class GlobalAcceleratorClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_global_accelerator.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_global_accelerator.types.resource_arn.ResourceArn",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>List all tags for an accelerator. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html">Tagging in Global Accelerator</a> in the <i>Global Accelerator Developer Guide</i>. </p>
@@ -2976,9 +2976,9 @@ class GlobalAcceleratorClient:
 
     def provision_byoip_cidr(
         self,
+        *,
         cidr: "capo_global_accelerator.types.generic_string.GenericString",
         cidr_authorization_context: "capo_global_accelerator.types.cidr_authorization_context.CidrAuthorizationContext",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.provision_byoip_cidr_response.ProvisionByoipCidrResponse":
         """<p>Provisions an IP address range to use with your Amazon Web Services resources through bring your own IP addresses (BYOIP) and creates a corresponding address pool. After the address range is provisioned, it is ready to be advertised using <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/AdvertiseByoipCidr.html"> AdvertiseByoipCidr</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the <i>Global Accelerator Developer Guide</i>.</p>
@@ -3028,9 +3028,9 @@ class GlobalAcceleratorClient:
 
     def remove_custom_routing_endpoints(
         self,
+        *,
         endpoint_ids: "capo_global_accelerator.types.endpoint_ids.EndpointIds",
         endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> None:
         """<p>Remove endpoints from a custom routing accelerator.</p>
@@ -3079,9 +3079,9 @@ class GlobalAcceleratorClient:
 
     def remove_endpoints(
         self,
+        *,
         endpoint_identifiers: "capo_global_accelerator.types.endpoint_identifiers.EndpointIdentifiers",
         endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> None:
         """<p>Remove endpoints from an endpoint group. </p> <p>The <code>RemoveEndpoints</code> API operation is the recommended option for removing endpoints. The alternative is to remove endpoints by updating an endpoint group by using the <a href="https://docs.aws.amazon.com/global-accelerator/latest/api/API_UpdateEndpointGroup.html">UpdateEndpointGroup</a> API operation. There are two advantages to using <code>RemoveEndpoints</code> to remove endpoints instead:</p> <ul> <li> <p>It's more convenient, because you only need to specify the endpoints that you want to remove. With the <code>UpdateEndpointGroup</code> API operation, you must specify all of the endpoints in the endpoint group except the ones that you want to remove from the group.</p> </li> <li> <p>It's faster, because Global Accelerator doesn't need to resolve any endpoints. With the <code>UpdateEndpointGroup</code> API operation, Global Accelerator must resolve all of the endpoints that remain in the group.</p> </li> </ul>
@@ -3129,9 +3129,9 @@ class GlobalAcceleratorClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_global_accelerator.types.resource_arn.ResourceArn",
         tags: "capo_global_accelerator.types.tags.Tags",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.tag_resource_response.TagResourceResponse":
         """<p>Add tags to an accelerator resource. </p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html">Tagging in Global Accelerator</a> in the <i>Global Accelerator Developer Guide</i>. </p>
@@ -3179,9 +3179,9 @@ class GlobalAcceleratorClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_global_accelerator.types.resource_arn.ResourceArn",
         tag_keys: "capo_global_accelerator.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.untag_resource_response.UntagResourceResponse":
         """<p>Remove tags from a Global Accelerator resource. When you specify a tag key, the action removes both that key and its associated value. The operation succeeds even if you attempt to remove tags from an accelerator that was already removed.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html">Tagging in Global Accelerator</a> in the <i>Global Accelerator Developer Guide</i>.</p>
@@ -3229,8 +3229,8 @@ class GlobalAcceleratorClient:
 
     def update_accelerator(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         name: Optional[
             "capo_global_accelerator.types.generic_string.GenericString"
@@ -3303,8 +3303,8 @@ class GlobalAcceleratorClient:
 
     def update_accelerator_attributes(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         flow_logs_enabled: Optional[
             "capo_global_accelerator.types.generic_boolean.GenericBoolean"
@@ -3370,8 +3370,8 @@ class GlobalAcceleratorClient:
 
     def update_cross_account_attachment(
         self,
-        attachment_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        attachment_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         name: Optional[
             "capo_global_accelerator.types.attachment_name.AttachmentName"
@@ -3450,8 +3450,8 @@ class GlobalAcceleratorClient:
 
     def update_custom_routing_accelerator(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         name: Optional[
             "capo_global_accelerator.types.generic_string.GenericString"
@@ -3523,8 +3523,8 @@ class GlobalAcceleratorClient:
 
     def update_custom_routing_accelerator_attributes(
         self,
-        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        accelerator_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         flow_logs_enabled: Optional[
             "capo_global_accelerator.types.generic_boolean.GenericBoolean"
@@ -3591,9 +3591,9 @@ class GlobalAcceleratorClient:
 
     def update_custom_routing_listener(
         self,
+        *,
         listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         port_ranges: "capo_global_accelerator.types.port_ranges.PortRanges",
-        *,
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.update_custom_routing_listener_response.UpdateCustomRoutingListenerResponse":
         """<p>Update a listener for a custom routing accelerator. </p>
@@ -3643,8 +3643,8 @@ class GlobalAcceleratorClient:
 
     def update_endpoint_group(
         self,
-        endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        endpoint_group_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         endpoint_configurations: Optional[
             "capo_global_accelerator.types.endpoint_configurations.EndpointConfigurations"
@@ -3740,8 +3740,8 @@ class GlobalAcceleratorClient:
 
     def update_listener(
         self,
-        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        listener_arn: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
         port_ranges: Optional[
             "capo_global_accelerator.types.port_ranges.PortRanges"
@@ -3807,8 +3807,8 @@ class GlobalAcceleratorClient:
 
     def withdraw_byoip_cidr(
         self,
-        cidr: "capo_global_accelerator.types.generic_string.GenericString",
         *,
+        cidr: "capo_global_accelerator.types.generic_string.GenericString",
         config_overrides: Optional[GlobalAcceleratorClientConfig] = None,
     ) -> "capo_global_accelerator.types.withdraw_byoip_cidr_response.WithdrawByoipCidrResponse":
         """<p>Stops advertising an address range that is provisioned as an address pool. You can perform this operation at most once every 10 seconds, even if you specify different address ranges each time.</p> <p>It can take a few minutes before traffic to the specified addresses stops routing to Amazon Web Services because of propagation delays.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html">Bring your own IP addresses (BYOIP)</a> in the <i>Global Accelerator Developer Guide</i>.</p>

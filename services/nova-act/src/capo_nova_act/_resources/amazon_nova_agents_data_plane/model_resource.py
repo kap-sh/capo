@@ -30,8 +30,8 @@ class ModelResource:
 
     def list(
         self,
-        client_compatibility_version: int,
         *,
+        client_compatibility_version: int,
         config_overrides: Optional[NovaActClientConfig] = None,
     ) -> "capo_nova_act.types.list_models_response.ListModelsResponse":
         """<p>Lists all available AI models that can be used for workflow execution, including their status and compatibility information.</p>
@@ -82,8 +82,8 @@ class AsyncModelResource:
 
     async def list(
         self,
-        client_compatibility_version: int,
         *,
+        client_compatibility_version: int,
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
     ) -> "capo_nova_act.types.list_models_response.ListModelsResponse":
         """<p>Lists all available AI models that can be used for workflow execution, including their status and compatibility information.</p>

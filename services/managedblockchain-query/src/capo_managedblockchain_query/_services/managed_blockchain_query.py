@@ -248,8 +248,8 @@ class ManagedBlockchainQueryClient:
 
     def get_asset_contract(
         self,
-        contract_identifier: "capo_managedblockchain_query.types.contract_identifier.ContractIdentifier",
         *,
+        contract_identifier: "capo_managedblockchain_query.types.contract_identifier.ContractIdentifier",
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
     ) -> "capo_managedblockchain_query.types.get_asset_contract_output.GetAssetContractOutput":
         """<p>Gets the information about a specific contract deployed on the blockchain.</p> <note> <ul> <li> <p>The Bitcoin blockchain networks do not support this operation.</p> </li> <li> <p>Metadata is currently only available for some <code>ERC-20</code> contracts. Metadata will be available for additional contracts in the future.</p> </li> </ul> </note>
@@ -298,9 +298,9 @@ class ManagedBlockchainQueryClient:
 
     def get_token_balance(
         self,
+        *,
         token_identifier: "capo_managedblockchain_query.types.token_identifier.TokenIdentifier",
         owner_identifier: "capo_managedblockchain_query.types.owner_identifier.OwnerIdentifier",
-        *,
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
         at_blockchain_instant: Optional[
             "capo_managedblockchain_query.types.blockchain_instant.BlockchainInstant"
@@ -357,8 +357,8 @@ class ManagedBlockchainQueryClient:
 
     def get_transaction(
         self,
-        network: "capo_managedblockchain_query.types.query_network.QueryNetwork",
         *,
+        network: "capo_managedblockchain_query.types.query_network.QueryNetwork",
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
         transaction_hash: Optional[
             "capo_managedblockchain_query.types.query_transaction_hash.QueryTransactionHash"
@@ -421,8 +421,8 @@ class ManagedBlockchainQueryClient:
 
     def list_asset_contracts(
         self,
-        contract_filter: "capo_managedblockchain_query.types.contract_filter.ContractFilter",
         *,
+        contract_filter: "capo_managedblockchain_query.types.contract_filter.ContractFilter",
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
         next_token: Optional[
             "capo_managedblockchain_query.types.next_token.NextToken"
@@ -480,8 +480,8 @@ class ManagedBlockchainQueryClient:
 
     def iter_list_asset_contracts(
         self,
-        contract_filter: "capo_managedblockchain_query.types.contract_filter.ContractFilter",
         *,
+        contract_filter: "capo_managedblockchain_query.types.contract_filter.ContractFilter",
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
         next_token: Optional[
             "capo_managedblockchain_query.types.next_token.NextToken"
@@ -491,8 +491,8 @@ class ManagedBlockchainQueryClient:
         _token = next_token
         while True:
             _response = self.list_asset_contracts(
-                contract_filter=contract_filter,
                 config_overrides=config_overrides,
+                contract_filter=contract_filter,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -506,9 +506,9 @@ class ManagedBlockchainQueryClient:
 
     def list_filtered_transaction_events(
         self,
+        *,
         network: str,
         address_identifier_filter: "capo_managedblockchain_query.types.address_identifier_filter.AddressIdentifierFilter",
-        *,
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
         time_filter: Optional[
             "capo_managedblockchain_query.types.time_filter.TimeFilter"
@@ -591,9 +591,9 @@ class ManagedBlockchainQueryClient:
 
     def iter_list_filtered_transaction_events(
         self,
+        *,
         network: str,
         address_identifier_filter: "capo_managedblockchain_query.types.address_identifier_filter.AddressIdentifierFilter",
-        *,
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
         time_filter: Optional[
             "capo_managedblockchain_query.types.time_filter.TimeFilter"
@@ -615,9 +615,9 @@ class ManagedBlockchainQueryClient:
         _token = next_token
         while True:
             _response = self.list_filtered_transaction_events(
+                config_overrides=config_overrides,
                 network=network,
                 address_identifier_filter=address_identifier_filter,
-                config_overrides=config_overrides,
                 time_filter=time_filter,
                 vout_filter=vout_filter,
                 confirmation_status_filter=confirmation_status_filter,
@@ -635,8 +635,8 @@ class ManagedBlockchainQueryClient:
 
     def list_token_balances(
         self,
-        token_filter: "capo_managedblockchain_query.types.token_filter.TokenFilter",
         *,
+        token_filter: "capo_managedblockchain_query.types.token_filter.TokenFilter",
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
         owner_filter: Optional[
             "capo_managedblockchain_query.types.owner_filter.OwnerFilter"
@@ -700,8 +700,8 @@ class ManagedBlockchainQueryClient:
 
     def iter_list_token_balances(
         self,
-        token_filter: "capo_managedblockchain_query.types.token_filter.TokenFilter",
         *,
+        token_filter: "capo_managedblockchain_query.types.token_filter.TokenFilter",
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
         owner_filter: Optional[
             "capo_managedblockchain_query.types.owner_filter.OwnerFilter"
@@ -714,9 +714,9 @@ class ManagedBlockchainQueryClient:
         _token = next_token
         while True:
             _response = self.list_token_balances(
-                token_filter=token_filter,
                 config_overrides=config_overrides,
                 owner_filter=owner_filter,
+                token_filter=token_filter,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -730,8 +730,8 @@ class ManagedBlockchainQueryClient:
 
     def list_transaction_events(
         self,
-        network: "capo_managedblockchain_query.types.query_network.QueryNetwork",
         *,
+        network: "capo_managedblockchain_query.types.query_network.QueryNetwork",
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
         transaction_hash: Optional[
             "capo_managedblockchain_query.types.query_transaction_hash.QueryTransactionHash"
@@ -801,8 +801,8 @@ class ManagedBlockchainQueryClient:
 
     def iter_list_transaction_events(
         self,
-        network: "capo_managedblockchain_query.types.query_network.QueryNetwork",
         *,
+        network: "capo_managedblockchain_query.types.query_network.QueryNetwork",
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
         transaction_hash: Optional[
             "capo_managedblockchain_query.types.query_transaction_hash.QueryTransactionHash"
@@ -818,10 +818,10 @@ class ManagedBlockchainQueryClient:
         _token = next_token
         while True:
             _response = self.list_transaction_events(
-                network=network,
                 config_overrides=config_overrides,
                 transaction_hash=transaction_hash,
                 transaction_id=transaction_id,
+                network=network,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -835,9 +835,9 @@ class ManagedBlockchainQueryClient:
 
     def list_transactions(
         self,
+        *,
         address: "capo_managedblockchain_query.types.chain_address.ChainAddress",
         network: "capo_managedblockchain_query.types.query_network.QueryNetwork",
-        *,
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
         from_blockchain_instant: Optional[
             "capo_managedblockchain_query.types.blockchain_instant.BlockchainInstant"
@@ -919,9 +919,9 @@ class ManagedBlockchainQueryClient:
 
     def iter_list_transactions(
         self,
+        *,
         address: "capo_managedblockchain_query.types.chain_address.ChainAddress",
         network: "capo_managedblockchain_query.types.query_network.QueryNetwork",
-        *,
         config_overrides: Optional[ManagedBlockchainQueryClientConfig] = None,
         from_blockchain_instant: Optional[
             "capo_managedblockchain_query.types.blockchain_instant.BlockchainInstant"
@@ -943,9 +943,9 @@ class ManagedBlockchainQueryClient:
         _token = next_token
         while True:
             _response = self.list_transactions(
+                config_overrides=config_overrides,
                 address=address,
                 network=network,
-                config_overrides=config_overrides,
                 from_blockchain_instant=from_blockchain_instant,
                 to_blockchain_instant=to_blockchain_instant,
                 sort=sort,

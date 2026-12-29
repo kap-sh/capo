@@ -487,8 +487,8 @@ class WellArchitectedClient:
 
     def associate_lenses(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         lens_aliases: Optional[
             "capo_wellarchitected.types.lens_aliases.LensAliases"
@@ -537,8 +537,8 @@ class WellArchitectedClient:
 
     def associate_profiles(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         profile_arns: Optional[
             "capo_wellarchitected.types.profile_arns.ProfileArns"
@@ -640,11 +640,11 @@ class WellArchitectedClient:
 
     def create_agent_context(
         self,
+        *,
         profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         title: "capo_wellarchitected.types.sensitive_string.SensitiveString",
         context_type: "capo_wellarchitected.types.context_type.ContextType",
         content: "capo_wellarchitected.types.context_content.ContextContent",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_wellarchitected.types.create_agent_context_response.CreateAgentContextResponse":
@@ -728,10 +728,10 @@ class WellArchitectedClient:
 
     def create_agent_goal(
         self,
+        *,
         profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         pillars: "capo_wellarchitected.types.pillars.Pillars",
         title: "capo_wellarchitected.types.sensitive_string.SensitiveString",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_token: Optional[str] = None,
         description: Optional[
@@ -825,9 +825,9 @@ class WellArchitectedClient:
 
     def create_agent_organizational_profile(
         self,
+        *,
         name: str,
         pillars: "capo_wellarchitected.types.pillars.Pillars",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         display_name: Optional[
             "capo_wellarchitected.types.sensitive_string.SensitiveString"
@@ -1002,11 +1002,11 @@ class WellArchitectedClient:
 
     def create_agent_profile(
         self,
+        *,
         name: str,
         pillars: "capo_wellarchitected.types.pillars.Pillars",
         execution_role_arn: "capo_wellarchitected.types.role_arn.RoleArn",
         aggregation_configuration: "capo_wellarchitected.types.aggregation_configurations.AggregationConfigurations",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         display_name: Optional[
             "capo_wellarchitected.types.sensitive_string.SensitiveString"
@@ -1115,8 +1115,8 @@ class WellArchitectedClient:
 
     def create_lens_share(
         self,
-        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         *,
+        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         shared_with: Optional[
             "capo_wellarchitected.types.shared_with.SharedWith"
@@ -1174,8 +1174,8 @@ class WellArchitectedClient:
 
     def create_lens_version(
         self,
-        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         *,
+        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         lens_version: Optional[
             "capo_wellarchitected.types.lens_version.LensVersion"
@@ -1244,8 +1244,8 @@ class WellArchitectedClient:
 
     def create_milestone(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         milestone_name: Optional[
             "capo_wellarchitected.types.milestone_name.MilestoneName"
@@ -1377,8 +1377,8 @@ class WellArchitectedClient:
 
     def create_profile_share(
         self,
-        profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         shared_with: Optional[
             "capo_wellarchitected.types.shared_with.SharedWith"
@@ -1517,8 +1517,8 @@ class WellArchitectedClient:
 
     def create_template_share(
         self,
-        template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         shared_with: Optional[
             "capo_wellarchitected.types.shared_with.SharedWith"
@@ -1729,8 +1729,8 @@ class WellArchitectedClient:
 
     def create_workload_share(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         shared_with: Optional[
             "capo_wellarchitected.types.shared_with.SharedWith"
@@ -1793,9 +1793,9 @@ class WellArchitectedClient:
 
     def delete_agent_context(
         self,
+        *,
         profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         id: "capo_wellarchitected.types.uuid.UUID",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.delete_agent_context_response.DeleteAgentContextResponse":
         """<p>Deletes a context associated with a profile.</p>
@@ -1845,9 +1845,9 @@ class WellArchitectedClient:
 
     def delete_agent_goal(
         self,
+        *,
         profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         id: "capo_wellarchitected.types.uuid.UUID",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> (
         "capo_wellarchitected.types.delete_agent_goal_response.DeleteAgentGoalResponse"
@@ -1899,8 +1899,8 @@ class WellArchitectedClient:
 
     def delete_agent_organizational_report(
         self,
-        report_id: "capo_wellarchitected.types.uuid.UUID",
         *,
+        report_id: "capo_wellarchitected.types.uuid.UUID",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.delete_agent_organizational_report_response.DeleteAgentOrganizationalReportResponse":
         """<p>Deletes an Organizational Report and its associated artifacts. The operation is idempotent, so repeated calls for a report that has already been deleted return success.</p>
@@ -1948,8 +1948,8 @@ class WellArchitectedClient:
 
     def delete_agent_profile(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.delete_agent_profile_response.DeleteAgentProfileResponse":
         """<p>Deletes an optimization profile and its associated configuration. This action cannot be undone.</p>
@@ -1998,8 +1998,8 @@ class WellArchitectedClient:
 
     def delete_agent_profile_policy(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.delete_agent_profile_policy_response.DeleteAgentProfilePolicyResponse":
         """<p>Removes the resource-based policy from an Agent Profile. This revokes all cross-account access previously granted by the policy. Only the profile owner can call this operation.</p>
@@ -2047,8 +2047,8 @@ class WellArchitectedClient:
 
     def delete_agent_recommendation_policy(
         self,
-        recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         *,
+        recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.delete_agent_recommendation_policy_response.DeleteAgentRecommendationPolicyResponse":
         """<p>Removes the resource-based policy from an individual Agent Recommendation. This revokes all cross-account access previously granted by the policy. The recommendation owner or any principal with profile write access on the parent profile can call this operation.</p>
@@ -2096,8 +2096,8 @@ class WellArchitectedClient:
 
     def delete_lens(
         self,
-        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         *,
+        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_request_token: Optional[
             "capo_wellarchitected.types.client_request_token.ClientRequestToken"
@@ -2155,9 +2155,9 @@ class WellArchitectedClient:
 
     def delete_lens_share(
         self,
+        *,
         share_id: "capo_wellarchitected.types.share_id.ShareId",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_request_token: Optional[
             "capo_wellarchitected.types.client_request_token.ClientRequestToken"
@@ -2208,8 +2208,8 @@ class WellArchitectedClient:
 
     def delete_profile(
         self,
-        profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_request_token: Optional[
             "capo_wellarchitected.types.client_request_token.ClientRequestToken"
@@ -2262,9 +2262,9 @@ class WellArchitectedClient:
 
     def delete_profile_share(
         self,
+        *,
         share_id: "capo_wellarchitected.types.share_id.ShareId",
         profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_request_token: Optional[
             "capo_wellarchitected.types.client_request_token.ClientRequestToken"
@@ -2318,8 +2318,8 @@ class WellArchitectedClient:
 
     def delete_review_template(
         self,
-        template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_request_token: Optional[
             "capo_wellarchitected.types.client_request_token.ClientRequestToken"
@@ -2372,9 +2372,9 @@ class WellArchitectedClient:
 
     def delete_template_share(
         self,
+        *,
         share_id: "capo_wellarchitected.types.share_id.ShareId",
         template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_request_token: Optional[
             "capo_wellarchitected.types.client_request_token.ClientRequestToken"
@@ -2428,8 +2428,8 @@ class WellArchitectedClient:
 
     def delete_workload(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_request_token: Optional[
             "capo_wellarchitected.types.client_request_token.ClientRequestToken"
@@ -2479,9 +2479,9 @@ class WellArchitectedClient:
 
     def delete_workload_share(
         self,
+        *,
         share_id: "capo_wellarchitected.types.share_id.ShareId",
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_request_token: Optional[
             "capo_wellarchitected.types.client_request_token.ClientRequestToken"
@@ -2532,8 +2532,8 @@ class WellArchitectedClient:
 
     def disassociate_lenses(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         lens_aliases: Optional[
             "capo_wellarchitected.types.lens_aliases.LensAliases"
@@ -2582,8 +2582,8 @@ class WellArchitectedClient:
 
     def disassociate_profiles(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         profile_arns: Optional[
             "capo_wellarchitected.types.profile_arns.ProfileArns"
@@ -2635,8 +2635,8 @@ class WellArchitectedClient:
 
     def export_lens(
         self,
-        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         *,
+        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         lens_version: Optional[
             "capo_wellarchitected.types.lens_version.LensVersion"
@@ -2689,9 +2689,9 @@ class WellArchitectedClient:
 
     def get_agent_context(
         self,
+        *,
         profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         id: "capo_wellarchitected.types.uuid.UUID",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> (
         "capo_wellarchitected.types.get_agent_context_response.GetAgentContextResponse"
@@ -2755,9 +2755,9 @@ class WellArchitectedClient:
 
     def get_agent_goal(
         self,
+        *,
         profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         id: "capo_wellarchitected.types.uuid.UUID",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.get_agent_goal_response.GetAgentGoalResponse":
         """<p>Retrieves detailed information about a specific optimization goal.</p>
@@ -2817,8 +2817,8 @@ class WellArchitectedClient:
 
     def get_agent_organizational_report(
         self,
-        report_id: "capo_wellarchitected.types.uuid.UUID",
         *,
+        report_id: "capo_wellarchitected.types.uuid.UUID",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.get_agent_organizational_report_response.GetAgentOrganizationalReportResponse":
         """<p>Retrieves metadata and current state for a single Organizational Report. The coverageSummary is populated once the report reaches COMPLETED and is absent for reports still in progress or in a failed state.</p>
@@ -2866,8 +2866,8 @@ class WellArchitectedClient:
 
     def wait_until_agent_organizational_report_completed(
         self,
-        report_id: "capo_wellarchitected.types.uuid.UUID",
         *,
+        report_id: "capo_wellarchitected.types.uuid.UUID",
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 600,
@@ -2876,10 +2876,10 @@ class WellArchitectedClient:
         """Wait for agent_organizational_report_completed.
 
         Args:
-            report_id (str): <p>Identifier of the report to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            report_id (str): <p>Identifier of the report to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2888,7 +2888,7 @@ class WellArchitectedClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_agent_organizational_report(  # noqa: F841
-                    report_id=report_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, report_id=report_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -2927,9 +2927,9 @@ class WellArchitectedClient:
 
     def get_agent_organizational_report_data(
         self,
+        *,
         report_id: "capo_wellarchitected.types.uuid.UUID",
         format: "capo_wellarchitected.types.organizational_report_format.OrganizationalReportFormat",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.get_agent_organizational_report_data_response.GetAgentOrganizationalReportDataResponse":
         """<p>Retrieves the data artifact for a completed Organizational Report as a short-lived presigned S3 URL. The response contains the URL in downloadUrl and its expiration in expiresAt. To have the service write the artifact directly into a caller-owned bucket instead, use SendAgentOrganizationalReportDataToS3.</p>
@@ -3019,8 +3019,8 @@ class WellArchitectedClient:
 
     def get_agent_profile(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> (
         "capo_wellarchitected.types.get_agent_profile_response.GetAgentProfileResponse"
@@ -3082,8 +3082,8 @@ class WellArchitectedClient:
 
     def get_agent_profile_policy(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.get_agent_profile_policy_response.GetAgentProfilePolicyResponse":
         """<p>Retrieves the resource-based policy attached to an Agent Profile. Only the profile owner can call this operation.</p>
@@ -3131,8 +3131,8 @@ class WellArchitectedClient:
 
     def get_agent_recommendation(
         self,
-        recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         *,
+        recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         remediation_type: Optional[
             "capo_wellarchitected.types.remediation_type.RemediationType"
@@ -3196,9 +3196,9 @@ class WellArchitectedClient:
 
     def get_agent_recommendation_generation(
         self,
+        *,
         profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         generation_id: "capo_wellarchitected.types.uuid.UUID",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.get_agent_recommendation_generation_response.GetAgentRecommendationGenerationResponse":
         """<important> <p>Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.</p> </important> <p>Retrieves information about a recommendation generation process, including its status, progress, and results. Recommendation generation is asynchronous: poll this operation until status reaches a terminal value of COMPLETED (results are ready) or ERROR (see errorDetails). Intermediate values are QUEUED and IN_PROGRESS.</p>
@@ -3260,8 +3260,8 @@ class WellArchitectedClient:
 
     def get_agent_recommendation_policy(
         self,
-        recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         *,
+        recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.get_agent_recommendation_policy_response.GetAgentRecommendationPolicyResponse":
         """<p>Retrieves the resource-based policy attached to an individual Agent Recommendation. The recommendation owner or any principal with profile write access on the parent profile can call this operation.</p>
@@ -3309,10 +3309,10 @@ class WellArchitectedClient:
 
     def get_answer(
         self,
+        *,
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         question_id: "capo_wellarchitected.types.question_id.QuestionId",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         milestone_number: Optional[
             "capo_wellarchitected.types.milestone_number.MilestoneNumber"
@@ -3501,8 +3501,8 @@ class WellArchitectedClient:
 
     def get_lens(
         self,
-        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         *,
+        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         lens_version: Optional[
             "capo_wellarchitected.types.lens_version.LensVersion"
@@ -3555,9 +3555,9 @@ class WellArchitectedClient:
 
     def get_lens_review(
         self,
+        *,
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         milestone_number: Optional[
             "capo_wellarchitected.types.milestone_number.MilestoneNumber"
@@ -3608,9 +3608,9 @@ class WellArchitectedClient:
 
     def get_lens_review_report(
         self,
+        *,
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         milestone_number: Optional[
             "capo_wellarchitected.types.milestone_number.MilestoneNumber"
@@ -3661,8 +3661,8 @@ class WellArchitectedClient:
 
     def get_lens_version_difference(
         self,
-        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         *,
+        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         base_lens_version: Optional[
             "capo_wellarchitected.types.lens_version.LensVersion"
@@ -3721,9 +3721,9 @@ class WellArchitectedClient:
 
     def get_milestone(
         self,
+        *,
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         milestone_number: "capo_wellarchitected.types.milestone_number.MilestoneNumber",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.get_milestone_output.GetMilestoneOutput":
         """<p>Get a milestone for an existing workload.</p>
@@ -3769,8 +3769,8 @@ class WellArchitectedClient:
 
     def get_profile(
         self,
-        profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         profile_version: Optional[
             "capo_wellarchitected.types.profile_version.ProfileVersion"
@@ -3865,8 +3865,8 @@ class WellArchitectedClient:
 
     def get_review_template(
         self,
-        template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> (
         "capo_wellarchitected.types.get_review_template_output.GetReviewTemplateOutput"
@@ -3916,10 +3916,10 @@ class WellArchitectedClient:
 
     def get_review_template_answer(
         self,
+        *,
         template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         question_id: "capo_wellarchitected.types.question_id.QuestionId",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.get_review_template_answer_output.GetReviewTemplateAnswerOutput":
         """<p>Get review template answer.</p>
@@ -3969,9 +3969,9 @@ class WellArchitectedClient:
 
     def get_review_template_lens_review(
         self,
+        *,
         template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.get_review_template_lens_review_output.GetReviewTemplateLensReviewOutput":
         """<p>Get a lens review associated with a review template.</p>
@@ -4020,8 +4020,8 @@ class WellArchitectedClient:
 
     def get_workload(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.get_workload_output.GetWorkloadOutput":
         """<p>Get an existing workload.</p>
@@ -4130,8 +4130,8 @@ class WellArchitectedClient:
 
     def list_agent_contexts(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         max_results: Optional[
             "capo_wellarchitected.types.max_results.MaxResults"
@@ -4198,8 +4198,8 @@ class WellArchitectedClient:
 
     def iter_list_agent_contexts(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         max_results: Optional[
             "capo_wellarchitected.types.max_results.MaxResults"
@@ -4209,8 +4209,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_agent_contexts(
-                profile_arn=profile_arn,
                 config_overrides=config_overrides,
+                profile_arn=profile_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4224,8 +4224,8 @@ class WellArchitectedClient:
 
     def list_agent_goals(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         max_results: Optional[
             "capo_wellarchitected.types.max_results.MaxResults"
@@ -4294,8 +4294,8 @@ class WellArchitectedClient:
 
     def iter_list_agent_goals(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         max_results: Optional[
             "capo_wellarchitected.types.max_results.MaxResults"
@@ -4305,8 +4305,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_agent_goals(
-                profile_arn=profile_arn,
                 config_overrides=config_overrides,
+                profile_arn=profile_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4498,8 +4498,8 @@ class WellArchitectedClient:
 
     def list_agent_recommendation_generations(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         recommendation_type: Optional[
             "capo_wellarchitected.types.recommendation_type.RecommendationType"
@@ -4563,8 +4563,8 @@ class WellArchitectedClient:
 
     def iter_list_agent_recommendation_generations(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         recommendation_type: Optional[
             "capo_wellarchitected.types.recommendation_type.RecommendationType"
@@ -4577,8 +4577,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_agent_recommendation_generations(
-                profile_arn=profile_arn,
                 config_overrides=config_overrides,
+                profile_arn=profile_arn,
                 recommendation_type=recommendation_type,
                 max_results=max_results,
                 next_token=_token,
@@ -4593,8 +4593,8 @@ class WellArchitectedClient:
 
     def list_agent_recommendation_items(
         self,
-        recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         *,
+        recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         type: Optional[
             "capo_wellarchitected.types.recommendation_item_type.RecommendationItemType"
@@ -4658,8 +4658,8 @@ class WellArchitectedClient:
 
     def iter_list_agent_recommendation_items(
         self,
-        recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         *,
+        recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         type: Optional[
             "capo_wellarchitected.types.recommendation_item_type.RecommendationItemType"
@@ -4672,8 +4672,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_agent_recommendation_items(
-                recommendation_arn=recommendation_arn,
                 config_overrides=config_overrides,
+                recommendation_arn=recommendation_arn,
                 type=type,
                 max_results=max_results,
                 next_token=_token,
@@ -4688,8 +4688,8 @@ class WellArchitectedClient:
 
     def list_agent_recommendations(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         max_results: Optional[
             "capo_wellarchitected.types.max_results.MaxResults"
@@ -4767,8 +4767,8 @@ class WellArchitectedClient:
 
     def iter_list_agent_recommendations(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         max_results: Optional[
             "capo_wellarchitected.types.max_results.MaxResults"
@@ -4782,8 +4782,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_agent_recommendations(
-                profile_arn=profile_arn,
                 config_overrides=config_overrides,
+                profile_arn=profile_arn,
                 max_results=max_results,
                 next_token=_token,
                 state=state,
@@ -4799,9 +4799,9 @@ class WellArchitectedClient:
 
     def list_answers(
         self,
+        *,
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         pillar_id: Optional["capo_wellarchitected.types.pillar_id.PillarId"] = None,
         milestone_number: Optional[
@@ -4872,9 +4872,9 @@ class WellArchitectedClient:
 
     def iter_list_answers(
         self,
+        *,
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         pillar_id: Optional["capo_wellarchitected.types.pillar_id.PillarId"] = None,
         milestone_number: Optional[
@@ -4891,9 +4891,9 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_answers(
+                config_overrides=config_overrides,
                 workload_id=workload_id,
                 lens_alias=lens_alias,
-                config_overrides=config_overrides,
                 pillar_id=pillar_id,
                 milestone_number=milestone_number,
                 next_token=_token,
@@ -4908,8 +4908,8 @@ class WellArchitectedClient:
 
     def list_check_details(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         next_token: Optional["capo_wellarchitected.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4979,8 +4979,8 @@ class WellArchitectedClient:
 
     def iter_list_check_details(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         next_token: Optional["capo_wellarchitected.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4996,8 +4996,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_check_details(
-                workload_id=workload_id,
                 config_overrides=config_overrides,
+                workload_id=workload_id,
                 next_token=_token,
                 max_results=max_results,
                 lens_arn=lens_arn,
@@ -5013,8 +5013,8 @@ class WellArchitectedClient:
 
     def list_check_summaries(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         next_token: Optional["capo_wellarchitected.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -5084,8 +5084,8 @@ class WellArchitectedClient:
 
     def iter_list_check_summaries(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         next_token: Optional["capo_wellarchitected.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -5101,8 +5101,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_check_summaries(
-                workload_id=workload_id,
                 config_overrides=config_overrides,
+                workload_id=workload_id,
                 next_token=_token,
                 max_results=max_results,
                 lens_arn=lens_arn,
@@ -5213,9 +5213,9 @@ class WellArchitectedClient:
 
     def list_lens_review_improvements(
         self,
+        *,
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         pillar_id: Optional["capo_wellarchitected.types.pillar_id.PillarId"] = None,
         milestone_number: Optional[
@@ -5286,9 +5286,9 @@ class WellArchitectedClient:
 
     def iter_list_lens_review_improvements(
         self,
+        *,
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         pillar_id: Optional["capo_wellarchitected.types.pillar_id.PillarId"] = None,
         milestone_number: Optional[
@@ -5305,9 +5305,9 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_lens_review_improvements(
+                config_overrides=config_overrides,
                 workload_id=workload_id,
                 lens_alias=lens_alias,
-                config_overrides=config_overrides,
                 pillar_id=pillar_id,
                 milestone_number=milestone_number,
                 next_token=_token,
@@ -5322,8 +5322,8 @@ class WellArchitectedClient:
 
     def list_lens_reviews(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         milestone_number: Optional[
             "capo_wellarchitected.types.milestone_number.MilestoneNumber"
@@ -5381,8 +5381,8 @@ class WellArchitectedClient:
 
     def iter_list_lens_reviews(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         milestone_number: Optional[
             "capo_wellarchitected.types.milestone_number.MilestoneNumber"
@@ -5395,8 +5395,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_lens_reviews(
-                workload_id=workload_id,
                 config_overrides=config_overrides,
+                workload_id=workload_id,
                 milestone_number=milestone_number,
                 next_token=_token,
                 max_results=max_results,
@@ -5409,8 +5409,8 @@ class WellArchitectedClient:
 
     def list_lens_shares(
         self,
-        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         *,
+        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         shared_with_prefix: Optional[
             "capo_wellarchitected.types.shared_with_prefix.SharedWithPrefix"
@@ -5475,8 +5475,8 @@ class WellArchitectedClient:
 
     def iter_list_lens_shares(
         self,
-        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         *,
+        lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         shared_with_prefix: Optional[
             "capo_wellarchitected.types.shared_with_prefix.SharedWithPrefix"
@@ -5490,8 +5490,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_lens_shares(
-                lens_alias=lens_alias,
                 config_overrides=config_overrides,
+                lens_alias=lens_alias,
                 shared_with_prefix=shared_with_prefix,
                 next_token=_token,
                 max_results=max_results,
@@ -5505,8 +5505,8 @@ class WellArchitectedClient:
 
     def list_milestones(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         next_token: Optional["capo_wellarchitected.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -5559,8 +5559,8 @@ class WellArchitectedClient:
 
     def iter_list_milestones(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         next_token: Optional["capo_wellarchitected.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -5570,8 +5570,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_milestones(
-                workload_id=workload_id,
                 config_overrides=config_overrides,
+                workload_id=workload_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5852,8 +5852,8 @@ class WellArchitectedClient:
 
     def list_profile_shares(
         self,
-        profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         shared_with_prefix: Optional[
             "capo_wellarchitected.types.shared_with_prefix.SharedWithPrefix"
@@ -5921,8 +5921,8 @@ class WellArchitectedClient:
 
     def iter_list_profile_shares(
         self,
-        profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         shared_with_prefix: Optional[
             "capo_wellarchitected.types.shared_with_prefix.SharedWithPrefix"
@@ -5936,8 +5936,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_profile_shares(
-                profile_arn=profile_arn,
                 config_overrides=config_overrides,
+                profile_arn=profile_arn,
                 shared_with_prefix=shared_with_prefix,
                 next_token=_token,
                 max_results=max_results,
@@ -5951,9 +5951,9 @@ class WellArchitectedClient:
 
     def list_review_template_answers(
         self,
+        *,
         template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         pillar_id: Optional["capo_wellarchitected.types.pillar_id.PillarId"] = None,
         next_token: Optional["capo_wellarchitected.types.next_token.NextToken"] = None,
@@ -6014,9 +6014,9 @@ class WellArchitectedClient:
 
     def iter_list_review_template_answers(
         self,
+        *,
         template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         pillar_id: Optional["capo_wellarchitected.types.pillar_id.PillarId"] = None,
         next_token: Optional["capo_wellarchitected.types.next_token.NextToken"] = None,
@@ -6027,9 +6027,9 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_review_template_answers(
+                config_overrides=config_overrides,
                 template_arn=template_arn,
                 lens_alias=lens_alias,
-                config_overrides=config_overrides,
                 pillar_id=pillar_id,
                 next_token=_token,
                 max_results=max_results,
@@ -6238,8 +6238,8 @@ class WellArchitectedClient:
 
     def list_tags_for_resource(
         self,
-        workload_arn: "capo_wellarchitected.types.workload_arn.WorkloadArn",
         *,
+        workload_arn: "capo_wellarchitected.types.workload_arn.WorkloadArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>List the tags for a resource.</p> <note> <p>The WorkloadArn parameter can be a workload ARN, a custom lens ARN, a profile ARN, or review template ARN.</p> </note>
@@ -6281,8 +6281,8 @@ class WellArchitectedClient:
 
     def list_template_shares(
         self,
-        template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         shared_with_prefix: Optional[
             "capo_wellarchitected.types.shared_with_prefix.SharedWithPrefix"
@@ -6348,8 +6348,8 @@ class WellArchitectedClient:
 
     def iter_list_template_shares(
         self,
-        template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         shared_with_prefix: Optional[
             "capo_wellarchitected.types.shared_with_prefix.SharedWithPrefix"
@@ -6363,8 +6363,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_template_shares(
-                template_arn=template_arn,
                 config_overrides=config_overrides,
+                template_arn=template_arn,
                 shared_with_prefix=shared_with_prefix,
                 next_token=_token,
                 max_results=max_results,
@@ -6464,8 +6464,8 @@ class WellArchitectedClient:
 
     def list_workload_shares(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         shared_with_prefix: Optional[
             "capo_wellarchitected.types.shared_with_prefix.SharedWithPrefix"
@@ -6530,8 +6530,8 @@ class WellArchitectedClient:
 
     def iter_list_workload_shares(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         shared_with_prefix: Optional[
             "capo_wellarchitected.types.shared_with_prefix.SharedWithPrefix"
@@ -6545,8 +6545,8 @@ class WellArchitectedClient:
         _token = next_token
         while True:
             _response = self.list_workload_shares(
-                workload_id=workload_id,
                 config_overrides=config_overrides,
+                workload_id=workload_id,
                 shared_with_prefix=shared_with_prefix,
                 next_token=_token,
                 max_results=max_results,
@@ -6560,8 +6560,8 @@ class WellArchitectedClient:
 
     def put_agent_preferences(
         self,
-        preferences: "capo_wellarchitected.types.preference_updates.PreferenceUpdates",
         *,
+        preferences: "capo_wellarchitected.types.preference_updates.PreferenceUpdates",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.put_agent_preferences_response.PutAgentPreferencesResponse":
         """<p>Creates or replaces the caller's Well-Architected Agent preferences. Each supplied update sets the desired state of one preference. Preferences not named in the request are left unchanged. Enabling or disabling is performed synchronously, so a failure to reach the requested state is returned as a modeled exception rather than a FAILED status. On success the operation returns an empty response. Call GetAgentPreferences to read the resulting state. The account the preferences belong to is inferred from the caller's authorization context.</p>
@@ -6609,9 +6609,9 @@ class WellArchitectedClient:
 
     def put_agent_profile_policy(
         self,
+        *,
         profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         policy: "capo_wellarchitected.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.put_agent_profile_policy_response.PutAgentProfilePolicyResponse":
         """<p>Attaches or replaces a resource-based policy on an Agent Profile. The policy controls cross-account access to the profile and its child resources such as recommendations, goals, and contexts. Only the profile owner can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators.</p>
@@ -6661,9 +6661,9 @@ class WellArchitectedClient:
 
     def put_agent_recommendation_feedback(
         self,
+        *,
         recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         type: "capo_wellarchitected.types.recommendation_feedback_type.RecommendationFeedbackType",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         feedback_category: Optional[
             "capo_wellarchitected.types.feedback_category.FeedbackCategory"
@@ -6737,9 +6737,9 @@ class WellArchitectedClient:
 
     def put_agent_recommendation_policy(
         self,
+        *,
         recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         policy: "capo_wellarchitected.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.put_agent_recommendation_policy_response.PutAgentRecommendationPolicyResponse":
         """<p>Attaches or replaces a resource-based policy on an individual Agent Recommendation. The policy controls cross-account access to the recommendation and its child resources such as items and remediations. The recommendation owner or any principal with profile write access on the parent profile can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators.</p>
@@ -6789,11 +6789,11 @@ class WellArchitectedClient:
 
     def send_agent_organizational_report_data_to_s3(
         self,
+        *,
         report_id: "capo_wellarchitected.types.uuid.UUID",
         format: "capo_wellarchitected.types.organizational_report_format.OrganizationalReportFormat",
         bucket_arn: "capo_wellarchitected.types.s3_bucket_arn.S3BucketArn",
         object_key: "capo_wellarchitected.types.s3_object_key.S3ObjectKey",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
     ) -> "capo_wellarchitected.types.send_agent_organizational_report_data_to_s3_response.SendAgentOrganizationalReportDataToS3Response":
         """<p>Writes the data artifact for a completed Organizational Report directly into a caller-owned S3 bucket. The artifact is written in the requested format to the supplied bucketArn and objectKey, and the resulting S3 location is returned in deliveredTo. This operation creates an S3 object and should not be retried indiscriminately. To download the artifact through a short-lived presigned URL instead, use GetAgentOrganizationalReportData.</p>
@@ -6847,9 +6847,9 @@ class WellArchitectedClient:
 
     def start_agent_recommendation_generation(
         self,
+        *,
         profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         types: "capo_wellarchitected.types.recommendation_types.RecommendationTypes",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         name: Optional[str] = None,
         additional_context: Optional[
@@ -6926,8 +6926,8 @@ class WellArchitectedClient:
 
     def tag_resource(
         self,
-        workload_arn: "capo_wellarchitected.types.workload_arn.WorkloadArn",
         *,
+        workload_arn: "capo_wellarchitected.types.workload_arn.WorkloadArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         tags: Optional["capo_wellarchitected.types.tag_map.TagMap"] = None,
     ) -> "capo_wellarchitected.types.tag_resource_output.TagResourceOutput":
@@ -6975,8 +6975,8 @@ class WellArchitectedClient:
 
     def untag_resource(
         self,
-        workload_arn: "capo_wellarchitected.types.workload_arn.WorkloadArn",
         *,
+        workload_arn: "capo_wellarchitected.types.workload_arn.WorkloadArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         tag_keys: Optional["capo_wellarchitected.types.tag_key_list.TagKeyList"] = None,
     ) -> "capo_wellarchitected.types.untag_resource_output.UntagResourceOutput":
@@ -7024,9 +7024,9 @@ class WellArchitectedClient:
 
     def update_agent_context(
         self,
+        *,
         profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         id: "capo_wellarchitected.types.uuid.UUID",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_token: Optional[str] = None,
         title: Optional[
@@ -7116,9 +7116,9 @@ class WellArchitectedClient:
 
     def update_agent_goal(
         self,
+        *,
         profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         id: "capo_wellarchitected.types.uuid.UUID",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_token: Optional[str] = None,
         pillars: Optional["capo_wellarchitected.types.pillars.Pillars"] = None,
@@ -7218,8 +7218,8 @@ class WellArchitectedClient:
 
     def update_agent_organizational_profile(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_token: Optional[str] = None,
         display_name: Optional[
@@ -7329,8 +7329,8 @@ class WellArchitectedClient:
 
     def update_agent_profile(
         self,
-        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.agent_profile_arn.AgentProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_token: Optional[str] = None,
         display_name: Optional[
@@ -7445,9 +7445,9 @@ class WellArchitectedClient:
 
     def update_agent_recommendation_status(
         self,
+        *,
         recommendation_arn: "capo_wellarchitected.types.agent_recommendation_arn.AgentRecommendationArn",
         status: "capo_wellarchitected.types.recommendation_status.RecommendationStatus",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         update_reason: Optional[
             "capo_wellarchitected.types.sensitive_string.SensitiveString"
@@ -7515,10 +7515,10 @@ class WellArchitectedClient:
 
     def update_answer(
         self,
+        *,
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         question_id: "capo_wellarchitected.types.question_id.QuestionId",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         selected_choices: Optional[
             "capo_wellarchitected.types.selected_choices.SelectedChoices"
@@ -7654,8 +7654,8 @@ class WellArchitectedClient:
 
     def update_integration(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_request_token: Optional[
             "capo_wellarchitected.types.client_request_token.ClientRequestToken"
@@ -7713,9 +7713,9 @@ class WellArchitectedClient:
 
     def update_lens_review(
         self,
+        *,
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         lens_notes: Optional["capo_wellarchitected.types.notes.Notes"] = None,
         pillar_notes: Optional[
@@ -7778,8 +7778,8 @@ class WellArchitectedClient:
 
     def update_profile(
         self,
-        profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
         *,
+        profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         profile_description: Optional[
             "capo_wellarchitected.types.profile_description.ProfileDescription"
@@ -7840,8 +7840,8 @@ class WellArchitectedClient:
 
     def update_review_template(
         self,
-        template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         template_name: Optional[
             "capo_wellarchitected.types.template_name.TemplateName"
@@ -7917,10 +7917,10 @@ class WellArchitectedClient:
 
     def update_review_template_answer(
         self,
+        *,
         template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
         question_id: "capo_wellarchitected.types.question_id.QuestionId",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         selected_choices: Optional[
             "capo_wellarchitected.types.selected_choices.SelectedChoices"
@@ -7996,9 +7996,9 @@ class WellArchitectedClient:
 
     def update_review_template_lens_review(
         self,
+        *,
         template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         lens_notes: Optional["capo_wellarchitected.types.notes.Notes"] = None,
         pillar_notes: Optional[
@@ -8056,8 +8056,8 @@ class WellArchitectedClient:
 
     def update_share_invitation(
         self,
-        share_invitation_id: "capo_wellarchitected.types.share_invitation_id.ShareInvitationId",
         *,
+        share_invitation_id: "capo_wellarchitected.types.share_invitation_id.ShareInvitationId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         share_invitation_action: Optional[
             "capo_wellarchitected.types.share_invitation_action.ShareInvitationAction"
@@ -8111,8 +8111,8 @@ class WellArchitectedClient:
 
     def update_workload(
         self,
-        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         *,
+        workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         workload_name: Optional[
             "capo_wellarchitected.types.workload_name.WorkloadName"
@@ -8249,9 +8249,9 @@ class WellArchitectedClient:
 
     def update_workload_share(
         self,
+        *,
         share_id: "capo_wellarchitected.types.share_id.ShareId",
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         permission_type: Optional[
             "capo_wellarchitected.types.permission_type.PermissionType"
@@ -8303,9 +8303,9 @@ class WellArchitectedClient:
 
     def upgrade_lens_review(
         self,
+        *,
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         milestone_name: Optional[
             "capo_wellarchitected.types.milestone_name.MilestoneName"
@@ -8361,9 +8361,9 @@ class WellArchitectedClient:
 
     def upgrade_profile_version(
         self,
+        *,
         workload_id: "capo_wellarchitected.types.workload_id.WorkloadId",
         profile_arn: "capo_wellarchitected.types.profile_arn.ProfileArn",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         milestone_name: Optional[
             "capo_wellarchitected.types.milestone_name.MilestoneName"
@@ -8423,9 +8423,9 @@ class WellArchitectedClient:
 
     def upgrade_review_template_lens_review(
         self,
+        *,
         template_arn: "capo_wellarchitected.types.template_arn.TemplateArn",
         lens_alias: "capo_wellarchitected.types.lens_alias.LensAlias",
-        *,
         config_overrides: Optional[WellArchitectedClientConfig] = None,
         client_request_token: Optional[
             "capo_wellarchitected.types.client_request_token.ClientRequestToken"

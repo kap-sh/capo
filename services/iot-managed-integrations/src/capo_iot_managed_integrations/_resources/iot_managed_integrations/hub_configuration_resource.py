@@ -78,8 +78,8 @@ class HubConfigurationResource:
 
     def put_hub_configuration(
         self,
-        hub_token_timer_expiry_setting_in_seconds: "capo_iot_managed_integrations.types.hub_token_timer_expiry_setting_in_seconds.HubTokenTimerExpirySettingInSeconds",
         *,
+        hub_token_timer_expiry_setting_in_seconds: "capo_iot_managed_integrations.types.hub_token_timer_expiry_setting_in_seconds.HubTokenTimerExpirySettingInSeconds",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.put_hub_configuration_response.PutHubConfigurationResponse":
         """<p>Update a hub configuration.</p>
@@ -178,8 +178,8 @@ class AsyncHubConfigurationResource:
 
     async def put_hub_configuration(
         self,
-        hub_token_timer_expiry_setting_in_seconds: "capo_iot_managed_integrations.types.hub_token_timer_expiry_setting_in_seconds.HubTokenTimerExpirySettingInSeconds",
         *,
+        hub_token_timer_expiry_setting_in_seconds: "capo_iot_managed_integrations.types.hub_token_timer_expiry_setting_in_seconds.HubTokenTimerExpirySettingInSeconds",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.put_hub_configuration_response.PutHubConfigurationResponse":
         """<p>Update a hub configuration.</p>

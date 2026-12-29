@@ -364,8 +364,8 @@ class GreengrassClient:
 
     def associate_role_to_group(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         role_arn: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.associate_role_to_group_response.AssociateRoleToGroupResponse":
@@ -519,8 +519,8 @@ class GreengrassClient:
 
     def create_connector_definition_version(
         self,
-        connector_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        connector_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         amzn_client_token: Optional["capo_greengrass.types.__string.__string"] = None,
         connectors: Optional[
@@ -633,8 +633,8 @@ class GreengrassClient:
 
     def create_core_definition_version(
         self,
-        core_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        core_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         amzn_client_token: Optional["capo_greengrass.types.__string.__string"] = None,
         cores: Optional["capo_greengrass.types.__list_of_core.__listOfCore"] = None,
@@ -686,8 +686,8 @@ class GreengrassClient:
 
     def create_deployment(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         amzn_client_token: Optional["capo_greengrass.types.__string.__string"] = None,
         deployment_id: Optional["capo_greengrass.types.__string.__string"] = None,
@@ -808,8 +808,8 @@ class GreengrassClient:
 
     def create_device_definition_version(
         self,
-        device_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        device_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         amzn_client_token: Optional["capo_greengrass.types.__string.__string"] = None,
         devices: Optional[
@@ -922,8 +922,8 @@ class GreengrassClient:
 
     def create_function_definition_version(
         self,
-        function_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        function_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         amzn_client_token: Optional["capo_greengrass.types.__string.__string"] = None,
         default_config: Optional[
@@ -1042,8 +1042,8 @@ class GreengrassClient:
 
     def create_group_certificate_authority(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         amzn_client_token: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.create_group_certificate_authority_response.CreateGroupCertificateAuthorityResponse":
@@ -1092,8 +1092,8 @@ class GreengrassClient:
 
     def create_group_version(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         amzn_client_token: Optional["capo_greengrass.types.__string.__string"] = None,
         connector_definition_version_arn: Optional[
@@ -1248,8 +1248,8 @@ class GreengrassClient:
 
     def create_logger_definition_version(
         self,
-        logger_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        logger_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         amzn_client_token: Optional["capo_greengrass.types.__string.__string"] = None,
         loggers: Optional[
@@ -1362,8 +1362,8 @@ class GreengrassClient:
 
     def create_resource_definition_version(
         self,
-        resource_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        resource_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         amzn_client_token: Optional["capo_greengrass.types.__string.__string"] = None,
         resources: Optional[
@@ -1552,8 +1552,8 @@ class GreengrassClient:
 
     def create_subscription_definition_version(
         self,
-        subscription_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        subscription_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         amzn_client_token: Optional["capo_greengrass.types.__string.__string"] = None,
         subscriptions: Optional[
@@ -1607,8 +1607,8 @@ class GreengrassClient:
 
     def delete_connector_definition(
         self,
-        connector_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        connector_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.delete_connector_definition_response.DeleteConnectorDefinitionResponse":
         """Deletes a connector definition.
@@ -1652,8 +1652,8 @@ class GreengrassClient:
 
     def delete_core_definition(
         self,
-        core_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        core_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.delete_core_definition_response.DeleteCoreDefinitionResponse":
         """Deletes a core definition.
@@ -1697,8 +1697,8 @@ class GreengrassClient:
 
     def delete_device_definition(
         self,
-        device_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        device_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.delete_device_definition_response.DeleteDeviceDefinitionResponse":
         """Deletes a device definition.
@@ -1742,8 +1742,8 @@ class GreengrassClient:
 
     def delete_function_definition(
         self,
-        function_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        function_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.delete_function_definition_response.DeleteFunctionDefinitionResponse":
         """Deletes a Lambda function definition.
@@ -1787,8 +1787,8 @@ class GreengrassClient:
 
     def delete_group(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.delete_group_response.DeleteGroupResponse":
         """Deletes a group.
@@ -1832,8 +1832,8 @@ class GreengrassClient:
 
     def delete_logger_definition(
         self,
-        logger_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        logger_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.delete_logger_definition_response.DeleteLoggerDefinitionResponse":
         """Deletes a logger definition.
@@ -1877,8 +1877,8 @@ class GreengrassClient:
 
     def delete_resource_definition(
         self,
-        resource_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        resource_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.delete_resource_definition_response.DeleteResourceDefinitionResponse":
         """Deletes a resource definition.
@@ -1922,8 +1922,8 @@ class GreengrassClient:
 
     def delete_subscription_definition(
         self,
-        subscription_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        subscription_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.delete_subscription_definition_response.DeleteSubscriptionDefinitionResponse":
         """Deletes a subscription definition.
@@ -1967,8 +1967,8 @@ class GreengrassClient:
 
     def disassociate_role_from_group(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.disassociate_role_from_group_response.DisassociateRoleFromGroupResponse":
         """Disassociates the role from a group.
@@ -2050,8 +2050,8 @@ class GreengrassClient:
 
     def get_associated_role(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_associated_role_response.GetAssociatedRoleResponse":
         """Retrieves the role associated with a particular group.
@@ -2096,8 +2096,8 @@ class GreengrassClient:
 
     def get_bulk_deployment_status(
         self,
-        bulk_deployment_id: "capo_greengrass.types.__string.__string",
         *,
+        bulk_deployment_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_bulk_deployment_status_response.GetBulkDeploymentStatusResponse":
         """Returns the status of a bulk deployment.
@@ -2141,8 +2141,8 @@ class GreengrassClient:
 
     def get_connectivity_info(
         self,
-        thing_name: "capo_greengrass.types.__string.__string",
         *,
+        thing_name: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_connectivity_info_response.GetConnectivityInfoResponse":
         """Retrieves the connectivity information for a core.
@@ -2187,8 +2187,8 @@ class GreengrassClient:
 
     def get_connector_definition(
         self,
-        connector_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        connector_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_connector_definition_response.GetConnectorDefinitionResponse":
         """Retrieves information about a connector definition.
@@ -2232,9 +2232,9 @@ class GreengrassClient:
 
     def get_connector_definition_version(
         self,
+        *,
         connector_definition_id: "capo_greengrass.types.__string.__string",
         connector_definition_version_id: "capo_greengrass.types.__string.__string",
-        *,
         config_overrides: Optional[GreengrassClientConfig] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.get_connector_definition_version_response.GetConnectorDefinitionVersionResponse":
@@ -2284,8 +2284,8 @@ class GreengrassClient:
 
     def get_core_definition(
         self,
-        core_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        core_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_core_definition_response.GetCoreDefinitionResponse":
         """Retrieves information about a core definition version.
@@ -2329,9 +2329,9 @@ class GreengrassClient:
 
     def get_core_definition_version(
         self,
+        *,
         core_definition_id: "capo_greengrass.types.__string.__string",
         core_definition_version_id: "capo_greengrass.types.__string.__string",
-        *,
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_core_definition_version_response.GetCoreDefinitionVersionResponse":
         """Retrieves information about a core definition version.
@@ -2377,9 +2377,9 @@ class GreengrassClient:
 
     def get_deployment_status(
         self,
+        *,
         deployment_id: "capo_greengrass.types.__string.__string",
         group_id: "capo_greengrass.types.__string.__string",
-        *,
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_deployment_status_response.GetDeploymentStatusResponse":
         """Returns the status of a deployment.
@@ -2425,8 +2425,8 @@ class GreengrassClient:
 
     def get_device_definition(
         self,
-        device_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        device_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_device_definition_response.GetDeviceDefinitionResponse":
         """Retrieves information about a device definition.
@@ -2470,9 +2470,9 @@ class GreengrassClient:
 
     def get_device_definition_version(
         self,
+        *,
         device_definition_id: "capo_greengrass.types.__string.__string",
         device_definition_version_id: "capo_greengrass.types.__string.__string",
-        *,
         config_overrides: Optional[GreengrassClientConfig] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.get_device_definition_version_response.GetDeviceDefinitionVersionResponse":
@@ -2522,8 +2522,8 @@ class GreengrassClient:
 
     def get_function_definition(
         self,
-        function_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        function_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_function_definition_response.GetFunctionDefinitionResponse":
         """Retrieves information about a Lambda function definition, including its creation time and latest version.
@@ -2567,9 +2567,9 @@ class GreengrassClient:
 
     def get_function_definition_version(
         self,
+        *,
         function_definition_id: "capo_greengrass.types.__string.__string",
         function_definition_version_id: "capo_greengrass.types.__string.__string",
-        *,
         config_overrides: Optional[GreengrassClientConfig] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.get_function_definition_version_response.GetFunctionDefinitionVersionResponse":
@@ -2619,8 +2619,8 @@ class GreengrassClient:
 
     def get_group(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_group_response.GetGroupResponse":
         """Retrieves information about a group.
@@ -2664,9 +2664,9 @@ class GreengrassClient:
 
     def get_group_certificate_authority(
         self,
+        *,
         certificate_authority_id: "capo_greengrass.types.__string.__string",
         group_id: "capo_greengrass.types.__string.__string",
-        *,
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_group_certificate_authority_response.GetGroupCertificateAuthorityResponse":
         """Retreives the CA associated with a group. Returns the public key of the CA.
@@ -2713,8 +2713,8 @@ class GreengrassClient:
 
     def get_group_certificate_configuration(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_group_certificate_configuration_response.GetGroupCertificateConfigurationResponse":
         """Retrieves the current configuration for the CA used by the group.
@@ -2759,9 +2759,9 @@ class GreengrassClient:
 
     def get_group_version(
         self,
+        *,
         group_id: "capo_greengrass.types.__string.__string",
         group_version_id: "capo_greengrass.types.__string.__string",
-        *,
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_group_version_response.GetGroupVersionResponse":
         """Retrieves information about a group version.
@@ -2807,8 +2807,8 @@ class GreengrassClient:
 
     def get_logger_definition(
         self,
-        logger_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        logger_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_logger_definition_response.GetLoggerDefinitionResponse":
         """Retrieves information about a logger definition.
@@ -2852,9 +2852,9 @@ class GreengrassClient:
 
     def get_logger_definition_version(
         self,
+        *,
         logger_definition_id: "capo_greengrass.types.__string.__string",
         logger_definition_version_id: "capo_greengrass.types.__string.__string",
-        *,
         config_overrides: Optional[GreengrassClientConfig] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.get_logger_definition_version_response.GetLoggerDefinitionVersionResponse":
@@ -2904,8 +2904,8 @@ class GreengrassClient:
 
     def get_resource_definition(
         self,
-        resource_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        resource_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_resource_definition_response.GetResourceDefinitionResponse":
         """Retrieves information about a resource definition, including its creation time and latest version.
@@ -2949,9 +2949,9 @@ class GreengrassClient:
 
     def get_resource_definition_version(
         self,
+        *,
         resource_definition_id: "capo_greengrass.types.__string.__string",
         resource_definition_version_id: "capo_greengrass.types.__string.__string",
-        *,
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_resource_definition_version_response.GetResourceDefinitionVersionResponse":
         """Retrieves information about a resource definition version, including which resources are included in the version.
@@ -3034,8 +3034,8 @@ class GreengrassClient:
 
     def get_subscription_definition(
         self,
-        subscription_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        subscription_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_subscription_definition_response.GetSubscriptionDefinitionResponse":
         """Retrieves information about a subscription definition.
@@ -3079,9 +3079,9 @@ class GreengrassClient:
 
     def get_subscription_definition_version(
         self,
+        *,
         subscription_definition_id: "capo_greengrass.types.__string.__string",
         subscription_definition_version_id: "capo_greengrass.types.__string.__string",
-        *,
         config_overrides: Optional[GreengrassClientConfig] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.get_subscription_definition_version_response.GetSubscriptionDefinitionVersionResponse":
@@ -3131,8 +3131,8 @@ class GreengrassClient:
 
     def get_thing_runtime_configuration(
         self,
-        thing_name: "capo_greengrass.types.__string.__string",
         *,
+        thing_name: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.get_thing_runtime_configuration_response.GetThingRuntimeConfigurationResponse":
         """Get the runtime configuration of a thing.
@@ -3177,8 +3177,8 @@ class GreengrassClient:
 
     def list_bulk_deployment_detailed_reports(
         self,
-        bulk_deployment_id: "capo_greengrass.types.__string.__string",
         *,
+        bulk_deployment_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         max_results: Optional["capo_greengrass.types.__string.__string"] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
@@ -3327,8 +3327,8 @@ class GreengrassClient:
 
     def list_connector_definition_versions(
         self,
-        connector_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        connector_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         max_results: Optional["capo_greengrass.types.__string.__string"] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
@@ -3428,8 +3428,8 @@ class GreengrassClient:
 
     def list_core_definition_versions(
         self,
-        core_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        core_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         max_results: Optional["capo_greengrass.types.__string.__string"] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
@@ -3481,8 +3481,8 @@ class GreengrassClient:
 
     def list_deployments(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         max_results: Optional["capo_greengrass.types.__string.__string"] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
@@ -3582,8 +3582,8 @@ class GreengrassClient:
 
     def list_device_definition_versions(
         self,
-        device_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        device_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         max_results: Optional["capo_greengrass.types.__string.__string"] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
@@ -3683,8 +3683,8 @@ class GreengrassClient:
 
     def list_function_definition_versions(
         self,
-        function_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        function_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         max_results: Optional["capo_greengrass.types.__string.__string"] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
@@ -3736,8 +3736,8 @@ class GreengrassClient:
 
     def list_group_certificate_authorities(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.list_group_certificate_authorities_response.ListGroupCertificateAuthoritiesResponse":
         """Retrieves the current CAs for a group.
@@ -3830,8 +3830,8 @@ class GreengrassClient:
 
     def list_group_versions(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         max_results: Optional["capo_greengrass.types.__string.__string"] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
@@ -3931,8 +3931,8 @@ class GreengrassClient:
 
     def list_logger_definition_versions(
         self,
-        logger_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        logger_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         max_results: Optional["capo_greengrass.types.__string.__string"] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
@@ -4032,8 +4032,8 @@ class GreengrassClient:
 
     def list_resource_definition_versions(
         self,
-        resource_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        resource_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         max_results: Optional["capo_greengrass.types.__string.__string"] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
@@ -4133,8 +4133,8 @@ class GreengrassClient:
 
     def list_subscription_definition_versions(
         self,
-        subscription_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        subscription_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         max_results: Optional["capo_greengrass.types.__string.__string"] = None,
         next_token: Optional["capo_greengrass.types.__string.__string"] = None,
@@ -4186,8 +4186,8 @@ class GreengrassClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_greengrass.types.__string.__string",
         *,
+        resource_arn: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> "capo_greengrass.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """Retrieves a list of resource tags for a resource arn.
@@ -4231,8 +4231,8 @@ class GreengrassClient:
 
     def reset_deployments(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         amzn_client_token: Optional["capo_greengrass.types.__string.__string"] = None,
         force: Optional["capo_greengrass.types.__boolean.__boolean"] = None,
@@ -4341,8 +4341,8 @@ class GreengrassClient:
 
     def stop_bulk_deployment(
         self,
-        bulk_deployment_id: "capo_greengrass.types.__string.__string",
         *,
+        bulk_deployment_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
     ) -> (
         "capo_greengrass.types.stop_bulk_deployment_response.StopBulkDeploymentResponse"
@@ -4388,8 +4388,8 @@ class GreengrassClient:
 
     def tag_resource(
         self,
-        resource_arn: "capo_greengrass.types.__string.__string",
         *,
+        resource_arn: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         tags: Optional["capo_greengrass.types.tags.Tags"] = None,
     ) -> None:
@@ -4434,8 +4434,8 @@ class GreengrassClient:
 
     def untag_resource(
         self,
-        resource_arn: "capo_greengrass.types.__string.__string",
         *,
+        resource_arn: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         tag_keys: Optional[
             "capo_greengrass.types.__list_of__string.__listOf__string"
@@ -4483,8 +4483,8 @@ class GreengrassClient:
 
     def update_connectivity_info(
         self,
-        thing_name: "capo_greengrass.types.__string.__string",
         *,
+        thing_name: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         connectivity_info: Optional[
             "capo_greengrass.types.__list_of_connectivity_info.__listOfConnectivityInfo"
@@ -4535,8 +4535,8 @@ class GreengrassClient:
 
     def update_connector_definition(
         self,
-        connector_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        connector_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         name: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.update_connector_definition_response.UpdateConnectorDefinitionResponse":
@@ -4584,8 +4584,8 @@ class GreengrassClient:
 
     def update_core_definition(
         self,
-        core_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        core_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         name: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.update_core_definition_response.UpdateCoreDefinitionResponse":
@@ -4633,8 +4633,8 @@ class GreengrassClient:
 
     def update_device_definition(
         self,
-        device_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        device_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         name: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.update_device_definition_response.UpdateDeviceDefinitionResponse":
@@ -4682,8 +4682,8 @@ class GreengrassClient:
 
     def update_function_definition(
         self,
-        function_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        function_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         name: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.update_function_definition_response.UpdateFunctionDefinitionResponse":
@@ -4731,8 +4731,8 @@ class GreengrassClient:
 
     def update_group(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         name: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.update_group_response.UpdateGroupResponse":
@@ -4780,8 +4780,8 @@ class GreengrassClient:
 
     def update_group_certificate_configuration(
         self,
-        group_id: "capo_greengrass.types.__string.__string",
         *,
+        group_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         certificate_expiry_in_milliseconds: Optional[
             "capo_greengrass.types.__string.__string"
@@ -4834,8 +4834,8 @@ class GreengrassClient:
 
     def update_logger_definition(
         self,
-        logger_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        logger_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         name: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.update_logger_definition_response.UpdateLoggerDefinitionResponse":
@@ -4883,8 +4883,8 @@ class GreengrassClient:
 
     def update_resource_definition(
         self,
-        resource_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        resource_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         name: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.update_resource_definition_response.UpdateResourceDefinitionResponse":
@@ -4932,8 +4932,8 @@ class GreengrassClient:
 
     def update_subscription_definition(
         self,
-        subscription_definition_id: "capo_greengrass.types.__string.__string",
         *,
+        subscription_definition_id: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         name: Optional["capo_greengrass.types.__string.__string"] = None,
     ) -> "capo_greengrass.types.update_subscription_definition_response.UpdateSubscriptionDefinitionResponse":
@@ -4981,8 +4981,8 @@ class GreengrassClient:
 
     def update_thing_runtime_configuration(
         self,
-        thing_name: "capo_greengrass.types.__string.__string",
         *,
+        thing_name: "capo_greengrass.types.__string.__string",
         config_overrides: Optional[GreengrassClientConfig] = None,
         telemetry_configuration: Optional[
             "capo_greengrass.types.telemetry_configuration_update.TelemetryConfigurationUpdate"

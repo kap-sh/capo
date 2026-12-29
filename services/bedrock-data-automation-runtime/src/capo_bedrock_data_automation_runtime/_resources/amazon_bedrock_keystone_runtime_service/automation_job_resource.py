@@ -44,10 +44,10 @@ class AutomationJobResource:
 
     def create(
         self,
+        *,
         input_configuration: "capo_bedrock_data_automation_runtime.types.input_configuration.InputConfiguration",
         output_configuration: "capo_bedrock_data_automation_runtime.types.output_configuration.OutputConfiguration",
         data_automation_profile_arn: "capo_bedrock_data_automation_runtime.types.data_automation_profile_arn.DataAutomationProfileArn",
-        *,
         config_overrides: Optional[BedrockDataAutomationRuntimeClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_data_automation_runtime.types.idempotency_token.IdempotencyToken"
@@ -190,10 +190,10 @@ class AsyncAutomationJobResource:
 
     async def create(
         self,
+        *,
         input_configuration: "capo_bedrock_data_automation_runtime.types.input_configuration.InputConfiguration",
         output_configuration: "capo_bedrock_data_automation_runtime.types.output_configuration.OutputConfiguration",
         data_automation_profile_arn: "capo_bedrock_data_automation_runtime.types.data_automation_profile_arn.DataAutomationProfileArn",
-        *,
         config_overrides: Optional[
             AsyncBedrockDataAutomationRuntimeClientConfig
         ] = None,

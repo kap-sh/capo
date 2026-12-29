@@ -87,7 +87,7 @@ class TestAsyncSigV4:  # unasync: generate
 
     async def test_aws_json1_1(self):
         async with AsyncApplicationAutoScalingClient(region=AWS_REGION) as client:
-            out = await client.describe_scalable_targets("ecs", max_results=1)
+            out = await client.describe_scalable_targets(service_namespace="ecs", max_results=1)
         assert isinstance(out.get("scalable_targets"), list)
 
     async def test_aws_json1_0(self):
@@ -137,7 +137,7 @@ class TestSigV4:  # unasync: generated
 
     def test_aws_json1_1(self):
         with ApplicationAutoScalingClient(region=AWS_REGION) as client:
-            out = client.describe_scalable_targets("ecs", max_results=1)
+            out = client.describe_scalable_targets(service_namespace="ecs", max_results=1)
         assert isinstance(out.get("scalable_targets"), list)
 
     def test_aws_json1_0(self):
@@ -188,19 +188,21 @@ class TestAsyncSigV4A:  # unasync: generate
         start = (end - datetime.timedelta(days=1)).replace(day=1)
         async with AsyncSustainabilityClient(region=GLOBAL_REGION) as client:
             out = await client.get_estimated_carbon_emissions_dimension_values(
-                {"start": start, "end": end}, ["REGION"], max_results=1
+                time_period={"start": start, "end": end}, dimensions=["REGION"], max_results=1
             )
         assert isinstance(out.get("results"), list)
 
     async def test_aws_json1_0(self):
         async with AsyncPartnerCentralChannelClient(region=GLOBAL_REGION) as client:
             with pytest.raises(ChannelAccessDenied):
-                await client.list_channel_handshakes("START_SERVICE_PERIOD", "Sandbox", "SENDER", max_results=1)
+                await client.list_channel_handshakes(
+                    handshake_type="START_SERVICE_PERIOD", catalog="Sandbox", participant_type="SENDER", max_results=1
+                )
 
     async def test_rpc_v2_cbor(self):
         async with AsyncPartnerCentralRevenueMeasurementClient(region=GLOBAL_REGION) as client:
             with pytest.raises(RevenueAccessDenied):
-                await client.list_revenue_attributions("Sandbox")
+                await client.list_revenue_attributions(catalog="Sandbox")
 
 
 class TestSigV4A:  # unasync: generated
@@ -214,19 +216,21 @@ class TestSigV4A:  # unasync: generated
         start = (end - datetime.timedelta(days=1)).replace(day=1)
         with SustainabilityClient(region=GLOBAL_REGION) as client:
             out = client.get_estimated_carbon_emissions_dimension_values(
-                {"start": start, "end": end}, ["REGION"], max_results=1
+                time_period={"start": start, "end": end}, dimensions=["REGION"], max_results=1
             )
         assert isinstance(out.get("results"), list)
 
     def test_aws_json1_0(self):
         with PartnerCentralChannelClient(region=GLOBAL_REGION) as client:
             with pytest.raises(ChannelAccessDenied):
-                client.list_channel_handshakes("START_SERVICE_PERIOD", "Sandbox", "SENDER", max_results=1)
+                client.list_channel_handshakes(
+                    handshake_type="START_SERVICE_PERIOD", catalog="Sandbox", participant_type="SENDER", max_results=1
+                )
 
     def test_rpc_v2_cbor(self):
         with PartnerCentralRevenueMeasurementClient(region=GLOBAL_REGION) as client:
             with pytest.raises(RevenueAccessDenied):
-                client.list_revenue_attributions("Sandbox")
+                client.list_revenue_attributions(catalog="Sandbox")
 
 
 class TestAsyncBearer:  # unasync: generate
@@ -262,7 +266,7 @@ class TestAsyncNoAuth:  # unasync: generate
 
     async def test_rest_json1(self):
         async with AsyncSSOOIDCClient(region=AWS_REGION, credentials_provider=SSOOIDCEnvCredentials()) as client:
-            out = await client.register_client(unique_name(), "public")
+            out = await client.register_client(unique_name(), client_type="public")
         assert out.get("client_id") and out.get("client_secret")
 
     async def test_aws_json1_1(self):
@@ -270,8 +274,8 @@ class TestAsyncNoAuth:  # unasync: generate
         async with AsyncCognitoIdentityProviderClient(region=AWS_REGION, credentials_provider=provider) as client:
             with pytest.raises(CognitoNotFound):
                 await client.initiate_auth(
-                    "USER_PASSWORD_AUTH",
-                    "capotestnosuchclient0000000",
+                    auth_flow="USER_PASSWORD_AUTH",
+                    client_id="capotestnosuchclient0000000",
                     auth_parameters={"USERNAME": "capo", "PASSWORD": "capo"},
                 )
 
@@ -279,7 +283,9 @@ class TestAsyncNoAuth:  # unasync: generate
         async with AsyncSTSClient(region=AWS_REGION, credentials_provider=STSEnvCredentials()) as client:
             with pytest.raises(InvalidIdentityTokenException):
                 await client.assume_role_with_web_identity(
-                    "arn:aws:iam::123456789012:role/capotest", "not-a-jwt", role_session_name=unique_name()
+                    "arn:aws:iam::123456789012:role/capotest",
+                    web_identity_token="not-a-jwt",
+                    role_session_name=unique_name(),
                 )
 
 
@@ -294,7 +300,7 @@ class TestNoAuth:  # unasync: generated
 
     def test_rest_json1(self):
         with SSOOIDCClient(region=AWS_REGION, credentials_provider=SSOOIDCEnvCredentials()) as client:
-            out = client.register_client(unique_name(), "public")
+            out = client.register_client(unique_name(), client_type="public")
         assert out.get("client_id") and out.get("client_secret")
 
     def test_aws_json1_1(self):
@@ -302,8 +308,8 @@ class TestNoAuth:  # unasync: generated
         with CognitoIdentityProviderClient(region=AWS_REGION, credentials_provider=provider) as client:
             with pytest.raises(CognitoNotFound):
                 client.initiate_auth(
-                    "USER_PASSWORD_AUTH",
-                    "capotestnosuchclient0000000",
+                    auth_flow="USER_PASSWORD_AUTH",
+                    client_id="capotestnosuchclient0000000",
                     auth_parameters={"USERNAME": "capo", "PASSWORD": "capo"},
                 )
 
@@ -311,5 +317,7 @@ class TestNoAuth:  # unasync: generated
         with STSClient(region=AWS_REGION, credentials_provider=STSEnvCredentials()) as client:
             with pytest.raises(InvalidIdentityTokenException):
                 client.assume_role_with_web_identity(
-                    "arn:aws:iam::123456789012:role/capotest", "not-a-jwt", role_session_name=unique_name()
+                    "arn:aws:iam::123456789012:role/capotest",
+                    web_identity_token="not-a-jwt",
+                    role_session_name=unique_name(),
                 )

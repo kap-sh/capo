@@ -43,8 +43,8 @@ class SourceUpload:
 
     def create(
         self,
-        zip_upload: "capo_amplifygen3.types.zip_upload_request.ZipUploadRequest",
         *,
+        zip_upload: "capo_amplifygen3.types.zip_upload_request.ZipUploadRequest",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.create_source_upload_response.CreateSourceUploadResponse":
         """<p>Creates a source upload and returns a presigned URL for uploading application source artifacts from .zip files.</p>
@@ -103,8 +103,8 @@ class SourceUpload:
 
     def read(
         self,
-        source_upload_id: "capo_amplifygen3.types.source_upload_id.SourceUploadId",
         *,
+        source_upload_id: "capo_amplifygen3.types.source_upload_id.SourceUploadId",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_source_upload_response.GetSourceUploadResponse":
         """<p>Retrieves a source upload.</p>
@@ -162,8 +162,8 @@ class SourceUpload:
 
     def delete(
         self,
-        source_upload_id: "capo_amplifygen3.types.source_upload_id.SourceUploadId",
         *,
+        source_upload_id: "capo_amplifygen3.types.source_upload_id.SourceUploadId",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> None:
         """<p>Deletes a source upload.</p>
@@ -268,8 +268,8 @@ class AsyncSourceUpload:
 
     async def create(
         self,
-        zip_upload: "capo_amplifygen3.types.zip_upload_request.ZipUploadRequest",
         *,
+        zip_upload: "capo_amplifygen3.types.zip_upload_request.ZipUploadRequest",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.create_source_upload_response.CreateSourceUploadResponse":
         """<p>Creates a source upload and returns a presigned URL for uploading application source artifacts from .zip files.</p>
@@ -329,8 +329,8 @@ class AsyncSourceUpload:
 
     async def read(
         self,
-        source_upload_id: "capo_amplifygen3.types.source_upload_id.SourceUploadId",
         *,
+        source_upload_id: "capo_amplifygen3.types.source_upload_id.SourceUploadId",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_source_upload_response.GetSourceUploadResponse":
         """<p>Retrieves a source upload.</p>
@@ -389,8 +389,8 @@ class AsyncSourceUpload:
 
     async def delete(
         self,
-        source_upload_id: "capo_amplifygen3.types.source_upload_id.SourceUploadId",
         *,
+        source_upload_id: "capo_amplifygen3.types.source_upload_id.SourceUploadId",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> None:
         """<p>Deletes a source upload.</p>

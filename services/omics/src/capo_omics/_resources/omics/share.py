@@ -42,9 +42,9 @@ class Share:
 
     def create(
         self,
+        *,
         resource_arn: str,
         principal_subscriber: str,
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         share_name: Optional["capo_omics.types.share_name.ShareName"] = None,
     ) -> "capo_omics.types.create_share_response.CreateShareResponse":
@@ -99,7 +99,7 @@ class Share:
         return response.output
 
     def read(
-        self, share_id: str, *, config_overrides: Optional[OmicsClientConfig] = None
+        self, *, share_id: str, config_overrides: Optional[OmicsClientConfig] = None
     ) -> "capo_omics.types.get_share_response.GetShareResponse":
         """<p>Retrieves the metadata for the specified resource share.</p>
 
@@ -143,7 +143,7 @@ class Share:
         return response.output
 
     def update(
-        self, share_id: str, *, config_overrides: Optional[OmicsClientConfig] = None
+        self, *, share_id: str, config_overrides: Optional[OmicsClientConfig] = None
     ) -> "capo_omics.types.accept_share_response.AcceptShareResponse":
         """<p>Accept a resource share request.</p>
 
@@ -191,7 +191,7 @@ class Share:
         return response.output
 
     def delete(
-        self, share_id: str, *, config_overrides: Optional[OmicsClientConfig] = None
+        self, *, share_id: str, config_overrides: Optional[OmicsClientConfig] = None
     ) -> "capo_omics.types.delete_share_response.DeleteShareResponse":
         """<p>Deletes a resource share. If you are the resource owner, the subscriber will no longer have access to the shared resource. If you are the subscriber, this operation deletes your access to the share.</p>
 
@@ -240,8 +240,8 @@ class Share:
 
     def list(
         self,
-        resource_owner: "capo_omics.types.resource_owner.ResourceOwner",
         *,
+        resource_owner: "capo_omics.types.resource_owner.ResourceOwner",
         config_overrides: Optional[OmicsClientConfig] = None,
         filter: Optional["capo_omics.types.filter.Filter"] = None,
         next_token: Optional[str] = None,
@@ -308,9 +308,9 @@ class AsyncShare:
 
     async def create(
         self,
+        *,
         resource_arn: str,
         principal_subscriber: str,
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         share_name: Optional["capo_omics.types.share_name.ShareName"] = None,
     ) -> "capo_omics.types.create_share_response.CreateShareResponse":
@@ -367,8 +367,8 @@ class AsyncShare:
 
     async def read(
         self,
-        share_id: str,
         *,
+        share_id: str,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.get_share_response.GetShareResponse":
         """<p>Retrieves the metadata for the specified resource share.</p>
@@ -419,8 +419,8 @@ class AsyncShare:
 
     async def update(
         self,
-        share_id: str,
         *,
+        share_id: str,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.accept_share_response.AcceptShareResponse":
         """<p>Accept a resource share request.</p>
@@ -471,8 +471,8 @@ class AsyncShare:
 
     async def delete(
         self,
-        share_id: str,
         *,
+        share_id: str,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.delete_share_response.DeleteShareResponse":
         """<p>Deletes a resource share. If you are the resource owner, the subscriber will no longer have access to the shared resource. If you are the subscriber, this operation deletes your access to the share.</p>
@@ -523,8 +523,8 @@ class AsyncShare:
 
     async def list(
         self,
-        resource_owner: "capo_omics.types.resource_owner.ResourceOwner",
         *,
+        resource_owner: "capo_omics.types.resource_owner.ResourceOwner",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         filter: Optional["capo_omics.types.filter.Filter"] = None,
         next_token: Optional[str] = None,

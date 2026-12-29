@@ -52,8 +52,8 @@ class BillScenario:
 
     def create(
         self,
-        name: "capo_bcm_pricing_calculator.types.bill_scenario_name.BillScenarioName",
         *,
+        name: "capo_bcm_pricing_calculator.types.bill_scenario_name.BillScenarioName",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         client_token: Optional[
             "capo_bcm_pricing_calculator.types.client_token.ClientToken"
@@ -128,8 +128,8 @@ class BillScenario:
 
     def read(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.get_bill_scenario_response.GetBillScenarioResponse":
         """<p> Retrieves details of a specific bill scenario. </p>
@@ -178,8 +178,8 @@ class BillScenario:
 
     def update(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
         name: Optional[
             "capo_bcm_pricing_calculator.types.bill_scenario_name.BillScenarioName"
@@ -253,8 +253,8 @@ class BillScenario:
 
     def delete(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[BCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.delete_bill_scenario_response.DeleteBillScenarioResponse":
         """<p> Deletes an existing bill scenario. </p>
@@ -383,8 +383,8 @@ class AsyncBillScenario:
 
     async def create(
         self,
-        name: "capo_bcm_pricing_calculator.types.bill_scenario_name.BillScenarioName",
         *,
+        name: "capo_bcm_pricing_calculator.types.bill_scenario_name.BillScenarioName",
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
         client_token: Optional[
             "capo_bcm_pricing_calculator.types.client_token.ClientToken"
@@ -460,8 +460,8 @@ class AsyncBillScenario:
 
     async def read(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.get_bill_scenario_response.GetBillScenarioResponse":
         """<p> Retrieves details of a specific bill scenario. </p>
@@ -511,8 +511,8 @@ class AsyncBillScenario:
 
     async def update(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
         name: Optional[
             "capo_bcm_pricing_calculator.types.bill_scenario_name.BillScenarioName"
@@ -587,8 +587,8 @@ class AsyncBillScenario:
 
     async def delete(
         self,
-        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         *,
+        identifier: "capo_bcm_pricing_calculator.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncBCMPricingCalculatorClientConfig] = None,
     ) -> "capo_bcm_pricing_calculator.types.delete_bill_scenario_response.DeleteBillScenarioResponse":
         """<p> Deletes an existing bill scenario. </p>

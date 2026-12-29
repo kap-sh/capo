@@ -60,11 +60,11 @@ class Contact:
 
     def create(
         self,
+        *,
         mission_profile_arn: "capo_groundstation.types.mission_profile_arn.MissionProfileArn",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         ground_station: "capo_groundstation.types.ground_station_name.GroundStationName",
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
         satellite_arn: Optional[
             "capo_groundstation.types.satellite_arn.satelliteArn"
@@ -133,8 +133,8 @@ class Contact:
 
     def read(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.describe_contact_response.DescribeContactResponse":
         """<p>Describes an existing contact.</p>
@@ -180,8 +180,8 @@ class Contact:
 
     def update(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
         client_token: Optional[
             "capo_groundstation.types.client_token.ClientToken"
@@ -246,8 +246,8 @@ class Contact:
 
     def delete(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.contact_id_response.ContactIdResponse":
         """<p>Cancels or stops a contact with a specified contact ID based on its position in the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/contacts.lifecycle.html">contact lifecycle</a>.</p> <p>For contacts that:</p> <ul> <li> <p>Have yet to start, the contact will be cancelled.</p> </li> <li> <p>Have started but have yet to finish, the contact will be stopped.</p> </li> </ul>
@@ -293,10 +293,10 @@ class Contact:
 
     def list(
         self,
+        *,
         status_list: "capo_groundstation.types.status_list.StatusList",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
         max_results: Optional[
             "capo_groundstation.types.pagination_max_results.PaginationMaxResults"
@@ -382,9 +382,9 @@ class Contact:
 
     def describe_contact_version(
         self,
+        *,
         contact_id: "capo_groundstation.types.uuid.Uuid",
         version_id: "capo_groundstation.types.version_id.VersionId",
-        *,
         config_overrides: Optional[GroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.describe_contact_version_response.DescribeContactVersionResponse":
         """<p>Describes a specific version of a contact.</p>
@@ -432,8 +432,8 @@ class Contact:
 
     def list_contact_versions(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[GroundStationClientConfig] = None,
         max_results: Optional[
             "capo_groundstation.types.pagination_max_results.PaginationMaxResults"
@@ -496,11 +496,11 @@ class AsyncContact:
 
     async def create(
         self,
+        *,
         mission_profile_arn: "capo_groundstation.types.mission_profile_arn.MissionProfileArn",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         ground_station: "capo_groundstation.types.ground_station_name.GroundStationName",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         satellite_arn: Optional[
             "capo_groundstation.types.satellite_arn.satelliteArn"
@@ -570,8 +570,8 @@ class AsyncContact:
 
     async def read(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.describe_contact_response.DescribeContactResponse":
         """<p>Describes an existing contact.</p>
@@ -618,8 +618,8 @@ class AsyncContact:
 
     async def update(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         client_token: Optional[
             "capo_groundstation.types.client_token.ClientToken"
@@ -685,8 +685,8 @@ class AsyncContact:
 
     async def delete(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.contact_id_response.ContactIdResponse":
         """<p>Cancels or stops a contact with a specified contact ID based on its position in the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/contacts.lifecycle.html">contact lifecycle</a>.</p> <p>For contacts that:</p> <ul> <li> <p>Have yet to start, the contact will be cancelled.</p> </li> <li> <p>Have started but have yet to finish, the contact will be stopped.</p> </li> </ul>
@@ -733,10 +733,10 @@ class AsyncContact:
 
     async def list(
         self,
+        *,
         status_list: "capo_groundstation.types.status_list.StatusList",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         max_results: Optional[
             "capo_groundstation.types.pagination_max_results.PaginationMaxResults"
@@ -823,9 +823,9 @@ class AsyncContact:
 
     async def describe_contact_version(
         self,
+        *,
         contact_id: "capo_groundstation.types.uuid.Uuid",
         version_id: "capo_groundstation.types.version_id.VersionId",
-        *,
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
     ) -> "capo_groundstation.types.describe_contact_version_response.DescribeContactVersionResponse":
         """<p>Describes a specific version of a contact.</p>
@@ -874,8 +874,8 @@ class AsyncContact:
 
     async def list_contact_versions(
         self,
-        contact_id: "capo_groundstation.types.uuid.Uuid",
         *,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         max_results: Optional[
             "capo_groundstation.types.pagination_max_results.PaginationMaxResults"

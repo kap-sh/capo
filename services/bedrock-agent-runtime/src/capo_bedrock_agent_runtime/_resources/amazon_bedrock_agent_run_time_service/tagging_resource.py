@@ -90,8 +90,8 @@ class TaggingResource:
     def tag_resource(
         self,
         resource_arn: "capo_bedrock_agent_runtime.types.taggable_resources_arn.TaggableResourcesArn",
-        tags: "capo_bedrock_agent_runtime.types.tags_map.TagsMap",
         *,
+        tags: "capo_bedrock_agent_runtime.types.tags_map.TagsMap",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.tag_resource_response.TagResourceResponse":
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the Amazon Bedrock User Guide.</p>
@@ -143,8 +143,8 @@ class TaggingResource:
     def untag_resource(
         self,
         resource_arn: "capo_bedrock_agent_runtime.types.taggable_resources_arn.TaggableResourcesArn",
-        tag_keys: "capo_bedrock_agent_runtime.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_bedrock_agent_runtime.types.tag_key_list.TagKeyList",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> (
         "capo_bedrock_agent_runtime.types.untag_resource_response.UntagResourceResponse"
@@ -252,8 +252,8 @@ class AsyncTaggingResource:
     async def tag_resource(
         self,
         resource_arn: "capo_bedrock_agent_runtime.types.taggable_resources_arn.TaggableResourcesArn",
-        tags: "capo_bedrock_agent_runtime.types.tags_map.TagsMap",
         *,
+        tags: "capo_bedrock_agent_runtime.types.tags_map.TagsMap",
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.tag_resource_response.TagResourceResponse":
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the Amazon Bedrock User Guide.</p>
@@ -306,8 +306,8 @@ class AsyncTaggingResource:
     async def untag_resource(
         self,
         resource_arn: "capo_bedrock_agent_runtime.types.taggable_resources_arn.TaggableResourcesArn",
-        tag_keys: "capo_bedrock_agent_runtime.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_bedrock_agent_runtime.types.tag_key_list.TagKeyList",
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
     ) -> (
         "capo_bedrock_agent_runtime.types.untag_resource_response.UntagResourceResponse"

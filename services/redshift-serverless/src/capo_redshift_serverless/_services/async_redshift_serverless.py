@@ -399,10 +399,10 @@ class AsyncRedshiftServerlessClient:
 
     async def create_custom_domain_association(
         self,
+        *,
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         custom_domain_name: "capo_redshift_serverless.types.custom_domain_name.CustomDomainName",
         custom_domain_certificate_arn: "capo_redshift_serverless.types.custom_domain_certificate_arn_string.CustomDomainCertificateArnString",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.create_custom_domain_association_response.CreateCustomDomainAssociationResponse":
         """<p>Creates a custom domain association for Amazon Redshift Serverless.</p>
@@ -456,10 +456,10 @@ class AsyncRedshiftServerlessClient:
 
     async def create_role_association(
         self,
+        *,
         target_arn: "capo_redshift_serverless.types.amazon_resource_name.AmazonResourceName",
         role_type: "capo_redshift_serverless.types.role_type_name.RoleTypeName",
         principal: "capo_redshift_serverless.types.principal_input.PrincipalInput",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.create_role_association_response.CreateRoleAssociationResponse":
         """<p>Associates an IAM principal with an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. When the principal connects to the regional endpoint, its database user gets the associated system-defined role for monitoring, operational, or administrative tasks. A role association doesn't give access to your data. You must also have separate permissions to obtain credentials and connect to the regional endpoint. To associate multiple principals or role types, submit a separate request for each association. You can associate up to 10 principals with each role type.</p>
@@ -513,9 +513,9 @@ class AsyncRedshiftServerlessClient:
 
     async def delete_custom_domain_association(
         self,
+        *,
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         custom_domain_name: "capo_redshift_serverless.types.custom_domain_name.CustomDomainName",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_custom_domain_association_response.DeleteCustomDomainAssociationResponse":
         """<p>Deletes a custom domain association for Amazon Redshift Serverless.</p>
@@ -567,8 +567,8 @@ class AsyncRedshiftServerlessClient:
 
     async def delete_resource_policy(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_resource_policy_response.DeleteResourcePolicyResponse":
         """<p>Deletes the specified resource policy.</p>
@@ -615,10 +615,10 @@ class AsyncRedshiftServerlessClient:
 
     async def delete_role_association(
         self,
+        *,
         target_arn: "capo_redshift_serverless.types.amazon_resource_name.AmazonResourceName",
         role_type: "capo_redshift_serverless.types.role_type_name.RoleTypeName",
         principal: "capo_redshift_serverless.types.principal_input.PrincipalInput",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_role_association_response.DeleteRoleAssociationResponse":
         """<p>Removes the association, if it exists, between an IAM principal and an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. This operation is idempotent. If the association doesn't exist, the request still succeeds.</p>
@@ -747,9 +747,9 @@ class AsyncRedshiftServerlessClient:
 
     async def get_custom_domain_association(
         self,
+        *,
         custom_domain_name: "capo_redshift_serverless.types.custom_domain_name.CustomDomainName",
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_custom_domain_association_response.GetCustomDomainAssociationResponse":
         """<p>Gets information about a specific custom domain association.</p>
@@ -801,8 +801,8 @@ class AsyncRedshiftServerlessClient:
 
     async def get_identity_center_auth_token(
         self,
-        workgroup_names: "capo_redshift_serverless.types.workgroup_name_list.WorkgroupNameList",
         *,
+        workgroup_names: "capo_redshift_serverless.types.workgroup_name_list.WorkgroupNameList",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_identity_center_auth_token_response.GetIdentityCenterAuthTokenResponse":
         """<p>Returns an Identity Center authentication token for accessing Amazon Redshift Serverless workgroups.</p> <p>The token provides secure access to data within the specified workgroups using Identity Center identity propagation. The token expires after a specified duration and must be refreshed for continued access.</p> <p>The Identity and Access Management (IAM) user or role that runs GetIdentityCenterAuthToken must have appropriate permissions to access the specified workgroups and Identity Center integration must be configured for the workgroups.</p>
@@ -853,8 +853,8 @@ class AsyncRedshiftServerlessClient:
 
     async def get_resource_policy(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Returns a resource policy.</p>
@@ -901,8 +901,8 @@ class AsyncRedshiftServerlessClient:
 
     async def get_track(
         self,
-        track_name: "capo_redshift_serverless.types.track_name.TrackName",
         *,
+        track_name: "capo_redshift_serverless.types.track_name.TrackName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_track_response.GetTrackResponse":
         """<p>Get the Redshift Serverless version for a specified track.</p>
@@ -1053,8 +1053,8 @@ class AsyncRedshiftServerlessClient:
 
     async def list_role_associations(
         self,
-        target_arn: "capo_redshift_serverless.types.amazon_resource_name.AmazonResourceName",
         *,
+        target_arn: "capo_redshift_serverless.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         role_type: Optional[
             "capo_redshift_serverless.types.role_type_name.RoleTypeName"
@@ -1109,8 +1109,8 @@ class AsyncRedshiftServerlessClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_redshift_serverless.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_redshift_serverless.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags assigned to a resource.</p>
@@ -1240,9 +1240,9 @@ class AsyncRedshiftServerlessClient:
 
     async def put_resource_policy(
         self,
+        *,
         resource_arn: str,
         policy: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.put_resource_policy_response.PutResourcePolicyResponse":
         r"""<p>Creates or updates a resource policy. Currently, you can use policies to share snapshots across Amazon Web Services accounts.</p>
@@ -1293,9 +1293,9 @@ class AsyncRedshiftServerlessClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_redshift_serverless.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_redshift_serverless.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags to a resource.</p>
@@ -1346,9 +1346,9 @@ class AsyncRedshiftServerlessClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_redshift_serverless.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_redshift_serverless.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag or set of tags from a resource.</p>
@@ -1398,10 +1398,10 @@ class AsyncRedshiftServerlessClient:
 
     async def update_custom_domain_association(
         self,
+        *,
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         custom_domain_name: "capo_redshift_serverless.types.custom_domain_name.CustomDomainName",
         custom_domain_certificate_arn: "capo_redshift_serverless.types.custom_domain_certificate_arn_string.CustomDomainCertificateArnString",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.update_custom_domain_association_response.UpdateCustomDomainAssociationResponse":
         """<p>Updates an Amazon Redshift Serverless certificate associated with a custom domain.</p>
@@ -1455,10 +1455,10 @@ class AsyncRedshiftServerlessClient:
 
     async def create_endpoint_access(
         self,
+        *,
         endpoint_name: str,
         subnet_ids: "capo_redshift_serverless.types.subnet_id_list.SubnetIdList",
         workgroup_name: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         vpc_security_group_ids: Optional[
             "capo_redshift_serverless.types.vpc_security_group_id_list.VpcSecurityGroupIdList"
@@ -1524,8 +1524,8 @@ class AsyncRedshiftServerlessClient:
 
     async def delete_endpoint_access(
         self,
-        endpoint_name: str,
         *,
+        endpoint_name: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_endpoint_access_response.DeleteEndpointAccessResponse":
         """<p>Deletes an Amazon Redshift Serverless managed VPC endpoint.</p>
@@ -1573,8 +1573,8 @@ class AsyncRedshiftServerlessClient:
 
     async def get_endpoint_access(
         self,
-        endpoint_name: str,
         *,
+        endpoint_name: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_endpoint_access_response.GetEndpointAccessResponse":
         """<p>Returns information, such as the name, about a VPC endpoint.</p>
@@ -1719,8 +1719,8 @@ class AsyncRedshiftServerlessClient:
 
     async def update_endpoint_access(
         self,
-        endpoint_name: str,
         *,
+        endpoint_name: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         vpc_security_group_ids: Optional[
             "capo_redshift_serverless.types.vpc_security_group_id_list.VpcSecurityGroupIdList"
@@ -1966,8 +1966,8 @@ class AsyncRedshiftServerlessClient:
 
     async def create_namespace(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         admin_username: Optional[
             "capo_redshift_serverless.types.db_user.DbUser"
@@ -2102,8 +2102,8 @@ class AsyncRedshiftServerlessClient:
 
     async def get_namespace(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_namespace_response.GetNamespaceResponse":
         """<p>Returns information about a namespace in Amazon Redshift Serverless.</p>
@@ -2162,8 +2162,8 @@ class AsyncRedshiftServerlessClient:
 
     async def update_namespace(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         admin_user_password: Optional[
             "capo_redshift_serverless.types.db_password.DbPassword"
@@ -2314,8 +2314,8 @@ class AsyncRedshiftServerlessClient:
 
     async def delete_namespace(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         final_snapshot_name: Optional[str] = None,
         final_snapshot_retention_period: Optional[int] = None,
@@ -2466,8 +2466,8 @@ class AsyncRedshiftServerlessClient:
 
     async def update_lakehouse_configuration(
         self,
-        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         *,
+        namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         lakehouse_registration: Optional[
             "capo_redshift_serverless.types.lakehouse_registration.LakehouseRegistration"
@@ -2542,9 +2542,9 @@ class AsyncRedshiftServerlessClient:
 
     async def convert_recovery_point_to_snapshot(
         self,
+        *,
         recovery_point_id: str,
         snapshot_name: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         retention_period: Optional[int] = None,
         tags: Optional["capo_redshift_serverless.types.tag_list.TagList"] = None,
@@ -2604,8 +2604,8 @@ class AsyncRedshiftServerlessClient:
 
     async def get_recovery_point(
         self,
-        recovery_point_id: str,
         *,
+        recovery_point_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_recovery_point_response.GetRecoveryPointResponse":
         """<p>Returns information about a recovery point.</p>
@@ -2754,10 +2754,10 @@ class AsyncRedshiftServerlessClient:
 
     async def restore_from_recovery_point(
         self,
+        *,
         recovery_point_id: str,
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         maintain_integration: Optional[bool] = None,
     ) -> "capo_redshift_serverless.types.restore_from_recovery_point_response.RestoreFromRecoveryPointResponse":
@@ -2823,13 +2823,13 @@ class AsyncRedshiftServerlessClient:
 
     async def restore_table_from_recovery_point(
         self,
+        *,
         namespace_name: str,
         workgroup_name: str,
         recovery_point_id: str,
         source_database_name: str,
         source_table_name: str,
         new_table_name: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         source_schema_name: Optional[str] = None,
         target_database_name: Optional[str] = None,
@@ -2905,9 +2905,9 @@ class AsyncRedshiftServerlessClient:
 
     async def create_reservation(
         self,
+        *,
         capacity: "capo_redshift_serverless.types.capacity.Capacity",
         offering_id: "capo_redshift_serverless.types.offering_id.OfferingId",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_redshift_serverless.types.create_reservation_response.CreateReservationResponse":
@@ -2965,8 +2965,8 @@ class AsyncRedshiftServerlessClient:
 
     async def get_reservation(
         self,
-        reservation_id: "capo_redshift_serverless.types.reservation_id.ReservationId",
         *,
+        reservation_id: "capo_redshift_serverless.types.reservation_id.ReservationId",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> (
         "capo_redshift_serverless.types.get_reservation_response.GetReservationResponse"
@@ -3016,8 +3016,8 @@ class AsyncRedshiftServerlessClient:
 
     async def get_reservation_offering(
         self,
-        offering_id: "capo_redshift_serverless.types.offering_id.OfferingId",
         *,
+        offering_id: "capo_redshift_serverless.types.offering_id.OfferingId",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_reservation_offering_response.GetReservationOfferingResponse":
         """<p>Returns the reservation offering. The offering determines the payment schedule for the reservation.</p>
@@ -3221,12 +3221,12 @@ class AsyncRedshiftServerlessClient:
 
     async def create_scheduled_action(
         self,
+        *,
         scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         target_action: "capo_redshift_serverless.types.target_action.TargetAction",
         schedule: "capo_redshift_serverless.types.schedule.Schedule",
         role_arn: "capo_redshift_serverless.types.iam_role_arn.IamRoleArn",
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         enabled: Optional[bool] = None,
         scheduled_action_description: Optional[str] = None,
@@ -3297,8 +3297,8 @@ class AsyncRedshiftServerlessClient:
 
     async def delete_scheduled_action(
         self,
-        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         *,
+        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_scheduled_action_response.DeleteScheduledActionResponse":
         """<p>Deletes a scheduled action.</p>
@@ -3345,8 +3345,8 @@ class AsyncRedshiftServerlessClient:
 
     async def get_scheduled_action(
         self,
-        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         *,
+        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_scheduled_action_response.GetScheduledActionResponse":
         """<p>Returns information about a scheduled action.</p>
@@ -3482,8 +3482,8 @@ class AsyncRedshiftServerlessClient:
 
     async def update_scheduled_action(
         self,
-        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         *,
+        scheduled_action_name: "capo_redshift_serverless.types.scheduled_action_name.ScheduledActionName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         target_action: Optional[
             "capo_redshift_serverless.types.target_action.TargetAction"
@@ -3562,9 +3562,9 @@ class AsyncRedshiftServerlessClient:
 
     async def create_snapshot(
         self,
+        *,
         namespace_name: str,
         snapshot_name: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         retention_period: Optional[int] = None,
         tags: Optional["capo_redshift_serverless.types.tag_list.TagList"] = None,
@@ -3626,9 +3626,9 @@ class AsyncRedshiftServerlessClient:
 
     async def create_snapshot_copy_configuration(
         self,
+        *,
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         destination_region: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         snapshot_retention_period: Optional[int] = None,
         destination_kms_key_id: Optional[
@@ -3690,8 +3690,8 @@ class AsyncRedshiftServerlessClient:
 
     async def delete_snapshot(
         self,
-        snapshot_name: str,
         *,
+        snapshot_name: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> (
         "capo_redshift_serverless.types.delete_snapshot_response.DeleteSnapshotResponse"
@@ -3741,8 +3741,8 @@ class AsyncRedshiftServerlessClient:
 
     async def delete_snapshot_copy_configuration(
         self,
-        snapshot_copy_configuration_id: str,
         *,
+        snapshot_copy_configuration_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_snapshot_copy_configuration_response.DeleteSnapshotCopyConfigurationResponse":
         """<p>Deletes a snapshot copy configuration</p>
@@ -3847,8 +3847,8 @@ class AsyncRedshiftServerlessClient:
 
     async def get_table_restore_status(
         self,
-        table_restore_request_id: str,
         *,
+        table_restore_request_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_table_restore_status_response.GetTableRestoreStatusResponse":
         """<p>Returns information about a <code>TableRestoreStatus</code> object.</p>
@@ -4178,9 +4178,9 @@ class AsyncRedshiftServerlessClient:
 
     async def restore_from_snapshot(
         self,
+        *,
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         snapshot_name: Optional[str] = None,
         snapshot_arn: Optional[str] = None,
@@ -4269,13 +4269,13 @@ class AsyncRedshiftServerlessClient:
 
     async def restore_table_from_snapshot(
         self,
+        *,
         namespace_name: str,
         workgroup_name: str,
         snapshot_name: str,
         source_database_name: str,
         source_table_name: str,
         new_table_name: str,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         source_schema_name: Optional[str] = None,
         target_database_name: Optional[str] = None,
@@ -4351,8 +4351,8 @@ class AsyncRedshiftServerlessClient:
 
     async def update_snapshot(
         self,
-        snapshot_name: str,
         *,
+        snapshot_name: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         retention_period: Optional[int] = None,
     ) -> (
@@ -4406,8 +4406,8 @@ class AsyncRedshiftServerlessClient:
 
     async def update_snapshot_copy_configuration(
         self,
-        snapshot_copy_configuration_id: str,
         *,
+        snapshot_copy_configuration_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         snapshot_retention_period: Optional[int] = None,
     ) -> "capo_redshift_serverless.types.update_snapshot_copy_configuration_response.UpdateSnapshotCopyConfigurationResponse":
@@ -4460,10 +4460,10 @@ class AsyncRedshiftServerlessClient:
 
     async def create_usage_limit(
         self,
+        *,
         resource_arn: str,
         usage_type: "capo_redshift_serverless.types.usage_limit_usage_type.UsageLimitUsageType",
         amount: int,
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         period: Optional[
             "capo_redshift_serverless.types.usage_limit_period.UsageLimitPeriod"
@@ -4528,8 +4528,8 @@ class AsyncRedshiftServerlessClient:
 
     async def delete_usage_limit(
         self,
-        usage_limit_id: str,
         *,
+        usage_limit_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_usage_limit_response.DeleteUsageLimitResponse":
         """<p>Deletes a usage limit from Amazon Redshift Serverless.</p>
@@ -4577,8 +4577,8 @@ class AsyncRedshiftServerlessClient:
 
     async def get_usage_limit(
         self,
-        usage_limit_id: str,
         *,
+        usage_limit_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> (
         "capo_redshift_serverless.types.get_usage_limit_response.GetUsageLimitResponse"
@@ -4724,8 +4724,8 @@ class AsyncRedshiftServerlessClient:
 
     async def update_usage_limit(
         self,
-        usage_limit_id: str,
         *,
+        usage_limit_id: str,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         amount: Optional[int] = None,
         breach_action: Optional[
@@ -4783,9 +4783,9 @@ class AsyncRedshiftServerlessClient:
 
     async def create_workgroup(
         self,
+        *,
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         namespace_name: "capo_redshift_serverless.types.namespace_name.NamespaceName",
-        *,
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         base_capacity: Optional[int] = None,
         enhanced_vpc_routing: Optional[bool] = None,
@@ -4904,8 +4904,8 @@ class AsyncRedshiftServerlessClient:
 
     async def get_workgroup(
         self,
-        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         *,
+        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.get_workgroup_response.GetWorkgroupResponse":
         """<p>Returns information about a specific workgroup.</p>
@@ -4952,8 +4952,8 @@ class AsyncRedshiftServerlessClient:
 
     async def update_workgroup(
         self,
-        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         *,
+        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
         base_capacity: Optional[int] = None,
         enhanced_vpc_routing: Optional[bool] = None,
@@ -5065,8 +5065,8 @@ class AsyncRedshiftServerlessClient:
 
     async def delete_workgroup(
         self,
-        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         *,
+        workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
         config_overrides: Optional[AsyncRedshiftServerlessClientConfig] = None,
     ) -> "capo_redshift_serverless.types.delete_workgroup_response.DeleteWorkgroupResponse":
         """<p>Deletes a workgroup.</p>

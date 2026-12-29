@@ -47,13 +47,13 @@ class ReplicationConfigurationTemplateResource:
 
     def create(
         self,
+        *,
         staging_area_subnet_id: "capo_drs.types.subnet_id.SubnetID",
         replication_servers_security_groups_i_ds: "capo_drs.types.replication_servers_security_groups_i_ds.ReplicationServersSecurityGroupsIDs",
         ebs_encryption: "capo_drs.types.replication_configuration_ebs_encryption.ReplicationConfigurationEbsEncryption",
         bandwidth_throttling: "capo_drs.types.positive_integer.PositiveInteger",
         staging_area_tags: "capo_drs.types.tags_map.TagsMap",
         pit_policy: "capo_drs.types.pit_policy.PITPolicy",
-        *,
         config_overrides: Optional[drsClientConfig] = None,
         associate_default_security_group: Optional[bool] = None,
         replication_server_instance_type: Optional[
@@ -189,8 +189,8 @@ class ReplicationConfigurationTemplateResource:
 
     def update(
         self,
-        replication_configuration_template_id: "capo_drs.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         *,
+        replication_configuration_template_id: "capo_drs.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         config_overrides: Optional[drsClientConfig] = None,
         arn: Optional["capo_drs.types.arn.ARN"] = None,
         staging_area_subnet_id: Optional["capo_drs.types.subnet_id.SubnetID"] = None,
@@ -348,8 +348,8 @@ class ReplicationConfigurationTemplateResource:
 
     def delete(
         self,
-        replication_configuration_template_id: "capo_drs.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         *,
+        replication_configuration_template_id: "capo_drs.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.delete_replication_configuration_template_response.DeleteReplicationConfigurationTemplateResponse":
         """<p>Deletes a single Replication Configuration Template by ID</p>
@@ -478,13 +478,13 @@ class AsyncReplicationConfigurationTemplateResource:
 
     async def create(
         self,
+        *,
         staging_area_subnet_id: "capo_drs.types.subnet_id.SubnetID",
         replication_servers_security_groups_i_ds: "capo_drs.types.replication_servers_security_groups_i_ds.ReplicationServersSecurityGroupsIDs",
         ebs_encryption: "capo_drs.types.replication_configuration_ebs_encryption.ReplicationConfigurationEbsEncryption",
         bandwidth_throttling: "capo_drs.types.positive_integer.PositiveInteger",
         staging_area_tags: "capo_drs.types.tags_map.TagsMap",
         pit_policy: "capo_drs.types.pit_policy.PITPolicy",
-        *,
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         associate_default_security_group: Optional[bool] = None,
         replication_server_instance_type: Optional[
@@ -621,8 +621,8 @@ class AsyncReplicationConfigurationTemplateResource:
 
     async def update(
         self,
-        replication_configuration_template_id: "capo_drs.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         *,
+        replication_configuration_template_id: "capo_drs.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         arn: Optional["capo_drs.types.arn.ARN"] = None,
         staging_area_subnet_id: Optional["capo_drs.types.subnet_id.SubnetID"] = None,
@@ -781,8 +781,8 @@ class AsyncReplicationConfigurationTemplateResource:
 
     async def delete(
         self,
-        replication_configuration_template_id: "capo_drs.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         *,
+        replication_configuration_template_id: "capo_drs.types.replication_configuration_template_id.ReplicationConfigurationTemplateID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_replication_configuration_template_response.DeleteReplicationConfigurationTemplateResponse":
         """<p>Deletes a single Replication Configuration Template by ID</p>

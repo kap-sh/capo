@@ -56,8 +56,8 @@ class DestinationEndpointResource:
 
     def create(
         self,
-        configuration: "capo_mediaconnect.types.destination_endpoint_configuration.DestinationEndpointConfiguration",
         *,
+        configuration: "capo_mediaconnect.types.destination_endpoint_configuration.DestinationEndpointConfiguration",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         description: Optional[str] = None,
         region_name: Optional[str] = None,
@@ -126,8 +126,8 @@ class DestinationEndpointResource:
 
     def read(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_destination_endpoint_response.GetDestinationEndpointResponse":
         """<p>Retrieves information about a destination endpoint.</p>
@@ -177,8 +177,8 @@ class DestinationEndpointResource:
 
     def update(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
         description: Optional[str] = None,
         configuration: Optional[
@@ -238,8 +238,8 @@ class DestinationEndpointResource:
 
     def delete(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.deregister_destination_endpoint_response.DeregisterDestinationEndpointResponse":
         """<p>Deregisters a destination endpoint from MediaConnect.</p>
@@ -348,9 +348,9 @@ class DestinationEndpointResource:
 
     def connect_endpoints(
         self,
+        *,
         destination_endpoint_arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         source_endpoint_arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.connect_endpoints_response.ConnectEndpointsResponse":
         """<p>Connects a source endpoint to a destination endpoint.</p>
@@ -402,9 +402,9 @@ class DestinationEndpointResource:
 
     def disconnect_endpoints(
         self,
+        *,
         destination_endpoint_arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         source_endpoint_arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
-        *,
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.disconnect_endpoints_response.DisconnectEndpointsResponse":
         """<p>Disconnects a source endpoint from a destination endpoint.</p>
@@ -456,8 +456,8 @@ class DestinationEndpointResource:
 
     def batch_get_destination_endpoint(
         self,
-        arns: "capo_mediaconnect.types.destination_endpoint_arn_list.DestinationEndpointArnList",
         *,
+        arns: "capo_mediaconnect.types.destination_endpoint_arn_list.DestinationEndpointArnList",
         config_overrides: Optional[MediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_destination_endpoint_response.BatchGetDestinationEndpointResponse":
         """<p>Retrieves information about multiple destination endpoints in a single request.</p>
@@ -510,8 +510,8 @@ class AsyncDestinationEndpointResource:
 
     async def create(
         self,
-        configuration: "capo_mediaconnect.types.destination_endpoint_configuration.DestinationEndpointConfiguration",
         *,
+        configuration: "capo_mediaconnect.types.destination_endpoint_configuration.DestinationEndpointConfiguration",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         description: Optional[str] = None,
         region_name: Optional[str] = None,
@@ -581,8 +581,8 @@ class AsyncDestinationEndpointResource:
 
     async def read(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.get_destination_endpoint_response.GetDestinationEndpointResponse":
         """<p>Retrieves information about a destination endpoint.</p>
@@ -633,8 +633,8 @@ class AsyncDestinationEndpointResource:
 
     async def update(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         description: Optional[str] = None,
         configuration: Optional[
@@ -695,8 +695,8 @@ class AsyncDestinationEndpointResource:
 
     async def delete(
         self,
-        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         *,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.deregister_destination_endpoint_response.DeregisterDestinationEndpointResponse":
         """<p>Deregisters a destination endpoint from MediaConnect.</p>
@@ -807,9 +807,9 @@ class AsyncDestinationEndpointResource:
 
     async def connect_endpoints(
         self,
+        *,
         destination_endpoint_arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         source_endpoint_arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.connect_endpoints_response.ConnectEndpointsResponse":
         """<p>Connects a source endpoint to a destination endpoint.</p>
@@ -862,9 +862,9 @@ class AsyncDestinationEndpointResource:
 
     async def disconnect_endpoints(
         self,
+        *,
         destination_endpoint_arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
         source_endpoint_arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
-        *,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.disconnect_endpoints_response.DisconnectEndpointsResponse":
         """<p>Disconnects a source endpoint from a destination endpoint.</p>
@@ -917,8 +917,8 @@ class AsyncDestinationEndpointResource:
 
     async def batch_get_destination_endpoint(
         self,
-        arns: "capo_mediaconnect.types.destination_endpoint_arn_list.DestinationEndpointArnList",
         *,
+        arns: "capo_mediaconnect.types.destination_endpoint_arn_list.DestinationEndpointArnList",
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
     ) -> "capo_mediaconnect.types.batch_get_destination_endpoint_response.BatchGetDestinationEndpointResponse":
         """<p>Retrieves information about multiple destination endpoints in a single request.</p>

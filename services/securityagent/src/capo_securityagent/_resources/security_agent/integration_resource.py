@@ -52,10 +52,10 @@ class IntegrationResource:
 
     def create(
         self,
+        *,
         provider: "capo_securityagent.types.provider.Provider",
         input: "capo_securityagent.types.provider_input.ProviderInput",
         integration_display_name: str,
-        *,
         config_overrides: Optional[SecurityAgentClientConfig] = None,
         kms_key_id: Optional["capo_securityagent.types.kms_key_id.KmsKeyId"] = None,
         tags: Optional["capo_securityagent.types.tag_map.TagMap"] = None,
@@ -132,8 +132,8 @@ class IntegrationResource:
 
     def read(
         self,
-        integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         *,
+        integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.get_integration_output.GetIntegrationOutput":
         """<p>Retrieves information about an integration.</p>
@@ -181,9 +181,9 @@ class IntegrationResource:
 
     def update(
         self,
+        *,
         integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         webhook_action: "capo_securityagent.types.webhook_action.WebhookAction",
-        *,
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.update_integration_output.UpdateIntegrationOutput":
         """<p>Creates an integration's webhook, or rotates the HMAC signing secret of an existing one. The secret is returned only once, in this response, and cannot be retrieved again.</p>
@@ -244,8 +244,8 @@ class IntegrationResource:
 
     def delete(
         self,
-        integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         *,
+        integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_integration_output.DeleteIntegrationOutput":
         """<p>Deletes an integration with a third-party provider.</p>
@@ -358,10 +358,10 @@ class AsyncIntegrationResource:
 
     async def create(
         self,
+        *,
         provider: "capo_securityagent.types.provider.Provider",
         input: "capo_securityagent.types.provider_input.ProviderInput",
         integration_display_name: str,
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         kms_key_id: Optional["capo_securityagent.types.kms_key_id.KmsKeyId"] = None,
         tags: Optional["capo_securityagent.types.tag_map.TagMap"] = None,
@@ -439,8 +439,8 @@ class AsyncIntegrationResource:
 
     async def read(
         self,
-        integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         *,
+        integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.get_integration_output.GetIntegrationOutput":
         """<p>Retrieves information about an integration.</p>
@@ -489,9 +489,9 @@ class AsyncIntegrationResource:
 
     async def update(
         self,
+        *,
         integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         webhook_action: "capo_securityagent.types.webhook_action.WebhookAction",
-        *,
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.update_integration_output.UpdateIntegrationOutput":
         """<p>Creates an integration's webhook, or rotates the HMAC signing secret of an existing one. The secret is returned only once, in this response, and cannot be retrieved again.</p>
@@ -553,8 +553,8 @@ class AsyncIntegrationResource:
 
     async def delete(
         self,
-        integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         *,
+        integration_id: "capo_securityagent.types.integration_id.IntegrationId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_integration_output.DeleteIntegrationOutput":
         """<p>Deletes an integration with a third-party provider.</p>

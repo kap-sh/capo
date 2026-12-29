@@ -38,8 +38,8 @@ class VirtualMachineResource:
 
     def read(
         self,
-        resource_arn: "capo_backup_gateway.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_backup_gateway.types.resource_arn.ResourceArn",
         config_overrides: Optional[BackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.get_virtual_machine_output.GetVirtualMachineOutput":
         """<p>By providing the ARN (Amazon Resource Name), this API returns the virtual machine.</p>
@@ -172,8 +172,8 @@ class AsyncVirtualMachineResource:
 
     async def read(
         self,
-        resource_arn: "capo_backup_gateway.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_backup_gateway.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
     ) -> "capo_backup_gateway.types.get_virtual_machine_output.GetVirtualMachineOutput":
         """<p>By providing the ARN (Amazon Resource Name), this API returns the virtual machine.</p>

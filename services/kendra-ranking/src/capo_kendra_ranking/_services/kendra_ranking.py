@@ -184,8 +184,8 @@ class KendraRankingClient:
 
     def create_rescore_execution_plan(
         self,
-        name: "capo_kendra_ranking.types.rescore_execution_plan_name.RescoreExecutionPlanName",
         *,
+        name: "capo_kendra_ranking.types.rescore_execution_plan_name.RescoreExecutionPlanName",
         config_overrides: Optional[KendraRankingClientConfig] = None,
         description: Optional[
             "capo_kendra_ranking.types.description.Description"
@@ -268,8 +268,8 @@ class KendraRankingClient:
 
     def delete_rescore_execution_plan(
         self,
-        id: "capo_kendra_ranking.types.rescore_execution_plan_id.RescoreExecutionPlanId",
         *,
+        id: "capo_kendra_ranking.types.rescore_execution_plan_id.RescoreExecutionPlanId",
         config_overrides: Optional[KendraRankingClientConfig] = None,
     ) -> None:
         """<p>Deletes a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> API.</p>
@@ -327,8 +327,8 @@ class KendraRankingClient:
 
     def describe_rescore_execution_plan(
         self,
-        id: "capo_kendra_ranking.types.rescore_execution_plan_id.RescoreExecutionPlanId",
         *,
+        id: "capo_kendra_ranking.types.rescore_execution_plan_id.RescoreExecutionPlanId",
         config_overrides: Optional[KendraRankingClientConfig] = None,
     ) -> "capo_kendra_ranking.types.describe_rescore_execution_plan_response.DescribeRescoreExecutionPlanResponse":
         """<p>Gets information about a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> API.</p>
@@ -474,8 +474,8 @@ class KendraRankingClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_kendra_ranking.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_kendra_ranking.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[KendraRankingClientConfig] = None,
     ) -> "capo_kendra_ranking.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Gets a list of tags associated with a specified resource. A rescore execution plan is an example of a resource that can have tags associated with it.</p>
@@ -534,10 +534,10 @@ class KendraRankingClient:
 
     def rescore(
         self,
+        *,
         rescore_execution_plan_id: "capo_kendra_ranking.types.rescore_execution_plan_id.RescoreExecutionPlanId",
         search_query: "capo_kendra_ranking.types.search_query.SearchQuery",
         documents: "capo_kendra_ranking.types.document_list.DocumentList",
-        *,
         config_overrides: Optional[KendraRankingClientConfig] = None,
     ) -> "capo_kendra_ranking.types.rescore_result.RescoreResult":
         """<p>Rescores or re-ranks search results from a search service such as OpenSearch (self managed). You use the semantic search capabilities of Amazon Kendra Intelligent Ranking to improve the search service's results.</p>
@@ -601,9 +601,9 @@ class KendraRankingClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_kendra_ranking.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_kendra_ranking.types.tag_list.TagList",
-        *,
         config_overrides: Optional[KendraRankingClientConfig] = None,
     ) -> "capo_kendra_ranking.types.tag_resource_response.TagResourceResponse":
         """<p>Adds a specified tag to a specified rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> API. If the tag already exists, the existing value is replaced with the new value.</p>
@@ -664,9 +664,9 @@ class KendraRankingClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_kendra_ranking.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_kendra_ranking.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[KendraRankingClientConfig] = None,
     ) -> "capo_kendra_ranking.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag from a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent Ranking resource used for provisioning the <code>Rescore</code> operation.</p>
@@ -727,8 +727,8 @@ class KendraRankingClient:
 
     def update_rescore_execution_plan(
         self,
-        id: "capo_kendra_ranking.types.rescore_execution_plan_id.RescoreExecutionPlanId",
         *,
+        id: "capo_kendra_ranking.types.rescore_execution_plan_id.RescoreExecutionPlanId",
         config_overrides: Optional[KendraRankingClientConfig] = None,
         name: Optional[
             "capo_kendra_ranking.types.rescore_execution_plan_name.RescoreExecutionPlanName"

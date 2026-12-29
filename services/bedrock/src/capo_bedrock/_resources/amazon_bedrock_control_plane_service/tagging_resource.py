@@ -89,8 +89,8 @@ class TaggingResource:
     def tag_resource(
         self,
         resource_arn: "capo_bedrock.types.taggable_resources_arn.TaggableResourcesArn",
-        tags: "capo_bedrock.types.tag_list.TagList",
         *,
+        tags: "capo_bedrock.types.tag_list.TagList",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.tag_resource_response.TagResourceResponse":
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
@@ -142,8 +142,8 @@ class TaggingResource:
     def untag_resource(
         self,
         resource_arn: "capo_bedrock.types.taggable_resources_arn.TaggableResourcesArn",
-        tag_keys: "capo_bedrock.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_bedrock.types.tag_key_list.TagKeyList",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.untag_resource_response.UntagResourceResponse":
         """<p>Remove one or more tags from a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
@@ -251,8 +251,8 @@ class AsyncTaggingResource:
     async def tag_resource(
         self,
         resource_arn: "capo_bedrock.types.taggable_resources_arn.TaggableResourcesArn",
-        tags: "capo_bedrock.types.tag_list.TagList",
         *,
+        tags: "capo_bedrock.types.tag_list.TagList",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.tag_resource_response.TagResourceResponse":
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
@@ -305,8 +305,8 @@ class AsyncTaggingResource:
     async def untag_resource(
         self,
         resource_arn: "capo_bedrock.types.taggable_resources_arn.TaggableResourcesArn",
-        tag_keys: "capo_bedrock.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_bedrock.types.tag_key_list.TagKeyList",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.untag_resource_response.UntagResourceResponse":
         """<p>Remove one or more tags from a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>

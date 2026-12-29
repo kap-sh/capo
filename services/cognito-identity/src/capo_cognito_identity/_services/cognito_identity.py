@@ -222,9 +222,9 @@ class CognitoIdentityClient:
 
     def create_identity_pool(
         self,
+        *,
         identity_pool_name: "capo_cognito_identity.types.identity_pool_name.IdentityPoolName",
         allow_unauthenticated_identities: "capo_cognito_identity.types.identity_pool_unauthenticated.IdentityPoolUnauthenticated",
-        *,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         allow_classic_flow: Optional[
             "capo_cognito_identity.types.classic_flow.ClassicFlow"
@@ -317,8 +317,8 @@ class CognitoIdentityClient:
 
     def delete_identities(
         self,
-        identity_ids_to_delete: "capo_cognito_identity.types.identity_id_list.IdentityIdList",
         *,
+        identity_ids_to_delete: "capo_cognito_identity.types.identity_id_list.IdentityIdList",
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
     ) -> "capo_cognito_identity.types.delete_identities_response.DeleteIdentitiesResponse":
         """<p>Deletes identities from an identity pool. You can specify a list of 1-60 identities that you want to delete.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
@@ -364,8 +364,8 @@ class CognitoIdentityClient:
 
     def delete_identity_pool(
         self,
-        identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         *,
+        identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
     ) -> None:
         """<p>Deletes an identity pool. Once a pool is deleted, users will not be able to authenticate with the pool.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
@@ -411,8 +411,8 @@ class CognitoIdentityClient:
 
     def describe_identity(
         self,
-        identity_id: "capo_cognito_identity.types.identity_id.IdentityId",
         *,
+        identity_id: "capo_cognito_identity.types.identity_id.IdentityId",
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
     ) -> "capo_cognito_identity.types.identity_description.IdentityDescription":
         """<p>Returns metadata related to the given identity, including when the identity was created and any associated linked logins.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
@@ -460,8 +460,8 @@ class CognitoIdentityClient:
 
     def describe_identity_pool(
         self,
-        identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         *,
+        identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
     ) -> "capo_cognito_identity.types.identity_pool.IdentityPool":
         """<p>Gets details about a particular identity pool, including the pool name, ID description, creation date, and current number of users.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
@@ -509,8 +509,8 @@ class CognitoIdentityClient:
 
     def get_credentials_for_identity(
         self,
-        identity_id: "capo_cognito_identity.types.identity_id.IdentityId",
         *,
+        identity_id: "capo_cognito_identity.types.identity_id.IdentityId",
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         logins: Optional["capo_cognito_identity.types.logins_map.LoginsMap"] = None,
         custom_role_arn: Optional[
@@ -594,8 +594,8 @@ class CognitoIdentityClient:
 
     def get_id(
         self,
-        identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         *,
+        identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         account_id: Optional["capo_cognito_identity.types.account_id.AccountId"] = None,
         logins: Optional["capo_cognito_identity.types.logins_map.LoginsMap"] = None,
@@ -661,8 +661,8 @@ class CognitoIdentityClient:
 
     def get_identity_pool_roles(
         self,
-        identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         *,
+        identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
     ) -> "capo_cognito_identity.types.get_identity_pool_roles_response.GetIdentityPoolRolesResponse":
         """<p>Gets the roles for an identity pool.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
@@ -711,8 +711,8 @@ class CognitoIdentityClient:
 
     def get_open_id_token(
         self,
-        identity_id: "capo_cognito_identity.types.identity_id.IdentityId",
         *,
+        identity_id: "capo_cognito_identity.types.identity_id.IdentityId",
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         logins: Optional["capo_cognito_identity.types.logins_map.LoginsMap"] = None,
     ) -> (
@@ -793,9 +793,9 @@ class CognitoIdentityClient:
 
     def get_open_id_token_for_developer_identity(
         self,
+        *,
         identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         logins: "capo_cognito_identity.types.logins_map.LoginsMap",
-        *,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         identity_id: Optional[
             "capo_cognito_identity.types.identity_id.IdentityId"
@@ -888,9 +888,9 @@ class CognitoIdentityClient:
 
     def get_principal_tag_attribute_map(
         self,
+        *,
         identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         identity_provider_name: "capo_cognito_identity.types.identity_provider_name.IdentityProviderName",
-        *,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
     ) -> "capo_cognito_identity.types.get_principal_tag_attribute_map_response.GetPrincipalTagAttributeMapResponse":
         """<p>Use <code>GetPrincipalTagAttributeMap</code> to list all mappings between <code>PrincipalTags</code> and user attributes.</p>
@@ -940,9 +940,9 @@ class CognitoIdentityClient:
 
     def list_identities(
         self,
+        *,
         identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         max_results: "capo_cognito_identity.types.query_limit.QueryLimit",
-        *,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity.types.pagination_key.PaginationKey"
@@ -1004,8 +1004,8 @@ class CognitoIdentityClient:
 
     def list_identity_pools(
         self,
-        max_results: "capo_cognito_identity.types.query_limit.QueryLimit",
         *,
+        max_results: "capo_cognito_identity.types.query_limit.QueryLimit",
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity.types.pagination_key.PaginationKey"
@@ -1059,8 +1059,8 @@ class CognitoIdentityClient:
 
     def iter_list_identity_pools(
         self,
-        max_results: "capo_cognito_identity.types.query_limit.QueryLimit",
         *,
+        max_results: "capo_cognito_identity.types.query_limit.QueryLimit",
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         next_token: Optional[
             "capo_cognito_identity.types.pagination_key.PaginationKey"
@@ -1069,8 +1069,8 @@ class CognitoIdentityClient:
         _token = next_token
         while True:
             _response = self.list_identity_pools(
-                max_results=max_results,
                 config_overrides=config_overrides,
+                max_results=max_results,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("identity_pools",))
@@ -1083,8 +1083,8 @@ class CognitoIdentityClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_cognito_identity.types.arn_string.ARNString",
         *,
+        resource_arn: "capo_cognito_identity.types.arn_string.ARNString",
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
     ) -> "capo_cognito_identity.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags that are assigned to an Amazon Cognito identity pool.</p> <p>A tag is a label that you can apply to identity pools to categorize and manage them in different ways, such as by purpose, owner, environment, or other criteria.</p> <p>You can use this action up to 10 times per second, per account.</p>
@@ -1132,8 +1132,8 @@ class CognitoIdentityClient:
 
     def lookup_developer_identity(
         self,
-        identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         *,
+        identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         identity_id: Optional[
             "capo_cognito_identity.types.identity_id.IdentityId"
@@ -1206,11 +1206,11 @@ class CognitoIdentityClient:
 
     def merge_developer_identities(
         self,
+        *,
         source_user_identifier: "capo_cognito_identity.types.developer_user_identifier.DeveloperUserIdentifier",
         destination_user_identifier: "capo_cognito_identity.types.developer_user_identifier.DeveloperUserIdentifier",
         developer_provider_name: "capo_cognito_identity.types.developer_provider_name.DeveloperProviderName",
         identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
-        *,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
     ) -> "capo_cognito_identity.types.merge_developer_identities_response.MergeDeveloperIdentitiesResponse":
         """<p>Merges two users having different <code>IdentityId</code>s, existing in the same identity pool, and identified by the same developer provider. You can use this action to request that discrete users be merged and identified as a single user in the Cognito environment. Cognito associates the given source user (<code>SourceUserIdentifier</code>) with the <code>IdentityId</code> of the <code>DestinationUserIdentifier</code>. Only developer-authenticated users can be merged. If the users to be merged are associated with the same public provider, but as two different users, an exception will be thrown.</p> <p>The number of linked logins is limited to 20. So, the number of linked logins for the source user, <code>SourceUserIdentifier</code>, and the destination user, <code>DestinationUserIdentifier</code>, together should not be larger than 20. Otherwise, an exception will be thrown.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
@@ -1265,9 +1265,9 @@ class CognitoIdentityClient:
 
     def set_identity_pool_roles(
         self,
+        *,
         identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         roles: "capo_cognito_identity.types.roles_map.RolesMap",
-        *,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         role_mappings: Optional[
             "capo_cognito_identity.types.role_mapping_map.RoleMappingMap"
@@ -1323,9 +1323,9 @@ class CognitoIdentityClient:
 
     def set_principal_tag_attribute_map(
         self,
+        *,
         identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         identity_provider_name: "capo_cognito_identity.types.identity_provider_name.IdentityProviderName",
-        *,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         use_defaults: Optional[
             "capo_cognito_identity.types.use_defaults.UseDefaults"
@@ -1387,9 +1387,9 @@ class CognitoIdentityClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_cognito_identity.types.arn_string.ARNString",
         tags: "capo_cognito_identity.types.identity_pool_tags_type.IdentityPoolTagsType",
-        *,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
     ) -> "capo_cognito_identity.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns a set of tags to the specified Amazon Cognito identity pool. A tag is a label that you can use to categorize and manage identity pools in different ways, such as by purpose, owner, environment, or other criteria.</p> <p>Each tag consists of a key and value, both of which you define. A key is a general category for more specific values. For example, if you have two versions of an identity pool, one for testing and another for production, you might assign an <code>Environment</code> tag key to both identity pools. The value of this key might be <code>Test</code> for one identity pool and <code>Production</code> for the other.</p> <p>Tags are useful for cost tracking and access control. You can activate your tags so that they appear on the Billing and Cost Management console, where you can track the costs associated with your identity pools. In an IAM policy, you can constrain permissions for identity pools based on specific tags or tag values.</p> <p>You can use this action up to 5 times per second, per account. An identity pool can have as many as 50 tags.</p>
@@ -1439,11 +1439,11 @@ class CognitoIdentityClient:
 
     def unlink_developer_identity(
         self,
+        *,
         identity_id: "capo_cognito_identity.types.identity_id.IdentityId",
         identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         developer_provider_name: "capo_cognito_identity.types.developer_provider_name.DeveloperProviderName",
         developer_user_identifier: "capo_cognito_identity.types.developer_user_identifier.DeveloperUserIdentifier",
-        *,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
     ) -> None:
         """<p>Unlinks a <code>DeveloperUserIdentifier</code> from an existing identity. Unlinked developer users will be considered new identities next time they are seen. If, for a given Cognito identity, you remove all federated identities as well as the developer user identifier, the Cognito identity becomes inaccessible.</p> <p>You must use Amazon Web Services developer credentials to call this operation.</p>
@@ -1496,10 +1496,10 @@ class CognitoIdentityClient:
 
     def unlink_identity(
         self,
+        *,
         identity_id: "capo_cognito_identity.types.identity_id.IdentityId",
         logins: "capo_cognito_identity.types.logins_map.LoginsMap",
         logins_to_remove: "capo_cognito_identity.types.logins_list.LoginsList",
-        *,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
     ) -> None:
         """<p>Unlinks a federated identity from an existing account. Unlinked logins will be considered new identities next time they are seen. Removing the last linked login will make this identity inaccessible.</p> <p>This is a public API. You do not need any credentials to call this API.</p>
@@ -1561,9 +1561,9 @@ class CognitoIdentityClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_cognito_identity.types.arn_string.ARNString",
         tag_keys: "capo_cognito_identity.types.identity_pool_tags_list_type.IdentityPoolTagsListType",
-        *,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
     ) -> "capo_cognito_identity.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags from the specified Amazon Cognito identity pool. You can use this action up to 5 times per second, per account</p>
@@ -1613,10 +1613,10 @@ class CognitoIdentityClient:
 
     def update_identity_pool(
         self,
+        *,
         identity_pool_id: "capo_cognito_identity.types.identity_pool_id.IdentityPoolId",
         identity_pool_name: "capo_cognito_identity.types.identity_pool_name.IdentityPoolName",
         allow_unauthenticated_identities: "capo_cognito_identity.types.identity_pool_unauthenticated.IdentityPoolUnauthenticated",
-        *,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         allow_classic_flow: Optional[
             "capo_cognito_identity.types.classic_flow.ClassicFlow"

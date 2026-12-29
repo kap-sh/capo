@@ -501,8 +501,8 @@ class OpenSearchClient:
 
     def accept_inbound_connection(
         self,
-        connection_id: "capo_opensearch.types.connection_id.ConnectionId",
         *,
+        connection_id: "capo_opensearch.types.connection_id.ConnectionId",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.accept_inbound_connection_response.AcceptInboundConnectionResponse":
         """<p>Allows the destination Amazon OpenSearch Service domain owner to accept an inbound cross-cluster search connection request. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cross-cluster-search.html">Cross-cluster search for Amazon OpenSearch Service</a>.</p>
@@ -548,10 +548,10 @@ class OpenSearchClient:
 
     def add_data_source(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         name: "capo_opensearch.types.data_source_name.DataSourceName",
         data_source_type: "capo_opensearch.types.data_source_type.DataSourceType",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         description: Optional[
             "capo_opensearch.types.data_source_description.DataSourceDescription"
@@ -611,9 +611,9 @@ class OpenSearchClient:
 
     def add_direct_query_data_source(
         self,
+        *,
         data_source_name: "capo_opensearch.types.direct_query_data_source_name.DirectQueryDataSourceName",
         data_source_type: "capo_opensearch.types.direct_query_data_source_type.DirectQueryDataSourceType",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         description: Optional[
             "capo_opensearch.types.direct_query_data_source_description.DirectQueryDataSourceDescription"
@@ -685,9 +685,9 @@ class OpenSearchClient:
 
     def add_replication_peer(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         peer_domain_arn: "capo_opensearch.types.domain_arn.DomainArn",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         dry_run: Optional["capo_opensearch.types.boolean.Boolean"] = None,
     ) -> (
@@ -742,9 +742,9 @@ class OpenSearchClient:
 
     def add_tags(
         self,
+        *,
         arn: "capo_opensearch.types.arn.ARN",
         tag_list: "capo_opensearch.types.tag_list.TagList",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> None:
         """<p>Attaches tags to an existing Amazon OpenSearch Service domain, data source, or application. </p> <p>Tags are a set of case-sensitive key-value pairs. A domain, data source, or application can have up to 10 tags. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-awsresourcetagging.html">Tagging Amazon OpenSearch Service resources</a>. </p>
@@ -791,9 +791,9 @@ class OpenSearchClient:
 
     def associate_package(
         self,
+        *,
         package_id: "capo_opensearch.types.package_id.PackageID",
         domain_name: "capo_opensearch.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         prerequisite_package_id_list: Optional[
             "capo_opensearch.types.package_id_list.PackageIDList"
@@ -856,9 +856,9 @@ class OpenSearchClient:
 
     def associate_packages(
         self,
+        *,
         package_list: "capo_opensearch.types.package_details_for_association_list.PackageDetailsForAssociationList",
         domain_name: "capo_opensearch.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.associate_packages_response.AssociatePackagesResponse":
         """<p>Operation in the Amazon OpenSearch Service API for associating multiple packages with a domain simultaneously.</p>
@@ -908,9 +908,9 @@ class OpenSearchClient:
 
     def attach_data_source(
         self,
+        *,
         id: "capo_opensearch.types.id.Id",
         data_source_arn: "capo_opensearch.types.arn.ARN",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         workspace_id: Optional["capo_opensearch.types.string.String"] = None,
         workspace_configuration: Optional[
@@ -974,8 +974,8 @@ class OpenSearchClient:
 
     def authorize_vpc_endpoint_access(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         account: Optional["capo_opensearch.types.aws_account.AWSAccount"] = None,
         service: Optional[
@@ -1040,8 +1040,8 @@ class OpenSearchClient:
 
     def cancel_domain_config_change(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         dry_run: Optional["capo_opensearch.types.dry_run.DryRun"] = None,
     ) -> "capo_opensearch.types.cancel_domain_config_change_response.CancelDomainConfigChangeResponse":
@@ -1092,9 +1092,9 @@ class OpenSearchClient:
 
     def cancel_ingestion_job(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         ingestion_job_id: "capo_opensearch.types.ingestion_job_id.IngestionJobId",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> (
         "capo_opensearch.types.cancel_ingestion_job_response.CancelIngestionJobResponse"
@@ -1148,8 +1148,8 @@ class OpenSearchClient:
 
     def cancel_service_software_update(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.cancel_service_software_update_response.CancelServiceSoftwareUpdateResponse":
         """<p>Cancels a scheduled service software update for an Amazon OpenSearch Service domain. You can only perform this operation before the <code>AutomatedUpdateDate</code> and when the domain's <code>UpdateStatus</code> is <code>PENDING_UPDATE</code>. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/service-software.html">Service software updates in Amazon OpenSearch Service</a>.</p>
@@ -1196,10 +1196,10 @@ class OpenSearchClient:
 
     def compare_domain_configuration(
         self,
+        *,
         source_domain_arn: "capo_opensearch.types.domain_arn.DomainArn",
         target_domain_arn: "capo_opensearch.types.domain_arn.DomainArn",
         categories: "capo_opensearch.types.metadata_category_list.MetadataCategoryList",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.compare_domain_configuration_response.CompareDomainConfigurationResponse":
         """<p>Compares the metadata of two domains and reports where they differ. Use this operation to check that a secondary domain is configured consistently with its primary before you rely on it, because replication copies index data but does not copy domain metadata such as index templates, ingest pipelines, or security roles.</p> <p>You choose which categories to compare. The response reports, for each category, how many items match, how many exist on only one domain, and which fields diverge.</p>
@@ -1250,8 +1250,8 @@ class OpenSearchClient:
 
     def create_application(
         self,
-        name: "capo_opensearch.types.application_name.ApplicationName",
         *,
+        name: "capo_opensearch.types.application_name.ApplicationName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         client_token: Optional["capo_opensearch.types.client_token.ClientToken"] = None,
         data_sources: Optional["capo_opensearch.types.data_sources.DataSources"] = None,
@@ -1326,8 +1326,8 @@ class OpenSearchClient:
 
     def create_domain(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         engine_version: Optional[
             "capo_opensearch.types.version_string.VersionString"
@@ -1529,10 +1529,10 @@ class OpenSearchClient:
 
     def create_index(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         index_name: "capo_opensearch.types.index_name.IndexName",
         index_schema: "capo_opensearch.types.index_schema.IndexSchema",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.create_index_response.CreateIndexResponse":
         """<p>Creates an OpenSearch index with optional automatic semantic enrichment for specified text fields. Automatic semantic enrichment enables semantic search capabilities without requiring machine learning expertise, improving search relevance by up to 20% by understanding search intent and contextual meaning beyond keyword matching. The semantic enrichment process has zero impact on search latency as sparse encodings are stored directly within the index during indexing. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/opensearch-semantic-enrichment.html">Automatic semantic enrichment</a>.</p>
@@ -1586,11 +1586,11 @@ class OpenSearchClient:
 
     def create_ingestion_job(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         ingestion_job_name: "capo_opensearch.types.ingestion_job_name.IngestionJobName",
         index_name: "capo_opensearch.types.ingestion_index_name.IngestionIndexName",
         source: "capo_opensearch.types.ingestion_job_source.IngestionJobSource",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         failure_index_name: Optional[
             "capo_opensearch.types.ingestion_index_name.IngestionIndexName"
@@ -1661,12 +1661,12 @@ class OpenSearchClient:
 
     def create_ingestion_stream(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         ingestion_stream_name: "capo_opensearch.types.ingestion_stream_name.IngestionStreamName",
         index_name: "capo_opensearch.types.ingestion_index_name.IngestionIndexName",
         source: "capo_opensearch.types.ingestion_stream_source.IngestionStreamSource",
         role_arn: "capo_opensearch.types.ingestion_role_arn.IngestionRoleArn",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         failure_index_name: Optional[
             "capo_opensearch.types.ingestion_index_name.IngestionIndexName"
@@ -1737,10 +1737,10 @@ class OpenSearchClient:
 
     def create_outbound_connection(
         self,
+        *,
         local_domain_info: "capo_opensearch.types.domain_information_container.DomainInformationContainer",
         remote_domain_info: "capo_opensearch.types.domain_information_container.DomainInformationContainer",
         connection_alias: "capo_opensearch.types.connection_alias.ConnectionAlias",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         connection_mode: Optional[
             "capo_opensearch.types.connection_mode.ConnectionMode"
@@ -1803,10 +1803,10 @@ class OpenSearchClient:
 
     def create_package(
         self,
+        *,
         package_name: "capo_opensearch.types.package_name.PackageName",
         package_type: "capo_opensearch.types.package_type.PackageType",
         package_source: "capo_opensearch.types.package_source.PackageSource",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         package_description: Optional[
             "capo_opensearch.types.package_description.PackageDescription"
@@ -1890,9 +1890,9 @@ class OpenSearchClient:
 
     def create_vpc_endpoint(
         self,
+        *,
         domain_arn: "capo_opensearch.types.domain_arn.DomainArn",
         vpc_options: "capo_opensearch.types.vpc_options.VPCOptions",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         client_token: Optional["capo_opensearch.types.client_token.ClientToken"] = None,
     ) -> "capo_opensearch.types.create_vpc_endpoint_response.CreateVpcEndpointResponse":
@@ -1947,8 +1947,8 @@ class OpenSearchClient:
 
     def delete_application(
         self,
-        id: "capo_opensearch.types.id.Id",
         *,
+        id: "capo_opensearch.types.id.Id",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes a specified OpenSearch application.</p>
@@ -1998,9 +1998,9 @@ class OpenSearchClient:
 
     def delete_data_source(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         name: "capo_opensearch.types.data_source_name.DataSourceName",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.delete_data_source_response.DeleteDataSourceResponse":
         """<p>Deletes a direct-query data source. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/direct-query-s3-delete.html">Deleting an Amazon OpenSearch Service data source with Amazon S3</a>.</p>
@@ -2051,8 +2051,8 @@ class OpenSearchClient:
 
     def delete_direct_query_data_source(
         self,
-        data_source_name: "capo_opensearch.types.direct_query_data_source_name.DirectQueryDataSourceName",
         *,
+        data_source_name: "capo_opensearch.types.direct_query_data_source_name.DirectQueryDataSourceName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> None:
         """<p> Deletes a previously configured direct query data source from Amazon OpenSearch Service. </p>
@@ -2098,8 +2098,8 @@ class OpenSearchClient:
 
     def delete_domain(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.delete_domain_response.DeleteDomainResponse":
         """<p>Deletes an Amazon OpenSearch Service domain and all of its data. You can't recover a domain after you delete it.</p>
@@ -2146,8 +2146,8 @@ class OpenSearchClient:
 
     def delete_inbound_connection(
         self,
-        connection_id: "capo_opensearch.types.connection_id.ConnectionId",
         *,
+        connection_id: "capo_opensearch.types.connection_id.ConnectionId",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.delete_inbound_connection_response.DeleteInboundConnectionResponse":
         """<p>Allows the destination Amazon OpenSearch Service domain owner to delete an existing inbound cross-cluster search connection. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cross-cluster-search.html">Cross-cluster search for Amazon OpenSearch Service</a>.</p>
@@ -2192,9 +2192,9 @@ class OpenSearchClient:
 
     def delete_index(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         index_name: "capo_opensearch.types.index_name.IndexName",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.delete_index_response.DeleteIndexResponse":
         """<p>Deletes an OpenSearch index. This operation permanently removes the index and cannot be undone.</p>
@@ -2245,9 +2245,9 @@ class OpenSearchClient:
 
     def delete_ingestion_stream(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         ingestion_stream_id: "capo_opensearch.types.ingestion_stream_id.IngestionStreamId",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.delete_ingestion_stream_response.DeleteIngestionStreamResponse":
         """<p>Deletes an ingestion stream. Documents that were already indexed by the stream remain in the index.</p>
@@ -2299,8 +2299,8 @@ class OpenSearchClient:
 
     def delete_outbound_connection(
         self,
-        connection_id: "capo_opensearch.types.connection_id.ConnectionId",
         *,
+        connection_id: "capo_opensearch.types.connection_id.ConnectionId",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.delete_outbound_connection_response.DeleteOutboundConnectionResponse":
         """<p>Allows the source Amazon OpenSearch Service domain owner to delete an existing outbound cross-cluster search connection. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cross-cluster-search.html">Cross-cluster search for Amazon OpenSearch Service</a>.</p>
@@ -2345,8 +2345,8 @@ class OpenSearchClient:
 
     def delete_package(
         self,
-        package_id: "capo_opensearch.types.package_id.PackageID",
         *,
+        package_id: "capo_opensearch.types.package_id.PackageID",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.delete_package_response.DeletePackageResponse":
         """<p>Deletes an Amazon OpenSearch Service package. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html">Custom packages for Amazon OpenSearch Service</a>.</p>
@@ -2395,8 +2395,8 @@ class OpenSearchClient:
 
     def delete_vpc_endpoint(
         self,
-        vpc_endpoint_id: "capo_opensearch.types.vpc_endpoint_id.VpcEndpointId",
         *,
+        vpc_endpoint_id: "capo_opensearch.types.vpc_endpoint_id.VpcEndpointId",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.delete_vpc_endpoint_response.DeleteVpcEndpointResponse":
         """<p>Deletes an Amazon OpenSearch Service-managed interface VPC endpoint.</p>
@@ -2443,9 +2443,9 @@ class OpenSearchClient:
 
     def deregister_capability(
         self,
+        *,
         application_id: "capo_opensearch.types.application_id.ApplicationId",
         capability_name: "capo_opensearch.types.capability_name.CapabilityName",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.deregister_capability_response.DeregisterCapabilityResponse":
         """<p>Deregisters a capability from an OpenSearch UI application. This operation removes the capability and its associated configuration.</p>
@@ -2496,9 +2496,9 @@ class OpenSearchClient:
 
     def describe_data_source_attachment(
         self,
+        *,
         id: "capo_opensearch.types.id.Id",
         data_source_arn: "capo_opensearch.types.arn.ARN",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.describe_data_source_attachment_response.DescribeDataSourceAttachmentResponse":
         """<p>Returns the current status and details of a specific data source attachment for an OpenSearch application. Throws a <code>ResourceNotFoundException</code> if no attachment record exists for the specified application and data source combination.</p>
@@ -2547,8 +2547,8 @@ class OpenSearchClient:
 
     def describe_domain(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.describe_domain_response.DescribeDomainResponse":
         """<p>Describes the domain configuration for the specified Amazon OpenSearch Service domain, including the domain ID, domain service endpoint, and domain ARN.</p>
@@ -2595,8 +2595,8 @@ class OpenSearchClient:
 
     def describe_domain_auto_tunes(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
@@ -2651,8 +2651,8 @@ class OpenSearchClient:
 
     def iter_describe_domain_auto_tunes(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
@@ -2660,8 +2660,8 @@ class OpenSearchClient:
         _token = next_token
         while True:
             _response = self.describe_domain_auto_tunes(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2673,8 +2673,8 @@ class OpenSearchClient:
 
     def describe_domain_change_progress(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         change_id: Optional["capo_opensearch.types.guid.GUID"] = None,
     ) -> "capo_opensearch.types.describe_domain_change_progress_response.DescribeDomainChangeProgressResponse":
@@ -2725,8 +2725,8 @@ class OpenSearchClient:
 
     def describe_domain_config(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.describe_domain_config_response.DescribeDomainConfigResponse":
         """<p>Returns the configuration of an Amazon OpenSearch Service domain.</p>
@@ -2773,8 +2773,8 @@ class OpenSearchClient:
 
     def describe_domain_health(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.describe_domain_health_response.DescribeDomainHealthResponse":
         """<p>Returns information about domain and node health, the standby Availability Zone, number of nodes per Availability Zone, and shard count per node.</p>
@@ -2822,8 +2822,8 @@ class OpenSearchClient:
 
     def describe_domain_nodes(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.describe_domain_nodes_response.DescribeDomainNodesResponse":
         """<p>Returns information about domain and nodes, including data nodes, master nodes, ultrawarm nodes, Availability Zone(s), standby nodes, node configurations, and node states.</p>
@@ -2872,8 +2872,8 @@ class OpenSearchClient:
 
     def describe_domain_replication(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.describe_domain_replication_response.DescribeDomainReplicationResponse":
         """<p>Describes the replication arrangement that a domain participates in, including the domain's role and the state of its relationship with each peer.</p> <p>A domain that is not replicating is returned with an empty <code>Peers</code> list and no <code>Role</code>. Returns <code>ResourceNotFoundException</code> if the domain does not exist.</p>
@@ -2917,8 +2917,8 @@ class OpenSearchClient:
 
     def describe_domains(
         self,
-        domain_names: "capo_opensearch.types.domain_name_list.DomainNameList",
         *,
+        domain_names: "capo_opensearch.types.domain_name_list.DomainNameList",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.describe_domains_response.DescribeDomainsResponse":
         """<p>Returns domain configuration information about the specified Amazon OpenSearch Service domains.</p>
@@ -2964,8 +2964,8 @@ class OpenSearchClient:
 
     def describe_dry_run_progress(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         dry_run_id: Optional["capo_opensearch.types.guid.GUID"] = None,
         load_dry_run_config: Optional["capo_opensearch.types.boolean.Boolean"] = None,
@@ -3097,9 +3097,9 @@ class OpenSearchClient:
 
     def describe_insight_details(
         self,
+        *,
         entity: "capo_opensearch.types.insight_entity.InsightEntity",
         insight_id: "capo_opensearch.types.guid.GUID",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         show_html_content: Optional["capo_opensearch.types.boolean.Boolean"] = None,
     ) -> "capo_opensearch.types.describe_insight_details_response.DescribeInsightDetailsResponse":
@@ -3154,9 +3154,9 @@ class OpenSearchClient:
 
     def describe_instance_type_limits(
         self,
+        *,
         instance_type: "capo_opensearch.types.open_search_partition_instance_type.OpenSearchPartitionInstanceType",
         engine_version: "capo_opensearch.types.version_string.VersionString",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         domain_name: Optional["capo_opensearch.types.domain_name.DomainName"] = None,
     ) -> "capo_opensearch.types.describe_instance_type_limits_response.DescribeInstanceTypeLimitsResponse":
@@ -3530,8 +3530,8 @@ class OpenSearchClient:
 
     def describe_vpc_endpoints(
         self,
-        vpc_endpoint_ids: "capo_opensearch.types.vpc_endpoint_id_list.VpcEndpointIdList",
         *,
+        vpc_endpoint_ids: "capo_opensearch.types.vpc_endpoint_id_list.VpcEndpointIdList",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.describe_vpc_endpoints_response.DescribeVpcEndpointsResponse":
         """<p>Describes one or more Amazon OpenSearch Service-managed VPC endpoints.</p>
@@ -3578,9 +3578,9 @@ class OpenSearchClient:
 
     def detach_data_source(
         self,
+        *,
         id: "capo_opensearch.types.id.Id",
         data_source_arn: "capo_opensearch.types.arn.ARN",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.detach_data_source_response.DetachDataSourceResponse":
         """<p>Removes a data source from an OpenSearch application. The application must be in the <code>ACTIVE</code> state. This operation removes the data source saved object from the application and deletes the attachment record. Throws a <code>ConflictException</code> if the specified data source has a <code>PENDING</code> attachment, and a <code>ResourceNotFoundException</code> if the data source is not currently attached to the application.</p>
@@ -3630,9 +3630,9 @@ class OpenSearchClient:
 
     def dissociate_package(
         self,
+        *,
         package_id: "capo_opensearch.types.package_id.PackageID",
         domain_name: "capo_opensearch.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.dissociate_package_response.DissociatePackageResponse":
         """<p>Removes a package from the specified Amazon OpenSearch Service domain. The package can't be in use with any OpenSearch index for the dissociation to succeed. The package is still available in OpenSearch Service for association later. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/custom-packages.html">Custom packages for Amazon OpenSearch Service</a>.</p>
@@ -3683,9 +3683,9 @@ class OpenSearchClient:
 
     def dissociate_packages(
         self,
+        *,
         package_list: "capo_opensearch.types.package_id_list.PackageIDList",
         domain_name: "capo_opensearch.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> (
         "capo_opensearch.types.dissociate_packages_response.DissociatePackagesResponse"
@@ -3737,10 +3737,10 @@ class OpenSearchClient:
 
     def failover_replication(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         peer_domain_arn: "capo_opensearch.types.domain_arn.DomainArn",
         allow_data_loss: "capo_opensearch.types.boolean.Boolean",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.failover_replication_response.FailoverReplicationResponse":
         """<p>Promotes a secondary domain to primary without coordinating with the current primary. Use this operation when the primary is unreachable and you cannot wait for it to recover.</p> <p>Writes that had not yet replicated when the primary became unreachable are lost. You must set <code>AllowDataLoss</code> to acknowledge this. To promote a domain without losing writes, use the <code>SwitchoverReplication</code> operation instead.</p> <p>Call this operation in the Region of the domain you want to promote.</p>
@@ -3790,8 +3790,8 @@ class OpenSearchClient:
 
     def get_application(
         self,
-        id: "capo_opensearch.types.id.Id",
         *,
+        id: "capo_opensearch.types.id.Id",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.get_application_response.GetApplicationResponse":
         """<p>Retrieves the configuration and status of an existing OpenSearch application.</p>
@@ -3840,9 +3840,9 @@ class OpenSearchClient:
 
     def get_capability(
         self,
+        *,
         application_id: "capo_opensearch.types.application_id.ApplicationId",
         capability_name: "capo_opensearch.types.capability_name.CapabilityName",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.get_capability_response.GetCapabilityResponse":
         """<p>Retrieves information about a registered capability for an OpenSearch UI application, including its configuration and current status.</p>
@@ -3941,9 +3941,9 @@ class OpenSearchClient:
 
     def get_data_source(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         name: "capo_opensearch.types.data_source_name.DataSourceName",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.get_data_source_response.GetDataSourceResponse":
         """<p>Retrieves information about a direct query data source.</p>
@@ -4034,8 +4034,8 @@ class OpenSearchClient:
 
     def get_direct_query_data_source(
         self,
-        data_source_name: "capo_opensearch.types.direct_query_data_source_name.DirectQueryDataSourceName",
         *,
+        data_source_name: "capo_opensearch.types.direct_query_data_source_name.DirectQueryDataSourceName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.get_direct_query_data_source_response.GetDirectQueryDataSourceResponse":
         """<p> Returns detailed configuration information for a specific direct query data source in Amazon OpenSearch Service. </p>
@@ -4083,9 +4083,9 @@ class OpenSearchClient:
 
     def get_domain_maintenance_status(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         maintenance_id: "capo_opensearch.types.request_id.RequestId",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.get_domain_maintenance_status_response.GetDomainMaintenanceStatusResponse":
         """<p>The status of the maintenance action.</p>
@@ -4135,9 +4135,9 @@ class OpenSearchClient:
 
     def get_index(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         index_name: "capo_opensearch.types.index_name.IndexName",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.get_index_response.GetIndexResponse":
         """<p>Retrieves information about an OpenSearch index including its schema and semantic enrichment configuration. Use this operation to view the current index structure and semantic search settings.</p>
@@ -4188,9 +4188,9 @@ class OpenSearchClient:
 
     def get_ingestion_job(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         ingestion_job_id: "capo_opensearch.types.ingestion_job_id.IngestionJobId",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.get_ingestion_job_response.GetIngestionJobResponse":
         """<p>Returns information about an ingestion job, including its configuration, status, and processing state.</p>
@@ -4241,9 +4241,9 @@ class OpenSearchClient:
 
     def get_ingestion_stream(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         ingestion_stream_id: "capo_opensearch.types.ingestion_stream_id.IngestionStreamId",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> (
         "capo_opensearch.types.get_ingestion_stream_response.GetIngestionStreamResponse"
@@ -4296,8 +4296,8 @@ class OpenSearchClient:
 
     def get_migration(
         self,
-        migration_id: "capo_opensearch.types.string.String",
         *,
+        migration_id: "capo_opensearch.types.string.String",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.get_migration_response.GetMigrationResponse":
         """<p>Retrieves the current status and progress of a migration job, including the number of exported and imported objects and error details if the migration failed.</p>
@@ -4345,8 +4345,8 @@ class OpenSearchClient:
 
     def get_package_version_history(
         self,
-        package_id: "capo_opensearch.types.package_id.PackageID",
         *,
+        package_id: "capo_opensearch.types.package_id.PackageID",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
@@ -4402,8 +4402,8 @@ class OpenSearchClient:
 
     def iter_get_package_version_history(
         self,
-        package_id: "capo_opensearch.types.package_id.PackageID",
         *,
+        package_id: "capo_opensearch.types.package_id.PackageID",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
@@ -4411,8 +4411,8 @@ class OpenSearchClient:
         _token = next_token
         while True:
             _response = self.get_package_version_history(
-                package_id=package_id,
                 config_overrides=config_overrides,
+                package_id=package_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4424,8 +4424,8 @@ class OpenSearchClient:
 
     def get_upgrade_history(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
@@ -4481,8 +4481,8 @@ class OpenSearchClient:
 
     def iter_get_upgrade_history(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
@@ -4490,8 +4490,8 @@ class OpenSearchClient:
         _token = next_token
         while True:
             _response = self.get_upgrade_history(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4503,8 +4503,8 @@ class OpenSearchClient:
 
     def get_upgrade_status(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.get_upgrade_status_response.GetUpgradeStatusResponse":
         """<p>Returns the most recent status of the last upgrade or upgrade eligibility check performed on an Amazon OpenSearch Service domain.</p>
@@ -4552,10 +4552,10 @@ class OpenSearchClient:
 
     def insight_feedback(
         self,
+        *,
         entity: "capo_opensearch.types.insight_feedback_entity.InsightFeedbackEntity",
         insight_id: "capo_opensearch.types.guid.GUID",
         thumbs: "capo_opensearch.types.insight_feedback_thumbs.InsightFeedbackThumbs",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         feedback_text: Optional[
             "capo_opensearch.types.insight_feedback_text.InsightFeedbackText"
@@ -4698,8 +4698,8 @@ class OpenSearchClient:
 
     def list_data_source_attachments(
         self,
-        id: "capo_opensearch.types.id.Id",
         *,
+        id: "capo_opensearch.types.id.Id",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         next_token: Optional["capo_opensearch.types.string.String"] = None,
         max_results: Optional["capo_opensearch.types.integer.Integer"] = None,
@@ -4755,8 +4755,8 @@ class OpenSearchClient:
 
     def list_data_sources(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.list_data_sources_response.ListDataSourcesResponse":
         """<p>Lists direct-query data sources for a specific domain. For more information, see For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/direct-query-s3.html">Working with Amazon OpenSearch Service direct queries with Amazon S3</a>.</p>
@@ -4851,8 +4851,8 @@ class OpenSearchClient:
 
     def list_domain_maintenances(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         action: Optional[
             "capo_opensearch.types.maintenance_type.MaintenanceType"
@@ -4920,8 +4920,8 @@ class OpenSearchClient:
 
     def iter_list_domain_maintenances(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         action: Optional[
             "capo_opensearch.types.maintenance_type.MaintenanceType"
@@ -4935,8 +4935,8 @@ class OpenSearchClient:
         _token = next_token
         while True:
             _response = self.list_domain_maintenances(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 action=action,
                 status=status,
                 max_results=max_results,
@@ -4996,8 +4996,8 @@ class OpenSearchClient:
 
     def list_domains_for_package(
         self,
-        package_id: "capo_opensearch.types.package_id.PackageID",
         *,
+        package_id: "capo_opensearch.types.package_id.PackageID",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
@@ -5053,8 +5053,8 @@ class OpenSearchClient:
 
     def iter_list_domains_for_package(
         self,
-        package_id: "capo_opensearch.types.package_id.PackageID",
         *,
+        package_id: "capo_opensearch.types.package_id.PackageID",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
@@ -5062,8 +5062,8 @@ class OpenSearchClient:
         _token = next_token
         while True:
             _response = self.list_domains_for_package(
-                package_id=package_id,
                 config_overrides=config_overrides,
+                package_id=package_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5075,8 +5075,8 @@ class OpenSearchClient:
 
     def list_ingestion_jobs(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional[
             "capo_opensearch.types.ingestion_max_results.IngestionMaxResults"
@@ -5135,8 +5135,8 @@ class OpenSearchClient:
 
     def iter_list_ingestion_jobs(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional[
             "capo_opensearch.types.ingestion_max_results.IngestionMaxResults"
@@ -5146,8 +5146,8 @@ class OpenSearchClient:
         _token = next_token
         while True:
             _response = self.list_ingestion_jobs(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5161,8 +5161,8 @@ class OpenSearchClient:
 
     def list_ingestion_streams(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional[
             "capo_opensearch.types.ingestion_max_results.IngestionMaxResults"
@@ -5221,8 +5221,8 @@ class OpenSearchClient:
 
     def iter_list_ingestion_streams(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional[
             "capo_opensearch.types.ingestion_max_results.IngestionMaxResults"
@@ -5232,8 +5232,8 @@ class OpenSearchClient:
         _token = next_token
         while True:
             _response = self.list_ingestion_streams(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5247,8 +5247,8 @@ class OpenSearchClient:
 
     def list_insights(
         self,
-        entity: "capo_opensearch.types.insight_entity.InsightEntity",
         *,
+        entity: "capo_opensearch.types.insight_entity.InsightEntity",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         time_range: Optional[
             "capo_opensearch.types.insight_time_range.InsightTimeRange"
@@ -5319,8 +5319,8 @@ class OpenSearchClient:
 
     def list_instance_type_details(
         self,
-        engine_version: "capo_opensearch.types.version_string.VersionString",
         *,
+        engine_version: "capo_opensearch.types.version_string.VersionString",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         domain_name: Optional["capo_opensearch.types.domain_name.DomainName"] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
@@ -5389,8 +5389,8 @@ class OpenSearchClient:
 
     def iter_list_instance_type_details(
         self,
-        engine_version: "capo_opensearch.types.version_string.VersionString",
         *,
+        engine_version: "capo_opensearch.types.version_string.VersionString",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         domain_name: Optional["capo_opensearch.types.domain_name.DomainName"] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
@@ -5403,8 +5403,8 @@ class OpenSearchClient:
         _token = next_token
         while True:
             _response = self.list_instance_type_details(
-                engine_version=engine_version,
                 config_overrides=config_overrides,
+                engine_version=engine_version,
                 domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
@@ -5419,8 +5419,8 @@ class OpenSearchClient:
 
     def list_migrations(
         self,
-        application_id: "capo_opensearch.types.application_id.ApplicationId",
         *,
+        application_id: "capo_opensearch.types.application_id.ApplicationId",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         status: Optional["capo_opensearch.types.string.String"] = None,
         max_results: Optional["capo_opensearch.types.integer.Integer"] = None,
@@ -5479,8 +5479,8 @@ class OpenSearchClient:
 
     def list_packages_for_domain(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
@@ -5536,8 +5536,8 @@ class OpenSearchClient:
 
     def iter_list_packages_for_domain(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
@@ -5545,8 +5545,8 @@ class OpenSearchClient:
         _token = next_token
         while True:
             _response = self.list_packages_for_domain(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5558,8 +5558,8 @@ class OpenSearchClient:
 
     def list_scheduled_actions(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
@@ -5615,8 +5615,8 @@ class OpenSearchClient:
 
     def iter_list_scheduled_actions(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         max_results: Optional["capo_opensearch.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
@@ -5624,8 +5624,8 @@ class OpenSearchClient:
         _token = next_token
         while True:
             _response = self.list_scheduled_actions(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -5637,8 +5637,8 @@ class OpenSearchClient:
 
     def list_tags(
         self,
-        arn: "capo_opensearch.types.arn.ARN",
         *,
+        arn: "capo_opensearch.types.arn.ARN",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.list_tags_response.ListTagsResponse":
         """<p>Returns all resource tags for an Amazon OpenSearch Service domain, data source, or application. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-awsresourcetagging.html">Tagging Amazon OpenSearch Service resources</a>.</p>
@@ -5755,8 +5755,8 @@ class OpenSearchClient:
 
     def list_vpc_endpoint_access(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
     ) -> "capo_opensearch.types.list_vpc_endpoint_access_response.ListVpcEndpointAccessResponse":
@@ -5854,8 +5854,8 @@ class OpenSearchClient:
 
     def list_vpc_endpoints_for_domain(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
     ) -> "capo_opensearch.types.list_vpc_endpoints_for_domain_response.ListVpcEndpointsForDomainResponse":
@@ -5906,9 +5906,9 @@ class OpenSearchClient:
 
     def purchase_reserved_instance_offering(
         self,
+        *,
         reserved_instance_offering_id: "capo_opensearch.types.guid.GUID",
         reservation_name: "capo_opensearch.types.reservation_token.ReservationToken",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         instance_count: Optional[
             "capo_opensearch.types.instance_count.InstanceCount"
@@ -5965,9 +5965,9 @@ class OpenSearchClient:
 
     def put_default_application_setting(
         self,
+        *,
         application_arn: "capo_opensearch.types.arn.ARN",
         set_as_default: "capo_opensearch.types.boolean.Boolean",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.put_default_application_setting_response.PutDefaultApplicationSettingResponse":
         """<p>Sets the default application to the application with the specified ARN.</p> <p> To remove the default application, use the <code>GetDefaultApplicationSetting</code> operation to get the current default and then call the <code>PutDefaultApplicationSetting</code> with the current applications ARN and the <code>setAsDefault</code> parameter set to <code>false</code>.</p>
@@ -6015,10 +6015,10 @@ class OpenSearchClient:
 
     def register_capability(
         self,
+        *,
         application_id: "capo_opensearch.types.application_id.ApplicationId",
         capability_name: "capo_opensearch.types.capability_name.CapabilityName",
         capability_config: "capo_opensearch.types.capability_base_request_config.CapabilityBaseRequestConfig",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> (
         "capo_opensearch.types.register_capability_response.RegisterCapabilityResponse"
@@ -6074,8 +6074,8 @@ class OpenSearchClient:
 
     def reject_inbound_connection(
         self,
-        connection_id: "capo_opensearch.types.connection_id.ConnectionId",
         *,
+        connection_id: "capo_opensearch.types.connection_id.ConnectionId",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.reject_inbound_connection_response.RejectInboundConnectionResponse":
         """<p>Allows the remote Amazon OpenSearch Service domain owner to reject an inbound cross-cluster connection request.</p>
@@ -6120,9 +6120,9 @@ class OpenSearchClient:
 
     def remove_replication_peer(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         peer_domain_arn: "capo_opensearch.types.domain_arn.DomainArn",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.remove_replication_peer_response.RemoveReplicationPeerResponse":
         """<p>Stops replicating a domain to its peer. Replication ends for both domains, and each domain keeps the data it holds at that point. Neither domain is deleted.</p>
@@ -6170,9 +6170,9 @@ class OpenSearchClient:
 
     def remove_tags(
         self,
+        *,
         arn: "capo_opensearch.types.arn.ARN",
         tag_keys: "capo_opensearch.types.string_list.StringList",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> None:
         """<p>Removes the specified set of tags from an Amazon OpenSearch Service domain, data source, or application. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains.html#managedomains-awsresorcetagging"> Tagging Amazon OpenSearch Service resources</a>.</p>
@@ -6218,8 +6218,8 @@ class OpenSearchClient:
 
     def revoke_vpc_endpoint_access(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         account: Optional["capo_opensearch.types.aws_account.AWSAccount"] = None,
         service: Optional[
@@ -6283,8 +6283,8 @@ class OpenSearchClient:
 
     def rollback_service_software_update(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.rollback_service_software_update_response.RollbackServiceSoftwareUpdateResponse":
         """<p>Rolls back a service software update for a domain to the previous version. For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/service-software.html">Service software updates in Amazon OpenSearch Service</a>.</p>
@@ -6332,9 +6332,9 @@ class OpenSearchClient:
 
     def start_domain_maintenance(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         action: "capo_opensearch.types.maintenance_type.MaintenanceType",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         node_id: Optional["capo_opensearch.types.node_id.NodeId"] = None,
     ) -> "capo_opensearch.types.start_domain_maintenance_response.StartDomainMaintenanceResponse":
@@ -6388,9 +6388,9 @@ class OpenSearchClient:
 
     def start_migration(
         self,
+        *,
         application_id: "capo_opensearch.types.application_id.ApplicationId",
         migration_options: "capo_opensearch.types.migration_options.MigrationOptions",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         client_token: Optional["capo_opensearch.types.client_token.ClientToken"] = None,
     ) -> "capo_opensearch.types.start_migration_response.StartMigrationResponse":
@@ -6445,8 +6445,8 @@ class OpenSearchClient:
 
     def start_service_software_update(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         schedule_at: Optional["capo_opensearch.types.schedule_at.ScheduleAt"] = None,
         desired_start_time: Optional["capo_opensearch.types.long.Long"] = None,
@@ -6501,9 +6501,9 @@ class OpenSearchClient:
 
     def switchover_replication(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         peer_domain_arn: "capo_opensearch.types.domain_arn.DomainArn",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.switchover_replication_response.SwitchoverReplicationResponse":
         """<p>Promotes a secondary domain to primary, coordinating with the current primary so that no writes are lost. Use this operation for planned role changes, such as testing your recovery procedure or moving write traffic to another Region.</p> <p>Call this operation in the Region of the domain you want to promote. If the current primary is unreachable, use the <code>FailoverReplication</code> operation instead.</p>
@@ -6551,8 +6551,8 @@ class OpenSearchClient:
 
     def update_application(
         self,
-        id: "capo_opensearch.types.id.Id",
         *,
+        id: "capo_opensearch.types.id.Id",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         data_sources: Optional["capo_opensearch.types.data_sources.DataSources"] = None,
         app_configs: Optional["capo_opensearch.types.app_configs.AppConfigs"] = None,
@@ -6616,8 +6616,8 @@ class OpenSearchClient:
 
     def update_clone(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         traffic_split_options: Optional[
             "capo_opensearch.types.traffic_split_request_options.TrafficSplitRequestOptions"
@@ -6683,10 +6683,10 @@ class OpenSearchClient:
 
     def update_data_source(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         name: "capo_opensearch.types.data_source_name.DataSourceName",
         data_source_type: "capo_opensearch.types.data_source_type.DataSourceType",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         description: Optional[
             "capo_opensearch.types.data_source_description.DataSourceDescription"
@@ -6751,9 +6751,9 @@ class OpenSearchClient:
 
     def update_direct_query_data_source(
         self,
+        *,
         data_source_name: "capo_opensearch.types.direct_query_data_source_name.DirectQueryDataSourceName",
         data_source_type: "capo_opensearch.types.direct_query_data_source_type.DirectQueryDataSourceType",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         description: Optional[
             "capo_opensearch.types.direct_query_data_source_description.DirectQueryDataSourceDescription"
@@ -6822,8 +6822,8 @@ class OpenSearchClient:
 
     def update_domain_config(
         self,
-        domain_name: "capo_opensearch.types.domain_name.DomainName",
         *,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
         config_overrides: Optional[OpenSearchClientConfig] = None,
         cluster_config: Optional[
             "capo_opensearch.types.cluster_config.ClusterConfig"
@@ -7031,10 +7031,10 @@ class OpenSearchClient:
 
     def update_index(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         index_name: "capo_opensearch.types.index_name.IndexName",
         index_schema: "capo_opensearch.types.index_schema.IndexSchema",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.update_index_response.UpdateIndexResponse":
         """<p>Updates an existing OpenSearch index schema and semantic enrichment configuration. This operation allows modification of field mappings and semantic search settings for text fields. Changes to semantic enrichment configuration will apply to newly ingested documents.</p>
@@ -7087,9 +7087,9 @@ class OpenSearchClient:
 
     def update_package(
         self,
+        *,
         package_id: "capo_opensearch.types.package_id.PackageID",
         package_source: "capo_opensearch.types.package_source.PackageSource",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         package_description: Optional[
             "capo_opensearch.types.package_description.PackageDescription"
@@ -7164,10 +7164,10 @@ class OpenSearchClient:
 
     def update_package_scope(
         self,
+        *,
         package_id: "capo_opensearch.types.package_id.PackageID",
         operation: "capo_opensearch.types.package_scope_operation_enum.PackageScopeOperationEnum",
         package_user_list: "capo_opensearch.types.package_user_list.PackageUserList",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> (
         "capo_opensearch.types.update_package_scope_response.UpdatePackageScopeResponse"
@@ -7221,11 +7221,11 @@ class OpenSearchClient:
 
     def update_scheduled_action(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         action_id: "capo_opensearch.types.string.String",
         action_type: "capo_opensearch.types.action_type.ActionType",
         schedule_at: "capo_opensearch.types.schedule_at.ScheduleAt",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         desired_start_time: Optional["capo_opensearch.types.long.Long"] = None,
     ) -> "capo_opensearch.types.update_scheduled_action_response.UpdateScheduledActionResponse":
@@ -7285,9 +7285,9 @@ class OpenSearchClient:
 
     def update_vpc_endpoint(
         self,
+        *,
         vpc_endpoint_id: "capo_opensearch.types.vpc_endpoint_id.VpcEndpointId",
         vpc_options: "capo_opensearch.types.vpc_options.VPCOptions",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
     ) -> "capo_opensearch.types.update_vpc_endpoint_response.UpdateVpcEndpointResponse":
         """<p>Modifies an Amazon OpenSearch Service-managed interface VPC endpoint.</p>
@@ -7338,9 +7338,9 @@ class OpenSearchClient:
 
     def upgrade_domain(
         self,
+        *,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
         target_version: "capo_opensearch.types.version_string.VersionString",
-        *,
         config_overrides: Optional[OpenSearchClientConfig] = None,
         perform_check_only: Optional["capo_opensearch.types.boolean.Boolean"] = None,
         advanced_options: Optional[

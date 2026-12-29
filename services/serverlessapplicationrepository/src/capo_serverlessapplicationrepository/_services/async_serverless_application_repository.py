@@ -334,9 +334,9 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def create_application_version(
         self,
+        *,
         application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         semantic_version: "capo_serverlessapplicationrepository.types.__string.__string",
-        *,
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -413,8 +413,8 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def create_cloud_formation_change_set(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -536,8 +536,8 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def create_cloud_formation_template(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -594,8 +594,8 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def delete_application(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -645,8 +645,8 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def get_application(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -703,8 +703,8 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def get_application_policy(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -755,9 +755,9 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def get_cloud_formation_template(
         self,
+        *,
         application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         template_id: "capo_serverlessapplicationrepository.types.__string.__string",
-        *,
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -810,8 +810,8 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def list_application_dependencies(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -880,8 +880,8 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def iter_list_application_dependencies(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -898,8 +898,8 @@ class AsyncServerlessApplicationRepositoryClient:
         _token = next_token
         while True:
             _response = await self.list_application_dependencies(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 max_items=max_items,
                 next_token=_token,
                 semantic_version=semantic_version,
@@ -997,8 +997,8 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def list_application_versions(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -1061,8 +1061,8 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def iter_list_application_versions(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -1076,8 +1076,8 @@ class AsyncServerlessApplicationRepositoryClient:
         _token = next_token
         while True:
             _response = await self.list_application_versions(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 max_items=max_items,
                 next_token=_token,
             )
@@ -1089,8 +1089,8 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def put_application_policy(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -1147,8 +1147,8 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def unshare_application(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,
@@ -1203,8 +1203,8 @@ class AsyncServerlessApplicationRepositoryClient:
 
     async def update_application(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[
             AsyncServerlessApplicationRepositoryClientConfig
         ] = None,

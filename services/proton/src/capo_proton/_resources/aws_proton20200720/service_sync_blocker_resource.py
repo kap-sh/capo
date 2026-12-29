@@ -31,8 +31,8 @@ class ServiceSyncBlockerResource:
 
     def read(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         service_instance_name: Optional[
             "capo_proton.types.resource_name.ResourceName"
@@ -86,9 +86,9 @@ class ServiceSyncBlockerResource:
 
     def update(
         self,
+        *,
         id: str,
         resolved_reason: str,
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.update_service_sync_blocker_output.UpdateServiceSyncBlockerOutput":
         """<p>Update the service sync blocker by resolving it.</p>
@@ -144,8 +144,8 @@ class AsyncServiceSyncBlockerResource:
 
     async def read(
         self,
-        service_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        service_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         service_instance_name: Optional[
             "capo_proton.types.resource_name.ResourceName"
@@ -200,9 +200,9 @@ class AsyncServiceSyncBlockerResource:
 
     async def update(
         self,
+        *,
         id: str,
         resolved_reason: str,
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.update_service_sync_blocker_output.UpdateServiceSyncBlockerOutput":
         """<p>Update the service sync blocker by resolving it.</p>

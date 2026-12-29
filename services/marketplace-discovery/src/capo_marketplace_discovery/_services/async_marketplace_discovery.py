@@ -201,8 +201,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def batch_get_offer(
         self,
-        requests: "capo_marketplace_discovery.types.batch_get_offer_request_entry_list.BatchGetOfferRequestEntryList",
         *,
+        requests: "capo_marketplace_discovery.types.batch_get_offer_request_entry_list.BatchGetOfferRequestEntryList",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
     ) -> "capo_marketplace_discovery.types.batch_get_offer_output.BatchGetOfferOutput":
         """<p>Retrieves multiple offers in one call. The operation returns partial results: the offers that were found are in <code>offers</code>, and failures for individual offer IDs are in <code>errors</code>. An empty <code>errors</code> list means that every requested offer was returned.</p>
@@ -255,8 +255,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def batch_get_product(
         self,
-        requests: "capo_marketplace_discovery.types.batch_get_product_request_entry_list.BatchGetProductRequestEntryList",
         *,
+        requests: "capo_marketplace_discovery.types.batch_get_product_request_entry_list.BatchGetProductRequestEntryList",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
     ) -> "capo_marketplace_discovery.types.batch_get_product_output.BatchGetProductOutput":
         """<p>Retrieves multiple products in one call. The operation returns partial results: the products that were found are in <code>products</code>, and failures for individual product IDs are in <code>errors</code>. An empty <code>errors</code> list means that every requested product was returned.</p>
@@ -309,8 +309,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def get_listing(
         self,
-        listing_id: "capo_marketplace_discovery.types.listing_id.ListingId",
         *,
+        listing_id: "capo_marketplace_discovery.types.listing_id.ListingId",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
     ) -> "capo_marketplace_discovery.types.get_listing_output.GetListingOutput":
@@ -380,8 +380,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def get_offer(
         self,
-        offer_id: "capo_marketplace_discovery.types.offer_id.OfferId",
         *,
+        offer_id: "capo_marketplace_discovery.types.offer_id.OfferId",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
     ) -> "capo_marketplace_discovery.types.get_offer_output.GetOfferOutput":
@@ -451,8 +451,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def get_offer_set(
         self,
-        offer_set_id: "capo_marketplace_discovery.types.offer_set_id.OfferSetId",
         *,
+        offer_set_id: "capo_marketplace_discovery.types.offer_set_id.OfferSetId",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
     ) -> "capo_marketplace_discovery.types.get_offer_set_output.GetOfferSetOutput":
@@ -516,8 +516,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def get_offer_terms(
         self,
-        offer_id: "capo_marketplace_discovery.types.offer_id.OfferId",
         *,
+        offer_id: "capo_marketplace_discovery.types.offer_id.OfferId",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
         max_results: Optional[int] = None,
@@ -627,8 +627,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def iter_get_offer_terms(
         self,
-        offer_id: "capo_marketplace_discovery.types.offer_id.OfferId",
         *,
+        offer_id: "capo_marketplace_discovery.types.offer_id.OfferId",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
         max_results: Optional[int] = None,
@@ -639,9 +639,9 @@ class AsyncMarketplaceDiscoveryClient:
         _token = next_token
         while True:
             _response = await self.get_offer_terms(
-                offer_id=offer_id,
                 config_overrides=config_overrides,
                 locale=locale,
+                offer_id=offer_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -655,8 +655,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def get_principal_offer(
         self,
-        principal_offer_id: "capo_marketplace_discovery.types.principal_offer_id.PrincipalOfferId",
         *,
+        principal_offer_id: "capo_marketplace_discovery.types.principal_offer_id.PrincipalOfferId",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
     ) -> "capo_marketplace_discovery.types.get_principal_offer_output.GetPrincipalOfferOutput":
@@ -713,8 +713,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def get_principal_offer_terms(
         self,
-        principal_offer_id: "capo_marketplace_discovery.types.principal_offer_id.PrincipalOfferId",
         *,
+        principal_offer_id: "capo_marketplace_discovery.types.principal_offer_id.PrincipalOfferId",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
         max_results: Optional[int] = None,
@@ -781,8 +781,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def iter_get_principal_offer_terms(
         self,
-        principal_offer_id: "capo_marketplace_discovery.types.principal_offer_id.PrincipalOfferId",
         *,
+        principal_offer_id: "capo_marketplace_discovery.types.principal_offer_id.PrincipalOfferId",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
         max_results: Optional[int] = None,
@@ -793,9 +793,9 @@ class AsyncMarketplaceDiscoveryClient:
         _token = next_token
         while True:
             _response = await self.get_principal_offer_terms(
-                principal_offer_id=principal_offer_id,
                 config_overrides=config_overrides,
                 locale=locale,
+                principal_offer_id=principal_offer_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -809,8 +809,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def get_product(
         self,
-        product_id: "capo_marketplace_discovery.types.product_id.ProductId",
         *,
+        product_id: "capo_marketplace_discovery.types.product_id.ProductId",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
     ) -> "capo_marketplace_discovery.types.get_product_output.GetProductOutput":
@@ -880,8 +880,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def list_fulfillment_options(
         self,
-        product_id: "capo_marketplace_discovery.types.product_id.ProductId",
         *,
+        product_id: "capo_marketplace_discovery.types.product_id.ProductId",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
         max_results: Optional[int] = None,
@@ -991,8 +991,8 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def iter_list_fulfillment_options(
         self,
-        product_id: "capo_marketplace_discovery.types.product_id.ProductId",
         *,
+        product_id: "capo_marketplace_discovery.types.product_id.ProductId",
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
         max_results: Optional[int] = None,
@@ -1003,9 +1003,9 @@ class AsyncMarketplaceDiscoveryClient:
         _token = next_token
         while True:
             _response = await self.list_fulfillment_options(
-                product_id=product_id,
                 config_overrides=config_overrides,
                 locale=locale,
+                product_id=product_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1019,9 +1019,9 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def list_listing_attributes(
         self,
+        *,
         listing_id: "capo_marketplace_discovery.types.listing_id.ListingId",
         attribute_types: "capo_marketplace_discovery.types.listing_attribute_type_list.ListingAttributeTypeList",
-        *,
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
         max_results: Optional[
@@ -1126,9 +1126,9 @@ class AsyncMarketplaceDiscoveryClient:
 
     async def iter_list_listing_attributes(
         self,
+        *,
         listing_id: "capo_marketplace_discovery.types.listing_id.ListingId",
         attribute_types: "capo_marketplace_discovery.types.listing_attribute_type_list.ListingAttributeTypeList",
-        *,
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
         max_results: Optional[
@@ -1141,10 +1141,10 @@ class AsyncMarketplaceDiscoveryClient:
         _token = next_token
         while True:
             _response = await self.list_listing_attributes(
-                listing_id=listing_id,
-                attribute_types=attribute_types,
                 config_overrides=config_overrides,
                 locale=locale,
+                listing_id=listing_id,
+                attribute_types=attribute_types,
                 max_results=max_results,
                 next_token=_token,
             )

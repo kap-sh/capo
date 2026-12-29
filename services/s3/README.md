@@ -90,7 +90,7 @@ async def main():
         await s3.delete_object("my-bucket", "report.json")
 
         # Delete many in one request
-        await s3.delete_objects("my-bucket", {"objects": [{"key": "a.txt"}, {"key": "b.txt"}]})
+        await s3.delete_objects("my-bucket", delete={"objects": [{"key": "a.txt"}, {"key": "b.txt"}]})
 ```
 
 ## Create, check and delete S3 buckets
@@ -231,7 +231,7 @@ async def main():
         await manager.resume_upload(checkpoint)
 
         # Or give up: aborting the multipart upload stops S3 keeping, and billing for, the parts
-        await s3.abort_multipart_upload("my-bucket", "video.mp4", checkpoint["upload_id"])
+        await s3.abort_multipart_upload("my-bucket", "video.mp4", upload_id=checkpoint["upload_id"])
 
         # A download picks up the same way. What arrived waits in a hidden file next to
         # copy.mp4, which replaces it once the object is whole

@@ -390,8 +390,8 @@ class AthenaClient:
 
     def batch_get_named_query(
         self,
-        named_query_ids: "capo_athena.types.named_query_id_list.NamedQueryIdList",
         *,
+        named_query_ids: "capo_athena.types.named_query_id_list.NamedQueryIdList",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.batch_get_named_query_output.BatchGetNamedQueryOutput":
         """<p>Returns the details of a single named query or a list of up to 50 queries, which you provide as an array of query ID strings. Requires you to have access to the workgroup in which the queries were saved. Use <a>ListNamedQueriesInput</a> to get the list of named query IDs in the specified workgroup. If information could not be retrieved for a submitted query ID, information about the query ID submitted is listed under <a>UnprocessedNamedQueryId</a>. Named queries differ from executed queries. Use <a>BatchGetQueryExecutionInput</a> to get details about each unique query execution, and <a>ListQueryExecutionsInput</a> to get a list of query execution IDs.</p>
@@ -436,9 +436,9 @@ class AthenaClient:
 
     def batch_get_prepared_statement(
         self,
+        *,
         prepared_statement_names: "capo_athena.types.prepared_statement_name_list.PreparedStatementNameList",
         work_group: "capo_athena.types.work_group_name.WorkGroupName",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.batch_get_prepared_statement_output.BatchGetPreparedStatementOutput":
         """<p>Returns the details of a single prepared statement or a list of up to 256 prepared statements for the array of prepared statement names that you provide. Requires you to have access to the workgroup to which the prepared statements belong. If a prepared statement cannot be retrieved for the name specified, the statement is listed in <code>UnprocessedPreparedStatementNames</code>.</p>
@@ -485,8 +485,8 @@ class AthenaClient:
 
     def batch_get_query_execution(
         self,
-        query_execution_ids: "capo_athena.types.query_execution_id_list.QueryExecutionIdList",
         *,
+        query_execution_ids: "capo_athena.types.query_execution_id_list.QueryExecutionIdList",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.batch_get_query_execution_output.BatchGetQueryExecutionOutput":
         """<p>Returns the details of a single query execution or a list of up to 50 query executions, which you provide as an array of query execution ID strings. Requires you to have access to the workgroup in which the queries ran. To get a list of query execution IDs, use <a>ListQueryExecutionsInput$WorkGroup</a>. Query executions differ from named (saved) queries. Use <a>BatchGetNamedQueryInput</a> to get details about named queries.</p>
@@ -531,8 +531,8 @@ class AthenaClient:
 
     def cancel_capacity_reservation(
         self,
-        name: "capo_athena.types.capacity_reservation_name.CapacityReservationName",
         *,
+        name: "capo_athena.types.capacity_reservation_name.CapacityReservationName",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.cancel_capacity_reservation_output.CancelCapacityReservationOutput":
         """<p>Cancels the capacity reservation with the specified name. Cancelled reservations remain in your account and will be deleted 45 days after cancellation. During the 45 days, you cannot re-purpose or reuse a reservation that has been cancelled, but you can refer to its tags and view it for historical reference. </p>
@@ -577,9 +577,9 @@ class AthenaClient:
 
     def create_capacity_reservation(
         self,
+        *,
         target_dpus: "capo_athena.types.target_dpus_integer.TargetDpusInteger",
         name: "capo_athena.types.capacity_reservation_name.CapacityReservationName",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         tags: Optional["capo_athena.types.tag_list.TagList"] = None,
     ) -> "capo_athena.types.create_capacity_reservation_output.CreateCapacityReservationOutput":
@@ -630,9 +630,9 @@ class AthenaClient:
 
     def create_data_catalog(
         self,
+        *,
         name: "capo_athena.types.catalog_name_string.CatalogNameString",
         type: "capo_athena.types.data_catalog_type.DataCatalogType",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         description: Optional[
             "capo_athena.types.description_string.DescriptionString"
@@ -693,10 +693,10 @@ class AthenaClient:
 
     def create_named_query(
         self,
+        *,
         name: "capo_athena.types.name_string.NameString",
         database: "capo_athena.types.database_string.DatabaseString",
         query_string: "capo_athena.types.query_string.QueryString",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         description: Optional[
             "capo_athena.types.description_string.DescriptionString"
@@ -762,9 +762,9 @@ class AthenaClient:
 
     def create_notebook(
         self,
+        *,
         work_group: "capo_athena.types.work_group_name.WorkGroupName",
         name: "capo_athena.types.notebook_name.NotebookName",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         client_request_token: Optional[
             "capo_athena.types.client_request_token.ClientRequestToken"
@@ -818,10 +818,10 @@ class AthenaClient:
 
     def create_prepared_statement(
         self,
+        *,
         statement_name: "capo_athena.types.statement_name.StatementName",
         work_group: "capo_athena.types.work_group_name.WorkGroupName",
         query_statement: "capo_athena.types.query_string.QueryString",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         description: Optional[
             "capo_athena.types.description_string.DescriptionString"
@@ -876,8 +876,8 @@ class AthenaClient:
 
     def create_presigned_notebook_url(
         self,
-        session_id: "capo_athena.types.session_id.SessionId",
         *,
+        session_id: "capo_athena.types.session_id.SessionId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.create_presigned_notebook_url_response.CreatePresignedNotebookUrlResponse":
         """<p>Gets an authentication token and the URL at which the notebook can be accessed. During programmatic access, <code>CreatePresignedNotebookUrl</code> must be called every 10 minutes to refresh the authentication token. For information about granting programmatic access, see <a href="https://docs.aws.amazon.com/athena/latest/ug/setting-up.html#setting-up-grant-programmatic-access">Grant programmatic access</a>.</p>
@@ -935,8 +935,8 @@ class AthenaClient:
 
     def create_system_table_configuration(
         self,
-        table_name: "capo_athena.types.system_table_name.SystemTableName",
         *,
+        table_name: "capo_athena.types.system_table_name.SystemTableName",
         config_overrides: Optional[AthenaClientConfig] = None,
         client_request_token: Optional[
             "capo_athena.types.idempotency_token.IdempotencyToken"
@@ -997,8 +997,8 @@ class AthenaClient:
 
     def create_work_group(
         self,
-        name: "capo_athena.types.work_group_name.WorkGroupName",
         *,
+        name: "capo_athena.types.work_group_name.WorkGroupName",
         config_overrides: Optional[AthenaClientConfig] = None,
         configuration: Optional[
             "capo_athena.types.work_group_configuration.WorkGroupConfiguration"
@@ -1059,8 +1059,8 @@ class AthenaClient:
 
     def delete_capacity_reservation(
         self,
-        name: "capo_athena.types.capacity_reservation_name.CapacityReservationName",
         *,
+        name: "capo_athena.types.capacity_reservation_name.CapacityReservationName",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.delete_capacity_reservation_output.DeleteCapacityReservationOutput":
         """<p>Deletes a cancelled capacity reservation. A reservation must be cancelled before it can be deleted. A deleted reservation is immediately removed from your account and can no longer be referenced, including by its ARN. A deleted reservation cannot be called by <code>GetCapacityReservation</code>, and deleted reservations do not appear in the output of <code>ListCapacityReservations</code>.</p>
@@ -1105,8 +1105,8 @@ class AthenaClient:
 
     def delete_data_catalog(
         self,
-        name: "capo_athena.types.catalog_name_string.CatalogNameString",
         *,
+        name: "capo_athena.types.catalog_name_string.CatalogNameString",
         config_overrides: Optional[AthenaClientConfig] = None,
         delete_catalog_only: Optional["capo_athena.types.boolean.Boolean"] = None,
     ) -> "capo_athena.types.delete_data_catalog_output.DeleteDataCatalogOutput":
@@ -1155,8 +1155,8 @@ class AthenaClient:
 
     def delete_named_query(
         self,
-        named_query_id: "capo_athena.types.named_query_id.NamedQueryId",
         *,
+        named_query_id: "capo_athena.types.named_query_id.NamedQueryId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.delete_named_query_output.DeleteNamedQueryOutput":
         """<p>Deletes the named query if you have access to the workgroup in which the query was saved.</p>
@@ -1203,8 +1203,8 @@ class AthenaClient:
 
     def delete_notebook(
         self,
-        notebook_id: "capo_athena.types.notebook_id.NotebookId",
         *,
+        notebook_id: "capo_athena.types.notebook_id.NotebookId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.delete_notebook_output.DeleteNotebookOutput":
         """<p>Deletes the specified notebook.</p>
@@ -1250,9 +1250,9 @@ class AthenaClient:
 
     def delete_prepared_statement(
         self,
+        *,
         statement_name: "capo_athena.types.statement_name.StatementName",
         work_group: "capo_athena.types.work_group_name.WorkGroupName",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.delete_prepared_statement_output.DeletePreparedStatementOutput":
         """<p>Deletes the prepared statement with the specified name from the specified workgroup.</p>
@@ -1300,8 +1300,8 @@ class AthenaClient:
 
     def delete_system_table_configuration(
         self,
-        table_name: "capo_athena.types.system_table_name.SystemTableName",
         *,
+        table_name: "capo_athena.types.system_table_name.SystemTableName",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.delete_system_table_configuration_output.DeleteSystemTableConfigurationOutput":
         """<p>Disables system tables for the current account by deleting the account-level configuration. If the configuration doesn't exist, the operation succeeds without making any changes. The system table and previously published data are left intact.</p>
@@ -1347,8 +1347,8 @@ class AthenaClient:
 
     def delete_work_group(
         self,
-        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         *,
+        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         config_overrides: Optional[AthenaClientConfig] = None,
         recursive_delete_option: Optional[
             "capo_athena.types.boxed_boolean.BoxedBoolean"
@@ -1399,8 +1399,8 @@ class AthenaClient:
 
     def export_notebook(
         self,
-        notebook_id: "capo_athena.types.notebook_id.NotebookId",
         *,
+        notebook_id: "capo_athena.types.notebook_id.NotebookId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.export_notebook_output.ExportNotebookOutput":
         """<p>Exports the specified notebook and its metadata.</p>
@@ -1446,8 +1446,8 @@ class AthenaClient:
 
     def get_calculation_execution(
         self,
-        calculation_execution_id: "capo_athena.types.calculation_execution_id.CalculationExecutionId",
         *,
+        calculation_execution_id: "capo_athena.types.calculation_execution_id.CalculationExecutionId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_calculation_execution_response.GetCalculationExecutionResponse":
         """<p>Describes a previously submitted calculation execution.</p>
@@ -1493,8 +1493,8 @@ class AthenaClient:
 
     def get_calculation_execution_code(
         self,
-        calculation_execution_id: "capo_athena.types.calculation_execution_id.CalculationExecutionId",
         *,
+        calculation_execution_id: "capo_athena.types.calculation_execution_id.CalculationExecutionId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_calculation_execution_code_response.GetCalculationExecutionCodeResponse":
         """<p>Retrieves the unencrypted code that was executed for the calculation.</p>
@@ -1540,8 +1540,8 @@ class AthenaClient:
 
     def get_calculation_execution_status(
         self,
-        calculation_execution_id: "capo_athena.types.calculation_execution_id.CalculationExecutionId",
         *,
+        calculation_execution_id: "capo_athena.types.calculation_execution_id.CalculationExecutionId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_calculation_execution_status_response.GetCalculationExecutionStatusResponse":
         """<p>Gets the status of a current calculation.</p>
@@ -1587,8 +1587,8 @@ class AthenaClient:
 
     def get_capacity_assignment_configuration(
         self,
-        capacity_reservation_name: "capo_athena.types.capacity_reservation_name.CapacityReservationName",
         *,
+        capacity_reservation_name: "capo_athena.types.capacity_reservation_name.CapacityReservationName",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_capacity_assignment_configuration_output.GetCapacityAssignmentConfigurationOutput":
         """<p>Gets the capacity assignment configuration for a capacity reservation, if one exists.</p>
@@ -1633,8 +1633,8 @@ class AthenaClient:
 
     def get_capacity_reservation(
         self,
-        name: "capo_athena.types.capacity_reservation_name.CapacityReservationName",
         *,
+        name: "capo_athena.types.capacity_reservation_name.CapacityReservationName",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> (
         "capo_athena.types.get_capacity_reservation_output.GetCapacityReservationOutput"
@@ -1681,9 +1681,9 @@ class AthenaClient:
 
     def get_database(
         self,
+        *,
         catalog_name: "capo_athena.types.catalog_name_string.CatalogNameString",
         database_name: "capo_athena.types.name_string.NameString",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         work_group: Optional["capo_athena.types.work_group_name.WorkGroupName"] = None,
     ) -> "capo_athena.types.get_database_output.GetDatabaseOutput":
@@ -1735,8 +1735,8 @@ class AthenaClient:
 
     def get_data_catalog(
         self,
-        name: "capo_athena.types.catalog_name_string.CatalogNameString",
         *,
+        name: "capo_athena.types.catalog_name_string.CatalogNameString",
         config_overrides: Optional[AthenaClientConfig] = None,
         work_group: Optional["capo_athena.types.work_group_name.WorkGroupName"] = None,
     ) -> "capo_athena.types.get_data_catalog_output.GetDataCatalogOutput":
@@ -1785,8 +1785,8 @@ class AthenaClient:
 
     def get_named_query(
         self,
-        named_query_id: "capo_athena.types.named_query_id.NamedQueryId",
         *,
+        named_query_id: "capo_athena.types.named_query_id.NamedQueryId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_named_query_output.GetNamedQueryOutput":
         """<p>Returns information about a single query. Requires that you have access to the workgroup in which the query was saved.</p>
@@ -1831,8 +1831,8 @@ class AthenaClient:
 
     def get_notebook_metadata(
         self,
-        notebook_id: "capo_athena.types.notebook_id.NotebookId",
         *,
+        notebook_id: "capo_athena.types.notebook_id.NotebookId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_notebook_metadata_output.GetNotebookMetadataOutput":
         """<p>Retrieves notebook metadata for the specified notebook ID.</p>
@@ -1878,9 +1878,9 @@ class AthenaClient:
 
     def get_prepared_statement(
         self,
+        *,
         statement_name: "capo_athena.types.statement_name.StatementName",
         work_group: "capo_athena.types.work_group_name.WorkGroupName",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_prepared_statement_output.GetPreparedStatementOutput":
         """<p>Retrieves the prepared statement with the specified name from the specified workgroup.</p>
@@ -1928,8 +1928,8 @@ class AthenaClient:
 
     def get_query_execution(
         self,
-        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
         *,
+        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_query_execution_output.GetQueryExecutionOutput":
         """<p>Returns information about a single execution of a query if you have access to the workgroup in which the query ran. Each time a query executes, information about the query execution is saved with a unique ID.</p>
@@ -1974,8 +1974,8 @@ class AthenaClient:
 
     def get_query_results(
         self,
-        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
         *,
+        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
         config_overrides: Optional[AthenaClientConfig] = None,
         next_token: Optional["capo_athena.types.token.Token"] = None,
         max_results: Optional[
@@ -2037,8 +2037,8 @@ class AthenaClient:
 
     def iter_get_query_results(
         self,
-        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
         *,
+        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
         config_overrides: Optional[AthenaClientConfig] = None,
         next_token: Optional["capo_athena.types.token.Token"] = None,
         max_results: Optional[
@@ -2051,8 +2051,8 @@ class AthenaClient:
         _token = next_token
         while True:
             _response = self.get_query_results(
-                query_execution_id=query_execution_id,
                 config_overrides=config_overrides,
+                query_execution_id=query_execution_id,
                 next_token=_token,
                 max_results=max_results,
                 query_result_type=query_result_type,
@@ -2066,8 +2066,8 @@ class AthenaClient:
     @contextmanager
     def get_query_result_stream(
         self,
-        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
         *,
+        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
         config_overrides: Optional[AthenaClientConfig] = None,
         range: Optional[
             "capo_athena.types.range_header_string.RangeHeaderString"
@@ -2132,8 +2132,8 @@ class AthenaClient:
 
     def get_query_runtime_statistics(
         self,
-        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
         *,
+        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_query_runtime_statistics_output.GetQueryRuntimeStatisticsOutput":
         """<p>Returns query execution runtime statistics related to a single execution of a query if you have access to the workgroup in which the query ran. Statistics from the <code>Timeline</code> section of the response object are available as soon as <a>QueryExecutionStatus$State</a> is in a SUCCEEDED or FAILED state. The remaining non-timeline statistics in the response (like stage-level input and output row count and data size) are updated asynchronously and may not be available immediately after a query completes or, in some cases, may not be returned. The non-timeline statistics are also not included when a query has row-level filters defined in Lake Formation.</p>
@@ -2178,8 +2178,8 @@ class AthenaClient:
 
     def get_resource_dashboard(
         self,
-        resource_arn: "capo_athena.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_athena.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> (
         "capo_athena.types.get_resource_dashboard_response.GetResourceDashboardResponse"
@@ -2227,8 +2227,8 @@ class AthenaClient:
 
     def get_session(
         self,
-        session_id: "capo_athena.types.session_id.SessionId",
         *,
+        session_id: "capo_athena.types.session_id.SessionId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_session_response.GetSessionResponse":
         """<p>Gets the full details of a previously created session, including the session status and configuration.</p>
@@ -2274,8 +2274,8 @@ class AthenaClient:
 
     def get_session_endpoint(
         self,
-        session_id: "capo_athena.types.session_id.SessionId",
         *,
+        session_id: "capo_athena.types.session_id.SessionId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_session_endpoint_response.GetSessionEndpointResponse":
         """<p>Gets a connection endpoint and authentication token for a given session Id.</p>
@@ -2331,8 +2331,8 @@ class AthenaClient:
 
     def get_session_status(
         self,
-        session_id: "capo_athena.types.session_id.SessionId",
         *,
+        session_id: "capo_athena.types.session_id.SessionId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_session_status_response.GetSessionStatusResponse":
         """<p>Gets the current status of a session.</p>
@@ -2378,8 +2378,8 @@ class AthenaClient:
 
     def get_system_table_configuration(
         self,
-        table_name: "capo_athena.types.system_table_name.SystemTableName",
         *,
+        table_name: "capo_athena.types.system_table_name.SystemTableName",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_system_table_configuration_output.GetSystemTableConfigurationOutput":
         """<p>Returns the account-level system tables configuration. Fails with a <code>ResourceNotFoundException</code> if system tables are not enabled for the account.</p>
@@ -2426,10 +2426,10 @@ class AthenaClient:
 
     def get_table_metadata(
         self,
+        *,
         catalog_name: "capo_athena.types.catalog_name_string.CatalogNameString",
         database_name: "capo_athena.types.name_string.NameString",
         table_name: "capo_athena.types.name_string.NameString",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         work_group: Optional["capo_athena.types.work_group_name.WorkGroupName"] = None,
     ) -> "capo_athena.types.get_table_metadata_output.GetTableMetadataOutput":
@@ -2483,8 +2483,8 @@ class AthenaClient:
 
     def get_work_group(
         self,
-        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         *,
+        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.get_work_group_output.GetWorkGroupOutput":
         """<p>Returns information about the workgroup with the specified name.</p>
@@ -2529,10 +2529,10 @@ class AthenaClient:
 
     def import_notebook(
         self,
+        *,
         work_group: "capo_athena.types.work_group_name.WorkGroupName",
         name: "capo_athena.types.notebook_name.NotebookName",
         type: "capo_athena.types.notebook_type.NotebookType",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         payload: Optional["capo_athena.types.payload.Payload"] = None,
         notebook_s3_location_uri: Optional["capo_athena.types.s3_uri.S3Uri"] = None,
@@ -2671,8 +2671,8 @@ class AthenaClient:
 
     def list_calculation_executions(
         self,
-        session_id: "capo_athena.types.session_id.SessionId",
         *,
+        session_id: "capo_athena.types.session_id.SessionId",
         config_overrides: Optional[AthenaClientConfig] = None,
         state_filter: Optional[
             "capo_athena.types.calculation_execution_state.CalculationExecutionState"
@@ -2736,8 +2736,8 @@ class AthenaClient:
 
     def iter_list_calculation_executions(
         self,
-        session_id: "capo_athena.types.session_id.SessionId",
         *,
+        session_id: "capo_athena.types.session_id.SessionId",
         config_overrides: Optional[AthenaClientConfig] = None,
         state_filter: Optional[
             "capo_athena.types.calculation_execution_state.CalculationExecutionState"
@@ -2752,8 +2752,8 @@ class AthenaClient:
         _token = next_token
         while True:
             _response = self.list_calculation_executions(
-                session_id=session_id,
                 config_overrides=config_overrides,
+                session_id=session_id,
                 state_filter=state_filter,
                 max_results=max_results,
                 next_token=_token,
@@ -2840,8 +2840,8 @@ class AthenaClient:
 
     def list_databases(
         self,
-        catalog_name: "capo_athena.types.catalog_name_string.CatalogNameString",
         *,
+        catalog_name: "capo_athena.types.catalog_name_string.CatalogNameString",
         config_overrides: Optional[AthenaClientConfig] = None,
         next_token: Optional["capo_athena.types.token.Token"] = None,
         max_results: Optional[
@@ -2907,8 +2907,8 @@ class AthenaClient:
 
     def iter_list_databases(
         self,
-        catalog_name: "capo_athena.types.catalog_name_string.CatalogNameString",
         *,
+        catalog_name: "capo_athena.types.catalog_name_string.CatalogNameString",
         config_overrides: Optional[AthenaClientConfig] = None,
         next_token: Optional["capo_athena.types.token.Token"] = None,
         max_results: Optional[
@@ -2922,8 +2922,8 @@ class AthenaClient:
         _token = next_token
         while True:
             _response = self.list_databases(
-                catalog_name=catalog_name,
                 config_overrides=config_overrides,
+                catalog_name=catalog_name,
                 next_token=_token,
                 max_results=max_results,
                 work_group=work_group,
@@ -3095,8 +3095,8 @@ class AthenaClient:
 
     def list_executors(
         self,
-        session_id: "capo_athena.types.session_id.SessionId",
         *,
+        session_id: "capo_athena.types.session_id.SessionId",
         config_overrides: Optional[AthenaClientConfig] = None,
         executor_state_filter: Optional[
             "capo_athena.types.executor_state.ExecutorState"
@@ -3160,8 +3160,8 @@ class AthenaClient:
 
     def iter_list_executors(
         self,
-        session_id: "capo_athena.types.session_id.SessionId",
         *,
+        session_id: "capo_athena.types.session_id.SessionId",
         config_overrides: Optional[AthenaClientConfig] = None,
         executor_state_filter: Optional[
             "capo_athena.types.executor_state.ExecutorState"
@@ -3176,8 +3176,8 @@ class AthenaClient:
         _token = next_token
         while True:
             _response = self.list_executors(
-                session_id=session_id,
                 config_overrides=config_overrides,
+                session_id=session_id,
                 executor_state_filter=executor_state_filter,
                 max_results=max_results,
                 next_token=_token,
@@ -3270,8 +3270,8 @@ class AthenaClient:
 
     def list_notebook_metadata(
         self,
-        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         *,
+        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         config_overrides: Optional[AthenaClientConfig] = None,
         filters: Optional[
             "capo_athena.types.filter_definition.FilterDefinition"
@@ -3333,8 +3333,8 @@ class AthenaClient:
 
     def list_notebook_sessions(
         self,
-        notebook_id: "capo_athena.types.notebook_id.NotebookId",
         *,
+        notebook_id: "capo_athena.types.notebook_id.NotebookId",
         config_overrides: Optional[AthenaClientConfig] = None,
         max_results: Optional[
             "capo_athena.types.max_sessions_count.MaxSessionsCount"
@@ -3392,8 +3392,8 @@ class AthenaClient:
 
     def list_prepared_statements(
         self,
-        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         *,
+        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         config_overrides: Optional[AthenaClientConfig] = None,
         next_token: Optional["capo_athena.types.token.Token"] = None,
         max_results: Optional[
@@ -3450,8 +3450,8 @@ class AthenaClient:
 
     def iter_list_prepared_statements(
         self,
-        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         *,
+        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         config_overrides: Optional[AthenaClientConfig] = None,
         next_token: Optional["capo_athena.types.token.Token"] = None,
         max_results: Optional[
@@ -3461,8 +3461,8 @@ class AthenaClient:
         _token = next_token
         while True:
             _response = self.list_prepared_statements(
-                work_group=work_group,
                 config_overrides=config_overrides,
+                work_group=work_group,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3554,8 +3554,8 @@ class AthenaClient:
 
     def list_sessions(
         self,
-        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         *,
+        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         config_overrides: Optional[AthenaClientConfig] = None,
         state_filter: Optional["capo_athena.types.session_state.SessionState"] = None,
         max_results: Optional[
@@ -3617,8 +3617,8 @@ class AthenaClient:
 
     def iter_list_sessions(
         self,
-        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         *,
+        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         config_overrides: Optional[AthenaClientConfig] = None,
         state_filter: Optional["capo_athena.types.session_state.SessionState"] = None,
         max_results: Optional[
@@ -3631,8 +3631,8 @@ class AthenaClient:
         _token = next_token
         while True:
             _response = self.list_sessions(
-                work_group=work_group,
                 config_overrides=config_overrides,
+                work_group=work_group,
                 state_filter=state_filter,
                 max_results=max_results,
                 next_token=_token,
@@ -3722,9 +3722,9 @@ class AthenaClient:
 
     def list_table_metadata(
         self,
+        *,
         catalog_name: "capo_athena.types.catalog_name_string.CatalogNameString",
         database_name: "capo_athena.types.name_string.NameString",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         expression: Optional[
             "capo_athena.types.expression_string.ExpressionString"
@@ -3798,9 +3798,9 @@ class AthenaClient:
 
     def iter_list_table_metadata(
         self,
+        *,
         catalog_name: "capo_athena.types.catalog_name_string.CatalogNameString",
         database_name: "capo_athena.types.name_string.NameString",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         expression: Optional[
             "capo_athena.types.expression_string.ExpressionString"
@@ -3817,9 +3817,9 @@ class AthenaClient:
         _token = next_token
         while True:
             _response = self.list_table_metadata(
+                config_overrides=config_overrides,
                 catalog_name=catalog_name,
                 database_name=database_name,
-                config_overrides=config_overrides,
                 expression=expression,
                 next_token=_token,
                 max_results=max_results,
@@ -3836,8 +3836,8 @@ class AthenaClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_athena.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_athena.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AthenaClientConfig] = None,
         next_token: Optional["capo_athena.types.token.Token"] = None,
         max_results: Optional["capo_athena.types.max_tags_count.MaxTagsCount"] = None,
@@ -3891,8 +3891,8 @@ class AthenaClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_athena.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_athena.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AthenaClientConfig] = None,
         next_token: Optional["capo_athena.types.token.Token"] = None,
         max_results: Optional["capo_athena.types.max_tags_count.MaxTagsCount"] = None,
@@ -3900,8 +3900,8 @@ class AthenaClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3989,9 +3989,9 @@ class AthenaClient:
 
     def put_capacity_assignment_configuration(
         self,
+        *,
         capacity_reservation_name: "capo_athena.types.capacity_reservation_name.CapacityReservationName",
         capacity_assignments: "capo_athena.types.capacity_assignments_list.CapacityAssignmentsList",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.put_capacity_assignment_configuration_output.PutCapacityAssignmentConfigurationOutput":
         """<p>Puts a new capacity assignment configuration for a specified capacity reservation. If a capacity assignment configuration already exists for the capacity reservation, replaces the existing capacity assignment configuration.</p>
@@ -4038,8 +4038,8 @@ class AthenaClient:
 
     def start_calculation_execution(
         self,
-        session_id: "capo_athena.types.session_id.SessionId",
         *,
+        session_id: "capo_athena.types.session_id.SessionId",
         config_overrides: Optional[AthenaClientConfig] = None,
         description: Optional[
             "capo_athena.types.description_string.DescriptionString"
@@ -4107,8 +4107,8 @@ class AthenaClient:
 
     def start_query_execution(
         self,
-        query_string: "capo_athena.types.query_string.QueryString",
         *,
+        query_string: "capo_athena.types.query_string.QueryString",
         config_overrides: Optional[AthenaClientConfig] = None,
         client_request_token: Optional[
             "capo_athena.types.idempotency_token.IdempotencyToken"
@@ -4199,9 +4199,9 @@ class AthenaClient:
 
     def start_session(
         self,
+        *,
         work_group: "capo_athena.types.work_group_name.WorkGroupName",
         engine_configuration: "capo_athena.types.engine_configuration.EngineConfiguration",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         description: Optional[
             "capo_athena.types.description_string.DescriptionString"
@@ -4293,8 +4293,8 @@ class AthenaClient:
 
     def stop_calculation_execution(
         self,
-        calculation_execution_id: "capo_athena.types.calculation_execution_id.CalculationExecutionId",
         *,
+        calculation_execution_id: "capo_athena.types.calculation_execution_id.CalculationExecutionId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.stop_calculation_execution_response.StopCalculationExecutionResponse":
         """<p>Requests the cancellation of a calculation. A <code>StopCalculationExecution</code> call on a calculation that is already in a terminal state (for example, <code>STOPPED</code>, <code>FAILED</code>, or <code>COMPLETED</code>) succeeds but has no effect.</p> <note> <p>Cancelling a calculation is done on a best effort basis. If a calculation cannot be cancelled, you can be charged for its completion. If you are concerned about being charged for a calculation that cannot be cancelled, consider terminating the session in which the calculation is running.</p> </note>
@@ -4340,8 +4340,8 @@ class AthenaClient:
 
     def stop_query_execution(
         self,
-        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
         *,
+        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.stop_query_execution_output.StopQueryExecutionOutput":
         """<p>Stops a query execution. Requires you to have access to the workgroup in which the query ran.</p>
@@ -4388,9 +4388,9 @@ class AthenaClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_athena.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_athena.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.tag_resource_output.TagResourceOutput":
         """<p>Adds one or more tags to an Athena resource. A tag is a label that you assign to a resource. Each tag consists of a key and an optional value, both of which you define. For example, you can use tags to categorize Athena workgroups, data catalogs, or capacity reservations by purpose, owner, or environment. Use a consistent set of tag keys to make it easier to search and filter the resources in your account. For best practices, see <a href="https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-best-practices.html">Tagging Best Practices</a>. Tag keys can be from 1 to 128 UTF-8 Unicode characters, and tag values can be from 0 to 256 UTF-8 Unicode characters. Tags can use letters and numbers representable in UTF-8, and the following characters: + - = . _ : / @. Tag keys and values are case-sensitive. Tag keys must be unique per resource. If you specify more than one tag, separate them by commas.</p>
@@ -4438,8 +4438,8 @@ class AthenaClient:
 
     def terminate_session(
         self,
-        session_id: "capo_athena.types.session_id.SessionId",
         *,
+        session_id: "capo_athena.types.session_id.SessionId",
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.terminate_session_response.TerminateSessionResponse":
         """<p>Terminates an active session. A <code>TerminateSession</code> call on a session that is already inactive (for example, in a <code>FAILED</code>, <code>TERMINATED</code> or <code>TERMINATING</code> state) succeeds but has no effect. Calculations running in the session when <code>TerminateSession</code> is called are forcefully stopped, but may display as <code>FAILED</code> instead of <code>STOPPED</code>.</p>
@@ -4485,9 +4485,9 @@ class AthenaClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_athena.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_athena.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes one or more tags from an Athena resource.</p>
@@ -4535,9 +4535,9 @@ class AthenaClient:
 
     def update_capacity_reservation(
         self,
+        *,
         target_dpus: "capo_athena.types.target_dpus_integer.TargetDpusInteger",
         name: "capo_athena.types.capacity_reservation_name.CapacityReservationName",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
     ) -> "capo_athena.types.update_capacity_reservation_output.UpdateCapacityReservationOutput":
         """<p>Updates the number of requested data processing units for the capacity reservation with the specified name.</p>
@@ -4584,9 +4584,9 @@ class AthenaClient:
 
     def update_data_catalog(
         self,
+        *,
         name: "capo_athena.types.catalog_name_string.CatalogNameString",
         type: "capo_athena.types.data_catalog_type.DataCatalogType",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         description: Optional[
             "capo_athena.types.description_string.DescriptionString"
@@ -4643,10 +4643,10 @@ class AthenaClient:
 
     def update_named_query(
         self,
+        *,
         named_query_id: "capo_athena.types.named_query_id.NamedQueryId",
         name: "capo_athena.types.name_string.NameString",
         query_string: "capo_athena.types.query_string.QueryString",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         description: Optional[
             "capo_athena.types.named_query_description_string.NamedQueryDescriptionString"
@@ -4701,10 +4701,10 @@ class AthenaClient:
 
     def update_notebook(
         self,
+        *,
         notebook_id: "capo_athena.types.notebook_id.NotebookId",
         payload: "capo_athena.types.payload.Payload",
         type: "capo_athena.types.notebook_type.NotebookType",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         session_id: Optional["capo_athena.types.session_id.SessionId"] = None,
         client_request_token: Optional[
@@ -4764,9 +4764,9 @@ class AthenaClient:
 
     def update_notebook_metadata(
         self,
+        *,
         notebook_id: "capo_athena.types.notebook_id.NotebookId",
         name: "capo_athena.types.notebook_name.NotebookName",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         client_request_token: Optional[
             "capo_athena.types.client_request_token.ClientRequestToken"
@@ -4822,10 +4822,10 @@ class AthenaClient:
 
     def update_prepared_statement(
         self,
+        *,
         statement_name: "capo_athena.types.statement_name.StatementName",
         work_group: "capo_athena.types.work_group_name.WorkGroupName",
         query_statement: "capo_athena.types.query_string.QueryString",
-        *,
         config_overrides: Optional[AthenaClientConfig] = None,
         description: Optional[
             "capo_athena.types.description_string.DescriptionString"
@@ -4881,8 +4881,8 @@ class AthenaClient:
 
     def update_system_table_configuration(
         self,
-        table_name: "capo_athena.types.system_table_name.SystemTableName",
         *,
+        table_name: "capo_athena.types.system_table_name.SystemTableName",
         config_overrides: Optional[AthenaClientConfig] = None,
         kms_key_arn: Optional["capo_athena.types.kms_key_arn.KmsKeyArn"] = None,
     ) -> "capo_athena.types.update_system_table_configuration_output.UpdateSystemTableConfigurationOutput":
@@ -4933,8 +4933,8 @@ class AthenaClient:
 
     def update_work_group(
         self,
-        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         *,
+        work_group: "capo_athena.types.work_group_name.WorkGroupName",
         config_overrides: Optional[AthenaClientConfig] = None,
         description: Optional[
             "capo_athena.types.work_group_description_string.WorkGroupDescriptionString"

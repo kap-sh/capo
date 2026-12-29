@@ -240,8 +240,8 @@ class PcaConnectorAdClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags, if any, that are associated with your resource. </p>
@@ -289,9 +289,9 @@ class PcaConnectorAdClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_pca_connector_ad.types.tags.Tags",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to your resource.</p>
@@ -339,9 +339,9 @@ class PcaConnectorAdClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_pca_connector_ad.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Removes one or more tags from your resource.</p>
@@ -389,10 +389,10 @@ class PcaConnectorAdClient:
 
     def create_connector(
         self,
+        *,
         directory_id: "capo_pca_connector_ad.types.directory_id.DirectoryId",
         certificate_authority_arn: "capo_pca_connector_ad.types.certificate_authority_arn.CertificateAuthorityArn",
         vpc_information: "capo_pca_connector_ad.types.vpc_information.VpcInformation",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -459,8 +459,8 @@ class PcaConnectorAdClient:
 
     def get_connector(
         self,
-        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_connector_response.GetConnectorResponse":
         """<p>Lists information about your connector. You specify the connector on input by its ARN (Amazon Resource Name). </p>
@@ -508,8 +508,8 @@ class PcaConnectorAdClient:
 
     def delete_connector(
         self,
-        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes a connector for Active Directory. You must provide the Amazon Resource Name (ARN) of the connector that you want to delete. You can find the ARN by calling the <a href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors">https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_ListConnectors</a> action. Deleting a connector does not deregister your directory with Amazon Web Services Private CA. You can deregister your directory by calling the <a href="https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration">https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_DeleteDirectoryRegistration</a> action.</p>
@@ -634,8 +634,8 @@ class PcaConnectorAdClient:
 
     def create_directory_registration(
         self,
-        directory_id: "capo_pca_connector_ad.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_pca_connector_ad.types.directory_id.DirectoryId",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -695,8 +695,8 @@ class PcaConnectorAdClient:
 
     def get_directory_registration(
         self,
-        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         *,
+        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_directory_registration_response.GetDirectoryRegistrationResponse":
         """<p>A structure that contains information about your directory registration.</p>
@@ -744,8 +744,8 @@ class PcaConnectorAdClient:
 
     def delete_directory_registration(
         self,
-        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         *,
+        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes a directory registration. Deleting a directory registration deauthorizes Amazon Web Services Private CA with the directory. </p>
@@ -869,9 +869,9 @@ class PcaConnectorAdClient:
 
     def create_service_principal_name(
         self,
+        *,
         directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -927,9 +927,9 @@ class PcaConnectorAdClient:
 
     def get_service_principal_name(
         self,
+        *,
         directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_service_principal_name_response.GetServicePrincipalNameResponse":
         """<p>Lists the service principal name that the connector uses to authenticate with Active Directory.</p>
@@ -979,9 +979,9 @@ class PcaConnectorAdClient:
 
     def delete_service_principal_name(
         self,
+        *,
         directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes the service principal name (SPN) used by a connector to authenticate with your Active Directory.</p>
@@ -1029,8 +1029,8 @@ class PcaConnectorAdClient:
 
     def list_service_principal_names(
         self,
-        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         *,
+        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_ad.types.max_results.MaxResults"
@@ -1088,8 +1088,8 @@ class PcaConnectorAdClient:
 
     def iter_list_service_principal_names(
         self,
-        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         *,
+        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_ad.types.max_results.MaxResults"
@@ -1099,10 +1099,10 @@ class PcaConnectorAdClient:
         _token = next_token
         while True:
             _response = self.list_service_principal_names(
-                directory_registration_arn=directory_registration_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                directory_registration_arn=directory_registration_arn,
             )
             _page = _resolve_path(_response, ("service_principal_names",))
             for _item in _page or []:
@@ -1114,11 +1114,11 @@ class PcaConnectorAdClient:
 
     def create_template_group_access_control_entry(
         self,
+        *,
         template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         group_security_identifier: "capo_pca_connector_ad.types.group_security_identifier.GroupSecurityIdentifier",
         group_display_name: "capo_pca_connector_ad.types.display_name.DisplayName",
         access_rights: "capo_pca_connector_ad.types.access_rights.AccessRights",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -1179,9 +1179,9 @@ class PcaConnectorAdClient:
 
     def get_template_group_access_control_entry(
         self,
+        *,
         template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         group_security_identifier: "capo_pca_connector_ad.types.group_security_identifier.GroupSecurityIdentifier",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_template_group_access_control_entry_response.GetTemplateGroupAccessControlEntryResponse":
         """<p>Retrieves the group access control entries for a template.</p>
@@ -1231,9 +1231,9 @@ class PcaConnectorAdClient:
 
     def update_template_group_access_control_entry(
         self,
+        *,
         template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         group_security_identifier: "capo_pca_connector_ad.types.group_security_identifier.GroupSecurityIdentifier",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         group_display_name: Optional[
             "capo_pca_connector_ad.types.display_name.DisplayName"
@@ -1294,9 +1294,9 @@ class PcaConnectorAdClient:
 
     def delete_template_group_access_control_entry(
         self,
+        *,
         template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         group_security_identifier: "capo_pca_connector_ad.types.group_security_identifier.GroupSecurityIdentifier",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes a group access control entry.</p>
@@ -1345,8 +1345,8 @@ class PcaConnectorAdClient:
 
     def list_template_group_access_control_entries(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_ad.types.max_results.MaxResults"
@@ -1404,8 +1404,8 @@ class PcaConnectorAdClient:
 
     def iter_list_template_group_access_control_entries(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_ad.types.max_results.MaxResults"
@@ -1415,10 +1415,10 @@ class PcaConnectorAdClient:
         _token = next_token
         while True:
             _response = self.list_template_group_access_control_entries(
-                template_arn=template_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                template_arn=template_arn,
             )
             _page = _resolve_path(_response, ("access_control_entries",))
             for _item in _page or []:
@@ -1430,10 +1430,10 @@ class PcaConnectorAdClient:
 
     def create_template(
         self,
+        *,
         connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         name: "capo_pca_connector_ad.types.template_name.TemplateName",
         definition: "capo_pca_connector_ad.types.template_definition.TemplateDefinition",
-        *,
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -1498,8 +1498,8 @@ class PcaConnectorAdClient:
 
     def get_template(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_template_response.GetTemplateResponse":
         """<p>Retrieves a certificate template that the connector uses to issue certificates from a private CA.</p>
@@ -1547,8 +1547,8 @@ class PcaConnectorAdClient:
 
     def update_template(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         definition: Optional[
             "capo_pca_connector_ad.types.template_definition.TemplateDefinition"
@@ -1607,8 +1607,8 @@ class PcaConnectorAdClient:
 
     def delete_template(
         self,
-        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         *,
+        template_arn: "capo_pca_connector_ad.types.template_arn.TemplateArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes a template. Certificates issued using the template are still valid until they are revoked or expired.</p>
@@ -1655,8 +1655,8 @@ class PcaConnectorAdClient:
 
     def list_templates(
         self,
-        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_ad.types.max_results.MaxResults"
@@ -1714,8 +1714,8 @@ class PcaConnectorAdClient:
 
     def iter_list_templates(
         self,
-        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_ad.types.connector_arn.ConnectorArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_ad.types.max_results.MaxResults"
@@ -1725,10 +1725,10 @@ class PcaConnectorAdClient:
         _token = next_token
         while True:
             _response = self.list_templates(
-                connector_arn=connector_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                connector_arn=connector_arn,
             )
             _page = _resolve_path(_response, ("templates",))
             for _item in _page or []:

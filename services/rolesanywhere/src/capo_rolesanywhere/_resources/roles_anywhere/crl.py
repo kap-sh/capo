@@ -43,10 +43,10 @@ class Crl:
 
     def create(
         self,
+        *,
         name: "capo_rolesanywhere.types.resource_name.ResourceName",
         crl_data: bytes,
         trust_anchor_arn: "capo_rolesanywhere.types.trust_anchor_identifier_arn.TrustAnchorIdentifierArn",
-        *,
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
         enabled: Optional[bool] = None,
         tags: Optional["capo_rolesanywhere.types.tag_list.TagList"] = None,
@@ -115,8 +115,8 @@ class Crl:
 
     def read(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse":
         """<p>Gets a certificate revocation list (CRL).</p> <p> <b>Required permissions: </b> <code>rolesanywhere:GetCrl</code>. </p>
@@ -161,8 +161,8 @@ class Crl:
 
     def update(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
         name: Optional["capo_rolesanywhere.types.resource_name.ResourceName"] = None,
         crl_data: Optional[bytes] = None,
@@ -221,8 +221,8 @@ class Crl:
 
     def delete(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse":
         """<p>Deletes a certificate revocation list (CRL).</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DeleteCrl</code>. </p>
@@ -319,8 +319,8 @@ class Crl:
 
     def disable_crl(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse":
         """<p>Disables a certificate revocation list (CRL).</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DisableCrl</code>. </p>
@@ -366,8 +366,8 @@ class Crl:
 
     def enable_crl(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[RolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse":
         """<p>Enables a certificate revocation list (CRL). When enabled, certificates stored in the CRL are unauthorized to receive session credentials.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:EnableCrl</code>. </p>
@@ -418,10 +418,10 @@ class AsyncCrl:
 
     async def create(
         self,
+        *,
         name: "capo_rolesanywhere.types.resource_name.ResourceName",
         crl_data: bytes,
         trust_anchor_arn: "capo_rolesanywhere.types.trust_anchor_identifier_arn.TrustAnchorIdentifierArn",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         enabled: Optional[bool] = None,
         tags: Optional["capo_rolesanywhere.types.tag_list.TagList"] = None,
@@ -491,8 +491,8 @@ class AsyncCrl:
 
     async def read(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse":
         """<p>Gets a certificate revocation list (CRL).</p> <p> <b>Required permissions: </b> <code>rolesanywhere:GetCrl</code>. </p>
@@ -538,8 +538,8 @@ class AsyncCrl:
 
     async def update(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         name: Optional["capo_rolesanywhere.types.resource_name.ResourceName"] = None,
         crl_data: Optional[bytes] = None,
@@ -599,8 +599,8 @@ class AsyncCrl:
 
     async def delete(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse":
         """<p>Deletes a certificate revocation list (CRL).</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DeleteCrl</code>. </p>
@@ -699,8 +699,8 @@ class AsyncCrl:
 
     async def disable_crl(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse":
         """<p>Disables a certificate revocation list (CRL).</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DisableCrl</code>. </p>
@@ -747,8 +747,8 @@ class AsyncCrl:
 
     async def enable_crl(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse":
         """<p>Enables a certificate revocation list (CRL). When enabled, certificates stored in the CRL are unauthorized to receive session credentials.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:EnableCrl</code>. </p>

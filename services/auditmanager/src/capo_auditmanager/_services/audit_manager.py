@@ -334,9 +334,9 @@ class AuditManagerClient:
 
     def associate_assessment_report_evidence_folder(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         evidence_folder_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.associate_assessment_report_evidence_folder_response.AssociateAssessmentReportEvidenceFolderResponse":
         """<p> Associates an evidence folder to an assessment report in an Audit Manager assessment. </p>
@@ -386,10 +386,10 @@ class AuditManagerClient:
 
     def batch_associate_assessment_report_evidence(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         evidence_folder_id: "capo_auditmanager.types.uuid.UUID",
         evidence_ids: "capo_auditmanager.types.evidence_ids.EvidenceIds",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.batch_associate_assessment_report_evidence_response.BatchAssociateAssessmentReportEvidenceResponse":
         """<p> Associates a list of evidence to an assessment report in an Audit Manager assessment. </p>
@@ -440,9 +440,9 @@ class AuditManagerClient:
 
     def batch_create_delegation_by_assessment(
         self,
+        *,
         create_delegation_requests: "capo_auditmanager.types.create_delegation_requests.CreateDelegationRequests",
         assessment_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.batch_create_delegation_by_assessment_response.BatchCreateDelegationByAssessmentResponse":
         """<p> Creates a batch of delegations for an assessment in Audit Manager. </p>
@@ -514,9 +514,9 @@ class AuditManagerClient:
 
     def batch_delete_delegation_by_assessment(
         self,
+        *,
         delegation_ids: "capo_auditmanager.types.delegation_ids.DelegationIds",
         assessment_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.batch_delete_delegation_by_assessment_response.BatchDeleteDelegationByAssessmentResponse":
         """<p> Deletes a batch of delegations for an assessment in Audit Manager. </p>
@@ -577,10 +577,10 @@ class AuditManagerClient:
 
     def batch_disassociate_assessment_report_evidence(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         evidence_folder_id: "capo_auditmanager.types.uuid.UUID",
         evidence_ids: "capo_auditmanager.types.evidence_ids.EvidenceIds",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.batch_disassociate_assessment_report_evidence_response.BatchDisassociateAssessmentReportEvidenceResponse":
         """<p> Disassociates a list of evidence from an assessment report in Audit Manager. </p>
@@ -632,11 +632,11 @@ class AuditManagerClient:
 
     def batch_import_evidence_to_assessment_control(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         control_set_id: "capo_auditmanager.types.control_set_id.ControlSetId",
         control_id: "capo_auditmanager.types.uuid.UUID",
         manual_evidence: "capo_auditmanager.types.manual_evidence_list.ManualEvidenceList",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.batch_import_evidence_to_assessment_control_response.BatchImportEvidenceToAssessmentControlResponse":
         """<p>Adds one or more pieces of evidence to a control in an Audit Manager assessment. </p> <p>You can import manual evidence from any S3 bucket by specifying the S3 URI of the object. You can also upload a file from your browser, or enter plain text in response to a risk assessment question. </p> <p>The following restrictions apply to this action:</p> <ul> <li> <p> <code>manualEvidence</code> can be only one of the following: <code>evidenceFileName</code>, <code>s3ResourcePath</code>, or <code>textResponse</code> </p> </li> <li> <p>Maximum size of an individual evidence file: 100 MB</p> </li> <li> <p>Number of daily manual evidence uploads per control: 100</p> </li> <li> <p>Supported file formats: See <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/upload-evidence.html#supported-manual-evidence-files">Supported file types for manual evidence</a> in the <i>Audit Manager User Guide</i> </p> </li> </ul> <p>For more information about Audit Manager service restrictions, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/service-quotas.html">Quotas and restrictions for Audit Manager</a>.</p>
@@ -713,12 +713,12 @@ class AuditManagerClient:
 
     def create_assessment(
         self,
+        *,
         name: "capo_auditmanager.types.assessment_name.AssessmentName",
         assessment_reports_destination: "capo_auditmanager.types.assessment_reports_destination.AssessmentReportsDestination",
         scope: "capo_auditmanager.types.scope.Scope",
         roles: "capo_auditmanager.types.roles.Roles",
         framework_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         description: Optional[
             "capo_auditmanager.types.assessment_description.AssessmentDescription"
@@ -807,9 +807,9 @@ class AuditManagerClient:
 
     def create_assessment_framework(
         self,
+        *,
         name: "capo_auditmanager.types.framework_name.FrameworkName",
         control_sets: "capo_auditmanager.types.create_assessment_framework_control_sets.CreateAssessmentFrameworkControlSets",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         description: Optional[
             "capo_auditmanager.types.framework_description.FrameworkDescription"
@@ -898,9 +898,9 @@ class AuditManagerClient:
 
     def create_assessment_report(
         self,
+        *,
         name: "capo_auditmanager.types.assessment_report_name.AssessmentReportName",
         assessment_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         description: Optional[
             "capo_auditmanager.types.assessment_report_description.AssessmentReportDescription"
@@ -984,9 +984,9 @@ class AuditManagerClient:
 
     def create_control(
         self,
+        *,
         name: "capo_auditmanager.types.control_name.ControlName",
         control_mapping_sources: "capo_auditmanager.types.create_control_mapping_sources.CreateControlMappingSources",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         description: Optional[
             "capo_auditmanager.types.control_description.ControlDescription"
@@ -1087,8 +1087,8 @@ class AuditManagerClient:
 
     def delete_assessment(
         self,
-        assessment_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        assessment_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.delete_assessment_response.DeleteAssessmentResponse":
         """<p> Deletes an assessment in Audit Manager. </p>
@@ -1135,8 +1135,8 @@ class AuditManagerClient:
 
     def delete_assessment_framework(
         self,
-        framework_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        framework_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.delete_assessment_framework_response.DeleteAssessmentFrameworkResponse":
         """<p> Deletes a custom framework in Audit Manager. </p>
@@ -1183,9 +1183,9 @@ class AuditManagerClient:
 
     def delete_assessment_framework_share(
         self,
+        *,
         request_id: "capo_auditmanager.types.uuid.UUID",
         request_type: "capo_auditmanager.types.share_request_type.ShareRequestType",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.delete_assessment_framework_share_response.DeleteAssessmentFrameworkShareResponse":
         """<p> Deletes a share request for a custom framework in Audit Manager. </p>
@@ -1234,9 +1234,9 @@ class AuditManagerClient:
 
     def delete_assessment_report(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         assessment_report_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.delete_assessment_report_response.DeleteAssessmentReportResponse":
         """<p>Deletes an assessment report in Audit Manager. </p> <p>When you run the <code>DeleteAssessmentReport</code> operation, Audit Manager attempts to delete the following data:</p> <ol> <li> <p>The specified assessment report that’s stored in your S3 bucket</p> </li> <li> <p>The associated metadata that’s stored in Audit Manager</p> </li> </ol> <p>If Audit Manager can’t access the assessment report in your S3 bucket, the report isn’t deleted. In this event, the <code>DeleteAssessmentReport</code> operation doesn’t fail. Instead, it proceeds to delete the associated metadata only. You must then delete the assessment report from the S3 bucket yourself. </p> <p>This scenario happens when Audit Manager receives a <code>403 (Forbidden)</code> or <code>404 (Not Found)</code> error from Amazon S3. To avoid this, make sure that your S3 bucket is available, and that you configured the correct permissions for Audit Manager to delete resources in your S3 bucket. For an example permissions policy that you can use, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/security_iam_id-based-policy-examples.html#full-administrator-access-assessment-report-destination">Assessment report destination permissions</a> in the <i>Audit Manager User Guide</i>. For information about the issues that could cause a <code>403 (Forbidden)</code> or <code>404 (Not Found</code>) error from Amazon S3, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#ErrorCodeList">List of Error Codes</a> in the <i>Amazon Simple Storage Service API Reference</i>. </p>
@@ -1285,8 +1285,8 @@ class AuditManagerClient:
 
     def delete_control(
         self,
-        control_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        control_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.delete_control_response.DeleteControlResponse":
         """<p> Deletes a custom control in Audit Manager. </p> <important> <p>When you invoke this operation, the custom control is deleted from any frameworks or assessments that it’s currently part of. As a result, Audit Manager will stop collecting evidence for that custom control in all of your assessments. This includes assessments that you previously created before you deleted the custom control.</p> </important>
@@ -1425,9 +1425,9 @@ class AuditManagerClient:
 
     def disassociate_assessment_report_evidence_folder(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         evidence_folder_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.disassociate_assessment_report_evidence_folder_response.DisassociateAssessmentReportEvidenceFolderResponse":
         """<p> Disassociates an evidence folder from the specified assessment report in Audit Manager. </p>
@@ -1514,8 +1514,8 @@ class AuditManagerClient:
 
     def get_assessment(
         self,
-        assessment_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        assessment_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.get_assessment_response.GetAssessmentResponse":
         """<p>Gets information about a specified assessment. </p>
@@ -1572,8 +1572,8 @@ class AuditManagerClient:
 
     def get_assessment_framework(
         self,
-        framework_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        framework_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.get_assessment_framework_response.GetAssessmentFrameworkResponse":
         """<p>Gets information about a specified framework.</p>
@@ -1630,9 +1630,9 @@ class AuditManagerClient:
 
     def get_assessment_report_url(
         self,
+        *,
         assessment_report_id: "capo_auditmanager.types.uuid.UUID",
         assessment_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.get_assessment_report_url_response.GetAssessmentReportUrlResponse":
         """<p> Gets the URL of an assessment report in Audit Manager. </p>
@@ -1681,8 +1681,8 @@ class AuditManagerClient:
 
     def get_change_logs(
         self,
-        assessment_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        assessment_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         control_set_id: Optional[
             "capo_auditmanager.types.control_set_id.ControlSetId"
@@ -1747,8 +1747,8 @@ class AuditManagerClient:
 
     def iter_get_change_logs(
         self,
-        assessment_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        assessment_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         control_set_id: Optional[
             "capo_auditmanager.types.control_set_id.ControlSetId"
@@ -1760,8 +1760,8 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.get_change_logs(
-                assessment_id=assessment_id,
                 config_overrides=config_overrides,
+                assessment_id=assessment_id,
                 control_set_id=control_set_id,
                 control_id=control_id,
                 next_token=_token,
@@ -1775,8 +1775,8 @@ class AuditManagerClient:
 
     def get_control(
         self,
-        control_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        control_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.get_control_response.GetControlResponse":
         """<p> Gets information about a specified control.</p>
@@ -1912,11 +1912,11 @@ class AuditManagerClient:
 
     def get_evidence(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         control_set_id: "capo_auditmanager.types.control_set_id.ControlSetId",
         evidence_folder_id: "capo_auditmanager.types.uuid.UUID",
         evidence_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.get_evidence_response.GetEvidenceResponse":
         """<p> Gets information about a specified evidence item.</p>
@@ -1969,10 +1969,10 @@ class AuditManagerClient:
 
     def get_evidence_by_evidence_folder(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         control_set_id: "capo_auditmanager.types.control_set_id.ControlSetId",
         evidence_folder_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -2031,10 +2031,10 @@ class AuditManagerClient:
 
     def iter_get_evidence_by_evidence_folder(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         control_set_id: "capo_auditmanager.types.control_set_id.ControlSetId",
         evidence_folder_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -2042,10 +2042,10 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.get_evidence_by_evidence_folder(
+                config_overrides=config_overrides,
                 assessment_id=assessment_id,
                 control_set_id=control_set_id,
                 evidence_folder_id=evidence_folder_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2057,8 +2057,8 @@ class AuditManagerClient:
 
     def get_evidence_file_upload_url(
         self,
-        file_name: "capo_auditmanager.types.manual_evidence_local_file_name.ManualEvidenceLocalFileName",
         *,
+        file_name: "capo_auditmanager.types.manual_evidence_local_file_name.ManualEvidenceLocalFileName",
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.get_evidence_file_upload_url_response.GetEvidenceFileUploadUrlResponse":
         """<p>Creates a presigned Amazon S3 URL that can be used to upload a file as manual evidence. For instructions on how to use this operation, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/upload-evidence.html#how-to-upload-manual-evidence-files">Upload a file from your browser </a> in the <i>Audit Manager User Guide</i>.</p> <p>The following restrictions apply to this operation:</p> <ul> <li> <p>Maximum size of an individual evidence file: 100 MB</p> </li> <li> <p>Number of daily manual evidence uploads per control: 100</p> </li> <li> <p>Supported file formats: See <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/upload-evidence.html#supported-manual-evidence-files">Supported file types for manual evidence</a> in the <i>Audit Manager User Guide</i> </p> </li> </ul> <p>For more information about Audit Manager service restrictions, see <a href="https://docs.aws.amazon.com/audit-manager/latest/userguide/service-quotas.html">Quotas and restrictions for Audit Manager</a>.</p>
@@ -2115,10 +2115,10 @@ class AuditManagerClient:
 
     def get_evidence_folder(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         control_set_id: "capo_auditmanager.types.control_set_id.ControlSetId",
         evidence_folder_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> (
         "capo_auditmanager.types.get_evidence_folder_response.GetEvidenceFolderResponse"
@@ -2171,8 +2171,8 @@ class AuditManagerClient:
 
     def get_evidence_folders_by_assessment(
         self,
-        assessment_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        assessment_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -2227,8 +2227,8 @@ class AuditManagerClient:
 
     def iter_get_evidence_folders_by_assessment(
         self,
-        assessment_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        assessment_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -2236,8 +2236,8 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.get_evidence_folders_by_assessment(
-                assessment_id=assessment_id,
                 config_overrides=config_overrides,
+                assessment_id=assessment_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2249,10 +2249,10 @@ class AuditManagerClient:
 
     def get_evidence_folders_by_assessment_control(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         control_set_id: "capo_auditmanager.types.control_set_id.ControlSetId",
         control_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -2311,10 +2311,10 @@ class AuditManagerClient:
 
     def iter_get_evidence_folders_by_assessment_control(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         control_set_id: "capo_auditmanager.types.control_set_id.ControlSetId",
         control_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -2322,10 +2322,10 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.get_evidence_folders_by_assessment_control(
+                config_overrides=config_overrides,
                 assessment_id=assessment_id,
                 control_set_id=control_set_id,
                 control_id=control_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2375,8 +2375,8 @@ class AuditManagerClient:
 
     def get_insights_by_assessment(
         self,
-        assessment_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        assessment_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.get_insights_by_assessment_response.GetInsightsByAssessmentResponse":
         """<p>Gets the latest analytics data for a specific active assessment. </p>
@@ -2502,8 +2502,8 @@ class AuditManagerClient:
 
     def get_settings(
         self,
-        attribute: "capo_auditmanager.types.setting_attribute.SettingAttribute",
         *,
+        attribute: "capo_auditmanager.types.setting_attribute.SettingAttribute",
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.get_settings_response.GetSettingsResponse":
         """<p> Gets the settings for a specified Amazon Web Services account. </p>
@@ -2558,9 +2558,9 @@ class AuditManagerClient:
 
     def list_assessment_control_insights_by_control_domain(
         self,
+        *,
         control_domain_id: "capo_auditmanager.types.control_domain_id.ControlDomainId",
         assessment_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -2618,9 +2618,9 @@ class AuditManagerClient:
 
     def iter_list_assessment_control_insights_by_control_domain(
         self,
+        *,
         control_domain_id: "capo_auditmanager.types.control_domain_id.ControlDomainId",
         assessment_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -2628,9 +2628,9 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_assessment_control_insights_by_control_domain(
+                config_overrides=config_overrides,
                 control_domain_id=control_domain_id,
                 assessment_id=assessment_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2642,8 +2642,8 @@ class AuditManagerClient:
 
     def list_assessment_frameworks(
         self,
-        framework_type: "capo_auditmanager.types.framework_type.FrameworkType",
         *,
+        framework_type: "capo_auditmanager.types.framework_type.FrameworkType",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -2707,8 +2707,8 @@ class AuditManagerClient:
 
     def iter_list_assessment_frameworks(
         self,
-        framework_type: "capo_auditmanager.types.framework_type.FrameworkType",
         *,
+        framework_type: "capo_auditmanager.types.framework_type.FrameworkType",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -2716,8 +2716,8 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_assessment_frameworks(
-                framework_type=framework_type,
                 config_overrides=config_overrides,
+                framework_type=framework_type,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2729,8 +2729,8 @@ class AuditManagerClient:
 
     def list_assessment_framework_share_requests(
         self,
-        request_type: "capo_auditmanager.types.share_request_type.ShareRequestType",
         *,
+        request_type: "capo_auditmanager.types.share_request_type.ShareRequestType",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -2796,8 +2796,8 @@ class AuditManagerClient:
 
     def iter_list_assessment_framework_share_requests(
         self,
-        request_type: "capo_auditmanager.types.share_request_type.ShareRequestType",
         *,
+        request_type: "capo_auditmanager.types.share_request_type.ShareRequestType",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -2805,8 +2805,8 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_assessment_framework_share_requests(
-                request_type=request_type,
                 config_overrides=config_overrides,
+                request_type=request_type,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3062,8 +3062,8 @@ class AuditManagerClient:
 
     def list_control_domain_insights_by_assessment(
         self,
-        assessment_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        assessment_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -3118,8 +3118,8 @@ class AuditManagerClient:
 
     def iter_list_control_domain_insights_by_assessment(
         self,
-        assessment_id: "capo_auditmanager.types.uuid.UUID",
         *,
+        assessment_id: "capo_auditmanager.types.uuid.UUID",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -3127,8 +3127,8 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_control_domain_insights_by_assessment(
-                assessment_id=assessment_id,
                 config_overrides=config_overrides,
+                assessment_id=assessment_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3140,8 +3140,8 @@ class AuditManagerClient:
 
     def list_control_insights_by_control_domain(
         self,
-        control_domain_id: "capo_auditmanager.types.control_domain_id.ControlDomainId",
         *,
+        control_domain_id: "capo_auditmanager.types.control_domain_id.ControlDomainId",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -3196,8 +3196,8 @@ class AuditManagerClient:
 
     def iter_list_control_insights_by_control_domain(
         self,
-        control_domain_id: "capo_auditmanager.types.control_domain_id.ControlDomainId",
         *,
+        control_domain_id: "capo_auditmanager.types.control_domain_id.ControlDomainId",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -3205,8 +3205,8 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_control_insights_by_control_domain(
-                control_domain_id=control_domain_id,
                 config_overrides=config_overrides,
+                control_domain_id=control_domain_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3218,8 +3218,8 @@ class AuditManagerClient:
 
     def list_controls(
         self,
-        control_type: "capo_auditmanager.types.control_type.ControlType",
         *,
+        control_type: "capo_auditmanager.types.control_type.ControlType",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -3279,8 +3279,8 @@ class AuditManagerClient:
 
     def iter_list_controls(
         self,
-        control_type: "capo_auditmanager.types.control_type.ControlType",
         *,
+        control_type: "capo_auditmanager.types.control_type.ControlType",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -3293,8 +3293,8 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_controls(
-                control_type=control_type,
                 config_overrides=config_overrides,
+                control_type=control_type,
                 next_token=_token,
                 max_results=max_results,
                 control_catalog_id=control_catalog_id,
@@ -3307,8 +3307,8 @@ class AuditManagerClient:
 
     def list_keywords_for_data_source(
         self,
-        source: "capo_auditmanager.types.data_source_type.DataSourceType",
         *,
+        source: "capo_auditmanager.types.data_source_type.DataSourceType",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -3362,8 +3362,8 @@ class AuditManagerClient:
 
     def iter_list_keywords_for_data_source(
         self,
-        source: "capo_auditmanager.types.data_source_type.DataSourceType",
         *,
+        source: "capo_auditmanager.types.data_source_type.DataSourceType",
         config_overrides: Optional[AuditManagerClientConfig] = None,
         next_token: Optional["capo_auditmanager.types.token.Token"] = None,
         max_results: Optional["capo_auditmanager.types.max_results.MaxResults"] = None,
@@ -3371,8 +3371,8 @@ class AuditManagerClient:
         _token = next_token
         while True:
             _response = self.list_keywords_for_data_source(
-                source=source,
                 config_overrides=config_overrides,
+                source=source,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3467,8 +3467,8 @@ class AuditManagerClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_auditmanager.types.audit_manager_arn.AuditManagerArn",
         *,
+        resource_arn: "capo_auditmanager.types.audit_manager_arn.AuditManagerArn",
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p> Returns a list of tags for the specified resource in Audit Manager. </p>
@@ -3569,8 +3569,8 @@ class AuditManagerClient:
 
     def register_organization_admin_account(
         self,
-        admin_account_id: "capo_auditmanager.types.account_id.AccountId",
         *,
+        admin_account_id: "capo_auditmanager.types.account_id.AccountId",
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.register_organization_admin_account_response.RegisterOrganizationAdminAccountResponse":
         """<p> Enables an Amazon Web Services account within the organization as the delegated administrator for Audit Manager. </p>
@@ -3618,10 +3618,10 @@ class AuditManagerClient:
 
     def start_assessment_framework_share(
         self,
+        *,
         framework_id: "capo_auditmanager.types.uuid.UUID",
         destination_account: "capo_auditmanager.types.account_id.AccountId",
         destination_region: "capo_auditmanager.types.region.Region",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         comment: Optional[
             "capo_auditmanager.types.share_request_comment.ShareRequestComment"
@@ -3690,9 +3690,9 @@ class AuditManagerClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_auditmanager.types.audit_manager_arn.AuditManagerArn",
         tags: "capo_auditmanager.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.tag_resource_response.TagResourceResponse":
         """<p> Tags the specified resource in Audit Manager. </p>
@@ -3740,9 +3740,9 @@ class AuditManagerClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_auditmanager.types.audit_manager_arn.AuditManagerArn",
         tag_keys: "capo_auditmanager.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.untag_resource_response.UntagResourceResponse":
         """<p> Removes a tag from a resource in Audit Manager. </p>
@@ -3790,9 +3790,9 @@ class AuditManagerClient:
 
     def update_assessment(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         scope: "capo_auditmanager.types.scope.Scope",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         assessment_name: Optional[
             "capo_auditmanager.types.assessment_name.AssessmentName"
@@ -3888,10 +3888,10 @@ class AuditManagerClient:
 
     def update_assessment_control(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         control_set_id: "capo_auditmanager.types.control_set_id.ControlSetId",
         control_id: "capo_auditmanager.types.uuid.UUID",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         control_status: Optional[
             "capo_auditmanager.types.control_status.ControlStatus"
@@ -3977,11 +3977,11 @@ class AuditManagerClient:
 
     def update_assessment_control_set_status(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         control_set_id: "capo_auditmanager.types.string.String",
         status: "capo_auditmanager.types.control_set_status.ControlSetStatus",
         comment: "capo_auditmanager.types.delegation_comment.DelegationComment",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.update_assessment_control_set_status_response.UpdateAssessmentControlSetStatusResponse":
         """<p> Updates the status of a control set in an Audit Manager assessment. </p>
@@ -4057,10 +4057,10 @@ class AuditManagerClient:
 
     def update_assessment_framework(
         self,
+        *,
         framework_id: "capo_auditmanager.types.uuid.UUID",
         name: "capo_auditmanager.types.framework_name.FrameworkName",
         control_sets: "capo_auditmanager.types.update_assessment_framework_control_sets.UpdateAssessmentFrameworkControlSets",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         description: Optional[
             "capo_auditmanager.types.framework_description.FrameworkDescription"
@@ -4147,10 +4147,10 @@ class AuditManagerClient:
 
     def update_assessment_framework_share(
         self,
+        *,
         request_id: "capo_auditmanager.types.uuid.UUID",
         request_type: "capo_auditmanager.types.share_request_type.ShareRequestType",
         action: "capo_auditmanager.types.share_request_action.ShareRequestAction",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.update_assessment_framework_share_response.UpdateAssessmentFrameworkShareResponse":
         """<p> Updates a share request for a custom framework in Audit Manager. </p>
@@ -4214,9 +4214,9 @@ class AuditManagerClient:
 
     def update_assessment_status(
         self,
+        *,
         assessment_id: "capo_auditmanager.types.uuid.UUID",
         status: "capo_auditmanager.types.assessment_status.AssessmentStatus",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.update_assessment_status_response.UpdateAssessmentStatusResponse":
         """<p> Updates the status of an assessment in Audit Manager. </p>
@@ -4276,10 +4276,10 @@ class AuditManagerClient:
 
     def update_control(
         self,
+        *,
         control_id: "capo_auditmanager.types.uuid.UUID",
         name: "capo_auditmanager.types.control_name.ControlName",
         control_mapping_sources: "capo_auditmanager.types.control_mapping_sources.ControlMappingSources",
-        *,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         description: Optional[
             "capo_auditmanager.types.control_description.ControlDescription"
@@ -4481,8 +4481,8 @@ class AuditManagerClient:
 
     def validate_assessment_report_integrity(
         self,
-        s3_relative_path: "capo_auditmanager.types.s3_url.S3Url",
         *,
+        s3_relative_path: "capo_auditmanager.types.s3_url.S3Url",
         config_overrides: Optional[AuditManagerClientConfig] = None,
     ) -> "capo_auditmanager.types.validate_assessment_report_integrity_response.ValidateAssessmentReportIntegrityResponse":
         """<p> Validates the integrity of an assessment report in Audit Manager. </p>

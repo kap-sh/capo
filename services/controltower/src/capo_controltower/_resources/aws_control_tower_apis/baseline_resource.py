@@ -38,8 +38,8 @@ class BaselineResource:
 
     def read(
         self,
-        baseline_identifier: "capo_controltower.types.baseline_arn.BaselineArn",
         *,
+        baseline_identifier: "capo_controltower.types.baseline_arn.BaselineArn",
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_baseline_output.GetBaselineOutput":
         """<p>Retrieve details about an existing <code>Baseline</code> resource by specifying its identifier. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
@@ -146,8 +146,8 @@ class AsyncBaselineResource:
 
     async def read(
         self,
-        baseline_identifier: "capo_controltower.types.baseline_arn.BaselineArn",
         *,
+        baseline_identifier: "capo_controltower.types.baseline_arn.BaselineArn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_baseline_output.GetBaselineOutput":
         """<p>Retrieve details about an existing <code>Baseline</code> resource by specifying its identifier. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>

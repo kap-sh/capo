@@ -367,8 +367,8 @@ class AsyncFraudDetectorClient:
 
     async def batch_create_variable(
         self,
-        variable_entries: "capo_frauddetector.types.variable_entry_list.VariableEntryList",
         *,
+        variable_entries: "capo_frauddetector.types.variable_entry_list.VariableEntryList",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         tags: Optional["capo_frauddetector.types.tag_list.tagList"] = None,
     ) -> "capo_frauddetector.types.batch_create_variable_result.BatchCreateVariableResult":
@@ -420,8 +420,8 @@ class AsyncFraudDetectorClient:
 
     async def batch_get_variable(
         self,
-        names: "capo_frauddetector.types.name_list.NameList",
         *,
+        names: "capo_frauddetector.types.name_list.NameList",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.batch_get_variable_result.BatchGetVariableResult":
         """<p>Gets a batch of variables.</p>
@@ -469,8 +469,8 @@ class AsyncFraudDetectorClient:
 
     async def cancel_batch_import_job(
         self,
-        job_id: "capo_frauddetector.types.identifier.identifier",
         *,
+        job_id: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.cancel_batch_import_job_result.CancelBatchImportJobResult":
         """<p> Cancels an in-progress batch import job.</p>
@@ -519,8 +519,8 @@ class AsyncFraudDetectorClient:
 
     async def cancel_batch_prediction_job(
         self,
-        job_id: "capo_frauddetector.types.identifier.identifier",
         *,
+        job_id: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.cancel_batch_prediction_job_result.CancelBatchPredictionJobResult":
         """<p>Cancels the specified batch prediction job.</p>
@@ -569,12 +569,12 @@ class AsyncFraudDetectorClient:
 
     async def create_batch_import_job(
         self,
+        *,
         job_id: "capo_frauddetector.types.identifier.identifier",
         input_path: "capo_frauddetector.types.s3_bucket_location.s3BucketLocation",
         output_path: "capo_frauddetector.types.s3_bucket_location.s3BucketLocation",
         event_type_name: "capo_frauddetector.types.identifier.identifier",
         iam_role_arn: "capo_frauddetector.types.iam_role_arn.iamRoleArn",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         tags: Optional["capo_frauddetector.types.tag_list.tagList"] = None,
     ) -> "capo_frauddetector.types.create_batch_import_job_result.CreateBatchImportJobResult":
@@ -635,13 +635,13 @@ class AsyncFraudDetectorClient:
 
     async def create_batch_prediction_job(
         self,
+        *,
         job_id: "capo_frauddetector.types.identifier.identifier",
         input_path: "capo_frauddetector.types.s3_bucket_location.s3BucketLocation",
         output_path: "capo_frauddetector.types.s3_bucket_location.s3BucketLocation",
         event_type_name: "capo_frauddetector.types.identifier.identifier",
         detector_name: "capo_frauddetector.types.identifier.identifier",
         iam_role_arn: "capo_frauddetector.types.iam_role_arn.iamRoleArn",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         detector_version: Optional[
             "capo_frauddetector.types.whole_number_version_string.wholeNumberVersionString"
@@ -710,9 +710,9 @@ class AsyncFraudDetectorClient:
 
     async def create_detector_version(
         self,
+        *,
         detector_id: "capo_frauddetector.types.identifier.identifier",
         rules: "capo_frauddetector.types.rule_list.RuleList",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         description: Optional[
             "capo_frauddetector.types.description.description"
@@ -791,8 +791,8 @@ class AsyncFraudDetectorClient:
 
     async def create_list(
         self,
-        name: "capo_frauddetector.types.no_dash_identifier.noDashIdentifier",
         *,
+        name: "capo_frauddetector.types.no_dash_identifier.noDashIdentifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         elements: Optional[
             "capo_frauddetector.types.elements_list.ElementsList"
@@ -869,10 +869,10 @@ class AsyncFraudDetectorClient:
 
     async def create_model(
         self,
+        *,
         model_id: "capo_frauddetector.types.model_identifier.modelIdentifier",
         model_type: "capo_frauddetector.types.model_type_enum.ModelTypeEnum",
         event_type_name: "capo_frauddetector.types.string.string",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         description: Optional[
             "capo_frauddetector.types.description.description"
@@ -934,11 +934,11 @@ class AsyncFraudDetectorClient:
 
     async def create_model_version(
         self,
+        *,
         model_id: "capo_frauddetector.types.model_identifier.modelIdentifier",
         model_type: "capo_frauddetector.types.model_type_enum.ModelTypeEnum",
         training_data_source: "capo_frauddetector.types.training_data_source_enum.TrainingDataSourceEnum",
         training_data_schema: "capo_frauddetector.types.training_data_schema.TrainingDataSchema",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         external_events_detail: Optional[
             "capo_frauddetector.types.external_events_detail.ExternalEventsDetail"
@@ -1011,12 +1011,12 @@ class AsyncFraudDetectorClient:
 
     async def create_rule(
         self,
+        *,
         rule_id: "capo_frauddetector.types.identifier.identifier",
         detector_id: "capo_frauddetector.types.identifier.identifier",
         expression: "capo_frauddetector.types.rule_expression.ruleExpression",
         language: "capo_frauddetector.types.language.Language",
         outcomes: "capo_frauddetector.types.non_empty_list_of_strings.NonEmptyListOfStrings",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         description: Optional[
             "capo_frauddetector.types.description.description"
@@ -1089,11 +1089,11 @@ class AsyncFraudDetectorClient:
 
     async def create_variable(
         self,
+        *,
         name: "capo_frauddetector.types.string.string",
         data_type: "capo_frauddetector.types.data_type.DataType",
         data_source: "capo_frauddetector.types.data_source.DataSource",
         default_value: "capo_frauddetector.types.string.string",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         description: Optional["capo_frauddetector.types.string.string"] = None,
         variable_type: Optional["capo_frauddetector.types.string.string"] = None,
@@ -1159,8 +1159,8 @@ class AsyncFraudDetectorClient:
 
     async def delete_batch_import_job(
         self,
-        job_id: "capo_frauddetector.types.identifier.identifier",
         *,
+        job_id: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_batch_import_job_result.DeleteBatchImportJobResult":
         """<p>Deletes the specified batch import job ID record. This action does not delete the data that was batch imported. </p>
@@ -1208,8 +1208,8 @@ class AsyncFraudDetectorClient:
 
     async def delete_batch_prediction_job(
         self,
-        job_id: "capo_frauddetector.types.identifier.identifier",
         *,
+        job_id: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_batch_prediction_job_result.DeleteBatchPredictionJobResult":
         """<p>Deletes a batch prediction job.</p>
@@ -1257,8 +1257,8 @@ class AsyncFraudDetectorClient:
 
     async def delete_detector(
         self,
-        detector_id: "capo_frauddetector.types.identifier.identifier",
         *,
+        detector_id: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_detector_result.DeleteDetectorResult":
         """<p>Deletes the detector. Before deleting a detector, you must first delete all detector versions and rule versions associated with the detector.</p> <p>When you delete a detector, Amazon Fraud Detector permanently deletes the detector and the data is no longer stored in Amazon Fraud Detector.</p>
@@ -1307,9 +1307,9 @@ class AsyncFraudDetectorClient:
 
     async def delete_detector_version(
         self,
+        *,
         detector_id: "capo_frauddetector.types.identifier.identifier",
         detector_version_id: "capo_frauddetector.types.whole_number_version_string.wholeNumberVersionString",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_detector_version_result.DeleteDetectorVersionResult":
         """<p>Deletes the detector version. You cannot delete detector versions that are in <code>ACTIVE</code> status.</p> <p>When you delete a detector version, Amazon Fraud Detector permanently deletes the detector and the data is no longer stored in Amazon Fraud Detector.</p>
@@ -1361,8 +1361,8 @@ class AsyncFraudDetectorClient:
 
     async def delete_entity_type(
         self,
-        name: "capo_frauddetector.types.identifier.identifier",
         *,
+        name: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_entity_type_result.DeleteEntityTypeResult":
         """<p>Deletes an entity type.</p> <p>You cannot delete an entity type that is included in an event type.</p> <p>When you delete an entity type, Amazon Fraud Detector permanently deletes that entity type and the data is no longer stored in Amazon Fraud Detector.</p>
@@ -1411,9 +1411,9 @@ class AsyncFraudDetectorClient:
 
     async def delete_event(
         self,
+        *,
         event_id: "capo_frauddetector.types.identifier.identifier",
         event_type_name: "capo_frauddetector.types.identifier.identifier",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         delete_audit_history: Optional[
             "capo_frauddetector.types.delete_audit_history.DeleteAuditHistory"
@@ -1469,8 +1469,8 @@ class AsyncFraudDetectorClient:
 
     async def delete_events_by_event_type(
         self,
-        event_type_name: "capo_frauddetector.types.identifier.identifier",
         *,
+        event_type_name: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_events_by_event_type_result.DeleteEventsByEventTypeResult":
         """<p>Deletes all events of a particular event type.</p>
@@ -1520,8 +1520,8 @@ class AsyncFraudDetectorClient:
 
     async def delete_event_type(
         self,
-        name: "capo_frauddetector.types.identifier.identifier",
         *,
+        name: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_event_type_result.DeleteEventTypeResult":
         """<p>Deletes an event type.</p> <p>You cannot delete an event type that is used in a detector or a model.</p> <p>When you delete an event type, Amazon Fraud Detector permanently deletes that event type and the data is no longer stored in Amazon Fraud Detector.</p>
@@ -1570,8 +1570,8 @@ class AsyncFraudDetectorClient:
 
     async def delete_external_model(
         self,
-        model_endpoint: "capo_frauddetector.types.sage_maker_endpoint_identifier.sageMakerEndpointIdentifier",
         *,
+        model_endpoint: "capo_frauddetector.types.sage_maker_endpoint_identifier.sageMakerEndpointIdentifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_external_model_result.DeleteExternalModelResult":
         """<p>Removes a SageMaker model from Amazon Fraud Detector.</p> <p>You can remove an Amazon SageMaker model if it is not associated with a detector version. Removing a SageMaker model disconnects it from Amazon Fraud Detector, but the model remains available in SageMaker.</p>
@@ -1620,8 +1620,8 @@ class AsyncFraudDetectorClient:
 
     async def delete_label(
         self,
-        name: "capo_frauddetector.types.identifier.identifier",
         *,
+        name: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_label_result.DeleteLabelResult":
         """<p>Deletes a label.</p> <p>You cannot delete labels that are included in an event type in Amazon Fraud Detector.</p> <p>You cannot delete a label assigned to an event ID. You must first delete the relevant event ID.</p> <p>When you delete a label, Amazon Fraud Detector permanently deletes that label and the data is no longer stored in Amazon Fraud Detector.</p>
@@ -1669,8 +1669,8 @@ class AsyncFraudDetectorClient:
 
     async def delete_list(
         self,
-        name: "capo_frauddetector.types.no_dash_identifier.noDashIdentifier",
         *,
+        name: "capo_frauddetector.types.no_dash_identifier.noDashIdentifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_list_result.DeleteListResult":
         """<p> Deletes the list, provided it is not used in a rule. </p> <p> When you delete a list, Amazon Fraud Detector permanently deletes that list and the elements in the list.</p>
@@ -1719,9 +1719,9 @@ class AsyncFraudDetectorClient:
 
     async def delete_model(
         self,
+        *,
         model_id: "capo_frauddetector.types.model_identifier.modelIdentifier",
         model_type: "capo_frauddetector.types.model_type_enum.ModelTypeEnum",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_model_result.DeleteModelResult":
         """<p>Deletes a model.</p> <p>You can delete models and model versions in Amazon Fraud Detector, provided that they are not associated with a detector version.</p> <p> When you delete a model, Amazon Fraud Detector permanently deletes that model and the data is no longer stored in Amazon Fraud Detector.</p>
@@ -1772,10 +1772,10 @@ class AsyncFraudDetectorClient:
 
     async def delete_model_version(
         self,
+        *,
         model_id: "capo_frauddetector.types.model_identifier.modelIdentifier",
         model_type: "capo_frauddetector.types.model_type_enum.ModelTypeEnum",
         model_version_number: "capo_frauddetector.types.float_version_string.floatVersionString",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> (
         "capo_frauddetector.types.delete_model_version_result.DeleteModelVersionResult"
@@ -1830,8 +1830,8 @@ class AsyncFraudDetectorClient:
 
     async def delete_outcome(
         self,
-        name: "capo_frauddetector.types.identifier.identifier",
         *,
+        name: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_outcome_result.DeleteOutcomeResult":
         """<p>Deletes an outcome.</p> <p>You cannot delete an outcome that is used in a rule version.</p> <p>When you delete an outcome, Amazon Fraud Detector permanently deletes that outcome and the data is no longer stored in Amazon Fraud Detector.</p>
@@ -1880,8 +1880,8 @@ class AsyncFraudDetectorClient:
 
     async def delete_rule(
         self,
-        rule: "capo_frauddetector.types.rule.Rule",
         *,
+        rule: "capo_frauddetector.types.rule.Rule",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_rule_result.DeleteRuleResult":
         """<p>Deletes the rule. You cannot delete a rule if it is used by an <code>ACTIVE</code> or <code>INACTIVE</code> detector version.</p> <p>When you delete a rule, Amazon Fraud Detector permanently deletes that rule and the data is no longer stored in Amazon Fraud Detector.</p>
@@ -1927,8 +1927,8 @@ class AsyncFraudDetectorClient:
 
     async def delete_variable(
         self,
-        name: "capo_frauddetector.types.string.string",
         *,
+        name: "capo_frauddetector.types.string.string",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.delete_variable_result.DeleteVariableResult":
         """<p>Deletes a variable.</p> <p>You can't delete variables that are included in an event type in Amazon Fraud Detector.</p> <p>Amazon Fraud Detector automatically deletes model output variables and SageMaker model output variables when you delete the model. You can't delete these variables manually.</p> <p>When you delete a variable, Amazon Fraud Detector permanently deletes that variable and the data is no longer stored in Amazon Fraud Detector.</p>
@@ -1977,8 +1977,8 @@ class AsyncFraudDetectorClient:
 
     async def describe_detector(
         self,
-        detector_id: "capo_frauddetector.types.identifier.identifier",
         *,
+        detector_id: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         next_token: Optional["capo_frauddetector.types.string.string"] = None,
         max_results: Optional[
@@ -2315,8 +2315,8 @@ class AsyncFraudDetectorClient:
 
     async def get_delete_events_by_event_type_status(
         self,
-        event_type_name: "capo_frauddetector.types.identifier.identifier",
         *,
+        event_type_name: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.get_delete_events_by_event_type_status_result.GetDeleteEventsByEventTypeStatusResult":
         """<p>Retrieves the status of a <code>DeleteEventsByEventType</code> action.</p>
@@ -2449,9 +2449,9 @@ class AsyncFraudDetectorClient:
 
     async def get_detector_version(
         self,
+        *,
         detector_id: "capo_frauddetector.types.identifier.identifier",
         detector_version_id: "capo_frauddetector.types.whole_number_version_string.wholeNumberVersionString",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> (
         "capo_frauddetector.types.get_detector_version_result.GetDetectorVersionResult"
@@ -2588,9 +2588,9 @@ class AsyncFraudDetectorClient:
 
     async def get_event(
         self,
+        *,
         event_id: "capo_frauddetector.types.string.string",
         event_type_name: "capo_frauddetector.types.string.string",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.get_event_result.GetEventResult":
         """<p>Retrieves details of events stored with Amazon Fraud Detector. This action does not retrieve prediction results.</p>
@@ -2648,13 +2648,13 @@ class AsyncFraudDetectorClient:
 
     async def get_event_prediction(
         self,
+        *,
         detector_id: "capo_frauddetector.types.string.string",
         event_id: "capo_frauddetector.types.string.string",
         event_type_name: "capo_frauddetector.types.string.string",
         entities: "capo_frauddetector.types.list_of_entities.listOfEntities",
         event_timestamp: "capo_frauddetector.types.utc_timestamp_iso8601.utcTimestampISO8601",
         event_variables: "capo_frauddetector.types.event_variable_map.EventVariableMap",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         detector_version_id: Optional[
             "capo_frauddetector.types.whole_number_version_string.wholeNumberVersionString"
@@ -2743,12 +2743,12 @@ class AsyncFraudDetectorClient:
 
     async def get_event_prediction_metadata(
         self,
+        *,
         event_id: "capo_frauddetector.types.identifier.identifier",
         event_type_name: "capo_frauddetector.types.identifier.identifier",
         detector_id: "capo_frauddetector.types.identifier.identifier",
         detector_version_id: "capo_frauddetector.types.whole_number_version_string.wholeNumberVersionString",
         prediction_timestamp: "capo_frauddetector.types.time.time",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.get_event_prediction_metadata_result.GetEventPredictionMetadataResult":
         """<p> Gets details of the past fraud predictions for the specified event ID, event type, detector ID, and detector version ID that was generated in the specified time period. </p>
@@ -3119,8 +3119,8 @@ class AsyncFraudDetectorClient:
 
     async def get_list_elements(
         self,
-        name: "capo_frauddetector.types.no_dash_identifier.noDashIdentifier",
         *,
+        name: "capo_frauddetector.types.no_dash_identifier.noDashIdentifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         next_token: Optional["capo_frauddetector.types.next_token.nextToken"] = None,
         max_results: Optional[
@@ -3189,8 +3189,8 @@ class AsyncFraudDetectorClient:
 
     async def iter_get_list_elements(
         self,
-        name: "capo_frauddetector.types.no_dash_identifier.noDashIdentifier",
         *,
+        name: "capo_frauddetector.types.no_dash_identifier.noDashIdentifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         next_token: Optional["capo_frauddetector.types.next_token.nextToken"] = None,
         max_results: Optional[
@@ -3200,8 +3200,8 @@ class AsyncFraudDetectorClient:
         _token = next_token
         while True:
             _response = await self.get_list_elements(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3399,10 +3399,10 @@ class AsyncFraudDetectorClient:
 
     async def get_model_version(
         self,
+        *,
         model_id: "capo_frauddetector.types.model_identifier.modelIdentifier",
         model_type: "capo_frauddetector.types.model_type_enum.ModelTypeEnum",
         model_version_number: "capo_frauddetector.types.float_version_string.floatVersionString",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.get_model_version_result.GetModelVersionResult":
         """<p>Gets the details of the specified model version.</p>
@@ -3541,8 +3541,8 @@ class AsyncFraudDetectorClient:
 
     async def get_rules(
         self,
-        detector_id: "capo_frauddetector.types.identifier.identifier",
         *,
+        detector_id: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         rule_id: Optional["capo_frauddetector.types.identifier.identifier"] = None,
         rule_version: Optional[
@@ -3618,8 +3618,8 @@ class AsyncFraudDetectorClient:
 
     async def iter_get_rules(
         self,
-        detector_id: "capo_frauddetector.types.identifier.identifier",
         *,
+        detector_id: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         rule_id: Optional["capo_frauddetector.types.identifier.identifier"] = None,
         rule_version: Optional[
@@ -3633,9 +3633,9 @@ class AsyncFraudDetectorClient:
         _token = next_token
         while True:
             _response = await self.get_rules(
-                detector_id=detector_id,
                 config_overrides=config_overrides,
                 rule_id=rule_id,
+                detector_id=detector_id,
                 rule_version=rule_version,
                 next_token=_token,
                 max_results=max_results,
@@ -3859,8 +3859,8 @@ class AsyncFraudDetectorClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_frauddetector.types.fraud_detector_arn.fraudDetectorArn",
         *,
+        resource_arn: "capo_frauddetector.types.fraud_detector_arn.fraudDetectorArn",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         next_token: Optional["capo_frauddetector.types.string.string"] = None,
         max_results: Optional[
@@ -3918,8 +3918,8 @@ class AsyncFraudDetectorClient:
 
     async def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_frauddetector.types.fraud_detector_arn.fraudDetectorArn",
         *,
+        resource_arn: "capo_frauddetector.types.fraud_detector_arn.fraudDetectorArn",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         next_token: Optional["capo_frauddetector.types.string.string"] = None,
         max_results: Optional[
@@ -3929,8 +3929,8 @@ class AsyncFraudDetectorClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3942,9 +3942,9 @@ class AsyncFraudDetectorClient:
 
     async def put_detector(
         self,
+        *,
         detector_id: "capo_frauddetector.types.identifier.identifier",
         event_type_name: "capo_frauddetector.types.identifier.identifier",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         description: Optional[
             "capo_frauddetector.types.description.description"
@@ -4005,8 +4005,8 @@ class AsyncFraudDetectorClient:
 
     async def put_entity_type(
         self,
-        name: "capo_frauddetector.types.identifier.identifier",
         *,
+        name: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         description: Optional[
             "capo_frauddetector.types.description.description"
@@ -4065,10 +4065,10 @@ class AsyncFraudDetectorClient:
 
     async def put_event_type(
         self,
+        *,
         name: "capo_frauddetector.types.identifier.identifier",
         event_variables: "capo_frauddetector.types.non_empty_list_of_strings.NonEmptyListOfStrings",
         entity_types: "capo_frauddetector.types.non_empty_list_of_strings.NonEmptyListOfStrings",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         description: Optional[
             "capo_frauddetector.types.description.description"
@@ -4149,13 +4149,13 @@ class AsyncFraudDetectorClient:
 
     async def put_external_model(
         self,
+        *,
         model_endpoint: "capo_frauddetector.types.sage_maker_endpoint_identifier.sageMakerEndpointIdentifier",
         model_source: "capo_frauddetector.types.model_source.ModelSource",
         invoke_model_endpoint_role_arn: "capo_frauddetector.types.string.string",
         input_configuration: "capo_frauddetector.types.model_input_configuration.ModelInputConfiguration",
         output_configuration: "capo_frauddetector.types.model_output_configuration.ModelOutputConfiguration",
         model_endpoint_status: "capo_frauddetector.types.model_endpoint_status.ModelEndpointStatus",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         tags: Optional["capo_frauddetector.types.tag_list.tagList"] = None,
     ) -> "capo_frauddetector.types.put_external_model_result.PutExternalModelResult":
@@ -4218,8 +4218,8 @@ class AsyncFraudDetectorClient:
 
     async def put_kms_encryption_key(
         self,
-        kms_encryption_key_arn: "capo_frauddetector.types.kms_encryption_key_arn.KmsEncryptionKeyArn",
         *,
+        kms_encryption_key_arn: "capo_frauddetector.types.kms_encryption_key_arn.KmsEncryptionKeyArn",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.put_kms_encryption_key_result.PutKMSEncryptionKeyResult":
         """<p>Specifies the KMS key to be used to encrypt content in Amazon Fraud Detector.</p>
@@ -4269,8 +4269,8 @@ class AsyncFraudDetectorClient:
 
     async def put_label(
         self,
-        name: "capo_frauddetector.types.identifier.identifier",
         *,
+        name: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         description: Optional[
             "capo_frauddetector.types.description.description"
@@ -4329,8 +4329,8 @@ class AsyncFraudDetectorClient:
 
     async def put_outcome(
         self,
-        name: "capo_frauddetector.types.identifier.identifier",
         *,
+        name: "capo_frauddetector.types.identifier.identifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         description: Optional[
             "capo_frauddetector.types.description.description"
@@ -4389,12 +4389,12 @@ class AsyncFraudDetectorClient:
 
     async def send_event(
         self,
+        *,
         event_id: "capo_frauddetector.types.identifier.identifier",
         event_type_name: "capo_frauddetector.types.identifier.identifier",
         event_timestamp: "capo_frauddetector.types.utc_timestamp_iso8601.utcTimestampISO8601",
         event_variables: "capo_frauddetector.types.event_variable_map.EventVariableMap",
         entities: "capo_frauddetector.types.list_of_entities.listOfEntities",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         assigned_label: Optional[
             "capo_frauddetector.types.identifier.identifier"
@@ -4471,9 +4471,9 @@ class AsyncFraudDetectorClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_frauddetector.types.fraud_detector_arn.fraudDetectorArn",
         tags: "capo_frauddetector.types.tag_list.tagList",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.tag_resource_result.TagResourceResult":
         """<p>Assigns tags to a resource.</p>
@@ -4523,9 +4523,9 @@ class AsyncFraudDetectorClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_frauddetector.types.fraud_detector_arn.fraudDetectorArn",
         tag_keys: "capo_frauddetector.types.tag_key_list.tagKeyList",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.untag_resource_result.UntagResourceResult":
         """<p>Removes tags from a resource.</p>
@@ -4575,11 +4575,11 @@ class AsyncFraudDetectorClient:
 
     async def update_detector_version(
         self,
+        *,
         detector_id: "capo_frauddetector.types.identifier.identifier",
         detector_version_id: "capo_frauddetector.types.whole_number_version_string.wholeNumberVersionString",
         external_model_endpoints: "capo_frauddetector.types.list_of_strings.ListOfStrings",
         rules: "capo_frauddetector.types.rule_list.RuleList",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         description: Optional[
             "capo_frauddetector.types.description.description"
@@ -4653,10 +4653,10 @@ class AsyncFraudDetectorClient:
 
     async def update_detector_version_metadata(
         self,
+        *,
         detector_id: "capo_frauddetector.types.identifier.identifier",
         detector_version_id: "capo_frauddetector.types.whole_number_version_string.wholeNumberVersionString",
         description: "capo_frauddetector.types.description.description",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.update_detector_version_metadata_result.UpdateDetectorVersionMetadataResult":
         """<p>Updates the detector version's description. You can update the metadata for any detector version (<code>DRAFT, ACTIVE,</code> or <code>INACTIVE</code>). </p>
@@ -4709,10 +4709,10 @@ class AsyncFraudDetectorClient:
 
     async def update_detector_version_status(
         self,
+        *,
         detector_id: "capo_frauddetector.types.identifier.identifier",
         detector_version_id: "capo_frauddetector.types.whole_number_version_string.wholeNumberVersionString",
         status: "capo_frauddetector.types.detector_version_status.DetectorVersionStatus",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.update_detector_version_status_result.UpdateDetectorVersionStatusResult":
         """<p>Updates the detector version’s status. You can perform the following promotions or demotions using <code>UpdateDetectorVersionStatus</code>: <code>DRAFT</code> to <code>ACTIVE</code>, <code>ACTIVE</code> to <code>INACTIVE</code>, and <code>INACTIVE</code> to <code>ACTIVE</code>.</p>
@@ -4766,11 +4766,11 @@ class AsyncFraudDetectorClient:
 
     async def update_event_label(
         self,
+        *,
         event_id: "capo_frauddetector.types.identifier.identifier",
         event_type_name: "capo_frauddetector.types.identifier.identifier",
         assigned_label: "capo_frauddetector.types.identifier.identifier",
         label_timestamp: "capo_frauddetector.types.utc_timestamp_iso8601.utcTimestampISO8601",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.update_event_label_result.UpdateEventLabelResult":
         """<p>Updates the specified event with a new label.</p>
@@ -4826,8 +4826,8 @@ class AsyncFraudDetectorClient:
 
     async def update_list(
         self,
-        name: "capo_frauddetector.types.no_dash_identifier.noDashIdentifier",
         *,
+        name: "capo_frauddetector.types.no_dash_identifier.noDashIdentifier",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         elements: Optional[
             "capo_frauddetector.types.elements_list.ElementsList"
@@ -4908,9 +4908,9 @@ class AsyncFraudDetectorClient:
 
     async def update_model(
         self,
+        *,
         model_id: "capo_frauddetector.types.model_identifier.modelIdentifier",
         model_type: "capo_frauddetector.types.model_type_enum.ModelTypeEnum",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         description: Optional[
             "capo_frauddetector.types.description.description"
@@ -4968,10 +4968,10 @@ class AsyncFraudDetectorClient:
 
     async def update_model_version(
         self,
+        *,
         model_id: "capo_frauddetector.types.model_identifier.modelIdentifier",
         model_type: "capo_frauddetector.types.model_type_enum.ModelTypeEnum",
         major_version_number: "capo_frauddetector.types.whole_number_version_string.wholeNumberVersionString",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         external_events_detail: Optional[
             "capo_frauddetector.types.external_events_detail.ExternalEventsDetail"
@@ -5043,11 +5043,11 @@ class AsyncFraudDetectorClient:
 
     async def update_model_version_status(
         self,
+        *,
         model_id: "capo_frauddetector.types.model_identifier.modelIdentifier",
         model_type: "capo_frauddetector.types.model_type_enum.ModelTypeEnum",
         model_version_number: "capo_frauddetector.types.float_version_string.floatVersionString",
         status: "capo_frauddetector.types.model_version_status.ModelVersionStatus",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> "capo_frauddetector.types.update_model_version_status_result.UpdateModelVersionStatusResult":
         """<p>Updates the status of a model version.</p> <p>You can perform the following status updates:</p> <ol> <li> <p>Change the <code>TRAINING_IN_PROGRESS</code> status to <code>TRAINING_CANCELLED</code>.</p> </li> <li> <p>Change the <code>TRAINING_COMPLETE</code> status to <code>ACTIVE</code>.</p> </li> <li> <p>Change <code>ACTIVE</code> to <code>INACTIVE</code>.</p> </li> </ol>
@@ -5103,9 +5103,9 @@ class AsyncFraudDetectorClient:
 
     async def update_rule_metadata(
         self,
+        *,
         rule: "capo_frauddetector.types.rule.Rule",
         description: "capo_frauddetector.types.description.description",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
     ) -> (
         "capo_frauddetector.types.update_rule_metadata_result.UpdateRuleMetadataResult"
@@ -5159,11 +5159,11 @@ class AsyncFraudDetectorClient:
 
     async def update_rule_version(
         self,
+        *,
         rule: "capo_frauddetector.types.rule.Rule",
         expression: "capo_frauddetector.types.rule_expression.ruleExpression",
         language: "capo_frauddetector.types.language.Language",
         outcomes: "capo_frauddetector.types.non_empty_list_of_strings.NonEmptyListOfStrings",
-        *,
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         description: Optional[
             "capo_frauddetector.types.description.description"
@@ -5241,8 +5241,8 @@ class AsyncFraudDetectorClient:
 
     async def update_variable(
         self,
-        name: "capo_frauddetector.types.string.string",
         *,
+        name: "capo_frauddetector.types.string.string",
         config_overrides: Optional[AsyncFraudDetectorClientConfig] = None,
         default_value: Optional["capo_frauddetector.types.string.string"] = None,
         description: Optional["capo_frauddetector.types.string.string"] = None,

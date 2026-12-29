@@ -52,8 +52,8 @@ class CredentialProviderPool:
 
     def create(
         self,
-        name: "capo_credentialbroker_control.types.pool_name.PoolName",
         *,
+        name: "capo_credentialbroker_control.types.pool_name.PoolName",
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
         client_token: Optional[
             "capo_credentialbroker_control.types.client_token.ClientToken"
@@ -125,8 +125,8 @@ class CredentialProviderPool:
 
     def read(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
     ) -> "capo_credentialbroker_control.types.get_credential_provider_pool_response.GetCredentialProviderPoolResponse":
         """<p>Retrieves a CredentialProviderPool by identifier. The response does not include the pool's tags; call <code>ListTagsForResource</code> for those.</p> <p>This is also the operation to poll while an asynchronous create, update, or delete settles: <code>status</code> reports the transition. Once a delete finishes the pool no longer exists, so this operation returns <code>ResourceNotFoundException</code> rather than a deleted status.</p>
@@ -174,8 +174,8 @@ class CredentialProviderPool:
 
     def update(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
         name: Optional["capo_credentialbroker_control.types.pool_name.PoolName"] = None,
         encryption_configuration: Optional[
@@ -241,8 +241,8 @@ class CredentialProviderPool:
 
     def delete(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
     ) -> "capo_credentialbroker_control.types.delete_credential_provider_pool_response.DeleteCredentialProviderPoolResponse":
         """<p>Deletes a CredentialProviderPool. Deletion is asynchronous; the pool transitions to DELETING.</p> <p>The operation is idempotent. Poll <code>GetCredentialProviderPool</code> until it returns a resource-not-found error to observe that deletion has finished.</p> <p> <b>Required permissions:</b> in addition to permission for this operation, the service performs <code>sso:DeleteApplication</code> on your behalf, but only when the pool is associated with an IAM Identity Center instance.</p>
@@ -356,8 +356,8 @@ class AsyncCredentialProviderPool:
 
     async def create(
         self,
-        name: "capo_credentialbroker_control.types.pool_name.PoolName",
         *,
+        name: "capo_credentialbroker_control.types.pool_name.PoolName",
         config_overrides: Optional[AsyncCredentialBrokerControlClientConfig] = None,
         client_token: Optional[
             "capo_credentialbroker_control.types.client_token.ClientToken"
@@ -430,8 +430,8 @@ class AsyncCredentialProviderPool:
 
     async def read(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         config_overrides: Optional[AsyncCredentialBrokerControlClientConfig] = None,
     ) -> "capo_credentialbroker_control.types.get_credential_provider_pool_response.GetCredentialProviderPoolResponse":
         """<p>Retrieves a CredentialProviderPool by identifier. The response does not include the pool's tags; call <code>ListTagsForResource</code> for those.</p> <p>This is also the operation to poll while an asynchronous create, update, or delete settles: <code>status</code> reports the transition. Once a delete finishes the pool no longer exists, so this operation returns <code>ResourceNotFoundException</code> rather than a deleted status.</p>
@@ -480,8 +480,8 @@ class AsyncCredentialProviderPool:
 
     async def update(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         config_overrides: Optional[AsyncCredentialBrokerControlClientConfig] = None,
         name: Optional["capo_credentialbroker_control.types.pool_name.PoolName"] = None,
         encryption_configuration: Optional[
@@ -548,8 +548,8 @@ class AsyncCredentialProviderPool:
 
     async def delete(
         self,
-        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         *,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
         config_overrides: Optional[AsyncCredentialBrokerControlClientConfig] = None,
     ) -> "capo_credentialbroker_control.types.delete_credential_provider_pool_response.DeleteCredentialProviderPoolResponse":
         """<p>Deletes a CredentialProviderPool. Deletion is asynchronous; the pool transitions to DELETING.</p> <p>The operation is idempotent. Poll <code>GetCredentialProviderPool</code> until it returns a resource-not-found error to observe that deletion has finished.</p> <p> <b>Required permissions:</b> in addition to permission for this operation, the service performs <code>sso:DeleteApplication</code> on your behalf, but only when the pool is associated with an IAM Identity Center instance.</p>

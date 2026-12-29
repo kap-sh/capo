@@ -40,8 +40,8 @@ class TaggingResource:
 
     def list(
         self,
-        resource_arn: "capo_controltower.types.arn.Arn",
         *,
+        resource_arn: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Returns a list of tags associated with the resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
@@ -87,9 +87,9 @@ class TaggingResource:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_controltower.types.arn.Arn",
         tags: "capo_controltower.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.tag_resource_output.TagResourceOutput":
         """<p>Applies tags to a resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
@@ -137,9 +137,9 @@ class TaggingResource:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_controltower.types.arn.Arn",
         tag_keys: "capo_controltower.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes tags from a resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
@@ -192,8 +192,8 @@ class AsyncTaggingResource:
 
     async def list(
         self,
-        resource_arn: "capo_controltower.types.arn.Arn",
         *,
+        resource_arn: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Returns a list of tags associated with the resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
@@ -240,9 +240,9 @@ class AsyncTaggingResource:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_controltower.types.arn.Arn",
         tags: "capo_controltower.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.tag_resource_output.TagResourceOutput":
         """<p>Applies tags to a resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
@@ -291,9 +291,9 @@ class AsyncTaggingResource:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_controltower.types.arn.Arn",
         tag_keys: "capo_controltower.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes tags from a resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>

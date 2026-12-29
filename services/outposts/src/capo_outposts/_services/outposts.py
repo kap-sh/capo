@@ -332,9 +332,9 @@ class OutpostsClient:
 
     def cancel_capacity_task(
         self,
+        *,
         capacity_task_id: "capo_outposts.types.capacity_task_id.CapacityTaskId",
         outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.cancel_capacity_task_output.CancelCapacityTaskOutput":
         """<p>Cancels the capacity task.</p>
@@ -384,8 +384,8 @@ class OutpostsClient:
 
     def cancel_order(
         self,
-        order_id: "capo_outposts.types.order_id.OrderId",
         *,
+        order_id: "capo_outposts.types.order_id.OrderId",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.cancel_order_output.CancelOrderOutput":
         """<p>Cancels the specified order for an Outpost.</p>
@@ -433,9 +433,9 @@ class OutpostsClient:
 
     def create_order(
         self,
+        *,
         outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         payment_option: "capo_outposts.types.payment_option.PaymentOption",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
         quote_identifier: Optional[
             "capo_outposts.types.quote_identifier.QuoteIdentifier"
@@ -508,9 +508,9 @@ class OutpostsClient:
 
     def create_outpost(
         self,
+        *,
         name: "capo_outposts.types.outpost_name.OutpostName",
         site_id: "capo_outposts.types.site_id.SiteId",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
         description: Optional[
             "capo_outposts.types.outpost_description.OutpostDescription"
@@ -585,9 +585,9 @@ class OutpostsClient:
 
     def create_private_connectivity_config(
         self,
+        *,
         outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         vpc_information_list: "capo_outposts.types.vpc_information_list.VpcInformationList",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.create_private_connectivity_config_output.CreatePrivateConnectivityConfigOutput":
         """<p>Creates the private connectivity configuration for the specified Outpost. Private connectivity establishes a service link VPN connection between the Outpost and its home Amazon Web Services Region using a VPC and subnet that you specify, which allows the service link traffic to flow through your VPC and minimizes public internet exposure.</p>
@@ -637,9 +637,9 @@ class OutpostsClient:
 
     def create_quote(
         self,
+        *,
         country_code: "capo_outposts.types.country_code.CountryCode",
         requested_capacities: "capo_outposts.types.quote_capacity_list.QuoteCapacityList",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
         outpost_identifier: Optional[
             "capo_outposts.types.outpost_identifier.OutpostIdentifier"
@@ -735,10 +735,10 @@ class OutpostsClient:
 
     def create_renewal(
         self,
+        *,
         payment_option: "capo_outposts.types.payment_option.PaymentOption",
         payment_term: "capo_outposts.types.payment_term.PaymentTerm",
         outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
         client_token: Optional[
             "capo_outposts.types.auto_fill_idempotency_token.AutoFillIdempotencyToken"
@@ -796,8 +796,8 @@ class OutpostsClient:
 
     def create_site(
         self,
-        name: "capo_outposts.types.site_name.SiteName",
         *,
+        name: "capo_outposts.types.site_name.SiteName",
         config_overrides: Optional[OutpostsClientConfig] = None,
         description: Optional[
             "capo_outposts.types.site_description.SiteDescription"
@@ -876,8 +876,8 @@ class OutpostsClient:
 
     def delete_outpost(
         self,
-        outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         *,
+        outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.delete_outpost_output.DeleteOutpostOutput":
         """<p>Deletes the specified Outpost.</p>
@@ -925,8 +925,8 @@ class OutpostsClient:
 
     def delete_quote(
         self,
-        quote_identifier: "capo_outposts.types.quote_identifier.QuoteIdentifier",
         *,
+        quote_identifier: "capo_outposts.types.quote_identifier.QuoteIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.delete_quote_output.DeleteQuoteOutput":
         """<p>Deletes the specified quote.</p>
@@ -973,8 +973,8 @@ class OutpostsClient:
 
     def delete_site(
         self,
-        site_id: "capo_outposts.types.site_id.SiteId",
         *,
+        site_id: "capo_outposts.types.site_id.SiteId",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.delete_site_output.DeleteSiteOutput":
         """<p>Deletes the specified site.</p>
@@ -1022,9 +1022,9 @@ class OutpostsClient:
 
     def get_capacity_task(
         self,
+        *,
         capacity_task_id: "capo_outposts.types.capacity_task_id.CapacityTaskId",
         outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.get_capacity_task_output.GetCapacityTaskOutput":
         """<p>Gets details of the specified capacity task.</p>
@@ -1073,8 +1073,8 @@ class OutpostsClient:
 
     def get_catalog_item(
         self,
-        catalog_item_id: "capo_outposts.types.sku_code.SkuCode",
         *,
+        catalog_item_id: "capo_outposts.types.sku_code.SkuCode",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.get_catalog_item_output.GetCatalogItemOutput":
         """<p>Gets information about the specified catalog item.</p>
@@ -1121,8 +1121,8 @@ class OutpostsClient:
 
     def get_connection(
         self,
-        connection_id: "capo_outposts.types.connection_id.ConnectionId",
         *,
+        connection_id: "capo_outposts.types.connection_id.ConnectionId",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.get_connection_response.GetConnectionResponse":
         """<note> <p> Amazon Web Services uses this action to install Outpost servers.</p> </note> <p> Gets information about the specified connection. </p> <p> Use CloudTrail to monitor this action or Amazon Web Services managed policy for Amazon Web Services Outposts to secure it. For more information, see <a href="https://docs.aws.amazon.com/outposts/latest/userguide/security-iam-awsmanpol.html"> Amazon Web Services managed policies for Amazon Web Services Outposts</a> and <a href="https://docs.aws.amazon.com/outposts/latest/userguide/logging-using-cloudtrail.html"> Logging Amazon Web Services Outposts API calls with Amazon Web Services CloudTrail</a> in the <i>Amazon Web Services Outposts User Guide</i>. </p>
@@ -1169,8 +1169,8 @@ class OutpostsClient:
 
     def get_order(
         self,
-        order_id: "capo_outposts.types.order_id.OrderId",
         *,
+        order_id: "capo_outposts.types.order_id.OrderId",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.get_order_output.GetOrderOutput":
         """<p>Gets information about the specified order.</p>
@@ -1214,8 +1214,8 @@ class OutpostsClient:
 
     def get_outpost(
         self,
-        outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         *,
+        outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.get_outpost_output.GetOutpostOutput":
         """<p>Gets information about the specified Outpost.</p>
@@ -1262,8 +1262,8 @@ class OutpostsClient:
 
     def get_outpost_billing_information(
         self,
-        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         *,
+        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
         next_token: Optional["capo_outposts.types.token.Token"] = None,
         max_results: Optional[
@@ -1317,8 +1317,8 @@ class OutpostsClient:
 
     def iter_get_outpost_billing_information(
         self,
-        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         *,
+        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
         next_token: Optional["capo_outposts.types.token.Token"] = None,
         max_results: Optional[
@@ -1328,10 +1328,10 @@ class OutpostsClient:
         _token = next_token
         while True:
             _response = self.get_outpost_billing_information(
-                outpost_identifier=outpost_identifier,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                outpost_identifier=outpost_identifier,
             )
             _page = _resolve_path(_response, ("subscriptions",))
             for _item in _page or []:
@@ -1343,8 +1343,8 @@ class OutpostsClient:
 
     def get_outpost_instance_types(
         self,
-        outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         *,
+        outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         config_overrides: Optional[OutpostsClientConfig] = None,
         next_token: Optional["capo_outposts.types.token.Token"] = None,
         max_results: Optional[
@@ -1399,8 +1399,8 @@ class OutpostsClient:
 
     def iter_get_outpost_instance_types(
         self,
-        outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         *,
+        outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         config_overrides: Optional[OutpostsClientConfig] = None,
         next_token: Optional["capo_outposts.types.token.Token"] = None,
         max_results: Optional[
@@ -1410,8 +1410,8 @@ class OutpostsClient:
         _token = next_token
         while True:
             _response = self.get_outpost_instance_types(
-                outpost_id=outpost_id,
                 config_overrides=config_overrides,
+                outpost_id=outpost_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1425,8 +1425,8 @@ class OutpostsClient:
 
     def get_outpost_supported_instance_types(
         self,
-        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         *,
+        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
         order_id: Optional["capo_outposts.types.order_id.OrderId"] = None,
         asset_id: Optional["capo_outposts.types.asset_id_input.AssetIdInput"] = None,
@@ -1489,8 +1489,8 @@ class OutpostsClient:
 
     def iter_get_outpost_supported_instance_types(
         self,
-        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         *,
+        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
         order_id: Optional["capo_outposts.types.order_id.OrderId"] = None,
         asset_id: Optional["capo_outposts.types.asset_id_input.AssetIdInput"] = None,
@@ -1502,8 +1502,8 @@ class OutpostsClient:
         _token = next_token
         while True:
             _response = self.get_outpost_supported_instance_types(
-                outpost_identifier=outpost_identifier,
                 config_overrides=config_overrides,
+                outpost_identifier=outpost_identifier,
                 order_id=order_id,
                 asset_id=asset_id,
                 max_results=max_results,
@@ -1519,8 +1519,8 @@ class OutpostsClient:
 
     def get_private_connectivity_config(
         self,
-        outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         *,
+        outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.get_private_connectivity_config_output.GetPrivateConnectivityConfigOutput":
         """<p>Gets the private connectivity configuration for the specified Outpost.</p>
@@ -1567,8 +1567,8 @@ class OutpostsClient:
 
     def get_quote(
         self,
-        quote_identifier: "capo_outposts.types.quote_identifier.QuoteIdentifier",
         *,
+        quote_identifier: "capo_outposts.types.quote_identifier.QuoteIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.get_quote_output.GetQuoteOutput":
         """<p>Gets information about the specified quote.</p>
@@ -1620,8 +1620,8 @@ class OutpostsClient:
 
     def get_renewal_pricing(
         self,
-        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         *,
+        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.get_renewal_pricing_output.GetRenewalPricingOutput":
         """<p>Gets all available renewal pricing options for the specified Outpost.</p>
@@ -1668,8 +1668,8 @@ class OutpostsClient:
 
     def get_site(
         self,
-        site_id: "capo_outposts.types.site_id.SiteId",
         *,
+        site_id: "capo_outposts.types.site_id.SiteId",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.get_site_output.GetSiteOutput":
         """<p>Gets information about the specified Outpost site.</p>
@@ -1712,9 +1712,9 @@ class OutpostsClient:
 
     def get_site_address(
         self,
+        *,
         site_id: "capo_outposts.types.site_id.SiteId",
         address_type: "capo_outposts.types.address_type.AddressType",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.get_site_address_output.GetSiteAddressOutput":
         """<p> Gets the site address of the specified site. </p>
@@ -1771,8 +1771,8 @@ class OutpostsClient:
 
     def list_asset_instances(
         self,
-        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         *,
+        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
         asset_id_filter: Optional[
             "capo_outposts.types.asset_id_list.AssetIdList"
@@ -1851,8 +1851,8 @@ class OutpostsClient:
 
     def iter_list_asset_instances(
         self,
-        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         *,
+        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
         asset_id_filter: Optional[
             "capo_outposts.types.asset_id_list.AssetIdList"
@@ -1874,8 +1874,8 @@ class OutpostsClient:
         _token = next_token
         while True:
             _response = self.list_asset_instances(
-                outpost_identifier=outpost_identifier,
                 config_overrides=config_overrides,
+                outpost_identifier=outpost_identifier,
                 asset_id_filter=asset_id_filter,
                 instance_type_filter=instance_type_filter,
                 account_id_filter=account_id_filter,
@@ -1893,8 +1893,8 @@ class OutpostsClient:
 
     def list_assets(
         self,
-        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         *,
+        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
         host_id_filter: Optional["capo_outposts.types.host_id_list.HostIdList"] = None,
         max_results: Optional[
@@ -1963,8 +1963,8 @@ class OutpostsClient:
 
     def iter_list_assets(
         self,
-        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         *,
+        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
         host_id_filter: Optional["capo_outposts.types.host_id_list.HostIdList"] = None,
         max_results: Optional[
@@ -1979,8 +1979,8 @@ class OutpostsClient:
         _token = next_token
         while True:
             _response = self.list_assets(
-                outpost_identifier=outpost_identifier,
                 config_overrides=config_overrides,
+                outpost_identifier=outpost_identifier,
                 host_id_filter=host_id_filter,
                 max_results=max_results,
                 next_token=_token,
@@ -1997,9 +1997,9 @@ class OutpostsClient:
 
     def list_blocking_instances_for_capacity_task(
         self,
+        *,
         outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         capacity_task_id: "capo_outposts.types.capacity_task_id.CapacityTaskId",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
         max_results: Optional[
             "capo_outposts.types.max_results1000.MaxResults1000"
@@ -2056,9 +2056,9 @@ class OutpostsClient:
 
     def iter_list_blocking_instances_for_capacity_task(
         self,
+        *,
         outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         capacity_task_id: "capo_outposts.types.capacity_task_id.CapacityTaskId",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
         max_results: Optional[
             "capo_outposts.types.max_results1000.MaxResults1000"
@@ -2068,9 +2068,9 @@ class OutpostsClient:
         _token = next_token
         while True:
             _response = self.list_blocking_instances_for_capacity_task(
+                config_overrides=config_overrides,
                 outpost_identifier=outpost_identifier,
                 capacity_task_id=capacity_task_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2756,8 +2756,8 @@ class OutpostsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_outposts.types.arn.Arn",
         *,
+        resource_arn: "capo_outposts.types.arn.Arn",
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for the specified resource.</p>
@@ -2803,9 +2803,9 @@ class OutpostsClient:
 
     def start_capacity_task(
         self,
+        *,
         outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         instance_pools: "capo_outposts.types.requested_instance_pools.RequestedInstancePools",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
         order_id: Optional["capo_outposts.types.order_id.OrderId"] = None,
         asset_id: Optional["capo_outposts.types.asset_id_input.AssetIdInput"] = None,
@@ -2881,10 +2881,10 @@ class OutpostsClient:
 
     def start_connection(
         self,
+        *,
         asset_id: "capo_outposts.types.asset_id.AssetId",
         client_public_key: "capo_outposts.types.wire_guard_public_key.WireGuardPublicKey",
         network_interface_device_index: "capo_outposts.types.network_interface_device_index.NetworkInterfaceDeviceIndex",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
         device_serial_number: Optional[
             "capo_outposts.types.device_serial_number.DeviceSerialNumber"
@@ -2941,8 +2941,8 @@ class OutpostsClient:
 
     def start_outpost_decommission(
         self,
-        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         *,
+        outpost_identifier: "capo_outposts.types.outpost_identifier.OutpostIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
         validate_only: Optional[
             "capo_outposts.types.validate_only.ValidateOnly"
@@ -2996,9 +2996,9 @@ class OutpostsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_outposts.types.arn.Arn",
         tags: "capo_outposts.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to the specified resource.</p>
@@ -3046,9 +3046,9 @@ class OutpostsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_outposts.types.arn.Arn",
         tag_keys: "capo_outposts.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from the specified resource.</p>
@@ -3096,8 +3096,8 @@ class OutpostsClient:
 
     def update_outpost(
         self,
-        outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         *,
+        outpost_id: "capo_outposts.types.outpost_id.OutpostId",
         config_overrides: Optional[OutpostsClientConfig] = None,
         name: Optional["capo_outposts.types.outpost_name.OutpostName"] = None,
         description: Optional[
@@ -3159,8 +3159,8 @@ class OutpostsClient:
 
     def update_quote(
         self,
-        quote_identifier: "capo_outposts.types.quote_identifier.QuoteIdentifier",
         *,
+        quote_identifier: "capo_outposts.types.quote_identifier.QuoteIdentifier",
         config_overrides: Optional[OutpostsClientConfig] = None,
         outpost_identifier: Optional[
             "capo_outposts.types.outpost_identifier_or_empty.OutpostIdentifierOrEmpty"
@@ -3264,8 +3264,8 @@ class OutpostsClient:
 
     def update_site(
         self,
-        site_id: "capo_outposts.types.site_id.SiteId",
         *,
+        site_id: "capo_outposts.types.site_id.SiteId",
         config_overrides: Optional[OutpostsClientConfig] = None,
         name: Optional["capo_outposts.types.site_name.SiteName"] = None,
         description: Optional[
@@ -3325,10 +3325,10 @@ class OutpostsClient:
 
     def update_site_address(
         self,
+        *,
         site_id: "capo_outposts.types.site_id.SiteId",
         address_type: "capo_outposts.types.address_type.AddressType",
         address: "capo_outposts.types.address.Address",
-        *,
         config_overrides: Optional[OutpostsClientConfig] = None,
     ) -> "capo_outposts.types.update_site_address_output.UpdateSiteAddressOutput":
         """<p>Updates the address of the specified site.</p> <p>You can't update a site address if there is an order in progress. You must wait for the order to complete or cancel the order.</p> <p>You can update the operating address before you place an order at the site, or after all Outposts that belong to the site have been deactivated.</p>
@@ -3403,8 +3403,8 @@ class OutpostsClient:
 
     def update_site_rack_physical_properties(
         self,
-        site_id: "capo_outposts.types.site_id.SiteId",
         *,
+        site_id: "capo_outposts.types.site_id.SiteId",
         config_overrides: Optional[OutpostsClientConfig] = None,
         power_draw_kva: Optional[
             "capo_outposts.types.power_draw_kva.PowerDrawKva"

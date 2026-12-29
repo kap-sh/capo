@@ -285,9 +285,9 @@ class SupplyChainClient:
 
     def get_data_integration_event(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         event_id: "capo_supplychain.types.uuid.UUID",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_data_integration_event_response.GetDataIntegrationEventResponse":
         """<p>Enables you to programmatically view an Amazon Web Services Supply Chain Data Integration Event. Developers can view the eventType, eventGroupId, eventTimestamp, datasetTarget, datasetLoadExecution.</p>
@@ -344,10 +344,10 @@ class SupplyChainClient:
 
     def get_data_integration_flow_execution(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         flow_name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
         execution_id: "capo_supplychain.types.uuid.UUID",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_data_integration_flow_execution_response.GetDataIntegrationFlowExecutionResponse":
         """<p>Get the flow execution.</p>
@@ -409,8 +409,8 @@ class SupplyChainClient:
 
     def list_data_integration_events(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
         event_type: Optional[
             "capo_supplychain.types.data_integration_event_type.DataIntegrationEventType"
@@ -483,8 +483,8 @@ class SupplyChainClient:
 
     def iter_list_data_integration_events(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
         event_type: Optional[
             "capo_supplychain.types.data_integration_event_type.DataIntegrationEventType"
@@ -499,8 +499,8 @@ class SupplyChainClient:
         _token = next_token
         while True:
             _response = self.list_data_integration_events(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 event_type=event_type,
                 next_token=_token,
                 max_results=max_results,
@@ -515,9 +515,9 @@ class SupplyChainClient:
 
     def list_data_integration_flow_executions(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         flow_name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         next_token: Optional[
             "capo_supplychain.types.data_integration_flow_execution_next_token.DataIntegrationFlowExecutionNextToken"
@@ -586,9 +586,9 @@ class SupplyChainClient:
 
     def iter_list_data_integration_flow_executions(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         flow_name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         next_token: Optional[
             "capo_supplychain.types.data_integration_flow_execution_next_token.DataIntegrationFlowExecutionNextToken"
@@ -600,9 +600,9 @@ class SupplyChainClient:
         _token = next_token
         while True:
             _response = self.list_data_integration_flow_executions(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 flow_name=flow_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -616,8 +616,8 @@ class SupplyChainClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_supplychain.types.asc_resource_arn.AscResourceArn",
         *,
+        resource_arn: "capo_supplychain.types.asc_resource_arn.AscResourceArn",
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>List all the tags for an Amazon Web ServicesSupply Chain resource. You can list all the tags added to a resource. By listing the tags, developers can view the tag level information on a resource and perform actions such as, deleting a resource associated with a particular tag.</p>
@@ -672,11 +672,11 @@ class SupplyChainClient:
 
     def send_data_integration_event(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         event_type: "capo_supplychain.types.data_integration_event_type.DataIntegrationEventType",
         data: "capo_supplychain.types.data_integration_event_data.DataIntegrationEventData",
         event_group_id: "capo_supplychain.types.data_integration_event_group_id.DataIntegrationEventGroupId",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         event_timestamp: Optional[datetime.datetime] = None,
         client_token: Optional[
@@ -809,9 +809,9 @@ class SupplyChainClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_supplychain.types.asc_resource_arn.AscResourceArn",
         tags: "capo_supplychain.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.tag_resource_response.TagResourceResponse":
         """<p>You can create tags during or after creating a resource such as instance, data flow, or dataset in AWS Supply chain. During the data ingestion process, you can add tags such as dev, test, or prod to data flows created during the data ingestion process in the AWS Supply Chain datasets. You can use these tags to identify a group of resources or a single resource used by the developer.</p>
@@ -868,9 +868,9 @@ class SupplyChainClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_supplychain.types.asc_resource_arn.AscResourceArn",
         tag_keys: "capo_supplychain.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.untag_resource_response.UntagResourceResponse":
         """<p>You can delete tags for an Amazon Web Services Supply chain resource such as instance, data flow, or dataset in AWS Supply Chain. During the data ingestion process, you can delete tags such as dev, test, or prod to data flows created during the data ingestion process in the AWS Supply Chain datasets. </p>
@@ -927,9 +927,9 @@ class SupplyChainClient:
 
     def create_bill_of_materials_import_job(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         s3uri: "capo_supplychain.types.configuration_s3_uri.ConfigurationS3Uri",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         client_token: Optional[
             "capo_supplychain.types.client_token.ClientToken"
@@ -993,9 +993,9 @@ class SupplyChainClient:
 
     def get_bill_of_materials_import_job(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         job_id: "capo_supplychain.types.uuid.UUID",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_bill_of_materials_import_job_response.GetBillOfMaterialsImportJobResponse":
         """<p>Get status and details of a BillOfMaterialsImportJob.</p>
@@ -1055,12 +1055,12 @@ class SupplyChainClient:
 
     def create_data_integration_flow(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
         sources: "capo_supplychain.types.data_integration_flow_source_list.DataIntegrationFlowSourceList",
         transformation: "capo_supplychain.types.data_integration_flow_transformation.DataIntegrationFlowTransformation",
         target: "capo_supplychain.types.data_integration_flow_target.DataIntegrationFlowTarget",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         tags: Optional["capo_supplychain.types.tag_map.TagMap"] = None,
     ) -> "capo_supplychain.types.create_data_integration_flow_response.CreateDataIntegrationFlowResponse":
@@ -1140,9 +1140,9 @@ class SupplyChainClient:
 
     def get_data_integration_flow(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_data_integration_flow_response.GetDataIntegrationFlowResponse":
         """<p>Enables you to programmatically view a specific data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.</p>
@@ -1209,9 +1209,9 @@ class SupplyChainClient:
 
     def update_data_integration_flow(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         sources: Optional[
             "capo_supplychain.types.data_integration_flow_source_list.DataIntegrationFlowSourceList"
@@ -1312,9 +1312,9 @@ class SupplyChainClient:
 
     def delete_data_integration_flow(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_integration_flow_name.DataIntegrationFlowName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.delete_data_integration_flow_response.DeleteDataIntegrationFlowResponse":
         """<p>Enable you to programmatically delete an existing data pipeline for the provided Amazon Web Services Supply Chain instance and DataIntegrationFlow name.</p>
@@ -1371,8 +1371,8 @@ class SupplyChainClient:
 
     def list_data_integration_flows(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
         next_token: Optional[
             "capo_supplychain.types.data_integration_flow_next_token.DataIntegrationFlowNextToken"
@@ -1449,8 +1449,8 @@ class SupplyChainClient:
 
     def iter_list_data_integration_flows(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
         next_token: Optional[
             "capo_supplychain.types.data_integration_flow_next_token.DataIntegrationFlowNextToken"
@@ -1462,8 +1462,8 @@ class SupplyChainClient:
         _token = next_token
         while True:
             _response = self.list_data_integration_flows(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1477,10 +1477,10 @@ class SupplyChainClient:
 
     def create_data_lake_dataset(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
         name: "capo_supplychain.types.data_lake_dataset_name.DataLakeDatasetName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         schema: Optional[
             "capo_supplychain.types.data_lake_dataset_schema.DataLakeDatasetSchema"
@@ -1564,10 +1564,10 @@ class SupplyChainClient:
 
     def get_data_lake_dataset(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
         name: "capo_supplychain.types.data_lake_dataset_name.DataLakeDatasetName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_data_lake_dataset_response.GetDataLakeDatasetResponse":
         """<p>Enables you to programmatically view an Amazon Web Services Supply Chain data lake dataset. Developers can view the data lake dataset information such as namespace, schema, and so on for a given instance ID, namespace, and dataset name.</p>
@@ -1629,10 +1629,10 @@ class SupplyChainClient:
 
     def update_data_lake_dataset(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
         name: "capo_supplychain.types.data_lake_dataset_name.DataLakeDatasetName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         description: Optional[
             "capo_supplychain.types.data_lake_dataset_description.DataLakeDatasetDescription"
@@ -1700,10 +1700,10 @@ class SupplyChainClient:
 
     def delete_data_lake_dataset(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
         name: "capo_supplychain.types.data_lake_dataset_name.DataLakeDatasetName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.delete_data_lake_dataset_response.DeleteDataLakeDatasetResponse":
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain data lake dataset. Developers can delete the existing datasets for a given instance ID, namespace, and instance name.</p>
@@ -1765,9 +1765,9 @@ class SupplyChainClient:
 
     def list_data_lake_datasets(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         next_token: Optional[
             "capo_supplychain.types.data_lake_dataset_next_token.DataLakeDatasetNextToken"
@@ -1839,9 +1839,9 @@ class SupplyChainClient:
 
     def iter_list_data_lake_datasets(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         namespace: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         next_token: Optional[
             "capo_supplychain.types.data_lake_dataset_next_token.DataLakeDatasetNextToken"
@@ -1853,9 +1853,9 @@ class SupplyChainClient:
         _token = next_token
         while True:
             _response = self.list_data_lake_datasets(
+                config_overrides=config_overrides,
                 instance_id=instance_id,
                 namespace=namespace,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1869,9 +1869,9 @@ class SupplyChainClient:
 
     def create_data_lake_namespace(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         description: Optional[
             "capo_supplychain.types.data_lake_namespace_description.DataLakeNamespaceDescription"
@@ -1938,9 +1938,9 @@ class SupplyChainClient:
 
     def get_data_lake_namespace(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_data_lake_namespace_response.GetDataLakeNamespaceResponse":
         """<p>Enables you to programmatically view an Amazon Web Services Supply Chain data lake namespace. Developers can view the data lake namespace information such as description for a given instance ID and namespace name.</p>
@@ -2000,9 +2000,9 @@ class SupplyChainClient:
 
     def update_data_lake_namespace(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
         description: Optional[
             "capo_supplychain.types.data_lake_namespace_description.DataLakeNamespaceDescription"
@@ -2065,9 +2065,9 @@ class SupplyChainClient:
 
     def delete_data_lake_namespace(
         self,
+        *,
         instance_id: "capo_supplychain.types.uuid.UUID",
         name: "capo_supplychain.types.data_lake_namespace_name.DataLakeNamespaceName",
-        *,
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.delete_data_lake_namespace_response.DeleteDataLakeNamespaceResponse":
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain data lake namespace and its underling datasets. Developers can delete the existing namespaces for a given instance ID and namespace name.</p>
@@ -2124,8 +2124,8 @@ class SupplyChainClient:
 
     def list_data_lake_namespaces(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
         next_token: Optional[
             "capo_supplychain.types.data_lake_namespace_next_token.DataLakeNamespaceNextToken"
@@ -2195,8 +2195,8 @@ class SupplyChainClient:
 
     def iter_list_data_lake_namespaces(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
         next_token: Optional[
             "capo_supplychain.types.data_lake_namespace_next_token.DataLakeNamespaceNextToken"
@@ -2208,8 +2208,8 @@ class SupplyChainClient:
         _token = next_token
         while True:
             _response = self.list_data_lake_namespaces(
-                instance_id=instance_id,
                 config_overrides=config_overrides,
+                instance_id=instance_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2311,8 +2311,8 @@ class SupplyChainClient:
 
     def get_instance(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_instance_response.GetInstanceResponse":
         """<p>Enables you to programmatically retrieve the information related to an Amazon Web Services Supply Chain instance ID.</p>
@@ -2370,8 +2370,8 @@ class SupplyChainClient:
 
     def update_instance(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
         instance_name: Optional[
             "capo_supplychain.types.instance_name.InstanceName"
@@ -2438,8 +2438,8 @@ class SupplyChainClient:
 
     def delete_instance(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.delete_instance_response.DeleteInstanceResponse":
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain instance by deleting the KMS keys and relevant information associated with the API without using the Amazon Web Services console.</p> <p>This is an asynchronous operation. Upon receiving a DeleteInstance request, Amazon Web Services Supply Chain immediately returns a response with the instance resource, delete state while cleaning up all Amazon Web Services resources created during the instance creation process. You can use the GetInstance action to check the instance status.</p>

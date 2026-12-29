@@ -45,9 +45,9 @@ class PrivateConnectionResource:
 
     def put(
         self,
+        *,
         name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         mode: "capo_devops_agent.types.private_connection_mode.PrivateConnectionMode",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
         tags: Optional["capo_devops_agent.types.tags.Tags"] = None,
     ) -> "capo_devops_agent.types.create_private_connection_output.CreatePrivateConnectionOutput":
@@ -105,8 +105,8 @@ class PrivateConnectionResource:
 
     def read(
         self,
-        name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         *,
+        name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.describe_private_connection_output.DescribePrivateConnectionOutput":
         """<p>Retrieves details of an existing Private Connection.</p>
@@ -158,8 +158,8 @@ class PrivateConnectionResource:
 
     def delete(
         self,
-        name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         *,
+        name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.delete_private_connection_output.DeletePrivateConnectionOutput":
         """<p>Deletes a Private Connection. The deletion is asynchronous and returns DELETE_IN_PROGRESS status.</p>
@@ -256,9 +256,9 @@ class PrivateConnectionResource:
 
     def update_private_connection_certificate(
         self,
+        *,
         name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         certificate: "capo_devops_agent.types.certificate_string.CertificateString",
-        *,
         config_overrides: Optional[DevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.update_private_connection_certificate_output.UpdatePrivateConnectionCertificateOutput":
         """<p>Updates the certificate associated with a Private Connection.</p>
@@ -317,9 +317,9 @@ class AsyncPrivateConnectionResource:
 
     async def put(
         self,
+        *,
         name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         mode: "capo_devops_agent.types.private_connection_mode.PrivateConnectionMode",
-        *,
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
         tags: Optional["capo_devops_agent.types.tags.Tags"] = None,
     ) -> "capo_devops_agent.types.create_private_connection_output.CreatePrivateConnectionOutput":
@@ -378,8 +378,8 @@ class AsyncPrivateConnectionResource:
 
     async def read(
         self,
-        name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         *,
+        name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.describe_private_connection_output.DescribePrivateConnectionOutput":
         """<p>Retrieves details of an existing Private Connection.</p>
@@ -432,8 +432,8 @@ class AsyncPrivateConnectionResource:
 
     async def delete(
         self,
-        name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         *,
+        name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.delete_private_connection_output.DeletePrivateConnectionOutput":
         """<p>Deletes a Private Connection. The deletion is asynchronous and returns DELETE_IN_PROGRESS status.</p>
@@ -532,9 +532,9 @@ class AsyncPrivateConnectionResource:
 
     async def update_private_connection_certificate(
         self,
+        *,
         name: "capo_devops_agent.types.private_connection_name.PrivateConnectionName",
         certificate: "capo_devops_agent.types.certificate_string.CertificateString",
-        *,
         config_overrides: Optional[AsyncDevOpsAgentClientConfig] = None,
     ) -> "capo_devops_agent.types.update_private_connection_certificate_output.UpdatePrivateConnectionCertificateOutput":
         """<p>Updates the certificate associated with a Private Connection.</p>

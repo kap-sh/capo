@@ -209,8 +209,8 @@ class AsyncCloudExtensionsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_cloudextensions.types.arn.Arn",
         *,
+        resource_arn: "capo_cloudextensions.types.arn.Arn",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
     ) -> "capo_cloudextensions.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """Lists the tags on a profile or profile entry.
@@ -259,9 +259,9 @@ class AsyncCloudExtensionsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_cloudextensions.types.arn.Arn",
         tags: "capo_cloudextensions.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
     ) -> "capo_cloudextensions.types.tag_resource_output.TagResourceOutput":
         """Adds tags to a profile or profile entry. A tag whose key the resource already has replaces that tag's value.
@@ -312,9 +312,9 @@ class AsyncCloudExtensionsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_cloudextensions.types.arn.Arn",
         tag_keys: "capo_cloudextensions.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
     ) -> "capo_cloudextensions.types.untag_resource_output.UntagResourceOutput":
         """Removes tags from a profile or profile entry.
@@ -365,8 +365,8 @@ class AsyncCloudExtensionsClient:
 
     async def get_extension(
         self,
-        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         *,
+        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         extension_version: Optional[
             "capo_cloudextensions.types.semantic_version.SemanticVersion"
@@ -500,8 +500,8 @@ class AsyncCloudExtensionsClient:
 
     async def list_extension_versions(
         self,
-        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         *,
+        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         version_selector: Optional[
             "capo_cloudextensions.types.semantic_version_selector.SemanticVersionSelector"
@@ -566,8 +566,8 @@ class AsyncCloudExtensionsClient:
 
     async def iter_list_extension_versions(
         self,
-        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         *,
+        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         version_selector: Optional[
             "capo_cloudextensions.types.semantic_version_selector.SemanticVersionSelector"
@@ -580,8 +580,8 @@ class AsyncCloudExtensionsClient:
         _token = next_token
         while True:
             _response = await self.list_extension_versions(
-                identifier=identifier,
                 config_overrides=config_overrides,
+                identifier=identifier,
                 version_selector=version_selector,
                 max_results=max_results,
                 next_token=_token,
@@ -596,8 +596,8 @@ class AsyncCloudExtensionsClient:
 
     async def create_profile(
         self,
-        name: "capo_cloudextensions.types.name.Name",
         *,
+        name: "capo_cloudextensions.types.name.Name",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         client_token: Optional[
             "capo_cloudextensions.types.client_token.ClientToken"
@@ -692,8 +692,8 @@ class AsyncCloudExtensionsClient:
 
     async def get_profile(
         self,
-        identifier: "capo_cloudextensions.types.identifier.Identifier",
         *,
+        identifier: "capo_cloudextensions.types.identifier.Identifier",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
     ) -> "capo_cloudextensions.types.get_profile_output.GetProfileOutput":
         """Retrieves a profile by its identifier (id or name).
@@ -752,8 +752,8 @@ class AsyncCloudExtensionsClient:
 
     async def update_profile(
         self,
-        identifier: "capo_cloudextensions.types.identifier.Identifier",
         *,
+        identifier: "capo_cloudextensions.types.identifier.Identifier",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         name: Optional["capo_cloudextensions.types.name.Name"] = None,
         description: Optional[
@@ -842,8 +842,8 @@ class AsyncCloudExtensionsClient:
 
     async def delete_profile(
         self,
-        identifier: "capo_cloudextensions.types.identifier.Identifier",
         *,
+        identifier: "capo_cloudextensions.types.identifier.Identifier",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
     ) -> None:
         """Deletes a profile and its profile entries.
@@ -976,9 +976,9 @@ class AsyncCloudExtensionsClient:
 
     async def create_profile_entry(
         self,
+        *,
         profile_identifier: "capo_cloudextensions.types.identifier.Identifier",
         extension_identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
-        *,
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         client_token: Optional[
             "capo_cloudextensions.types.client_token.ClientToken"
@@ -1104,9 +1104,9 @@ class AsyncCloudExtensionsClient:
 
     async def get_profile_entry(
         self,
+        *,
         identifier: "capo_cloudextensions.types.identifier.Identifier",
         profile_identifier: "capo_cloudextensions.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
     ) -> "capo_cloudextensions.types.get_profile_entry_output.GetProfileEntryOutput":
         """Retrieves a profile entry by its profile identifier and entry identifier.
@@ -1167,9 +1167,9 @@ class AsyncCloudExtensionsClient:
 
     async def update_profile_entry(
         self,
+        *,
         identifier: "capo_cloudextensions.types.identifier.Identifier",
         profile_identifier: "capo_cloudextensions.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         name: Optional["capo_cloudextensions.types.name.Name"] = None,
         description: Optional[
@@ -1286,9 +1286,9 @@ class AsyncCloudExtensionsClient:
 
     async def delete_profile_entry(
         self,
+        *,
         identifier: "capo_cloudextensions.types.identifier.Identifier",
         profile_identifier: "capo_cloudextensions.types.identifier.Identifier",
-        *,
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
     ) -> None:
         """Removes a profile entry, unbinding the extension from the profile.
@@ -1338,8 +1338,8 @@ class AsyncCloudExtensionsClient:
 
     async def list_profile_entries(
         self,
-        profile_identifier: "capo_cloudextensions.types.identifier.Identifier",
         *,
+        profile_identifier: "capo_cloudextensions.types.identifier.Identifier",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         max_results: Optional[
             "capo_cloudextensions.types.max_results.MaxResults"
@@ -1398,8 +1398,8 @@ class AsyncCloudExtensionsClient:
 
     async def iter_list_profile_entries(
         self,
-        profile_identifier: "capo_cloudextensions.types.identifier.Identifier",
         *,
+        profile_identifier: "capo_cloudextensions.types.identifier.Identifier",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         max_results: Optional[
             "capo_cloudextensions.types.max_results.MaxResults"
@@ -1409,8 +1409,8 @@ class AsyncCloudExtensionsClient:
         _token = next_token
         while True:
             _response = await self.list_profile_entries(
-                profile_identifier=profile_identifier,
                 config_overrides=config_overrides,
+                profile_identifier=profile_identifier,
                 max_results=max_results,
                 next_token=_token,
             )

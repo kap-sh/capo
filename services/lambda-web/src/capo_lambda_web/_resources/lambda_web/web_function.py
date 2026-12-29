@@ -46,8 +46,8 @@ class WebFunction:
 
     def put(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[LambdaWebClientConfig] = None,
         revision_config: Optional[
             "capo_lambda_web.types.revision_config.RevisionConfig"
@@ -123,8 +123,8 @@ class WebFunction:
 
     def read(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[LambdaWebClientConfig] = None,
     ) -> "capo_lambda_web.types.get_web_function_response.GetWebFunctionResponse":
         """<p>Retrieves details about a web function, including its current state and configuration.</p>
@@ -172,8 +172,8 @@ class WebFunction:
 
     def delete(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[LambdaWebClientConfig] = None,
     ) -> None:
         """<p>Deletes a web function and all of its associated revisions and endpoints.</p> <p>To use this operation, you must have the <code>DeleteWebFunction</code> permission on the web function. You don't need the <code>DeleteWebFunctionRevision</code> or <code>DeleteWebFunctionEndpoint</code> permission.</p>
@@ -281,8 +281,8 @@ class AsyncWebFunction:
 
     async def put(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
         revision_config: Optional[
             "capo_lambda_web.types.revision_config.RevisionConfig"
@@ -359,8 +359,8 @@ class AsyncWebFunction:
 
     async def read(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
     ) -> "capo_lambda_web.types.get_web_function_response.GetWebFunctionResponse":
         """<p>Retrieves details about a web function, including its current state and configuration.</p>
@@ -409,8 +409,8 @@ class AsyncWebFunction:
 
     async def delete(
         self,
-        function_name: "capo_lambda_web.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
     ) -> None:
         """<p>Deletes a web function and all of its associated revisions and endpoints.</p> <p>To use this operation, you must have the <code>DeleteWebFunction</code> permission on the web function. You don't need the <code>DeleteWebFunctionRevision</code> or <code>DeleteWebFunctionEndpoint</code> permission.</p>

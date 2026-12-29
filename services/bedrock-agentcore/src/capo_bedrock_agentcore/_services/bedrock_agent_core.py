@@ -523,9 +523,9 @@ class BedrockAgentCoreClient:
 
     def complete_resource_token_auth(
         self,
-        user_identifier: "capo_bedrock_agentcore.types.user_identifier.UserIdentifier",
         session_uri: "capo_bedrock_agentcore.types.request_uri.RequestUri",
         *,
+        user_identifier: "capo_bedrock_agentcore.types.user_identifier.UserIdentifier",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.complete_resource_token_auth_response.CompleteResourceTokenAuthResponse":
         """<p>Confirms the user authentication session for obtaining OAuth2.0 tokens for a resource.</p>
@@ -586,9 +586,9 @@ class BedrockAgentCoreClient:
 
     def get_resource_api_key(
         self,
-        workload_identity_token: "capo_bedrock_agentcore.types.workload_identity_token_type.WorkloadIdentityTokenType",
         resource_credential_provider_name: "capo_bedrock_agentcore.types.credential_provider_name.CredentialProviderName",
         *,
+        workload_identity_token: "capo_bedrock_agentcore.types.workload_identity_token_type.WorkloadIdentityTokenType",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.get_resource_api_key_response.GetResourceApiKeyResponse":
         """<p>Retrieves the API key associated with an API key credential provider.</p>
@@ -662,11 +662,11 @@ class BedrockAgentCoreClient:
 
     def get_resource_oauth2_token(
         self,
-        workload_identity_token: "capo_bedrock_agentcore.types.workload_identity_token_type.WorkloadIdentityTokenType",
         resource_credential_provider_name: "capo_bedrock_agentcore.types.credential_provider_name.CredentialProviderName",
+        *,
+        workload_identity_token: "capo_bedrock_agentcore.types.workload_identity_token_type.WorkloadIdentityTokenType",
         scopes: "capo_bedrock_agentcore.types.scopes_list_type.ScopesListType",
         oauth2_flow: "capo_bedrock_agentcore.types.oauth2_flow_type.Oauth2FlowType",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         session_uri: Optional[
             "capo_bedrock_agentcore.types.request_uri.RequestUri"
@@ -782,10 +782,10 @@ class BedrockAgentCoreClient:
 
     def get_resource_payment_token(
         self,
-        workload_identity_token: "capo_bedrock_agentcore.types.workload_identity_token_type.WorkloadIdentityTokenType",
         resource_credential_provider_name: "capo_bedrock_agentcore.types.credential_provider_name.CredentialProviderName",
-        payment_token_request: "capo_bedrock_agentcore.types.payment_token_request_input.PaymentTokenRequestInput",
         *,
+        workload_identity_token: "capo_bedrock_agentcore.types.workload_identity_token_type.WorkloadIdentityTokenType",
+        payment_token_request: "capo_bedrock_agentcore.types.payment_token_request_input.PaymentTokenRequestInput",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.get_resource_payment_token_response.GetResourcePaymentTokenResponse":
         """<p>Generates authentication tokens for payment providers that use vendor-specific authentication mechanisms.</p>
@@ -922,8 +922,8 @@ class BedrockAgentCoreClient:
     def get_workload_access_token_for_jwt(
         self,
         workload_name: "capo_bedrock_agentcore.types.workload_identity_name_type.WorkloadIdentityNameType",
-        user_token: "capo_bedrock_agentcore.types.user_token_type.UserTokenType",
         *,
+        user_token: "capo_bedrock_agentcore.types.user_token_type.UserTokenType",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.get_workload_access_token_for_jwt_response.GetWorkloadAccessTokenForJWTResponse":
         """<p>Obtains a workload access token for agentic workloads acting on behalf of a user, using a JWT token.</p>
@@ -998,8 +998,8 @@ class BedrockAgentCoreClient:
     def get_workload_access_token_for_user_id(
         self,
         workload_name: "capo_bedrock_agentcore.types.workload_identity_name_type.WorkloadIdentityNameType",
-        user_id: "capo_bedrock_agentcore.types.user_id_type.UserIdType",
         *,
+        user_id: "capo_bedrock_agentcore.types.user_id_type.UserIdType",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.get_workload_access_token_for_user_id_response.GetWorkloadAccessTokenForUserIdResponse":
         """<p>Obtains a workload access token for agentic workloads acting on behalf of a user, using the user's ID.</p>
@@ -1064,8 +1064,8 @@ class BedrockAgentCoreClient:
     def invoke_code_interpreter(
         self,
         code_interpreter_identifier: str,
-        name: "capo_bedrock_agentcore.types.tool_name.ToolName",
         *,
+        name: "capo_bedrock_agentcore.types.tool_name.ToolName",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         session_id: Optional[
             "capo_bedrock_agentcore.types.code_interpreter_session_id.CodeInterpreterSessionId"
@@ -1165,9 +1165,9 @@ class BedrockAgentCoreClient:
     def invoke_harness(
         self,
         harness_arn: "capo_bedrock_agentcore.types.harness_arn.HarnessArn",
+        *,
         runtime_session_id: "capo_bedrock_agentcore.types.session_id.SessionId",
         messages: "capo_bedrock_agentcore.types.harness_messages.HarnessMessages",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         qualifier: Optional[
             "capo_bedrock_agentcore.types.harness_endpoint_name.HarnessEndpointName"
@@ -1322,8 +1322,8 @@ class BedrockAgentCoreClient:
     def invoke_web_search(
         self,
         web_search_id: "capo_bedrock_agentcore.types.web_search_id.WebSearchId",
-        search_query: str,
         *,
+        search_query: str,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         max_results: Optional[int] = None,
         filters: Optional[
@@ -1460,8 +1460,8 @@ class BedrockAgentCoreClient:
     def invoke_agent_runtime(
         self,
         agent_runtime_arn: str,
-        payload: "capo_bedrock_agentcore.types.body.Body",
         *,
+        payload: "capo_bedrock_agentcore.types.body.Body",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         content_type: Optional[
             "capo_bedrock_agentcore.types.mime_type.MimeType"
@@ -1612,8 +1612,8 @@ class BedrockAgentCoreClient:
     def invoke_agent_runtime_command(
         self,
         agent_runtime_arn: str,
-        body: "capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body.InvokeAgentRuntimeCommandRequestBody",
         *,
+        body: "capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body.InvokeAgentRuntimeCommandRequestBody",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         content_type: Optional[
             "capo_bedrock_agentcore.types.mime_type.MimeType"
@@ -1721,8 +1721,8 @@ class BedrockAgentCoreClient:
     def stop_runtime_session(
         self,
         runtime_session_id: "capo_bedrock_agentcore.types.session_type.SessionType",
-        agent_runtime_arn: str,
         *,
+        agent_runtime_arn: str,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         qualifier: Optional[str] = None,
         client_token: Optional[
@@ -1789,9 +1789,9 @@ class BedrockAgentCoreClient:
     def save_browser_session_profile(
         self,
         profile_identifier: "capo_bedrock_agentcore.types.browser_profile_id.BrowserProfileId",
+        *,
         browser_identifier: str,
         session_id: "capo_bedrock_agentcore.types.browser_session_id.BrowserSessionId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         trace_id: Optional[str] = None,
         trace_parent: Optional[str] = None,
@@ -1913,8 +1913,8 @@ class BedrockAgentCoreClient:
         self,
         browser_identifier: str,
         session_id: "capo_bedrock_agentcore.types.browser_session_id.BrowserSessionId",
-        action: "capo_bedrock_agentcore.types.browser_action.BrowserAction",
         *,
+        action: "capo_bedrock_agentcore.types.browser_action.BrowserAction",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.invoke_browser_response.InvokeBrowserResponse":
         """<p>Invokes an operating system-level action on a browser session in Amazon Bedrock AgentCore. This operation provides direct OS-level control over browser sessions, enabling mouse actions, keyboard input, and screenshots that the WebSocket-based Chrome DevTools Protocol (CDP) cannot handle — such as interacting with print dialogs, context menus, and JavaScript alerts.</p> <p>You send a request with exactly one action in the <code>BrowserAction</code> union, and receive a corresponding result in the <code>BrowserActionResult</code> union.</p> <p>The following operations are related to <code>InvokeBrowser</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartBrowserSession.html">StartBrowserSession</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetBrowserSession.html">GetBrowserSession</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopBrowserSession.html">StopBrowserSession</a> </p> </li> </ul>
@@ -2221,8 +2221,8 @@ class BedrockAgentCoreClient:
         self,
         browser_identifier: str,
         session_id: "capo_bedrock_agentcore.types.browser_session_id.BrowserSessionId",
-        stream_update: "capo_bedrock_agentcore.types.stream_update.StreamUpdate",
         *,
+        stream_update: "capo_bedrock_agentcore.types.stream_update.StreamUpdate",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore.types.client_token.ClientToken"
@@ -2612,11 +2612,11 @@ class BedrockAgentCoreClient:
     def create_ab_test(
         self,
         name: "capo_bedrock_agentcore.types.ab_test_name.ABTestName",
+        *,
         gateway_arn: "capo_bedrock_agentcore.types.gateway_arn.GatewayArn",
         variants: "capo_bedrock_agentcore.types.variant_list.VariantList",
         evaluation_config: "capo_bedrock_agentcore.types.ab_test_evaluation_config.ABTestEvaluationConfig",
         role_arn: "capo_bedrock_agentcore.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore.types.ab_test_description.ABTestDescription"
@@ -2908,8 +2908,8 @@ class BedrockAgentCoreClient:
     def evaluate(
         self,
         evaluator_id: "capo_bedrock_agentcore.types.evaluator_id.EvaluatorId",
-        evaluation_input: "capo_bedrock_agentcore.types.evaluation_input.EvaluationInput",
         *,
+        evaluation_input: "capo_bedrock_agentcore.types.evaluation_input.EvaluationInput",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         evaluation_target: Optional[
             "capo_bedrock_agentcore.types.evaluation_target.EvaluationTarget"
@@ -3719,8 +3719,8 @@ class BedrockAgentCoreClient:
     def start_batch_evaluation(
         self,
         batch_evaluation_name: "capo_bedrock_agentcore.types.batch_evaluation_name.BatchEvaluationName",
-        data_source_config: "capo_bedrock_agentcore.types.data_source_config.DataSourceConfig",
         *,
+        data_source_config: "capo_bedrock_agentcore.types.data_source_config.DataSourceConfig",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         evaluators: Optional[
             "capo_bedrock_agentcore.types.evaluator_list.EvaluatorList"
@@ -3825,9 +3825,9 @@ class BedrockAgentCoreClient:
     def start_dataset_generation(
         self,
         dataset_id: "capo_bedrock_agentcore.types.dataset_id.DatasetId",
+        *,
         name: "capo_bedrock_agentcore.types.dataset_generation_name.DatasetGenerationName",
         source: "capo_bedrock_agentcore.types.generation_source.GenerationSource",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore.types.dataset_generation_description.DatasetGenerationDescription"
@@ -3902,9 +3902,9 @@ class BedrockAgentCoreClient:
     def start_recommendation(
         self,
         name: "capo_bedrock_agentcore.types.recommendation_name.RecommendationName",
+        *,
         type: "capo_bedrock_agentcore.types.recommendation_type.RecommendationType",
         recommendation_config: "capo_bedrock_agentcore.types.recommendation_config.RecommendationConfig",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore.types.recommendation_description.RecommendationDescription"
@@ -4153,8 +4153,8 @@ class BedrockAgentCoreClient:
         self,
         application_name: "capo_bedrock_agentcore.types.agent_application_name.AgentApplicationName",
         agent_insight_id: "capo_bedrock_agentcore.types.agent_insight_id.AgentInsightId",
-        archive_status: "capo_bedrock_agentcore.types.agent_insight_archive_status.AgentInsightArchiveStatus",
         *,
+        archive_status: "capo_bedrock_agentcore.types.agent_insight_archive_status.AgentInsightArchiveStatus",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.update_agent_insight_response.UpdateAgentInsightResponse":
         """<p>Updates the archive status of an Amazon Bedrock AgentCore Agent Insight.</p>
@@ -4208,8 +4208,8 @@ class BedrockAgentCoreClient:
     def batch_create_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        records: "capo_bedrock_agentcore.types.memory_records_create_input_list.MemoryRecordsCreateInputList",
         *,
+        records: "capo_bedrock_agentcore.types.memory_records_create_input_list.MemoryRecordsCreateInputList",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         client_token: Optional[str] = None,
         record_expiry_specification: Optional[
@@ -4282,8 +4282,8 @@ class BedrockAgentCoreClient:
     def batch_delete_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        records: "capo_bedrock_agentcore.types.memory_records_delete_input_list.MemoryRecordsDeleteInputList",
         *,
+        records: "capo_bedrock_agentcore.types.memory_records_delete_input_list.MemoryRecordsDeleteInputList",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.batch_delete_memory_records_output.BatchDeleteMemoryRecordsOutput":
         """<p>Deletes multiple memory records in a single batch operation from the specified memory.</p>
@@ -4335,8 +4335,8 @@ class BedrockAgentCoreClient:
     def batch_update_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        records: "capo_bedrock_agentcore.types.memory_records_update_input_list.MemoryRecordsUpdateInputList",
         *,
+        records: "capo_bedrock_agentcore.types.memory_records_update_input_list.MemoryRecordsUpdateInputList",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         record_expiry_specification: Optional[
             "capo_bedrock_agentcore.types.record_expiry_specification.RecordExpirySpecification"
@@ -4404,10 +4404,10 @@ class BedrockAgentCoreClient:
     def create_event(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         event_timestamp: datetime.datetime,
         payload: "capo_bedrock_agentcore.types.payload_type_list.PayloadTypeList",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         session_id: Optional[
             "capo_bedrock_agentcore.types.session_id.SessionId"
@@ -4519,10 +4519,10 @@ class BedrockAgentCoreClient:
     def delete_event(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         session_id: "capo_bedrock_agentcore.types.session_id.SessionId",
         event_id: "capo_bedrock_agentcore.types.event_id.EventId",
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.delete_event_output.DeleteEventOutput":
         """<p>Deletes an event from an AgentCore Memory resource. When you delete an event, it is permanently removed.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:DeleteEvent</code> permission.</p>
@@ -4637,10 +4637,10 @@ class BedrockAgentCoreClient:
     def get_event(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         session_id: "capo_bedrock_agentcore.types.session_id.SessionId",
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         event_id: "capo_bedrock_agentcore.types.event_id.EventId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.get_event_output.GetEventOutput":
         """<p>Retrieves information about a specific event in an AgentCore Memory resource.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:GetEvent</code> permission.</p>
@@ -4776,10 +4776,10 @@ class BedrockAgentCoreClient:
     def ingest_data(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         source: "capo_bedrock_agentcore.types.content_source.ContentSource",
         content_timestamp: datetime.datetime,
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         session_id: Optional[
             "capo_bedrock_agentcore.types.session_id.SessionId"
@@ -4958,9 +4958,9 @@ class BedrockAgentCoreClient:
     def list_events(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         session_id: "capo_bedrock_agentcore.types.session_id.SessionId",
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         include_payloads: Optional[bool] = None,
         filter: Optional[
@@ -5047,9 +5047,9 @@ class BedrockAgentCoreClient:
     def iter_list_events(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         session_id: "capo_bedrock_agentcore.types.session_id.SessionId",
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         include_payloads: Optional[bool] = None,
         filter: Optional[
@@ -5066,9 +5066,9 @@ class BedrockAgentCoreClient:
         while True:
             _response = self.list_events(
                 memory_id=memory_id,
+                config_overrides=config_overrides,
                 session_id=session_id,
                 actor_id=actor_id,
-                config_overrides=config_overrides,
                 include_payloads=include_payloads,
                 filter=filter,
                 max_results=max_results,
@@ -5318,8 +5318,8 @@ class BedrockAgentCoreClient:
     def list_sessions(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         *,
+        actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         max_results: Optional[
             "capo_bedrock_agentcore.types.max_results.MaxResults"
@@ -5390,8 +5390,8 @@ class BedrockAgentCoreClient:
     def iter_list_sessions(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         *,
+        actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         max_results: Optional[
             "capo_bedrock_agentcore.types.max_results.MaxResults"
@@ -5407,8 +5407,8 @@ class BedrockAgentCoreClient:
         while True:
             _response = self.list_sessions(
                 memory_id=memory_id,
-                actor_id=actor_id,
                 config_overrides=config_overrides,
+                actor_id=actor_id,
                 max_results=max_results,
                 next_token=_token,
                 filter=filter,
@@ -5424,8 +5424,8 @@ class BedrockAgentCoreClient:
     def retrieve_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        search_criteria: "capo_bedrock_agentcore.types.search_criteria.SearchCriteria",
         *,
+        search_criteria: "capo_bedrock_agentcore.types.search_criteria.SearchCriteria",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         namespace: Optional["capo_bedrock_agentcore.types.namespace.Namespace"] = None,
         namespace_path: Optional[
@@ -5523,8 +5523,8 @@ class BedrockAgentCoreClient:
     def iter_retrieve_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        search_criteria: "capo_bedrock_agentcore.types.search_criteria.SearchCriteria",
         *,
+        search_criteria: "capo_bedrock_agentcore.types.search_criteria.SearchCriteria",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         namespace: Optional["capo_bedrock_agentcore.types.namespace.Namespace"] = None,
         namespace_path: Optional[
@@ -5541,10 +5541,10 @@ class BedrockAgentCoreClient:
         while True:
             _response = self.retrieve_memory_records(
                 memory_id=memory_id,
-                search_criteria=search_criteria,
                 config_overrides=config_overrides,
                 namespace=namespace,
                 namespace_path=namespace_path,
+                search_criteria=search_criteria,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -5559,8 +5559,8 @@ class BedrockAgentCoreClient:
     def start_memory_extraction_job(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        extraction_job: "capo_bedrock_agentcore.types.extraction_job.ExtractionJob",
         *,
+        extraction_job: "capo_bedrock_agentcore.types.extraction_job.ExtractionJob",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_bedrock_agentcore.types.start_memory_extraction_job_output.StartMemoryExtractionJobOutput":
@@ -5617,10 +5617,10 @@ class BedrockAgentCoreClient:
     def create_payment_instrument(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_connector_id: "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId",
         payment_instrument_type: "capo_bedrock_agentcore.types.payment_instrument_type.PaymentInstrumentType",
         payment_instrument_details: "capo_bedrock_agentcore.types.payment_instrument_details.PaymentInstrumentDetails",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -5796,9 +5796,9 @@ class BedrockAgentCoreClient:
     def delete_payment_instrument(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_connector_id: "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId",
         payment_instrument_id: "capo_bedrock_agentcore.types.payment_instrument_id.PaymentInstrumentId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
     ) -> "capo_bedrock_agentcore.types.delete_payment_instrument_response.DeletePaymentInstrumentResponse":
@@ -5965,11 +5965,11 @@ class BedrockAgentCoreClient:
     def get_payment_instrument_balance(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_connector_id: "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId",
         payment_instrument_id: "capo_bedrock_agentcore.types.payment_instrument_id.PaymentInstrumentId",
         chain: "capo_bedrock_agentcore.types.blockchain_chain_id.BlockchainChainId",
         token: "capo_bedrock_agentcore.types.instrument_balance_token.InstrumentBalanceToken",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -6036,10 +6036,10 @@ class BedrockAgentCoreClient:
     def create_payment_intent(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_connector_id: "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId",
         checkout_details: "capo_bedrock_agentcore.types.payment_intent_checkout_details.PaymentIntentCheckoutDetails",
         capture_strategy: "capo_bedrock_agentcore.types.capture_strategy.CaptureStrategy",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -6408,8 +6408,8 @@ class BedrockAgentCoreClient:
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
         payment_intent_id: "capo_bedrock_agentcore.types.payment_intent_id.PaymentIntentId",
-        parent_origin: "capo_bedrock_agentcore.types.buyer_approval_parent_origin.BuyerApprovalParentOrigin",
         *,
+        parent_origin: "capo_bedrock_agentcore.types.buyer_approval_parent_origin.BuyerApprovalParentOrigin",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -6570,8 +6570,8 @@ class BedrockAgentCoreClient:
     def create_payment_session(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
-        expiry_time_in_minutes: int,
         *,
+        expiry_time_in_minutes: int,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -6865,11 +6865,11 @@ class BedrockAgentCoreClient:
     def process_payment(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_session_id: "capo_bedrock_agentcore.types.payment_session_id.PaymentSessionId",
         payment_instrument_id: "capo_bedrock_agentcore.types.payment_instrument_id.PaymentInstrumentId",
         payment_type: "capo_bedrock_agentcore.types.payment_type.PaymentType",
         payment_input: "capo_bedrock_agentcore.types.payment_input.PaymentInput",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -6973,8 +6973,8 @@ class BedrockAgentCoreClient:
     def search_registry_records(
         self,
         search_query: str,
-        registry_ids: "capo_bedrock_agentcore.types.registry_id_list.RegistryIdList",
         *,
+        registry_ids: "capo_bedrock_agentcore.types.registry_id_list.RegistryIdList",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         max_results: Optional[int] = None,
         filters: Optional[

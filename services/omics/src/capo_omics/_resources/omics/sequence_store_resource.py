@@ -113,8 +113,8 @@ class SequenceStoreResource:
 
     def create(
         self,
-        name: "capo_omics.types.sequence_store_name.SequenceStoreName",
         *,
+        name: "capo_omics.types.sequence_store_name.SequenceStoreName",
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.sequence_store_description.SequenceStoreDescription"
@@ -206,8 +206,8 @@ class SequenceStoreResource:
 
     def read(
         self,
-        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_sequence_store_response.GetSequenceStoreResponse":
         """<p>Retrieves metadata for a sequence store using its ID and returns it in JSON format.</p>
@@ -256,8 +256,8 @@ class SequenceStoreResource:
 
     def update(
         self,
-        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         name: Optional["capo_omics.types.sequence_store_name.SequenceStoreName"] = None,
         description: Optional[
@@ -340,8 +340,8 @@ class SequenceStoreResource:
 
     def delete(
         self,
-        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.delete_sequence_store_response.DeleteSequenceStoreResponse":
         """<p>Deletes a sequence store and returns a response with no body if the operation is successful. You can only delete a sequence store when it does not contain any read sets.</p> <p>Use the <code>BatchDeleteReadSet</code> API operation to ensure that all read sets in the sequence store are deleted. When a sequence store is deleted, all tags associated with the store are also deleted.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/deleting-reference-and-sequence-stores.html">Deleting HealthOmics reference and sequence stores</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -450,9 +450,9 @@ class SequenceStoreResource:
 
     def abort_multipart_read_set_upload(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.abort_multipart_read_set_upload_response.AbortMultipartReadSetUploadResponse":
         """<p>Stops a multipart read set upload into a sequence store and returns a response with no body if the operation is successful. To confirm that a multipart read set upload has been stopped, use the <code>ListMultipartReadSetUploads</code> API operation to view all active multipart read set uploads.</p>
@@ -505,10 +505,10 @@ class SequenceStoreResource:
 
     def complete_multipart_read_set_upload(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
         parts: "capo_omics.types.complete_read_set_upload_part_list.CompleteReadSetUploadPartList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.complete_multipart_read_set_upload_response.CompleteMultipartReadSetUploadResponse":
         """<p>Completes a multipart read set upload into a sequence store after you have initiated the upload process with <code>CreateMultipartReadSetUpload</code> and uploaded all read set parts using <code>UploadReadSetPart</code>. You must specify the parts you uploaded using the parts parameter. If the operation is successful, it returns the read set ID(s) of the uploaded read set(s).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/synchronous-uploads.html">Direct upload to a sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -563,12 +563,12 @@ class SequenceStoreResource:
 
     def create_multipart_read_set_upload(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         source_file_type: "capo_omics.types.file_type.FileType",
         subject_id: "capo_omics.types.subject_id.SubjectId",
         sample_id: "capo_omics.types.sample_id.SampleId",
         name: "capo_omics.types.read_set_name.ReadSetName",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
         generated_from: Optional[
@@ -651,9 +651,9 @@ class SequenceStoreResource:
 
     def get_read_set_activation_job(
         self,
+        *,
         id: "capo_omics.types.activation_job_id.ActivationJobId",
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.get_read_set_activation_job_response.GetReadSetActivationJobResponse":
         """<p>Returns detailed information about the status of a read set activation job in JSON format.</p>
@@ -704,9 +704,9 @@ class SequenceStoreResource:
 
     def get_read_set_export_job(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         id: "capo_omics.types.export_job_id.ExportJobId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> (
         "capo_omics.types.get_read_set_export_job_response.GetReadSetExportJobResponse"
@@ -759,9 +759,9 @@ class SequenceStoreResource:
 
     def get_read_set_import_job(
         self,
+        *,
         id: "capo_omics.types.import_job_id.ImportJobId",
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> (
         "capo_omics.types.get_read_set_import_job_response.GetReadSetImportJobResponse"
@@ -814,8 +814,8 @@ class SequenceStoreResource:
 
     def list_multipart_read_set_uploads(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -874,8 +874,8 @@ class SequenceStoreResource:
 
     def list_read_set_activation_jobs(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -938,8 +938,8 @@ class SequenceStoreResource:
 
     def list_read_set_export_jobs(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -1002,8 +1002,8 @@ class SequenceStoreResource:
 
     def list_read_set_import_jobs(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -1066,10 +1066,10 @@ class SequenceStoreResource:
 
     def list_read_set_upload_parts(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
         part_source: "capo_omics.types.read_set_part_source.ReadSetPartSource",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -1138,9 +1138,9 @@ class SequenceStoreResource:
 
     def start_read_set_activation_job(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         sources: "capo_omics.types.start_read_set_activation_job_source_list.StartReadSetActivationJobSourceList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
     ) -> "capo_omics.types.start_read_set_activation_job_response.StartReadSetActivationJobResponse":
@@ -1196,11 +1196,11 @@ class SequenceStoreResource:
 
     def start_read_set_export_job(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         destination: "capo_omics.types.s3_destination.S3Destination",
         role_arn: "capo_omics.types.role_arn.RoleArn",
         sources: "capo_omics.types.export_read_set_list.ExportReadSetList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
     ) -> "capo_omics.types.start_read_set_export_job_response.StartReadSetExportJobResponse":
@@ -1260,10 +1260,10 @@ class SequenceStoreResource:
 
     def start_read_set_import_job(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         role_arn: "capo_omics.types.role_arn.RoleArn",
         sources: "capo_omics.types.start_read_set_import_job_source_list.StartReadSetImportJobSourceList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
     ) -> "capo_omics.types.start_read_set_import_job_response.StartReadSetImportJobResponse":
@@ -1321,12 +1321,12 @@ class SequenceStoreResource:
 
     def upload_read_set_part(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
         part_source: "capo_omics.types.read_set_part_source.ReadSetPartSource",
         part_number: int,
         payload: Body[Iterator[bytes]] | Iterator[bytes] | bytes,
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.upload_read_set_part_response.UploadReadSetPartResponse":
         """<p>Uploads a specific part of a read set into a sequence store. When you a upload a read set part with a part number that already exists, the new part replaces the existing one. This operation returns a JSON formatted response containing a string identifier that is used to confirm that parts are being added to the intended upload.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/synchronous-uploads.html">Direct upload to a sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -1401,8 +1401,8 @@ class AsyncSequenceStoreResource:
 
     async def create(
         self,
-        name: "capo_omics.types.sequence_store_name.SequenceStoreName",
         *,
+        name: "capo_omics.types.sequence_store_name.SequenceStoreName",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         description: Optional[
             "capo_omics.types.sequence_store_description.SequenceStoreDescription"
@@ -1495,8 +1495,8 @@ class AsyncSequenceStoreResource:
 
     async def read(
         self,
-        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.get_sequence_store_response.GetSequenceStoreResponse":
         """<p>Retrieves metadata for a sequence store using its ID and returns it in JSON format.</p>
@@ -1546,8 +1546,8 @@ class AsyncSequenceStoreResource:
 
     async def update(
         self,
-        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         name: Optional["capo_omics.types.sequence_store_name.SequenceStoreName"] = None,
         description: Optional[
@@ -1631,8 +1631,8 @@ class AsyncSequenceStoreResource:
 
     async def delete(
         self,
-        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.delete_sequence_store_response.DeleteSequenceStoreResponse":
         """<p>Deletes a sequence store and returns a response with no body if the operation is successful. You can only delete a sequence store when it does not contain any read sets.</p> <p>Use the <code>BatchDeleteReadSet</code> API operation to ensure that all read sets in the sequence store are deleted. When a sequence store is deleted, all tags associated with the store are also deleted.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/deleting-reference-and-sequence-stores.html">Deleting HealthOmics reference and sequence stores</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -1743,9 +1743,9 @@ class AsyncSequenceStoreResource:
 
     async def abort_multipart_read_set_upload(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.abort_multipart_read_set_upload_response.AbortMultipartReadSetUploadResponse":
         """<p>Stops a multipart read set upload into a sequence store and returns a response with no body if the operation is successful. To confirm that a multipart read set upload has been stopped, use the <code>ListMultipartReadSetUploads</code> API operation to view all active multipart read set uploads.</p>
@@ -1799,10 +1799,10 @@ class AsyncSequenceStoreResource:
 
     async def complete_multipart_read_set_upload(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
         parts: "capo_omics.types.complete_read_set_upload_part_list.CompleteReadSetUploadPartList",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.complete_multipart_read_set_upload_response.CompleteMultipartReadSetUploadResponse":
         """<p>Completes a multipart read set upload into a sequence store after you have initiated the upload process with <code>CreateMultipartReadSetUpload</code> and uploaded all read set parts using <code>UploadReadSetPart</code>. You must specify the parts you uploaded using the parts parameter. If the operation is successful, it returns the read set ID(s) of the uploaded read set(s).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/synchronous-uploads.html">Direct upload to a sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>
@@ -1858,12 +1858,12 @@ class AsyncSequenceStoreResource:
 
     async def create_multipart_read_set_upload(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         source_file_type: "capo_omics.types.file_type.FileType",
         subject_id: "capo_omics.types.subject_id.SubjectId",
         sample_id: "capo_omics.types.sample_id.SampleId",
         name: "capo_omics.types.read_set_name.ReadSetName",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
         generated_from: Optional[
@@ -1947,9 +1947,9 @@ class AsyncSequenceStoreResource:
 
     async def get_read_set_activation_job(
         self,
+        *,
         id: "capo_omics.types.activation_job_id.ActivationJobId",
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.get_read_set_activation_job_response.GetReadSetActivationJobResponse":
         """<p>Returns detailed information about the status of a read set activation job in JSON format.</p>
@@ -2001,9 +2001,9 @@ class AsyncSequenceStoreResource:
 
     async def get_read_set_export_job(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         id: "capo_omics.types.export_job_id.ExportJobId",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> (
         "capo_omics.types.get_read_set_export_job_response.GetReadSetExportJobResponse"
@@ -2057,9 +2057,9 @@ class AsyncSequenceStoreResource:
 
     async def get_read_set_import_job(
         self,
+        *,
         id: "capo_omics.types.import_job_id.ImportJobId",
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> (
         "capo_omics.types.get_read_set_import_job_response.GetReadSetImportJobResponse"
@@ -2113,8 +2113,8 @@ class AsyncSequenceStoreResource:
 
     async def list_multipart_read_set_uploads(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -2174,8 +2174,8 @@ class AsyncSequenceStoreResource:
 
     async def list_read_set_activation_jobs(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -2239,8 +2239,8 @@ class AsyncSequenceStoreResource:
 
     async def list_read_set_export_jobs(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -2304,8 +2304,8 @@ class AsyncSequenceStoreResource:
 
     async def list_read_set_import_jobs(
         self,
-        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         *,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -2369,10 +2369,10 @@ class AsyncSequenceStoreResource:
 
     async def list_read_set_upload_parts(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
         part_source: "capo_omics.types.read_set_part_source.ReadSetPartSource",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_omics.types.next_token.NextToken"] = None,
@@ -2442,9 +2442,9 @@ class AsyncSequenceStoreResource:
 
     async def start_read_set_activation_job(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         sources: "capo_omics.types.start_read_set_activation_job_source_list.StartReadSetActivationJobSourceList",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
     ) -> "capo_omics.types.start_read_set_activation_job_response.StartReadSetActivationJobResponse":
@@ -2501,11 +2501,11 @@ class AsyncSequenceStoreResource:
 
     async def start_read_set_export_job(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         destination: "capo_omics.types.s3_destination.S3Destination",
         role_arn: "capo_omics.types.role_arn.RoleArn",
         sources: "capo_omics.types.export_read_set_list.ExportReadSetList",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
     ) -> "capo_omics.types.start_read_set_export_job_response.StartReadSetExportJobResponse":
@@ -2566,10 +2566,10 @@ class AsyncSequenceStoreResource:
 
     async def start_read_set_import_job(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         role_arn: "capo_omics.types.role_arn.RoleArn",
         sources: "capo_omics.types.start_read_set_import_job_source_list.StartReadSetImportJobSourceList",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         client_token: Optional["capo_omics.types.client_token.ClientToken"] = None,
     ) -> "capo_omics.types.start_read_set_import_job_response.StartReadSetImportJobResponse":
@@ -2628,12 +2628,12 @@ class AsyncSequenceStoreResource:
 
     async def upload_read_set_part(
         self,
+        *,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
         upload_id: "capo_omics.types.upload_id.UploadId",
         part_source: "capo_omics.types.read_set_part_source.ReadSetPartSource",
         part_number: int,
         payload: Body[AsyncIterator[bytes]] | AsyncIterator[bytes] | bytes,
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.upload_read_set_part_response.UploadReadSetPartResponse":
         """<p>Uploads a specific part of a read set into a sequence store. When you a upload a read set part with a part number that already exists, the new part replaces the existing one. This operation returns a JSON formatted response containing a string identifier that is used to confirm that parts are being added to the intended upload.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/synchronous-uploads.html">Direct upload to a sequence store</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>

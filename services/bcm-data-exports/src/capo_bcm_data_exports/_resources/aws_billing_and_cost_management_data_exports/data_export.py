@@ -45,8 +45,8 @@ class DataExport:
 
     def create(
         self,
-        export: "capo_bcm_data_exports.types.export.Export",
         *,
+        export: "capo_bcm_data_exports.types.export.Export",
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
         resource_tags: Optional[
             "capo_bcm_data_exports.types.resource_tag_list.ResourceTagList"
@@ -100,8 +100,8 @@ class DataExport:
 
     def read(
         self,
-        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         *,
+        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
     ) -> "capo_bcm_data_exports.types.get_export_response.GetExportResponse":
         """<p>Views the definition of an existing data export.</p>
@@ -148,9 +148,9 @@ class DataExport:
 
     def update(
         self,
+        *,
         export_arn: "capo_bcm_data_exports.types.arn.Arn",
         export: "capo_bcm_data_exports.types.export.Export",
-        *,
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
     ) -> "capo_bcm_data_exports.types.update_export_response.UpdateExportResponse":
         """<p>Updates an existing data export by overwriting all export parameters. All export parameters must be provided in the UpdateExport request.</p>
@@ -199,8 +199,8 @@ class DataExport:
 
     def delete(
         self,
-        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         *,
+        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         config_overrides: Optional[BCMDataExportsClientConfig] = None,
     ) -> "capo_bcm_data_exports.types.delete_export_response.DeleteExportResponse":
         """<p>Deletes an existing data export.</p>
@@ -307,8 +307,8 @@ class AsyncDataExport:
 
     async def create(
         self,
-        export: "capo_bcm_data_exports.types.export.Export",
         *,
+        export: "capo_bcm_data_exports.types.export.Export",
         config_overrides: Optional[AsyncBCMDataExportsClientConfig] = None,
         resource_tags: Optional[
             "capo_bcm_data_exports.types.resource_tag_list.ResourceTagList"
@@ -363,8 +363,8 @@ class AsyncDataExport:
 
     async def read(
         self,
-        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         *,
+        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         config_overrides: Optional[AsyncBCMDataExportsClientConfig] = None,
     ) -> "capo_bcm_data_exports.types.get_export_response.GetExportResponse":
         """<p>Views the definition of an existing data export.</p>
@@ -412,9 +412,9 @@ class AsyncDataExport:
 
     async def update(
         self,
+        *,
         export_arn: "capo_bcm_data_exports.types.arn.Arn",
         export: "capo_bcm_data_exports.types.export.Export",
-        *,
         config_overrides: Optional[AsyncBCMDataExportsClientConfig] = None,
     ) -> "capo_bcm_data_exports.types.update_export_response.UpdateExportResponse":
         """<p>Updates an existing data export by overwriting all export parameters. All export parameters must be provided in the UpdateExport request.</p>
@@ -464,8 +464,8 @@ class AsyncDataExport:
 
     async def delete(
         self,
-        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         *,
+        export_arn: "capo_bcm_data_exports.types.arn.Arn",
         config_overrides: Optional[AsyncBCMDataExportsClientConfig] = None,
     ) -> "capo_bcm_data_exports.types.delete_export_response.DeleteExportResponse":
         """<p>Deletes an existing data export.</p>

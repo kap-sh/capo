@@ -58,10 +58,10 @@ class Subscriber:
 
     def create(
         self,
+        *,
         subscriber_identity: "capo_securitylake.types.aws_identity.AwsIdentity",
         subscriber_name: str,
         sources: "capo_securitylake.types.log_source_resource_list.LogSourceResourceList",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         subscriber_description: Optional[
             "capo_securitylake.types.description_string.DescriptionString"
@@ -130,8 +130,8 @@ class Subscriber:
 
     def read(
         self,
-        subscriber_id: "capo_securitylake.types.uuid.UUID",
         *,
+        subscriber_id: "capo_securitylake.types.uuid.UUID",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.get_subscriber_response.GetSubscriberResponse":
         """<p>Retrieves the subscription information for the specified subscription ID. You can get information about a specific subscriber.</p>
@@ -180,8 +180,8 @@ class Subscriber:
 
     def update(
         self,
-        subscriber_id: "capo_securitylake.types.uuid.UUID",
         *,
+        subscriber_id: "capo_securitylake.types.uuid.UUID",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         subscriber_identity: Optional[
             "capo_securitylake.types.aws_identity.AwsIdentity"
@@ -254,8 +254,8 @@ class Subscriber:
 
     def delete(
         self,
-        subscriber_id: "capo_securitylake.types.uuid.UUID",
         *,
+        subscriber_id: "capo_securitylake.types.uuid.UUID",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.delete_subscriber_response.DeleteSubscriberResponse":
         """<p>Deletes the subscription permission and all notification settings for accounts that are already enabled in Amazon Security Lake. When you run <code>DeleteSubscriber</code>, the subscriber will no longer consume data from Security Lake and the subscriber is removed. This operation deletes the subscriber and removes access to data in the current Amazon Web Services Region.</p>
@@ -358,9 +358,9 @@ class Subscriber:
 
     def create_subscriber_notification(
         self,
+        *,
         subscriber_id: "capo_securitylake.types.uuid.UUID",
         configuration: "capo_securitylake.types.notification_configuration.NotificationConfiguration",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.create_subscriber_notification_response.CreateSubscriberNotificationResponse":
         """<p>Notifies the subscriber when new data is written to the data lake for the sources that the subscriber consumes in Security Lake. You can create only one subscriber notification per subscriber.</p>
@@ -411,8 +411,8 @@ class Subscriber:
 
     def delete_subscriber_notification(
         self,
-        subscriber_id: "capo_securitylake.types.uuid.UUID",
         *,
+        subscriber_id: "capo_securitylake.types.uuid.UUID",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.delete_subscriber_notification_response.DeleteSubscriberNotificationResponse":
         """<p>Deletes the specified subscription notification in Amazon Security Lake for the organization you specify.</p>
@@ -461,9 +461,9 @@ class Subscriber:
 
     def update_subscriber_notification(
         self,
+        *,
         subscriber_id: "capo_securitylake.types.uuid.UUID",
         configuration: "capo_securitylake.types.notification_configuration.NotificationConfiguration",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.update_subscriber_notification_response.UpdateSubscriberNotificationResponse":
         """<p>Updates an existing notification method for the subscription (SQS or HTTPs endpoint) or switches the notification subscription endpoint for a subscriber.</p>
@@ -519,10 +519,10 @@ class AsyncSubscriber:
 
     async def create(
         self,
+        *,
         subscriber_identity: "capo_securitylake.types.aws_identity.AwsIdentity",
         subscriber_name: str,
         sources: "capo_securitylake.types.log_source_resource_list.LogSourceResourceList",
-        *,
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
         subscriber_description: Optional[
             "capo_securitylake.types.description_string.DescriptionString"
@@ -592,8 +592,8 @@ class AsyncSubscriber:
 
     async def read(
         self,
-        subscriber_id: "capo_securitylake.types.uuid.UUID",
         *,
+        subscriber_id: "capo_securitylake.types.uuid.UUID",
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.get_subscriber_response.GetSubscriberResponse":
         """<p>Retrieves the subscription information for the specified subscription ID. You can get information about a specific subscriber.</p>
@@ -643,8 +643,8 @@ class AsyncSubscriber:
 
     async def update(
         self,
-        subscriber_id: "capo_securitylake.types.uuid.UUID",
         *,
+        subscriber_id: "capo_securitylake.types.uuid.UUID",
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
         subscriber_identity: Optional[
             "capo_securitylake.types.aws_identity.AwsIdentity"
@@ -718,8 +718,8 @@ class AsyncSubscriber:
 
     async def delete(
         self,
-        subscriber_id: "capo_securitylake.types.uuid.UUID",
         *,
+        subscriber_id: "capo_securitylake.types.uuid.UUID",
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.delete_subscriber_response.DeleteSubscriberResponse":
         """<p>Deletes the subscription permission and all notification settings for accounts that are already enabled in Amazon Security Lake. When you run <code>DeleteSubscriber</code>, the subscriber will no longer consume data from Security Lake and the subscriber is removed. This operation deletes the subscriber and removes access to data in the current Amazon Web Services Region.</p>
@@ -824,9 +824,9 @@ class AsyncSubscriber:
 
     async def create_subscriber_notification(
         self,
+        *,
         subscriber_id: "capo_securitylake.types.uuid.UUID",
         configuration: "capo_securitylake.types.notification_configuration.NotificationConfiguration",
-        *,
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.create_subscriber_notification_response.CreateSubscriberNotificationResponse":
         """<p>Notifies the subscriber when new data is written to the data lake for the sources that the subscriber consumes in Security Lake. You can create only one subscriber notification per subscriber.</p>
@@ -878,8 +878,8 @@ class AsyncSubscriber:
 
     async def delete_subscriber_notification(
         self,
-        subscriber_id: "capo_securitylake.types.uuid.UUID",
         *,
+        subscriber_id: "capo_securitylake.types.uuid.UUID",
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.delete_subscriber_notification_response.DeleteSubscriberNotificationResponse":
         """<p>Deletes the specified subscription notification in Amazon Security Lake for the organization you specify.</p>
@@ -929,9 +929,9 @@ class AsyncSubscriber:
 
     async def update_subscriber_notification(
         self,
+        *,
         subscriber_id: "capo_securitylake.types.uuid.UUID",
         configuration: "capo_securitylake.types.notification_configuration.NotificationConfiguration",
-        *,
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.update_subscriber_notification_response.UpdateSubscriberNotificationResponse":
         """<p>Updates an existing notification method for the subscription (SQS or HTTPs endpoint) or switches the notification subscription endpoint for a subscriber.</p>

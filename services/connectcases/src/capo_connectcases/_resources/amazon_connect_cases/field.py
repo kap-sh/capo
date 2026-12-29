@@ -57,10 +57,10 @@ class Field:
 
     def create(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         name: "capo_connectcases.types.field_name.FieldName",
         type: "capo_connectcases.types.field_type.FieldType",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         description: Optional[
             "capo_connectcases.types.field_description.FieldDescription"
@@ -126,9 +126,9 @@ class Field:
 
     def update(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         name: Optional["capo_connectcases.types.field_name.FieldName"] = None,
         description: Optional[
@@ -201,9 +201,9 @@ class Field:
 
     def delete(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -261,8 +261,8 @@ class Field:
 
     def list(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -318,10 +318,10 @@ class Field:
 
     def batch_put_field_options(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
         options: "capo_connectcases.types.field_options_list.FieldOptionsList",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.batch_put_field_options_response.BatchPutFieldOptionsResponse":
         """<p>Creates and updates a set of field options for a single select field in a Cases domain.</p>
@@ -374,9 +374,9 @@ class Field:
 
     def list_field_options(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -438,9 +438,9 @@ class Field:
 
     def batch_get_field(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         fields: "capo_connectcases.types.batch_get_field_identifier_list.BatchGetFieldIdentifierList",
-        *,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.batch_get_field_response.BatchGetFieldResponse":
         """<p>Returns the description for the list of fields in the request parameters. </p>
@@ -495,10 +495,10 @@ class AsyncField:
 
     async def create(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         name: "capo_connectcases.types.field_name.FieldName",
         type: "capo_connectcases.types.field_type.FieldType",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         description: Optional[
             "capo_connectcases.types.field_description.FieldDescription"
@@ -565,9 +565,9 @@ class AsyncField:
 
     async def update(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         name: Optional["capo_connectcases.types.field_name.FieldName"] = None,
         description: Optional[
@@ -641,9 +641,9 @@ class AsyncField:
 
     async def delete(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         identifier_type: Optional[
             "capo_connectcases.types.identifier_type.IdentifierType"
@@ -702,8 +702,8 @@ class AsyncField:
 
     async def list(
         self,
-        domain_id: "capo_connectcases.types.domain_id.DomainId",
         *,
+        domain_id: "capo_connectcases.types.domain_id.DomainId",
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -760,10 +760,10 @@ class AsyncField:
 
     async def batch_put_field_options(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
         options: "capo_connectcases.types.field_options_list.FieldOptionsList",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.batch_put_field_options_response.BatchPutFieldOptionsResponse":
         """<p>Creates and updates a set of field options for a single select field in a Cases domain.</p>
@@ -817,9 +817,9 @@ class AsyncField:
 
     async def list_field_options(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         field_id: "capo_connectcases.types.field_id.FieldId",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
         max_results: Optional["capo_connectcases.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_connectcases.types.next_token.NextToken"] = None,
@@ -882,9 +882,9 @@ class AsyncField:
 
     async def batch_get_field(
         self,
+        *,
         domain_id: "capo_connectcases.types.domain_id.DomainId",
         fields: "capo_connectcases.types.batch_get_field_identifier_list.BatchGetFieldIdentifierList",
-        *,
         config_overrides: Optional[AsyncConnectCasesClientConfig] = None,
     ) -> "capo_connectcases.types.batch_get_field_response.BatchGetFieldResponse":
         """<p>Returns the description for the list of fields in the request parameters. </p>

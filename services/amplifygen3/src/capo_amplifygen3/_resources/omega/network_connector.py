@@ -53,8 +53,8 @@ class NetworkConnector:
 
     def read(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_network_connector_response.GetNetworkConnectorResponse":
         """<p>Retrieves a network connector.</p>
@@ -102,8 +102,8 @@ class NetworkConnector:
 
     def update(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         subnet_ids: Optional[
             "capo_amplifygen3.types.subnet_id_list.SubnetIdList"
@@ -170,8 +170,8 @@ class NetworkConnector:
 
     def delete(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_network_connector_response.DeleteNetworkConnectorResponse":
         """<p>Deletes a network connector.</p>
@@ -278,11 +278,11 @@ class NetworkConnector:
 
     def create_network_connector(
         self,
+        *,
         network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         subnet_ids: "capo_amplifygen3.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_amplifygen3.types.security_group_id_list.SecurityGroupIdList",
         network_connector_role_arn: "capo_amplifygen3.types.network_connector_role_arn.NetworkConnectorRoleArn",
-        *,
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         tags: Optional["capo_amplifygen3.types.tag_map.TagMap"] = None,
     ) -> "capo_amplifygen3.types.create_network_connector_response.CreateNetworkConnectorResponse":
@@ -341,8 +341,8 @@ class NetworkConnector:
 
     def get_environments_for_network_connector(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,
@@ -403,8 +403,8 @@ class AsyncNetworkConnector:
 
     async def read(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.get_network_connector_response.GetNetworkConnectorResponse":
         """<p>Retrieves a network connector.</p>
@@ -453,8 +453,8 @@ class AsyncNetworkConnector:
 
     async def update(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
         subnet_ids: Optional[
             "capo_amplifygen3.types.subnet_id_list.SubnetIdList"
@@ -522,8 +522,8 @@ class AsyncNetworkConnector:
 
     async def delete(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
     ) -> "capo_amplifygen3.types.delete_network_connector_response.DeleteNetworkConnectorResponse":
         """<p>Deletes a network connector.</p>
@@ -632,11 +632,11 @@ class AsyncNetworkConnector:
 
     async def create_network_connector(
         self,
+        *,
         network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         subnet_ids: "capo_amplifygen3.types.subnet_id_list.SubnetIdList",
         security_group_ids: "capo_amplifygen3.types.security_group_id_list.SecurityGroupIdList",
         network_connector_role_arn: "capo_amplifygen3.types.network_connector_role_arn.NetworkConnectorRoleArn",
-        *,
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
         tags: Optional["capo_amplifygen3.types.tag_map.TagMap"] = None,
     ) -> "capo_amplifygen3.types.create_network_connector_response.CreateNetworkConnectorResponse":
@@ -696,8 +696,8 @@ class AsyncNetworkConnector:
 
     async def get_environments_for_network_connector(
         self,
-        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         *,
+        network_connector_name: "capo_amplifygen3.types.network_connector_name.NetworkConnectorName",
         config_overrides: Optional[AsyncAmplifyGen3ClientConfig] = None,
         max_results: Optional["capo_amplifygen3.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_amplifygen3.types.next_token.NextToken"] = None,

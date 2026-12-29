@@ -227,8 +227,8 @@ class AsyncMPAClient:
 
     async def get_policy_version(
         self,
-        policy_version_arn: "capo_mpa.types.qualified_policy_arn.QualifiedPolicyArn",
         *,
+        policy_version_arn: "capo_mpa.types.qualified_policy_arn.QualifiedPolicyArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.get_policy_version_response.GetPolicyVersionResponse":
         """<p>Returns details for the version of a policy. Policies define the permissions for team resources.</p>
@@ -285,10 +285,10 @@ class AsyncMPAClient:
 
     async def get_resource_policy(
         self,
+        *,
         resource_arn: "capo_mpa.types.string.String",
         policy_name: "capo_mpa.types.string.String",
         policy_type: "capo_mpa.types.policy_type.PolicyType",
-        *,
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Returns details about a policy for a resource.</p>
@@ -424,8 +424,8 @@ class AsyncMPAClient:
 
     async def list_policy_versions(
         self,
-        policy_arn: "capo_mpa.types.unqualified_policy_arn.UnqualifiedPolicyArn",
         *,
+        policy_arn: "capo_mpa.types.unqualified_policy_arn.UnqualifiedPolicyArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         max_results: Optional["capo_mpa.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mpa.types.token.Token"] = None,
@@ -482,8 +482,8 @@ class AsyncMPAClient:
 
     async def iter_list_policy_versions(
         self,
-        policy_arn: "capo_mpa.types.unqualified_policy_arn.UnqualifiedPolicyArn",
         *,
+        policy_arn: "capo_mpa.types.unqualified_policy_arn.UnqualifiedPolicyArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         max_results: Optional["capo_mpa.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mpa.types.token.Token"] = None,
@@ -491,10 +491,10 @@ class AsyncMPAClient:
         _token = next_token
         while True:
             _response = await self.list_policy_versions(
-                policy_arn=policy_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                policy_arn=policy_arn,
             )
             _page = _resolve_path(_response, ("policy_versions",))
             for _item in _page or []:
@@ -506,8 +506,8 @@ class AsyncMPAClient:
 
     async def list_resource_policies(
         self,
-        resource_arn: "capo_mpa.types.string.String",
         *,
+        resource_arn: "capo_mpa.types.string.String",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         max_results: Optional["capo_mpa.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mpa.types.token.Token"] = None,
@@ -564,8 +564,8 @@ class AsyncMPAClient:
 
     async def iter_list_resource_policies(
         self,
-        resource_arn: "capo_mpa.types.string.String",
         *,
+        resource_arn: "capo_mpa.types.string.String",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         max_results: Optional["capo_mpa.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mpa.types.token.Token"] = None,
@@ -573,8 +573,8 @@ class AsyncMPAClient:
         _token = next_token
         while True:
             _response = await self.list_resource_policies(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -588,8 +588,8 @@ class AsyncMPAClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_mpa.types.string.String",
         *,
+        resource_arn: "capo_mpa.types.string.String",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of the tags for a resource.</p>
@@ -648,9 +648,9 @@ class AsyncMPAClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_mpa.types.string.String",
         tags: "capo_mpa.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.tag_resource_response.TagResourceResponse":
         """<p>Creates or updates a resource tag. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources.</p>
@@ -710,9 +710,9 @@ class AsyncMPAClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_mpa.types.string.String",
         tag_keys: "capo_mpa.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a resource tag. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources. </p>
@@ -771,12 +771,12 @@ class AsyncMPAClient:
 
     async def create_approval_team(
         self,
+        *,
         approval_strategy: "capo_mpa.types.approval_strategy.ApprovalStrategy",
         approvers: "capo_mpa.types.approval_team_request_approvers.ApprovalTeamRequestApprovers",
         description: "capo_mpa.types.description.Description",
         policies: "capo_mpa.types.policies_references.PoliciesReferences",
         name: "capo_mpa.types.approval_team_name.ApprovalTeamName",
-        *,
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         client_token: Optional["capo_mpa.types.token.Token"] = None,
         tags: Optional["capo_mpa.types.tags.Tags"] = None,
@@ -851,8 +851,8 @@ class AsyncMPAClient:
 
     async def get_approval_team(
         self,
-        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.get_approval_team_response.GetApprovalTeamResponse":
         """<p>Returns details for an approval team.</p>
@@ -909,8 +909,8 @@ class AsyncMPAClient:
 
     async def update_approval_team(
         self,
-        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         approval_strategy: Optional[
             "capo_mpa.types.approval_strategy.ApprovalStrategy"
@@ -989,9 +989,9 @@ class AsyncMPAClient:
 
     async def delete_inactive_approval_team_version(
         self,
+        *,
         arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         version_id: "capo_mpa.types.string.String",
-        *,
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.delete_inactive_approval_team_version_response.DeleteInactiveApprovalTeamVersionResponse":
         """<p>Deletes an inactive approval team. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-health.html">Team health</a> in the <i>Multi-party approval User Guide</i>.</p> <p>You can also use this operation to delete a team draft. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/update-team.html#update-team-draft-status">Interacting with drafts</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -1126,8 +1126,8 @@ class AsyncMPAClient:
 
     async def start_active_approval_team_deletion(
         self,
-        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         pending_window_days: Optional[int] = None,
     ) -> "capo_mpa.types.start_active_approval_team_deletion_response.StartActiveApprovalTeamDeletionResponse":
@@ -1181,8 +1181,8 @@ class AsyncMPAClient:
 
     async def start_approval_team_baseline(
         self,
-        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         approver_ids: Optional[
             "capo_mpa.types.start_approval_team_baseline_approver_ids.StartApprovalTeamBaselineApproverIds"
@@ -1237,8 +1237,8 @@ class AsyncMPAClient:
 
     async def create_identity_source(
         self,
-        identity_source_parameters: "capo_mpa.types.identity_source_parameters.IdentitySourceParameters",
         *,
+        identity_source_parameters: "capo_mpa.types.identity_source_parameters.IdentitySourceParameters",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         client_token: Optional["capo_mpa.types.token.Token"] = None,
         tags: Optional["capo_mpa.types.tags.Tags"] = None,
@@ -1306,8 +1306,8 @@ class AsyncMPAClient:
 
     async def get_identity_source(
         self,
-        identity_source_arn: "capo_mpa.types.string.String",
         *,
+        identity_source_arn: "capo_mpa.types.string.String",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.get_identity_source_response.GetIdentitySourceResponse":
         """<p>Returns details for an identity source. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Identity Source</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -1356,8 +1356,8 @@ class AsyncMPAClient:
 
     async def delete_identity_source(
         self,
-        identity_source_arn: "capo_mpa.types.string.String",
         *,
+        identity_source_arn: "capo_mpa.types.string.String",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> None:
         """<p>Deletes an identity source. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Identity Source</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -1479,8 +1479,8 @@ class AsyncMPAClient:
 
     async def get_session(
         self,
-        session_arn: "capo_mpa.types.session_arn.SessionArn",
         *,
+        session_arn: "capo_mpa.types.session_arn.SessionArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.get_session_response.GetSessionResponse":
         """<p>Returns details for an approval session. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -1537,8 +1537,8 @@ class AsyncMPAClient:
 
     async def cancel_session(
         self,
-        session_arn: "capo_mpa.types.session_arn.SessionArn",
         *,
+        session_arn: "capo_mpa.types.session_arn.SessionArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
     ) -> "capo_mpa.types.cancel_session_response.CancelSessionResponse":
         """<p>Cancels an approval session. For more information, see <a href="https://docs.aws.amazon.com/mpa/latest/userguide/mpa-concepts.html">Session</a> in the <i>Multi-party approval User Guide</i>.</p>
@@ -1588,8 +1588,8 @@ class AsyncMPAClient:
 
     async def list_sessions(
         self,
-        approval_team_arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        approval_team_arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         max_results: Optional["capo_mpa.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mpa.types.token.Token"] = None,
@@ -1658,8 +1658,8 @@ class AsyncMPAClient:
 
     async def iter_list_sessions(
         self,
-        approval_team_arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         *,
+        approval_team_arn: "capo_mpa.types.approval_team_arn.ApprovalTeamArn",
         config_overrides: Optional[AsyncMPAClientConfig] = None,
         max_results: Optional["capo_mpa.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_mpa.types.token.Token"] = None,
@@ -1668,8 +1668,8 @@ class AsyncMPAClient:
         _token = next_token
         while True:
             _response = await self.list_sessions(
-                approval_team_arn=approval_team_arn,
                 config_overrides=config_overrides,
+                approval_team_arn=approval_team_arn,
                 max_results=max_results,
                 next_token=_token,
                 filters=filters,

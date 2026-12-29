@@ -43,10 +43,10 @@ class VpcEndpoint:
 
     def create(
         self,
+        *,
         name: "capo_opensearchserverless.types.vpc_endpoint_name.VpcEndpointName",
         vpc_id: "capo_opensearchserverless.types.vpc_id.VpcId",
         subnet_ids: "capo_opensearchserverless.types.subnet_ids.SubnetIds",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         security_group_ids: Optional[
             "capo_opensearchserverless.types.security_group_ids.SecurityGroupIds"
@@ -110,8 +110,8 @@ class VpcEndpoint:
 
     def delete(
         self,
-        id: "capo_opensearchserverless.types.vpc_endpoint_id.VpcEndpointId",
         *,
+        id: "capo_opensearchserverless.types.vpc_endpoint_id.VpcEndpointId",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -226,10 +226,10 @@ class AsyncVpcEndpoint:
 
     async def create(
         self,
+        *,
         name: "capo_opensearchserverless.types.vpc_endpoint_name.VpcEndpointName",
         vpc_id: "capo_opensearchserverless.types.vpc_id.VpcId",
         subnet_ids: "capo_opensearchserverless.types.subnet_ids.SubnetIds",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         security_group_ids: Optional[
             "capo_opensearchserverless.types.security_group_ids.SecurityGroupIds"
@@ -294,8 +294,8 @@ class AsyncVpcEndpoint:
 
     async def delete(
         self,
-        id: "capo_opensearchserverless.types.vpc_endpoint_id.VpcEndpointId",
         *,
+        id: "capo_opensearchserverless.types.vpc_endpoint_id.VpcEndpointId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"

@@ -224,6 +224,7 @@ class KafkaConnectClient:
 
     def create_connector(
         self,
+        *,
         capacity: "capo_kafkaconnect.types.capacity.Capacity",
         connector_configuration: "capo_kafkaconnect.types.connector_configuration.ConnectorConfiguration",
         connector_name: "capo_kafkaconnect.types.__string_min1_max128.__stringMin1Max128",
@@ -233,7 +234,6 @@ class KafkaConnectClient:
         kafka_connect_version: "capo_kafkaconnect.types.__string.__string",
         plugins: "capo_kafkaconnect.types.__list_of_plugin.__listOfPlugin",
         service_execution_role_arn: "capo_kafkaconnect.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaConnectClientConfig] = None,
         connector_description: Optional[
             "capo_kafkaconnect.types.__string_max1024.__stringMax1024"
@@ -338,10 +338,10 @@ class KafkaConnectClient:
 
     def create_custom_plugin(
         self,
+        *,
         content_type: "capo_kafkaconnect.types.custom_plugin_content_type.CustomPluginContentType",
         location: "capo_kafkaconnect.types.custom_plugin_location.CustomPluginLocation",
         name: "capo_kafkaconnect.types.__string_min1_max128.__stringMin1Max128",
-        *,
         config_overrides: Optional[KafkaConnectClientConfig] = None,
         description: Optional[
             "capo_kafkaconnect.types.__string_max1024.__stringMax1024"
@@ -406,9 +406,9 @@ class KafkaConnectClient:
 
     def create_worker_configuration(
         self,
+        *,
         name: "capo_kafkaconnect.types.__string_min1_max128.__stringMin1Max128",
         properties_file_content: "capo_kafkaconnect.types.__sensitive_string.__sensitiveString",
-        *,
         config_overrides: Optional[KafkaConnectClientConfig] = None,
         description: Optional[
             "capo_kafkaconnect.types.__string_max1024.__stringMax1024"
@@ -481,8 +481,8 @@ class KafkaConnectClient:
 
     def delete_connector(
         self,
-        connector_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        connector_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
         current_version: Optional["capo_kafkaconnect.types.__string.__string"] = None,
     ) -> "capo_kafkaconnect.types.delete_connector_response.DeleteConnectorResponse":
@@ -536,8 +536,8 @@ class KafkaConnectClient:
 
     def delete_custom_plugin(
         self,
-        custom_plugin_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        custom_plugin_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
     ) -> "capo_kafkaconnect.types.delete_custom_plugin_response.DeleteCustomPluginResponse":
         """<p>Deletes a custom plugin.</p>
@@ -587,8 +587,8 @@ class KafkaConnectClient:
 
     def delete_worker_configuration(
         self,
-        worker_configuration_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        worker_configuration_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
     ) -> "capo_kafkaconnect.types.delete_worker_configuration_response.DeleteWorkerConfigurationResponse":
         """<p>Deletes the specified worker configuration.</p>
@@ -638,8 +638,8 @@ class KafkaConnectClient:
 
     def describe_connector(
         self,
-        connector_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        connector_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
     ) -> (
         "capo_kafkaconnect.types.describe_connector_response.DescribeConnectorResponse"
@@ -701,8 +701,8 @@ class KafkaConnectClient:
 
     def describe_connector_operation(
         self,
-        connector_operation_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        connector_operation_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
     ) -> "capo_kafkaconnect.types.describe_connector_operation_response.DescribeConnectorOperationResponse":
         """<p>Returns information about the specified connector's operations.</p>
@@ -764,8 +764,8 @@ class KafkaConnectClient:
 
     def describe_custom_plugin(
         self,
-        custom_plugin_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        custom_plugin_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
     ) -> "capo_kafkaconnect.types.describe_custom_plugin_response.DescribeCustomPluginResponse":
         """<p>A summary description of the custom plugin.</p>
@@ -815,8 +815,8 @@ class KafkaConnectClient:
 
     def describe_worker_configuration(
         self,
-        worker_configuration_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        worker_configuration_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
     ) -> "capo_kafkaconnect.types.describe_worker_configuration_response.DescribeWorkerConfigurationResponse":
         """<p>Returns information about a worker configuration.</p>
@@ -878,8 +878,8 @@ class KafkaConnectClient:
 
     def list_connector_operations(
         self,
-        connector_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        connector_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
         max_results: Optional["capo_kafkaconnect.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafkaconnect.types.__string.__string"] = None,
@@ -937,8 +937,8 @@ class KafkaConnectClient:
 
     def iter_list_connector_operations(
         self,
-        connector_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        connector_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
         max_results: Optional["capo_kafkaconnect.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_kafkaconnect.types.__string.__string"] = None,
@@ -946,8 +946,8 @@ class KafkaConnectClient:
         _token = next_token
         while True:
             _response = self.list_connector_operations(
-                connector_arn=connector_arn,
                 config_overrides=config_overrides,
+                connector_arn=connector_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1133,8 +1133,8 @@ class KafkaConnectClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        resource_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
     ) -> "capo_kafkaconnect.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all the tags attached to the specified resource.</p>
@@ -1267,8 +1267,8 @@ class KafkaConnectClient:
 
     def pause_connector(
         self,
-        connector_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        connector_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
     ) -> "capo_kafkaconnect.types.pause_connector_response.PauseConnectorResponse":
         """<p>Pauses the specified connector. The operation runs asynchronously. To track the pause, pass the connector operation ARN from the response to <code>DescribeConnectorOperation</code>.</p>
@@ -1319,8 +1319,8 @@ class KafkaConnectClient:
 
     def restart_connector(
         self,
-        connector_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        connector_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
         only_failed_tasks: Optional[
             "capo_kafkaconnect.types.__boolean.__boolean"
@@ -1376,8 +1376,8 @@ class KafkaConnectClient:
 
     def resume_connector(
         self,
-        connector_arn: "capo_kafkaconnect.types.__string.__string",
         *,
+        connector_arn: "capo_kafkaconnect.types.__string.__string",
         config_overrides: Optional[KafkaConnectClientConfig] = None,
     ) -> "capo_kafkaconnect.types.resume_connector_response.ResumeConnectorResponse":
         """<p>Resumes the specified paused connector. The operation runs asynchronously. To track the resume, pass the connector operation ARN from the response to <code>DescribeConnectorOperation</code>.</p>
@@ -1428,9 +1428,9 @@ class KafkaConnectClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_kafkaconnect.types.__string.__string",
         tags: "capo_kafkaconnect.types.tags.Tags",
-        *,
         config_overrides: Optional[KafkaConnectClientConfig] = None,
     ) -> "capo_kafkaconnect.types.tag_resource_response.TagResourceResponse":
         """<p>Attaches tags to the specified resource.</p>
@@ -1483,9 +1483,9 @@ class KafkaConnectClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_kafkaconnect.types.__string.__string",
         tag_keys: "capo_kafkaconnect.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[KafkaConnectClientConfig] = None,
     ) -> "capo_kafkaconnect.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from the specified resource.</p>
@@ -1537,9 +1537,9 @@ class KafkaConnectClient:
 
     def update_connector(
         self,
+        *,
         connector_arn: "capo_kafkaconnect.types.__string.__string",
         current_version: "capo_kafkaconnect.types.__string.__string",
-        *,
         config_overrides: Optional[KafkaConnectClientConfig] = None,
         capacity: Optional[
             "capo_kafkaconnect.types.capacity_update.CapacityUpdate"

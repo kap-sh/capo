@@ -168,8 +168,8 @@ class SustainabilityClient:
 
     def get_estimated_carbon_emissions(
         self,
-        time_period: "capo_sustainability.types.time_period.TimePeriod",
         *,
+        time_period: "capo_sustainability.types.time_period.TimePeriod",
         config_overrides: Optional[SustainabilityClientConfig] = None,
         group_by: Optional[
             "capo_sustainability.types.dimension_list.DimensionList"
@@ -261,8 +261,8 @@ class SustainabilityClient:
 
     def iter_get_estimated_carbon_emissions(
         self,
-        time_period: "capo_sustainability.types.time_period.TimePeriod",
         *,
+        time_period: "capo_sustainability.types.time_period.TimePeriod",
         config_overrides: Optional[SustainabilityClientConfig] = None,
         group_by: Optional[
             "capo_sustainability.types.dimension_list.DimensionList"
@@ -287,8 +287,8 @@ class SustainabilityClient:
         _token = next_token
         while True:
             _response = self.get_estimated_carbon_emissions(
-                time_period=time_period,
                 config_overrides=config_overrides,
+                time_period=time_period,
                 group_by=group_by,
                 filter_by=filter_by,
                 emissions_types=emissions_types,
@@ -307,9 +307,9 @@ class SustainabilityClient:
 
     def get_estimated_carbon_emissions_dimension_values(
         self,
+        *,
         time_period: "capo_sustainability.types.time_period.TimePeriod",
         dimensions: "capo_sustainability.types.dimension_list.DimensionList",
-        *,
         config_overrides: Optional[SustainabilityClientConfig] = None,
         max_results: Optional[
             "capo_sustainability.types.max_results.MaxResults"
@@ -374,9 +374,9 @@ class SustainabilityClient:
 
     def iter_get_estimated_carbon_emissions_dimension_values(
         self,
+        *,
         time_period: "capo_sustainability.types.time_period.TimePeriod",
         dimensions: "capo_sustainability.types.dimension_list.DimensionList",
-        *,
         config_overrides: Optional[SustainabilityClientConfig] = None,
         max_results: Optional[
             "capo_sustainability.types.max_results.MaxResults"
@@ -386,9 +386,9 @@ class SustainabilityClient:
         _token = next_token
         while True:
             _response = self.get_estimated_carbon_emissions_dimension_values(
+                config_overrides=config_overrides,
                 time_period=time_period,
                 dimensions=dimensions,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -402,8 +402,8 @@ class SustainabilityClient:
 
     def get_estimated_water_allocation(
         self,
-        time_period: "capo_sustainability.types.time_period.TimePeriod",
         *,
+        time_period: "capo_sustainability.types.time_period.TimePeriod",
         config_overrides: Optional[SustainabilityClientConfig] = None,
         group_by: Optional[
             "capo_sustainability.types.dimension_list.DimensionList"
@@ -489,8 +489,8 @@ class SustainabilityClient:
 
     def iter_get_estimated_water_allocation(
         self,
-        time_period: "capo_sustainability.types.time_period.TimePeriod",
         *,
+        time_period: "capo_sustainability.types.time_period.TimePeriod",
         config_overrides: Optional[SustainabilityClientConfig] = None,
         group_by: Optional[
             "capo_sustainability.types.dimension_list.DimensionList"
@@ -512,8 +512,8 @@ class SustainabilityClient:
         _token = next_token
         while True:
             _response = self.get_estimated_water_allocation(
-                time_period=time_period,
                 config_overrides=config_overrides,
+                time_period=time_period,
                 group_by=group_by,
                 filter_by=filter_by,
                 allocation_types=allocation_types,
@@ -531,9 +531,9 @@ class SustainabilityClient:
 
     def get_estimated_water_allocation_dimension_values(
         self,
+        *,
         time_period: "capo_sustainability.types.time_period.TimePeriod",
         dimensions: "capo_sustainability.types.dimension_list.DimensionList",
-        *,
         config_overrides: Optional[SustainabilityClientConfig] = None,
         max_results: Optional[
             "capo_sustainability.types.max_results.MaxResults"
@@ -598,9 +598,9 @@ class SustainabilityClient:
 
     def iter_get_estimated_water_allocation_dimension_values(
         self,
+        *,
         time_period: "capo_sustainability.types.time_period.TimePeriod",
         dimensions: "capo_sustainability.types.dimension_list.DimensionList",
-        *,
         config_overrides: Optional[SustainabilityClientConfig] = None,
         max_results: Optional[
             "capo_sustainability.types.max_results.MaxResults"
@@ -610,9 +610,9 @@ class SustainabilityClient:
         _token = next_token
         while True:
             _response = self.get_estimated_water_allocation_dimension_values(
+                config_overrides=config_overrides,
                 time_period=time_period,
                 dimensions=dimensions,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )

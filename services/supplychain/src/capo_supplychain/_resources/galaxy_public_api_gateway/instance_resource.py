@@ -142,8 +142,8 @@ class InstanceResource:
 
     def read(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_instance_response.GetInstanceResponse":
         """<p>Enables you to programmatically retrieve the information related to an Amazon Web Services Supply Chain instance ID.</p>
@@ -201,8 +201,8 @@ class InstanceResource:
 
     def update(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
         instance_name: Optional[
             "capo_supplychain.types.instance_name.InstanceName"
@@ -269,8 +269,8 @@ class InstanceResource:
 
     def delete(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[SupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.delete_instance_response.DeleteInstanceResponse":
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain instance by deleting the KMS keys and relevant information associated with the API without using the Amazon Web Services console.</p> <p>This is an asynchronous operation. Upon receiving a DeleteInstance request, Amazon Web Services Supply Chain immediately returns a response with the instance resource, delete state while cleaning up all Amazon Web Services resources created during the instance creation process. You can use the GetInstance action to check the instance status.</p>
@@ -504,8 +504,8 @@ class AsyncInstanceResource:
 
     async def read(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.get_instance_response.GetInstanceResponse":
         """<p>Enables you to programmatically retrieve the information related to an Amazon Web Services Supply Chain instance ID.</p>
@@ -564,8 +564,8 @@ class AsyncInstanceResource:
 
     async def update(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
         instance_name: Optional[
             "capo_supplychain.types.instance_name.InstanceName"
@@ -633,8 +633,8 @@ class AsyncInstanceResource:
 
     async def delete(
         self,
-        instance_id: "capo_supplychain.types.uuid.UUID",
         *,
+        instance_id: "capo_supplychain.types.uuid.UUID",
         config_overrides: Optional[AsyncSupplyChainClientConfig] = None,
     ) -> "capo_supplychain.types.delete_instance_response.DeleteInstanceResponse":
         """<p>Enables you to programmatically delete an Amazon Web Services Supply Chain instance by deleting the KMS keys and relevant information associated with the API without using the Amazon Web Services console.</p> <p>This is an asynchronous operation. Upon receiving a DeleteInstance request, Amazon Web Services Supply Chain immediately returns a response with the instance resource, delete state while cleaning up all Amazon Web Services resources created during the instance creation process. You can use the GetInstance action to check the instance status.</p>

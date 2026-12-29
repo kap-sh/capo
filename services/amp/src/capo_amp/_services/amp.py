@@ -322,7 +322,7 @@ class ampClient:
         return response.output
 
     def list_tags_for_resource(
-        self, resource_arn: str, *, config_overrides: Optional[ampClientConfig] = None
+        self, *, resource_arn: str, config_overrides: Optional[ampClientConfig] = None
     ) -> "capo_amp.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>The <code>ListTagsForResource</code> operation returns the tags that are associated with an Amazon Managed Service for Prometheus resource. Currently, the only resources that can be tagged are scrapers, workspaces, and rule groups namespaces. </p>
 
@@ -369,9 +369,9 @@ class ampClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_amp.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.tag_resource_response.TagResourceResponse":
         """<p>The <code>TagResource</code> operation associates tags with an Amazon Managed Service for Prometheus resource. The only resources that can be tagged are rule groups namespaces, scrapers, and workspaces.</p> <p>If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag. To remove a tag, use <code>UntagResource</code>.</p>
@@ -421,9 +421,9 @@ class ampClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_amp.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags from an Amazon Managed Service for Prometheus resource. The only resources that can be tagged are rule groups namespaces, scrapers, and workspaces. </p>
@@ -473,10 +473,10 @@ class ampClient:
 
     def create_scraper(
         self,
+        *,
         scrape_configuration: "capo_amp.types.scrape_configuration.ScrapeConfiguration",
         source: "capo_amp.types.source.Source",
         destination: "capo_amp.types.destination.Destination",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         alias: Optional["capo_amp.types.scraper_alias.ScraperAlias"] = None,
         role_configuration: Optional[
@@ -563,8 +563,8 @@ class ampClient:
 
     def describe_scraper(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.describe_scraper_response.DescribeScraperResponse":
         """<p>The <code>DescribeScraper</code> operation displays information about an existing scraper.</p>
@@ -617,8 +617,8 @@ class ampClient:
 
     def wait_until_scraper_active(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -627,10 +627,10 @@ class ampClient:
         """Wait until a scraper reaches ACTIVE status
 
         Args:
-            scraper_id (str): <p>The ID of the scraper to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            scraper_id (str): <p>The ID of the scraper to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -639,7 +639,7 @@ class ampClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_scraper(  # noqa: F841
-                    scraper_id=scraper_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, scraper_id=scraper_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -673,8 +673,8 @@ class ampClient:
 
     def wait_until_scraper_deleted(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -683,10 +683,10 @@ class ampClient:
         """Wait until a scraper reaches DELETED status
 
         Args:
-            scraper_id (str): <p>The ID of the scraper to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            scraper_id (str): <p>The ID of the scraper to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -695,7 +695,7 @@ class ampClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_scraper(  # noqa: F841
-                    scraper_id=scraper_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, scraper_id=scraper_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -725,8 +725,8 @@ class ampClient:
 
     def update_scraper(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         config_overrides: Optional[ampClientConfig] = None,
         alias: Optional["capo_amp.types.scraper_alias.ScraperAlias"] = None,
         scrape_configuration: Optional[
@@ -812,8 +812,8 @@ class ampClient:
 
     def delete_scraper(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -962,9 +962,9 @@ class ampClient:
 
     def update_scraper_logging_configuration(
         self,
+        *,
         scraper_id: "capo_amp.types.scraper_id.ScraperId",
         logging_destination: "capo_amp.types.scraper_logging_destination.ScraperLoggingDestination",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         scraper_components: Optional[
             "capo_amp.types.scraper_components.ScraperComponents"
@@ -1020,8 +1020,8 @@ class ampClient:
 
     def describe_scraper_logging_configuration(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.describe_scraper_logging_configuration_response.DescribeScraperLoggingConfigurationResponse":
         """<p>Describes the logging configuration for a Amazon Managed Service for Prometheus scraper.</p>
@@ -1068,8 +1068,8 @@ class ampClient:
 
     def delete_scraper_logging_configuration(
         self,
-        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         *,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -1187,8 +1187,8 @@ class ampClient:
 
     def describe_workspace(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.describe_workspace_response.DescribeWorkspaceResponse":
         """<p>Returns information about an existing workspace. </p>
@@ -1236,8 +1236,8 @@ class ampClient:
 
     def wait_until_workspace_active(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -1246,10 +1246,10 @@ class ampClient:
         """Wait until a workspace reaches ACTIVE status
 
         Args:
-            workspace_id (str): <p>The ID of the workspace to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            workspace_id (str): <p>The ID of the workspace to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1258,7 +1258,7 @@ class ampClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_workspace(  # noqa: F841
-                    workspace_id=workspace_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, workspace_id=workspace_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -1295,8 +1295,8 @@ class ampClient:
 
     def wait_until_workspace_deleted(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -1305,10 +1305,10 @@ class ampClient:
         """Wait until a workspace reaches DELETED status
 
         Args:
-            workspace_id (str): <p>The ID of the workspace to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            workspace_id (str): <p>The ID of the workspace to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1317,7 +1317,7 @@ class ampClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_workspace(  # noqa: F841
-                    workspace_id=workspace_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, workspace_id=workspace_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -1344,8 +1344,8 @@ class ampClient:
 
     def update_workspace_alias(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         alias: Optional["capo_amp.types.workspace_alias.WorkspaceAlias"] = None,
         client_token: Optional[
@@ -1404,8 +1404,8 @@ class ampClient:
 
     def delete_workspace(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -1539,9 +1539,9 @@ class ampClient:
 
     def create_alert_manager_definition(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         data: "capo_amp.types.alert_manager_definition_data.AlertManagerDefinitionData",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -1600,8 +1600,8 @@ class ampClient:
 
     def describe_alert_manager_definition(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.describe_alert_manager_definition_response.DescribeAlertManagerDefinitionResponse":
         """<p>Retrieves the full information about the alert manager definition for a workspace.</p>
@@ -1649,9 +1649,9 @@ class ampClient:
 
     def put_alert_manager_definition(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         data: "capo_amp.types.alert_manager_definition_data.AlertManagerDefinitionData",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -1710,8 +1710,8 @@ class ampClient:
 
     def delete_alert_manager_definition(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -1765,10 +1765,10 @@ class ampClient:
 
     def create_anomaly_detector(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         alias: "capo_amp.types.anomaly_detector_alias.AnomalyDetectorAlias",
         configuration: "capo_amp.types.anomaly_detector_configuration.AnomalyDetectorConfiguration",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         evaluation_interval_in_seconds: Optional[
             "capo_amp.types.anomaly_detector_evaluation_interval.AnomalyDetectorEvaluationInterval"
@@ -1852,10 +1852,10 @@ class ampClient:
 
     def put_anomaly_detector(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         anomaly_detector_id: "capo_amp.types.anomaly_detector_id.AnomalyDetectorId",
         configuration: "capo_amp.types.anomaly_detector_configuration.AnomalyDetectorConfiguration",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         evaluation_interval_in_seconds: Optional[
             "capo_amp.types.anomaly_detector_evaluation_interval.AnomalyDetectorEvaluationInterval"
@@ -1933,9 +1933,9 @@ class ampClient:
 
     def describe_anomaly_detector(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         anomaly_detector_id: "capo_amp.types.anomaly_detector_id.AnomalyDetectorId",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.describe_anomaly_detector_response.DescribeAnomalyDetectorResponse":
         """<p>Retrieves detailed information about a specific anomaly detector, including its status and configuration.</p>
@@ -1985,9 +1985,9 @@ class ampClient:
 
     def wait_until_anomaly_detector_active(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         anomaly_detector_id: "capo_amp.types.anomaly_detector_id.AnomalyDetectorId",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -1996,11 +1996,11 @@ class ampClient:
         """Wait until the anomaly detector reaches ACTIVE status
 
         Args:
-            workspace_id (str): <p>The identifier of the workspace containing the anomaly detector.</p>
-            anomaly_detector_id (str): <p>The identifier of the anomaly detector to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            workspace_id (str): <p>The identifier of the workspace containing the anomaly detector.</p>
+            anomaly_detector_id (str): <p>The identifier of the anomaly detector to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2009,9 +2009,9 @@ class ampClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_anomaly_detector(  # noqa: F841
+                    config_overrides=config_overrides,
                     workspace_id=workspace_id,
                     anomaly_detector_id=anomaly_detector_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2048,9 +2048,9 @@ class ampClient:
 
     def wait_until_anomaly_detector_deleted(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         anomaly_detector_id: "capo_amp.types.anomaly_detector_id.AnomalyDetectorId",
-        *,
         max_wait_time: float,
         min_delay: float = 2,
         max_delay: float = 120,
@@ -2059,11 +2059,11 @@ class ampClient:
         """Wait until the anomaly detector reaches DELETED status
 
         Args:
-            workspace_id (str): <p>The identifier of the workspace containing the anomaly detector.</p>
-            anomaly_detector_id (str): <p>The identifier of the anomaly detector to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            workspace_id (str): <p>The identifier of the workspace containing the anomaly detector.</p>
+            anomaly_detector_id (str): <p>The identifier of the anomaly detector to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2072,9 +2072,9 @@ class ampClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_anomaly_detector(  # noqa: F841
+                    config_overrides=config_overrides,
                     workspace_id=workspace_id,
                     anomaly_detector_id=anomaly_detector_id,
-                    config_overrides=config_overrides,
                 )
             except ServiceError as e:
                 op_error = e
@@ -2101,9 +2101,9 @@ class ampClient:
 
     def delete_anomaly_detector(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         anomaly_detector_id: "capo_amp.types.anomaly_detector_id.AnomalyDetectorId",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -2159,8 +2159,8 @@ class ampClient:
 
     def list_anomaly_detectors(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         alias: Optional[
             "capo_amp.types.anomaly_detector_alias.AnomalyDetectorAlias"
@@ -2222,8 +2222,8 @@ class ampClient:
 
     def iter_list_anomaly_detectors(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         alias: Optional[
             "capo_amp.types.anomaly_detector_alias.AnomalyDetectorAlias"
@@ -2234,8 +2234,8 @@ class ampClient:
         _token = next_token
         while True:
             _response = self.list_anomaly_detectors(
-                workspace_id=workspace_id,
                 config_overrides=config_overrides,
+                workspace_id=workspace_id,
                 alias=alias,
                 max_results=max_results,
                 next_token=_token,
@@ -2250,9 +2250,9 @@ class ampClient:
 
     def create_logging_configuration(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         log_group_arn: "capo_amp.types.log_group_arn.LogGroupArn",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -2308,8 +2308,8 @@ class ampClient:
 
     def describe_logging_configuration(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.describe_logging_configuration_response.DescribeLoggingConfigurationResponse":
         """<p>Returns complete information about the current rules and alerting logging configuration of the workspace.</p> <note> <p>These logging configurations are only for rules and alerting logs.</p> </note>
@@ -2356,9 +2356,9 @@ class ampClient:
 
     def update_logging_configuration(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         log_group_arn: "capo_amp.types.log_group_arn.LogGroupArn",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -2415,8 +2415,8 @@ class ampClient:
 
     def delete_logging_configuration(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -2469,9 +2469,9 @@ class ampClient:
 
     def create_query_logging_configuration(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         destinations: "capo_amp.types.logging_destinations.LoggingDestinations",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -2527,8 +2527,8 @@ class ampClient:
 
     def describe_query_logging_configuration(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.describe_query_logging_configuration_response.DescribeQueryLoggingConfigurationResponse":
         """<p>Retrieves the details of the query logging configuration for the specified workspace.</p>
@@ -2575,9 +2575,9 @@ class ampClient:
 
     def update_query_logging_configuration(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         destinations: "capo_amp.types.logging_destinations.LoggingDestinations",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -2634,8 +2634,8 @@ class ampClient:
 
     def delete_query_logging_configuration(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -2688,10 +2688,10 @@ class ampClient:
 
     def create_rule_groups_namespace(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         name: "capo_amp.types.rule_groups_namespace_name.RuleGroupsNamespaceName",
         data: "capo_amp.types.rule_groups_namespace_data.RuleGroupsNamespaceData",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -2756,9 +2756,9 @@ class ampClient:
 
     def describe_rule_groups_namespace(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         name: "capo_amp.types.rule_groups_namespace_name.RuleGroupsNamespaceName",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.describe_rule_groups_namespace_response.DescribeRuleGroupsNamespaceResponse":
         """<p>Returns complete information about one rule groups namespace. To retrieve a list of rule groups namespaces, use <code>ListRuleGroupsNamespaces</code>.</p>
@@ -2808,10 +2808,10 @@ class ampClient:
 
     def put_rule_groups_namespace(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         name: "capo_amp.types.rule_groups_namespace_name.RuleGroupsNamespaceName",
         data: "capo_amp.types.rule_groups_namespace_data.RuleGroupsNamespaceData",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -2872,9 +2872,9 @@ class ampClient:
 
     def delete_rule_groups_namespace(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         name: "capo_amp.types.rule_groups_namespace_name.RuleGroupsNamespaceName",
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -2930,8 +2930,8 @@ class ampClient:
 
     def list_rule_groups_namespaces(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         name: Optional[
             "capo_amp.types.rule_groups_namespace_name.RuleGroupsNamespaceName"
@@ -2993,8 +2993,8 @@ class ampClient:
 
     def iter_list_rule_groups_namespaces(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         name: Optional[
             "capo_amp.types.rule_groups_namespace_name.RuleGroupsNamespaceName"
@@ -3005,8 +3005,8 @@ class ampClient:
         _token = next_token
         while True:
             _response = self.list_rule_groups_namespaces(
-                workspace_id=workspace_id,
                 config_overrides=config_overrides,
+                workspace_id=workspace_id,
                 name=name,
                 next_token=_token,
                 max_results=max_results,
@@ -3021,8 +3021,8 @@ class ampClient:
 
     def describe_workspace_configuration(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.describe_workspace_configuration_response.DescribeWorkspaceConfigurationResponse":
         """<p>Use this operation to return information about the configuration of a workspace. The configuration details returned include workspace configuration status, label set limits, and retention period.</p>
@@ -3070,8 +3070,8 @@ class ampClient:
 
     def update_workspace_configuration(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -3148,9 +3148,9 @@ class ampClient:
 
     def put_resource_policy(
         self,
+        *,
         workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         policy_document: str,
-        *,
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"
@@ -3212,8 +3212,8 @@ class ampClient:
 
     def describe_resource_policy(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
     ) -> "capo_amp.types.describe_resource_policy_response.DescribeResourcePolicyResponse":
         """<p>Returns information about the resource-based policy attached to an Amazon Managed Service for Prometheus workspace.</p>
@@ -3261,8 +3261,8 @@ class ampClient:
 
     def delete_resource_policy(
         self,
-        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         *,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
         config_overrides: Optional[ampClientConfig] = None,
         client_token: Optional[
             "capo_amp.types.idempotency_token.IdempotencyToken"

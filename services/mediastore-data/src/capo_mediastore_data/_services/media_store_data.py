@@ -178,8 +178,8 @@ class MediaStoreDataClient:
 
     def delete_object(
         self,
-        path: "capo_mediastore_data.types.path_naming.PathNaming",
         *,
+        path: "capo_mediastore_data.types.path_naming.PathNaming",
         config_overrides: Optional[MediaStoreDataClientConfig] = None,
     ) -> "capo_mediastore_data.types.delete_object_response.DeleteObjectResponse":
         """<p>Deletes an object at the specified path.</p>
@@ -225,8 +225,8 @@ class MediaStoreDataClient:
 
     def describe_object(
         self,
-        path: "capo_mediastore_data.types.path_naming.PathNaming",
         *,
+        path: "capo_mediastore_data.types.path_naming.PathNaming",
         config_overrides: Optional[MediaStoreDataClientConfig] = None,
     ) -> "capo_mediastore_data.types.describe_object_response.DescribeObjectResponse":
         """<p>Gets the headers for an object at the specified path.</p>
@@ -273,8 +273,8 @@ class MediaStoreDataClient:
     @contextmanager
     def get_object(
         self,
-        path: "capo_mediastore_data.types.path_naming.PathNaming",
         *,
+        path: "capo_mediastore_data.types.path_naming.PathNaming",
         config_overrides: Optional[MediaStoreDataClientConfig] = None,
         range: Optional["capo_mediastore_data.types.range_pattern.RangePattern"] = None,
     ) -> "Generator[capo_mediastore_data.types.get_object_response.GetObjectResponse]":
@@ -421,9 +421,9 @@ class MediaStoreDataClient:
 
     def put_object(
         self,
+        *,
         body: Body[Iterator[bytes]] | Iterator[bytes] | bytes,
         path: "capo_mediastore_data.types.path_naming.PathNaming",
-        *,
         config_overrides: Optional[MediaStoreDataClientConfig] = None,
         content_type: Optional[
             "capo_mediastore_data.types.content_type.ContentType"

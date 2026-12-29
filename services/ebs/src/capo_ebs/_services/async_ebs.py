@@ -190,9 +190,9 @@ class AsyncEBSClient:
 
     async def complete_snapshot(
         self,
+        *,
         snapshot_id: "capo_ebs.types.snapshot_id.SnapshotId",
         changed_blocks_count: "capo_ebs.types.changed_blocks_count.ChangedBlocksCount",
-        *,
         config_overrides: Optional[AsyncEBSClientConfig] = None,
         checksum: Optional["capo_ebs.types.checksum.Checksum"] = None,
         checksum_algorithm: Optional[
@@ -261,10 +261,10 @@ class AsyncEBSClient:
     @asynccontextmanager
     async def get_snapshot_block(
         self,
+        *,
         snapshot_id: "capo_ebs.types.snapshot_id.SnapshotId",
         block_index: "capo_ebs.types.block_index.BlockIndex",
         block_token: "capo_ebs.types.block_token.BlockToken",
-        *,
         config_overrides: Optional[AsyncEBSClientConfig] = None,
     ) -> "AsyncGenerator[capo_ebs.types.get_snapshot_block_response.GetSnapshotBlockResponse]":
         """<p>Returns the data in a block in an Amazon Elastic Block Store snapshot.</p> <note> <p>You should always retry requests that receive server (<code>5xx</code>) error responses, and <code>ThrottlingException</code> and <code>RequestThrottledException</code> client error responses. For more information see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/error-retries.html">Error retries</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p> </note>
@@ -328,8 +328,8 @@ class AsyncEBSClient:
 
     async def list_changed_blocks(
         self,
-        second_snapshot_id: "capo_ebs.types.snapshot_id.SnapshotId",
         *,
+        second_snapshot_id: "capo_ebs.types.snapshot_id.SnapshotId",
         config_overrides: Optional[AsyncEBSClientConfig] = None,
         first_snapshot_id: Optional["capo_ebs.types.snapshot_id.SnapshotId"] = None,
         next_token: Optional["capo_ebs.types.page_token.PageToken"] = None,
@@ -403,8 +403,8 @@ class AsyncEBSClient:
 
     async def iter_list_changed_blocks(
         self,
-        second_snapshot_id: "capo_ebs.types.snapshot_id.SnapshotId",
         *,
+        second_snapshot_id: "capo_ebs.types.snapshot_id.SnapshotId",
         config_overrides: Optional[AsyncEBSClientConfig] = None,
         first_snapshot_id: Optional["capo_ebs.types.snapshot_id.SnapshotId"] = None,
         next_token: Optional["capo_ebs.types.page_token.PageToken"] = None,
@@ -414,9 +414,9 @@ class AsyncEBSClient:
         _token = next_token
         while True:
             _response = await self.list_changed_blocks(
-                second_snapshot_id=second_snapshot_id,
                 config_overrides=config_overrides,
                 first_snapshot_id=first_snapshot_id,
+                second_snapshot_id=second_snapshot_id,
                 next_token=_token,
                 max_results=max_results,
                 starting_block_index=starting_block_index,
@@ -429,8 +429,8 @@ class AsyncEBSClient:
 
     async def list_snapshot_blocks(
         self,
-        snapshot_id: "capo_ebs.types.snapshot_id.SnapshotId",
         *,
+        snapshot_id: "capo_ebs.types.snapshot_id.SnapshotId",
         config_overrides: Optional[AsyncEBSClientConfig] = None,
         next_token: Optional["capo_ebs.types.page_token.PageToken"] = None,
         max_results: Optional["capo_ebs.types.max_results.MaxResults"] = None,
@@ -500,8 +500,8 @@ class AsyncEBSClient:
 
     async def iter_list_snapshot_blocks(
         self,
-        snapshot_id: "capo_ebs.types.snapshot_id.SnapshotId",
         *,
+        snapshot_id: "capo_ebs.types.snapshot_id.SnapshotId",
         config_overrides: Optional[AsyncEBSClientConfig] = None,
         next_token: Optional["capo_ebs.types.page_token.PageToken"] = None,
         max_results: Optional["capo_ebs.types.max_results.MaxResults"] = None,
@@ -510,8 +510,8 @@ class AsyncEBSClient:
         _token = next_token
         while True:
             _response = await self.list_snapshot_blocks(
-                snapshot_id=snapshot_id,
                 config_overrides=config_overrides,
+                snapshot_id=snapshot_id,
                 next_token=_token,
                 max_results=max_results,
                 starting_block_index=starting_block_index,
@@ -524,13 +524,13 @@ class AsyncEBSClient:
 
     async def put_snapshot_block(
         self,
+        *,
         snapshot_id: "capo_ebs.types.snapshot_id.SnapshotId",
         block_index: "capo_ebs.types.block_index.BlockIndex",
         block_data: Body[AsyncIterator[bytes]] | AsyncIterator[bytes] | bytes,
         data_length: "capo_ebs.types.data_length.DataLength",
         checksum: "capo_ebs.types.checksum.Checksum",
         checksum_algorithm: "capo_ebs.types.checksum_algorithm.ChecksumAlgorithm",
-        *,
         config_overrides: Optional[AsyncEBSClientConfig] = None,
         progress: Optional["capo_ebs.types.progress.Progress"] = None,
     ) -> "capo_ebs.types.put_snapshot_block_response.PutSnapshotBlockResponse":
@@ -603,8 +603,8 @@ class AsyncEBSClient:
 
     async def start_snapshot(
         self,
-        volume_size: "capo_ebs.types.volume_size.VolumeSize",
         *,
+        volume_size: "capo_ebs.types.volume_size.VolumeSize",
         config_overrides: Optional[AsyncEBSClientConfig] = None,
         parent_snapshot_id: Optional["capo_ebs.types.snapshot_id.SnapshotId"] = None,
         tags: Optional["capo_ebs.types.tags.Tags"] = None,

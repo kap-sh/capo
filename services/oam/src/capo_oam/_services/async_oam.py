@@ -202,10 +202,10 @@ class AsyncOAMClient:
 
     async def create_link(
         self,
+        *,
         label_template: "capo_oam.types.label_template.LabelTemplate",
         resource_types: "capo_oam.types.resource_types_input.ResourceTypesInput",
         sink_identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
-        *,
         config_overrides: Optional[AsyncOAMClientConfig] = None,
         tags: Optional["capo_oam.types.tag_map_input.TagMapInput"] = None,
         link_configuration: Optional[
@@ -268,8 +268,8 @@ class AsyncOAMClient:
 
     async def create_sink(
         self,
-        name: "capo_oam.types.sink_name.SinkName",
         *,
+        name: "capo_oam.types.sink_name.SinkName",
         config_overrides: Optional[AsyncOAMClientConfig] = None,
         tags: Optional["capo_oam.types.tag_map_input.TagMapInput"] = None,
     ) -> "capo_oam.types.create_sink_output.CreateSinkOutput":
@@ -320,8 +320,8 @@ class AsyncOAMClient:
 
     async def delete_link(
         self,
-        identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncOAMClientConfig] = None,
     ) -> "capo_oam.types.delete_link_output.DeleteLinkOutput":
         """<p>Deletes a link between a monitoring account sink and a source account. You must run this operation in the source account.</p>
@@ -369,8 +369,8 @@ class AsyncOAMClient:
 
     async def delete_sink(
         self,
-        identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncOAMClientConfig] = None,
     ) -> "capo_oam.types.delete_sink_output.DeleteSinkOutput":
         """<p>Deletes a sink. You must delete all links to a sink before you can delete that sink.</p>
@@ -419,8 +419,8 @@ class AsyncOAMClient:
 
     async def get_link(
         self,
-        identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncOAMClientConfig] = None,
         include_tags: Optional["capo_oam.types.include_tags.IncludeTags"] = None,
     ) -> "capo_oam.types.get_link_output.GetLinkOutput":
@@ -468,8 +468,8 @@ class AsyncOAMClient:
 
     async def get_sink(
         self,
-        identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncOAMClientConfig] = None,
         include_tags: Optional["capo_oam.types.include_tags.IncludeTags"] = None,
     ) -> "capo_oam.types.get_sink_output.GetSinkOutput":
@@ -517,8 +517,8 @@ class AsyncOAMClient:
 
     async def get_sink_policy(
         self,
-        sink_identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         *,
+        sink_identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncOAMClientConfig] = None,
     ) -> "capo_oam.types.get_sink_policy_output.GetSinkPolicyOutput":
         """<p>Returns the current sink policy attached to this sink. The sink policy specifies what accounts can attach to this sink as source accounts, and what types of data they can share.</p>
@@ -566,8 +566,8 @@ class AsyncOAMClient:
 
     async def list_attached_links(
         self,
-        sink_identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         *,
+        sink_identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncOAMClientConfig] = None,
         max_results: Optional[
             "capo_oam.types.list_attached_links_max_results.ListAttachedLinksMaxResults"
@@ -625,8 +625,8 @@ class AsyncOAMClient:
 
     async def iter_list_attached_links(
         self,
-        sink_identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         *,
+        sink_identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncOAMClientConfig] = None,
         max_results: Optional[
             "capo_oam.types.list_attached_links_max_results.ListAttachedLinksMaxResults"
@@ -636,10 +636,10 @@ class AsyncOAMClient:
         _token = next_token
         while True:
             _response = await self.list_attached_links(
-                sink_identifier=sink_identifier,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                sink_identifier=sink_identifier,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -803,8 +803,8 @@ class AsyncOAMClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_oam.types.arn.Arn",
         *,
+        resource_arn: "capo_oam.types.arn.Arn",
         config_overrides: Optional[AsyncOAMClientConfig] = None,
     ) -> "capo_oam.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Displays the tags associated with a resource. Both sinks and links support tagging.</p>
@@ -850,9 +850,9 @@ class AsyncOAMClient:
 
     async def put_sink_policy(
         self,
+        *,
         sink_identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         policy: "capo_oam.types.sink_policy.SinkPolicy",
-        *,
         config_overrides: Optional[AsyncOAMClientConfig] = None,
     ) -> "capo_oam.types.put_sink_policy_output.PutSinkPolicyOutput":
         """<p>Creates or updates the resource policy that grants permissions to source accounts to link to the monitoring account sink. When you create a sink policy, you can grant permissions to all accounts in an organization or to individual accounts.</p> <p>You can also use a sink policy to limit the types of data that is shared. The six types of services with their respective resource types that you can allow or deny are:</p> <ul> <li> <p> <b>Metrics</b> - Specify with <code>AWS::CloudWatch::Metric</code> </p> </li> <li> <p> <b>Log groups</b> - Specify with <code>AWS::Logs::LogGroup</code> </p> </li> <li> <p> <b>Traces</b> - Specify with <code>AWS::XRay::Trace</code> </p> </li> <li> <p> <b>Application Insights - Applications</b> - Specify with <code>AWS::ApplicationInsights::Application</code> </p> </li> <li> <p> <b>Internet Monitor</b> - Specify with <code>AWS::InternetMonitor::Monitor</code> </p> </li> <li> <p> <b>Application Signals</b> - Specify with <code>AWS::ApplicationSignals::Service</code> and <code>AWS::ApplicationSignals::ServiceLevelObjective</code> </p> </li> </ul> <p>See the examples in this section to see how to specify permitted source accounts and data types.</p>
@@ -902,9 +902,9 @@ class AsyncOAMClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_oam.types.arn.Arn",
         tags: "capo_oam.types.tag_map_input.TagMapInput",
-        *,
         config_overrides: Optional[AsyncOAMClientConfig] = None,
     ) -> "capo_oam.types.tag_resource_output.TagResourceOutput":
         """<p>Assigns one or more tags (key-value pairs) to the specified resource. Both sinks and links can be tagged. </p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values.</p> <p>Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters.</p> <p>You can use the <code>TagResource</code> action with a resource that already has tags. If you specify a new tag key for the alarm, this tag is appended to the list of tags associated with the alarm. If you specify a tag key that is already associated with the alarm, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a resource.</p> <important> <p>Unlike tagging permissions in other Amazon Web Services services, to tag or untag links and sinks you must have the <code>oam:ResourceTag</code> permission. The <code>iam:ResourceTag</code> permission does not allow you to tag and untag links and sinks.</p> </important>
@@ -953,9 +953,9 @@ class AsyncOAMClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_oam.types.arn.Arn",
         tag_keys: "capo_oam.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncOAMClientConfig] = None,
     ) -> "capo_oam.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes one or more tags from the specified resource.</p> <important> <p>Unlike tagging permissions in other Amazon Web Services services, to tag or untag links and sinks you must have the <code>oam:ResourceTag</code> permission. The <code>iam:TagResource</code> permission does not allow you to tag and untag links and sinks.</p> </important>
@@ -1003,9 +1003,9 @@ class AsyncOAMClient:
 
     async def update_link(
         self,
+        *,
         identifier: "capo_oam.types.resource_identifier.ResourceIdentifier",
         resource_types: "capo_oam.types.resource_types_input.ResourceTypesInput",
-        *,
         config_overrides: Optional[AsyncOAMClientConfig] = None,
         link_configuration: Optional[
             "capo_oam.types.link_configuration.LinkConfiguration"

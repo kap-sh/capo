@@ -50,8 +50,8 @@ class SecurityRequirementPackResource:
 
     def create(
         self,
-        name: "capo_securityagent.types.security_requirement_pack_name.SecurityRequirementPackName",
         *,
+        name: "capo_securityagent.types.security_requirement_pack_name.SecurityRequirementPackName",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
         description: Optional[str] = None,
         status: Optional[
@@ -118,8 +118,8 @@ class SecurityRequirementPackResource:
 
     def read(
         self,
-        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         *,
+        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.get_security_requirement_pack_output.GetSecurityRequirementPackOutput":
         """<p>Retrieves information about a security requirement pack.</p>
@@ -167,8 +167,8 @@ class SecurityRequirementPackResource:
 
     def update(
         self,
-        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         *,
+        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
         name: Optional[
             "capo_securityagent.types.security_requirement_pack_name.SecurityRequirementPackName"
@@ -233,8 +233,8 @@ class SecurityRequirementPackResource:
 
     def delete(
         self,
-        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         *,
+        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         config_overrides: Optional[SecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_security_requirement_pack_output.DeleteSecurityRequirementPackOutput":
         """<p>Deletes a customer managed security requirement pack and all its associated security requirements.</p>
@@ -346,8 +346,8 @@ class AsyncSecurityRequirementPackResource:
 
     async def create(
         self,
-        name: "capo_securityagent.types.security_requirement_pack_name.SecurityRequirementPackName",
         *,
+        name: "capo_securityagent.types.security_requirement_pack_name.SecurityRequirementPackName",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         description: Optional[str] = None,
         status: Optional[
@@ -415,8 +415,8 @@ class AsyncSecurityRequirementPackResource:
 
     async def read(
         self,
-        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         *,
+        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.get_security_requirement_pack_output.GetSecurityRequirementPackOutput":
         """<p>Retrieves information about a security requirement pack.</p>
@@ -465,8 +465,8 @@ class AsyncSecurityRequirementPackResource:
 
     async def update(
         self,
-        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         *,
+        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
         name: Optional[
             "capo_securityagent.types.security_requirement_pack_name.SecurityRequirementPackName"
@@ -532,8 +532,8 @@ class AsyncSecurityRequirementPackResource:
 
     async def delete(
         self,
-        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         *,
+        pack_id: "capo_securityagent.types.security_requirement_pack_id.SecurityRequirementPackId",
         config_overrides: Optional[AsyncSecurityAgentClientConfig] = None,
     ) -> "capo_securityagent.types.delete_security_requirement_pack_output.DeleteSecurityRequirementPackOutput":
         """<p>Deletes a customer managed security requirement pack and all its associated security requirements.</p>

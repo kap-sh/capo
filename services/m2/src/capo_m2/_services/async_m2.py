@@ -402,8 +402,8 @@ class Asyncm2Client:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_m2.types.arn.Arn",
         *,
+        resource_arn: "capo_m2.types.arn.Arn",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for the specified resource.</p>
@@ -452,9 +452,9 @@ class Asyncm2Client:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_m2.types.arn.Arn",
         tags: "capo_m2.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.tag_resource_response.TagResourceResponse":
         """<p>Adds one or more tags to the specified resource.</p>
@@ -506,9 +506,9 @@ class Asyncm2Client:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_m2.types.arn.Arn",
         tag_keys: "capo_m2.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified resource.</p>
@@ -559,10 +559,10 @@ class Asyncm2Client:
 
     async def create_application(
         self,
+        *,
         name: "capo_m2.types.entity_name.EntityName",
         engine_type: "capo_m2.types.engine_type.EngineType",
         definition: "capo_m2.types.definition.Definition",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         description: Optional[
             "capo_m2.types.entity_description.EntityDescription"
@@ -639,8 +639,8 @@ class Asyncm2Client:
 
     async def get_application(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_application_response.GetApplicationResponse":
         """<p>Describes the details of a specific application.</p>
@@ -689,9 +689,9 @@ class Asyncm2Client:
 
     async def update_application(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         current_application_version: "capo_m2.types.version.Version",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         description: Optional[
             "capo_m2.types.entity_description.EntityDescription"
@@ -753,8 +753,8 @@ class Asyncm2Client:
 
     async def delete_application(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes a specific application. You cannot delete a running application.</p>
@@ -890,9 +890,9 @@ class Asyncm2Client:
 
     async def cancel_batch_job_execution(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         execution_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         auth_secrets_manager_arn: Optional[
             "capo_m2.types.auth_secrets_manager_arn.AuthSecretsManagerArn"
@@ -950,9 +950,9 @@ class Asyncm2Client:
 
     async def create_data_set_export_task(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         export_config: "capo_m2.types.data_set_export_config.DataSetExportConfig",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         client_token: Optional["capo_m2.types.client_token.ClientToken"] = None,
         kms_key_id: Optional["capo_m2.types.kms_key_id.KMSKeyId"] = None,
@@ -1014,9 +1014,9 @@ class Asyncm2Client:
 
     async def create_data_set_import_task(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         import_config: "capo_m2.types.data_set_import_config.DataSetImportConfig",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         client_token: Optional["capo_m2.types.client_token.ClientToken"] = None,
     ) -> "capo_m2.types.create_data_set_import_task_response.CreateDataSetImportTaskResponse":
@@ -1074,10 +1074,10 @@ class Asyncm2Client:
 
     async def create_deployment(
         self,
+        *,
         environment_id: "capo_m2.types.identifier.Identifier",
         application_id: "capo_m2.types.identifier.Identifier",
         application_version: "capo_m2.types.version.Version",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         client_token: Optional["capo_m2.types.client_token.ClientToken"] = None,
     ) -> "capo_m2.types.create_deployment_response.CreateDeploymentResponse":
@@ -1137,9 +1137,9 @@ class Asyncm2Client:
 
     async def delete_application_from_environment(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         environment_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.delete_application_from_environment_response.DeleteApplicationFromEnvironmentResponse":
         """<p>Deletes a specific application from the specific runtime environment where it was previously deployed. You cannot delete a runtime environment using DeleteEnvironment if any application has ever been deployed to it. This API removes the association of the application with the runtime environment so you can delete the environment smoothly.</p>
@@ -1191,9 +1191,9 @@ class Asyncm2Client:
 
     async def get_application_version(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         application_version: "capo_m2.types.version.Version",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_application_version_response.GetApplicationVersionResponse":
         """<p>Returns details about a specific version of a specific application.</p>
@@ -1244,9 +1244,9 @@ class Asyncm2Client:
 
     async def get_batch_job_execution(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         execution_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_batch_job_execution_response.GetBatchJobExecutionResponse":
         """<p>Gets the details of a specific batch job execution for a specific application.</p>
@@ -1297,9 +1297,9 @@ class Asyncm2Client:
 
     async def get_data_set_details(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         data_set_name: "capo_m2.types.string200.String200",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_data_set_details_response.GetDataSetDetailsResponse":
         """<p>Gets the details of a specific data set.</p>
@@ -1353,9 +1353,9 @@ class Asyncm2Client:
 
     async def get_data_set_export_task(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         task_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_data_set_export_task_response.GetDataSetExportTaskResponse":
         """<p>Gets the status of a data set import task initiated with the <a>CreateDataSetExportTask</a> operation.</p>
@@ -1406,9 +1406,9 @@ class Asyncm2Client:
 
     async def get_data_set_import_task(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         task_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_data_set_import_task_response.GetDataSetImportTaskResponse":
         """<p>Gets the status of a data set import task initiated with the <a>CreateDataSetImportTask</a> operation.</p>
@@ -1459,9 +1459,9 @@ class Asyncm2Client:
 
     async def get_deployment(
         self,
+        *,
         deployment_id: "capo_m2.types.identifier.Identifier",
         application_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_deployment_response.GetDeploymentResponse":
         """<p>Gets details of a specific deployment with a given deployment identifier.</p>
@@ -1512,8 +1512,8 @@ class Asyncm2Client:
 
     async def list_application_versions(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1570,8 +1570,8 @@ class Asyncm2Client:
 
     async def iter_list_application_versions(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1579,10 +1579,10 @@ class Asyncm2Client:
         _token = next_token
         while True:
             _response = await self.list_application_versions(
-                application_id=application_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                application_id=application_id,
             )
             _page = _resolve_path(_response, ("application_versions",))
             for _item in _page or []:
@@ -1594,8 +1594,8 @@ class Asyncm2Client:
 
     async def list_batch_job_definitions(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1656,8 +1656,8 @@ class Asyncm2Client:
 
     async def iter_list_batch_job_definitions(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1666,10 +1666,10 @@ class Asyncm2Client:
         _token = next_token
         while True:
             _response = await self.list_batch_job_definitions(
-                application_id=application_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                application_id=application_id,
                 prefix=prefix,
             )
             _page = _resolve_path(_response, ("batch_job_definitions",))
@@ -1682,8 +1682,8 @@ class Asyncm2Client:
 
     async def list_batch_job_executions(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1762,8 +1762,8 @@ class Asyncm2Client:
 
     async def iter_list_batch_job_executions(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1778,10 +1778,10 @@ class Asyncm2Client:
         _token = next_token
         while True:
             _response = await self.list_batch_job_executions(
-                application_id=application_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                application_id=application_id,
                 execution_ids=execution_ids,
                 job_name=job_name,
                 status=status,
@@ -1798,9 +1798,9 @@ class Asyncm2Client:
 
     async def list_batch_job_restart_points(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         execution_id: "capo_m2.types.identifier.Identifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         auth_secrets_manager_arn: Optional[
             "capo_m2.types.auth_secrets_manager_arn.AuthSecretsManagerArn"
@@ -1858,8 +1858,8 @@ class Asyncm2Client:
 
     async def list_data_set_export_history(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1916,8 +1916,8 @@ class Asyncm2Client:
 
     async def iter_list_data_set_export_history(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1925,10 +1925,10 @@ class Asyncm2Client:
         _token = next_token
         while True:
             _response = await self.list_data_set_export_history(
-                application_id=application_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                application_id=application_id,
             )
             _page = _resolve_path(_response, ("data_set_export_tasks",))
             for _item in _page or []:
@@ -1940,8 +1940,8 @@ class Asyncm2Client:
 
     async def list_data_set_import_history(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -1998,8 +1998,8 @@ class Asyncm2Client:
 
     async def iter_list_data_set_import_history(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -2007,10 +2007,10 @@ class Asyncm2Client:
         _token = next_token
         while True:
             _response = await self.list_data_set_import_history(
-                application_id=application_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                application_id=application_id,
             )
             _page = _resolve_path(_response, ("data_set_import_tasks",))
             for _item in _page or []:
@@ -2022,8 +2022,8 @@ class Asyncm2Client:
 
     async def list_data_sets(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -2091,8 +2091,8 @@ class Asyncm2Client:
 
     async def iter_list_data_sets(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -2102,8 +2102,8 @@ class Asyncm2Client:
         _token = next_token
         while True:
             _response = await self.list_data_sets(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 next_token=_token,
                 max_results=max_results,
                 prefix=prefix,
@@ -2119,8 +2119,8 @@ class Asyncm2Client:
 
     async def list_deployments(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -2177,8 +2177,8 @@ class Asyncm2Client:
 
     async def iter_list_deployments(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         next_token: Optional["capo_m2.types.next_token.NextToken"] = None,
         max_results: Optional["capo_m2.types.max_results.MaxResults"] = None,
@@ -2186,10 +2186,10 @@ class Asyncm2Client:
         _token = next_token
         while True:
             _response = await self.list_deployments(
-                application_id=application_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                application_id=application_id,
             )
             _page = _resolve_path(_response, ("deployments",))
             for _item in _page or []:
@@ -2201,8 +2201,8 @@ class Asyncm2Client:
 
     async def start_application(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.start_application_response.StartApplicationResponse":
         """<p>Starts an application that is currently stopped.</p>
@@ -2252,9 +2252,9 @@ class Asyncm2Client:
 
     async def start_batch_job(
         self,
+        *,
         application_id: "capo_m2.types.identifier.Identifier",
         batch_job_identifier: "capo_m2.types.batch_job_identifier.BatchJobIdentifier",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         job_params: Optional[
             "capo_m2.types.batch_job_parameters_map.BatchJobParametersMap"
@@ -2318,8 +2318,8 @@ class Asyncm2Client:
 
     async def stop_application(
         self,
-        application_id: "capo_m2.types.identifier.Identifier",
         *,
+        application_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         force_stop: Optional["capo_m2.types.boolean.Boolean"] = None,
     ) -> "capo_m2.types.stop_application_response.StopApplicationResponse":
@@ -2373,10 +2373,10 @@ class Asyncm2Client:
 
     async def create_environment(
         self,
+        *,
         name: "capo_m2.types.entity_name.EntityName",
         instance_type: "capo_m2.types.string20.String20",
         engine_type: "capo_m2.types.engine_type.EngineType",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         description: Optional[
             "capo_m2.types.entity_description.EntityDescription"
@@ -2487,8 +2487,8 @@ class Asyncm2Client:
 
     async def get_environment(
         self,
-        environment_id: "capo_m2.types.identifier.Identifier",
         *,
+        environment_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_environment_response.GetEnvironmentResponse":
         """<p>Describes a specific runtime environment.</p>
@@ -2537,8 +2537,8 @@ class Asyncm2Client:
 
     async def update_environment(
         self,
-        environment_id: "capo_m2.types.identifier.Identifier",
         *,
+        environment_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         desired_capacity: Optional["capo_m2.types.capacity_value.CapacityValue"] = None,
         instance_type: Optional["capo_m2.types.string20.String20"] = None,
@@ -2615,8 +2615,8 @@ class Asyncm2Client:
 
     async def delete_environment(
         self,
-        environment_id: "capo_m2.types.identifier.Identifier",
         *,
+        environment_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.delete_environment_response.DeleteEnvironmentResponse":
         """<p>Deletes a specific runtime environment. The environment cannot contain deployed applications. If it does, you must delete those applications before you delete the environment.</p>

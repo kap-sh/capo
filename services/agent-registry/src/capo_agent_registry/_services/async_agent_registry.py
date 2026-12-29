@@ -180,8 +180,8 @@ class AsyncAgentRegistryClient:
 
     async def batch_get_discoverable_registry_record(
         self,
-        entries: "capo_agent_registry.types.registry_records_entry_list.RegistryRecordsEntryList",
         *,
+        entries: "capo_agent_registry.types.registry_records_entry_list.RegistryRecordsEntryList",
         config_overrides: Optional[AsyncAgentRegistryClientConfig] = None,
     ) -> "capo_agent_registry.types.batch_get_discoverable_registry_record_response.BatchGetDiscoverableRegistryRecordResponse":
         """<p> Retrieves multiple discoverable registry records by ID from a single registry. Records that cannot be retrieved are reported individually in the <code>errors</code> list rather than failing the entire request. For each skill record that has a skill package, the operation also returns <code>artifact</code>. It contains a short-lived download URL and a SHA-256 checksum for the package of the record's latest approved revision. If the registry can't create a download URL for a package, the whole request fails.</p>
@@ -243,8 +243,8 @@ class AsyncAgentRegistryClient:
 
     async def list_discoverable_registry_records(
         self,
-        registry_id: "capo_agent_registry.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AsyncAgentRegistryClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -320,8 +320,8 @@ class AsyncAgentRegistryClient:
 
     async def iter_list_discoverable_registry_records(
         self,
-        registry_id: "capo_agent_registry.types.registry_identifier.RegistryIdentifier",
         *,
+        registry_id: "capo_agent_registry.types.registry_identifier.RegistryIdentifier",
         config_overrides: Optional[AsyncAgentRegistryClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -332,8 +332,8 @@ class AsyncAgentRegistryClient:
         _token = next_token
         while True:
             _response = await self.list_discoverable_registry_records(
-                registry_id=registry_id,
                 config_overrides=config_overrides,
+                registry_id=registry_id,
                 max_results=max_results,
                 next_token=_token,
                 filters=filters,
@@ -348,9 +348,9 @@ class AsyncAgentRegistryClient:
 
     async def search_discoverable_registry_records(
         self,
+        *,
         search_query: "capo_agent_registry.types.search_query.SearchQuery",
         registry_ids: "capo_agent_registry.types.registry_id_list.RegistryIdList",
-        *,
         config_overrides: Optional[AsyncAgentRegistryClientConfig] = None,
         max_results: Optional[int] = None,
         filters: Optional[
@@ -445,9 +445,9 @@ class AsyncAgentRegistryClient:
 
     async def iter_search_discoverable_registry_records(
         self,
+        *,
         search_query: "capo_agent_registry.types.search_query.SearchQuery",
         registry_ids: "capo_agent_registry.types.registry_id_list.RegistryIdList",
-        *,
         config_overrides: Optional[AsyncAgentRegistryClientConfig] = None,
         max_results: Optional[int] = None,
         filters: Optional[
@@ -461,9 +461,9 @@ class AsyncAgentRegistryClient:
         _token = next_token
         while True:
             _response = await self.search_discoverable_registry_records(
+                config_overrides=config_overrides,
                 search_query=search_query,
                 registry_ids=registry_ids,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 filters=filters,
                 search_type=search_type,

@@ -178,8 +178,8 @@ class SimpleDBv2Client:
 
     def get_export(
         self,
-        export_arn: "capo_simpledbv2.types.export_arn.ExportArn",
         *,
+        export_arn: "capo_simpledbv2.types.export_arn.ExportArn",
         config_overrides: Optional[SimpleDBv2ClientConfig] = None,
     ) -> "capo_simpledbv2.types.get_export_response.GetExportResponse":
         """Returns information for an existing domain export.
@@ -229,8 +229,8 @@ class SimpleDBv2Client:
 
     def wait_until_export_succeeded(
         self,
-        export_arn: "capo_simpledbv2.types.export_arn.ExportArn",
         *,
+        export_arn: "capo_simpledbv2.types.export_arn.ExportArn",
         max_wait_time: float,
         min_delay: float = 30,
         max_delay: float = 120,
@@ -239,10 +239,10 @@ class SimpleDBv2Client:
         """Wait for export_succeeded.
 
         Args:
-            export_arn (str): Unique ARN identifier of the export.
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            export_arn (str): Unique ARN identifier of the export.
         """
         start = time.monotonic()
         attempt = 0
@@ -251,7 +251,7 @@ class SimpleDBv2Client:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_export(  # noqa: F841
-                    export_arn=export_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, export_arn=export_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -365,9 +365,9 @@ class SimpleDBv2Client:
 
     def start_domain_export(
         self,
+        *,
         domain_name: "capo_simpledbv2.types.domain_name.DomainName",
         s3_bucket: "capo_simpledbv2.types.s3_bucket_name.S3BucketName",
-        *,
         config_overrides: Optional[SimpleDBv2ClientConfig] = None,
         client_token: Optional[
             "capo_simpledbv2.types.idempotency_token.IdempotencyToken"

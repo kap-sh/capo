@@ -49,10 +49,10 @@ class ServiceTemplateVersionResource:
 
     def create(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         source: "capo_proton.types.template_version_source_input.TemplateVersionSourceInput",
         compatible_environment_templates: "capo_proton.types.compatible_environment_template_input_list.CompatibleEnvironmentTemplateInputList",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         client_token: Optional["capo_proton.types.client_token.ClientToken"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -154,10 +154,10 @@ class ServiceTemplateVersionResource:
 
     def read(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_template_version_output.GetServiceTemplateVersionOutput":
         """<p>Get detailed data for a major or minor version of a service template.</p>
@@ -221,10 +221,10 @@ class ServiceTemplateVersionResource:
 
     def update(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         status: Optional[
@@ -324,10 +324,10 @@ class ServiceTemplateVersionResource:
 
     def delete(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[ProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_service_template_version_output.DeleteServiceTemplateVersionOutput":
         """<p>If no other minor versions of a service template exist, delete a major version of the service template if it's not the <code>Recommended</code> version. Delete the <code>Recommended</code> version of the service template if no other major versions or minor versions of the service template exist. A major version of a service template is a version that <i>isn't</i> backwards compatible.</p> <p>Delete a minor version of a service template if it's not the <code>Recommended</code> version. Delete a <code>Recommended</code> minor version of the service template if no other minor versions of the service template exist. A minor version of a service template is a version that's backwards compatible.</p>
@@ -392,8 +392,8 @@ class ServiceTemplateVersionResource:
 
     def list(
         self,
-        template_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        template_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[ProtonClientConfig] = None,
         next_token: Optional["capo_proton.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -474,10 +474,10 @@ class AsyncServiceTemplateVersionResource:
 
     async def create(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         source: "capo_proton.types.template_version_source_input.TemplateVersionSourceInput",
         compatible_environment_templates: "capo_proton.types.compatible_environment_template_input_list.CompatibleEnvironmentTemplateInputList",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         client_token: Optional["capo_proton.types.client_token.ClientToken"] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
@@ -580,10 +580,10 @@ class AsyncServiceTemplateVersionResource:
 
     async def read(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.get_service_template_version_output.GetServiceTemplateVersionOutput":
         """<p>Get detailed data for a major or minor version of a service template.</p>
@@ -648,10 +648,10 @@ class AsyncServiceTemplateVersionResource:
 
     async def update(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         description: Optional["capo_proton.types.description.Description"] = None,
         status: Optional[
@@ -752,10 +752,10 @@ class AsyncServiceTemplateVersionResource:
 
     async def delete(
         self,
+        *,
         template_name: "capo_proton.types.resource_name.ResourceName",
         major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
         minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
-        *,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
     ) -> "capo_proton.types.delete_service_template_version_output.DeleteServiceTemplateVersionOutput":
         """<p>If no other minor versions of a service template exist, delete a major version of the service template if it's not the <code>Recommended</code> version. Delete the <code>Recommended</code> version of the service template if no other major versions or minor versions of the service template exist. A major version of a service template is a version that <i>isn't</i> backwards compatible.</p> <p>Delete a minor version of a service template if it's not the <code>Recommended</code> version. Delete a <code>Recommended</code> minor version of the service template if no other minor versions of the service template exist. A minor version of a service template is a version that's backwards compatible.</p>
@@ -821,8 +821,8 @@ class AsyncServiceTemplateVersionResource:
 
     async def list(
         self,
-        template_name: "capo_proton.types.resource_name.ResourceName",
         *,
+        template_name: "capo_proton.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         next_token: Optional["capo_proton.types.next_token.NextToken"] = None,
         max_results: Optional[

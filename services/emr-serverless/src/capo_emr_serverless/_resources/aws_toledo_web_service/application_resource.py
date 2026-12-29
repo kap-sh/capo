@@ -74,9 +74,9 @@ class ApplicationResource:
 
     def create(
         self,
+        *,
         release_label: "capo_emr_serverless.types.release_label.ReleaseLabel",
         type: "capo_emr_serverless.types.engine_type.EngineType",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         name: Optional[
             "capo_emr_serverless.types.application_name.ApplicationName"
@@ -246,8 +246,8 @@ class ApplicationResource:
 
     def read(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.get_application_response.GetApplicationResponse":
         """<p>Displays detailed information about a specified application.</p>
@@ -303,8 +303,8 @@ class ApplicationResource:
 
     def update(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         client_token: Optional[
             "capo_emr_serverless.types.client_token.ClientToken"
@@ -481,8 +481,8 @@ class ApplicationResource:
 
     def delete(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes an application. An application has to be in a stopped or created state in order to be deleted.</p>
@@ -586,10 +586,10 @@ class ApplicationResource:
 
     def get_resource_dashboard(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         resource_id: "capo_emr_serverless.types.resource_id.ResourceId",
         resource_type: "capo_emr_serverless.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[EMRServerlessClientConfig] = None,
         access_system_profile_logs: Optional[bool] = None,
     ) -> "capo_emr_serverless.types.get_resource_dashboard_response.GetResourceDashboardResponse":
@@ -643,8 +643,8 @@ class ApplicationResource:
 
     def start_application(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> (
         "capo_emr_serverless.types.start_application_response.StartApplicationResponse"
@@ -693,8 +693,8 @@ class ApplicationResource:
 
     def stop_application(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[EMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.stop_application_response.StopApplicationResponse":
         """<p>Stops a specified application and releases initial capacity if configured. All scheduled and running jobs must be completed or cancelled before stopping an application.</p>
@@ -745,9 +745,9 @@ class AsyncApplicationResource:
 
     async def create(
         self,
+        *,
         release_label: "capo_emr_serverless.types.release_label.ReleaseLabel",
         type: "capo_emr_serverless.types.engine_type.EngineType",
-        *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         name: Optional[
             "capo_emr_serverless.types.application_name.ApplicationName"
@@ -918,8 +918,8 @@ class AsyncApplicationResource:
 
     async def read(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.get_application_response.GetApplicationResponse":
         """<p>Displays detailed information about a specified application.</p>
@@ -976,8 +976,8 @@ class AsyncApplicationResource:
 
     async def update(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         client_token: Optional[
             "capo_emr_serverless.types.client_token.ClientToken"
@@ -1155,8 +1155,8 @@ class AsyncApplicationResource:
 
     async def delete(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes an application. An application has to be in a stopped or created state in order to be deleted.</p>
@@ -1262,10 +1262,10 @@ class AsyncApplicationResource:
 
     async def get_resource_dashboard(
         self,
+        *,
         application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         resource_id: "capo_emr_serverless.types.resource_id.ResourceId",
         resource_type: "capo_emr_serverless.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
         access_system_profile_logs: Optional[bool] = None,
     ) -> "capo_emr_serverless.types.get_resource_dashboard_response.GetResourceDashboardResponse":
@@ -1320,8 +1320,8 @@ class AsyncApplicationResource:
 
     async def start_application(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
     ) -> (
         "capo_emr_serverless.types.start_application_response.StartApplicationResponse"
@@ -1371,8 +1371,8 @@ class AsyncApplicationResource:
 
     async def stop_application(
         self,
-        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         *,
+        application_id: "capo_emr_serverless.types.application_id.ApplicationId",
         config_overrides: Optional[AsyncEMRServerlessClientConfig] = None,
     ) -> "capo_emr_serverless.types.stop_application_response.StopApplicationResponse":
         """<p>Stops a specified application and releases initial capacity if configured. All scheduled and running jobs must be completed or cancelled before stopping an application.</p>

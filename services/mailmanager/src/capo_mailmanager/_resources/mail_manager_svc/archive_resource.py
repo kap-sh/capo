@@ -49,8 +49,8 @@ class ArchiveResource:
 
     def create(
         self,
-        archive_name: "capo_mailmanager.types.archive_name_string.ArchiveNameString",
         *,
+        archive_name: "capo_mailmanager.types.archive_name_string.ArchiveNameString",
         config_overrides: Optional[MailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -130,8 +130,8 @@ class ArchiveResource:
 
     def read(
         self,
-        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         *,
+        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_archive_response.GetArchiveResponse":
         """<p>Retrieves the full details and current state of a specified email archive.</p>
@@ -189,8 +189,8 @@ class ArchiveResource:
 
     def update(
         self,
-        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         *,
+        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         config_overrides: Optional[MailManagerClientConfig] = None,
         archive_name: Optional[
             "capo_mailmanager.types.archive_name_string.ArchiveNameString"
@@ -262,8 +262,8 @@ class ArchiveResource:
 
     def delete(
         self,
-        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         *,
+        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         config_overrides: Optional[MailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_archive_response.DeleteArchiveResponse":
         """<p>Initiates deletion of an email archive. This changes the archive state to pending deletion. In this state, no new emails can be added, and existing archived emails become inaccessible (search, export, download). The archive and all of its contents will be permanently deleted 30 days after entering the pending deletion state, regardless of the configured retention period. </p>
@@ -390,8 +390,8 @@ class AsyncArchiveResource:
 
     async def create(
         self,
-        archive_name: "capo_mailmanager.types.archive_name_string.ArchiveNameString",
         *,
+        archive_name: "capo_mailmanager.types.archive_name_string.ArchiveNameString",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         client_token: Optional[
             "capo_mailmanager.types.idempotency_token.IdempotencyToken"
@@ -473,8 +473,8 @@ class AsyncArchiveResource:
 
     async def read(
         self,
-        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         *,
+        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.get_archive_response.GetArchiveResponse":
         """<p>Retrieves the full details and current state of a specified email archive.</p>
@@ -534,8 +534,8 @@ class AsyncArchiveResource:
 
     async def update(
         self,
-        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         *,
+        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
         archive_name: Optional[
             "capo_mailmanager.types.archive_name_string.ArchiveNameString"
@@ -609,8 +609,8 @@ class AsyncArchiveResource:
 
     async def delete(
         self,
-        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         *,
+        archive_id: "capo_mailmanager.types.archive_id_string.ArchiveIdString",
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
     ) -> "capo_mailmanager.types.delete_archive_response.DeleteArchiveResponse":
         """<p>Initiates deletion of an email archive. This changes the archive state to pending deletion. In this state, no new emails can be added, and existing archived emails become inaccessible (search, export, download). The archive and all of its contents will be permanently deleted 30 days after entering the pending deletion state, regardless of the configured retention period. </p>

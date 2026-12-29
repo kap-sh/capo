@@ -62,8 +62,8 @@ class VectorBucketResource:
 
     def create_vector_bucket(
         self,
-        vector_bucket_name: "capo_s3vectors.types.vector_bucket_name.VectorBucketName",
         *,
+        vector_bucket_name: "capo_s3vectors.types.vector_bucket_name.VectorBucketName",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         encryption_configuration: Optional[
             "capo_s3vectors.types.encryption_configuration.EncryptionConfiguration"
@@ -484,8 +484,8 @@ class VectorBucketResource:
 
     def put_vector_bucket_default_index_mode(
         self,
-        default_index_mode: "capo_s3vectors.types.index_mode.IndexMode",
         *,
+        default_index_mode: "capo_s3vectors.types.index_mode.IndexMode",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -547,8 +547,8 @@ class VectorBucketResource:
 
     def put_vector_bucket_logging(
         self,
-        vector_bucket_logging_status: "capo_s3vectors.types.vector_bucket_logging_status.VectorBucketLoggingStatus",
         *,
+        vector_bucket_logging_status: "capo_s3vectors.types.vector_bucket_logging_status.VectorBucketLoggingStatus",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -611,8 +611,8 @@ class VectorBucketResource:
 
     def put_vector_bucket_policy(
         self,
-        policy: "capo_s3vectors.types.vector_bucket_policy.VectorBucketPolicy",
         *,
+        policy: "capo_s3vectors.types.vector_bucket_policy.VectorBucketPolicy",
         config_overrides: Optional[S3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -679,8 +679,8 @@ class AsyncVectorBucketResource:
 
     async def create_vector_bucket(
         self,
-        vector_bucket_name: "capo_s3vectors.types.vector_bucket_name.VectorBucketName",
         *,
+        vector_bucket_name: "capo_s3vectors.types.vector_bucket_name.VectorBucketName",
         config_overrides: Optional[AsyncS3VectorsClientConfig] = None,
         encryption_configuration: Optional[
             "capo_s3vectors.types.encryption_configuration.EncryptionConfiguration"
@@ -1108,8 +1108,8 @@ class AsyncVectorBucketResource:
 
     async def put_vector_bucket_default_index_mode(
         self,
-        default_index_mode: "capo_s3vectors.types.index_mode.IndexMode",
         *,
+        default_index_mode: "capo_s3vectors.types.index_mode.IndexMode",
         config_overrides: Optional[AsyncS3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -1172,8 +1172,8 @@ class AsyncVectorBucketResource:
 
     async def put_vector_bucket_logging(
         self,
-        vector_bucket_logging_status: "capo_s3vectors.types.vector_bucket_logging_status.VectorBucketLoggingStatus",
         *,
+        vector_bucket_logging_status: "capo_s3vectors.types.vector_bucket_logging_status.VectorBucketLoggingStatus",
         config_overrides: Optional[AsyncS3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"
@@ -1237,8 +1237,8 @@ class AsyncVectorBucketResource:
 
     async def put_vector_bucket_policy(
         self,
-        policy: "capo_s3vectors.types.vector_bucket_policy.VectorBucketPolicy",
         *,
+        policy: "capo_s3vectors.types.vector_bucket_policy.VectorBucketPolicy",
         config_overrides: Optional[AsyncS3VectorsClientConfig] = None,
         vector_bucket_name: Optional[
             "capo_s3vectors.types.vector_bucket_name.VectorBucketName"

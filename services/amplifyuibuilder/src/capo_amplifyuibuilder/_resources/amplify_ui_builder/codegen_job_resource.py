@@ -43,10 +43,10 @@ class CodegenJobResource:
 
     def create(
         self,
+        *,
         app_id: "capo_amplifyuibuilder.types.app_id.AppId",
         environment_name: str,
         codegen_job_to_create: "capo_amplifyuibuilder.types.start_codegen_job_data.StartCodegenJobData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -103,10 +103,10 @@ class CodegenJobResource:
 
     def read(
         self,
+        *,
         app_id: "capo_amplifyuibuilder.types.app_id.AppId",
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_codegen_job_response.GetCodegenJobResponse":
         """<p>Returns an existing code generation job.</p>
@@ -157,9 +157,9 @@ class CodegenJobResource:
 
     def list(
         self,
+        *,
         app_id: "capo_amplifyuibuilder.types.app_id.AppId",
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -224,10 +224,10 @@ class AsyncCodegenJobResource:
 
     async def create(
         self,
+        *,
         app_id: "capo_amplifyuibuilder.types.app_id.AppId",
         environment_name: str,
         codegen_job_to_create: "capo_amplifyuibuilder.types.start_codegen_job_data.StartCodegenJobData",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -285,10 +285,10 @@ class AsyncCodegenJobResource:
 
     async def read(
         self,
+        *,
         app_id: "capo_amplifyuibuilder.types.app_id.AppId",
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_codegen_job_response.GetCodegenJobResponse":
         """<p>Returns an existing code generation job.</p>
@@ -340,9 +340,9 @@ class AsyncCodegenJobResource:
 
     async def list(
         self,
+        *,
         app_id: "capo_amplifyuibuilder.types.app_id.AppId",
         environment_name: str,
-        *,
         config_overrides: Optional[AsyncAmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[

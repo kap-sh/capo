@@ -114,8 +114,8 @@ class LoggingResource:
 
     def put_model_invocation_logging_configuration(
         self,
-        logging_config: "capo_bedrock.types.logging_config.LoggingConfig",
         *,
+        logging_config: "capo_bedrock.types.logging_config.LoggingConfig",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_model_invocation_logging_configuration_response.PutModelInvocationLoggingConfigurationResponse":
         """<p>Set the configuration values for model invocation logging.</p>
@@ -248,8 +248,8 @@ class AsyncLoggingResource:
 
     async def put_model_invocation_logging_configuration(
         self,
-        logging_config: "capo_bedrock.types.logging_config.LoggingConfig",
         *,
+        logging_config: "capo_bedrock.types.logging_config.LoggingConfig",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.put_model_invocation_logging_configuration_response.PutModelInvocationLoggingConfigurationResponse":
         """<p>Set the configuration values for model invocation logging.</p>

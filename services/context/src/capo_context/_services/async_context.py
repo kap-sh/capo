@@ -337,10 +337,10 @@ class AsyncContextClient:
 
     async def accept_curation_proposal(
         self,
+        *,
         curation_proposal_id: "capo_context.types.curation_proposal_id.CurationProposalId",
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         revision_id: "capo_context.types.curation_proposal_revision.CurationProposalRevision",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
     ) -> "capo_context.types.accept_curation_proposal_response.AcceptCurationProposalResponse":
@@ -409,9 +409,9 @@ class AsyncContextClient:
 
     async def agentic_retrieve(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         messages: "capo_context.types.message_list.MessageList",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         session_id: Optional["capo_context.types.session_id.SessionId"] = None,
         analysis_configuration: Optional[
@@ -505,9 +505,9 @@ class AsyncContextClient:
     @asynccontextmanager
     async def agentic_retrieve_stream(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         messages: "capo_context.types.message_list.MessageList",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         session_id: Optional["capo_context.types.session_id.SessionId"] = None,
         analysis_configuration: Optional[
@@ -607,9 +607,9 @@ class AsyncContextClient:
 
     async def associate_curation_policy(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         curation_policy_id: "capo_context.types.curation_policy_id.CurationPolicyId",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.associate_curation_policy_response.AssociateCurationPolicyResponse":
         """<p>Associates a curation policy with an agent context. The agent context enforces the policy's latest published version, including versions published later. Returns the association.</p>
@@ -667,8 +667,8 @@ class AsyncContextClient:
 
     async def cancel_ontology_induction(
         self,
-        ontology_induction_id: "capo_context.types.ontology_induction_identifier.OntologyInductionIdentifier",
         *,
+        ontology_induction_id: "capo_context.types.ontology_induction_identifier.OntologyInductionIdentifier",
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.cancel_ontology_induction_response.CancelOntologyInductionResponse":
         """<p>Cancels an ontology induction that is still <code>INDUCING</code>. The induction's status changes to <code>CANCELLED</code>, and no ontology is created.</p>
@@ -724,9 +724,9 @@ class AsyncContextClient:
 
     async def cancel_task(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         task_id: "capo_context.types.task_id.TaskId",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.cancel_task_response.CancelTaskResponse":
         """<p>Cancels a task that is <code>PENDING</code> or <code>IN_PROGRESS</code>. The task moves to <code>CANCELLING</code>, and then to <code>CANCELLED</code> when it stops. AWS Context keeps the change sets that the task already created. Canceling a <code>CANCELLED</code> task returns it unchanged. Canceling a <code>CANCELLING</code> task returns it unchanged, unless the task's work has already stopped, in which case the cancel completes and the task is returned as <code>CANCELLED</code>. Canceling a <code>COMPLETED</code> or <code>FAILED</code> task fails with <code>ConflictException</code>.</p>
@@ -796,8 +796,8 @@ class AsyncContextClient:
 
     async def create_agent_context(
         self,
-        connection_mappings: "capo_context.types.connection_mapping_list.ConnectionMappingList",
         *,
+        connection_mappings: "capo_context.types.connection_mapping_list.ConnectionMappingList",
         config_overrides: Optional[AsyncContextClientConfig] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
         name: Optional["capo_context.types.resource_name.ResourceName"] = None,
@@ -903,9 +903,9 @@ class AsyncContextClient:
 
     async def create_change_set(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         operations: "capo_context.types.change_set_operation_list.ChangeSetOperationList",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
         access_control_config: Optional[
@@ -987,10 +987,10 @@ class AsyncContextClient:
 
     async def create_connection(
         self,
+        *,
         name: "capo_context.types.resource_name.ResourceName",
         data_source: "capo_context.types.data_source_reference.DataSourceReference",
         ingestion_config: "capo_context.types.ingestion_config.IngestionConfig",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
         scope: Optional["capo_context.types.data_source_scope.DataSourceScope"] = None,
@@ -1088,9 +1088,9 @@ class AsyncContextClient:
 
     async def create_curation_policy(
         self,
+        *,
         name: "capo_context.types.resource_name.ResourceName",
         policy_document: "capo_context.types.policy_text.PolicyText",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
         description: Optional[
@@ -1169,9 +1169,9 @@ class AsyncContextClient:
 
     async def create_curation_policy_version(
         self,
+        *,
         curation_policy_id: "capo_context.types.curation_policy_id.CurationPolicyId",
         revision_id: "capo_context.types.curation_policy_revision.CurationPolicyRevision",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
     ) -> "capo_context.types.create_curation_policy_version_response.CreateCurationPolicyVersionResponse":
@@ -1235,10 +1235,10 @@ class AsyncContextClient:
 
     async def create_ontology(
         self,
+        *,
         name: "capo_context.types.ontology_name.OntologyName",
         source_format: "capo_context.types.ontology_source_format.OntologySourceFormat",
         source: "capo_context.types.ontology_source.OntologySource",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
         description: Optional[
@@ -1332,8 +1332,8 @@ class AsyncContextClient:
 
     async def delete_agent_context(
         self,
-        agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         *,
+        agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.delete_agent_context_response.DeleteAgentContextResponse":
         """<p>Deletes an agent context. Deletion is asynchronous. An agent context that does not exist or is already being deleted returns ResourceNotFoundException.</p>
@@ -1389,8 +1389,8 @@ class AsyncContextClient:
 
     async def delete_connection(
         self,
-        connection_id: "capo_context.types.connection_identifier.ConnectionIdentifier",
         *,
+        connection_id: "capo_context.types.connection_identifier.ConnectionIdentifier",
         config_overrides: Optional[AsyncContextClientConfig] = None,
         deletion_mode: Optional["capo_context.types.deletion_mode.DeletionMode"] = None,
     ) -> "capo_context.types.delete_connection_response.DeleteConnectionResponse":
@@ -1449,8 +1449,8 @@ class AsyncContextClient:
 
     async def delete_curation_policy(
         self,
-        curation_policy_id: "capo_context.types.curation_policy_id.CurationPolicyId",
         *,
+        curation_policy_id: "capo_context.types.curation_policy_id.CurationPolicyId",
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.delete_curation_policy_response.DeleteCurationPolicyResponse":
         """<p>Deletes a curation policy. While the policy is associated with any agent context, the request fails with <code>ConflictException</code>. Disassociate it with DisassociateCurationPolicy first. You can't delete a default policy that AWS Context created in your account: the request fails with <code>ConflictException</code>. Disassociate it instead. After the delete, GetCurationPolicy returns the policy with status <code>DELETED</code>, and ListCurationPolicies doesn't return it. Deleting a policy that is already deleted succeeds.</p>
@@ -1510,8 +1510,8 @@ class AsyncContextClient:
 
     async def delete_ontology(
         self,
-        ontology_id: "capo_context.types.ontology_identifier.OntologyIdentifier",
         *,
+        ontology_id: "capo_context.types.ontology_identifier.OntologyIdentifier",
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.delete_ontology_response.DeleteOntologyResponse":
         """<p>Deletes an ontology that you own and all of its versions. You can't delete an AWS managed ontology. While an agent context maps the ontology, the request fails with <code>ConflictException</code>. Remove the ontology from the agent context's connection mappings with UpdateAgentContext first. If an agent context mapped the ontology in the last 5 minutes, the request also fails with <code>ConflictException</code>, and you can retry later. A <code>DRAFT</code> ontology that an induction created is deleted together with its induction. Deleting an ontology that is already deleted succeeds. AWS Context never reuses the ID of a deleted ontology.</p>
@@ -1571,8 +1571,8 @@ class AsyncContextClient:
 
     async def delete_ontology_induction(
         self,
-        ontology_induction_id: "capo_context.types.ontology_induction_identifier.OntologyInductionIdentifier",
         *,
+        ontology_induction_id: "capo_context.types.ontology_induction_identifier.OntologyInductionIdentifier",
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.delete_ontology_induction_response.DeleteOntologyInductionResponse":
         """<p>Deletes an ontology induction. You can delete a <code>FAILED</code> or <code>CANCELLED</code> induction, or one whose ontology is <code>PUBLISHED</code> or was deleted after it was published. While the induction is <code>INDUCING</code>, or while its ontology is still a <code>DRAFT</code>, the request fails with <code>ConflictException</code>. To stop a running induction, call CancelOntologyInduction first. To delete a draft ontology and its induction together, call DeleteOntology. Deleting an induction doesn't change its published ontology.</p>
@@ -1632,8 +1632,8 @@ class AsyncContextClient:
 
     async def delete_resource_policy(
         self,
-        resource_arn: "capo_context.types.resource_policy_resource_arn.ResourcePolicyResourceArn",
         *,
+        resource_arn: "capo_context.types.resource_policy_resource_arn.ResourcePolicyResourceArn",
         config_overrides: Optional[AsyncContextClientConfig] = None,
         expected_revision_id: Optional[
             "capo_context.types.revision_id.RevisionId"
@@ -1695,9 +1695,9 @@ class AsyncContextClient:
 
     async def disassociate_curation_policy(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         curation_policy_id: "capo_context.types.curation_policy_id.CurationPolicyId",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.disassociate_curation_policy_response.DisassociateCurationPolicyResponse":
         """<p>Disassociates a curation policy from an agent context, so the agent context stops enforcing it.</p>
@@ -1754,10 +1754,10 @@ class AsyncContextClient:
 
     async def execute_sql(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         connection_id: "capo_context.types.connection_identifier.ConnectionIdentifier",
         query: "capo_context.types.sql_data_query.SqlDataQuery",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.execute_sql_response.ExecuteSqlResponse":
         """<p>Runs one read-only SQL query over the tables of a connection in an agent context, and returns the result as typed columns and rows. Use this to read structured data directly when you can write the query yourself. If the result's rows are larger than 5 MiB, the call fails with <code>ValidationException</code>. Add a <code>LIMIT</code> clause or select fewer columns.</p>
@@ -1838,8 +1838,8 @@ class AsyncContextClient:
 
     async def get_agent_context(
         self,
-        agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         *,
+        agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.get_agent_context_response.GetAgentContextResponse":
         """<p>Returns an agent context's configuration and status.</p>
@@ -1894,9 +1894,9 @@ class AsyncContextClient:
 
     async def get_change_set(
         self,
+        *,
         change_set_id: "capo_context.types.change_set_id.ChangeSetId",
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.get_change_set_response.GetChangeSetResponse":
         """<p>Returns one change set's metadata: its <code>status</code> and the other fields of the change set, without its operations. To see what the change set wrote, list its operations with ListChangeSetOperations. For <code>changeSetId</code>, pass a change set's <code>id</code> from ListChangeSets.</p>
@@ -1953,8 +1953,8 @@ class AsyncContextClient:
 
     async def get_connection(
         self,
-        connection_id: "capo_context.types.connection_identifier.ConnectionIdentifier",
         *,
+        connection_id: "capo_context.types.connection_identifier.ConnectionIdentifier",
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.get_connection_response.GetConnectionResponse":
         """<p>Returns a connection's configuration and status.</p>
@@ -2009,8 +2009,8 @@ class AsyncContextClient:
 
     async def get_curation_policy(
         self,
-        curation_policy_id: "capo_context.types.curation_policy_id.CurationPolicyId",
         *,
+        curation_policy_id: "capo_context.types.curation_policy_id.CurationPolicyId",
         config_overrides: Optional[AsyncContextClientConfig] = None,
         version: Optional[
             "capo_context.types.curation_policy_version.CurationPolicyVersion"
@@ -2071,9 +2071,9 @@ class AsyncContextClient:
 
     async def get_curation_proposal(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         curation_proposal_id: "capo_context.types.curation_proposal_id.CurationProposalId",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> (
         "capo_context.types.get_curation_proposal_response.GetCurationProposalResponse"
@@ -2132,8 +2132,8 @@ class AsyncContextClient:
 
     async def get_ontology(
         self,
-        ontology_id: "capo_context.types.ontology_identifier.OntologyIdentifier",
         *,
+        ontology_id: "capo_context.types.ontology_identifier.OntologyIdentifier",
         config_overrides: Optional[AsyncContextClientConfig] = None,
         version: Optional[
             "capo_context.types.ontology_version_string.OntologyVersionString"
@@ -2208,8 +2208,8 @@ class AsyncContextClient:
 
     async def get_ontology_induction(
         self,
-        ontology_induction_id: "capo_context.types.ontology_induction_identifier.OntologyInductionIdentifier",
         *,
+        ontology_induction_id: "capo_context.types.ontology_induction_identifier.OntologyInductionIdentifier",
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.get_ontology_induction_response.GetOntologyInductionResponse":
         """<p>Returns an ontology induction's status, and, once it is a draft, the ontology it created.</p>
@@ -2274,8 +2274,8 @@ class AsyncContextClient:
 
     async def get_resource_policy(
         self,
-        resource_arn: "capo_context.types.resource_policy_resource_arn.ResourcePolicyResourceArn",
         *,
+        resource_arn: "capo_context.types.resource_policy_resource_arn.ResourcePolicyResourceArn",
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Returns the resource-based policy attached to an agent context, with its revision ID.</p>
@@ -2334,9 +2334,9 @@ class AsyncContextClient:
 
     async def get_task(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         task_id: "capo_context.types.task_id.TaskId",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.get_task_response.GetTaskResponse":
         """<p>Returns a task's configuration, status, and results.</p>
@@ -2485,9 +2485,9 @@ class AsyncContextClient:
 
     async def list_change_set_operations(
         self,
+        *,
         change_set_id: "capo_context.types.change_set_id.ChangeSetId",
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         max_results: Optional["capo_context.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2566,9 +2566,9 @@ class AsyncContextClient:
 
     async def iter_list_change_set_operations(
         self,
+        *,
         change_set_id: "capo_context.types.change_set_id.ChangeSetId",
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         max_results: Optional["capo_context.types.max_results.MaxResults"] = None,
         next_token: Optional[
@@ -2578,9 +2578,9 @@ class AsyncContextClient:
         _token = next_token
         while True:
             _response = await self.list_change_set_operations(
+                config_overrides=config_overrides,
                 change_set_id=change_set_id,
                 agent_context_id=agent_context_id,
-                config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2594,9 +2594,9 @@ class AsyncContextClient:
 
     async def list_change_sets(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         status: "capo_context.types.change_set_status.ChangeSetStatus",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         access_control: Optional[
             "capo_context.types.access_control.AccessControl"
@@ -2673,9 +2673,9 @@ class AsyncContextClient:
 
     async def iter_list_change_sets(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         status: "capo_context.types.change_set_status.ChangeSetStatus",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         access_control: Optional[
             "capo_context.types.access_control.AccessControl"
@@ -2689,9 +2689,9 @@ class AsyncContextClient:
         _token = next_token
         while True:
             _response = await self.list_change_sets(
+                config_overrides=config_overrides,
                 agent_context_id=agent_context_id,
                 status=status,
-                config_overrides=config_overrides,
                 access_control=access_control,
                 generated_by=generated_by,
                 max_results=max_results,
@@ -2897,9 +2897,9 @@ class AsyncContextClient:
 
     async def list_curation_proposals(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         status: "capo_context.types.curation_proposal_status.CurationProposalStatus",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         access_control: Optional[
             "capo_context.types.access_control.AccessControl"
@@ -2972,9 +2972,9 @@ class AsyncContextClient:
 
     async def iter_list_curation_proposals(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         status: "capo_context.types.curation_proposal_status.CurationProposalStatus",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         access_control: Optional[
             "capo_context.types.access_control.AccessControl"
@@ -2987,9 +2987,9 @@ class AsyncContextClient:
         _token = next_token
         while True:
             _response = await self.list_curation_proposals(
+                config_overrides=config_overrides,
                 agent_context_id=agent_context_id,
                 status=status,
-                config_overrides=config_overrides,
                 access_control=access_control,
                 max_results=max_results,
                 next_token=_token,
@@ -3174,8 +3174,8 @@ class AsyncContextClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_context.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_context.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> (
         "capo_context.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -3232,8 +3232,8 @@ class AsyncContextClient:
 
     async def list_tasks(
         self,
-        agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         *,
+        agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         config_overrides: Optional[AsyncContextClientConfig] = None,
         status: Optional["capo_context.types.task_status.TaskStatus"] = None,
         type: Optional["capo_context.types.task_type.TaskType"] = None,
@@ -3314,8 +3314,8 @@ class AsyncContextClient:
 
     async def iter_list_tasks(
         self,
-        agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         *,
+        agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         config_overrides: Optional[AsyncContextClientConfig] = None,
         status: Optional["capo_context.types.task_status.TaskStatus"] = None,
         type: Optional["capo_context.types.task_type.TaskType"] = None,
@@ -3327,8 +3327,8 @@ class AsyncContextClient:
         _token = next_token
         while True:
             _response = await self.list_tasks(
-                agent_context_id=agent_context_id,
                 config_overrides=config_overrides,
+                agent_context_id=agent_context_id,
                 status=status,
                 type=type,
                 max_results=max_results,
@@ -3344,9 +3344,9 @@ class AsyncContextClient:
 
     async def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_context.types.resource_policy_resource_arn.ResourcePolicyResourceArn",
         policy: "capo_context.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         expected_revision_id: Optional[
             "capo_context.types.revision_id.RevisionId"
@@ -3414,10 +3414,10 @@ class AsyncContextClient:
 
     async def put_trace(
         self,
+        *,
         format: "capo_context.types.trace_format.TraceFormat",
         trace_documents: "capo_context.types.trace_document_list.TraceDocumentList",
         agent_context_arns: "capo_context.types.agent_context_only_arn_list.AgentContextOnlyArnList",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         session_id: Optional["capo_context.types.session_id.SessionId"] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
@@ -3506,10 +3506,10 @@ class AsyncContextClient:
 
     async def reject_curation_proposal(
         self,
+        *,
         curation_proposal_id: "capo_context.types.curation_proposal_id.CurationProposalId",
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         revision_id: "capo_context.types.curation_proposal_revision.CurationProposalRevision",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
     ) -> "capo_context.types.reject_curation_proposal_response.RejectCurationProposalResponse":
@@ -3574,10 +3574,10 @@ class AsyncContextClient:
 
     async def search_agent_context(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         query: "capo_context.types.search_query.SearchQuery",
         search_type: "capo_context.types.search_agent_context_type.SearchAgentContextType",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -3672,10 +3672,10 @@ class AsyncContextClient:
 
     async def iter_search_agent_context(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         query: "capo_context.types.search_query.SearchQuery",
         search_type: "capo_context.types.search_agent_context_type.SearchAgentContextType",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -3684,13 +3684,13 @@ class AsyncContextClient:
         _token = next_token
         while True:
             _response = await self.search_agent_context(
-                agent_context_id=agent_context_id,
-                query=query,
-                search_type=search_type,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                agent_context_id=agent_context_id,
+                query=query,
                 filter=filter,
+                search_type=search_type,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -3702,9 +3702,9 @@ class AsyncContextClient:
 
     async def start_ontology_induction(
         self,
+        *,
         ontology_name: "capo_context.types.ontology_name.OntologyName",
         input_config: "capo_context.types.ontology_induction_input_config.OntologyInductionInputConfig",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
         ontology_description: Optional[
@@ -3804,9 +3804,9 @@ class AsyncContextClient:
 
     async def start_task(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         input_configuration: "capo_context.types.task_input_configuration.TaskInputConfiguration",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
         description: Optional[
@@ -3903,9 +3903,9 @@ class AsyncContextClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_context.types.taggable_resource_arn.TaggableResourceArn",
         tags: "capo_context.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to an agent context, connection, curation policy, customer-owned ontology, or ontology induction.</p>
@@ -3964,10 +3964,10 @@ class AsyncContextClient:
 
     async def traverse_agent_context(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         node_id: "capo_context.types.generic_node_id.GenericNodeId",
         traversal_strategy: "capo_context.types.traversal_strategy.TraversalStrategy",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -4045,10 +4045,10 @@ class AsyncContextClient:
 
     async def iter_traverse_agent_context(
         self,
+        *,
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         node_id: "capo_context.types.generic_node_id.GenericNodeId",
         traversal_strategy: "capo_context.types.traversal_strategy.TraversalStrategy",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -4056,12 +4056,12 @@ class AsyncContextClient:
         _token = next_token
         while True:
             _response = await self.traverse_agent_context(
-                agent_context_id=agent_context_id,
-                node_id=node_id,
-                traversal_strategy=traversal_strategy,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                agent_context_id=agent_context_id,
+                node_id=node_id,
+                traversal_strategy=traversal_strategy,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -4073,9 +4073,9 @@ class AsyncContextClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_context.types.taggable_resource_arn.TaggableResourceArn",
         tag_keys: "capo_context.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
     ) -> "capo_context.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from an agent context, connection, curation policy, customer-owned ontology, or ontology induction.</p>
@@ -4133,8 +4133,8 @@ class AsyncContextClient:
 
     async def update_agent_context(
         self,
-        agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         *,
+        agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         config_overrides: Optional[AsyncContextClientConfig] = None,
         name: Optional["capo_context.types.resource_name.ResourceName"] = None,
         description: Optional[
@@ -4230,11 +4230,11 @@ class AsyncContextClient:
 
     async def update_change_set(
         self,
+        *,
         change_set_id: "capo_context.types.change_set_id.ChangeSetId",
         agent_context_id: "capo_context.types.agent_context_identifier.AgentContextIdentifier",
         change_set_version: "capo_context.types.change_set_version_integer.ChangeSetVersionInteger",
         operations_to_remove: "capo_context.types.change_set_operation_list.ChangeSetOperationList",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
     ) -> "capo_context.types.update_change_set_response.UpdateChangeSetResponse":
@@ -4313,9 +4313,9 @@ class AsyncContextClient:
 
     async def update_connection(
         self,
+        *,
         connection_id: "capo_context.types.connection_identifier.ConnectionIdentifier",
         ingestion_config: "capo_context.types.ingestion_config.IngestionConfig",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         name: Optional["capo_context.types.resource_name.ResourceName"] = None,
         scope: Optional["capo_context.types.data_source_scope.DataSourceScope"] = None,
@@ -4400,9 +4400,9 @@ class AsyncContextClient:
 
     async def update_curation_policy(
         self,
+        *,
         curation_policy_id: "capo_context.types.curation_policy_id.CurationPolicyId",
         revision_id: "capo_context.types.curation_policy_revision.CurationPolicyRevision",
-        *,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         client_token: Optional["capo_context.types.client_token.ClientToken"] = None,
         name: Optional["capo_context.types.resource_name.ResourceName"] = None,

@@ -53,8 +53,8 @@ class CustomModelDeploymentResource:
     def create_custom_model_deployment(
         self,
         model_deployment_name: "capo_bedrock.types.model_deployment_name.ModelDeploymentName",
-        model_arn: "capo_bedrock.types.custom_model_arn.CustomModelArn",
         *,
+        model_arn: "capo_bedrock.types.custom_model_arn.CustomModelArn",
         config_overrides: Optional[BedrockClientConfig] = None,
         description: Optional[
             "capo_bedrock.types.custom_model_deployment_description.CustomModelDeploymentDescription"
@@ -310,9 +310,9 @@ class CustomModelDeploymentResource:
 
     def update_custom_model_deployment(
         self,
-        model_arn: "capo_bedrock.types.custom_model_arn.CustomModelArn",
         custom_model_deployment_identifier: "capo_bedrock.types.custom_model_deployment_identifier.CustomModelDeploymentIdentifier",
         *,
+        model_arn: "capo_bedrock.types.custom_model_arn.CustomModelArn",
         config_overrides: Optional[BedrockClientConfig] = None,
     ) -> "capo_bedrock.types.update_custom_model_deployment_response.UpdateCustomModelDeploymentResponse":
         """<p> Updates a custom model deployment with a new custom model. This allows you to deploy updated models without creating new deployment endpoints. </p>
@@ -368,8 +368,8 @@ class AsyncCustomModelDeploymentResource:
     async def create_custom_model_deployment(
         self,
         model_deployment_name: "capo_bedrock.types.model_deployment_name.ModelDeploymentName",
-        model_arn: "capo_bedrock.types.custom_model_arn.CustomModelArn",
         *,
+        model_arn: "capo_bedrock.types.custom_model_arn.CustomModelArn",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         description: Optional[
             "capo_bedrock.types.custom_model_deployment_description.CustomModelDeploymentDescription"
@@ -629,9 +629,9 @@ class AsyncCustomModelDeploymentResource:
 
     async def update_custom_model_deployment(
         self,
-        model_arn: "capo_bedrock.types.custom_model_arn.CustomModelArn",
         custom_model_deployment_identifier: "capo_bedrock.types.custom_model_deployment_identifier.CustomModelDeploymentIdentifier",
         *,
+        model_arn: "capo_bedrock.types.custom_model_arn.CustomModelArn",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
     ) -> "capo_bedrock.types.update_custom_model_deployment_response.UpdateCustomModelDeploymentResponse":
         """<p> Updates a custom model deployment with a new custom model. This allows you to deploy updated models without creating new deployment endpoints. </p>

@@ -208,9 +208,9 @@ class AsyncInvokeResource:
     def start_async_invoke(
         self,
         model_id: "capo_bedrock_runtime.types.async_invoke_identifier.AsyncInvokeIdentifier",
+        *,
         model_input: "capo_bedrock_runtime.types.model_input_payload.ModelInputPayload",
         output_data_config: "capo_bedrock_runtime.types.async_invoke_output_data_config.AsyncInvokeOutputDataConfig",
-        *,
         config_overrides: Optional[BedrockRuntimeClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock_runtime.types.async_invoke_idempotency_token.AsyncInvokeIdempotencyToken"
@@ -452,9 +452,9 @@ class AsyncAsyncInvokeResource:
     async def start_async_invoke(
         self,
         model_id: "capo_bedrock_runtime.types.async_invoke_identifier.AsyncInvokeIdentifier",
+        *,
         model_input: "capo_bedrock_runtime.types.model_input_payload.ModelInputPayload",
         output_data_config: "capo_bedrock_runtime.types.async_invoke_output_data_config.AsyncInvokeOutputDataConfig",
-        *,
         config_overrides: Optional[AsyncBedrockRuntimeClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock_runtime.types.async_invoke_idempotency_token.AsyncInvokeIdempotencyToken"

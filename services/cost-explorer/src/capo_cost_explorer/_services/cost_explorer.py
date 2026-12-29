@@ -327,8 +327,8 @@ class CostExplorerClient:
 
     def create_anomaly_monitor(
         self,
-        anomaly_monitor: "capo_cost_explorer.types.anomaly_monitor.AnomalyMonitor",
         *,
+        anomaly_monitor: "capo_cost_explorer.types.anomaly_monitor.AnomalyMonitor",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         resource_tags: Optional[
             "capo_cost_explorer.types.resource_tag_list.ResourceTagList"
@@ -378,8 +378,8 @@ class CostExplorerClient:
 
     def create_anomaly_subscription(
         self,
-        anomaly_subscription: "capo_cost_explorer.types.anomaly_subscription.AnomalySubscription",
         *,
+        anomaly_subscription: "capo_cost_explorer.types.anomaly_subscription.AnomalySubscription",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         resource_tags: Optional[
             "capo_cost_explorer.types.resource_tag_list.ResourceTagList"
@@ -430,10 +430,10 @@ class CostExplorerClient:
 
     def create_cost_category_definition(
         self,
+        *,
         name: "capo_cost_explorer.types.cost_category_name.CostCategoryName",
         rule_version: "capo_cost_explorer.types.cost_category_rule_version.CostCategoryRuleVersion",
         rules: "capo_cost_explorer.types.cost_category_rules_list.CostCategoryRulesList",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         effective_start: Optional[
             "capo_cost_explorer.types.zoned_date_time.ZonedDateTime"
@@ -503,8 +503,8 @@ class CostExplorerClient:
 
     def delete_anomaly_monitor(
         self,
-        monitor_arn: "capo_cost_explorer.types.generic_string.GenericString",
         *,
+        monitor_arn: "capo_cost_explorer.types.generic_string.GenericString",
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.delete_anomaly_monitor_response.DeleteAnomalyMonitorResponse":
         """<p>Deletes a cost anomaly monitor. </p>
@@ -549,8 +549,8 @@ class CostExplorerClient:
 
     def delete_anomaly_subscription(
         self,
-        subscription_arn: "capo_cost_explorer.types.generic_string.GenericString",
         *,
+        subscription_arn: "capo_cost_explorer.types.generic_string.GenericString",
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.delete_anomaly_subscription_response.DeleteAnomalySubscriptionResponse":
         """<p>Deletes a cost anomaly subscription. </p>
@@ -595,8 +595,8 @@ class CostExplorerClient:
 
     def delete_cost_category_definition(
         self,
-        cost_category_arn: "capo_cost_explorer.types.arn.Arn",
         *,
+        cost_category_arn: "capo_cost_explorer.types.arn.Arn",
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.delete_cost_category_definition_response.DeleteCostCategoryDefinitionResponse":
         """<p>Deletes a cost category. Expenses from this month going forward will no longer be categorized with this cost category.</p>
@@ -641,8 +641,8 @@ class CostExplorerClient:
 
     def describe_cost_category_definition(
         self,
-        cost_category_arn: "capo_cost_explorer.types.arn.Arn",
         *,
+        cost_category_arn: "capo_cost_explorer.types.arn.Arn",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         effective_on: Optional[
             "capo_cost_explorer.types.zoned_date_time.ZonedDateTime"
@@ -693,8 +693,8 @@ class CostExplorerClient:
 
     def get_anomalies(
         self,
-        date_interval: "capo_cost_explorer.types.anomaly_date_interval.AnomalyDateInterval",
         *,
+        date_interval: "capo_cost_explorer.types.anomaly_date_interval.AnomalyDateInterval",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         monitor_arn: Optional[
             "capo_cost_explorer.types.generic_string.GenericString"
@@ -767,8 +767,8 @@ class CostExplorerClient:
 
     def iter_get_anomalies(
         self,
-        date_interval: "capo_cost_explorer.types.anomaly_date_interval.AnomalyDateInterval",
         *,
+        date_interval: "capo_cost_explorer.types.anomaly_date_interval.AnomalyDateInterval",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         monitor_arn: Optional[
             "capo_cost_explorer.types.generic_string.GenericString"
@@ -787,9 +787,9 @@ class CostExplorerClient:
         _token = next_page_token
         while True:
             _response = self.get_anomalies(
-                date_interval=date_interval,
                 config_overrides=config_overrides,
                 monitor_arn=monitor_arn,
+                date_interval=date_interval,
                 feedback=feedback,
                 total_impact=total_impact,
                 next_page_token=_token,
@@ -985,9 +985,9 @@ class CostExplorerClient:
 
     def get_approximate_usage_records(
         self,
+        *,
         granularity: "capo_cost_explorer.types.granularity.Granularity",
         approximation_dimension: "capo_cost_explorer.types.approximation_dimension.ApproximationDimension",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         services: Optional[
             "capo_cost_explorer.types.usage_services.UsageServices"
@@ -1040,8 +1040,8 @@ class CostExplorerClient:
 
     def get_commitment_purchase_analysis(
         self,
-        analysis_id: "capo_cost_explorer.types.analysis_id.AnalysisId",
         *,
+        analysis_id: "capo_cost_explorer.types.analysis_id.AnalysisId",
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.get_commitment_purchase_analysis_response.GetCommitmentPurchaseAnalysisResponse":
         """<p>Retrieves a commitment purchase analysis result based on the <code>AnalysisId</code>.</p>
@@ -1087,10 +1087,10 @@ class CostExplorerClient:
 
     def get_cost_and_usage(
         self,
+        *,
         time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         granularity: "capo_cost_explorer.types.granularity.Granularity",
         metrics: "capo_cost_explorer.types.metric_names.MetricNames",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         filter: Optional["capo_cost_explorer.types.expression.Expression"] = None,
         group_by: Optional[
@@ -1166,10 +1166,10 @@ class CostExplorerClient:
 
     def get_cost_and_usage_comparisons(
         self,
+        *,
         baseline_time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         comparison_time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         metric_for_comparison: "capo_cost_explorer.types.metric_name.MetricName",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         billing_view_arn: Optional[
             "capo_cost_explorer.types.billing_view_arn.BillingViewArn"
@@ -1248,10 +1248,10 @@ class CostExplorerClient:
 
     def iter_get_cost_and_usage_comparisons(
         self,
+        *,
         baseline_time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         comparison_time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         metric_for_comparison: "capo_cost_explorer.types.metric_name.MetricName",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         billing_view_arn: Optional[
             "capo_cost_explorer.types.billing_view_arn.BillingViewArn"
@@ -1270,11 +1270,11 @@ class CostExplorerClient:
         _token = next_page_token
         while True:
             _response = self.get_cost_and_usage_comparisons(
+                config_overrides=config_overrides,
+                billing_view_arn=billing_view_arn,
                 baseline_time_period=baseline_time_period,
                 comparison_time_period=comparison_time_period,
                 metric_for_comparison=metric_for_comparison,
-                config_overrides=config_overrides,
-                billing_view_arn=billing_view_arn,
                 filter=filter,
                 group_by=group_by,
                 max_results=max_results,
@@ -1290,10 +1290,10 @@ class CostExplorerClient:
 
     def get_cost_and_usage_with_resources(
         self,
+        *,
         time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         granularity: "capo_cost_explorer.types.granularity.Granularity",
         filter: "capo_cost_explorer.types.expression.Expression",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         metrics: Optional["capo_cost_explorer.types.metric_names.MetricNames"] = None,
         group_by: Optional[
@@ -1369,8 +1369,8 @@ class CostExplorerClient:
 
     def get_cost_categories(
         self,
-        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         *,
+        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         search_string: Optional[
             "capo_cost_explorer.types.search_string.SearchString"
@@ -1455,10 +1455,10 @@ class CostExplorerClient:
 
     def get_cost_comparison_drivers(
         self,
+        *,
         baseline_time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         comparison_time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         metric_for_comparison: "capo_cost_explorer.types.metric_name.MetricName",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         billing_view_arn: Optional[
             "capo_cost_explorer.types.billing_view_arn.BillingViewArn"
@@ -1537,10 +1537,10 @@ class CostExplorerClient:
 
     def iter_get_cost_comparison_drivers(
         self,
+        *,
         baseline_time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         comparison_time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         metric_for_comparison: "capo_cost_explorer.types.metric_name.MetricName",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         billing_view_arn: Optional[
             "capo_cost_explorer.types.billing_view_arn.BillingViewArn"
@@ -1561,11 +1561,11 @@ class CostExplorerClient:
         _token = next_page_token
         while True:
             _response = self.get_cost_comparison_drivers(
+                config_overrides=config_overrides,
+                billing_view_arn=billing_view_arn,
                 baseline_time_period=baseline_time_period,
                 comparison_time_period=comparison_time_period,
                 metric_for_comparison=metric_for_comparison,
-                config_overrides=config_overrides,
-                billing_view_arn=billing_view_arn,
                 filter=filter,
                 group_by=group_by,
                 max_results=max_results,
@@ -1581,10 +1581,10 @@ class CostExplorerClient:
 
     def get_cost_forecast(
         self,
+        *,
         time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         metric: "capo_cost_explorer.types.metric.Metric",
         granularity: "capo_cost_explorer.types.granularity.Granularity",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         filter: Optional["capo_cost_explorer.types.expression.Expression"] = None,
         billing_view_arn: Optional[
@@ -1651,9 +1651,9 @@ class CostExplorerClient:
 
     def get_dimension_values(
         self,
+        *,
         time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         dimension: "capo_cost_explorer.types.dimension.Dimension",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         search_string: Optional[
             "capo_cost_explorer.types.search_string.SearchString"
@@ -1747,8 +1747,8 @@ class CostExplorerClient:
 
     def get_reservation_coverage(
         self,
-        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         *,
+        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         group_by: Optional[
             "capo_cost_explorer.types.group_definitions.GroupDefinitions"
@@ -1830,8 +1830,8 @@ class CostExplorerClient:
 
     def get_reservation_purchase_recommendation(
         self,
-        service: "capo_cost_explorer.types.generic_string.GenericString",
         *,
+        service: "capo_cost_explorer.types.generic_string.GenericString",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         account_id: Optional[
             "capo_cost_explorer.types.generic_string.GenericString"
@@ -1928,8 +1928,8 @@ class CostExplorerClient:
 
     def iter_get_reservation_purchase_recommendation(
         self,
-        service: "capo_cost_explorer.types.generic_string.GenericString",
         *,
+        service: "capo_cost_explorer.types.generic_string.GenericString",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         account_id: Optional[
             "capo_cost_explorer.types.generic_string.GenericString"
@@ -1960,9 +1960,9 @@ class CostExplorerClient:
         _token = next_page_token
         while True:
             _response = self.get_reservation_purchase_recommendation(
-                service=service,
                 config_overrides=config_overrides,
                 account_id=account_id,
+                service=service,
                 filter=filter,
                 account_scope=account_scope,
                 lookback_period_in_days=lookback_period_in_days,
@@ -1982,8 +1982,8 @@ class CostExplorerClient:
 
     def get_reservation_utilization(
         self,
-        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         *,
+        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         group_by: Optional[
             "capo_cost_explorer.types.group_definitions.GroupDefinitions"
@@ -2061,8 +2061,8 @@ class CostExplorerClient:
 
     def get_rightsizing_recommendation(
         self,
-        service: "capo_cost_explorer.types.generic_string.GenericString",
         *,
+        service: "capo_cost_explorer.types.generic_string.GenericString",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         filter: Optional["capo_cost_explorer.types.expression.Expression"] = None,
         configuration: Optional[
@@ -2128,8 +2128,8 @@ class CostExplorerClient:
 
     def iter_get_rightsizing_recommendation(
         self,
-        service: "capo_cost_explorer.types.generic_string.GenericString",
         *,
+        service: "capo_cost_explorer.types.generic_string.GenericString",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         filter: Optional["capo_cost_explorer.types.expression.Expression"] = None,
         configuration: Optional[
@@ -2145,10 +2145,10 @@ class CostExplorerClient:
         _token = next_page_token
         while True:
             _response = self.get_rightsizing_recommendation(
-                service=service,
                 config_overrides=config_overrides,
                 filter=filter,
                 configuration=configuration,
+                service=service,
                 page_size=page_size,
                 next_page_token=_token,
             )
@@ -2162,8 +2162,8 @@ class CostExplorerClient:
 
     def get_savings_plan_purchase_recommendation_details(
         self,
-        recommendation_detail_id: "capo_cost_explorer.types.recommendation_detail_id.RecommendationDetailId",
         *,
+        recommendation_detail_id: "capo_cost_explorer.types.recommendation_detail_id.RecommendationDetailId",
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.get_savings_plan_purchase_recommendation_details_response.GetSavingsPlanPurchaseRecommendationDetailsResponse":
         """<p>Retrieves the details for a Savings Plan recommendation. These details include the hourly data-points that construct the cost, coverage, and utilization charts.</p>
@@ -2209,8 +2209,8 @@ class CostExplorerClient:
 
     def get_savings_plans_coverage(
         self,
-        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         *,
+        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         group_by: Optional[
             "capo_cost_explorer.types.group_definitions.GroupDefinitions"
@@ -2292,8 +2292,8 @@ class CostExplorerClient:
 
     def iter_get_savings_plans_coverage(
         self,
-        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         *,
+        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         group_by: Optional[
             "capo_cost_explorer.types.group_definitions.GroupDefinitions"
@@ -2314,8 +2314,8 @@ class CostExplorerClient:
         _token = next_token
         while True:
             _response = self.get_savings_plans_coverage(
-                time_period=time_period,
                 config_overrides=config_overrides,
+                time_period=time_period,
                 group_by=group_by,
                 granularity=granularity,
                 filter=filter,
@@ -2332,11 +2332,11 @@ class CostExplorerClient:
 
     def get_savings_plans_purchase_recommendation(
         self,
+        *,
         savings_plans_type: "capo_cost_explorer.types.supported_savings_plans_type.SupportedSavingsPlansType",
         term_in_years: "capo_cost_explorer.types.term_in_years.TermInYears",
         payment_option: "capo_cost_explorer.types.payment_option.PaymentOption",
         lookback_period_in_days: "capo_cost_explorer.types.lookback_period_in_days.LookbackPeriodInDays",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         account_scope: Optional[
             "capo_cost_explorer.types.account_scope.AccountScope"
@@ -2409,8 +2409,8 @@ class CostExplorerClient:
 
     def get_savings_plans_utilization(
         self,
-        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         *,
+        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         granularity: Optional[
             "capo_cost_explorer.types.granularity.Granularity"
@@ -2471,8 +2471,8 @@ class CostExplorerClient:
 
     def get_savings_plans_utilization_details(
         self,
-        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         *,
+        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         filter: Optional["capo_cost_explorer.types.expression.Expression"] = None,
         data_type: Optional[
@@ -2544,8 +2544,8 @@ class CostExplorerClient:
 
     def iter_get_savings_plans_utilization_details(
         self,
-        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         *,
+        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         filter: Optional["capo_cost_explorer.types.expression.Expression"] = None,
         data_type: Optional[
@@ -2562,8 +2562,8 @@ class CostExplorerClient:
         _token = next_token
         while True:
             _response = self.get_savings_plans_utilization_details(
-                time_period=time_period,
                 config_overrides=config_overrides,
+                time_period=time_period,
                 filter=filter,
                 data_type=data_type,
                 next_token=_token,
@@ -2578,8 +2578,8 @@ class CostExplorerClient:
 
     def get_tags(
         self,
-        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         *,
+        time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         search_string: Optional[
             "capo_cost_explorer.types.search_string.SearchString"
@@ -2664,10 +2664,10 @@ class CostExplorerClient:
 
     def get_usage_forecast(
         self,
+        *,
         time_period: "capo_cost_explorer.types.date_interval.DateInterval",
         metric: "capo_cost_explorer.types.metric.Metric",
         granularity: "capo_cost_explorer.types.granularity.Granularity",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         filter: Optional["capo_cost_explorer.types.expression.Expression"] = None,
         billing_view_arn: Optional[
@@ -3315,8 +3315,8 @@ class CostExplorerClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_cost_explorer.types.arn.Arn",
         *,
+        resource_arn: "capo_cost_explorer.types.arn.Arn",
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of resource tags associated with the resource specified by the Amazon Resource Name (ARN). </p>
@@ -3361,9 +3361,9 @@ class CostExplorerClient:
 
     def provide_anomaly_feedback(
         self,
+        *,
         anomaly_id: "capo_cost_explorer.types.generic_string.GenericString",
         feedback: "capo_cost_explorer.types.anomaly_feedback_type.AnomalyFeedbackType",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.provide_anomaly_feedback_response.ProvideAnomalyFeedbackResponse":
         """<p>Modifies the feedback property of a given cost anomaly. </p>
@@ -3409,8 +3409,8 @@ class CostExplorerClient:
 
     def start_commitment_purchase_analysis(
         self,
-        commitment_purchase_analysis_configuration: "capo_cost_explorer.types.commitment_purchase_analysis_configuration.CommitmentPurchaseAnalysisConfiguration",
         *,
+        commitment_purchase_analysis_configuration: "capo_cost_explorer.types.commitment_purchase_analysis_configuration.CommitmentPurchaseAnalysisConfiguration",
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.start_commitment_purchase_analysis_response.StartCommitmentPurchaseAnalysisResponse":
         """<p>Specifies the parameters of a planned commitment purchase and starts the generation of the analysis. This enables you to estimate the cost, coverage, and utilization impact of your planned commitment purchases.</p>
@@ -3457,8 +3457,8 @@ class CostExplorerClient:
 
     def start_cost_allocation_tag_backfill(
         self,
-        backfill_from: "capo_cost_explorer.types.zoned_date_time.ZonedDateTime",
         *,
+        backfill_from: "capo_cost_explorer.types.zoned_date_time.ZonedDateTime",
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.start_cost_allocation_tag_backfill_response.StartCostAllocationTagBackfillResponse":
         """<p> Backfills the activation status (either <code>active</code> or <code>inactive</code>) of all tag keys from <code>BackfillFrom</code> up to the time that you make this request, so that cost data for those months uses each tag key's current status. You can request a backfill once every 24 hours, and only when no other backfill is in progress. Otherwise, the request fails with a <code>BackfillLimitExceededException</code>. </p>
@@ -3544,9 +3544,9 @@ class CostExplorerClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_cost_explorer.types.arn.Arn",
         resource_tags: "capo_cost_explorer.types.resource_tag_list.ResourceTagList",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.tag_resource_response.TagResourceResponse":
         """<p>An API operation for adding one or more tags (key-value pairs) to a resource.</p> <p>You can use the <code>TagResource</code> operation with a resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the resource. If you specify a tag key that is already associated with the resource, the new tag value you specify replaces the previous value for that tag.</p> <p>Although the maximum number of array members is 200, user-tag maximum is 50. The remaining are reserved for Amazon Web Services use.</p>
@@ -3594,9 +3594,9 @@ class CostExplorerClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_cost_explorer.types.arn.Arn",
         resource_tag_keys: "capo_cost_explorer.types.resource_tag_key_list.ResourceTagKeyList",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify the value. </p>
@@ -3643,8 +3643,8 @@ class CostExplorerClient:
 
     def update_anomaly_monitor(
         self,
-        monitor_arn: "capo_cost_explorer.types.generic_string.GenericString",
         *,
+        monitor_arn: "capo_cost_explorer.types.generic_string.GenericString",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         monitor_name: Optional[
             "capo_cost_explorer.types.generic_string.GenericString"
@@ -3695,8 +3695,8 @@ class CostExplorerClient:
 
     def update_anomaly_subscription(
         self,
-        subscription_arn: "capo_cost_explorer.types.generic_string.GenericString",
         *,
+        subscription_arn: "capo_cost_explorer.types.generic_string.GenericString",
         config_overrides: Optional[CostExplorerClientConfig] = None,
         threshold: Optional[
             "capo_cost_explorer.types.nullable_non_negative_double.NullableNonNegativeDouble"
@@ -3778,8 +3778,8 @@ class CostExplorerClient:
 
     def update_cost_allocation_tags_status(
         self,
-        cost_allocation_tags_status: "capo_cost_explorer.types.cost_allocation_tag_status_list.CostAllocationTagStatusList",
         *,
+        cost_allocation_tags_status: "capo_cost_explorer.types.cost_allocation_tag_status_list.CostAllocationTagStatusList",
         config_overrides: Optional[CostExplorerClientConfig] = None,
     ) -> "capo_cost_explorer.types.update_cost_allocation_tags_status_response.UpdateCostAllocationTagsStatusResponse":
         """<p>Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag status that's updated is the same as the existing tag status, the request doesn't fail. Instead, it doesn't change the tag status (for example, activating the active tag). If some tag keys in the request don't exist, the operation updates the other tag keys and returns an entry in <code>Errors</code> for each missing key.</p> <p>If none of the tag keys exist, the request fails with a <code>ValidationException</code>. Check that the tag keys exist, then try again. If the update would take your account over its quota of active cost allocation tag keys, the request fails with a <code>ValidationException</code>. In that case, the request doesn't change the status of any tag key. You can't include the same tag key more than once in a request.</p>
@@ -3823,10 +3823,10 @@ class CostExplorerClient:
 
     def update_cost_category_definition(
         self,
+        *,
         cost_category_arn: "capo_cost_explorer.types.arn.Arn",
         rule_version: "capo_cost_explorer.types.cost_category_rule_version.CostCategoryRuleVersion",
         rules: "capo_cost_explorer.types.cost_category_rules_list.CostCategoryRulesList",
-        *,
         config_overrides: Optional[CostExplorerClientConfig] = None,
         effective_start: Optional[
             "capo_cost_explorer.types.zoned_date_time.ZonedDateTime"

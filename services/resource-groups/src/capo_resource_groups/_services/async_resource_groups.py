@@ -228,8 +228,8 @@ class AsyncResourceGroupsClient:
 
     async def cancel_tag_sync_task(
         self,
-        task_arn: "capo_resource_groups.types.tag_sync_task_arn.TagSyncTaskArn",
         *,
+        task_arn: "capo_resource_groups.types.tag_sync_task_arn.TagSyncTaskArn",
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
     ) -> None:
         """<p>Cancels the specified tag-sync task. </p> <p> <b>Minimum permissions</b> </p> <p>To run this command, you must have the following permissions:</p> <ul> <li> <p> <code>resource-groups:CancelTagSyncTask</code> on the application group</p> </li> <li> <p> <code>resource-groups:DeleteGroup</code> </p> </li> </ul>
@@ -277,8 +277,8 @@ class AsyncResourceGroupsClient:
 
     async def create_group(
         self,
-        name: "capo_resource_groups.types.create_group_name.CreateGroupName",
         *,
+        name: "capo_resource_groups.types.create_group_name.CreateGroupName",
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
         description: Optional[
             "capo_resource_groups.types.description.Description"
@@ -626,8 +626,8 @@ class AsyncResourceGroupsClient:
 
     async def get_tags(
         self,
-        arn: "capo_resource_groups.types.group_arn_v2.GroupArnV2",
         *,
+        arn: "capo_resource_groups.types.group_arn_v2.GroupArnV2",
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
     ) -> "capo_resource_groups.types.get_tags_output.GetTagsOutput":
         """<p>Returns a list of tags that are associated with a resource group, specified by an Amazon resource name (ARN).</p> <p> <b>Minimum permissions</b> </p> <p>To run this command, you must have the following permissions:</p> <ul> <li> <p> <code>resource-groups:GetTags</code> </p> </li> </ul>
@@ -675,8 +675,8 @@ class AsyncResourceGroupsClient:
 
     async def get_tag_sync_task(
         self,
-        task_arn: "capo_resource_groups.types.tag_sync_task_arn.TagSyncTaskArn",
         *,
+        task_arn: "capo_resource_groups.types.tag_sync_task_arn.TagSyncTaskArn",
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
     ) -> "capo_resource_groups.types.get_tag_sync_task_output.GetTagSyncTaskOutput":
         """<p>Returns information about a specified tag-sync task. </p> <p> <b>Minimum permissions</b> </p> <p>To run this command, you must have the following permissions:</p> <ul> <li> <p> <code>resource-groups:GetTagSyncTask</code> on the application group</p> </li> </ul>
@@ -727,9 +727,9 @@ class AsyncResourceGroupsClient:
 
     async def group_resources(
         self,
+        *,
         group: "capo_resource_groups.types.group_string_v2.GroupStringV2",
         resource_arns: "capo_resource_groups.types.resource_arn_list.ResourceArnList",
-        *,
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
     ) -> "capo_resource_groups.types.group_resources_output.GroupResourcesOutput":
         """<p>Adds the specified resources to the specified group.</p> <important> <p>You can only use this operation with the following groups:</p> <ul> <li> <p> <code>AWS::EC2::HostManagement</code> </p> </li> <li> <p> <code>AWS::EC2::CapacityReservationPool</code> </p> </li> <li> <p> <code>AWS::ResourceGroups::ApplicationGroup</code> </p> </li> </ul> <p>Other resource group types and resource types are not currently supported by this operation.</p> </important> <p> <b>Minimum permissions</b> </p> <p>To run this command, you must have the following permissions:</p> <ul> <li> <p> <code>resource-groups:GroupResources</code> </p> </li> </ul>
@@ -781,8 +781,8 @@ class AsyncResourceGroupsClient:
 
     async def list_grouping_statuses(
         self,
-        group: "capo_resource_groups.types.group_string_v2.GroupStringV2",
         *,
+        group: "capo_resource_groups.types.group_string_v2.GroupStringV2",
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
         max_results: Optional[
             "capo_resource_groups.types.max_results.MaxResults"
@@ -847,8 +847,8 @@ class AsyncResourceGroupsClient:
 
     async def iter_list_grouping_statuses(
         self,
-        group: "capo_resource_groups.types.group_string_v2.GroupStringV2",
         *,
+        group: "capo_resource_groups.types.group_string_v2.GroupStringV2",
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
         max_results: Optional[
             "capo_resource_groups.types.max_results.MaxResults"
@@ -861,8 +861,8 @@ class AsyncResourceGroupsClient:
         _token = next_token
         while True:
             _response = await self.list_grouping_statuses(
-                group=group,
                 config_overrides=config_overrides,
+                group=group,
                 max_results=max_results,
                 filters=filters,
                 next_token=_token,
@@ -1223,8 +1223,8 @@ class AsyncResourceGroupsClient:
 
     async def search_resources(
         self,
-        resource_query: "capo_resource_groups.types.resource_query.ResourceQuery",
         *,
+        resource_query: "capo_resource_groups.types.resource_query.ResourceQuery",
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
         max_results: Optional[
             "capo_resource_groups.types.max_results.MaxResults"
@@ -1284,8 +1284,8 @@ class AsyncResourceGroupsClient:
 
     async def iter_search_resources(
         self,
-        resource_query: "capo_resource_groups.types.resource_query.ResourceQuery",
         *,
+        resource_query: "capo_resource_groups.types.resource_query.ResourceQuery",
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
         max_results: Optional[
             "capo_resource_groups.types.max_results.MaxResults"
@@ -1295,8 +1295,8 @@ class AsyncResourceGroupsClient:
         _token = next_token
         while True:
             _response = await self.search_resources(
-                resource_query=resource_query,
                 config_overrides=config_overrides,
+                resource_query=resource_query,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1310,9 +1310,9 @@ class AsyncResourceGroupsClient:
 
     async def start_tag_sync_task(
         self,
+        *,
         group: "capo_resource_groups.types.group_string_v2.GroupStringV2",
         role_arn: "capo_resource_groups.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
         tag_key: Optional["capo_resource_groups.types.tag_key.TagKey"] = None,
         tag_value: Optional["capo_resource_groups.types.tag_value.TagValue"] = None,
@@ -1379,9 +1379,9 @@ class AsyncResourceGroupsClient:
 
     async def tag(
         self,
+        *,
         arn: "capo_resource_groups.types.group_arn_v2.GroupArnV2",
         tags: "capo_resource_groups.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
     ) -> "capo_resource_groups.types.tag_output.TagOutput":
         """<p>Adds tags to a resource group with the specified Amazon resource name (ARN). Existing tags on a resource group are not changed if they are not specified in the request parameters.</p> <important> <p>Do not store personally identifiable information (PII) or other confidential or sensitive information in tags. We use tags to provide you with billing and administration services. Tags are not intended to be used for private or sensitive data.</p> </important> <p> <b>Minimum permissions</b> </p> <p>To run this command, you must have the following permissions:</p> <ul> <li> <p> <code>resource-groups:Tag</code> </p> </li> </ul>
@@ -1431,9 +1431,9 @@ class AsyncResourceGroupsClient:
 
     async def ungroup_resources(
         self,
+        *,
         group: "capo_resource_groups.types.group_string_v2.GroupStringV2",
         resource_arns: "capo_resource_groups.types.resource_arn_list.ResourceArnList",
-        *,
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
     ) -> "capo_resource_groups.types.ungroup_resources_output.UngroupResourcesOutput":
         """<p>Removes the specified resources from the specified group. This operation works only with static groups that you populated using the <a>GroupResources</a> operation. It doesn't work with any resource groups that are automatically populated by tag-based or CloudFormation stack-based queries.</p> <p> <b>Minimum permissions</b> </p> <p>To run this command, you must have the following permissions:</p> <ul> <li> <p> <code>resource-groups:UngroupResources</code> </p> </li> </ul>
@@ -1485,9 +1485,9 @@ class AsyncResourceGroupsClient:
 
     async def untag(
         self,
+        *,
         arn: "capo_resource_groups.types.group_arn_v2.GroupArnV2",
         keys: "capo_resource_groups.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
     ) -> "capo_resource_groups.types.untag_output.UntagOutput":
         """<p>Deletes tags from a specified resource group.</p> <p> <b>Minimum permissions</b> </p> <p>To run this command, you must have the following permissions:</p> <ul> <li> <p> <code>resource-groups:Untag</code> </p> </li> </ul>
@@ -1672,8 +1672,8 @@ class AsyncResourceGroupsClient:
 
     async def update_group_query(
         self,
-        resource_query: "capo_resource_groups.types.resource_query.ResourceQuery",
         *,
+        resource_query: "capo_resource_groups.types.resource_query.ResourceQuery",
         config_overrides: Optional[AsyncResourceGroupsClientConfig] = None,
         group_name: Optional["capo_resource_groups.types.group_name.GroupName"] = None,
         group: Optional["capo_resource_groups.types.group_string.GroupString"] = None,

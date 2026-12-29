@@ -55,9 +55,9 @@ class Membership:
 
     def create(
         self,
+        *,
         membership_name: "capo_security_ir.types.membership_name.MembershipName",
         incident_response_team: "capo_security_ir.types.incident_response_team.IncidentResponseTeam",
-        *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
         client_token: Optional[str] = None,
         opt_in_features: Optional[
@@ -145,8 +145,8 @@ class Membership:
 
     def read(
         self,
-        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         *,
+        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.get_membership_response.GetMembershipResponse":
         """<p>Returns the attributes of a membership.</p>
@@ -213,8 +213,8 @@ class Membership:
 
     def update(
         self,
-        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         *,
+        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         config_overrides: Optional[SecurityIRClientConfig] = None,
         membership_name: Optional[
             "capo_security_ir.types.membership_name.MembershipName"
@@ -373,9 +373,9 @@ class Membership:
 
     def batch_get_member_account_details(
         self,
+        *,
         membership_id: "capo_security_ir.types.membership_id.MembershipId",
         account_ids: "capo_security_ir.types.aws_account_ids.AWSAccountIds",
-        *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.batch_get_member_account_details_response.BatchGetMemberAccountDetailsResponse":
         """<p>Provides information on whether the supplied account IDs are associated with a membership.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
@@ -434,8 +434,8 @@ class Membership:
 
     def cancel_membership(
         self,
-        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         *,
+        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.cancel_membership_response.CancelMembershipResponse":
         """<p>Cancels an existing membership.</p> <note> <p>When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.</p> </note>
@@ -492,10 +492,10 @@ class Membership:
 
     def get_finding_metrics(
         self,
+        *,
         membership_id: "capo_security_ir.types.membership_id.MembershipId",
         start_date: datetime.datetime,
         end_date: datetime.datetime,
-        *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> (
         "capo_security_ir.types.get_finding_metrics_response.GetFindingMetricsResponse"
@@ -563,9 +563,9 @@ class AsyncMembership:
 
     async def create(
         self,
+        *,
         membership_name: "capo_security_ir.types.membership_name.MembershipName",
         incident_response_team: "capo_security_ir.types.incident_response_team.IncidentResponseTeam",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         client_token: Optional[str] = None,
         opt_in_features: Optional[
@@ -654,8 +654,8 @@ class AsyncMembership:
 
     async def read(
         self,
-        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         *,
+        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.get_membership_response.GetMembershipResponse":
         """<p>Returns the attributes of a membership.</p>
@@ -723,8 +723,8 @@ class AsyncMembership:
 
     async def update(
         self,
-        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         *,
+        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         membership_name: Optional[
             "capo_security_ir.types.membership_name.MembershipName"
@@ -885,9 +885,9 @@ class AsyncMembership:
 
     async def batch_get_member_account_details(
         self,
+        *,
         membership_id: "capo_security_ir.types.membership_id.MembershipId",
         account_ids: "capo_security_ir.types.aws_account_ids.AWSAccountIds",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.batch_get_member_account_details_response.BatchGetMemberAccountDetailsResponse":
         """<p>Provides information on whether the supplied account IDs are associated with a membership.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
@@ -947,8 +947,8 @@ class AsyncMembership:
 
     async def cancel_membership(
         self,
-        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         *,
+        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.cancel_membership_response.CancelMembershipResponse":
         """<p>Cancels an existing membership.</p> <note> <p>When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.</p> </note>
@@ -1006,10 +1006,10 @@ class AsyncMembership:
 
     async def get_finding_metrics(
         self,
+        *,
         membership_id: "capo_security_ir.types.membership_id.MembershipId",
         start_date: datetime.datetime,
         end_date: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> (
         "capo_security_ir.types.get_finding_metrics_response.GetFindingMetricsResponse"

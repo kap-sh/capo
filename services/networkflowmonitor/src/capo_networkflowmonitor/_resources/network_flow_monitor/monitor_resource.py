@@ -64,10 +64,10 @@ class MonitorResource:
 
     def put(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         local_resources: "capo_networkflowmonitor.types.monitor_local_resources.MonitorLocalResources",
         scope_arn: "capo_networkflowmonitor.types.arn.Arn",
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         remote_resources: Optional[
             "capo_networkflowmonitor.types.monitor_remote_resources.MonitorRemoteResources"
@@ -137,8 +137,8 @@ class MonitorResource:
 
     def read(
         self,
-        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_monitor_output.GetMonitorOutput":
         """<p>Gets information about a monitor in Network Flow Monitor based on a monitor name. The information returned includes the Amazon Resource Name (ARN), create time, modified time, resources included in the monitor, and status information.</p>
@@ -186,8 +186,8 @@ class MonitorResource:
 
     def update(
         self,
-        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         local_resources_to_add: Optional[
             "capo_networkflowmonitor.types.monitor_local_resources.MonitorLocalResources"
@@ -266,8 +266,8 @@ class MonitorResource:
 
     def delete(
         self,
-        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.delete_monitor_output.DeleteMonitorOutput":
         """<p>Deletes a monitor in Network Flow Monitor.</p>
@@ -376,9 +376,9 @@ class MonitorResource:
 
     def get_query_results_monitor_top_contributors(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -437,9 +437,9 @@ class MonitorResource:
 
     def get_query_status_monitor_top_contributors(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_query_status_monitor_top_contributors_output.GetQueryStatusMonitorTopContributorsOutput":
         """<p>Returns the current status of a query for the Network Flow Monitor query interface, for a specified query ID and monitor. This call returns the query status for the top contributors for a monitor.</p> <p>When you create a query, use this call to check the status of the query to make sure that it has has <code>SUCCEEDED</code> before you review the results. Use the same query ID that you used for the corresponding API call to start (create) the query, <code>StartQueryMonitorTopContributors</code>.</p> <p>When you run a query, use this call to check the status of the query to make sure that the query has <code>SUCCEEDED</code> before you review the results.</p>
@@ -489,12 +489,12 @@ class MonitorResource:
 
     def start_query_monitor_top_contributors(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         metric_name: "capo_networkflowmonitor.types.monitor_metric.MonitorMetric",
         destination_category: "capo_networkflowmonitor.types.destination_category.DestinationCategory",
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
         limit: Optional["capo_networkflowmonitor.types.limit.Limit"] = None,
     ) -> "capo_networkflowmonitor.types.start_query_monitor_top_contributors_output.StartQueryMonitorTopContributorsOutput":
@@ -554,9 +554,9 @@ class MonitorResource:
 
     def stop_query_monitor_top_contributors(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[NetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.stop_query_monitor_top_contributors_output.StopQueryMonitorTopContributorsOutput":
         """<p>Stop a top contributors query for a monitor. Specify the query that you want to stop by providing a query ID and a monitor name. </p> <p>Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.</p>
@@ -611,10 +611,10 @@ class AsyncMonitorResource:
 
     async def put(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         local_resources: "capo_networkflowmonitor.types.monitor_local_resources.MonitorLocalResources",
         scope_arn: "capo_networkflowmonitor.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         remote_resources: Optional[
             "capo_networkflowmonitor.types.monitor_remote_resources.MonitorRemoteResources"
@@ -685,8 +685,8 @@ class AsyncMonitorResource:
 
     async def read(
         self,
-        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_monitor_output.GetMonitorOutput":
         """<p>Gets information about a monitor in Network Flow Monitor based on a monitor name. The information returned includes the Amazon Resource Name (ARN), create time, modified time, resources included in the monitor, and status information.</p>
@@ -735,8 +735,8 @@ class AsyncMonitorResource:
 
     async def update(
         self,
-        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         local_resources_to_add: Optional[
             "capo_networkflowmonitor.types.monitor_local_resources.MonitorLocalResources"
@@ -816,8 +816,8 @@ class AsyncMonitorResource:
 
     async def delete(
         self,
-        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         *,
+        monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.delete_monitor_output.DeleteMonitorOutput":
         """<p>Deletes a monitor in Network Flow Monitor.</p>
@@ -928,9 +928,9 @@ class AsyncMonitorResource:
 
     async def get_query_results_monitor_top_contributors(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -990,9 +990,9 @@ class AsyncMonitorResource:
 
     async def get_query_status_monitor_top_contributors(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.get_query_status_monitor_top_contributors_output.GetQueryStatusMonitorTopContributorsOutput":
         """<p>Returns the current status of a query for the Network Flow Monitor query interface, for a specified query ID and monitor. This call returns the query status for the top contributors for a monitor.</p> <p>When you create a query, use this call to check the status of the query to make sure that it has has <code>SUCCEEDED</code> before you review the results. Use the same query ID that you used for the corresponding API call to start (create) the query, <code>StartQueryMonitorTopContributors</code>.</p> <p>When you run a query, use this call to check the status of the query to make sure that the query has <code>SUCCEEDED</code> before you review the results.</p>
@@ -1043,12 +1043,12 @@ class AsyncMonitorResource:
 
     async def start_query_monitor_top_contributors(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         start_time: datetime.datetime,
         end_time: datetime.datetime,
         metric_name: "capo_networkflowmonitor.types.monitor_metric.MonitorMetric",
         destination_category: "capo_networkflowmonitor.types.destination_category.DestinationCategory",
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
         limit: Optional["capo_networkflowmonitor.types.limit.Limit"] = None,
     ) -> "capo_networkflowmonitor.types.start_query_monitor_top_contributors_output.StartQueryMonitorTopContributorsOutput":
@@ -1109,9 +1109,9 @@ class AsyncMonitorResource:
 
     async def stop_query_monitor_top_contributors(
         self,
+        *,
         monitor_name: "capo_networkflowmonitor.types.resource_name.ResourceName",
         query_id: str,
-        *,
         config_overrides: Optional[AsyncNetworkFlowMonitorClientConfig] = None,
     ) -> "capo_networkflowmonitor.types.stop_query_monitor_top_contributors_output.StopQueryMonitorTopContributorsOutput":
         """<p>Stop a top contributors query for a monitor. Specify the query that you want to stop by providing a query ID and a monitor name. </p> <p>Top contributors in Network Flow Monitor are network flows with the highest values for a specific metric type. Top contributors can be across all workload insights, for a given scope, or for a specific monitor. Use the applicable call for the top contributors that you want to be returned.</p>

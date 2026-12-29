@@ -609,14 +609,14 @@ resume once more. The checkpoint is emptied once the transfer completes.
 
         ```python
         request = checkpoint["request"]
-        await s3.abort_multipart_upload(request["bucket"], request["key"], checkpoint["upload_id"])
+        await s3.abort_multipart_upload(request["bucket"], request["key"], upload_id=checkpoint["upload_id"])
         ```
 
     === "Sync"
 
         ```python
         request = checkpoint["request"]
-        s3.abort_multipart_upload(request["bucket"], request["key"], checkpoint["upload_id"])
+        s3.abort_multipart_upload(request["bucket"], request["key"], upload_id=checkpoint["upload_id"])
         ```
 
     A process that crashes never gets to either, so add a

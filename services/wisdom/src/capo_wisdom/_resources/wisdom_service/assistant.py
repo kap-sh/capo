@@ -61,9 +61,9 @@ class Assistant:
 
     def create(
         self,
+        *,
         name: "capo_wisdom.types.name.Name",
         type: "capo_wisdom.types.assistant_type.AssistantType",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         client_token: Optional["capo_wisdom.types.client_token.ClientToken"] = None,
         description: Optional["capo_wisdom.types.description.Description"] = None,
@@ -133,8 +133,8 @@ class Assistant:
 
     def read(
         self,
-        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_assistant_response.GetAssistantResponse":
         """<p>Retrieves information about an assistant.</p>
@@ -180,8 +180,8 @@ class Assistant:
 
     def delete(
         self,
-        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.delete_assistant_response.DeleteAssistantResponse":
         """<p>Deletes an assistant.</p>
@@ -277,9 +277,9 @@ class Assistant:
 
     def get_recommendations(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
         wait_time_seconds: Optional[
@@ -347,10 +347,10 @@ class Assistant:
 
     def notify_recommendations_received(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         recommendation_ids: "capo_wisdom.types.recommendation_id_list.RecommendationIdList",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.notify_recommendations_received_response.NotifyRecommendationsReceivedResponse":
         """<p>Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with <a href="https://docs.aws.amazon.com/wisdom/latest/APIReference/API_GetRecommendations.html">GetRecommendations</a> and a <code>waitTimeSeconds</code> input for long-polling behavior and avoiding duplicate recommendations.</p>
@@ -400,9 +400,9 @@ class Assistant:
 
     def query_assistant(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         query_text: "capo_wisdom.types.query_text.QueryText",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -478,9 +478,9 @@ class Assistant:
 
     def search_sessions(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_wisdom.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -541,9 +541,9 @@ class AsyncAssistant:
 
     async def create(
         self,
+        *,
         name: "capo_wisdom.types.name.Name",
         type: "capo_wisdom.types.assistant_type.AssistantType",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
         client_token: Optional["capo_wisdom.types.client_token.ClientToken"] = None,
         description: Optional["capo_wisdom.types.description.Description"] = None,
@@ -614,8 +614,8 @@ class AsyncAssistant:
 
     async def read(
         self,
-        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_assistant_response.GetAssistantResponse":
         """<p>Retrieves information about an assistant.</p>
@@ -662,8 +662,8 @@ class AsyncAssistant:
 
     async def delete(
         self,
-        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
     ) -> "capo_wisdom.types.delete_assistant_response.DeleteAssistantResponse":
         """<p>Deletes an assistant.</p>
@@ -761,9 +761,9 @@ class AsyncAssistant:
 
     async def get_recommendations(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
         wait_time_seconds: Optional[
@@ -832,10 +832,10 @@ class AsyncAssistant:
 
     async def notify_recommendations_received(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         session_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         recommendation_ids: "capo_wisdom.types.recommendation_id_list.RecommendationIdList",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
     ) -> "capo_wisdom.types.notify_recommendations_received_response.NotifyRecommendationsReceivedResponse":
         """<p>Removes the specified recommendations from the specified assistant's queue of newly available recommendations. You can use this API in conjunction with <a href="https://docs.aws.amazon.com/wisdom/latest/APIReference/API_GetRecommendations.html">GetRecommendations</a> and a <code>waitTimeSeconds</code> input for long-polling behavior and avoiding duplicate recommendations.</p>
@@ -886,9 +886,9 @@ class AsyncAssistant:
 
     async def query_assistant(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         query_text: "capo_wisdom.types.query_text.QueryText",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -965,9 +965,9 @@ class AsyncAssistant:
 
     async def search_sessions(
         self,
+        *,
         assistant_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_wisdom.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,

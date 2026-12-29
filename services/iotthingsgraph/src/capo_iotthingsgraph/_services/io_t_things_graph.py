@@ -260,9 +260,9 @@ class IoTThingsGraphClient:
 
     def associate_entity_to_thing(
         self,
+        *,
         thing_name: "capo_iotthingsgraph.types.thing_name.ThingName",
         entity_id: "capo_iotthingsgraph.types.urn.Urn",
-        *,
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         namespace_version: Optional["capo_iotthingsgraph.types.version.Version"] = None,
     ) -> "capo_iotthingsgraph.types.associate_entity_to_thing_response.AssociateEntityToThingResponse":
@@ -315,8 +315,8 @@ class IoTThingsGraphClient:
 
     def create_flow_template(
         self,
-        definition: "capo_iotthingsgraph.types.definition_document.DefinitionDocument",
         *,
+        definition: "capo_iotthingsgraph.types.definition_document.DefinitionDocument",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         compatible_namespace_version: Optional[
             "capo_iotthingsgraph.types.version.Version"
@@ -370,9 +370,9 @@ class IoTThingsGraphClient:
 
     def create_system_instance(
         self,
+        *,
         definition: "capo_iotthingsgraph.types.definition_document.DefinitionDocument",
         target: "capo_iotthingsgraph.types.deployment_target.DeploymentTarget",
-        *,
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         tags: Optional["capo_iotthingsgraph.types.tag_list.TagList"] = None,
         greengrass_group_name: Optional[
@@ -448,8 +448,8 @@ class IoTThingsGraphClient:
 
     def create_system_template(
         self,
-        definition: "capo_iotthingsgraph.types.definition_document.DefinitionDocument",
         *,
+        definition: "capo_iotthingsgraph.types.definition_document.DefinitionDocument",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         compatible_namespace_version: Optional[
             "capo_iotthingsgraph.types.version.Version"
@@ -502,8 +502,8 @@ class IoTThingsGraphClient:
 
     def delete_flow_template(
         self,
-        id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
     ) -> "capo_iotthingsgraph.types.delete_flow_template_response.DeleteFlowTemplateResponse":
         """<p>Deletes a workflow. Any new system or deployment that contains this workflow will fail to update or deploy. Existing deployments that contain the workflow will continue to run (since they use a snapshot of the workflow taken at the time of deployment).</p>
@@ -636,8 +636,8 @@ class IoTThingsGraphClient:
 
     def delete_system_template(
         self,
-        id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
     ) -> "capo_iotthingsgraph.types.delete_system_template_response.DeleteSystemTemplateResponse":
         """<p>Deletes a system. New deployments can't contain the system after its deletion. Existing deployments that contain the system will continue to work because they use a snapshot of the system that is taken when it is deployed.</p>
@@ -733,8 +733,8 @@ class IoTThingsGraphClient:
 
     def deprecate_flow_template(
         self,
-        id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
     ) -> "capo_iotthingsgraph.types.deprecate_flow_template_response.DeprecateFlowTemplateResponse":
         """<p>Deprecates the specified workflow. This action marks the workflow for deletion. Deprecated flows can't be deployed, but existing deployments will continue to run.</p>
@@ -781,8 +781,8 @@ class IoTThingsGraphClient:
 
     def deprecate_system_template(
         self,
-        id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
     ) -> "capo_iotthingsgraph.types.deprecate_system_template_response.DeprecateSystemTemplateResponse":
         """<p>Deprecates the specified system.</p>
@@ -879,9 +879,9 @@ class IoTThingsGraphClient:
 
     def dissociate_entity_from_thing(
         self,
+        *,
         thing_name: "capo_iotthingsgraph.types.thing_name.ThingName",
         entity_type: "capo_iotthingsgraph.types.entity_type.EntityType",
-        *,
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
     ) -> "capo_iotthingsgraph.types.dissociate_entity_from_thing_response.DissociateEntityFromThingResponse":
         """<p>Dissociates a device entity from a concrete thing. The action takes only the type of the entity that you need to dissociate because only one entity of a particular type can be associated with a thing.</p>
@@ -930,8 +930,8 @@ class IoTThingsGraphClient:
 
     def get_entities(
         self,
-        ids: "capo_iotthingsgraph.types.urns.Urns",
         *,
+        ids: "capo_iotthingsgraph.types.urns.Urns",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         namespace_version: Optional["capo_iotthingsgraph.types.version.Version"] = None,
     ) -> "capo_iotthingsgraph.types.get_entities_response.GetEntitiesResponse":
@@ -982,8 +982,8 @@ class IoTThingsGraphClient:
 
     def get_flow_template(
         self,
-        id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         revision_number: Optional["capo_iotthingsgraph.types.version.Version"] = None,
     ) -> "capo_iotthingsgraph.types.get_flow_template_response.GetFlowTemplateResponse":
@@ -1034,8 +1034,8 @@ class IoTThingsGraphClient:
 
     def get_flow_template_revisions(
         self,
-        id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         next_token: Optional["capo_iotthingsgraph.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1092,8 +1092,8 @@ class IoTThingsGraphClient:
 
     def iter_get_flow_template_revisions(
         self,
-        id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         next_token: Optional["capo_iotthingsgraph.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1105,8 +1105,8 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.get_flow_template_revisions(
-                id=id,
                 config_overrides=config_overrides,
+                id=id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1159,8 +1159,8 @@ class IoTThingsGraphClient:
 
     def get_system_instance(
         self,
-        id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
     ) -> "capo_iotthingsgraph.types.get_system_instance_response.GetSystemInstanceResponse":
         """<p>Gets a system instance.</p>
@@ -1207,8 +1207,8 @@ class IoTThingsGraphClient:
 
     def get_system_template(
         self,
-        id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         revision_number: Optional["capo_iotthingsgraph.types.version.Version"] = None,
     ) -> "capo_iotthingsgraph.types.get_system_template_response.GetSystemTemplateResponse":
@@ -1259,8 +1259,8 @@ class IoTThingsGraphClient:
 
     def get_system_template_revisions(
         self,
-        id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         next_token: Optional["capo_iotthingsgraph.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1317,8 +1317,8 @@ class IoTThingsGraphClient:
 
     def iter_get_system_template_revisions(
         self,
-        id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         next_token: Optional["capo_iotthingsgraph.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1328,8 +1328,8 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.get_system_template_revisions(
-                id=id,
                 config_overrides=config_overrides,
+                id=id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1343,8 +1343,8 @@ class IoTThingsGraphClient:
 
     def get_upload_status(
         self,
-        upload_id: "capo_iotthingsgraph.types.upload_id.UploadId",
         *,
+        upload_id: "capo_iotthingsgraph.types.upload_id.UploadId",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
     ) -> "capo_iotthingsgraph.types.get_upload_status_response.GetUploadStatusResponse":
         """<p>Gets the status of the specified upload.</p>
@@ -1391,8 +1391,8 @@ class IoTThingsGraphClient:
 
     def list_flow_execution_messages(
         self,
-        flow_execution_id: "capo_iotthingsgraph.types.flow_execution_id.FlowExecutionId",
         *,
+        flow_execution_id: "capo_iotthingsgraph.types.flow_execution_id.FlowExecutionId",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         next_token: Optional["capo_iotthingsgraph.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1449,8 +1449,8 @@ class IoTThingsGraphClient:
 
     def iter_list_flow_execution_messages(
         self,
-        flow_execution_id: "capo_iotthingsgraph.types.flow_execution_id.FlowExecutionId",
         *,
+        flow_execution_id: "capo_iotthingsgraph.types.flow_execution_id.FlowExecutionId",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         next_token: Optional["capo_iotthingsgraph.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1460,8 +1460,8 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.list_flow_execution_messages(
-                flow_execution_id=flow_execution_id,
                 config_overrides=config_overrides,
+                flow_execution_id=flow_execution_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1475,8 +1475,8 @@ class IoTThingsGraphClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_iotthingsgraph.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_iotthingsgraph.types.resource_arn.ResourceArn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         max_results: Optional[
             "capo_iotthingsgraph.types.max_results.MaxResults"
@@ -1533,8 +1533,8 @@ class IoTThingsGraphClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_iotthingsgraph.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_iotthingsgraph.types.resource_arn.ResourceArn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         max_results: Optional[
             "capo_iotthingsgraph.types.max_results.MaxResults"
@@ -1544,9 +1544,9 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
+                resource_arn=resource_arn,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("tags",))
@@ -1559,8 +1559,8 @@ class IoTThingsGraphClient:
 
     def search_entities(
         self,
-        entity_types: "capo_iotthingsgraph.types.entity_types.EntityTypes",
         *,
+        entity_types: "capo_iotthingsgraph.types.entity_types.EntityTypes",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         filters: Optional[
             "capo_iotthingsgraph.types.entity_filters.EntityFilters"
@@ -1626,8 +1626,8 @@ class IoTThingsGraphClient:
 
     def iter_search_entities(
         self,
-        entity_types: "capo_iotthingsgraph.types.entity_types.EntityTypes",
         *,
+        entity_types: "capo_iotthingsgraph.types.entity_types.EntityTypes",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         filters: Optional[
             "capo_iotthingsgraph.types.entity_filters.EntityFilters"
@@ -1641,8 +1641,8 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.search_entities(
-                entity_types=entity_types,
                 config_overrides=config_overrides,
+                entity_types=entity_types,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -1658,8 +1658,8 @@ class IoTThingsGraphClient:
 
     def search_flow_executions(
         self,
-        system_instance_id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        system_instance_id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         flow_execution_id: Optional[
             "capo_iotthingsgraph.types.flow_execution_id.FlowExecutionId"
@@ -1730,8 +1730,8 @@ class IoTThingsGraphClient:
 
     def iter_search_flow_executions(
         self,
-        system_instance_id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        system_instance_id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         flow_execution_id: Optional[
             "capo_iotthingsgraph.types.flow_execution_id.FlowExecutionId"
@@ -1746,8 +1746,8 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.search_flow_executions(
-                system_instance_id=system_instance_id,
                 config_overrides=config_overrides,
+                system_instance_id=system_instance_id,
                 flow_execution_id=flow_execution_id,
                 start_time=start_time,
                 end_time=end_time,
@@ -2027,8 +2027,8 @@ class IoTThingsGraphClient:
 
     def search_things(
         self,
-        entity_id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        entity_id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         next_token: Optional["capo_iotthingsgraph.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2089,8 +2089,8 @@ class IoTThingsGraphClient:
 
     def iter_search_things(
         self,
-        entity_id: "capo_iotthingsgraph.types.urn.Urn",
         *,
+        entity_id: "capo_iotthingsgraph.types.urn.Urn",
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         next_token: Optional["capo_iotthingsgraph.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -2101,8 +2101,8 @@ class IoTThingsGraphClient:
         _token = next_token
         while True:
             _response = self.search_things(
-                entity_id=entity_id,
                 config_overrides=config_overrides,
+                entity_id=entity_id,
                 next_token=_token,
                 max_results=max_results,
                 namespace_version=namespace_version,
@@ -2117,9 +2117,9 @@ class IoTThingsGraphClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_iotthingsgraph.types.resource_arn.ResourceArn",
         tags: "capo_iotthingsgraph.types.tag_list.TagList",
-        *,
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
     ) -> "capo_iotthingsgraph.types.tag_resource_response.TagResourceResponse":
         """<p>Creates a tag for the specified resource.</p>
@@ -2217,9 +2217,9 @@ class IoTThingsGraphClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_iotthingsgraph.types.resource_arn.ResourceArn",
         tag_keys: "capo_iotthingsgraph.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
     ) -> "capo_iotthingsgraph.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes a tag from the specified resource.</p>
@@ -2268,9 +2268,9 @@ class IoTThingsGraphClient:
 
     def update_flow_template(
         self,
+        *,
         id: "capo_iotthingsgraph.types.urn.Urn",
         definition: "capo_iotthingsgraph.types.definition_document.DefinitionDocument",
-        *,
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         compatible_namespace_version: Optional[
             "capo_iotthingsgraph.types.version.Version"
@@ -2325,9 +2325,9 @@ class IoTThingsGraphClient:
 
     def update_system_template(
         self,
+        *,
         id: "capo_iotthingsgraph.types.urn.Urn",
         definition: "capo_iotthingsgraph.types.definition_document.DefinitionDocument",
-        *,
         config_overrides: Optional[IoTThingsGraphClientConfig] = None,
         compatible_namespace_version: Optional[
             "capo_iotthingsgraph.types.version.Version"

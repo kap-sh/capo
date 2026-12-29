@@ -241,10 +241,10 @@ class AsyncAppIntegrationsClient:
 
     async def create_application(
         self,
+        *,
         name: "capo_appintegrations.types.application_name.ApplicationName",
         namespace: "capo_appintegrations.types.application_namespace.ApplicationNamespace",
         application_source_config: "capo_appintegrations.types.application_source_config.ApplicationSourceConfig",
-        *,
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         description: Optional[
             "capo_appintegrations.types.description.Description"
@@ -374,9 +374,9 @@ class AsyncAppIntegrationsClient:
 
     async def create_data_integration(
         self,
+        *,
         name: "capo_appintegrations.types.name.Name",
         kms_key: "capo_appintegrations.types.non_blank_string.NonBlankString",
-        *,
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         description: Optional[
             "capo_appintegrations.types.description.Description"
@@ -467,8 +467,8 @@ class AsyncAppIntegrationsClient:
 
     async def create_data_integration_association(
         self,
-        data_integration_identifier: "capo_appintegrations.types.identifier.Identifier",
         *,
+        data_integration_identifier: "capo_appintegrations.types.identifier.Identifier",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         client_id: Optional["capo_appintegrations.types.client_id.ClientId"] = None,
         object_configuration: Optional[
@@ -552,10 +552,10 @@ class AsyncAppIntegrationsClient:
 
     async def create_event_integration(
         self,
+        *,
         name: "capo_appintegrations.types.name.Name",
         event_filter: "capo_appintegrations.types.event_filter.EventFilter",
         event_bridge_bus: "capo_appintegrations.types.event_bridge_bus.EventBridgeBus",
-        *,
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         description: Optional[
             "capo_appintegrations.types.description.Description"
@@ -626,8 +626,8 @@ class AsyncAppIntegrationsClient:
 
     async def delete_application(
         self,
-        arn: "capo_appintegrations.types.arn_or_uuid.ArnOrUUID",
         *,
+        arn: "capo_appintegrations.types.arn_or_uuid.ArnOrUUID",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         force: Optional["capo_appintegrations.types.boolean.Boolean"] = None,
     ) -> "capo_appintegrations.types.delete_application_response.DeleteApplicationResponse":
@@ -686,8 +686,8 @@ class AsyncAppIntegrationsClient:
 
     async def delete_data_integration(
         self,
-        data_integration_identifier: "capo_appintegrations.types.identifier.Identifier",
         *,
+        data_integration_identifier: "capo_appintegrations.types.identifier.Identifier",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
     ) -> "capo_appintegrations.types.delete_data_integration_response.DeleteDataIntegrationResponse":
         """<p>Deletes the DataIntegration. Only DataIntegrations that don't have any DataIntegrationAssociations can be deleted. Deleting a DataIntegration also deletes the underlying Amazon AppFlow flow and service linked role. </p> <note> <p>You cannot create a DataIntegration association for a DataIntegration that has been previously associated. Use a different DataIntegration, or recreate the DataIntegration using the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a> API.</p> </note>
@@ -736,8 +736,8 @@ class AsyncAppIntegrationsClient:
 
     async def delete_event_integration(
         self,
-        name: "capo_appintegrations.types.name.Name",
         *,
+        name: "capo_appintegrations.types.name.Name",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
     ) -> "capo_appintegrations.types.delete_event_integration_response.DeleteEventIntegrationResponse":
         """<p>Deletes the specified existing event integration. If the event integration is associated with clients, the request is rejected.</p>
@@ -786,8 +786,8 @@ class AsyncAppIntegrationsClient:
 
     async def get_application(
         self,
-        arn: "capo_appintegrations.types.arn_or_uuid.ArnOrUUID",
         *,
+        arn: "capo_appintegrations.types.arn_or_uuid.ArnOrUUID",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
     ) -> "capo_appintegrations.types.get_application_response.GetApplicationResponse":
         """<p>Get an Application resource.</p>
@@ -842,8 +842,8 @@ class AsyncAppIntegrationsClient:
 
     async def get_data_integration(
         self,
-        identifier: "capo_appintegrations.types.identifier.Identifier",
         *,
+        identifier: "capo_appintegrations.types.identifier.Identifier",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
     ) -> "capo_appintegrations.types.get_data_integration_response.GetDataIntegrationResponse":
         """<p>Returns information about the DataIntegration.</p> <note> <p>You cannot create a DataIntegration association for a DataIntegration that has been previously associated. Use a different DataIntegration, or recreate the DataIntegration using the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a> API.</p> </note>
@@ -892,8 +892,8 @@ class AsyncAppIntegrationsClient:
 
     async def get_event_integration(
         self,
-        name: "capo_appintegrations.types.name.Name",
         *,
+        name: "capo_appintegrations.types.name.Name",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
     ) -> "capo_appintegrations.types.get_event_integration_response.GetEventIntegrationResponse":
         """<p>Returns information about the event integration.</p>
@@ -942,8 +942,8 @@ class AsyncAppIntegrationsClient:
 
     async def list_application_associations(
         self,
-        application_id: "capo_appintegrations.types.arn_or_uuid.ArnOrUUID",
         *,
+        application_id: "capo_appintegrations.types.arn_or_uuid.ArnOrUUID",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         next_token: Optional["capo_appintegrations.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1008,8 +1008,8 @@ class AsyncAppIntegrationsClient:
 
     async def iter_list_application_associations(
         self,
-        application_id: "capo_appintegrations.types.arn_or_uuid.ArnOrUUID",
         *,
+        application_id: "capo_appintegrations.types.arn_or_uuid.ArnOrUUID",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         next_token: Optional["capo_appintegrations.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1019,8 +1019,8 @@ class AsyncAppIntegrationsClient:
         _token = next_token
         while True:
             _response = await self.list_application_associations(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1131,8 +1131,8 @@ class AsyncAppIntegrationsClient:
 
     async def list_data_integration_associations(
         self,
-        data_integration_identifier: "capo_appintegrations.types.identifier.Identifier",
         *,
+        data_integration_identifier: "capo_appintegrations.types.identifier.Identifier",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         next_token: Optional["capo_appintegrations.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1191,8 +1191,8 @@ class AsyncAppIntegrationsClient:
 
     async def iter_list_data_integration_associations(
         self,
-        data_integration_identifier: "capo_appintegrations.types.identifier.Identifier",
         *,
+        data_integration_identifier: "capo_appintegrations.types.identifier.Identifier",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         next_token: Optional["capo_appintegrations.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1202,8 +1202,8 @@ class AsyncAppIntegrationsClient:
         _token = next_token
         while True:
             _response = await self.list_data_integration_associations(
-                data_integration_identifier=data_integration_identifier,
                 config_overrides=config_overrides,
+                data_integration_identifier=data_integration_identifier,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1296,8 +1296,8 @@ class AsyncAppIntegrationsClient:
 
     async def list_event_integration_associations(
         self,
-        event_integration_name: "capo_appintegrations.types.name.Name",
         *,
+        event_integration_name: "capo_appintegrations.types.name.Name",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         next_token: Optional["capo_appintegrations.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1356,8 +1356,8 @@ class AsyncAppIntegrationsClient:
 
     async def iter_list_event_integration_associations(
         self,
-        event_integration_name: "capo_appintegrations.types.name.Name",
         *,
+        event_integration_name: "capo_appintegrations.types.name.Name",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         next_token: Optional["capo_appintegrations.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -1367,8 +1367,8 @@ class AsyncAppIntegrationsClient:
         _token = next_token
         while True:
             _response = await self.list_event_integration_associations(
-                event_integration_name=event_integration_name,
                 config_overrides=config_overrides,
+                event_integration_name=event_integration_name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1461,8 +1461,8 @@ class AsyncAppIntegrationsClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_appintegrations.types.arn.Arn",
         *,
+        resource_arn: "capo_appintegrations.types.arn.Arn",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
     ) -> "capo_appintegrations.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags for the specified resource.</p>
@@ -1511,9 +1511,9 @@ class AsyncAppIntegrationsClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_appintegrations.types.arn.Arn",
         tags: "capo_appintegrations.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
     ) -> "capo_appintegrations.types.tag_resource_response.TagResourceResponse":
         """<p>Adds the specified tags to the specified resource.</p>
@@ -1565,9 +1565,9 @@ class AsyncAppIntegrationsClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_appintegrations.types.arn.Arn",
         tag_keys: "capo_appintegrations.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
     ) -> "capo_appintegrations.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the specified tags from the specified resource.</p>
@@ -1619,8 +1619,8 @@ class AsyncAppIntegrationsClient:
 
     async def update_application(
         self,
-        arn: "capo_appintegrations.types.arn_or_uuid.ArnOrUUID",
         *,
+        arn: "capo_appintegrations.types.arn_or_uuid.ArnOrUUID",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         name: Optional[
             "capo_appintegrations.types.application_name.ApplicationName"
@@ -1747,8 +1747,8 @@ class AsyncAppIntegrationsClient:
 
     async def update_data_integration(
         self,
-        identifier: "capo_appintegrations.types.identifier.Identifier",
         *,
+        identifier: "capo_appintegrations.types.identifier.Identifier",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         name: Optional["capo_appintegrations.types.name.Name"] = None,
         description: Optional[
@@ -1807,10 +1807,10 @@ class AsyncAppIntegrationsClient:
 
     async def update_data_integration_association(
         self,
+        *,
         data_integration_identifier: "capo_appintegrations.types.identifier.Identifier",
         data_integration_association_identifier: "capo_appintegrations.types.identifier.Identifier",
         execution_configuration: "capo_appintegrations.types.execution_configuration.ExecutionConfiguration",
-        *,
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
     ) -> "capo_appintegrations.types.update_data_integration_association_response.UpdateDataIntegrationAssociationResponse":
         """<p>Updates and persists a DataIntegrationAssociation resource.</p> <note> <p> Updating a DataIntegrationAssociation with ExecutionConfiguration will rerun the on-demand job. </p> </note>
@@ -1863,8 +1863,8 @@ class AsyncAppIntegrationsClient:
 
     async def update_event_integration(
         self,
-        name: "capo_appintegrations.types.name.Name",
         *,
+        name: "capo_appintegrations.types.name.Name",
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         description: Optional[
             "capo_appintegrations.types.description.Description"

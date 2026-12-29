@@ -49,8 +49,8 @@ class ContainerInstanceResource:
 
     def delete_attributes(
         self,
-        attributes: "capo_ecs.types.attributes.Attributes",
         *,
+        attributes: "capo_ecs.types.attributes.Attributes",
         config_overrides: Optional[ECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
     ) -> "capo_ecs.types.delete_attributes_response.DeleteAttributesResponse":
@@ -268,8 +268,8 @@ class ContainerInstanceResource:
 
     def put_attributes(
         self,
-        attributes: "capo_ecs.types.attributes.Attributes",
         *,
+        attributes: "capo_ecs.types.attributes.Attributes",
         config_overrides: Optional[ECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
     ) -> "capo_ecs.types.put_attributes_response.PutAttributesResponse":
@@ -479,8 +479,8 @@ class ContainerInstanceResource:
     def update_container_instances_state(
         self,
         container_instances: "capo_ecs.types.string_list.StringList",
-        status: "capo_ecs.types.container_instance_status.ContainerInstanceStatus",
         *,
+        status: "capo_ecs.types.container_instance_status.ContainerInstanceStatus",
         config_overrides: Optional[ECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
     ) -> "capo_ecs.types.update_container_instances_state_response.UpdateContainerInstancesStateResponse":
@@ -545,8 +545,8 @@ class AsyncContainerInstanceResource:
 
     async def delete_attributes(
         self,
-        attributes: "capo_ecs.types.attributes.Attributes",
         *,
+        attributes: "capo_ecs.types.attributes.Attributes",
         config_overrides: Optional[AsyncECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
     ) -> "capo_ecs.types.delete_attributes_response.DeleteAttributesResponse":
@@ -769,8 +769,8 @@ class AsyncContainerInstanceResource:
 
     async def put_attributes(
         self,
-        attributes: "capo_ecs.types.attributes.Attributes",
         *,
+        attributes: "capo_ecs.types.attributes.Attributes",
         config_overrides: Optional[AsyncECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
     ) -> "capo_ecs.types.put_attributes_response.PutAttributesResponse":
@@ -983,8 +983,8 @@ class AsyncContainerInstanceResource:
     async def update_container_instances_state(
         self,
         container_instances: "capo_ecs.types.string_list.StringList",
-        status: "capo_ecs.types.container_instance_status.ContainerInstanceStatus",
         *,
+        status: "capo_ecs.types.container_instance_status.ContainerInstanceStatus",
         config_overrides: Optional[AsyncECSClientConfig] = None,
         cluster: Optional["capo_ecs.types.string.String"] = None,
     ) -> "capo_ecs.types.update_container_instances_state_response.UpdateContainerInstancesStateResponse":

@@ -179,8 +179,8 @@ class AsyncNotificationsContactsClient:
 
     async def list_tags_for_resource(
         self,
-        arn: "capo_notificationscontacts.types.email_contact_arn.EmailContactArn",
         *,
+        arn: "capo_notificationscontacts.types.email_contact_arn.EmailContactArn",
         config_overrides: Optional[AsyncNotificationsContactsClientConfig] = None,
     ) -> "capo_notificationscontacts.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify. The resource can be a user, server, or role.</p>
@@ -229,9 +229,9 @@ class AsyncNotificationsContactsClient:
 
     async def tag_resource(
         self,
+        *,
         arn: "capo_notificationscontacts.types.email_contact_arn.EmailContactArn",
         tags: "capo_notificationscontacts.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncNotificationsContactsClientConfig] = None,
     ) -> "capo_notificationscontacts.types.tag_resource_response.TagResourceResponse":
         """<p>Attaches a key-value pair to a resource, as identified by its Amazon Resource Name (ARN). Taggable resources in AWS User Notifications Contacts include email contacts.</p>
@@ -282,9 +282,9 @@ class AsyncNotificationsContactsClient:
 
     async def untag_resource(
         self,
+        *,
         arn: "capo_notificationscontacts.types.email_contact_arn.EmailContactArn",
         tag_keys: "capo_notificationscontacts.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncNotificationsContactsClientConfig] = None,
     ) -> (
         "capo_notificationscontacts.types.untag_resource_response.UntagResourceResponse"
@@ -337,9 +337,9 @@ class AsyncNotificationsContactsClient:
 
     async def create_email_contact(
         self,
+        *,
         name: "capo_notificationscontacts.types.email_contact_name.EmailContactName",
         email_address: "capo_notificationscontacts.types.email_contact_address.EmailContactAddress",
-        *,
         config_overrides: Optional[AsyncNotificationsContactsClientConfig] = None,
         tags: Optional["capo_notificationscontacts.types.tag_map.TagMap"] = None,
     ) -> "capo_notificationscontacts.types.create_email_contact_response.CreateEmailContactResponse":
@@ -405,8 +405,8 @@ class AsyncNotificationsContactsClient:
 
     async def get_email_contact(
         self,
-        arn: "capo_notificationscontacts.types.email_contact_arn.EmailContactArn",
         *,
+        arn: "capo_notificationscontacts.types.email_contact_arn.EmailContactArn",
         config_overrides: Optional[AsyncNotificationsContactsClientConfig] = None,
     ) -> "capo_notificationscontacts.types.get_email_contact_response.GetEmailContactResponse":
         """<p>Returns an email contact.</p>
@@ -465,8 +465,8 @@ class AsyncNotificationsContactsClient:
 
     async def delete_email_contact(
         self,
-        arn: "capo_notificationscontacts.types.email_contact_arn.EmailContactArn",
         *,
+        arn: "capo_notificationscontacts.types.email_contact_arn.EmailContactArn",
         config_overrides: Optional[AsyncNotificationsContactsClientConfig] = None,
     ) -> "capo_notificationscontacts.types.delete_email_contact_response.DeleteEmailContactResponse":
         """<p>Deletes an email contact.</p> <note> <p>Deleting an email contact removes it from all associated notification configurations.</p> </note>
@@ -601,9 +601,9 @@ class AsyncNotificationsContactsClient:
 
     async def activate_email_contact(
         self,
+        *,
         arn: "capo_notificationscontacts.types.email_contact_arn.EmailContactArn",
         code: "capo_notificationscontacts.types.token.Token",
-        *,
         config_overrides: Optional[AsyncNotificationsContactsClientConfig] = None,
     ) -> "capo_notificationscontacts.types.activate_email_contact_response.ActivateEmailContactResponse":
         """<p>Activates an email contact using an activation code. This code is in the activation email sent to the email address associated with this email contact.</p>
@@ -665,8 +665,8 @@ class AsyncNotificationsContactsClient:
 
     async def send_activation_code(
         self,
-        arn: "capo_notificationscontacts.types.email_contact_arn.EmailContactArn",
         *,
+        arn: "capo_notificationscontacts.types.email_contact_arn.EmailContactArn",
         config_overrides: Optional[AsyncNotificationsContactsClientConfig] = None,
     ) -> "capo_notificationscontacts.types.send_activation_code_response.SendActivationCodeResponse":
         """<p>Sends an activation email to the email address associated with the specified email contact.</p> <note> <p>It might take a few minutes for the activation email to arrive. If it doesn't arrive, check in your spam folder or try sending another activation email.</p> </note>

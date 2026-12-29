@@ -190,10 +190,10 @@ class SupportAuthZClient:
 
     def create_support_permit(
         self,
+        *,
         permit: "capo_supportauthz.types.permit.Permit",
         name: "capo_supportauthz.types.name.Name",
         signing_key_info: "capo_supportauthz.types.signing_key_info.SigningKeyInfo",
-        *,
         config_overrides: Optional[SupportAuthZClientConfig] = None,
         description: Optional["capo_supportauthz.types.description.Description"] = None,
         support_case_display_id: Optional[
@@ -269,8 +269,8 @@ class SupportAuthZClient:
 
     def delete_support_permit(
         self,
-        support_permit_identifier: "capo_supportauthz.types.arn.Arn",
         *,
+        support_permit_identifier: "capo_supportauthz.types.arn.Arn",
         config_overrides: Optional[SupportAuthZClientConfig] = None,
     ) -> (
         "capo_supportauthz.types.delete_support_permit_output.DeleteSupportPermitOutput"
@@ -320,8 +320,8 @@ class SupportAuthZClient:
 
     def get_action(
         self,
-        action: "capo_supportauthz.types.action.Action",
         *,
+        action: "capo_supportauthz.types.action.Action",
         config_overrides: Optional[SupportAuthZClientConfig] = None,
     ) -> "capo_supportauthz.types.get_action_output.GetActionOutput":
         """<p>Retrieves the description of a specific support action.</p>
@@ -369,8 +369,8 @@ class SupportAuthZClient:
 
     def get_support_permit(
         self,
-        support_permit_identifier: "capo_supportauthz.types.support_permit_identifier.SupportPermitIdentifier",
         *,
+        support_permit_identifier: "capo_supportauthz.types.support_permit_identifier.SupportPermitIdentifier",
         config_overrides: Optional[SupportAuthZClientConfig] = None,
     ) -> "capo_supportauthz.types.get_support_permit_output.GetSupportPermitOutput":
         """<p>Retrieves the details of a support permit by its ARN or name.</p>
@@ -418,8 +418,8 @@ class SupportAuthZClient:
 
     def list_actions(
         self,
-        service: "capo_supportauthz.types.service.Service",
         *,
+        service: "capo_supportauthz.types.service.Service",
         config_overrides: Optional[SupportAuthZClientConfig] = None,
         next_token: Optional["capo_supportauthz.types.next_token.NextToken"] = None,
         max_results: Optional["capo_supportauthz.types.max_results.MaxResults"] = None,
@@ -474,8 +474,8 @@ class SupportAuthZClient:
 
     def iter_list_actions(
         self,
-        service: "capo_supportauthz.types.service.Service",
         *,
+        service: "capo_supportauthz.types.service.Service",
         config_overrides: Optional[SupportAuthZClientConfig] = None,
         next_token: Optional["capo_supportauthz.types.next_token.NextToken"] = None,
         max_results: Optional["capo_supportauthz.types.max_results.MaxResults"] = None,
@@ -483,10 +483,10 @@ class SupportAuthZClient:
         _token = next_token
         while True:
             _response = self.list_actions(
-                service=service,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                service=service,
             )
             _page = _resolve_path(_response, ("action_summaries",))
             for _item in _page or []:
@@ -670,8 +670,8 @@ class SupportAuthZClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_supportauthz.types.arn.Arn",
         *,
+        resource_arn: "capo_supportauthz.types.arn.Arn",
         config_overrides: Optional[SupportAuthZClientConfig] = None,
     ) -> "capo_supportauthz.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists the tags associated with a support permit resource.</p>
@@ -719,8 +719,8 @@ class SupportAuthZClient:
 
     def reject_support_permit_request(
         self,
-        request_arn: "capo_supportauthz.types.request_arn.RequestArn",
         *,
+        request_arn: "capo_supportauthz.types.request_arn.RequestArn",
         config_overrides: Optional[SupportAuthZClientConfig] = None,
     ) -> "capo_supportauthz.types.reject_support_permit_request_output.RejectSupportPermitRequestOutput":
         """<p>Rejects a permit request from an AWS support operator. The operator cannot proceed with the requested action.</p>
@@ -769,9 +769,9 @@ class SupportAuthZClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_supportauthz.types.arn.Arn",
         tags: "capo_supportauthz.types.tags.Tags",
-        *,
         config_overrides: Optional[SupportAuthZClientConfig] = None,
     ) -> "capo_supportauthz.types.tag_resource_output.TagResourceOutput":
         """<p>Adds or overwrites one or more tags for a support permit resource.</p>
@@ -821,9 +821,9 @@ class SupportAuthZClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_supportauthz.types.arn.Arn",
         tag_keys: "capo_supportauthz.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[SupportAuthZClientConfig] = None,
     ) -> "capo_supportauthz.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes one or more tags from a support permit resource.</p>

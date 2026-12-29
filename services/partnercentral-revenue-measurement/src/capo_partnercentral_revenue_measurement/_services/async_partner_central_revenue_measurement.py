@@ -235,8 +235,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_partnercentral_revenue_measurement.types.resource_arn.ResourceARN",
         *,
+        resource_arn: "capo_partnercentral_revenue_measurement.types.resource_arn.ResourceARN",
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -287,9 +287,9 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_revenue_measurement.types.resource_arn.ResourceARN",
         tags: "capo_partnercentral_revenue_measurement.types.tag_list.TagList",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -341,9 +341,9 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_revenue_measurement.types.resource_arn.ResourceARN",
         tag_keys: "capo_partnercentral_revenue_measurement.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -395,8 +395,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def create_marketplace_revenue_share(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -485,8 +485,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def get_marketplace_revenue_share(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -567,11 +567,11 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def update_marketplace_revenue_share(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         identifier: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier",
         revision: "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken",
         products: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list.MarketplaceRevenueShareProductEntryList",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -657,8 +657,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def list_marketplace_revenue_shares(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -762,8 +762,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def iter_list_marketplace_revenue_shares(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -792,8 +792,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         _token = next_token
         while True:
             _response = await self.list_marketplace_revenue_shares(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 identifiers=identifiers,
                 product_ids=product_ids,
                 product_codes=product_codes,
@@ -814,11 +814,11 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def create_marketplace_revenue_share_allocation(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         effective_from: "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString",
         effective_until: "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString",
         revenue_share_percent: "capo_partnercentral_revenue_measurement.types.revenue_share_percent.RevenueSharePercent",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -906,9 +906,9 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def get_marketplace_revenue_share_allocation(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         marketplace_revenue_share_allocation_id: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_id.MarketplaceRevenueShareAllocationId",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -982,8 +982,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def list_marketplace_revenue_share_allocations(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -1107,8 +1107,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def iter_list_marketplace_revenue_share_allocations(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -1147,8 +1147,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         _token = next_token
         while True:
             _response = await self.list_marketplace_revenue_share_allocations(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 marketplace_revenue_share_identifier=marketplace_revenue_share_identifier,
                 status_filter=status_filter,
                 after_effective_from=after_effective_from,
@@ -1173,10 +1173,10 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def update_marketplace_revenue_share_allocation(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         marketplace_revenue_share_allocation_id: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_id.MarketplaceRevenueShareAllocationId",
         marketplace_revenue_share_revision: "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -1265,10 +1265,10 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def create_revenue_attribution(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         name: str,
         tenancy_model: "capo_partnercentral_revenue_measurement.types.tenancy_model.TenancyModel",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -1357,9 +1357,9 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def get_revenue_attribution(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -1423,10 +1423,10 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def update_revenue_attribution(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
         revision: "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -1504,8 +1504,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def list_revenue_attributions(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -1603,8 +1603,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def iter_list_revenue_attributions(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -1630,8 +1630,8 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         _token = next_token
         while True:
             _response = await self.list_revenue_attributions(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 identifiers=identifiers,
                 created_after=created_after,
                 created_before=created_before,
@@ -1651,10 +1651,10 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def get_revenue_attribution_allocation(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         revenue_attribution_identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
         revenue_attribution_allocation_id: "capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_id.RevenueAttributionAllocationId",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -1732,9 +1732,9 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def get_revenue_attribution_allocations_task(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         revenue_attribution_identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -1804,9 +1804,9 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def list_revenue_attribution_allocations(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         revenue_attribution_identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -1963,9 +1963,9 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def iter_list_revenue_attribution_allocations(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         revenue_attribution_identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,
@@ -2010,9 +2010,9 @@ class AsyncPartnerCentralRevenueMeasurementClient:
         _token = next_token
         while True:
             _response = await self.list_revenue_attribution_allocations(
+                config_overrides=config_overrides,
                 catalog=catalog,
                 revenue_attribution_identifier=revenue_attribution_identifier,
-                config_overrides=config_overrides,
                 entity_type_filters=entity_type_filters,
                 entity_identifier_filters=entity_identifier_filters,
                 customer_aws_account_id_filters=customer_aws_account_id_filters,
@@ -2039,11 +2039,11 @@ class AsyncPartnerCentralRevenueMeasurementClient:
 
     async def start_revenue_attribution_allocations_task(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         revenue_attribution_identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
         revenue_attribution_revision: "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken",
         revenue_share_allocations: "capo_partnercentral_revenue_measurement.types.revenue_share_allocation_change_list.RevenueShareAllocationChangeList",
-        *,
         config_overrides: Optional[
             AsyncPartnerCentralRevenueMeasurementClientConfig
         ] = None,

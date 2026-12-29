@@ -41,8 +41,8 @@ class GetDocumentContentResource:
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
         data_source_id: "capo_bedrock_agent_runtime.types.data_source_id.DataSourceId",
-        document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         *,
+        document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         media_id: Optional["capo_bedrock_agent_runtime.types.media_id.MediaId"] = None,
         output_format: Optional[
@@ -140,8 +140,8 @@ class AsyncGetDocumentContentResource:
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
         data_source_id: "capo_bedrock_agent_runtime.types.data_source_id.DataSourceId",
-        document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         *,
+        document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
         media_id: Optional["capo_bedrock_agent_runtime.types.media_id.MediaId"] = None,
         output_format: Optional[

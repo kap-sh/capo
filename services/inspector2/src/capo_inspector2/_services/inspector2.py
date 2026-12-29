@@ -513,8 +513,8 @@ class Inspector2Client:
 
     def batch_associate_code_security_scan_configuration(
         self,
-        associate_configuration_requests: "capo_inspector2.types.associate_configuration_request_list.AssociateConfigurationRequestList",
         *,
+        associate_configuration_requests: "capo_inspector2.types.associate_configuration_request_list.AssociateConfigurationRequestList",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.batch_associate_code_security_scan_configuration_response.BatchAssociateCodeSecurityScanConfigurationResponse":
         """<p>Associates multiple code repositories with an Amazon Inspector code security scan configuration.</p>
@@ -564,8 +564,8 @@ class Inspector2Client:
 
     def batch_disassociate_code_security_scan_configuration(
         self,
-        disassociate_configuration_requests: "capo_inspector2.types.disassociate_configuration_request_list.DisassociateConfigurationRequestList",
         *,
+        disassociate_configuration_requests: "capo_inspector2.types.disassociate_configuration_request_list.DisassociateConfigurationRequestList",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.batch_disassociate_code_security_scan_configuration_response.BatchDisassociateCodeSecurityScanConfigurationResponse":
         """<p>Disassociates multiple code repositories from an Amazon Inspector code security scan configuration.</p>
@@ -865,8 +865,8 @@ class Inspector2Client:
 
     def batch_update_member_ec2_deep_inspection_status(
         self,
-        account_ids: "capo_inspector2.types.member_account_ec2_deep_inspection_status_list.MemberAccountEc2DeepInspectionStatusList",
         *,
+        account_ids: "capo_inspector2.types.member_account_ec2_deep_inspection_status_list.MemberAccountEc2DeepInspectionStatusList",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.batch_update_member_ec2_deep_inspection_status_response.BatchUpdateMemberEc2DeepInspectionStatusResponse":
         """<p>Activates or deactivates Amazon Inspector deep inspection for the provided member accounts in your organization. You must be the delegated administrator of an organization in Amazon Inspector to use this API.</p>
@@ -1013,10 +1013,10 @@ class Inspector2Client:
     def create_cis_scan_configuration(
         self,
         scan_name: "capo_inspector2.types.cis_scan_name.CisScanName",
+        *,
         security_level: "capo_inspector2.types.cis_security_level.CisSecurityLevel",
         schedule: "capo_inspector2.types.schedule.Schedule",
         targets: "capo_inspector2.types.create_cis_targets.CreateCisTargets",
-        *,
         config_overrides: Optional[Inspector2ClientConfig] = None,
         tags: Optional["capo_inspector2.types.cis_tag_map.CisTagMap"] = None,
     ) -> "capo_inspector2.types.create_cis_scan_configuration_response.CreateCisScanConfigurationResponse":
@@ -1079,8 +1079,8 @@ class Inspector2Client:
     def create_code_security_integration(
         self,
         name: "capo_inspector2.types.integration_name.IntegrationName",
-        type: "capo_inspector2.types.integration_type.IntegrationType",
         *,
+        type: "capo_inspector2.types.integration_type.IntegrationType",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         details: Optional[
             "capo_inspector2.types.create_integration_detail.CreateIntegrationDetail"
@@ -1165,9 +1165,9 @@ class Inspector2Client:
     def create_code_security_scan_configuration(
         self,
         name: "capo_inspector2.types.scan_configuration_name.ScanConfigurationName",
+        *,
         level: "capo_inspector2.types.configuration_level.ConfigurationLevel",
         configuration: "capo_inspector2.types.code_security_scan_configuration.CodeSecurityScanConfiguration",
-        *,
         config_overrides: Optional[Inspector2ClientConfig] = None,
         scope_settings: Optional[
             "capo_inspector2.types.scope_settings.ScopeSettings"
@@ -1231,9 +1231,9 @@ class Inspector2Client:
     def create_connector(
         self,
         name: "capo_inspector2.types.connector_name.ConnectorName",
+        *,
         provider: "capo_inspector2.types.connector_cloud_provider.ConnectorCloudProvider",
         provider_detail: "capo_inspector2.types.provider_detail_create.ProviderDetailCreate",
-        *,
         config_overrides: Optional[Inspector2ClientConfig] = None,
         client_token: Optional[str] = None,
         description: Optional[
@@ -1308,10 +1308,10 @@ class Inspector2Client:
 
     def create_filter(
         self,
-        action: "capo_inspector2.types.filter_action.FilterAction",
-        filter_criteria: "capo_inspector2.types.filter_criteria.FilterCriteria",
         name: "capo_inspector2.types.filter_name.FilterName",
         *,
+        action: "capo_inspector2.types.filter_action.FilterAction",
+        filter_criteria: "capo_inspector2.types.filter_criteria.FilterCriteria",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         description: Optional[
             "capo_inspector2.types.filter_description.FilterDescription"
@@ -1378,9 +1378,9 @@ class Inspector2Client:
 
     def create_findings_report(
         self,
+        *,
         report_format: "capo_inspector2.types.report_format.ReportFormat",
         s3_destination: "capo_inspector2.types.destination.Destination",
-        *,
         config_overrides: Optional[Inspector2ClientConfig] = None,
         filter_criteria: Optional[
             "capo_inspector2.types.filter_criteria.FilterCriteria"
@@ -1436,9 +1436,9 @@ class Inspector2Client:
 
     def create_sbom_export(
         self,
+        *,
         report_format: "capo_inspector2.types.sbom_report_format.SbomReportFormat",
         s3_destination: "capo_inspector2.types.destination.Destination",
-        *,
         config_overrides: Optional[Inspector2ClientConfig] = None,
         resource_filter_criteria: Optional[
             "capo_inspector2.types.resource_filter_criteria.ResourceFilterCriteria"
@@ -1947,8 +1947,8 @@ class Inspector2Client:
 
     def enable(
         self,
-        resource_types: "capo_inspector2.types.enable_resource_type_list.EnableResourceTypeList",
         *,
+        resource_types: "capo_inspector2.types.enable_resource_type_list.EnableResourceTypeList",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         account_ids: Optional[
             "capo_inspector2.types.account_id_set.AccountIdSet"
@@ -2127,9 +2127,9 @@ class Inspector2Client:
     def get_cis_scan_result_details(
         self,
         scan_arn: "capo_inspector2.types.cis_scan_arn.CisScanArn",
+        *,
         target_resource_id: "capo_inspector2.types.resource_id.ResourceId",
         account_id: "capo_inspector2.types.account_id.AccountId",
-        *,
         config_overrides: Optional[Inspector2ClientConfig] = None,
         filter_criteria: Optional[
             "capo_inspector2.types.cis_scan_result_details_filter_criteria.CisScanResultDetailsFilterCriteria"
@@ -2214,9 +2214,9 @@ class Inspector2Client:
     def iter_get_cis_scan_result_details(
         self,
         scan_arn: "capo_inspector2.types.cis_scan_arn.CisScanArn",
+        *,
         target_resource_id: "capo_inspector2.types.resource_id.ResourceId",
         account_id: "capo_inspector2.types.account_id.AccountId",
-        *,
         config_overrides: Optional[Inspector2ClientConfig] = None,
         filter_criteria: Optional[
             "capo_inspector2.types.cis_scan_result_details_filter_criteria.CisScanResultDetailsFilterCriteria"
@@ -2236,9 +2236,9 @@ class Inspector2Client:
         while True:
             _response = self.get_cis_scan_result_details(
                 scan_arn=scan_arn,
+                config_overrides=config_overrides,
                 target_resource_id=target_resource_id,
                 account_id=account_id,
-                config_overrides=config_overrides,
                 filter_criteria=filter_criteria,
                 sort_by=sort_by,
                 sort_order=sort_order,
@@ -2255,8 +2255,8 @@ class Inspector2Client:
 
     def get_clusters_for_image(
         self,
-        filter: "capo_inspector2.types.cluster_for_image_filter_criteria.ClusterForImageFilterCriteria",
         *,
+        filter: "capo_inspector2.types.cluster_for_image_filter_criteria.ClusterForImageFilterCriteria",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -2313,8 +2313,8 @@ class Inspector2Client:
 
     def iter_get_clusters_for_image(
         self,
-        filter: "capo_inspector2.types.cluster_for_image_filter_criteria.ClusterForImageFilterCriteria",
         *,
+        filter: "capo_inspector2.types.cluster_for_image_filter_criteria.ClusterForImageFilterCriteria",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -2324,8 +2324,8 @@ class Inspector2Client:
         _token = next_token
         while True:
             _response = self.get_clusters_for_image(
-                filter=filter,
                 config_overrides=config_overrides,
+                filter=filter,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2404,9 +2404,9 @@ class Inspector2Client:
 
     def get_code_security_scan(
         self,
-        resource: "capo_inspector2.types.code_security_resource.CodeSecurityResource",
         scan_id: "capo_inspector2.types.code_security_uuid.CodeSecurityUuid",
         *,
+        resource: "capo_inspector2.types.code_security_resource.CodeSecurityResource",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.get_code_security_scan_response.GetCodeSecurityScanResponse":
         """<p>Retrieves information about a specific code security scan.</p>
@@ -2636,9 +2636,9 @@ class Inspector2Client:
 
     def get_encryption_key(
         self,
+        *,
         scan_type: "capo_inspector2.types.scan_type.ScanType",
         resource_type: "capo_inspector2.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.get_encryption_key_response.GetEncryptionKeyResponse":
         """<p>Gets an encryption key.</p>
@@ -2788,8 +2788,8 @@ class Inspector2Client:
         self,
         resource_id: "capo_inspector2.types.resource_id.ResourceId",
         scan_id: "capo_inspector2.types.scan_id.ScanId",
-        resource_type: "capo_inspector2.types.on_demand_resource_type.OnDemandResourceType",
         *,
+        resource_type: "capo_inspector2.types.on_demand_resource_type.OnDemandResourceType",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.get_on_demand_scan_status_response.GetOnDemandScanStatusResponse":
         """<p>Retrieves the status of a specific on-demand scan for a resource.</p>
@@ -4407,8 +4407,8 @@ class Inspector2Client:
 
     def list_finding_aggregations(
         self,
-        aggregation_type: "capo_inspector2.types.aggregation_type.AggregationType",
         *,
+        aggregation_type: "capo_inspector2.types.aggregation_type.AggregationType",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         next_token: Optional["capo_inspector2.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4476,8 +4476,8 @@ class Inspector2Client:
 
     def iter_list_finding_aggregations(
         self,
-        aggregation_type: "capo_inspector2.types.aggregation_type.AggregationType",
         *,
+        aggregation_type: "capo_inspector2.types.aggregation_type.AggregationType",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         next_token: Optional["capo_inspector2.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -4493,8 +4493,8 @@ class Inspector2Client:
         _token = next_token
         while True:
             _response = self.list_finding_aggregations(
-                aggregation_type=aggregation_type,
                 config_overrides=config_overrides,
+                aggregation_type=aggregation_type,
                 next_token=_token,
                 max_results=max_results,
                 account_ids=account_ids,
@@ -4692,8 +4692,8 @@ class Inspector2Client:
     def list_on_demand_scans(
         self,
         resource_id: "capo_inspector2.types.resource_id.ResourceId",
-        resource_type: "capo_inspector2.types.on_demand_resource_type.OnDemandResourceType",
         *,
+        resource_type: "capo_inspector2.types.on_demand_resource_type.OnDemandResourceType",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -4755,8 +4755,8 @@ class Inspector2Client:
     def iter_list_on_demand_scans(
         self,
         resource_id: "capo_inspector2.types.resource_id.ResourceId",
-        resource_type: "capo_inspector2.types.on_demand_resource_type.OnDemandResourceType",
         *,
+        resource_type: "capo_inspector2.types.on_demand_resource_type.OnDemandResourceType",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -4767,8 +4767,8 @@ class Inspector2Client:
         while True:
             _response = self.list_on_demand_scans(
                 resource_id=resource_id,
-                resource_type=resource_type,
                 config_overrides=config_overrides,
+                resource_type=resource_type,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4922,9 +4922,9 @@ class Inspector2Client:
 
     def reset_encryption_key(
         self,
+        *,
         scan_type: "capo_inspector2.types.scan_type.ScanType",
         resource_type: "capo_inspector2.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> (
         "capo_inspector2.types.reset_encryption_key_response.ResetEncryptionKeyResponse"
@@ -4976,8 +4976,8 @@ class Inspector2Client:
 
     def search_vulnerabilities(
         self,
-        filter_criteria: "capo_inspector2.types.search_vulnerabilities_filter_criteria.SearchVulnerabilitiesFilterCriteria",
         *,
+        filter_criteria: "capo_inspector2.types.search_vulnerabilities_filter_criteria.SearchVulnerabilitiesFilterCriteria",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         next_token: Optional["capo_inspector2.types.next_token.NextToken"] = None,
     ) -> "capo_inspector2.types.search_vulnerabilities_response.SearchVulnerabilitiesResponse":
@@ -5028,16 +5028,16 @@ class Inspector2Client:
 
     def iter_search_vulnerabilities(
         self,
-        filter_criteria: "capo_inspector2.types.search_vulnerabilities_filter_criteria.SearchVulnerabilitiesFilterCriteria",
         *,
+        filter_criteria: "capo_inspector2.types.search_vulnerabilities_filter_criteria.SearchVulnerabilitiesFilterCriteria",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         next_token: Optional["capo_inspector2.types.next_token.NextToken"] = None,
     ) -> "Iterator[capo_inspector2.types.vulnerability.Vulnerability]":
         _token = next_token
         while True:
             _response = self.search_vulnerabilities(
-                filter_criteria=filter_criteria,
                 config_overrides=config_overrides,
+                filter_criteria=filter_criteria,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("vulnerabilities",))
@@ -5051,8 +5051,8 @@ class Inspector2Client:
     def send_cis_session_health(
         self,
         scan_job_id: "capo_inspector2.types.uuid.UUID",
-        session_token: "capo_inspector2.types.uuid.UUID",
         *,
+        session_token: "capo_inspector2.types.uuid.UUID",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.send_cis_session_health_response.SendCisSessionHealthResponse":
         """<p> Sends a CIS session health. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. </p>
@@ -5108,9 +5108,9 @@ class Inspector2Client:
     def send_cis_session_telemetry(
         self,
         scan_job_id: "capo_inspector2.types.uuid.UUID",
+        *,
         session_token: "capo_inspector2.types.uuid.UUID",
         messages: "capo_inspector2.types.cis_session_messages.CisSessionMessages",
-        *,
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.send_cis_session_telemetry_response.SendCisSessionTelemetryResponse":
         """<p> Sends a CIS session telemetry. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. </p>
@@ -5168,8 +5168,8 @@ class Inspector2Client:
     def start_cis_session(
         self,
         scan_job_id: "capo_inspector2.types.uuid.UUID",
-        message: "capo_inspector2.types.start_cis_session_message.StartCisSessionMessage",
         *,
+        message: "capo_inspector2.types.start_cis_session_message.StartCisSessionMessage",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.start_cis_session_response.StartCisSessionResponse":
         """<p> Starts a CIS session. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to start a CIS scan session for the scan ID supplied by the service. </p>
@@ -5224,8 +5224,8 @@ class Inspector2Client:
 
     def start_code_security_scan(
         self,
-        resource: "capo_inspector2.types.code_security_resource.CodeSecurityResource",
         *,
+        resource: "capo_inspector2.types.code_security_resource.CodeSecurityResource",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         client_token: Optional[
             "capo_inspector2.types.code_security_client_token.CodeSecurityClientToken"
@@ -5282,8 +5282,8 @@ class Inspector2Client:
     def start_on_demand_scan(
         self,
         resource_id: "capo_inspector2.types.resource_id.ResourceId",
-        resource_type: "capo_inspector2.types.on_demand_resource_type.OnDemandResourceType",
         *,
+        resource_type: "capo_inspector2.types.on_demand_resource_type.OnDemandResourceType",
         config_overrides: Optional[Inspector2ClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -5341,9 +5341,9 @@ class Inspector2Client:
     def stop_cis_session(
         self,
         scan_job_id: "capo_inspector2.types.uuid.UUID",
+        *,
         session_token: "capo_inspector2.types.uuid.UUID",
         message: "capo_inspector2.types.stop_cis_session_message.StopCisSessionMessage",
-        *,
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.stop_cis_session_response.StopCisSessionResponse":
         """<p> Stops a CIS session. This API is used by the Amazon Inspector SSM plugin to communicate with the Amazon Inspector service. The Amazon Inspector SSM plugin calls this API to stop a CIS scan session for the scan ID supplied by the service. </p>
@@ -5401,8 +5401,8 @@ class Inspector2Client:
     def tag_resource(
         self,
         resource_arn: "capo_inspector2.types.arn.Arn",
-        tags: "capo_inspector2.types.tag_map.TagMap",
         *,
+        tags: "capo_inspector2.types.tag_map.TagMap",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to a resource.</p>
@@ -5453,8 +5453,8 @@ class Inspector2Client:
     def untag_resource(
         self,
         resource_arn: "capo_inspector2.types.arn.Arn",
-        tag_keys: "capo_inspector2.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_inspector2.types.tag_key_list.TagKeyList",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a resource.</p>
@@ -5578,8 +5578,8 @@ class Inspector2Client:
     def update_code_security_integration(
         self,
         integration_arn: "capo_inspector2.types.code_security_integration_arn.CodeSecurityIntegrationArn",
-        details: "capo_inspector2.types.update_integration_details.UpdateIntegrationDetails",
         *,
+        details: "capo_inspector2.types.update_integration_details.UpdateIntegrationDetails",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.update_code_security_integration_response.UpdateCodeSecurityIntegrationResponse":
         """<p>Updates an existing code security integration.</p> <p>After calling the <code>CreateCodeSecurityIntegration</code> operation, you complete authentication and authorization with your provider. Next you call the <code>UpdateCodeSecurityIntegration</code> operation to provide the <code>details</code> to complete the integration setup</p>
@@ -5643,8 +5643,8 @@ class Inspector2Client:
     def update_code_security_scan_configuration(
         self,
         scan_configuration_arn: "capo_inspector2.types.scan_configuration_arn.ScanConfigurationArn",
-        configuration: "capo_inspector2.types.code_security_scan_configuration.CodeSecurityScanConfiguration",
         *,
+        configuration: "capo_inspector2.types.code_security_scan_configuration.CodeSecurityScanConfiguration",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.update_code_security_scan_configuration_response.UpdateCodeSecurityScanConfigurationResponse":
         """<p>Updates an existing code security scan configuration.</p>
@@ -5838,8 +5838,8 @@ class Inspector2Client:
     def update_connector_scan_configuration(
         self,
         aws_config_connector_arn: "capo_inspector2.types.aws_config_connector_arn.AwsConfigConnectorArn",
-        scan_configuration: "capo_inspector2.types.connector_scan_configuration.ConnectorScanConfiguration",
         *,
+        scan_configuration: "capo_inspector2.types.connector_scan_configuration.ConnectorScanConfiguration",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.update_connector_scan_configuration_response.UpdateConnectorScanConfigurationResponse":
         """<p>Updates scan configuration settings for resources associated with an Amazon Web Services Config connector.</p>
@@ -5948,9 +5948,9 @@ class Inspector2Client:
     def update_encryption_key(
         self,
         kms_key_id: "capo_inspector2.types.kms_key_arn.KmsKeyArn",
+        *,
         scan_type: "capo_inspector2.types.scan_type.ScanType",
         resource_type: "capo_inspector2.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.update_encryption_key_response.UpdateEncryptionKeyResponse":
         """<p>Updates an encryption key. A <code>ResourceNotFoundException</code> means that an Amazon Web Services owned key is being used for encryption.</p>
@@ -6075,8 +6075,8 @@ class Inspector2Client:
 
     def update_organization_configuration(
         self,
-        auto_enable: "capo_inspector2.types.auto_enable.AutoEnable",
         *,
+        auto_enable: "capo_inspector2.types.auto_enable.AutoEnable",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.update_organization_configuration_response.UpdateOrganizationConfigurationResponse":
         """<p>Updates the configurations for your Amazon Inspector organization.</p>
@@ -6123,8 +6123,8 @@ class Inspector2Client:
 
     def update_org_ec2_deep_inspection_configuration(
         self,
-        org_package_paths: "capo_inspector2.types.path_list.PathList",
         *,
+        org_package_paths: "capo_inspector2.types.path_list.PathList",
         config_overrides: Optional[Inspector2ClientConfig] = None,
     ) -> "capo_inspector2.types.update_org_ec2_deep_inspection_configuration_response.UpdateOrgEc2DeepInspectionConfigurationResponse":
         """<p>Updates the Amazon Inspector deep inspection custom paths for your organization. You must be an Amazon Inspector delegated administrator to use this API.</p>

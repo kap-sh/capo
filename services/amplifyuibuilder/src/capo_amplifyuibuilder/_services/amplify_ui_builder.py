@@ -250,9 +250,9 @@ class AmplifyUIBuilderClient:
 
     def exchange_code_for_token(
         self,
+        *,
         provider: "capo_amplifyuibuilder.types.token_providers.TokenProviders",
         request: "capo_amplifyuibuilder.types.exchange_code_for_token_request_body.ExchangeCodeForTokenRequestBody",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.exchange_code_for_token_response.ExchangeCodeForTokenResponse":
         """<note> <p>This is for internal use.</p> </note> <p>Amplify uses this action to exchange an access code for a token.</p>
@@ -321,9 +321,9 @@ class AmplifyUIBuilderClient:
 
     def get_metadata(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_metadata_response.GetMetadataResponse":
         """<p>Returns existing metadata for an Amplify app.</p>
@@ -370,8 +370,8 @@ class AmplifyUIBuilderClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags for a specified Amazon Resource Name (ARN).</p>
@@ -419,11 +419,11 @@ class AmplifyUIBuilderClient:
 
     def put_metadata_flag(
         self,
+        *,
         app_id: str,
         environment_name: str,
         feature_name: str,
         body: "capo_amplifyuibuilder.types.put_metadata_flag_body.PutMetadataFlagBody",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> None:
         """<p>Stores the metadata information about a feature on a form.</p>
@@ -472,9 +472,9 @@ class AmplifyUIBuilderClient:
 
     def refresh_token(
         self,
+        *,
         provider: "capo_amplifyuibuilder.types.token_providers.TokenProviders",
         refresh_token_body: "capo_amplifyuibuilder.types.refresh_token_request_body.RefreshTokenRequestBody",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.refresh_token_response.RefreshTokenResponse":
         """<note> <p>This is for internal use.</p> </note> <p>Amplify uses this action to refresh a previously issued access token that might have expired.</p>
@@ -541,9 +541,9 @@ class AmplifyUIBuilderClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_amplifyuibuilder.types.tags.Tags",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.tag_resource_response.TagResourceResponse":
         """<p>Tags the resource with a tag key and value.</p>
@@ -593,9 +593,9 @@ class AmplifyUIBuilderClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_amplifyuibuilder.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.untag_resource_response.UntagResourceResponse":
         """<p>Untags a resource with a specified Amazon Resource Name (ARN).</p>
@@ -645,10 +645,10 @@ class AmplifyUIBuilderClient:
 
     def start_codegen_job(
         self,
+        *,
         app_id: "capo_amplifyuibuilder.types.app_id.AppId",
         environment_name: str,
         codegen_job_to_create: "capo_amplifyuibuilder.types.start_codegen_job_data.StartCodegenJobData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -705,10 +705,10 @@ class AmplifyUIBuilderClient:
 
     def get_codegen_job(
         self,
+        *,
         app_id: "capo_amplifyuibuilder.types.app_id.AppId",
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_codegen_job_response.GetCodegenJobResponse":
         """<p>Returns an existing code generation job.</p>
@@ -759,9 +759,9 @@ class AmplifyUIBuilderClient:
 
     def list_codegen_jobs(
         self,
+        *,
         app_id: "capo_amplifyuibuilder.types.app_id.AppId",
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -821,9 +821,9 @@ class AmplifyUIBuilderClient:
 
     def iter_list_codegen_jobs(
         self,
+        *,
         app_id: "capo_amplifyuibuilder.types.app_id.AppId",
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -833,9 +833,9 @@ class AmplifyUIBuilderClient:
         _token = next_token
         while True:
             _response = self.list_codegen_jobs(
+                config_overrides=config_overrides,
                 app_id=app_id,
                 environment_name=environment_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -849,10 +849,10 @@ class AmplifyUIBuilderClient:
 
     def create_component(
         self,
+        *,
         app_id: str,
         environment_name: str,
         component_to_create: "capo_amplifyuibuilder.types.create_component_data.CreateComponentData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -910,10 +910,10 @@ class AmplifyUIBuilderClient:
 
     def get_component(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_component_response.GetComponentResponse":
         """<p>Returns an existing component for an Amplify app.</p>
@@ -963,11 +963,11 @@ class AmplifyUIBuilderClient:
 
     def update_component(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
         updated_component: "capo_amplifyuibuilder.types.update_component_data.UpdateComponentData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -1026,10 +1026,10 @@ class AmplifyUIBuilderClient:
 
     def delete_component(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> None:
         """<p>Deletes a component from an Amplify app.</p>
@@ -1077,9 +1077,9 @@ class AmplifyUIBuilderClient:
 
     def list_components(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -1136,9 +1136,9 @@ class AmplifyUIBuilderClient:
 
     def iter_list_components(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -1148,9 +1148,9 @@ class AmplifyUIBuilderClient:
         _token = next_token
         while True:
             _response = self.list_components(
+                config_overrides=config_overrides,
                 app_id=app_id,
                 environment_name=environment_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1164,9 +1164,9 @@ class AmplifyUIBuilderClient:
 
     def export_components(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.export_components_response.ExportComponentsResponse":
@@ -1217,18 +1217,18 @@ class AmplifyUIBuilderClient:
 
     def iter_export_components(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
     ) -> "Iterator[capo_amplifyuibuilder.types.component.Component]":
         _token = next_token
         while True:
             _response = self.export_components(
+                config_overrides=config_overrides,
                 app_id=app_id,
                 environment_name=environment_name,
-                config_overrides=config_overrides,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("entities",))
@@ -1241,10 +1241,10 @@ class AmplifyUIBuilderClient:
 
     def create_form(
         self,
+        *,
         app_id: str,
         environment_name: str,
         form_to_create: "capo_amplifyuibuilder.types.create_form_data.CreateFormData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.create_form_response.CreateFormResponse":
@@ -1300,10 +1300,10 @@ class AmplifyUIBuilderClient:
 
     def get_form(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_form_response.GetFormResponse":
         """<p>Returns an existing form for an Amplify app.</p>
@@ -1353,11 +1353,11 @@ class AmplifyUIBuilderClient:
 
     def update_form(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
         updated_form: "capo_amplifyuibuilder.types.update_form_data.UpdateFormData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.update_form_response.UpdateFormResponse":
@@ -1414,10 +1414,10 @@ class AmplifyUIBuilderClient:
 
     def delete_form(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> None:
         """<p>Deletes a form from an Amplify app.</p>
@@ -1465,9 +1465,9 @@ class AmplifyUIBuilderClient:
 
     def list_forms(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -1524,9 +1524,9 @@ class AmplifyUIBuilderClient:
 
     def iter_list_forms(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -1536,9 +1536,9 @@ class AmplifyUIBuilderClient:
         _token = next_token
         while True:
             _response = self.list_forms(
+                config_overrides=config_overrides,
                 app_id=app_id,
                 environment_name=environment_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1552,9 +1552,9 @@ class AmplifyUIBuilderClient:
 
     def export_forms(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.export_forms_response.ExportFormsResponse":
@@ -1605,18 +1605,18 @@ class AmplifyUIBuilderClient:
 
     def iter_export_forms(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
     ) -> "Iterator[capo_amplifyuibuilder.types.form.Form]":
         _token = next_token
         while True:
             _response = self.export_forms(
+                config_overrides=config_overrides,
                 app_id=app_id,
                 environment_name=environment_name,
-                config_overrides=config_overrides,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("entities",))
@@ -1629,10 +1629,10 @@ class AmplifyUIBuilderClient:
 
     def create_theme(
         self,
+        *,
         app_id: str,
         environment_name: str,
         theme_to_create: "capo_amplifyuibuilder.types.create_theme_data.CreateThemeData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.create_theme_response.CreateThemeResponse":
@@ -1688,10 +1688,10 @@ class AmplifyUIBuilderClient:
 
     def get_theme(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> "capo_amplifyuibuilder.types.get_theme_response.GetThemeResponse":
         """<p>Returns an existing theme for an Amplify app.</p>
@@ -1741,11 +1741,11 @@ class AmplifyUIBuilderClient:
 
     def update_theme(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
         updated_theme: "capo_amplifyuibuilder.types.update_theme_data.UpdateThemeData",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.update_theme_response.UpdateThemeResponse":
@@ -1802,10 +1802,10 @@ class AmplifyUIBuilderClient:
 
     def delete_theme(
         self,
+        *,
         app_id: str,
         environment_name: str,
         id: "capo_amplifyuibuilder.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
     ) -> None:
         """<p>Deletes a theme from an Amplify app.</p>
@@ -1853,9 +1853,9 @@ class AmplifyUIBuilderClient:
 
     def list_themes(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -1912,9 +1912,9 @@ class AmplifyUIBuilderClient:
 
     def iter_list_themes(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[
@@ -1924,9 +1924,9 @@ class AmplifyUIBuilderClient:
         _token = next_token
         while True:
             _response = self.list_themes(
+                config_overrides=config_overrides,
                 app_id=app_id,
                 environment_name=environment_name,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1940,9 +1940,9 @@ class AmplifyUIBuilderClient:
 
     def export_themes(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
     ) -> "capo_amplifyuibuilder.types.export_themes_response.ExportThemesResponse":
@@ -1993,18 +1993,18 @@ class AmplifyUIBuilderClient:
 
     def iter_export_themes(
         self,
+        *,
         app_id: str,
         environment_name: str,
-        *,
         config_overrides: Optional[AmplifyUIBuilderClientConfig] = None,
         next_token: Optional[str] = None,
     ) -> "Iterator[capo_amplifyuibuilder.types.theme.Theme]":
         _token = next_token
         while True:
             _response = self.export_themes(
+                config_overrides=config_overrides,
                 app_id=app_id,
                 environment_name=environment_name,
-                config_overrides=config_overrides,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("entities",))

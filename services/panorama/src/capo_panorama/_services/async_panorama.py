@@ -266,9 +266,9 @@ class AsyncPanoramaClient:
 
     async def create_application_instance(
         self,
+        *,
         manifest_payload: "capo_panorama.types.manifest_payload.ManifestPayload",
         default_runtime_context_device: "capo_panorama.types.default_runtime_context_device.DefaultRuntimeContextDevice",
-        *,
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         name: Optional[
             "capo_panorama.types.application_instance_name.ApplicationInstanceName"
@@ -352,9 +352,9 @@ class AsyncPanoramaClient:
 
     async def create_job_for_devices(
         self,
+        *,
         device_ids: "capo_panorama.types.device_id_list.DeviceIdList",
         job_type: "capo_panorama.types.job_type.JobType",
-        *,
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         device_job_config: Optional[
             "capo_panorama.types.device_job_config.DeviceJobConfig"
@@ -411,12 +411,12 @@ class AsyncPanoramaClient:
 
     async def create_node_from_template_job(
         self,
+        *,
         template_type: "capo_panorama.types.template_type.TemplateType",
         output_package_name: "capo_panorama.types.node_package_name.NodePackageName",
         output_package_version: "capo_panorama.types.node_package_version.NodePackageVersion",
         node_name: "capo_panorama.types.node_name.NodeName",
         template_parameters: "capo_panorama.types.template_parameters_map.TemplateParametersMap",
-        *,
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         node_description: Optional[
             "capo_panorama.types.description.Description"
@@ -492,8 +492,8 @@ class AsyncPanoramaClient:
 
     async def create_package(
         self,
-        package_name: "capo_panorama.types.node_package_name.NodePackageName",
         *,
+        package_name: "capo_panorama.types.node_package_name.NodePackageName",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         tags: Optional["capo_panorama.types.tag_map.TagMap"] = None,
     ) -> "capo_panorama.types.create_package_response.CreatePackageResponse":
@@ -545,11 +545,11 @@ class AsyncPanoramaClient:
 
     async def create_package_import_job(
         self,
+        *,
         job_type: "capo_panorama.types.package_import_job_type.PackageImportJobType",
         input_config: "capo_panorama.types.package_import_job_input_config.PackageImportJobInputConfig",
         output_config: "capo_panorama.types.package_import_job_output_config.PackageImportJobOutputConfig",
         client_token: "capo_panorama.types.client_token.ClientToken",
-        *,
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         job_tags: Optional["capo_panorama.types.job_tags_list.JobTagsList"] = None,
     ) -> "capo_panorama.types.create_package_import_job_response.CreatePackageImportJobResponse":
@@ -607,8 +607,8 @@ class AsyncPanoramaClient:
 
     async def delete_device(
         self,
-        device_id: "capo_panorama.types.device_id.DeviceId",
         *,
+        device_id: "capo_panorama.types.device_id.DeviceId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.delete_device_response.DeleteDeviceResponse":
         """<p>Deletes a device.</p>
@@ -657,8 +657,8 @@ class AsyncPanoramaClient:
 
     async def delete_package(
         self,
-        package_id: "capo_panorama.types.node_package_id.NodePackageId",
         *,
+        package_id: "capo_panorama.types.node_package_id.NodePackageId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         force_delete: Optional["capo_panorama.types.boolean.Boolean"] = None,
     ) -> "capo_panorama.types.delete_package_response.DeletePackageResponse":
@@ -711,10 +711,10 @@ class AsyncPanoramaClient:
 
     async def deregister_package_version(
         self,
+        *,
         package_id: "capo_panorama.types.node_package_id.NodePackageId",
         package_version: "capo_panorama.types.node_package_version.NodePackageVersion",
         patch_version: "capo_panorama.types.node_package_patch_version.NodePackagePatchVersion",
-        *,
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         owner_account: Optional[
             "capo_panorama.types.package_owner_account.PackageOwnerAccount"
@@ -779,8 +779,8 @@ class AsyncPanoramaClient:
 
     async def describe_application_instance(
         self,
-        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         *,
+        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.describe_application_instance_response.DescribeApplicationInstanceResponse":
         """<p>Returns information about an application instance on a device.</p>
@@ -829,8 +829,8 @@ class AsyncPanoramaClient:
 
     async def describe_application_instance_details(
         self,
-        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         *,
+        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.describe_application_instance_details_response.DescribeApplicationInstanceDetailsResponse":
         """<p>Returns information about an application instance's configuration manifest.</p>
@@ -879,8 +879,8 @@ class AsyncPanoramaClient:
 
     async def describe_device(
         self,
-        device_id: "capo_panorama.types.device_id.DeviceId",
         *,
+        device_id: "capo_panorama.types.device_id.DeviceId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.describe_device_response.DescribeDeviceResponse":
         """<p>Returns information about a device.</p>
@@ -928,8 +928,8 @@ class AsyncPanoramaClient:
 
     async def describe_device_job(
         self,
-        job_id: "capo_panorama.types.job_id.JobId",
         *,
+        job_id: "capo_panorama.types.job_id.JobId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.describe_device_job_response.DescribeDeviceJobResponse":
         """<p>Returns information about a device job.</p>
@@ -978,8 +978,8 @@ class AsyncPanoramaClient:
 
     async def describe_node(
         self,
-        node_id: "capo_panorama.types.node_id.NodeId",
         *,
+        node_id: "capo_panorama.types.node_id.NodeId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         owner_account: Optional[
             "capo_panorama.types.package_owner_account.PackageOwnerAccount"
@@ -1034,8 +1034,8 @@ class AsyncPanoramaClient:
 
     async def describe_node_from_template_job(
         self,
-        job_id: "capo_panorama.types.job_id.JobId",
         *,
+        job_id: "capo_panorama.types.job_id.JobId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.describe_node_from_template_job_response.DescribeNodeFromTemplateJobResponse":
         """<p>Returns information about a job to create a camera stream node.</p>
@@ -1095,8 +1095,8 @@ class AsyncPanoramaClient:
 
     async def describe_package(
         self,
-        package_id: "capo_panorama.types.node_package_id.NodePackageId",
         *,
+        package_id: "capo_panorama.types.node_package_id.NodePackageId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.describe_package_response.DescribePackageResponse":
         """<p>Returns information about a package.</p>
@@ -1145,8 +1145,8 @@ class AsyncPanoramaClient:
 
     async def describe_package_import_job(
         self,
-        job_id: "capo_panorama.types.job_id.JobId",
         *,
+        job_id: "capo_panorama.types.job_id.JobId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.describe_package_import_job_response.DescribePackageImportJobResponse":
         """<p>Returns information about a package import job.</p>
@@ -1194,9 +1194,9 @@ class AsyncPanoramaClient:
 
     async def describe_package_version(
         self,
+        *,
         package_id: "capo_panorama.types.node_package_id.NodePackageId",
         package_version: "capo_panorama.types.node_package_version.NodePackageVersion",
-        *,
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         owner_account: Optional[
             "capo_panorama.types.package_owner_account.PackageOwnerAccount"
@@ -1259,8 +1259,8 @@ class AsyncPanoramaClient:
 
     async def list_application_instance_dependencies(
         self,
-        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         *,
+        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         max_results: Optional["capo_panorama.types.max_size25.MaxSize25"] = None,
         next_token: Optional["capo_panorama.types.next_token.NextToken"] = None,
@@ -1314,8 +1314,8 @@ class AsyncPanoramaClient:
 
     async def iter_list_application_instance_dependencies(
         self,
-        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         *,
+        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         max_results: Optional["capo_panorama.types.max_size25.MaxSize25"] = None,
         next_token: Optional["capo_panorama.types.next_token.NextToken"] = None,
@@ -1323,8 +1323,8 @@ class AsyncPanoramaClient:
         _token = next_token
         while True:
             _response = await self.list_application_instance_dependencies(
-                application_instance_id=application_instance_id,
                 config_overrides=config_overrides,
+                application_instance_id=application_instance_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1336,8 +1336,8 @@ class AsyncPanoramaClient:
 
     async def list_application_instance_node_instances(
         self,
-        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         *,
+        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         max_results: Optional["capo_panorama.types.max_size25.MaxSize25"] = None,
         next_token: Optional["capo_panorama.types.next_token.NextToken"] = None,
@@ -1391,8 +1391,8 @@ class AsyncPanoramaClient:
 
     async def iter_list_application_instance_node_instances(
         self,
-        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         *,
+        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         max_results: Optional["capo_panorama.types.max_size25.MaxSize25"] = None,
         next_token: Optional["capo_panorama.types.next_token.NextToken"] = None,
@@ -1400,8 +1400,8 @@ class AsyncPanoramaClient:
         _token = next_token
         while True:
             _response = await self.list_application_instance_node_instances(
-                application_instance_id=application_instance_id,
                 config_overrides=config_overrides,
+                application_instance_id=application_instance_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2025,8 +2025,8 @@ class AsyncPanoramaClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_panorama.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_panorama.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of tags for a resource.</p>
@@ -2073,8 +2073,8 @@ class AsyncPanoramaClient:
 
     async def provision_device(
         self,
-        name: "capo_panorama.types.device_name.DeviceName",
         *,
+        name: "capo_panorama.types.device_name.DeviceName",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         description: Optional["capo_panorama.types.description.Description"] = None,
         tags: Optional["capo_panorama.types.tag_map.TagMap"] = None,
@@ -2137,10 +2137,10 @@ class AsyncPanoramaClient:
 
     async def register_package_version(
         self,
+        *,
         package_id: "capo_panorama.types.node_package_id.NodePackageId",
         package_version: "capo_panorama.types.node_package_version.NodePackageVersion",
         patch_version: "capo_panorama.types.node_package_patch_version.NodePackagePatchVersion",
-        *,
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         owner_account: Optional[
             "capo_panorama.types.package_owner_account.PackageOwnerAccount"
@@ -2204,8 +2204,8 @@ class AsyncPanoramaClient:
 
     async def remove_application_instance(
         self,
-        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         *,
+        application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.remove_application_instance_response.RemoveApplicationInstanceResponse":
         """<p>Removes an application instance.</p>
@@ -2254,9 +2254,9 @@ class AsyncPanoramaClient:
 
     async def signal_application_instance_node_instances(
         self,
+        *,
         application_instance_id: "capo_panorama.types.application_instance_id.ApplicationInstanceId",
         node_signals: "capo_panorama.types.node_signal_list.NodeSignalList",
-        *,
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.signal_application_instance_node_instances_response.SignalApplicationInstanceNodeInstancesResponse":
         """<p>Signal camera nodes to stop or resume.</p>
@@ -2306,9 +2306,9 @@ class AsyncPanoramaClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_panorama.types.resource_arn.ResourceArn",
         tags: "capo_panorama.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.tag_resource_response.TagResourceResponse":
         """<p>Tags a resource.</p>
@@ -2357,9 +2357,9 @@ class AsyncPanoramaClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_panorama.types.resource_arn.ResourceArn",
         tag_keys: "capo_panorama.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
     ) -> "capo_panorama.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a resource.</p>
@@ -2408,8 +2408,8 @@ class AsyncPanoramaClient:
 
     async def update_device_metadata(
         self,
-        device_id: "capo_panorama.types.device_id.DeviceId",
         *,
+        device_id: "capo_panorama.types.device_id.DeviceId",
         config_overrides: Optional[AsyncPanoramaClientConfig] = None,
         description: Optional["capo_panorama.types.description.Description"] = None,
     ) -> "capo_panorama.types.update_device_metadata_response.UpdateDeviceMetadataResponse":

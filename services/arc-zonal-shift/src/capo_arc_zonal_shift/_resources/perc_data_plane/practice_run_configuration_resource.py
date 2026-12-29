@@ -43,8 +43,8 @@ class PracticeRunConfigurationResource:
 
     def update(
         self,
-        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[ARCZonalShiftClientConfig] = None,
         blocked_windows: Optional[
             "capo_arc_zonal_shift.types.blocked_windows.BlockedWindows"
@@ -123,8 +123,8 @@ class PracticeRunConfigurationResource:
 
     def delete(
         self,
-        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[ARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.delete_practice_run_configuration_response.DeletePracticeRunConfigurationResponse":
         """<p>Deletes the practice run configuration for a resource. Before you can delete a practice run configuration for a resource., you must disable zonal autoshift for the resource. Practice runs must be configured for zonal autoshift to be enabled.</p>
@@ -173,9 +173,9 @@ class PracticeRunConfigurationResource:
 
     def create_practice_run_configuration(
         self,
+        *,
         resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         outcome_alarms: "capo_arc_zonal_shift.types.outcome_alarms.OutcomeAlarms",
-        *,
         config_overrides: Optional[ARCZonalShiftClientConfig] = None,
         blocked_windows: Optional[
             "capo_arc_zonal_shift.types.blocked_windows.BlockedWindows"
@@ -255,8 +255,8 @@ class AsyncPracticeRunConfigurationResource:
 
     async def update(
         self,
-        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
         blocked_windows: Optional[
             "capo_arc_zonal_shift.types.blocked_windows.BlockedWindows"
@@ -336,8 +336,8 @@ class AsyncPracticeRunConfigurationResource:
 
     async def delete(
         self,
-        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         *,
+        resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
     ) -> "capo_arc_zonal_shift.types.delete_practice_run_configuration_response.DeletePracticeRunConfigurationResponse":
         """<p>Deletes the practice run configuration for a resource. Before you can delete a practice run configuration for a resource., you must disable zonal autoshift for the resource. Practice runs must be configured for zonal autoshift to be enabled.</p>
@@ -387,9 +387,9 @@ class AsyncPracticeRunConfigurationResource:
 
     async def create_practice_run_configuration(
         self,
+        *,
         resource_identifier: "capo_arc_zonal_shift.types.resource_identifier.ResourceIdentifier",
         outcome_alarms: "capo_arc_zonal_shift.types.outcome_alarms.OutcomeAlarms",
-        *,
         config_overrides: Optional[AsyncARCZonalShiftClientConfig] = None,
         blocked_windows: Optional[
             "capo_arc_zonal_shift.types.blocked_windows.BlockedWindows"

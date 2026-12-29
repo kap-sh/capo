@@ -339,9 +339,9 @@ class AsyncSESClient:
 
     async def clone_receipt_rule_set(
         self,
+        *,
         rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         original_rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.clone_receipt_rule_set_response.CloneReceiptRuleSetResponse":
         """<p>Creates a receipt rule set by cloning an existing one. All receipt rules and configurations are copied to the new receipt rule set and are completely independent of the source rule set.</p> <p>For information about setting up rule sets, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email-concepts.html#receiving-email-concepts-rules">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -396,8 +396,8 @@ class AsyncSESClient:
 
     async def create_configuration_set(
         self,
-        configuration_set: "capo_ses.types.configuration_set.ConfigurationSet",
         *,
+        configuration_set: "capo_ses.types.configuration_set.ConfigurationSet",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.create_configuration_set_response.CreateConfigurationSetResponse":
         """<p>Creates a configuration set.</p> <p>Configuration sets enable you to publish email sending events. For information about using configuration sets, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -444,9 +444,9 @@ class AsyncSESClient:
 
     async def create_configuration_set_event_destination(
         self,
+        *,
         configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         event_destination: "capo_ses.types.event_destination.EventDestination",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.create_configuration_set_event_destination_response.CreateConfigurationSetEventDestinationResponse":
         """<p>Creates a configuration set event destination.</p> <note> <p>When you create or update an event destination, you must provide one, and only one, destination. The destination can be CloudWatch, Amazon Kinesis Firehose, or Amazon Simple Notification Service (Amazon SNS).</p> </note> <p>An event destination is the Amazon Web Services service to which Amazon SES publishes the email sending events associated with a configuration set. For information about using configuration sets, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -498,9 +498,9 @@ class AsyncSESClient:
 
     async def create_configuration_set_tracking_options(
         self,
+        *,
         configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         tracking_options: "capo_ses.types.tracking_options.TrackingOptions",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.create_configuration_set_tracking_options_response.CreateConfigurationSetTrackingOptionsResponse":
         """<p>Creates an association between a configuration set and a custom domain for open and click event tracking. </p> <p>By default, images and links used for tracking open and click events are hosted on domains operated by Amazon SES. You can configure a subdomain of your own to handle these events. For information about using custom domains, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/configure-custom-open-click-domains.html">Amazon SES Developer Guide</a>.</p>
@@ -548,13 +548,13 @@ class AsyncSESClient:
 
     async def create_custom_verification_email_template(
         self,
+        *,
         template_name: "capo_ses.types.template_name.TemplateName",
         from_email_address: "capo_ses.types.from_address.FromAddress",
         template_subject: "capo_ses.types.subject.Subject",
         template_content: "capo_ses.types.template_content.TemplateContent",
         success_redirection_url: "capo_ses.types.success_redirection_url.SuccessRedirectionURL",
         failure_redirection_url: "capo_ses.types.failure_redirection_url.FailureRedirectionURL",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> None:
         """<p>Creates a new custom verification email template.</p> <p>For more information about custom verification email templates, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom">Using Custom Verification Email Templates</a> in the <i>Amazon SES Developer Guide</i>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -610,8 +610,8 @@ class AsyncSESClient:
 
     async def create_receipt_filter(
         self,
-        filter: "capo_ses.types.receipt_filter.ReceiptFilter",
         *,
+        filter: "capo_ses.types.receipt_filter.ReceiptFilter",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.create_receipt_filter_response.CreateReceiptFilterResponse":
         """<p>Creates a new IP address filter.</p> <p>For information about setting up IP address filters, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email-ip-filtering-console-walkthrough.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -663,9 +663,9 @@ class AsyncSESClient:
 
     async def create_receipt_rule(
         self,
+        *,
         rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         rule: "capo_ses.types.receipt_rule.ReceiptRule",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
         after: Optional["capo_ses.types.receipt_rule_name.ReceiptRuleName"] = None,
     ) -> "capo_ses.types.create_receipt_rule_response.CreateReceiptRuleResponse":
@@ -728,8 +728,8 @@ class AsyncSESClient:
 
     async def create_receipt_rule_set(
         self,
-        rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         *,
+        rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.create_receipt_rule_set_response.CreateReceiptRuleSetResponse":
         """<p>Creates an empty receipt rule set.</p> <p>For information about setting up receipt rule sets, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email-concepts.html#receiving-email-concepts-rules">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -781,8 +781,8 @@ class AsyncSESClient:
 
     async def create_template(
         self,
-        template: "capo_ses.types.template.Template",
         *,
+        template: "capo_ses.types.template.Template",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.create_template_response.CreateTemplateResponse":
         """<p>Creates an email template. Email templates enable you to send personalized email to one or more destinations in a single operation. For more information, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/send-personalized-email-api.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -829,8 +829,8 @@ class AsyncSESClient:
 
     async def delete_configuration_set(
         self,
-        configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.delete_configuration_set_response.DeleteConfigurationSetResponse":
         """<p>Deletes a configuration set. Configuration sets enable you to publish email sending events. For information about using configuration sets, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -875,9 +875,9 @@ class AsyncSESClient:
 
     async def delete_configuration_set_event_destination(
         self,
+        *,
         configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         event_destination_name: "capo_ses.types.event_destination_name.EventDestinationName",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.delete_configuration_set_event_destination_response.DeleteConfigurationSetEventDestinationResponse":
         """<p>Deletes a configuration set event destination. Configuration set event destinations are associated with configuration sets, which enable you to publish email sending events. For information about using configuration sets, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -925,8 +925,8 @@ class AsyncSESClient:
 
     async def delete_configuration_set_tracking_options(
         self,
-        configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.delete_configuration_set_tracking_options_response.DeleteConfigurationSetTrackingOptionsResponse":
         """<p>Deletes an association between a configuration set and a custom domain for open and click event tracking.</p> <p>By default, images and links used for tracking open and click events are hosted on domains operated by Amazon SES. You can configure a subdomain of your own to handle these events. For information about using custom domains, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/configure-custom-open-click-domains.html">Amazon SES Developer Guide</a>.</p> <note> <p>Deleting this kind of association results in emails sent using the specified configuration set to capture open and click events using the standard, Amazon SES-operated domains.</p> </note>
@@ -972,8 +972,8 @@ class AsyncSESClient:
 
     async def delete_custom_verification_email_template(
         self,
-        template_name: "capo_ses.types.template_name.TemplateName",
         *,
+        template_name: "capo_ses.types.template_name.TemplateName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> None:
         """<p>Deletes an existing custom verification email template. </p> <p>For more information about custom verification email templates, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom">Using Custom Verification Email Templates</a> in the <i>Amazon SES Developer Guide</i>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1015,8 +1015,8 @@ class AsyncSESClient:
 
     async def delete_identity(
         self,
-        identity: "capo_ses.types.identity.Identity",
         *,
+        identity: "capo_ses.types.identity.Identity",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.delete_identity_response.DeleteIdentityResponse":
         """<p>Deletes the specified identity (an email address or a domain) from the list of verified identities.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1066,9 +1066,9 @@ class AsyncSESClient:
 
     async def delete_identity_policy(
         self,
+        *,
         identity: "capo_ses.types.identity.Identity",
         policy_name: "capo_ses.types.policy_name.PolicyName",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.delete_identity_policy_response.DeleteIdentityPolicyResponse":
         """<p>Deletes the specified sending authorization policy for the given identity (an email address or a domain). This operation returns successfully even if a policy with the specified name does not exist.</p> <note> <p>This operation is for the identity owner only. If you have not verified the identity, it returns an error.</p> </note> <p>Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1120,8 +1120,8 @@ class AsyncSESClient:
 
     async def delete_receipt_filter(
         self,
-        filter_name: "capo_ses.types.receipt_filter_name.ReceiptFilterName",
         *,
+        filter_name: "capo_ses.types.receipt_filter_name.ReceiptFilterName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.delete_receipt_filter_response.DeleteReceiptFilterResponse":
         """<p>Deletes the specified IP address filter.</p> <p>For information about managing IP address filters, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email-ip-filtering-console-walkthrough.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1171,9 +1171,9 @@ class AsyncSESClient:
 
     async def delete_receipt_rule(
         self,
+        *,
         rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         rule_name: "capo_ses.types.receipt_rule_name.ReceiptRuleName",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.delete_receipt_rule_response.DeleteReceiptRuleResponse":
         """<p>Deletes the specified receipt rule.</p> <p>For information about managing receipt rules, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email-receipt-rules-console-walkthrough.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1226,8 +1226,8 @@ class AsyncSESClient:
 
     async def delete_receipt_rule_set(
         self,
-        rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         *,
+        rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.delete_receipt_rule_set_response.DeleteReceiptRuleSetResponse":
         """<p>Deletes the specified receipt rule set and all of the receipt rules it contains.</p> <note> <p>The currently active rule set cannot be deleted.</p> </note> <p>For information about managing receipt rule sets, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email-receipt-rules-console-walkthrough.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1278,8 +1278,8 @@ class AsyncSESClient:
 
     async def delete_template(
         self,
-        template_name: "capo_ses.types.template_name.TemplateName",
         *,
+        template_name: "capo_ses.types.template_name.TemplateName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.delete_template_response.DeleteTemplateResponse":
         """<p>Deletes an email template.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1323,8 +1323,8 @@ class AsyncSESClient:
 
     async def delete_verified_email_address(
         self,
-        email_address: "capo_ses.types.address.Address",
         *,
+        email_address: "capo_ses.types.address.Address",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> None:
         """<p>Deprecated. Use the <code>DeleteIdentity</code> operation to delete email addresses and domains.</p>
@@ -1415,8 +1415,8 @@ class AsyncSESClient:
 
     async def describe_configuration_set(
         self,
-        configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
         configuration_set_attribute_names: Optional[
             "capo_ses.types.configuration_set_attribute_list.ConfigurationSetAttributeList"
@@ -1469,9 +1469,9 @@ class AsyncSESClient:
 
     async def describe_receipt_rule(
         self,
+        *,
         rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         rule_name: "capo_ses.types.receipt_rule_name.ReceiptRuleName",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.describe_receipt_rule_response.DescribeReceiptRuleResponse":
         """<p>Returns the details of the specified receipt rule.</p> <p>For information about setting up receipt rules, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email-receipt-rules-console-walkthrough.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1525,8 +1525,8 @@ class AsyncSESClient:
 
     async def describe_receipt_rule_set(
         self,
-        rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         *,
+        rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.describe_receipt_rule_set_response.DescribeReceiptRuleSetResponse":
         """<p>Returns the details of the specified receipt rule set.</p> <p>For information about managing receipt rule sets, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email-receipt-rules-console-walkthrough.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1619,8 +1619,8 @@ class AsyncSESClient:
 
     async def get_custom_verification_email_template(
         self,
-        template_name: "capo_ses.types.template_name.TemplateName",
         *,
+        template_name: "capo_ses.types.template_name.TemplateName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.get_custom_verification_email_template_response.GetCustomVerificationEmailTemplateResponse":
         """<p>Returns the custom email verification template for the template name you specify.</p> <p>For more information about custom verification email templates, see <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#send-email-verify-address-custom">Using Custom Verification Email Templates</a> in the <i>Amazon SES Developer Guide</i>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1665,8 +1665,8 @@ class AsyncSESClient:
 
     async def get_identity_dkim_attributes(
         self,
-        identities: "capo_ses.types.identity_list.IdentityList",
         *,
+        identities: "capo_ses.types.identity_list.IdentityList",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.get_identity_dkim_attributes_response.GetIdentityDkimAttributesResponse":
         """<p>Returns the current status of Easy DKIM signing for an entity. For domain name identities, this operation also returns the DKIM tokens that are required for Easy DKIM signing, and whether Amazon SES has successfully verified that these tokens have been published.</p> <p>This operation takes a list of identities as input and returns the following information for each:</p> <ul> <li> <p>Whether Easy DKIM signing is enabled or disabled.</p> </li> <li> <p>A set of DKIM tokens that represent the identity. If the identity is an email address, the tokens represent the domain of that address.</p> </li> <li> <p>Whether Amazon SES has successfully verified the DKIM tokens published in the domain's DNS. This information is only returned for domain name identities, not for email addresses.</p> </li> </ul> <p>This operation is throttled at one request per second and can only get DKIM attributes for up to 100 identities at a time.</p> <p>For more information about creating DNS records using DKIM tokens, go to the <a href="https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-easy-managing.html">Amazon SES Developer Guide</a>.</p>
@@ -1716,8 +1716,8 @@ class AsyncSESClient:
 
     async def get_identity_mail_from_domain_attributes(
         self,
-        identities: "capo_ses.types.identity_list.IdentityList",
         *,
+        identities: "capo_ses.types.identity_list.IdentityList",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.get_identity_mail_from_domain_attributes_response.GetIdentityMailFromDomainAttributesResponse":
         """<p>Returns the custom MAIL FROM attributes for a list of identities (email addresses : domains).</p> <p>This operation is throttled at one request per second and can only get custom MAIL FROM attributes for up to 100 identities at a time.</p>
@@ -1767,8 +1767,8 @@ class AsyncSESClient:
 
     async def get_identity_notification_attributes(
         self,
-        identities: "capo_ses.types.identity_list.IdentityList",
         *,
+        identities: "capo_ses.types.identity_list.IdentityList",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.get_identity_notification_attributes_response.GetIdentityNotificationAttributesResponse":
         """<p>Given a list of verified identities (email addresses and/or domains), returns a structure describing identity notification attributes.</p> <p>This operation is throttled at one request per second and can only get notification attributes for up to 100 identities at a time.</p> <p>For more information about using notifications with Amazon SES, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity-using-notifications.html">Amazon SES Developer Guide</a>.</p>
@@ -1818,9 +1818,9 @@ class AsyncSESClient:
 
     async def get_identity_policies(
         self,
+        *,
         identity: "capo_ses.types.identity.Identity",
         policy_names: "capo_ses.types.policy_name_list.PolicyNameList",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.get_identity_policies_response.GetIdentityPoliciesResponse":
         """<p>Returns the requested sending authorization policies for the given identity (an email address or a domain). The policies are returned as a map of policy names to policy contents. You can retrieve a maximum of 20 policies at a time.</p> <note> <p>This operation is for the identity owner only. If you have not verified the identity, it returns an error.</p> </note> <p>Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -1872,8 +1872,8 @@ class AsyncSESClient:
 
     async def get_identity_verification_attributes(
         self,
-        identities: "capo_ses.types.identity_list.IdentityList",
         *,
+        identities: "capo_ses.types.identity_list.IdentityList",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.get_identity_verification_attributes_response.GetIdentityVerificationAttributesResponse":
         """<p>Given a list of identities (email addresses and/or domains), returns the verification status and (for domain identities) the verification token for each identity.</p> <p>The verification status of an email address is "Pending" until the email address owner clicks the link within the verification email that Amazon SES sent to that address. If the email address owner clicks the link within 24 hours, the verification status of the email address changes to "Success". If the link is not clicked within 24 hours, the verification status changes to "Failed." In that case, to verify the email address, you must restart the verification process from the beginning.</p> <p>For domain identities, the domain's verification status is "Pending" as Amazon SES searches for the required TXT record in the DNS settings of the domain. When Amazon SES detects the record, the domain's verification status changes to "Success". If Amazon SES is unable to detect the record within 72 hours, the domain's verification status changes to "Failed." In that case, to verify the domain, you must restart the verification process from the beginning.</p> <p>This operation is throttled at one request per second and can only get verification attributes for up to 100 identities at a time.</p>
@@ -1923,8 +1923,8 @@ class AsyncSESClient:
 
     async def wait_until_identity_exists(
         self,
-        identities: "capo_ses.types.identity_list.IdentityList",
         *,
+        identities: "capo_ses.types.identity_list.IdentityList",
         max_wait_time: float,
         min_delay: float = 3,
         max_delay: float = 120,
@@ -1933,10 +1933,10 @@ class AsyncSESClient:
         """Wait for identity_exists.
 
         Args:
-            identities (list[str]): <p>A list of identities.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            identities (list[str]): <p>A list of identities.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1945,7 +1945,7 @@ class AsyncSESClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_identity_verification_attributes(  # noqa: F841
-                    identities=identities, config_overrides=config_overrides
+                    config_overrides=config_overrides, identities=identities
                 )
             except ServiceError as e:
                 op_error = e
@@ -2056,8 +2056,8 @@ class AsyncSESClient:
 
     async def get_template(
         self,
-        template_name: "capo_ses.types.template_name.TemplateName",
         *,
+        template_name: "capo_ses.types.template_name.TemplateName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.get_template_response.GetTemplateResponse":
         """<p>Displays the template object (which includes the Subject line, HTML part and text part) for the template you specify.</p> <p>You can execute this operation no more than once per second.</p>
@@ -2305,8 +2305,8 @@ class AsyncSESClient:
 
     async def list_identity_policies(
         self,
-        identity: "capo_ses.types.identity.Identity",
         *,
+        identity: "capo_ses.types.identity.Identity",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.list_identity_policies_response.ListIdentityPoliciesResponse":
         """<p>Returns a list of sending authorization policies that are attached to the given identity (an email address or a domain). This operation returns only a list. To get the actual policy content, use <code>GetIdentityPolicies</code>.</p> <note> <p>This operation is for the identity owner only. If you have not verified the identity, it returns an error.</p> </note> <p>Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -2541,8 +2541,8 @@ class AsyncSESClient:
 
     async def put_configuration_set_delivery_options(
         self,
-        configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         *,
+        configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
         delivery_options: Optional[
             "capo_ses.types.delivery_options.DeliveryOptions"
@@ -2594,10 +2594,10 @@ class AsyncSESClient:
 
     async def put_identity_policy(
         self,
+        *,
         identity: "capo_ses.types.identity.Identity",
         policy_name: "capo_ses.types.policy_name.PolicyName",
         policy: "capo_ses.types.policy.Policy",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.put_identity_policy_response.PutIdentityPolicyResponse":
         """<p>Adds or updates a sending authorization policy for the specified identity (an email address or a domain).</p> <note> <p>This operation is for the identity owner only. If you have not verified the identity, it returns an error.</p> </note> <p>Sending authorization is a feature that enables an identity owner to authorize other senders to use its identities. For information about using sending authorization, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/sending-authorization.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -2652,9 +2652,9 @@ class AsyncSESClient:
 
     async def reorder_receipt_rule_set(
         self,
+        *,
         rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         rule_names: "capo_ses.types.receipt_rule_names_list.ReceiptRuleNamesList",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> (
         "capo_ses.types.reorder_receipt_rule_set_response.ReorderReceiptRuleSetResponse"
@@ -2710,10 +2710,10 @@ class AsyncSESClient:
 
     async def send_bounce(
         self,
+        *,
         original_message_id: "capo_ses.types.message_id.MessageId",
         bounce_sender: "capo_ses.types.address.Address",
         bounced_recipient_info_list: "capo_ses.types.bounced_recipient_info_list.BouncedRecipientInfoList",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
         explanation: Optional["capo_ses.types.explanation.Explanation"] = None,
         message_dsn: Optional["capo_ses.types.message_dsn.MessageDsn"] = None,
@@ -2776,11 +2776,11 @@ class AsyncSESClient:
 
     async def send_bulk_templated_email(
         self,
+        *,
         source: "capo_ses.types.address.Address",
         template: "capo_ses.types.template_name.TemplateName",
         default_template_data: "capo_ses.types.template_data.TemplateData",
         destinations: "capo_ses.types.bulk_email_destination_list.BulkEmailDestinationList",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
         source_arn: Optional[
             "capo_ses.types.amazon_resource_name.AmazonResourceName"
@@ -2872,9 +2872,9 @@ class AsyncSESClient:
 
     async def send_custom_verification_email(
         self,
+        *,
         email_address: "capo_ses.types.address.Address",
         template_name: "capo_ses.types.template_name.TemplateName",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
         configuration_set_name: Optional[
             "capo_ses.types.configuration_set_name.ConfigurationSetName"
@@ -2931,10 +2931,10 @@ class AsyncSESClient:
 
     async def send_email(
         self,
+        *,
         source: "capo_ses.types.address.Address",
         destination: "capo_ses.types.destination.Destination",
         message: "capo_ses.types.message.Message",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
         reply_to_addresses: Optional["capo_ses.types.address_list.AddressList"] = None,
         return_path: Optional["capo_ses.types.address.Address"] = None,
@@ -3023,8 +3023,8 @@ class AsyncSESClient:
 
     async def send_raw_email(
         self,
-        raw_message: "capo_ses.types.raw_message.RawMessage",
         *,
+        raw_message: "capo_ses.types.raw_message.RawMessage",
         config_overrides: Optional[AsyncSESClientConfig] = None,
         source: Optional["capo_ses.types.address.Address"] = None,
         destinations: Optional["capo_ses.types.address_list.AddressList"] = None,
@@ -3115,11 +3115,11 @@ class AsyncSESClient:
 
     async def send_templated_email(
         self,
+        *,
         source: "capo_ses.types.address.Address",
         destination: "capo_ses.types.destination.Destination",
         template: "capo_ses.types.template_name.TemplateName",
         template_data: "capo_ses.types.template_data.TemplateData",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
         reply_to_addresses: Optional["capo_ses.types.address_list.AddressList"] = None,
         return_path: Optional["capo_ses.types.address.Address"] = None,
@@ -3265,9 +3265,9 @@ class AsyncSESClient:
 
     async def set_identity_dkim_enabled(
         self,
+        *,
         identity: "capo_ses.types.identity.Identity",
         dkim_enabled: "capo_ses.types.enabled.Enabled",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.set_identity_dkim_enabled_response.SetIdentityDkimEnabledResponse":
         """<p>Enables or disables Easy DKIM signing of email sent from an identity. If Easy DKIM signing is enabled for a domain, then Amazon SES uses DKIM to sign all email that it sends from addresses on that domain. If Easy DKIM signing is enabled for an email address, then Amazon SES uses DKIM to sign all email it sends from that address.</p> <note> <p>For email addresses (for example, <code>user@example.com</code>), you can only enable DKIM signing if the corresponding domain (in this case, <code>example.com</code>) has been set up to use Easy DKIM.</p> </note> <p>You can enable DKIM signing for an identity at any time after you start the verification process for the identity, even if the verification process isn't complete. </p> <p>You can execute this operation no more than once per second.</p> <p>For more information about Easy DKIM signing, go to the <a href="https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-easy.html">Amazon SES Developer Guide</a>.</p>
@@ -3319,9 +3319,9 @@ class AsyncSESClient:
 
     async def set_identity_feedback_forwarding_enabled(
         self,
+        *,
         identity: "capo_ses.types.identity.Identity",
         forwarding_enabled: "capo_ses.types.enabled.Enabled",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.set_identity_feedback_forwarding_enabled_response.SetIdentityFeedbackForwardingEnabledResponse":
         """<p>Given an identity (an email address or a domain), enables or disables whether Amazon SES forwards bounce and complaint notifications as email. Feedback forwarding can only be disabled when Amazon Simple Notification Service (Amazon SNS) topics are specified for both bounces and complaints.</p> <note> <p>Feedback forwarding does not apply to delivery notifications. Delivery notifications are only available through Amazon SNS.</p> </note> <p>You can execute this operation no more than once per second.</p> <p>For more information about using notifications with Amazon SES, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity-using-notifications.html">Amazon SES Developer Guide</a>.</p>
@@ -3373,10 +3373,10 @@ class AsyncSESClient:
 
     async def set_identity_headers_in_notifications_enabled(
         self,
+        *,
         identity: "capo_ses.types.identity.Identity",
         notification_type: "capo_ses.types.notification_type.NotificationType",
         enabled: "capo_ses.types.enabled.Enabled",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.set_identity_headers_in_notifications_enabled_response.SetIdentityHeadersInNotificationsEnabledResponse":
         """<p>Given an identity (an email address or a domain), sets whether Amazon SES includes the original email headers in the Amazon Simple Notification Service (Amazon SNS) notifications of a specified type.</p> <p>You can execute this operation no more than once per second.</p> <p>For more information about using notifications with Amazon SES, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity-using-notifications.html">Amazon SES Developer Guide</a>.</p>
@@ -3431,8 +3431,8 @@ class AsyncSESClient:
 
     async def set_identity_mail_from_domain(
         self,
-        identity: "capo_ses.types.identity.Identity",
         *,
+        identity: "capo_ses.types.identity.Identity",
         config_overrides: Optional[AsyncSESClientConfig] = None,
         mail_from_domain: Optional[
             "capo_ses.types.mail_from_domain_name.MailFromDomainName"
@@ -3494,9 +3494,9 @@ class AsyncSESClient:
 
     async def set_identity_notification_topic(
         self,
+        *,
         identity: "capo_ses.types.identity.Identity",
         notification_type: "capo_ses.types.notification_type.NotificationType",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
         sns_topic: Optional[
             "capo_ses.types.notification_topic.NotificationTopic"
@@ -3554,9 +3554,9 @@ class AsyncSESClient:
 
     async def set_receipt_rule_position(
         self,
+        *,
         rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         rule_name: "capo_ses.types.receipt_rule_name.ReceiptRuleName",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
         after: Optional["capo_ses.types.receipt_rule_name.ReceiptRuleName"] = None,
     ) -> "capo_ses.types.set_receipt_rule_position_response.SetReceiptRulePositionResponse":
@@ -3614,9 +3614,9 @@ class AsyncSESClient:
 
     async def test_render_template(
         self,
+        *,
         template_name: "capo_ses.types.template_name.TemplateName",
         template_data: "capo_ses.types.template_data.TemplateData",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.test_render_template_response.TestRenderTemplateResponse":
         """<p>Creates a preview of the MIME content of an email when provided with a template and a set of replacement data.</p> <p>You can execute this operation no more than once per second.</p>
@@ -3714,9 +3714,9 @@ class AsyncSESClient:
 
     async def update_configuration_set_event_destination(
         self,
+        *,
         configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         event_destination: "capo_ses.types.event_destination.EventDestination",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.update_configuration_set_event_destination_response.UpdateConfigurationSetEventDestinationResponse":
         """<p>Updates the event destination of a configuration set. Event destinations are associated with configuration sets, which enable you to publish email sending events to Amazon CloudWatch, Amazon Kinesis Firehose, or Amazon Simple Notification Service (Amazon SNS). For information about using configuration sets, see <a href="https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity.html">Monitoring Your Amazon SES Sending Activity</a> in the <i>Amazon SES Developer Guide.</i> </p> <note> <p>When you create or update an event destination, you must provide one, and only one, destination. The destination can be Amazon CloudWatch, Amazon Kinesis Firehose, or Amazon Simple Notification Service (Amazon SNS).</p> </note> <p>You can execute this operation no more than once per second.</p>
@@ -3767,9 +3767,9 @@ class AsyncSESClient:
 
     async def update_configuration_set_reputation_metrics_enabled(
         self,
+        *,
         configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         enabled: "capo_ses.types.enabled.Enabled",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> None:
         """<p>Enables or disables the publishing of reputation metrics for emails sent using a specific configuration set in a given Amazon Web Services Region. Reputation metrics include bounce and complaint rates. These metrics are published to Amazon CloudWatch. By using CloudWatch, you can create alarms when bounce or complaint rates exceed certain thresholds.</p> <p>You can execute this operation no more than once per second.</p>
@@ -3821,9 +3821,9 @@ class AsyncSESClient:
 
     async def update_configuration_set_sending_enabled(
         self,
+        *,
         configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         enabled: "capo_ses.types.enabled.Enabled",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> None:
         """<p>Enables or disables email sending for messages sent using a specific configuration set in a given Amazon Web Services Region. You can use this operation in conjunction with Amazon CloudWatch alarms to temporarily pause email sending for a configuration set when the reputation metrics for that configuration set (such as your bounce on complaint rate) exceed certain thresholds.</p> <p>You can execute this operation no more than once per second.</p>
@@ -3874,9 +3874,9 @@ class AsyncSESClient:
 
     async def update_configuration_set_tracking_options(
         self,
+        *,
         configuration_set_name: "capo_ses.types.configuration_set_name.ConfigurationSetName",
         tracking_options: "capo_ses.types.tracking_options.TrackingOptions",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.update_configuration_set_tracking_options_response.UpdateConfigurationSetTrackingOptionsResponse":
         """<p>Modifies an association between a configuration set and a custom domain for open and click event tracking. </p> <p>By default, images and links used for tracking open and click events are hosted on domains operated by Amazon SES. You can configure a subdomain of your own to handle these events. For information about using custom domains, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/configure-custom-open-click-domains.html">Amazon SES Developer Guide</a>.</p>
@@ -3924,8 +3924,8 @@ class AsyncSESClient:
 
     async def update_custom_verification_email_template(
         self,
-        template_name: "capo_ses.types.template_name.TemplateName",
         *,
+        template_name: "capo_ses.types.template_name.TemplateName",
         config_overrides: Optional[AsyncSESClientConfig] = None,
         from_email_address: Optional["capo_ses.types.from_address.FromAddress"] = None,
         template_subject: Optional["capo_ses.types.subject.Subject"] = None,
@@ -3996,9 +3996,9 @@ class AsyncSESClient:
 
     async def update_receipt_rule(
         self,
+        *,
         rule_set_name: "capo_ses.types.receipt_rule_set_name.ReceiptRuleSetName",
         rule: "capo_ses.types.receipt_rule.ReceiptRule",
-        *,
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.update_receipt_rule_response.UpdateReceiptRuleResponse":
         """<p>Updates a receipt rule.</p> <p>For information about managing receipt rules, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email-receipt-rules-console-walkthrough.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -4056,8 +4056,8 @@ class AsyncSESClient:
 
     async def update_template(
         self,
-        template: "capo_ses.types.template.Template",
         *,
+        template: "capo_ses.types.template.Template",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.update_template_response.UpdateTemplateResponse":
         """<p>Updates an email template. Email templates enable you to send personalized email to one or more destinations in a single operation. For more information, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/send-personalized-email-api.html">Amazon SES Developer Guide</a>.</p> <p>You can execute this operation no more than once per second.</p>
@@ -4100,8 +4100,8 @@ class AsyncSESClient:
 
     async def verify_domain_dkim(
         self,
-        domain: "capo_ses.types.domain.Domain",
         *,
+        domain: "capo_ses.types.domain.Domain",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.verify_domain_dkim_response.VerifyDomainDkimResponse":
         """<p>Returns a set of DKIM tokens for a domain identity.</p> <important> <p>When you execute the <code>VerifyDomainDkim</code> operation, the domain that you specify is added to the list of identities that are associated with your account. This is true even if you haven't already associated the domain with your account by using the <code>VerifyDomainIdentity</code> operation. However, you can't send email from the domain until you either successfully <a href="https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html#verify-domain-procedure">verify it</a> or you successfully <a href="https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-easy.html">set up DKIM for it</a>.</p> </important> <p>You use the tokens that are generated by this operation to create CNAME records. When Amazon SES detects that you've added these records to the DNS configuration for a domain, you can start sending email from that domain. You can start sending email even if you haven't added the TXT record provided by the VerifyDomainIdentity operation to the DNS configuration for your domain. All email that you send from the domain is authenticated using DKIM.</p> <p>To create the CNAME records for DKIM authentication, use the following values:</p> <ul> <li> <p> <b>Name</b>: <i>token</i>._domainkey.<i>example.com</i> </p> </li> <li> <p> <b>Type</b>: CNAME</p> </li> <li> <p> <b>Value</b>: <i>token</i>.dkim.amazonses.com</p> </li> </ul> <p>In the preceding example, replace <i>token</i> with one of the tokens that are generated when you execute this operation. Replace <i>example.com</i> with your domain. Repeat this process for each token that's generated by this operation.</p> <p>You can execute this operation no more than once per second.</p>
@@ -4151,8 +4151,8 @@ class AsyncSESClient:
 
     async def verify_domain_identity(
         self,
-        domain: "capo_ses.types.domain.Domain",
         *,
+        domain: "capo_ses.types.domain.Domain",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.verify_domain_identity_response.VerifyDomainIdentityResponse":
         """<p>Adds a domain to the list of identities for your Amazon SES account in the current Amazon Web Services Region and attempts to verify it. For more information about verifying domains, see <a href="https://docs.aws.amazon.com/ses/latest/dg/verify-addresses-and-domains.html">Verifying Email Addresses and Domains</a> in the <i>Amazon SES Developer Guide.</i> </p> <p>You can execute this operation no more than once per second.</p>
@@ -4202,8 +4202,8 @@ class AsyncSESClient:
 
     async def verify_email_address(
         self,
-        email_address: "capo_ses.types.address.Address",
         *,
+        email_address: "capo_ses.types.address.Address",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> None:
         """<p>Deprecated. Use the <code>VerifyEmailIdentity</code> operation to verify a new email address.</p>
@@ -4251,8 +4251,8 @@ class AsyncSESClient:
 
     async def verify_email_identity(
         self,
-        email_address: "capo_ses.types.address.Address",
         *,
+        email_address: "capo_ses.types.address.Address",
         config_overrides: Optional[AsyncSESClientConfig] = None,
     ) -> "capo_ses.types.verify_email_identity_response.VerifyEmailIdentityResponse":
         """<p>Adds an email address to the list of identities for your Amazon SES account in the current Amazon Web Services Region and attempts to verify it. As a result of executing this operation, a verification email is sent to the specified address.</p> <p>You can execute this operation no more than once per second.</p>

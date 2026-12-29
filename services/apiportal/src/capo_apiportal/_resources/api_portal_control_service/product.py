@@ -57,8 +57,8 @@ class Product:
 
     def create(
         self,
-        display_name: "capo_apiportal.types.product_name.ProductName",
         *,
+        display_name: "capo_apiportal.types.product_name.ProductName",
         config_overrides: Optional[APIPortalClientConfig] = None,
         description: Optional[
             "capo_apiportal.types.product_description.ProductDescription"
@@ -119,8 +119,8 @@ class Product:
 
     def read(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[APIPortalClientConfig] = None,
         resource_owner_account_id: Optional[
             "capo_apiportal.types.account_id.AccountId"
@@ -173,8 +173,8 @@ class Product:
 
     def update(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[APIPortalClientConfig] = None,
         display_name: Optional["capo_apiportal.types.product_name.ProductName"] = None,
         description: Optional[
@@ -243,8 +243,8 @@ class Product:
 
     def delete(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[APIPortalClientConfig] = None,
     ) -> None:
         """Deletes a product.
@@ -352,9 +352,9 @@ class Product:
 
     def associate_managed_apis(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         managed_api_ids: "capo_apiportal.types.managed_api_id_list.ManagedApiIdList",
-        *,
         config_overrides: Optional[APIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.associate_managed_apis_response.AssociateManagedApisResponse":
         """Associate one or more Managed APIs with a product. Best-effort — IDs that fail are returned in {@link AssociateManagedApisResponse#failedItems}; IDs that succeed are omitted. Associating an already-associated Managed API is a no-op (not reported as failure).
@@ -402,9 +402,9 @@ class Product:
 
     def disassociate_managed_apis(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         managed_api_ids: "capo_apiportal.types.managed_api_id_list.ManagedApiIdList",
-        *,
         config_overrides: Optional[APIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.disassociate_managed_apis_response.DisassociateManagedApisResponse":
         """Disassociate one or more Managed APIs from a product. Best-effort — IDs that fail are returned in {@link DisassociateManagedApisResponse#failedItems}; IDs that succeed are omitted. Disassociating an unmapped Managed API is a no-op (not reported as failure).
@@ -457,8 +457,8 @@ class AsyncProduct:
 
     async def create(
         self,
-        display_name: "capo_apiportal.types.product_name.ProductName",
         *,
+        display_name: "capo_apiportal.types.product_name.ProductName",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         description: Optional[
             "capo_apiportal.types.product_description.ProductDescription"
@@ -520,8 +520,8 @@ class AsyncProduct:
 
     async def read(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         resource_owner_account_id: Optional[
             "capo_apiportal.types.account_id.AccountId"
@@ -575,8 +575,8 @@ class AsyncProduct:
 
     async def update(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         display_name: Optional["capo_apiportal.types.product_name.ProductName"] = None,
         description: Optional[
@@ -646,8 +646,8 @@ class AsyncProduct:
 
     async def delete(
         self,
-        product_id: "capo_apiportal.types.product_id.ProductId",
         *,
+        product_id: "capo_apiportal.types.product_id.ProductId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> None:
         """Deletes a product.
@@ -757,9 +757,9 @@ class AsyncProduct:
 
     async def associate_managed_apis(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         managed_api_ids: "capo_apiportal.types.managed_api_id_list.ManagedApiIdList",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.associate_managed_apis_response.AssociateManagedApisResponse":
         """Associate one or more Managed APIs with a product. Best-effort — IDs that fail are returned in {@link AssociateManagedApisResponse#failedItems}; IDs that succeed are omitted. Associating an already-associated Managed API is a no-op (not reported as failure).
@@ -808,9 +808,9 @@ class AsyncProduct:
 
     async def disassociate_managed_apis(
         self,
+        *,
         product_id: "capo_apiportal.types.product_id.ProductId",
         managed_api_ids: "capo_apiportal.types.managed_api_id_list.ManagedApiIdList",
-        *,
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.disassociate_managed_apis_response.DisassociateManagedApisResponse":
         """Disassociate one or more Managed APIs from a product. Best-effort — IDs that fail are returned in {@link DisassociateManagedApisResponse#failedItems}; IDs that succeed are omitted. Disassociating an unmapped Managed API is a no-op (not reported as failure).

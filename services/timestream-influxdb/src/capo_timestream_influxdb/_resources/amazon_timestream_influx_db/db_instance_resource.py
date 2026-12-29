@@ -64,13 +64,13 @@ class DbInstanceResource:
 
     def create(
         self,
+        *,
         name: "capo_timestream_influxdb.types.db_instance_name.DbInstanceName",
         password: "capo_timestream_influxdb.types.password.Password",
         db_instance_type: "capo_timestream_influxdb.types.db_instance_type.DbInstanceType",
         vpc_subnet_ids: "capo_timestream_influxdb.types.vpc_subnet_id_list.VpcSubnetIdList",
         vpc_security_group_ids: "capo_timestream_influxdb.types.vpc_security_group_id_list.VpcSecurityGroupIdList",
         allocated_storage: "capo_timestream_influxdb.types.allocated_storage.AllocatedStorage",
-        *,
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
         username: Optional["capo_timestream_influxdb.types.username.Username"] = None,
         organization: Optional[
@@ -216,8 +216,8 @@ class DbInstanceResource:
 
     def read(
         self,
-        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         *,
+        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
     ) -> "capo_timestream_influxdb.types.get_db_instance_output.GetDbInstanceOutput":
         """<p>Returns a Timestream for InfluxDB DB instance.</p>
@@ -265,8 +265,8 @@ class DbInstanceResource:
 
     def update(
         self,
-        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         *,
+        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
         log_delivery_configuration: Optional[
             "capo_timestream_influxdb.types.log_delivery_configuration.LogDeliveryConfiguration"
@@ -367,8 +367,8 @@ class DbInstanceResource:
 
     def delete(
         self,
-        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         *,
+        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
         retain_automated_backups: Optional[bool] = None,
     ) -> "capo_timestream_influxdb.types.delete_db_instance_output.DeleteDbInstanceOutput":
@@ -480,8 +480,8 @@ class DbInstanceResource:
 
     def reboot_db_instance(
         self,
-        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         *,
+        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         config_overrides: Optional[TimestreamInfluxDBClientConfig] = None,
     ) -> "capo_timestream_influxdb.types.reboot_db_instance_output.RebootDbInstanceOutput":
         """<p>Reboots a Timestream for InfluxDB instance.</p>
@@ -535,13 +535,13 @@ class AsyncDbInstanceResource:
 
     async def create(
         self,
+        *,
         name: "capo_timestream_influxdb.types.db_instance_name.DbInstanceName",
         password: "capo_timestream_influxdb.types.password.Password",
         db_instance_type: "capo_timestream_influxdb.types.db_instance_type.DbInstanceType",
         vpc_subnet_ids: "capo_timestream_influxdb.types.vpc_subnet_id_list.VpcSubnetIdList",
         vpc_security_group_ids: "capo_timestream_influxdb.types.vpc_security_group_id_list.VpcSecurityGroupIdList",
         allocated_storage: "capo_timestream_influxdb.types.allocated_storage.AllocatedStorage",
-        *,
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
         username: Optional["capo_timestream_influxdb.types.username.Username"] = None,
         organization: Optional[
@@ -688,8 +688,8 @@ class AsyncDbInstanceResource:
 
     async def read(
         self,
-        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         *,
+        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
     ) -> "capo_timestream_influxdb.types.get_db_instance_output.GetDbInstanceOutput":
         """<p>Returns a Timestream for InfluxDB DB instance.</p>
@@ -738,8 +738,8 @@ class AsyncDbInstanceResource:
 
     async def update(
         self,
-        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         *,
+        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
         log_delivery_configuration: Optional[
             "capo_timestream_influxdb.types.log_delivery_configuration.LogDeliveryConfiguration"
@@ -841,8 +841,8 @@ class AsyncDbInstanceResource:
 
     async def delete(
         self,
-        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         *,
+        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
         retain_automated_backups: Optional[bool] = None,
     ) -> "capo_timestream_influxdb.types.delete_db_instance_output.DeleteDbInstanceOutput":
@@ -956,8 +956,8 @@ class AsyncDbInstanceResource:
 
     async def reboot_db_instance(
         self,
-        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         *,
+        identifier: "capo_timestream_influxdb.types.db_instance_identifier.DbInstanceIdentifier",
         config_overrides: Optional[AsyncTimestreamInfluxDBClientConfig] = None,
     ) -> "capo_timestream_influxdb.types.reboot_db_instance_output.RebootDbInstanceOutput":
         """<p>Reboots a Timestream for InfluxDB instance.</p>

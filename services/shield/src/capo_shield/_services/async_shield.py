@@ -259,8 +259,8 @@ class AsyncShieldClient:
 
     async def associate_drt_log_bucket(
         self,
-        log_bucket: "capo_shield.types.log_bucket.LogBucket",
         *,
+        log_bucket: "capo_shield.types.log_bucket.LogBucket",
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.associate_drt_log_bucket_response.AssociateDRTLogBucketResponse":
         """<p>Authorizes the Shield Response Team (SRT) to access the specified Amazon S3 bucket containing log data such as Application Load Balancer access logs, CloudFront logs, or logs from third party sources. You can associate up to 10 Amazon S3 buckets with your subscription.</p> <p>To use the services of the SRT and make an <code>AssociateDRTLogBucket</code> request, you must be subscribed to the <a href="http://aws.amazon.com/premiumsupport/business-support/">Business Support plan</a> or the <a href="http://aws.amazon.com/premiumsupport/enterprise-support/">Enterprise Support plan</a>.</p>
@@ -324,8 +324,8 @@ class AsyncShieldClient:
 
     async def associate_drt_role(
         self,
-        role_arn: "capo_shield.types.role_arn.RoleArn",
         *,
+        role_arn: "capo_shield.types.role_arn.RoleArn",
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.associate_drt_role_response.AssociateDRTRoleResponse":
         """<p>Authorizes the Shield Response Team (SRT) using the specified role, to access your Amazon Web Services account to assist with DDoS attack mitigation during potential attacks. This enables the SRT to inspect your WAF configuration and create or update WAF rules and web ACLs.</p> <p>You can associate only one <code>RoleArn</code> with your subscription. If you submit an <code>AssociateDRTRole</code> request for an account that already has an associated role, the new <code>RoleArn</code> will replace the existing <code>RoleArn</code>. </p> <p>Prior to making the <code>AssociateDRTRole</code> request, you must attach the <code>AWSShieldDRTAccessPolicy</code> managed policy to the role that you'll specify in the request. You can access this policy in the IAM console at <a href="https://console.aws.amazon.com/iam/home?#/policies/arn:aws:iam::aws:policy/service-role/AWSShieldDRTAccessPolicy">AWSShieldDRTAccessPolicy</a>. For more information see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html">Adding and removing IAM identity permissions</a>. The role must also trust the service principal <code>drt.shield.amazonaws.com</code>. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html">IAM JSON policy elements: Principal</a>.</p> <p>The SRT will have access only to your WAF and Shield resources. By submitting this request, you authorize the SRT to inspect your WAF and Shield configuration and create and update WAF rules and web ACLs on your behalf. The SRT takes these actions only if explicitly authorized by you.</p> <p>You must have the <code>iam:PassRole</code> permission to make an <code>AssociateDRTRole</code> request. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html">Granting a user permissions to pass a role to an Amazon Web Services service</a>. </p> <p>To use the services of the SRT and make an <code>AssociateDRTRole</code> request, you must be subscribed to the <a href="http://aws.amazon.com/premiumsupport/business-support/">Business Support plan</a> or the <a href="http://aws.amazon.com/premiumsupport/enterprise-support/">Enterprise Support plan</a>.</p>
@@ -387,9 +387,9 @@ class AsyncShieldClient:
 
     async def associate_health_check(
         self,
+        *,
         protection_id: "capo_shield.types.protection_id.ProtectionId",
         health_check_arn: "capo_shield.types.health_check_arn.HealthCheckArn",
-        *,
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> (
         "capo_shield.types.associate_health_check_response.AssociateHealthCheckResponse"
@@ -455,8 +455,8 @@ class AsyncShieldClient:
 
     async def associate_proactive_engagement_details(
         self,
-        emergency_contact_list: "capo_shield.types.emergency_contact_list.EmergencyContactList",
         *,
+        emergency_contact_list: "capo_shield.types.emergency_contact_list.EmergencyContactList",
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.associate_proactive_engagement_details_response.AssociateProactiveEngagementDetailsResponse":
         """<p>Initializes proactive engagement and sets the list of contacts for the Shield Response Team (SRT) to use. You must provide at least one phone number in the emergency contact list. </p> <p>After you have initialized proactive engagement using this call, to disable or enable proactive engagement, use the calls <code>DisableProactiveEngagement</code> and <code>EnableProactiveEngagement</code>. </p> <note> <p>This call defines the list of email addresses and phone numbers that the SRT can use to contact you for escalations to the SRT and to initiate proactive customer support.</p> <p>The contacts that you provide in the request replace any contacts that were already defined. If you already have contacts defined and want to use them, retrieve the list using <code>DescribeEmergencyContactSettings</code> and then provide it to this call. </p> </note>
@@ -517,9 +517,9 @@ class AsyncShieldClient:
 
     async def create_protection(
         self,
+        *,
         name: "capo_shield.types.protection_name.ProtectionName",
         resource_arn: "capo_shield.types.resource_arn.ResourceArn",
-        *,
         config_overrides: Optional[AsyncShieldClientConfig] = None,
         tags: Optional["capo_shield.types.tag_list.TagList"] = None,
     ) -> "capo_shield.types.create_protection_response.CreateProtectionResponse":
@@ -589,10 +589,10 @@ class AsyncShieldClient:
 
     async def create_protection_group(
         self,
+        *,
         protection_group_id: "capo_shield.types.protection_group_id.ProtectionGroupId",
         aggregation: "capo_shield.types.protection_group_aggregation.ProtectionGroupAggregation",
         pattern: "capo_shield.types.protection_group_pattern.ProtectionGroupPattern",
-        *,
         config_overrides: Optional[AsyncShieldClientConfig] = None,
         resource_type: Optional[
             "capo_shield.types.protected_resource_type.ProtectedResourceType"
@@ -725,8 +725,8 @@ class AsyncShieldClient:
 
     async def delete_protection(
         self,
-        protection_id: "capo_shield.types.protection_id.ProtectionId",
         *,
+        protection_id: "capo_shield.types.protection_id.ProtectionId",
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.delete_protection_response.DeleteProtectionResponse":
         """<p>Deletes an Shield Advanced <a>Protection</a>.</p>
@@ -785,8 +785,8 @@ class AsyncShieldClient:
 
     async def delete_protection_group(
         self,
-        protection_group_id: "capo_shield.types.protection_group_id.ProtectionGroupId",
         *,
+        protection_group_id: "capo_shield.types.protection_group_id.ProtectionGroupId",
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.delete_protection_group_response.DeleteProtectionGroupResponse":
         """<p>Removes the specified protection group.</p>
@@ -897,8 +897,8 @@ class AsyncShieldClient:
 
     async def describe_attack(
         self,
-        attack_id: "capo_shield.types.attack_id.AttackId",
         *,
+        attack_id: "capo_shield.types.attack_id.AttackId",
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.describe_attack_response.DescribeAttackResponse":
         """<p>Describes the details of a DDoS attack. </p>
@@ -1172,8 +1172,8 @@ class AsyncShieldClient:
 
     async def describe_protection_group(
         self,
-        protection_group_id: "capo_shield.types.protection_group_id.ProtectionGroupId",
         *,
+        protection_group_id: "capo_shield.types.protection_group_id.ProtectionGroupId",
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.describe_protection_group_response.DescribeProtectionGroupResponse":
         """<p>Returns the specification for the specified protection group.</p>
@@ -1284,8 +1284,8 @@ class AsyncShieldClient:
 
     async def disable_application_layer_automatic_response(
         self,
-        resource_arn: "capo_shield.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_shield.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.disable_application_layer_automatic_response_response.DisableApplicationLayerAutomaticResponseResponse":
         """<p>Disable the Shield Advanced automatic application layer DDoS mitigation feature for the protected resource. This stops Shield Advanced from creating, verifying, and applying WAF rules for attacks that it detects for the resource. </p>
@@ -1401,8 +1401,8 @@ class AsyncShieldClient:
 
     async def disassociate_drt_log_bucket(
         self,
-        log_bucket: "capo_shield.types.log_bucket.LogBucket",
         *,
+        log_bucket: "capo_shield.types.log_bucket.LogBucket",
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.disassociate_drt_log_bucket_response.DisassociateDRTLogBucketResponse":
         """<p>Removes the Shield Response Team's (SRT) access to the specified Amazon S3 bucket containing the logs that you shared previously.</p>
@@ -1517,9 +1517,9 @@ class AsyncShieldClient:
 
     async def disassociate_health_check(
         self,
+        *,
         protection_id: "capo_shield.types.protection_id.ProtectionId",
         health_check_arn: "capo_shield.types.health_check_arn.HealthCheckArn",
-        *,
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.disassociate_health_check_response.DisassociateHealthCheckResponse":
         """<p>Removes health-based detection from the Shield Advanced protection for a resource. Shield Advanced health-based detection uses the health of your Amazon Web Services resource to improve responsiveness and accuracy in attack detection and response. </p> <p>You define the health check in Route 53 and then associate or disassociate it with your Shield Advanced protection. For more information, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html#ddos-advanced-health-check-option">Shield Advanced Health-Based Detection</a> in the <i>WAF Developer Guide</i>. </p>
@@ -1582,9 +1582,9 @@ class AsyncShieldClient:
 
     async def enable_application_layer_automatic_response(
         self,
+        *,
         resource_arn: "capo_shield.types.resource_arn.ResourceArn",
         action: "capo_shield.types.response_action.ResponseAction",
-        *,
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.enable_application_layer_automatic_response_response.EnableApplicationLayerAutomaticResponseResponse":
         """<p>Enable the Shield Advanced automatic application layer DDoS mitigation for the protected resource. </p> <note> <p>This feature is available for Amazon CloudFront distributions and Application Load Balancers only.</p> </note> <p>This causes Shield Advanced to create, verify, and apply WAF rules for DDoS attacks that it detects for the resource. Shield Advanced applies the rules in a Shield rule group inside the web ACL that you've associated with the resource. For information about how automatic mitigation works and the requirements for using it, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-automatic-app-layer-response.html">Shield Advanced automatic application layer DDoS mitigation</a>.</p> <note> <p>Don't use this action to make changes to automatic mitigation settings when it's already enabled for a resource. Instead, use <a>UpdateApplicationLayerAutomaticResponse</a>.</p> </note> <p>To use this feature, you must associate a web ACL with the protected resource. The web ACL must be created using the latest version of WAF (v2). You can associate the web ACL through the Shield Advanced console at <a href="https://console.aws.amazon.com/wafv2/shieldv2#/">https://console.aws.amazon.com/wafv2/shieldv2#/</a>. For more information, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/getting-started-ddos.html">Getting Started with Shield Advanced</a>. You can also associate the web ACL to the resource through the WAF console or the WAF API, but you must manage Shield Advanced automatic mitigation through Shield Advanced. For information about WAF, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/">WAF Developer Guide</a>.</p>
@@ -2055,8 +2055,8 @@ class AsyncShieldClient:
 
     async def list_resources_in_protection_group(
         self,
-        protection_group_id: "capo_shield.types.protection_group_id.ProtectionGroupId",
         *,
+        protection_group_id: "capo_shield.types.protection_group_id.ProtectionGroupId",
         config_overrides: Optional[AsyncShieldClientConfig] = None,
         next_token: Optional["capo_shield.types.token.Token"] = None,
         max_results: Optional["capo_shield.types.max_results.MaxResults"] = None,
@@ -2123,8 +2123,8 @@ class AsyncShieldClient:
 
     async def iter_list_resources_in_protection_group(
         self,
-        protection_group_id: "capo_shield.types.protection_group_id.ProtectionGroupId",
         *,
+        protection_group_id: "capo_shield.types.protection_group_id.ProtectionGroupId",
         config_overrides: Optional[AsyncShieldClientConfig] = None,
         next_token: Optional["capo_shield.types.token.Token"] = None,
         max_results: Optional["capo_shield.types.max_results.MaxResults"] = None,
@@ -2132,8 +2132,8 @@ class AsyncShieldClient:
         _token = next_token
         while True:
             _response = await self.list_resources_in_protection_group(
-                protection_group_id=protection_group_id,
                 config_overrides=config_overrides,
+                protection_group_id=protection_group_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2145,8 +2145,8 @@ class AsyncShieldClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_shield.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_shield.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> (
         "capo_shield.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -2207,9 +2207,9 @@ class AsyncShieldClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_shield.types.resource_arn.ResourceArn",
         tags: "capo_shield.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or updates tags for a resource in Shield.</p>
@@ -2271,9 +2271,9 @@ class AsyncShieldClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_shield.types.resource_arn.ResourceArn",
         tag_keys: "capo_shield.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a resource in Shield.</p>
@@ -2335,9 +2335,9 @@ class AsyncShieldClient:
 
     async def update_application_layer_automatic_response(
         self,
+        *,
         resource_arn: "capo_shield.types.resource_arn.ResourceArn",
         action: "capo_shield.types.response_action.ResponseAction",
-        *,
         config_overrides: Optional[AsyncShieldClientConfig] = None,
     ) -> "capo_shield.types.update_application_layer_automatic_response_response.UpdateApplicationLayerAutomaticResponseResponse":
         """<p>Updates an existing Shield Advanced automatic application layer DDoS mitigation configuration for the specified resource.</p>
@@ -2464,10 +2464,10 @@ class AsyncShieldClient:
 
     async def update_protection_group(
         self,
+        *,
         protection_group_id: "capo_shield.types.protection_group_id.ProtectionGroupId",
         aggregation: "capo_shield.types.protection_group_aggregation.ProtectionGroupAggregation",
         pattern: "capo_shield.types.protection_group_pattern.ProtectionGroupPattern",
-        *,
         config_overrides: Optional[AsyncShieldClientConfig] = None,
         resource_type: Optional[
             "capo_shield.types.protected_resource_type.ProtectedResourceType"

@@ -46,9 +46,9 @@ class SnapshotResource:
 
     def create_graph_snapshot(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         snapshot_name: "capo_neptune_graph.types.snapshot_name.SnapshotName",
-        *,
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
     ) -> "capo_neptune_graph.types.create_graph_snapshot_output.CreateGraphSnapshotOutput":
@@ -103,8 +103,8 @@ class SnapshotResource:
 
     def delete_graph_snapshot(
         self,
-        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         *,
+        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.delete_graph_snapshot_output.DeleteGraphSnapshotOutput":
         """<p>Deletes the specified graph snapshot.</p>
@@ -152,8 +152,8 @@ class SnapshotResource:
 
     def get_graph_snapshot(
         self,
-        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         *,
+        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_graph_snapshot_output.GetGraphSnapshotOutput":
         """<p>Retrieves a specified graph snapshot.</p>
@@ -267,9 +267,9 @@ class AsyncSnapshotResource:
 
     async def create_graph_snapshot(
         self,
+        *,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
         snapshot_name: "capo_neptune_graph.types.snapshot_name.SnapshotName",
-        *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
     ) -> "capo_neptune_graph.types.create_graph_snapshot_output.CreateGraphSnapshotOutput":
@@ -325,8 +325,8 @@ class AsyncSnapshotResource:
 
     async def delete_graph_snapshot(
         self,
-        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         *,
+        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.delete_graph_snapshot_output.DeleteGraphSnapshotOutput":
         """<p>Deletes the specified graph snapshot.</p>
@@ -375,8 +375,8 @@ class AsyncSnapshotResource:
 
     async def get_graph_snapshot(
         self,
-        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         *,
+        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.get_graph_snapshot_output.GetGraphSnapshotOutput":
         """<p>Retrieves a specified graph snapshot.</p>

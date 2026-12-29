@@ -62,11 +62,11 @@ class ConfiguredTableResource:
 
     def create(
         self,
+        *,
         name: "capo_cleanrooms.types.display_name.DisplayName",
         table_reference: "capo_cleanrooms.types.table_reference.TableReference",
         allowed_columns: "capo_cleanrooms.types.allowed_column_list.AllowedColumnList",
         analysis_method: "capo_cleanrooms.types.analysis_method.AnalysisMethod",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.table_description.TableDescription"
@@ -138,8 +138,8 @@ class ConfiguredTableResource:
 
     def read(
         self,
-        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         *,
+        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_table_output.GetConfiguredTableOutput":
         """<p>Retrieves a configured table.</p>
@@ -187,8 +187,8 @@ class ConfiguredTableResource:
 
     def update(
         self,
-        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         *,
+        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         name: Optional["capo_cleanrooms.types.display_name.DisplayName"] = None,
         description: Optional[
@@ -271,8 +271,8 @@ class ConfiguredTableResource:
 
     def delete(
         self,
-        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         *,
+        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_table_output.DeleteConfiguredTableOutput":
         """<p>Deletes a configured table.</p>
@@ -377,10 +377,10 @@ class ConfiguredTableResource:
 
     def create_configured_table_analysis_rule(
         self,
+        *,
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.configured_table_analysis_rule_policy.ConfiguredTableAnalysisRulePolicy",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.create_configured_table_analysis_rule_output.CreateConfiguredTableAnalysisRuleOutput":
         """<p>Creates a new analysis rule for a configured table. Currently, only one analysis rule can be created for a given configured table.</p>
@@ -434,9 +434,9 @@ class ConfiguredTableResource:
 
     def delete_configured_table_analysis_rule(
         self,
+        *,
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_table_analysis_rule_output.DeleteConfiguredTableAnalysisRuleOutput":
         """<p>Deletes a configured table analysis rule.</p>
@@ -487,9 +487,9 @@ class ConfiguredTableResource:
 
     def get_configured_table_analysis_rule(
         self,
+        *,
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_table_analysis_rule_output.GetConfiguredTableAnalysisRuleOutput":
         """<p>Retrieves a configured table analysis rule.</p>
@@ -539,10 +539,10 @@ class ConfiguredTableResource:
 
     def update_configured_table_analysis_rule(
         self,
+        *,
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.configured_table_analysis_rule_policy.ConfiguredTableAnalysisRulePolicy",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_configured_table_analysis_rule_output.UpdateConfiguredTableAnalysisRuleOutput":
         """<p>Updates a configured table analysis rule.</p>
@@ -601,11 +601,11 @@ class AsyncConfiguredTableResource:
 
     async def create(
         self,
+        *,
         name: "capo_cleanrooms.types.display_name.DisplayName",
         table_reference: "capo_cleanrooms.types.table_reference.TableReference",
         allowed_columns: "capo_cleanrooms.types.allowed_column_list.AllowedColumnList",
         analysis_method: "capo_cleanrooms.types.analysis_method.AnalysisMethod",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.table_description.TableDescription"
@@ -678,8 +678,8 @@ class AsyncConfiguredTableResource:
 
     async def read(
         self,
-        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         *,
+        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_table_output.GetConfiguredTableOutput":
         """<p>Retrieves a configured table.</p>
@@ -728,8 +728,8 @@ class AsyncConfiguredTableResource:
 
     async def update(
         self,
-        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         *,
+        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         name: Optional["capo_cleanrooms.types.display_name.DisplayName"] = None,
         description: Optional[
@@ -813,8 +813,8 @@ class AsyncConfiguredTableResource:
 
     async def delete(
         self,
-        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         *,
+        configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_table_output.DeleteConfiguredTableOutput":
         """<p>Deletes a configured table.</p>
@@ -921,10 +921,10 @@ class AsyncConfiguredTableResource:
 
     async def create_configured_table_analysis_rule(
         self,
+        *,
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.configured_table_analysis_rule_policy.ConfiguredTableAnalysisRulePolicy",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.create_configured_table_analysis_rule_output.CreateConfiguredTableAnalysisRuleOutput":
         """<p>Creates a new analysis rule for a configured table. Currently, only one analysis rule can be created for a given configured table.</p>
@@ -979,9 +979,9 @@ class AsyncConfiguredTableResource:
 
     async def delete_configured_table_analysis_rule(
         self,
+        *,
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_table_analysis_rule_output.DeleteConfiguredTableAnalysisRuleOutput":
         """<p>Deletes a configured table analysis rule.</p>
@@ -1033,9 +1033,9 @@ class AsyncConfiguredTableResource:
 
     async def get_configured_table_analysis_rule(
         self,
+        *,
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_table_analysis_rule_output.GetConfiguredTableAnalysisRuleOutput":
         """<p>Retrieves a configured table analysis rule.</p>
@@ -1086,10 +1086,10 @@ class AsyncConfiguredTableResource:
 
     async def update_configured_table_analysis_rule(
         self,
+        *,
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_analysis_rule_type.ConfiguredTableAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.configured_table_analysis_rule_policy.ConfiguredTableAnalysisRulePolicy",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_configured_table_analysis_rule_output.UpdateConfiguredTableAnalysisRuleOutput":
         """<p>Updates a configured table analysis rule.</p>

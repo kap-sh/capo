@@ -186,8 +186,8 @@ class Cluster:
 
     def read(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
         include_deleted: Optional[
             "capo_dsql.types.include_deleted.IncludeDeleted"
@@ -242,8 +242,8 @@ class Cluster:
 
     def update(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
         deletion_protection_enabled: Optional[
             "capo_dsql.types.deletion_protection_enabled.DeletionProtectionEnabled"
@@ -332,8 +332,8 @@ class Cluster:
 
     def delete(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
         client_token: Optional["capo_dsql.types.client_token.ClientToken"] = None,
     ) -> "capo_dsql.types.delete_cluster_output.DeleteClusterOutput":
@@ -456,8 +456,8 @@ class Cluster:
 
     def delete_cluster_policy(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
         expected_policy_version: Optional[
             "capo_dsql.types.policy_version.PolicyVersion"
@@ -515,8 +515,8 @@ class Cluster:
 
     def get_cluster_policy(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
     ) -> "capo_dsql.types.get_cluster_policy_output.GetClusterPolicyOutput":
         """<p>Retrieves the resource-based policy document attached to a cluster. This policy defines the access permissions and conditions for the cluster.</p>
@@ -564,8 +564,8 @@ class Cluster:
 
     def get_vpc_endpoint_service_name(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[DSQLClientConfig] = None,
     ) -> "capo_dsql.types.get_vpc_endpoint_service_name_output.GetVpcEndpointServiceNameOutput":
         """<p>Retrieves the VPC endpoint service name.</p>
@@ -618,9 +618,9 @@ class Cluster:
 
     def put_cluster_policy(
         self,
+        *,
         identifier: "capo_dsql.types.cluster_id.ClusterId",
         policy: "capo_dsql.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[DSQLClientConfig] = None,
         bypass_policy_lockout_safety_check: Optional[
             "capo_dsql.types.bypass_policy_lockout_safety_check.BypassPolicyLockoutSafetyCheck"
@@ -817,8 +817,8 @@ class AsyncCluster:
 
     async def read(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
         include_deleted: Optional[
             "capo_dsql.types.include_deleted.IncludeDeleted"
@@ -878,8 +878,8 @@ class AsyncCluster:
 
     async def update(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
         deletion_protection_enabled: Optional[
             "capo_dsql.types.deletion_protection_enabled.DeletionProtectionEnabled"
@@ -969,8 +969,8 @@ class AsyncCluster:
 
     async def delete(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
         client_token: Optional["capo_dsql.types.client_token.ClientToken"] = None,
     ) -> "capo_dsql.types.delete_cluster_output.DeleteClusterOutput":
@@ -1095,8 +1095,8 @@ class AsyncCluster:
 
     async def delete_cluster_policy(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
         expected_policy_version: Optional[
             "capo_dsql.types.policy_version.PolicyVersion"
@@ -1155,8 +1155,8 @@ class AsyncCluster:
 
     async def get_cluster_policy(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
     ) -> "capo_dsql.types.get_cluster_policy_output.GetClusterPolicyOutput":
         """<p>Retrieves the resource-based policy document attached to a cluster. This policy defines the access permissions and conditions for the cluster.</p>
@@ -1205,8 +1205,8 @@ class AsyncCluster:
 
     async def get_vpc_endpoint_service_name(
         self,
-        identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
     ) -> "capo_dsql.types.get_vpc_endpoint_service_name_output.GetVpcEndpointServiceNameOutput":
         """<p>Retrieves the VPC endpoint service name.</p>
@@ -1260,9 +1260,9 @@ class AsyncCluster:
 
     async def put_cluster_policy(
         self,
+        *,
         identifier: "capo_dsql.types.cluster_id.ClusterId",
         policy: "capo_dsql.types.policy_document.PolicyDocument",
-        *,
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
         bypass_policy_lockout_safety_check: Optional[
             "capo_dsql.types.bypass_policy_lockout_safety_check.BypassPolicyLockoutSafetyCheck"

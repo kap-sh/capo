@@ -55,9 +55,9 @@ class ComplianceInquiryResource:
 
     def create_compliance_inquiry(
         self,
+        *,
         name: "capo_artifact.types.inquiry_name.InquiryName",
         inquiry_content: "capo_artifact.types.inquiry_content.InquiryContent",
-        *,
         config_overrides: Optional[ArtifactClientConfig] = None,
         client_token: Optional[
             "capo_artifact.types.idempotent_client_token.IdempotentClientToken"
@@ -142,8 +142,8 @@ class ComplianceInquiryResource:
 
     def export_compliance_inquiry(
         self,
-        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         *,
+        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         config_overrides: Optional[ArtifactClientConfig] = None,
         query_identifiers: Optional[
             "capo_artifact.types.query_identifiers_list.QueryIdentifiersList"
@@ -219,8 +219,8 @@ class ComplianceInquiryResource:
 
     def get_compliance_inquiry_metadata(
         self,
-        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         *,
+        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         config_overrides: Optional[ArtifactClientConfig] = None,
     ) -> "capo_artifact.types.get_compliance_inquiry_metadata_response.GetComplianceInquiryMetadataResponse":
         """<p>Get the metadata for a single compliance inquiry.</p>
@@ -337,8 +337,8 @@ class ComplianceInquiryResource:
 
     def list_compliance_inquiry_queries(
         self,
-        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         *,
+        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         config_overrides: Optional[ArtifactClientConfig] = None,
         max_results: Optional[
             "capo_artifact.types.max_results_attribute.MaxResultsAttribute"
@@ -404,9 +404,9 @@ class ComplianceInquiryResource:
 
     def put_compliance_inquiry_feedback(
         self,
+        *,
         compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         rating: "capo_artifact.types.feedback_rating.FeedbackRating",
-        *,
         config_overrides: Optional[ArtifactClientConfig] = None,
         query_identifier: Optional[int] = None,
         response_revision_id: Optional[int] = None,
@@ -501,9 +501,9 @@ class AsyncComplianceInquiryResource:
 
     async def create_compliance_inquiry(
         self,
+        *,
         name: "capo_artifact.types.inquiry_name.InquiryName",
         inquiry_content: "capo_artifact.types.inquiry_content.InquiryContent",
-        *,
         config_overrides: Optional[AsyncArtifactClientConfig] = None,
         client_token: Optional[
             "capo_artifact.types.idempotent_client_token.IdempotentClientToken"
@@ -589,8 +589,8 @@ class AsyncComplianceInquiryResource:
 
     async def export_compliance_inquiry(
         self,
-        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         *,
+        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         config_overrides: Optional[AsyncArtifactClientConfig] = None,
         query_identifiers: Optional[
             "capo_artifact.types.query_identifiers_list.QueryIdentifiersList"
@@ -667,8 +667,8 @@ class AsyncComplianceInquiryResource:
 
     async def get_compliance_inquiry_metadata(
         self,
-        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         *,
+        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         config_overrides: Optional[AsyncArtifactClientConfig] = None,
     ) -> "capo_artifact.types.get_compliance_inquiry_metadata_response.GetComplianceInquiryMetadataResponse":
         """<p>Get the metadata for a single compliance inquiry.</p>
@@ -787,8 +787,8 @@ class AsyncComplianceInquiryResource:
 
     async def list_compliance_inquiry_queries(
         self,
-        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         *,
+        compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         config_overrides: Optional[AsyncArtifactClientConfig] = None,
         max_results: Optional[
             "capo_artifact.types.max_results_attribute.MaxResultsAttribute"
@@ -855,9 +855,9 @@ class AsyncComplianceInquiryResource:
 
     async def put_compliance_inquiry_feedback(
         self,
+        *,
         compliance_inquiry_id: "capo_artifact.types.inquiry_id.InquiryId",
         rating: "capo_artifact.types.feedback_rating.FeedbackRating",
-        *,
         config_overrides: Optional[AsyncArtifactClientConfig] = None,
         query_identifier: Optional[int] = None,
         response_revision_id: Optional[int] = None,

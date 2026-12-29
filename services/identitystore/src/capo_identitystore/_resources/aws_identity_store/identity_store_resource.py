@@ -40,8 +40,8 @@ class IdentityStoreResource:
 
     def read(
         self,
-        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         *,
+        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         config_overrides: Optional[identitystoreClientConfig] = None,
     ) -> "capo_identitystore.types.describe_identity_store_response.DescribeIdentityStoreResponse":
         """<p>Retrieves details about the specified identity store, including its Amazon Resource Name (ARN) and network configuration.</p>
@@ -89,8 +89,8 @@ class IdentityStoreResource:
 
     def update(
         self,
-        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         *,
+        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         config_overrides: Optional[identitystoreClientConfig] = None,
         network_configuration: Optional[
             "capo_identitystore.types.network_configuration.NetworkConfiguration"
@@ -202,8 +202,8 @@ class AsyncIdentityStoreResource:
 
     async def read(
         self,
-        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         *,
+        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
     ) -> "capo_identitystore.types.describe_identity_store_response.DescribeIdentityStoreResponse":
         """<p>Retrieves details about the specified identity store, including its Amazon Resource Name (ARN) and network configuration.</p>
@@ -252,8 +252,8 @@ class AsyncIdentityStoreResource:
 
     async def update(
         self,
-        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         *,
+        identity_store_id: "capo_identitystore.types.identity_store_id.IdentityStoreId",
         config_overrides: Optional[AsyncidentitystoreClientConfig] = None,
         network_configuration: Optional[
             "capo_identitystore.types.network_configuration.NetworkConfiguration"

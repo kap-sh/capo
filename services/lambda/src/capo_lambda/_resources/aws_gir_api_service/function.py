@@ -169,10 +169,10 @@ class Function:
 
     def put(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         role: "capo_lambda.types.role_arn.RoleArn",
         code: "capo_lambda.types.function_code.FunctionCode",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         runtime: Optional["capo_lambda.types.runtime.Runtime"] = None,
         handler: Optional["capo_lambda.types.handler.Handler"] = None,
@@ -463,8 +463,8 @@ class Function:
 
     def delete_function_concurrency(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
         """<p>Removes a concurrent execution limit from a Lambda Event Function.</p>
@@ -516,8 +516,8 @@ class Function:
 
     def get_function_concurrency(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_function_concurrency_response.GetFunctionConcurrencyResponse":
         """<p>Returns details about the reserved concurrency configuration for a function. To set a concurrency limit for a function, use <a>PutFunctionConcurrency</a>.</p>
@@ -570,8 +570,8 @@ class Function:
 
     def list_provisioned_concurrency_configs(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional[
@@ -634,9 +634,9 @@ class Function:
 
     def put_function_concurrency(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         reserved_concurrent_executions: "capo_lambda.types.reserved_concurrent_executions.ReservedConcurrentExecutions",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.concurrency.Concurrency":
         """<p>Sets the maximum number of simultaneous executions for a Lambda Event Function, and reserves capacity for that concurrency level.</p> <p>Concurrency settings apply to the function as a whole, including all published versions and the unpublished version. Reserving concurrency both ensures that your function has capacity to process the specified number of events simultaneously, and prevents it from scaling beyond that level. Use <a>GetFunction</a> to see the current setting for a function.</p> <p>Use <a>GetAccountSettings</a> to see your Regional concurrency limit. You can reserve concurrency for as many functions as you like, as long as you leave at least 100 simultaneous executions unreserved for functions that aren't configured with a per-function limit. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-scaling.html">Lambda function scaling</a>.</p>
@@ -690,8 +690,8 @@ class Function:
 
     def update_function_code(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         zip_file: Optional["capo_lambda.types.blob.Blob"] = None,
         s3_bucket: Optional["capo_lambda.types.s3_bucket.S3Bucket"] = None,
@@ -827,8 +827,8 @@ class Function:
 
     def update_function_configuration(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         role: Optional["capo_lambda.types.role_arn.RoleArn"] = None,
         handler: Optional["capo_lambda.types.handler.Handler"] = None,
@@ -1013,9 +1013,9 @@ class Function:
 
     def cancel_durable_execution_job(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         job_id: "capo_lambda.types.durable_execution_job_id.DurableExecutionJobId",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.cancel_durable_execution_job_response.CancelDurableExecutionJobResponse":
         """<p>Cancels a job. The job status changes to <code>CANCELLING</code>, and then to <code>CANCELLED</code>. If the job finishes before Lambda processes the cancellation, its status changes to <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code> instead. Executions that the job already stopped stay stopped.</p> <p>If the job status is already <code>CANCELLING</code> or <code>CANCELLED</code>, this operation returns a successful response with the current status. If the job already finished with the status <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code>, this operation returns a <code>ResourceConflictException</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel">Cancelling a job</a>.</p>
@@ -1065,9 +1065,9 @@ class Function:
 
     def create_function_url_config(
         self,
+        *,
         function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         auth_type: "capo_lambda.types.function_url_auth_type.FunctionUrlAuthType",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.function_url_qualifier.FunctionUrlQualifier"
@@ -1131,8 +1131,8 @@ class Function:
 
     def delete_function_code_signing_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
         """<p>Removes the code signing configuration from the function.</p>
@@ -1179,8 +1179,8 @@ class Function:
 
     def delete_function_url_config(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.function_url_qualifier.FunctionUrlQualifier"
@@ -1232,9 +1232,9 @@ class Function:
 
     def get_durable_execution_job(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         job_id: "capo_lambda.types.durable_execution_job_id.DurableExecutionJobId",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_durable_execution_job_response.GetDurableExecutionJobResponse":
         """<p>Returns details about a job, including its status. For a <code>StopDurableExecutionsByFunction</code> job, the response also includes the filters that you specified and how many executions the job has stopped. Lambda keeps a job for at least 90 days after it finishes.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking jobs</a>.</p>
@@ -1283,8 +1283,8 @@ class Function:
 
     def get_function(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -1351,8 +1351,8 @@ class Function:
 
     def get_function_code_signing_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_function_code_signing_config_response.GetFunctionCodeSigningConfigResponse":
         """<p>Returns the code signing configuration for the specified function.</p>
@@ -1400,8 +1400,8 @@ class Function:
 
     def get_function_configuration(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -1468,8 +1468,8 @@ class Function:
 
     def get_function_recursion_config(
         self,
-        function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         *,
+        function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_function_recursion_config_response.GetFunctionRecursionConfigResponse":
         """<p>Returns your function's <a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html">recursive loop detection</a> configuration. </p>
@@ -1516,9 +1516,9 @@ class Function:
 
     def get_function_scaling_config(
         self,
+        *,
         function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         qualifier: "capo_lambda.types.published_function_qualifier.PublishedFunctionQualifier",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_function_scaling_config_response.GetFunctionScalingConfigResponse":
         """<p>Retrieves the scaling configuration for a Lambda Managed Instances function.</p>
@@ -1567,8 +1567,8 @@ class Function:
 
     def get_function_url_config(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.function_url_qualifier.FunctionUrlQualifier"
@@ -1621,8 +1621,8 @@ class Function:
 
     def get_policy(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -1681,8 +1681,8 @@ class Function:
 
     def get_runtime_management_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -1735,8 +1735,8 @@ class Function:
 
     def invoke(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         invocation_type: Optional[
             "capo_lambda.types.invocation_type.InvocationType"
@@ -1885,9 +1885,9 @@ class Function:
 
     def invoke_async(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         invoke_args: Body[Iterator[bytes]] | Iterator[bytes] | bytes,
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.invoke_async_response.InvokeAsyncResponse":
         """<note> <p>For asynchronous function invocation, use <a>Invoke</a>.</p> </note> <p>Invokes a function asynchronously.</p> <note> <p>The payload limit is 256KB. For larger payloads, for up to 1MB, use <a>Invoke</a>.</p> </note> <note> <p>If you do use the InvokeAsync action, note that it doesn't support the use of X-Ray active tracing. Trace ID is not propagated to the function, even if X-Ray active tracing is turned on.</p> </note>
@@ -1977,8 +1977,8 @@ class Function:
     @contextmanager
     def invoke_with_response_stream(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         log_type: Optional["capo_lambda.types.log_type.LogType"] = None,
         client_context: Optional["capo_lambda.types.string.String"] = None,
@@ -2121,8 +2121,8 @@ class Function:
 
     def list_durable_execution_jobs(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -2201,8 +2201,8 @@ class Function:
 
     def list_durable_executions_by_function(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -2291,8 +2291,8 @@ class Function:
 
     def list_function_url_configs(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.max_items.MaxItems"] = None,
@@ -2347,9 +2347,9 @@ class Function:
 
     def put_function_code_signing_config(
         self,
+        *,
         code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.put_function_code_signing_config_response.PutFunctionCodeSigningConfigResponse":
         """<p>Update the code signing configuration for the function. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. </p>
@@ -2400,9 +2400,9 @@ class Function:
 
     def put_function_recursion_config(
         self,
+        *,
         function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         recursive_loop: "capo_lambda.types.recursive_loop.RecursiveLoop",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.put_function_recursion_config_response.PutFunctionRecursionConfigResponse":
         """<p>Sets the <a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html">recursive loop detection</a> configuration for a Lambda Event Function.</p> <p>When you configure a Lambda function to output to the same service or resource that invokes the function, it's possible to create an infinite recursive loop. For example, a Lambda function might write a message to an Amazon Simple Queue Service (Amazon SQS) queue, which then invokes the same function. This invocation causes the function to write another message to the queue, which in turn invokes the function again.</p> <p>Lambda can detect certain types of recursive loops shortly after they occur. When Lambda detects a recursive loop and your function's recursive loop detection configuration is set to <code>Terminate</code>, it stops your function being invoked and notifies you.</p>
@@ -2452,9 +2452,9 @@ class Function:
 
     def put_function_scaling_config(
         self,
+        *,
         function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         qualifier: "capo_lambda.types.published_function_qualifier.PublishedFunctionQualifier",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         function_scaling_config: Optional[
             "capo_lambda.types.function_scaling_config.FunctionScalingConfig"
@@ -2510,9 +2510,9 @@ class Function:
 
     def put_runtime_management_config(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         update_runtime_on: "capo_lambda.types.update_runtime_on.UpdateRuntimeOn",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -2574,9 +2574,9 @@ class Function:
 
     def stop_durable_executions_by_function(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         execution_statuses: "capo_lambda.types.stop_durable_executions_by_function_status_filter_list.StopDurableExecutionsByFunctionStatusFilterList",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -2646,8 +2646,8 @@ class Function:
 
     def update_function_url_config(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.function_url_qualifier.FunctionUrlQualifier"
@@ -2720,10 +2720,10 @@ class AsyncFunction:
 
     async def put(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         role: "capo_lambda.types.role_arn.RoleArn",
         code: "capo_lambda.types.function_code.FunctionCode",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         runtime: Optional["capo_lambda.types.runtime.Runtime"] = None,
         handler: Optional["capo_lambda.types.handler.Handler"] = None,
@@ -3016,8 +3016,8 @@ class AsyncFunction:
 
     async def delete_function_concurrency(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> None:
         """<p>Removes a concurrent execution limit from a Lambda Event Function.</p>
@@ -3070,8 +3070,8 @@ class AsyncFunction:
 
     async def get_function_concurrency(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_function_concurrency_response.GetFunctionConcurrencyResponse":
         """<p>Returns details about the reserved concurrency configuration for a function. To set a concurrency limit for a function, use <a>PutFunctionConcurrency</a>.</p>
@@ -3125,8 +3125,8 @@ class AsyncFunction:
 
     async def list_provisioned_concurrency_configs(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional[
@@ -3190,9 +3190,9 @@ class AsyncFunction:
 
     async def put_function_concurrency(
         self,
+        *,
         function_name: "capo_lambda.types.function_name.FunctionName",
         reserved_concurrent_executions: "capo_lambda.types.reserved_concurrent_executions.ReservedConcurrentExecutions",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.concurrency.Concurrency":
         """<p>Sets the maximum number of simultaneous executions for a Lambda Event Function, and reserves capacity for that concurrency level.</p> <p>Concurrency settings apply to the function as a whole, including all published versions and the unpublished version. Reserving concurrency both ensures that your function has capacity to process the specified number of events simultaneously, and prevents it from scaling beyond that level. Use <a>GetFunction</a> to see the current setting for a function.</p> <p>Use <a>GetAccountSettings</a> to see your Regional concurrency limit. You can reserve concurrency for as many functions as you like, as long as you leave at least 100 simultaneous executions unreserved for functions that aren't configured with a per-function limit. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-scaling.html">Lambda function scaling</a>.</p>
@@ -3247,8 +3247,8 @@ class AsyncFunction:
 
     async def update_function_code(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         zip_file: Optional["capo_lambda.types.blob.Blob"] = None,
         s3_bucket: Optional["capo_lambda.types.s3_bucket.S3Bucket"] = None,
@@ -3385,8 +3385,8 @@ class AsyncFunction:
 
     async def update_function_configuration(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         role: Optional["capo_lambda.types.role_arn.RoleArn"] = None,
         handler: Optional["capo_lambda.types.handler.Handler"] = None,
@@ -3572,9 +3572,9 @@ class AsyncFunction:
 
     async def cancel_durable_execution_job(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         job_id: "capo_lambda.types.durable_execution_job_id.DurableExecutionJobId",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.cancel_durable_execution_job_response.CancelDurableExecutionJobResponse":
         """<p>Cancels a job. The job status changes to <code>CANCELLING</code>, and then to <code>CANCELLED</code>. If the job finishes before Lambda processes the cancellation, its status changes to <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code> instead. Executions that the job already stopped stay stopped.</p> <p>If the job status is already <code>CANCELLING</code> or <code>CANCELLED</code>, this operation returns a successful response with the current status. If the job already finished with the status <code>COMPLETED</code>, <code>FAILED</code>, or <code>TIMED_OUT</code>, this operation returns a <code>ResourceConflictException</code>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel">Cancelling a job</a>.</p>
@@ -3625,9 +3625,9 @@ class AsyncFunction:
 
     async def create_function_url_config(
         self,
+        *,
         function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         auth_type: "capo_lambda.types.function_url_auth_type.FunctionUrlAuthType",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.function_url_qualifier.FunctionUrlQualifier"
@@ -3692,8 +3692,8 @@ class AsyncFunction:
 
     async def delete_function_code_signing_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> None:
         """<p>Removes the code signing configuration from the function.</p>
@@ -3741,8 +3741,8 @@ class AsyncFunction:
 
     async def delete_function_url_config(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.function_url_qualifier.FunctionUrlQualifier"
@@ -3795,9 +3795,9 @@ class AsyncFunction:
 
     async def get_durable_execution_job(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         job_id: "capo_lambda.types.durable_execution_job_id.DurableExecutionJobId",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_durable_execution_job_response.GetDurableExecutionJobResponse":
         """<p>Returns details about a job, including its status. For a <code>StopDurableExecutionsByFunction</code> job, the response also includes the filters that you specified and how many executions the job has stopped. Lambda keeps a job for at least 90 days after it finishes.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track">Tracking jobs</a>.</p>
@@ -3847,8 +3847,8 @@ class AsyncFunction:
 
     async def get_function(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -3916,8 +3916,8 @@ class AsyncFunction:
 
     async def get_function_code_signing_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_function_code_signing_config_response.GetFunctionCodeSigningConfigResponse":
         """<p>Returns the code signing configuration for the specified function.</p>
@@ -3966,8 +3966,8 @@ class AsyncFunction:
 
     async def get_function_configuration(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -4035,8 +4035,8 @@ class AsyncFunction:
 
     async def get_function_recursion_config(
         self,
-        function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         *,
+        function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_function_recursion_config_response.GetFunctionRecursionConfigResponse":
         """<p>Returns your function's <a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html">recursive loop detection</a> configuration. </p>
@@ -4084,9 +4084,9 @@ class AsyncFunction:
 
     async def get_function_scaling_config(
         self,
+        *,
         function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         qualifier: "capo_lambda.types.published_function_qualifier.PublishedFunctionQualifier",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.get_function_scaling_config_response.GetFunctionScalingConfigResponse":
         """<p>Retrieves the scaling configuration for a Lambda Managed Instances function.</p>
@@ -4136,8 +4136,8 @@ class AsyncFunction:
 
     async def get_function_url_config(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.function_url_qualifier.FunctionUrlQualifier"
@@ -4191,8 +4191,8 @@ class AsyncFunction:
 
     async def get_policy(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -4252,8 +4252,8 @@ class AsyncFunction:
 
     async def get_runtime_management_config(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -4307,8 +4307,8 @@ class AsyncFunction:
 
     async def invoke(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         invocation_type: Optional[
             "capo_lambda.types.invocation_type.InvocationType"
@@ -4458,9 +4458,9 @@ class AsyncFunction:
 
     async def invoke_async(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         invoke_args: Body[AsyncIterator[bytes]] | AsyncIterator[bytes] | bytes,
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.invoke_async_response.InvokeAsyncResponse":
         """<note> <p>For asynchronous function invocation, use <a>Invoke</a>.</p> </note> <p>Invokes a function asynchronously.</p> <note> <p>The payload limit is 256KB. For larger payloads, for up to 1MB, use <a>Invoke</a>.</p> </note> <note> <p>If you do use the InvokeAsync action, note that it doesn't support the use of X-Ray active tracing. Trace ID is not propagated to the function, even if X-Ray active tracing is turned on.</p> </note>
@@ -4551,8 +4551,8 @@ class AsyncFunction:
     @asynccontextmanager
     async def invoke_with_response_stream(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         log_type: Optional["capo_lambda.types.log_type.LogType"] = None,
         client_context: Optional["capo_lambda.types.string.String"] = None,
@@ -4696,8 +4696,8 @@ class AsyncFunction:
 
     async def list_durable_execution_jobs(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -4777,8 +4777,8 @@ class AsyncFunction:
 
     async def list_durable_executions_by_function(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -4868,8 +4868,8 @@ class AsyncFunction:
 
     async def list_function_url_configs(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.max_items.MaxItems"] = None,
@@ -4925,9 +4925,9 @@ class AsyncFunction:
 
     async def put_function_code_signing_config(
         self,
+        *,
         code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.put_function_code_signing_config_response.PutFunctionCodeSigningConfigResponse":
         """<p>Update the code signing configuration for the function. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. </p>
@@ -4979,9 +4979,9 @@ class AsyncFunction:
 
     async def put_function_recursion_config(
         self,
+        *,
         function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         recursive_loop: "capo_lambda.types.recursive_loop.RecursiveLoop",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.put_function_recursion_config_response.PutFunctionRecursionConfigResponse":
         """<p>Sets the <a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html">recursive loop detection</a> configuration for a Lambda Event Function.</p> <p>When you configure a Lambda function to output to the same service or resource that invokes the function, it's possible to create an infinite recursive loop. For example, a Lambda function might write a message to an Amazon Simple Queue Service (Amazon SQS) queue, which then invokes the same function. This invocation causes the function to write another message to the queue, which in turn invokes the function again.</p> <p>Lambda can detect certain types of recursive loops shortly after they occur. When Lambda detects a recursive loop and your function's recursive loop detection configuration is set to <code>Terminate</code>, it stops your function being invoked and notifies you.</p>
@@ -5032,9 +5032,9 @@ class AsyncFunction:
 
     async def put_function_scaling_config(
         self,
+        *,
         function_name: "capo_lambda.types.unqualified_function_name.UnqualifiedFunctionName",
         qualifier: "capo_lambda.types.published_function_qualifier.PublishedFunctionQualifier",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         function_scaling_config: Optional[
             "capo_lambda.types.function_scaling_config.FunctionScalingConfig"
@@ -5091,9 +5091,9 @@ class AsyncFunction:
 
     async def put_runtime_management_config(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         update_runtime_on: "capo_lambda.types.update_runtime_on.UpdateRuntimeOn",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -5156,9 +5156,9 @@ class AsyncFunction:
 
     async def stop_durable_executions_by_function(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         execution_statuses: "capo_lambda.types.stop_durable_executions_by_function_status_filter_list.StopDurableExecutionsByFunctionStatusFilterList",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -5229,8 +5229,8 @@ class AsyncFunction:
 
     async def update_function_url_config(
         self,
-        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         *,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.function_url_qualifier.FunctionUrlQualifier"

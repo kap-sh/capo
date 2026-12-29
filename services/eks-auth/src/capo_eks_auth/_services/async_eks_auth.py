@@ -150,9 +150,9 @@ class AsyncEKSAuthClient:
 
     async def assume_role_for_pod_identity(
         self,
+        *,
         cluster_name: "capo_eks_auth.types.cluster_name.ClusterName",
         token: "capo_eks_auth.types.jwt_token.JwtToken",
-        *,
         config_overrides: Optional[AsyncEKSAuthClientConfig] = None,
         eks_node_name: Optional[str] = None,
         instance_id: Optional[str] = None,

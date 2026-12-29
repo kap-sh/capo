@@ -221,13 +221,13 @@ class PartnerCentralBenefitsClient:
 
     def amend_benefit_application(
         self,
+        *,
         catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         client_token: str,
         revision: str,
         identifier: "capo_partnercentral_benefits.types.benefit_application_identifier.BenefitApplicationIdentifier",
         amendment_reason: str,
         amendments: "capo_partnercentral_benefits.types.amendment_list.AmendmentList",
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
     ) -> "capo_partnercentral_benefits.types.amend_benefit_application_output.AmendBenefitApplicationOutput":
         """<p>Modifies an existing benefit application by applying amendments to specific fields while maintaining revision control.</p>
@@ -286,10 +286,10 @@ class PartnerCentralBenefitsClient:
 
     def associate_benefit_application_resource(
         self,
+        *,
         catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         benefit_application_identifier: "capo_partnercentral_benefits.types.benefit_application_identifier.BenefitApplicationIdentifier",
         resource_arn: "capo_partnercentral_benefits.types.arn.Arn",
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
     ) -> "capo_partnercentral_benefits.types.associate_benefit_application_resource_output.AssociateBenefitApplicationResourceOutput":
         """<p>Links an AWS resource to an existing benefit application for tracking and management purposes.</p>
@@ -342,10 +342,10 @@ class PartnerCentralBenefitsClient:
 
     def cancel_benefit_application(
         self,
+        *,
         catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         client_token: str,
         identifier: "capo_partnercentral_benefits.types.benefit_application_identifier.BenefitApplicationIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
         reason: Optional[str] = None,
     ) -> "capo_partnercentral_benefits.types.cancel_benefit_application_output.CancelBenefitApplicationOutput":
@@ -402,10 +402,10 @@ class PartnerCentralBenefitsClient:
 
     def create_benefit_application(
         self,
+        *,
         catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         client_token: str,
         benefit_identifier: str,
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
         name: Optional[
             "capo_partnercentral_benefits.types.benefit_application_name.BenefitApplicationName"
@@ -512,10 +512,10 @@ class PartnerCentralBenefitsClient:
 
     def disassociate_benefit_application_resource(
         self,
+        *,
         catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         benefit_application_identifier: "capo_partnercentral_benefits.types.benefit_application_identifier.BenefitApplicationIdentifier",
         resource_arn: "capo_partnercentral_benefits.types.arn.Arn",
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
     ) -> "capo_partnercentral_benefits.types.disassociate_benefit_application_resource_output.DisassociateBenefitApplicationResourceOutput":
         """<p>Removes the association between an AWS resource and a benefit application.</p>
@@ -568,9 +568,9 @@ class PartnerCentralBenefitsClient:
 
     def get_benefit(
         self,
+        *,
         catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         identifier: str,
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
     ) -> "capo_partnercentral_benefits.types.get_benefit_output.GetBenefitOutput":
         """<p>Retrieves detailed information about a specific benefit available in the partner catalog.</p>
@@ -620,9 +620,9 @@ class PartnerCentralBenefitsClient:
 
     def get_benefit_allocation(
         self,
+        *,
         catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         identifier: "capo_partnercentral_benefits.types.benefit_allocation_identifier.BenefitAllocationIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
     ) -> "capo_partnercentral_benefits.types.get_benefit_allocation_output.GetBenefitAllocationOutput":
         """<p>Retrieves detailed information about a specific benefit allocation that has been granted to a partner.</p>
@@ -672,9 +672,9 @@ class PartnerCentralBenefitsClient:
 
     def get_benefit_application(
         self,
+        *,
         catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         identifier: "capo_partnercentral_benefits.types.benefit_application_identifier.BenefitApplicationIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
     ) -> "capo_partnercentral_benefits.types.get_benefit_application_output.GetBenefitApplicationOutput":
         """<p>Retrieves detailed information about a specific benefit application.</p>
@@ -735,8 +735,8 @@ class PartnerCentralBenefitsClient:
 
     def list_benefit_allocations(
         self,
-        catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
         fulfillment_types: Optional[
             "capo_partnercentral_benefits.types.fulfillment_types.FulfillmentTypes"
@@ -816,8 +816,8 @@ class PartnerCentralBenefitsClient:
 
     def iter_list_benefit_allocations(
         self,
-        catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
         fulfillment_types: Optional[
             "capo_partnercentral_benefits.types.fulfillment_types.FulfillmentTypes"
@@ -837,8 +837,8 @@ class PartnerCentralBenefitsClient:
         _token = next_token
         while True:
             _response = self.list_benefit_allocations(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 fulfillment_types=fulfillment_types,
                 benefit_identifiers=benefit_identifiers,
                 benefit_application_identifiers=benefit_application_identifiers,
@@ -856,8 +856,8 @@ class PartnerCentralBenefitsClient:
 
     def list_benefit_applications(
         self,
-        catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
         programs: Optional[
             "capo_partnercentral_benefits.types.programs.Programs"
@@ -951,8 +951,8 @@ class PartnerCentralBenefitsClient:
 
     def iter_list_benefit_applications(
         self,
-        catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
         programs: Optional[
             "capo_partnercentral_benefits.types.programs.Programs"
@@ -977,8 +977,8 @@ class PartnerCentralBenefitsClient:
         _token = next_token
         while True:
             _response = self.list_benefit_applications(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 programs=programs,
                 fulfillment_types=fulfillment_types,
                 benefit_identifiers=benefit_identifiers,
@@ -999,8 +999,8 @@ class PartnerCentralBenefitsClient:
 
     def list_benefits(
         self,
-        catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
         programs: Optional[
             "capo_partnercentral_benefits.types.programs.Programs"
@@ -1074,8 +1074,8 @@ class PartnerCentralBenefitsClient:
 
     def iter_list_benefits(
         self,
-        catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
         programs: Optional[
             "capo_partnercentral_benefits.types.programs.Programs"
@@ -1092,8 +1092,8 @@ class PartnerCentralBenefitsClient:
         _token = next_token
         while True:
             _response = self.list_benefits(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 programs=programs,
                 fulfillment_types=fulfillment_types,
                 status=status,
@@ -1110,8 +1110,8 @@ class PartnerCentralBenefitsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_partnercentral_benefits.types.taggable_resource_arn.TaggableResourceArn",
         *,
+        resource_arn: "capo_partnercentral_benefits.types.taggable_resource_arn.TaggableResourceArn",
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
     ) -> "capo_partnercentral_benefits.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves all tags associated with a specific resource.</p>
@@ -1159,10 +1159,10 @@ class PartnerCentralBenefitsClient:
 
     def recall_benefit_application(
         self,
+        *,
         catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         identifier: "capo_partnercentral_benefits.types.benefit_application_identifier.BenefitApplicationIdentifier",
         reason: str,
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_partnercentral_benefits.types.recall_benefit_application_output.RecallBenefitApplicationOutput":
@@ -1219,9 +1219,9 @@ class PartnerCentralBenefitsClient:
 
     def submit_benefit_application(
         self,
+        *,
         catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         identifier: "capo_partnercentral_benefits.types.benefit_application_identifier.BenefitApplicationIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
     ) -> "capo_partnercentral_benefits.types.submit_benefit_application_output.SubmitBenefitApplicationOutput":
         """<p>Submits a benefit application for review and processing by AWS.</p>
@@ -1272,9 +1272,9 @@ class PartnerCentralBenefitsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_benefits.types.taggable_resource_arn.TaggableResourceArn",
         tags: "capo_partnercentral_benefits.types.tags.Tags",
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
     ) -> "capo_partnercentral_benefits.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or updates tags for a specified resource.</p>
@@ -1326,9 +1326,9 @@ class PartnerCentralBenefitsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_benefits.types.taggable_resource_arn.TaggableResourceArn",
         tag_keys: "capo_partnercentral_benefits.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
     ) -> "capo_partnercentral_benefits.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes specified tags from a resource.</p>
@@ -1380,11 +1380,11 @@ class PartnerCentralBenefitsClient:
 
     def update_benefit_application(
         self,
+        *,
         catalog: "capo_partnercentral_benefits.types.catalog_name.CatalogName",
         client_token: str,
         identifier: "capo_partnercentral_benefits.types.benefit_application_identifier.BenefitApplicationIdentifier",
         revision: str,
-        *,
         config_overrides: Optional[PartnerCentralBenefitsClientConfig] = None,
         name: Optional[
             "capo_partnercentral_benefits.types.benefit_application_name.BenefitApplicationName"

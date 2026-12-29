@@ -33,8 +33,8 @@ class AccountNameResource:
 
     def put(
         self,
-        account_name: "capo_account.types.account_name.AccountName",
         *,
+        account_name: "capo_account.types.account_name.AccountName",
         config_overrides: Optional[AccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:
@@ -154,8 +154,8 @@ class AsyncAccountNameResource:
 
     async def put(
         self,
-        account_name: "capo_account.types.account_name.AccountName",
         *,
+        account_name: "capo_account.types.account_name.AccountName",
         config_overrides: Optional[AsyncAccountClientConfig] = None,
         account_id: Optional["capo_account.types.account_id.AccountId"] = None,
     ) -> None:

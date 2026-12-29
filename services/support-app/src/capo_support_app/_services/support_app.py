@@ -183,11 +183,11 @@ class SupportAppClient:
 
     def create_slack_channel_configuration(
         self,
+        *,
         team_id: "capo_support_app.types.team_id.teamId",
         channel_id: "capo_support_app.types.channel_id.channelId",
         notify_on_case_severity: "capo_support_app.types.notification_severity_level.NotificationSeverityLevel",
         channel_role_arn: "capo_support_app.types.role_arn.roleArn",
-        *,
         config_overrides: Optional[SupportAppClientConfig] = None,
         channel_name: Optional[
             "capo_support_app.types.channel_name.channelName"
@@ -306,9 +306,9 @@ class SupportAppClient:
 
     def delete_slack_channel_configuration(
         self,
+        *,
         team_id: "capo_support_app.types.team_id.teamId",
         channel_id: "capo_support_app.types.channel_id.channelId",
-        *,
         config_overrides: Optional[SupportAppClientConfig] = None,
     ) -> "capo_support_app.types.delete_slack_channel_configuration_result.DeleteSlackChannelConfigurationResult":
         """<p>Deletes a Slack channel configuration from your Amazon Web Services account. This operation doesn't delete your Slack channel.</p>
@@ -358,8 +358,8 @@ class SupportAppClient:
 
     def delete_slack_workspace_configuration(
         self,
-        team_id: "capo_support_app.types.team_id.teamId",
         *,
+        team_id: "capo_support_app.types.team_id.teamId",
         config_overrides: Optional[SupportAppClientConfig] = None,
     ) -> "capo_support_app.types.delete_slack_workspace_configuration_result.DeleteSlackWorkspaceConfigurationResult":
         """<p>Deletes a Slack workspace configuration from your Amazon Web Services account. This operation doesn't delete your Slack workspace.</p>
@@ -580,8 +580,8 @@ class SupportAppClient:
 
     def put_account_alias(
         self,
-        account_alias: "capo_support_app.types.aws_account_alias.awsAccountAlias",
         *,
+        account_alias: "capo_support_app.types.aws_account_alias.awsAccountAlias",
         config_overrides: Optional[SupportAppClientConfig] = None,
     ) -> "capo_support_app.types.put_account_alias_result.PutAccountAliasResult":
         """<p>Creates or updates an individual alias for each Amazon Web Services account ID. The alias appears in the Amazon Web Services Support App page of the Amazon Web Services Support Center. The alias also appears in Slack messages from the Amazon Web Services Support App.</p>
@@ -627,8 +627,8 @@ class SupportAppClient:
 
     def register_slack_workspace_for_organization(
         self,
-        team_id: "capo_support_app.types.team_id.teamId",
         *,
+        team_id: "capo_support_app.types.team_id.teamId",
         config_overrides: Optional[SupportAppClientConfig] = None,
     ) -> "capo_support_app.types.register_slack_workspace_for_organization_result.RegisterSlackWorkspaceForOrganizationResult":
         """<p>Registers a Slack workspace for your Amazon Web Services account. To call this API, your account must be part of an organization in Organizations.</p> <p>If you're the <i>management account</i> and you want to register Slack workspaces for your organization, you must complete the following tasks:</p> <ol> <li> <p>Sign in to the <a href="https://console.aws.amazon.com/support/app">Amazon Web Services Support Center</a> and authorize the Slack workspaces where you want your organization to have access to. See <a href="https://docs.aws.amazon.com/awssupport/latest/user/authorize-slack-workspace.html">Authorize a Slack workspace</a> in the <i>Amazon Web Services Support User Guide</i>.</p> </li> <li> <p>Call the <code>RegisterSlackWorkspaceForOrganization</code> API to authorize each Slack workspace for the organization.</p> </li> </ol> <p>After the management account authorizes the Slack workspace, member accounts can call this API to authorize the same Slack workspace for their individual accounts. Member accounts don't need to authorize the Slack workspace manually through the <a href="https://console.aws.amazon.com/support/app">Amazon Web Services Support Center</a>.</p> <p>To use the Amazon Web Services Support App, each account must then complete the following tasks:</p> <ul> <li> <p>Create an Identity and Access Management (IAM) role with the required permission. For more information, see <a href="https://docs.aws.amazon.com/awssupport/latest/user/support-app-permissions.html">Managing access to the Amazon Web Services Support App</a>.</p> </li> <li> <p>Configure a Slack channel to use the Amazon Web Services Support App for support cases for that account. For more information, see <a href="https://docs.aws.amazon.com/awssupport/latest/user/add-your-slack-channel.html">Configuring a Slack channel</a>.</p> </li> </ul>
@@ -676,9 +676,9 @@ class SupportAppClient:
 
     def update_slack_channel_configuration(
         self,
+        *,
         team_id: "capo_support_app.types.team_id.teamId",
         channel_id: "capo_support_app.types.channel_id.channelId",
-        *,
         config_overrides: Optional[SupportAppClientConfig] = None,
         channel_name: Optional[
             "capo_support_app.types.channel_name.channelName"

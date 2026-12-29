@@ -159,8 +159,8 @@ class LaunchConfigurationTemplateResource:
 
     def update(
         self,
-        launch_configuration_template_id: "capo_drs.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_drs.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[drsClientConfig] = None,
         launch_disposition: Optional[
             "capo_drs.types.launch_disposition.LaunchDisposition"
@@ -263,8 +263,8 @@ class LaunchConfigurationTemplateResource:
 
     def delete(
         self,
-        launch_configuration_template_id: "capo_drs.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_drs.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.delete_launch_configuration_template_response.DeleteLaunchConfigurationTemplateResponse":
         """<p>Deletes a single Launch Configuration Template by ID.</p>
@@ -506,8 +506,8 @@ class AsyncLaunchConfigurationTemplateResource:
 
     async def update(
         self,
-        launch_configuration_template_id: "capo_drs.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_drs.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         launch_disposition: Optional[
             "capo_drs.types.launch_disposition.LaunchDisposition"
@@ -611,8 +611,8 @@ class AsyncLaunchConfigurationTemplateResource:
 
     async def delete(
         self,
-        launch_configuration_template_id: "capo_drs.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         *,
+        launch_configuration_template_id: "capo_drs.types.launch_configuration_template_id.LaunchConfigurationTemplateID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_launch_configuration_template_response.DeleteLaunchConfigurationTemplateResponse":
         """<p>Deletes a single Launch Configuration Template by ID.</p>

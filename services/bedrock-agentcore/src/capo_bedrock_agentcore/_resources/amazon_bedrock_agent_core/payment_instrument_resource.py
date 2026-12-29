@@ -55,10 +55,10 @@ class PaymentInstrumentResource:
     def create(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_connector_id: "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId",
         payment_instrument_type: "capo_bedrock_agentcore.types.payment_instrument_type.PaymentInstrumentType",
         payment_instrument_details: "capo_bedrock_agentcore.types.payment_instrument_details.PaymentInstrumentDetails",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -234,9 +234,9 @@ class PaymentInstrumentResource:
     def delete(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_connector_id: "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId",
         payment_instrument_id: "capo_bedrock_agentcore.types.payment_instrument_id.PaymentInstrumentId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
     ) -> "capo_bedrock_agentcore.types.delete_payment_instrument_response.DeletePaymentInstrumentResponse":
@@ -367,11 +367,11 @@ class PaymentInstrumentResource:
     def get_payment_instrument_balance(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_connector_id: "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId",
         payment_instrument_id: "capo_bedrock_agentcore.types.payment_instrument_id.PaymentInstrumentId",
         chain: "capo_bedrock_agentcore.types.blockchain_chain_id.BlockchainChainId",
         token: "capo_bedrock_agentcore.types.instrument_balance_token.InstrumentBalanceToken",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -443,10 +443,10 @@ class AsyncPaymentInstrumentResource:
     async def create(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_connector_id: "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId",
         payment_instrument_type: "capo_bedrock_agentcore.types.payment_instrument_type.PaymentInstrumentType",
         payment_instrument_details: "capo_bedrock_agentcore.types.payment_instrument_details.PaymentInstrumentDetails",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[
@@ -624,9 +624,9 @@ class AsyncPaymentInstrumentResource:
     async def delete(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_connector_id: "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId",
         payment_instrument_id: "capo_bedrock_agentcore.types.payment_instrument_id.PaymentInstrumentId",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
     ) -> "capo_bedrock_agentcore.types.delete_payment_instrument_response.DeletePaymentInstrumentResponse":
@@ -759,11 +759,11 @@ class AsyncPaymentInstrumentResource:
     async def get_payment_instrument_balance(
         self,
         payment_manager_arn: "capo_bedrock_agentcore.types.payment_manager_arn.PaymentManagerArn",
+        *,
         payment_connector_id: "capo_bedrock_agentcore.types.payment_connector_id.PaymentConnectorId",
         payment_instrument_id: "capo_bedrock_agentcore.types.payment_instrument_id.PaymentInstrumentId",
         chain: "capo_bedrock_agentcore.types.blockchain_chain_id.BlockchainChainId",
         token: "capo_bedrock_agentcore.types.instrument_balance_token.InstrumentBalanceToken",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         user_id: Optional["capo_bedrock_agentcore.types.user_id.UserId"] = None,
         agent_name: Optional[

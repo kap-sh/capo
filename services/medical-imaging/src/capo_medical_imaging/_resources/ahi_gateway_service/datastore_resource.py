@@ -133,8 +133,8 @@ class DatastoreResource:
 
     def read(
         self,
-        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         config_overrides: Optional[MedicalImagingClientConfig] = None,
     ) -> "capo_medical_imaging.types.get_datastore_response.GetDatastoreResponse":
         """<p>Get data store properties.</p>
@@ -182,8 +182,8 @@ class DatastoreResource:
 
     def delete(
         self,
-        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         config_overrides: Optional[MedicalImagingClientConfig] = None,
     ) -> "capo_medical_imaging.types.delete_datastore_response.DeleteDatastoreResponse":
         """<p>Delete a data store.</p> <note> <p>Before a data store can be deleted, you must first delete all image sets within it.</p> </note>
@@ -379,8 +379,8 @@ class AsyncDatastoreResource:
 
     async def read(
         self,
-        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         config_overrides: Optional[AsyncMedicalImagingClientConfig] = None,
     ) -> "capo_medical_imaging.types.get_datastore_response.GetDatastoreResponse":
         """<p>Get data store properties.</p>
@@ -429,8 +429,8 @@ class AsyncDatastoreResource:
 
     async def delete(
         self,
-        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         *,
+        datastore_id: "capo_medical_imaging.types.datastore_id.DatastoreId",
         config_overrides: Optional[AsyncMedicalImagingClientConfig] = None,
     ) -> "capo_medical_imaging.types.delete_datastore_response.DeleteDatastoreResponse":
         """<p>Delete a data store.</p> <note> <p>Before a data store can be deleted, you must first delete all image sets within it.</p> </note>

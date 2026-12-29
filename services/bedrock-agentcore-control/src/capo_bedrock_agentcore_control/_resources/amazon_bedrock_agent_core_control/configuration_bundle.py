@@ -61,8 +61,8 @@ class ConfigurationBundle:
     def create(
         self,
         bundle_name: "capo_bedrock_agentcore_control.types.configuration_bundle_name.ConfigurationBundleName",
-        components: "capo_bedrock_agentcore_control.types.component_configuration_map.ComponentConfigurationMap",
         *,
+        components: "capo_bedrock_agentcore_control.types.component_configuration_map.ComponentConfigurationMap",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -228,9 +228,9 @@ class ConfigurationBundle:
     def update(
         self,
         bundle_id: "capo_bedrock_agentcore_control.types.configuration_bundle_id.ConfigurationBundleId",
+        *,
         parent_version_ids: "capo_bedrock_agentcore_control.types.configuration_bundle_version_list.ConfigurationBundleVersionList",
         commit_message: str,
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -581,8 +581,8 @@ class AsyncConfigurationBundle:
     async def create(
         self,
         bundle_name: "capo_bedrock_agentcore_control.types.configuration_bundle_name.ConfigurationBundleName",
-        components: "capo_bedrock_agentcore_control.types.component_configuration_map.ComponentConfigurationMap",
         *,
+        components: "capo_bedrock_agentcore_control.types.component_configuration_map.ComponentConfigurationMap",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -750,9 +750,9 @@ class AsyncConfigurationBundle:
     async def update(
         self,
         bundle_id: "capo_bedrock_agentcore_control.types.configuration_bundle_id.ConfigurationBundleId",
+        *,
         parent_version_ids: "capo_bedrock_agentcore_control.types.configuration_bundle_version_list.ConfigurationBundleVersionList",
         commit_message: str,
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"

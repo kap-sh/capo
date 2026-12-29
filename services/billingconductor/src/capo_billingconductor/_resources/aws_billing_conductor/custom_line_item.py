@@ -71,11 +71,11 @@ class CustomLineItem:
 
     def create(
         self,
+        *,
         name: "capo_billingconductor.types.custom_line_item_name.CustomLineItemName",
         description: "capo_billingconductor.types.custom_line_item_description.CustomLineItemDescription",
         billing_group_arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         charge_details: "capo_billingconductor.types.custom_line_item_charge_details.CustomLineItemChargeDetails",
-        *,
         config_overrides: Optional[billingconductorClientConfig] = None,
         client_token: Optional[
             "capo_billingconductor.types.client_token.ClientToken"
@@ -173,8 +173,8 @@ class CustomLineItem:
 
     def update(
         self,
-        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         *,
+        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         config_overrides: Optional[billingconductorClientConfig] = None,
         name: Optional[
             "capo_billingconductor.types.custom_line_item_name.CustomLineItemName"
@@ -269,8 +269,8 @@ class CustomLineItem:
 
     def delete(
         self,
-        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         *,
+        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         config_overrides: Optional[billingconductorClientConfig] = None,
         billing_period_range: Optional[
             "capo_billingconductor.types.custom_line_item_billing_period_range.CustomLineItemBillingPeriodRange"
@@ -413,9 +413,9 @@ class CustomLineItem:
 
     def batch_associate_resources_to_custom_line_item(
         self,
+        *,
         target_arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         resource_arns: "capo_billingconductor.types.custom_line_item_batch_associations_list.CustomLineItemBatchAssociationsList",
-        *,
         config_overrides: Optional[billingconductorClientConfig] = None,
         billing_period_range: Optional[
             "capo_billingconductor.types.custom_line_item_billing_period_range.CustomLineItemBillingPeriodRange"
@@ -473,9 +473,9 @@ class CustomLineItem:
 
     def batch_disassociate_resources_from_custom_line_item(
         self,
+        *,
         target_arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         resource_arns: "capo_billingconductor.types.custom_line_item_batch_disassociations_list.CustomLineItemBatchDisassociationsList",
-        *,
         config_overrides: Optional[billingconductorClientConfig] = None,
         billing_period_range: Optional[
             "capo_billingconductor.types.custom_line_item_billing_period_range.CustomLineItemBillingPeriodRange"
@@ -532,8 +532,8 @@ class CustomLineItem:
 
     def list_custom_line_item_versions(
         self,
-        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         *,
+        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         config_overrides: Optional[billingconductorClientConfig] = None,
         max_results: Optional[
             "capo_billingconductor.types.max_custom_line_item_results.MaxCustomLineItemResults"
@@ -608,8 +608,8 @@ class CustomLineItem:
 
     def list_resources_associated_to_custom_line_item(
         self,
-        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         *,
+        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         config_overrides: Optional[billingconductorClientConfig] = None,
         billing_period: Optional[
             "capo_billingconductor.types.billing_period.BillingPeriod"
@@ -685,11 +685,11 @@ class AsyncCustomLineItem:
 
     async def create(
         self,
+        *,
         name: "capo_billingconductor.types.custom_line_item_name.CustomLineItemName",
         description: "capo_billingconductor.types.custom_line_item_description.CustomLineItemDescription",
         billing_group_arn: "capo_billingconductor.types.billing_group_arn.BillingGroupArn",
         charge_details: "capo_billingconductor.types.custom_line_item_charge_details.CustomLineItemChargeDetails",
-        *,
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         client_token: Optional[
             "capo_billingconductor.types.client_token.ClientToken"
@@ -788,8 +788,8 @@ class AsyncCustomLineItem:
 
     async def update(
         self,
-        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         *,
+        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         name: Optional[
             "capo_billingconductor.types.custom_line_item_name.CustomLineItemName"
@@ -885,8 +885,8 @@ class AsyncCustomLineItem:
 
     async def delete(
         self,
-        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         *,
+        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         billing_period_range: Optional[
             "capo_billingconductor.types.custom_line_item_billing_period_range.CustomLineItemBillingPeriodRange"
@@ -1031,9 +1031,9 @@ class AsyncCustomLineItem:
 
     async def batch_associate_resources_to_custom_line_item(
         self,
+        *,
         target_arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         resource_arns: "capo_billingconductor.types.custom_line_item_batch_associations_list.CustomLineItemBatchAssociationsList",
-        *,
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         billing_period_range: Optional[
             "capo_billingconductor.types.custom_line_item_billing_period_range.CustomLineItemBillingPeriodRange"
@@ -1092,9 +1092,9 @@ class AsyncCustomLineItem:
 
     async def batch_disassociate_resources_from_custom_line_item(
         self,
+        *,
         target_arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         resource_arns: "capo_billingconductor.types.custom_line_item_batch_disassociations_list.CustomLineItemBatchDisassociationsList",
-        *,
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         billing_period_range: Optional[
             "capo_billingconductor.types.custom_line_item_billing_period_range.CustomLineItemBillingPeriodRange"
@@ -1152,8 +1152,8 @@ class AsyncCustomLineItem:
 
     async def list_custom_line_item_versions(
         self,
-        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         *,
+        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         max_results: Optional[
             "capo_billingconductor.types.max_custom_line_item_results.MaxCustomLineItemResults"
@@ -1229,8 +1229,8 @@ class AsyncCustomLineItem:
 
     async def list_resources_associated_to_custom_line_item(
         self,
-        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         *,
+        arn: "capo_billingconductor.types.custom_line_item_arn.CustomLineItemArn",
         config_overrides: Optional[AsyncbillingconductorClientConfig] = None,
         billing_period: Optional[
             "capo_billingconductor.types.billing_period.BillingPeriod"

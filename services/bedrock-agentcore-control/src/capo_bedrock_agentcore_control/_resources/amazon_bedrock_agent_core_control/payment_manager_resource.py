@@ -55,9 +55,9 @@ class PaymentManagerResource:
     def create(
         self,
         name: "capo_bedrock_agentcore_control.types.payment_manager_name.PaymentManagerName",
+        *,
         authorizer_type: "capo_bedrock_agentcore_control.types.payments_authorizer_type.PaymentsAuthorizerType",
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.payments_description.PaymentsDescription"
@@ -394,9 +394,9 @@ class AsyncPaymentManagerResource:
     async def create(
         self,
         name: "capo_bedrock_agentcore_control.types.payment_manager_name.PaymentManagerName",
+        *,
         authorizer_type: "capo_bedrock_agentcore_control.types.payments_authorizer_type.PaymentsAuthorizerType",
         role_arn: "capo_bedrock_agentcore_control.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.payments_description.PaymentsDescription"

@@ -215,8 +215,8 @@ class FirehoseClient:
 
     def create_delivery_stream(
         self,
-        delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         *,
+        delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         config_overrides: Optional[FirehoseClientConfig] = None,
         delivery_stream_type: Optional[
             "capo_firehose.types.delivery_stream_type.DeliveryStreamType"
@@ -396,8 +396,8 @@ class FirehoseClient:
 
     def delete_delivery_stream(
         self,
-        delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         *,
+        delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         config_overrides: Optional[FirehoseClientConfig] = None,
         allow_force_delete: Optional[
             "capo_firehose.types.boolean_object.BooleanObject"
@@ -448,8 +448,8 @@ class FirehoseClient:
 
     def describe_delivery_stream(
         self,
-        delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         *,
+        delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         config_overrides: Optional[FirehoseClientConfig] = None,
         limit: Optional[
             "capo_firehose.types.describe_delivery_stream_input_limit.DescribeDeliveryStreamInputLimit"
@@ -575,8 +575,8 @@ class FirehoseClient:
 
     def list_tags_for_delivery_stream(
         self,
-        delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         *,
+        delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         config_overrides: Optional[FirehoseClientConfig] = None,
         exclusive_start_tag_key: Optional["capo_firehose.types.tag_key.TagKey"] = None,
         limit: Optional[
@@ -632,9 +632,9 @@ class FirehoseClient:
 
     def put_record(
         self,
+        *,
         delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         record: "capo_firehose.types.record.Record",
-        *,
         config_overrides: Optional[FirehoseClientConfig] = None,
     ) -> "capo_firehose.types.put_record_output.PutRecordOutput":
         r"""<p>Writes a single data record into an Firehose stream. To write multiple data records into a Firehose stream, use <a>PutRecordBatch</a>. Applications using these operations are referred to as producers.</p> <p>By default, each Firehose stream can take in up to 2,000 transactions per second, 5,000 records per second, or 5 MB per second. If you use <a>PutRecord</a> and <a>PutRecordBatch</a>, the limits are an aggregate across these two operations for each Firehose stream. For more information about limits and how to request an increase, see <a href="https://docs.aws.amazon.com/firehose/latest/dev/limits.html">Amazon Firehose Limits</a>. </p> <p>Firehose accumulates and publishes a particular metric for a customer account in one minute intervals. It is possible that the bursts of incoming bytes/records ingested to a Firehose stream last only for a few seconds. Due to this, the actual spikes in the traffic might not be fully visible in the customer's 1 minute CloudWatch metrics.</p> <p>You must specify the name of the Firehose stream and the data record when using <a>PutRecord</a>. The data record consists of a data blob that can be up to 1,000 KiB in size, and any kind of data. For example, it can be a segment from a log file, geographic location data, website clickstream data, and so on.</p> <p>For multi record de-aggregation, you can not put more than 500 records even if the data blob length is less than 1000 KiB. If you include more than 500 records, the request succeeds but the record de-aggregation doesn't work as expected and transformation lambda is invoked with the complete base64 encoded data blob instead of de-aggregated base64 decoded records.</p> <p>Firehose buffers records before delivering them to the destination. To disambiguate the data blobs at the destination, a common solution is to use delimiters in the data, such as a newline (<code>\n</code>) or some other character unique within the data. This allows the consumer application to parse individual data items when reading the data from the destination.</p> <p>The <code>PutRecord</code> operation returns a <code>RecordId</code>, which is a unique string assigned to each record. Producer applications can use this ID for purposes such as auditability and investigation.</p> <p>If the <code>PutRecord</code> operation throws a <code>ServiceUnavailableException</code>, the API is automatically reinvoked (retried) 3 times. If the exception persists, it is possible that the throughput limits have been exceeded for the Firehose stream. </p> <p>Re-invoking the Put API operations (for example, PutRecord and PutRecordBatch) can result in data duplicates. For larger data assets, allow for a longer time out before retrying Put API operations.</p> <p>Data records sent to Firehose are stored for 24 hours from the time they are added to a Firehose stream as it tries to send the records to the destination. If the destination is unreachable for more than 24 hours, the data is no longer available.</p> <important> <p>Don't concatenate two or more base64 strings to form the data fields of your records. Instead, concatenate the raw data, then perform base64 encoding.</p> </important>
@@ -682,9 +682,9 @@ class FirehoseClient:
 
     def put_record_batch(
         self,
+        *,
         delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         records: "capo_firehose.types.put_record_batch_request_entry_list.PutRecordBatchRequestEntryList",
-        *,
         config_overrides: Optional[FirehoseClientConfig] = None,
     ) -> "capo_firehose.types.put_record_batch_output.PutRecordBatchOutput":
         r"""<p>Writes multiple data records into a Firehose stream in a single call, which can achieve higher throughput per producer than when writing single records. To write single data records into a Firehose stream, use <a>PutRecord</a>. Applications using these operations are referred to as producers.</p> <p>Firehose accumulates and publishes a particular metric for a customer account in one minute intervals. It is possible that the bursts of incoming bytes/records ingested to a Firehose stream last only for a few seconds. Due to this, the actual spikes in the traffic might not be fully visible in the customer's 1 minute CloudWatch metrics.</p> <p>For information about service quota, see <a href="https://docs.aws.amazon.com/firehose/latest/dev/limits.html">Amazon Firehose Quota</a>.</p> <p>Each <a>PutRecordBatch</a> request supports up to 500 records. Each record in the request can be as large as 1,000 KB (before base64 encoding), up to a limit of 4 MB for the entire request. These limits cannot be changed.</p> <p>You must specify the name of the Firehose stream and the data record when using <a>PutRecord</a>. The data record consists of a data blob that can be up to 1,000 KB in size, and any kind of data. For example, it could be a segment from a log file, geographic location data, website clickstream data, and so on.</p> <p>For multi record de-aggregation, you can not put more than 500 records even if the data blob length is less than 1000 KiB. If you include more than 500 records, the request succeeds but the record de-aggregation doesn't work as expected and transformation lambda is invoked with the complete base64 encoded data blob instead of de-aggregated base64 decoded records.</p> <p>Firehose buffers records before delivering them to the destination. To disambiguate the data blobs at the destination, a common solution is to use delimiters in the data, such as a newline (<code>\n</code>) or some other character unique within the data. This allows the consumer application to parse individual data items when reading the data from the destination.</p> <p>The <a>PutRecordBatch</a> response includes a count of failed records, <code>FailedPutCount</code>, and an array of responses, <code>RequestResponses</code>. Even if the <a>PutRecordBatch</a> call succeeds, the value of <code>FailedPutCount</code> may be greater than 0, indicating that there are records for which the operation didn't succeed. Each entry in the <code>RequestResponses</code> array provides additional information about the processed record. It directly correlates with a record in the request array using the same ordering, from the top to the bottom. The response array always includes the same number of records as the request array. <code>RequestResponses</code> includes both successfully and unsuccessfully processed records. Firehose tries to process all records in each <a>PutRecordBatch</a> request. A single record failure does not stop the processing of subsequent records. </p> <p>A successfully processed record includes a <code>RecordId</code> value, which is unique for the record. An unsuccessfully processed record includes <code>ErrorCode</code> and <code>ErrorMessage</code> values. <code>ErrorCode</code> reflects the type of error, and is one of the following values: <code>ServiceUnavailableException</code> or <code>InternalFailure</code>. <code>ErrorMessage</code> provides more detailed information about the error.</p> <p>If there is an internal server error or a timeout, the write might have completed or it might have failed. If <code>FailedPutCount</code> is greater than 0, retry the request, resending only those records that might have failed processing. This minimizes the possible duplicate records and also reduces the total bytes sent (and corresponding charges). We recommend that you handle any duplicates at the destination.</p> <p>If <a>PutRecordBatch</a> throws <code>ServiceUnavailableException</code>, the API is automatically reinvoked (retried) 3 times. If the exception persists, it is possible that the throughput limits have been exceeded for the Firehose stream.</p> <p>Re-invoking the Put API operations (for example, PutRecord and PutRecordBatch) can result in data duplicates. For larger data assets, allow for a longer time out before retrying Put API operations.</p> <p>Data records sent to Firehose are stored for 24 hours from the time they are added to a Firehose stream as it attempts to send the records to the destination. If the destination is unreachable for more than 24 hours, the data is no longer available.</p> <important> <p>Don't concatenate two or more base64 strings to form the data fields of your records. Instead, concatenate the raw data, then perform base64 encoding.</p> </important>
@@ -734,8 +734,8 @@ class FirehoseClient:
 
     def start_delivery_stream_encryption(
         self,
-        delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         *,
+        delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         config_overrides: Optional[FirehoseClientConfig] = None,
         delivery_stream_encryption_configuration_input: Optional[
             "capo_firehose.types.delivery_stream_encryption_configuration_input.DeliveryStreamEncryptionConfigurationInput"
@@ -791,8 +791,8 @@ class FirehoseClient:
 
     def stop_delivery_stream_encryption(
         self,
-        delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         *,
+        delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         config_overrides: Optional[FirehoseClientConfig] = None,
     ) -> "capo_firehose.types.stop_delivery_stream_encryption_output.StopDeliveryStreamEncryptionOutput":
         """<p>Disables server-side encryption (SSE) for the Firehose stream. </p> <p>This operation is asynchronous. It returns immediately. When you invoke it, Firehose first sets the encryption status of the stream to <code>DISABLING</code>, and then to <code>DISABLED</code>. You can continue to read and write data to your stream while its status is <code>DISABLING</code>. It can take up to 5 seconds after the encryption status changes to <code>DISABLED</code> before all records written to the Firehose stream are no longer subject to encryption. To find out whether a record or a batch of records was encrypted, check the response elements <a>PutRecordOutput$Encrypted</a> and <a>PutRecordBatchOutput$Encrypted</a>, respectively.</p> <p>To check the encryption state of a Firehose stream, use <a>DescribeDeliveryStream</a>. </p> <p>If SSE is enabled using a customer managed CMK and then you invoke <code>StopDeliveryStreamEncryption</code>, Firehose schedules the related KMS grant for retirement and then retires it after it ensures that it is finished delivering records to the destination.</p> <p>The <code>StartDeliveryStreamEncryption</code> and <code>StopDeliveryStreamEncryption</code> operations have a combined limit of 25 calls per Firehose stream per 24 hours. For example, you reach the limit if you call <code>StartDeliveryStreamEncryption</code> 13 times and <code>StopDeliveryStreamEncryption</code> 12 times for the same Firehose stream in a 24-hour period.</p>
@@ -839,9 +839,9 @@ class FirehoseClient:
 
     def tag_delivery_stream(
         self,
+        *,
         delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         tags: "capo_firehose.types.tag_delivery_stream_input_tag_list.TagDeliveryStreamInputTagList",
-        *,
         config_overrides: Optional[FirehoseClientConfig] = None,
     ) -> "capo_firehose.types.tag_delivery_stream_output.TagDeliveryStreamOutput":
         """<p>Adds or updates tags for the specified Firehose stream. A tag is a key-value pair that you can define and assign to Amazon Web Services resources. If you specify a tag that already exists, the tag value is replaced with the value that you specify in the request. Tags are metadata. For example, you can add friendly names and descriptions or other types of information that can help you distinguish the Firehose stream. For more information about tags, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Using Cost Allocation Tags</a> in the <i>Amazon Web Services Billing and Cost Management User Guide</i>. </p> <p>Each Firehose stream can have up to 50 tags. </p> <p>This operation has a limit of five transactions per second per account. </p>
@@ -890,9 +890,9 @@ class FirehoseClient:
 
     def untag_delivery_stream(
         self,
+        *,
         delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         tag_keys: "capo_firehose.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[FirehoseClientConfig] = None,
     ) -> "capo_firehose.types.untag_delivery_stream_output.UntagDeliveryStreamOutput":
         """<p>Removes tags from the specified Firehose stream. Removed tags are deleted, and you can't recover them after this operation successfully completes.</p> <p>If you specify a tag that doesn't exist, the operation ignores it.</p> <p>This operation has a limit of five transactions per second per account. </p>
@@ -941,10 +941,10 @@ class FirehoseClient:
 
     def update_destination(
         self,
+        *,
         delivery_stream_name: "capo_firehose.types.delivery_stream_name.DeliveryStreamName",
         current_delivery_stream_version_id: "capo_firehose.types.delivery_stream_version_id.DeliveryStreamVersionId",
         destination_id: "capo_firehose.types.destination_id.DestinationId",
-        *,
         config_overrides: Optional[FirehoseClientConfig] = None,
         s3_destination_update: Optional[
             "capo_firehose.types.s3_destination_update.S3DestinationUpdate"

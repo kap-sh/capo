@@ -38,10 +38,10 @@ class RerankResource:
 
     def rerank(
         self,
+        *,
         queries: "capo_bedrock_agent_runtime.types.rerank_queries_list.RerankQueriesList",
         sources: "capo_bedrock_agent_runtime.types.rerank_sources_list.RerankSourcesList",
         reranking_configuration: "capo_bedrock_agent_runtime.types.reranking_configuration.RerankingConfiguration",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
         next_token: Optional[
             "capo_bedrock_agent_runtime.types.next_token.NextToken"
@@ -129,10 +129,10 @@ class AsyncRerankResource:
 
     async def rerank(
         self,
+        *,
         queries: "capo_bedrock_agent_runtime.types.rerank_queries_list.RerankQueriesList",
         sources: "capo_bedrock_agent_runtime.types.rerank_sources_list.RerankSourcesList",
         reranking_configuration: "capo_bedrock_agent_runtime.types.reranking_configuration.RerankingConfiguration",
-        *,
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
         next_token: Optional[
             "capo_bedrock_agent_runtime.types.next_token.NextToken"

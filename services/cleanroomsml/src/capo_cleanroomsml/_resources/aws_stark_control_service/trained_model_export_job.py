@@ -37,11 +37,11 @@ class TrainedModelExportJob:
 
     def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         output_configuration: "capo_cleanroomsml.types.trained_model_export_output_configuration.TrainedModelExportOutputConfiguration",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         trained_model_version_identifier: Optional[
             "capo_cleanroomsml.types.uuid.UUID"
@@ -112,11 +112,11 @@ class AsyncTrainedModelExportJob:
 
     async def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         trained_model_arn: "capo_cleanroomsml.types.trained_model_arn.TrainedModelArn",
         membership_identifier: "capo_cleanroomsml.types.uuid.UUID",
         output_configuration: "capo_cleanroomsml.types.trained_model_export_output_configuration.TrainedModelExportOutputConfiguration",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         trained_model_version_identifier: Optional[
             "capo_cleanroomsml.types.uuid.UUID"

@@ -70,10 +70,10 @@ class IntermediateTableResource:
 
     def create(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         name: "capo_cleanrooms.types.display_name.DisplayName",
         population_analysis_configuration: "capo_cleanrooms.types.population_analysis_configuration.PopulationAnalysisConfiguration",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -172,9 +172,9 @@ class IntermediateTableResource:
 
     def read(
         self,
+        *,
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> (
         "capo_cleanrooms.types.get_intermediate_table_output.GetIntermediateTableOutput"
@@ -236,9 +236,9 @@ class IntermediateTableResource:
 
     def update(
         self,
+        *,
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -316,9 +316,9 @@ class IntermediateTableResource:
 
     def delete(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_intermediate_table_output.DeleteIntermediateTableOutput":
         """<p>Deletes an intermediate table. The delete is idempotent. Only the intermediate table owner can call this operation.</p>
@@ -369,8 +369,8 @@ class IntermediateTableResource:
 
     def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -428,11 +428,11 @@ class IntermediateTableResource:
 
     def create_intermediate_table_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.intermediate_table_analysis_rule_policy.IntermediateTableAnalysisRulePolicy",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.create_intermediate_table_analysis_rule_output.CreateIntermediateTableAnalysisRuleOutput":
         """<p>Creates an analysis rule for an intermediate table. Only the CUSTOM analysis rule type is supported. Only the intermediate table owner can call this operation.</p>
@@ -488,10 +488,10 @@ class IntermediateTableResource:
 
     def delete_intermediate_table_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_intermediate_table_analysis_rule_output.DeleteIntermediateTableAnalysisRuleOutput":
         """<p>Deletes an analysis rule from an intermediate table. After the analysis rule is deleted, the intermediate table becomes unqueryable until a new analysis rule is attached. Only the intermediate table owner can call this operation.</p>
@@ -544,10 +544,10 @@ class IntermediateTableResource:
 
     def get_intermediate_table_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_intermediate_table_analysis_rule_output.GetIntermediateTableAnalysisRuleOutput":
         """<p>Retrieves the analysis rule for an intermediate table.</p>
@@ -599,9 +599,9 @@ class IntermediateTableResource:
 
     def list_intermediate_table_versions(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -661,9 +661,9 @@ class IntermediateTableResource:
 
     def populate_intermediate_table(
         self,
+        *,
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         parameters: Optional["capo_cleanrooms.types.parameter_map.ParameterMap"] = None,
         compute_configuration: Optional[
@@ -741,11 +741,11 @@ class IntermediateTableResource:
 
     def update_intermediate_table_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.intermediate_table_analysis_rule_policy.IntermediateTableAnalysisRulePolicy",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_intermediate_table_analysis_rule_output.UpdateIntermediateTableAnalysisRuleOutput":
         """<p>Updates the analysis rule policy for an intermediate table. Only the intermediate table owner can call this operation.</p>
@@ -805,10 +805,10 @@ class AsyncIntermediateTableResource:
 
     async def create(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         name: "capo_cleanrooms.types.display_name.DisplayName",
         population_analysis_configuration: "capo_cleanrooms.types.population_analysis_configuration.PopulationAnalysisConfiguration",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -908,9 +908,9 @@ class AsyncIntermediateTableResource:
 
     async def read(
         self,
+        *,
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> (
         "capo_cleanrooms.types.get_intermediate_table_output.GetIntermediateTableOutput"
@@ -973,9 +973,9 @@ class AsyncIntermediateTableResource:
 
     async def update(
         self,
+        *,
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -1054,9 +1054,9 @@ class AsyncIntermediateTableResource:
 
     async def delete(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_intermediate_table_output.DeleteIntermediateTableOutput":
         """<p>Deletes an intermediate table. The delete is idempotent. Only the intermediate table owner can call this operation.</p>
@@ -1108,8 +1108,8 @@ class AsyncIntermediateTableResource:
 
     async def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -1168,11 +1168,11 @@ class AsyncIntermediateTableResource:
 
     async def create_intermediate_table_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.intermediate_table_analysis_rule_policy.IntermediateTableAnalysisRulePolicy",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.create_intermediate_table_analysis_rule_output.CreateIntermediateTableAnalysisRuleOutput":
         """<p>Creates an analysis rule for an intermediate table. Only the CUSTOM analysis rule type is supported. Only the intermediate table owner can call this operation.</p>
@@ -1229,10 +1229,10 @@ class AsyncIntermediateTableResource:
 
     async def delete_intermediate_table_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_intermediate_table_analysis_rule_output.DeleteIntermediateTableAnalysisRuleOutput":
         """<p>Deletes an analysis rule from an intermediate table. After the analysis rule is deleted, the intermediate table becomes unqueryable until a new analysis rule is attached. Only the intermediate table owner can call this operation.</p>
@@ -1286,10 +1286,10 @@ class AsyncIntermediateTableResource:
 
     async def get_intermediate_table_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_intermediate_table_analysis_rule_output.GetIntermediateTableAnalysisRuleOutput":
         """<p>Retrieves the analysis rule for an intermediate table.</p>
@@ -1342,9 +1342,9 @@ class AsyncIntermediateTableResource:
 
     async def list_intermediate_table_versions(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -1405,9 +1405,9 @@ class AsyncIntermediateTableResource:
 
     async def populate_intermediate_table(
         self,
+        *,
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         parameters: Optional["capo_cleanrooms.types.parameter_map.ParameterMap"] = None,
         compute_configuration: Optional[
@@ -1486,11 +1486,11 @@ class AsyncIntermediateTableResource:
 
     async def update_intermediate_table_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         intermediate_table_identifier: "capo_cleanrooms.types.intermediate_table_identifier.IntermediateTableIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.intermediate_table_analysis_rule_type.IntermediateTableAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.intermediate_table_analysis_rule_policy.IntermediateTableAnalysisRulePolicy",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_intermediate_table_analysis_rule_output.UpdateIntermediateTableAnalysisRuleOutput":
         """<p>Updates the analysis rule policy for an intermediate table. Only the intermediate table owner can call this operation.</p>

@@ -233,8 +233,8 @@ class HealthClient:
 
     def configure_tags(
         self,
-        tag_keys: "capo_health.types.configure_tags_request_tag_key_list.ConfigureTagsRequestTagKeyList",
         *,
+        tag_keys: "capo_health.types.configure_tags_request_tag_key_list.ConfigureTagsRequestTagKeyList",
         config_overrides: Optional[HealthClientConfig] = None,
     ) -> "capo_health.types.configure_tags_response.ConfigureTagsResponse":
         """<p>Configures which resource tag keys are tracked by Health for your account. This operation replaces the existing configuration with the specified tag keys. Only configured tag keys will appear in Health event data.</p>
@@ -288,8 +288,8 @@ class HealthClient:
 
     def configure_tags_for_organization(
         self,
-        tag_keys: "capo_health.types.configure_tags_for_organization_tag_key_list.ConfigureTagsForOrganizationTagKeyList",
         *,
+        tag_keys: "capo_health.types.configure_tags_for_organization_tag_key_list.ConfigureTagsForOrganizationTagKeyList",
         config_overrides: Optional[HealthClientConfig] = None,
     ) -> "capo_health.types.configure_tags_for_organization_response.ConfigureTagsForOrganizationResponse":
         """<p>Configures which tag keys are tracked by Health for all accounts in your organization. This operation replaces the existing configuration with the specified tag keys. Only configured tag keys will appear in Health event data across the organization.</p>
@@ -343,8 +343,8 @@ class HealthClient:
 
     def describe_affected_accounts_for_organization(
         self,
-        event_arn: "capo_health.types.event_arn.eventArn",
         *,
+        event_arn: "capo_health.types.event_arn.eventArn",
         config_overrides: Optional[HealthClientConfig] = None,
         next_token: Optional["capo_health.types.next_token.nextToken"] = None,
         max_results: Optional["capo_health.types.max_results.maxResults"] = None,
@@ -414,8 +414,8 @@ class HealthClient:
 
     def iter_describe_affected_accounts_for_organization(
         self,
-        event_arn: "capo_health.types.event_arn.eventArn",
         *,
+        event_arn: "capo_health.types.event_arn.eventArn",
         config_overrides: Optional[HealthClientConfig] = None,
         next_token: Optional["capo_health.types.next_token.nextToken"] = None,
         max_results: Optional["capo_health.types.max_results.maxResults"] = None,
@@ -426,8 +426,8 @@ class HealthClient:
         _token = next_token
         while True:
             _response = self.describe_affected_accounts_for_organization(
-                event_arn=event_arn,
                 config_overrides=config_overrides,
+                event_arn=event_arn,
                 next_token=_token,
                 max_results=max_results,
                 filter=filter,
@@ -442,8 +442,8 @@ class HealthClient:
 
     def describe_affected_entities(
         self,
-        filter: "capo_health.types.entity_filter.EntityFilter",
         *,
+        filter: "capo_health.types.entity_filter.EntityFilter",
         config_overrides: Optional[HealthClientConfig] = None,
         locale: Optional["capo_health.types.locale.locale"] = None,
         next_token: Optional["capo_health.types.next_token.nextToken"] = None,
@@ -513,8 +513,8 @@ class HealthClient:
 
     def iter_describe_affected_entities(
         self,
-        filter: "capo_health.types.entity_filter.EntityFilter",
         *,
+        filter: "capo_health.types.entity_filter.EntityFilter",
         config_overrides: Optional[HealthClientConfig] = None,
         locale: Optional["capo_health.types.locale.locale"] = None,
         next_token: Optional["capo_health.types.next_token.nextToken"] = None,
@@ -525,8 +525,8 @@ class HealthClient:
         _token = next_token
         while True:
             _response = self.describe_affected_entities(
-                filter=filter,
                 config_overrides=config_overrides,
+                filter=filter,
                 locale=locale,
                 next_token=_token,
                 max_results=max_results,
@@ -718,8 +718,8 @@ class HealthClient:
 
     def describe_entity_aggregates_for_organization(
         self,
-        event_arns: "capo_health.types.organization_event_arns_list.OrganizationEventArnsList",
         *,
+        event_arns: "capo_health.types.organization_event_arns_list.OrganizationEventArnsList",
         config_overrides: Optional[HealthClientConfig] = None,
         aws_account_ids: Optional[
             "capo_health.types.organization_account_ids_list.OrganizationAccountIdsList"
@@ -786,8 +786,8 @@ class HealthClient:
 
     def describe_event_aggregates(
         self,
-        aggregate_field: "capo_health.types.event_aggregate_field.eventAggregateField",
         *,
+        aggregate_field: "capo_health.types.event_aggregate_field.eventAggregateField",
         config_overrides: Optional[HealthClientConfig] = None,
         filter: Optional["capo_health.types.event_filter.EventFilter"] = None,
         max_results: Optional["capo_health.types.max_results.maxResults"] = None,
@@ -854,8 +854,8 @@ class HealthClient:
 
     def iter_describe_event_aggregates(
         self,
-        aggregate_field: "capo_health.types.event_aggregate_field.eventAggregateField",
         *,
+        aggregate_field: "capo_health.types.event_aggregate_field.eventAggregateField",
         config_overrides: Optional[HealthClientConfig] = None,
         filter: Optional["capo_health.types.event_filter.EventFilter"] = None,
         max_results: Optional["capo_health.types.max_results.maxResults"] = None,
@@ -864,9 +864,9 @@ class HealthClient:
         _token = next_token
         while True:
             _response = self.describe_event_aggregates(
-                aggregate_field=aggregate_field,
                 config_overrides=config_overrides,
                 filter=filter,
+                aggregate_field=aggregate_field,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -880,8 +880,8 @@ class HealthClient:
 
     def describe_event_details(
         self,
-        event_arns: "capo_health.types.event_arn_list.eventArnList",
         *,
+        event_arns: "capo_health.types.event_arn_list.eventArnList",
         config_overrides: Optional[HealthClientConfig] = None,
         locale: Optional["capo_health.types.locale.locale"] = None,
     ) -> (
@@ -942,8 +942,8 @@ class HealthClient:
 
     def describe_event_details_for_organization(
         self,
-        organization_event_detail_filters: "capo_health.types.organization_event_detail_filters_list.OrganizationEventDetailFiltersList",
         *,
+        organization_event_detail_filters: "capo_health.types.organization_event_detail_filters_list.OrganizationEventDetailFiltersList",
         config_overrides: Optional[HealthClientConfig] = None,
         locale: Optional["capo_health.types.locale.locale"] = None,
     ) -> "capo_health.types.describe_event_details_for_organization_response.DescribeEventDetailsForOrganizationResponse":

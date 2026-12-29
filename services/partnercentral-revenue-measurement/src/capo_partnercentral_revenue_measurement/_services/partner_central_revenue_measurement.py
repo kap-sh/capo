@@ -229,8 +229,8 @@ class PartnerCentralRevenueMeasurementClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_partnercentral_revenue_measurement.types.resource_arn.ResourceARN",
         *,
+        resource_arn: "capo_partnercentral_revenue_measurement.types.resource_arn.ResourceARN",
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
     ) -> "capo_partnercentral_revenue_measurement.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Returns the tags associated with the specified resource.</p>
@@ -278,9 +278,9 @@ class PartnerCentralRevenueMeasurementClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_revenue_measurement.types.resource_arn.ResourceARN",
         tags: "capo_partnercentral_revenue_measurement.types.tag_list.TagList",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
     ) -> None:
         """<p>Adds or overwrites one or more tags for the specified resource.</p>
@@ -329,9 +329,9 @@ class PartnerCentralRevenueMeasurementClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_partnercentral_revenue_measurement.types.resource_arn.ResourceARN",
         tag_keys: "capo_partnercentral_revenue_measurement.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
     ) -> None:
         """<p>Removes one or more tags from the specified resource.</p>
@@ -380,8 +380,8 @@ class PartnerCentralRevenueMeasurementClient:
 
     def create_marketplace_revenue_share(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_revenue_measurement.types.client_token.ClientToken"
@@ -467,8 +467,8 @@ class PartnerCentralRevenueMeasurementClient:
 
     def get_marketplace_revenue_share(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         identifier: Optional[
             "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
@@ -546,11 +546,11 @@ class PartnerCentralRevenueMeasurementClient:
 
     def update_marketplace_revenue_share(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         identifier: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier",
         revision: "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken",
         products: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list.MarketplaceRevenueShareProductEntryList",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_revenue_measurement.types.client_token.ClientToken"
@@ -633,8 +633,8 @@ class PartnerCentralRevenueMeasurementClient:
 
     def list_marketplace_revenue_shares(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         identifiers: Optional[
             "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list.MarketplaceRevenueShareIdentifierList"
@@ -735,8 +735,8 @@ class PartnerCentralRevenueMeasurementClient:
 
     def iter_list_marketplace_revenue_shares(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         identifiers: Optional[
             "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list.MarketplaceRevenueShareIdentifierList"
@@ -763,8 +763,8 @@ class PartnerCentralRevenueMeasurementClient:
         _token = next_token
         while True:
             _response = self.list_marketplace_revenue_shares(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 identifiers=identifiers,
                 product_ids=product_ids,
                 product_codes=product_codes,
@@ -785,11 +785,11 @@ class PartnerCentralRevenueMeasurementClient:
 
     def create_marketplace_revenue_share_allocation(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         effective_from: "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString",
         effective_until: "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString",
         revenue_share_percent: "capo_partnercentral_revenue_measurement.types.revenue_share_percent.RevenueSharePercent",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         marketplace_revenue_share_identifier: Optional[
             "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
@@ -874,9 +874,9 @@ class PartnerCentralRevenueMeasurementClient:
 
     def get_marketplace_revenue_share_allocation(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         marketplace_revenue_share_allocation_id: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_id.MarketplaceRevenueShareAllocationId",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         marketplace_revenue_share_identifier: Optional[
             "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
@@ -947,8 +947,8 @@ class PartnerCentralRevenueMeasurementClient:
 
     def list_marketplace_revenue_share_allocations(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         marketplace_revenue_share_identifier: Optional[
             "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
@@ -1069,8 +1069,8 @@ class PartnerCentralRevenueMeasurementClient:
 
     def iter_list_marketplace_revenue_share_allocations(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         marketplace_revenue_share_identifier: Optional[
             "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
@@ -1107,8 +1107,8 @@ class PartnerCentralRevenueMeasurementClient:
         _token = next_token
         while True:
             _response = self.list_marketplace_revenue_share_allocations(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 marketplace_revenue_share_identifier=marketplace_revenue_share_identifier,
                 status_filter=status_filter,
                 after_effective_from=after_effective_from,
@@ -1133,10 +1133,10 @@ class PartnerCentralRevenueMeasurementClient:
 
     def update_marketplace_revenue_share_allocation(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         marketplace_revenue_share_allocation_id: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_id.MarketplaceRevenueShareAllocationId",
         marketplace_revenue_share_revision: "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         marketplace_revenue_share_identifier: Optional[
             "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
@@ -1222,10 +1222,10 @@ class PartnerCentralRevenueMeasurementClient:
 
     def create_revenue_attribution(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         name: str,
         tenancy_model: "capo_partnercentral_revenue_measurement.types.tenancy_model.TenancyModel",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_revenue_measurement.types.client_token.ClientToken"
@@ -1311,9 +1311,9 @@ class PartnerCentralRevenueMeasurementClient:
 
     def get_revenue_attribution(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         revision: Optional[
             "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken"
@@ -1374,10 +1374,10 @@ class PartnerCentralRevenueMeasurementClient:
 
     def update_revenue_attribution(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
         revision: "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_revenue_measurement.types.client_token.ClientToken"
@@ -1452,8 +1452,8 @@ class PartnerCentralRevenueMeasurementClient:
 
     def list_revenue_attributions(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         identifiers: Optional[
             "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier_list.RevenueAttributionIdentifierList"
@@ -1548,8 +1548,8 @@ class PartnerCentralRevenueMeasurementClient:
 
     def iter_list_revenue_attributions(
         self,
-        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         identifiers: Optional[
             "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier_list.RevenueAttributionIdentifierList"
@@ -1573,8 +1573,8 @@ class PartnerCentralRevenueMeasurementClient:
         _token = next_token
         while True:
             _response = self.list_revenue_attributions(
-                catalog=catalog,
                 config_overrides=config_overrides,
+                catalog=catalog,
                 identifiers=identifiers,
                 created_after=created_after,
                 created_before=created_before,
@@ -1594,10 +1594,10 @@ class PartnerCentralRevenueMeasurementClient:
 
     def get_revenue_attribution_allocation(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         revenue_attribution_identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
         revenue_attribution_allocation_id: "capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_id.RevenueAttributionAllocationId",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         revenue_attribution_revision: Optional[
             "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken"
@@ -1672,9 +1672,9 @@ class PartnerCentralRevenueMeasurementClient:
 
     def get_revenue_attribution_allocations_task(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         revenue_attribution_identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
     ) -> "capo_partnercentral_revenue_measurement.types.get_revenue_attribution_allocations_task_output.GetRevenueAttributionAllocationsTaskOutput":
         """<p>Retrieves the current status of a previously submitted allocations task. When COMPLETE, includes the latest revision. When FAILED, includes error details.</p>
@@ -1741,9 +1741,9 @@ class PartnerCentralRevenueMeasurementClient:
 
     def list_revenue_attribution_allocations(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         revenue_attribution_identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         entity_type_filters: Optional[
             "capo_partnercentral_revenue_measurement.types.entity_type_filter_list.EntityTypeFilterList"
@@ -1897,9 +1897,9 @@ class PartnerCentralRevenueMeasurementClient:
 
     def iter_list_revenue_attribution_allocations(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         revenue_attribution_identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         entity_type_filters: Optional[
             "capo_partnercentral_revenue_measurement.types.entity_type_filter_list.EntityTypeFilterList"
@@ -1942,9 +1942,9 @@ class PartnerCentralRevenueMeasurementClient:
         _token = next_token
         while True:
             _response = self.list_revenue_attribution_allocations(
+                config_overrides=config_overrides,
                 catalog=catalog,
                 revenue_attribution_identifier=revenue_attribution_identifier,
-                config_overrides=config_overrides,
                 entity_type_filters=entity_type_filters,
                 entity_identifier_filters=entity_identifier_filters,
                 customer_aws_account_id_filters=customer_aws_account_id_filters,
@@ -1971,11 +1971,11 @@ class PartnerCentralRevenueMeasurementClient:
 
     def start_revenue_attribution_allocations_task(
         self,
+        *,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         revenue_attribution_identifier: "capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier.RevenueAttributionIdentifier",
         revenue_attribution_revision: "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken",
         revenue_share_allocations: "capo_partnercentral_revenue_measurement.types.revenue_share_allocation_change_list.RevenueShareAllocationChangeList",
-        *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_revenue_measurement.types.client_token.ClientToken"

@@ -38,8 +38,8 @@ class FunctionVersionResource:
 
     def create(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         code_sha256: Optional["capo_lambda.types.string.String"] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
@@ -122,8 +122,8 @@ class FunctionVersionResource:
 
     def list_versions_by_function(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,
@@ -201,8 +201,8 @@ class AsyncFunctionVersionResource:
 
     async def create(
         self,
-        function_name: "capo_lambda.types.function_name.FunctionName",
         *,
+        function_name: "capo_lambda.types.function_name.FunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         code_sha256: Optional["capo_lambda.types.string.String"] = None,
         description: Optional["capo_lambda.types.description.Description"] = None,
@@ -286,8 +286,8 @@ class AsyncFunctionVersionResource:
 
     async def list_versions_by_function(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         marker: Optional["capo_lambda.types.string.String"] = None,
         max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,

@@ -55,11 +55,11 @@ class MonitorResource:
 
     def create(
         self,
+        *,
         display_name: "capo_deadline.types.resource_name.ResourceName",
         identity_center_instance_arn: "capo_deadline.types.identity_center_instance_arn.IdentityCenterInstanceArn",
         subdomain: "capo_deadline.types.subdomain.Subdomain",
         role_arn: "capo_deadline.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[deadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         identity_center_region: Optional["capo_deadline.types.region.Region"] = None,
@@ -126,8 +126,8 @@ class MonitorResource:
 
     def read(
         self,
-        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         *,
+        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         config_overrides: Optional[deadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_monitor_response.GetMonitorResponse":
         """Gets information about the specified monitor.
@@ -175,8 +175,8 @@ class MonitorResource:
 
     def update(
         self,
-        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         *,
+        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         config_overrides: Optional[deadlineClientConfig] = None,
         subdomain: Optional["capo_deadline.types.subdomain.Subdomain"] = None,
         display_name: Optional["capo_deadline.types.resource_name.ResourceName"] = None,
@@ -236,8 +236,8 @@ class MonitorResource:
 
     def delete(
         self,
-        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         *,
+        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         config_overrides: Optional[deadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_monitor_response.DeleteMonitorResponse":
         """Removes a Deadline Cloud monitor. After you delete a monitor, you can create a new one and attach farms to the monitor.
@@ -337,8 +337,8 @@ class MonitorResource:
 
     def get_monitor_settings(
         self,
-        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         *,
+        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         config_overrides: Optional[deadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_monitor_settings_response.GetMonitorSettingsResponse":
         """Gets the settings for a Deadline Cloud monitor.
@@ -391,9 +391,9 @@ class MonitorResource:
 
     def update_monitor_settings(
         self,
+        *,
         monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         settings: "capo_deadline.types.settings_map.SettingsMap",
-        *,
         config_overrides: Optional[deadlineClientConfig] = None,
     ) -> "capo_deadline.types.update_monitor_settings_response.UpdateMonitorSettingsResponse":
         """Updates the settings for a Deadline Cloud monitor. Keys present in the request are upserted; keys absent are left unchanged. Send an empty string value to delete a key.
@@ -453,11 +453,11 @@ class AsyncMonitorResource:
 
     async def create(
         self,
+        *,
         display_name: "capo_deadline.types.resource_name.ResourceName",
         identity_center_instance_arn: "capo_deadline.types.identity_center_instance_arn.IdentityCenterInstanceArn",
         subdomain: "capo_deadline.types.subdomain.Subdomain",
         role_arn: "capo_deadline.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         client_token: Optional["capo_deadline.types.client_token.ClientToken"] = None,
         identity_center_region: Optional["capo_deadline.types.region.Region"] = None,
@@ -525,8 +525,8 @@ class AsyncMonitorResource:
 
     async def read(
         self,
-        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         *,
+        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_monitor_response.GetMonitorResponse":
         """Gets information about the specified monitor.
@@ -575,8 +575,8 @@ class AsyncMonitorResource:
 
     async def update(
         self,
-        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         *,
+        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         subdomain: Optional["capo_deadline.types.subdomain.Subdomain"] = None,
         display_name: Optional["capo_deadline.types.resource_name.ResourceName"] = None,
@@ -637,8 +637,8 @@ class AsyncMonitorResource:
 
     async def delete(
         self,
-        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         *,
+        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.delete_monitor_response.DeleteMonitorResponse":
         """Removes a Deadline Cloud monitor. After you delete a monitor, you can create a new one and attach farms to the monitor.
@@ -740,8 +740,8 @@ class AsyncMonitorResource:
 
     async def get_monitor_settings(
         self,
-        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         *,
+        monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.get_monitor_settings_response.GetMonitorSettingsResponse":
         """Gets the settings for a Deadline Cloud monitor.
@@ -795,9 +795,9 @@ class AsyncMonitorResource:
 
     async def update_monitor_settings(
         self,
+        *,
         monitor_id: "capo_deadline.types.monitor_id.MonitorId",
         settings: "capo_deadline.types.settings_map.SettingsMap",
-        *,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
     ) -> "capo_deadline.types.update_monitor_settings_response.UpdateMonitorSettingsResponse":
         """Updates the settings for a Deadline Cloud monitor. Keys present in the request are upserted; keys absent are left unchanged. Send an empty string value to delete a key.

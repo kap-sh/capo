@@ -73,8 +73,8 @@ class DataLake:
 
     def create_aws_log_source(
         self,
-        sources: "capo_securitylake.types.aws_log_source_configuration_list.AwsLogSourceConfigurationList",
         *,
+        sources: "capo_securitylake.types.aws_log_source_configuration_list.AwsLogSourceConfigurationList",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.create_aws_log_source_response.CreateAwsLogSourceResponse":
         """<p>Adds a natively supported Amazon Web Services service as an Amazon Security Lake source. Enables source types for member accounts in required Amazon Web Services Regions, based on the parameters you specify. You can choose any source type in any Region for either accounts that are part of a trusted organization or standalone accounts. Once you add an Amazon Web Services service as a source, Security Lake starts collecting logs and events from it.</p> <p>You can use this API only to enable natively supported Amazon Web Services services as a source. Use <code>CreateCustomLogSource</code> to enable data collection from a custom source.</p>
@@ -123,9 +123,9 @@ class DataLake:
 
     def create_custom_log_source(
         self,
+        *,
         source_name: "capo_securitylake.types.custom_log_source_name.CustomLogSourceName",
         configuration: "capo_securitylake.types.custom_log_source_configuration.CustomLogSourceConfiguration",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         source_version: Optional[
             "capo_securitylake.types.custom_log_source_version.CustomLogSourceVersion"
@@ -188,9 +188,9 @@ class DataLake:
 
     def create_data_lake(
         self,
+        *,
         configurations: "capo_securitylake.types.data_lake_configuration_list.DataLakeConfigurationList",
         meta_store_manager_role_arn: "capo_securitylake.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         tags: Optional["capo_securitylake.types.tag_list.TagList"] = None,
     ) -> "capo_securitylake.types.create_data_lake_response.CreateDataLakeResponse":
@@ -298,8 +298,8 @@ class DataLake:
 
     def delete_aws_log_source(
         self,
-        sources: "capo_securitylake.types.aws_log_source_configuration_list.AwsLogSourceConfigurationList",
         *,
+        sources: "capo_securitylake.types.aws_log_source_configuration_list.AwsLogSourceConfigurationList",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.delete_aws_log_source_response.DeleteAwsLogSourceResponse":
         """<p>Removes a natively supported Amazon Web Services service as an Amazon Security Lake source. You can remove a source for one or more Regions. When you remove the source, Security Lake stops collecting data from that source in the specified Regions and accounts, and subscribers can no longer consume new data from the source. However, subscribers can still consume data that Security Lake collected from the source before removal.</p> <p>You can choose any source type in any Amazon Web Services Region for either accounts that are part of a trusted organization or standalone accounts. </p>
@@ -348,8 +348,8 @@ class DataLake:
 
     def delete_custom_log_source(
         self,
-        source_name: "capo_securitylake.types.custom_log_source_name.CustomLogSourceName",
         *,
+        source_name: "capo_securitylake.types.custom_log_source_name.CustomLogSourceName",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         source_version: Optional[
             "capo_securitylake.types.custom_log_source_version.CustomLogSourceVersion"
@@ -404,8 +404,8 @@ class DataLake:
 
     def delete_data_lake(
         self,
-        regions: "capo_securitylake.types.region_list.RegionList",
         *,
+        regions: "capo_securitylake.types.region_list.RegionList",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.delete_data_lake_response.DeleteDataLakeResponse":
         """<p>When you disable Amazon Security Lake from your account, Security Lake is disabled in all Amazon Web Services Regions and it stops collecting data from your sources. Also, this API automatically takes steps to remove the account from Security Lake. However, Security Lake retains all of your existing settings and the resources that it created in your Amazon Web Services account in the current Amazon Web Services Region.</p> <p>The <code>DeleteDataLake</code> operation does not delete the data that is stored in your Amazon S3 bucket, which is owned by your Amazon Web Services account. For more information, see the <a href="https://docs.aws.amazon.com/security-lake/latest/userguide/disable-security-lake.html">Amazon Security Lake User Guide</a>.</p>
@@ -725,8 +725,8 @@ class DataLake:
 
     def update_data_lake(
         self,
-        configurations: "capo_securitylake.types.data_lake_configuration_list.DataLakeConfigurationList",
         *,
+        configurations: "capo_securitylake.types.data_lake_configuration_list.DataLakeConfigurationList",
         config_overrides: Optional[SecurityLakeClientConfig] = None,
         meta_store_manager_role_arn: Optional[
             "capo_securitylake.types.role_arn.RoleArn"
@@ -786,8 +786,8 @@ class AsyncDataLake:
 
     async def create_aws_log_source(
         self,
-        sources: "capo_securitylake.types.aws_log_source_configuration_list.AwsLogSourceConfigurationList",
         *,
+        sources: "capo_securitylake.types.aws_log_source_configuration_list.AwsLogSourceConfigurationList",
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.create_aws_log_source_response.CreateAwsLogSourceResponse":
         """<p>Adds a natively supported Amazon Web Services service as an Amazon Security Lake source. Enables source types for member accounts in required Amazon Web Services Regions, based on the parameters you specify. You can choose any source type in any Region for either accounts that are part of a trusted organization or standalone accounts. Once you add an Amazon Web Services service as a source, Security Lake starts collecting logs and events from it.</p> <p>You can use this API only to enable natively supported Amazon Web Services services as a source. Use <code>CreateCustomLogSource</code> to enable data collection from a custom source.</p>
@@ -837,9 +837,9 @@ class AsyncDataLake:
 
     async def create_custom_log_source(
         self,
+        *,
         source_name: "capo_securitylake.types.custom_log_source_name.CustomLogSourceName",
         configuration: "capo_securitylake.types.custom_log_source_configuration.CustomLogSourceConfiguration",
-        *,
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
         source_version: Optional[
             "capo_securitylake.types.custom_log_source_version.CustomLogSourceVersion"
@@ -903,9 +903,9 @@ class AsyncDataLake:
 
     async def create_data_lake(
         self,
+        *,
         configurations: "capo_securitylake.types.data_lake_configuration_list.DataLakeConfigurationList",
         meta_store_manager_role_arn: "capo_securitylake.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
         tags: Optional["capo_securitylake.types.tag_list.TagList"] = None,
     ) -> "capo_securitylake.types.create_data_lake_response.CreateDataLakeResponse":
@@ -1015,8 +1015,8 @@ class AsyncDataLake:
 
     async def delete_aws_log_source(
         self,
-        sources: "capo_securitylake.types.aws_log_source_configuration_list.AwsLogSourceConfigurationList",
         *,
+        sources: "capo_securitylake.types.aws_log_source_configuration_list.AwsLogSourceConfigurationList",
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.delete_aws_log_source_response.DeleteAwsLogSourceResponse":
         """<p>Removes a natively supported Amazon Web Services service as an Amazon Security Lake source. You can remove a source for one or more Regions. When you remove the source, Security Lake stops collecting data from that source in the specified Regions and accounts, and subscribers can no longer consume new data from the source. However, subscribers can still consume data that Security Lake collected from the source before removal.</p> <p>You can choose any source type in any Amazon Web Services Region for either accounts that are part of a trusted organization or standalone accounts. </p>
@@ -1066,8 +1066,8 @@ class AsyncDataLake:
 
     async def delete_custom_log_source(
         self,
-        source_name: "capo_securitylake.types.custom_log_source_name.CustomLogSourceName",
         *,
+        source_name: "capo_securitylake.types.custom_log_source_name.CustomLogSourceName",
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
         source_version: Optional[
             "capo_securitylake.types.custom_log_source_version.CustomLogSourceVersion"
@@ -1123,8 +1123,8 @@ class AsyncDataLake:
 
     async def delete_data_lake(
         self,
-        regions: "capo_securitylake.types.region_list.RegionList",
         *,
+        regions: "capo_securitylake.types.region_list.RegionList",
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
     ) -> "capo_securitylake.types.delete_data_lake_response.DeleteDataLakeResponse":
         """<p>When you disable Amazon Security Lake from your account, Security Lake is disabled in all Amazon Web Services Regions and it stops collecting data from your sources. Also, this API automatically takes steps to remove the account from Security Lake. However, Security Lake retains all of your existing settings and the resources that it created in your Amazon Web Services account in the current Amazon Web Services Region.</p> <p>The <code>DeleteDataLake</code> operation does not delete the data that is stored in your Amazon S3 bucket, which is owned by your Amazon Web Services account. For more information, see the <a href="https://docs.aws.amazon.com/security-lake/latest/userguide/disable-security-lake.html">Amazon Security Lake User Guide</a>.</p>
@@ -1450,8 +1450,8 @@ class AsyncDataLake:
 
     async def update_data_lake(
         self,
-        configurations: "capo_securitylake.types.data_lake_configuration_list.DataLakeConfigurationList",
         *,
+        configurations: "capo_securitylake.types.data_lake_configuration_list.DataLakeConfigurationList",
         config_overrides: Optional[AsyncSecurityLakeClientConfig] = None,
         meta_store_manager_role_arn: Optional[
             "capo_securitylake.types.role_arn.RoleArn"

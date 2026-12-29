@@ -45,9 +45,9 @@ class CollectionGroup:
 
     def create(
         self,
+        *,
         name: "capo_opensearchserverless.types.collection_group_name.CollectionGroupName",
         standby_replicas: "capo_opensearchserverless.types.standby_replicas.StandbyReplicas",
-        *,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         description: Optional[str] = None,
         tags: Optional["capo_opensearchserverless.types.tags.Tags"] = None,
@@ -123,8 +123,8 @@ class CollectionGroup:
 
     def update(
         self,
-        id: "capo_opensearchserverless.types.collection_group_id.CollectionGroupId",
         *,
+        id: "capo_opensearchserverless.types.collection_group_id.CollectionGroupId",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         description: Optional[str] = None,
         capacity_limits: Optional[
@@ -188,8 +188,8 @@ class CollectionGroup:
 
     def delete(
         self,
-        id: "capo_opensearchserverless.types.collection_group_id.CollectionGroupId",
         *,
+        id: "capo_opensearchserverless.types.collection_group_id.CollectionGroupId",
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"
@@ -298,9 +298,9 @@ class AsyncCollectionGroup:
 
     async def create(
         self,
+        *,
         name: "capo_opensearchserverless.types.collection_group_name.CollectionGroupName",
         standby_replicas: "capo_opensearchserverless.types.standby_replicas.StandbyReplicas",
-        *,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[str] = None,
         tags: Optional["capo_opensearchserverless.types.tags.Tags"] = None,
@@ -377,8 +377,8 @@ class AsyncCollectionGroup:
 
     async def update(
         self,
-        id: "capo_opensearchserverless.types.collection_group_id.CollectionGroupId",
         *,
+        id: "capo_opensearchserverless.types.collection_group_id.CollectionGroupId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         description: Optional[str] = None,
         capacity_limits: Optional[
@@ -443,8 +443,8 @@ class AsyncCollectionGroup:
 
     async def delete(
         self,
-        id: "capo_opensearchserverless.types.collection_group_id.CollectionGroupId",
         *,
+        id: "capo_opensearchserverless.types.collection_group_id.CollectionGroupId",
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         client_token: Optional[
             "capo_opensearchserverless.types.client_token.ClientToken"

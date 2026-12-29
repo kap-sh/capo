@@ -44,11 +44,11 @@ class Permission:
 
     def add_permission(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         statement_id: "capo_lambda.types.statement_id.StatementId",
         action: "capo_lambda.types.action.Action",
         principal: "capo_lambda.types.principal.Principal",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         source_arn: Optional["capo_lambda.types.arn.Arn"] = None,
         function_url_auth_type: Optional[
@@ -157,9 +157,9 @@ class Permission:
 
     def remove_permission(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         statement_id: "capo_lambda.types.namespaced_statement_id.NamespacedStatementId",
-        *,
         config_overrides: Optional[LambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
@@ -230,11 +230,11 @@ class AsyncPermission:
 
     async def add_permission(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         statement_id: "capo_lambda.types.statement_id.StatementId",
         action: "capo_lambda.types.action.Action",
         principal: "capo_lambda.types.principal.Principal",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         source_arn: Optional["capo_lambda.types.arn.Arn"] = None,
         function_url_auth_type: Optional[
@@ -344,9 +344,9 @@ class AsyncPermission:
 
     async def remove_permission(
         self,
+        *,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         statement_id: "capo_lambda.types.namespaced_statement_id.NamespacedStatementId",
-        *,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         qualifier: Optional[
             "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"

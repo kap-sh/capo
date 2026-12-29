@@ -201,10 +201,10 @@ class Cloud9Client:
 
     def create_environment_ec2(
         self,
+        *,
         name: "capo_cloud9.types.environment_name.EnvironmentName",
         instance_type: "capo_cloud9.types.instance_type.InstanceType",
         image_id: "capo_cloud9.types.image_id.ImageId",
-        *,
         config_overrides: Optional[Cloud9ClientConfig] = None,
         description: Optional[
             "capo_cloud9.types.environment_description.EnvironmentDescription"
@@ -313,10 +313,10 @@ class Cloud9Client:
 
     def create_environment_membership(
         self,
+        *,
         environment_id: "capo_cloud9.types.environment_id.EnvironmentId",
         user_arn: "capo_cloud9.types.user_arn.UserArn",
         permissions: "capo_cloud9.types.member_permissions.MemberPermissions",
-        *,
         config_overrides: Optional[Cloud9ClientConfig] = None,
     ) -> "capo_cloud9.types.create_environment_membership_result.CreateEnvironmentMembershipResult":
         """<p>Adds an environment member to an Cloud9 development environment.</p> <important> <p>Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to use the service as normal. <a href="http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/">Learn more"</a> </p> </important>
@@ -375,8 +375,8 @@ class Cloud9Client:
 
     def delete_environment(
         self,
-        environment_id: "capo_cloud9.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_cloud9.types.environment_id.EnvironmentId",
         config_overrides: Optional[Cloud9ClientConfig] = None,
     ) -> "capo_cloud9.types.delete_environment_result.DeleteEnvironmentResult":
         """<p>Deletes an Cloud9 development environment. If an Amazon EC2 instance is connected to the environment, also terminates the instance.</p> <important> <p>Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to use the service as normal. <a href="http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/">Learn more"</a> </p> </important>
@@ -431,9 +431,9 @@ class Cloud9Client:
 
     def delete_environment_membership(
         self,
+        *,
         environment_id: "capo_cloud9.types.environment_id.EnvironmentId",
         user_arn: "capo_cloud9.types.user_arn.UserArn",
-        *,
         config_overrides: Optional[Cloud9ClientConfig] = None,
     ) -> "capo_cloud9.types.delete_environment_membership_result.DeleteEnvironmentMembershipResult":
         """<p>Deletes an environment member from a development environment.</p> <important> <p>Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to use the service as normal. <a href="http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/">Learn more"</a> </p> </important>
@@ -605,8 +605,8 @@ class Cloud9Client:
 
     def describe_environments(
         self,
-        environment_ids: "capo_cloud9.types.bounded_environment_id_list.BoundedEnvironmentIdList",
         *,
+        environment_ids: "capo_cloud9.types.bounded_environment_id_list.BoundedEnvironmentIdList",
         config_overrides: Optional[Cloud9ClientConfig] = None,
     ) -> "capo_cloud9.types.describe_environments_result.DescribeEnvironmentsResult":
         """<p>Gets information about Cloud9 development environments.</p> <important> <p>Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to use the service as normal. <a href="http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/">Learn more"</a> </p> </important>
@@ -671,8 +671,8 @@ class Cloud9Client:
 
     def describe_environment_status(
         self,
-        environment_id: "capo_cloud9.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_cloud9.types.environment_id.EnvironmentId",
         config_overrides: Optional[Cloud9ClientConfig] = None,
     ) -> "capo_cloud9.types.describe_environment_status_result.DescribeEnvironmentStatusResult":
         """<p>Gets status information for an Cloud9 development environment.</p> <important> <p>Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to use the service as normal. <a href="http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/">Learn more"</a> </p> </important>
@@ -807,8 +807,8 @@ class Cloud9Client:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_cloud9.types.environment_arn.EnvironmentArn",
         *,
+        resource_arn: "capo_cloud9.types.environment_arn.EnvironmentArn",
         config_overrides: Optional[Cloud9ClientConfig] = None,
     ) -> (
         "capo_cloud9.types.list_tags_for_resource_response.ListTagsForResourceResponse"
@@ -866,9 +866,9 @@ class Cloud9Client:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_cloud9.types.environment_arn.EnvironmentArn",
         tags: "capo_cloud9.types.tag_list.TagList",
-        *,
         config_overrides: Optional[Cloud9ClientConfig] = None,
     ) -> "capo_cloud9.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to an Cloud9 development environment.</p> <important> <p>Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to use the service as normal. <a href="http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/">Learn more"</a> </p> </important> <important> <p>Tags that you add to an Cloud9 environment by using this method will NOT be automatically propagated to underlying resources.</p> </important>
@@ -925,9 +925,9 @@ class Cloud9Client:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_cloud9.types.environment_arn.EnvironmentArn",
         tag_keys: "capo_cloud9.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[Cloud9ClientConfig] = None,
     ) -> "capo_cloud9.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from an Cloud9 development environment.</p> <important> <p>Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to use the service as normal. <a href="http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/">Learn more"</a> </p> </important>
@@ -984,8 +984,8 @@ class Cloud9Client:
 
     def update_environment(
         self,
-        environment_id: "capo_cloud9.types.environment_id.EnvironmentId",
         *,
+        environment_id: "capo_cloud9.types.environment_id.EnvironmentId",
         config_overrides: Optional[Cloud9ClientConfig] = None,
         name: Optional["capo_cloud9.types.environment_name.EnvironmentName"] = None,
         description: Optional[
@@ -1064,10 +1064,10 @@ class Cloud9Client:
 
     def update_environment_membership(
         self,
+        *,
         environment_id: "capo_cloud9.types.environment_id.EnvironmentId",
         user_arn: "capo_cloud9.types.user_arn.UserArn",
         permissions: "capo_cloud9.types.member_permissions.MemberPermissions",
-        *,
         config_overrides: Optional[Cloud9ClientConfig] = None,
     ) -> "capo_cloud9.types.update_environment_membership_result.UpdateEnvironmentMembershipResult":
         """<p>Changes the settings of an existing environment member for an Cloud9 development environment.</p> <important> <p>Cloud9 is no longer available to new customers. Existing customers of Cloud9 can continue to use the service as normal. <a href="http://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/">Learn more"</a> </p> </important>

@@ -48,9 +48,9 @@ class EventLogConfigurationResource:
 
     def create_event_log_configuration(
         self,
+        *,
         resource_type: "capo_iot_managed_integrations.types.smart_home_resource_type.SmartHomeResourceType",
         event_log_level: "capo_iot_managed_integrations.types.log_level.LogLevel",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
         resource_id: Optional[
             "capo_iot_managed_integrations.types.smart_home_resource_id.SmartHomeResourceId"
@@ -114,8 +114,8 @@ class EventLogConfigurationResource:
 
     def delete_event_log_configuration(
         self,
-        id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         *,
+        id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete an event log configuration.</p>
@@ -161,8 +161,8 @@ class EventLogConfigurationResource:
 
     def get_event_log_configuration(
         self,
-        id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         *,
+        id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_event_log_configuration_response.GetEventLogConfigurationResponse":
         """<p>Get an event log configuration.</p>
@@ -266,9 +266,9 @@ class EventLogConfigurationResource:
 
     def update_event_log_configuration(
         self,
+        *,
         id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         event_log_level: "capo_iot_managed_integrations.types.log_level.LogLevel",
-        *,
         config_overrides: Optional[IoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Update an event log configuration by log configuration ID.</p>
@@ -321,9 +321,9 @@ class AsyncEventLogConfigurationResource:
 
     async def create_event_log_configuration(
         self,
+        *,
         resource_type: "capo_iot_managed_integrations.types.smart_home_resource_type.SmartHomeResourceType",
         event_log_level: "capo_iot_managed_integrations.types.log_level.LogLevel",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
         resource_id: Optional[
             "capo_iot_managed_integrations.types.smart_home_resource_id.SmartHomeResourceId"
@@ -388,8 +388,8 @@ class AsyncEventLogConfigurationResource:
 
     async def delete_event_log_configuration(
         self,
-        id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         *,
+        id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Delete an event log configuration.</p>
@@ -436,8 +436,8 @@ class AsyncEventLogConfigurationResource:
 
     async def get_event_log_configuration(
         self,
-        id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         *,
+        id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> "capo_iot_managed_integrations.types.get_event_log_configuration_response.GetEventLogConfigurationResponse":
         """<p>Get an event log configuration.</p>
@@ -543,9 +543,9 @@ class AsyncEventLogConfigurationResource:
 
     async def update_event_log_configuration(
         self,
+        *,
         id: "capo_iot_managed_integrations.types.log_configuration_id.LogConfigurationId",
         event_log_level: "capo_iot_managed_integrations.types.log_level.LogLevel",
-        *,
         config_overrides: Optional[AsyncIoTManagedIntegrationsClientConfig] = None,
     ) -> None:
         """<p>Update an event log configuration by log configuration ID.</p>

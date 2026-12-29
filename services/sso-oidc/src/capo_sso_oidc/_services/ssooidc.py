@@ -292,9 +292,9 @@ class SSOOIDCClient:
 
     def create_token_with_iam(
         self,
+        *,
         client_id: "capo_sso_oidc.types.client_id.ClientId",
         grant_type: "capo_sso_oidc.types.grant_type.GrantType",
-        *,
         config_overrides: Optional[SSOOIDCClientConfig] = None,
         code: Optional["capo_sso_oidc.types.auth_code.AuthCode"] = None,
         refresh_token: Optional[
@@ -437,8 +437,8 @@ class SSOOIDCClient:
     def register_client(
         self,
         client_name: "capo_sso_oidc.types.client_name.ClientName",
-        client_type: "capo_sso_oidc.types.client_type.ClientType",
         *,
+        client_type: "capo_sso_oidc.types.client_type.ClientType",
         config_overrides: Optional[SSOOIDCClientConfig] = None,
         scopes: Optional["capo_sso_oidc.types.scopes.Scopes"] = None,
         redirect_uris: Optional[
@@ -527,10 +527,10 @@ class SSOOIDCClient:
 
     def start_device_authorization(
         self,
+        *,
         client_id: "capo_sso_oidc.types.client_id.ClientId",
         client_secret: "capo_sso_oidc.types.client_secret.ClientSecret",
         start_url: "capo_sso_oidc.types.uri.URI",
-        *,
         config_overrides: Optional[SSOOIDCClientConfig] = None,
     ) -> "capo_sso_oidc.types.start_device_authorization_response.StartDeviceAuthorizationResponse":
         """<p>Initiates device authorization by requesting a pair of verification codes from the authorization service.</p>

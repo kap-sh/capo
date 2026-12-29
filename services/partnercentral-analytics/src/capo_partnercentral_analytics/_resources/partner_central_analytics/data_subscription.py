@@ -49,12 +49,12 @@ class DataSubscription:
 
     def create(
         self,
+        *,
         catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         dataset_name: "capo_partnercentral_analytics.types.dataset_name.DatasetName",
         delivery_method: "capo_partnercentral_analytics.types.delivery_method.DeliveryMethod",
         s3_arn: "capo_partnercentral_analytics.types.s3_bucket_arn.S3BucketArn",
         kms_key_arn: "capo_partnercentral_analytics.types.kms_key_arn.KmsKeyArn",
-        *,
         config_overrides: Optional[PartnerCentralAnalyticsClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_analytics.types.client_token.ClientToken"
@@ -134,9 +134,9 @@ class DataSubscription:
 
     def read(
         self,
+        *,
         catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         data_subscription_identifier: "capo_partnercentral_analytics.types.data_subscription_identifier.DataSubscriptionIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAnalyticsClientConfig] = None,
     ) -> "capo_partnercentral_analytics.types.get_data_subscription_output.GetDataSubscriptionOutput":
         """Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
@@ -192,9 +192,9 @@ class DataSubscription:
 
     def delete(
         self,
+        *,
         catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         data_subscription_identifier: "capo_partnercentral_analytics.types.data_subscription_identifier.DataSubscriptionIdentifier",
-        *,
         config_overrides: Optional[PartnerCentralAnalyticsClientConfig] = None,
     ) -> "capo_partnercentral_analytics.types.delete_data_subscription_output.DeleteDataSubscriptionOutput":
         """Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.
@@ -250,8 +250,8 @@ class DataSubscription:
 
     def list(
         self,
-        catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         config_overrides: Optional[PartnerCentralAnalyticsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
@@ -319,12 +319,12 @@ class AsyncDataSubscription:
 
     async def create(
         self,
+        *,
         catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         dataset_name: "capo_partnercentral_analytics.types.dataset_name.DatasetName",
         delivery_method: "capo_partnercentral_analytics.types.delivery_method.DeliveryMethod",
         s3_arn: "capo_partnercentral_analytics.types.s3_bucket_arn.S3BucketArn",
         kms_key_arn: "capo_partnercentral_analytics.types.kms_key_arn.KmsKeyArn",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_analytics.types.client_token.ClientToken"
@@ -405,9 +405,9 @@ class AsyncDataSubscription:
 
     async def read(
         self,
+        *,
         catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         data_subscription_identifier: "capo_partnercentral_analytics.types.data_subscription_identifier.DataSubscriptionIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
     ) -> "capo_partnercentral_analytics.types.get_data_subscription_output.GetDataSubscriptionOutput":
         """Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
@@ -464,9 +464,9 @@ class AsyncDataSubscription:
 
     async def delete(
         self,
+        *,
         catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         data_subscription_identifier: "capo_partnercentral_analytics.types.data_subscription_identifier.DataSubscriptionIdentifier",
-        *,
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
     ) -> "capo_partnercentral_analytics.types.delete_data_subscription_output.DeleteDataSubscriptionOutput":
         """Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.
@@ -523,8 +523,8 @@ class AsyncDataSubscription:
 
     async def list(
         self,
-        catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         *,
+        catalog: "capo_partnercentral_analytics.types.catalog.Catalog",
         config_overrides: Optional[AsyncPartnerCentralAnalyticsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[

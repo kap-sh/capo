@@ -41,9 +41,9 @@ class OdbPeeringConnectionResource:
 
     def create(
         self,
+        *,
         odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         peer_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
-        *,
         config_overrides: Optional[odbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -123,8 +123,8 @@ class OdbPeeringConnectionResource:
 
     def read(
         self,
-        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> (
         "capo_odb.types.get_odb_peering_connection_output.GetOdbPeeringConnectionOutput"
@@ -174,8 +174,8 @@ class OdbPeeringConnectionResource:
 
     def update(
         self,
-        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -244,8 +244,8 @@ class OdbPeeringConnectionResource:
 
     def delete(
         self,
-        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[odbClientConfig] = None,
     ) -> "capo_odb.types.delete_odb_peering_connection_output.DeleteOdbPeeringConnectionOutput":
         """<p>Deletes an ODB peering connection.</p> <p>When you delete an ODB peering connection, the underlying VPC peering connection is also deleted.</p>
@@ -357,9 +357,9 @@ class AsyncOdbPeeringConnectionResource:
 
     async def create(
         self,
+        *,
         odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         peer_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -440,8 +440,8 @@ class AsyncOdbPeeringConnectionResource:
 
     async def read(
         self,
-        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> (
         "capo_odb.types.get_odb_peering_connection_output.GetOdbPeeringConnectionOutput"
@@ -492,8 +492,8 @@ class AsyncOdbPeeringConnectionResource:
 
     async def update(
         self,
-        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -563,8 +563,8 @@ class AsyncOdbPeeringConnectionResource:
 
     async def delete(
         self,
-        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_odb_peering_connection_output.DeleteOdbPeeringConnectionOutput":
         """<p>Deletes an ODB peering connection.</p> <p>When you delete an ODB peering connection, the underlying VPC peering connection is also deleted.</p>

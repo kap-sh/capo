@@ -198,9 +198,9 @@ class BCMDashboardsClient:
 
     def create_dashboard(
         self,
+        *,
         name: "capo_bcm_dashboards.types.dashboard_name.DashboardName",
         widgets: "capo_bcm_dashboards.types.widget_list.WidgetList",
-        *,
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
         description: Optional[
             "capo_bcm_dashboards.types.description.Description"
@@ -267,8 +267,8 @@ class BCMDashboardsClient:
 
     def create_scheduled_report(
         self,
-        scheduled_report: "capo_bcm_dashboards.types.scheduled_report_input.ScheduledReportInput",
         *,
+        scheduled_report: "capo_bcm_dashboards.types.scheduled_report_input.ScheduledReportInput",
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
         resource_tags: Optional[
             "capo_bcm_dashboards.types.resource_tag_list.ResourceTagList"
@@ -330,8 +330,8 @@ class BCMDashboardsClient:
 
     def delete_dashboard(
         self,
-        arn: "capo_bcm_dashboards.types.dashboard_arn.DashboardArn",
         *,
+        arn: "capo_bcm_dashboards.types.dashboard_arn.DashboardArn",
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
     ) -> "capo_bcm_dashboards.types.delete_dashboard_response.DeleteDashboardResponse":
         """<p>Deletes a specified dashboard. This action cannot be undone.</p>
@@ -383,8 +383,8 @@ class BCMDashboardsClient:
 
     def delete_scheduled_report(
         self,
-        arn: "capo_bcm_dashboards.types.scheduled_report_arn.ScheduledReportArn",
         *,
+        arn: "capo_bcm_dashboards.types.scheduled_report_arn.ScheduledReportArn",
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
     ) -> "capo_bcm_dashboards.types.delete_scheduled_report_response.DeleteScheduledReportResponse":
         """<p>Deletes a specified scheduled report. This is an irreversible operation.</p>
@@ -432,8 +432,8 @@ class BCMDashboardsClient:
 
     def execute_scheduled_report(
         self,
-        arn: "capo_bcm_dashboards.types.scheduled_report_arn.ScheduledReportArn",
         *,
+        arn: "capo_bcm_dashboards.types.scheduled_report_arn.ScheduledReportArn",
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
         client_token: Optional[
             "capo_bcm_dashboards.types.client_token.ClientToken"
@@ -493,8 +493,8 @@ class BCMDashboardsClient:
 
     def get_dashboard(
         self,
-        arn: "capo_bcm_dashboards.types.dashboard_arn.DashboardArn",
         *,
+        arn: "capo_bcm_dashboards.types.dashboard_arn.DashboardArn",
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
     ) -> "capo_bcm_dashboards.types.get_dashboard_response.GetDashboardResponse":
         """<p>Retrieves the configuration and metadata of a specified dashboard, including its widgets and layout settings.</p>
@@ -547,8 +547,8 @@ class BCMDashboardsClient:
 
     def get_resource_policy(
         self,
-        resource_arn: "capo_bcm_dashboards.types.dashboard_arn.DashboardArn",
         *,
+        resource_arn: "capo_bcm_dashboards.types.dashboard_arn.DashboardArn",
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
     ) -> "capo_bcm_dashboards.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Retrieves the resource-based policy attached to a dashboard, showing sharing configurations and permissions.</p>
@@ -601,8 +601,8 @@ class BCMDashboardsClient:
 
     def get_scheduled_report(
         self,
-        arn: "capo_bcm_dashboards.types.scheduled_report_arn.ScheduledReportArn",
         *,
+        arn: "capo_bcm_dashboards.types.scheduled_report_arn.ScheduledReportArn",
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
     ) -> "capo_bcm_dashboards.types.get_scheduled_report_response.GetScheduledReportResponse":
         """<p>Retrieves the configuration and metadata of a specified scheduled report.</p>
@@ -819,8 +819,8 @@ class BCMDashboardsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_bcm_dashboards.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_bcm_dashboards.types.resource_arn.ResourceArn",
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
     ) -> "capo_bcm_dashboards.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns a list of all tags associated with a specified dashboard resource.</p>
@@ -872,9 +872,9 @@ class BCMDashboardsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_bcm_dashboards.types.resource_arn.ResourceArn",
         resource_tags: "capo_bcm_dashboards.types.resource_tag_list.ResourceTagList",
-        *,
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
     ) -> "capo_bcm_dashboards.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or updates tags for a specified dashboard resource.</p>
@@ -928,9 +928,9 @@ class BCMDashboardsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_bcm_dashboards.types.resource_arn.ResourceArn",
         resource_tag_keys: "capo_bcm_dashboards.types.resource_tag_key_list.ResourceTagKeyList",
-        *,
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
     ) -> "capo_bcm_dashboards.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes specified tags from a dashboard resource.</p>
@@ -984,9 +984,9 @@ class BCMDashboardsClient:
 
     def update_dashboard(
         self,
+        *,
         arn: "capo_bcm_dashboards.types.dashboard_arn.DashboardArn",
         name: "capo_bcm_dashboards.types.dashboard_name.DashboardName",
-        *,
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
         description: Optional[
             "capo_bcm_dashboards.types.description.Description"
@@ -1051,8 +1051,8 @@ class BCMDashboardsClient:
 
     def update_scheduled_report(
         self,
-        arn: "capo_bcm_dashboards.types.scheduled_report_arn.ScheduledReportArn",
         *,
+        arn: "capo_bcm_dashboards.types.scheduled_report_arn.ScheduledReportArn",
         config_overrides: Optional[BCMDashboardsClientConfig] = None,
         name: Optional[
             "capo_bcm_dashboards.types.scheduled_report_name.ScheduledReportName"

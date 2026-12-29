@@ -354,8 +354,8 @@ class IVSRealTimeClient:
 
     def create_ingest_configuration(
         self,
-        ingest_protocol: "capo_ivs_realtime.types.ingest_protocol.IngestProtocol",
         *,
+        ingest_protocol: "capo_ivs_realtime.types.ingest_protocol.IngestProtocol",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         name: Optional[
             "capo_ivs_realtime.types.ingest_configuration_name.IngestConfigurationName"
@@ -450,8 +450,8 @@ class IVSRealTimeClient:
 
     def create_participant_token(
         self,
-        stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         *,
+        stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         duration: Optional[
             "capo_ivs_realtime.types.participant_token_duration_minutes.ParticipantTokenDurationMinutes"
@@ -611,8 +611,8 @@ class IVSRealTimeClient:
 
     def create_storage_configuration(
         self,
-        s3: "capo_ivs_realtime.types.s3_storage_configuration.S3StorageConfiguration",
         *,
+        s3: "capo_ivs_realtime.types.s3_storage_configuration.S3StorageConfiguration",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         name: Optional[
             "capo_ivs_realtime.types.storage_configuration_name.StorageConfigurationName"
@@ -672,8 +672,8 @@ class IVSRealTimeClient:
 
     def delete_encoder_configuration(
         self,
-        arn: "capo_ivs_realtime.types.encoder_configuration_arn.EncoderConfigurationArn",
         *,
+        arn: "capo_ivs_realtime.types.encoder_configuration_arn.EncoderConfigurationArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.delete_encoder_configuration_response.DeleteEncoderConfigurationResponse":
         """<p>Deletes an EncoderConfiguration resource. Ensures that no Compositions are using this template; otherwise, returns an error.</p>
@@ -722,8 +722,8 @@ class IVSRealTimeClient:
 
     def delete_ingest_configuration(
         self,
-        arn: "capo_ivs_realtime.types.ingest_configuration_arn.IngestConfigurationArn",
         *,
+        arn: "capo_ivs_realtime.types.ingest_configuration_arn.IngestConfigurationArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         force: Optional["capo_ivs_realtime.types.boolean.Boolean"] = None,
     ) -> "capo_ivs_realtime.types.delete_ingest_configuration_response.DeleteIngestConfigurationResponse":
@@ -775,8 +775,8 @@ class IVSRealTimeClient:
 
     def delete_public_key(
         self,
-        arn: "capo_ivs_realtime.types.public_key_arn.PublicKeyArn",
         *,
+        arn: "capo_ivs_realtime.types.public_key_arn.PublicKeyArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.delete_public_key_response.DeletePublicKeyResponse":
         """<p>Deletes the specified public key used to sign stage participant tokens. This invalidates future participant tokens generated using the key pair’s private key. </p>
@@ -824,8 +824,8 @@ class IVSRealTimeClient:
 
     def delete_stage(
         self,
-        arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         *,
+        arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.delete_stage_response.DeleteStageResponse":
         """<p>Shuts down and deletes the specified stage (disconnecting all participants). This operation also removes the <code>stageArn</code> from the associated <a>IngestConfiguration</a>, if there are participants using the IngestConfiguration to publish to the stage.</p>
@@ -873,8 +873,8 @@ class IVSRealTimeClient:
 
     def delete_storage_configuration(
         self,
-        arn: "capo_ivs_realtime.types.storage_configuration_arn.StorageConfigurationArn",
         *,
+        arn: "capo_ivs_realtime.types.storage_configuration_arn.StorageConfigurationArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.delete_storage_configuration_response.DeleteStorageConfigurationResponse":
         """<p>Deletes the storage configuration for the specified ARN.</p> <p>If you try to delete a storage configuration that is used by a Composition, you will get an error (409 ConflictException). To avoid this, for all Compositions that reference the storage configuration, first use <a>StopComposition</a> and wait for it to complete, then use DeleteStorageConfiguration.</p>
@@ -923,9 +923,9 @@ class IVSRealTimeClient:
 
     def disconnect_participant(
         self,
+        *,
         stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         participant_id: "capo_ivs_realtime.types.participant_token_id.ParticipantTokenId",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         reason: Optional[
             "capo_ivs_realtime.types.disconnect_participant_reason.DisconnectParticipantReason"
@@ -980,8 +980,8 @@ class IVSRealTimeClient:
 
     def get_composition(
         self,
-        arn: "capo_ivs_realtime.types.composition_arn.CompositionArn",
         *,
+        arn: "capo_ivs_realtime.types.composition_arn.CompositionArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.get_composition_response.GetCompositionResponse":
         """<p>Get information about the specified Composition resource.</p>
@@ -1030,8 +1030,8 @@ class IVSRealTimeClient:
 
     def get_encoder_configuration(
         self,
-        arn: "capo_ivs_realtime.types.encoder_configuration_arn.EncoderConfigurationArn",
         *,
+        arn: "capo_ivs_realtime.types.encoder_configuration_arn.EncoderConfigurationArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.get_encoder_configuration_response.GetEncoderConfigurationResponse":
         """<p>Gets information about the specified EncoderConfiguration resource. </p>
@@ -1080,8 +1080,8 @@ class IVSRealTimeClient:
 
     def get_ingest_configuration(
         self,
-        arn: "capo_ivs_realtime.types.ingest_configuration_arn.IngestConfigurationArn",
         *,
+        arn: "capo_ivs_realtime.types.ingest_configuration_arn.IngestConfigurationArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.get_ingest_configuration_response.GetIngestConfigurationResponse":
         """<p>Gets information about the specified IngestConfiguration.</p>
@@ -1137,10 +1137,10 @@ class IVSRealTimeClient:
 
     def get_participant(
         self,
+        *,
         stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         session_id: "capo_ivs_realtime.types.stage_session_id.StageSessionId",
         participant_id: "capo_ivs_realtime.types.participant_id.ParticipantId",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.get_participant_response.GetParticipantResponse":
         """<p>Gets information about the specified participant token.</p>
@@ -1190,8 +1190,8 @@ class IVSRealTimeClient:
 
     def get_public_key(
         self,
-        arn: "capo_ivs_realtime.types.public_key_arn.PublicKeyArn",
         *,
+        arn: "capo_ivs_realtime.types.public_key_arn.PublicKeyArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.get_public_key_response.GetPublicKeyResponse":
         """<p>Gets information for the specified public key.</p>
@@ -1237,8 +1237,8 @@ class IVSRealTimeClient:
 
     def get_stage(
         self,
-        arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         *,
+        arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.get_stage_response.GetStageResponse":
         """<p>Gets information for the specified stage.</p>
@@ -1282,9 +1282,9 @@ class IVSRealTimeClient:
 
     def get_stage_session(
         self,
+        *,
         stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         session_id: "capo_ivs_realtime.types.stage_session_id.StageSessionId",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.get_stage_session_response.GetStageSessionResponse":
         """<p>Gets information for the specified stage session.</p>
@@ -1332,8 +1332,8 @@ class IVSRealTimeClient:
 
     def get_storage_configuration(
         self,
-        arn: "capo_ivs_realtime.types.storage_configuration_arn.StorageConfigurationArn",
         *,
+        arn: "capo_ivs_realtime.types.storage_configuration_arn.StorageConfigurationArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.get_storage_configuration_response.GetStorageConfigurationResponse":
         """<p>Gets the storage configuration for the specified ARN.</p>
@@ -1382,8 +1382,8 @@ class IVSRealTimeClient:
 
     def import_public_key(
         self,
-        public_key_material: "capo_ivs_realtime.types.public_key_material.PublicKeyMaterial",
         *,
+        public_key_material: "capo_ivs_realtime.types.public_key_material.PublicKeyMaterial",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         name: Optional["capo_ivs_realtime.types.public_key_name.PublicKeyName"] = None,
         tags: Optional["capo_ivs_realtime.types.tags.Tags"] = None,
@@ -1723,10 +1723,10 @@ class IVSRealTimeClient:
 
     def list_participant_events(
         self,
+        *,
         stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         session_id: "capo_ivs_realtime.types.stage_session_id.StageSessionId",
         participant_id: "capo_ivs_realtime.types.participant_id.ParticipantId",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         next_token: Optional[
             "capo_ivs_realtime.types.pagination_token.PaginationToken"
@@ -1787,10 +1787,10 @@ class IVSRealTimeClient:
 
     def iter_list_participant_events(
         self,
+        *,
         stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         session_id: "capo_ivs_realtime.types.stage_session_id.StageSessionId",
         participant_id: "capo_ivs_realtime.types.participant_id.ParticipantId",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         next_token: Optional[
             "capo_ivs_realtime.types.pagination_token.PaginationToken"
@@ -1802,10 +1802,10 @@ class IVSRealTimeClient:
         _token = next_token
         while True:
             _response = self.list_participant_events(
+                config_overrides=config_overrides,
                 stage_arn=stage_arn,
                 session_id=session_id,
                 participant_id=participant_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1817,9 +1817,9 @@ class IVSRealTimeClient:
 
     def list_participant_replicas(
         self,
+        *,
         source_stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         participant_id: "capo_ivs_realtime.types.participant_id.ParticipantId",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         next_token: Optional[
             "capo_ivs_realtime.types.pagination_token.PaginationToken"
@@ -1878,9 +1878,9 @@ class IVSRealTimeClient:
 
     def iter_list_participant_replicas(
         self,
+        *,
         source_stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         participant_id: "capo_ivs_realtime.types.participant_id.ParticipantId",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         next_token: Optional[
             "capo_ivs_realtime.types.pagination_token.PaginationToken"
@@ -1892,9 +1892,9 @@ class IVSRealTimeClient:
         _token = next_token
         while True:
             _response = self.list_participant_replicas(
+                config_overrides=config_overrides,
                 source_stage_arn=source_stage_arn,
                 participant_id=participant_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1908,9 +1908,9 @@ class IVSRealTimeClient:
 
     def list_participants(
         self,
+        *,
         stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         session_id: "capo_ivs_realtime.types.stage_session_id.StageSessionId",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         filter_by_user_id: Optional["capo_ivs_realtime.types.user_id.UserId"] = None,
         filter_by_published: Optional[
@@ -1991,9 +1991,9 @@ class IVSRealTimeClient:
 
     def iter_list_participants(
         self,
+        *,
         stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         session_id: "capo_ivs_realtime.types.stage_session_id.StageSessionId",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         filter_by_user_id: Optional["capo_ivs_realtime.types.user_id.UserId"] = None,
         filter_by_published: Optional[
@@ -2015,9 +2015,9 @@ class IVSRealTimeClient:
         _token = next_token
         while True:
             _response = self.list_participants(
+                config_overrides=config_overrides,
                 stage_arn=stage_arn,
                 session_id=session_id,
-                config_overrides=config_overrides,
                 filter_by_user_id=filter_by_user_id,
                 filter_by_published=filter_by_published,
                 filter_by_state=filter_by_state,
@@ -2192,8 +2192,8 @@ class IVSRealTimeClient:
 
     def list_stage_sessions(
         self,
-        stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         *,
+        stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         next_token: Optional[
             "capo_ivs_realtime.types.pagination_token.PaginationToken"
@@ -2252,8 +2252,8 @@ class IVSRealTimeClient:
 
     def iter_list_stage_sessions(
         self,
-        stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         *,
+        stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         next_token: Optional[
             "capo_ivs_realtime.types.pagination_token.PaginationToken"
@@ -2265,8 +2265,8 @@ class IVSRealTimeClient:
         _token = next_token
         while True:
             _response = self.list_stage_sessions(
-                stage_arn=stage_arn,
                 config_overrides=config_overrides,
+                stage_arn=stage_arn,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2359,8 +2359,8 @@ class IVSRealTimeClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_ivs_realtime.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_ivs_realtime.types.resource_arn.ResourceArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Gets information about AWS tags for the specified ARN.</p>
@@ -2406,8 +2406,8 @@ class IVSRealTimeClient:
 
     def revoke_connection_token(
         self,
-        token_id: "capo_ivs_realtime.types.connection_token_id.ConnectionTokenId",
         *,
+        token_id: "capo_ivs_realtime.types.connection_token_id.ConnectionTokenId",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.revoke_connection_token_response.RevokeConnectionTokenResponse":
         """<p>Revokes the specified connection token so that it can no longer connect to a stage. This operation disconnects any participant currently connected with the revoked token.</p>
@@ -2453,9 +2453,9 @@ class IVSRealTimeClient:
 
     def start_composition(
         self,
+        *,
         stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         destinations: "capo_ivs_realtime.types.destination_configuration_list.DestinationConfigurationList",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         idempotency_token: Optional[
             "capo_ivs_realtime.types.composition_client_token.CompositionClientToken"
@@ -2524,10 +2524,10 @@ class IVSRealTimeClient:
 
     def start_participant_replication(
         self,
+        *,
         source_stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         destination_stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         participant_id: "capo_ivs_realtime.types.participant_id.ParticipantId",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         reconnect_window_seconds: Optional[
             "capo_ivs_realtime.types.reconnect_window_seconds.ReconnectWindowSeconds"
@@ -2593,8 +2593,8 @@ class IVSRealTimeClient:
 
     def stop_composition(
         self,
-        arn: "capo_ivs_realtime.types.composition_arn.CompositionArn",
         *,
+        arn: "capo_ivs_realtime.types.composition_arn.CompositionArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.stop_composition_response.StopCompositionResponse":
         """<p>Stops and deletes a Composition resource. Any broadcast from the Composition resource is stopped.</p>
@@ -2643,10 +2643,10 @@ class IVSRealTimeClient:
 
     def stop_participant_replication(
         self,
+        *,
         source_stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         destination_stage_arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         participant_id: "capo_ivs_realtime.types.participant_id.ParticipantId",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.stop_participant_replication_response.StopParticipantReplicationResponse":
         """<p>Stops a replicated participant session.</p>
@@ -2697,9 +2697,9 @@ class IVSRealTimeClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_ivs_realtime.types.resource_arn.ResourceArn",
         tags: "capo_ivs_realtime.types.tags.Tags",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.tag_resource_response.TagResourceResponse":
         """<p>Adds or updates tags for the AWS resource with the specified ARN.</p>
@@ -2747,9 +2747,9 @@ class IVSRealTimeClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_ivs_realtime.types.resource_arn.ResourceArn",
         tag_keys: "capo_ivs_realtime.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
     ) -> "capo_ivs_realtime.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from the resource with the specified ARN.</p>
@@ -2797,8 +2797,8 @@ class IVSRealTimeClient:
 
     def update_ingest_configuration(
         self,
-        arn: "capo_ivs_realtime.types.ingest_configuration_arn.IngestConfigurationArn",
         *,
+        arn: "capo_ivs_realtime.types.ingest_configuration_arn.IngestConfigurationArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         stage_arn: Optional[
             "capo_ivs_realtime.types.ingest_configuration_stage_arn.IngestConfigurationStageArn"
@@ -2868,8 +2868,8 @@ class IVSRealTimeClient:
 
     def update_stage(
         self,
-        arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         *,
+        arn: "capo_ivs_realtime.types.stage_arn.StageArn",
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         name: Optional["capo_ivs_realtime.types.stage_name.StageName"] = None,
         auto_participant_recording_configuration: Optional[

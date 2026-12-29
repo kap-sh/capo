@@ -123,11 +123,11 @@ class EvaluationResource:
     def create_ab_test(
         self,
         name: "capo_bedrock_agentcore.types.ab_test_name.ABTestName",
+        *,
         gateway_arn: "capo_bedrock_agentcore.types.gateway_arn.GatewayArn",
         variants: "capo_bedrock_agentcore.types.variant_list.VariantList",
         evaluation_config: "capo_bedrock_agentcore.types.ab_test_evaluation_config.ABTestEvaluationConfig",
         role_arn: "capo_bedrock_agentcore.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore.types.ab_test_description.ABTestDescription"
@@ -419,8 +419,8 @@ class EvaluationResource:
     def evaluate(
         self,
         evaluator_id: "capo_bedrock_agentcore.types.evaluator_id.EvaluatorId",
-        evaluation_input: "capo_bedrock_agentcore.types.evaluation_input.EvaluationInput",
         *,
+        evaluation_input: "capo_bedrock_agentcore.types.evaluation_input.EvaluationInput",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         evaluation_target: Optional[
             "capo_bedrock_agentcore.types.evaluation_target.EvaluationTarget"
@@ -1098,8 +1098,8 @@ class EvaluationResource:
     def start_batch_evaluation(
         self,
         batch_evaluation_name: "capo_bedrock_agentcore.types.batch_evaluation_name.BatchEvaluationName",
-        data_source_config: "capo_bedrock_agentcore.types.data_source_config.DataSourceConfig",
         *,
+        data_source_config: "capo_bedrock_agentcore.types.data_source_config.DataSourceConfig",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         evaluators: Optional[
             "capo_bedrock_agentcore.types.evaluator_list.EvaluatorList"
@@ -1204,9 +1204,9 @@ class EvaluationResource:
     def start_dataset_generation(
         self,
         dataset_id: "capo_bedrock_agentcore.types.dataset_id.DatasetId",
+        *,
         name: "capo_bedrock_agentcore.types.dataset_generation_name.DatasetGenerationName",
         source: "capo_bedrock_agentcore.types.generation_source.GenerationSource",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore.types.dataset_generation_description.DatasetGenerationDescription"
@@ -1281,9 +1281,9 @@ class EvaluationResource:
     def start_recommendation(
         self,
         name: "capo_bedrock_agentcore.types.recommendation_name.RecommendationName",
+        *,
         type: "capo_bedrock_agentcore.types.recommendation_type.RecommendationType",
         recommendation_config: "capo_bedrock_agentcore.types.recommendation_config.RecommendationConfig",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore.types.recommendation_description.RecommendationDescription"
@@ -1532,8 +1532,8 @@ class EvaluationResource:
         self,
         application_name: "capo_bedrock_agentcore.types.agent_application_name.AgentApplicationName",
         agent_insight_id: "capo_bedrock_agentcore.types.agent_insight_id.AgentInsightId",
-        archive_status: "capo_bedrock_agentcore.types.agent_insight_archive_status.AgentInsightArchiveStatus",
         *,
+        archive_status: "capo_bedrock_agentcore.types.agent_insight_archive_status.AgentInsightArchiveStatus",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.update_agent_insight_response.UpdateAgentInsightResponse":
         """<p>Updates the archive status of an Amazon Bedrock AgentCore Agent Insight.</p>
@@ -1592,11 +1592,11 @@ class AsyncEvaluationResource:
     async def create_ab_test(
         self,
         name: "capo_bedrock_agentcore.types.ab_test_name.ABTestName",
+        *,
         gateway_arn: "capo_bedrock_agentcore.types.gateway_arn.GatewayArn",
         variants: "capo_bedrock_agentcore.types.variant_list.VariantList",
         evaluation_config: "capo_bedrock_agentcore.types.ab_test_evaluation_config.ABTestEvaluationConfig",
         role_arn: "capo_bedrock_agentcore.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore.types.ab_test_description.ABTestDescription"
@@ -1893,8 +1893,8 @@ class AsyncEvaluationResource:
     async def evaluate(
         self,
         evaluator_id: "capo_bedrock_agentcore.types.evaluator_id.EvaluatorId",
-        evaluation_input: "capo_bedrock_agentcore.types.evaluation_input.EvaluationInput",
         *,
+        evaluation_input: "capo_bedrock_agentcore.types.evaluation_input.EvaluationInput",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         evaluation_target: Optional[
             "capo_bedrock_agentcore.types.evaluation_target.EvaluationTarget"
@@ -2583,8 +2583,8 @@ class AsyncEvaluationResource:
     async def start_batch_evaluation(
         self,
         batch_evaluation_name: "capo_bedrock_agentcore.types.batch_evaluation_name.BatchEvaluationName",
-        data_source_config: "capo_bedrock_agentcore.types.data_source_config.DataSourceConfig",
         *,
+        data_source_config: "capo_bedrock_agentcore.types.data_source_config.DataSourceConfig",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         evaluators: Optional[
             "capo_bedrock_agentcore.types.evaluator_list.EvaluatorList"
@@ -2690,9 +2690,9 @@ class AsyncEvaluationResource:
     async def start_dataset_generation(
         self,
         dataset_id: "capo_bedrock_agentcore.types.dataset_id.DatasetId",
+        *,
         name: "capo_bedrock_agentcore.types.dataset_generation_name.DatasetGenerationName",
         source: "capo_bedrock_agentcore.types.generation_source.GenerationSource",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore.types.dataset_generation_description.DatasetGenerationDescription"
@@ -2768,9 +2768,9 @@ class AsyncEvaluationResource:
     async def start_recommendation(
         self,
         name: "capo_bedrock_agentcore.types.recommendation_name.RecommendationName",
+        *,
         type: "capo_bedrock_agentcore.types.recommendation_type.RecommendationType",
         recommendation_config: "capo_bedrock_agentcore.types.recommendation_config.RecommendationConfig",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore.types.recommendation_description.RecommendationDescription"
@@ -3022,8 +3022,8 @@ class AsyncEvaluationResource:
         self,
         application_name: "capo_bedrock_agentcore.types.agent_application_name.AgentApplicationName",
         agent_insight_id: "capo_bedrock_agentcore.types.agent_insight_id.AgentInsightId",
-        archive_status: "capo_bedrock_agentcore.types.agent_insight_archive_status.AgentInsightArchiveStatus",
         *,
+        archive_status: "capo_bedrock_agentcore.types.agent_insight_archive_status.AgentInsightArchiveStatus",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.update_agent_insight_response.UpdateAgentInsightResponse":
         """<p>Updates the archive status of an Amazon Bedrock AgentCore Agent Insight.</p>

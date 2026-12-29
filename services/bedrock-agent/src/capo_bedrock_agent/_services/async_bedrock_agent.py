@@ -487,13 +487,13 @@ class AsyncBedrockAgentClient:
     async def create_vpc_configuration(
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
+        *,
         vpc_id: "capo_bedrock_agent.types.vpc_id.VpcId",
         subnet_ids: "capo_bedrock_agent.types.subnet_id_list.SubnetIdList",
         resource_target: "capo_bedrock_agent.types.resource_target.ResourceTarget",
         port: "capo_bedrock_agent.types.port.Port",
         protocol: "capo_bedrock_agent.types.vpc_protocol.VpcProtocol",
         resolution_mode: "capo_bedrock_agent.types.vpc_resolution_mode.VpcResolutionMode",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -892,8 +892,8 @@ class AsyncBedrockAgentClient:
     async def put_resource_policy(
         self,
         resource_arn: "capo_bedrock_agent.types.resource_arn.ResourceArn",
-        policy: "capo_bedrock_agent.types.resource_policy.ResourcePolicy",
         *,
+        policy: "capo_bedrock_agent.types.resource_policy.ResourcePolicy",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         expected_revision_id: Optional[
             "capo_bedrock_agent.types.revision_id.RevisionId"
@@ -951,8 +951,8 @@ class AsyncBedrockAgentClient:
 
     async def validate_flow_definition(
         self,
-        definition: "capo_bedrock_agent.types.flow_definition.FlowDefinition",
         *,
+        definition: "capo_bedrock_agent.types.flow_definition.FlowDefinition",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.validate_flow_definition_response.ValidateFlowDefinitionResponse":
         """<p>Validates the definition of a flow.</p>
@@ -1025,8 +1025,8 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        action_group_name: "capo_bedrock_agent.types.name.Name",
         *,
+        action_group_name: "capo_bedrock_agent.types.name.Name",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -1155,8 +1155,8 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        action_group_id: "capo_bedrock_agent.types.id.Id",
         *,
+        action_group_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         skip_resource_in_use_check: Optional[bool] = None,
     ) -> "capo_bedrock_agent.types.delete_agent_action_group_response.DeleteAgentActionGroupResponse":
@@ -1216,8 +1216,8 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.version.Version",
-        action_group_id: "capo_bedrock_agent.types.id.Id",
         *,
+        action_group_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_agent_action_group_response.GetAgentActionGroupResponse":
         """<p>Gets information about an action group for an agent.</p>
@@ -1369,9 +1369,9 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
+        *,
         action_group_id: "capo_bedrock_agent.types.id.Id",
         action_group_name: "capo_bedrock_agent.types.name.Name",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -1495,10 +1495,10 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
+        *,
         agent_descriptor: "capo_bedrock_agent.types.agent_descriptor.AgentDescriptor",
         collaborator_name: "capo_bedrock_agent.types.name.Name",
         collaboration_instruction: "capo_bedrock_agent.types.collaboration_instruction.CollaborationInstruction",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         relay_conversation_history: Optional[
             "capo_bedrock_agent.types.relay_conversation_history.RelayConversationHistory"
@@ -1595,8 +1595,8 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        collaborator_id: "capo_bedrock_agent.types.id.Id",
         *,
+        collaborator_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.disassociate_agent_collaborator_response.DisassociateAgentCollaboratorResponse":
         """<p>Disassociates an agent collaborator.</p>
@@ -1652,8 +1652,8 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.version.Version",
-        collaborator_id: "capo_bedrock_agent.types.id.Id",
         *,
+        collaborator_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_agent_collaborator_response.GetAgentCollaboratorResponse":
         """<p>Retrieves information about an agent's collaborator.</p>
@@ -1815,11 +1815,11 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
+        *,
         collaborator_id: "capo_bedrock_agent.types.id.Id",
         agent_descriptor: "capo_bedrock_agent.types.agent_descriptor.AgentDescriptor",
         collaborator_name: "capo_bedrock_agent.types.name.Name",
         collaboration_instruction: "capo_bedrock_agent.types.collaboration_instruction.CollaborationInstruction",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         relay_conversation_history: Optional[
             "capo_bedrock_agent.types.relay_conversation_history.RelayConversationHistory"
@@ -2304,9 +2304,9 @@ class AsyncBedrockAgentClient:
     async def update_agent(
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
+        *,
         agent_name: "capo_bedrock_agent.types.name.Name",
         agent_resource_role_arn: "capo_bedrock_agent.types.agent_role_arn.AgentRoleArn",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         instruction: Optional[
             "capo_bedrock_agent.types.instruction.Instruction"
@@ -2724,8 +2724,8 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_alias_id: "capo_bedrock_agent.types.agent_alias_id.AgentAliasId",
-        agent_alias_name: "capo_bedrock_agent.types.name.Name",
         *,
+        agent_alias_name: "capo_bedrock_agent.types.name.Name",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -2802,8 +2802,8 @@ class AsyncBedrockAgentClient:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         name: "capo_bedrock_agent.types.name.Name",
-        data_source_configuration: "capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration",
         *,
+        data_source_configuration: "capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -3123,9 +3123,9 @@ class AsyncBedrockAgentClient:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
+        *,
         name: "capo_bedrock_agent.types.name.Name",
         data_source_configuration: "capo_bedrock_agent.types.data_source_configuration.DataSourceConfiguration",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -3235,8 +3235,8 @@ class AsyncBedrockAgentClient:
     async def create_flow(
         self,
         name: "capo_bedrock_agent.types.flow_name.FlowName",
-        execution_role_arn: "capo_bedrock_agent.types.flow_execution_role_arn.FlowExecutionRoleArn",
         *,
+        execution_role_arn: "capo_bedrock_agent.types.flow_execution_role_arn.FlowExecutionRoleArn",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.flow_description.FlowDescription"
@@ -3399,10 +3399,10 @@ class AsyncBedrockAgentClient:
 
     async def update_flow(
         self,
-        name: "capo_bedrock_agent.types.flow_name.FlowName",
-        execution_role_arn: "capo_bedrock_agent.types.flow_execution_role_arn.FlowExecutionRoleArn",
         flow_identifier: "capo_bedrock_agent.types.flow_identifier.FlowIdentifier",
         *,
+        name: "capo_bedrock_agent.types.flow_name.FlowName",
+        execution_role_arn: "capo_bedrock_agent.types.flow_execution_role_arn.FlowExecutionRoleArn",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.flow_description.FlowDescription"
@@ -3677,9 +3677,9 @@ class AsyncBedrockAgentClient:
     async def create_flow_alias(
         self,
         name: "capo_bedrock_agent.types.name.Name",
+        *,
         routing_configuration: "capo_bedrock_agent.types.flow_alias_routing_configuration.FlowAliasRoutingConfiguration",
         flow_identifier: "capo_bedrock_agent.types.flow_identifier.FlowIdentifier",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -3810,11 +3810,11 @@ class AsyncBedrockAgentClient:
 
     async def update_flow_alias(
         self,
-        name: "capo_bedrock_agent.types.name.Name",
-        routing_configuration: "capo_bedrock_agent.types.flow_alias_routing_configuration.FlowAliasRoutingConfiguration",
         flow_identifier: "capo_bedrock_agent.types.flow_identifier.FlowIdentifier",
         alias_identifier: "capo_bedrock_agent.types.flow_alias_identifier.FlowAliasIdentifier",
         *,
+        name: "capo_bedrock_agent.types.name.Name",
+        routing_configuration: "capo_bedrock_agent.types.flow_alias_routing_configuration.FlowAliasRoutingConfiguration",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -4309,8 +4309,8 @@ class AsyncBedrockAgentClient:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        ingestion_job_id: "capo_bedrock_agent.types.id.Id",
         *,
+        ingestion_job_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_ingestion_job_response.GetIngestionJobResponse":
         """<p>Gets information about a data ingestion job. Data sources are ingested into your knowledge base so that Large Language Models (LLMs) can use your data.</p>
@@ -4540,8 +4540,8 @@ class AsyncBedrockAgentClient:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        ingestion_job_id: "capo_bedrock_agent.types.id.Id",
         *,
+        ingestion_job_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> (
         "capo_bedrock_agent.types.stop_ingestion_job_response.StopIngestionJobResponse"
@@ -4599,8 +4599,8 @@ class AsyncBedrockAgentClient:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        document_identifiers: "capo_bedrock_agent.types.document_identifiers.DocumentIdentifiers",
         *,
+        document_identifiers: "capo_bedrock_agent.types.document_identifiers.DocumentIdentifiers",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -4663,8 +4663,8 @@ class AsyncBedrockAgentClient:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        document_identifiers: "capo_bedrock_agent.types.document_identifiers.DocumentIdentifiers",
         *,
+        document_identifiers: "capo_bedrock_agent.types.document_identifiers.DocumentIdentifiers",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_knowledge_base_documents_response.GetKnowledgeBaseDocumentsResponse":
         """<p>Retrieves specific documents from a data source that is connected to a knowledge base. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html">Ingest changes directly into a knowledge base</a> in the Amazon Bedrock User Guide.</p>
@@ -4720,8 +4720,8 @@ class AsyncBedrockAgentClient:
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         data_source_id: "capo_bedrock_agent.types.id.Id",
-        documents: "capo_bedrock_agent.types.knowledge_base_documents.KnowledgeBaseDocuments",
         *,
+        documents: "capo_bedrock_agent.types.knowledge_base_documents.KnowledgeBaseDocuments",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -4884,9 +4884,9 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
+        *,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         description: "capo_bedrock_agent.types.description.Description",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         knowledge_base_state: Optional[
             "capo_bedrock_agent.types.knowledge_base_state.KnowledgeBaseState"
@@ -4950,9 +4950,9 @@ class AsyncBedrockAgentClient:
     async def create_knowledge_base(
         self,
         name: "capo_bedrock_agent.types.name.Name",
+        *,
         role_arn: "capo_bedrock_agent.types.knowledge_base_role_arn.KnowledgeBaseRoleArn",
         knowledge_base_configuration: "capo_bedrock_agent.types.knowledge_base_configuration.KnowledgeBaseConfiguration",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -5119,8 +5119,8 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         *,
+        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.disassociate_agent_knowledge_base_response.DisassociateAgentKnowledgeBaseResponse":
         """<p>Disassociates a knowledge base from an agent.</p>
@@ -5176,8 +5176,8 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.version.Version",
-        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         *,
+        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.get_agent_knowledge_base_response.GetAgentKnowledgeBaseResponse":
         """<p>Gets information about a knowledge base associated with an agent.</p>
@@ -5458,8 +5458,8 @@ class AsyncBedrockAgentClient:
         self,
         agent_id: "capo_bedrock_agent.types.id.Id",
         agent_version: "capo_bedrock_agent.types.draft_version.DraftVersion",
-        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         *,
+        knowledge_base_id: "capo_bedrock_agent.types.id.Id",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -5526,10 +5526,10 @@ class AsyncBedrockAgentClient:
     async def update_knowledge_base(
         self,
         knowledge_base_id: "capo_bedrock_agent.types.id.Id",
+        *,
         name: "capo_bedrock_agent.types.name.Name",
         role_arn: "capo_bedrock_agent.types.knowledge_base_role_arn.KnowledgeBaseRoleArn",
         knowledge_base_configuration: "capo_bedrock_agent.types.knowledge_base_configuration.KnowledgeBaseConfiguration",
-        *,
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.description.Description"
@@ -5815,9 +5815,9 @@ class AsyncBedrockAgentClient:
 
     async def update_prompt(
         self,
-        name: "capo_bedrock_agent.types.prompt_name.PromptName",
         prompt_identifier: "capo_bedrock_agent.types.prompt_identifier.PromptIdentifier",
         *,
+        name: "capo_bedrock_agent.types.prompt_name.PromptName",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.prompt_description.PromptDescription"
@@ -6138,8 +6138,8 @@ class AsyncBedrockAgentClient:
     async def create_retrieval_instruction(
         self,
         name: "capo_bedrock_agent.types.retrieval_instruction_name.RetrievalInstructionName",
-        instruction: "capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent",
         *,
+        instruction: "capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agent.types.client_token.ClientToken"
@@ -6304,8 +6304,8 @@ class AsyncBedrockAgentClient:
     async def update_retrieval_instruction(
         self,
         retrieval_instruction_id: "capo_bedrock_agent.types.retrieval_instruction_id.RetrievalInstructionId",
-        instruction: "capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent",
         *,
+        instruction: "capo_bedrock_agent.types.retrieval_instruction_content.RetrievalInstructionContent",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
         description: Optional[
             "capo_bedrock_agent.types.retrieval_instruction_description.RetrievalInstructionDescription"
@@ -6769,8 +6769,8 @@ class AsyncBedrockAgentClient:
     async def tag_resource(
         self,
         resource_arn: "capo_bedrock_agent.types.taggable_resources_arn.TaggableResourcesArn",
-        tags: "capo_bedrock_agent.types.tags_map.TagsMap",
         *,
+        tags: "capo_bedrock_agent.types.tags_map.TagsMap",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.tag_resource_response.TagResourceResponse":
         """<p>Associate tags with a resource. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Tagging resources</a> in the Amazon Bedrock User Guide.</p>
@@ -6823,8 +6823,8 @@ class AsyncBedrockAgentClient:
     async def untag_resource(
         self,
         resource_arn: "capo_bedrock_agent.types.taggable_resources_arn.TaggableResourcesArn",
-        tag_keys: "capo_bedrock_agent.types.tag_key_list.TagKeyList",
         *,
+        tag_keys: "capo_bedrock_agent.types.tag_key_list.TagKeyList",
         config_overrides: Optional[AsyncBedrockAgentClientConfig] = None,
     ) -> "capo_bedrock_agent.types.untag_resource_response.UntagResourceResponse":
         """<p>Remove tags from a resource.</p>

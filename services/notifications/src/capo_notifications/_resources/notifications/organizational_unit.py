@@ -40,9 +40,9 @@ class OrganizationalUnit:
 
     def put(
         self,
+        *,
         organizational_unit_id: "capo_notifications.types.organizational_unit_id.OrganizationalUnitId",
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
-        *,
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.associate_organizational_unit_response.AssociateOrganizationalUnitResponse":
         """<p>Associates an organizational unit with a notification configuration.</p>
@@ -94,9 +94,9 @@ class OrganizationalUnit:
 
     def delete(
         self,
+        *,
         organizational_unit_id: "capo_notifications.types.organizational_unit_id.OrganizationalUnitId",
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
-        *,
         config_overrides: Optional[NotificationsClientConfig] = None,
     ) -> "capo_notifications.types.disassociate_organizational_unit_response.DisassociateOrganizationalUnitResponse":
         """<p>Removes the association between an organizational unit and a notification configuration.</p>
@@ -146,8 +146,8 @@ class OrganizationalUnit:
 
     def list(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[NotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,
@@ -208,9 +208,9 @@ class AsyncOrganizationalUnit:
 
     async def put(
         self,
+        *,
         organizational_unit_id: "capo_notifications.types.organizational_unit_id.OrganizationalUnitId",
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.associate_organizational_unit_response.AssociateOrganizationalUnitResponse":
         """<p>Associates an organizational unit with a notification configuration.</p>
@@ -263,9 +263,9 @@ class AsyncOrganizationalUnit:
 
     async def delete(
         self,
+        *,
         organizational_unit_id: "capo_notifications.types.organizational_unit_id.OrganizationalUnitId",
         notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
-        *,
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
     ) -> "capo_notifications.types.disassociate_organizational_unit_response.DisassociateOrganizationalUnitResponse":
         """<p>Removes the association between an organizational unit and a notification configuration.</p>
@@ -316,8 +316,8 @@ class AsyncOrganizationalUnit:
 
     async def list(
         self,
-        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         *,
+        notification_configuration_arn: "capo_notifications.types.notification_configuration_arn.NotificationConfigurationArn",
         config_overrides: Optional[AsyncNotificationsClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional["capo_notifications.types.next_token.NextToken"] = None,

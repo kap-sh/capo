@@ -207,11 +207,11 @@ class ApplicationAutoScalingClient:
 
     def delete_scaling_policy(
         self,
+        *,
         policy_name: "capo_application_auto_scaling.types.resource_id_max_len1600.ResourceIdMaxLen1600",
         service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         resource_id: "capo_application_auto_scaling.types.resource_id_max_len1600.ResourceIdMaxLen1600",
         scalable_dimension: "capo_application_auto_scaling.types.scalable_dimension.ScalableDimension",
-        *,
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
     ) -> "capo_application_auto_scaling.types.delete_scaling_policy_response.DeleteScalingPolicyResponse":
         """<p>Deletes the specified scaling policy for an Application Auto Scaling scalable target.</p> <p>Deleting a step scaling policy deletes the underlying alarm action, but does not delete the CloudWatch alarm associated with the scaling policy, even if it no longer has an associated action.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/autoscaling/application/userguide/create-step-scaling-policy-cli.html#delete-step-scaling-policy">Delete a step scaling policy</a> and <a href="https://docs.aws.amazon.com/autoscaling/application/userguide/create-target-tracking-policy-cli.html#delete-target-tracking-policy">Delete a target tracking scaling policy</a> in the <i>Application Auto Scaling User Guide</i>.</p>
@@ -270,11 +270,11 @@ class ApplicationAutoScalingClient:
 
     def delete_scheduled_action(
         self,
+        *,
         service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         scheduled_action_name: "capo_application_auto_scaling.types.resource_id_max_len1600.ResourceIdMaxLen1600",
         resource_id: "capo_application_auto_scaling.types.resource_id_max_len1600.ResourceIdMaxLen1600",
         scalable_dimension: "capo_application_auto_scaling.types.scalable_dimension.ScalableDimension",
-        *,
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
     ) -> "capo_application_auto_scaling.types.delete_scheduled_action_response.DeleteScheduledActionResponse":
         """<p>Deletes the specified scheduled action for an Application Auto Scaling scalable target.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/autoscaling/application/userguide/scheduled-scaling-additional-cli-commands.html#delete-scheduled-action">Delete a scheduled action</a> in the <i>Application Auto Scaling User Guide</i>.</p>
@@ -333,10 +333,10 @@ class ApplicationAutoScalingClient:
 
     def deregister_scalable_target(
         self,
+        *,
         service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         resource_id: "capo_application_auto_scaling.types.resource_id_max_len1600.ResourceIdMaxLen1600",
         scalable_dimension: "capo_application_auto_scaling.types.scalable_dimension.ScalableDimension",
-        *,
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
     ) -> "capo_application_auto_scaling.types.deregister_scalable_target_response.DeregisterScalableTargetResponse":
         """<p>Deregisters an Application Auto Scaling scalable target when you have finished using it. To see which resources have been registered, use <a href="https://docs.aws.amazon.com/autoscaling/application/APIReference/API_DescribeScalableTargets.html">DescribeScalableTargets</a>. </p> <note> <p>Deregistering a scalable target deletes the scaling policies and the scheduled actions that are associated with it.</p> </note>
@@ -393,8 +393,8 @@ class ApplicationAutoScalingClient:
 
     def describe_scalable_targets(
         self,
-        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         *,
+        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
         resource_ids: Optional[
             "capo_application_auto_scaling.types.resource_ids_max_len1600.ResourceIdsMaxLen1600"
@@ -471,8 +471,8 @@ class ApplicationAutoScalingClient:
 
     def iter_describe_scalable_targets(
         self,
-        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         *,
+        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
         resource_ids: Optional[
             "capo_application_auto_scaling.types.resource_ids_max_len1600.ResourceIdsMaxLen1600"
@@ -490,8 +490,8 @@ class ApplicationAutoScalingClient:
         _token = next_token
         while True:
             _response = self.describe_scalable_targets(
-                service_namespace=service_namespace,
                 config_overrides=config_overrides,
+                service_namespace=service_namespace,
                 resource_ids=resource_ids,
                 scalable_dimension=scalable_dimension,
                 max_results=max_results,
@@ -507,8 +507,8 @@ class ApplicationAutoScalingClient:
 
     def describe_scaling_activities(
         self,
-        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         *,
+        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
         resource_id: Optional[
             "capo_application_auto_scaling.types.resource_id_max_len1600.ResourceIdMaxLen1600"
@@ -591,8 +591,8 @@ class ApplicationAutoScalingClient:
 
     def iter_describe_scaling_activities(
         self,
-        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         *,
+        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
         resource_id: Optional[
             "capo_application_auto_scaling.types.resource_id_max_len1600.ResourceIdMaxLen1600"
@@ -615,8 +615,8 @@ class ApplicationAutoScalingClient:
         _token = next_token
         while True:
             _response = self.describe_scaling_activities(
-                service_namespace=service_namespace,
                 config_overrides=config_overrides,
+                service_namespace=service_namespace,
                 resource_id=resource_id,
                 scalable_dimension=scalable_dimension,
                 max_results=max_results,
@@ -633,8 +633,8 @@ class ApplicationAutoScalingClient:
 
     def describe_scaling_policies(
         self,
-        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         *,
+        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
         policy_names: Optional[
             "capo_application_auto_scaling.types.resource_ids_max_len1600.ResourceIdsMaxLen1600"
@@ -718,8 +718,8 @@ class ApplicationAutoScalingClient:
 
     def iter_describe_scaling_policies(
         self,
-        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         *,
+        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
         policy_names: Optional[
             "capo_application_auto_scaling.types.resource_ids_max_len1600.ResourceIdsMaxLen1600"
@@ -740,9 +740,9 @@ class ApplicationAutoScalingClient:
         _token = next_token
         while True:
             _response = self.describe_scaling_policies(
-                service_namespace=service_namespace,
                 config_overrides=config_overrides,
                 policy_names=policy_names,
+                service_namespace=service_namespace,
                 resource_id=resource_id,
                 scalable_dimension=scalable_dimension,
                 max_results=max_results,
@@ -758,8 +758,8 @@ class ApplicationAutoScalingClient:
 
     def describe_scheduled_actions(
         self,
-        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         *,
+        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
         scheduled_action_names: Optional[
             "capo_application_auto_scaling.types.resource_ids_max_len1600.ResourceIdsMaxLen1600"
@@ -842,8 +842,8 @@ class ApplicationAutoScalingClient:
 
     def iter_describe_scheduled_actions(
         self,
-        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         *,
+        service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
         scheduled_action_names: Optional[
             "capo_application_auto_scaling.types.resource_ids_max_len1600.ResourceIdsMaxLen1600"
@@ -866,9 +866,9 @@ class ApplicationAutoScalingClient:
         _token = next_token
         while True:
             _response = self.describe_scheduled_actions(
-                service_namespace=service_namespace,
                 config_overrides=config_overrides,
                 scheduled_action_names=scheduled_action_names,
+                service_namespace=service_namespace,
                 resource_id=resource_id,
                 scalable_dimension=scalable_dimension,
                 max_results=max_results,
@@ -884,13 +884,13 @@ class ApplicationAutoScalingClient:
 
     def get_predictive_scaling_forecast(
         self,
+        *,
         service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         resource_id: "capo_application_auto_scaling.types.resource_id_max_len1600.ResourceIdMaxLen1600",
         scalable_dimension: "capo_application_auto_scaling.types.scalable_dimension.ScalableDimension",
         policy_name: "capo_application_auto_scaling.types.policy_name.PolicyName",
         start_time: "capo_application_auto_scaling.types.timestamp_type.TimestampType",
         end_time: "capo_application_auto_scaling.types.timestamp_type.TimestampType",
-        *,
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
     ) -> "capo_application_auto_scaling.types.get_predictive_scaling_forecast_response.GetPredictiveScalingForecastResponse":
         """<p>Retrieves the forecast data for a predictive scaling policy.</p> <p>Load forecasts are predictions of the hourly load values using historical load data from CloudWatch and an analysis of historical trends. Capacity forecasts are represented as predicted values for the minimum capacity that is needed on an hourly basis, based on the hourly load forecast.</p> <p>A minimum of 24 hours of data is required to create the initial forecasts. However, having a full 14 days of historical data results in more accurate forecasts.</p>
@@ -945,8 +945,8 @@ class ApplicationAutoScalingClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_application_auto_scaling.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_application_auto_scaling.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
     ) -> "capo_application_auto_scaling.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns all the tags on the specified Application Auto Scaling scalable target.</p> <p>For general information about tags, including the format and syntax, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging your Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p>
@@ -996,11 +996,11 @@ class ApplicationAutoScalingClient:
 
     def put_scaling_policy(
         self,
+        *,
         policy_name: "capo_application_auto_scaling.types.policy_name.PolicyName",
         service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         resource_id: "capo_application_auto_scaling.types.resource_id_max_len1600.ResourceIdMaxLen1600",
         scalable_dimension: "capo_application_auto_scaling.types.scalable_dimension.ScalableDimension",
-        *,
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
         policy_type: Optional[
             "capo_application_auto_scaling.types.policy_type.PolicyType"
@@ -1091,11 +1091,11 @@ class ApplicationAutoScalingClient:
 
     def put_scheduled_action(
         self,
+        *,
         service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         scheduled_action_name: "capo_application_auto_scaling.types.scheduled_action_name.ScheduledActionName",
         resource_id: "capo_application_auto_scaling.types.resource_id_max_len1600.ResourceIdMaxLen1600",
         scalable_dimension: "capo_application_auto_scaling.types.scalable_dimension.ScalableDimension",
-        *,
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
         schedule: Optional[
             "capo_application_auto_scaling.types.resource_id_max_len1600.ResourceIdMaxLen1600"
@@ -1185,10 +1185,10 @@ class ApplicationAutoScalingClient:
 
     def register_scalable_target(
         self,
+        *,
         service_namespace: "capo_application_auto_scaling.types.service_namespace.ServiceNamespace",
         resource_id: "capo_application_auto_scaling.types.resource_id_max_len1600.ResourceIdMaxLen1600",
         scalable_dimension: "capo_application_auto_scaling.types.scalable_dimension.ScalableDimension",
-        *,
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
         min_capacity: Optional[
             "capo_application_auto_scaling.types.resource_capacity.ResourceCapacity"
@@ -1273,9 +1273,9 @@ class ApplicationAutoScalingClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_application_auto_scaling.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_application_auto_scaling.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
     ) -> (
         "capo_application_auto_scaling.types.tag_resource_response.TagResourceResponse"
@@ -1331,9 +1331,9 @@ class ApplicationAutoScalingClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_application_auto_scaling.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_application_auto_scaling.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ApplicationAutoScalingClientConfig] = None,
     ) -> "capo_application_auto_scaling.types.untag_resource_response.UntagResourceResponse":
         """<p>Deletes tags from an Application Auto Scaling scalable target. To delete a tag, specify the tag key and the Application Auto Scaling scalable target.</p>

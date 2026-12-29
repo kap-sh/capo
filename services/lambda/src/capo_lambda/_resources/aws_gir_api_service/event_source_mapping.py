@@ -66,8 +66,8 @@ class EventSourceMapping:
 
     def create(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[LambdaClientConfig] = None,
         event_source_arn: Optional["capo_lambda.types.arn.Arn"] = None,
         enabled: Optional["capo_lambda.types.enabled.Enabled"] = None,
@@ -273,8 +273,8 @@ class EventSourceMapping:
 
     def read(
         self,
-        uuid: "capo_lambda.types.uuid_string.UUIDString",
         *,
+        uuid: "capo_lambda.types.uuid_string.UUIDString",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.event_source_mapping_configuration.EventSourceMappingConfiguration":
         """<p>Returns details about an event source mapping. You can get the identifier of a mapping from the output of <a>ListEventSourceMappings</a>.</p>
@@ -327,8 +327,8 @@ class EventSourceMapping:
 
     def update(
         self,
-        uuid: "capo_lambda.types.uuid_string.UUIDString",
         *,
+        uuid: "capo_lambda.types.uuid_string.UUIDString",
         config_overrides: Optional[LambdaClientConfig] = None,
         function_name: Optional[
             "capo_lambda.types.namespaced_function_name.NamespacedFunctionName"
@@ -506,8 +506,8 @@ class EventSourceMapping:
 
     def delete(
         self,
-        uuid: "capo_lambda.types.uuid_string.UUIDString",
         *,
+        uuid: "capo_lambda.types.uuid_string.UUIDString",
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.event_source_mapping_configuration.EventSourceMappingConfiguration":
         """<p>Deletes an <a href="https://docs.aws.amazon.com/lambda/latest/dg/intro-invocation-modes.html">event source mapping</a>. You can get the identifier of a mapping from the output of <a>ListEventSourceMappings</a>.</p> <p>When you delete an event source mapping, it enters a <code>Deleting</code> state and might not be completely deleted for several seconds.</p>
@@ -635,8 +635,8 @@ class AsyncEventSourceMapping:
 
     async def create(
         self,
-        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         *,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         event_source_arn: Optional["capo_lambda.types.arn.Arn"] = None,
         enabled: Optional["capo_lambda.types.enabled.Enabled"] = None,
@@ -843,8 +843,8 @@ class AsyncEventSourceMapping:
 
     async def read(
         self,
-        uuid: "capo_lambda.types.uuid_string.UUIDString",
         *,
+        uuid: "capo_lambda.types.uuid_string.UUIDString",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.event_source_mapping_configuration.EventSourceMappingConfiguration":
         """<p>Returns details about an event source mapping. You can get the identifier of a mapping from the output of <a>ListEventSourceMappings</a>.</p>
@@ -898,8 +898,8 @@ class AsyncEventSourceMapping:
 
     async def update(
         self,
-        uuid: "capo_lambda.types.uuid_string.UUIDString",
         *,
+        uuid: "capo_lambda.types.uuid_string.UUIDString",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         function_name: Optional[
             "capo_lambda.types.namespaced_function_name.NamespacedFunctionName"
@@ -1078,8 +1078,8 @@ class AsyncEventSourceMapping:
 
     async def delete(
         self,
-        uuid: "capo_lambda.types.uuid_string.UUIDString",
         *,
+        uuid: "capo_lambda.types.uuid_string.UUIDString",
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
     ) -> "capo_lambda.types.event_source_mapping_configuration.EventSourceMappingConfiguration":
         """<p>Deletes an <a href="https://docs.aws.amazon.com/lambda/latest/dg/intro-invocation-modes.html">event source mapping</a>. You can get the identifier of a mapping from the output of <a>ListEventSourceMappings</a>.</p> <p>When you delete an event source mapping, it enters a <code>Deleting</code> state and might not be completely deleted for several seconds.</p>

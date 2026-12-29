@@ -51,8 +51,8 @@ class ManagedApi:
 
     def create(
         self,
-        api_signature: "capo_apiportal.types.api_signature.ApiSignature",
         *,
+        api_signature: "capo_apiportal.types.api_signature.ApiSignature",
         config_overrides: Optional[APIPortalClientConfig] = None,
         tags: Optional["capo_apiportal.types.tags.Tags"] = None,
     ) -> "capo_apiportal.types.create_managed_api_response.CreateManagedApiResponse":
@@ -102,8 +102,8 @@ class ManagedApi:
 
     def read(
         self,
-        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         *,
+        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         config_overrides: Optional[APIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.get_managed_api_response.GetManagedApiResponse":
         """Returns a Managed API, including its security posture findings.
@@ -150,8 +150,8 @@ class ManagedApi:
 
     def delete(
         self,
-        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         *,
+        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         config_overrides: Optional[APIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.delete_managed_api_response.DeleteManagedApiResponse":
         """Deletes a Managed API.
@@ -254,8 +254,8 @@ class ManagedApi:
 
     def list_managed_api_events(
         self,
-        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         *,
+        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         config_overrides: Optional[APIPortalClientConfig] = None,
         started_after: Optional[datetime.datetime] = None,
         started_before: Optional[datetime.datetime] = None,
@@ -326,8 +326,8 @@ class AsyncManagedApi:
 
     async def create(
         self,
-        api_signature: "capo_apiportal.types.api_signature.ApiSignature",
         *,
+        api_signature: "capo_apiportal.types.api_signature.ApiSignature",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         tags: Optional["capo_apiportal.types.tags.Tags"] = None,
     ) -> "capo_apiportal.types.create_managed_api_response.CreateManagedApiResponse":
@@ -378,8 +378,8 @@ class AsyncManagedApi:
 
     async def read(
         self,
-        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         *,
+        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.get_managed_api_response.GetManagedApiResponse":
         """Returns a Managed API, including its security posture findings.
@@ -427,8 +427,8 @@ class AsyncManagedApi:
 
     async def delete(
         self,
-        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         *,
+        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
     ) -> "capo_apiportal.types.delete_managed_api_response.DeleteManagedApiResponse":
         """Deletes a Managed API.
@@ -533,8 +533,8 @@ class AsyncManagedApi:
 
     async def list_managed_api_events(
         self,
-        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         *,
+        managed_api_id: "capo_apiportal.types.managed_api_id.ManagedApiId",
         config_overrides: Optional[AsyncAPIPortalClientConfig] = None,
         started_after: Optional[datetime.datetime] = None,
         started_before: Optional[datetime.datetime] = None,

@@ -49,8 +49,8 @@ class AnnotationStore:
 
     def create(
         self,
-        store_format: "capo_omics.types.store_format.StoreFormat",
         *,
+        store_format: "capo_omics.types.store_format.StoreFormat",
         config_overrides: Optional[OmicsClientConfig] = None,
         reference: Optional["capo_omics.types.reference_item.ReferenceItem"] = None,
         name: Optional["capo_omics.types.store_name.StoreName"] = None,
@@ -127,7 +127,7 @@ class AnnotationStore:
         return response.output
 
     def read(
-        self, name: str, *, config_overrides: Optional[OmicsClientConfig] = None
+        self, *, name: str, config_overrides: Optional[OmicsClientConfig] = None
     ) -> "capo_omics.types.get_annotation_store_response.GetAnnotationStoreResponse":
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Gets information about an annotation store.</p>
 
@@ -174,8 +174,8 @@ class AnnotationStore:
 
     def update(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[OmicsClientConfig] = None,
         description: Optional["capo_omics.types.description.Description"] = None,
     ) -> "capo_omics.types.update_annotation_store_response.UpdateAnnotationStoreResponse":
@@ -227,8 +227,8 @@ class AnnotationStore:
 
     def delete(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[OmicsClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_omics.types.delete_annotation_store_response.DeleteAnnotationStoreResponse":
@@ -351,8 +351,8 @@ class AsyncAnnotationStore:
 
     async def create(
         self,
-        store_format: "capo_omics.types.store_format.StoreFormat",
         *,
+        store_format: "capo_omics.types.store_format.StoreFormat",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         reference: Optional["capo_omics.types.reference_item.ReferenceItem"] = None,
         name: Optional["capo_omics.types.store_name.StoreName"] = None,
@@ -430,7 +430,7 @@ class AsyncAnnotationStore:
         return response.output
 
     async def read(
-        self, name: str, *, config_overrides: Optional[AsyncOmicsClientConfig] = None
+        self, *, name: str, config_overrides: Optional[AsyncOmicsClientConfig] = None
     ) -> "capo_omics.types.get_annotation_store_response.GetAnnotationStoreResponse":
         """<important> <p>Amazon Web Services HealthOmics variant stores and annotation stores are no longer open to new customers. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html"> Amazon Web Services HealthOmics variant store and annotation store availability change</a>.</p> </important> <p>Gets information about an annotation store.</p>
 
@@ -478,8 +478,8 @@ class AsyncAnnotationStore:
 
     async def update(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         description: Optional["capo_omics.types.description.Description"] = None,
     ) -> "capo_omics.types.update_annotation_store_response.UpdateAnnotationStoreResponse":
@@ -532,8 +532,8 @@ class AsyncAnnotationStore:
 
     async def delete(
         self,
-        name: str,
         *,
+        name: str,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
         force: Optional[bool] = None,
     ) -> "capo_omics.types.delete_annotation_store_response.DeleteAnnotationStoreResponse":

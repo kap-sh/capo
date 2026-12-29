@@ -178,8 +178,8 @@ class AsyncMediaStoreDataClient:
 
     async def delete_object(
         self,
-        path: "capo_mediastore_data.types.path_naming.PathNaming",
         *,
+        path: "capo_mediastore_data.types.path_naming.PathNaming",
         config_overrides: Optional[AsyncMediaStoreDataClientConfig] = None,
     ) -> "capo_mediastore_data.types.delete_object_response.DeleteObjectResponse":
         """<p>Deletes an object at the specified path.</p>
@@ -226,8 +226,8 @@ class AsyncMediaStoreDataClient:
 
     async def describe_object(
         self,
-        path: "capo_mediastore_data.types.path_naming.PathNaming",
         *,
+        path: "capo_mediastore_data.types.path_naming.PathNaming",
         config_overrides: Optional[AsyncMediaStoreDataClientConfig] = None,
     ) -> "capo_mediastore_data.types.describe_object_response.DescribeObjectResponse":
         """<p>Gets the headers for an object at the specified path.</p>
@@ -275,8 +275,8 @@ class AsyncMediaStoreDataClient:
     @asynccontextmanager
     async def get_object(
         self,
-        path: "capo_mediastore_data.types.path_naming.PathNaming",
         *,
+        path: "capo_mediastore_data.types.path_naming.PathNaming",
         config_overrides: Optional[AsyncMediaStoreDataClientConfig] = None,
         range: Optional["capo_mediastore_data.types.range_pattern.RangePattern"] = None,
     ) -> "AsyncGenerator[capo_mediastore_data.types.get_object_response.GetObjectResponse]":
@@ -425,9 +425,9 @@ class AsyncMediaStoreDataClient:
 
     async def put_object(
         self,
+        *,
         body: Body[AsyncIterator[bytes]] | AsyncIterator[bytes] | bytes,
         path: "capo_mediastore_data.types.path_naming.PathNaming",
-        *,
         config_overrides: Optional[AsyncMediaStoreDataClientConfig] = None,
         content_type: Optional[
             "capo_mediastore_data.types.content_type.ContentType"

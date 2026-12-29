@@ -115,8 +115,8 @@ class AgenticResource:
     def invoke_agent_runtime(
         self,
         agent_runtime_arn: str,
-        payload: "capo_bedrock_agentcore.types.body.Body",
         *,
+        payload: "capo_bedrock_agentcore.types.body.Body",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         content_type: Optional[
             "capo_bedrock_agentcore.types.mime_type.MimeType"
@@ -267,8 +267,8 @@ class AgenticResource:
     def invoke_agent_runtime_command(
         self,
         agent_runtime_arn: str,
-        body: "capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body.InvokeAgentRuntimeCommandRequestBody",
         *,
+        body: "capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body.InvokeAgentRuntimeCommandRequestBody",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         content_type: Optional[
             "capo_bedrock_agentcore.types.mime_type.MimeType"
@@ -376,8 +376,8 @@ class AgenticResource:
     def stop_runtime_session(
         self,
         runtime_session_id: "capo_bedrock_agentcore.types.session_type.SessionType",
-        agent_runtime_arn: str,
         *,
+        agent_runtime_arn: str,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         qualifier: Optional[str] = None,
         client_token: Optional[
@@ -514,8 +514,8 @@ class AsyncAgenticResource:
     async def invoke_agent_runtime(
         self,
         agent_runtime_arn: str,
-        payload: "capo_bedrock_agentcore.types.body.Body",
         *,
+        payload: "capo_bedrock_agentcore.types.body.Body",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         content_type: Optional[
             "capo_bedrock_agentcore.types.mime_type.MimeType"
@@ -667,8 +667,8 @@ class AsyncAgenticResource:
     async def invoke_agent_runtime_command(
         self,
         agent_runtime_arn: str,
-        body: "capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body.InvokeAgentRuntimeCommandRequestBody",
         *,
+        body: "capo_bedrock_agentcore.types.invoke_agent_runtime_command_request_body.InvokeAgentRuntimeCommandRequestBody",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         content_type: Optional[
             "capo_bedrock_agentcore.types.mime_type.MimeType"
@@ -777,8 +777,8 @@ class AsyncAgenticResource:
     async def stop_runtime_session(
         self,
         runtime_session_id: "capo_bedrock_agentcore.types.session_type.SessionType",
-        agent_runtime_arn: str,
         *,
+        agent_runtime_arn: str,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         qualifier: Optional[str] = None,
         client_token: Optional[

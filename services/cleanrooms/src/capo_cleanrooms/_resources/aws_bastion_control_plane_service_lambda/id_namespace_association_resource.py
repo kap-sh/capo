@@ -51,10 +51,10 @@ class IdNamespaceAssociationResource:
 
     def create(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         input_reference_config: "capo_cleanrooms.types.id_namespace_association_input_reference_config.IdNamespaceAssociationInputReferenceConfig",
         name: "capo_cleanrooms.types.generic_resource_name.GenericResourceName",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         tags: Optional["capo_cleanrooms.types.tag_map.TagMap"] = None,
         description: Optional[
@@ -124,9 +124,9 @@ class IdNamespaceAssociationResource:
 
     def read(
         self,
+        *,
         id_namespace_association_identifier: "capo_cleanrooms.types.id_namespace_association_identifier.IdNamespaceAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_id_namespace_association_output.GetIdNamespaceAssociationOutput":
         """<p>Retrieves an ID namespace association.</p>
@@ -176,9 +176,9 @@ class IdNamespaceAssociationResource:
 
     def update(
         self,
+        *,
         id_namespace_association_identifier: "capo_cleanrooms.types.id_namespace_association_identifier.IdNamespaceAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         name: Optional[
             "capo_cleanrooms.types.generic_resource_name.GenericResourceName"
@@ -246,9 +246,9 @@ class IdNamespaceAssociationResource:
 
     def delete(
         self,
+        *,
         id_namespace_association_identifier: "capo_cleanrooms.types.id_namespace_association_identifier.IdNamespaceAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_id_namespace_association_output.DeleteIdNamespaceAssociationOutput":
         """<p>Deletes an ID namespace association.</p>
@@ -298,8 +298,8 @@ class IdNamespaceAssociationResource:
 
     def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -362,10 +362,10 @@ class AsyncIdNamespaceAssociationResource:
 
     async def create(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         input_reference_config: "capo_cleanrooms.types.id_namespace_association_input_reference_config.IdNamespaceAssociationInputReferenceConfig",
         name: "capo_cleanrooms.types.generic_resource_name.GenericResourceName",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         tags: Optional["capo_cleanrooms.types.tag_map.TagMap"] = None,
         description: Optional[
@@ -436,9 +436,9 @@ class AsyncIdNamespaceAssociationResource:
 
     async def read(
         self,
+        *,
         id_namespace_association_identifier: "capo_cleanrooms.types.id_namespace_association_identifier.IdNamespaceAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_id_namespace_association_output.GetIdNamespaceAssociationOutput":
         """<p>Retrieves an ID namespace association.</p>
@@ -489,9 +489,9 @@ class AsyncIdNamespaceAssociationResource:
 
     async def update(
         self,
+        *,
         id_namespace_association_identifier: "capo_cleanrooms.types.id_namespace_association_identifier.IdNamespaceAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         name: Optional[
             "capo_cleanrooms.types.generic_resource_name.GenericResourceName"
@@ -560,9 +560,9 @@ class AsyncIdNamespaceAssociationResource:
 
     async def delete(
         self,
+        *,
         id_namespace_association_identifier: "capo_cleanrooms.types.id_namespace_association_identifier.IdNamespaceAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_id_namespace_association_output.DeleteIdNamespaceAssociationOutput":
         """<p>Deletes an ID namespace association.</p>
@@ -613,8 +613,8 @@ class AsyncIdNamespaceAssociationResource:
 
     async def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"

@@ -51,11 +51,11 @@ class Asset:
 
     def create(
         self,
+        *,
         name: "capo_datazone.types.asset_name.AssetName",
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         type_identifier: "capo_datazone.types.asset_type_identifier.AssetTypeIdentifier",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         external_identifier: Optional[
             "capo_datazone.types.external_identifier.ExternalIdentifier"
@@ -166,9 +166,9 @@ class Asset:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_asset_output.GetAssetOutput":
@@ -228,9 +228,9 @@ class Asset:
 
     def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_asset_output.DeleteAssetOutput":
         """<p>Deletes an asset in Amazon DataZone.</p> <ul> <li> <p>--domain-identifier must refer to a valid and existing domain. </p> </li> <li> <p>--identifier must refer to an existing asset in the specified domain.</p> </li> <li> <p>Asset must not be referenced in any existing asset filters.</p> </li> <li> <p>Asset must not be linked to any draft or published data product.</p> </li> <li> <p>User must have delete permissions for the domain and project.</p> </li> </ul>
@@ -282,10 +282,10 @@ class Asset:
 
     def create_asset_revision(
         self,
+        *,
         name: "capo_datazone.types.asset_name.AssetName",
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         type_revision: Optional["capo_datazone.types.revision.Revision"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -393,10 +393,10 @@ class Asset:
 
     def update_asset_owner(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
         target_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.update_asset_owner_output.UpdateAssetOwnerOutput":
@@ -461,11 +461,11 @@ class AsyncAsset:
 
     async def create(
         self,
+        *,
         name: "capo_datazone.types.asset_name.AssetName",
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         type_identifier: "capo_datazone.types.asset_type_identifier.AssetTypeIdentifier",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         external_identifier: Optional[
             "capo_datazone.types.external_identifier.ExternalIdentifier"
@@ -577,9 +577,9 @@ class AsyncAsset:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         revision: Optional["capo_datazone.types.revision.Revision"] = None,
     ) -> "capo_datazone.types.get_asset_output.GetAssetOutput":
@@ -642,9 +642,9 @@ class AsyncAsset:
 
     async def delete(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.delete_asset_output.DeleteAssetOutput":
         """<p>Deletes an asset in Amazon DataZone.</p> <ul> <li> <p>--domain-identifier must refer to a valid and existing domain. </p> </li> <li> <p>--identifier must refer to an existing asset in the specified domain.</p> </li> <li> <p>Asset must not be referenced in any existing asset filters.</p> </li> <li> <p>Asset must not be linked to any draft or published data product.</p> </li> <li> <p>User must have delete permissions for the domain and project.</p> </li> </ul>
@@ -697,10 +697,10 @@ class AsyncAsset:
 
     async def create_asset_revision(
         self,
+        *,
         name: "capo_datazone.types.asset_name.AssetName",
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         type_revision: Optional["capo_datazone.types.revision.Revision"] = None,
         description: Optional["capo_datazone.types.description.Description"] = None,
@@ -809,10 +809,10 @@ class AsyncAsset:
 
     async def update_asset_owner(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
         target_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         client_token: Optional["capo_datazone.types.client_token.ClientToken"] = None,
     ) -> "capo_datazone.types.update_asset_owner_output.UpdateAssetOwnerOutput":

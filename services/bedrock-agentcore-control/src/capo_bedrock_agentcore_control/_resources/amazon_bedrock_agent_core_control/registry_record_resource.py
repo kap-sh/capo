@@ -66,8 +66,8 @@ class RegistryRecordResource:
         self,
         registry_id: "capo_bedrock_agentcore_control.types.registry_identifier.RegistryIdentifier",
         name: "capo_bedrock_agentcore_control.types.registry_record_name.RegistryRecordName",
-        descriptor_type: "capo_bedrock_agentcore_control.types.descriptor_type.DescriptorType",
         *,
+        descriptor_type: "capo_bedrock_agentcore_control.types.descriptor_type.DescriptorType",
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"
@@ -551,9 +551,9 @@ class RegistryRecordResource:
         self,
         registry_id: "capo_bedrock_agentcore_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_bedrock_agentcore_control.types.record_identifier.RecordIdentifier",
+        *,
         status: "capo_bedrock_agentcore_control.types.registry_record_status.RegistryRecordStatus",
         status_reason: str,
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_registry_record_status_response.UpdateRegistryRecordStatusResponse":
         """<p>Updates the status of a registry record. Use this operation to approve, reject, or deprecate a registry record.</p>
@@ -615,8 +615,8 @@ class AsyncRegistryRecordResource:
         self,
         registry_id: "capo_bedrock_agentcore_control.types.registry_identifier.RegistryIdentifier",
         name: "capo_bedrock_agentcore_control.types.registry_record_name.RegistryRecordName",
-        descriptor_type: "capo_bedrock_agentcore_control.types.descriptor_type.DescriptorType",
         *,
+        descriptor_type: "capo_bedrock_agentcore_control.types.descriptor_type.DescriptorType",
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.description.Description"
@@ -1106,9 +1106,9 @@ class AsyncRegistryRecordResource:
         self,
         registry_id: "capo_bedrock_agentcore_control.types.registry_identifier.RegistryIdentifier",
         record_id: "capo_bedrock_agentcore_control.types.record_identifier.RecordIdentifier",
+        *,
         status: "capo_bedrock_agentcore_control.types.registry_record_status.RegistryRecordStatus",
         status_reason: str,
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_registry_record_status_response.UpdateRegistryRecordStatusResponse":
         """<p>Updates the status of a registry record. Use this operation to approve, reject, or deprecate a registry record.</p>

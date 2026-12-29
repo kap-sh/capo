@@ -232,8 +232,8 @@ class AsyncRUMClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_rum.types.arn.Arn",
         *,
+        resource_arn: "capo_rum.types.arn.Arn",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
     ) -> "capo_rum.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Displays the tags associated with a CloudWatch RUM resource.</p>
@@ -280,12 +280,12 @@ class AsyncRUMClient:
 
     async def put_rum_events(
         self,
+        *,
         id: "capo_rum.types.app_monitor_id.AppMonitorId",
         batch_id: str,
         app_monitor_details: "capo_rum.types.app_monitor_details.AppMonitorDetails",
         user_details: "capo_rum.types.user_details.UserDetails",
         rum_events: "capo_rum.types.rum_event_list.RumEventList",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         alias: Optional["capo_rum.types.alias.Alias"] = None,
         session_metadata: Optional["capo_rum.types.json_value.JsonValue"] = None,
@@ -350,9 +350,9 @@ class AsyncRUMClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_rum.types.arn.Arn",
         tags: "capo_rum.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
     ) -> "capo_rum.types.tag_resource_response.TagResourceResponse":
         """<p>Assigns one or more tags (key-value pairs) to the specified CloudWatch RUM resource. Currently, the only resources that can be tagged app monitors.</p> <p>Tags can help you organize and categorize your resources. You can also use them to scope user permissions by granting a user permission to access or change only resources with certain tag values.</p> <p>Tags don't have any semantic meaning to Amazon Web Services and are interpreted strictly as strings of characters.</p> <p>You can use the <code>TagResource</code> action with a resource that already has tags. If you specify a new tag key for the resource, this tag is appended to the list of tags associated with the alarm. If you specify a tag key that is already associated with the resource, the new tag value that you specify replaces the previous value for that tag.</p> <p>You can associate as many as 50 tags with a resource.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a>.</p>
@@ -401,9 +401,9 @@ class AsyncRUMClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_rum.types.arn.Arn",
         tag_keys: "capo_rum.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
     ) -> "capo_rum.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from the specified resource.</p>
@@ -452,8 +452,8 @@ class AsyncRUMClient:
 
     async def get_app_monitor(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
     ) -> "capo_rum.types.get_app_monitor_response.GetAppMonitorResponse":
         """<p>Retrieves the complete configuration information for one app monitor.</p>
@@ -502,8 +502,8 @@ class AsyncRUMClient:
 
     async def update_app_monitor(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         domain: Optional["capo_rum.types.app_monitor_domain.AppMonitorDomain"] = None,
         domain_list: Optional[
@@ -583,8 +583,8 @@ class AsyncRUMClient:
 
     async def delete_app_monitor(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
     ) -> "capo_rum.types.delete_app_monitor_response.DeleteAppMonitorResponse":
         """<p>Deletes an existing app monitor. This immediately stops the collection of data.</p>
@@ -713,10 +713,10 @@ class AsyncRUMClient:
 
     async def batch_create_rum_metric_definitions(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
         metric_definitions: "capo_rum.types.metric_definitions_request.MetricDefinitionsRequest",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -777,10 +777,10 @@ class AsyncRUMClient:
 
     async def batch_delete_rum_metric_definitions(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
         metric_definition_ids: "capo_rum.types.metric_definition_ids.MetricDefinitionIds",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -840,9 +840,9 @@ class AsyncRUMClient:
 
     async def batch_get_rum_metric_definitions(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -908,9 +908,9 @@ class AsyncRUMClient:
 
     async def iter_batch_get_rum_metric_definitions(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -923,9 +923,9 @@ class AsyncRUMClient:
         _token = next_token
         while True:
             _response = await self.batch_get_rum_metric_definitions(
+                config_overrides=config_overrides,
                 app_monitor_name=app_monitor_name,
                 destination=destination,
-                config_overrides=config_overrides,
                 destination_arn=destination_arn,
                 max_results=max_results,
                 next_token=_token,
@@ -940,8 +940,8 @@ class AsyncRUMClient:
 
     async def create_app_monitor(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         domain: Optional["capo_rum.types.app_monitor_domain.AppMonitorDomain"] = None,
         domain_list: Optional[
@@ -1032,8 +1032,8 @@ class AsyncRUMClient:
 
     async def delete_resource_policy(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         policy_revision_id: Optional[
             "capo_rum.types.policy_revision_id.PolicyRevisionId"
@@ -1091,9 +1091,9 @@ class AsyncRUMClient:
 
     async def delete_rum_metrics_destination(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -1151,9 +1151,9 @@ class AsyncRUMClient:
 
     async def get_app_monitor_data(
         self,
+        *,
         name: "capo_rum.types.app_monitor_name.AppMonitorName",
         time_range: "capo_rum.types.time_range.TimeRange",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         filters: Optional["capo_rum.types.query_filters.QueryFilters"] = None,
         max_results: Optional[
@@ -1218,9 +1218,9 @@ class AsyncRUMClient:
 
     async def iter_get_app_monitor_data(
         self,
+        *,
         name: "capo_rum.types.app_monitor_name.AppMonitorName",
         time_range: "capo_rum.types.time_range.TimeRange",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         filters: Optional["capo_rum.types.query_filters.QueryFilters"] = None,
         max_results: Optional[
@@ -1231,9 +1231,9 @@ class AsyncRUMClient:
         _token = next_token
         while True:
             _response = await self.get_app_monitor_data(
+                config_overrides=config_overrides,
                 name=name,
                 time_range=time_range,
-                config_overrides=config_overrides,
                 filters=filters,
                 max_results=max_results,
                 next_token=_token,
@@ -1248,8 +1248,8 @@ class AsyncRUMClient:
 
     async def get_resource_policy(
         self,
-        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
     ) -> "capo_rum.types.get_resource_policy_response.GetResourcePolicyResponse":
         """<p>Use this operation to retrieve information about a resource-based policy that is attached to an app monitor.</p>
@@ -1300,8 +1300,8 @@ class AsyncRUMClient:
 
     async def list_rum_metrics_destinations(
         self,
-        app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         max_results: Optional[
             "capo_rum.types.max_results_integer.MaxResultsInteger"
@@ -1359,8 +1359,8 @@ class AsyncRUMClient:
 
     async def iter_list_rum_metrics_destinations(
         self,
-        app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         *,
+        app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         max_results: Optional[
             "capo_rum.types.max_results_integer.MaxResultsInteger"
@@ -1370,8 +1370,8 @@ class AsyncRUMClient:
         _token = next_token
         while True:
             _response = await self.list_rum_metrics_destinations(
-                app_monitor_name=app_monitor_name,
                 config_overrides=config_overrides,
+                app_monitor_name=app_monitor_name,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1385,9 +1385,9 @@ class AsyncRUMClient:
 
     async def put_resource_policy(
         self,
+        *,
         name: "capo_rum.types.app_monitor_name.AppMonitorName",
         policy_document: str,
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         policy_revision_id: Optional[
             "capo_rum.types.policy_revision_id.PolicyRevisionId"
@@ -1448,9 +1448,9 @@ class AsyncRUMClient:
 
     async def put_rum_metrics_destination(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"
@@ -1512,11 +1512,11 @@ class AsyncRUMClient:
 
     async def update_rum_metric_definition(
         self,
+        *,
         app_monitor_name: "capo_rum.types.app_monitor_name.AppMonitorName",
         destination: "capo_rum.types.metric_destination.MetricDestination",
         metric_definition: "capo_rum.types.metric_definition_request.MetricDefinitionRequest",
         metric_definition_id: "capo_rum.types.metric_definition_id.MetricDefinitionId",
-        *,
         config_overrides: Optional[AsyncRUMClientConfig] = None,
         destination_arn: Optional[
             "capo_rum.types.destination_arn.DestinationArn"

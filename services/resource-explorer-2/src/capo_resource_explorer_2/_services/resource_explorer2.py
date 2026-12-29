@@ -303,9 +303,9 @@ class ResourceExplorer2Client:
 
     def create_resource_explorer_setup(
         self,
+        *,
         region_list: "capo_resource_explorer_2.types.region_list.RegionList",
         view_name: str,
-        *,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
         aggregator_regions: Optional[
             "capo_resource_explorer_2.types.region_list.RegionList"
@@ -580,8 +580,8 @@ class ResourceExplorer2Client:
 
     def get_managed_view(
         self,
-        managed_view_arn: str,
         *,
+        managed_view_arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.get_managed_view_output.GetManagedViewOutput":
         """<p>Retrieves details of the specified <a href="https://docs.aws.amazon.com/resource-explorer/latest/userguide/aws-managed-views.html">Amazon Web Services-managed view</a>. </p>
@@ -642,8 +642,8 @@ class ResourceExplorer2Client:
 
     def get_resource_explorer_setup(
         self,
-        task_id: str,
         *,
+        task_id: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -709,8 +709,8 @@ class ResourceExplorer2Client:
 
     def iter_get_resource_explorer_setup(
         self,
-        task_id: str,
         *,
+        task_id: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -718,8 +718,8 @@ class ResourceExplorer2Client:
         _token = next_token
         while True:
             _response = self.get_resource_explorer_setup(
-                task_id=task_id,
                 config_overrides=config_overrides,
+                task_id=task_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -775,8 +775,8 @@ class ResourceExplorer2Client:
 
     def get_service_view(
         self,
-        service_view_arn: str,
         *,
+        service_view_arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.get_service_view_output.GetServiceViewOutput":
         """<p>Retrieves details about a specific Resource Explorer service view. This operation returns the configuration and properties of the specified view.</p>
@@ -836,8 +836,8 @@ class ResourceExplorer2Client:
 
     def list_indexes_for_members(
         self,
-        account_id_list: "capo_resource_explorer_2.types.account_id_list.AccountIdList",
         *,
+        account_id_list: "capo_resource_explorer_2.types.account_id_list.AccountIdList",
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -892,8 +892,8 @@ class ResourceExplorer2Client:
 
     def iter_list_indexes_for_members(
         self,
-        account_id_list: "capo_resource_explorer_2.types.account_id_list.AccountIdList",
         *,
+        account_id_list: "capo_resource_explorer_2.types.account_id_list.AccountIdList",
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -901,8 +901,8 @@ class ResourceExplorer2Client:
         _token = next_token
         while True:
             _response = self.list_indexes_for_members(
-                account_id_list=account_id_list,
                 config_overrides=config_overrides,
+                account_id_list=account_id_list,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1404,8 +1404,8 @@ class ResourceExplorer2Client:
 
     def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Lists the tags that are attached to the specified resource.</p>
@@ -1464,8 +1464,8 @@ class ResourceExplorer2Client:
 
     def search(
         self,
-        query_string: "capo_resource_explorer_2.types.query_string.QueryString",
         *,
+        query_string: "capo_resource_explorer_2.types.query_string.QueryString",
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
         max_results: Optional[int] = None,
         view_arn: Optional[str] = None,
@@ -1533,8 +1533,8 @@ class ResourceExplorer2Client:
 
     def iter_search(
         self,
-        query_string: "capo_resource_explorer_2.types.query_string.QueryString",
         *,
+        query_string: "capo_resource_explorer_2.types.query_string.QueryString",
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
         max_results: Optional[int] = None,
         view_arn: Optional[str] = None,
@@ -1543,8 +1543,8 @@ class ResourceExplorer2Client:
         _token = next_token
         while True:
             _response = self.search(
-                query_string=query_string,
                 config_overrides=config_overrides,
+                query_string=query_string,
                 max_results=max_results,
                 view_arn=view_arn,
                 next_token=_token,
@@ -1559,8 +1559,8 @@ class ResourceExplorer2Client:
 
     def tag_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
         tags: Optional["capo_resource_explorer_2.types.tag_map.TagMap"] = None,
     ) -> "capo_resource_explorer_2.types.tag_resource_output.TagResourceOutput":
@@ -1623,9 +1623,9 @@ class ResourceExplorer2Client:
 
     def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_resource_explorer_2.types.string_list.StringList",
-        *,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes one or more tag key and value pairs from an Amazon Web Services Resource Explorer view or index.</p>
@@ -1750,9 +1750,9 @@ class ResourceExplorer2Client:
 
     def update_index_type(
         self,
+        *,
         arn: str,
         type: "capo_resource_explorer_2.types.index_type.IndexType",
-        *,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> (
         "capo_resource_explorer_2.types.update_index_type_output.UpdateIndexTypeOutput"
@@ -1806,8 +1806,8 @@ class ResourceExplorer2Client:
 
     def delete_index(
         self,
-        arn: str,
         *,
+        arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.delete_index_output.DeleteIndexOutput":
         """<p>Deletes the specified index and turns off Amazon Web Services Resource Explorer in the specified Amazon Web Services Region. When you delete an index, Resource Explorer stops discovering and indexing resources in that Region. Resource Explorer also deletes all views in that Region. These actions occur as asynchronous background tasks. You can check to see when the actions are complete by using the <a>GetIndex</a> operation and checking the <code>Status</code> response value.</p> <note> <p>If the index you delete is the aggregator index for the Amazon Web Services account, you must wait 24 hours before you can promote another local index to be the aggregator index for the account. Users can't perform account-wide searches using Resource Explorer until another aggregator index is configured.</p> </note>
@@ -1945,8 +1945,8 @@ class ResourceExplorer2Client:
 
     def create_view(
         self,
-        view_name: "capo_resource_explorer_2.types.view_name.ViewName",
         *,
+        view_name: "capo_resource_explorer_2.types.view_name.ViewName",
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
         client_token: Optional[str] = None,
         included_properties: Optional[
@@ -2042,8 +2042,8 @@ class ResourceExplorer2Client:
 
     def get_view(
         self,
-        view_arn: str,
         *,
+        view_arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.get_view_output.GetViewOutput":
         """<p>Retrieves details of the specified view.</p>
@@ -2101,8 +2101,8 @@ class ResourceExplorer2Client:
 
     def update_view(
         self,
-        view_arn: str,
         *,
+        view_arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
         included_properties: Optional[
             "capo_resource_explorer_2.types.included_property_list.IncludedPropertyList"
@@ -2184,8 +2184,8 @@ class ResourceExplorer2Client:
 
     def delete_view(
         self,
-        view_arn: str,
         *,
+        view_arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.delete_view_output.DeleteViewOutput":
         """<p>Deletes the specified view.</p> <p>If the specified view is the default view for its Amazon Web Services Region, then all <a>Search</a> operations in that Region must explicitly specify the view to use until you configure a new default by calling the <a>AssociateDefaultView</a> operation.</p>
@@ -2308,8 +2308,8 @@ class ResourceExplorer2Client:
 
     def associate_default_view(
         self,
-        view_arn: str,
         *,
+        view_arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.associate_default_view_output.AssociateDefaultViewOutput":
         """<p>Sets the specified view as the default for the Amazon Web Services Region in which you call this operation. When a user performs a <a>Search</a> that doesn't explicitly specify which view to use, then Amazon Web Services Resource Explorer automatically chooses this default view for searches performed in this Amazon Web Services Region.</p> <p>If an Amazon Web Services Region doesn't have a default view configured, then users must explicitly specify a view with every <code>Search</code> operation performed in that Region.</p>

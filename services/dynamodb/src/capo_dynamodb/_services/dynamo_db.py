@@ -416,8 +416,8 @@ class DynamoDBClient:
 
     def batch_execute_statement(
         self,
-        statements: "capo_dynamodb.types.parti_ql_batch_request.PartiQLBatchRequest",
         *,
+        statements: "capo_dynamodb.types.parti_ql_batch_request.PartiQLBatchRequest",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         return_consumed_capacity: Optional[
             "capo_dynamodb.types.return_consumed_capacity.ReturnConsumedCapacity"
@@ -470,8 +470,8 @@ class DynamoDBClient:
 
     def batch_get_item(
         self,
-        request_items: "capo_dynamodb.types.batch_get_request_map.BatchGetRequestMap",
         *,
+        request_items: "capo_dynamodb.types.batch_get_request_map.BatchGetRequestMap",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         return_consumed_capacity: Optional[
             "capo_dynamodb.types.return_consumed_capacity.ReturnConsumedCapacity"
@@ -531,8 +531,8 @@ class DynamoDBClient:
 
     def batch_write_item(
         self,
-        request_items: "capo_dynamodb.types.batch_write_item_request_map.BatchWriteItemRequestMap",
         *,
+        request_items: "capo_dynamodb.types.batch_write_item_request_map.BatchWriteItemRequestMap",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         return_consumed_capacity: Optional[
             "capo_dynamodb.types.return_consumed_capacity.ReturnConsumedCapacity"
@@ -600,8 +600,8 @@ class DynamoDBClient:
 
     def cancel_bulk_operation(
         self,
-        bulk_operation_arn: "capo_dynamodb.types.bulk_operation_arn.BulkOperationArn",
         *,
+        bulk_operation_arn: "capo_dynamodb.types.bulk_operation_arn.BulkOperationArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.cancel_bulk_operation_output.CancelBulkOperationOutput":
         """<p>Cancels an in-progress bulk operation asynchronously. Cancellation doesn't remove items that the operation has already written. Use <code>DescribeBulkOperation</code> to monitor the operation until it reaches a terminal status.</p>
@@ -646,9 +646,9 @@ class DynamoDBClient:
 
     def create_backup(
         self,
+        *,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
         backup_name: "capo_dynamodb.types.backup_name.BackupName",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.create_backup_output.CreateBackupOutput":
         """<p>Creates a backup for an existing table.</p> <p> Each time you create an on-demand backup, the entire table data is backed up. There is no limit to the number of on-demand backups that can be taken. </p> <p> When you create an on-demand backup, a time marker of the request is cataloged, and the backup is created asynchronously, by applying all changes until the time of the request to the last full table snapshot. Backup requests are processed instantaneously and become available for restore within minutes. </p> <p>You can call <code>CreateBackup</code> at a maximum rate of 50 times per second.</p> <p>All backups in DynamoDB work without consuming any provisioned throughput on the table.</p> <p> If you submit a backup request on 2018-12-14 at 14:25:00, the backup is guaranteed to contain all data committed to the table up to 14:24:00, and data committed after 14:26:00 will not be. The backup might contain data modifications made between 14:24:00 and 14:26:00. On-demand backup does not support causal consistency. </p> <p> Along with data, the following are also included on the backups: </p> <ul> <li> <p>Global secondary indexes (GSIs)</p> </li> <li> <p>Local secondary indexes (LSIs)</p> </li> <li> <p>Streams</p> </li> <li> <p>Provisioned read and write capacity</p> </li> </ul>
@@ -700,9 +700,9 @@ class DynamoDBClient:
 
     def create_global_table(
         self,
+        *,
         global_table_name: "capo_dynamodb.types.table_name.TableName",
         replication_group: "capo_dynamodb.types.replica_list.ReplicaList",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.create_global_table_output.CreateGlobalTableOutput":
         """<p>Creates a global table from an existing table. A global table creates a replication relationship between two or more DynamoDB tables with the same table name in the provided Regions. </p> <important> <p>This documentation is for version 2017.11.29 (Legacy) of global tables, which should be avoided for new global tables. Customers should use <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html">Global Tables version 2019.11.21 (Current)</a> when possible, because it provides greater flexibility, higher efficiency, and consumes less write capacity than 2017.11.29 (Legacy).</p> <p>To determine which version you're using, see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html">Determining the global table version you are using</a>. To update existing global tables from version 2017.11.29 (Legacy) to version 2019.11.21 (Current), see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html">Upgrading global tables</a>.</p> </important> <p>If you want to add a new replica table to a global table, each of the following conditions must be true:</p> <ul> <li> <p>The table must have the same primary key as all of the other replicas.</p> </li> <li> <p>The table must have the same name as all of the other replicas.</p> </li> <li> <p>The table must have DynamoDB Streams enabled, with the stream containing both the new and the old images of the item.</p> </li> <li> <p>None of the replica tables in the global table can contain any data.</p> </li> </ul> <p> If global secondary indexes are specified, then the following conditions must also be met: </p> <ul> <li> <p> The global secondary indexes must have the same name. </p> </li> <li> <p> The global secondary indexes must have the same hash key and sort key (if present). </p> </li> </ul> <p> If local secondary indexes are specified, then the following conditions must also be met: </p> <ul> <li> <p> The local secondary indexes must have the same name. </p> </li> <li> <p> The local secondary indexes must have the same hash key and sort key (if present). </p> </li> </ul> <important> <p> Write capacity settings should be set consistently across your replica tables and secondary indexes. DynamoDB strongly recommends enabling auto scaling to manage the write capacity settings for all of your global tables replicas and indexes. </p> <p> If you prefer to manage write capacity settings manually, you should provision equal replicated write capacity units to your replica tables. You should also provision equal replicated write capacity units to matching secondary indexes across your global table. </p> </important>
@@ -752,8 +752,8 @@ class DynamoDBClient:
 
     def create_table(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         attribute_definitions: Optional[
             "capo_dynamodb.types.attribute_definitions.AttributeDefinitions"
@@ -896,8 +896,8 @@ class DynamoDBClient:
 
     def delete_backup(
         self,
-        backup_arn: "capo_dynamodb.types.backup_arn.BackupArn",
         *,
+        backup_arn: "capo_dynamodb.types.backup_arn.BackupArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.delete_backup_output.DeleteBackupOutput":
         """<p>Deletes an existing backup of a table.</p> <p>You can call <code>DeleteBackup</code> at a maximum rate of 10 times per second.</p>
@@ -945,9 +945,9 @@ class DynamoDBClient:
 
     def delete_item(
         self,
+        *,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
         key: "capo_dynamodb.types.key.Key",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         expected: Optional[
             "capo_dynamodb.types.expected_attribute_map.ExpectedAttributeMap"
@@ -1061,8 +1061,8 @@ class DynamoDBClient:
 
     def delete_resource_policy(
         self,
-        resource_arn: "capo_dynamodb.types.resource_arn_string.ResourceArnString",
         *,
+        resource_arn: "capo_dynamodb.types.resource_arn_string.ResourceArnString",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         expected_revision_id: Optional[
             "capo_dynamodb.types.policy_revision_id.PolicyRevisionId"
@@ -1117,8 +1117,8 @@ class DynamoDBClient:
 
     def delete_table(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.delete_table_output.DeleteTableOutput":
         """<p>The <code>DeleteTable</code> operation deletes a table and all of its items. After a <code>DeleteTable</code> request, the specified table is in the <code>DELETING</code> state until DynamoDB completes the deletion. If the table is in the <code>ACTIVE</code> state, you can delete it. If a table is in <code>CREATING</code> or <code>UPDATING</code> states, then DynamoDB returns a <code>ResourceInUseException</code>. If the specified table does not exist, DynamoDB returns a <code>ResourceNotFoundException</code>. If table is already in the <code>DELETING</code> state, no error is returned. </p> <note> <p>DynamoDB might continue to accept data read and write operations, such as <code>GetItem</code> and <code>PutItem</code>, on a table in the <code>DELETING</code> state until the table deletion is complete. For the full list of table states, see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TableDescription.html#DDB-Type-TableDescription-TableStatus">TableStatus</a>.</p> </note> <p>When you delete a table, any indexes on that table are also deleted.</p> <p>If you have DynamoDB Streams enabled on the table, then the corresponding stream on that table goes into the <code>DISABLED</code> state, and the stream is automatically deleted after 24 hours.</p> <p>Use the <code>DescribeTable</code> action to check the status of the table. </p>
@@ -1172,8 +1172,8 @@ class DynamoDBClient:
 
     def describe_backup(
         self,
-        backup_arn: "capo_dynamodb.types.backup_arn.BackupArn",
         *,
+        backup_arn: "capo_dynamodb.types.backup_arn.BackupArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.describe_backup_output.DescribeBackupOutput":
         """<p>Describes an existing backup of a table.</p> <p>You can call <code>DescribeBackup</code> at a maximum rate of 10 times per second.</p>
@@ -1219,8 +1219,8 @@ class DynamoDBClient:
 
     def describe_bulk_operation(
         self,
-        bulk_operation_arn: "capo_dynamodb.types.bulk_operation_arn.BulkOperationArn",
         *,
+        bulk_operation_arn: "capo_dynamodb.types.bulk_operation_arn.BulkOperationArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> (
         "capo_dynamodb.types.describe_bulk_operation_output.DescribeBulkOperationOutput"
@@ -1267,8 +1267,8 @@ class DynamoDBClient:
 
     def wait_until_bulk_operation_completed(
         self,
-        bulk_operation_arn: "capo_dynamodb.types.bulk_operation_arn.BulkOperationArn",
         *,
+        bulk_operation_arn: "capo_dynamodb.types.bulk_operation_arn.BulkOperationArn",
         max_wait_time: float,
         min_delay: float = 20,
         max_delay: float = 120,
@@ -1279,10 +1279,10 @@ class DynamoDBClient:
         """Wait until a bulk operation is completed.
 
         Args:
-            bulk_operation_arn (str): <p>The Amazon Resource Name (ARN) of the bulk operation to describe.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            bulk_operation_arn (str): <p>The Amazon Resource Name (ARN) of the bulk operation to describe.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1291,8 +1291,8 @@ class DynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_bulk_operation(  # noqa: F841
-                    bulk_operation_arn=bulk_operation_arn,
                     config_overrides=config_overrides,
+                    bulk_operation_arn=bulk_operation_arn,
                 )
             except ServiceError as e:
                 op_error = e
@@ -1349,8 +1349,8 @@ class DynamoDBClient:
 
     def describe_continuous_backups(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.describe_continuous_backups_output.DescribeContinuousBackupsOutput":
         """<p>Checks the status of continuous backups and point in time recovery on the specified table. Continuous backups are <code>ENABLED</code> on all tables at table creation. If point in time recovery is enabled, <code>PointInTimeRecoveryStatus</code> will be set to ENABLED.</p> <p> After continuous backups and point in time recovery are enabled, you can restore to any point in time within <code>EarliestRestorableDateTime</code> and <code>LatestRestorableDateTime</code>. </p> <p> <code>LatestRestorableDateTime</code> is typically 5 minutes before the current time. You can restore your table to any point in time in the last 35 days. You can set the recovery period to any value between 1 and 35 days. </p> <p>You can call <code>DescribeContinuousBackups</code> at a maximum rate of 10 times per second.</p>
@@ -1396,8 +1396,8 @@ class DynamoDBClient:
 
     def describe_contributor_insights(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         index_name: Optional["capo_dynamodb.types.index_name.IndexName"] = None,
     ) -> "capo_dynamodb.types.describe_contributor_insights_output.DescribeContributorInsightsOutput":
@@ -1446,8 +1446,8 @@ class DynamoDBClient:
 
     def wait_until_contributor_insights_enabled(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         max_wait_time: float,
         min_delay: float = 20,
         max_delay: float = 120,
@@ -1457,10 +1457,10 @@ class DynamoDBClient:
         """Wait for contributor_insights_enabled.
 
         Args:
-            table_name (str): <p>The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            table_name (str): <p>The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.</p>
             index_name (str, optional): <p>The name of the global secondary index to describe, if applicable.</p>
         """
         start = time.monotonic()
@@ -1470,8 +1470,8 @@ class DynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_contributor_insights(  # noqa: F841
-                    table_name=table_name,
                     config_overrides=config_overrides,
+                    table_name=table_name,
                     index_name=index_name,
                 )
             except ServiceError as e:
@@ -1542,8 +1542,8 @@ class DynamoDBClient:
 
     def describe_export(
         self,
-        export_arn: "capo_dynamodb.types.export_arn.ExportArn",
         *,
+        export_arn: "capo_dynamodb.types.export_arn.ExportArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.describe_export_output.DescribeExportOutput":
         """<p>Describes an existing table export.</p>
@@ -1589,8 +1589,8 @@ class DynamoDBClient:
 
     def wait_until_export_completed(
         self,
-        export_arn: "capo_dynamodb.types.export_arn.ExportArn",
         *,
+        export_arn: "capo_dynamodb.types.export_arn.ExportArn",
         max_wait_time: float,
         min_delay: float = 20,
         max_delay: float = 120,
@@ -1599,10 +1599,10 @@ class DynamoDBClient:
         """Wait for export_completed.
 
         Args:
-            export_arn (str): <p>The Amazon Resource Name (ARN) associated with the export.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            export_arn (str): <p>The Amazon Resource Name (ARN) associated with the export.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1611,7 +1611,7 @@ class DynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_export(  # noqa: F841
-                    export_arn=export_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, export_arn=export_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -1645,8 +1645,8 @@ class DynamoDBClient:
 
     def describe_global_table(
         self,
-        global_table_name: "capo_dynamodb.types.table_name.TableName",
         *,
+        global_table_name: "capo_dynamodb.types.table_name.TableName",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.describe_global_table_output.DescribeGlobalTableOutput":
         """<p>Returns information about the specified global table.</p> <important> <p>This documentation is for version 2017.11.29 (Legacy) of global tables, which should be avoided for new global tables. Customers should use <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html">Global Tables version 2019.11.21 (Current)</a> when possible, because it provides greater flexibility, higher efficiency, and consumes less write capacity than 2017.11.29 (Legacy).</p> <p>To determine which version you're using, see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html">Determining the global table version you are using</a>. To update existing global tables from version 2017.11.29 (Legacy) to version 2019.11.21 (Current), see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html">Upgrading global tables</a>.</p> </important>
@@ -1692,8 +1692,8 @@ class DynamoDBClient:
 
     def describe_global_table_settings(
         self,
-        global_table_name: "capo_dynamodb.types.table_name.TableName",
         *,
+        global_table_name: "capo_dynamodb.types.table_name.TableName",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.describe_global_table_settings_output.DescribeGlobalTableSettingsOutput":
         """<p>Describes Region-specific settings for a global table.</p> <important> <p>This documentation is for version 2017.11.29 (Legacy) of global tables, which should be avoided for new global tables. Customers should use <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html">Global Tables version 2019.11.21 (Current)</a> when possible, because it provides greater flexibility, higher efficiency, and consumes less write capacity than 2017.11.29 (Legacy).</p> <p>To determine which version you're using, see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html">Determining the global table version you are using</a>. To update existing global tables from version 2017.11.29 (Legacy) to version 2019.11.21 (Current), see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html">Upgrading global tables</a>.</p> </important>
@@ -1739,8 +1739,8 @@ class DynamoDBClient:
 
     def describe_import(
         self,
-        import_arn: "capo_dynamodb.types.import_arn.ImportArn",
         *,
+        import_arn: "capo_dynamodb.types.import_arn.ImportArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.describe_import_output.DescribeImportOutput":
         """<p> Represents the properties of the import. </p>
@@ -1784,8 +1784,8 @@ class DynamoDBClient:
 
     def wait_until_import_completed(
         self,
-        import_arn: "capo_dynamodb.types.import_arn.ImportArn",
         *,
+        import_arn: "capo_dynamodb.types.import_arn.ImportArn",
         max_wait_time: float,
         min_delay: float = 20,
         max_delay: float = 120,
@@ -1794,10 +1794,10 @@ class DynamoDBClient:
         """Wait for import_completed.
 
         Args:
-            import_arn (str): <p> The Amazon Resource Name (ARN) associated with the table you're importing to. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            import_arn (str): <p> The Amazon Resource Name (ARN) associated with the table you're importing to. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1806,7 +1806,7 @@ class DynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_import(  # noqa: F841
-                    import_arn=import_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, import_arn=import_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -1849,8 +1849,8 @@ class DynamoDBClient:
 
     def describe_kinesis_streaming_destination(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.describe_kinesis_streaming_destination_output.DescribeKinesisStreamingDestinationOutput":
         """<p>Returns information about the status of Kinesis streaming.</p>
@@ -1896,8 +1896,8 @@ class DynamoDBClient:
 
     def wait_until_kinesis_streaming_destination_active(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         max_wait_time: float,
         min_delay: float = 20,
         max_delay: float = 120,
@@ -1906,10 +1906,10 @@ class DynamoDBClient:
         """Wait for kinesis_streaming_destination_active.
 
         Args:
-            table_name (str): <p>The name of the table being described. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            table_name (str): <p>The name of the table being described. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1918,7 +1918,7 @@ class DynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_kinesis_streaming_destination(  # noqa: F841
-                    table_name=table_name, config_overrides=config_overrides
+                    config_overrides=config_overrides, table_name=table_name
                 )
             except ServiceError as e:
                 op_error = e
@@ -2003,8 +2003,8 @@ class DynamoDBClient:
 
     def describe_table(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.describe_table_output.DescribeTableOutput":
         """<p>Returns information about the table, including the current status of the table, when it was created, the primary key schema, and any indexes on the table.</p> <note> <p>If you issue a <code>DescribeTable</code> request immediately after a <code>CreateTable</code> request, DynamoDB might return a <code>ResourceNotFoundException</code>. This is because <code>DescribeTable</code> uses an eventually consistent query, and the metadata for your table might not be available at that moment. Wait for a few seconds, and then try the <code>DescribeTable</code> request again.</p> </note>
@@ -2050,8 +2050,8 @@ class DynamoDBClient:
 
     def wait_until_table_exists(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         max_wait_time: float,
         min_delay: float = 20,
         max_delay: float = 120,
@@ -2060,10 +2060,10 @@ class DynamoDBClient:
         """Wait for table_exists.
 
         Args:
-            table_name (str): <p>The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            table_name (str): <p>The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2072,7 +2072,7 @@ class DynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_table(  # noqa: F841
-                    table_name=table_name, config_overrides=config_overrides
+                    config_overrides=config_overrides, table_name=table_name
                 )
             except ServiceError as e:
                 op_error = e
@@ -2099,8 +2099,8 @@ class DynamoDBClient:
 
     def wait_until_table_not_exists(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         max_wait_time: float,
         min_delay: float = 20,
         max_delay: float = 120,
@@ -2109,10 +2109,10 @@ class DynamoDBClient:
         """Wait for table_not_exists.
 
         Args:
-            table_name (str): <p>The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            table_name (str): <p>The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -2121,7 +2121,7 @@ class DynamoDBClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.describe_table(  # noqa: F841
-                    table_name=table_name, config_overrides=config_overrides
+                    config_overrides=config_overrides, table_name=table_name
                 )
             except ServiceError as e:
                 op_error = e
@@ -2142,8 +2142,8 @@ class DynamoDBClient:
 
     def describe_table_replica_auto_scaling(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.describe_table_replica_auto_scaling_output.DescribeTableReplicaAutoScalingOutput":
         """<p>Describes auto scaling settings across replicas of the global table at once.</p>
@@ -2188,8 +2188,8 @@ class DynamoDBClient:
 
     def describe_time_to_live(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.describe_time_to_live_output.DescribeTimeToLiveOutput":
         """<p>Gives a description of the Time to Live (TTL) status on the specified table. </p>
@@ -2235,9 +2235,9 @@ class DynamoDBClient:
 
     def disable_kinesis_streaming_destination(
         self,
+        *,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
         stream_arn: "capo_dynamodb.types.stream_arn.StreamArn",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         enable_kinesis_streaming_configuration: Optional[
             "capo_dynamodb.types.enable_kinesis_streaming_configuration.EnableKinesisStreamingConfiguration"
@@ -2295,9 +2295,9 @@ class DynamoDBClient:
 
     def enable_kinesis_streaming_destination(
         self,
+        *,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
         stream_arn: "capo_dynamodb.types.stream_arn.StreamArn",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         enable_kinesis_streaming_configuration: Optional[
             "capo_dynamodb.types.enable_kinesis_streaming_configuration.EnableKinesisStreamingConfiguration"
@@ -2355,8 +2355,8 @@ class DynamoDBClient:
 
     def execute_statement(
         self,
-        statement: "capo_dynamodb.types.parti_ql_statement.PartiQLStatement",
         *,
+        statement: "capo_dynamodb.types.parti_ql_statement.PartiQLStatement",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         parameters: Optional[
             "capo_dynamodb.types.prepared_statement_parameters.PreparedStatementParameters"
@@ -2445,8 +2445,8 @@ class DynamoDBClient:
 
     def execute_transaction(
         self,
-        transact_statements: "capo_dynamodb.types.parameterized_statements.ParameterizedStatements",
         *,
+        transact_statements: "capo_dynamodb.types.parameterized_statements.ParameterizedStatements",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         client_request_token: Optional[
             "capo_dynamodb.types.client_request_token.ClientRequestToken"
@@ -2510,9 +2510,9 @@ class DynamoDBClient:
 
     def export_table_to_point_in_time(
         self,
+        *,
         table_arn: "capo_dynamodb.types.table_arn.TableArn",
         s3_bucket: "capo_dynamodb.types.s3_bucket.S3Bucket",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         export_time: Optional["capo_dynamodb.types.export_time.ExportTime"] = None,
         client_token: Optional["capo_dynamodb.types.client_token.ClientToken"] = None,
@@ -2618,9 +2618,9 @@ class DynamoDBClient:
 
     def get_item(
         self,
+        *,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
         key: "capo_dynamodb.types.key.Key",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         attributes_to_get: Optional[
             "capo_dynamodb.types.attribute_name_list.AttributeNameList"
@@ -2704,8 +2704,8 @@ class DynamoDBClient:
 
     def get_resource_policy(
         self,
-        resource_arn: "capo_dynamodb.types.resource_arn_string.ResourceArnString",
         *,
+        resource_arn: "capo_dynamodb.types.resource_arn_string.ResourceArnString",
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.get_resource_policy_output.GetResourcePolicyOutput":
         """<p>Returns the resource-based policy document attached to the resource, which can be a table or stream, in JSON format.</p> <p> <code>GetResourcePolicy</code> follows an <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html"> <i>eventually consistent</i> </a> model. The following list describes the outcomes when you issue the <code>GetResourcePolicy</code> request immediately after issuing another request:</p> <ul> <li> <p>If you issue a <code>GetResourcePolicy</code> request immediately after a <code>PutResourcePolicy</code> request, DynamoDB might return a <code>PolicyNotFoundException</code>.</p> </li> <li> <p>If you issue a <code>GetResourcePolicy</code>request immediately after a <code>DeleteResourcePolicy</code> request, DynamoDB might return the policy that was present before the deletion request.</p> </li> <li> <p>If you issue a <code>GetResourcePolicy</code> request immediately after a <code>CreateTable</code> request, which includes a resource-based policy, DynamoDB might return a <code>ResourceNotFoundException</code> or a <code>PolicyNotFoundException</code>.</p> </li> </ul> <p>Because <code>GetResourcePolicy</code> uses an <i>eventually consistent</i> query, the metadata for your policy or table might not be available at that moment. Wait for a few seconds, and then retry the <code>GetResourcePolicy</code> request.</p> <p>After a <code>GetResourcePolicy</code> request returns a policy created using the <code>PutResourcePolicy</code> request, the policy will be applied in the authorization of requests to the resource. Because this process is eventually consistent, it will take some time to apply the policy to all requests to a resource. Policies that you attach while creating a table using the <code>CreateTable</code> request will always be applied to all requests for that table.</p>
@@ -2752,10 +2752,10 @@ class DynamoDBClient:
 
     def import_table(
         self,
+        *,
         s3_bucket_source: "capo_dynamodb.types.s3_bucket_source.S3BucketSource",
         input_format: "capo_dynamodb.types.input_format.InputFormat",
         table_creation_parameters: "capo_dynamodb.types.table_creation_parameters.TableCreationParameters",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         client_token: Optional["capo_dynamodb.types.client_token.ClientToken"] = None,
         input_format_options: Optional[
@@ -3374,8 +3374,8 @@ class DynamoDBClient:
 
     def list_tags_of_resource(
         self,
-        resource_arn: "capo_dynamodb.types.resource_arn_string.ResourceArnString",
         *,
+        resource_arn: "capo_dynamodb.types.resource_arn_string.ResourceArnString",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         next_token: Optional[
             "capo_dynamodb.types.next_token_string.NextTokenString"
@@ -3427,9 +3427,9 @@ class DynamoDBClient:
 
     def put_item(
         self,
+        *,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
         item: "capo_dynamodb.types.put_item_input_attribute_map.PutItemInputAttributeMap",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         expected: Optional[
             "capo_dynamodb.types.expected_attribute_map.ExpectedAttributeMap"
@@ -3541,9 +3541,9 @@ class DynamoDBClient:
 
     def put_resource_policy(
         self,
+        *,
         resource_arn: "capo_dynamodb.types.resource_arn_string.ResourceArnString",
         policy: "capo_dynamodb.types.resource_policy.ResourcePolicy",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         expected_revision_id: Optional[
             "capo_dynamodb.types.policy_revision_id.PolicyRevisionId"
@@ -3608,8 +3608,8 @@ class DynamoDBClient:
 
     def query(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         index_name: Optional["capo_dynamodb.types.index_name.IndexName"] = None,
         select: Optional["capo_dynamodb.types.select.Select"] = None,
@@ -3749,8 +3749,8 @@ class DynamoDBClient:
 
     def iter_query(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         index_name: Optional["capo_dynamodb.types.index_name.IndexName"] = None,
         select: Optional["capo_dynamodb.types.select.Select"] = None,
@@ -3798,8 +3798,8 @@ class DynamoDBClient:
         _token = exclusive_start_key
         while True:
             _response = self.query(
-                table_name=table_name,
                 config_overrides=config_overrides,
+                table_name=table_name,
                 index_name=index_name,
                 select=select,
                 attributes_to_get=attributes_to_get,
@@ -3827,9 +3827,9 @@ class DynamoDBClient:
 
     def restore_table_from_backup(
         self,
+        *,
         target_table_name: "capo_dynamodb.types.table_name.TableName",
         backup_arn: "capo_dynamodb.types.backup_arn.BackupArn",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         billing_mode_override: Optional[
             "capo_dynamodb.types.billing_mode.BillingMode"
@@ -3922,8 +3922,8 @@ class DynamoDBClient:
 
     def restore_table_to_point_in_time(
         self,
-        target_table_name: "capo_dynamodb.types.table_name.TableName",
         *,
+        target_table_name: "capo_dynamodb.types.table_name.TableName",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         source_table_arn: Optional["capo_dynamodb.types.table_arn.TableArn"] = None,
         source_table_name: Optional["capo_dynamodb.types.table_name.TableName"] = None,
@@ -4033,8 +4033,8 @@ class DynamoDBClient:
 
     def scan(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         index_name: Optional["capo_dynamodb.types.index_name.IndexName"] = None,
         attributes_to_get: Optional[
@@ -4166,8 +4166,8 @@ class DynamoDBClient:
 
     def iter_scan(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         index_name: Optional["capo_dynamodb.types.index_name.IndexName"] = None,
         attributes_to_get: Optional[
@@ -4210,8 +4210,8 @@ class DynamoDBClient:
         _token = exclusive_start_key
         while True:
             _response = self.scan(
-                table_name=table_name,
                 config_overrides=config_overrides,
+                table_name=table_name,
                 index_name=index_name,
                 attributes_to_get=attributes_to_get,
                 limit=limit,
@@ -4238,11 +4238,11 @@ class DynamoDBClient:
 
     def search_vectors(
         self,
+        *,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
         index_name: "capo_dynamodb.types.index_name.IndexName",
         search_vector: "capo_dynamodb.types.search_vector_list.SearchVectorList",
         top_k: "capo_dynamodb.types.top_k_integer.TopKInteger",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         return_consumed_capacity: Optional[
             "capo_dynamodb.types.return_consumed_capacity.ReturnConsumedCapacity"
@@ -4330,10 +4330,10 @@ class DynamoDBClient:
 
     def start_bulk_put_items(
         self,
+        *,
         input_s3_configuration: "capo_dynamodb.types.input_s3_configuration.InputS3Configuration",
         output_s3_configuration: "capo_dynamodb.types.output_s3_configuration.OutputS3Configuration",
         table_name: "capo_dynamodb.types.table_arn.TableArn",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         client_token: Optional["capo_dynamodb.types.client_token.ClientToken"] = None,
         max_write_request_units: Optional[
@@ -4402,9 +4402,9 @@ class DynamoDBClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_dynamodb.types.resource_arn_string.ResourceArnString",
         tags: "capo_dynamodb.types.tag_list.TagList",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> None:
         """<p>Associate a set of tags with an Amazon DynamoDB resource. You can then activate these user-defined tags so that they appear on the Billing and Cost Management console for cost allocation tracking. You can call TagResource up to five times per second, per account. </p> <ul> <li> <p> <code>TagResource</code> is an asynchronous operation. If you issue a <a>ListTagsOfResource</a> request immediately after a <code>TagResource</code> request, DynamoDB might return your previous tag set, if there was one, or an empty tag set. This is because <code>ListTagsOfResource</code> uses an eventually consistent query, and the metadata for your tags or table might not be available at that moment. Wait for a few seconds, and then try the <code>ListTagsOfResource</code> request again.</p> </li> <li> <p>The application or removal of tags using <code>TagResource</code> and <code>UntagResource</code> APIs is eventually consistent. <code>ListTagsOfResource</code> API will only reflect the changes after a few seconds.</p> </li> </ul> <p>For an overview on tagging DynamoDB resources, see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tagging.html">Tagging for DynamoDB</a> in the <i>Amazon DynamoDB Developer Guide</i>.</p>
@@ -4452,8 +4452,8 @@ class DynamoDBClient:
 
     def transact_get_items(
         self,
-        transact_items: "capo_dynamodb.types.transact_get_item_list.TransactGetItemList",
         *,
+        transact_items: "capo_dynamodb.types.transact_get_item_list.TransactGetItemList",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         return_consumed_capacity: Optional[
             "capo_dynamodb.types.return_consumed_capacity.ReturnConsumedCapacity"
@@ -4509,8 +4509,8 @@ class DynamoDBClient:
 
     def transact_write_items(
         self,
-        transact_items: "capo_dynamodb.types.transact_write_item_list.TransactWriteItemList",
         *,
+        transact_items: "capo_dynamodb.types.transact_write_item_list.TransactWriteItemList",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         return_consumed_capacity: Optional[
             "capo_dynamodb.types.return_consumed_capacity.ReturnConsumedCapacity"
@@ -4580,9 +4580,9 @@ class DynamoDBClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_dynamodb.types.resource_arn_string.ResourceArnString",
         tag_keys: "capo_dynamodb.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> None:
         """<p>Removes the association of tags from an Amazon DynamoDB resource. You can call <code>UntagResource</code> up to five times per second, per account. </p> <ul> <li> <p> <code>UntagResource</code> is an asynchronous operation. If you issue a <a>ListTagsOfResource</a> request immediately after an <code>UntagResource</code> request, DynamoDB might return your previous tag set, if there was one, or an empty tag set. This is because <code>ListTagsOfResource</code> uses an eventually consistent query, and the metadata for your tags or table might not be available at that moment. Wait for a few seconds, and then try the <code>ListTagsOfResource</code> request again.</p> </li> <li> <p>The application or removal of tags using <code>TagResource</code> and <code>UntagResource</code> APIs is eventually consistent. <code>ListTagsOfResource</code> API will only reflect the changes after a few seconds.</p> </li> </ul> <p>For an overview on tagging DynamoDB resources, see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tagging.html">Tagging for DynamoDB</a> in the <i>Amazon DynamoDB Developer Guide</i>.</p>
@@ -4630,9 +4630,9 @@ class DynamoDBClient:
 
     def update_continuous_backups(
         self,
+        *,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
         point_in_time_recovery_specification: "capo_dynamodb.types.point_in_time_recovery_specification.PointInTimeRecoverySpecification",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.update_continuous_backups_output.UpdateContinuousBackupsOutput":
         """<p> <code>UpdateContinuousBackups</code> enables or disables point in time recovery for the specified table. A successful <code>UpdateContinuousBackups</code> call returns the current <code>ContinuousBackupsDescription</code>. Continuous backups are <code>ENABLED</code> on all tables at table creation. If point in time recovery is enabled, <code>PointInTimeRecoveryStatus</code> will be set to ENABLED.</p> <p> Once continuous backups and point in time recovery are enabled, you can restore to any point in time within <code>EarliestRestorableDateTime</code> and <code>LatestRestorableDateTime</code>. </p> <p> <code>LatestRestorableDateTime</code> is typically 5 minutes before the current time. You can restore your table to any point in time in the last 35 days. You can set the <code>RecoveryPeriodInDays</code> to any value between 1 and 35 days.</p>
@@ -4681,9 +4681,9 @@ class DynamoDBClient:
 
     def update_contributor_insights(
         self,
+        *,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
         contributor_insights_action: "capo_dynamodb.types.contributor_insights_action.ContributorInsightsAction",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         index_name: Optional["capo_dynamodb.types.index_name.IndexName"] = None,
         contributor_insights_mode: Optional[
@@ -4740,9 +4740,9 @@ class DynamoDBClient:
 
     def update_global_table(
         self,
+        *,
         global_table_name: "capo_dynamodb.types.table_name.TableName",
         replica_updates: "capo_dynamodb.types.replica_update_list.ReplicaUpdateList",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.update_global_table_output.UpdateGlobalTableOutput":
         """<p>Adds or removes replicas in the specified global table. The global table must already exist to be able to use this operation. Any replica to be added must be empty, have the same name as the global table, have the same key schema, have DynamoDB Streams enabled, and have the same provisioned and maximum write capacity units.</p> <important> <p>This documentation is for version 2017.11.29 (Legacy) of global tables, which should be avoided for new global tables. Customers should use <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html">Global Tables version 2019.11.21 (Current)</a> when possible, because it provides greater flexibility, higher efficiency, and consumes less write capacity than 2017.11.29 (Legacy).</p> <p>To determine which version you're using, see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables.DetermineVersion.html">Determining the global table version you are using</a>. To update existing global tables from version 2017.11.29 (Legacy) to version 2019.11.21 (Current), see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_upgrade.html">Upgrading global tables</a>.</p> </important> <note> <p> If you are using global tables <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html">Version 2019.11.21</a> (Current) you can use <a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html">UpdateTable</a> instead. </p> <p> Although you can use <code>UpdateGlobalTable</code> to add replicas and remove replicas in a single request, for simplicity we recommend that you issue separate requests for adding or removing replicas. </p> </note> <p> If global secondary indexes are specified, then the following conditions must also be met: </p> <ul> <li> <p> The global secondary indexes must have the same name. </p> </li> <li> <p> The global secondary indexes must have the same hash key and sort key (if present). </p> </li> <li> <p> The global secondary indexes must have the same provisioned and maximum write capacity units. </p> </li> </ul>
@@ -4793,8 +4793,8 @@ class DynamoDBClient:
 
     def update_global_table_settings(
         self,
-        global_table_name: "capo_dynamodb.types.table_name.TableName",
         *,
+        global_table_name: "capo_dynamodb.types.table_name.TableName",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         global_table_billing_mode: Optional[
             "capo_dynamodb.types.billing_mode.BillingMode"
@@ -4883,9 +4883,9 @@ class DynamoDBClient:
 
     def update_item(
         self,
+        *,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
         key: "capo_dynamodb.types.key.Key",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         attribute_updates: Optional[
             "capo_dynamodb.types.attribute_updates.AttributeUpdates"
@@ -5011,9 +5011,9 @@ class DynamoDBClient:
 
     def update_kinesis_streaming_destination(
         self,
+        *,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
         stream_arn: "capo_dynamodb.types.stream_arn.StreamArn",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
         update_kinesis_streaming_configuration: Optional[
             "capo_dynamodb.types.update_kinesis_streaming_configuration.UpdateKinesisStreamingConfiguration"
@@ -5071,8 +5071,8 @@ class DynamoDBClient:
 
     def update_table(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         attribute_definitions: Optional[
             "capo_dynamodb.types.attribute_definitions.AttributeDefinitions"
@@ -5230,8 +5230,8 @@ class DynamoDBClient:
 
     def update_table_replica_auto_scaling(
         self,
-        table_name: "capo_dynamodb.types.table_arn.TableArn",
         *,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
         config_overrides: Optional[DynamoDBClientConfig] = None,
         global_secondary_index_updates: Optional[
             "capo_dynamodb.types.global_secondary_index_auto_scaling_update_list.GlobalSecondaryIndexAutoScalingUpdateList"
@@ -5297,9 +5297,9 @@ class DynamoDBClient:
 
     def update_time_to_live(
         self,
+        *,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
         time_to_live_specification: "capo_dynamodb.types.time_to_live_specification.TimeToLiveSpecification",
-        *,
         config_overrides: Optional[DynamoDBClientConfig] = None,
     ) -> "capo_dynamodb.types.update_time_to_live_output.UpdateTimeToLiveOutput":
         """<p>The <code>UpdateTimeToLive</code> method enables or disables Time to Live (TTL) for the specified table. A successful <code>UpdateTimeToLive</code> call returns the current <code>TimeToLiveSpecification</code>. It can take up to one hour for the change to fully process. Any additional <code>UpdateTimeToLive</code> calls for the same table during this one hour duration result in a <code>ValidationException</code>. </p> <p>TTL compares the current time in epoch time format to the time stored in the TTL attribute of an item. If the epoch time value stored in the attribute is less than the current time, the item is marked as expired and subsequently deleted.</p> <note> <p> The epoch time format is the number of seconds elapsed since 12:00:00 AM January 1, 1970 UTC. </p> </note> <p>DynamoDB deletes expired items on a best-effort basis to ensure availability of throughput for other data operations. </p> <important> <p>DynamoDB typically deletes expired items within two days of expiration. The exact duration within which an item gets deleted after expiration is specific to the nature of the workload. Items that have expired and not been deleted will still show up in reads, queries, and scans.</p> </important> <p>As items are deleted, they are removed from any local secondary index and global secondary index immediately in the same eventually consistent way as a standard delete operation.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html">Time To Live</a> in the Amazon DynamoDB Developer Guide. </p>

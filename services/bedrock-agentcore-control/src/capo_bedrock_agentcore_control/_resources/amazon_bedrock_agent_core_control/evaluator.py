@@ -53,9 +53,9 @@ class Evaluator:
     def create(
         self,
         evaluator_name: "capo_bedrock_agentcore_control.types.custom_evaluator_name.CustomEvaluatorName",
+        *,
         evaluator_config: "capo_bedrock_agentcore_control.types.evaluator_config.EvaluatorConfig",
         level: "capo_bedrock_agentcore_control.types.evaluator_level.EvaluatorLevel",
-        *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
@@ -416,9 +416,9 @@ class AsyncEvaluator:
     async def create(
         self,
         evaluator_name: "capo_bedrock_agentcore_control.types.custom_evaluator_name.CustomEvaluatorName",
+        *,
         evaluator_config: "capo_bedrock_agentcore_control.types.evaluator_config.EvaluatorConfig",
         level: "capo_bedrock_agentcore_control.types.evaluator_level.EvaluatorLevel",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreControlClientConfig] = None,
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"

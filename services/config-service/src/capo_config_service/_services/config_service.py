@@ -484,9 +484,9 @@ class ConfigServiceClient:
 
     def associate_resource_types(
         self,
+        *,
         configuration_recorder_arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         resource_types: "capo_config_service.types.resource_type_list.ResourceTypeList",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.associate_resource_types_response.AssociateResourceTypesResponse":
         """<p>Adds all resource types specified in the <code>ResourceTypes</code> list to the <a href="https://docs.aws.amazon.com/config/latest/APIReference/API_RecordingGroup.html">RecordingGroup</a> of specified configuration recorder and includes those resource types when recording.</p> <p>For this operation, the specified configuration recorder must use a <a href="https://docs.aws.amazon.com/config/latest/APIReference/API_RecordingStrategy.html">RecordingStrategy</a> that is either <code>INCLUSION_BY_RESOURCE_TYPES</code> or <code>EXCLUSION_BY_RESOURCE_TYPES</code>.</p>
@@ -534,9 +534,9 @@ class ConfigServiceClient:
 
     def batch_get_aggregate_resource_config(
         self,
+        *,
         configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         resource_identifiers: "capo_config_service.types.resource_identifiers_list.ResourceIdentifiersList",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.batch_get_aggregate_resource_config_response.BatchGetAggregateResourceConfigResponse":
         """<p>Returns the current configuration items for resources that are present in your Config aggregator. The operation also returns a list of resources that are not processed in the current request. If there are no unprocessed resources, the operation returns an empty <code>unprocessedResourceIdentifiers</code> list. </p> <note> <ul> <li> <p>The API does not return results for deleted resources.</p> </li> <li> <p> The API does not return tags and relationships.</p> </li> </ul> </note>
@@ -583,8 +583,8 @@ class ConfigServiceClient:
 
     def batch_get_resource_config(
         self,
-        resource_keys: "capo_config_service.types.resource_keys.ResourceKeys",
         *,
+        resource_keys: "capo_config_service.types.resource_keys.ResourceKeys",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.batch_get_resource_config_response.BatchGetResourceConfigResponse":
         """<p>Returns the <code>BaseConfigurationItem</code> for one or more requested resources. The operation also returns a list of resources that are not processed in the current request. If there are no unprocessed resources, the operation returns an empty unprocessedResourceKeys list. </p> <note> <ul> <li> <p>The API does not return results for deleted resources.</p> </li> <li> <p> The API does not return any tags for the requested resources. This information is filtered out of the supplementaryConfiguration section of the API response.</p> </li> </ul> </note>
@@ -629,9 +629,9 @@ class ConfigServiceClient:
 
     def delete_aggregation_authorization(
         self,
+        *,
         authorized_account_id: "capo_config_service.types.account_id.AccountId",
         authorized_aws_region: "capo_config_service.types.aws_region.AwsRegion",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the authorization granted to the specified configuration aggregator account in a specified region.</p>
@@ -675,8 +675,8 @@ class ConfigServiceClient:
 
     def delete_config_rule(
         self,
-        config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         *,
+        config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified Config rule and all of its evaluation results.</p> <p>Config sets the state of a rule to <code>DELETING</code> until the deletion is complete. You cannot update a rule while it is in this state. If you make a <code>PutConfigRule</code> or <code>DeleteConfigRule</code> request for the rule, you will receive a <code>ResourceInUseException</code>.</p> <p>You can check the state of a rule by using the <code>DescribeConfigRules</code> request.</p> <note> <p> <b>Recommendation: Consider excluding the <code>AWS::Config::ResourceCompliance</code> resource type from recording before deleting rules</b> </p> <p>Deleting rules creates configuration items (CIs) for <code>AWS::Config::ResourceCompliance</code> that can affect your costs for the configuration recorder. If you are deleting rules which evaluate a large number of resource types, this can lead to a spike in the number of CIs recorded.</p> <p>To avoid the associated costs, you can opt to disable recording for the <code>AWS::Config::ResourceCompliance</code> resource type before deleting rules, and re-enable recording after the rules have been deleted.</p> <p>However, since deleting rules is an asynchronous process, it might take an hour or more to complete. During the time when recording is disabled for <code>AWS::Config::ResourceCompliance</code>, rule evaluations will not be recorded in the associated resource’s history.</p> </note>
@@ -719,8 +719,8 @@ class ConfigServiceClient:
 
     def delete_configuration_aggregator(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified configuration aggregator and the aggregated data associated with the aggregator.</p>
@@ -762,8 +762,8 @@ class ConfigServiceClient:
 
     def delete_configuration_recorder(
         self,
-        configuration_recorder_name: "capo_config_service.types.recorder_name.RecorderName",
         *,
+        configuration_recorder_name: "capo_config_service.types.recorder_name.RecorderName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the customer managed configuration recorder.</p> <p>This operation does not delete the configuration information that was previously recorded. You will be able to access the previously recorded information by using the <a href="https://docs.aws.amazon.com/config/latest/APIReference/API_GetResourceConfigHistory.html">GetResourceConfigHistory</a> operation, but you will not be able to access this information in the Config console until you have created a new customer managed configuration recorder.</p>
@@ -806,8 +806,8 @@ class ConfigServiceClient:
 
     def delete_conformance_pack(
         self,
-        conformance_pack_name: "capo_config_service.types.conformance_pack_name.ConformancePackName",
         *,
+        conformance_pack_name: "capo_config_service.types.conformance_pack_name.ConformancePackName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified conformance pack and all the Config rules, remediation actions, and all evaluation results within that conformance pack.</p> <p>Config sets the conformance pack to <code>DELETE_IN_PROGRESS</code> until the deletion is complete. You cannot update a conformance pack while it is in this state.</p> <note> <p> <b>Recommendation: Consider excluding the <code>AWS::Config::ResourceCompliance</code> resource type from recording before deleting rules</b> </p> <p>Deleting rules creates configuration items (CIs) for <code>AWS::Config::ResourceCompliance</code> that can affect your costs for the configuration recorder. If you are deleting rules which evaluate a large number of resource types, this can lead to a spike in the number of CIs recorded.</p> <p>To avoid the associated costs, you can opt to disable recording for the <code>AWS::Config::ResourceCompliance</code> resource type before deleting rules, and re-enable recording after the rules have been deleted.</p> <p>However, since deleting rules is an asynchronous process, it might take an hour or more to complete. During the time when recording is disabled for <code>AWS::Config::ResourceCompliance</code>, rule evaluations will not be recorded in the associated resource’s history.</p> </note>
@@ -850,8 +850,8 @@ class ConfigServiceClient:
 
     def delete_connector(
         self,
-        arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified connector.</p>
@@ -894,8 +894,8 @@ class ConfigServiceClient:
 
     def delete_delivery_channel(
         self,
-        delivery_channel_name: "capo_config_service.types.channel_name.ChannelName",
         *,
+        delivery_channel_name: "capo_config_service.types.channel_name.ChannelName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the delivery channel.</p> <p>Before you can delete the delivery channel, you must stop the customer managed configuration recorder. You can use the <a>StopConfigurationRecorder</a> operation to stop the customer managed configuration recorder.</p>
@@ -938,8 +938,8 @@ class ConfigServiceClient:
 
     def delete_evaluation_results(
         self,
-        config_rule_name: "capo_config_service.types.string_with_char_limit64.StringWithCharLimit64",
         *,
+        config_rule_name: "capo_config_service.types.string_with_char_limit64.StringWithCharLimit64",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.delete_evaluation_results_response.DeleteEvaluationResultsResponse":
         """<p>Deletes the evaluation results for the specified Config rule. You can specify one Config rule per request. After you delete the evaluation results, you can call the <a>StartConfigRulesEvaluation</a> API to start evaluating your Amazon Web Services resources against the rule.</p>
@@ -984,8 +984,8 @@ class ConfigServiceClient:
 
     def delete_organization_config_rule(
         self,
-        organization_config_rule_name: "capo_config_service.types.organization_config_rule_name.OrganizationConfigRuleName",
         *,
+        organization_config_rule_name: "capo_config_service.types.organization_config_rule_name.OrganizationConfigRuleName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified organization Config rule and all of its evaluation results from all member accounts in that organization. </p> <p>Only a management account and a delegated administrator account can delete an organization Config rule. When calling this API with a delegated administrator, you must ensure Organizations <code>ListDelegatedAdministrator</code> permissions are added.</p> <p>Config sets the state of a rule to DELETE_IN_PROGRESS until the deletion is complete. You cannot update a rule while it is in this state.</p> <note> <p> <b>Recommendation: Consider excluding the <code>AWS::Config::ResourceCompliance</code> resource type from recording before deleting rules</b> </p> <p>Deleting rules creates configuration items (CIs) for <code>AWS::Config::ResourceCompliance</code> that can affect your costs for the configuration recorder. If you are deleting rules which evaluate a large number of resource types, this can lead to a spike in the number of CIs recorded.</p> <p>To avoid the associated costs, you can opt to disable recording for the <code>AWS::Config::ResourceCompliance</code> resource type before deleting rules, and re-enable recording after the rules have been deleted.</p> <p>However, since deleting rules is an asynchronous process, it might take an hour or more to complete. During the time when recording is disabled for <code>AWS::Config::ResourceCompliance</code>, rule evaluations will not be recorded in the associated resource’s history.</p> </note>
@@ -1029,8 +1029,8 @@ class ConfigServiceClient:
 
     def delete_organization_conformance_pack(
         self,
-        organization_conformance_pack_name: "capo_config_service.types.organization_conformance_pack_name.OrganizationConformancePackName",
         *,
+        organization_conformance_pack_name: "capo_config_service.types.organization_conformance_pack_name.OrganizationConformancePackName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified organization conformance pack and all of the Config rules and remediation actions from all member accounts in that organization. </p> <p> Only a management account or a delegated administrator account can delete an organization conformance pack. When calling this API with a delegated administrator, you must ensure Organizations <code>ListDelegatedAdministrator</code> permissions are added.</p> <p>Config sets the state of a conformance pack to DELETE_IN_PROGRESS until the deletion is complete. You cannot update a conformance pack while it is in this state. </p> <note> <p> <b>Recommendation: Consider excluding the <code>AWS::Config::ResourceCompliance</code> resource type from recording before deleting rules</b> </p> <p>Deleting rules creates configuration items (CIs) for <code>AWS::Config::ResourceCompliance</code> that can affect your costs for the configuration recorder. If you are deleting rules which evaluate a large number of resource types, this can lead to a spike in the number of CIs recorded.</p> <p>To avoid the associated costs, you can opt to disable recording for the <code>AWS::Config::ResourceCompliance</code> resource type before deleting rules, and re-enable recording after the rules have been deleted.</p> <p>However, since deleting rules is an asynchronous process, it might take an hour or more to complete. During the time when recording is disabled for <code>AWS::Config::ResourceCompliance</code>, rule evaluations will not be recorded in the associated resource’s history.</p> </note>
@@ -1074,9 +1074,9 @@ class ConfigServiceClient:
 
     def delete_pending_aggregation_request(
         self,
+        *,
         requester_account_id: "capo_config_service.types.account_id.AccountId",
         requester_aws_region: "capo_config_service.types.aws_region.AwsRegion",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes pending authorization requests for a specified aggregator account in a specified region.</p>
@@ -1120,8 +1120,8 @@ class ConfigServiceClient:
 
     def delete_remediation_configuration(
         self,
-        config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         *,
+        config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         resource_type: Optional["capo_config_service.types.string.String"] = None,
     ) -> "capo_config_service.types.delete_remediation_configuration_response.DeleteRemediationConfigurationResponse":
@@ -1172,9 +1172,9 @@ class ConfigServiceClient:
 
     def delete_remediation_exceptions(
         self,
+        *,
         config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         resource_keys: "capo_config_service.types.remediation_exception_resource_keys.RemediationExceptionResourceKeys",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.delete_remediation_exceptions_response.DeleteRemediationExceptionsResponse":
         """<p>Deletes one or more remediation exceptions mentioned in the resource keys.</p> <note> <p>Config generates a remediation exception when a problem occurs executing a remediation action to a specific resource. Remediation exceptions blocks auto-remediation until the exception is cleared.</p> </note>
@@ -1220,9 +1220,9 @@ class ConfigServiceClient:
 
     def delete_resource_config(
         self,
+        *,
         resource_type: "capo_config_service.types.resource_type_string.ResourceTypeString",
         resource_id: "capo_config_service.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Records the configuration state for a custom resource that has been deleted. This API records a new ConfigurationItem with a ResourceDeleted status. You can retrieve the ConfigurationItems recorded for this resource in your Config History. </p>
@@ -1267,8 +1267,8 @@ class ConfigServiceClient:
 
     def delete_retention_configuration(
         self,
-        retention_configuration_name: "capo_config_service.types.retention_configuration_name.RetentionConfigurationName",
         *,
+        retention_configuration_name: "capo_config_service.types.retention_configuration_name.RetentionConfigurationName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the retention configuration.</p>
@@ -1367,8 +1367,8 @@ class ConfigServiceClient:
 
     def delete_stored_query(
         self,
-        query_name: "capo_config_service.types.query_name.QueryName",
         *,
+        query_name: "capo_config_service.types.query_name.QueryName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.delete_stored_query_response.DeleteStoredQueryResponse":
         """<p>Deletes the stored query for a single Amazon Web Services account and a single Amazon Web Services Region.</p>
@@ -1413,8 +1413,8 @@ class ConfigServiceClient:
 
     def deliver_config_snapshot(
         self,
-        delivery_channel_name: "capo_config_service.types.channel_name.ChannelName",
         *,
+        delivery_channel_name: "capo_config_service.types.channel_name.ChannelName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.deliver_config_snapshot_response.DeliverConfigSnapshotResponse":
         """<p>Schedules delivery of a configuration snapshot to the Amazon S3 bucket in the specified delivery channel. After the delivery has started, Config sends the following notifications using an Amazon SNS topic that you have specified.</p> <ul> <li> <p>Notification of the start of the delivery.</p> </li> <li> <p>Notification of the completion of the delivery, if the delivery was successfully completed.</p> </li> <li> <p>Notification of delivery failure, if the delivery failed.</p> </li> </ul>
@@ -1460,8 +1460,8 @@ class ConfigServiceClient:
 
     def describe_aggregate_compliance_by_config_rules(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.config_rule_compliance_filters.ConfigRuleComplianceFilters"
@@ -1525,8 +1525,8 @@ class ConfigServiceClient:
 
     def iter_describe_aggregate_compliance_by_config_rules(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.config_rule_compliance_filters.ConfigRuleComplianceFilters"
@@ -1539,8 +1539,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.describe_aggregate_compliance_by_config_rules(
-                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
+                configuration_aggregator_name=configuration_aggregator_name,
                 filters=filters,
                 limit=limit,
                 next_token=_token,
@@ -1553,8 +1553,8 @@ class ConfigServiceClient:
 
     def describe_aggregate_compliance_by_conformance_packs(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.aggregate_conformance_pack_compliance_filters.AggregateConformancePackComplianceFilters"
@@ -1616,8 +1616,8 @@ class ConfigServiceClient:
 
     def iter_describe_aggregate_compliance_by_conformance_packs(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.aggregate_conformance_pack_compliance_filters.AggregateConformancePackComplianceFilters"
@@ -1628,8 +1628,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.describe_aggregate_compliance_by_conformance_packs(
-                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
+                configuration_aggregator_name=configuration_aggregator_name,
                 filters=filters,
                 limit=limit,
                 next_token=_token,
@@ -2162,8 +2162,8 @@ class ConfigServiceClient:
 
     def describe_configuration_aggregator_sources_status(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         update_status: Optional[
             "capo_config_service.types.aggregated_source_status_type_list.AggregatedSourceStatusTypeList"
@@ -2225,8 +2225,8 @@ class ConfigServiceClient:
 
     def iter_describe_configuration_aggregator_sources_status(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         update_status: Optional[
             "capo_config_service.types.aggregated_source_status_type_list.AggregatedSourceStatusTypeList"
@@ -2237,8 +2237,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.describe_configuration_aggregator_sources_status(
-                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
+                configuration_aggregator_name=configuration_aggregator_name,
                 update_status=update_status,
                 next_token=_token,
                 limit=limit,
@@ -2373,8 +2373,8 @@ class ConfigServiceClient:
 
     def describe_conformance_pack_compliance(
         self,
-        conformance_pack_name: "capo_config_service.types.conformance_pack_name.ConformancePackName",
         *,
+        conformance_pack_name: "capo_config_service.types.conformance_pack_name.ConformancePackName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.conformance_pack_compliance_filters.ConformancePackComplianceFilters"
@@ -2438,8 +2438,8 @@ class ConfigServiceClient:
 
     def iter_describe_conformance_pack_compliance(
         self,
-        conformance_pack_name: "capo_config_service.types.conformance_pack_name.ConformancePackName",
         *,
+        conformance_pack_name: "capo_config_service.types.conformance_pack_name.ConformancePackName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.conformance_pack_compliance_filters.ConformancePackComplianceFilters"
@@ -2452,8 +2452,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.describe_conformance_pack_compliance(
-                conformance_pack_name=conformance_pack_name,
                 config_overrides=config_overrides,
+                conformance_pack_name=conformance_pack_name,
                 filters=filters,
                 limit=limit,
                 next_token=_token,
@@ -3193,8 +3193,8 @@ class ConfigServiceClient:
 
     def describe_remediation_configurations(
         self,
-        config_rule_names: "capo_config_service.types.config_rule_names.ConfigRuleNames",
         *,
+        config_rule_names: "capo_config_service.types.config_rule_names.ConfigRuleNames",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.describe_remediation_configurations_response.DescribeRemediationConfigurationsResponse":
         """<p>Returns the details of one or more remediation configurations.</p>
@@ -3237,8 +3237,8 @@ class ConfigServiceClient:
 
     def describe_remediation_exceptions(
         self,
-        config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         *,
+        config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         resource_keys: Optional[
             "capo_config_service.types.remediation_exception_resource_keys.RemediationExceptionResourceKeys"
@@ -3297,8 +3297,8 @@ class ConfigServiceClient:
 
     def iter_describe_remediation_exceptions(
         self,
-        config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         *,
+        config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         resource_keys: Optional[
             "capo_config_service.types.remediation_exception_resource_keys.RemediationExceptionResourceKeys"
@@ -3309,8 +3309,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.describe_remediation_exceptions(
-                config_rule_name=config_rule_name,
                 config_overrides=config_overrides,
+                config_rule_name=config_rule_name,
                 resource_keys=resource_keys,
                 limit=limit,
                 next_token=_token,
@@ -3323,8 +3323,8 @@ class ConfigServiceClient:
 
     def describe_remediation_execution_status(
         self,
-        config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         *,
+        config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         resource_keys: Optional[
             "capo_config_service.types.resource_keys.ResourceKeys"
@@ -3384,8 +3384,8 @@ class ConfigServiceClient:
 
     def iter_describe_remediation_execution_status(
         self,
-        config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         *,
+        config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         resource_keys: Optional[
             "capo_config_service.types.resource_keys.ResourceKeys"
@@ -3396,8 +3396,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.describe_remediation_execution_status(
-                config_rule_name=config_rule_name,
                 config_overrides=config_overrides,
+                config_rule_name=config_rule_name,
                 resource_keys=resource_keys,
                 limit=limit,
                 next_token=_token,
@@ -3489,9 +3489,9 @@ class ConfigServiceClient:
 
     def disassociate_resource_types(
         self,
+        *,
         configuration_recorder_arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         resource_types: "capo_config_service.types.resource_type_list.ResourceTypeList",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.disassociate_resource_types_response.DisassociateResourceTypesResponse":
         """<p>Removes all resource types specified in the <code>ResourceTypes</code> list from the <a href="https://docs.aws.amazon.com/config/latest/APIReference/API_RecordingGroup.html">RecordingGroup</a> of configuration recorder and excludes these resource types when recording.</p> <p>For this operation, the configuration recorder must use a <a href="https://docs.aws.amazon.com/config/latest/APIReference/API_RecordingStrategy.html">RecordingStrategy</a> that is either <code>INCLUSION_BY_RESOURCE_TYPES</code> or <code>EXCLUSION_BY_RESOURCE_TYPES</code>.</p>
@@ -3539,11 +3539,11 @@ class ConfigServiceClient:
 
     def get_aggregate_compliance_details_by_config_rule(
         self,
+        *,
         configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         account_id: "capo_config_service.types.account_id.AccountId",
         aws_region: "capo_config_service.types.aws_region.AwsRegion",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         compliance_type: Optional[
             "capo_config_service.types.compliance_type.ComplianceType"
@@ -3611,11 +3611,11 @@ class ConfigServiceClient:
 
     def iter_get_aggregate_compliance_details_by_config_rule(
         self,
+        *,
         configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         account_id: "capo_config_service.types.account_id.AccountId",
         aws_region: "capo_config_service.types.aws_region.AwsRegion",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         compliance_type: Optional[
             "capo_config_service.types.compliance_type.ComplianceType"
@@ -3626,11 +3626,11 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.get_aggregate_compliance_details_by_config_rule(
+                config_overrides=config_overrides,
                 configuration_aggregator_name=configuration_aggregator_name,
                 config_rule_name=config_rule_name,
                 account_id=account_id,
                 aws_region=aws_region,
-                config_overrides=config_overrides,
                 compliance_type=compliance_type,
                 limit=limit,
                 next_token=_token,
@@ -3645,8 +3645,8 @@ class ConfigServiceClient:
 
     def get_aggregate_config_rule_compliance_summary(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.config_rule_compliance_summary_filters.ConfigRuleComplianceSummaryFilters"
@@ -3716,8 +3716,8 @@ class ConfigServiceClient:
 
     def iter_get_aggregate_config_rule_compliance_summary(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.config_rule_compliance_summary_filters.ConfigRuleComplianceSummaryFilters"
@@ -3733,8 +3733,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.get_aggregate_config_rule_compliance_summary(
-                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
+                configuration_aggregator_name=configuration_aggregator_name,
                 filters=filters,
                 group_by_key=group_by_key,
                 limit=limit,
@@ -3748,8 +3748,8 @@ class ConfigServiceClient:
 
     def get_aggregate_conformance_pack_compliance_summary(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.aggregate_conformance_pack_compliance_summary_filters.AggregateConformancePackComplianceSummaryFilters"
@@ -3817,8 +3817,8 @@ class ConfigServiceClient:
 
     def iter_get_aggregate_conformance_pack_compliance_summary(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.aggregate_conformance_pack_compliance_summary_filters.AggregateConformancePackComplianceSummaryFilters"
@@ -3832,8 +3832,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.get_aggregate_conformance_pack_compliance_summary(
-                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
+                configuration_aggregator_name=configuration_aggregator_name,
                 filters=filters,
                 group_by_key=group_by_key,
                 limit=limit,
@@ -3847,8 +3847,8 @@ class ConfigServiceClient:
 
     def get_aggregate_discovered_resource_counts(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.resource_count_filters.ResourceCountFilters"
@@ -3917,8 +3917,8 @@ class ConfigServiceClient:
 
     def iter_get_aggregate_discovered_resource_counts(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.resource_count_filters.ResourceCountFilters"
@@ -3934,8 +3934,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.get_aggregate_discovered_resource_counts(
-                configuration_aggregator_name=configuration_aggregator_name,
                 config_overrides=config_overrides,
+                configuration_aggregator_name=configuration_aggregator_name,
                 filters=filters,
                 group_by_key=group_by_key,
                 limit=limit,
@@ -3949,9 +3949,9 @@ class ConfigServiceClient:
 
     def get_aggregate_resource_config(
         self,
+        *,
         configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         resource_identifier: "capo_config_service.types.aggregate_resource_identifier.AggregateResourceIdentifier",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.get_aggregate_resource_config_response.GetAggregateResourceConfigResponse":
         """<p>Returns configuration item that is aggregated for your specific resource in a specific source account and region.</p> <note> <p>The API does not return results for deleted resources.</p> </note>
@@ -4000,8 +4000,8 @@ class ConfigServiceClient:
 
     def get_compliance_details_by_config_rule(
         self,
-        config_rule_name: "capo_config_service.types.string_with_char_limit64.StringWithCharLimit64",
         *,
+        config_rule_name: "capo_config_service.types.string_with_char_limit64.StringWithCharLimit64",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         compliance_types: Optional[
             "capo_config_service.types.compliance_types.ComplianceTypes"
@@ -4061,8 +4061,8 @@ class ConfigServiceClient:
 
     def iter_get_compliance_details_by_config_rule(
         self,
-        config_rule_name: "capo_config_service.types.string_with_char_limit64.StringWithCharLimit64",
         *,
+        config_rule_name: "capo_config_service.types.string_with_char_limit64.StringWithCharLimit64",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         compliance_types: Optional[
             "capo_config_service.types.compliance_types.ComplianceTypes"
@@ -4073,8 +4073,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.get_compliance_details_by_config_rule(
-                config_rule_name=config_rule_name,
                 config_overrides=config_overrides,
+                config_rule_name=config_rule_name,
                 compliance_types=compliance_types,
                 limit=limit,
                 next_token=_token,
@@ -4276,8 +4276,8 @@ class ConfigServiceClient:
 
     def get_conformance_pack_compliance_details(
         self,
-        conformance_pack_name: "capo_config_service.types.conformance_pack_name.ConformancePackName",
         *,
+        conformance_pack_name: "capo_config_service.types.conformance_pack_name.ConformancePackName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.conformance_pack_evaluation_filters.ConformancePackEvaluationFilters"
@@ -4341,8 +4341,8 @@ class ConfigServiceClient:
 
     def iter_get_conformance_pack_compliance_details(
         self,
-        conformance_pack_name: "capo_config_service.types.conformance_pack_name.ConformancePackName",
         *,
+        conformance_pack_name: "capo_config_service.types.conformance_pack_name.ConformancePackName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.conformance_pack_evaluation_filters.ConformancePackEvaluationFilters"
@@ -4355,8 +4355,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.get_conformance_pack_compliance_details(
-                conformance_pack_name=conformance_pack_name,
                 config_overrides=config_overrides,
+                conformance_pack_name=conformance_pack_name,
                 filters=filters,
                 limit=limit,
                 next_token=_token,
@@ -4369,8 +4369,8 @@ class ConfigServiceClient:
 
     def get_conformance_pack_compliance_summary(
         self,
-        conformance_pack_names: "capo_config_service.types.conformance_pack_names_to_summarize_list.ConformancePackNamesToSummarizeList",
         *,
+        conformance_pack_names: "capo_config_service.types.conformance_pack_names_to_summarize_list.ConformancePackNamesToSummarizeList",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         limit: Optional[
             "capo_config_service.types.page_size_limit.PageSizeLimit"
@@ -4426,8 +4426,8 @@ class ConfigServiceClient:
 
     def iter_get_conformance_pack_compliance_summary(
         self,
-        conformance_pack_names: "capo_config_service.types.conformance_pack_names_to_summarize_list.ConformancePackNamesToSummarizeList",
         *,
+        conformance_pack_names: "capo_config_service.types.conformance_pack_names_to_summarize_list.ConformancePackNamesToSummarizeList",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         limit: Optional[
             "capo_config_service.types.page_size_limit.PageSizeLimit"
@@ -4437,8 +4437,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.get_conformance_pack_compliance_summary(
-                conformance_pack_names=conformance_pack_names,
                 config_overrides=config_overrides,
+                conformance_pack_names=conformance_pack_names,
                 limit=limit,
                 next_token=_token,
             )
@@ -4454,8 +4454,8 @@ class ConfigServiceClient:
 
     def get_connector(
         self,
-        arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         *,
+        arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.get_connector_response.GetConnectorResponse":
         """<p>Returns the details of the specified connector.</p>
@@ -4628,8 +4628,8 @@ class ConfigServiceClient:
 
     def get_organization_config_rule_detailed_status(
         self,
-        organization_config_rule_name: "capo_config_service.types.organization_config_rule_name.OrganizationConfigRuleName",
         *,
+        organization_config_rule_name: "capo_config_service.types.organization_config_rule_name.OrganizationConfigRuleName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.status_detail_filters.StatusDetailFilters"
@@ -4693,8 +4693,8 @@ class ConfigServiceClient:
 
     def iter_get_organization_config_rule_detailed_status(
         self,
-        organization_config_rule_name: "capo_config_service.types.organization_config_rule_name.OrganizationConfigRuleName",
         *,
+        organization_config_rule_name: "capo_config_service.types.organization_config_rule_name.OrganizationConfigRuleName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.status_detail_filters.StatusDetailFilters"
@@ -4709,8 +4709,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.get_organization_config_rule_detailed_status(
-                organization_config_rule_name=organization_config_rule_name,
                 config_overrides=config_overrides,
+                organization_config_rule_name=organization_config_rule_name,
                 filters=filters,
                 limit=limit,
                 next_token=_token,
@@ -4727,8 +4727,8 @@ class ConfigServiceClient:
 
     def get_organization_conformance_pack_detailed_status(
         self,
-        organization_conformance_pack_name: "capo_config_service.types.organization_conformance_pack_name.OrganizationConformancePackName",
         *,
+        organization_conformance_pack_name: "capo_config_service.types.organization_conformance_pack_name.OrganizationConformancePackName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.organization_resource_detailed_status_filters.OrganizationResourceDetailedStatusFilters"
@@ -4792,8 +4792,8 @@ class ConfigServiceClient:
 
     def iter_get_organization_conformance_pack_detailed_status(
         self,
-        organization_conformance_pack_name: "capo_config_service.types.organization_conformance_pack_name.OrganizationConformancePackName",
         *,
+        organization_conformance_pack_name: "capo_config_service.types.organization_conformance_pack_name.OrganizationConformancePackName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.organization_resource_detailed_status_filters.OrganizationResourceDetailedStatusFilters"
@@ -4806,8 +4806,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.get_organization_conformance_pack_detailed_status(
-                organization_conformance_pack_name=organization_conformance_pack_name,
                 config_overrides=config_overrides,
+                organization_conformance_pack_name=organization_conformance_pack_name,
                 filters=filters,
                 limit=limit,
                 next_token=_token,
@@ -4824,8 +4824,8 @@ class ConfigServiceClient:
 
     def get_organization_custom_rule_policy(
         self,
-        organization_config_rule_name: "capo_config_service.types.organization_config_rule_name.OrganizationConfigRuleName",
         *,
+        organization_config_rule_name: "capo_config_service.types.organization_config_rule_name.OrganizationConfigRuleName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.get_organization_custom_rule_policy_response.GetOrganizationCustomRulePolicyResponse":
         """<p>Returns the policy definition containing the logic for your organization Config Custom Policy rule.</p>
@@ -4870,9 +4870,9 @@ class ConfigServiceClient:
 
     def get_resource_config_history(
         self,
+        *,
         resource_type: "capo_config_service.types.resource_type.ResourceType",
         resource_id: "capo_config_service.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         later_time: Optional["capo_config_service.types.later_time.LaterTime"] = None,
         earlier_time: Optional[
@@ -4947,9 +4947,9 @@ class ConfigServiceClient:
 
     def iter_get_resource_config_history(
         self,
+        *,
         resource_type: "capo_config_service.types.resource_type.ResourceType",
         resource_id: "capo_config_service.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         later_time: Optional["capo_config_service.types.later_time.LaterTime"] = None,
         earlier_time: Optional[
@@ -4964,9 +4964,9 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.get_resource_config_history(
+                config_overrides=config_overrides,
                 resource_type=resource_type,
                 resource_id=resource_id,
-                config_overrides=config_overrides,
                 later_time=later_time,
                 earlier_time=earlier_time,
                 chronological_order=chronological_order,
@@ -4983,8 +4983,8 @@ class ConfigServiceClient:
 
     def get_resource_evaluation_summary(
         self,
-        resource_evaluation_id: "capo_config_service.types.resource_evaluation_id.ResourceEvaluationId",
         *,
+        resource_evaluation_id: "capo_config_service.types.resource_evaluation_id.ResourceEvaluationId",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.get_resource_evaluation_summary_response.GetResourceEvaluationSummaryResponse":
         """<p>Returns a summary of resource evaluation for the specified resource evaluation ID from the proactive rules that were run. The results indicate which evaluation context was used to evaluate the rules, which resource details were evaluated, the evaluation mode that was run, and whether the resource details comply with the configuration of the proactive rules. </p> <note> <p>To see additional information about the evaluation result, such as which rule flagged a resource as NON_COMPLIANT, use the <a href="https://docs.aws.amazon.com/config/latest/APIReference/API_GetComplianceDetailsByResource.html">GetComplianceDetailsByResource</a> API. For more information, see the <a href="https://docs.aws.amazon.com/config/latest/APIReference/API_GetResourceEvaluationSummary.html#API_GetResourceEvaluationSummary_Examples">Examples</a> section.</p> </note>
@@ -5028,8 +5028,8 @@ class ConfigServiceClient:
 
     def get_stored_query(
         self,
-        query_name: "capo_config_service.types.query_name.QueryName",
         *,
+        query_name: "capo_config_service.types.query_name.QueryName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.get_stored_query_response.GetStoredQueryResponse":
         """<p>Returns the details of a specific stored query.</p>
@@ -5074,9 +5074,9 @@ class ConfigServiceClient:
 
     def list_aggregate_discovered_resources(
         self,
+        *,
         configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         resource_type: "capo_config_service.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.resource_filters.ResourceFilters"
@@ -5139,9 +5139,9 @@ class ConfigServiceClient:
 
     def iter_list_aggregate_discovered_resources(
         self,
+        *,
         configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         resource_type: "capo_config_service.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         filters: Optional[
             "capo_config_service.types.resource_filters.ResourceFilters"
@@ -5152,9 +5152,9 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.list_aggregate_discovered_resources(
+                config_overrides=config_overrides,
                 configuration_aggregator_name=configuration_aggregator_name,
                 resource_type=resource_type,
-                config_overrides=config_overrides,
                 filters=filters,
                 limit=limit,
                 next_token=_token,
@@ -5436,8 +5436,8 @@ class ConfigServiceClient:
 
     def list_discovered_resources(
         self,
-        resource_type: "capo_config_service.types.resource_type.ResourceType",
         *,
+        resource_type: "capo_config_service.types.resource_type.ResourceType",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         resource_ids: Optional[
             "capo_config_service.types.resource_id_list.ResourceIdList"
@@ -5510,8 +5510,8 @@ class ConfigServiceClient:
 
     def iter_list_discovered_resources(
         self,
-        resource_type: "capo_config_service.types.resource_type.ResourceType",
         *,
+        resource_type: "capo_config_service.types.resource_type.ResourceType",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         resource_ids: Optional[
             "capo_config_service.types.resource_id_list.ResourceIdList"
@@ -5528,8 +5528,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.list_discovered_resources(
-                resource_type=resource_type,
                 config_overrides=config_overrides,
+                resource_type=resource_type,
                 resource_ids=resource_ids,
                 resource_name=resource_name,
                 limit=limit,
@@ -5703,8 +5703,8 @@ class ConfigServiceClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         limit: Optional["capo_config_service.types.limit.Limit"] = None,
         next_token: Optional["capo_config_service.types.next_token.NextToken"] = None,
@@ -5759,8 +5759,8 @@ class ConfigServiceClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         limit: Optional["capo_config_service.types.limit.Limit"] = None,
         next_token: Optional["capo_config_service.types.next_token.NextToken"] = None,
@@ -5768,8 +5768,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 limit=limit,
                 next_token=_token,
             )
@@ -5783,9 +5783,9 @@ class ConfigServiceClient:
 
     def put_aggregation_authorization(
         self,
+        *,
         authorized_account_id: "capo_config_service.types.account_id.AccountId",
         authorized_aws_region: "capo_config_service.types.aws_region.AwsRegion",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         tags: Optional["capo_config_service.types.tags_list.TagsList"] = None,
     ) -> "capo_config_service.types.put_aggregation_authorization_response.PutAggregationAuthorizationResponse":
@@ -5835,8 +5835,8 @@ class ConfigServiceClient:
 
     def put_config_rule(
         self,
-        config_rule: "capo_config_service.types.config_rule.ConfigRule",
         *,
+        config_rule: "capo_config_service.types.config_rule.ConfigRule",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         tags: Optional["capo_config_service.types.tags_list.TagsList"] = None,
     ) -> None:
@@ -5886,8 +5886,8 @@ class ConfigServiceClient:
 
     def put_configuration_aggregator(
         self,
-        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         *,
+        configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         account_aggregation_sources: Optional[
             "capo_config_service.types.account_aggregation_source_list.AccountAggregationSourceList"
@@ -5958,8 +5958,8 @@ class ConfigServiceClient:
 
     def put_configuration_recorder(
         self,
-        configuration_recorder: "capo_config_service.types.configuration_recorder.ConfigurationRecorder",
         *,
+        configuration_recorder: "capo_config_service.types.configuration_recorder.ConfigurationRecorder",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         tags: Optional["capo_config_service.types.tags_list.TagsList"] = None,
     ) -> None:
@@ -6010,8 +6010,8 @@ class ConfigServiceClient:
 
     def put_conformance_pack(
         self,
-        conformance_pack_name: "capo_config_service.types.conformance_pack_name.ConformancePackName",
         *,
+        conformance_pack_name: "capo_config_service.types.conformance_pack_name.ConformancePackName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         template_s3_uri: Optional[
             "capo_config_service.types.template_s3_uri.TemplateS3Uri"
@@ -6113,8 +6113,8 @@ class ConfigServiceClient:
 
     def put_connector(
         self,
-        connector_configuration: "capo_config_service.types.connector_configuration.ConnectorConfiguration",
         *,
+        connector_configuration: "capo_config_service.types.connector_configuration.ConnectorConfiguration",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         tags: Optional["capo_config_service.types.tags_list.TagsList"] = None,
     ) -> "capo_config_service.types.put_connector_response.PutConnectorResponse":
@@ -6165,8 +6165,8 @@ class ConfigServiceClient:
 
     def put_delivery_channel(
         self,
-        delivery_channel: "capo_config_service.types.delivery_channel.DeliveryChannel",
         *,
+        delivery_channel: "capo_config_service.types.delivery_channel.DeliveryChannel",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Creates or updates a delivery channel to deliver configuration information and other compliance information.</p> <p>You can use this operation to create a new delivery channel or to update the Amazon S3 bucket and the Amazon SNS topic of an existing delivery channel.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/config/latest/developerguide/manage-delivery-channel.html"> <b>Working with the Delivery Channel</b> </a> in the <i>Config Developer Guide.</i> </p> <note> <p> <b>One delivery channel per account per Region</b> </p> <p>You can have only one delivery channel for each account for each Amazon Web Services Region.</p> </note>
@@ -6215,8 +6215,8 @@ class ConfigServiceClient:
 
     def put_evaluations(
         self,
-        result_token: "capo_config_service.types.string.String",
         *,
+        result_token: "capo_config_service.types.string.String",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         evaluations: Optional[
             "capo_config_service.types.evaluations.Evaluations"
@@ -6272,9 +6272,9 @@ class ConfigServiceClient:
 
     def put_external_evaluation(
         self,
+        *,
         config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         external_evaluation: "capo_config_service.types.external_evaluation.ExternalEvaluation",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.put_external_evaluation_response.PutExternalEvaluationResponse":
         """<p>Add or updates the evaluations for process checks. This API checks if the rule is a process check when the name of the Config rule is provided.</p>
@@ -6321,8 +6321,8 @@ class ConfigServiceClient:
 
     def put_organization_config_rule(
         self,
-        organization_config_rule_name: "capo_config_service.types.organization_config_rule_name.OrganizationConfigRuleName",
         *,
+        organization_config_rule_name: "capo_config_service.types.organization_config_rule_name.OrganizationConfigRuleName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         organization_managed_rule_metadata: Optional[
             "capo_config_service.types.organization_managed_rule_metadata.OrganizationManagedRuleMetadata"
@@ -6407,8 +6407,8 @@ class ConfigServiceClient:
 
     def put_organization_conformance_pack(
         self,
-        organization_conformance_pack_name: "capo_config_service.types.organization_conformance_pack_name.OrganizationConformancePackName",
         *,
+        organization_conformance_pack_name: "capo_config_service.types.organization_conformance_pack_name.OrganizationConformancePackName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         template_s3_uri: Optional[
             "capo_config_service.types.template_s3_uri.TemplateS3Uri"
@@ -6501,8 +6501,8 @@ class ConfigServiceClient:
 
     def put_remediation_configurations(
         self,
-        remediation_configurations: "capo_config_service.types.remediation_configurations.RemediationConfigurations",
         *,
+        remediation_configurations: "capo_config_service.types.remediation_configurations.RemediationConfigurations",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.put_remediation_configurations_response.PutRemediationConfigurationsResponse":
         """<p>Adds or updates the remediation configuration with a specific Config rule with the selected target or action. The API creates the <code>RemediationConfiguration</code> object for the Config rule. The Config rule must already exist for you to add a remediation configuration. The target (SSM document) must exist and have permissions to use the target. </p> <note> <p> <b>Be aware of backward incompatible changes</b> </p> <p>If you make backward incompatible changes to the SSM document, you must call this again to ensure the remediations can run.</p> <p>This API does not support adding remediation configurations for service-linked Config Rules such as Organization Config rules, the rules deployed by conformance packs, and rules deployed by Amazon Web Services Security Hub.</p> </note> <note> <p> <b>Required fields</b> </p> <p>For manual remediation configuration, you need to provide a value for <code>automationAssumeRole</code> or use a value in the <code>assumeRole</code>field to remediate your resources. The SSM automation document can use either as long as it maps to a valid parameter.</p> <p>However, for automatic remediation configuration, the only valid <code>assumeRole</code> field value is <code>AutomationAssumeRole</code> and you need to provide a value for <code>AutomationAssumeRole</code> to remediate your resources.</p> </note> <note> <p> <b>Auto remediation can be initiated even for compliant resources</b> </p> <p>If you enable auto remediation for a specific Config rule using the <a href="https://docs.aws.amazon.com/config/latest/APIReference/emAPI_PutRemediationConfigurations.html">PutRemediationConfigurations</a> API or the Config console, it initiates the remediation process for all non-compliant resources for that specific rule. The auto remediation process relies on the compliance data snapshot which is captured on a periodic basis. Any non-compliant resource that is updated between the snapshot schedule will continue to be remediated based on the last known compliance data snapshot.</p> <p>This means that in some cases auto remediation can be initiated even for compliant resources, since the bootstrap processor uses a database that can have stale evaluation results based on the last known compliance data snapshot.</p> </note>
@@ -6547,9 +6547,9 @@ class ConfigServiceClient:
 
     def put_remediation_exceptions(
         self,
+        *,
         config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         resource_keys: "capo_config_service.types.remediation_exception_resource_keys.RemediationExceptionResourceKeys",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         message: Optional[
             "capo_config_service.types.string_with_char_limit1024.StringWithCharLimit1024"
@@ -6606,11 +6606,11 @@ class ConfigServiceClient:
 
     def put_resource_config(
         self,
+        *,
         resource_type: "capo_config_service.types.resource_type_string.ResourceTypeString",
         schema_version_id: "capo_config_service.types.schema_version_id.SchemaVersionId",
         resource_id: "capo_config_service.types.resource_id.ResourceId",
         configuration: "capo_config_service.types.configuration.Configuration",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         resource_name: Optional[
             "capo_config_service.types.resource_name.ResourceName"
@@ -6671,8 +6671,8 @@ class ConfigServiceClient:
 
     def put_retention_configuration(
         self,
-        retention_period_in_days: "capo_config_service.types.retention_period_in_days.RetentionPeriodInDays",
         *,
+        retention_period_in_days: "capo_config_service.types.retention_period_in_days.RetentionPeriodInDays",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.put_retention_configuration_response.PutRetentionConfigurationResponse":
         """<p>Creates and updates the retention configuration with details about retention period (number of days) that Config stores your historical information. The API creates the <code>RetentionConfiguration</code> object and names the object as <b>default</b>. When you have a <code>RetentionConfiguration</code> object named <b>default</b>, calling the API modifies the default object. </p> <note> <p>Currently, Config supports only one retention configuration per region in your account.</p> </note>
@@ -6717,8 +6717,8 @@ class ConfigServiceClient:
 
     def put_service_linked_configuration_recorder(
         self,
-        service_principal: "capo_config_service.types.service_principal.ServicePrincipal",
         *,
+        service_principal: "capo_config_service.types.service_principal.ServicePrincipal",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         tags: Optional["capo_config_service.types.tags_list.TagsList"] = None,
     ) -> "capo_config_service.types.put_service_linked_configuration_recorder_response.PutServiceLinkedConfigurationRecorderResponse":
@@ -6769,8 +6769,8 @@ class ConfigServiceClient:
 
     def put_stored_query(
         self,
-        stored_query: "capo_config_service.types.stored_query.StoredQuery",
         *,
+        stored_query: "capo_config_service.types.stored_query.StoredQuery",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         tags: Optional["capo_config_service.types.tags_list.TagsList"] = None,
     ) -> "capo_config_service.types.put_stored_query_response.PutStoredQueryResponse":
@@ -6820,10 +6820,10 @@ class ConfigServiceClient:
 
     def put_third_party_service_linked_configuration_recorder(
         self,
+        *,
         service_principal: "capo_config_service.types.service_principal.ServicePrincipal",
         connector_arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         scope_configuration: "capo_config_service.types.scope_configuration.ScopeConfiguration",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         tags: Optional["capo_config_service.types.tags_list.TagsList"] = None,
     ) -> "capo_config_service.types.put_third_party_service_linked_configuration_recorder_response.PutThirdPartyServiceLinkedConfigurationRecorderResponse":
@@ -6878,9 +6878,9 @@ class ConfigServiceClient:
 
     def select_aggregate_resource_config(
         self,
+        *,
         expression: "capo_config_service.types.expression.Expression",
         configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         limit: Optional["capo_config_service.types.limit.Limit"] = None,
         max_results: Optional["capo_config_service.types.limit.Limit"] = None,
@@ -6941,9 +6941,9 @@ class ConfigServiceClient:
 
     def iter_select_aggregate_resource_config(
         self,
+        *,
         expression: "capo_config_service.types.expression.Expression",
         configuration_aggregator_name: "capo_config_service.types.configuration_aggregator_name.ConfigurationAggregatorName",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         limit: Optional["capo_config_service.types.limit.Limit"] = None,
         max_results: Optional["capo_config_service.types.limit.Limit"] = None,
@@ -6952,9 +6952,9 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.select_aggregate_resource_config(
+                config_overrides=config_overrides,
                 expression=expression,
                 configuration_aggregator_name=configuration_aggregator_name,
-                config_overrides=config_overrides,
                 limit=limit,
                 max_results=max_results,
                 next_token=_token,
@@ -6969,8 +6969,8 @@ class ConfigServiceClient:
 
     def select_resource_config(
         self,
-        expression: "capo_config_service.types.expression.Expression",
         *,
+        expression: "capo_config_service.types.expression.Expression",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         limit: Optional["capo_config_service.types.limit.Limit"] = None,
         next_token: Optional["capo_config_service.types.next_token.NextToken"] = None,
@@ -7024,8 +7024,8 @@ class ConfigServiceClient:
 
     def iter_select_resource_config(
         self,
-        expression: "capo_config_service.types.expression.Expression",
         *,
+        expression: "capo_config_service.types.expression.Expression",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         limit: Optional["capo_config_service.types.limit.Limit"] = None,
         next_token: Optional["capo_config_service.types.next_token.NextToken"] = None,
@@ -7033,8 +7033,8 @@ class ConfigServiceClient:
         _token = next_token
         while True:
             _response = self.select_resource_config(
-                expression=expression,
                 config_overrides=config_overrides,
+                expression=expression,
                 limit=limit,
                 next_token=_token,
             )
@@ -7098,8 +7098,8 @@ class ConfigServiceClient:
 
     def start_configuration_recorder(
         self,
-        configuration_recorder_name: "capo_config_service.types.recorder_name.RecorderName",
         *,
+        configuration_recorder_name: "capo_config_service.types.recorder_name.RecorderName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Starts the customer managed configuration recorder. The customer managed configuration recorder will begin recording configuration changes for the resource types you specify.</p> <p>You must have created a delivery channel to successfully start the customer managed configuration recorder. You can use the <a href="https://docs.aws.amazon.com/config/latest/APIReference/API_PutDeliveryChannel.html">PutDeliveryChannel</a> operation to create a delivery channel.</p>
@@ -7143,9 +7143,9 @@ class ConfigServiceClient:
 
     def start_remediation_execution(
         self,
+        *,
         config_rule_name: "capo_config_service.types.config_rule_name.ConfigRuleName",
         resource_keys: "capo_config_service.types.resource_keys.ResourceKeys",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> "capo_config_service.types.start_remediation_execution_response.StartRemediationExecutionResponse":
         """<p>Runs an on-demand remediation for the specified Config rules against the last known remediation configuration. It runs an execution against the current state of your resources. Remediation execution is asynchronous.</p> <p>You can specify up to 100 resource keys per request. An existing StartRemediationExecution call for the specified resource keys must complete before you can call the API again.</p>
@@ -7193,9 +7193,9 @@ class ConfigServiceClient:
 
     def start_resource_evaluation(
         self,
+        *,
         resource_details: "capo_config_service.types.resource_details.ResourceDetails",
         evaluation_mode: "capo_config_service.types.evaluation_mode.EvaluationMode",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
         evaluation_context: Optional[
             "capo_config_service.types.evaluation_context.EvaluationContext"
@@ -7260,8 +7260,8 @@ class ConfigServiceClient:
 
     def stop_configuration_recorder(
         self,
-        configuration_recorder_name: "capo_config_service.types.recorder_name.RecorderName",
         *,
+        configuration_recorder_name: "capo_config_service.types.recorder_name.RecorderName",
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Stops the customer managed configuration recorder. The customer managed configuration recorder will stop recording configuration changes for the resource types you have specified.</p>
@@ -7304,9 +7304,9 @@ class ConfigServiceClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_config_service.types.tag_list.TagList",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Associates the specified tags to a resource with the specified <code>ResourceArn</code>. If existing tags on a resource are not specified in the request parameters, they are not changed. If existing tags are specified, however, then their values will be updated. When a resource is deleted, the tags associated with that resource are deleted as well.</p>
@@ -7352,9 +7352,9 @@ class ConfigServiceClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_config_service.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_config_service.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[ConfigServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes specified tags from a resource.</p>

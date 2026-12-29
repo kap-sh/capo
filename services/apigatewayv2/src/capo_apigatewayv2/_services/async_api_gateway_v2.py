@@ -524,8 +524,8 @@ class AsyncApiGatewayV2Client:
 
     async def create_api_mapping(
         self,
-        domain_name: "capo_apigatewayv2.types.__string.__string",
         *,
+        domain_name: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         api_id: Optional["capo_apigatewayv2.types.id.Id"] = None,
         api_mapping_key: Optional[
@@ -589,8 +589,8 @@ class AsyncApiGatewayV2Client:
 
     async def create_authorizer(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         authorizer_credentials_arn: Optional["capo_apigatewayv2.types.arn.Arn"] = None,
         authorizer_payload_format_version: Optional[
@@ -700,8 +700,8 @@ class AsyncApiGatewayV2Client:
 
     async def create_deployment(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         description: Optional[
             "capo_apigatewayv2.types.string_with_length_between0_and1024.StringWithLengthBetween0And1024"
@@ -835,8 +835,8 @@ class AsyncApiGatewayV2Client:
 
     async def create_integration(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         connection_id: Optional[
             "capo_apigatewayv2.types.string_with_length_between1_and1024.StringWithLengthBetween1And1024"
@@ -984,9 +984,9 @@ class AsyncApiGatewayV2Client:
 
     async def create_integration_response(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         integration_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         content_handling_strategy: Optional[
             "capo_apigatewayv2.types.content_handling_strategy.ContentHandlingStrategy"
@@ -1066,8 +1066,8 @@ class AsyncApiGatewayV2Client:
 
     async def create_model(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         content_type: Optional[
             "capo_apigatewayv2.types.string_with_length_between1_and256.StringWithLengthBetween1And256"
@@ -1283,8 +1283,8 @@ class AsyncApiGatewayV2Client:
 
     async def create_product_page(
         self,
-        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         display_content: Optional[
             "capo_apigatewayv2.types.display_content.DisplayContent"
@@ -1340,8 +1340,8 @@ class AsyncApiGatewayV2Client:
 
     async def create_product_rest_endpoint_page(
         self,
-        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         display_content: Optional[
             "capo_apigatewayv2.types.endpoint_display_content.EndpointDisplayContent"
@@ -1407,8 +1407,8 @@ class AsyncApiGatewayV2Client:
 
     async def create_route(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         api_key_required: Optional[
             "capo_apigatewayv2.types.__boolean.__boolean"
@@ -1522,9 +1522,9 @@ class AsyncApiGatewayV2Client:
 
     async def create_route_response(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         route_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         model_selection_expression: Optional[
             "capo_apigatewayv2.types.selection_expression.SelectionExpression"
@@ -1598,8 +1598,8 @@ class AsyncApiGatewayV2Client:
 
     async def create_routing_rule(
         self,
-        domain_name: "capo_apigatewayv2.types.__string.__string",
         *,
+        domain_name: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         actions: Optional[
             "capo_apigatewayv2.types.__list_of_routing_rule_action.__listOfRoutingRuleAction"
@@ -1671,8 +1671,8 @@ class AsyncApiGatewayV2Client:
 
     async def create_stage(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         access_log_settings: Optional[
             "capo_apigatewayv2.types.access_log_settings.AccessLogSettings"
@@ -1837,9 +1837,9 @@ class AsyncApiGatewayV2Client:
 
     async def delete_access_log_settings(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         stage_name: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes the AccessLogSettings for a Stage. To disable access logging for a Stage, delete its AccessLogSettings.</p>
@@ -1885,8 +1885,8 @@ class AsyncApiGatewayV2Client:
 
     async def delete_api(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes an Api resource.</p>
@@ -1930,9 +1930,9 @@ class AsyncApiGatewayV2Client:
 
     async def delete_api_mapping(
         self,
+        *,
         api_mapping_id: "capo_apigatewayv2.types.__string.__string",
         domain_name: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes an API mapping.</p>
@@ -1979,9 +1979,9 @@ class AsyncApiGatewayV2Client:
 
     async def delete_authorizer(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         authorizer_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes an Authorizer.</p>
@@ -2027,8 +2027,8 @@ class AsyncApiGatewayV2Client:
 
     async def delete_cors_configuration(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a CORS configuration.</p>
@@ -2072,9 +2072,9 @@ class AsyncApiGatewayV2Client:
 
     async def delete_deployment(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         deployment_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a Deployment.</p>
@@ -2120,8 +2120,8 @@ class AsyncApiGatewayV2Client:
 
     async def delete_domain_name(
         self,
-        domain_name: "capo_apigatewayv2.types.__string.__string",
         *,
+        domain_name: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a domain name.</p>
@@ -2165,9 +2165,9 @@ class AsyncApiGatewayV2Client:
 
     async def delete_integration(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         integration_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes an Integration.</p>
@@ -2213,10 +2213,10 @@ class AsyncApiGatewayV2Client:
 
     async def delete_integration_response(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         integration_id: "capo_apigatewayv2.types.__string.__string",
         integration_response_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes an IntegrationResponses.</p>
@@ -2264,9 +2264,9 @@ class AsyncApiGatewayV2Client:
 
     async def delete_model(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         model_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a Model.</p>
@@ -2312,8 +2312,8 @@ class AsyncApiGatewayV2Client:
 
     async def delete_portal(
         self,
-        portal_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a portal.</p>
@@ -2358,8 +2358,8 @@ class AsyncApiGatewayV2Client:
 
     async def delete_portal_product(
         self,
-        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a portal product.</p>
@@ -2405,8 +2405,8 @@ class AsyncApiGatewayV2Client:
 
     async def delete_portal_product_sharing_policy(
         self,
-        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes the sharing policy for a portal product.</p>
@@ -2452,9 +2452,9 @@ class AsyncApiGatewayV2Client:
 
     async def delete_product_page(
         self,
+        *,
         portal_product_id: "capo_apigatewayv2.types.__string.__string",
         product_page_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a product page of a portal product.</p>
@@ -2502,9 +2502,9 @@ class AsyncApiGatewayV2Client:
 
     async def delete_product_rest_endpoint_page(
         self,
+        *,
         portal_product_id: "capo_apigatewayv2.types.__string.__string",
         product_rest_endpoint_page_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a product REST endpoint page.</p>
@@ -2552,9 +2552,9 @@ class AsyncApiGatewayV2Client:
 
     async def delete_route(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         route_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a Route.</p>
@@ -2600,10 +2600,10 @@ class AsyncApiGatewayV2Client:
 
     async def delete_route_request_parameter(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         request_parameter_key: "capo_apigatewayv2.types.__string.__string",
         route_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a route request parameter. Supported only for WebSocket APIs.</p>
@@ -2651,10 +2651,10 @@ class AsyncApiGatewayV2Client:
 
     async def delete_route_response(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         route_id: "capo_apigatewayv2.types.__string.__string",
         route_response_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a RouteResponse.</p>
@@ -2702,10 +2702,10 @@ class AsyncApiGatewayV2Client:
 
     async def delete_route_settings(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         route_key: "capo_apigatewayv2.types.__string.__string",
         stage_name: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes the RouteSettings for a stage.</p>
@@ -2753,9 +2753,9 @@ class AsyncApiGatewayV2Client:
 
     async def delete_routing_rule(
         self,
+        *,
         domain_name: "capo_apigatewayv2.types.__string.__string",
         routing_rule_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         domain_name_id: Optional["capo_apigatewayv2.types.__string.__string"] = None,
     ) -> None:
@@ -2806,9 +2806,9 @@ class AsyncApiGatewayV2Client:
 
     async def delete_stage(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         stage_name: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes a Stage.</p>
@@ -2854,8 +2854,8 @@ class AsyncApiGatewayV2Client:
 
     async def delete_vpc_link(
         self,
-        vpc_link_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        vpc_link_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.delete_vpc_link_response.DeleteVpcLinkResponse":
         """<p>Deletes a VPC link.</p>
@@ -2901,8 +2901,8 @@ class AsyncApiGatewayV2Client:
 
     async def disable_portal(
         self,
-        portal_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Deletes the publication of a portal portal.</p>
@@ -2949,9 +2949,9 @@ class AsyncApiGatewayV2Client:
 
     async def export_api(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         specification: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         export_version: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         include_extensions: Optional[
@@ -3018,8 +3018,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_api(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_api_response.GetApiResponse":
         """<p>Gets an Api resource.</p>
@@ -3065,9 +3065,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_api_mapping(
         self,
+        *,
         api_mapping_id: "capo_apigatewayv2.types.__string.__string",
         domain_name: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_api_mapping_response.GetApiMappingResponse":
         """<p>Gets an API mapping.</p>
@@ -3116,8 +3116,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_api_mappings(
         self,
-        domain_name: "capo_apigatewayv2.types.__string.__string",
         *,
+        domain_name: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         max_results: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         next_token: Optional["capo_apigatewayv2.types.__string.__string"] = None,
@@ -3224,9 +3224,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_authorizer(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         authorizer_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_authorizer_response.GetAuthorizerResponse":
         """<p>Gets an Authorizer.</p>
@@ -3274,8 +3274,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_authorizers(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         max_results: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         next_token: Optional["capo_apigatewayv2.types.__string.__string"] = None,
@@ -3330,9 +3330,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_deployment(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         deployment_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_deployment_response.GetDeploymentResponse":
         """<p>Gets a Deployment.</p>
@@ -3380,8 +3380,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_deployments(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         max_results: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         next_token: Optional["capo_apigatewayv2.types.__string.__string"] = None,
@@ -3436,8 +3436,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_domain_name(
         self,
-        domain_name: "capo_apigatewayv2.types.__string.__string",
         *,
+        domain_name: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_domain_name_response.GetDomainNameResponse":
         """<p>Gets a domain name.</p>
@@ -3535,9 +3535,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_integration(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         integration_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_integration_result.GetIntegrationResult":
         """<p>Gets an Integration.</p>
@@ -3585,10 +3585,10 @@ class AsyncApiGatewayV2Client:
 
     async def get_integration_response(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         integration_id: "capo_apigatewayv2.types.__string.__string",
         integration_response_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_integration_response_response.GetIntegrationResponseResponse":
         """<p>Gets an IntegrationResponses.</p>
@@ -3638,9 +3638,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_integration_responses(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         integration_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         max_results: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         next_token: Optional["capo_apigatewayv2.types.__string.__string"] = None,
@@ -3697,8 +3697,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_integrations(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         max_results: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         next_token: Optional["capo_apigatewayv2.types.__string.__string"] = None,
@@ -3753,9 +3753,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_model(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         model_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_model_response.GetModelResponse":
         """<p>Gets a Model.</p>
@@ -3803,8 +3803,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_models(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         max_results: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         next_token: Optional["capo_apigatewayv2.types.__string.__string"] = None,
@@ -3859,9 +3859,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_model_template(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         model_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_model_template_response.GetModelTemplateResponse":
         """<p>Gets a model template.</p>
@@ -3909,8 +3909,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_portal(
         self,
-        portal_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_portal_response.GetPortalResponse":
         """<p>Gets a portal.</p>
@@ -3958,8 +3958,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_portal_product(
         self,
-        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         resource_owner_account_id: Optional[
             "capo_apigatewayv2.types.__string.__string"
@@ -4013,8 +4013,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_portal_product_sharing_policy(
         self,
-        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_portal_product_sharing_policy_response.GetPortalProductSharingPolicyResponse":
         """<p>Gets the sharing policy for a portal product.</p>
@@ -4062,9 +4062,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_product_page(
         self,
+        *,
         portal_product_id: "capo_apigatewayv2.types.__string.__string",
         product_page_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         resource_owner_account_id: Optional[
             "capo_apigatewayv2.types.__string.__string"
@@ -4120,9 +4120,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_product_rest_endpoint_page(
         self,
+        *,
         portal_product_id: "capo_apigatewayv2.types.__string.__string",
         product_rest_endpoint_page_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         include_raw_display_content: Optional[
             "capo_apigatewayv2.types.__string.__string"
@@ -4184,9 +4184,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_route(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         route_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_route_result.GetRouteResult":
         """<p>Gets a Route.</p>
@@ -4234,10 +4234,10 @@ class AsyncApiGatewayV2Client:
 
     async def get_route_response(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         route_id: "capo_apigatewayv2.types.__string.__string",
         route_response_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_route_response_response.GetRouteResponseResponse":
         """<p>Gets a RouteResponse.</p>
@@ -4287,9 +4287,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_route_responses(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         route_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         max_results: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         next_token: Optional["capo_apigatewayv2.types.__string.__string"] = None,
@@ -4348,8 +4348,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_routes(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         max_results: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         next_token: Optional["capo_apigatewayv2.types.__string.__string"] = None,
@@ -4404,9 +4404,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_routing_rule(
         self,
+        *,
         domain_name: "capo_apigatewayv2.types.__string.__string",
         routing_rule_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         domain_name_id: Optional["capo_apigatewayv2.types.__string.__string"] = None,
     ) -> "capo_apigatewayv2.types.get_routing_rule_response.GetRoutingRuleResponse":
@@ -4459,9 +4459,9 @@ class AsyncApiGatewayV2Client:
 
     async def get_stage(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         stage_name: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_stage_response.GetStageResponse":
         """<p>Gets a Stage.</p>
@@ -4509,8 +4509,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_stages(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         max_results: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         next_token: Optional["capo_apigatewayv2.types.__string.__string"] = None,
@@ -4565,8 +4565,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_tags(
         self,
-        resource_arn: "capo_apigatewayv2.types.__string.__string",
         *,
+        resource_arn: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_tags_response.GetTagsResponse":
         """<p>Gets a collection of Tag resources.</p>
@@ -4614,8 +4614,8 @@ class AsyncApiGatewayV2Client:
 
     async def get_vpc_link(
         self,
-        vpc_link_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        vpc_link_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.get_vpc_link_response.GetVpcLinkResponse":
         """<p>Gets a VPC link.</p>
@@ -4879,8 +4879,8 @@ class AsyncApiGatewayV2Client:
 
     async def list_product_pages(
         self,
-        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         max_results: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         next_token: Optional["capo_apigatewayv2.types.__string.__string"] = None,
@@ -4942,8 +4942,8 @@ class AsyncApiGatewayV2Client:
 
     async def list_product_rest_endpoint_pages(
         self,
-        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         max_results: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         next_token: Optional["capo_apigatewayv2.types.__string.__string"] = None,
@@ -5005,8 +5005,8 @@ class AsyncApiGatewayV2Client:
 
     async def list_routing_rules(
         self,
-        domain_name: "capo_apigatewayv2.types.__string.__string",
         *,
+        domain_name: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         domain_name_id: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         max_results: Optional["capo_apigatewayv2.types.max_results.MaxResults"] = None,
@@ -5065,8 +5065,8 @@ class AsyncApiGatewayV2Client:
 
     async def iter_list_routing_rules(
         self,
-        domain_name: "capo_apigatewayv2.types.__string.__string",
         *,
+        domain_name: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         domain_name_id: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         max_results: Optional["capo_apigatewayv2.types.max_results.MaxResults"] = None,
@@ -5075,8 +5075,8 @@ class AsyncApiGatewayV2Client:
         _token = next_token
         while True:
             _response = await self.list_routing_rules(
-                domain_name=domain_name,
                 config_overrides=config_overrides,
+                domain_name=domain_name,
                 domain_name_id=domain_name_id,
                 max_results=max_results,
                 next_token=_token,
@@ -5091,8 +5091,8 @@ class AsyncApiGatewayV2Client:
 
     async def preview_portal(
         self,
-        portal_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> "capo_apigatewayv2.types.preview_portal_response.PreviewPortalResponse":
         """<p>Creates a portal preview.</p>
@@ -5141,8 +5141,8 @@ class AsyncApiGatewayV2Client:
 
     async def publish_portal(
         self,
-        portal_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         description: Optional[
             "capo_apigatewayv2.types.__string_min0_max1024.__stringMin0Max1024"
@@ -5197,8 +5197,8 @@ class AsyncApiGatewayV2Client:
 
     async def put_portal_product_sharing_policy(
         self,
-        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         policy_document: Optional[
             "capo_apigatewayv2.types.__string_min1_max307200.__stringMin1Max307200"
@@ -5252,9 +5252,9 @@ class AsyncApiGatewayV2Client:
 
     async def put_routing_rule(
         self,
+        *,
         domain_name: "capo_apigatewayv2.types.__string.__string",
         routing_rule_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         actions: Optional[
             "capo_apigatewayv2.types.__list_of_routing_rule_action.__listOfRoutingRuleAction"
@@ -5326,8 +5326,8 @@ class AsyncApiGatewayV2Client:
 
     async def reimport_api(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         basepath: Optional["capo_apigatewayv2.types.__string.__string"] = None,
         body: Optional["capo_apigatewayv2.types.__string.__string"] = None,
@@ -5389,9 +5389,9 @@ class AsyncApiGatewayV2Client:
 
     async def reset_authorizers_cache(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         stage_name: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
     ) -> None:
         """<p>Resets all authorizer cache entries on a stage. Supported only for HTTP APIs.</p>
@@ -5437,8 +5437,8 @@ class AsyncApiGatewayV2Client:
 
     async def tag_resource(
         self,
-        resource_arn: "capo_apigatewayv2.types.__string.__string",
         *,
+        resource_arn: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         tags: Optional["capo_apigatewayv2.types.tags.Tags"] = None,
     ) -> "capo_apigatewayv2.types.tag_resource_response.TagResourceResponse":
@@ -5490,8 +5490,8 @@ class AsyncApiGatewayV2Client:
 
     async def untag_resource(
         self,
-        resource_arn: "capo_apigatewayv2.types.__string.__string",
         *,
+        resource_arn: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         tag_keys: Optional[
             "capo_apigatewayv2.types.__list_of__string.__listOf__string"
@@ -5543,8 +5543,8 @@ class AsyncApiGatewayV2Client:
 
     async def update_api(
         self,
-        api_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        api_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         api_key_selection_expression: Optional[
             "capo_apigatewayv2.types.selection_expression.SelectionExpression"
@@ -5660,9 +5660,9 @@ class AsyncApiGatewayV2Client:
 
     async def update_api_mapping(
         self,
+        *,
         api_mapping_id: "capo_apigatewayv2.types.__string.__string",
         domain_name: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         api_id: Optional["capo_apigatewayv2.types.id.Id"] = None,
         api_mapping_key: Optional[
@@ -5728,9 +5728,9 @@ class AsyncApiGatewayV2Client:
 
     async def update_authorizer(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         authorizer_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         authorizer_credentials_arn: Optional["capo_apigatewayv2.types.arn.Arn"] = None,
         authorizer_payload_format_version: Optional[
@@ -5842,9 +5842,9 @@ class AsyncApiGatewayV2Client:
 
     async def update_deployment(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         deployment_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         description: Optional[
             "capo_apigatewayv2.types.string_with_length_between0_and1024.StringWithLengthBetween0And1024"
@@ -5900,8 +5900,8 @@ class AsyncApiGatewayV2Client:
 
     async def update_domain_name(
         self,
-        domain_name: "capo_apigatewayv2.types.__string.__string",
         *,
+        domain_name: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         domain_name_configurations: Optional[
             "capo_apigatewayv2.types.domain_name_configurations.DomainNameConfigurations"
@@ -5967,9 +5967,9 @@ class AsyncApiGatewayV2Client:
 
     async def update_integration(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         integration_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         connection_id: Optional[
             "capo_apigatewayv2.types.string_with_length_between1_and1024.StringWithLengthBetween1And1024"
@@ -6119,10 +6119,10 @@ class AsyncApiGatewayV2Client:
 
     async def update_integration_response(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         integration_id: "capo_apigatewayv2.types.__string.__string",
         integration_response_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         content_handling_strategy: Optional[
             "capo_apigatewayv2.types.content_handling_strategy.ContentHandlingStrategy"
@@ -6204,9 +6204,9 @@ class AsyncApiGatewayV2Client:
 
     async def update_model(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         model_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         content_type: Optional[
             "capo_apigatewayv2.types.string_with_length_between1_and256.StringWithLengthBetween1And256"
@@ -6280,8 +6280,8 @@ class AsyncApiGatewayV2Client:
 
     async def update_portal(
         self,
-        portal_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         authorization: Optional[
             "capo_apigatewayv2.types.authorization.Authorization"
@@ -6366,8 +6366,8 @@ class AsyncApiGatewayV2Client:
 
     async def update_portal_product(
         self,
-        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        portal_product_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         description: Optional[
             "capo_apigatewayv2.types.__string_min0_max1024.__stringMin0Max1024"
@@ -6433,9 +6433,9 @@ class AsyncApiGatewayV2Client:
 
     async def update_product_page(
         self,
+        *,
         portal_product_id: "capo_apigatewayv2.types.__string.__string",
         product_page_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         display_content: Optional[
             "capo_apigatewayv2.types.display_content.DisplayContent"
@@ -6493,9 +6493,9 @@ class AsyncApiGatewayV2Client:
 
     async def update_product_rest_endpoint_page(
         self,
+        *,
         portal_product_id: "capo_apigatewayv2.types.__string.__string",
         product_rest_endpoint_page_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         display_content: Optional[
             "capo_apigatewayv2.types.endpoint_display_content.EndpointDisplayContent"
@@ -6557,9 +6557,9 @@ class AsyncApiGatewayV2Client:
 
     async def update_route(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         route_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         api_key_required: Optional[
             "capo_apigatewayv2.types.__boolean.__boolean"
@@ -6675,10 +6675,10 @@ class AsyncApiGatewayV2Client:
 
     async def update_route_response(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         route_id: "capo_apigatewayv2.types.__string.__string",
         route_response_id: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         model_selection_expression: Optional[
             "capo_apigatewayv2.types.selection_expression.SelectionExpression"
@@ -6754,9 +6754,9 @@ class AsyncApiGatewayV2Client:
 
     async def update_stage(
         self,
+        *,
         api_id: "capo_apigatewayv2.types.__string.__string",
         stage_name: "capo_apigatewayv2.types.__string.__string",
-        *,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         access_log_settings: Optional[
             "capo_apigatewayv2.types.access_log_settings.AccessLogSettings"
@@ -6848,8 +6848,8 @@ class AsyncApiGatewayV2Client:
 
     async def update_vpc_link(
         self,
-        vpc_link_id: "capo_apigatewayv2.types.__string.__string",
         *,
+        vpc_link_id: "capo_apigatewayv2.types.__string.__string",
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         name: Optional[
             "capo_apigatewayv2.types.string_with_length_between1_and128.StringWithLengthBetween1And128"

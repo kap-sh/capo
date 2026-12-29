@@ -41,8 +41,8 @@ class ImportResource:
 
     def create(
         self,
-        s3_bucket_source: "capo_mgn.types.s3_bucket_source.S3BucketSource",
         *,
+        s3_bucket_source: "capo_mgn.types.s3_bucket_source.S3BucketSource",
         config_overrides: Optional[mgnClientConfig] = None,
         client_token: Optional[
             "capo_mgn.types.client_idempotency_token.ClientIdempotencyToken"
@@ -182,8 +182,8 @@ class ImportResource:
 
     def list_import_errors(
         self,
-        import_id: "capo_mgn.types.import_id.ImportID",
         *,
+        import_id: "capo_mgn.types.import_id.ImportID",
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -241,8 +241,8 @@ class AsyncImportResource:
 
     async def create(
         self,
-        s3_bucket_source: "capo_mgn.types.s3_bucket_source.S3BucketSource",
         *,
+        s3_bucket_source: "capo_mgn.types.s3_bucket_source.S3BucketSource",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         client_token: Optional[
             "capo_mgn.types.client_idempotency_token.ClientIdempotencyToken"
@@ -384,8 +384,8 @@ class AsyncImportResource:
 
     async def list_import_errors(
         self,
-        import_id: "capo_mgn.types.import_id.ImportID",
         *,
+        import_id: "capo_mgn.types.import_id.ImportID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,

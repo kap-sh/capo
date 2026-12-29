@@ -423,10 +423,10 @@ class WorkMailClient:
 
     def associate_delegate_to_resource(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         resource_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.associate_delegate_to_resource_response.AssociateDelegateToResourceResponse":
         """<p>Adds a member (user or group) to the resource's set of delegates.</p>
@@ -479,10 +479,10 @@ class WorkMailClient:
 
     def associate_member_to_group(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         group_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         member_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.associate_member_to_group_response.AssociateMemberToGroupResponse":
         """<p>Adds a member (user or group) to the group's set.</p>
@@ -537,9 +537,9 @@ class WorkMailClient:
 
     def assume_impersonation_role(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         impersonation_role_id: "capo_workmail.types.impersonation_role_id.ImpersonationRoleId",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.assume_impersonation_role_response.AssumeImpersonationRoleResponse":
         """<p>Assumes an impersonation role for the given WorkMail organization. This method returns an authentication token you can use to make impersonated calls.</p>
@@ -588,9 +588,9 @@ class WorkMailClient:
 
     def cancel_mailbox_export_job(
         self,
+        *,
         job_id: "capo_workmail.types.mailbox_export_job_id.MailboxExportJobId",
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         client_token: Optional[
             "capo_workmail.types.idempotency_client_token.IdempotencyClientToken"
@@ -646,10 +646,10 @@ class WorkMailClient:
 
     def create_alias(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.work_mail_identifier.WorkMailIdentifier",
         alias: "capo_workmail.types.email_address.EmailAddress",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.create_alias_response.CreateAliasResponse":
         """<p>Adds an alias to the set of a given member (user or group) of WorkMail.</p>
@@ -705,9 +705,9 @@ class WorkMailClient:
 
     def create_availability_configuration(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         domain_name: "capo_workmail.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         client_token: Optional[
             "capo_workmail.types.idempotency_client_token.IdempotencyClientToken"
@@ -788,9 +788,9 @@ class WorkMailClient:
 
     def create_group(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         name: "capo_workmail.types.group_name.GroupName",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         hidden_from_global_address_list: Optional[
             "capo_workmail.types.boolean.Boolean"
@@ -849,9 +849,9 @@ class WorkMailClient:
 
     def create_identity_center_application(
         self,
+        *,
         name: "capo_workmail.types.identity_center_application_name.IdentityCenterApplicationName",
         instance_arn: "capo_workmail.types.instance_arn.InstanceArn",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         client_token: Optional[
             "capo_workmail.types.idempotency_client_token.IdempotencyClientToken"
@@ -904,11 +904,11 @@ class WorkMailClient:
 
     def create_impersonation_role(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         name: "capo_workmail.types.impersonation_role_name.ImpersonationRoleName",
         type: "capo_workmail.types.impersonation_role_type.ImpersonationRoleType",
         rules: "capo_workmail.types.impersonation_rule_list.ImpersonationRuleList",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         client_token: Optional[
             "capo_workmail.types.idempotency_client_token.IdempotencyClientToken"
@@ -976,10 +976,10 @@ class WorkMailClient:
 
     def create_mobile_device_access_rule(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         name: "capo_workmail.types.mobile_device_access_rule_name.MobileDeviceAccessRuleName",
         effect: "capo_workmail.types.mobile_device_access_rule_effect.MobileDeviceAccessRuleEffect",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         client_token: Optional[
             "capo_workmail.types.idempotency_client_token.IdempotencyClientToken"
@@ -1091,8 +1091,8 @@ class WorkMailClient:
 
     def create_organization(
         self,
-        alias: "capo_workmail.types.organization_name.OrganizationName",
         *,
+        alias: "capo_workmail.types.organization_name.OrganizationName",
         config_overrides: Optional[WorkMailClientConfig] = None,
         directory_id: Optional["capo_workmail.types.directory_id.DirectoryId"] = None,
         client_token: Optional[
@@ -1163,10 +1163,10 @@ class WorkMailClient:
 
     def create_resource(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         name: "capo_workmail.types.resource_name.ResourceName",
         type: "capo_workmail.types.resource_type.ResourceType",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         description: Optional[
             "capo_workmail.types.resource_description.ResourceDescription"
@@ -1241,10 +1241,10 @@ class WorkMailClient:
 
     def create_user(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         name: "capo_workmail.types.user_name.UserName",
         display_name: "capo_workmail.types.user_attribute.UserAttribute",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         password: Optional["capo_workmail.types.password.Password"] = None,
         role: Optional["capo_workmail.types.user_role.UserRole"] = None,
@@ -1335,9 +1335,9 @@ class WorkMailClient:
 
     def delete_access_control_rule(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         name: "capo_workmail.types.access_control_rule_name.AccessControlRuleName",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_access_control_rule_response.DeleteAccessControlRuleResponse":
         """<p>Deletes an access control rule for the specified WorkMail organization.</p> <note> <p>Deleting already deleted and non-existing rules does not produce an error. In those cases, the service sends back an HTTP 200 response with an empty HTTP body.</p> </note>
@@ -1384,10 +1384,10 @@ class WorkMailClient:
 
     def delete_alias(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.work_mail_identifier.WorkMailIdentifier",
         alias: "capo_workmail.types.email_address.EmailAddress",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_alias_response.DeleteAliasResponse":
         """<p>Remove one or more specified aliases from a set of aliases for a given user.</p>
@@ -1439,9 +1439,9 @@ class WorkMailClient:
 
     def delete_availability_configuration(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         domain_name: "capo_workmail.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_availability_configuration_response.DeleteAvailabilityConfigurationResponse":
         """<p>Deletes the <code>AvailabilityConfiguration</code> for the given WorkMail organization and domain.</p>
@@ -1488,8 +1488,8 @@ class WorkMailClient:
 
     def delete_email_monitoring_configuration(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_email_monitoring_configuration_response.DeleteEmailMonitoringConfigurationResponse":
         """<p>Deletes the email monitoring configuration for a specified organization.</p>
@@ -1535,9 +1535,9 @@ class WorkMailClient:
 
     def delete_group(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         group_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_group_response.DeleteGroupResponse":
         """<p>Deletes a group from WorkMail.</p>
@@ -1589,8 +1589,8 @@ class WorkMailClient:
 
     def delete_identity_center_application(
         self,
-        application_arn: "capo_workmail.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_workmail.types.application_arn.ApplicationArn",
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_identity_center_application_response.DeleteIdentityCenterApplicationResponse":
         """<p> Deletes the IAM Identity Center application from WorkMail. This action does not affect the authentication settings for any WorkMail organizations. </p>
@@ -1635,8 +1635,8 @@ class WorkMailClient:
 
     def delete_identity_provider_configuration(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_identity_provider_configuration_response.DeleteIdentityProviderConfigurationResponse":
         """<p> Disables the integration between IdC and WorkMail. Authentication will continue with the directory as it was before the IdC integration. You might have to reset your directory passwords and reconfigure your desktop and mobile email clients. </p>
@@ -1682,9 +1682,9 @@ class WorkMailClient:
 
     def delete_impersonation_role(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         impersonation_role_id: "capo_workmail.types.impersonation_role_id.ImpersonationRoleId",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_impersonation_role_response.DeleteImpersonationRoleResponse":
         """<p>Deletes an impersonation role for the given WorkMail organization.</p>
@@ -1732,10 +1732,10 @@ class WorkMailClient:
 
     def delete_mailbox_permissions(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         grantee_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_mailbox_permissions_response.DeleteMailboxPermissionsResponse":
         """<p>Deletes permissions granted to a member (user or group).</p>
@@ -1787,10 +1787,10 @@ class WorkMailClient:
 
     def delete_mobile_device_access_override(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         user_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         device_id: "capo_workmail.types.device_id.DeviceId",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_mobile_device_access_override_response.DeleteMobileDeviceAccessOverrideResponse":
         """<p>Deletes the mobile device access override for the given WorkMail organization, user, and device.</p> <note> <p>Deleting already deleted and non-existing overrides does not produce an error. In those cases, the service sends back an HTTP 200 response with an empty HTTP body.</p> </note>
@@ -1841,9 +1841,9 @@ class WorkMailClient:
 
     def delete_mobile_device_access_rule(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         mobile_device_access_rule_id: "capo_workmail.types.mobile_device_access_rule_id.MobileDeviceAccessRuleId",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_mobile_device_access_rule_response.DeleteMobileDeviceAccessRuleResponse":
         """<p>Deletes a mobile device access rule for the specified WorkMail organization.</p> <note> <p>Deleting already deleted and non-existing rules does not produce an error. In those cases, the service sends back an HTTP 200 response with an empty HTTP body.</p> </note>
@@ -1891,9 +1891,9 @@ class WorkMailClient:
 
     def delete_organization(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         delete_directory: "capo_workmail.types.boolean.Boolean",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         client_token: Optional[
             "capo_workmail.types.idempotency_client_token.IdempotencyClientToken"
@@ -1960,9 +1960,9 @@ class WorkMailClient:
 
     def delete_personal_access_token(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         personal_access_token_id: "capo_workmail.types.personal_access_token_id.PersonalAccessTokenId",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_personal_access_token_response.DeletePersonalAccessTokenResponse":
         """<p> Deletes the Personal Access Token from the provided WorkMail Organization. </p>
@@ -2010,9 +2010,9 @@ class WorkMailClient:
 
     def delete_resource(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         resource_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_resource_response.DeleteResourceResponse":
         """<p>Deletes the specified resource.</p>
@@ -2062,9 +2062,9 @@ class WorkMailClient:
 
     def delete_retention_policy(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         id: "capo_workmail.types.short_string.ShortString",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_retention_policy_response.DeleteRetentionPolicyResponse":
         """<p>Deletes the specified retention policy from the specified organization.</p>
@@ -2112,9 +2112,9 @@ class WorkMailClient:
 
     def delete_user(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         user_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.delete_user_response.DeleteUserResponse":
         """<p>Deletes a user from WorkMail and all subsequent systems. Before you can delete a user, the user state must be <code>DISABLED</code>. Use the <a>DescribeUser</a> action to confirm the user state.</p> <p>Deleting a user is permanent and cannot be undone. WorkMail archives user mailboxes for 30 days before they are permanently removed.</p>
@@ -2166,9 +2166,9 @@ class WorkMailClient:
 
     def deregister_from_work_mail(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.deregister_from_work_mail_response.DeregisterFromWorkMailResponse":
         """<p>Mark a user, group, or resource as no longer used in WorkMail. This action disassociates the mailbox and schedules it for clean-up. WorkMail keeps mailboxes for 30 days before they are permanently removed. The functionality in the console is <i>Disable</i>.</p>
@@ -2218,9 +2218,9 @@ class WorkMailClient:
 
     def deregister_mail_domain(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         domain_name: "capo_workmail.types.work_mail_domain_name.WorkMailDomainName",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.deregister_mail_domain_response.DeregisterMailDomainResponse":
         """<p>Removes a domain from WorkMail, stops email routing to WorkMail, and removes the authorization allowing WorkMail use. SES keeps the domain because other applications may use it. You must first remove any email address used by WorkMail entities before you remove the domain.</p>
@@ -2270,8 +2270,8 @@ class WorkMailClient:
 
     def describe_email_monitoring_configuration(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.describe_email_monitoring_configuration_response.DescribeEmailMonitoringConfigurationResponse":
         """<p>Describes the current email monitoring configuration for a specified organization.</p>
@@ -2318,9 +2318,9 @@ class WorkMailClient:
 
     def describe_entity(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         email: "capo_workmail.types.email_address.EmailAddress",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.describe_entity_response.DescribeEntityResponse":
         """<p>Returns basic details about an entity in WorkMail. </p>
@@ -2369,9 +2369,9 @@ class WorkMailClient:
 
     def describe_group(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         group_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.describe_group_response.DescribeGroupResponse":
         """<p>Returns the data available for the group.</p>
@@ -2420,8 +2420,8 @@ class WorkMailClient:
 
     def describe_identity_provider_configuration(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.describe_identity_provider_configuration_response.DescribeIdentityProviderConfigurationResponse":
         """<p> Returns detailed information on the current IdC setup for the WorkMail organization. </p>
@@ -2468,8 +2468,8 @@ class WorkMailClient:
 
     def describe_inbound_dmarc_settings(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.describe_inbound_dmarc_settings_response.DescribeInboundDmarcSettingsResponse":
         """<p>Lists the settings in a DMARC policy for a specified organization.</p>
@@ -2514,9 +2514,9 @@ class WorkMailClient:
 
     def describe_mailbox_export_job(
         self,
+        *,
         job_id: "capo_workmail.types.mailbox_export_job_id.MailboxExportJobId",
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.describe_mailbox_export_job_response.DescribeMailboxExportJobResponse":
         """<p>Describes the current status of a mailbox export job.</p>
@@ -2565,8 +2565,8 @@ class WorkMailClient:
 
     def describe_organization(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.describe_organization_response.DescribeOrganizationResponse":
         """<p>Provides more information regarding a given organization based on its identifier.</p>
@@ -2611,9 +2611,9 @@ class WorkMailClient:
 
     def describe_resource(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         resource_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.describe_resource_response.DescribeResourceResponse":
         """<p>Returns the data available for the resource.</p>
@@ -2673,9 +2673,9 @@ class WorkMailClient:
 
     def describe_user(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         user_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.describe_user_response.DescribeUserResponse":
         """<p>Provides information regarding the user.</p>
@@ -2734,10 +2734,10 @@ class WorkMailClient:
 
     def disassociate_delegate_from_resource(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         resource_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.disassociate_delegate_from_resource_response.DisassociateDelegateFromResourceResponse":
         """<p>Removes a member from the resource's set of delegates.</p>
@@ -2790,10 +2790,10 @@ class WorkMailClient:
 
     def disassociate_member_from_group(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         group_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         member_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.disassociate_member_from_group_response.DisassociateMemberFromGroupResponse":
         """<p>Removes a member from a group.</p>
@@ -2848,10 +2848,10 @@ class WorkMailClient:
 
     def get_access_control_effect(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         ip_address: "capo_workmail.types.ip_address.IpAddress",
         action: "capo_workmail.types.access_control_rule_action.AccessControlRuleAction",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         user_id: Optional[
             "capo_workmail.types.work_mail_identifier.WorkMailIdentifier"
@@ -2915,8 +2915,8 @@ class WorkMailClient:
 
     def get_default_retention_policy(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.get_default_retention_policy_response.GetDefaultRetentionPolicyResponse":
         """<p>Gets the default retention policy details for the specified organization.</p>
@@ -2963,9 +2963,9 @@ class WorkMailClient:
 
     def get_impersonation_role(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         impersonation_role_id: "capo_workmail.types.impersonation_role_id.ImpersonationRoleId",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.get_impersonation_role_response.GetImpersonationRoleResponse":
         """<p>Gets the impersonation role details for the given WorkMail organization.</p>
@@ -3014,10 +3014,10 @@ class WorkMailClient:
 
     def get_impersonation_role_effect(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         impersonation_role_id: "capo_workmail.types.impersonation_role_id.ImpersonationRoleId",
         target_user: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.get_impersonation_role_effect_response.GetImpersonationRoleEffectResponse":
         """<p>Tests whether the given impersonation role can impersonate a target user.</p>
@@ -3070,9 +3070,9 @@ class WorkMailClient:
 
     def get_mailbox_details(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         user_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.get_mailbox_details_response.GetMailboxDetailsResponse":
         """<p>Requests a user's mailbox details for a specified organization and user.</p>
@@ -3121,9 +3121,9 @@ class WorkMailClient:
 
     def get_mail_domain(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         domain_name: "capo_workmail.types.work_mail_domain_name.WorkMailDomainName",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.get_mail_domain_response.GetMailDomainResponse":
         """<p>Gets details for a mail domain, including domain records required to configure your domain with recommended security.</p>
@@ -3172,8 +3172,8 @@ class WorkMailClient:
 
     def get_mobile_device_access_effect(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         device_type: Optional["capo_workmail.types.device_type.DeviceType"] = None,
         device_model: Optional["capo_workmail.types.device_model.DeviceModel"] = None,
@@ -3239,10 +3239,10 @@ class WorkMailClient:
 
     def get_mobile_device_access_override(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         user_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         device_id: "capo_workmail.types.device_id.DeviceId",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.get_mobile_device_access_override_response.GetMobileDeviceAccessOverrideResponse":
         """<p>Gets the mobile device access override for the given WorkMail organization, user, and device.</p>
@@ -3294,9 +3294,9 @@ class WorkMailClient:
 
     def get_personal_access_token_metadata(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         personal_access_token_id: "capo_workmail.types.personal_access_token_id.PersonalAccessTokenId",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.get_personal_access_token_metadata_response.GetPersonalAccessTokenMetadataResponse":
         """<p> Requests details of a specific Personal Access Token within the WorkMail organization. </p>
@@ -3345,8 +3345,8 @@ class WorkMailClient:
 
     def list_access_control_rules(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.list_access_control_rules_response.ListAccessControlRulesResponse":
         """<p>Lists the access control rules for the specified organization.</p>
@@ -3391,9 +3391,9 @@ class WorkMailClient:
 
     def list_aliases(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.work_mail_identifier.WorkMailIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -3451,9 +3451,9 @@ class WorkMailClient:
 
     def iter_list_aliases(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.work_mail_identifier.WorkMailIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -3461,9 +3461,9 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_aliases(
+                config_overrides=config_overrides,
                 organization_id=organization_id,
                 entity_id=entity_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3475,8 +3475,8 @@ class WorkMailClient:
 
     def list_availability_configurations(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
@@ -3530,8 +3530,8 @@ class WorkMailClient:
 
     def iter_list_availability_configurations(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
@@ -3539,8 +3539,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_availability_configurations(
-                organization_id=organization_id,
                 config_overrides=config_overrides,
+                organization_id=organization_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -3554,9 +3554,9 @@ class WorkMailClient:
 
     def list_group_members(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         group_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -3614,9 +3614,9 @@ class WorkMailClient:
 
     def iter_list_group_members(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         group_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -3624,9 +3624,9 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_group_members(
+                config_overrides=config_overrides,
                 organization_id=organization_id,
                 group_id=group_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3638,8 +3638,8 @@ class WorkMailClient:
 
     def list_groups(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -3700,8 +3700,8 @@ class WorkMailClient:
 
     def iter_list_groups(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -3712,8 +3712,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_groups(
-                organization_id=organization_id,
                 config_overrides=config_overrides,
+                organization_id=organization_id,
                 next_token=_token,
                 max_results=max_results,
                 filters=filters,
@@ -3726,9 +3726,9 @@ class WorkMailClient:
 
     def list_groups_for_entity(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         filters: Optional[
             "capo_workmail.types.list_groups_for_entity_filters.ListGroupsForEntityFilters"
@@ -3792,9 +3792,9 @@ class WorkMailClient:
 
     def iter_list_groups_for_entity(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         filters: Optional[
             "capo_workmail.types.list_groups_for_entity_filters.ListGroupsForEntityFilters"
@@ -3805,9 +3805,9 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_groups_for_entity(
+                config_overrides=config_overrides,
                 organization_id=organization_id,
                 entity_id=entity_id,
-                config_overrides=config_overrides,
                 filters=filters,
                 next_token=_token,
                 max_results=max_results,
@@ -3820,8 +3820,8 @@ class WorkMailClient:
 
     def list_impersonation_roles(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -3875,8 +3875,8 @@ class WorkMailClient:
 
     def iter_list_impersonation_roles(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -3884,8 +3884,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_impersonation_roles(
-                organization_id=organization_id,
                 config_overrides=config_overrides,
+                organization_id=organization_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3897,8 +3897,8 @@ class WorkMailClient:
 
     def list_mailbox_export_jobs(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -3952,8 +3952,8 @@ class WorkMailClient:
 
     def iter_list_mailbox_export_jobs(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -3961,8 +3961,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_mailbox_export_jobs(
-                organization_id=organization_id,
                 config_overrides=config_overrides,
+                organization_id=organization_id,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3974,9 +3974,9 @@ class WorkMailClient:
 
     def list_mailbox_permissions(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -4033,9 +4033,9 @@ class WorkMailClient:
 
     def iter_list_mailbox_permissions(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -4043,9 +4043,9 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_mailbox_permissions(
+                config_overrides=config_overrides,
                 organization_id=organization_id,
                 entity_id=entity_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4057,8 +4057,8 @@ class WorkMailClient:
 
     def list_mail_domains(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
@@ -4112,8 +4112,8 @@ class WorkMailClient:
 
     def iter_list_mail_domains(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
@@ -4121,8 +4121,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_mail_domains(
-                organization_id=organization_id,
                 config_overrides=config_overrides,
+                organization_id=organization_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4134,8 +4134,8 @@ class WorkMailClient:
 
     def list_mobile_device_access_overrides(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         user_id: Optional[
             "capo_workmail.types.entity_identifier.EntityIdentifier"
@@ -4200,8 +4200,8 @@ class WorkMailClient:
 
     def iter_list_mobile_device_access_overrides(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         user_id: Optional[
             "capo_workmail.types.entity_identifier.EntityIdentifier"
@@ -4213,8 +4213,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_mobile_device_access_overrides(
-                organization_id=organization_id,
                 config_overrides=config_overrides,
+                organization_id=organization_id,
                 user_id=user_id,
                 device_id=device_id,
                 next_token=_token,
@@ -4228,8 +4228,8 @@ class WorkMailClient:
 
     def list_mobile_device_access_rules(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.list_mobile_device_access_rules_response.ListMobileDeviceAccessRulesResponse":
         """<p>Lists the mobile device access rules for the specified WorkMail organization.</p>
@@ -4344,8 +4344,8 @@ class WorkMailClient:
 
     def list_personal_access_tokens(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         user_id: Optional[
             "capo_workmail.types.entity_identifier.EntityIdentifier"
@@ -4407,8 +4407,8 @@ class WorkMailClient:
 
     def iter_list_personal_access_tokens(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         user_id: Optional[
             "capo_workmail.types.entity_identifier.EntityIdentifier"
@@ -4419,8 +4419,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_personal_access_tokens(
-                organization_id=organization_id,
                 config_overrides=config_overrides,
+                organization_id=organization_id,
                 user_id=user_id,
                 next_token=_token,
                 max_results=max_results,
@@ -4435,9 +4435,9 @@ class WorkMailClient:
 
     def list_resource_delegates(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         resource_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -4496,9 +4496,9 @@ class WorkMailClient:
 
     def iter_list_resource_delegates(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         resource_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -4506,9 +4506,9 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_resource_delegates(
+                config_overrides=config_overrides,
                 organization_id=organization_id,
                 resource_id=resource_id,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -4520,8 +4520,8 @@ class WorkMailClient:
 
     def list_resources(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -4590,8 +4590,8 @@ class WorkMailClient:
 
     def iter_list_resources(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -4602,8 +4602,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_resources(
-                organization_id=organization_id,
                 config_overrides=config_overrides,
+                organization_id=organization_id,
                 next_token=_token,
                 max_results=max_results,
                 filters=filters,
@@ -4616,8 +4616,8 @@ class WorkMailClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_workmail.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_workmail.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags applied to an WorkMail organization resource.</p>
@@ -4661,8 +4661,8 @@ class WorkMailClient:
 
     def list_users(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -4729,8 +4729,8 @@ class WorkMailClient:
 
     def iter_list_users(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         next_token: Optional["capo_workmail.types.next_token.NextToken"] = None,
         max_results: Optional["capo_workmail.types.max_results.MaxResults"] = None,
@@ -4741,8 +4741,8 @@ class WorkMailClient:
         _token = next_token
         while True:
             _response = self.list_users(
-                organization_id=organization_id,
                 config_overrides=config_overrides,
+                organization_id=organization_id,
                 next_token=_token,
                 max_results=max_results,
                 filters=filters,
@@ -4755,11 +4755,11 @@ class WorkMailClient:
 
     def put_access_control_rule(
         self,
+        *,
         name: "capo_workmail.types.access_control_rule_name.AccessControlRuleName",
         effect: "capo_workmail.types.access_control_rule_effect.AccessControlRuleEffect",
         description: "capo_workmail.types.access_control_rule_description.AccessControlRuleDescription",
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         ip_ranges: Optional["capo_workmail.types.ip_range_list.IpRangeList"] = None,
         not_ip_ranges: Optional["capo_workmail.types.ip_range_list.IpRangeList"] = None,
@@ -4850,9 +4850,9 @@ class WorkMailClient:
 
     def put_email_monitoring_configuration(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         log_group_arn: "capo_workmail.types.log_group_arn.LogGroupArn",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         role_arn: Optional["capo_workmail.types.role_arn.RoleArn"] = None,
     ) -> "capo_workmail.types.put_email_monitoring_configuration_response.PutEmailMonitoringConfigurationResponse":
@@ -4905,11 +4905,11 @@ class WorkMailClient:
 
     def put_identity_provider_configuration(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         authentication_mode: "capo_workmail.types.identity_provider_authentication_mode.IdentityProviderAuthenticationMode",
         identity_center_configuration: "capo_workmail.types.identity_center_configuration.IdentityCenterConfiguration",
         personal_access_token_configuration: "capo_workmail.types.personal_access_token_configuration.PersonalAccessTokenConfiguration",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.put_identity_provider_configuration_response.PutIdentityProviderConfigurationResponse":
         """<p> Enables integration between IAM Identity Center (IdC) and WorkMail to proxy authentication requests for mailbox users. You can connect your IdC directory or your external directory to WorkMail through IdC and manage access to WorkMail mailboxes in a single place. For enhanced protection, you could enable Multifactor Authentication (MFA) and Personal Access Tokens. </p>
@@ -4962,9 +4962,9 @@ class WorkMailClient:
 
     def put_inbound_dmarc_settings(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         enforced: "capo_workmail.types.boolean_object.BooleanObject",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.put_inbound_dmarc_settings_response.PutInboundDmarcSettingsResponse":
         """<p>Enables or disables a DMARC policy for a given organization.</p>
@@ -5011,11 +5011,11 @@ class WorkMailClient:
 
     def put_mailbox_permissions(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         grantee_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         permission_values: "capo_workmail.types.permission_values.PermissionValues",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.put_mailbox_permissions_response.PutMailboxPermissionsResponse":
         """<p>Sets permissions for a user, group, or resource. This replaces any pre-existing permissions.</p>
@@ -5069,11 +5069,11 @@ class WorkMailClient:
 
     def put_mobile_device_access_override(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         user_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         device_id: "capo_workmail.types.device_id.DeviceId",
         effect: "capo_workmail.types.mobile_device_access_rule_effect.MobileDeviceAccessRuleEffect",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         description: Optional[
             "capo_workmail.types.mobile_device_access_rule_description.MobileDeviceAccessRuleDescription"
@@ -5133,10 +5133,10 @@ class WorkMailClient:
 
     def put_retention_policy(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         name: "capo_workmail.types.short_string.ShortString",
         folder_configurations: "capo_workmail.types.folder_configurations.FolderConfigurations",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         id: Optional["capo_workmail.types.short_string.ShortString"] = None,
         description: Optional[
@@ -5207,9 +5207,9 @@ class WorkMailClient:
 
     def register_mail_domain(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         domain_name: "capo_workmail.types.work_mail_domain_name.WorkMailDomainName",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         client_token: Optional[
             "capo_workmail.types.idempotency_client_token.IdempotencyClientToken"
@@ -5266,10 +5266,10 @@ class WorkMailClient:
 
     def register_to_work_mail(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         email: "capo_workmail.types.email_address.EmailAddress",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> (
         "capo_workmail.types.register_to_work_mail_response.RegisterToWorkMailResponse"
@@ -5330,10 +5330,10 @@ class WorkMailClient:
 
     def reset_password(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         user_id: "capo_workmail.types.work_mail_identifier.WorkMailIdentifier",
         password: "capo_workmail.types.password.Password",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.reset_password_response.ResetPasswordResponse":
         """<p>Allows the administrator to reset the password for a user.</p>
@@ -5397,13 +5397,13 @@ class WorkMailClient:
 
     def start_mailbox_export_job(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         role_arn: "capo_workmail.types.role_arn.RoleArn",
         kms_key_arn: "capo_workmail.types.kms_key_arn.KmsKeyArn",
         s3_bucket_name: "capo_workmail.types.s3_bucket_name.S3BucketName",
         s3_prefix: "capo_workmail.types.s3_object_key.S3ObjectKey",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         client_token: Optional[
             "capo_workmail.types.idempotency_client_token.IdempotencyClientToken"
@@ -5472,9 +5472,9 @@ class WorkMailClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_workmail.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_workmail.types.tag_list.TagList",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.tag_resource_response.TagResourceResponse":
         """<p>Applies the specified tags to the specified WorkMailorganization resource.</p>
@@ -5523,8 +5523,8 @@ class WorkMailClient:
 
     def test_availability_configuration(
         self,
-        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         *,
+        organization_id: "capo_workmail.types.organization_id.OrganizationId",
         config_overrides: Optional[WorkMailClientConfig] = None,
         domain_name: Optional["capo_workmail.types.domain_name.DomainName"] = None,
         ews_provider: Optional[
@@ -5597,9 +5597,9 @@ class WorkMailClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_workmail.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_workmail.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.untag_resource_response.UntagResourceResponse":
         """<p>Untags the specified tags from the specified WorkMail organization resource.</p>
@@ -5645,9 +5645,9 @@ class WorkMailClient:
 
     def update_availability_configuration(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         domain_name: "capo_workmail.types.domain_name.DomainName",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         ews_provider: Optional[
             "capo_workmail.types.ews_availability_provider.EwsAvailabilityProvider"
@@ -5720,9 +5720,9 @@ class WorkMailClient:
 
     def update_default_mail_domain(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         domain_name: "capo_workmail.types.work_mail_domain_name.WorkMailDomainName",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.update_default_mail_domain_response.UpdateDefaultMailDomainResponse":
         """<p>Updates the default mail domain for an organization. The default mail domain is used by the WorkMail AWS Console to suggest an email address when enabling a mail user. You can only have one default domain.</p>
@@ -5772,9 +5772,9 @@ class WorkMailClient:
 
     def update_group(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         group_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         hidden_from_global_address_list: Optional[
             "capo_workmail.types.boolean_object.BooleanObject"
@@ -5831,12 +5831,12 @@ class WorkMailClient:
 
     def update_impersonation_role(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         impersonation_role_id: "capo_workmail.types.impersonation_role_id.ImpersonationRoleId",
         name: "capo_workmail.types.impersonation_role_name.ImpersonationRoleName",
         type: "capo_workmail.types.impersonation_role_type.ImpersonationRoleType",
         rules: "capo_workmail.types.impersonation_rule_list.ImpersonationRuleList",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         description: Optional[
             "capo_workmail.types.impersonation_role_description.ImpersonationRoleDescription"
@@ -5900,10 +5900,10 @@ class WorkMailClient:
 
     def update_mailbox_quota(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         user_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         mailbox_quota: "capo_workmail.types.mailbox_quota.MailboxQuota",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.update_mailbox_quota_response.UpdateMailboxQuotaResponse":
         """<p>Updates a user's current mailbox quota for a specified organization and user.</p>
@@ -5955,11 +5955,11 @@ class WorkMailClient:
 
     def update_mobile_device_access_rule(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         mobile_device_access_rule_id: "capo_workmail.types.mobile_device_access_rule_id.MobileDeviceAccessRuleId",
         name: "capo_workmail.types.mobile_device_access_rule_name.MobileDeviceAccessRuleName",
         effect: "capo_workmail.types.mobile_device_access_rule_effect.MobileDeviceAccessRuleEffect",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         description: Optional[
             "capo_workmail.types.mobile_device_access_rule_description.MobileDeviceAccessRuleDescription"
@@ -6066,10 +6066,10 @@ class WorkMailClient:
 
     def update_primary_email_address(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         entity_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
         email: "capo_workmail.types.email_address.EmailAddress",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
     ) -> "capo_workmail.types.update_primary_email_address_response.UpdatePrimaryEmailAddressResponse":
         """<p>Updates the primary email for a user, group, or resource. The current email is moved into the list of aliases (or swapped between an existing alias and the current primary email), and the email provided in the input is promoted as the primary.</p>
@@ -6127,9 +6127,9 @@ class WorkMailClient:
 
     def update_resource(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         resource_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         name: Optional["capo_workmail.types.resource_name.ResourceName"] = None,
         booking_options: Optional[
@@ -6220,9 +6220,9 @@ class WorkMailClient:
 
     def update_user(
         self,
+        *,
         organization_id: "capo_workmail.types.organization_id.OrganizationId",
         user_id: "capo_workmail.types.entity_identifier.EntityIdentifier",
-        *,
         config_overrides: Optional[WorkMailClientConfig] = None,
         role: Optional["capo_workmail.types.user_role.UserRole"] = None,
         display_name: Optional[

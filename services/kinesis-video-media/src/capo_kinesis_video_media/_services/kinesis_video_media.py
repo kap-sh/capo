@@ -161,8 +161,8 @@ class KinesisVideoMediaClient:
     @contextmanager
     def get_media(
         self,
-        start_selector: "capo_kinesis_video_media.types.start_selector.StartSelector",
         *,
+        start_selector: "capo_kinesis_video_media.types.start_selector.StartSelector",
         config_overrides: Optional[KinesisVideoMediaClientConfig] = None,
         stream_name: Optional[
             "capo_kinesis_video_media.types.stream_name.StreamName"

@@ -49,9 +49,9 @@ class ProbeResource:
 
     def create(
         self,
+        *,
         monitor_name: "capo_networkmonitor.types.resource_name.ResourceName",
         probe: "capo_networkmonitor.types.probe_input.ProbeInput",
-        *,
         config_overrides: Optional[NetworkMonitorClientConfig] = None,
         client_token: Optional[str] = None,
         tags: Optional["capo_networkmonitor.types.tag_map.TagMap"] = None,
@@ -111,9 +111,9 @@ class ProbeResource:
 
     def read(
         self,
+        *,
         monitor_name: "capo_networkmonitor.types.resource_name.ResourceName",
         probe_id: "capo_networkmonitor.types.probe_id.ProbeId",
-        *,
         config_overrides: Optional[NetworkMonitorClientConfig] = None,
     ) -> "capo_networkmonitor.types.get_probe_output.GetProbeOutput":
         """<p>Returns the details about a probe. This action requires both the <code>monitorName</code> and <code>probeId</code> parameters. Run <code>ListMonitors</code> to get a list of monitor names. Run <code>GetMonitor</code> to get a list of probes and probe IDs. </p>
@@ -163,9 +163,9 @@ class ProbeResource:
 
     def update(
         self,
+        *,
         monitor_name: "capo_networkmonitor.types.resource_name.ResourceName",
         probe_id: "capo_networkmonitor.types.probe_id.ProbeId",
-        *,
         config_overrides: Optional[NetworkMonitorClientConfig] = None,
         state: Optional["capo_networkmonitor.types.probe_state.ProbeState"] = None,
         destination: Optional[
@@ -240,9 +240,9 @@ class ProbeResource:
 
     def delete(
         self,
+        *,
         monitor_name: "capo_networkmonitor.types.resource_name.ResourceName",
         probe_id: "capo_networkmonitor.types.probe_id.ProbeId",
-        *,
         config_overrides: Optional[NetworkMonitorClientConfig] = None,
     ) -> "capo_networkmonitor.types.delete_probe_output.DeleteProbeOutput":
         """<p>Deletes the specified probe. Once a probe is deleted you'll no longer incur any billing fees for that probe.</p> <p>This action requires both the <code>monitorName</code> and <code>probeId</code> parameters. Run <code>ListMonitors</code> to get a list of monitor names. Run <code>GetMonitor</code> to get a list of probes and probe IDs. You can only delete a single probe at a time using this action. </p>
@@ -298,9 +298,9 @@ class AsyncProbeResource:
 
     async def create(
         self,
+        *,
         monitor_name: "capo_networkmonitor.types.resource_name.ResourceName",
         probe: "capo_networkmonitor.types.probe_input.ProbeInput",
-        *,
         config_overrides: Optional[AsyncNetworkMonitorClientConfig] = None,
         client_token: Optional[str] = None,
         tags: Optional["capo_networkmonitor.types.tag_map.TagMap"] = None,
@@ -361,9 +361,9 @@ class AsyncProbeResource:
 
     async def read(
         self,
+        *,
         monitor_name: "capo_networkmonitor.types.resource_name.ResourceName",
         probe_id: "capo_networkmonitor.types.probe_id.ProbeId",
-        *,
         config_overrides: Optional[AsyncNetworkMonitorClientConfig] = None,
     ) -> "capo_networkmonitor.types.get_probe_output.GetProbeOutput":
         """<p>Returns the details about a probe. This action requires both the <code>monitorName</code> and <code>probeId</code> parameters. Run <code>ListMonitors</code> to get a list of monitor names. Run <code>GetMonitor</code> to get a list of probes and probe IDs. </p>
@@ -414,9 +414,9 @@ class AsyncProbeResource:
 
     async def update(
         self,
+        *,
         monitor_name: "capo_networkmonitor.types.resource_name.ResourceName",
         probe_id: "capo_networkmonitor.types.probe_id.ProbeId",
-        *,
         config_overrides: Optional[AsyncNetworkMonitorClientConfig] = None,
         state: Optional["capo_networkmonitor.types.probe_state.ProbeState"] = None,
         destination: Optional[
@@ -492,9 +492,9 @@ class AsyncProbeResource:
 
     async def delete(
         self,
+        *,
         monitor_name: "capo_networkmonitor.types.resource_name.ResourceName",
         probe_id: "capo_networkmonitor.types.probe_id.ProbeId",
-        *,
         config_overrides: Optional[AsyncNetworkMonitorClientConfig] = None,
     ) -> "capo_networkmonitor.types.delete_probe_output.DeleteProbeOutput":
         """<p>Deletes the specified probe. Once a probe is deleted you'll no longer incur any billing fees for that probe.</p> <p>This action requires both the <code>monitorName</code> and <code>probeId</code> parameters. Run <code>ListMonitors</code> to get a list of monitor names. Run <code>GetMonitor</code> to get a list of probes and probe IDs. You can only delete a single probe at a time using this action. </p>

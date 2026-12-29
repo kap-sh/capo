@@ -50,10 +50,10 @@ class WorkflowRunResource:
 
     def create(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         model_id: "capo_nova_act.types.model_id.ModelId",
         client_info: "capo_nova_act.types.client_info.ClientInfo",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
         client_token: Optional["capo_nova_act.types.client_token.ClientToken"] = None,
         log_group_name: Optional[
@@ -117,9 +117,9 @@ class WorkflowRunResource:
 
     def read(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
     ) -> "capo_nova_act.types.get_workflow_run_response.GetWorkflowRunResponse":
         """<p>Retrieves the current state, configuration, and execution details of a workflow run.</p>
@@ -170,10 +170,10 @@ class WorkflowRunResource:
 
     def update(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
         status: "capo_nova_act.types.workflow_run_status.WorkflowRunStatus",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
     ) -> "capo_nova_act.types.update_workflow_run_response.UpdateWorkflowRunResponse":
         """<p>Updates the configuration or state of an active workflow run.</p>
@@ -226,9 +226,9 @@ class WorkflowRunResource:
 
     def delete(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[NovaActClientConfig] = None,
     ) -> "capo_nova_act.types.delete_workflow_run_response.DeleteWorkflowRunResponse":
         """<p>Terminates and cleans up a workflow run, stopping all associated acts and sessions.</p>
@@ -279,8 +279,8 @@ class WorkflowRunResource:
 
     def list(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[NovaActClientConfig] = None,
         max_results: Optional["capo_nova_act.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_nova_act.types.next_token.NextToken"] = None,
@@ -346,10 +346,10 @@ class AsyncWorkflowRunResource:
 
     async def create(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         model_id: "capo_nova_act.types.model_id.ModelId",
         client_info: "capo_nova_act.types.client_info.ClientInfo",
-        *,
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
         client_token: Optional["capo_nova_act.types.client_token.ClientToken"] = None,
         log_group_name: Optional[
@@ -414,9 +414,9 @@ class AsyncWorkflowRunResource:
 
     async def read(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
     ) -> "capo_nova_act.types.get_workflow_run_response.GetWorkflowRunResponse":
         """<p>Retrieves the current state, configuration, and execution details of a workflow run.</p>
@@ -468,10 +468,10 @@ class AsyncWorkflowRunResource:
 
     async def update(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
         status: "capo_nova_act.types.workflow_run_status.WorkflowRunStatus",
-        *,
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
     ) -> "capo_nova_act.types.update_workflow_run_response.UpdateWorkflowRunResponse":
         """<p>Updates the configuration or state of an active workflow run.</p>
@@ -525,9 +525,9 @@ class AsyncWorkflowRunResource:
 
     async def delete(
         self,
+        *,
         workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         workflow_run_id: "capo_nova_act.types.uuid_string.UuidString",
-        *,
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
     ) -> "capo_nova_act.types.delete_workflow_run_response.DeleteWorkflowRunResponse":
         """<p>Terminates and cleans up a workflow run, stopping all associated acts and sessions.</p>
@@ -579,8 +579,8 @@ class AsyncWorkflowRunResource:
 
     async def list(
         self,
-        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         *,
+        workflow_definition_name: "capo_nova_act.types.workflow_definition_name.WorkflowDefinitionName",
         config_overrides: Optional[AsyncNovaActClientConfig] = None,
         max_results: Optional["capo_nova_act.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_nova_act.types.next_token.NextToken"] = None,

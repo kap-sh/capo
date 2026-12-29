@@ -181,8 +181,8 @@ class SageMakerRuntimeClient:
 
     def invoke_endpoint(
         self,
-        endpoint_name: "capo_sagemaker_runtime.types.endpoint_name.EndpointName",
         *,
+        endpoint_name: "capo_sagemaker_runtime.types.endpoint_name.EndpointName",
         config_overrides: Optional[SageMakerRuntimeClientConfig] = None,
         body: Optional["capo_sagemaker_runtime.types.body_blob.BodyBlob"] = None,
         content_type: Optional["capo_sagemaker_runtime.types.header.Header"] = None,
@@ -320,8 +320,8 @@ class SageMakerRuntimeClient:
 
     def invoke_endpoint_async(
         self,
-        endpoint_name: "capo_sagemaker_runtime.types.endpoint_name.EndpointName",
         *,
+        endpoint_name: "capo_sagemaker_runtime.types.endpoint_name.EndpointName",
         config_overrides: Optional[SageMakerRuntimeClientConfig] = None,
         content_type: Optional["capo_sagemaker_runtime.types.header.Header"] = None,
         accept: Optional["capo_sagemaker_runtime.types.header.Header"] = None,
@@ -434,8 +434,8 @@ class SageMakerRuntimeClient:
     @contextmanager
     def invoke_endpoint_with_response_stream(
         self,
-        endpoint_name: "capo_sagemaker_runtime.types.endpoint_name.EndpointName",
         *,
+        endpoint_name: "capo_sagemaker_runtime.types.endpoint_name.EndpointName",
         config_overrides: Optional[SageMakerRuntimeClientConfig] = None,
         body: Optional["capo_sagemaker_runtime.types.body_blob.BodyBlob"] = None,
         content_type: Optional["capo_sagemaker_runtime.types.header.Header"] = None,

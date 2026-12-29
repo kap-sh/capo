@@ -61,11 +61,11 @@ class ConfiguredTableAssociationResource:
 
     def create(
         self,
+        *,
         name: "capo_cleanrooms.types.table_alias.TableAlias",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         role_arn: "capo_cleanrooms.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.table_description.TableDescription"
@@ -131,9 +131,9 @@ class ConfiguredTableAssociationResource:
 
     def read(
         self,
+        *,
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_table_association_output.GetConfiguredTableAssociationOutput":
         """<p>Retrieves a configured table association.</p>
@@ -183,9 +183,9 @@ class ConfiguredTableAssociationResource:
 
     def update(
         self,
+        *,
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.table_description.TableDescription"
@@ -246,9 +246,9 @@ class ConfiguredTableAssociationResource:
 
     def delete(
         self,
+        *,
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_table_association_output.DeleteConfiguredTableAssociationOutput":
         """<p>Deletes a configured table association.</p>
@@ -299,8 +299,8 @@ class ConfiguredTableAssociationResource:
 
     def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -358,11 +358,11 @@ class ConfiguredTableAssociationResource:
 
     def create_configured_table_association_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.configured_table_association_analysis_rule_policy.ConfiguredTableAssociationAnalysisRulePolicy",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.create_configured_table_association_analysis_rule_output.CreateConfiguredTableAssociationAnalysisRuleOutput":
         """<p> Creates a new analysis rule for an associated configured table.</p>
@@ -418,10 +418,10 @@ class ConfiguredTableAssociationResource:
 
     def delete_configured_table_association_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_table_association_analysis_rule_output.DeleteConfiguredTableAssociationAnalysisRuleOutput":
         """<p>Deletes an analysis rule for a configured table association.</p>
@@ -475,10 +475,10 @@ class ConfiguredTableAssociationResource:
 
     def get_configured_table_association_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_table_association_analysis_rule_output.GetConfiguredTableAssociationAnalysisRuleOutput":
         """<p> Retrieves the analysis rule for a configured table association.</p>
@@ -531,11 +531,11 @@ class ConfiguredTableAssociationResource:
 
     def update_configured_table_association_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.configured_table_association_analysis_rule_policy.ConfiguredTableAssociationAnalysisRulePolicy",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_configured_table_association_analysis_rule_output.UpdateConfiguredTableAssociationAnalysisRuleOutput":
         """<p> Updates the analysis rule for a configured table association.</p>
@@ -596,11 +596,11 @@ class AsyncConfiguredTableAssociationResource:
 
     async def create(
         self,
+        *,
         name: "capo_cleanrooms.types.table_alias.TableAlias",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_identifier: "capo_cleanrooms.types.configured_table_identifier.ConfiguredTableIdentifier",
         role_arn: "capo_cleanrooms.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.table_description.TableDescription"
@@ -667,9 +667,9 @@ class AsyncConfiguredTableAssociationResource:
 
     async def read(
         self,
+        *,
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_table_association_output.GetConfiguredTableAssociationOutput":
         """<p>Retrieves a configured table association.</p>
@@ -720,9 +720,9 @@ class AsyncConfiguredTableAssociationResource:
 
     async def update(
         self,
+        *,
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.table_description.TableDescription"
@@ -784,9 +784,9 @@ class AsyncConfiguredTableAssociationResource:
 
     async def delete(
         self,
+        *,
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_table_association_output.DeleteConfiguredTableAssociationOutput":
         """<p>Deletes a configured table association.</p>
@@ -838,8 +838,8 @@ class AsyncConfiguredTableAssociationResource:
 
     async def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -898,11 +898,11 @@ class AsyncConfiguredTableAssociationResource:
 
     async def create_configured_table_association_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.configured_table_association_analysis_rule_policy.ConfiguredTableAssociationAnalysisRulePolicy",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.create_configured_table_association_analysis_rule_output.CreateConfiguredTableAssociationAnalysisRuleOutput":
         """<p> Creates a new analysis rule for an associated configured table.</p>
@@ -959,10 +959,10 @@ class AsyncConfiguredTableAssociationResource:
 
     async def delete_configured_table_association_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_table_association_analysis_rule_output.DeleteConfiguredTableAssociationAnalysisRuleOutput":
         """<p>Deletes an analysis rule for a configured table association.</p>
@@ -1017,10 +1017,10 @@ class AsyncConfiguredTableAssociationResource:
 
     async def get_configured_table_association_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_table_association_analysis_rule_output.GetConfiguredTableAssociationAnalysisRuleOutput":
         """<p> Retrieves the analysis rule for a configured table association.</p>
@@ -1074,11 +1074,11 @@ class AsyncConfiguredTableAssociationResource:
 
     async def update_configured_table_association_analysis_rule(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_table_association_identifier: "capo_cleanrooms.types.configured_table_association_identifier.ConfiguredTableAssociationIdentifier",
         analysis_rule_type: "capo_cleanrooms.types.configured_table_association_analysis_rule_type.ConfiguredTableAssociationAnalysisRuleType",
         analysis_rule_policy: "capo_cleanrooms.types.configured_table_association_analysis_rule_policy.ConfiguredTableAssociationAnalysisRulePolicy",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.update_configured_table_association_analysis_rule_output.UpdateConfiguredTableAssociationAnalysisRuleOutput":
         """<p> Updates the analysis rule for a configured table association.</p>

@@ -49,11 +49,11 @@ class JobResource:
 
     def create(
         self,
+        *,
         action: "capo_location.types.job_action.JobAction",
         execution_role_arn: "capo_location.types.iam_role_arn.IamRoleArn",
         input_options: "capo_location.types.job_input_options.JobInputOptions",
         output_options: "capo_location.types.job_output_options.JobOutputOptions",
-        *,
         config_overrides: Optional[LocationClientConfig] = None,
         client_token: Optional["capo_location.types.client_token.ClientToken"] = None,
         action_options: Optional[
@@ -132,8 +132,8 @@ class JobResource:
 
     def read(
         self,
-        job_id: "capo_location.types.job_id.JobId",
         *,
+        job_id: "capo_location.types.job_id.JobId",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.get_job_response.GetJobResponse":
         """<p> <code>GetJob</code> retrieves detailed information about a specific job, including its current status, configuration, and error information if the job failed.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
@@ -247,8 +247,8 @@ class JobResource:
 
     def cancel_job(
         self,
-        job_id: "capo_location.types.job_id.JobId",
         *,
+        job_id: "capo_location.types.job_id.JobId",
         config_overrides: Optional[LocationClientConfig] = None,
     ) -> "capo_location.types.cancel_job_response.CancelJobResponse":
         """<p> <code>CancelJob</code> cancels a job that is currently running or pending. If the job is already in a terminal state (<code>Completed</code>, <code>Failed</code>, or <code>Cancelled</code>), the operation returns successfully with the current status.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
@@ -300,11 +300,11 @@ class AsyncJobResource:
 
     async def create(
         self,
+        *,
         action: "capo_location.types.job_action.JobAction",
         execution_role_arn: "capo_location.types.iam_role_arn.IamRoleArn",
         input_options: "capo_location.types.job_input_options.JobInputOptions",
         output_options: "capo_location.types.job_output_options.JobOutputOptions",
-        *,
         config_overrides: Optional[AsyncLocationClientConfig] = None,
         client_token: Optional["capo_location.types.client_token.ClientToken"] = None,
         action_options: Optional[
@@ -384,8 +384,8 @@ class AsyncJobResource:
 
     async def read(
         self,
-        job_id: "capo_location.types.job_id.JobId",
         *,
+        job_id: "capo_location.types.job_id.JobId",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.get_job_response.GetJobResponse":
         """<p> <code>GetJob</code> retrieves detailed information about a specific job, including its current status, configuration, and error information if the job failed.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>
@@ -503,8 +503,8 @@ class AsyncJobResource:
 
     async def cancel_job(
         self,
-        job_id: "capo_location.types.job_id.JobId",
         *,
+        job_id: "capo_location.types.job_id.JobId",
         config_overrides: Optional[AsyncLocationClientConfig] = None,
     ) -> "capo_location.types.cancel_job_response.CancelJobResponse":
         """<p> <code>CancelJob</code> cancels a job that is currently running or pending. If the job is already in a terminal state (<code>Completed</code>, <code>Failed</code>, or <code>Cancelled</code>), the operation returns successfully with the current status.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/location/latest/developerguide/jobs-concepts.html">Job concepts</a> in the <i>Amazon Location Service Developer Guide</i>.</p>

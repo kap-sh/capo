@@ -61,11 +61,11 @@ class CampaignResource:
 
     def put(
         self,
+        *,
         name: "capo_iotfleetwise.types.campaign_name.campaignName",
         signal_catalog_arn: "capo_iotfleetwise.types.arn.arn",
         target_arn: "capo_iotfleetwise.types.arn.arn",
         collection_scheme: "capo_iotfleetwise.types.collection_scheme.CollectionScheme",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         start_time: Optional["capo_iotfleetwise.types.timestamp.timestamp"] = None,
@@ -205,8 +205,8 @@ class CampaignResource:
 
     def read(
         self,
-        name: "capo_iotfleetwise.types.campaign_name.campaignName",
         *,
+        name: "capo_iotfleetwise.types.campaign_name.campaignName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_campaign_response.GetCampaignResponse":
         """<p> Retrieves information about a campaign. </p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
@@ -264,9 +264,9 @@ class CampaignResource:
 
     def update(
         self,
+        *,
         name: "capo_iotfleetwise.types.campaign_name.campaignName",
         action: "capo_iotfleetwise.types.update_campaign_action.UpdateCampaignAction",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         data_extra_dimensions: Optional[
@@ -337,8 +337,8 @@ class CampaignResource:
 
     def delete(
         self,
-        name: "capo_iotfleetwise.types.campaign_name.campaignName",
         *,
+        name: "capo_iotfleetwise.types.campaign_name.campaignName",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_campaign_response.DeleteCampaignResponse":
         """<p> Deletes a data collection campaign. Deleting a campaign suspends all data collection and removes it from any vehicles. </p>
@@ -453,11 +453,11 @@ class AsyncCampaignResource:
 
     async def put(
         self,
+        *,
         name: "capo_iotfleetwise.types.campaign_name.campaignName",
         signal_catalog_arn: "capo_iotfleetwise.types.arn.arn",
         target_arn: "capo_iotfleetwise.types.arn.arn",
         collection_scheme: "capo_iotfleetwise.types.collection_scheme.CollectionScheme",
-        *,
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         start_time: Optional["capo_iotfleetwise.types.timestamp.timestamp"] = None,
@@ -598,8 +598,8 @@ class AsyncCampaignResource:
 
     async def read(
         self,
-        name: "capo_iotfleetwise.types.campaign_name.campaignName",
         *,
+        name: "capo_iotfleetwise.types.campaign_name.campaignName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_campaign_response.GetCampaignResponse":
         """<p> Retrieves information about a campaign. </p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
@@ -658,9 +658,9 @@ class AsyncCampaignResource:
 
     async def update(
         self,
+        *,
         name: "capo_iotfleetwise.types.campaign_name.campaignName",
         action: "capo_iotfleetwise.types.update_campaign_action.UpdateCampaignAction",
-        *,
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         data_extra_dimensions: Optional[
@@ -732,8 +732,8 @@ class AsyncCampaignResource:
 
     async def delete(
         self,
-        name: "capo_iotfleetwise.types.campaign_name.campaignName",
         *,
+        name: "capo_iotfleetwise.types.campaign_name.campaignName",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_campaign_response.DeleteCampaignResponse":
         """<p> Deletes a data collection campaign. Deleting a campaign suspends all data collection and removes it from any vehicles. </p>

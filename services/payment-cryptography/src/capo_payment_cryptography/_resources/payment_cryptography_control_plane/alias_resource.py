@@ -44,8 +44,8 @@ class AliasResource:
 
     def put(
         self,
-        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         *,
+        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         config_overrides: Optional[PaymentCryptographyClientConfig] = None,
         key_arn: Optional["capo_payment_cryptography.types.key_arn.KeyArn"] = None,
     ) -> "capo_payment_cryptography.types.create_alias_output.CreateAliasOutput":
@@ -100,8 +100,8 @@ class AliasResource:
 
     def read(
         self,
-        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         *,
+        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         config_overrides: Optional[PaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.get_alias_output.GetAliasOutput":
         """<p>Gets the Amazon Web Services Payment Cryptography key associated with the alias.</p> <p> <b>Cross-account use:</b> This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html">CreateAlias</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html">DeleteAlias</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html">ListAliases</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html">UpdateAlias</a> </p> </li> </ul>
@@ -150,8 +150,8 @@ class AliasResource:
 
     def update(
         self,
-        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         *,
+        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         config_overrides: Optional[PaymentCryptographyClientConfig] = None,
         key_arn: Optional["capo_payment_cryptography.types.key_arn.KeyArn"] = None,
     ) -> "capo_payment_cryptography.types.update_alias_output.UpdateAliasOutput":
@@ -205,8 +205,8 @@ class AliasResource:
 
     def delete(
         self,
-        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         *,
+        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         config_overrides: Optional[PaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.delete_alias_output.DeleteAliasOutput":
         """<p>Deletes the alias, but doesn't affect the underlying key.</p> <p>Each key can have multiple aliases. To get the aliases of all keys, use the <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html">UpdateAlias</a> operation. To change the alias of a key, first use <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html">DeleteAlias</a> to delete the current alias and then use <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html">CreateAlias</a> to create a new alias. To associate an existing alias with a different key, call <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html">UpdateAlias</a>.</p> <p> <b>Cross-account use:</b> This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html">CreateAlias</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html">GetAlias</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html">ListAliases</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html">UpdateAlias</a> </p> </li> </ul>
@@ -323,8 +323,8 @@ class AsyncAliasResource:
 
     async def put(
         self,
-        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         *,
+        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         key_arn: Optional["capo_payment_cryptography.types.key_arn.KeyArn"] = None,
     ) -> "capo_payment_cryptography.types.create_alias_output.CreateAliasOutput":
@@ -380,8 +380,8 @@ class AsyncAliasResource:
 
     async def read(
         self,
-        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         *,
+        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.get_alias_output.GetAliasOutput":
         """<p>Gets the Amazon Web Services Payment Cryptography key associated with the alias.</p> <p> <b>Cross-account use:</b> This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html">CreateAlias</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html">DeleteAlias</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html">ListAliases</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html">UpdateAlias</a> </p> </li> </ul>
@@ -431,8 +431,8 @@ class AsyncAliasResource:
 
     async def update(
         self,
-        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         *,
+        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
         key_arn: Optional["capo_payment_cryptography.types.key_arn.KeyArn"] = None,
     ) -> "capo_payment_cryptography.types.update_alias_output.UpdateAliasOutput":
@@ -487,8 +487,8 @@ class AsyncAliasResource:
 
     async def delete(
         self,
-        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         *,
+        alias_name: "capo_payment_cryptography.types.alias_name.AliasName",
         config_overrides: Optional[AsyncPaymentCryptographyClientConfig] = None,
     ) -> "capo_payment_cryptography.types.delete_alias_output.DeleteAliasOutput":
         """<p>Deletes the alias, but doesn't affect the underlying key.</p> <p>Each key can have multiple aliases. To get the aliases of all keys, use the <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html">UpdateAlias</a> operation. To change the alias of a key, first use <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html">DeleteAlias</a> to delete the current alias and then use <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html">CreateAlias</a> to create a new alias. To associate an existing alias with a different key, call <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html">UpdateAlias</a>.</p> <p> <b>Cross-account use:</b> This operation can't be used across different Amazon Web Services accounts.</p> <p> <b>Related operations:</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html">CreateAlias</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html">GetAlias</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html">ListAliases</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html">UpdateAlias</a> </p> </li> </ul>

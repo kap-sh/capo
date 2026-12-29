@@ -50,8 +50,8 @@ class AgreementAcceptanceResource:
 
     def create(
         self,
-        agreement_name: "capo_endusermessaging.types.agreement_name.AgreementName",
         *,
+        agreement_name: "capo_endusermessaging.types.agreement_name.AgreementName",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         tags: Optional["capo_endusermessaging.types.tag_list.TagList"] = None,
     ) -> "capo_endusermessaging.types.create_agreement_acceptance_output.CreateAgreementAcceptanceOutput":
@@ -114,8 +114,8 @@ class AgreementAcceptanceResource:
 
     def read(
         self,
-        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         *,
+        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         include_agreement: Optional[bool] = None,
     ) -> "capo_endusermessaging.types.get_agreement_acceptance_output.GetAgreementAcceptanceOutput":
@@ -177,8 +177,8 @@ class AgreementAcceptanceResource:
 
     def update(
         self,
-        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         *,
+        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         acceptance_status: Optional[
             "capo_endusermessaging.types.acceptance_status.AcceptanceStatus"
@@ -249,8 +249,8 @@ class AgreementAcceptanceResource:
 
     def delete(
         self,
-        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         *,
+        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.delete_agreement_acceptance_output.DeleteAgreementAcceptanceOutput":
         """<p>Deletes an agreement acceptance. A later CreateAgreementAcceptance returns a new ID. You can't delete an agreement acceptance while its status is REVOKED. To withdraw your acceptance but keep the record visible, use UpdateAgreementAcceptance with an acceptanceStatus of WITHDRAWN.</p>
@@ -371,8 +371,8 @@ class AsyncAgreementAcceptanceResource:
 
     async def create(
         self,
-        agreement_name: "capo_endusermessaging.types.agreement_name.AgreementName",
         *,
+        agreement_name: "capo_endusermessaging.types.agreement_name.AgreementName",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         tags: Optional["capo_endusermessaging.types.tag_list.TagList"] = None,
     ) -> "capo_endusermessaging.types.create_agreement_acceptance_output.CreateAgreementAcceptanceOutput":
@@ -436,8 +436,8 @@ class AsyncAgreementAcceptanceResource:
 
     async def read(
         self,
-        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         *,
+        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         include_agreement: Optional[bool] = None,
     ) -> "capo_endusermessaging.types.get_agreement_acceptance_output.GetAgreementAcceptanceOutput":
@@ -500,8 +500,8 @@ class AsyncAgreementAcceptanceResource:
 
     async def update(
         self,
-        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         *,
+        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
         acceptance_status: Optional[
             "capo_endusermessaging.types.acceptance_status.AcceptanceStatus"
@@ -573,8 +573,8 @@ class AsyncAgreementAcceptanceResource:
 
     async def delete(
         self,
-        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         *,
+        acceptance_id: "capo_endusermessaging.types.acceptance_id_or_arn.AcceptanceIdOrArn",
         config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
     ) -> "capo_endusermessaging.types.delete_agreement_acceptance_output.DeleteAgreementAcceptanceOutput":
         """<p>Deletes an agreement acceptance. A later CreateAgreementAcceptance returns a new ID. You can't delete an agreement acceptance while its status is REVOKED. To withdraw your acceptance but keep the record visible, use UpdateAgreementAcceptance with an acceptanceStatus of WITHDRAWN.</p>

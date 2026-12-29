@@ -57,9 +57,9 @@ class ResourceConfiguration:
 
     def create(
         self,
+        *,
         name: "capo_vpc_lattice.types.resource_configuration_name.ResourceConfigurationName",
         type: "capo_vpc_lattice.types.resource_configuration_type.ResourceConfigurationType",
-        *,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         port_ranges: Optional[
             "capo_vpc_lattice.types.port_range_list.PortRangeList"
@@ -178,8 +178,8 @@ class ResourceConfiguration:
 
     def read(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_resource_configuration_response.GetResourceConfigurationResponse":
         """<p>Retrieves information about the specified resource configuration.</p>
@@ -227,8 +227,8 @@ class ResourceConfiguration:
 
     def update(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         resource_configuration_definition: Optional[
             "capo_vpc_lattice.types.resource_configuration_definition.ResourceConfigurationDefinition"
@@ -300,8 +300,8 @@ class ResourceConfiguration:
 
     def delete(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[VPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_resource_configuration_response.DeleteResourceConfigurationResponse":
         """<p>Deletes the specified resource configuration.</p>
@@ -427,9 +427,9 @@ class AsyncResourceConfiguration:
 
     async def create(
         self,
+        *,
         name: "capo_vpc_lattice.types.resource_configuration_name.ResourceConfigurationName",
         type: "capo_vpc_lattice.types.resource_configuration_type.ResourceConfigurationType",
-        *,
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         port_ranges: Optional[
             "capo_vpc_lattice.types.port_range_list.PortRangeList"
@@ -549,8 +549,8 @@ class AsyncResourceConfiguration:
 
     async def read(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.get_resource_configuration_response.GetResourceConfigurationResponse":
         """<p>Retrieves information about the specified resource configuration.</p>
@@ -599,8 +599,8 @@ class AsyncResourceConfiguration:
 
     async def update(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
         resource_configuration_definition: Optional[
             "capo_vpc_lattice.types.resource_configuration_definition.ResourceConfigurationDefinition"
@@ -673,8 +673,8 @@ class AsyncResourceConfiguration:
 
     async def delete(
         self,
-        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         *,
+        resource_configuration_identifier: "capo_vpc_lattice.types.resource_configuration_identifier.ResourceConfigurationIdentifier",
         config_overrides: Optional[AsyncVPCLatticeClientConfig] = None,
     ) -> "capo_vpc_lattice.types.delete_resource_configuration_response.DeleteResourceConfigurationResponse":
         """<p>Deletes the specified resource configuration.</p>

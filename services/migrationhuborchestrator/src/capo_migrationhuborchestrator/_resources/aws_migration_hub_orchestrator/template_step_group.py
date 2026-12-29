@@ -35,9 +35,9 @@ class TemplateStepGroup:
 
     def read(
         self,
+        *,
         template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_template_step_group_response.GetTemplateStepGroupResponse":
         """<p>Get a step group in a template.</p>
@@ -92,9 +92,9 @@ class AsyncTemplateStepGroup:
 
     async def read(
         self,
+        *,
         template_id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         id: "capo_migrationhuborchestrator.types.step_group_id.StepGroupId",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_template_step_group_response.GetTemplateStepGroupResponse":
         """<p>Get a step group in a template.</p>

@@ -198,8 +198,8 @@ class AsyncPcaConnectorScepClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: str,
         *,
+        resource_arn: str,
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
     ) -> "capo_pca_connector_scep.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves the tags associated with the specified resource. Tags are key-value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource.</p>
@@ -248,9 +248,9 @@ class AsyncPcaConnectorScepClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: str,
         tags: "capo_pca_connector_scep.types.tags.Tags",
-        *,
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
     ) -> None:
         """<p>Adds one or more tags to your resource.</p>
@@ -299,9 +299,9 @@ class AsyncPcaConnectorScepClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: str,
         tag_keys: "capo_pca_connector_scep.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
     ) -> None:
         """<p>Removes one or more tags from your resource.</p>
@@ -350,8 +350,8 @@ class AsyncPcaConnectorScepClient:
 
     async def create_challenge(
         self,
-        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_scep.types.client_token.ClientToken"
@@ -424,8 +424,8 @@ class AsyncPcaConnectorScepClient:
 
     async def get_challenge_metadata(
         self,
-        challenge_arn: "capo_pca_connector_scep.types.challenge_arn.ChallengeArn",
         *,
+        challenge_arn: "capo_pca_connector_scep.types.challenge_arn.ChallengeArn",
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
     ) -> "capo_pca_connector_scep.types.get_challenge_metadata_response.GetChallengeMetadataResponse":
         """<p>Retrieves the metadata for the specified <a href="https://docs.aws.amazon.com/pca-connector-scep/latest/APIReference/API_Challenge.html">Challenge</a>.</p>
@@ -474,8 +474,8 @@ class AsyncPcaConnectorScepClient:
 
     async def delete_challenge(
         self,
-        challenge_arn: "capo_pca_connector_scep.types.challenge_arn.ChallengeArn",
         *,
+        challenge_arn: "capo_pca_connector_scep.types.challenge_arn.ChallengeArn",
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified <a href="https://docs.aws.amazon.com/pca-connector-scep/latest/APIReference/API_Challenge.html">Challenge</a>.</p>
@@ -523,8 +523,8 @@ class AsyncPcaConnectorScepClient:
 
     async def list_challenge_metadata(
         self,
-        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_scep.types.max_results.MaxResults"
@@ -585,8 +585,8 @@ class AsyncPcaConnectorScepClient:
 
     async def iter_list_challenge_metadata(
         self,
-        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
         max_results: Optional[
             "capo_pca_connector_scep.types.max_results.MaxResults"
@@ -598,10 +598,10 @@ class AsyncPcaConnectorScepClient:
         _token = next_token
         while True:
             _response = await self.list_challenge_metadata(
-                connector_arn=connector_arn,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                connector_arn=connector_arn,
             )
             _page = _resolve_path(_response, ("challenges",))
             for _item in _page or []:
@@ -613,8 +613,8 @@ class AsyncPcaConnectorScepClient:
 
     async def get_challenge_password(
         self,
-        challenge_arn: "capo_pca_connector_scep.types.challenge_arn.ChallengeArn",
         *,
+        challenge_arn: "capo_pca_connector_scep.types.challenge_arn.ChallengeArn",
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
     ) -> "capo_pca_connector_scep.types.get_challenge_password_response.GetChallengePasswordResponse":
         """<p>Retrieves the challenge password for the specified <a href="https://docs.aws.amazon.com/pca-connector-scep/latest/APIReference/API_Challenge.html">Challenge</a>.</p>
@@ -673,8 +673,8 @@ class AsyncPcaConnectorScepClient:
 
     async def create_connector(
         self,
-        certificate_authority_arn: "capo_pca_connector_scep.types.certificate_authority_arn.CertificateAuthorityArn",
         *,
+        certificate_authority_arn: "capo_pca_connector_scep.types.certificate_authority_arn.CertificateAuthorityArn",
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
         mobile_device_management: Optional[
             "capo_pca_connector_scep.types.mobile_device_management.MobileDeviceManagement"
@@ -748,8 +748,8 @@ class AsyncPcaConnectorScepClient:
 
     async def get_connector(
         self,
-        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
     ) -> "capo_pca_connector_scep.types.get_connector_response.GetConnectorResponse":
         """<p>Retrieves details about the specified <a href="https://docs.aws.amazon.com/pca-connector-scep/latest/APIReference/API_Connector.html">Connector</a>. Calling this action returns important details about the connector, such as the public SCEP URL where your clients can request certificates.</p>
@@ -798,8 +798,8 @@ class AsyncPcaConnectorScepClient:
 
     async def delete_connector(
         self,
-        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         *,
+        connector_arn: "capo_pca_connector_scep.types.connector_arn.ConnectorArn",
         config_overrides: Optional[AsyncPcaConnectorScepClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified <a href="https://docs.aws.amazon.com/pca-connector-scep/latest/APIReference/API_Connector.html">Connector</a>. This operation also deletes any challenges associated with the connector.</p>

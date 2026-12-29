@@ -213,8 +213,8 @@ class AsyncS3FilesClient:
 
     async def create_access_point(
         self,
-        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
         client_token: Optional["capo_s3files.types.client_token.ClientToken"] = None,
         tags: Optional["capo_s3files.types.tag_list.TagList"] = None,
@@ -283,9 +283,9 @@ class AsyncS3FilesClient:
 
     async def create_file_system(
         self,
+        *,
         bucket: "capo_s3files.types.bucket_arn.BucketArn",
         role_arn: "capo_s3files.types.role_arn.RoleArn",
-        *,
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
         prefix: Optional[str] = None,
         client_token: Optional[
@@ -360,8 +360,8 @@ class AsyncS3FilesClient:
 
     async def create_mount_session(
         self,
-        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
         preferred_availability_zone_id: Optional[
             "capo_s3files.types.availability_zone_id.AvailabilityZoneId"
@@ -432,9 +432,9 @@ class AsyncS3FilesClient:
 
     async def create_mount_target(
         self,
+        *,
         file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         subnet_id: "capo_s3files.types.subnet_id.SubnetId",
-        *,
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
         ipv4_address: Optional["capo_s3files.types.ipv4_address.Ipv4Address"] = None,
         ipv6_address: Optional["capo_s3files.types.ipv6_address.Ipv6Address"] = None,
@@ -506,8 +506,8 @@ class AsyncS3FilesClient:
 
     async def delete_access_point(
         self,
-        access_point_id: "capo_s3files.types.access_point_id.AccessPointId",
         *,
+        access_point_id: "capo_s3files.types.access_point_id.AccessPointId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
     ) -> None:
         """<p>Deletes an S3 File System Access Point. This operation is irreversible.</p>
@@ -554,8 +554,8 @@ class AsyncS3FilesClient:
 
     async def delete_file_system(
         self,
-        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
         force_delete: Optional[bool] = None,
     ) -> None:
@@ -606,8 +606,8 @@ class AsyncS3FilesClient:
 
     async def delete_file_system_policy(
         self,
-        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
     ) -> None:
         """<p>Deletes the IAM resource policy of an S3 File System.</p>
@@ -653,8 +653,8 @@ class AsyncS3FilesClient:
 
     async def delete_mount_target(
         self,
-        mount_target_id: "capo_s3files.types.mount_target_id.MountTargetId",
         *,
+        mount_target_id: "capo_s3files.types.mount_target_id.MountTargetId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified mount target. This operation is irreversible.</p>
@@ -701,8 +701,8 @@ class AsyncS3FilesClient:
 
     async def get_access_point(
         self,
-        access_point_id: "capo_s3files.types.access_point_id.AccessPointId",
         *,
+        access_point_id: "capo_s3files.types.access_point_id.AccessPointId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
     ) -> "capo_s3files.types.get_access_point_response.GetAccessPointResponse":
         """<p>Returns resource information for an S3 File System Access Point.</p>
@@ -750,8 +750,8 @@ class AsyncS3FilesClient:
 
     async def get_file_system(
         self,
-        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
     ) -> "capo_s3files.types.get_file_system_response.GetFileSystemResponse":
         """<p>Returns resource information for the specified S3 File System including status, configuration, and metadata.</p>
@@ -799,8 +799,8 @@ class AsyncS3FilesClient:
 
     async def get_file_system_policy(
         self,
-        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
     ) -> (
         "capo_s3files.types.get_file_system_policy_response.GetFileSystemPolicyResponse"
@@ -850,8 +850,8 @@ class AsyncS3FilesClient:
 
     async def get_mount_target(
         self,
-        mount_target_id: "capo_s3files.types.mount_target_id.MountTargetId",
         *,
+        mount_target_id: "capo_s3files.types.mount_target_id.MountTargetId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
     ) -> "capo_s3files.types.get_mount_target_response.GetMountTargetResponse":
         """<p>Returns detailed resource information for the specified mount target including network configuration.</p>
@@ -899,8 +899,8 @@ class AsyncS3FilesClient:
 
     async def get_synchronization_configuration(
         self,
-        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
     ) -> "capo_s3files.types.get_synchronization_configuration_response.GetSynchronizationConfigurationResponse":
         """<p>Returns the synchronization configuration for the specified S3 File System, including import data rules and expiration data rules.</p>
@@ -948,8 +948,8 @@ class AsyncS3FilesClient:
 
     async def list_access_points(
         self,
-        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1005,8 +1005,8 @@ class AsyncS3FilesClient:
 
     async def iter_list_access_points(
         self,
-        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         *,
+        file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1014,8 +1014,8 @@ class AsyncS3FilesClient:
         _token = next_token
         while True:
             _response = await self.list_access_points(
-                file_system_id=file_system_id,
                 config_overrides=config_overrides,
+                file_system_id=file_system_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1204,8 +1204,8 @@ class AsyncS3FilesClient:
 
     async def list_tags_for_resource(
         self,
-        resource_id: "capo_s3files.types.resource_id.ResourceId",
         *,
+        resource_id: "capo_s3files.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1263,8 +1263,8 @@ class AsyncS3FilesClient:
 
     async def iter_list_tags_for_resource(
         self,
-        resource_id: "capo_s3files.types.resource_id.ResourceId",
         *,
+        resource_id: "capo_s3files.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1272,8 +1272,8 @@ class AsyncS3FilesClient:
         _token = next_token
         while True:
             _response = await self.list_tags_for_resource(
-                resource_id=resource_id,
                 config_overrides=config_overrides,
+                resource_id=resource_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1287,9 +1287,9 @@ class AsyncS3FilesClient:
 
     async def put_file_system_policy(
         self,
+        *,
         file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         policy: str,
-        *,
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
     ) -> (
         "capo_s3files.types.put_file_system_policy_response.PutFileSystemPolicyResponse"
@@ -1341,10 +1341,10 @@ class AsyncS3FilesClient:
 
     async def put_synchronization_configuration(
         self,
+        *,
         file_system_id: "capo_s3files.types.file_system_id.FileSystemId",
         import_data_rules: "capo_s3files.types.import_data_rule_list.ImportDataRuleList",
         expiration_data_rules: "capo_s3files.types.expiration_data_rule_list.ExpirationDataRuleList",
-        *,
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
         latest_version_number: Optional[int] = None,
     ) -> "capo_s3files.types.put_synchronization_configuration_response.PutSynchronizationConfigurationResponse":
@@ -1401,9 +1401,9 @@ class AsyncS3FilesClient:
 
     async def tag_resource(
         self,
+        *,
         resource_id: "capo_s3files.types.resource_id.ResourceId",
         tags: "capo_s3files.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
     ) -> None:
         """<p>Creates tags for S3 Files resources using standard Amazon Web Services tagging APIs.</p>
@@ -1451,9 +1451,9 @@ class AsyncS3FilesClient:
 
     async def untag_resource(
         self,
+        *,
         resource_id: "capo_s3files.types.resource_id.ResourceId",
         tag_keys: "capo_s3files.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
     ) -> None:
         """<p>Removes tags from S3 Files resources.</p>
@@ -1501,9 +1501,9 @@ class AsyncS3FilesClient:
 
     async def update_mount_target(
         self,
+        *,
         mount_target_id: "capo_s3files.types.mount_target_id.MountTargetId",
         security_groups: "capo_s3files.types.security_groups.SecurityGroups",
-        *,
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
     ) -> "capo_s3files.types.update_mount_target_response.UpdateMountTargetResponse":
         """<p>Updates the mount target resource, specifically security group configurations.</p>

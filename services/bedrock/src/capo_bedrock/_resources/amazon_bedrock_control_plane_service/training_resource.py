@@ -60,12 +60,12 @@ class TrainingResource:
     def create_model_customization_job(
         self,
         job_name: "capo_bedrock.types.job_name.JobName",
+        *,
         custom_model_name: "capo_bedrock.types.custom_model_name.CustomModelName",
         role_arn: "capo_bedrock.types.role_arn.RoleArn",
         base_model_identifier: "capo_bedrock.types.base_model_identifier.BaseModelIdentifier",
         training_data_config: "capo_bedrock.types.training_data_config.TrainingDataConfig",
         output_data_config: "capo_bedrock.types.output_data_config.OutputDataConfig",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -380,12 +380,12 @@ class AsyncTrainingResource:
     async def create_model_customization_job(
         self,
         job_name: "capo_bedrock.types.job_name.JobName",
+        *,
         custom_model_name: "capo_bedrock.types.custom_model_name.CustomModelName",
         role_arn: "capo_bedrock.types.role_arn.RoleArn",
         base_model_identifier: "capo_bedrock.types.base_model_identifier.BaseModelIdentifier",
         training_data_config: "capo_bedrock.types.training_data_config.TrainingDataConfig",
         output_data_config: "capo_bedrock.types.output_data_config.OutputDataConfig",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"

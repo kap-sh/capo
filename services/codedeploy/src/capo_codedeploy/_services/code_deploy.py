@@ -315,9 +315,9 @@ class CodeDeployClient:
 
     def add_tags_to_on_premises_instances(
         self,
+        *,
         tags: "capo_codedeploy.types.tag_list.TagList",
         instance_names: "capo_codedeploy.types.instance_name_list.InstanceNameList",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> None:
         """<p>Adds tags to on-premises instances.</p>
@@ -378,9 +378,9 @@ class CodeDeployClient:
 
     def batch_get_application_revisions(
         self,
+        *,
         application_name: "capo_codedeploy.types.application_name.ApplicationName",
         revisions: "capo_codedeploy.types.revision_location_list.RevisionLocationList",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.batch_get_application_revisions_output.BatchGetApplicationRevisionsOutput":
         """<p>Gets information about one or more application revisions. The maximum number of application revisions that can be returned is 25.</p>
@@ -442,8 +442,8 @@ class CodeDeployClient:
 
     def batch_get_applications(
         self,
-        application_names: "capo_codedeploy.types.applications_list.ApplicationsList",
         *,
+        application_names: "capo_codedeploy.types.applications_list.ApplicationsList",
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> (
         "capo_codedeploy.types.batch_get_applications_output.BatchGetApplicationsOutput"
@@ -503,9 +503,9 @@ class CodeDeployClient:
 
     def batch_get_deployment_groups(
         self,
+        *,
         application_name: "capo_codedeploy.types.application_name.ApplicationName",
         deployment_group_names: "capo_codedeploy.types.deployment_groups_list.DeploymentGroupsList",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.batch_get_deployment_groups_output.BatchGetDeploymentGroupsOutput":
         """<p>Gets information about one or more deployment groups.</p>
@@ -568,9 +568,9 @@ class CodeDeployClient:
 
     def batch_get_deployment_instances(
         self,
+        *,
         deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         instance_ids: "capo_codedeploy.types.instances_list.InstancesList",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.batch_get_deployment_instances_output.BatchGetDeploymentInstancesOutput":
         """<note> <p> This method works, but is deprecated. Use <code>BatchGetDeploymentTargets</code> instead. </p> </note> <p> Returns an array of one or more instances associated with a deployment. This method works with EC2/On-premises and Lambda compute platforms. The newer <code>BatchGetDeploymentTargets</code> works with all compute platforms. The maximum number of instances that can be returned is 25.</p>
@@ -633,8 +633,8 @@ class CodeDeployClient:
 
     def batch_get_deployments(
         self,
-        deployment_ids: "capo_codedeploy.types.deployments_list.DeploymentsList",
         *,
+        deployment_ids: "capo_codedeploy.types.deployments_list.DeploymentsList",
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.batch_get_deployments_output.BatchGetDeploymentsOutput":
         """<p>Gets information about one or more deployments. The maximum number of deployments that can be returned is 25.</p>
@@ -691,9 +691,9 @@ class CodeDeployClient:
 
     def batch_get_deployment_targets(
         self,
+        *,
         deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         target_ids: "capo_codedeploy.types.target_id_list.TargetIdList",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.batch_get_deployment_targets_output.BatchGetDeploymentTargetsOutput":
         """<p> Returns an array of one or more targets associated with a deployment. This method works with all compute types and should be used instead of the deprecated <code>BatchGetDeploymentInstances</code>. The maximum number of targets that can be returned is 25.</p> <p> The type of targets returned depends on the deployment's compute platform or deployment method: </p> <ul> <li> <p> <b>EC2/On-premises</b>: Information about Amazon EC2 instance targets. </p> </li> <li> <p> <b>Lambda</b>: Information about Lambda functions targets. </p> </li> <li> <p> <b>Amazon ECS</b>: Information about Amazon ECS service targets. </p> </li> <li> <p> <b>CloudFormation</b>: Information about targets of blue/green deployments initiated by a CloudFormation stack update.</p> </li> </ul>
@@ -758,8 +758,8 @@ class CodeDeployClient:
 
     def batch_get_on_premises_instances(
         self,
-        instance_names: "capo_codedeploy.types.instance_name_list.InstanceNameList",
         *,
+        instance_names: "capo_codedeploy.types.instance_name_list.InstanceNameList",
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.batch_get_on_premises_instances_output.BatchGetOnPremisesInstancesOutput":
         """<p>Gets information about one or more on-premises instances. The maximum number of on-premises instances that can be returned is 25.</p>
@@ -885,8 +885,8 @@ class CodeDeployClient:
 
     def create_application(
         self,
-        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         *,
+        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         compute_platform: Optional[
             "capo_codedeploy.types.compute_platform.ComputePlatform"
@@ -957,8 +957,8 @@ class CodeDeployClient:
 
     def create_deployment(
         self,
-        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         *,
+        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         deployment_group_name: Optional[
             "capo_codedeploy.types.deployment_group_name.DeploymentGroupName"
@@ -1119,8 +1119,8 @@ class CodeDeployClient:
 
     def create_deployment_config(
         self,
-        deployment_config_name: "capo_codedeploy.types.deployment_config_name.DeploymentConfigName",
         *,
+        deployment_config_name: "capo_codedeploy.types.deployment_config_name.DeploymentConfigName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         minimum_healthy_hosts: Optional[
             "capo_codedeploy.types.minimum_healthy_hosts.MinimumHealthyHosts"
@@ -1204,10 +1204,10 @@ class CodeDeployClient:
 
     def create_deployment_group(
         self,
+        *,
         application_name: "capo_codedeploy.types.application_name.ApplicationName",
         deployment_group_name: "capo_codedeploy.types.deployment_group_name.DeploymentGroupName",
         service_role_arn: "capo_codedeploy.types.role.Role",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
         deployment_config_name: Optional[
             "capo_codedeploy.types.deployment_config_name.DeploymentConfigName"
@@ -1406,8 +1406,8 @@ class CodeDeployClient:
 
     def delete_application(
         self,
-        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         *,
+        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> None:
         """<p>Deletes an application.</p>
@@ -1462,8 +1462,8 @@ class CodeDeployClient:
 
     def delete_deployment_config(
         self,
-        deployment_config_name: "capo_codedeploy.types.deployment_config_name.DeploymentConfigName",
         *,
+        deployment_config_name: "capo_codedeploy.types.deployment_config_name.DeploymentConfigName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> None:
         """<p>Deletes a deployment configuration.</p> <note> <p>A deployment configuration cannot be deleted if it is currently in use. Predefined configurations cannot be deleted.</p> </note>
@@ -1519,9 +1519,9 @@ class CodeDeployClient:
 
     def delete_deployment_group(
         self,
+        *,
         application_name: "capo_codedeploy.types.application_name.ApplicationName",
         deployment_group_name: "capo_codedeploy.types.deployment_group_name.DeploymentGroupName",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.delete_deployment_group_output.DeleteDeploymentGroupOutput":
         """<p>Deletes a deployment group.</p>
@@ -1699,8 +1699,8 @@ class CodeDeployClient:
 
     def deregister_on_premises_instance(
         self,
-        instance_name: "capo_codedeploy.types.instance_name.InstanceName",
         *,
+        instance_name: "capo_codedeploy.types.instance_name.InstanceName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> None:
         """<p>Deregisters an on-premises instance.</p>
@@ -1754,8 +1754,8 @@ class CodeDeployClient:
 
     def get_application(
         self,
-        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         *,
+        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.get_application_output.GetApplicationOutput":
         """<p>Gets information about an application.</p>
@@ -1812,9 +1812,9 @@ class CodeDeployClient:
 
     def get_application_revision(
         self,
+        *,
         application_name: "capo_codedeploy.types.application_name.ApplicationName",
         revision: "capo_codedeploy.types.revision_location.RevisionLocation",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.get_application_revision_output.GetApplicationRevisionOutput":
         """<p>Gets information about an application revision.</p>
@@ -1876,8 +1876,8 @@ class CodeDeployClient:
 
     def get_deployment(
         self,
-        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.get_deployment_output.GetDeploymentOutput":
         """<p>Gets information about a deployment.</p> <note> <p> The <code>content</code> property of the <code>appSpecContent</code> object in the returned revision is always null. Use <code>GetApplicationRevision</code> and the <code>sha256</code> property of the returned <code>appSpecContent</code> object to get the content of the deployment’s AppSpec file. </p> </note>
@@ -1934,8 +1934,8 @@ class CodeDeployClient:
 
     def wait_until_deployment_successful(
         self,
-        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         max_wait_time: float,
         min_delay: float = 15,
         max_delay: float = 120,
@@ -1944,10 +1944,10 @@ class CodeDeployClient:
         """Wait for deployment_successful.
 
         Args:
-            deployment_id (str): <p> The unique ID of a deployment associated with the user or Amazon Web Services account. </p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            deployment_id (str): <p> The unique ID of a deployment associated with the user or Amazon Web Services account. </p>
         """
         start = time.monotonic()
         attempt = 0
@@ -1956,7 +1956,7 @@ class CodeDeployClient:
             op_error: ServiceError | None = None
             try:
                 op_output = self.get_deployment(  # noqa: F841
-                    deployment_id=deployment_id, config_overrides=config_overrides
+                    config_overrides=config_overrides, deployment_id=deployment_id
                 )
             except ServiceError as e:
                 op_error = e
@@ -1999,8 +1999,8 @@ class CodeDeployClient:
 
     def get_deployment_config(
         self,
-        deployment_config_name: "capo_codedeploy.types.deployment_config_name.DeploymentConfigName",
         *,
+        deployment_config_name: "capo_codedeploy.types.deployment_config_name.DeploymentConfigName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.get_deployment_config_output.GetDeploymentConfigOutput":
         """<p>Gets information about a deployment configuration.</p>
@@ -2058,9 +2058,9 @@ class CodeDeployClient:
 
     def get_deployment_group(
         self,
+        *,
         application_name: "capo_codedeploy.types.application_name.ApplicationName",
         deployment_group_name: "capo_codedeploy.types.deployment_group_name.DeploymentGroupName",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.get_deployment_group_output.GetDeploymentGroupOutput":
         """<p>Gets information about a deployment group.</p>
@@ -2123,9 +2123,9 @@ class CodeDeployClient:
 
     def get_deployment_instance(
         self,
+        *,
         deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         instance_id: "capo_codedeploy.types.instance_id.InstanceId",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.get_deployment_instance_output.GetDeploymentInstanceOutput":
         """<p>Gets information about an instance as part of a deployment.</p>
@@ -2188,9 +2188,9 @@ class CodeDeployClient:
 
     def get_deployment_target(
         self,
+        *,
         deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         target_id: "capo_codedeploy.types.target_id.TargetId",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.get_deployment_target_output.GetDeploymentTargetOutput":
         """<p> Returns information about a deployment target. </p>
@@ -2254,8 +2254,8 @@ class CodeDeployClient:
 
     def get_on_premises_instance(
         self,
-        instance_name: "capo_codedeploy.types.instance_name.InstanceName",
         *,
+        instance_name: "capo_codedeploy.types.instance_name.InstanceName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.get_on_premises_instance_output.GetOnPremisesInstanceOutput":
         """<p> Gets information about an on-premises instance. </p>
@@ -2312,8 +2312,8 @@ class CodeDeployClient:
 
     def list_application_revisions(
         self,
-        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         *,
+        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         sort_by: Optional[
             "capo_codedeploy.types.application_revision_sort_by.ApplicationRevisionSortBy"
@@ -2405,8 +2405,8 @@ class CodeDeployClient:
 
     def iter_list_application_revisions(
         self,
-        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         *,
+        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         sort_by: Optional[
             "capo_codedeploy.types.application_revision_sort_by.ApplicationRevisionSortBy"
@@ -2422,8 +2422,8 @@ class CodeDeployClient:
         _token = next_token
         while True:
             _response = self.list_application_revisions(
-                application_name=application_name,
                 config_overrides=config_overrides,
+                application_name=application_name,
                 sort_by=sort_by,
                 sort_order=sort_order,
                 s3_bucket=s3_bucket,
@@ -2593,8 +2593,8 @@ class CodeDeployClient:
 
     def list_deployment_groups(
         self,
-        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         *,
+        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         next_token: Optional["capo_codedeploy.types.next_token.NextToken"] = None,
     ) -> (
@@ -2658,16 +2658,16 @@ class CodeDeployClient:
 
     def iter_list_deployment_groups(
         self,
-        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         *,
+        application_name: "capo_codedeploy.types.application_name.ApplicationName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         next_token: Optional["capo_codedeploy.types.next_token.NextToken"] = None,
     ) -> "Iterator[capo_codedeploy.types.deployment_group_name.DeploymentGroupName]":
         _token = next_token
         while True:
             _response = self.list_deployment_groups(
-                application_name=application_name,
                 config_overrides=config_overrides,
+                application_name=application_name,
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("deployment_groups",))
@@ -2680,8 +2680,8 @@ class CodeDeployClient:
 
     def list_deployment_instances(
         self,
-        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         next_token: Optional["capo_codedeploy.types.next_token.NextToken"] = None,
         instance_status_filter: Optional[
@@ -2763,8 +2763,8 @@ class CodeDeployClient:
 
     def iter_list_deployment_instances(
         self,
-        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         next_token: Optional["capo_codedeploy.types.next_token.NextToken"] = None,
         instance_status_filter: Optional[
@@ -2777,8 +2777,8 @@ class CodeDeployClient:
         _token = next_token
         while True:
             _response = self.list_deployment_instances(
-                deployment_id=deployment_id,
                 config_overrides=config_overrides,
+                deployment_id=deployment_id,
                 next_token=_token,
                 instance_status_filter=instance_status_filter,
                 instance_type_filter=instance_type_filter,
@@ -2925,8 +2925,8 @@ class CodeDeployClient:
 
     def list_deployment_targets(
         self,
-        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         next_token: Optional["capo_codedeploy.types.next_token.NextToken"] = None,
         target_filters: Optional[
@@ -3129,8 +3129,8 @@ class CodeDeployClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_codedeploy.types.arn.Arn",
         *,
+        resource_arn: "capo_codedeploy.types.arn.Arn",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         next_token: Optional["capo_codedeploy.types.next_token.NextToken"] = None,
     ) -> (
@@ -3271,9 +3271,9 @@ class CodeDeployClient:
 
     def register_application_revision(
         self,
+        *,
         application_name: "capo_codedeploy.types.application_name.ApplicationName",
         revision: "capo_codedeploy.types.revision_location.RevisionLocation",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
         description: Optional["capo_codedeploy.types.description.Description"] = None,
     ) -> None:
@@ -3337,8 +3337,8 @@ class CodeDeployClient:
 
     def register_on_premises_instance(
         self,
-        instance_name: "capo_codedeploy.types.instance_name.InstanceName",
         *,
+        instance_name: "capo_codedeploy.types.instance_name.InstanceName",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         iam_session_arn: Optional[
             "capo_codedeploy.types.iam_session_arn.IamSessionArn"
@@ -3410,9 +3410,9 @@ class CodeDeployClient:
 
     def remove_tags_from_on_premises_instances(
         self,
+        *,
         tags: "capo_codedeploy.types.tag_list.TagList",
         instance_names: "capo_codedeploy.types.instance_name_list.InstanceNameList",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> None:
         """<p>Removes one or more tags from one or more on-premises instances.</p>
@@ -3534,8 +3534,8 @@ class CodeDeployClient:
 
     def stop_deployment(
         self,
-        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         *,
+        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
         config_overrides: Optional[CodeDeployClientConfig] = None,
         auto_rollback_enabled: Optional[
             "capo_codedeploy.types.nullable_boolean.NullableBoolean"
@@ -3601,9 +3601,9 @@ class CodeDeployClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_codedeploy.types.arn.Arn",
         tags: "capo_codedeploy.types.tag_list.TagList",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.tag_resource_output.TagResourceOutput":
         """<p> Associates the list of tags in the input <code>Tags</code> parameter with the resource identified by the <code>ResourceArn</code> input parameter. </p>
@@ -3667,9 +3667,9 @@ class CodeDeployClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_codedeploy.types.arn.Arn",
         tag_keys: "capo_codedeploy.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
     ) -> "capo_codedeploy.types.untag_resource_output.UntagResourceOutput":
         """<p> Disassociates a resource from a list of tags. The resource is identified by the <code>ResourceArn</code> input parameter. The tags are identified by the list of keys in the <code>TagKeys</code> input parameter. </p>
@@ -3798,9 +3798,9 @@ class CodeDeployClient:
 
     def update_deployment_group(
         self,
+        *,
         application_name: "capo_codedeploy.types.application_name.ApplicationName",
         current_deployment_group_name: "capo_codedeploy.types.deployment_group_name.DeploymentGroupName",
-        *,
         config_overrides: Optional[CodeDeployClientConfig] = None,
         new_deployment_group_name: Optional[
             "capo_codedeploy.types.deployment_group_name.DeploymentGroupName"

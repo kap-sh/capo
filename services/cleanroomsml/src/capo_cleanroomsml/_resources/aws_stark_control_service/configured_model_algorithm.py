@@ -49,9 +49,9 @@ class ConfiguredModelAlgorithm:
 
     def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         role_arn: "capo_cleanroomsml.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -127,8 +127,8 @@ class ConfiguredModelAlgorithm:
 
     def read(
         self,
-        configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         *,
+        configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_configured_model_algorithm_response.GetConfiguredModelAlgorithmResponse":
         """<p>Returns information about a configured model algorithm.</p>
@@ -175,8 +175,8 @@ class ConfiguredModelAlgorithm:
 
     def delete(
         self,
-        configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         *,
+        configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         config_overrides: Optional[CleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes a configured model algorithm.</p>
@@ -278,9 +278,9 @@ class AsyncConfiguredModelAlgorithm:
 
     async def create(
         self,
+        *,
         name: "capo_cleanroomsml.types.name_string.NameString",
         role_arn: "capo_cleanroomsml.types.iam_role_arn.IamRoleArn",
-        *,
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
         description: Optional[
             "capo_cleanroomsml.types.resource_description.ResourceDescription"
@@ -357,8 +357,8 @@ class AsyncConfiguredModelAlgorithm:
 
     async def read(
         self,
-        configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         *,
+        configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> "capo_cleanroomsml.types.get_configured_model_algorithm_response.GetConfiguredModelAlgorithmResponse":
         """<p>Returns information about a configured model algorithm.</p>
@@ -406,8 +406,8 @@ class AsyncConfiguredModelAlgorithm:
 
     async def delete(
         self,
-        configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         *,
+        configured_model_algorithm_arn: "capo_cleanroomsml.types.configured_model_algorithm_arn.ConfiguredModelAlgorithmArn",
         config_overrides: Optional[AsyncCleanRoomsMLClientConfig] = None,
     ) -> None:
         """<p>Deletes a configured model algorithm.</p>

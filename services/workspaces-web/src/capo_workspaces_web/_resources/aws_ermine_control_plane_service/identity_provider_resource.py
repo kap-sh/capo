@@ -51,11 +51,11 @@ class IdentityProviderResource:
 
     def create(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         identity_provider_name: "capo_workspaces_web.types.identity_provider_name.IdentityProviderName",
         identity_provider_type: "capo_workspaces_web.types.identity_provider_type.IdentityProviderType",
         identity_provider_details: "capo_workspaces_web.types.identity_provider_details.IdentityProviderDetails",
-        *,
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         client_token: Optional[
             "capo_workspaces_web.types.client_token.ClientToken"
@@ -132,8 +132,8 @@ class IdentityProviderResource:
 
     def read(
         self,
-        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         *,
+        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_identity_provider_response.GetIdentityProviderResponse":
         """<p>Gets the identity provider.</p>
@@ -191,8 +191,8 @@ class IdentityProviderResource:
 
     def update(
         self,
-        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         *,
+        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         identity_provider_name: Optional[
             "capo_workspaces_web.types.identity_provider_name.IdentityProviderName"
@@ -288,8 +288,8 @@ class IdentityProviderResource:
 
     def delete(
         self,
-        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         *,
+        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_identity_provider_response.DeleteIdentityProviderResponse":
         """<p>Deletes the identity provider.</p>
@@ -337,8 +337,8 @@ class IdentityProviderResource:
 
     def list(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         next_token: Optional[
             "capo_workspaces_web.types.pagination_token.PaginationToken"
@@ -412,11 +412,11 @@ class AsyncIdentityProviderResource:
 
     async def create(
         self,
+        *,
         portal_arn: "capo_workspaces_web.types.arn.ARN",
         identity_provider_name: "capo_workspaces_web.types.identity_provider_name.IdentityProviderName",
         identity_provider_type: "capo_workspaces_web.types.identity_provider_type.IdentityProviderType",
         identity_provider_details: "capo_workspaces_web.types.identity_provider_details.IdentityProviderDetails",
-        *,
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         client_token: Optional[
             "capo_workspaces_web.types.client_token.ClientToken"
@@ -494,8 +494,8 @@ class AsyncIdentityProviderResource:
 
     async def read(
         self,
-        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         *,
+        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_identity_provider_response.GetIdentityProviderResponse":
         """<p>Gets the identity provider.</p>
@@ -554,8 +554,8 @@ class AsyncIdentityProviderResource:
 
     async def update(
         self,
-        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         *,
+        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         identity_provider_name: Optional[
             "capo_workspaces_web.types.identity_provider_name.IdentityProviderName"
@@ -652,8 +652,8 @@ class AsyncIdentityProviderResource:
 
     async def delete(
         self,
-        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         *,
+        identity_provider_arn: "capo_workspaces_web.types.subresource_arn.SubresourceARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_identity_provider_response.DeleteIdentityProviderResponse":
         """<p>Deletes the identity provider.</p>
@@ -702,8 +702,8 @@ class AsyncIdentityProviderResource:
 
     async def list(
         self,
-        portal_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        portal_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         next_token: Optional[
             "capo_workspaces_web.types.pagination_token.PaginationToken"

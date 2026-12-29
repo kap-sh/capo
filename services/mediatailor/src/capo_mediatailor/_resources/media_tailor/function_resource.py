@@ -52,9 +52,9 @@ class FunctionResource:
 
     def put(
         self,
+        *,
         function_id: "capo_mediatailor.types.__string.__string",
         function_type: "capo_mediatailor.types.function_type.FunctionType",
-        *,
         config_overrides: Optional[MediaTailorClientConfig] = None,
         description: Optional["capo_mediatailor.types.__string.__string"] = None,
         http_request_configuration: Optional[
@@ -165,8 +165,8 @@ class FunctionResource:
 
     def read(
         self,
-        function_id: "capo_mediatailor.types.__string.__string",
         *,
+        function_id: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.get_function_response.GetFunctionResponse":
         """<p>Retrieves the configuration and metadata for a function. For more information about functions, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions.html">Working with functions</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -209,8 +209,8 @@ class FunctionResource:
 
     def delete(
         self,
-        function_id: "capo_mediatailor.types.__string.__string",
         *,
+        function_id: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[MediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_function_response.DeleteFunctionResponse":
         """<p>Deletes a function. MediaTailor prevents deletion of a function that is still referenced by a playback configuration or by another function. Remove all references before deleting. For more information about functions, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions.html">Working with functions</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -306,9 +306,9 @@ class AsyncFunctionResource:
 
     async def put(
         self,
+        *,
         function_id: "capo_mediatailor.types.__string.__string",
         function_type: "capo_mediatailor.types.function_type.FunctionType",
-        *,
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
         description: Optional["capo_mediatailor.types.__string.__string"] = None,
         http_request_configuration: Optional[
@@ -420,8 +420,8 @@ class AsyncFunctionResource:
 
     async def read(
         self,
-        function_id: "capo_mediatailor.types.__string.__string",
         *,
+        function_id: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.get_function_response.GetFunctionResponse":
         """<p>Retrieves the configuration and metadata for a function. For more information about functions, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions.html">Working with functions</a> in the <i>MediaTailor User Guide</i>.</p>
@@ -465,8 +465,8 @@ class AsyncFunctionResource:
 
     async def delete(
         self,
-        function_id: "capo_mediatailor.types.__string.__string",
         *,
+        function_id: "capo_mediatailor.types.__string.__string",
         config_overrides: Optional[AsyncMediaTailorClientConfig] = None,
     ) -> "capo_mediatailor.types.delete_function_response.DeleteFunctionResponse":
         """<p>Deletes a function. MediaTailor prevents deletion of a function that is still referenced by a playback configuration or by another function. Remove all references before deleting. For more information about functions, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions.html">Working with functions</a> in the <i>MediaTailor User Guide</i>.</p>

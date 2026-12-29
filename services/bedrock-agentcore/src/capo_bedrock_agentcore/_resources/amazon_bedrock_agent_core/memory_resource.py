@@ -96,8 +96,8 @@ class MemoryResource:
     def batch_create_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        records: "capo_bedrock_agentcore.types.memory_records_create_input_list.MemoryRecordsCreateInputList",
         *,
+        records: "capo_bedrock_agentcore.types.memory_records_create_input_list.MemoryRecordsCreateInputList",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         client_token: Optional[str] = None,
         record_expiry_specification: Optional[
@@ -170,8 +170,8 @@ class MemoryResource:
     def batch_delete_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        records: "capo_bedrock_agentcore.types.memory_records_delete_input_list.MemoryRecordsDeleteInputList",
         *,
+        records: "capo_bedrock_agentcore.types.memory_records_delete_input_list.MemoryRecordsDeleteInputList",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.batch_delete_memory_records_output.BatchDeleteMemoryRecordsOutput":
         """<p>Deletes multiple memory records in a single batch operation from the specified memory.</p>
@@ -223,8 +223,8 @@ class MemoryResource:
     def batch_update_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        records: "capo_bedrock_agentcore.types.memory_records_update_input_list.MemoryRecordsUpdateInputList",
         *,
+        records: "capo_bedrock_agentcore.types.memory_records_update_input_list.MemoryRecordsUpdateInputList",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         record_expiry_specification: Optional[
             "capo_bedrock_agentcore.types.record_expiry_specification.RecordExpirySpecification"
@@ -292,10 +292,10 @@ class MemoryResource:
     def create_event(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         event_timestamp: datetime.datetime,
         payload: "capo_bedrock_agentcore.types.payload_type_list.PayloadTypeList",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         session_id: Optional[
             "capo_bedrock_agentcore.types.session_id.SessionId"
@@ -407,10 +407,10 @@ class MemoryResource:
     def delete_event(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         session_id: "capo_bedrock_agentcore.types.session_id.SessionId",
         event_id: "capo_bedrock_agentcore.types.event_id.EventId",
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.delete_event_output.DeleteEventOutput":
         """<p>Deletes an event from an AgentCore Memory resource. When you delete an event, it is permanently removed.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:DeleteEvent</code> permission.</p>
@@ -525,10 +525,10 @@ class MemoryResource:
     def get_event(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         session_id: "capo_bedrock_agentcore.types.session_id.SessionId",
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         event_id: "capo_bedrock_agentcore.types.event_id.EventId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.get_event_output.GetEventOutput":
         """<p>Retrieves information about a specific event in an AgentCore Memory resource.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:GetEvent</code> permission.</p>
@@ -664,10 +664,10 @@ class MemoryResource:
     def ingest_data(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         source: "capo_bedrock_agentcore.types.content_source.ContentSource",
         content_timestamp: datetime.datetime,
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         session_id: Optional[
             "capo_bedrock_agentcore.types.session_id.SessionId"
@@ -818,9 +818,9 @@ class MemoryResource:
     def list_events(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         session_id: "capo_bedrock_agentcore.types.session_id.SessionId",
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
-        *,
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         include_payloads: Optional[bool] = None,
         filter: Optional[
@@ -1068,8 +1068,8 @@ class MemoryResource:
     def list_sessions(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         *,
+        actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         max_results: Optional[
             "capo_bedrock_agentcore.types.max_results.MaxResults"
@@ -1140,8 +1140,8 @@ class MemoryResource:
     def retrieve_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        search_criteria: "capo_bedrock_agentcore.types.search_criteria.SearchCriteria",
         *,
+        search_criteria: "capo_bedrock_agentcore.types.search_criteria.SearchCriteria",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         namespace: Optional["capo_bedrock_agentcore.types.namespace.Namespace"] = None,
         namespace_path: Optional[
@@ -1239,8 +1239,8 @@ class MemoryResource:
     def start_memory_extraction_job(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        extraction_job: "capo_bedrock_agentcore.types.extraction_job.ExtractionJob",
         *,
+        extraction_job: "capo_bedrock_agentcore.types.extraction_job.ExtractionJob",
         config_overrides: Optional[BedrockAgentCoreClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_bedrock_agentcore.types.start_memory_extraction_job_output.StartMemoryExtractionJobOutput":
@@ -1302,8 +1302,8 @@ class AsyncMemoryResource:
     async def batch_create_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        records: "capo_bedrock_agentcore.types.memory_records_create_input_list.MemoryRecordsCreateInputList",
         *,
+        records: "capo_bedrock_agentcore.types.memory_records_create_input_list.MemoryRecordsCreateInputList",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         client_token: Optional[str] = None,
         record_expiry_specification: Optional[
@@ -1377,8 +1377,8 @@ class AsyncMemoryResource:
     async def batch_delete_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        records: "capo_bedrock_agentcore.types.memory_records_delete_input_list.MemoryRecordsDeleteInputList",
         *,
+        records: "capo_bedrock_agentcore.types.memory_records_delete_input_list.MemoryRecordsDeleteInputList",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.batch_delete_memory_records_output.BatchDeleteMemoryRecordsOutput":
         """<p>Deletes multiple memory records in a single batch operation from the specified memory.</p>
@@ -1431,8 +1431,8 @@ class AsyncMemoryResource:
     async def batch_update_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        records: "capo_bedrock_agentcore.types.memory_records_update_input_list.MemoryRecordsUpdateInputList",
         *,
+        records: "capo_bedrock_agentcore.types.memory_records_update_input_list.MemoryRecordsUpdateInputList",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         record_expiry_specification: Optional[
             "capo_bedrock_agentcore.types.record_expiry_specification.RecordExpirySpecification"
@@ -1501,10 +1501,10 @@ class AsyncMemoryResource:
     async def create_event(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         event_timestamp: datetime.datetime,
         payload: "capo_bedrock_agentcore.types.payload_type_list.PayloadTypeList",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         session_id: Optional[
             "capo_bedrock_agentcore.types.session_id.SessionId"
@@ -1617,10 +1617,10 @@ class AsyncMemoryResource:
     async def delete_event(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         session_id: "capo_bedrock_agentcore.types.session_id.SessionId",
         event_id: "capo_bedrock_agentcore.types.event_id.EventId",
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.delete_event_output.DeleteEventOutput":
         """<p>Deletes an event from an AgentCore Memory resource. When you delete an event, it is permanently removed.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:DeleteEvent</code> permission.</p>
@@ -1737,10 +1737,10 @@ class AsyncMemoryResource:
     async def get_event(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         session_id: "capo_bedrock_agentcore.types.session_id.SessionId",
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         event_id: "capo_bedrock_agentcore.types.event_id.EventId",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
     ) -> "capo_bedrock_agentcore.types.get_event_output.GetEventOutput":
         """<p>Retrieves information about a specific event in an AgentCore Memory resource.</p> <p>To use this operation, you must have the <code>bedrock-agentcore:GetEvent</code> permission.</p>
@@ -1878,10 +1878,10 @@ class AsyncMemoryResource:
     async def ingest_data(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         source: "capo_bedrock_agentcore.types.content_source.ContentSource",
         content_timestamp: datetime.datetime,
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         session_id: Optional[
             "capo_bedrock_agentcore.types.session_id.SessionId"
@@ -2034,9 +2034,9 @@ class AsyncMemoryResource:
     async def list_events(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
+        *,
         session_id: "capo_bedrock_agentcore.types.session_id.SessionId",
         actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
-        *,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         include_payloads: Optional[bool] = None,
         filter: Optional[
@@ -2287,8 +2287,8 @@ class AsyncMemoryResource:
     async def list_sessions(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         *,
+        actor_id: "capo_bedrock_agentcore.types.actor_id.ActorId",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         max_results: Optional[
             "capo_bedrock_agentcore.types.max_results.MaxResults"
@@ -2360,8 +2360,8 @@ class AsyncMemoryResource:
     async def retrieve_memory_records(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        search_criteria: "capo_bedrock_agentcore.types.search_criteria.SearchCriteria",
         *,
+        search_criteria: "capo_bedrock_agentcore.types.search_criteria.SearchCriteria",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         namespace: Optional["capo_bedrock_agentcore.types.namespace.Namespace"] = None,
         namespace_path: Optional[
@@ -2460,8 +2460,8 @@ class AsyncMemoryResource:
     async def start_memory_extraction_job(
         self,
         memory_id: "capo_bedrock_agentcore.types.memory_id.MemoryId",
-        extraction_job: "capo_bedrock_agentcore.types.extraction_job.ExtractionJob",
         *,
+        extraction_job: "capo_bedrock_agentcore.types.extraction_job.ExtractionJob",
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_bedrock_agentcore.types.start_memory_extraction_job_output.StartMemoryExtractionJobOutput":

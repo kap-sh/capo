@@ -50,9 +50,9 @@ class MigrationWorkflowTemplate:
 
     def create(
         self,
+        *,
         template_name: str,
         template_source: "capo_migrationhuborchestrator.types.template_source.TemplateSource",
-        *,
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         template_description: Optional[str] = None,
         client_token: Optional[
@@ -117,8 +117,8 @@ class MigrationWorkflowTemplate:
 
     def read(
         self,
-        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_migration_workflow_template_response.GetMigrationWorkflowTemplateResponse":
         """<p>Get the template you want to use for creating a migration workflow.</p>
@@ -165,8 +165,8 @@ class MigrationWorkflowTemplate:
 
     def update(
         self,
-        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
         template_name: Optional[str] = None,
         template_description: Optional[str] = None,
@@ -229,8 +229,8 @@ class MigrationWorkflowTemplate:
 
     def delete(
         self,
-        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[MigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.delete_template_response.DeleteTemplateResponse":
         """<p>Deletes a migration workflow template.</p>
@@ -344,9 +344,9 @@ class AsyncMigrationWorkflowTemplate:
 
     async def create(
         self,
+        *,
         template_name: str,
         template_source: "capo_migrationhuborchestrator.types.template_source.TemplateSource",
-        *,
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         template_description: Optional[str] = None,
         client_token: Optional[
@@ -412,8 +412,8 @@ class AsyncMigrationWorkflowTemplate:
 
     async def read(
         self,
-        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.get_migration_workflow_template_response.GetMigrationWorkflowTemplateResponse":
         """<p>Get the template you want to use for creating a migration workflow.</p>
@@ -461,8 +461,8 @@ class AsyncMigrationWorkflowTemplate:
 
     async def update(
         self,
-        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
         template_name: Optional[str] = None,
         template_description: Optional[str] = None,
@@ -526,8 +526,8 @@ class AsyncMigrationWorkflowTemplate:
 
     async def delete(
         self,
-        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         *,
+        id: "capo_migrationhuborchestrator.types.template_id.TemplateId",
         config_overrides: Optional[AsyncMigrationHubOrchestratorClientConfig] = None,
     ) -> "capo_migrationhuborchestrator.types.delete_template_response.DeleteTemplateResponse":
         """<p>Deletes a migration workflow template.</p>

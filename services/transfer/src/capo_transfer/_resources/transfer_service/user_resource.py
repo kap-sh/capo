@@ -48,10 +48,10 @@ class UserResource:
 
     def put(
         self,
-        role: "capo_transfer.types.role.Role",
         server_id: "capo_transfer.types.server_id.ServerId",
         user_name: "capo_transfer.types.user_name.UserName",
         *,
+        role: "capo_transfer.types.role.Role",
         config_overrides: Optional[TransferClientConfig] = None,
         home_directory: Optional[
             "capo_transfer.types.home_directory.HomeDirectory"
@@ -387,10 +387,10 @@ class AsyncUserResource:
 
     async def put(
         self,
-        role: "capo_transfer.types.role.Role",
         server_id: "capo_transfer.types.server_id.ServerId",
         user_name: "capo_transfer.types.user_name.UserName",
         *,
+        role: "capo_transfer.types.role.Role",
         config_overrides: Optional[AsyncTransferClientConfig] = None,
         home_directory: Optional[
             "capo_transfer.types.home_directory.HomeDirectory"

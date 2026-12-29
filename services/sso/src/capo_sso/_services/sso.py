@@ -242,9 +242,9 @@ class SSOClient:
 
     def list_account_roles(
         self,
-        access_token: "capo_sso.types.access_token_type.AccessTokenType",
         account_id: "capo_sso.types.account_id_type.AccountIdType",
         *,
+        access_token: "capo_sso.types.access_token_type.AccessTokenType",
         config_overrides: Optional[SSOClientConfig] = None,
         next_token: Optional["capo_sso.types.next_token_type.NextTokenType"] = None,
         max_results: Optional["capo_sso.types.max_result_type.MaxResultType"] = None,
@@ -309,9 +309,9 @@ class SSOClient:
 
     def iter_list_account_roles(
         self,
-        access_token: "capo_sso.types.access_token_type.AccessTokenType",
         account_id: "capo_sso.types.account_id_type.AccountIdType",
         *,
+        access_token: "capo_sso.types.access_token_type.AccessTokenType",
         config_overrides: Optional[SSOClientConfig] = None,
         next_token: Optional["capo_sso.types.next_token_type.NextTokenType"] = None,
         max_results: Optional["capo_sso.types.max_result_type.MaxResultType"] = None,
@@ -319,11 +319,11 @@ class SSOClient:
         _token = next_token
         while True:
             _response = self.list_account_roles(
-                access_token=access_token,
                 account_id=account_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                access_token=access_token,
             )
             _page = _resolve_path(_response, ("role_list",))
             for _item in _page or []:
@@ -335,8 +335,8 @@ class SSOClient:
 
     def list_accounts(
         self,
-        access_token: "capo_sso.types.access_token_type.AccessTokenType",
         *,
+        access_token: "capo_sso.types.access_token_type.AccessTokenType",
         config_overrides: Optional[SSOClientConfig] = None,
         next_token: Optional["capo_sso.types.next_token_type.NextTokenType"] = None,
         max_results: Optional["capo_sso.types.max_result_type.MaxResultType"] = None,
@@ -399,8 +399,8 @@ class SSOClient:
 
     def iter_list_accounts(
         self,
-        access_token: "capo_sso.types.access_token_type.AccessTokenType",
         *,
+        access_token: "capo_sso.types.access_token_type.AccessTokenType",
         config_overrides: Optional[SSOClientConfig] = None,
         next_token: Optional["capo_sso.types.next_token_type.NextTokenType"] = None,
         max_results: Optional["capo_sso.types.max_result_type.MaxResultType"] = None,
@@ -408,10 +408,10 @@ class SSOClient:
         _token = next_token
         while True:
             _response = self.list_accounts(
-                access_token=access_token,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                access_token=access_token,
             )
             _page = _resolve_path(_response, ("account_list",))
             for _item in _page or []:

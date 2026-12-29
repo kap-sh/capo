@@ -452,8 +452,8 @@ class AsyncodbClient:
 
     async def accept_marketplace_registration(
         self,
-        marketplace_registration_token: str,
         *,
+        marketplace_registration_token: str,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.accept_marketplace_registration_output.AcceptMarketplaceRegistrationOutput":
         """<p>Registers the Amazon Web Services Marketplace token for your Amazon Web Services account to activate your Oracle Database@Amazon Web Services subscription.</p>
@@ -502,10 +502,10 @@ class AsyncodbClient:
 
     async def associate_iam_role_to_resource(
         self,
+        *,
         iam_role_arn: "capo_odb.types.role_arn.RoleArn",
         aws_integration: "capo_odb.types.supported_aws_integration.SupportedAwsIntegration",
         resource_arn: "capo_odb.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.associate_iam_role_to_resource_output.AssociateIamRoleToResourceOutput":
         """<p>Associates an Amazon Web Services Identity and Access Management (IAM) service role with a specified resource to enable Amazon Web Services service integration.</p>
@@ -559,10 +559,10 @@ class AsyncodbClient:
 
     async def disassociate_iam_role_from_resource(
         self,
+        *,
         iam_role_arn: "capo_odb.types.role_arn.RoleArn",
         aws_integration: "capo_odb.types.supported_aws_integration.SupportedAwsIntegration",
         resource_arn: "capo_odb.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.disassociate_iam_role_from_resource_output.DisassociateIamRoleFromResourceOutput":
         """<p>Disassociates an Amazon Web Services Identity and Access Management (IAM) service role from a specified resource to disable Amazon Web Services service integration.</p>
@@ -1054,8 +1054,8 @@ class AsyncodbClient:
 
     async def list_gi_minor_versions(
         self,
-        gi_version: str,
         *,
+        gi_version: str,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1123,8 +1123,8 @@ class AsyncodbClient:
 
     async def iter_list_gi_minor_versions(
         self,
-        gi_version: str,
         *,
+        gi_version: str,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1135,8 +1135,8 @@ class AsyncodbClient:
         _token = next_token
         while True:
             _response = await self.list_gi_minor_versions(
-                gi_version=gi_version,
                 config_overrides=config_overrides,
+                gi_version=gi_version,
                 max_results=max_results,
                 next_token=_token,
                 shape_family=shape_family,
@@ -1234,9 +1234,9 @@ class AsyncodbClient:
 
     async def list_system_versions(
         self,
+        *,
         gi_version: str,
         shape: str,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1295,9 +1295,9 @@ class AsyncodbClient:
 
     async def iter_list_system_versions(
         self,
+        *,
         gi_version: str,
         shape: str,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1305,11 +1305,11 @@ class AsyncodbClient:
         _token = next_token
         while True:
             _response = await self.list_system_versions(
-                gi_version=gi_version,
-                shape=shape,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                gi_version=gi_version,
+                shape=shape,
             )
             _page = _resolve_path(_response, ("system_versions",))
             for _item in _page or []:
@@ -1321,8 +1321,8 @@ class AsyncodbClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_odb.types.resource_arn.ResourceArn",
         *,
+        resource_arn: "capo_odb.types.resource_arn.ResourceArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Returns information about the tags applied to this resource.</p>
@@ -1367,9 +1367,9 @@ class AsyncodbClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_odb.types.resource_arn.ResourceArn",
         tags: "capo_odb.types.request_tag_map.RequestTagMap",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.tag_resource_response.TagResourceResponse":
         """<p>Applies tags to the specified resource.</p>
@@ -1417,9 +1417,9 @@ class AsyncodbClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_odb.types.resource_arn.ResourceArn",
         tag_keys: "capo_odb.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from the specified resource.</p>
@@ -1466,8 +1466,8 @@ class AsyncodbClient:
 
     async def create_autonomous_database_backup(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -1539,8 +1539,8 @@ class AsyncodbClient:
 
     async def get_autonomous_database_backup(
         self,
-        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_autonomous_database_backup_output.GetAutonomousDatabaseBackupOutput":
         """<p>Gets information about a specific Autonomous Database backup.</p>
@@ -1589,8 +1589,8 @@ class AsyncodbClient:
 
     async def update_autonomous_database_backup(
         self,
-        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         retention_period_in_days: Optional[int] = None,
     ) -> "capo_odb.types.update_autonomous_database_backup_output.UpdateAutonomousDatabaseBackupOutput":
@@ -1644,8 +1644,8 @@ class AsyncodbClient:
 
     async def delete_autonomous_database_backup(
         self,
-        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_backup_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_autonomous_database_backup_output.DeleteAutonomousDatabaseBackupOutput":
         """<p>Deletes the specified Autonomous Database backup.</p>
@@ -1695,8 +1695,8 @@ class AsyncodbClient:
 
     async def list_autonomous_database_backups(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1765,8 +1765,8 @@ class AsyncodbClient:
 
     async def iter_list_autonomous_database_backups(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -1780,10 +1780,10 @@ class AsyncodbClient:
         _token = next_token
         while True:
             _response = await self.list_autonomous_database_backups(
-                autonomous_database_id=autonomous_database_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                autonomous_database_id=autonomous_database_id,
                 status=status,
                 type=type,
             )
@@ -2066,8 +2066,8 @@ class AsyncodbClient:
 
     async def get_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_autonomous_database_output.GetAutonomousDatabaseOutput":
         """<p>Gets information about a specific Autonomous Database.</p>
@@ -2126,8 +2126,8 @@ class AsyncodbClient:
 
     async def update_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         admin_password: Optional[
             "capo_odb.types.sensitive_string.SensitiveString"
@@ -2415,8 +2415,8 @@ class AsyncodbClient:
 
     async def delete_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_autonomous_database_output.DeleteAutonomousDatabaseOutput":
         """<p>Deletes the specified Autonomous Database.</p>
@@ -2553,8 +2553,8 @@ class AsyncodbClient:
 
     async def create_autonomous_database_wallet(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         wallet_type: Optional["capo_odb.types.wallet_type.WalletType"] = None,
         password: Optional["capo_odb.types.sensitive_string.SensitiveString"] = None,
@@ -2655,8 +2655,8 @@ class AsyncodbClient:
 
     async def failover_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         peer_db_arn: Optional["capo_odb.types.resource_arn.ResourceArn"] = None,
     ) -> "capo_odb.types.failover_autonomous_database_output.FailoverAutonomousDatabaseOutput":
@@ -2710,8 +2710,8 @@ class AsyncodbClient:
 
     async def get_autonomous_database_wallet_details(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_autonomous_database_wallet_details_output.GetAutonomousDatabaseWalletDetailsOutput":
         """<p>Gets the wallet details for the specified Autonomous Database.</p>
@@ -2760,8 +2760,8 @@ class AsyncodbClient:
 
     async def list_autonomous_database_clones(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2832,8 +2832,8 @@ class AsyncodbClient:
 
     async def iter_list_autonomous_database_clones(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2841,10 +2841,10 @@ class AsyncodbClient:
         _token = next_token
         while True:
             _response = await self.list_autonomous_database_clones(
-                autonomous_database_id=autonomous_database_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                autonomous_database_id=autonomous_database_id,
             )
             _page = _resolve_path(_response, ("autonomous_database_clones",))
             for _item in _page or []:
@@ -2856,8 +2856,8 @@ class AsyncodbClient:
 
     async def list_autonomous_database_peers(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2914,8 +2914,8 @@ class AsyncodbClient:
 
     async def iter_list_autonomous_database_peers(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2923,10 +2923,10 @@ class AsyncodbClient:
         _token = next_token
         while True:
             _response = await self.list_autonomous_database_peers(
-                autonomous_database_id=autonomous_database_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                autonomous_database_id=autonomous_database_id,
             )
             _page = _resolve_path(_response, ("autonomous_database_peers",))
             for _item in _page or []:
@@ -2938,8 +2938,8 @@ class AsyncodbClient:
 
     async def list_autonomous_database_refreshable_clones(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -2997,8 +2997,8 @@ class AsyncodbClient:
 
     async def iter_list_autonomous_database_refreshable_clones(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -3006,10 +3006,10 @@ class AsyncodbClient:
         _token = next_token
         while True:
             _response = await self.list_autonomous_database_refreshable_clones(
-                autonomous_database_id=autonomous_database_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                autonomous_database_id=autonomous_database_id,
             )
             _page = _resolve_path(
                 _response, ("autonomous_database_refreshable_clones",)
@@ -3023,8 +3023,8 @@ class AsyncodbClient:
 
     async def reboot_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         is_online_reboot: Optional[bool] = None,
     ) -> "capo_odb.types.reboot_autonomous_database_output.RebootAutonomousDatabaseOutput":
@@ -3078,9 +3078,9 @@ class AsyncodbClient:
 
     async def restore_autonomous_database(
         self,
+        *,
         autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         timestamp: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.restore_autonomous_database_output.RestoreAutonomousDatabaseOutput":
         """<p>Restores the specified Autonomous Database to a point in time.</p>
@@ -3132,8 +3132,8 @@ class AsyncodbClient:
 
     async def shrink_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.shrink_autonomous_database_output.ShrinkAutonomousDatabaseOutput":
         """<p>Shrinks the storage of the specified Autonomous Database to reclaim unused space.</p>
@@ -3183,8 +3183,8 @@ class AsyncodbClient:
 
     async def start_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> (
         "capo_odb.types.start_autonomous_database_output.StartAutonomousDatabaseOutput"
@@ -3236,8 +3236,8 @@ class AsyncodbClient:
 
     async def start_autonomous_database_refresh(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         time_of_refresh_cutoff: Optional[datetime.datetime] = None,
     ) -> "capo_odb.types.start_autonomous_database_refresh_output.StartAutonomousDatabaseRefreshOutput":
@@ -3291,8 +3291,8 @@ class AsyncodbClient:
 
     async def stop_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.stop_autonomous_database_output.StopAutonomousDatabaseOutput":
         """<p>Stops the specified Autonomous Database.</p>
@@ -3342,8 +3342,8 @@ class AsyncodbClient:
 
     async def switchover_autonomous_database(
         self,
-        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         peer_db_arn: Optional["capo_odb.types.resource_arn.ResourceArn"] = None,
     ) -> "capo_odb.types.switchover_autonomous_database_output.SwitchoverAutonomousDatabaseOutput":
@@ -3397,6 +3397,7 @@ class AsyncodbClient:
 
     async def create_cloud_autonomous_vm_cluster(
         self,
+        *,
         cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
@@ -3404,7 +3405,6 @@ class AsyncodbClient:
         cpu_core_count_per_node: int,
         memory_per_oracle_compute_unit_in_g_bs: int,
         total_container_databases: int,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         client_token: Optional[
             "capo_odb.types.general_input_string.GeneralInputString"
@@ -3512,8 +3512,8 @@ class AsyncodbClient:
 
     async def get_cloud_autonomous_vm_cluster(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_cloud_autonomous_vm_cluster_output.GetCloudAutonomousVmClusterOutput":
         """<p>Gets information about a specific Autonomous VM cluster.</p>
@@ -3562,8 +3562,8 @@ class AsyncodbClient:
 
     async def update_cloud_autonomous_vm_cluster(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         autonomous_data_storage_size_in_t_bs: Optional[float] = None,
         cpu_core_count_per_node: Optional[int] = None,
@@ -3647,8 +3647,8 @@ class AsyncodbClient:
 
     async def delete_cloud_autonomous_vm_cluster(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_cloud_autonomous_vm_cluster_output.DeleteCloudAutonomousVmClusterOutput":
         """<p>Deletes an Autonomous VM cluster.</p>
@@ -3783,8 +3783,8 @@ class AsyncodbClient:
 
     async def list_autonomous_virtual_machines(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -3841,8 +3841,8 @@ class AsyncodbClient:
 
     async def iter_list_autonomous_virtual_machines(
         self,
-        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_autonomous_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -3850,10 +3850,10 @@ class AsyncodbClient:
         _token = next_token
         while True:
             _response = await self.list_autonomous_virtual_machines(
-                cloud_autonomous_vm_cluster_id=cloud_autonomous_vm_cluster_id,
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                cloud_autonomous_vm_cluster_id=cloud_autonomous_vm_cluster_id,
             )
             _page = _resolve_path(_response, ("autonomous_virtual_machines",))
             for _item in _page or []:
@@ -3865,11 +3865,11 @@ class AsyncodbClient:
 
     async def create_cloud_exadata_infrastructure(
         self,
+        *,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
         shape: "capo_odb.types.general_input_string.GeneralInputString",
         compute_count: int,
         storage_count: int,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         availability_zone: Optional[str] = None,
         availability_zone_id: Optional[str] = None,
@@ -3982,8 +3982,8 @@ class AsyncodbClient:
 
     async def get_cloud_exadata_infrastructure(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_cloud_exadata_infrastructure_output.GetCloudExadataInfrastructureOutput":
         """<p>Returns information about the specified Exadata infrastructure.</p>
@@ -4046,8 +4046,8 @@ class AsyncodbClient:
 
     async def update_cloud_exadata_infrastructure(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -4117,8 +4117,8 @@ class AsyncodbClient:
 
     async def delete_cloud_exadata_infrastructure(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_cloud_exadata_infrastructure_output.DeleteCloudExadataInfrastructureOutput":
         """<p>Deletes the specified Exadata infrastructure. Before you use this operation, make sure to delete all of the VM clusters that are hosted on this Exadata infrastructure.</p>
@@ -4255,8 +4255,8 @@ class AsyncodbClient:
 
     async def get_cloud_exadata_infrastructure_unallocated_resources(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         db_servers: Optional["capo_odb.types.string_list.StringList"] = None,
     ) -> "capo_odb.types.get_cloud_exadata_infrastructure_unallocated_resources_output.GetCloudExadataInfrastructureUnallocatedResourcesOutput":
@@ -4310,9 +4310,9 @@ class AsyncodbClient:
 
     async def get_db_server(
         self,
+        *,
         cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         db_server_id: "capo_odb.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_db_server_output.GetDbServerOutput":
         """<p>Returns information about the specified database server.</p>
@@ -4363,8 +4363,8 @@ class AsyncodbClient:
 
     async def list_db_servers(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -4421,8 +4421,8 @@ class AsyncodbClient:
 
     async def iter_list_db_servers(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         max_results: Optional[int] = None,
         next_token: Optional[str] = None,
@@ -4430,8 +4430,8 @@ class AsyncodbClient:
         _token = next_token
         while True:
             _response = await self.list_db_servers(
-                cloud_exadata_infrastructure_id=cloud_exadata_infrastructure_id,
                 config_overrides=config_overrides,
+                cloud_exadata_infrastructure_id=cloud_exadata_infrastructure_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4445,8 +4445,8 @@ class AsyncodbClient:
 
     async def update_cloud_exadata_infrastructure_storage_capacity(
         self,
-        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.update_cloud_exadata_infrastructure_storage_capacity_output.UpdateCloudExadataInfrastructureStorageCapacityOutput":
         """<p>Adds storage capacity to the specified Exadata infrastructure.</p>
@@ -4497,9 +4497,9 @@ class AsyncodbClient:
 
     async def update_exascale_cloud_exadata_infrastructure(
         self,
+        *,
         cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         total_storage_size_in_g_bs: int,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         total_vm_storage_size_in_g_bs: Optional[int] = None,
     ) -> "capo_odb.types.update_exascale_cloud_exadata_infrastructure_output.UpdateExascaleCloudExadataInfrastructureOutput":
@@ -4556,6 +4556,7 @@ class AsyncodbClient:
 
     async def create_cloud_vm_cluster(
         self,
+        *,
         cloud_exadata_infrastructure_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         cpu_core_count: int,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
@@ -4563,7 +4564,6 @@ class AsyncodbClient:
         hostname: "capo_odb.types.hostname.Hostname",
         ssh_public_keys: "capo_odb.types.string_list.StringList",
         odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         exascale_db_storage_vault_id: Optional[
             "capo_odb.types.resource_id_or_arn.ResourceIdOrArn"
@@ -4713,8 +4713,8 @@ class AsyncodbClient:
 
     async def get_cloud_vm_cluster(
         self,
-        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_cloud_vm_cluster_output.GetCloudVmClusterOutput":
         """<p>Returns information about the specified VM cluster.</p>
@@ -4771,8 +4771,8 @@ class AsyncodbClient:
 
     async def update_cloud_vm_cluster(
         self,
-        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         cpu_core_count: Optional[int] = None,
         data_collection_options: Optional[
@@ -4862,8 +4862,8 @@ class AsyncodbClient:
 
     async def delete_cloud_vm_cluster(
         self,
-        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_cloud_vm_cluster_output.DeleteCloudVmClusterOutput":
         """<p>Deletes the specified VM cluster.</p>
@@ -5006,9 +5006,9 @@ class AsyncodbClient:
 
     async def associate_virtual_machines_to_cloud_vm_cluster(
         self,
+        *,
         cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         db_servers: "capo_odb.types.string_list.StringList",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.associate_virtual_machines_to_cloud_vm_cluster_output.AssociateVirtualMachinesToCloudVmClusterOutput":
         """<p>Adds virtual machines to the specified VM cluster.</p>
@@ -5061,9 +5061,9 @@ class AsyncodbClient:
 
     async def disassociate_virtual_machines_from_cloud_vm_cluster(
         self,
+        *,
         cloud_vm_cluster_id: "capo_odb.types.resource_id.ResourceId",
         db_servers: "capo_odb.types.string_list.StringList",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.disassociate_virtual_machines_from_cloud_vm_cluster_output.DisassociateVirtualMachinesFromCloudVmClusterOutput":
         """<p>Removes virtual machines from the specified VM cluster.</p>
@@ -5116,8 +5116,8 @@ class AsyncodbClient:
 
     async def get_db_node(
         self,
-        db_node_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        db_node_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         cloud_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
         exadb_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
@@ -5262,8 +5262,8 @@ class AsyncodbClient:
 
     async def reboot_db_node(
         self,
-        db_node_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        db_node_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         cloud_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
         exadb_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
@@ -5320,8 +5320,8 @@ class AsyncodbClient:
 
     async def start_db_node(
         self,
-        db_node_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        db_node_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         cloud_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
         exadb_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
@@ -5378,8 +5378,8 @@ class AsyncodbClient:
 
     async def stop_db_node(
         self,
-        db_node_id: "capo_odb.types.resource_id.ResourceId",
         *,
+        db_node_id: "capo_odb.types.resource_id.ResourceId",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         cloud_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
         exadb_vm_cluster_id: Optional["capo_odb.types.resource_id.ResourceId"] = None,
@@ -5436,6 +5436,7 @@ class AsyncodbClient:
 
     async def create_exadb_vm_cluster(
         self,
+        *,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
         enabled_ecpu_count: int,
         exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
@@ -5447,7 +5448,6 @@ class AsyncodbClient:
         ssh_public_keys: "capo_odb.types.string_list.StringList",
         total_ecpu_count: int,
         vm_file_system_storage_total_size_in_g_bs: int,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         cluster_name: Optional["capo_odb.types.cluster_name.ClusterName"] = None,
         data_collection_options: Optional[
@@ -5565,8 +5565,8 @@ class AsyncodbClient:
 
     async def get_exadb_vm_cluster(
         self,
-        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_exadb_vm_cluster_output.GetExadbVmClusterOutput":
         """<p>Returns information about the specified Exascale VM cluster.</p>
@@ -5615,8 +5615,8 @@ class AsyncodbClient:
 
     async def update_exadb_vm_cluster(
         self,
-        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         data_collection_options: Optional[
             "capo_odb.types.data_collection_options.DataCollectionOptions"
@@ -5712,8 +5712,8 @@ class AsyncodbClient:
 
     async def delete_exadb_vm_cluster(
         self,
-        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_exadb_vm_cluster_output.DeleteExadbVmClusterOutput":
         """<p>Deletes the specified Exascale VM cluster.</p>
@@ -5849,9 +5849,9 @@ class AsyncodbClient:
 
     async def associate_virtual_machines_to_exadb_vm_cluster(
         self,
+        *,
         exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         desired_node_count: int,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.associate_virtual_machines_to_exadb_vm_cluster_output.AssociateVirtualMachinesToExadbVmClusterOutput":
         """<p>Adds virtual machines to the specified Exascale VM cluster.</p>
@@ -5905,9 +5905,9 @@ class AsyncodbClient:
 
     async def disassociate_virtual_machines_from_exadb_vm_cluster(
         self,
+        *,
         exadb_vm_cluster_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         db_node_ids: "capo_odb.types.resource_id_list.ResourceIdList",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.disassociate_virtual_machines_from_exadb_vm_cluster_output.DisassociateVirtualMachinesFromExadbVmClusterOutput":
         """<p>Removes virtual machines from the specified Exascale VM cluster.</p>
@@ -5960,9 +5960,9 @@ class AsyncodbClient:
 
     async def create_exascale_db_storage_vault(
         self,
+        *,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
         high_capacity_database_storage_total_size_in_g_bs: int,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         additional_flash_cache_in_percent: Optional[int] = None,
         autoscale_limit_in_g_bs: Optional[int] = None,
@@ -6062,8 +6062,8 @@ class AsyncodbClient:
 
     async def get_exascale_db_storage_vault(
         self,
-        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_exascale_db_storage_vault_output.GetExascaleDbStorageVaultOutput":
         """<p>Returns information about the specified Exascale storage vault.</p>
@@ -6112,8 +6112,8 @@ class AsyncodbClient:
 
     async def update_exascale_db_storage_vault(
         self,
-        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         additional_flash_cache_in_percent: Optional[int] = None,
         autoscale_limit_in_g_bs: Optional[int] = None,
@@ -6193,8 +6193,8 @@ class AsyncodbClient:
 
     async def delete_exascale_db_storage_vault(
         self,
-        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        exascale_db_storage_vault_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_exascale_db_storage_vault_output.DeleteExascaleDbStorageVaultOutput":
         """<p>Deletes the specified Exascale storage vault.</p>
@@ -6340,9 +6340,9 @@ class AsyncodbClient:
 
     async def create_odb_network(
         self,
+        *,
         display_name: "capo_odb.types.resource_display_name.ResourceDisplayName",
         client_subnet_cidr: str,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         availability_zone: Optional[str] = None,
         availability_zone_id: Optional[str] = None,
@@ -6467,8 +6467,8 @@ class AsyncodbClient:
 
     async def get_odb_network(
         self,
-        odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.get_odb_network_output.GetOdbNetworkOutput":
         """<p>Returns information about the specified ODB network.</p>
@@ -6517,8 +6517,8 @@ class AsyncodbClient:
 
     async def update_odb_network(
         self,
-        odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -6636,9 +6636,9 @@ class AsyncodbClient:
 
     async def delete_odb_network(
         self,
+        *,
         odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         delete_associated_resources: bool,
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_odb_network_output.DeleteOdbNetworkOutput":
         """<p>Deletes the specified ODB network.</p>
@@ -6764,9 +6764,9 @@ class AsyncodbClient:
 
     async def create_odb_peering_connection(
         self,
+        *,
         odb_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         peer_network_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
-        *,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -6847,8 +6847,8 @@ class AsyncodbClient:
 
     async def get_odb_peering_connection(
         self,
-        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> (
         "capo_odb.types.get_odb_peering_connection_output.GetOdbPeeringConnectionOutput"
@@ -6899,8 +6899,8 @@ class AsyncodbClient:
 
     async def update_odb_peering_connection(
         self,
-        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
         display_name: Optional[
             "capo_odb.types.resource_display_name.ResourceDisplayName"
@@ -6970,8 +6970,8 @@ class AsyncodbClient:
 
     async def delete_odb_peering_connection(
         self,
-        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         *,
+        odb_peering_connection_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
         config_overrides: Optional[AsyncodbClientConfig] = None,
     ) -> "capo_odb.types.delete_odb_peering_connection_output.DeleteOdbPeeringConnectionOutput":
         """<p>Deletes an ODB peering connection.</p> <p>When you delete an ODB peering connection, the underlying VPC peering connection is also deleted.</p>

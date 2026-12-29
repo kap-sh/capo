@@ -221,8 +221,8 @@ class AsyncRolesAnywhereClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_rolesanywhere.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_rolesanywhere.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags attached to the resource.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:ListTagsForResource</code>. </p>
@@ -280,9 +280,9 @@ class AsyncRolesAnywhereClient:
 
     async def put_notification_settings(
         self,
+        *,
         trust_anchor_id: "capo_rolesanywhere.types.uuid.Uuid",
         notification_settings: "capo_rolesanywhere.types.notification_settings.NotificationSettings",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.put_notification_settings_response.PutNotificationSettingsResponse":
         """<p>Attaches a list of <i>notification settings</i> to a trust anchor.</p> <p>A notification setting includes information such as event name, threshold, status of the notification setting, and the channel to notify.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:PutNotificationSettings</code>. </p>
@@ -337,9 +337,9 @@ class AsyncRolesAnywhereClient:
 
     async def reset_notification_settings(
         self,
+        *,
         trust_anchor_id: "capo_rolesanywhere.types.uuid.Uuid",
         notification_setting_keys: "capo_rolesanywhere.types.notification_setting_keys.NotificationSettingKeys",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.reset_notification_settings_response.ResetNotificationSettingsResponse":
         """<p>Resets the <i>custom notification setting</i> to IAM Roles Anywhere default setting. </p> <p> <b>Required permissions: </b> <code>rolesanywhere:ResetNotificationSettings</code>. </p>
@@ -394,9 +394,9 @@ class AsyncRolesAnywhereClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_rolesanywhere.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_rolesanywhere.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.tag_resource_response.TagResourceResponse":
         """<p>Attaches tags to a resource.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:TagResource</code>. </p>
@@ -457,9 +457,9 @@ class AsyncRolesAnywhereClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_rolesanywhere.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_rolesanywhere.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from the resource.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:UntagResource</code>. </p>
@@ -519,10 +519,10 @@ class AsyncRolesAnywhereClient:
 
     async def import_crl(
         self,
+        *,
         name: "capo_rolesanywhere.types.resource_name.ResourceName",
         crl_data: bytes,
         trust_anchor_arn: "capo_rolesanywhere.types.trust_anchor_identifier_arn.TrustAnchorIdentifierArn",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         enabled: Optional[bool] = None,
         tags: Optional["capo_rolesanywhere.types.tag_list.TagList"] = None,
@@ -592,8 +592,8 @@ class AsyncRolesAnywhereClient:
 
     async def get_crl(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse":
         """<p>Gets a certificate revocation list (CRL).</p> <p> <b>Required permissions: </b> <code>rolesanywhere:GetCrl</code>. </p>
@@ -639,8 +639,8 @@ class AsyncRolesAnywhereClient:
 
     async def update_crl(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         name: Optional["capo_rolesanywhere.types.resource_name.ResourceName"] = None,
         crl_data: Optional[bytes] = None,
@@ -700,8 +700,8 @@ class AsyncRolesAnywhereClient:
 
     async def delete_crl(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse":
         """<p>Deletes a certificate revocation list (CRL).</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DeleteCrl</code>. </p>
@@ -822,8 +822,8 @@ class AsyncRolesAnywhereClient:
 
     async def disable_crl(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse":
         """<p>Disables a certificate revocation list (CRL).</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DisableCrl</code>. </p>
@@ -870,8 +870,8 @@ class AsyncRolesAnywhereClient:
 
     async def enable_crl(
         self,
-        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         *,
+        crl_id: "capo_rolesanywhere.types.crl_identifier.CrlIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.crl_detail_response.CrlDetailResponse":
         """<p>Enables a certificate revocation list (CRL). When enabled, certificates stored in the CRL are unauthorized to receive session credentials.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:EnableCrl</code>. </p>
@@ -918,9 +918,9 @@ class AsyncRolesAnywhereClient:
 
     async def create_profile(
         self,
+        *,
         name: "capo_rolesanywhere.types.resource_name.ResourceName",
         role_arns: "capo_rolesanywhere.types.role_arn_list.RoleArnList",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         require_instance_properties: Optional[bool] = None,
         session_policy: Optional[str] = None,
@@ -1019,8 +1019,8 @@ class AsyncRolesAnywhereClient:
 
     async def get_profile(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse":
         """<p>Gets a profile.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:GetProfile</code>. </p>
@@ -1067,8 +1067,8 @@ class AsyncRolesAnywhereClient:
 
     async def update_profile(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         name: Optional["capo_rolesanywhere.types.resource_name.ResourceName"] = None,
         session_policy: Optional[str] = None,
@@ -1154,8 +1154,8 @@ class AsyncRolesAnywhereClient:
 
     async def delete_profile(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse":
         """<p>Deletes a profile.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DeleteProfile</code>. </p>
@@ -1276,9 +1276,9 @@ class AsyncRolesAnywhereClient:
 
     async def delete_attribute_mapping(
         self,
+        *,
         profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         certificate_field: "capo_rolesanywhere.types.certificate_field.CertificateField",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         specifiers: Optional[
             "capo_rolesanywhere.types.specifier_list.SpecifierList"
@@ -1339,8 +1339,8 @@ class AsyncRolesAnywhereClient:
 
     async def disable_profile(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse":
         """<p>Disables a profile. When disabled, temporary credential requests with this profile fail.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DisableProfile</code>. </p>
@@ -1387,8 +1387,8 @@ class AsyncRolesAnywhereClient:
 
     async def enable_profile(
         self,
-        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         *,
+        profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.profile_detail_response.ProfileDetailResponse":
         """<p>Enables temporary credential requests for a profile. </p> <p> <b>Required permissions: </b> <code>rolesanywhere:EnableProfile</code>. </p>
@@ -1435,10 +1435,10 @@ class AsyncRolesAnywhereClient:
 
     async def put_attribute_mapping(
         self,
+        *,
         profile_id: "capo_rolesanywhere.types.profile_identifier.ProfileIdentifier",
         certificate_field: "capo_rolesanywhere.types.certificate_field.CertificateField",
         mapping_rules: "capo_rolesanywhere.types.mapping_rules.MappingRules",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.put_attribute_mapping_response.PutAttributeMappingResponse":
         """<p>Put an entry in the attribute mapping rules that will be enforced by a given profile. A mapping specifies a certificate field and one or more specifiers that have contextual meanings.</p>
@@ -1495,8 +1495,8 @@ class AsyncRolesAnywhereClient:
 
     async def get_subject(
         self,
-        subject_id: "capo_rolesanywhere.types.uuid.Uuid",
         *,
+        subject_id: "capo_rolesanywhere.types.uuid.Uuid",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.subject_detail_response.SubjectDetailResponse":
         """<p>Gets a <i>subject</i>, which associates a certificate identity with authentication attempts. The subject stores auditing information such as the status of the last authentication attempt, the certificate data used in the attempt, and the last time the associated identity attempted authentication. </p> <p> <b>Required permissions: </b> <code>rolesanywhere:GetSubject</code>. </p>
@@ -1617,9 +1617,9 @@ class AsyncRolesAnywhereClient:
 
     async def create_trust_anchor(
         self,
+        *,
         name: "capo_rolesanywhere.types.resource_name.ResourceName",
         source: "capo_rolesanywhere.types.source.Source",
-        *,
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         enabled: Optional[bool] = None,
         crl_dp_revocation_enabled: Optional[bool] = None,
@@ -1702,8 +1702,8 @@ class AsyncRolesAnywhereClient:
 
     async def get_trust_anchor(
         self,
-        trust_anchor_id: "capo_rolesanywhere.types.trust_anchor_identifier.TrustAnchorIdentifier",
         *,
+        trust_anchor_id: "capo_rolesanywhere.types.trust_anchor_identifier.TrustAnchorIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.trust_anchor_detail_response.TrustAnchorDetailResponse":
         """<p>Gets a trust anchor.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:GetTrustAnchor</code>. </p>
@@ -1751,8 +1751,8 @@ class AsyncRolesAnywhereClient:
 
     async def update_trust_anchor(
         self,
-        trust_anchor_id: "capo_rolesanywhere.types.trust_anchor_identifier.TrustAnchorIdentifier",
         *,
+        trust_anchor_id: "capo_rolesanywhere.types.trust_anchor_identifier.TrustAnchorIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
         name: Optional["capo_rolesanywhere.types.resource_name.ResourceName"] = None,
         source: Optional["capo_rolesanywhere.types.source.Source"] = None,
@@ -1816,8 +1816,8 @@ class AsyncRolesAnywhereClient:
 
     async def delete_trust_anchor(
         self,
-        trust_anchor_id: "capo_rolesanywhere.types.trust_anchor_identifier.TrustAnchorIdentifier",
         *,
+        trust_anchor_id: "capo_rolesanywhere.types.trust_anchor_identifier.TrustAnchorIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.trust_anchor_detail_response.TrustAnchorDetailResponse":
         """<p>Deletes a trust anchor.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DeleteTrustAnchor</code>. </p>
@@ -1942,8 +1942,8 @@ class AsyncRolesAnywhereClient:
 
     async def disable_trust_anchor(
         self,
-        trust_anchor_id: "capo_rolesanywhere.types.trust_anchor_identifier.TrustAnchorIdentifier",
         *,
+        trust_anchor_id: "capo_rolesanywhere.types.trust_anchor_identifier.TrustAnchorIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.trust_anchor_detail_response.TrustAnchorDetailResponse":
         """<p>Disables a trust anchor. When disabled, temporary credential requests specifying this trust anchor are unauthorized.</p> <p> <b>Required permissions: </b> <code>rolesanywhere:DisableTrustAnchor</code>. </p>
@@ -1990,8 +1990,8 @@ class AsyncRolesAnywhereClient:
 
     async def enable_trust_anchor(
         self,
-        trust_anchor_id: "capo_rolesanywhere.types.trust_anchor_identifier.TrustAnchorIdentifier",
         *,
+        trust_anchor_id: "capo_rolesanywhere.types.trust_anchor_identifier.TrustAnchorIdentifier",
         config_overrides: Optional[AsyncRolesAnywhereClientConfig] = None,
     ) -> "capo_rolesanywhere.types.trust_anchor_detail_response.TrustAnchorDetailResponse":
         """<p>Enables a trust anchor. When enabled, certificates in the trust anchor chain are authorized for trust validation. </p> <p> <b>Required permissions: </b> <code>rolesanywhere:EnableTrustAnchor</code>. </p>

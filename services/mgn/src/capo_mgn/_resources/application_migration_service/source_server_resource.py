@@ -114,8 +114,8 @@ class SourceServerResource:
 
     def update(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
         connector_action: Optional[
@@ -195,8 +195,8 @@ class SourceServerResource:
 
     def delete(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_source_server_response.DeleteSourceServerResponse":
@@ -318,9 +318,9 @@ class SourceServerResource:
 
     def change_server_life_cycle_state(
         self,
+        *,
         source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         life_cycle: "capo_mgn.types.change_server_life_cycle_state_source_server_lifecycle.ChangeServerLifeCycleStateSourceServerLifecycle",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -381,8 +381,8 @@ class SourceServerResource:
 
     def disconnect_from_service(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -438,8 +438,8 @@ class SourceServerResource:
 
     def finalize_cutover(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -496,8 +496,8 @@ class SourceServerResource:
 
     def get_launch_configuration(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.launch_configuration.LaunchConfiguration":
@@ -546,8 +546,8 @@ class SourceServerResource:
 
     def get_launch_configuration_defaults(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.get_launch_configuration_defaults_response.GetLaunchConfigurationDefaultsResponse":
@@ -597,8 +597,8 @@ class SourceServerResource:
 
     def get_replication_configuration(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.replication_configuration.ReplicationConfiguration":
@@ -657,8 +657,8 @@ class SourceServerResource:
 
     def list_remote_source_action_invocation_results(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -717,8 +717,8 @@ class SourceServerResource:
 
     def list_source_server_actions(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.source_server_actions_request_filters.SourceServerActionsRequestFilters"
@@ -781,8 +781,8 @@ class SourceServerResource:
 
     def mark_as_archived(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -838,8 +838,8 @@ class SourceServerResource:
 
     def pause_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -897,12 +897,12 @@ class SourceServerResource:
 
     def put_source_server_action(
         self,
+        *,
         source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         action_name: "capo_mgn.types.action_name.ActionName",
         document_identifier: "capo_mgn.types.bounded_string.BoundedString",
         order: "capo_mgn.types.order_type.OrderType",
         action_id: "capo_mgn.types.action_id.ActionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         document_version: Optional[
             "capo_mgn.types.document_version.DocumentVersion"
@@ -1003,9 +1003,9 @@ class SourceServerResource:
 
     def remove_source_server_action(
         self,
+        *,
         source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         action_id: "capo_mgn.types.action_id.ActionID",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.remove_source_server_action_response.RemoveSourceServerActionResponse":
@@ -1057,8 +1057,8 @@ class SourceServerResource:
 
     def resume_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -1116,8 +1116,8 @@ class SourceServerResource:
 
     def retry_data_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -1173,8 +1173,8 @@ class SourceServerResource:
 
     def start_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -1232,8 +1232,8 @@ class SourceServerResource:
 
     def stop_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -1291,8 +1291,8 @@ class SourceServerResource:
 
     def update_launch_configuration(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional["capo_mgn.types.small_bounded_string.SmallBoundedString"] = None,
         launch_disposition: Optional[
@@ -1394,8 +1394,8 @@ class SourceServerResource:
 
     def update_launch_configuration_defaults(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
         small_volume_max_size: Optional[
@@ -1463,8 +1463,8 @@ class SourceServerResource:
 
     def update_replication_configuration(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[mgnClientConfig] = None,
         name: Optional["capo_mgn.types.small_bounded_string.SmallBoundedString"] = None,
         staging_area_subnet_id: Optional["capo_mgn.types.subnet_id.SubnetID"] = None,
@@ -1641,9 +1641,9 @@ class SourceServerResource:
 
     def update_source_server_replication_type(
         self,
+        *,
         source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         replication_type: "capo_mgn.types.replication_type.ReplicationType",
-        *,
         config_overrides: Optional[mgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -1704,8 +1704,8 @@ class SourceServerResource:
 
     def start_cutover(
         self,
-        source_server_i_ds: "capo_mgn.types.start_cutover_request_source_server_i_ds.StartCutoverRequestSourceServerIDs",
         *,
+        source_server_i_ds: "capo_mgn.types.start_cutover_request_source_server_i_ds.StartCutoverRequestSourceServerIDs",
         config_overrides: Optional[mgnClientConfig] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
@@ -1776,8 +1776,8 @@ class SourceServerResource:
 
     def start_test(
         self,
-        source_server_i_ds: "capo_mgn.types.start_test_request_source_server_i_ds.StartTestRequestSourceServerIDs",
         *,
+        source_server_i_ds: "capo_mgn.types.start_test_request_source_server_i_ds.StartTestRequestSourceServerIDs",
         config_overrides: Optional[mgnClientConfig] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
@@ -1846,8 +1846,8 @@ class SourceServerResource:
 
     def terminate_target_instances(
         self,
-        source_server_i_ds: "capo_mgn.types.terminate_target_instances_request_source_server_i_ds.TerminateTargetInstancesRequestSourceServerIDs",
         *,
+        source_server_i_ds: "capo_mgn.types.terminate_target_instances_request_source_server_i_ds.TerminateTargetInstancesRequestSourceServerIDs",
         config_overrides: Optional[mgnClientConfig] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
@@ -1929,8 +1929,8 @@ class AsyncSourceServerResource:
 
     async def update(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
         connector_action: Optional[
@@ -2011,8 +2011,8 @@ class AsyncSourceServerResource:
 
     async def delete(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.delete_source_server_response.DeleteSourceServerResponse":
@@ -2136,9 +2136,9 @@ class AsyncSourceServerResource:
 
     async def change_server_life_cycle_state(
         self,
+        *,
         source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         life_cycle: "capo_mgn.types.change_server_life_cycle_state_source_server_lifecycle.ChangeServerLifeCycleStateSourceServerLifecycle",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -2200,8 +2200,8 @@ class AsyncSourceServerResource:
 
     async def disconnect_from_service(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -2258,8 +2258,8 @@ class AsyncSourceServerResource:
 
     async def finalize_cutover(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -2317,8 +2317,8 @@ class AsyncSourceServerResource:
 
     async def get_launch_configuration(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.launch_configuration.LaunchConfiguration":
@@ -2368,8 +2368,8 @@ class AsyncSourceServerResource:
 
     async def get_launch_configuration_defaults(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.get_launch_configuration_defaults_response.GetLaunchConfigurationDefaultsResponse":
@@ -2420,8 +2420,8 @@ class AsyncSourceServerResource:
 
     async def get_replication_configuration(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.replication_configuration.ReplicationConfiguration":
@@ -2481,8 +2481,8 @@ class AsyncSourceServerResource:
 
     async def list_remote_source_action_invocation_results(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         max_results: Optional["capo_mgn.types.max_results_type.MaxResultsType"] = None,
         next_token: Optional["capo_mgn.types.pagination_token.PaginationToken"] = None,
@@ -2542,8 +2542,8 @@ class AsyncSourceServerResource:
 
     async def list_source_server_actions(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         filters: Optional[
             "capo_mgn.types.source_server_actions_request_filters.SourceServerActionsRequestFilters"
@@ -2607,8 +2607,8 @@ class AsyncSourceServerResource:
 
     async def mark_as_archived(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -2665,8 +2665,8 @@ class AsyncSourceServerResource:
 
     async def pause_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -2725,12 +2725,12 @@ class AsyncSourceServerResource:
 
     async def put_source_server_action(
         self,
+        *,
         source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         action_name: "capo_mgn.types.action_name.ActionName",
         document_identifier: "capo_mgn.types.bounded_string.BoundedString",
         order: "capo_mgn.types.order_type.OrderType",
         action_id: "capo_mgn.types.action_id.ActionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         document_version: Optional[
             "capo_mgn.types.document_version.DocumentVersion"
@@ -2832,9 +2832,9 @@ class AsyncSourceServerResource:
 
     async def remove_source_server_action(
         self,
+        *,
         source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         action_id: "capo_mgn.types.action_id.ActionID",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.remove_source_server_action_response.RemoveSourceServerActionResponse":
@@ -2887,8 +2887,8 @@ class AsyncSourceServerResource:
 
     async def resume_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -2947,8 +2947,8 @@ class AsyncSourceServerResource:
 
     async def retry_data_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -3005,8 +3005,8 @@ class AsyncSourceServerResource:
 
     async def start_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -3065,8 +3065,8 @@ class AsyncSourceServerResource:
 
     async def stop_replication(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -3125,8 +3125,8 @@ class AsyncSourceServerResource:
 
     async def update_launch_configuration(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         name: Optional["capo_mgn.types.small_bounded_string.SmallBoundedString"] = None,
         launch_disposition: Optional[
@@ -3229,8 +3229,8 @@ class AsyncSourceServerResource:
 
     async def update_launch_configuration_defaults(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
         small_volume_max_size: Optional[
@@ -3299,8 +3299,8 @@ class AsyncSourceServerResource:
 
     async def update_replication_configuration(
         self,
-        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         *,
+        source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         name: Optional["capo_mgn.types.small_bounded_string.SmallBoundedString"] = None,
         staging_area_subnet_id: Optional["capo_mgn.types.subnet_id.SubnetID"] = None,
@@ -3478,9 +3478,9 @@ class AsyncSourceServerResource:
 
     async def update_source_server_replication_type(
         self,
+        *,
         source_server_id: "capo_mgn.types.source_server_id.SourceServerID",
         replication_type: "capo_mgn.types.replication_type.ReplicationType",
-        *,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
     ) -> "capo_mgn.types.source_server.SourceServer":
@@ -3542,8 +3542,8 @@ class AsyncSourceServerResource:
 
     async def start_cutover(
         self,
-        source_server_i_ds: "capo_mgn.types.start_cutover_request_source_server_i_ds.StartCutoverRequestSourceServerIDs",
         *,
+        source_server_i_ds: "capo_mgn.types.start_cutover_request_source_server_i_ds.StartCutoverRequestSourceServerIDs",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
@@ -3615,8 +3615,8 @@ class AsyncSourceServerResource:
 
     async def start_test(
         self,
-        source_server_i_ds: "capo_mgn.types.start_test_request_source_server_i_ds.StartTestRequestSourceServerIDs",
         *,
+        source_server_i_ds: "capo_mgn.types.start_test_request_source_server_i_ds.StartTestRequestSourceServerIDs",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,
@@ -3688,8 +3688,8 @@ class AsyncSourceServerResource:
 
     async def terminate_target_instances(
         self,
-        source_server_i_ds: "capo_mgn.types.terminate_target_instances_request_source_server_i_ds.TerminateTargetInstancesRequestSourceServerIDs",
         *,
+        source_server_i_ds: "capo_mgn.types.terminate_target_instances_request_source_server_i_ds.TerminateTargetInstancesRequestSourceServerIDs",
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         tags: Optional["capo_mgn.types.tags_map.TagsMap"] = None,
         account_id: Optional["capo_mgn.types.account_id.AccountID"] = None,

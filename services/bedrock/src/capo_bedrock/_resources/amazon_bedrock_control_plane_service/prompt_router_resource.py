@@ -50,10 +50,10 @@ class PromptRouterResource:
     def create(
         self,
         prompt_router_name: "capo_bedrock.types.prompt_router_name.PromptRouterName",
+        *,
         models: "capo_bedrock.types.prompt_router_target_models.PromptRouterTargetModels",
         routing_criteria: "capo_bedrock.types.routing_criteria.RoutingCriteria",
         fallback_model: "capo_bedrock.types.prompt_router_target_model.PromptRouterTargetModel",
-        *,
         config_overrides: Optional[BedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"
@@ -319,10 +319,10 @@ class AsyncPromptRouterResource:
     async def create(
         self,
         prompt_router_name: "capo_bedrock.types.prompt_router_name.PromptRouterName",
+        *,
         models: "capo_bedrock.types.prompt_router_target_models.PromptRouterTargetModels",
         routing_criteria: "capo_bedrock.types.routing_criteria.RoutingCriteria",
         fallback_model: "capo_bedrock.types.prompt_router_target_model.PromptRouterTargetModel",
-        *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         client_request_token: Optional[
             "capo_bedrock.types.idempotency_token.IdempotencyToken"

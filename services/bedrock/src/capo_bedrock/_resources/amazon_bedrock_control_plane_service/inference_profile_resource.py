@@ -49,8 +49,8 @@ class InferenceProfileResource:
     def create(
         self,
         inference_profile_name: "capo_bedrock.types.inference_profile_name.InferenceProfileName",
-        model_source: "capo_bedrock.types.inference_profile_model_source.InferenceProfileModelSource",
         *,
+        model_source: "capo_bedrock.types.inference_profile_model_source.InferenceProfileModelSource",
         config_overrides: Optional[BedrockClientConfig] = None,
         description: Optional[
             "capo_bedrock.types.inference_profile_description.InferenceProfileDescription"
@@ -329,8 +329,8 @@ class AsyncInferenceProfileResource:
     async def create(
         self,
         inference_profile_name: "capo_bedrock.types.inference_profile_name.InferenceProfileName",
-        model_source: "capo_bedrock.types.inference_profile_model_source.InferenceProfileModelSource",
         *,
+        model_source: "capo_bedrock.types.inference_profile_model_source.InferenceProfileModelSource",
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
         description: Optional[
             "capo_bedrock.types.inference_profile_description.InferenceProfileDescription"

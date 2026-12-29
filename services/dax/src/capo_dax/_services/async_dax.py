@@ -213,11 +213,11 @@ class AsyncDAXClient:
 
     async def create_cluster(
         self,
+        *,
         cluster_name: "capo_dax.types.string.String",
         node_type: "capo_dax.types.string.String",
         replication_factor: "capo_dax.types.integer.Integer",
         iam_role_arn: "capo_dax.types.string.String",
-        *,
         config_overrides: Optional[AsyncDAXClientConfig] = None,
         description: Optional["capo_dax.types.string.String"] = None,
         availability_zones: Optional[
@@ -336,8 +336,8 @@ class AsyncDAXClient:
 
     async def create_parameter_group(
         self,
-        parameter_group_name: "capo_dax.types.string.String",
         *,
+        parameter_group_name: "capo_dax.types.string.String",
         config_overrides: Optional[AsyncDAXClientConfig] = None,
         description: Optional["capo_dax.types.string.String"] = None,
     ) -> "capo_dax.types.create_parameter_group_response.CreateParameterGroupResponse":
@@ -391,9 +391,9 @@ class AsyncDAXClient:
 
     async def create_subnet_group(
         self,
+        *,
         subnet_group_name: "capo_dax.types.string.String",
         subnet_ids: "capo_dax.types.subnet_identifier_list.SubnetIdentifierList",
-        *,
         config_overrides: Optional[AsyncDAXClientConfig] = None,
         description: Optional["capo_dax.types.string.String"] = None,
     ) -> "capo_dax.types.create_subnet_group_response.CreateSubnetGroupResponse":
@@ -449,9 +449,9 @@ class AsyncDAXClient:
 
     async def decrease_replication_factor(
         self,
+        *,
         cluster_name: "capo_dax.types.string.String",
         new_replication_factor: "capo_dax.types.integer.Integer",
-        *,
         config_overrides: Optional[AsyncDAXClientConfig] = None,
         availability_zones: Optional[
             "capo_dax.types.availability_zone_list.AvailabilityZoneList"
@@ -515,8 +515,8 @@ class AsyncDAXClient:
 
     async def delete_cluster(
         self,
-        cluster_name: "capo_dax.types.string.String",
         *,
+        cluster_name: "capo_dax.types.string.String",
         config_overrides: Optional[AsyncDAXClientConfig] = None,
     ) -> "capo_dax.types.delete_cluster_response.DeleteClusterResponse":
         """<p>Deletes a previously provisioned DAX cluster. <i>DeleteCluster</i> deletes all associated nodes, node endpoints and the DAX cluster itself. When you receive a successful response from this action, DAX immediately begins deleting the cluster; you cannot cancel or revert this action.</p>
@@ -565,8 +565,8 @@ class AsyncDAXClient:
 
     async def delete_parameter_group(
         self,
-        parameter_group_name: "capo_dax.types.string.String",
         *,
+        parameter_group_name: "capo_dax.types.string.String",
         config_overrides: Optional[AsyncDAXClientConfig] = None,
     ) -> "capo_dax.types.delete_parameter_group_response.DeleteParameterGroupResponse":
         """<p>Deletes the specified parameter group. You cannot delete a parameter group if it is associated with any DAX clusters.</p>
@@ -615,8 +615,8 @@ class AsyncDAXClient:
 
     async def delete_subnet_group(
         self,
-        subnet_group_name: "capo_dax.types.string.String",
         *,
+        subnet_group_name: "capo_dax.types.string.String",
         config_overrides: Optional[AsyncDAXClientConfig] = None,
     ) -> "capo_dax.types.delete_subnet_group_response.DeleteSubnetGroupResponse":
         """<p>Deletes a subnet group.</p> <note> <p>You cannot delete a subnet group if it is associated with any DAX clusters.</p> </note>
@@ -905,8 +905,8 @@ class AsyncDAXClient:
 
     async def describe_parameters(
         self,
-        parameter_group_name: "capo_dax.types.string.String",
         *,
+        parameter_group_name: "capo_dax.types.string.String",
         config_overrides: Optional[AsyncDAXClientConfig] = None,
         source: Optional["capo_dax.types.string.String"] = None,
         max_results: Optional["capo_dax.types.integer_optional.IntegerOptional"] = None,
@@ -1023,9 +1023,9 @@ class AsyncDAXClient:
 
     async def increase_replication_factor(
         self,
+        *,
         cluster_name: "capo_dax.types.string.String",
         new_replication_factor: "capo_dax.types.integer.Integer",
-        *,
         config_overrides: Optional[AsyncDAXClientConfig] = None,
         availability_zones: Optional[
             "capo_dax.types.availability_zone_list.AvailabilityZoneList"
@@ -1086,8 +1086,8 @@ class AsyncDAXClient:
 
     async def list_tags(
         self,
-        resource_name: "capo_dax.types.string.String",
         *,
+        resource_name: "capo_dax.types.string.String",
         config_overrides: Optional[AsyncDAXClientConfig] = None,
         next_token: Optional["capo_dax.types.string.String"] = None,
     ) -> "capo_dax.types.list_tags_response.ListTagsResponse":
@@ -1141,9 +1141,9 @@ class AsyncDAXClient:
 
     async def reboot_node(
         self,
+        *,
         cluster_name: "capo_dax.types.string.String",
         node_id: "capo_dax.types.string.String",
-        *,
         config_overrides: Optional[AsyncDAXClientConfig] = None,
     ) -> "capo_dax.types.reboot_node_response.RebootNodeResponse":
         """<p>Reboots a single node of a DAX cluster. The reboot action takes place as soon as possible. During the reboot, the node status is set to REBOOTING.</p> <note> <p> <code>RebootNode</code> restarts the DAX engine process and does not remove the contents of the cache.</p> </note>
@@ -1195,9 +1195,9 @@ class AsyncDAXClient:
 
     async def tag_resource(
         self,
+        *,
         resource_name: "capo_dax.types.string.String",
         tags: "capo_dax.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncDAXClientConfig] = None,
     ) -> "capo_dax.types.tag_resource_response.TagResourceResponse":
         """<p>Associates a set of tags with a DAX resource. You can call <code>TagResource</code> up to 5 times per second, per account. </p>
@@ -1250,9 +1250,9 @@ class AsyncDAXClient:
 
     async def untag_resource(
         self,
+        *,
         resource_name: "capo_dax.types.string.String",
         tag_keys: "capo_dax.types.key_list.KeyList",
-        *,
         config_overrides: Optional[AsyncDAXClientConfig] = None,
     ) -> "capo_dax.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the association of tags from a DAX resource. You can call <code>UntagResource</code> up to 5 times per second, per account. </p>
@@ -1305,8 +1305,8 @@ class AsyncDAXClient:
 
     async def update_cluster(
         self,
-        cluster_name: "capo_dax.types.string.String",
         *,
+        cluster_name: "capo_dax.types.string.String",
         config_overrides: Optional[AsyncDAXClientConfig] = None,
         description: Optional["capo_dax.types.string.String"] = None,
         preferred_maintenance_window: Optional["capo_dax.types.string.String"] = None,
@@ -1383,9 +1383,9 @@ class AsyncDAXClient:
 
     async def update_parameter_group(
         self,
+        *,
         parameter_group_name: "capo_dax.types.string.String",
         parameter_name_values: "capo_dax.types.parameter_name_value_list.ParameterNameValueList",
-        *,
         config_overrides: Optional[AsyncDAXClientConfig] = None,
     ) -> "capo_dax.types.update_parameter_group_response.UpdateParameterGroupResponse":
         """<p>Modifies the parameters of a parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs.</p>
@@ -1436,8 +1436,8 @@ class AsyncDAXClient:
 
     async def update_subnet_group(
         self,
-        subnet_group_name: "capo_dax.types.string.String",
         *,
+        subnet_group_name: "capo_dax.types.string.String",
         config_overrides: Optional[AsyncDAXClientConfig] = None,
         description: Optional["capo_dax.types.string.String"] = None,
         subnet_ids: Optional[

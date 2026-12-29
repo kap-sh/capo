@@ -384,11 +384,11 @@ class Route53ResolverClient:
 
     def associate_firewall_rule_group(
         self,
+        *,
         firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         vpc_id: "capo_route53resolver.types.resource_id.ResourceId",
         priority: "capo_route53resolver.types.priority.Priority",
         name: "capo_route53resolver.types.name.Name",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         creator_request_id: Optional[
             "capo_route53resolver.types.creator_request_id.CreatorRequestId"
@@ -461,9 +461,9 @@ class Route53ResolverClient:
 
     def associate_resolver_endpoint_ip_address(
         self,
+        *,
         resolver_endpoint_id: "capo_route53resolver.types.resource_id.ResourceId",
         ip_address: "capo_route53resolver.types.ip_address_update.IpAddressUpdate",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.associate_resolver_endpoint_ip_address_response.AssociateResolverEndpointIpAddressResponse":
         """<p>Adds IP addresses to an inbound or an outbound Resolver endpoint. If you want to add more than one IP address, submit one <code>AssociateResolverEndpointIpAddress</code> request for each IP address.</p> <p>To remove an IP address from an endpoint, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverEndpointIpAddress.html">DisassociateResolverEndpointIpAddress</a>. </p>
@@ -516,9 +516,9 @@ class Route53ResolverClient:
 
     def associate_resolver_query_log_config(
         self,
+        *,
         resolver_query_log_config_id: "capo_route53resolver.types.resource_id.ResourceId",
         resource_id: "capo_route53resolver.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.associate_resolver_query_log_config_response.AssociateResolverQueryLogConfigResponse":
         """<p>Associates an Amazon VPC with a specified query logging configuration. Route 53 Resolver logs DNS queries that originate in all of the Amazon VPCs that are associated with a specified query logging configuration. To associate more than one VPC with a configuration, submit one <code>AssociateResolverQueryLogConfig</code> request for each VPC.</p> <note> <p>The VPCs that you associate with a query logging configuration must be in the same Region as the configuration.</p> </note> <p>To remove a VPC from a query logging configuration, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverQueryLogConfig.html">DisassociateResolverQueryLogConfig</a>. </p>
@@ -571,9 +571,9 @@ class Route53ResolverClient:
 
     def associate_resolver_rule(
         self,
+        *,
         resolver_rule_id: "capo_route53resolver.types.resource_id.ResourceId",
         vpc_id: "capo_route53resolver.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         name: Optional["capo_route53resolver.types.name.Name"] = None,
     ) -> "capo_route53resolver.types.associate_resolver_rule_response.AssociateResolverRuleResponse":
@@ -631,8 +631,8 @@ class Route53ResolverClient:
 
     def batch_create_firewall_rule(
         self,
-        create_firewall_rule_entries: "capo_route53resolver.types.create_firewall_rule_entries.CreateFirewallRuleEntries",
         *,
+        create_firewall_rule_entries: "capo_route53resolver.types.create_firewall_rule_entries.CreateFirewallRuleEntries",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.batch_create_firewall_rule_response.BatchCreateFirewallRuleResponse":
         """<p>Creates multiple DNS Firewall rules in the specified rule group.</p>
@@ -680,8 +680,8 @@ class Route53ResolverClient:
 
     def batch_delete_firewall_rule(
         self,
-        delete_firewall_rule_entries: "capo_route53resolver.types.delete_firewall_rule_entries.DeleteFirewallRuleEntries",
         *,
+        delete_firewall_rule_entries: "capo_route53resolver.types.delete_firewall_rule_entries.DeleteFirewallRuleEntries",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.batch_delete_firewall_rule_response.BatchDeleteFirewallRuleResponse":
         """<p>Deletes multiple DNS Firewall rules from the specified rule group. Deleting an AutoAllowlist rule also deletes its managed domain list and the domains that you allowed.</p>
@@ -729,8 +729,8 @@ class Route53ResolverClient:
 
     def batch_update_firewall_rule(
         self,
-        update_firewall_rule_entries: "capo_route53resolver.types.update_firewall_rule_entries.UpdateFirewallRuleEntries",
         *,
+        update_firewall_rule_entries: "capo_route53resolver.types.update_firewall_rule_entries.UpdateFirewallRuleEntries",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.batch_update_firewall_rule_response.BatchUpdateFirewallRuleResponse":
         """<p>Updates multiple DNS Firewall rules in the specified rule group.</p>
@@ -778,8 +778,8 @@ class Route53ResolverClient:
 
     def create_firewall_domain_list(
         self,
-        name: "capo_route53resolver.types.name.Name",
         *,
+        name: "capo_route53resolver.types.name.Name",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         creator_request_id: Optional[
             "capo_route53resolver.types.creator_request_id.CreatorRequestId"
@@ -838,11 +838,11 @@ class Route53ResolverClient:
 
     def create_firewall_rule(
         self,
+        *,
         firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         priority: "capo_route53resolver.types.priority.Priority",
         action: "capo_route53resolver.types.action.Action",
         name: "capo_route53resolver.types.name.Name",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         creator_request_id: Optional[
             "capo_route53resolver.types.creator_request_id.CreatorRequestId"
@@ -964,8 +964,8 @@ class Route53ResolverClient:
 
     def create_firewall_rule_group(
         self,
-        name: "capo_route53resolver.types.name.Name",
         *,
+        name: "capo_route53resolver.types.name.Name",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         creator_request_id: Optional[
             "capo_route53resolver.types.creator_request_id.CreatorRequestId"
@@ -1024,11 +1024,11 @@ class Route53ResolverClient:
 
     def create_outpost_resolver(
         self,
+        *,
         creator_request_id: "capo_route53resolver.types.creator_request_id.CreatorRequestId",
         name: "capo_route53resolver.types.outpost_resolver_name.OutpostResolverName",
         preferred_instance_type: "capo_route53resolver.types.outpost_instance_type.OutpostInstanceType",
         outpost_arn: "capo_route53resolver.types.outpost_arn.OutpostArn",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         instance_count: Optional[
             "capo_route53resolver.types.instance_count.InstanceCount"
@@ -1093,11 +1093,11 @@ class Route53ResolverClient:
 
     def create_resolver_endpoint(
         self,
+        *,
         creator_request_id: "capo_route53resolver.types.creator_request_id.CreatorRequestId",
         security_group_ids: "capo_route53resolver.types.security_group_ids.SecurityGroupIds",
         direction: "capo_route53resolver.types.resolver_endpoint_direction.ResolverEndpointDirection",
         ip_addresses: "capo_route53resolver.types.ip_addresses_request.IpAddressesRequest",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         name: Optional["capo_route53resolver.types.name.Name"] = None,
         outpost_arn: Optional[
@@ -1212,9 +1212,9 @@ class Route53ResolverClient:
 
     def create_resolver_query_log_config(
         self,
+        *,
         name: "capo_route53resolver.types.resolver_query_log_config_name.ResolverQueryLogConfigName",
         destination_arn: "capo_route53resolver.types.destination_arn.DestinationArn",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         creator_request_id: Optional[
             "capo_route53resolver.types.creator_request_id.CreatorRequestId"
@@ -1278,9 +1278,9 @@ class Route53ResolverClient:
 
     def create_resolver_rule(
         self,
+        *,
         creator_request_id: "capo_route53resolver.types.creator_request_id.CreatorRequestId",
         rule_type: "capo_route53resolver.types.rule_type_option.RuleTypeOption",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         name: Optional["capo_route53resolver.types.name.Name"] = None,
         domain_name: Optional[
@@ -1366,8 +1366,8 @@ class Route53ResolverClient:
 
     def delete_firewall_domain_list(
         self,
-        firewall_domain_list_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_domain_list_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.delete_firewall_domain_list_response.DeleteFirewallDomainListResponse":
         """<p>Deletes the specified domain list. </p>
@@ -1415,8 +1415,8 @@ class Route53ResolverClient:
 
     def delete_firewall_rule(
         self,
-        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         firewall_domain_list_id: Optional[
             "capo_route53resolver.types.resource_id.ResourceId"
@@ -1480,8 +1480,8 @@ class Route53ResolverClient:
 
     def delete_firewall_rule_group(
         self,
-        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.delete_firewall_rule_group_response.DeleteFirewallRuleGroupResponse":
         """<p>Deletes the specified firewall rule group. </p>
@@ -1530,8 +1530,8 @@ class Route53ResolverClient:
 
     def delete_outpost_resolver(
         self,
-        id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.delete_outpost_resolver_response.DeleteOutpostResolverResponse":
         """<p>Deletes a Resolver on the Outpost.</p> <note> <p>This operation applies to first-generation Outposts only. On second-generation Outposts, Resolver is managed automatically by Amazon Web Services and can't be deleted directly. To opt out of Resolver on second-generation Outposts, contact Amazon Web Services Support.</p> </note>
@@ -1580,8 +1580,8 @@ class Route53ResolverClient:
 
     def delete_resolver_endpoint(
         self,
-        resolver_endpoint_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resolver_endpoint_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.delete_resolver_endpoint_response.DeleteResolverEndpointResponse":
         """<p>Deletes a Resolver endpoint. The effect of deleting a Resolver endpoint depends on whether it's an inbound or an outbound Resolver endpoint:</p> <ul> <li> <p> <b>Inbound</b>: DNS queries from your network are no longer routed to the DNS service for the specified VPC.</p> </li> <li> <p> <b>Outbound</b>: DNS queries from a VPC are no longer routed to your network.</p> </li> </ul>
@@ -1630,8 +1630,8 @@ class Route53ResolverClient:
 
     def delete_resolver_query_log_config(
         self,
-        resolver_query_log_config_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resolver_query_log_config_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.delete_resolver_query_log_config_response.DeleteResolverQueryLogConfigResponse":
         """<p>Deletes a query logging configuration. When you delete a configuration, Resolver stops logging DNS queries for all of the Amazon VPCs that are associated with the configuration. This also applies if the query logging configuration is shared with other Amazon Web Services accounts, and the other accounts have associated VPCs with the shared configuration.</p> <p>Before you can delete a query logging configuration, you must first disassociate all VPCs from the configuration. See <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverQueryLogConfig.html">DisassociateResolverQueryLogConfig</a>.</p> <p>If you used Resource Access Manager (RAM) to share a query logging configuration with other accounts, you must stop sharing the configuration before you can delete a configuration. The accounts that you shared the configuration with can first disassociate VPCs that they associated with the configuration, but that's not necessary. If you stop sharing the configuration, those VPCs are automatically disassociated from the configuration.</p>
@@ -1680,8 +1680,8 @@ class Route53ResolverClient:
 
     def delete_resolver_rule(
         self,
-        resolver_rule_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resolver_rule_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.delete_resolver_rule_response.DeleteResolverRuleResponse":
         """<p>Deletes a Resolver rule. Before you can delete a Resolver rule, you must disassociate it from all the VPCs that you associated the Resolver rule with. For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverRule.html">DisassociateResolverRule</a>.</p>
@@ -1731,8 +1731,8 @@ class Route53ResolverClient:
 
     def disassociate_firewall_rule_group(
         self,
-        firewall_rule_group_association_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_rule_group_association_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.disassociate_firewall_rule_group_response.DisassociateFirewallRuleGroupResponse":
         """<p>Disassociates a <a>FirewallRuleGroup</a> from a VPC, to remove DNS filtering from the VPC. </p>
@@ -1781,9 +1781,9 @@ class Route53ResolverClient:
 
     def disassociate_resolver_endpoint_ip_address(
         self,
+        *,
         resolver_endpoint_id: "capo_route53resolver.types.resource_id.ResourceId",
         ip_address: "capo_route53resolver.types.ip_address_update.IpAddressUpdate",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.disassociate_resolver_endpoint_ip_address_response.DisassociateResolverEndpointIpAddressResponse":
         """<p>Removes IP addresses from an inbound or an outbound Resolver endpoint. If you want to remove more than one IP address, submit one <code>DisassociateResolverEndpointIpAddress</code> request for each IP address.</p> <p>To add an IP address to an endpoint, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_AssociateResolverEndpointIpAddress.html">AssociateResolverEndpointIpAddress</a>. </p>
@@ -1835,9 +1835,9 @@ class Route53ResolverClient:
 
     def disassociate_resolver_query_log_config(
         self,
+        *,
         resolver_query_log_config_id: "capo_route53resolver.types.resource_id.ResourceId",
         resource_id: "capo_route53resolver.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.disassociate_resolver_query_log_config_response.DisassociateResolverQueryLogConfigResponse":
         """<p>Disassociates a VPC from a query logging configuration.</p> <note> <p>Before you can delete a query logging configuration, you must first disassociate all VPCs from the configuration. If you used Resource Access Manager (RAM) to share a query logging configuration with other accounts, VPCs can be disassociated from the configuration in the following ways:</p> <ul> <li> <p>The accounts that you shared the configuration with can disassociate VPCs from the configuration.</p> </li> <li> <p>You can stop sharing the configuration.</p> </li> </ul> </note>
@@ -1888,9 +1888,9 @@ class Route53ResolverClient:
 
     def disassociate_resolver_rule(
         self,
+        *,
         vpc_id: "capo_route53resolver.types.resource_id.ResourceId",
         resolver_rule_id: "capo_route53resolver.types.resource_id.ResourceId",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.disassociate_resolver_rule_response.DisassociateResolverRuleResponse":
         """<p>Removes the association between a specified Resolver rule and a specified VPC.</p> <important> <p>If you disassociate a Resolver rule from a VPC, Resolver stops forwarding DNS queries for the domain name that you specified in the Resolver rule. </p> </important>
@@ -1941,8 +1941,8 @@ class Route53ResolverClient:
 
     def get_firewall_config(
         self,
-        resource_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resource_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_firewall_config_response.GetFirewallConfigResponse":
         """<p>Retrieves the configuration of the firewall behavior provided by DNS Firewall for a single VPC from Amazon Virtual Private Cloud (Amazon VPC). </p>
@@ -1990,8 +1990,8 @@ class Route53ResolverClient:
 
     def get_firewall_domain_list(
         self,
-        firewall_domain_list_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_domain_list_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_firewall_domain_list_response.GetFirewallDomainListResponse":
         """<p>Retrieves the specified firewall domain list.</p>
@@ -2038,8 +2038,8 @@ class Route53ResolverClient:
 
     def get_firewall_rule_group(
         self,
-        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_firewall_rule_group_response.GetFirewallRuleGroupResponse":
         """<p>Retrieves the specified firewall rule group. </p>
@@ -2086,8 +2086,8 @@ class Route53ResolverClient:
 
     def get_firewall_rule_group_association(
         self,
-        firewall_rule_group_association_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_rule_group_association_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_firewall_rule_group_association_response.GetFirewallRuleGroupAssociationResponse":
         """<p>Retrieves a firewall rule group association, which enables DNS filtering for a VPC with one rule group. A VPC can have more than one firewall rule group association, and a rule group can be associated with more than one VPC.</p>
@@ -2134,8 +2134,8 @@ class Route53ResolverClient:
 
     def get_firewall_rule_group_policy(
         self,
-        arn: "capo_route53resolver.types.arn.Arn",
         *,
+        arn: "capo_route53resolver.types.arn.Arn",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_firewall_rule_group_policy_response.GetFirewallRuleGroupPolicyResponse":
         """<p>Returns the Identity and Access Management (Amazon Web Services IAM) policy for sharing the specified rule group. You can use the policy to share the rule group using Resource Access Manager (RAM). </p>
@@ -2183,8 +2183,8 @@ class Route53ResolverClient:
 
     def get_outpost_resolver(
         self,
-        id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_outpost_resolver_response.GetOutpostResolverResponse":
         """<p>Gets information about a specified Resolver on the Outpost, such as its instance count and type, name, and the current status of the Resolver.</p>
@@ -2232,8 +2232,8 @@ class Route53ResolverClient:
 
     def get_resolver_config(
         self,
-        resource_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resource_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_resolver_config_response.GetResolverConfigResponse":
         """<p>Retrieves the behavior configuration of Route 53 Resolver behavior for a single VPC from Amazon Virtual Private Cloud.</p>
@@ -2282,8 +2282,8 @@ class Route53ResolverClient:
 
     def get_resolver_dnssec_config(
         self,
-        resource_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resource_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_resolver_dnssec_config_response.GetResolverDnssecConfigResponse":
         """<p>Gets DNSSEC validation information for a specified resource.</p>
@@ -2332,8 +2332,8 @@ class Route53ResolverClient:
 
     def get_resolver_endpoint(
         self,
-        resolver_endpoint_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resolver_endpoint_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_resolver_endpoint_response.GetResolverEndpointResponse":
         """<p>Gets information about a specified Resolver endpoint, such as whether it's an inbound or an outbound Resolver endpoint, and the current status of the endpoint.</p>
@@ -2381,8 +2381,8 @@ class Route53ResolverClient:
 
     def get_resolver_query_log_config(
         self,
-        resolver_query_log_config_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resolver_query_log_config_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_resolver_query_log_config_response.GetResolverQueryLogConfigResponse":
         """<p>Gets information about a specified Resolver query logging configuration, such as the number of VPCs that the configuration is logging queries for and the location that logs are sent to. </p>
@@ -2431,8 +2431,8 @@ class Route53ResolverClient:
 
     def get_resolver_query_log_config_association(
         self,
-        resolver_query_log_config_association_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resolver_query_log_config_association_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_resolver_query_log_config_association_response.GetResolverQueryLogConfigAssociationResponse":
         """<p>Gets information about a specified association between a Resolver query logging configuration and an Amazon VPC. When you associate a VPC with a query logging configuration, Resolver logs DNS queries that originate in that VPC.</p>
@@ -2481,8 +2481,8 @@ class Route53ResolverClient:
 
     def get_resolver_query_log_config_policy(
         self,
-        arn: "capo_route53resolver.types.arn.Arn",
         *,
+        arn: "capo_route53resolver.types.arn.Arn",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_resolver_query_log_config_policy_response.GetResolverQueryLogConfigPolicyResponse":
         """<p>Gets information about a query logging policy. A query logging policy specifies the Resolver query logging operations and resources that you want to allow another Amazon Web Services account to be able to use.</p>
@@ -2530,8 +2530,8 @@ class Route53ResolverClient:
 
     def get_resolver_rule(
         self,
-        resolver_rule_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resolver_rule_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> (
         "capo_route53resolver.types.get_resolver_rule_response.GetResolverRuleResponse"
@@ -2581,8 +2581,8 @@ class Route53ResolverClient:
 
     def get_resolver_rule_association(
         self,
-        resolver_rule_association_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resolver_rule_association_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_resolver_rule_association_response.GetResolverRuleAssociationResponse":
         """<p>Gets information about an association between a specified Resolver rule and a VPC. You associate a Resolver rule and a VPC using <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_AssociateResolverRule.html">AssociateResolverRule</a>. </p>
@@ -2630,8 +2630,8 @@ class Route53ResolverClient:
 
     def get_resolver_rule_policy(
         self,
-        arn: "capo_route53resolver.types.arn.Arn",
         *,
+        arn: "capo_route53resolver.types.arn.Arn",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.get_resolver_rule_policy_response.GetResolverRulePolicyResponse":
         """<p>Gets information about the Resolver rule policy for a specified rule. A Resolver rule policy includes the rule that you want to share with another account, the account that you want to share the rule with, and the Resolver operations that you want to allow the account to use. </p>
@@ -2678,10 +2678,10 @@ class Route53ResolverClient:
 
     def import_firewall_domains(
         self,
+        *,
         firewall_domain_list_id: "capo_route53resolver.types.resource_id.ResourceId",
         operation: "capo_route53resolver.types.firewall_domain_import_operation.FirewallDomainImportOperation",
         domain_file_url: "capo_route53resolver.types.domain_list_file_url.DomainListFileUrl",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.import_firewall_domains_response.ImportFirewallDomainsResponse":
         """<p>Imports domain names from a file into a domain list, for use in a DNS firewall rule group. </p> <p>You can't import into an AutoAllowlist rule's managed domain list. To seed such a list, specify <code>ImportFromFirewallDomainListId</code> when you create the rule.</p> <p>Each domain specification in your domain list must satisfy the following requirements: </p> <ul> <li> <p>It can optionally start with <code>*</code> (asterisk).</p> </li> <li> <p>With the exception of the optional starting asterisk, it must only contain the following characters: <code>A-Z</code>, <code>a-z</code>, <code>0-9</code>, <code>-</code> (hyphen).</p> </li> <li> <p>It must be from 1-255 characters in length. </p> </li> </ul>
@@ -2891,8 +2891,8 @@ class Route53ResolverClient:
 
     def list_firewall_domains(
         self,
-        firewall_domain_list_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_domain_list_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         max_results: Optional[
             "capo_route53resolver.types.list_domain_max_results.ListDomainMaxResults"
@@ -2950,8 +2950,8 @@ class Route53ResolverClient:
 
     def iter_list_firewall_domains(
         self,
-        firewall_domain_list_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_domain_list_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         max_results: Optional[
             "capo_route53resolver.types.list_domain_max_results.ListDomainMaxResults"
@@ -2961,8 +2961,8 @@ class Route53ResolverClient:
         _token = next_token
         while True:
             _response = self.list_firewall_domains(
-                firewall_domain_list_id=firewall_domain_list_id,
                 config_overrides=config_overrides,
+                firewall_domain_list_id=firewall_domain_list_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -2976,8 +2976,8 @@ class Route53ResolverClient:
 
     def list_firewall_rule_domains(
         self,
-        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         firewall_threat_protection_id: Optional[
             "capo_route53resolver.types.resource_id.ResourceId"
@@ -3053,8 +3053,8 @@ class Route53ResolverClient:
 
     def iter_list_firewall_rule_domains(
         self,
-        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         firewall_threat_protection_id: Optional[
             "capo_route53resolver.types.resource_id.ResourceId"
@@ -3073,8 +3073,8 @@ class Route53ResolverClient:
         _token = next_token
         while True:
             _response = self.list_firewall_rule_domains(
-                firewall_rule_group_id=firewall_rule_group_id,
                 config_overrides=config_overrides,
+                firewall_rule_group_id=firewall_rule_group_id,
                 firewall_threat_protection_id=firewall_threat_protection_id,
                 firewall_domain_list_id=firewall_domain_list_id,
                 query_options=query_options,
@@ -3279,8 +3279,8 @@ class Route53ResolverClient:
 
     def list_firewall_rules(
         self,
-        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         priority: Optional["capo_route53resolver.types.priority.Priority"] = None,
         action: Optional["capo_route53resolver.types.action.Action"] = None,
@@ -3346,8 +3346,8 @@ class Route53ResolverClient:
 
     def iter_list_firewall_rules(
         self,
-        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         priority: Optional["capo_route53resolver.types.priority.Priority"] = None,
         action: Optional["capo_route53resolver.types.action.Action"] = None,
@@ -3359,8 +3359,8 @@ class Route53ResolverClient:
         _token = next_token
         while True:
             _response = self.list_firewall_rules(
-                firewall_rule_group_id=firewall_rule_group_id,
                 config_overrides=config_overrides,
+                firewall_rule_group_id=firewall_rule_group_id,
                 priority=priority,
                 action=action,
                 max_results=max_results,
@@ -3720,8 +3720,8 @@ class Route53ResolverClient:
 
     def list_resolver_endpoint_ip_addresses(
         self,
-        resolver_endpoint_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resolver_endpoint_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         max_results: Optional[
             "capo_route53resolver.types.max_results.MaxResults"
@@ -3780,8 +3780,8 @@ class Route53ResolverClient:
 
     def iter_list_resolver_endpoint_ip_addresses(
         self,
-        resolver_endpoint_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resolver_endpoint_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         max_results: Optional[
             "capo_route53resolver.types.max_results.MaxResults"
@@ -3791,8 +3791,8 @@ class Route53ResolverClient:
         _token = next_token
         while True:
             _response = self.list_resolver_endpoint_ip_addresses(
-                resolver_endpoint_id=resolver_endpoint_id,
                 config_overrides=config_overrides,
+                resolver_endpoint_id=resolver_endpoint_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4262,8 +4262,8 @@ class Route53ResolverClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_route53resolver.types.arn.Arn",
         *,
+        resource_arn: "capo_route53resolver.types.arn.Arn",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         max_results: Optional[
             "capo_route53resolver.types.max_results.MaxResults"
@@ -4323,8 +4323,8 @@ class Route53ResolverClient:
 
     def iter_list_tags_for_resource(
         self,
-        resource_arn: "capo_route53resolver.types.arn.Arn",
         *,
+        resource_arn: "capo_route53resolver.types.arn.Arn",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         max_results: Optional[
             "capo_route53resolver.types.max_results.MaxResults"
@@ -4334,8 +4334,8 @@ class Route53ResolverClient:
         _token = next_token
         while True:
             _response = self.list_tags_for_resource(
-                resource_arn=resource_arn,
                 config_overrides=config_overrides,
+                resource_arn=resource_arn,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -4349,9 +4349,9 @@ class Route53ResolverClient:
 
     def put_firewall_rule_group_policy(
         self,
+        *,
         arn: "capo_route53resolver.types.arn.Arn",
         firewall_rule_group_policy: "capo_route53resolver.types.firewall_rule_group_policy.FirewallRuleGroupPolicy",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.put_firewall_rule_group_policy_response.PutFirewallRuleGroupPolicyResponse":
         """<p>Attaches an Identity and Access Management (Amazon Web Services IAM) policy for sharing the rule group. You can use the policy to share the rule group using Resource Access Manager (RAM). </p>
@@ -4401,9 +4401,9 @@ class Route53ResolverClient:
 
     def put_resolver_query_log_config_policy(
         self,
+        *,
         arn: "capo_route53resolver.types.arn.Arn",
         resolver_query_log_config_policy: "capo_route53resolver.types.resolver_query_log_config_policy.ResolverQueryLogConfigPolicy",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.put_resolver_query_log_config_policy_response.PutResolverQueryLogConfigPolicyResponse":
         """<p>Specifies an Amazon Web Services account that you want to share a query logging configuration with, the query logging configuration that you want to share, and the operations that you want the account to be able to perform on the configuration.</p>
@@ -4454,9 +4454,9 @@ class Route53ResolverClient:
 
     def put_resolver_rule_policy(
         self,
+        *,
         arn: "capo_route53resolver.types.arn.Arn",
         resolver_rule_policy: "capo_route53resolver.types.resolver_rule_policy.ResolverRulePolicy",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.put_resolver_rule_policy_response.PutResolverRulePolicyResponse":
         """<p>Specifies an Amazon Web Services rule that you want to share with another account, the account that you want to share the rule with, and the operations that you want the account to be able to perform on the rule.</p>
@@ -4506,9 +4506,9 @@ class Route53ResolverClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_route53resolver.types.arn.Arn",
         tags: "capo_route53resolver.types.tag_list.TagList",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.tag_resource_response.TagResourceResponse":
         """<p>Adds one or more tags to a specified resource.</p>
@@ -4561,9 +4561,9 @@ class Route53ResolverClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_route53resolver.types.arn.Arn",
         tag_keys: "capo_route53resolver.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes one or more tags from a specified resource.</p>
@@ -4614,9 +4614,9 @@ class Route53ResolverClient:
 
     def update_firewall_config(
         self,
+        *,
         resource_id: "capo_route53resolver.types.resource_id.ResourceId",
         firewall_fail_open: "capo_route53resolver.types.firewall_fail_open_status.FirewallFailOpenStatus",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.update_firewall_config_response.UpdateFirewallConfigResponse":
         """<p>Updates the configuration of the firewall behavior provided by DNS Firewall for a single VPC from Amazon Virtual Private Cloud (Amazon VPC). </p>
@@ -4666,10 +4666,10 @@ class Route53ResolverClient:
 
     def update_firewall_domains(
         self,
+        *,
         firewall_domain_list_id: "capo_route53resolver.types.resource_id.ResourceId",
         operation: "capo_route53resolver.types.firewall_domain_update_operation.FirewallDomainUpdateOperation",
         domains: "capo_route53resolver.types.firewall_domains.FirewallDomains",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.update_firewall_domains_response.UpdateFirewallDomainsResponse":
         """<p>Updates the firewall domain list from an array of domain specifications. </p> <p>For an AutoAllowlist rule's managed domain list, use <code>ADD</code> to approve observed domains, <code>REMOVE</code> to stop allowing domains, unless a wildcard entry that's still on the list matches them, and <code>DENY</code> to dismiss observed domains. <code>REPLACE</code> and <a>ImportFirewallDomains</a> aren't supported for these lists.</p> <p>DNS Firewall throttles <code>UpdateFirewallDomains</code> requests based on both the request rate and the total number of domains across your requests.</p> <p> <b>Best Practice for Updating Domain Lists</b> </p> <p>If you only need to modify a subset of domains, use the <code>ADD</code> or <code>REMOVE</code> operations instead of <code>REPLACE</code>. With <code>REPLACE</code>, you send the complete list you want to end up with, and throttling counts every domain in that request, including domains that aren't changing, which can use up your available throttling capacity.</p>
@@ -4723,8 +4723,8 @@ class Route53ResolverClient:
 
     def update_firewall_rule(
         self,
-        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_rule_group_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         firewall_domain_list_id: Optional[
             "capo_route53resolver.types.resource_id.ResourceId"
@@ -4851,8 +4851,8 @@ class Route53ResolverClient:
 
     def update_firewall_rule_group_association(
         self,
-        firewall_rule_group_association_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        firewall_rule_group_association_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         priority: Optional["capo_route53resolver.types.priority.Priority"] = None,
         mutation_protection: Optional[
@@ -4915,8 +4915,8 @@ class Route53ResolverClient:
 
     def update_outpost_resolver(
         self,
-        id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         name: Optional[
             "capo_route53resolver.types.outpost_resolver_name.OutpostResolverName"
@@ -4984,9 +4984,9 @@ class Route53ResolverClient:
 
     def update_resolver_config(
         self,
+        *,
         resource_id: "capo_route53resolver.types.resource_id.ResourceId",
         autodefined_reverse_flag: "capo_route53resolver.types.autodefined_reverse_flag.AutodefinedReverseFlag",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.update_resolver_config_response.UpdateResolverConfigResponse":
         """<p>Updates the behavior configuration of Route 53 Resolver behavior for a single VPC from Amazon Virtual Private Cloud.</p>
@@ -5040,9 +5040,9 @@ class Route53ResolverClient:
 
     def update_resolver_dnssec_config(
         self,
+        *,
         resource_id: "capo_route53resolver.types.resource_id.ResourceId",
         validation: "capo_route53resolver.types.validation.Validation",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.update_resolver_dnssec_config_response.UpdateResolverDnssecConfigResponse":
         """<p>Updates an existing DNSSEC validation configuration. If there is no existing DNSSEC validation configuration, one is created.</p>
@@ -5093,8 +5093,8 @@ class Route53ResolverClient:
 
     def update_resolver_endpoint(
         self,
-        resolver_endpoint_id: "capo_route53resolver.types.resource_id.ResourceId",
         *,
+        resolver_endpoint_id: "capo_route53resolver.types.resource_id.ResourceId",
         config_overrides: Optional[Route53ResolverClientConfig] = None,
         name: Optional["capo_route53resolver.types.name.Name"] = None,
         resolver_endpoint_type: Optional[
@@ -5191,9 +5191,9 @@ class Route53ResolverClient:
 
     def update_resolver_rule(
         self,
+        *,
         resolver_rule_id: "capo_route53resolver.types.resource_id.ResourceId",
         config: "capo_route53resolver.types.resolver_rule_config.ResolverRuleConfig",
-        *,
         config_overrides: Optional[Route53ResolverClientConfig] = None,
     ) -> "capo_route53resolver.types.update_resolver_rule_response.UpdateResolverRuleResponse":
         """<p>Updates settings for a specified Resolver rule. <code>ResolverRuleId</code> is required, and all other parameters are optional. If you don't specify a parameter, it retains its current value.</p>

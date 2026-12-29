@@ -153,8 +153,8 @@ class DataProtectionSettingsResource:
 
     def read(
         self,
-        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_data_protection_settings_response.GetDataProtectionSettingsResponse":
         """<p>Gets the data protection settings.</p>
@@ -212,8 +212,8 @@ class DataProtectionSettingsResource:
 
     def update(
         self,
-        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
         inline_redaction_configuration: Optional[
             "capo_workspaces_web.types.inline_redaction_configuration.InlineRedactionConfiguration"
@@ -309,8 +309,8 @@ class DataProtectionSettingsResource:
 
     def delete(
         self,
-        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[WorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_data_protection_settings_response.DeleteDataProtectionSettingsResponse":
         """<p>Deletes data protection settings.</p>
@@ -532,8 +532,8 @@ class AsyncDataProtectionSettingsResource:
 
     async def read(
         self,
-        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.get_data_protection_settings_response.GetDataProtectionSettingsResponse":
         """<p>Gets the data protection settings.</p>
@@ -592,8 +592,8 @@ class AsyncDataProtectionSettingsResource:
 
     async def update(
         self,
-        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
         inline_redaction_configuration: Optional[
             "capo_workspaces_web.types.inline_redaction_configuration.InlineRedactionConfiguration"
@@ -690,8 +690,8 @@ class AsyncDataProtectionSettingsResource:
 
     async def delete(
         self,
-        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         *,
+        data_protection_settings_arn: "capo_workspaces_web.types.arn.ARN",
         config_overrides: Optional[AsyncWorkSpacesWebClientConfig] = None,
     ) -> "capo_workspaces_web.types.delete_data_protection_settings_response.DeleteDataProtectionSettingsResponse":
         """<p>Deletes data protection settings.</p>

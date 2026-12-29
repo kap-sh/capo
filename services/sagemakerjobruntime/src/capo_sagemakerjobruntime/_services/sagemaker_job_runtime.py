@@ -162,9 +162,9 @@ class SagemakerJobRuntimeClient:
 
     def complete_rollout(
         self,
+        *,
         job_arn: "capo_sagemakerjobruntime.types.job_arn.JobArn",
         trajectory_id: "capo_sagemakerjobruntime.types.trajectory_id.TrajectoryId",
-        *,
         config_overrides: Optional[SagemakerJobRuntimeClientConfig] = None,
         status: Optional[
             "capo_sagemakerjobruntime.types.completion_status.CompletionStatus"
@@ -233,10 +233,10 @@ class SagemakerJobRuntimeClient:
 
     def sample(
         self,
+        *,
         job_arn: "capo_sagemakerjobruntime.types.job_arn.JobArn",
         trajectory_id: "capo_sagemakerjobruntime.types.trajectory_id.TrajectoryId",
         body: "capo_sagemakerjobruntime.types.inference_request_body.InferenceRequestBody",
-        *,
         config_overrides: Optional[SagemakerJobRuntimeClientConfig] = None,
     ) -> "capo_sagemakerjobruntime.types.sample_response.SampleResponse":
         """Sends an inference request to the model during a job execution. The request and response bodies are forwarded to and from the model without modification. Each turn (prompt and response) is captured for later use.
@@ -317,10 +317,10 @@ class SagemakerJobRuntimeClient:
     @contextmanager
     def sample_with_response_stream(
         self,
+        *,
         job_arn: "capo_sagemakerjobruntime.types.job_arn.JobArn",
         trajectory_id: "capo_sagemakerjobruntime.types.trajectory_id.TrajectoryId",
         body: "capo_sagemakerjobruntime.types.inference_request_body.InferenceRequestBody",
-        *,
         config_overrides: Optional[SagemakerJobRuntimeClientConfig] = None,
     ) -> "Generator[capo_sagemakerjobruntime.types.sample_with_response_stream_response.SampleWithResponseStreamResponse]":
         """Sends a streaming inference request to the model during a job execution. Returns the response as a stream of payload chunks. Each turn is captured for later use.
@@ -404,10 +404,10 @@ class SagemakerJobRuntimeClient:
 
     def update_reward(
         self,
+        *,
         job_arn: "capo_sagemakerjobruntime.types.job_arn.JobArn",
         trajectory_id: "capo_sagemakerjobruntime.types.trajectory_id.TrajectoryId",
         rewards: "capo_sagemakerjobruntime.types.double_list.DoubleList",
-        *,
         config_overrides: Optional[SagemakerJobRuntimeClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_sagemakerjobruntime.types.update_reward_response.UpdateRewardResponse":

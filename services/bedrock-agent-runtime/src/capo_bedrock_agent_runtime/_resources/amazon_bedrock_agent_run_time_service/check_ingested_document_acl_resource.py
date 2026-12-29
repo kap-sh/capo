@@ -39,9 +39,9 @@ class CheckIngestedDocumentAclResource:
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
         data_source_id: "capo_bedrock_agent_runtime.types.data_source_id.DataSourceId",
+        *,
         document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         user_context: "capo_bedrock_agent_runtime.types.user_context.UserContext",
-        *,
         config_overrides: Optional[BedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.check_ingested_document_acl_response.CheckIngestedDocumentAclResponse":
         """<p>Checks whether a user has access to a specific document by verifying against the ingested access control list (ACL) in a knowledge base. Use this operation to validate that document-level access control is working as expected after ingestion. To use this operation, you must have the <code>bedrock:CheckIngestedDocumentAcl</code> permission.</p>
@@ -112,9 +112,9 @@ class AsyncCheckIngestedDocumentAclResource:
         self,
         knowledge_base_id: "capo_bedrock_agent_runtime.types.knowledge_base_identifier.KnowledgeBaseIdentifier",
         data_source_id: "capo_bedrock_agent_runtime.types.data_source_id.DataSourceId",
+        *,
         document_id: "capo_bedrock_agent_runtime.types.document_id.DocumentId",
         user_context: "capo_bedrock_agent_runtime.types.user_context.UserContext",
-        *,
         config_overrides: Optional[AsyncBedrockAgentRuntimeClientConfig] = None,
     ) -> "capo_bedrock_agent_runtime.types.check_ingested_document_acl_response.CheckIngestedDocumentAclResponse":
         """<p>Checks whether a user has access to a specific document by verifying against the ingested access control list (ACL) in a knowledge base. Use this operation to validate that document-level access control is working as expected after ingestion. To use this operation, you must have the <code>bedrock:CheckIngestedDocumentAcl</code> permission.</p>

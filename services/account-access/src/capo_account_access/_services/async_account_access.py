@@ -194,8 +194,8 @@ class AsyncAccountAccessClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_account_access.types.application_arn.ApplicationArn",
         *,
+        resource_arn: "capo_account_access.types.application_arn.ApplicationArn",
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags associated with an account access manager resource.</p>
@@ -243,9 +243,9 @@ class AsyncAccountAccessClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_account_access.types.application_arn.ApplicationArn",
         tags: "capo_account_access.types.tags_map.TagsMap",
-        *,
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.tag_resource_response.TagResourceResponse":
         """<p>Adds tags to an account access manager resource.</p>
@@ -295,9 +295,9 @@ class AsyncAccountAccessClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_account_access.types.application_arn.ApplicationArn",
         tag_keys: "capo_account_access.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from an account access manager resource.</p>
@@ -347,8 +347,8 @@ class AsyncAccountAccessClient:
 
     async def create_application(
         self,
-        identity_source: "capo_account_access.types.identity_source.IdentitySource",
         *,
+        identity_source: "capo_account_access.types.identity_source.IdentitySource",
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
         tags: Optional["capo_account_access.types.tags_map.TagsMap"] = None,
     ) -> "capo_account_access.types.create_application_response.CreateApplicationResponse":
@@ -402,8 +402,8 @@ class AsyncAccountAccessClient:
 
     async def get_application(
         self,
-        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.get_application_response.GetApplicationResponse":
         """<p>Retrieves details about an account access manager application, including its status, identity source, and tags.</p>
@@ -452,8 +452,8 @@ class AsyncAccountAccessClient:
 
     async def wait_until_application_active(
         self,
-        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         max_wait_time: float,
         min_delay: float = 5,
         max_delay: float = 120,
@@ -462,10 +462,10 @@ class AsyncAccountAccessClient:
         """Wait for application_active.
 
         Args:
-            application_arn (str): <p>Specifies the ARN of the application to retrieve.</p>
             max_wait_time (float): Maximum total seconds to wait before raising WaiterTimeoutError.
             min_delay (float, optional): Minimum seconds between operation attempts (spec default 2).
             max_delay (float, optional): Maximum seconds between operation attempts (spec default 120).
+            application_arn (str): <p>Specifies the ARN of the application to retrieve.</p>
         """
         start = time.monotonic()
         attempt = 0
@@ -474,7 +474,7 @@ class AsyncAccountAccessClient:
             op_error: ServiceError | None = None
             try:
                 op_output = await self.get_application(  # noqa: F841
-                    application_arn=application_arn, config_overrides=config_overrides
+                    config_overrides=config_overrides, application_arn=application_arn
                 )
             except ServiceError as e:
                 op_error = e
@@ -511,8 +511,8 @@ class AsyncAccountAccessClient:
 
     async def delete_application(
         self,
-        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         *,
+        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.delete_application_response.DeleteApplicationResponse":
         """<p>Deletes an account access manager application. This operation is idempotent; deleting an application that has already been deleted does not return an error.</p>
@@ -639,9 +639,9 @@ class AsyncAccountAccessClient:
 
     async def create_entitlement(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         entitlement: "capo_account_access.types.entitlement.Entitlement",
-        *,
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.create_entitlement_response.CreateEntitlementResponse":
         """<p>Creates an entitlement (assignment) in account access manager. An entitlement (assignment) grants a principal (IAM Identity Center user or group) permission to assume a specified IAM role in an Amazon Web Services account. This operation is idempotent.</p>
@@ -694,9 +694,9 @@ class AsyncAccountAccessClient:
 
     async def delete_entitlement(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         entitlement_id: str,
-        *,
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.delete_entitlement_response.DeleteEntitlementResponse":
         """<p>Deletes an entitlement from an account access manager application. This operation is idempotent; deleting an entitlement that has already been deleted does not return an error.</p>
@@ -748,9 +748,9 @@ class AsyncAccountAccessClient:
 
     async def get_entitlement(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         entitlement_id: str,
-        *,
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
     ) -> "capo_account_access.types.get_entitlement_response.GetEntitlementResponse":
         """<p>Retrieves details about a specific entitlement for an account access manager application, including the principal, IAM role, and target account.</p>
@@ -801,9 +801,9 @@ class AsyncAccountAccessClient:
 
     async def list_entitlements(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         filter: "capo_account_access.types.entitlement_filter.EntitlementFilter",
-        *,
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -864,9 +864,9 @@ class AsyncAccountAccessClient:
 
     async def iter_list_entitlements(
         self,
+        *,
         application_arn: "capo_account_access.types.application_arn.ApplicationArn",
         filter: "capo_account_access.types.entitlement_filter.EntitlementFilter",
-        *,
         config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -874,9 +874,9 @@ class AsyncAccountAccessClient:
         _token = next_token
         while True:
             _response = await self.list_entitlements(
+                config_overrides=config_overrides,
                 application_arn=application_arn,
                 filter=filter,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
             )

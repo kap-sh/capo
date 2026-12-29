@@ -37,8 +37,8 @@ class JobResource:
 
     def delete(
         self,
-        job_id: "capo_drs.types.job_id.JobID",
         *,
+        job_id: "capo_drs.types.job_id.JobID",
         config_overrides: Optional[drsClientConfig] = None,
     ) -> "capo_drs.types.delete_job_response.DeleteJobResponse":
         """<p>Deletes a single Job by ID.</p>
@@ -150,8 +150,8 @@ class JobResource:
 
     def describe_job_log_items(
         self,
-        job_id: "capo_drs.types.job_id.JobID",
         *,
+        job_id: "capo_drs.types.job_id.JobID",
         config_overrides: Optional[drsClientConfig] = None,
         max_results: Optional[
             "capo_drs.types.strictly_positive_integer.StrictlyPositiveInteger"
@@ -213,8 +213,8 @@ class AsyncJobResource:
 
     async def delete(
         self,
-        job_id: "capo_drs.types.job_id.JobID",
         *,
+        job_id: "capo_drs.types.job_id.JobID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
     ) -> "capo_drs.types.delete_job_response.DeleteJobResponse":
         """<p>Deletes a single Job by ID.</p>
@@ -330,8 +330,8 @@ class AsyncJobResource:
 
     async def describe_job_log_items(
         self,
-        job_id: "capo_drs.types.job_id.JobID",
         *,
+        job_id: "capo_drs.types.job_id.JobID",
         config_overrides: Optional[AsyncdrsClientConfig] = None,
         max_results: Optional[
             "capo_drs.types.strictly_positive_integer.StrictlyPositiveInteger"

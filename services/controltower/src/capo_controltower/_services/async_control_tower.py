@@ -340,8 +340,8 @@ class AsyncControlTowerClient:
 
     async def get_baseline_operation(
         self,
-        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         *,
+        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_baseline_operation_output.GetBaselineOperationOutput":
         """<p>Returns the details of an asynchronous baseline operation, as initiated by any of these APIs: <code>EnableBaseline</code>, <code>DisableBaseline</code>, <code>UpdateEnabledBaseline</code>, <code>ResetEnabledBaseline</code>. A status message is displayed in case of operation failure. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
@@ -390,8 +390,8 @@ class AsyncControlTowerClient:
 
     async def get_baseline(
         self,
-        baseline_identifier: "capo_controltower.types.baseline_arn.BaselineArn",
         *,
+        baseline_identifier: "capo_controltower.types.baseline_arn.BaselineArn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_baseline_output.GetBaselineOutput":
         """<p>Retrieve details about an existing <code>Baseline</code> resource by specifying its identifier. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
@@ -519,8 +519,8 @@ class AsyncControlTowerClient:
 
     async def get_control_operation(
         self,
-        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         *,
+        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> (
         "capo_controltower.types.get_control_operation_output.GetControlOperationOutput"
@@ -664,10 +664,10 @@ class AsyncControlTowerClient:
 
     async def enable_baseline(
         self,
+        *,
         baseline_version: "capo_controltower.types.baseline_version.BaselineVersion",
         baseline_identifier: "capo_controltower.types.arn.Arn",
         target_identifier: "capo_controltower.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
         parameters: Optional[
             "capo_controltower.types.enabled_baseline_parameters.EnabledBaselineParameters"
@@ -732,8 +732,8 @@ class AsyncControlTowerClient:
 
     async def get_enabled_baseline(
         self,
-        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_enabled_baseline_output.GetEnabledBaselineOutput":
         """<p>Retrieve details of an <code>EnabledBaseline</code> resource by specifying its identifier.</p>
@@ -782,9 +782,9 @@ class AsyncControlTowerClient:
 
     async def update_enabled_baseline(
         self,
+        *,
         baseline_version: "capo_controltower.types.baseline_version.BaselineVersion",
         enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
         parameters: Optional[
             "capo_controltower.types.enabled_baseline_parameters.EnabledBaselineParameters"
@@ -843,8 +843,8 @@ class AsyncControlTowerClient:
 
     async def disable_baseline(
         self,
-        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.disable_baseline_output.DisableBaselineOutput":
         """<p>Disable an <code>EnabledBaseline</code> resource on the specified Target. This API starts an asynchronous operation to remove all resources deployed as part of the baseline enablement. The resource will vary depending on the enabled baseline. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
@@ -994,8 +994,8 @@ class AsyncControlTowerClient:
 
     async def reset_enabled_baseline(
         self,
-        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.reset_enabled_baseline_output.ResetEnabledBaselineOutput":
         """<p>Re-enables an <code>EnabledBaseline</code> resource. For example, this API can re-apply the existing <code>Baseline</code> after a new member account is moved to the target OU. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
@@ -1046,9 +1046,9 @@ class AsyncControlTowerClient:
 
     async def enable_control(
         self,
+        *,
         control_identifier: "capo_controltower.types.control_identifier.ControlIdentifier",
         target_identifier: "capo_controltower.types.target_identifier.TargetIdentifier",
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
         tags: Optional["capo_controltower.types.tag_map.TagMap"] = None,
         parameters: Optional[
@@ -1111,8 +1111,8 @@ class AsyncControlTowerClient:
 
     async def get_enabled_control(
         self,
-        enabled_control_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_control_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_enabled_control_output.GetEnabledControlOutput":
         """<p>Retrieves details about an enabled control. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
@@ -1161,9 +1161,9 @@ class AsyncControlTowerClient:
 
     async def update_enabled_control(
         self,
+        *,
         parameters: "capo_controltower.types.enabled_control_parameters.EnabledControlParameters",
         enabled_control_identifier: "capo_controltower.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.update_enabled_control_output.UpdateEnabledControlOutput":
         """<p> Updates the configuration of an already enabled control.</p> <p>If the enabled control shows an <code>EnablementStatus</code> of SUCCEEDED, supply parameters that are different from the currently configured parameters. Otherwise, Amazon Web Services Control Tower will not accept the request.</p> <p>If the enabled control shows an <code>EnablementStatus</code> of FAILED, Amazon Web Services Control Tower updates the control to match any valid parameters that you supply.</p> <p>If the <code>DriftSummary</code> status for the control shows as <code>DRIFTED</code>, you cannot call this API. Instead, you can update the control by calling the <code>ResetEnabledControl</code> API. Alternatively, you can call <code>DisableControl</code> and then call <code>EnableControl</code> again. Also, you can run an extending governance operation to repair drift. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>. </p>
@@ -1320,8 +1320,8 @@ class AsyncControlTowerClient:
 
     async def reset_enabled_control(
         self,
-        enabled_control_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_control_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> (
         "capo_controltower.types.reset_enabled_control_output.ResetEnabledControlOutput"
@@ -1374,8 +1374,8 @@ class AsyncControlTowerClient:
 
     async def get_landing_zone_operation(
         self,
-        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         *,
+        operation_identifier: "capo_controltower.types.operation_identifier.OperationIdentifier",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_landing_zone_operation_output.GetLandingZoneOperationOutput":
         """<p>Returns the status of the specified landing zone operation. Details for an operation are available for 90 days.</p>
@@ -1513,8 +1513,8 @@ class AsyncControlTowerClient:
 
     async def create_landing_zone(
         self,
-        version: "capo_controltower.types.landing_zone_version.LandingZoneVersion",
         *,
+        version: "capo_controltower.types.landing_zone_version.LandingZoneVersion",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
         remediation_types: Optional[
             "capo_controltower.types.remediation_types.RemediationTypes"
@@ -1577,8 +1577,8 @@ class AsyncControlTowerClient:
 
     async def get_landing_zone(
         self,
-        landing_zone_identifier: str,
         *,
+        landing_zone_identifier: str,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_landing_zone_output.GetLandingZoneOutput":
         """<p>Returns details about the landing zone. Displays a message in case of error.</p>
@@ -1627,9 +1627,9 @@ class AsyncControlTowerClient:
 
     async def update_landing_zone(
         self,
+        *,
         version: "capo_controltower.types.landing_zone_version.LandingZoneVersion",
         landing_zone_identifier: str,
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
         remediation_types: Optional[
             "capo_controltower.types.remediation_types.RemediationTypes"
@@ -1691,8 +1691,8 @@ class AsyncControlTowerClient:
 
     async def delete_landing_zone(
         self,
-        landing_zone_identifier: str,
         *,
+        landing_zone_identifier: str,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.delete_landing_zone_output.DeleteLandingZoneOutput":
         """<p>Decommissions a landing zone. This API call starts an asynchronous operation that deletes Amazon Web Services Control Tower resources deployed in accounts managed by Amazon Web Services Control Tower.</p> <p>Decommissioning a landing zone is a process with significant consequences, and it cannot be undone. We strongly recommend that you perform this decommissioning process only if you intend to stop using your landing zone.</p>
@@ -1823,8 +1823,8 @@ class AsyncControlTowerClient:
 
     async def reset_landing_zone(
         self,
-        landing_zone_identifier: str,
         *,
+        landing_zone_identifier: str,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.reset_landing_zone_output.ResetLandingZoneOutput":
         """<p>This API call resets a landing zone. It starts an asynchronous operation that resets the landing zone to the parameters specified in the original configuration, which you specified in the manifest file. Nothing in the manifest file's original landing zone configuration is changed during the reset process, by default. This API is not the same as a rollback of a landing zone version, which is not a supported operation.</p>
@@ -1874,8 +1874,8 @@ class AsyncControlTowerClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_controltower.types.arn.Arn",
         *,
+        resource_arn: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.list_tags_for_resource_output.ListTagsForResourceOutput":
         """<p>Returns a list of tags associated with the resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
@@ -1922,9 +1922,9 @@ class AsyncControlTowerClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_controltower.types.arn.Arn",
         tags: "capo_controltower.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.tag_resource_output.TagResourceOutput":
         """<p>Applies tags to a resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>
@@ -1973,9 +1973,9 @@ class AsyncControlTowerClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_controltower.types.arn.Arn",
         tag_keys: "capo_controltower.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes tags from a resource. For usage examples, see the <a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-api-examples-short.html"> <i>Controls Reference Guide</i> </a>.</p>

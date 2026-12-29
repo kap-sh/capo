@@ -51,10 +51,10 @@ class EnabledBaselineResource:
 
     def create(
         self,
+        *,
         baseline_version: "capo_controltower.types.baseline_version.BaselineVersion",
         baseline_identifier: "capo_controltower.types.arn.Arn",
         target_identifier: "capo_controltower.types.arn.Arn",
-        *,
         config_overrides: Optional[ControlTowerClientConfig] = None,
         parameters: Optional[
             "capo_controltower.types.enabled_baseline_parameters.EnabledBaselineParameters"
@@ -118,8 +118,8 @@ class EnabledBaselineResource:
 
     def read(
         self,
-        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_enabled_baseline_output.GetEnabledBaselineOutput":
         """<p>Retrieve details of an <code>EnabledBaseline</code> resource by specifying its identifier.</p>
@@ -167,9 +167,9 @@ class EnabledBaselineResource:
 
     def update(
         self,
+        *,
         baseline_version: "capo_controltower.types.baseline_version.BaselineVersion",
         enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
-        *,
         config_overrides: Optional[ControlTowerClientConfig] = None,
         parameters: Optional[
             "capo_controltower.types.enabled_baseline_parameters.EnabledBaselineParameters"
@@ -227,8 +227,8 @@ class EnabledBaselineResource:
 
     def delete(
         self,
-        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.disable_baseline_output.DisableBaselineOutput":
         """<p>Disable an <code>EnabledBaseline</code> resource on the specified Target. This API starts an asynchronous operation to remove all resources deployed as part of the baseline enablement. The resource will vary depending on the enabled baseline. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
@@ -344,8 +344,8 @@ class EnabledBaselineResource:
 
     def reset_enabled_baseline(
         self,
-        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[ControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.reset_enabled_baseline_output.ResetEnabledBaselineOutput":
         """<p>Re-enables an <code>EnabledBaseline</code> resource. For example, this API can re-apply the existing <code>Baseline</code> after a new member account is moved to the target OU. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
@@ -400,10 +400,10 @@ class AsyncEnabledBaselineResource:
 
     async def create(
         self,
+        *,
         baseline_version: "capo_controltower.types.baseline_version.BaselineVersion",
         baseline_identifier: "capo_controltower.types.arn.Arn",
         target_identifier: "capo_controltower.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
         parameters: Optional[
             "capo_controltower.types.enabled_baseline_parameters.EnabledBaselineParameters"
@@ -468,8 +468,8 @@ class AsyncEnabledBaselineResource:
 
     async def read(
         self,
-        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.get_enabled_baseline_output.GetEnabledBaselineOutput":
         """<p>Retrieve details of an <code>EnabledBaseline</code> resource by specifying its identifier.</p>
@@ -518,9 +518,9 @@ class AsyncEnabledBaselineResource:
 
     async def update(
         self,
+        *,
         baseline_version: "capo_controltower.types.baseline_version.BaselineVersion",
         enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
-        *,
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
         parameters: Optional[
             "capo_controltower.types.enabled_baseline_parameters.EnabledBaselineParameters"
@@ -579,8 +579,8 @@ class AsyncEnabledBaselineResource:
 
     async def delete(
         self,
-        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.disable_baseline_output.DisableBaselineOutput":
         """<p>Disable an <code>EnabledBaseline</code> resource on the specified Target. This API starts an asynchronous operation to remove all resources deployed as part of the baseline enablement. The resource will vary depending on the enabled baseline. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>
@@ -698,8 +698,8 @@ class AsyncEnabledBaselineResource:
 
     async def reset_enabled_baseline(
         self,
-        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         *,
+        enabled_baseline_identifier: "capo_controltower.types.arn.Arn",
         config_overrides: Optional[AsyncControlTowerClientConfig] = None,
     ) -> "capo_controltower.types.reset_enabled_baseline_output.ResetEnabledBaselineOutput":
         """<p>Re-enables an <code>EnabledBaseline</code> resource. For example, this API can re-apply the existing <code>Baseline</code> after a new member account is moved to the target OU. For usage examples, see <a href="https://docs.aws.amazon.com/controltower/latest/userguide/baseline-api-examples.html"> <i>the Amazon Web Services Control Tower User Guide</i> </a>.</p>

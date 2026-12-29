@@ -49,10 +49,10 @@ class MetadataGenerationRun:
 
     def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         target: "capo_datazone.types.metadata_generation_run_target.MetadataGenerationRunTarget",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         type: Optional[
             "capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType"
@@ -124,9 +124,9 @@ class MetadataGenerationRun:
 
     def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.metadata_generation_run_identifier.MetadataGenerationRunIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
         type: Optional[
             "capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType"
@@ -183,9 +183,9 @@ class MetadataGenerationRun:
 
     def update(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.metadata_generation_run_identifier.MetadataGenerationRunIdentifier",
-        *,
         config_overrides: Optional[DataZoneClientConfig] = None,
     ) -> "capo_datazone.types.cancel_metadata_generation_run_output.CancelMetadataGenerationRunOutput":
         """<p>Cancels the metadata generation run.</p> <p>Prerequisites:</p> <ul> <li> <p>The run must exist and be in a cancelable status (e.g., SUBMITTED, IN_PROGRESS). </p> </li> <li> <p>Runs in SUCCEEDED status cannot be cancelled.</p> </li> <li> <p>User must have access to the run and cancel permissions.</p> </li> </ul>
@@ -237,8 +237,8 @@ class MetadataGenerationRun:
 
     def list(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[DataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.metadata_generation_run_status.MetadataGenerationRunStatus"
@@ -318,10 +318,10 @@ class AsyncMetadataGenerationRun:
 
     async def create(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         target: "capo_datazone.types.metadata_generation_run_target.MetadataGenerationRunTarget",
         owning_project_identifier: "capo_datazone.types.project_id.ProjectId",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         type: Optional[
             "capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType"
@@ -394,9 +394,9 @@ class AsyncMetadataGenerationRun:
 
     async def read(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.metadata_generation_run_identifier.MetadataGenerationRunIdentifier",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         type: Optional[
             "capo_datazone.types.metadata_generation_run_type.MetadataGenerationRunType"
@@ -454,9 +454,9 @@ class AsyncMetadataGenerationRun:
 
     async def update(
         self,
+        *,
         domain_identifier: "capo_datazone.types.domain_id.DomainId",
         identifier: "capo_datazone.types.metadata_generation_run_identifier.MetadataGenerationRunIdentifier",
-        *,
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
     ) -> "capo_datazone.types.cancel_metadata_generation_run_output.CancelMetadataGenerationRunOutput":
         """<p>Cancels the metadata generation run.</p> <p>Prerequisites:</p> <ul> <li> <p>The run must exist and be in a cancelable status (e.g., SUBMITTED, IN_PROGRESS). </p> </li> <li> <p>Runs in SUCCEEDED status cannot be cancelled.</p> </li> <li> <p>User must have access to the run and cancel permissions.</p> </li> </ul>
@@ -509,8 +509,8 @@ class AsyncMetadataGenerationRun:
 
     async def list(
         self,
-        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         *,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
         config_overrides: Optional[AsyncDataZoneClientConfig] = None,
         status: Optional[
             "capo_datazone.types.metadata_generation_run_status.MetadataGenerationRunStatus"

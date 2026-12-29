@@ -242,8 +242,8 @@ class AsyncSecurityIRClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_security_ir.types.arn.Arn",
         *,
+        resource_arn: "capo_security_ir.types.arn.Arn",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> (
         "capo_security_ir.types.list_tags_for_resource_output.ListTagsForResourceOutput"
@@ -303,9 +303,9 @@ class AsyncSecurityIRClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_security_ir.types.arn.Arn",
         tags: "capo_security_ir.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.tag_resource_output.TagResourceOutput":
         """<p>Adds a tag(s) to a designated resource.</p>
@@ -365,9 +365,9 @@ class AsyncSecurityIRClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_security_ir.types.arn.Arn",
         tag_keys: "capo_security_ir.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.untag_resource_output.UntagResourceOutput":
         """<p>Removes a tag(s) from a designate resource.</p>
@@ -427,6 +427,7 @@ class AsyncSecurityIRClient:
 
     async def create_case(
         self,
+        *,
         resolver_type: "capo_security_ir.types.resolver_type.ResolverType",
         title: "capo_security_ir.types.case_title.CaseTitle",
         description: "capo_security_ir.types.case_description.CaseDescription",
@@ -434,7 +435,6 @@ class AsyncSecurityIRClient:
         reported_incident_start_date: datetime.datetime,
         impacted_accounts: "capo_security_ir.types.impacted_accounts.ImpactedAccounts",
         watchers: "capo_security_ir.types.watchers.Watchers",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         client_token: Optional[str] = None,
         threat_actor_ip_addresses: Optional[
@@ -538,8 +538,8 @@ class AsyncSecurityIRClient:
 
     async def get_case(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.get_case_response.GetCaseResponse":
         """<p>Returns the attributes of a case.</p>
@@ -604,8 +604,8 @@ class AsyncSecurityIRClient:
 
     async def update_case(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         title: Optional["capo_security_ir.types.case_title.CaseTitle"] = None,
         description: Optional[
@@ -853,8 +853,8 @@ class AsyncSecurityIRClient:
 
     async def close_case(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.close_case_response.CloseCaseResponse":
         """<p>Closes an existing case.</p>
@@ -912,9 +912,9 @@ class AsyncSecurityIRClient:
 
     async def create_case_comment(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         body: "capo_security_ir.types.comment_body.CommentBody",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> (
@@ -991,9 +991,9 @@ class AsyncSecurityIRClient:
 
     async def get_case_attachment_download_url(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         attachment_id: "capo_security_ir.types.attachment_id.AttachmentId",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.get_case_attachment_download_url_response.GetCaseAttachmentDownloadUrlResponse":
         """<p>Returns a Pre-Signed URL for uploading attachments into a case.</p>
@@ -1065,10 +1065,10 @@ class AsyncSecurityIRClient:
 
     async def get_case_attachment_upload_url(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         file_name: "capo_security_ir.types.file_name.FileName",
         content_length: "capo_security_ir.types.content_length.ContentLength",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_security_ir.types.get_case_attachment_upload_url_response.GetCaseAttachmentUploadUrlResponse":
@@ -1158,8 +1158,8 @@ class AsyncSecurityIRClient:
 
     async def list_case_edits(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1225,8 +1225,8 @@ class AsyncSecurityIRClient:
 
     async def iter_list_case_edits(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1234,10 +1234,10 @@ class AsyncSecurityIRClient:
         _token = next_token
         while True:
             _response = await self.list_case_edits(
-                case_id=case_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                case_id=case_id,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -1249,8 +1249,8 @@ class AsyncSecurityIRClient:
 
     async def list_comments(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1326,8 +1326,8 @@ class AsyncSecurityIRClient:
 
     async def iter_list_comments(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1335,10 +1335,10 @@ class AsyncSecurityIRClient:
         _token = next_token
         while True:
             _response = await self.list_comments(
-                case_id=case_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                case_id=case_id,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -1350,8 +1350,8 @@ class AsyncSecurityIRClient:
 
     async def list_investigations(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1419,8 +1419,8 @@ class AsyncSecurityIRClient:
 
     async def iter_list_investigations(
         self,
-        case_id: "capo_security_ir.types.case_id.CaseId",
         *,
+        case_id: "capo_security_ir.types.case_id.CaseId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         next_token: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1430,10 +1430,10 @@ class AsyncSecurityIRClient:
         _token = next_token
         while True:
             _response = await self.list_investigations(
-                case_id=case_id,
                 config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
+                case_id=case_id,
             )
             _page = _resolve_path(_response, ("investigation_actions",))
             for _item in _page or []:
@@ -1445,10 +1445,10 @@ class AsyncSecurityIRClient:
 
     async def send_feedback(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         result_id: "capo_security_ir.types.result_id.ResultId",
         usefulness: "capo_security_ir.types.usefulness_rating.UsefulnessRating",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         comment: Optional[
             "capo_security_ir.types.feedback_comment.FeedbackComment"
@@ -1519,10 +1519,10 @@ class AsyncSecurityIRClient:
 
     async def update_case_comment(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         comment_id: "capo_security_ir.types.comment_id.CommentId",
         body: "capo_security_ir.types.comment_body.CommentBody",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> (
         "capo_security_ir.types.update_case_comment_response.UpdateCaseCommentResponse"
@@ -1609,9 +1609,9 @@ class AsyncSecurityIRClient:
 
     async def update_case_status(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         case_status: "capo_security_ir.types.self_managed_case_status.SelfManagedCaseStatus",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.update_case_status_response.UpdateCaseStatusResponse":
         """<p>Updates the state transitions for a designated cases.</p> <p> <b>Self-managed</b>: the following states are available for self-managed cases. </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Submitted → Post-incident Activities</p> </li> <li> <p>Submitted → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident Activities → Containment, Eradication, and Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the <code>CloseCase</code> API to close. </p>
@@ -1671,9 +1671,9 @@ class AsyncSecurityIRClient:
 
     async def update_resolver_type(
         self,
+        *,
         case_id: "capo_security_ir.types.case_id.CaseId",
         resolver_type: "capo_security_ir.types.resolver_type.ResolverType",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.update_resolver_type_response.UpdateResolverTypeResponse":
         """<p>Updates the resolver type for a case.</p> <important> <p>This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.</p> </important>
@@ -1733,9 +1733,9 @@ class AsyncSecurityIRClient:
 
     async def create_membership(
         self,
+        *,
         membership_name: "capo_security_ir.types.membership_name.MembershipName",
         incident_response_team: "capo_security_ir.types.incident_response_team.IncidentResponseTeam",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         client_token: Optional[str] = None,
         opt_in_features: Optional[
@@ -1824,8 +1824,8 @@ class AsyncSecurityIRClient:
 
     async def get_membership(
         self,
-        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         *,
+        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.get_membership_response.GetMembershipResponse":
         """<p>Returns the attributes of a membership.</p>
@@ -1893,8 +1893,8 @@ class AsyncSecurityIRClient:
 
     async def update_membership(
         self,
-        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         *,
+        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
         membership_name: Optional[
             "capo_security_ir.types.membership_name.MembershipName"
@@ -2079,9 +2079,9 @@ class AsyncSecurityIRClient:
 
     async def batch_get_member_account_details(
         self,
+        *,
         membership_id: "capo_security_ir.types.membership_id.MembershipId",
         account_ids: "capo_security_ir.types.aws_account_ids.AWSAccountIds",
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.batch_get_member_account_details_response.BatchGetMemberAccountDetailsResponse":
         """<p>Provides information on whether the supplied account IDs are associated with a membership.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
@@ -2141,8 +2141,8 @@ class AsyncSecurityIRClient:
 
     async def cancel_membership(
         self,
-        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         *,
+        membership_id: "capo_security_ir.types.membership_id.MembershipId",
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.cancel_membership_response.CancelMembershipResponse":
         """<p>Cancels an existing membership.</p> <note> <p>When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.</p> </note>
@@ -2200,10 +2200,10 @@ class AsyncSecurityIRClient:
 
     async def get_finding_metrics(
         self,
+        *,
         membership_id: "capo_security_ir.types.membership_id.MembershipId",
         start_date: datetime.datetime,
         end_date: datetime.datetime,
-        *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> (
         "capo_security_ir.types.get_finding_metrics_response.GetFindingMetricsResponse"

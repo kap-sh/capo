@@ -53,11 +53,11 @@ class ApplicationResource:
 
     def create(
         self,
+        *,
         description: "capo_gameliftstreams.types.description.Description",
         runtime_environment: "capo_gameliftstreams.types.runtime_environment.RuntimeEnvironment",
         executable_path: "capo_gameliftstreams.types.executable_path.ExecutablePath",
         application_source_uri: "capo_gameliftstreams.types.application_source_uri.ApplicationSourceUri",
-        *,
         config_overrides: Optional[GameLiftStreamsClientConfig] = None,
         application_log_paths: Optional[
             "capo_gameliftstreams.types.file_paths.FilePaths"
@@ -135,8 +135,8 @@ class ApplicationResource:
 
     def read(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[GameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.get_application_output.GetApplicationOutput":
         """<p>Retrieves properties for an Amazon GameLift Streams application resource. Specify the ID of the application that you want to retrieve. If the operation is successful, it returns properties for the requested application.</p>
@@ -184,8 +184,8 @@ class ApplicationResource:
 
     def update(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[GameLiftStreamsClientConfig] = None,
         description: Optional[
             "capo_gameliftstreams.types.description.Description"
@@ -251,8 +251,8 @@ class ApplicationResource:
 
     def delete(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[GameLiftStreamsClientConfig] = None,
     ) -> None:
         """<p>Permanently deletes an Amazon GameLift Streams application resource. This also deletes the application content files stored with Amazon GameLift Streams. However, this does not delete the original files that you uploaded to your Amazon S3 bucket; you can delete these any time after Amazon GameLift Streams creates an application, which is the only time Amazon GameLift Streams accesses your Amazon S3 bucket.</p> <p> You can only delete an application that meets the following conditions: </p> <ul> <li> <p>The application is in <code>READY</code> or <code>ERROR</code> status. You cannot delete an application that's in <code>PROCESSING</code> or <code>INITIALIZED</code> status.</p> </li> <li> <p>The application is not the default application of any stream groups. You must first delete the stream group by using <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_DeleteStreamGroup.html">DeleteStreamGroup</a>.</p> </li> <li> <p>The application is not linked to any stream groups. You must first unlink the stream group by using <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_DisassociateApplications.html">DisassociateApplications</a>.</p> </li> <li> <p> An application is not streaming in any ongoing stream session. You must wait until the client ends the stream session or call <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_TerminateStreamSession.html">TerminateStreamSession</a> to end the stream. </p> </li> </ul> <p>If any active stream groups exist for this application, this request returns a <code>ValidationException</code>. </p>
@@ -358,11 +358,11 @@ class AsyncApplicationResource:
 
     async def create(
         self,
+        *,
         description: "capo_gameliftstreams.types.description.Description",
         runtime_environment: "capo_gameliftstreams.types.runtime_environment.RuntimeEnvironment",
         executable_path: "capo_gameliftstreams.types.executable_path.ExecutablePath",
         application_source_uri: "capo_gameliftstreams.types.application_source_uri.ApplicationSourceUri",
-        *,
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         application_log_paths: Optional[
             "capo_gameliftstreams.types.file_paths.FilePaths"
@@ -441,8 +441,8 @@ class AsyncApplicationResource:
 
     async def read(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> "capo_gameliftstreams.types.get_application_output.GetApplicationOutput":
         """<p>Retrieves properties for an Amazon GameLift Streams application resource. Specify the ID of the application that you want to retrieve. If the operation is successful, it returns properties for the requested application.</p>
@@ -491,8 +491,8 @@ class AsyncApplicationResource:
 
     async def update(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
         description: Optional[
             "capo_gameliftstreams.types.description.Description"
@@ -559,8 +559,8 @@ class AsyncApplicationResource:
 
     async def delete(
         self,
-        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         *,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
         config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
     ) -> None:
         """<p>Permanently deletes an Amazon GameLift Streams application resource. This also deletes the application content files stored with Amazon GameLift Streams. However, this does not delete the original files that you uploaded to your Amazon S3 bucket; you can delete these any time after Amazon GameLift Streams creates an application, which is the only time Amazon GameLift Streams accesses your Amazon S3 bucket.</p> <p> You can only delete an application that meets the following conditions: </p> <ul> <li> <p>The application is in <code>READY</code> or <code>ERROR</code> status. You cannot delete an application that's in <code>PROCESSING</code> or <code>INITIALIZED</code> status.</p> </li> <li> <p>The application is not the default application of any stream groups. You must first delete the stream group by using <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_DeleteStreamGroup.html">DeleteStreamGroup</a>.</p> </li> <li> <p>The application is not linked to any stream groups. You must first unlink the stream group by using <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_DisassociateApplications.html">DisassociateApplications</a>.</p> </li> <li> <p> An application is not streaming in any ongoing stream session. You must wait until the client ends the stream session or call <a href="https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_TerminateStreamSession.html">TerminateStreamSession</a> to end the stream. </p> </li> </ul> <p>If any active stream groups exist for this application, this request returns a <code>ValidationException</code>. </p>

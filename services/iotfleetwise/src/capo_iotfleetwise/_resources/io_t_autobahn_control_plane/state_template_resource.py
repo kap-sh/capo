@@ -51,10 +51,10 @@ class StateTemplateResource:
 
     def create(
         self,
+        *,
         name: "capo_iotfleetwise.types.resource_name.resourceName",
         signal_catalog_arn: "capo_iotfleetwise.types.arn.arn",
         state_template_properties: "capo_iotfleetwise.types.state_template_properties.StateTemplateProperties",
-        *,
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         data_extra_dimensions: Optional[
@@ -129,8 +129,8 @@ class StateTemplateResource:
 
     def read(
         self,
-        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_state_template_response.GetStateTemplateResponse":
         """<p>Retrieves information about a state template.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
@@ -178,8 +178,8 @@ class StateTemplateResource:
 
     def update(
         self,
-        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         state_template_properties_to_add: Optional[
@@ -261,8 +261,8 @@ class StateTemplateResource:
 
     def delete(
         self,
-        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[IoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_state_template_response.DeleteStateTemplateResponse":
         """<p>Deletes a state template.</p>
@@ -372,10 +372,10 @@ class AsyncStateTemplateResource:
 
     async def create(
         self,
+        *,
         name: "capo_iotfleetwise.types.resource_name.resourceName",
         signal_catalog_arn: "capo_iotfleetwise.types.arn.arn",
         state_template_properties: "capo_iotfleetwise.types.state_template_properties.StateTemplateProperties",
-        *,
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         data_extra_dimensions: Optional[
@@ -451,8 +451,8 @@ class AsyncStateTemplateResource:
 
     async def read(
         self,
-        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.get_state_template_response.GetStateTemplateResponse":
         """<p>Retrieves information about a state template.</p> <important> <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p> </important>
@@ -501,8 +501,8 @@ class AsyncStateTemplateResource:
 
     async def update(
         self,
-        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
         description: Optional["capo_iotfleetwise.types.description.description"] = None,
         state_template_properties_to_add: Optional[
@@ -585,8 +585,8 @@ class AsyncStateTemplateResource:
 
     async def delete(
         self,
-        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         *,
+        identifier: "capo_iotfleetwise.types.resource_identifier.ResourceIdentifier",
         config_overrides: Optional[AsyncIoTFleetWiseClientConfig] = None,
     ) -> "capo_iotfleetwise.types.delete_state_template_response.DeleteStateTemplateResponse":
         """<p>Deletes a state template.</p>

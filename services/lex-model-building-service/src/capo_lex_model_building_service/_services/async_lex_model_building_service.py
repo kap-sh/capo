@@ -282,8 +282,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def create_bot_version(
         self,
-        name: "capo_lex_model_building_service.types.bot_name.BotName",
         *,
+        name: "capo_lex_model_building_service.types.bot_name.BotName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         checksum: Optional[
             "capo_lex_model_building_service.types.string.String"
@@ -339,8 +339,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def create_intent_version(
         self,
-        name: "capo_lex_model_building_service.types.intent_name.IntentName",
         *,
+        name: "capo_lex_model_building_service.types.intent_name.IntentName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         checksum: Optional[
             "capo_lex_model_building_service.types.string.String"
@@ -396,8 +396,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def create_slot_type_version(
         self,
-        name: "capo_lex_model_building_service.types.slot_type_name.SlotTypeName",
         *,
+        name: "capo_lex_model_building_service.types.slot_type_name.SlotTypeName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         checksum: Optional[
             "capo_lex_model_building_service.types.string.String"
@@ -453,8 +453,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def delete_bot(
         self,
-        name: "capo_lex_model_building_service.types.bot_name.BotName",
         *,
+        name: "capo_lex_model_building_service.types.bot_name.BotName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes all versions of the bot, including the <code>$LATEST</code> version. To delete a specific version of the bot, use the <a>DeleteBotVersion</a> operation. The <code>DeleteBot</code> operation doesn't immediately remove the bot schema. Instead, it is marked for deletion and removed later.</p> <p>Amazon Lex stores utterances indefinitely for improving the ability of your bot to respond to user inputs. These utterances are not removed when the bot is deleted. To remove the utterances, use the <a>DeleteUtterances</a> operation.</p> <p>If a bot has an alias, you can't delete it. Instead, the <code>DeleteBot</code> operation returns a <code>ResourceInUseException</code> exception that includes a reference to the alias that refers to the bot. To remove the reference to the bot, delete the alias. If you get the same exception again, delete the referring alias until the <code>DeleteBot</code> operation is successful.</p> <p>This operation requires permissions for the <code>lex:DeleteBot</code> action.</p>
@@ -502,9 +502,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def delete_bot_alias(
         self,
+        *,
         name: "capo_lex_model_building_service.types.alias_name.AliasName",
         bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes an alias for the specified bot. </p> <p>You can't delete an alias that is used in the association between a bot and a messaging channel. If an alias is used in a channel association, the <code>DeleteBot</code> operation returns a <code>ResourceInUseException</code> exception that includes a reference to the channel association that refers to the bot. You can remove the reference to the alias by deleting the channel association. If you get the same exception again, delete the referring association until the <code>DeleteBotAlias</code> operation is successful.</p>
@@ -554,10 +554,10 @@ class AsyncLexModelBuildingServiceClient:
 
     async def delete_bot_channel_association(
         self,
+        *,
         name: "capo_lex_model_building_service.types.bot_channel_name.BotChannelName",
         bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
         bot_alias: "capo_lex_model_building_service.types.alias_name.AliasName",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes the association between an Amazon Lex bot and a messaging platform.</p> <p>This operation requires permission for the <code>lex:DeleteBotChannelAssociation</code> action.</p>
@@ -608,9 +608,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def delete_bot_version(
         self,
+        *,
         name: "capo_lex_model_building_service.types.bot_name.BotName",
         version: "capo_lex_model_building_service.types.numerical_version.NumericalVersion",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes a specific version of a bot. To delete all versions of a bot, use the <a>DeleteBot</a> operation. </p> <p>This operation requires permissions for the <code>lex:DeleteBotVersion</code> action.</p>
@@ -660,8 +660,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def delete_intent(
         self,
-        name: "capo_lex_model_building_service.types.intent_name.IntentName",
         *,
+        name: "capo_lex_model_building_service.types.intent_name.IntentName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes all versions of the intent, including the <code>$LATEST</code> version. To delete a specific version of the intent, use the <a>DeleteIntentVersion</a> operation.</p> <p> You can delete a version of an intent only if it is not referenced. To delete an intent that is referred to in one or more bots (see <a>how-it-works</a>), you must remove those references first. </p> <note> <p> If you get the <code>ResourceInUseException</code> exception, it provides an example reference that shows where the intent is referenced. To remove the reference to the intent, either update the bot or delete it. If you get the same exception when you attempt to delete the intent again, repeat until the intent has no references and the call to <code>DeleteIntent</code> is successful. </p> </note> <p> This operation requires permission for the <code>lex:DeleteIntent</code> action. </p>
@@ -709,9 +709,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def delete_intent_version(
         self,
+        *,
         name: "capo_lex_model_building_service.types.intent_name.IntentName",
         version: "capo_lex_model_building_service.types.numerical_version.NumericalVersion",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes a specific version of an intent. To delete all versions of a intent, use the <a>DeleteIntent</a> operation. </p> <p>This operation requires permissions for the <code>lex:DeleteIntentVersion</code> action.</p>
@@ -761,8 +761,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def delete_slot_type(
         self,
-        name: "capo_lex_model_building_service.types.slot_type_name.SlotTypeName",
         *,
+        name: "capo_lex_model_building_service.types.slot_type_name.SlotTypeName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes all versions of the slot type, including the <code>$LATEST</code> version. To delete a specific version of the slot type, use the <a>DeleteSlotTypeVersion</a> operation.</p> <p> You can delete a version of a slot type only if it is not referenced. To delete a slot type that is referred to in one or more intents, you must remove those references first. </p> <note> <p> If you get the <code>ResourceInUseException</code> exception, the exception provides an example reference that shows the intent where the slot type is referenced. To remove the reference to the slot type, either update the intent or delete it. If you get the same exception when you attempt to delete the slot type again, repeat until the slot type has no references and the <code>DeleteSlotType</code> call is successful. </p> </note> <p>This operation requires permission for the <code>lex:DeleteSlotType</code> action.</p>
@@ -810,9 +810,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def delete_slot_type_version(
         self,
+        *,
         name: "capo_lex_model_building_service.types.slot_type_name.SlotTypeName",
         version: "capo_lex_model_building_service.types.numerical_version.NumericalVersion",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes a specific version of a slot type. To delete all versions of a slot type, use the <a>DeleteSlotType</a> operation. </p> <p>This operation requires permissions for the <code>lex:DeleteSlotTypeVersion</code> action.</p>
@@ -862,9 +862,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def delete_utterances(
         self,
+        *,
         bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
         user_id: "capo_lex_model_building_service.types.user_id.UserId",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> None:
         """<p>Deletes stored utterances.</p> <p>Amazon Lex stores the utterances that users send to your bot. Utterances are stored for 15 days for use with the <a>GetUtterancesView</a> operation, and then stored indefinitely for use in improving the ability of your bot to respond to user input.</p> <p>Use the <code>DeleteUtterances</code> operation to manually delete stored utterances for a specific user. When you use the <code>DeleteUtterances</code> operation, utterances stored for improving your bot's ability to respond to user input are deleted immediately. Utterances stored for use with the <code>GetUtterancesView</code> operation are deleted after 15 days.</p> <p>This operation requires permissions for the <code>lex:DeleteUtterances</code> action.</p>
@@ -912,9 +912,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_bot(
         self,
+        *,
         name: "capo_lex_model_building_service.types.bot_name.BotName",
         version_or_alias: "capo_lex_model_building_service.types.string.String",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.get_bot_response.GetBotResponse":
         """<p>Returns metadata information for a specific bot. You must provide the bot name and the bot version or alias. </p> <p> This operation requires permissions for the <code>lex:GetBot</code> action. </p>
@@ -970,9 +970,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_bot_alias(
         self,
+        *,
         name: "capo_lex_model_building_service.types.alias_name.AliasName",
         bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.get_bot_alias_response.GetBotAliasResponse":
         """<p>Returns information about an Amazon Lex bot alias. For more information about aliases, see <a>versioning-aliases</a>.</p> <p>This operation requires permissions for the <code>lex:GetBotAlias</code> action.</p>
@@ -1022,8 +1022,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_bot_aliases(
         self,
-        bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
         *,
+        bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         next_token: Optional[
             "capo_lex_model_building_service.types.next_token.NextToken"
@@ -1088,8 +1088,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def iter_get_bot_aliases(
         self,
-        bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
         *,
+        bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         next_token: Optional[
             "capo_lex_model_building_service.types.next_token.NextToken"
@@ -1104,8 +1104,8 @@ class AsyncLexModelBuildingServiceClient:
         _token = next_token
         while True:
             _response = await self.get_bot_aliases(
-                bot_name=bot_name,
                 config_overrides=config_overrides,
+                bot_name=bot_name,
                 next_token=_token,
                 max_results=max_results,
                 name_contains=name_contains,
@@ -1118,10 +1118,10 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_bot_channel_association(
         self,
+        *,
         name: "capo_lex_model_building_service.types.bot_channel_name.BotChannelName",
         bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
         bot_alias: "capo_lex_model_building_service.types.alias_name.AliasName",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.get_bot_channel_association_response.GetBotChannelAssociationResponse":
         """<p>Returns information about the association between an Amazon Lex bot and a messaging platform.</p> <p>This operation requires permissions for the <code>lex:GetBotChannelAssociation</code> action.</p>
@@ -1183,9 +1183,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_bot_channel_associations(
         self,
+        *,
         bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
         bot_alias: "capo_lex_model_building_service.types.alias_name_or_list_all.AliasNameOrListAll",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         next_token: Optional[
             "capo_lex_model_building_service.types.next_token.NextToken"
@@ -1262,9 +1262,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def iter_get_bot_channel_associations(
         self,
+        *,
         bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
         bot_alias: "capo_lex_model_building_service.types.alias_name_or_list_all.AliasNameOrListAll",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         next_token: Optional[
             "capo_lex_model_building_service.types.next_token.NextToken"
@@ -1279,9 +1279,9 @@ class AsyncLexModelBuildingServiceClient:
         _token = next_token
         while True:
             _response = await self.get_bot_channel_associations(
+                config_overrides=config_overrides,
                 bot_name=bot_name,
                 bot_alias=bot_alias,
-                config_overrides=config_overrides,
                 next_token=_token,
                 max_results=max_results,
                 name_contains=name_contains,
@@ -1391,8 +1391,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_bot_versions(
         self,
-        name: "capo_lex_model_building_service.types.bot_name.BotName",
         *,
+        name: "capo_lex_model_building_service.types.bot_name.BotName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         next_token: Optional[
             "capo_lex_model_building_service.types.next_token.NextToken"
@@ -1452,8 +1452,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def iter_get_bot_versions(
         self,
-        name: "capo_lex_model_building_service.types.bot_name.BotName",
         *,
+        name: "capo_lex_model_building_service.types.bot_name.BotName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         next_token: Optional[
             "capo_lex_model_building_service.types.next_token.NextToken"
@@ -1465,8 +1465,8 @@ class AsyncLexModelBuildingServiceClient:
         _token = next_token
         while True:
             _response = await self.get_bot_versions(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -1478,8 +1478,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_builtin_intent(
         self,
-        signature: "capo_lex_model_building_service.types.builtin_intent_signature.BuiltinIntentSignature",
         *,
+        signature: "capo_lex_model_building_service.types.builtin_intent_signature.BuiltinIntentSignature",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.get_builtin_intent_response.GetBuiltinIntentResponse":
         """<p>Returns information about a built-in intent.</p> <p>This operation requires permission for the <code>lex:GetBuiltinIntent</code> action.</p>
@@ -1719,11 +1719,11 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_export(
         self,
+        *,
         name: "capo_lex_model_building_service.types.name.Name",
         version: "capo_lex_model_building_service.types.numerical_version.NumericalVersion",
         resource_type: "capo_lex_model_building_service.types.resource_type.ResourceType",
         export_type: "capo_lex_model_building_service.types.export_type.ExportType",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.get_export_response.GetExportResponse":
         """<p>Exports the contents of a Amazon Lex resource in a specified format. </p>
@@ -1777,8 +1777,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_import(
         self,
-        import_id: "capo_lex_model_building_service.types.string.String",
         *,
+        import_id: "capo_lex_model_building_service.types.string.String",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.get_import_response.GetImportResponse":
         """<p>Gets information about an import job started with the <code>StartImport</code> operation.</p>
@@ -1826,9 +1826,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_intent(
         self,
+        *,
         name: "capo_lex_model_building_service.types.intent_name.IntentName",
         version: "capo_lex_model_building_service.types.version.Version",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.get_intent_response.GetIntentResponse":
         """<p> Returns information about an intent. In addition to the intent name, you must specify the intent version. </p> <p> This operation requires permissions to perform the <code>lex:GetIntent</code> action. </p>
@@ -1983,8 +1983,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_intent_versions(
         self,
-        name: "capo_lex_model_building_service.types.intent_name.IntentName",
         *,
+        name: "capo_lex_model_building_service.types.intent_name.IntentName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         next_token: Optional[
             "capo_lex_model_building_service.types.next_token.NextToken"
@@ -2044,8 +2044,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def iter_get_intent_versions(
         self,
-        name: "capo_lex_model_building_service.types.intent_name.IntentName",
         *,
+        name: "capo_lex_model_building_service.types.intent_name.IntentName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         next_token: Optional[
             "capo_lex_model_building_service.types.next_token.NextToken"
@@ -2057,8 +2057,8 @@ class AsyncLexModelBuildingServiceClient:
         _token = next_token
         while True:
             _response = await self.get_intent_versions(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2070,8 +2070,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_migration(
         self,
-        migration_id: "capo_lex_model_building_service.types.migration_id.MigrationId",
         *,
+        migration_id: "capo_lex_model_building_service.types.migration_id.MigrationId",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.get_migration_response.GetMigrationResponse":
         """<p>Provides details about an ongoing or complete migration from an Amazon Lex V1 bot to an Amazon Lex V2 bot. Use this operation to view the migration alerts and warnings related to the migration.</p>
@@ -2239,9 +2239,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_slot_type(
         self,
+        *,
         name: "capo_lex_model_building_service.types.slot_type_name.SlotTypeName",
         version: "capo_lex_model_building_service.types.version.Version",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.get_slot_type_response.GetSlotTypeResponse":
         """<p>Returns information about a specific version of a slot type. In addition to specifying the slot type name, you must specify the slot type version.</p> <p>This operation requires permissions for the <code>lex:GetSlotType</code> action.</p>
@@ -2394,8 +2394,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_slot_type_versions(
         self,
-        name: "capo_lex_model_building_service.types.slot_type_name.SlotTypeName",
         *,
+        name: "capo_lex_model_building_service.types.slot_type_name.SlotTypeName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         next_token: Optional[
             "capo_lex_model_building_service.types.next_token.NextToken"
@@ -2455,8 +2455,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def iter_get_slot_type_versions(
         self,
-        name: "capo_lex_model_building_service.types.slot_type_name.SlotTypeName",
         *,
+        name: "capo_lex_model_building_service.types.slot_type_name.SlotTypeName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         next_token: Optional[
             "capo_lex_model_building_service.types.next_token.NextToken"
@@ -2468,8 +2468,8 @@ class AsyncLexModelBuildingServiceClient:
         _token = next_token
         while True:
             _response = await self.get_slot_type_versions(
-                name=name,
                 config_overrides=config_overrides,
+                name=name,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -2481,10 +2481,10 @@ class AsyncLexModelBuildingServiceClient:
 
     async def get_utterances_view(
         self,
+        *,
         bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
         bot_versions: "capo_lex_model_building_service.types.bot_versions.BotVersions",
         status_type: "capo_lex_model_building_service.types.status_type.StatusType",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.get_utterances_view_response.GetUtterancesViewResponse":
         """<p>Use the <code>GetUtterancesView</code> operation to get information about the utterances that your users have made to your bot. You can use this list to tune the utterances that your bot responds to.</p> <p>For example, say that you have created a bot to order flowers. After your users have used your bot for a while, use the <code>GetUtterancesView</code> operation to see the requests that they have made and whether they have been successful. You might find that the utterance "I want flowers" is not being recognized. You could add this utterance to the <code>OrderFlowers</code> intent so that your bot recognizes that utterance.</p> <p>After you publish a new version of a bot, you can get information about the old version and the new so that you can compare the performance across the two versions. </p> <p>Utterance statistics are generated once a day. Data is available for the last 15 days. You can request information for up to 5 versions of your bot in each request. Amazon Lex returns the most frequent utterances received by the bot in the last 15 days. The response contains information about a maximum of 100 utterances for each version.</p> <p>If you set <code>childDirected</code> field to true when you created your bot, if you are using slot obfuscation with one or more slots, or if you opted out of participating in improving Amazon Lex, utterances are not available.</p> <p>This operation requires permissions for the <code>lex:GetUtterancesView</code> action.</p>
@@ -2535,8 +2535,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def list_tags_for_resource(
         self,
-        resource_arn: "capo_lex_model_building_service.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_lex_model_building_service.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Gets a list of tags associated with the specified resource. Only bots, bot aliases, and bot channels can have tags associated with them.</p>
@@ -2584,10 +2584,10 @@ class AsyncLexModelBuildingServiceClient:
 
     async def put_bot(
         self,
+        *,
         name: "capo_lex_model_building_service.types.bot_name.BotName",
         locale: "capo_lex_model_building_service.types.locale.Locale",
         child_directed: "capo_lex_model_building_service.types.boolean.Boolean",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         description: Optional[
             "capo_lex_model_building_service.types.description.Description"
@@ -2722,10 +2722,10 @@ class AsyncLexModelBuildingServiceClient:
 
     async def put_bot_alias(
         self,
+        *,
         name: "capo_lex_model_building_service.types.alias_name.AliasName",
         bot_version: "capo_lex_model_building_service.types.version.Version",
         bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         description: Optional[
             "capo_lex_model_building_service.types.description.Description"
@@ -2800,8 +2800,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def put_intent(
         self,
-        name: "capo_lex_model_building_service.types.intent_name.IntentName",
         *,
+        name: "capo_lex_model_building_service.types.intent_name.IntentName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         description: Optional[
             "capo_lex_model_building_service.types.description.Description"
@@ -2946,8 +2946,8 @@ class AsyncLexModelBuildingServiceClient:
 
     async def put_slot_type(
         self,
-        name: "capo_lex_model_building_service.types.slot_type_name.SlotTypeName",
         *,
+        name: "capo_lex_model_building_service.types.slot_type_name.SlotTypeName",
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         description: Optional[
             "capo_lex_model_building_service.types.description.Description"
@@ -3044,10 +3044,10 @@ class AsyncLexModelBuildingServiceClient:
 
     async def start_import(
         self,
+        *,
         payload: "capo_lex_model_building_service.types.blob.Blob",
         resource_type: "capo_lex_model_building_service.types.resource_type.ResourceType",
         merge_strategy: "capo_lex_model_building_service.types.merge_strategy.MergeStrategy",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
         tags: Optional["capo_lex_model_building_service.types.tag_list.TagList"] = None,
     ) -> "capo_lex_model_building_service.types.start_import_response.StartImportResponse":
@@ -3102,12 +3102,12 @@ class AsyncLexModelBuildingServiceClient:
 
     async def start_migration(
         self,
+        *,
         v1_bot_name: "capo_lex_model_building_service.types.bot_name.BotName",
         v1_bot_version: "capo_lex_model_building_service.types.version.Version",
         v2_bot_name: "capo_lex_model_building_service.types.v2_bot_name.V2BotName",
         v2_bot_role: "capo_lex_model_building_service.types.iam_role_arn.IamRoleArn",
         migration_strategy: "capo_lex_model_building_service.types.migration_strategy.MigrationStrategy",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.start_migration_response.StartMigrationResponse":
         """<p>Starts migrating a bot from Amazon Lex V1 to Amazon Lex V2. Migrate your bot when you want to take advantage of the new features of Amazon Lex V2.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/lex/latest/dg/migrate.html">Migrating a bot</a> in the <i>Amazon Lex developer guide</i>.</p>
@@ -3164,9 +3164,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_lex_model_building_service.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_lex_model_building_service.types.tag_list.TagList",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.tag_resource_response.TagResourceResponse":
         """<p>Adds the specified tags to the specified resource. If a tag key already exists, the existing value is replaced with the new value.</p>
@@ -3217,9 +3217,9 @@ class AsyncLexModelBuildingServiceClient:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_lex_model_building_service.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_lex_model_building_service.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncLexModelBuildingServiceClientConfig] = None,
     ) -> "capo_lex_model_building_service.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a bot, bot alias or bot channel.</p>

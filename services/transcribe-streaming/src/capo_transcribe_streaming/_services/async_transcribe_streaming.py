@@ -195,8 +195,8 @@ class AsyncTranscribeStreamingClient:
 
     async def get_medical_scribe_stream(
         self,
-        session_id: "capo_transcribe_streaming.types.session_id.SessionId",
         *,
+        session_id: "capo_transcribe_streaming.types.session_id.SessionId",
         config_overrides: Optional[AsyncTranscribeStreamingClientConfig] = None,
     ) -> "capo_transcribe_streaming.types.get_medical_scribe_stream_response.GetMedicalScribeStreamResponse":
         """<p>Provides details about the specified Amazon Web Services HealthScribe streaming session. To view the status of the streaming session, check the <code>StreamStatus</code> field in the response. To get the details of post-stream analytics, including its status, check the <code>PostStreamAnalyticsResult</code> field in the response. </p>
@@ -245,10 +245,10 @@ class AsyncTranscribeStreamingClient:
     @asynccontextmanager
     async def start_call_analytics_stream_transcription(
         self,
+        *,
         media_sample_rate_hertz: "capo_transcribe_streaming.types.media_sample_rate_hertz.MediaSampleRateHertz",
         media_encoding: "capo_transcribe_streaming.types.media_encoding.MediaEncoding",
         audio_stream: "AsyncIterator[capo_transcribe_streaming.types.audio_stream._AudioStream] | capo_transcribe_streaming.types.audio_stream._AudioStream",
-        *,
         config_overrides: Optional[AsyncTranscribeStreamingClientConfig] = None,
         language_code: Optional[
             "capo_transcribe_streaming.types.call_analytics_language_code.CallAnalyticsLanguageCode"
@@ -428,11 +428,11 @@ class AsyncTranscribeStreamingClient:
     @asynccontextmanager
     async def start_medical_scribe_stream(
         self,
+        *,
         language_code: "capo_transcribe_streaming.types.medical_scribe_language_code.MedicalScribeLanguageCode",
         media_sample_rate_hertz: "capo_transcribe_streaming.types.medical_scribe_media_sample_rate_hertz.MedicalScribeMediaSampleRateHertz",
         media_encoding: "capo_transcribe_streaming.types.medical_scribe_media_encoding.MedicalScribeMediaEncoding",
         input_stream: "AsyncIterator[capo_transcribe_streaming.types.medical_scribe_input_stream._MedicalScribeInputStream] | capo_transcribe_streaming.types.medical_scribe_input_stream._MedicalScribeInputStream",
-        *,
         config_overrides: Optional[AsyncTranscribeStreamingClientConfig] = None,
         session_id: Optional[
             "capo_transcribe_streaming.types.session_id.SessionId"
@@ -520,13 +520,13 @@ class AsyncTranscribeStreamingClient:
     @asynccontextmanager
     async def start_medical_stream_transcription(
         self,
+        *,
         language_code: "capo_transcribe_streaming.types.language_code.LanguageCode",
         media_sample_rate_hertz: "capo_transcribe_streaming.types.media_sample_rate_hertz.MediaSampleRateHertz",
         media_encoding: "capo_transcribe_streaming.types.media_encoding.MediaEncoding",
         specialty: "capo_transcribe_streaming.types.specialty.Specialty",
         type: "capo_transcribe_streaming.types.type.Type",
         audio_stream: "AsyncIterator[capo_transcribe_streaming.types.audio_stream._AudioStream] | capo_transcribe_streaming.types.audio_stream._AudioStream",
-        *,
         config_overrides: Optional[AsyncTranscribeStreamingClientConfig] = None,
         vocabulary_name: Optional[
             "capo_transcribe_streaming.types.vocabulary_name.VocabularyName"
@@ -647,10 +647,10 @@ class AsyncTranscribeStreamingClient:
     @asynccontextmanager
     async def start_stream_transcription(
         self,
+        *,
         media_sample_rate_hertz: "capo_transcribe_streaming.types.media_sample_rate_hertz.MediaSampleRateHertz",
         media_encoding: "capo_transcribe_streaming.types.media_encoding.MediaEncoding",
         audio_stream: "AsyncIterator[capo_transcribe_streaming.types.audio_stream._AudioStream] | capo_transcribe_streaming.types.audio_stream._AudioStream",
-        *,
         config_overrides: Optional[AsyncTranscribeStreamingClientConfig] = None,
         language_code: Optional[
             "capo_transcribe_streaming.types.language_code.LanguageCode"

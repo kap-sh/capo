@@ -44,8 +44,8 @@ class ProfileResource:
     def create(
         self,
         as2_id: "capo_transfer.types.as2_id.As2Id",
-        profile_type: "capo_transfer.types.profile_type.ProfileType",
         *,
+        profile_type: "capo_transfer.types.profile_type.ProfileType",
         config_overrides: Optional[TransferClientConfig] = None,
         certificate_ids: Optional[
             "capo_transfer.types.certificate_ids.CertificateIds"
@@ -317,8 +317,8 @@ class AsyncProfileResource:
     async def create(
         self,
         as2_id: "capo_transfer.types.as2_id.As2Id",
-        profile_type: "capo_transfer.types.profile_type.ProfileType",
         *,
+        profile_type: "capo_transfer.types.profile_type.ProfileType",
         config_overrides: Optional[AsyncTransferClientConfig] = None,
         certificate_ids: Optional[
             "capo_transfer.types.certificate_ids.CertificateIds"

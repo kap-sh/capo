@@ -50,11 +50,11 @@ class ConfiguredAudienceModelAssociationResource:
 
     def create(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_audience_model_arn: "capo_cleanrooms.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         configured_audience_model_association_name: "capo_cleanrooms.types.configured_audience_model_association_name.ConfiguredAudienceModelAssociationName",
         manage_resource_policies: bool,
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         tags: Optional["capo_cleanrooms.types.tag_map.TagMap"] = None,
         description: Optional[
@@ -121,9 +121,9 @@ class ConfiguredAudienceModelAssociationResource:
 
     def read(
         self,
+        *,
         configured_audience_model_association_identifier: "capo_cleanrooms.types.configured_audience_model_association_identifier.ConfiguredAudienceModelAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_audience_model_association_output.GetConfiguredAudienceModelAssociationOutput":
         """<p>Returns information about a configured audience model association.</p>
@@ -173,9 +173,9 @@ class ConfiguredAudienceModelAssociationResource:
 
     def update(
         self,
+        *,
         configured_audience_model_association_identifier: "capo_cleanrooms.types.configured_audience_model_association_identifier.ConfiguredAudienceModelAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -238,9 +238,9 @@ class ConfiguredAudienceModelAssociationResource:
 
     def delete(
         self,
+        *,
         configured_audience_model_association_identifier: "capo_cleanrooms.types.configured_audience_model_association_identifier.ConfiguredAudienceModelAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_audience_model_association_output.DeleteConfiguredAudienceModelAssociationOutput":
         """<p>Provides the information necessary to delete a configured audience model association.</p>
@@ -291,8 +291,8 @@ class ConfiguredAudienceModelAssociationResource:
 
     def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"
@@ -356,11 +356,11 @@ class AsyncConfiguredAudienceModelAssociationResource:
 
     async def create(
         self,
+        *,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         configured_audience_model_arn: "capo_cleanrooms.types.configured_audience_model_arn.ConfiguredAudienceModelArn",
         configured_audience_model_association_name: "capo_cleanrooms.types.configured_audience_model_association_name.ConfiguredAudienceModelAssociationName",
         manage_resource_policies: bool,
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         tags: Optional["capo_cleanrooms.types.tag_map.TagMap"] = None,
         description: Optional[
@@ -428,9 +428,9 @@ class AsyncConfiguredAudienceModelAssociationResource:
 
     async def read(
         self,
+        *,
         configured_audience_model_association_identifier: "capo_cleanrooms.types.configured_audience_model_association_identifier.ConfiguredAudienceModelAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.get_configured_audience_model_association_output.GetConfiguredAudienceModelAssociationOutput":
         """<p>Returns information about a configured audience model association.</p>
@@ -481,9 +481,9 @@ class AsyncConfiguredAudienceModelAssociationResource:
 
     async def update(
         self,
+        *,
         configured_audience_model_association_identifier: "capo_cleanrooms.types.configured_audience_model_association_identifier.ConfiguredAudienceModelAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         description: Optional[
             "capo_cleanrooms.types.resource_description.ResourceDescription"
@@ -547,9 +547,9 @@ class AsyncConfiguredAudienceModelAssociationResource:
 
     async def delete(
         self,
+        *,
         configured_audience_model_association_identifier: "capo_cleanrooms.types.configured_audience_model_association_identifier.ConfiguredAudienceModelAssociationIdentifier",
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
-        *,
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
     ) -> "capo_cleanrooms.types.delete_configured_audience_model_association_output.DeleteConfiguredAudienceModelAssociationOutput":
         """<p>Provides the information necessary to delete a configured audience model association.</p>
@@ -601,8 +601,8 @@ class AsyncConfiguredAudienceModelAssociationResource:
 
     async def list(
         self,
-        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         *,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
         config_overrides: Optional[AsyncCleanRoomsClientConfig] = None,
         next_token: Optional[
             "capo_cleanrooms.types.pagination_token.PaginationToken"

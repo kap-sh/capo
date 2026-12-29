@@ -43,8 +43,8 @@ class Extension:
 
     def read(
         self,
-        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         *,
+        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         config_overrides: Optional[CloudExtensionsClientConfig] = None,
         extension_version: Optional[
             "capo_cloudextensions.types.semantic_version.SemanticVersion"
@@ -152,8 +152,8 @@ class Extension:
 
     def list_extension_versions(
         self,
-        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         *,
+        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         config_overrides: Optional[CloudExtensionsClientConfig] = None,
         version_selector: Optional[
             "capo_cloudextensions.types.semantic_version_selector.SemanticVersionSelector"
@@ -222,8 +222,8 @@ class AsyncExtension:
 
     async def read(
         self,
-        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         *,
+        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         extension_version: Optional[
             "capo_cloudextensions.types.semantic_version.SemanticVersion"
@@ -333,8 +333,8 @@ class AsyncExtension:
 
     async def list_extension_versions(
         self,
-        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         *,
+        identifier: "capo_cloudextensions.types.extension_id.ExtensionId",
         config_overrides: Optional[AsyncCloudExtensionsClientConfig] = None,
         version_selector: Optional[
             "capo_cloudextensions.types.semantic_version_selector.SemanticVersionSelector"

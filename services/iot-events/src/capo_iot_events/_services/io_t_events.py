@@ -230,10 +230,10 @@ class IoTEventsClient:
 
     def create_alarm_model(
         self,
+        *,
         alarm_model_name: "capo_iot_events.types.alarm_model_name.AlarmModelName",
         role_arn: "capo_iot_events.types.amazon_resource_name.AmazonResourceName",
         alarm_rule: "capo_iot_events.types.alarm_rule.AlarmRule",
-        *,
         config_overrides: Optional[IoTEventsClientConfig] = None,
         alarm_model_description: Optional[
             "capo_iot_events.types.alarm_model_description.AlarmModelDescription"
@@ -325,10 +325,10 @@ class IoTEventsClient:
 
     def create_detector_model(
         self,
+        *,
         detector_model_name: "capo_iot_events.types.detector_model_name.DetectorModelName",
         detector_model_definition: "capo_iot_events.types.detector_model_definition.DetectorModelDefinition",
         role_arn: "capo_iot_events.types.amazon_resource_name.AmazonResourceName",
-        *,
         config_overrides: Optional[IoTEventsClientConfig] = None,
         detector_model_description: Optional[
             "capo_iot_events.types.detector_model_description.DetectorModelDescription"
@@ -404,9 +404,9 @@ class IoTEventsClient:
 
     def create_input(
         self,
+        *,
         input_name: "capo_iot_events.types.input_name.InputName",
         input_definition: "capo_iot_events.types.input_definition.InputDefinition",
-        *,
         config_overrides: Optional[IoTEventsClientConfig] = None,
         input_description: Optional[
             "capo_iot_events.types.input_description.InputDescription"
@@ -466,8 +466,8 @@ class IoTEventsClient:
 
     def delete_alarm_model(
         self,
-        alarm_model_name: "capo_iot_events.types.alarm_model_name.AlarmModelName",
         *,
+        alarm_model_name: "capo_iot_events.types.alarm_model_name.AlarmModelName",
         config_overrides: Optional[IoTEventsClientConfig] = None,
     ) -> "capo_iot_events.types.delete_alarm_model_response.DeleteAlarmModelResponse":
         """<p>Deletes an alarm model. Any alarm instances that were created based on this alarm model are also deleted. This action can't be undone.</p>
@@ -516,8 +516,8 @@ class IoTEventsClient:
 
     def delete_detector_model(
         self,
-        detector_model_name: "capo_iot_events.types.detector_model_name.DetectorModelName",
         *,
+        detector_model_name: "capo_iot_events.types.detector_model_name.DetectorModelName",
         config_overrides: Optional[IoTEventsClientConfig] = None,
     ) -> "capo_iot_events.types.delete_detector_model_response.DeleteDetectorModelResponse":
         """<p>Deletes a detector model. Any active instances of the detector model are also deleted.</p>
@@ -566,8 +566,8 @@ class IoTEventsClient:
 
     def delete_input(
         self,
-        input_name: "capo_iot_events.types.input_name.InputName",
         *,
+        input_name: "capo_iot_events.types.input_name.InputName",
         config_overrides: Optional[IoTEventsClientConfig] = None,
     ) -> "capo_iot_events.types.delete_input_response.DeleteInputResponse":
         """<p>Deletes an input.</p>
@@ -616,8 +616,8 @@ class IoTEventsClient:
 
     def describe_alarm_model(
         self,
-        alarm_model_name: "capo_iot_events.types.alarm_model_name.AlarmModelName",
         *,
+        alarm_model_name: "capo_iot_events.types.alarm_model_name.AlarmModelName",
         config_overrides: Optional[IoTEventsClientConfig] = None,
         alarm_model_version: Optional[
             "capo_iot_events.types.alarm_model_version.AlarmModelVersion"
@@ -673,8 +673,8 @@ class IoTEventsClient:
 
     def describe_detector_model(
         self,
-        detector_model_name: "capo_iot_events.types.detector_model_name.DetectorModelName",
         *,
+        detector_model_name: "capo_iot_events.types.detector_model_name.DetectorModelName",
         config_overrides: Optional[IoTEventsClientConfig] = None,
         detector_model_version: Optional[
             "capo_iot_events.types.detector_model_version.DetectorModelVersion"
@@ -728,8 +728,8 @@ class IoTEventsClient:
 
     def describe_detector_model_analysis(
         self,
-        analysis_id: "capo_iot_events.types.analysis_id.AnalysisId",
         *,
+        analysis_id: "capo_iot_events.types.analysis_id.AnalysisId",
         config_overrides: Optional[IoTEventsClientConfig] = None,
     ) -> "capo_iot_events.types.describe_detector_model_analysis_response.DescribeDetectorModelAnalysisResponse":
         """<p>Retrieves runtime information about a detector model analysis.</p> <note> <p>After AWS IoT Events starts analyzing your detector model, you have up to 24 hours to retrieve the analysis results.</p> </note>
@@ -777,8 +777,8 @@ class IoTEventsClient:
 
     def describe_input(
         self,
-        input_name: "capo_iot_events.types.input_name.InputName",
         *,
+        input_name: "capo_iot_events.types.input_name.InputName",
         config_overrides: Optional[IoTEventsClientConfig] = None,
     ) -> "capo_iot_events.types.describe_input_response.DescribeInputResponse":
         """<p>Describes an input.</p>
@@ -868,8 +868,8 @@ class IoTEventsClient:
 
     def get_detector_model_analysis_results(
         self,
-        analysis_id: "capo_iot_events.types.analysis_id.AnalysisId",
         *,
+        analysis_id: "capo_iot_events.types.analysis_id.AnalysisId",
         config_overrides: Optional[IoTEventsClientConfig] = None,
         next_token: Optional["capo_iot_events.types.next_token.NextToken"] = None,
         max_results: Optional[
@@ -979,8 +979,8 @@ class IoTEventsClient:
 
     def list_alarm_model_versions(
         self,
-        alarm_model_name: "capo_iot_events.types.alarm_model_name.AlarmModelName",
         *,
+        alarm_model_name: "capo_iot_events.types.alarm_model_name.AlarmModelName",
         config_overrides: Optional[IoTEventsClientConfig] = None,
         next_token: Optional["capo_iot_events.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iot_events.types.max_results.MaxResults"] = None,
@@ -1090,8 +1090,8 @@ class IoTEventsClient:
 
     def list_detector_model_versions(
         self,
-        detector_model_name: "capo_iot_events.types.detector_model_name.DetectorModelName",
         *,
+        detector_model_name: "capo_iot_events.types.detector_model_name.DetectorModelName",
         config_overrides: Optional[IoTEventsClientConfig] = None,
         next_token: Optional["capo_iot_events.types.next_token.NextToken"] = None,
         max_results: Optional["capo_iot_events.types.max_results.MaxResults"] = None,
@@ -1147,8 +1147,8 @@ class IoTEventsClient:
 
     def list_input_routings(
         self,
-        input_identifier: "capo_iot_events.types.input_identifier.InputIdentifier",
         *,
+        input_identifier: "capo_iot_events.types.input_identifier.InputIdentifier",
         config_overrides: Optional[IoTEventsClientConfig] = None,
         max_results: Optional["capo_iot_events.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_iot_events.types.next_token.NextToken"] = None,
@@ -1256,8 +1256,8 @@ class IoTEventsClient:
 
     def list_tags_for_resource(
         self,
-        resource_arn: "capo_iot_events.types.amazon_resource_name.AmazonResourceName",
         *,
+        resource_arn: "capo_iot_events.types.amazon_resource_name.AmazonResourceName",
         config_overrides: Optional[IoTEventsClientConfig] = None,
     ) -> "capo_iot_events.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Lists the tags (metadata) you have assigned to the resource.</p>
@@ -1305,8 +1305,8 @@ class IoTEventsClient:
 
     def put_logging_options(
         self,
-        logging_options: "capo_iot_events.types.logging_options.LoggingOptions",
         *,
+        logging_options: "capo_iot_events.types.logging_options.LoggingOptions",
         config_overrides: Optional[IoTEventsClientConfig] = None,
     ) -> None:
         """<p>Sets or updates the AWS IoT Events logging options.</p> <p>If you update the value of any <code>loggingOptions</code> field, it takes up to one minute for the change to take effect. If you change the policy attached to the role you specified in the <code>roleArn</code> field (for example, to correct an invalid policy), it takes up to five minutes for that change to take effect.</p>
@@ -1353,8 +1353,8 @@ class IoTEventsClient:
 
     def start_detector_model_analysis(
         self,
-        detector_model_definition: "capo_iot_events.types.detector_model_definition.DetectorModelDefinition",
         *,
+        detector_model_definition: "capo_iot_events.types.detector_model_definition.DetectorModelDefinition",
         config_overrides: Optional[IoTEventsClientConfig] = None,
     ) -> "capo_iot_events.types.start_detector_model_analysis_response.StartDetectorModelAnalysisResponse":
         """<p>Performs an analysis of your detector model. For more information, see <a href="https://docs.aws.amazon.com/iotevents/latest/developerguide/iotevents-analyze-api.html">Troubleshooting a detector model</a> in the <i>AWS IoT Events Developer Guide</i>.</p>
@@ -1399,9 +1399,9 @@ class IoTEventsClient:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_iot_events.types.amazon_resource_name.AmazonResourceName",
         tags: "capo_iot_events.types.tags.Tags",
-        *,
         config_overrides: Optional[IoTEventsClientConfig] = None,
     ) -> "capo_iot_events.types.tag_resource_response.TagResourceResponse":
         """<p>Adds to or modifies the tags of the given resource. Tags are metadata that can be used to manage a resource.</p>
@@ -1452,9 +1452,9 @@ class IoTEventsClient:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_iot_events.types.amazon_resource_name.AmazonResourceName",
         tag_keys: "capo_iot_events.types.tag_keys.TagKeys",
-        *,
         config_overrides: Optional[IoTEventsClientConfig] = None,
     ) -> "capo_iot_events.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes the given tags (metadata) from the resource.</p>
@@ -1504,10 +1504,10 @@ class IoTEventsClient:
 
     def update_alarm_model(
         self,
+        *,
         alarm_model_name: "capo_iot_events.types.alarm_model_name.AlarmModelName",
         role_arn: "capo_iot_events.types.amazon_resource_name.AmazonResourceName",
         alarm_rule: "capo_iot_events.types.alarm_rule.AlarmRule",
-        *,
         config_overrides: Optional[IoTEventsClientConfig] = None,
         alarm_model_description: Optional[
             "capo_iot_events.types.alarm_model_description.AlarmModelDescription"
@@ -1588,10 +1588,10 @@ class IoTEventsClient:
 
     def update_detector_model(
         self,
+        *,
         detector_model_name: "capo_iot_events.types.detector_model_name.DetectorModelName",
         detector_model_definition: "capo_iot_events.types.detector_model_definition.DetectorModelDefinition",
         role_arn: "capo_iot_events.types.amazon_resource_name.AmazonResourceName",
-        *,
         config_overrides: Optional[IoTEventsClientConfig] = None,
         detector_model_description: Optional[
             "capo_iot_events.types.detector_model_description.DetectorModelDescription"
@@ -1656,9 +1656,9 @@ class IoTEventsClient:
 
     def update_input(
         self,
+        *,
         input_name: "capo_iot_events.types.input_name.InputName",
         input_definition: "capo_iot_events.types.input_definition.InputDefinition",
-        *,
         config_overrides: Optional[IoTEventsClientConfig] = None,
         input_description: Optional[
             "capo_iot_events.types.input_description.InputDescription"

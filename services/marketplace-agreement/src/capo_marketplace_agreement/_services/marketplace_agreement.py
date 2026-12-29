@@ -376,9 +376,9 @@ class MarketplaceAgreementClient:
 
     def accept_agreement_cancellation_request(
         self,
+        *,
         agreement_id: "capo_marketplace_agreement.types.agreement_id.AgreementId",
         agreement_cancellation_request_id: "capo_marketplace_agreement.types.agreement_cancellation_request_id.AgreementCancellationRequestId",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.accept_agreement_cancellation_request_output.AcceptAgreementCancellationRequestOutput":
         """<p>Allows buyers (acceptors) to accept a cancellation request that is in <code>PENDING_APPROVAL</code> status. Once accepted, the cancellation request transitions to <code>APPROVED</code> status and the agreement cancellation will be processed.</p> <note> <p>Only cancellation requests in <code>PENDING_APPROVAL</code> status can be accepted. A <code>ConflictException</code> is thrown if the cancellation request is in any other status.</p> </note>
@@ -452,9 +452,9 @@ class MarketplaceAgreementClient:
 
     def accept_agreement_payment_request(
         self,
+        *,
         payment_request_id: "capo_marketplace_agreement.types.payment_request_id.PaymentRequestId",
         agreement_id: "capo_marketplace_agreement.types.agreement_id.AgreementId",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         purchase_order_reference: Optional[
             "capo_marketplace_agreement.types.purchase_order_reference.PurchaseOrderReference"
@@ -534,8 +534,8 @@ class MarketplaceAgreementClient:
 
     def accept_agreement_request(
         self,
-        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         *,
+        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         purchase_orders: Optional[
             "capo_marketplace_agreement.types.purchase_orders.PurchaseOrders"
@@ -602,8 +602,8 @@ class MarketplaceAgreementClient:
 
     def batch_create_billing_adjustment_request(
         self,
-        billing_adjustment_request_entries: "capo_marketplace_agreement.types.batch_create_billing_adjustment_request_entry_list.BatchCreateBillingAdjustmentRequestEntryList",
         *,
+        billing_adjustment_request_entries: "capo_marketplace_agreement.types.batch_create_billing_adjustment_request_entry_list.BatchCreateBillingAdjustmentRequestEntryList",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.batch_create_billing_adjustment_request_output.BatchCreateBillingAdjustmentRequestOutput":
         """<p>Allows sellers (proposers) to submit billing adjustment requests for one or more invoices within an agreement. Each entry in the batch specifies an invoice and the adjustment amount. The operation returns successfully created adjustment request IDs and any errors for entries that failed to process.</p> <note> <p>Each entry requires a unique <code>clientToken</code> for idempotency.</p> </note>
@@ -679,8 +679,8 @@ class MarketplaceAgreementClient:
 
     def cancel_agreement(
         self,
-        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         *,
+        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> (
         "capo_marketplace_agreement.types.cancel_agreement_output.CancelAgreementOutput"
@@ -742,10 +742,10 @@ class MarketplaceAgreementClient:
 
     def cancel_agreement_cancellation_request(
         self,
+        *,
         agreement_id: "capo_marketplace_agreement.types.agreement_id.AgreementId",
         agreement_cancellation_request_id: "capo_marketplace_agreement.types.agreement_cancellation_request_id.AgreementCancellationRequestId",
         cancellation_reason: "capo_marketplace_agreement.types.agreement_cancellation_request_cancellation_reason.AgreementCancellationRequestCancellationReason",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.cancel_agreement_cancellation_request_output.CancelAgreementCancellationRequestOutput":
         """<p>Allows sellers (proposers) to withdraw an existing agreement cancellation request that is in a pending state. Once cancelled, the cancellation request transitions to <code>CANCELLED</code> status and can no longer be approved or rejected by the buyer.</p> <note> <p>Only cancellation requests in <code>PENDING_APPROVAL</code> status can be cancelled. A <code>ConflictException</code> is thrown if the cancellation request is in any other status.</p> </note>
@@ -837,9 +837,9 @@ class MarketplaceAgreementClient:
 
     def cancel_agreement_payment_request(
         self,
+        *,
         payment_request_id: "capo_marketplace_agreement.types.payment_request_id.PaymentRequestId",
         agreement_id: "capo_marketplace_agreement.types.agreement_id.AgreementId",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.cancel_agreement_payment_request_output.CancelAgreementPaymentRequestOutput":
         """<p>Allows sellers (proposers) to cancel a payment request that is in <code>PENDING_APPROVAL</code> status. Once cancelled, the payment request transitions to <code>CANCELLED</code> status and can no longer be accepted or rejected by the buyer.</p> <note> <p>Only payment requests in <code>PENDING_APPROVAL</code> status can be cancelled. A <code>ConflictException</code> is thrown if the payment request is in any other status.</p> </note>
@@ -913,8 +913,8 @@ class MarketplaceAgreementClient:
 
     def cancel_agreement_request(
         self,
-        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         *,
+        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.cancel_agreement_request_output.CancelAgreementRequestOutput":
         """<p>Allows buyers (acceptors) to cancel an agreement request that is in <code>PENDING_APPROVAL</code> status, or in <code>APPROVED</code> status when no agreement has been created from it. Once cancelled, the agreement request transitions to <code>CANCELLED</code> status and its open agreement approvals are cancelled.</p>
@@ -979,9 +979,9 @@ class MarketplaceAgreementClient:
 
     def create_agreement_request(
         self,
+        *,
         intent: "capo_marketplace_agreement.types.intent.Intent",
         requested_terms: "capo_marketplace_agreement.types.requested_term_list.RequestedTermList",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         client_token: Optional[
             "capo_marketplace_agreement.types.client_token.ClientToken"
@@ -1085,8 +1085,8 @@ class MarketplaceAgreementClient:
 
     def describe_agreement(
         self,
-        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         *,
+        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.describe_agreement_output.DescribeAgreementOutput":
         """<p>Provides details about an agreement, such as the proposer, acceptor, start date, and end date.</p>
@@ -1145,8 +1145,8 @@ class MarketplaceAgreementClient:
 
     def get_agreement_approval(
         self,
-        agreement_approval_id: "capo_marketplace_agreement.types.agreement_approval_id.AgreementApprovalId",
         *,
+        agreement_approval_id: "capo_marketplace_agreement.types.agreement_approval_id.AgreementApprovalId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.get_agreement_approval_output.GetAgreementApprovalOutput":
         """<p>Retrieves detailed information about a specific agreement approval, including its approval levels, the approvers at each level, and the decision of each approver. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation.</p>
@@ -1220,9 +1220,9 @@ class MarketplaceAgreementClient:
 
     def get_agreement_cancellation_request(
         self,
+        *,
         agreement_cancellation_request_id: "capo_marketplace_agreement.types.agreement_cancellation_request_id.AgreementCancellationRequestId",
         agreement_id: "capo_marketplace_agreement.types.agreement_id.AgreementId",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.get_agreement_cancellation_request_output.GetAgreementCancellationRequestOutput":
         """<p>Retrieves detailed information about a specific agreement cancellation request. Both sellers (proposers) and buyers (acceptors) can use this operation to view cancellation requests associated with their agreements.</p>
@@ -1300,8 +1300,8 @@ class MarketplaceAgreementClient:
 
     def get_agreement_contacts(
         self,
-        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         *,
+        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.get_agreement_contacts_output.GetAgreementContactsOutput":
         """<p>Obtains details about the acceptor's contact information for an active agreement that you participate in as the proposer, acceptor, or manufacturer.</p> <note> <p>If the acceptor's contact information isn't available, the operation succeeds but doesn't return <code>acceptorContact</code>. This happens when the acceptor didn't provide it, the information was removed, or the agreement isn't active.</p> </note>
@@ -1375,8 +1375,8 @@ class MarketplaceAgreementClient:
 
     def get_agreement_entitlements(
         self,
-        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         *,
+        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         max_results: Optional[
             "capo_marketplace_agreement.types.max_results.MaxResults"
@@ -1457,8 +1457,8 @@ class MarketplaceAgreementClient:
 
     def iter_get_agreement_entitlements(
         self,
-        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         *,
+        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         max_results: Optional[
             "capo_marketplace_agreement.types.max_results.MaxResults"
@@ -1470,8 +1470,8 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.get_agreement_entitlements(
-                agreement_id=agreement_id,
                 config_overrides=config_overrides,
+                agreement_id=agreement_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1485,9 +1485,9 @@ class MarketplaceAgreementClient:
 
     def get_agreement_payment_request(
         self,
+        *,
         payment_request_id: "capo_marketplace_agreement.types.payment_request_id.PaymentRequestId",
         agreement_id: "capo_marketplace_agreement.types.agreement_id.AgreementId",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.get_agreement_payment_request_output.GetAgreementPaymentRequestOutput":
         """<p>Retrieves detailed information about a specific payment request. Both sellers (proposers) and buyers (acceptors) can use this operation to view payment requests associated with their agreements. The response includes the current status, charge details, timestamps, and the charge ID if the request has been approved.</p> <note> <p>The calling identity must be either the acceptor or proposer of the payment request. A <code>ResourceNotFoundException</code> is returned if the payment request does not exist.</p> </note>
@@ -1560,8 +1560,8 @@ class MarketplaceAgreementClient:
 
     def get_agreement_request(
         self,
-        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         *,
+        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.get_agreement_request_output.GetAgreementRequestOutput":
         """<p>Retrieves detailed information about a specific agreement request, including its status, intent, approval requirement, and charges. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation.</p>
@@ -1625,8 +1625,8 @@ class MarketplaceAgreementClient:
 
     def get_agreement_request_approval_plans(
         self,
-        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         *,
+        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         max_results: Optional[
             "capo_marketplace_agreement.types.max_results.MaxResults"
@@ -1714,8 +1714,8 @@ class MarketplaceAgreementClient:
 
     def iter_get_agreement_request_approval_plans(
         self,
-        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         *,
+        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         max_results: Optional[
             "capo_marketplace_agreement.types.max_results.MaxResults"
@@ -1727,8 +1727,8 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.get_agreement_request_approval_plans(
-                agreement_request_id=agreement_request_id,
                 config_overrides=config_overrides,
+                agreement_request_id=agreement_request_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1742,8 +1742,8 @@ class MarketplaceAgreementClient:
 
     def get_agreement_request_terms(
         self,
-        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         *,
+        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         max_results: Optional[
             "capo_marketplace_agreement.types.agreement_request_terms_max_results.AgreementRequestTermsMaxResults"
@@ -1819,8 +1819,8 @@ class MarketplaceAgreementClient:
 
     def iter_get_agreement_request_terms(
         self,
-        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         *,
+        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         max_results: Optional[
             "capo_marketplace_agreement.types.agreement_request_terms_max_results.AgreementRequestTermsMaxResults"
@@ -1832,8 +1832,8 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.get_agreement_request_terms(
-                agreement_request_id=agreement_request_id,
                 config_overrides=config_overrides,
+                agreement_request_id=agreement_request_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1847,8 +1847,8 @@ class MarketplaceAgreementClient:
 
     def get_agreement_terms(
         self,
-        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         *,
+        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         max_results: Optional[
             "capo_marketplace_agreement.types.max_results.MaxResults"
@@ -1919,8 +1919,8 @@ class MarketplaceAgreementClient:
 
     def iter_get_agreement_terms(
         self,
-        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         *,
+        agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         max_results: Optional[
             "capo_marketplace_agreement.types.max_results.MaxResults"
@@ -1932,8 +1932,8 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.get_agreement_terms(
-                agreement_id=agreement_id,
                 config_overrides=config_overrides,
+                agreement_id=agreement_id,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1947,9 +1947,9 @@ class MarketplaceAgreementClient:
 
     def get_billing_adjustment_request(
         self,
+        *,
         agreement_id: "capo_marketplace_agreement.types.agreement_id.AgreementId",
         billing_adjustment_request_id: "capo_marketplace_agreement.types.billing_adjustment_request_id.BillingAdjustmentRequestId",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.get_billing_adjustment_request_output.GetBillingAdjustmentRequestOutput":
         """<p>Retrieves detailed information about a specific billing adjustment request. Sellers (proposers) can use this operation to view the status and details of a billing adjustment request they submitted.</p>
@@ -2015,8 +2015,8 @@ class MarketplaceAgreementClient:
 
     def list_agreement_approvals(
         self,
-        party_type: "capo_marketplace_agreement.types.agreement_approval_party_type.AgreementApprovalPartyType",
         *,
+        party_type: "capo_marketplace_agreement.types.agreement_approval_party_type.AgreementApprovalPartyType",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         catalog: Optional["capo_marketplace_agreement.types.catalog.Catalog"] = None,
         agreement_request_id: Optional[
@@ -2113,8 +2113,8 @@ class MarketplaceAgreementClient:
 
     def iter_list_agreement_approvals(
         self,
-        party_type: "capo_marketplace_agreement.types.agreement_approval_party_type.AgreementApprovalPartyType",
         *,
+        party_type: "capo_marketplace_agreement.types.agreement_approval_party_type.AgreementApprovalPartyType",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         catalog: Optional["capo_marketplace_agreement.types.catalog.Catalog"] = None,
         agreement_request_id: Optional[
@@ -2136,9 +2136,9 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.list_agreement_approvals(
-                party_type=party_type,
                 config_overrides=config_overrides,
                 catalog=catalog,
+                party_type=party_type,
                 agreement_request_id=agreement_request_id,
                 approval_type=approval_type,
                 status=status,
@@ -2155,8 +2155,8 @@ class MarketplaceAgreementClient:
 
     def list_agreement_cancellation_requests(
         self,
-        party_type: "capo_marketplace_agreement.types.party_type.PartyType",
         *,
+        party_type: "capo_marketplace_agreement.types.party_type.PartyType",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         agreement_id: Optional[
             "capo_marketplace_agreement.types.agreement_id.AgreementId"
@@ -2253,8 +2253,8 @@ class MarketplaceAgreementClient:
 
     def iter_list_agreement_cancellation_requests(
         self,
-        party_type: "capo_marketplace_agreement.types.party_type.PartyType",
         *,
+        party_type: "capo_marketplace_agreement.types.party_type.PartyType",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         agreement_id: Optional[
             "capo_marketplace_agreement.types.agreement_id.AgreementId"
@@ -2276,8 +2276,8 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.list_agreement_cancellation_requests(
-                party_type=party_type,
                 config_overrides=config_overrides,
+                party_type=party_type,
                 agreement_id=agreement_id,
                 status=status,
                 agreement_type=agreement_type,
@@ -2414,9 +2414,9 @@ class MarketplaceAgreementClient:
 
     def list_agreement_invoice_line_items(
         self,
+        *,
         agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         group_by: "capo_marketplace_agreement.types.line_item_group_by.LineItemGroupBy",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         invoice_id: Optional[
             "capo_marketplace_agreement.types.resource_id.ResourceId"
@@ -2524,9 +2524,9 @@ class MarketplaceAgreementClient:
 
     def iter_list_agreement_invoice_line_items(
         self,
+        *,
         agreement_id: "capo_marketplace_agreement.types.resource_id.ResourceId",
         group_by: "capo_marketplace_agreement.types.line_item_group_by.LineItemGroupBy",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         invoice_id: Optional[
             "capo_marketplace_agreement.types.resource_id.ResourceId"
@@ -2553,9 +2553,9 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.list_agreement_invoice_line_items(
+                config_overrides=config_overrides,
                 agreement_id=agreement_id,
                 group_by=group_by,
-                config_overrides=config_overrides,
                 invoice_id=invoice_id,
                 invoice_type=invoice_type,
                 invoice_billing_period=invoice_billing_period,
@@ -2576,8 +2576,8 @@ class MarketplaceAgreementClient:
 
     def list_agreement_payment_requests(
         self,
-        party_type: "capo_marketplace_agreement.types.party_type.PartyType",
         *,
+        party_type: "capo_marketplace_agreement.types.party_type.PartyType",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         agreement_type: Optional[
             "capo_marketplace_agreement.types.agreement_type.AgreementType"
@@ -2669,8 +2669,8 @@ class MarketplaceAgreementClient:
 
     def iter_list_agreement_payment_requests(
         self,
-        party_type: "capo_marketplace_agreement.types.party_type.PartyType",
         *,
+        party_type: "capo_marketplace_agreement.types.party_type.PartyType",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         agreement_type: Optional[
             "capo_marketplace_agreement.types.agreement_type.AgreementType"
@@ -2692,8 +2692,8 @@ class MarketplaceAgreementClient:
         _token = next_token
         while True:
             _response = self.list_agreement_payment_requests(
-                party_type=party_type,
                 config_overrides=config_overrides,
+                party_type=party_type,
                 agreement_type=agreement_type,
                 catalog=catalog,
                 agreement_id=agreement_id,
@@ -3069,10 +3069,10 @@ class MarketplaceAgreementClient:
 
     def reject_agreement_cancellation_request(
         self,
+        *,
         agreement_id: "capo_marketplace_agreement.types.agreement_id.AgreementId",
         agreement_cancellation_request_id: "capo_marketplace_agreement.types.agreement_cancellation_request_id.AgreementCancellationRequestId",
         rejection_reason: "capo_marketplace_agreement.types.agreement_cancellation_request_rejection_reason.AgreementCancellationRequestRejectionReason",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.reject_agreement_cancellation_request_output.RejectAgreementCancellationRequestOutput":
         """<p>Allows buyers (acceptors) to reject a cancellation request that is in <code>PENDING_APPROVAL</code> status. Once rejected, the cancellation request transitions to <code>REJECTED</code> status and the agreement remains active. Buyers must provide a reason for the rejection.</p> <note> <p>Only cancellation requests in <code>PENDING_APPROVAL</code> status can be rejected. A <code>ConflictException</code> is thrown if the cancellation request is in any other status.</p> </note>
@@ -3159,9 +3159,9 @@ class MarketplaceAgreementClient:
 
     def reject_agreement_payment_request(
         self,
+        *,
         payment_request_id: "capo_marketplace_agreement.types.payment_request_id.PaymentRequestId",
         agreement_id: "capo_marketplace_agreement.types.agreement_id.AgreementId",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         rejection_reason: Optional[
             "capo_marketplace_agreement.types.payment_request_rejection_reason.PaymentRequestRejectionReason"
@@ -3356,9 +3356,9 @@ class MarketplaceAgreementClient:
 
     def send_agreement_cancellation_request(
         self,
+        *,
         agreement_id: "capo_marketplace_agreement.types.agreement_id.AgreementId",
         reason_code: "capo_marketplace_agreement.types.agreement_cancellation_request_reason_code.AgreementCancellationRequestReasonCode",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         client_token: Optional[
             "capo_marketplace_agreement.types.client_token.ClientToken"
@@ -3461,11 +3461,11 @@ class MarketplaceAgreementClient:
 
     def send_agreement_payment_request(
         self,
+        *,
         agreement_id: "capo_marketplace_agreement.types.agreement_id.AgreementId",
         term_id: "capo_marketplace_agreement.types.term_id.TermId",
         name: "capo_marketplace_agreement.types.payment_request_name.PaymentRequestName",
         charge_amount: "capo_marketplace_agreement.types.positive_amount_upto8_decimals.PositiveAmountUpto8Decimals",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         client_token: Optional[
             "capo_marketplace_agreement.types.client_token.ClientToken"
@@ -3573,9 +3573,9 @@ class MarketplaceAgreementClient:
 
     def start_agreement_approvals(
         self,
+        *,
         agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
         plan_inputs: "capo_marketplace_agreement.types.agreement_approval_plan_inputs.AgreementApprovalPlanInputs",
-        *,
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
         purchase_orders: Optional[
             "capo_marketplace_agreement.types.agreement_approval_purchase_orders.AgreementApprovalPurchaseOrders"
@@ -3658,8 +3658,8 @@ class MarketplaceAgreementClient:
 
     def update_purchase_orders(
         self,
-        purchase_orders: "capo_marketplace_agreement.types.purchase_orders.PurchaseOrders",
         *,
+        purchase_orders: "capo_marketplace_agreement.types.purchase_orders.PurchaseOrders",
         config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
     ) -> "capo_marketplace_agreement.types.update_purchase_orders_output.UpdatePurchaseOrdersOutput":
         """<p>Allows acceptors to associate purchase orders with agreement charges after an agreement is created.</p>

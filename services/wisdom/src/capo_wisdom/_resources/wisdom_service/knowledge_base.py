@@ -81,9 +81,9 @@ class KnowledgeBase:
 
     def create(
         self,
+        *,
         name: "capo_wisdom.types.name.Name",
         knowledge_base_type: "capo_wisdom.types.knowledge_base_type.KnowledgeBaseType",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         client_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -167,8 +167,8 @@ class KnowledgeBase:
 
     def read(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_knowledge_base_response.GetKnowledgeBaseResponse":
         """<p>Retrieves information about the knowledge base.</p>
@@ -214,8 +214,8 @@ class KnowledgeBase:
 
     def delete(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.delete_knowledge_base_response.DeleteKnowledgeBaseResponse":
         """<p>Deletes the knowledge base.</p> <note> <p>When you use this API to delete an external knowledge base such as Salesforce or ServiceNow, you must also delete the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/Welcome.html">Amazon AppIntegrations</a> DataIntegration. This is because you can't reuse the DataIntegration after it's been associated with an external knowledge base. However, you can delete and recreate it. See <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_DeleteDataIntegration.html">DeleteDataIntegration</a> and <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a> in the <i>Amazon AppIntegrations API Reference</i>.</p> </note>
@@ -314,9 +314,9 @@ class KnowledgeBase:
 
     def delete_import_job(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         import_job_id: "capo_wisdom.types.uuid.Uuid",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.delete_import_job_response.DeleteImportJobResponse":
         """<p>Deletes the quick response import job.</p>
@@ -365,9 +365,9 @@ class KnowledgeBase:
 
     def get_import_job(
         self,
+        *,
         import_job_id: "capo_wisdom.types.uuid.Uuid",
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_import_job_response.GetImportJobResponse":
         """<p>Retrieves the started import job.</p>
@@ -423,8 +423,8 @@ class KnowledgeBase:
 
     def list_import_jobs(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -479,8 +479,8 @@ class KnowledgeBase:
 
     def remove_knowledge_base_template_uri(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.remove_knowledge_base_template_uri_response.RemoveKnowledgeBaseTemplateUriResponse":
         """<p>Removes a URI template from a knowledge base.</p>
@@ -526,9 +526,9 @@ class KnowledgeBase:
 
     def search_content(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_wisdom.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -584,9 +584,9 @@ class KnowledgeBase:
 
     def search_quick_responses(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_wisdom.types.quick_response_search_expression.QuickResponseSearchExpression",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         next_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -676,9 +676,9 @@ class KnowledgeBase:
 
     def start_content_upload(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         content_type: "capo_wisdom.types.content_type.ContentType",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         presigned_url_time_to_live: Optional[
             "capo_wisdom.types.time_to_live.TimeToLive"
@@ -742,10 +742,10 @@ class KnowledgeBase:
 
     def start_import_job(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         import_job_type: "capo_wisdom.types.import_job_type.ImportJobType",
         upload_id: "capo_wisdom.types.upload_id.UploadId",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
         client_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -822,9 +822,9 @@ class KnowledgeBase:
 
     def update_knowledge_base_template_uri(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         template_uri: "capo_wisdom.types.uri.Uri",
-        *,
         config_overrides: Optional[WisdomClientConfig] = None,
     ) -> "capo_wisdom.types.update_knowledge_base_template_uri_response.UpdateKnowledgeBaseTemplateUriResponse":
         """<p>Updates the template URI of a knowledge base. This is only supported for knowledge bases of type EXTERNAL. Include a single variable in <code>${variable}</code> format; this interpolated by Wisdom using ingested content. For example, if you ingest a Salesforce article, it has an <code>Id</code> value, and you can set the template URI to <code>https://myInstanceName.lightning.force.com/lightning/r/Knowledge__kav/*${Id}*/view</code>. </p>
@@ -877,9 +877,9 @@ class AsyncKnowledgeBase:
 
     async def create(
         self,
+        *,
         name: "capo_wisdom.types.name.Name",
         knowledge_base_type: "capo_wisdom.types.knowledge_base_type.KnowledgeBaseType",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
         client_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -964,8 +964,8 @@ class AsyncKnowledgeBase:
 
     async def read(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_knowledge_base_response.GetKnowledgeBaseResponse":
         """<p>Retrieves information about the knowledge base.</p>
@@ -1012,8 +1012,8 @@ class AsyncKnowledgeBase:
 
     async def delete(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
     ) -> "capo_wisdom.types.delete_knowledge_base_response.DeleteKnowledgeBaseResponse":
         """<p>Deletes the knowledge base.</p> <note> <p>When you use this API to delete an external knowledge base such as Salesforce or ServiceNow, you must also delete the <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/Welcome.html">Amazon AppIntegrations</a> DataIntegration. This is because you can't reuse the DataIntegration after it's been associated with an external knowledge base. However, you can delete and recreate it. See <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_DeleteDataIntegration.html">DeleteDataIntegration</a> and <a href="https://docs.aws.amazon.com/appintegrations/latest/APIReference/API_CreateDataIntegration.html">CreateDataIntegration</a> in the <i>Amazon AppIntegrations API Reference</i>.</p> </note>
@@ -1114,9 +1114,9 @@ class AsyncKnowledgeBase:
 
     async def delete_import_job(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         import_job_id: "capo_wisdom.types.uuid.Uuid",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
     ) -> "capo_wisdom.types.delete_import_job_response.DeleteImportJobResponse":
         """<p>Deletes the quick response import job.</p>
@@ -1166,9 +1166,9 @@ class AsyncKnowledgeBase:
 
     async def get_import_job(
         self,
+        *,
         import_job_id: "capo_wisdom.types.uuid.Uuid",
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
     ) -> "capo_wisdom.types.get_import_job_response.GetImportJobResponse":
         """<p>Retrieves the started import job.</p>
@@ -1225,8 +1225,8 @@ class AsyncKnowledgeBase:
 
     async def list_import_jobs(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
         next_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -1282,8 +1282,8 @@ class AsyncKnowledgeBase:
 
     async def remove_knowledge_base_template_uri(
         self,
-        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         *,
+        knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
     ) -> "capo_wisdom.types.remove_knowledge_base_template_uri_response.RemoveKnowledgeBaseTemplateUriResponse":
         """<p>Removes a URI template from a knowledge base.</p>
@@ -1330,9 +1330,9 @@ class AsyncKnowledgeBase:
 
     async def search_content(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_wisdom.types.search_expression.SearchExpression",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
         next_token: Optional["capo_wisdom.types.next_token.NextToken"] = None,
         max_results: Optional["capo_wisdom.types.max_results.MaxResults"] = None,
@@ -1389,9 +1389,9 @@ class AsyncKnowledgeBase:
 
     async def search_quick_responses(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         search_expression: "capo_wisdom.types.quick_response_search_expression.QuickResponseSearchExpression",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
         next_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -1482,9 +1482,9 @@ class AsyncKnowledgeBase:
 
     async def start_content_upload(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         content_type: "capo_wisdom.types.content_type.ContentType",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
         presigned_url_time_to_live: Optional[
             "capo_wisdom.types.time_to_live.TimeToLive"
@@ -1549,10 +1549,10 @@ class AsyncKnowledgeBase:
 
     async def start_import_job(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         import_job_type: "capo_wisdom.types.import_job_type.ImportJobType",
         upload_id: "capo_wisdom.types.upload_id.UploadId",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
         client_token: Optional[
             "capo_wisdom.types.non_empty_string.NonEmptyString"
@@ -1630,9 +1630,9 @@ class AsyncKnowledgeBase:
 
     async def update_knowledge_base_template_uri(
         self,
+        *,
         knowledge_base_id: "capo_wisdom.types.uuid_or_arn.UuidOrArn",
         template_uri: "capo_wisdom.types.uri.Uri",
-        *,
         config_overrides: Optional[AsyncWisdomClientConfig] = None,
     ) -> "capo_wisdom.types.update_knowledge_base_template_uri_response.UpdateKnowledgeBaseTemplateUriResponse":
         """<p>Updates the template URI of a knowledge base. This is only supported for knowledge bases of type EXTERNAL. Include a single variable in <code>${variable}</code> format; this interpolated by Wisdom using ingested content. For example, if you ingest a Salesforce article, it has an <code>Id</code> value, and you can set the template URI to <code>https://myInstanceName.lightning.force.com/lightning/r/Knowledge__kav/*${Id}*/view</code>. </p>

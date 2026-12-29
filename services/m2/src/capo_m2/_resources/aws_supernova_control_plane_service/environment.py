@@ -55,10 +55,10 @@ class Environment:
 
     def create(
         self,
+        *,
         name: "capo_m2.types.entity_name.EntityName",
         instance_type: "capo_m2.types.string20.String20",
         engine_type: "capo_m2.types.engine_type.EngineType",
-        *,
         config_overrides: Optional[m2ClientConfig] = None,
         description: Optional[
             "capo_m2.types.entity_description.EntityDescription"
@@ -168,8 +168,8 @@ class Environment:
 
     def read(
         self,
-        environment_id: "capo_m2.types.identifier.Identifier",
         *,
+        environment_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
     ) -> "capo_m2.types.get_environment_response.GetEnvironmentResponse":
         """<p>Describes a specific runtime environment.</p>
@@ -217,8 +217,8 @@ class Environment:
 
     def update(
         self,
-        environment_id: "capo_m2.types.identifier.Identifier",
         *,
+        environment_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
         desired_capacity: Optional["capo_m2.types.capacity_value.CapacityValue"] = None,
         instance_type: Optional["capo_m2.types.string20.String20"] = None,
@@ -294,8 +294,8 @@ class Environment:
 
     def delete(
         self,
-        environment_id: "capo_m2.types.identifier.Identifier",
         *,
+        environment_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[m2ClientConfig] = None,
     ) -> "capo_m2.types.delete_environment_response.DeleteEnvironmentResponse":
         """<p>Deletes a specific runtime environment. The environment cannot contain deployed applications. If it does, you must delete those applications before you delete the environment.</p>
@@ -408,10 +408,10 @@ class AsyncEnvironment:
 
     async def create(
         self,
+        *,
         name: "capo_m2.types.entity_name.EntityName",
         instance_type: "capo_m2.types.string20.String20",
         engine_type: "capo_m2.types.engine_type.EngineType",
-        *,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         description: Optional[
             "capo_m2.types.entity_description.EntityDescription"
@@ -522,8 +522,8 @@ class AsyncEnvironment:
 
     async def read(
         self,
-        environment_id: "capo_m2.types.identifier.Identifier",
         *,
+        environment_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.get_environment_response.GetEnvironmentResponse":
         """<p>Describes a specific runtime environment.</p>
@@ -572,8 +572,8 @@ class AsyncEnvironment:
 
     async def update(
         self,
-        environment_id: "capo_m2.types.identifier.Identifier",
         *,
+        environment_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         desired_capacity: Optional["capo_m2.types.capacity_value.CapacityValue"] = None,
         instance_type: Optional["capo_m2.types.string20.String20"] = None,
@@ -650,8 +650,8 @@ class AsyncEnvironment:
 
     async def delete(
         self,
-        environment_id: "capo_m2.types.identifier.Identifier",
         *,
+        environment_id: "capo_m2.types.identifier.Identifier",
         config_overrides: Optional[Asyncm2ClientConfig] = None,
     ) -> "capo_m2.types.delete_environment_response.DeleteEnvironmentResponse":
         """<p>Deletes a specific runtime environment. The environment cannot contain deployed applications. If it does, you must delete those applications before you delete the environment.</p>

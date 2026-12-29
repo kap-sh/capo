@@ -325,9 +325,9 @@ class ServerlessApplicationRepositoryClient:
 
     def create_application_version(
         self,
+        *,
         application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         semantic_version: "capo_serverlessapplicationrepository.types.__string.__string",
-        *,
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
         source_code_archive_url: Optional[
             "capo_serverlessapplicationrepository.types.__string.__string"
@@ -401,8 +401,8 @@ class ServerlessApplicationRepositoryClient:
 
     def create_cloud_formation_change_set(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
         capabilities: Optional[
             "capo_serverlessapplicationrepository.types.__list_of__string.__listOf__string"
@@ -521,8 +521,8 @@ class ServerlessApplicationRepositoryClient:
 
     def create_cloud_formation_template(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
         semantic_version: Optional[
             "capo_serverlessapplicationrepository.types.__string.__string"
@@ -576,8 +576,8 @@ class ServerlessApplicationRepositoryClient:
 
     def delete_application(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
     ) -> None:
         """<p>Deletes the specified application.</p>
@@ -624,8 +624,8 @@ class ServerlessApplicationRepositoryClient:
 
     def get_application(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
         semantic_version: Optional[
             "capo_serverlessapplicationrepository.types.__string.__string"
@@ -679,8 +679,8 @@ class ServerlessApplicationRepositoryClient:
 
     def get_application_policy(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
     ) -> "capo_serverlessapplicationrepository.types.get_application_policy_response.GetApplicationPolicyResponse":
         """<p>Retrieves the policy for the application.</p>
@@ -728,9 +728,9 @@ class ServerlessApplicationRepositoryClient:
 
     def get_cloud_formation_template(
         self,
+        *,
         application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         template_id: "capo_serverlessapplicationrepository.types.__string.__string",
-        *,
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
     ) -> "capo_serverlessapplicationrepository.types.get_cloud_formation_template_response.GetCloudFormationTemplateResponse":
         r"""<p>Gets the specified AWS CloudFormation template.</p>
@@ -780,8 +780,8 @@ class ServerlessApplicationRepositoryClient:
 
     def list_application_dependencies(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
         max_items: Optional[
             "capo_serverlessapplicationrepository.types.max_items.MaxItems"
@@ -847,8 +847,8 @@ class ServerlessApplicationRepositoryClient:
 
     def iter_list_application_dependencies(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
         max_items: Optional[
             "capo_serverlessapplicationrepository.types.max_items.MaxItems"
@@ -863,8 +863,8 @@ class ServerlessApplicationRepositoryClient:
         _token = next_token
         while True:
             _response = self.list_application_dependencies(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 max_items=max_items,
                 next_token=_token,
                 semantic_version=semantic_version,
@@ -957,8 +957,8 @@ class ServerlessApplicationRepositoryClient:
 
     def list_application_versions(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
         max_items: Optional[
             "capo_serverlessapplicationrepository.types.max_items.MaxItems"
@@ -1018,8 +1018,8 @@ class ServerlessApplicationRepositoryClient:
 
     def iter_list_application_versions(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
         max_items: Optional[
             "capo_serverlessapplicationrepository.types.max_items.MaxItems"
@@ -1031,8 +1031,8 @@ class ServerlessApplicationRepositoryClient:
         _token = next_token
         while True:
             _response = self.list_application_versions(
-                application_id=application_id,
                 config_overrides=config_overrides,
+                application_id=application_id,
                 max_items=max_items,
                 next_token=_token,
             )
@@ -1044,8 +1044,8 @@ class ServerlessApplicationRepositoryClient:
 
     def put_application_policy(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
         statements: Optional[
             "capo_serverlessapplicationrepository.types.__list_of_application_policy_statement.__listOfApplicationPolicyStatement"
@@ -1099,8 +1099,8 @@ class ServerlessApplicationRepositoryClient:
 
     def unshare_application(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
         organization_id: Optional[
             "capo_serverlessapplicationrepository.types.__string.__string"
@@ -1152,8 +1152,8 @@ class ServerlessApplicationRepositoryClient:
 
     def update_application(
         self,
-        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         *,
+        application_id: "capo_serverlessapplicationrepository.types.__string.__string",
         config_overrides: Optional[ServerlessApplicationRepositoryClientConfig] = None,
         author: Optional[
             "capo_serverlessapplicationrepository.types.__string.__string"

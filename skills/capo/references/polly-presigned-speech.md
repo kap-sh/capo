@@ -10,7 +10,7 @@ from capo_polly import AsyncPollyClient
 
 async def speech_url(text: str) -> str:
     async with AsyncPollyClient(region="us-east-1") as polly:
-        return await polly.presigned_synthesize_speech("mp3", text, "Joanna", expire_in=600)
+        return await polly.presigned_synthesize_speech(output_format="mp3", text=text, voice_id="Joanna", expire_in=600)
 ```
 
 With `PollyClient`, use `with` and call the same method without `await`.
@@ -48,7 +48,7 @@ from capo_polly import AsyncPollyClient
 
 
 async def speech_bytes(polly: AsyncPollyClient, text: str) -> bytes:
-    async with polly.synthesize_speech("mp3", text, "Joanna") as result:
+    async with polly.synthesize_speech(output_format="mp3", text=text, voice_id="Joanna") as result:
         return b"".join([chunk async for chunk in result["audio_stream"]])
 ```
 

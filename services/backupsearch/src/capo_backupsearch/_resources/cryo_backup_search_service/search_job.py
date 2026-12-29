@@ -46,8 +46,8 @@ class SearchJob:
 
     def create(
         self,
-        search_scope: "capo_backupsearch.types.search_scope.SearchScope",
         *,
+        search_scope: "capo_backupsearch.types.search_scope.SearchScope",
         config_overrides: Optional[BackupSearchClientConfig] = None,
         tags: Optional["capo_backupsearch.types.tag_map.TagMap"] = None,
         name: Optional[str] = None,
@@ -121,8 +121,8 @@ class SearchJob:
 
     def read(
         self,
-        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[BackupSearchClientConfig] = None,
     ) -> "capo_backupsearch.types.get_search_job_output.GetSearchJobOutput":
         """<p>This operation retrieves metadata of a search job, including its progress.</p>
@@ -170,8 +170,8 @@ class SearchJob:
 
     def update(
         self,
-        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[BackupSearchClientConfig] = None,
     ) -> "capo_backupsearch.types.stop_search_job_output.StopSearchJobOutput":
         """<p>This operations ends a search job.</p> <p>Only a search job with a status of <code>RUNNING</code> can be stopped.</p>
@@ -283,8 +283,8 @@ class AsyncSearchJob:
 
     async def create(
         self,
-        search_scope: "capo_backupsearch.types.search_scope.SearchScope",
         *,
+        search_scope: "capo_backupsearch.types.search_scope.SearchScope",
         config_overrides: Optional[AsyncBackupSearchClientConfig] = None,
         tags: Optional["capo_backupsearch.types.tag_map.TagMap"] = None,
         name: Optional[str] = None,
@@ -359,8 +359,8 @@ class AsyncSearchJob:
 
     async def read(
         self,
-        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[AsyncBackupSearchClientConfig] = None,
     ) -> "capo_backupsearch.types.get_search_job_output.GetSearchJobOutput":
         """<p>This operation retrieves metadata of a search job, including its progress.</p>
@@ -409,8 +409,8 @@ class AsyncSearchJob:
 
     async def update(
         self,
-        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         *,
+        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
         config_overrides: Optional[AsyncBackupSearchClientConfig] = None,
     ) -> "capo_backupsearch.types.stop_search_job_output.StopSearchJobOutput":
         """<p>This operations ends a search job.</p> <p>Only a search job with a status of <code>RUNNING</code> can be stopped.</p>

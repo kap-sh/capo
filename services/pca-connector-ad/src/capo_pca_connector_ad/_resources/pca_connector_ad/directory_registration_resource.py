@@ -46,8 +46,8 @@ class DirectoryRegistrationResource:
 
     def create(
         self,
-        directory_id: "capo_pca_connector_ad.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_pca_connector_ad.types.directory_id.DirectoryId",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -107,8 +107,8 @@ class DirectoryRegistrationResource:
 
     def read(
         self,
-        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         *,
+        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_directory_registration_response.GetDirectoryRegistrationResponse":
         """<p>A structure that contains information about your directory registration.</p>
@@ -156,8 +156,8 @@ class DirectoryRegistrationResource:
 
     def delete(
         self,
-        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         *,
+        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         config_overrides: Optional[PcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes a directory registration. Deleting a directory registration deauthorizes Amazon Web Services Private CA with the directory. </p>
@@ -262,8 +262,8 @@ class AsyncDirectoryRegistrationResource:
 
     async def create(
         self,
-        directory_id: "capo_pca_connector_ad.types.directory_id.DirectoryId",
         *,
+        directory_id: "capo_pca_connector_ad.types.directory_id.DirectoryId",
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
         client_token: Optional[
             "capo_pca_connector_ad.types.client_token.ClientToken"
@@ -324,8 +324,8 @@ class AsyncDirectoryRegistrationResource:
 
     async def read(
         self,
-        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         *,
+        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
     ) -> "capo_pca_connector_ad.types.get_directory_registration_response.GetDirectoryRegistrationResponse":
         """<p>A structure that contains information about your directory registration.</p>
@@ -374,8 +374,8 @@ class AsyncDirectoryRegistrationResource:
 
     async def delete(
         self,
-        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         *,
+        directory_registration_arn: "capo_pca_connector_ad.types.directory_registration_arn.DirectoryRegistrationArn",
         config_overrides: Optional[AsyncPcaConnectorAdClientConfig] = None,
     ) -> None:
         """<p>Deletes a directory registration. Deleting a directory registration deauthorizes Amazon Web Services Private CA with the directory. </p>

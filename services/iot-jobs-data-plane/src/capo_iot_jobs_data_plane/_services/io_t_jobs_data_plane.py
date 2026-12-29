@@ -179,9 +179,9 @@ class IoTJobsDataPlaneClient:
 
     def describe_job_execution(
         self,
+        *,
         job_id: "capo_iot_jobs_data_plane.types.describe_job_execution_job_id.DescribeJobExecutionJobId",
         thing_name: "capo_iot_jobs_data_plane.types.thing_name.ThingName",
-        *,
         config_overrides: Optional[IoTJobsDataPlaneClientConfig] = None,
         include_job_document: Optional[
             "capo_iot_jobs_data_plane.types.include_job_document.IncludeJobDocument"
@@ -244,8 +244,8 @@ class IoTJobsDataPlaneClient:
 
     def get_pending_job_executions(
         self,
-        thing_name: "capo_iot_jobs_data_plane.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot_jobs_data_plane.types.thing_name.ThingName",
         config_overrides: Optional[IoTJobsDataPlaneClientConfig] = None,
     ) -> "capo_iot_jobs_data_plane.types.get_pending_job_executions_response.GetPendingJobExecutionsResponse":
         """<p>Gets the list of all jobs for a thing that are not in a terminal status.</p> <p>Requires permission to access the <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions">GetPendingJobExecutions</a> action.</p>
@@ -293,9 +293,9 @@ class IoTJobsDataPlaneClient:
 
     def start_command_execution(
         self,
+        *,
         target_arn: "capo_iot_jobs_data_plane.types.target_arn.TargetArn",
         command_arn: "capo_iot_jobs_data_plane.types.command_arn.CommandArn",
-        *,
         config_overrides: Optional[IoTJobsDataPlaneClientConfig] = None,
         parameters: Optional[
             "capo_iot_jobs_data_plane.types.command_execution_parameter_map.CommandExecutionParameterMap"
@@ -365,8 +365,8 @@ class IoTJobsDataPlaneClient:
 
     def start_next_pending_job_execution(
         self,
-        thing_name: "capo_iot_jobs_data_plane.types.thing_name.ThingName",
         *,
+        thing_name: "capo_iot_jobs_data_plane.types.thing_name.ThingName",
         config_overrides: Optional[IoTJobsDataPlaneClientConfig] = None,
         status_details: Optional[
             "capo_iot_jobs_data_plane.types.details_map.DetailsMap"
@@ -426,10 +426,10 @@ class IoTJobsDataPlaneClient:
 
     def update_job_execution(
         self,
+        *,
         job_id: "capo_iot_jobs_data_plane.types.job_id.JobId",
         thing_name: "capo_iot_jobs_data_plane.types.thing_name.ThingName",
         status: "capo_iot_jobs_data_plane.types.job_execution_status.JobExecutionStatus",
-        *,
         config_overrides: Optional[IoTJobsDataPlaneClientConfig] = None,
         status_details: Optional[
             "capo_iot_jobs_data_plane.types.details_map.DetailsMap"

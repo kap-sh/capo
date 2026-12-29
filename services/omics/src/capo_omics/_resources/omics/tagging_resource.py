@@ -37,8 +37,8 @@ class TaggingResource:
 
     def list(
         self,
-        resource_arn: "capo_omics.types.tag_arn.TagArn",
         *,
+        resource_arn: "capo_omics.types.tag_arn.TagArn",
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves a list of tags for a resource.</p>
@@ -89,9 +89,9 @@ class TaggingResource:
 
     def tag_resource(
         self,
+        *,
         resource_arn: "capo_omics.types.tag_arn.TagArn",
         tags: "capo_omics.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.tag_resource_response.TagResourceResponse":
         """<p>Tags a resource.</p>
@@ -144,9 +144,9 @@ class TaggingResource:
 
     def untag_resource(
         self,
+        *,
         resource_arn: "capo_omics.types.tag_arn.TagArn",
         tag_keys: "capo_omics.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[OmicsClientConfig] = None,
     ) -> "capo_omics.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a resource.</p>
@@ -204,8 +204,8 @@ class AsyncTaggingResource:
 
     async def list(
         self,
-        resource_arn: "capo_omics.types.tag_arn.TagArn",
         *,
+        resource_arn: "capo_omics.types.tag_arn.TagArn",
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.list_tags_for_resource_response.ListTagsForResourceResponse":
         """<p>Retrieves a list of tags for a resource.</p>
@@ -257,9 +257,9 @@ class AsyncTaggingResource:
 
     async def tag_resource(
         self,
+        *,
         resource_arn: "capo_omics.types.tag_arn.TagArn",
         tags: "capo_omics.types.tag_map.TagMap",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.tag_resource_response.TagResourceResponse":
         """<p>Tags a resource.</p>
@@ -313,9 +313,9 @@ class AsyncTaggingResource:
 
     async def untag_resource(
         self,
+        *,
         resource_arn: "capo_omics.types.tag_arn.TagArn",
         tag_keys: "capo_omics.types.tag_key_list.TagKeyList",
-        *,
         config_overrides: Optional[AsyncOmicsClientConfig] = None,
     ) -> "capo_omics.types.untag_resource_response.UntagResourceResponse":
         """<p>Removes tags from a resource.</p>

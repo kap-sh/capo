@@ -33,8 +33,8 @@ class DefaultViewAssociation:
 
     def put(
         self,
-        view_arn: str,
         *,
+        view_arn: str,
         config_overrides: Optional[ResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.associate_default_view_output.AssociateDefaultViewOutput":
         """<p>Sets the specified view as the default for the Amazon Web Services Region in which you call this operation. When a user performs a <a>Search</a> that doesn't explicitly specify which view to use, then Amazon Web Services Resource Explorer automatically chooses this default view for searches performed in this Amazon Web Services Region.</p> <p>If an Amazon Web Services Region doesn't have a default view configured, then users must explicitly specify a view with every <code>Search</code> operation performed in that Region.</p>
@@ -87,8 +87,8 @@ class AsyncDefaultViewAssociation:
 
     async def put(
         self,
-        view_arn: str,
         *,
+        view_arn: str,
         config_overrides: Optional[AsyncResourceExplorer2ClientConfig] = None,
     ) -> "capo_resource_explorer_2.types.associate_default_view_output.AssociateDefaultViewOutput":
         """<p>Sets the specified view as the default for the Amazon Web Services Region in which you call this operation. When a user performs a <a>Search</a> that doesn't explicitly specify which view to use, then Amazon Web Services Resource Explorer automatically chooses this default view for searches performed in this Amazon Web Services Region.</p> <p>If an Amazon Web Services Region doesn't have a default view configured, then users must explicitly specify a view with every <code>Search</code> operation performed in that Region.</p>
